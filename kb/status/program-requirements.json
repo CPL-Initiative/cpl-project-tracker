@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-15T12:41:18Z",
-  "session": 813,
-  "moniker": "SkyKnot",
+  "written_at": "2026-12-15T18:28:25Z",
+  "session": 816,
+  "moniker": "SkyDunlin",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_814_handoff.md",
+  "handoff": "docs/session_817_handoff.md",
   "next_step": {
-    "title": "Let the Library redraft a drafted piece on the page",
-    "text": "A piece the Library drafted whose record reads Draft with no public copy should redraft on the page with the timing bar, in the Library tab and its drafting function, with a test on a record shaped like Module 3.3; then confirm the dash cards and the Commons pin live."
+    "title": "Load the keep decisions, then check them live",
+    "text": "See pull request 4858 through its merge so the migration runner loads the 374 keep decisions, then record one live check on its receipt in a small pull request and count how many of the 374 MAP still lists."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-15T18:30:00Z",
+      "text": "Session 816 changed nothing in the program requirements harvest: it fixed the red main branch and opened pull requests for CPL Pathways, the exhibit title words and the funding dialogs."
+    },
     {
       "at": "2026-12-15T13:29:25Z",
       "text": "Pull request 4838 merged: the Discipline card gains a General Education Areas row for about 336,750 credit recommendations that name a general education area, and Not Mapped keeps about 1,000 real gaps."
@@ -1634,7 +1638,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-15T13:12:00Z"
+    "at": "2026-12-16T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-15",

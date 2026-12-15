@@ -1,0 +1,89 @@
+{
+  "what": "cpl_memory rows for S816 (SkyDunlin, Sam's session, 2026-12-15), drafted at the S816 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (the insert with on conflict do nothing returning the rows, and the cpl_memory_log append, in one statement), then `verify`.",
+  "drafted_at": "2026-12-15",
+  "row_count": 6,
+  "note": "2 decisions Sam made (verified_by Sam, verified_at now(); his words verbatim), 1 fact, 2 pitfalls, 1 session decision (Sam's to revise, unverified). org, author, visibility, share_across_orgs and status are copied from d-story-hero-is-one-shared-component-s815 (its status value satisfies the check constraint). No person's email. Each summary is at most 400 characters.",
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-cvc-listed-live-lookup-sam-2026-12-15','r-pathways-cards-resolve-sam-2026-12-15','cvc-course-search-api','status-pin-code-derived-siblings','test-pins-persons-choice-in-data','cvc-card-narrow-says-cvc-s816')); delete from public.cpl_memory where slug in ('r-cvc-listed-live-lookup-sam-2026-12-15','r-pathways-cards-resolve-sam-2026-12-15','cvc-course-search-api','status-pin-code-derived-siblings','test-pins-persons-choice-in-data','cvc-card-narrow-says-cvc-s816');",
+  "rows": [
+    {
+      "slug": "r-cvc-listed-live-lookup-sam-2026-12-15",
+      "kind": "decision",
+      "title": "Listed on CVC on CPL Pathways is a live browser lookup; nothing harvested or stored",
+      "summary": "Sam, 2026-12-15, in session (S816): \"CVC chips on CPL Pathways as a live lookup in the visitor's browser, with no harvest and nothing stored.\" Built in #4867: course cards and the course sidebar look the course up in the CVC course search from the visitor's browser on sidebar open, hover or focus, and link the CVC course page. Sam also approved search.cvc.edu on the Default environment.",
+      "tags": [
+        "cpl-pathways",
+        "cvc",
+        "data-sources"
+      ],
+      "source": "#4867",
+      "human": true
+    },
+    {
+      "slug": "r-pathways-cards-resolve-sam-2026-12-15",
+      "kind": "decision",
+      "title": "CPL Pathways count cards say Reading only while a read is in flight, then a number, then TBA only on a failed read",
+      "summary": "Sam's spec, in session, 2026-12-15 (S816, #4864): CPL here, Could adopt and For consideration say Reading only while a read that could fill them is in flight; then the number, summed over the same rows as the chips, with a line \"N programs not counted yet\"; TBA only when the counts read itself failed. Statewide had said Reading forever.",
+      "tags": [
+        "cpl-pathways",
+        "my-college"
+      ],
+      "source": "#4864",
+      "human": true
+    },
+    {
+      "slug": "cvc-course-search-api",
+      "kind": "fact",
+      "title": "CVC course search API: open CORS, no key, one college per call",
+      "summary": "S816, 2026-12-15: GET https://search.cvc.edu/api/search.json?query=<code, no spaces>&university_id=<id> returns {results:[{id:\"course-1049277\",text:\"BIOL120 Introduction To Biological Science\"}]}, access-control-allow-origin *. Course page: search.cvc.edu/courses/<number>. Ids for 115 colleges: kb/reference/cvc_college_ids.json; Calbright, NOCE and SDCCE are not in CVC's filter.",
+      "tags": [
+        "cvc",
+        "data-sources",
+        "cpl-pathways"
+      ],
+      "source": "#4867",
+      "human": false
+    },
+    {
+      "slug": "status-pin-code-derived-siblings",
+      "kind": "pitfall",
+      "title": "A file the hourly job builds from code must leave the status pin together with its siblings",
+      "summary": "S816, 2026-12-15 (#4863): scripts/pin_status_data.sh restored a stale cobi_admin_surface.js beside the current dependency map, so admin_tab.test.js failed in CI only and main went red. Both files joined CODE_DERIVED. When one code-derived file is exempt from the pin, exempt every file built from the same code with it.",
+      "tags": [
+        "ci",
+        "main-red",
+        "status-files"
+      ],
+      "source": "#4863",
+      "human": false
+    },
+    {
+      "slug": "test-pins-persons-choice-in-data",
+      "kind": "pitfall",
+      "title": "A test that pins a person's choice in live data fails on that person's next save",
+      "summary": "S816, 2026-12-15 (#4863): a save in the Stories manager marked Valencia for the closing panel (sync run 49589820243) and tests/innovation_showcase_pages.test.js, which asserted the page never says valencia, failed main. The guard moved to the template (its closing figure holds only the placeholder). Test the template and the mechanism, never the person's current pick.",
+      "tags": [
+        "ci",
+        "main-red",
+        "stories",
+        "testing"
+      ],
+      "source": "#4863",
+      "human": false
+    },
+    {
+      "slug": "cvc-card-narrow-says-cvc-s816",
+      "kind": "decision",
+      "title": "Listed on CVC: an underlined link in the card's top row; a narrow card says CVC",
+      "summary": "S816's two calls, Sam's to revise (#4867): the words are an underlined link in the course card's top row; a card under 260px inside says CVC (full name for a screen reader), and beside the Adopt word on such a card the words show in the sidebar only.",
+      "tags": [
+        "cpl-pathways",
+        "cvc",
+        "ui"
+      ],
+      "source": "#4867",
+      "human": false
+    }
+  ],
+  "sql": "with base as (\n  select org, author, visibility, share_across_orgs, status\n  from public.cpl_memory where slug = 'd-story-hero-is-one-shared-component-s815'\n), v(slug, kind, title, summary, tags, source, human) as (values\n('r-cvc-listed-live-lookup-sam-2026-12-15','decision','Listed on CVC on CPL Pathways is a live browser lookup; nothing harvested or stored','Sam, 2026-12-15, in session (S816): \"CVC chips on CPL Pathways as a live lookup in the visitor''s browser, with no harvest and nothing stored.\" Built in #4867: course cards and the course sidebar look the course up in the CVC course search from the visitor''s browser on sidebar open, hover or focus, and link the CVC course page. Sam also approved search.cvc.edu on the Default environment.',array['cpl-pathways','cvc','data-sources'],'#4867',true),\n('r-pathways-cards-resolve-sam-2026-12-15','decision','CPL Pathways count cards say Reading only while a read is in flight, then a number, then TBA only on a failed read','Sam''s spec, in session, 2026-12-15 (S816, #4864): CPL here, Could adopt and For consideration say Reading only while a read that could fill them is in flight; then the number, summed over the same rows as the chips, with a line \"N programs not counted yet\"; TBA only when the counts read itself failed. Statewide had said Reading forever.',array['cpl-pathways','my-college'],'#4864',true),\n('cvc-course-search-api','fact','CVC course search API: open CORS, no key, one college per call','S816, 2026-12-15: GET https://search.cvc.edu/api/search.json?query=<code, no spaces>&university_id=<id> returns {results:[{id:\"course-1049277\",text:\"BIOL120 Introduction To Biological Science\"}]}, access-control-allow-origin *. Course page: search.cvc.edu/courses/<number>. Ids for 115 colleges: kb/reference/cvc_college_ids.json; Calbright, NOCE and SDCCE are not in CVC''s filter.',array['cvc','data-sources','cpl-pathways'],'#4867',false),\n('status-pin-code-derived-siblings','pitfall','A file the hourly job builds from code must leave the status pin together with its siblings','S816, 2026-12-15 (#4863): scripts/pin_status_data.sh restored a stale cobi_admin_surface.js beside the current dependency map, so admin_tab.test.js failed in CI only and main went red. Both files joined CODE_DERIVED. When one code-derived file is exempt from the pin, exempt every file built from the same code with it.',array['ci','main-red','status-files'],'#4863',false),\n('test-pins-persons-choice-in-data','pitfall','A test that pins a person''s choice in live data fails on that person''s next save','S816, 2026-12-15 (#4863): a save in the Stories manager marked Valencia for the closing panel (sync run 49589820243) and tests/innovation_showcase_pages.test.js, which asserted the page never says valencia, failed main. The guard moved to the template (its closing figure holds only the placeholder). Test the template and the mechanism, never the person''s current pick.',array['ci','main-red','stories','testing'],'#4863',false),\n('cvc-card-narrow-says-cvc-s816','decision','Listed on CVC: an underlined link in the card''s top row; a narrow card says CVC','S816''s two calls, Sam''s to revise (#4867): the words are an underlined link in the course card''s top row; a card under 260px inside says CVC (full name for a screen reader), and beside the Adopt word on such a card the words show in the sidebar only.',array['cpl-pathways','cvc','ui'],'#4867',false)\n), ins as (\n  insert into public.cpl_memory (slug, kind, title, summary, tags, status, source, verified_by, verified_at, author, org, visibility, share_across_orgs, event_date)\n  select v.slug, v.kind, v.title, v.summary, v.tags, base.status, v.source,\n         case when v.human then 'Sam' end, case when v.human then now() end,\n         base.author, base.org, base.visibility, base.share_across_orgs, date '2026-12-15'\n  from v cross join base\n  on conflict (slug) do nothing\n  returning *\n), lg as (\n  insert into public.cpl_memory_log (memory_id, actor, action, note, after)\n  select ins.id, 'SkyDunlin (S816)', 'create', 'checkpoint auto-write for S816 (2026-12-15)', to_jsonb(ins) from ins\n  returning memory_id\n)\nselect ins.slug, ins.status, ins.verified_by, length(ins.summary) as summary_len,\n       (select count(*) from lg) as log_rows\nfrom ins order by ins.slug;",
+  "verify": "select m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-cvc-listed-live-lookup-sam-2026-12-15','r-pathways-cards-resolve-sam-2026-12-15','cvc-course-search-api','status-pin-code-derived-siblings','test-pins-persons-choice-in-data','cvc-card-narrow-says-cvc-s816')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;"
+}

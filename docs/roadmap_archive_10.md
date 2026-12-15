@@ -89,3 +89,24 @@ table, only if Sam asks.
 ## Moved from docs/INDEX.md update history (S815 full checkpoint)
 
 - 2026-12-14 (S808 SkyAvocet, Sam's session, full checkpoint at WARN): new-only outline rereads live at Allan Hancock, Cuesta, City College of San Francisco and Long Beach City College (#4781 to #4787); a long Library piece's contents list from its h2s (#4786, #4789); Valencia hidden and synced off (run 49348244677), Save and autosave (#4790), the hourly stories sync (#4793); Sam's 103 held exhibit titles loaded (#4794, run 49359269163, 103 rows live); handoff `session_809_handoff.md`.
+
+## Moved from lanes/my-college-action-page.md (S816 full checkpoint)
+
+✅ **Five changes to CPL Pathways (Sam, 2026-11-16, S667 SkyPlover).** (1) *"Request Adopt links to course cards on
+programs wherever possible"*: each Could adopt or For consideration credential on a catalog-record card gets the
+`map_links.js` line (one chip per college that built a verified exhibit, opening MAP where Request Quick Adopt sits),
+named per credential when a card holds two or more; a title MAP lists no exhibit for hides its line. (2) *"Sierra bubble
+on bottom right ... open to sidebar instead of new tab"*: the tab loads `sierra/sidebar.js` like the Library, and the
+program's Ask Sierra word calls `CPL_SIERRA_BAR.ask`; the two tabs share `window.CPL_SIERRA_TABS`, so neither listener
+hides the other's chip. (3) *"SLOs and Objectives ... open to a side bar"*: a course with `course_outcomes` rows (either
+kind) or outcomes in its catalog record carries *SLOs*, *Objectives* or *SLOs and objectives*, opening a right-side
+non-modal panel with the newest read of each kind and its source; on catalog-record, featured-map, ladder and
+membership rows. (4) *"full width of window"*: `#tab-cpl-pathways .main-container` lifts the 1400px cap. (5) the CPL
+Visual (`library/cpl-opportunity/`) streams its five data files and shows a bar, the step and a clock from the first
+byte; the COBI link says the tab opened. Guard `tests/cpl_pathways_side_panels.test.js`.
+
+✅ **Drafts for the college, for review (Sam, open-asks sheet 42 card 3, 2026-10-05 20:58Z, his own call: *Show them now*; S336, #1878).** *Your program records, for review* sits right after *Start here*: each program's college-owned drafts from the program requirements harvest, word for word, marked *For review* and *Beta draft*, read from the view `program_record_college_items` (one row an item, a page at a time; S386, #2097: Cerritos 577 rows, where every record's display was about 4 MB). `loadCollege` turns the `college_id` into the harvest's name through `program_source_registry`; a college the harvest has not read, or a failed read, shows no section. 3,353 items on 947 records at 16 colleges (2026-10-13). Guard `tests/my_college_drafts.test.js`. The MAP team still decides when to send each one ([harvest lane](program-requirements-harvest.md)).
+
+## Moved from docs/INDEX.md update history (S816 full checkpoint)
+
+- 2026-12-14 (S809 SkyCurlew, Sam's session, full checkpoint): #4800 (`fixes-main`, tests read the live Catalog), #4801 (Library *Last edited* sort), #4802 (one story order, `display_order`, migration applied), #4804 (programs tail set aside, target met at 18,029); #4805 open (no person's name on a public page, `--scrub` in the rebuild); handoff `session_810_handoff.md`.

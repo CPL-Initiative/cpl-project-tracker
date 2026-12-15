@@ -308,6 +308,20 @@ adding it; the next data pull reads it, and `kb/exhibit_title_spacing.json` (#48
 falling count. Lanes: [`cer-procedures`](lanes/cer-procedures.md),
 [`common-cr-reference`](lanes/common-cr-reference.md).
 
+### CVC course search, for "Listed on CVC"
+Found and connected (Sam, 2026-12-15, in session with S816 SkyDunlin): *"CVC chips on CPL Pathways as a live lookup in
+the visitor's browser, with no harvest and nothing stored."* Holder: the California Virtual Campus (CVC) Exchange, at
+https://search.cvc.edu/. What it holds: the online courses each college lists for cross-enrollment. `GET
+https://search.cvc.edu/api/search.json?query=<course code, no spaces>&university_id=<id>` returns
+`{results:[{id:"course-1049277", text:"BIOL120 Introduction To Biological Science"}]}` with
+`access-control-allow-origin: *` and no key; a course page is `https://search.cvc.edu/courses/<number>`. Plug-in:
+shipped in #4867 (S816), *Listed on CVC* on CPL Pathways course cards and the course sidebar, looked up in the
+visitor's browser on sidebar open, hover or focus; the ids are `kb/reference/cvc_college_ids.json` (115 colleges from
+CVC's College filter, read 2026-12-15; Calbright, North Orange Continuing Education and San Diego College of Continuing
+Education are not in the filter). A harvest was deliberately not built: nothing is stored. Connection: none needed;
+`search.cvc.edu` is on the Default cloud environment's allowed hosts (Sam approved, 2026-12-15). Lane:
+[`my-college-action-page`](lanes/my-college-action-page.md).
+
 ### WestEd's environmental scan of datasets and connections
 Sam, 2026-11-04 (S573): *"west ed has a whole environmental scan of datasets and connections I need to feed to you."*
 When it arrives, each dataset it names gets its own entry here and walks the four steps; a dataset already listed

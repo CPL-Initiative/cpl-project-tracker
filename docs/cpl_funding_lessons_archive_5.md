@@ -163,3 +163,23 @@ The S798 phone-view paragraph, verbatim as it stood in `docs/reference/lanes/imp
 The S797-S798 four-part square paragraph, verbatim as it stood in the lane:
 
 **LIVE (S797-S798, 2026-12-12): the four-part square and the story hero, #4659 merged 16:05Z;** the saved *numbered square* wording applied (S798, #4662, #4663). **DECIDED (default, open to Sam):** a noncredit-only institution's square shows its own conditions by kind, outlines where one does not apply. The paragraph as it stood: [lessons](../../cpl_funding_lessons.md), *Moved from the lane (S800 checkpoint)*.
+
+## Moved from the lane (S815)
+
+**DECIDED (Sam, 2026-12-15, in session): a Priority 2 attestation counts when submitted, and the card reads *Noncredit course attestation*.** His words: *"yes it counts when submitted"*, replacing his 2026-12-12 rule (counts once confirmed, `r-funding-p2-attestation-counts-sam-2026-12-12`), and *"the label should be 'Noncredit course attestation' rather than transition support reported"*; row `r-funding-p2-attestation-counts-when-submitted-sam-2026-12-15`, verified_by Sam. His report (0 colleges shown, Cabrillo among those done): lessons *S814*. Cause: the card read only the older `cpl_funding_nc_transition` store (0 rows) while the builder counted the p2 attestation. **IN REVIEW (#4846, high-risk, head `e9f63b5e`, COBIx *No blockers on e9f63b5e* at 14:41Z; waits only on `test`; no `funding-to-colleges` hold label, since Sam ordered the change and asked when it lands):** builder `nc_p2_attestation_counts` counts `self_attested` and `confirmed`; the row item reads *on file*; the card reads the attestation under the label *Noncredit course attestation*; the Priority 2 *awaiting confirmation* wording changes. **NEXT, after the merge:** (1) the live page: Cabrillo's item checked and the card counting 5 (Antelope Valley, Cabrillo, LA Pierce and LA Southwest `self_attested`; Santa Ana `confirmed`); (2) find which run rebuilds `funding/_build_funding_performance.py`'s output, since *Funds Qualified So Far* moves only then (not identified at S814).
+
+## Moved from the lane (S815, second block)
+
+**LIVE (S814, #4842 merged `ac00ca54`; Sam confirmed it live): the funding page's hero cards keep two columns whichever style block loads last.** Two equal-weight rules in two late style blocks raced on load order; `.masthead` on the hero rules decides it (`p-equal-weight-rules-in-late-style-blocks-s814`). Guard `tests/funding_hero_cards.test.js`.
+
+**S801 (2026-12-12):** #4675 to #4698, `d-funding-p2-tba-on-failed-read-kept-s801` and Sheet 201 card 1's *leave* (the live funding text stays as it is, retired words included): verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S814 checkpoint)*.
+
+## Moved from the lane (S816)
+
+The Alameda check, verbatim as it stood in lanes/implementation-funding.md:
+
+**Checked (S815; `f-alameda-no-p2-attestation-2026-12-15`):** Sam saw Alameda's attestation box unchecked beside a complete square 4; square 4 is the Noncredit CPL Lead (confirmed 2026-11-16), and Alameda has no Priority 2 attestation row, so the page is right.
+
+The noncredit exhibit count paragraph, verbatim:
+
+**The noncredit exhibit count reads MAP's mode of learning, from a table refreshed nightly (Sam, in session 2026-11-12; Malone's finding; #3185):** `chatbox/sync_chatbox_exhibits.py` rebuilds `chatbox_exhibits` in the daily build from `View_ArticulatedMAPExhibits` with `learning_mode`, and `cpl_funding_nc_counts()` counts mode N as channel 5. Open: 289 Las Positas noncredit courses carry a blank funding category in `chatbox_college_courses`, which understates `nc_cdcp`; unmeasured statewide. The paragraph as it stood: `docs/cpl_funding_lessons_archive_4.md`, *Moved from the lane (S679 checkpoint)*.
