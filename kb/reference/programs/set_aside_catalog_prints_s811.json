@@ -1,0 +1,21 @@
+{
+ "what": "Programs a not-in-catalog round set aside as letter D (COCI-only, not in the current catalog) that the current catalog does print. Each leaves the set-aside: kb/_program_confidence_bar.py not_in_catalog_round() drops it. Its COCI status is never changed (Sam, 2026-12-09, r-set-aside-not-in-catalog-ad-sam-2026-12-09).",
+ "ruling": "Sam, 2026-12-14: unblock the programs \"Not complete yet\" wherever possible (relayed by the S811 conductor).",
+ "found_by": "COBIx's Programs bot, plain GETs of the live 2026-27 catalogs (handoff cobix/handoff-20261214, commit fae1860, report.md sections 4 and 9)",
+ "filed_by": "S811 (SkyPlover's worker)",
+ "rule": "Only a program whose hand-read record was staged at confidence 80 or more from the page named here. Barstow 39718 (staged at 30) stays set aside.",
+ "programs": [
+  {"slug": "american_river", "cn": "40545", "title": "Electrical Apprenticeship Level III", "letter": "D", "confidence": 90,
+   "evidence": "2026-27 web catalog heading \"Electrical Apprenticeship Level III Certificate\"; compiled PDF p. 179",
+   "url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship"},
+  {"slug": "allan_hancock", "cn": "43817", "title": "Pathways to U.S. Citizenship", "letter": "D", "confidence": 98,
+   "evidence": "exact title in the 2026-27 noncredit section",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31415"},
+  {"slug": "barstow_community", "cn": "35100", "title": "Industrial Maintenance Mechanic Technology, Level 3", "letter": "D", "confidence": 80,
+   "evidence": "printed in the 2026-27 catalog PDF",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=94"},
+  {"slug": "barstow_community", "cn": "40067", "title": "Industrial Maintenance Mechanic Technology, Level 2", "letter": "D", "confidence": 80,
+   "evidence": "printed in the 2026-27 catalog PDF",
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=95"}
+ ]
+}

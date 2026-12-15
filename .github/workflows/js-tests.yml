@@ -1142,6 +1142,11 @@ jobs:
       - name: Harvest gap census (one cause per program, levers count their members)
         if: matrix.shard == 3
         run: python3 tests/harvest_gap_census_test.py
+      # Not complete yet, unblocked (S811): the hand-read batch posts whole, the reader's title fixes, pins, the census
+      # read by title. Pure stdlib.
+      - name: Programs not complete yet, unblocked (hand-read batch, title reads, pins)
+        if: matrix.shard == 3
+        run: python3 tests/program_requirements_hand_filed_s811_test.py
       # Named gaps (S680; Sam, 2026-11-17: collect with gaps noted and confidence scores): the gap and its
       # scores, the census counting the row collected, the guarded SQL. Pure stdlib.
       - name: Named gaps (collected with the gap named, scored, counted collected)

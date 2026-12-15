@@ -160,8 +160,10 @@ try:
     check(lev["A5"] == "load", "a filed pass never loaded is a free load")
     check(lev["A11"] == "ge_units_steps" and by["A11"]["sub"] == "ge_pattern_no_units",
           "the scorer's GE-pattern reason names the statewide lever")
-    check(lev["A7"] == "program_course_file_refresh" and lev["A14"] == "capture_rerun_closed_list_now_filed",
-          "a closed list missing from the file is a refresh; one now filed is a capture")
+    # S811: a no-closed-list program is read by title first; A7's capture ran no title lookup, so a fresh capture.
+    check(lev["A7"] == "capture_title_lookup" and by["A7"]["sub"] == "no_lookup"
+          and lev["A14"] == "capture_rerun_closed_list_now_filed",
+          "a closed list missing from the file is read by title (a fresh capture); one now filed is a capture")
     # S752, conversion 14: parking is a spend hold only; a parked college's row is counted (collected) like any.
     check(by["B1"]["cause"] == "units_unequal" and "units_dont_add_up" in by["B1"]["flags"],
           "a parked college's live row keeps its own cause and is collected, never held by the park")
@@ -228,7 +230,8 @@ try:
     check("A2" not in by2 and col2.get("A2", {}).get("cause") == "unknown_without_live"
           and col2["A2"]["sub"] == "coverage_fails" and "list_incomplete" in col2["A2"]["flags"],
           "without live a failing filed record is collected with its bar (S752), its cause and failing check kept")
-    check(by2["A7"]["lever"] == "program_course_file_check", "without the file's rows the closed list is a check")
+    check(by2["A7"]["lever"] == "capture_title_lookup",
+          "without the file's rows a no-closed-list program is still read by title first (S811)")
     check(r2["passing"] + r2["gap"] + r2["collected_with_gaps"]["programs"] == r2["universe"],
           "the committed-only view sums too (S752: the collected leave the gap)")
     back = json.loads(G.dumps(r))

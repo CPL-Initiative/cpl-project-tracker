@@ -828,6 +828,10 @@ def college_records(pilot_keys: set) -> list[tuple]:
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
                 continue
+            if (filed.get("hand_filed") or {}).get("public") is False:
+                # A hand-read record under its reader's public line (kb/_program_requirements_hand_filed.py, S811):
+                # loaded and counted as collected, never shown until a person confirms it.
+                continue
             if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed), holders_of(path)):
                 # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)
                 # one whose page names the program's title and award shows, flagged places_none_of_list.

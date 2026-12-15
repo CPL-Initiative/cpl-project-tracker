@@ -1,0 +1,626 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "17480",
+ "shape": "degree",
+ "title": "Engineering Technology: Mechatronics",
+ "award": "A.S. Degree",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31035",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 51,
+   "codes": [
+    "AB117",
+    "AT117",
+    "CEL104",
+    "CEL128",
+    "CEL131",
+    "CEL133",
+    "CEL139",
+    "CEL162",
+    "CNET104",
+    "CNET105",
+    "CNET106",
+    "CNET107",
+    "CNET118",
+    "CNET119",
+    "CNET122",
+    "CNET123",
+    "CNET125",
+    "CNET126",
+    "CNET128",
+    "CNET131",
+    "CNET133",
+    "CNET135",
+    "CNET136",
+    "CNET139",
+    "CNET146",
+    "CNET162",
+    "CNET320",
+    "CS105",
+    "CS107",
+    "CS111",
+    "CS320",
+    "ET100",
+    "ET104",
+    "ET117",
+    "ET128",
+    "ET131",
+    "ET133",
+    "ET139",
+    "ET140",
+    "ET162",
+    "MT109",
+    "MT117",
+    "PHSC111",
+    "PHYS100",
+    "PHYS110",
+    "WLDT106",
+    "WLDT107",
+    "WLDT306",
+    "WLDT307",
+    "WLDT308",
+    "WLDT315"
+   ],
+   "flagged": [
+    "CNET105",
+    "CNET106",
+    "CNET107",
+    "CNET118",
+    "CNET119",
+    "CNET122",
+    "CNET123",
+    "CNET125",
+    "CNET126",
+    "CNET128",
+    "CNET131",
+    "CNET133",
+    "CNET135",
+    "CNET136",
+    "CNET139",
+    "CNET146",
+    "CNET162",
+    "CNET320",
+    "CS111",
+    "ET100",
+    "ET104",
+    "ET140",
+    "MT109",
+    "MT117",
+    "PHSC111",
+    "PHYS100",
+    "PHYS110",
+    "WLDT106",
+    "WLDT107",
+    "WLDT306",
+    "WLDT307",
+    "WLDT308",
+    "WLDT315"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    57.5,
+    60.0
+   ],
+   "stated": [
+    49.0,
+    49.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 57.5-60.0; the catalog states 49.0-49.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Engineering Technology w/Emphasis in Mechatronics - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 49,
+    "max": 49
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AHC GE or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate a fundamental mastery of knowledge and the use of electronic equipment in electrical, digital and analog circuits.",
+    "Use computer simulation and design software to conduct, analyze and interpret electrical, digital and analog circuits.",
+    "Make calculations involving various electrical laws, formulas and principles for predicting circuit parameters using algebra and trigonometry required for electronics.",
+    "Use research strategies to acquire information pertinent to the solution of electronic circuits and systems.",
+    "Write technical laboratory reports with conclusions.",
+    "Demonstrate learned skills with a capstone project requiring you to design, build and evaluate a piece of electronic equipment.",
+    "Apply current knowledge and adapt to emerging applications of automation and control."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (34 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 34,
+     "max": 34
+    },
+    "courses": [
+     {
+      "code": "CS 111",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 104",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CEL 104",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "CNET 104",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 119",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 125",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 126",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 123",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 146",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MT 109",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "MT 117",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AB 117",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "AT 117",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 117",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 306",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 15 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 15,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": []
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 2.5,
+     "max": 2.5
+    },
+    "courses": [
+     {
+      "code": "CNET 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CS 105",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 320",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CS 320",
+        "units": 2.5,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CS 107",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 136",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 128",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CEL 128",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 128",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CEL 131",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 131",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 133",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CEL 133",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 133",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 139",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CEL 139",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 139",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNET 162",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CEL 162",
+        "units": 2,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 162",
+        "units": 2,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ET 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PHYS 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHSC 111",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "WLDT 307",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 315",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 88,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31035",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 88,
+  "match_why": "COCI \"Engineering Technology: Mechatronics\" AS vs catalog \"...w/Emphasis in Mechatronics\" AS",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "2895663fc177de585867d3d4965b331c97a39c1d51dfc78321a165420451937a"
+ }
+}

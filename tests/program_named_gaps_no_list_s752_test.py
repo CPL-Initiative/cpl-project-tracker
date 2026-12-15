@@ -176,12 +176,16 @@ for path in sorted(glob.glob(os.path.join(NG.COLLEGE_DIR, "*", "records", "*.jso
     key = (f.get("college"), f.get("control_number"))
     if (s.get("coverage") or {}).get("no_list"):
         no_list.append(key)
-        if _method(os.path.dirname(os.path.dirname(path)), f.get("control_number")) != "catalog_lookup":
+        # A hand-read record (kb/_program_requirements_hand_filed.py, S811) is the other found page: COBIx found the
+        # program's own catalog page by its title and read it by hand, and its hand_filed block names the page.
+        hand = (f.get("hand_filed") or {}).get("source_url")
+        if _method(os.path.dirname(os.path.dirname(path)), f.get("control_number")) != "catalog_lookup" and not hand:
             stray.append(key)
     if NG.no_list_sole_reason(s) and NG.no_list_printed_total(s) and NG.no_state_course_list(f):
         fired.append(key)
 # Since #3969 (S752's first found-page reads, landed by S754) records are scored against an empty list, each read from
-# the page the finder found for it. One whose source is anything else fails, and the rule fires only among them.
+# the page the finder found for it, or (S811) the page a hand read found by title. One whose source is anything else
+# fails, and the rule fires only among them.
 check(n > 15000 and not stray and set(fired) <= set(no_list),
       "of %d filed records, %d are scored against an empty list, each from its found page (%s), and the rule fires "
       "on %d of them" % (n, len(no_list), stray[:3], len(fired)))

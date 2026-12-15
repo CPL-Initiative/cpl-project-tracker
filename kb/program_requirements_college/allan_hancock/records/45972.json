@@ -1,0 +1,192 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "45972",
+ "shape": "certificate",
+ "title": "Early Childhood Studies NC: Family, Friend, & Neighbor Childcare",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31639",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ECSN7300",
+    "ECSN7301",
+    "ECSN7302",
+    "ECSN7303",
+    "ECSN7304"
+   ],
+   "flagged": [
+    "ECSN7300",
+    "ECSN7301",
+    "ECSN7302",
+    "ECSN7303",
+    "ECSN7304"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    69.0,
+    115.0
+   ],
+   "stated": [
+    69.0,
+    115.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Studies NC: Family, Friend & Neighbor Childcare - Cert of Completion ",
+   "measure": "hours",
+   "total_units": {
+    "min": 69,
+    "max": 115
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Understand and apply regulatory requirements and implement best practices for community childcare settings.",
+    "Increase understanding of caring for children in variety of community settings.",
+    "Provide a safe and enriching environment for the children being cared for.",
+    "Understand the developmental needs of infants, toddlers, and children in care."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 69,
+     "max": 69
+    },
+    "courses": [
+     {
+      "code": "ECSN 7300",
+      "units": 9,
+      "units_max": 15,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECSN 7301",
+      "units": 18,
+      "units_max": 30,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECSN 7302",
+      "units": 15,
+      "units_max": 25,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECSN 7303",
+      "units": 12,
+      "units_max": 20,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECSN 7304",
+      "units": 15,
+      "units_max": 25,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Page prints: To earn this certificate, all courses must be completed with an SP grade. Demonstrated proficiency in English is required."
+  ]
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31639",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 95,
+  "match_why": "title differs only by punctuation",
+  "machine_bar": 100,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "0a961a81cda503a6c4e0885014f222106f2a79f9a6edaeee66e168a4d34d157f"
+ }
+}
