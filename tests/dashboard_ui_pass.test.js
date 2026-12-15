@@ -75,9 +75,27 @@ for (const [f, h] of HTMLS) {
   check(`${f}: the KPI section header's three labels are --text-muted at full opacity`,
     hdr.length === 3 && hdr.every((r) => /color: var\(--text-muted\)/.test(r) && !/opacity\s*:/.test(r)));
 }
+// Blue for gold on the analytics cards (Sam, 2026-12-15). The generator holds the
+// rule; a committed HTML keeps the mustard label until the next dashboard run
+// rewrites its card CSS, so there the check is the ground, with either ink.
+check("excel_to_dashboard.py: the exhibit table head is --seal-blue-text on --surface-subtle",
+  /\.exhibit-table th \{[^}]*background: var\(--surface-subtle\);\s*color: var\(--seal-blue-text\)/.test(GEN));
+{
+  const a = GEN.indexOf("\n.exhibit-card {"), b = GEN.indexOf("\n.exhibit-cell-name {");
+  const cards = (a > 0 && b > a ? GEN.slice(a, b) : "").replace(/\/\*[\s\S]*?\*\//g, "");
+  check("excel_to_dashboard.py: the card, its title, head, total row and Excel link carry no gold",
+    cards.length > 500 && !/gold|mustard|227,\s*179,\s*65/.test(cards), (cards.match(/[^\n]*(gold|mustard|227,\s*179,\s*65)[^\n]*/) || [""])[0].trim());
+  check("excel_to_dashboard.py: the Excel link is an underlined word, 24px tall, with no arrow",
+    /\.analytics-export-btn \{[^}]*min-height: 24px;[^}]*background: none;\s*border: 0;\s*color: var\(--cobalt\);[^}]*text-decoration: underline;/.test(cards) &&
+    />Download Excel<\/a>/.test(GEN) && !/analytics-export-btn[\s\S]{0,200}&#11015;/.test(GEN));
+  check("excel_to_dashboard.py: the calculation panel inside a card reads blue",
+    /\.exhibit-card \.algo-details summary::before,\s*\.exhibit-card \.algo-details\[open\] summary,\s*\.exhibit-card \.algo-details \.algo-label \{ color: var\(--seal-blue-text\); \}/.test(GEN));
+}
 for (const [f, src] of [["excel_to_dashboard.py", GEN], ...HTMLS]) {
-  check(`${f}: the exhibit table head sits on --surface-subtle`,
-    /\.exhibit-table th \{[^}]*background: var\(--surface-subtle\);\s*color: var\(--mustard-text\)/.test(src));
+  if (f !== "excel_to_dashboard.py") {
+    check(`${f}: the exhibit table head sits on --surface-subtle`,
+      /\.exhibit-table th \{[^}]*background: var\(--surface-subtle\);\s*color: var\(--(seal-blue-text|mustard-text)\)/.test(src));
+  }
   check(`${f}: the chart legend notes read --text-muted`,
     /<p style="color:var\(--text-muted\);[^"]*">Solid lines = actuals/.test(src) &&
     /<span style="color:var\(--text-muted\);">&mdash; Solid = actual/.test(src));

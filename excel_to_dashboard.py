@@ -11933,8 +11933,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                 rel = f"{xlsx_export_dir.rstrip('/')}/{card_id}.xlsx"
                 export_btn = (
                     f'    <a class="analytics-export-btn" href="{rel}" download '
-                    f'title="Download as Excel (.xlsx)">'
-                    f'<span style="font-size:0.7rem;">&#11015;</span> Excel</a>\n'
+                    f'title="Download as Excel (.xlsx)">Download Excel</a>\n'
                 )
 
         return (
@@ -12453,7 +12452,9 @@ body::before {
 .exhibit-card {
     background: var(--surface-opaque);
     border: 1px solid var(--border);
-    border-top: 4px solid var(--gold-accent);
+    /* Blue for gold (Sam, 2026-12-15): the cards' accent, title, column heads,
+       total row and Excel link take the blue of the student-first tables. */
+    border-top: 4px solid var(--seal-blue-text);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 8px 30px rgba(20,20,30,0.08);
@@ -12471,37 +12472,42 @@ body::before {
 .exhibit-card-title {
     font-size: 0.95rem;
     font-weight: 700;
-    color: var(--mustard-text);
+    color: var(--seal-blue-text);
 }
 .exhibit-card-subtitle {
     font-size: 0.7rem;
     color: var(--text-muted);
     margin-top: 2px;
 }
+/* A control is an underlined word (First Light, Sam 2026-10-09): no border, no
+   fill, 24px tall. */
 .analytics-export-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    background: transparent;
-    color: var(--mustard-text);
-    border: 1px solid rgba(227,179,65,0.5);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.7rem;
+    min-height: 24px;
+    padding: 2px 0;
+    background: none;
+    border: 0;
+    color: var(--cobalt);
+    font-size: 0.75rem;
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
     white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
 }
 .analytics-export-btn:hover {
-    background: var(--gold-accent);
-    color: var(--on-mustard);
+    text-decoration-thickness: 2px;
+}
+.analytics-export-btn:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
 }
 .exhibit-total-row td {
-    background: rgba(227,179,65,0.12);
-    color: var(--mustard-text);
+    background: var(--lib-head-bg);
+    color: var(--seal-blue-text);
     font-weight: 700;
-    border-top: 2px solid rgba(227,179,65,0.4);
+    border-top: 2px solid var(--border-strong);
     position: sticky;
     bottom: 0;
 }
@@ -12509,7 +12515,7 @@ body::before {
     max-height: 420px;
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(227,179,65,0.3) transparent;
+    scrollbar-color: var(--border-strong) transparent;
 }
 .exhibit-card-footer {
     padding: 0.45rem 1rem;
@@ -12519,8 +12525,13 @@ body::before {
     font-style: italic;
 }
 .exhibit-card-body::-webkit-scrollbar { width: 6px; height: 6px; }
-.exhibit-card-body::-webkit-scrollbar-thumb { background: rgba(227,179,65,0.3); border-radius: 3px; }
+.exhibit-card-body::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 .exhibit-card-body::-webkit-scrollbar-track { background: transparent; }
+/* The calculation panel inside a card: its marker, open summary and labels
+   are mustard elsewhere on the dash and blue here. */
+.exhibit-card .algo-details summary::before,
+.exhibit-card .algo-details[open] summary,
+.exhibit-card .algo-details .algo-label { color: var(--seal-blue-text); }
 .exhibit-table {
     width: 100%;
     border-collapse: collapse;
@@ -12533,17 +12544,17 @@ body::before {
     z-index: 2;
 }
 .exhibit-table th {
-    /* --surface-subtle under the mustard label: on --surface-muted it read
-       4.25:1, on this fill 4.73:1 (S352 UI pass). */
+    /* The label keeps --surface-subtle under it (S352 UI pass) and reads
+       --seal-blue-text in place of --mustard-text (Sam, 2026-12-15). */
     background: var(--surface-subtle);
-    color: var(--mustard-text);
+    color: var(--seal-blue-text);
     font-size: 0.65rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     padding: 0.45rem 0.5rem;
     text-align: left;
-    border-bottom: 1px solid rgba(227,179,65,0.4);
+    border-bottom: 1px solid var(--border-strong);
     white-space: nowrap;
 }
 /* CSC-G phase 2 — per-column header alignment so numeric / percent headers
@@ -12558,7 +12569,7 @@ body::before {
     vertical-align: top;
 }
 .exhibit-table tbody tr:hover {
-    background: rgba(227,179,65,0.10);
+    background: var(--lib-head-bg);
 }
 .exhibit-cell-name {
     max-width: 280px;
