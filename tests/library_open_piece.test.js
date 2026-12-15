@@ -115,12 +115,12 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     // C: the tracker
     const steps = Array.prototype.map.call(side.querySelectorAll("ol.lib-track > li"), (li) => li);
     const now = steps.filter((li) => li.getAttribute("aria-current") === "step");
-    check("C: ⭐ four steps: Requested, Drafting, Review, Public", steps.length === 4 &&
-      steps.map((li) => li.textContent.replace(/^Now/, "").replace(/, (done|to come)$/, "")).join("|") === "Requested|Drafting|Review|Public",
+    check("C: ⭐ four steps: Requested, Drafting, Review, Published (mock 2 note 5)", steps.length === 4 &&
+      steps.map((li) => li.textContent.replace(/^Now/, "").replace(/(in the (Team|Public) Library|Team or Public Library)$/, "").replace(/, (done|to come)$/, "")).join("|") === "Requested|Drafting|Review|Published",
       steps.map((li) => li.textContent).join("|"));
     check("C: ⭐ exactly one step is current, named by aria-current and the word Now (never color alone)",
       now.length === 1 && /^Now/.test(now[0].textContent) && !!now[0].querySelector(".lib-stepnow"));
-    check("C: a published piece is at Public", now.length === 1 && /Public$/.test(now[0].textContent));
+    check("C: a published piece is at Published, and says where", now.length === 1 && /Publishedin the (Team|Public) Library$/.test(now[0].textContent));
     check("C: steps before it read done to a screen reader", /, done$/.test(steps[0].textContent));
     const sideR = m.root.querySelector("ol.lib-track");
     check("C: the tracker is at the top of the piece's body", !!sideR && side.querySelector(".lib-bbody").firstElementChild === sideR,
@@ -199,7 +199,9 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     check("S: ⭐ at Review the marker reads Ready for", !!nowStep && /^Ready for/.test(nowStep.textContent));
     check("S: ⭐ the status shows once, as Status:, in step with the tracker", /Status: Draft to review/.test(side.textContent) &&
       !/Where it stands/.test(side.textContent) && (side.textContent.match(/Status:/g) || []).length === 1, side.textContent.slice(0, 400));
-    check("S: the line under the tracker carries labels: Kind and Group", /Kind: [^·]+ · Group: /.test(side.querySelector(".lib-bmeta").textContent));
+    // Mock 2 note 7 (Sam's answer, 2026-12-15): Kind and Group are one labeled fact a line.
+    const facts = Array.prototype.map.call(side.querySelectorAll("dl.lib-facts dt"), (d) => d.textContent.trim());
+    check("S: Kind and Group are labeled facts, one a line", facts.indexOf("Kind:") >= 0 && facts.indexOf("Group:") >= 0 && !side.querySelector(".lib-bmeta"), facts.join("|"));
     check("S: no opening team note, no Seen by chip, no Copy the brief once a draft exists",
       !/Team only until published/.test(side.textContent) && !/Seen by: /.test(side.textContent) && !side.querySelector("[data-brief]"));
     const rev = side.querySelector('button.lib-btn.primary[data-revise="' + NEW_ID + '"]');
@@ -274,7 +276,7 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     click(m.w, m.root.querySelector('[data-baropen="' + NEW_ID + '"]')); await settle();
     const form = m.doc.querySelector("form.lib-detform");
     const labels = Array.prototype.map.call(form.querySelectorAll("dl.lib-dets label"), (l) => l.textContent.trim());
-    const order = ["Seen by", "Made specifically for", "Part of a set of documents", "Add a tag that helps Sierra and the team find it", "Made by"];
+    const order = ["Seen by:", "Made specifically for:", "Part of a set of documents:", "Tags:", "Made by:"];
     const at = order.map((x) => labels.indexOf(x));
     check("G: ⭐ the form's fields in the mock's order: Seen by, Made specifically for, Part of a set of documents, the tag box, Made by",
       at.every((x) => x >= 0) && at.every((x, i) => i === 0 || x > at[i - 1]), labels.join(" | "));
@@ -312,7 +314,7 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     const added = rec.querySelectorAll("dd")[3].textContent;
     check("G: ⭐ Added and edited each carry a time", /Added by Sam, December 13, 2026, \d{1,2}:\d{2} (AM|PM); last edited by Sam, December 13, 2026, \d{1,2}:\d{2} (AM|PM)\./.test(added), added);
     const more = m.doc.querySelector(".lib-details details.lib-moredet");
-    check("G: ⭐ the rest folds under More Details", !!more && more.querySelector("summary").textContent === "More Details" && /Who can open it now/.test(more.textContent));
+    check("G: ⭐ the rest folds under More Details", !!more && more.querySelector("summary").textContent === "More details" && /Who can open it now/.test(more.textContent));
     check("G: Save waits until a field changes; sorting the saved tags is no change", m.doc.getElementById("le-dirty").hidden === false);
   }
   {

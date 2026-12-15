@@ -46,7 +46,7 @@ const ROWS = [
   Object.assign({}, BASE, { id: "t6", slug: "old-deck", title: "An older deck", kind: "deck", status: "approved", home: "drive",
     url: "https://studentrcc.sharepoint.com/sites/x/deck.pptx", division: undefined, updated_at: "2026-10-01T10:00:00Z" })
 ];
-const STEPS = ["Requested", "Drafting", "Review", "Public"];
+const STEPS = ["Requested", "Drafting", "Review", "Published"];
 
 function response(status, body) {
   return Promise.resolve({ ok: status >= 200 && status < 300, status: status,
@@ -121,10 +121,10 @@ function load(hash) {
     cpl.filter(function (r) { return r.status === "draft"; }).length, cpl.filter(function (r) { return r.status === "approved"; }).length];
   const said = [0, 1, 2, 3].map(function (i) { const m0 = /\((\d+)\)/.exec(chipBtn(i).textContent); return m0 ? +m0[1] : -1; });
   check("⭐ each chip's count is computed from the loaded records", said.join() === expect.join() && /^Requested/.test(chipBtn(0).textContent) &&
-    /^Public/.test(chipBtn(3).textContent) && /All \(5\)/.test(chipBtn("all").textContent), said.join() + " vs " + expect.join());
+    /^Published/.test(chipBtn(3).textContent) && /All \(5\)/.test(chipBtn("all").textContent), said.join() + " vs " + expect.join());
   check("All is pressed while no chip is", chipBtn("all").getAttribute("aria-pressed") === "true" && chipBtn(3).getAttribute("aria-pressed") === "false");
   click(w, chipBtn(3)); await settle();
-  check("⭐ a chip filters the list to what it counts", rows().length === expect[3] && steps().every(function (s) { return s === "Public"; }), steps().join());
+  check("⭐ a chip filters the list to what it counts", rows().length === expect[3] && steps().every(function (s) { return s === "Published"; }), steps().join());
   check("and says it is pressed by aria-pressed, All no longer", chipBtn(3).getAttribute("aria-pressed") === "true" && chipBtn("all").getAttribute("aria-pressed") === "false");
   check("the counts stay those of every piece while a chip is pressed", /Requested \(1\)/.test(chipBtn(0).textContent));
   click(w, chipBtn(0)); await settle();
@@ -152,7 +152,7 @@ function load(hash) {
   check("⭐ a press on Status sorts in workflow order, Requested first, aria-sort ascending", ordered(1) && steps()[0] === "Requested" &&
     statusTh().getAttribute("aria-sort") === "ascending", steps().join() + " " + statusTh().getAttribute("aria-sort"));
   click(w, statusTh().querySelector("button")); await settle();
-  check("⭐ a second press turns it, Public first, and aria-sort says descending", ordered(-1) && steps()[0] === "Public" &&
+  check("⭐ a second press turns it, Public first, and aria-sort says descending", ordered(-1) && steps()[0] === "Published" &&
     statusTh().getAttribute("aria-sort") === "descending", steps().join() + " " + statusTh().getAttribute("aria-sort"));
   check("Sorted descending in words beside the heading, no arrow glyph", /Sorted descending/.test(statusTh().textContent) &&
     !/[←-⇿▲-▿]/.test(doc.querySelector("#lib-list thead").textContent));

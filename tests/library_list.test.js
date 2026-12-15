@@ -106,7 +106,7 @@ function load(hash, withList) {
     m.root.querySelector('[data-view="list"]').getAttribute("aria-pressed") === "true" && !!m.root.querySelector('[data-view="cards"]') && !!m.root.querySelector('[data-view="kb"]'));
   check("the box to create or remediate stays above the List", /Create or remediate a document/i.test(m.root.textContent));
   check("and folds shut until opened, so the List leads", !!doc.getElementById("lib-boxfold") && !doc.getElementById("lib-boxfold").open);
-  const STEPS = ["Requested", "Drafting", "Review", "Public"];
+  const STEPS = ["Requested", "Drafting", "Review", "Published"];
   const at = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return STEPS.indexOf(tr.querySelectorAll("td")[1].textContent.trim()); });
   check("⭐ Status in workflow order, across every piece (2026-12-13)", at.every(function (x, i) { return x >= 0 && (!i || x >= at[i - 1]); }), JSON.stringify(at));
   const cards = load("#library/cards", false);

@@ -131,7 +131,7 @@ const CASES = [
     const cardEl = card && (card.closest("article") || card.parentNode);
     check("C: ⭐ the card offers no File it and no Not filed flag", !!cardEl && !cardEl.querySelector('[data-file="' + r.id + '"]') && !/Not filed/.test(cardEl.textContent),
       cardEl ? cardEl.textContent.slice(0, 300) : "no card");
-    check("C: ⭐ its status reads Changes asked; make the draft", m.M._standsWord(r) === "Changes asked; make the draft", m.M._standsWord(r));
+    check("C: ⭐ its status reads Changes asked. Make the new draft. (mock 2 note 6)", m.M._standsWord(r) === "Changes asked. Make the new draft.", m.M._standsWord(r));
     check("C: the request line names no session either", !SESSION.test(m.M._regenWords(r)) && /Changes to the draft asked by Sam/.test(m.M._regenWords(r)), m.M._regenWords(r));
     const f = m.root.querySelector('[data-draftnowform="' + r.id + '"]');
     if (f) f.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
