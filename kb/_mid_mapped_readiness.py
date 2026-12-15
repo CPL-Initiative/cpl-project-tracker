@@ -333,6 +333,25 @@ def summarize(scored, compare_path, members_at, pending_ids):
     }
 
 
+PINNED = "kb/reference/mapped_mids.json"
+
+
+def pinned_gap(ready_ids, root=ROOT):
+    """The ready set against the pinned list the Dec 9 remint ran on (COBIx's audit, Dec 15; S812). The pinned list is
+    withheld from Pages, so the counts and the new ready ids travel in this file: the Commons pins "Next big move" from
+    them. None when the list is missing."""
+    path = os.path.join(root, PINNED)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    pinned = [m["id"] for m in doc.get("mids") or [] if isinstance(m, dict) and m.get("id")]
+    pset, rset = set(pinned), set(ready_ids)
+    return {"on": doc.get("_pinned_on"), "count": len(pinned),
+            "ready_not_pinned": len(rset - pset), "pinned_not_ready": len(pset - rset),
+            "ready_not_pinned_ids": sorted(rset - pset)}
+
+
 def build(root=ROOT):
     global LINK
     cmp = _compare_module()
@@ -352,7 +371,9 @@ def build(root=ROOT):
     pending_ids = {now: stored for stored, now in resolved.items()}
     elig = load_eligibility(cmp, root)
     scored = classify(members, doc.get("mids") or {}, cmp.course_key, cmp.norm_college, voice, sims, pending_ids, elig)
-    return summarize(scored, compare_path, members_at, pending_ids)
+    doc = summarize(scored, compare_path, members_at, pending_ids)
+    doc["pinned"] = pinned_gap(doc["ready_ids"], root)
+    return doc
 
 
 def summary(doc):

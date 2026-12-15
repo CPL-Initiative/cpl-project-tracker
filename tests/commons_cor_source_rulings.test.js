@@ -16,8 +16,8 @@
 //   (R8) the rulings file names every college of the Dec 6 none_found group, and Pages serves it.
 // The drop-when-ruled change (Sam, 2026-12-06, 3:52 PM PT; the spec, with Clarity's review relayed by COBIx, 2026-12-07):
 //   (D1) ⭐ on the 22-college group cor leaves Sam's numbered list for "COBI is working on"; "job N of M" counts Sam's
-//        list only (13 on the Dec 6 files, the first job stuck);
-//   (D2) ⭐ one unruled college (X > 0) keeps cor on Sam's list in Collect order, counted in "of";
+//        list only (13 on the Dec 6 files, the first job the highest ranked since S812);
+//   (D2) ⭐ one unruled college (X > 0) keeps cor on Sam's list in rank order, counted in "of";
 //   (D3) ⭐ X = 0 with a "you'll ask" (Z > 0) keeps cor on Sam's list;
 //   (D4) nosubj with X = 0 and n > 0 moves; with X > 0 it stays; (D5) doubt at 0 cards with a ruled file moves;
 //   (D6) ⭐ the card marks still see cor: its pillar reads "Collect: COBI is working on it", never needs action or done,
@@ -89,7 +89,7 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
     && !/lightning round/i.test(it.prompt) && !/job \d+ of \d+/.test(it.prompt), lines[0]);
   check("(R2) the prompt carries the metric", lines.indexOf("Metric: " + want + ".") >= 0, lines);
   check("(R2) ⭐ the prompt names Sam's latest act, the owner and the recheck date", lines.some((l) => /^Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}: /.test(l))
-    && lines.indexOf("Owner: COBI. Recheck Dec 9, 2026.") >= 0, lines);
+    && lines.some((l) => /^Owner: COBI\. Recheck [A-Z][a-z]{2} \d{1,2}, \d{4}\.$/.test(l)), lines);   /* the computed Monday (S812) */
   check("(R3) ⭐ a ruling job with nothing awaiting Sam carries a sweep prompt, unnumbered", it && it.needs_sam.ruling === true && it.needs_sam.awaiting === false && it.needs_sam.why
     && /^COBI Courses bot, sweep: on CPL Commons \(Collect\), under COBI is working on: Course outlines \(COR\)/.test(it.sweep_prompt || ""), it && [it.needs_sam, it.sweep_prompt && it.sweep_prompt.split("\n")[0]]);
   check("(R3) needsSam flags cor and not another Collect job", B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r" }).ruling === true
@@ -185,10 +185,11 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   check("(D1) ⭐ cor is under COBI is working on, not on Sam's list", it && it.list === "cobi" && it.list_n === null && !S22.some((x) => x.id === "cor"), it && [it.list, it.list_n]);
   check("(D1) ⭐ Sam's list is every other job, numbered 1..M (13 on the Dec 6 files)", S22.length === doc.items.filter((x) => x.list !== "cobi").length && S22.every((x, i) => x.list_n === i + 1), S22.map((x) => x.id).join());
   check("(D1) ⭐ the first Sam job's prompt reads job 1 of M, M Sam's count", S22[0] && S22[0].prompt.indexOf("job 1 of " + S22.length + " (" + S22[0].id + ") on CPL Commons") > 0, S22[0] && S22[0].prompt.split("\n")[0]);
-  check("(D1) the first Sam job is stuck when stuck is open", !doc.items.some((x) => x.id === "stuck") || S22[0].id === "stuck", S22[0] && S22[0].id);
+  /* Since S812 (COBIx's audit, Dec 15) the order is the rank, not the fixed pillar order: a pin first, then the score. */
+  check("(D1) the first Sam job is the highest ranked", S22.every((x) => S22[0].rank.pin || S22[0].rank.score >= x.rank.score), S22.map((x) => x.id + " " + x.rank.score).join());
   const d2 = await B.build({ files: files1, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }), S2 = samOf(d2), c2s = corOf(d2);
-  const firstCollect = S2.findIndex((x) => !x.wave);
-  check("(D2) ⭐ one unruled college keeps cor on Sam's list, first in Collect order", c2s && c2s.list === "sam" && S2[firstCollect] && S2[firstCollect].id === "cor", S2.map((x) => x.id).join());
+  check("(D2) ⭐ one unruled college keeps cor on Sam's list, in rank order", c2s && c2s.list === "sam"
+    && S2.every((x, i) => i === 0 || S2[i - 1].rank.pin || S2[i - 1].rank.score >= x.rank.score), S2.map((x) => x.id + " " + x.rank.score).join());
   check("(D2) ⭐ its prompt counts it in of", c2s && c2s.prompt.indexOf("job " + c2s.list_n + " of " + S2.length + " (cor) on CPL Commons") > 0 && S2.length === d2.items.filter((x) => x.list !== "cobi").length, c2s && c2s.prompt.split("\n")[0]);
   check("(D2) the job awaits Sam, so no sweep prompt", c2s && c2s.needs_sam.awaiting === true && c2s.sweep_prompt === null);
   const c3 = corOf(await B.build({ files: files2, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
@@ -239,8 +240,8 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   const lead = PD.querySelector(".cmf-cobi-lead"), crow = PD.querySelector('#cmf-cobi-list > li[data-job="cor"]');
   check("(D7) ⭐ expanded, the first line says nothing here waits on Sam", lead && lead.textContent === "Nothing here waits on you. A job comes back to your list as soon as something new needs your ruling.", lead && lead.textContent);
   const rowText = crow && crow.querySelector(".cmf-cobi-row").textContent;
-  check("(D7) ⭐ the row reads in Clarity's words", /^Course outlines \(COR\): no source found yet\. 22 colleges, all ruled; COBI keeps hunting\. Owner: COBI\. Recheck Dec 9, 2026\. Acted on this [A-Z][a-z]{2} \d{1,2}, 2026\.$/.test(rowText || ""), rowText);
-  check("(D7) the row names its owner and recheck date as data", crow && crow.getAttribute("data-owner") === "COBI" && crow.getAttribute("data-recheck") === "2026-12-09");
+  check("(D7) ⭐ the row reads in Clarity's words", /^Course outlines \(COR\): no source found yet\. 22 colleges, all ruled; COBI keeps hunting\. Owner: COBI\. Recheck [A-Z][a-z]{2} \d{1,2}, \d{4}\. Acted on this [A-Z][a-z]{2} \d{1,2}, 2026\.$/.test(rowText || ""), rowText);
+  check("(D7) the row names its owner and recheck date as data", crow && crow.getAttribute("data-owner") === "COBI" && crow.getAttribute("data-recheck") === PF.jobRecheck(P.M), crow && crow.getAttribute("data-recheck"));
   const links = crow ? Array.from(crow.querySelectorAll(".cmf-cobi-row a")) : [];
   check("(D7) the job name is the row's one link", links.length === 1 && links[0].textContent === "Course outlines (COR): no source found yet");
   const before = PW.location.hash, card = PD.querySelector('.cmf-card[data-key="colleges"]');

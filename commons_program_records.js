@@ -41,8 +41,11 @@
      file, no page found). The tail leaves the target and is counted beside it; `share` is collected over Active
      programs, computed, never typed. A day written before Dec 13 holds no tail and keeps its own target.
      TAIL_SET_ASIDE false puts the Dec 9 target back; the page checks read target and left from compute, so they hold
-     either way (S809, hunt-commons-tail-rule-off-six-checks-s803n closed). */
-  var TAIL_SET_ASIDE = false;
+     either way (S809, hunt-commons-tail-rule-off-six-checks-s803n closed).
+     On (S812, COBIx's audit of Dec 15: #4804 changed only this comment and left the switch off, so the re-base never went
+     live). kb/_catalog_coverage.py carries the same switch; tests/commons_eta_burndown.test.js fails when the two
+     disagree, or when the switch disagrees with the committed headline's tail. */
+  var TAIL_SET_ASIDE = true;
 
   function dnum(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
 
@@ -90,6 +93,86 @@
     return by;
   }
 
+  /* ── The burndown (COBIx's audit of Dec 15, S812): one rule for every Phase 1 date ──
+     A 7-day or 30-day mean of a lumpy series slipped the dates later on days the work went down (Collect on 14 of 19
+     steps, Curate on 13 of 17). Each day's step splits into:
+       done      the settled rise (its paced part: a counting change's rise is left out), plus, where opts.shrinkIsDone,
+                 open items a procedure set aside (a shrinking universe), as Curate has always counted them;
+       retired   settled items that left with the universe on the same day: out of both sides, never a loss;
+       added     universe growth, plus settled items that went back to open (reopened), shown as scope, never as
+                 negative work;
+       removed   open items that left the universe without being done (a target re-based, a set-aside ruling).
+     rate = done over the last 14 days (the window ends on the closest earlier day with a count) over the days it spans.
+     date = the day plus left over the rate, rounded up; and on a day when left fell and nothing was added the date never
+     moves later than the day before's (the ratchet), so finishing work can only bring a date in.
+     series: [{ S: {dayN: settled}, U: {dayN: universe}, P: {dayN: paced settled} (optional), still: dayN -> true on a
+     counting-change day (its step adds nothing to done) }]. Several series sum their steps (Curate's four references).
+     Returns { days: [{ n, left, done, added, retired, removed, rate, raw, dateN }], last: the newest day, done14,
+     added14, retired14, rate, dateN, done7 } or null with no step. */
+  var BURN_DAYS = 14, BURN_MIN_SPAN = 7;
+  function burndown(series, opts) {
+    opts = opts || {};
+    var list = (series || []).filter(function (s) { return s && s.S && s.U; });
+    if (!list.length) return null;
+    var all = {};
+    list.forEach(function (s) { Object.keys(s.S).forEach(function (k) { if (s.U[k] != null) all[k] = true; }); });
+    var ns = Object.keys(all).map(Number).sort(function (a, b) { return a - b; });
+    if (ns.length < 2) return null;
+    var prevAt = list.map(function () { return null; }), rows = [];
+    ns.forEach(function (n, i) {
+      var r = { n: n, left: 0, done: 0, added: 0, retired: 0, removed: 0, step: i > 0 };
+      list.forEach(function (s, j) {
+        var S = s.S[n], U = s.U[n], q = prevAt[j];
+        if (S == null || U == null) { if (q != null) r.left += Math.max(0, s.U[q] - s.S[q]); return; }
+        r.left += Math.max(0, U - S);
+        if (q != null) {
+          var P = s.P || s.S, dU = U - s.U[q], dS = S - s.S[q], dP = (P[n] != null && P[q] != null) ? P[n] - P[q] : dS;
+          var shrink = Math.max(0, -dU), sDrop = Math.max(0, -dS), retired = Math.min(shrink, sDrop);
+          var removed = shrink - retired, reopened = sDrop - retired, still = s.still && s.still(n);
+          r.retired += retired; r.added += Math.max(0, dU) + reopened;
+          if (still) r.removed += removed;
+          else if (opts.shrinkIsDone) r.done += Math.max(0, dP) + removed;
+          else { r.done += Math.max(0, dP); r.removed += removed; }
+        }
+        prevAt[j] = n;
+      });
+      rows.push(r);
+    });
+    var prev = null;
+    rows.forEach(function (r, i) {
+      /* The window starts on the newest day at least 14 days back (or the first day, while the series is younger). */
+      var from = i > 0 ? 0 : null;
+      for (var k = i - 1; k >= 0; k--) if (rows[k].n <= r.n - BURN_DAYS) { from = k; break; }
+      var span = from == null ? 0 : r.n - rows[from].n, sum = 0;
+      for (var m = from == null ? i + 1 : from + 1; m <= i; m++) sum += rows[m].done;
+      r.span = span; r.done14 = sum;
+      r.rate = span >= BURN_MIN_SPAN ? sum / span : null;
+      r.raw = r.left <= 0 ? r.n : r.rate > 0 ? r.n + Math.ceil(r.left / r.rate) : null;
+      r.dateN = r.raw;
+      if (prev && r.left < prev.left && r.added === 0 && prev.dateN != null) r.dateN = r.raw == null ? prev.dateN : Math.min(r.raw, prev.dateN);
+      r.held = r.dateN !== r.raw;
+      prev = r;
+    });
+    var last = rows[rows.length - 1];
+    function since(d, key) { return rows.filter(function (x) { return x.n > last.n - d; }).reduce(function (s, x) { return s + (x.step ? x[key] : 0); }, 0); }
+    return { days: rows, last: last, lastN: last.n, left: last.left, rate: last.rate, dateN: last.dateN, raw: last.raw, held: last.held,
+      done14: since(BURN_DAYS, "done"), added14: since(BURN_DAYS, "added"), retired14: since(BURN_DAYS, "retired"), removed14: since(BURN_DAYS, "removed"),
+      done7: since(7, "done") };
+  }
+
+  /* The program headline as a burndown series: the universe is each day's own target (active, less set aside, less the
+     tail where the switch is on), settled is collected, and a counting-change day's gap-noted rise stays out of done. */
+  function programBurn(H) {
+    var S = {}, U = {}, P = {}, pv = null;
+    H.forEach(function (r) {
+      var t = r.active - r.setAside - (TAIL_SET_ASIDE ? r.tail : 0);
+      U[r.n] = Math.max(0, t); S[r.n] = r.collected;
+      P[r.n] = pv == null ? r.collected : P[pv.n] + (r.countingChange ? r.complete - pv.complete : r.collected - pv.collected);
+      pv = r;
+    });
+    return burndown([{ S: S, U: U, P: P }]);
+  }
+
   /* null when the file holds no headline of complete programs. */
   function compute(PR) {
     var H = series(PR);
@@ -103,7 +186,10 @@
     var target = active - setAside - tail; if (target < 0) target = 0;
     var left = Math.max(0, target - collected);
     var gain = W.gain, span = W.span, prevGain = W.prevGain, prevSpan = W.prevSpan, pace = W.pace, prevPace = W.prevPace;
-    var exact = left <= 0 ? 0 : pace > 0 ? left / pace : null;
+    /* The date is the burndown's (14-day done rate, the ratchet); the 7-day pace stays as "last 7 days". */
+    var B = programBurn(H), rate = B && B.rate > 0 ? B.rate : null;
+    var exact = left <= 0 ? 0 : rate ? left / rate : null;
+    var doneN = left <= 0 ? lastN : B && B.dateN != null ? B.dateN : null;
     return {
       lastN: lastN, day: last.day, written: (PR && PR.written_at) || "",
       complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, setAside: setAside, tail: tail,
@@ -112,9 +198,10 @@
       countingChanges: D.filter(function (d) { return d.countingChange && d7 != null && d.n > d7 && d.n <= lastN; }).length,
       gain: gain, span: span, pace: pace, fromN: d7,
       prevGain: prevGain, prevSpan: prevSpan, prevPace: prevPace, prevFromN: d14,
-      exact: exact,
-      doneN: exact == null ? null : lastN + Math.ceil(exact),
-      lowN: exact == null ? null : lastN + Math.floor(exact),
+      exact: exact, rate: rate, burn: B, held: !!(B && B.held),
+      done14: B ? B.done14 : null, added14: B ? B.added14 : null, retired14: B ? B.retired14 : null, removed14: B ? B.removed14 : null,
+      doneN: doneN,
+      lowN: doneN == null ? null : Math.min(doneN, lastN + Math.floor(exact || 0)),
       prevN: prevPace > 0 ? lastN + Math.ceil(left / prevPace) : null
     };
   }
@@ -134,5 +221,19 @@
       sloPace: windows(slo, dnum(lastDay)), objPace: windows(obj, dnum(lastDay)) };
   }
 
-  window.CPL_PROGRAM_RECORDS = { URL: URL, compute: compute, series: series, daily: daily, windows: windows, outcomes: outcomes };
+  /* The SLO and objective lane as burndowns (S812): each against the Active-program courses of its day. */
+  function outcomeBurns(HIST) {
+    var O = (HIST && HIST.outcomes) || null;
+    if (!O) return null;
+    var S = {}, J = {}, U = {};
+    Object.keys(O).forEach(function (d) {
+      var v = O[d];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !Array.isArray(v) || typeof v[0] !== "number" || typeof v[1] !== "number" || typeof v[2] !== "number") return;
+      var n = dnum(d); S[n] = v[0]; J[n] = v[1]; U[n] = v[2];
+    });
+    return { slo: burndown([{ S: S, U: U }]), obj: burndown([{ S: J, U: U }]) };
+  }
+
+  window.CPL_PROGRAM_RECORDS = { URL: URL, compute: compute, series: series, daily: daily, windows: windows, outcomes: outcomes,
+    burndown: burndown, programBurn: programBurn, outcomeBurns: outcomeBurns, TAIL_SET_ASIDE: TAIL_SET_ASIDE, BURN_DAYS: BURN_DAYS };
 })();

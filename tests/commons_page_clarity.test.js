@@ -1,14 +1,18 @@
 // Commons page clarity: Sam's eight asks of 2026-11-21 (in session) on the CPL Commons front page, #commons.
 //
 // WHAT THIS GUARDS (each a way the page would mislead or lose him again):
-//   (1) ⭐ the Jobs sidebar (S756, in Needs you's place) is the one ranked list, wave blockers first, one row a job
-//       (never one a college), each with the count a person's action moves, each opening its view in one click.
+//   (1) ⭐ the Jobs sidebar (S756, in Needs you's place) is the one ranked list, one row a job (never one a college),
+//       each with the count a person's action moves, each opening its view in one click. The rank sets the order (S812,
+//       COBIx's audit of Dec 15, in place of wave blockers first): a pinned milestone first, then what a job frees times
+//       its readiness, highest first; a wave blocker leads only a tie.
 //   (2) ⭐ an item he finished leaves Course Outline Fixes, Catalog Fixes and Term Reports Needed on the live read, with
 //       no nightly build between, and each list head counts it in a green "Handed over: N" chip; a hand-over our reader
 //       could not read still waits.
 //   (3) ⭐ the widget shows "Data Collection Phase 1 ETA" and "Data Curation Phase 1 ETA", each an estimated date or
 //       TBA, never a date from fewer than 5 counted days; curation counts bulk curation (a set-aside, a rule) beside a
-//       person's edits; "Phase 1" links to the Plan card.
+//       person's edits; "Phase 1" links to the Plan card. Since S812 (COBIx's audit of Dec 15) the stat table holds four
+//       lines (Courses w/ objectives sits just above Curate ETA), each read by its name; a met target (programs left 0,
+//       the tail set aside) is dated its headline day, so the thin-window guard reads a headline with no tail.
 //   (4) the Collect / Curate / Connect headers are larger, and each card sits under its own.
 //   (5) the Plan card lists Phases 1, 2 and 3, each with Collected, Curated, Connected and Left.
 //   (6) ⭐ no "Counting Method" survives; "...(more)" is a button with aria-expanded that reads "(less)" when open.
@@ -62,6 +66,21 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 40; i++) await tick(); }
 function withData(change) { const d = JSON.parse(JSON.stringify(BASE["kb/status/commons_data.json"])); change(d); return d; }
 function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })); }
+/* The Priority List's order is the rank (S812, COBIx's audit of Dec 15): a pinned milestone first, then what a job frees
+   times its readiness, highest first (each row's rank line carries its score); a tie keeps the wave, then the pillar. */
+function rankOf(li) {
+  const r = li.querySelector(".cmf-job-r"), sc = r && r.getAttribute("data-score");
+  return { pin: /^Next big move\./.test(txt(r)), score: /^\d+$/.test(sc || "") ? +sc : NaN,
+    band: li.getAttribute("data-wave") === "yes" ? 0 : 1 + ["Collect", "Curate", "Connect"].indexOf(li.getAttribute("data-pillar")) };
+}
+function inRank(list) {
+  return list.every((li, i) => { const b = rankOf(li); if (!(b.score >= 0) || b.band < 0) return false; if (!i) return true;
+    const a = rankOf(list[i - 1]); return ((b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.score - a.score || a.band - b.band) <= 0; });
+}
+const rankWords = (list) => list.map((li) => { const r = rankOf(li); return (r.pin ? "pin " : "") + r.score + ":" + r.band + ":" + li.getAttribute("data-job"); }).join(" ");
+/* A stat-table line read by its name, never its position, and its ETA cell's text (null where the line draws none). */
+const etaLine = (y, name) => Array.from(y.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")).find((tr) => txt(tr.querySelector("th")) === name);
+const etaOf = (y, name) => { const tr = etaLine(y, name), c = tr && tr.querySelector("td.cmf-eta-cell"); return c ? txt(c) : null; };
 
 (async function () {
   // ── (1) the Jobs list (S756, in Needs you's place), with every still-taught course open (a fixture) ──
@@ -70,8 +89,8 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   let rank = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
   const hunted = OPEN_HUNT.colleges.filter((c) => c.hunted && !c.filed);
   check("(1) ⭐ the Jobs sidebar holds the one ranked list, and Needs you is gone", rank.length > 0 && !!x.d.querySelector("#cmf-jobs #cmf-jobs-box") && !x.d.getElementById("cmf-needs"), rank.length);
-  const waves = rank.map((li) => li.getAttribute("data-wave"));
-  check("(1) ⭐ wave blockers first", waves.indexOf("no") < 0 || waves.slice(waves.indexOf("no")).every((v) => v === "no"), waves.join(","));
+  check("(1) ⭐ the rank sets the order: a pinned milestone first, then what a job frees times its readiness, highest first; a wave blocker leads a tie",
+    rank.length > 0 && inRank(rank), rankWords(rank));
   const hc = BASE["kb/status/held_subject_codes.json"].totals;
   /* S755 (Sam, 2026-11-29: the 432 "has been stuck there"): the ask counts only the held courses a common subject code
      decision releases. A shell title (practicum, seminar) stays held whatever a college decides, so it is never
@@ -174,9 +193,11 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   await x.M.boot(); await settle();
   /* Sam's compact widget (2026-11-29, #3998): the titles read Collect Progress and Curate Progress; each date is its
      stat-table row's ETA cell, a date or TBA; Phase 1 links to the Plan card from the line's sidebar path. */
-  const etaCells = () => Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
+  const LINES = ["Programs", "Courses w/ SLOs", "Courses w/ objectives", "Curate ETA"];
+  const lines = () => Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")).map((tr) => txt(tr.querySelector("th")));
   check("(3) ⭐ the two titles, exactly", Array.from(x.d.querySelectorAll(".cmf-eta .cmf-title-l")).map(txt).join(" | ") === "Collect Progress | Curate Progress");
-  check("(3) ⭐ every ETA is a date or TBA", etaCells().length === 3 && etaCells().every((t) => /^(\w+ \d+, \d{4}|TBA)$/.test(t)), etaCells().join(" | "));
+  check("(3) ⭐ every ETA is a date or TBA: the four lines, each with its ETA", lines().join(" | ") === LINES.join(" | ") && LINES.every((nm) => /^(\w+ \d+, \d{4}|TBA)$/.test(etaOf(x, nm) || "")),
+    lines().map((nm) => nm + ": " + etaOf(x, nm)).join(" | "));
   x.d.querySelector(".cmf-eta .cmf-stat tbody tr th button").click();
   const pa = x.d.querySelector("#cmf-line .cmf-jobs-path a");
   check("(3) ⭐ Phase 1 in the sidebar's path links to the Plan card", pa && txt(pa) === "Phase 1" && pa.getAttribute("data-onpage") === "cmf-card-plan" && !!x.d.getElementById("cmf-card-plan"));
@@ -187,22 +208,30 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   PR.headline = H.filter((h) => { const n = dn(h.day); return n <= L - 7 || n === L || n === L - 3 || n === L - 5; });
   const hist = J("kb/status/commons_history.json"), hd = Object.keys(hist.pairs).sort();
   const thin = { pairs: {} }; [hd[hd.length - 1], hd[hd.length - 9]].forEach((k) => { thin.pairs[k] = hist.pairs[k]; });
+  /* What is left comes from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch moves the page and
+     these checks together (hunt-commons-tail-rule-off-six-checks-s803n). The thin-window guard reads the thin week with
+     no tail on any day, so programs are left whatever the switch and the date's own rule is what reads TBA (S812,
+     COBIx's audit of Dec 15: a met target is dated its headline day). The same thin week with the last day's tail
+     removed reads TBA too, and with the tail kept a met target reads its day and says so. */
+  const PRnone = JSON.parse(JSON.stringify(PR)); PRnone.headline.forEach((h) => { delete h.tail; });
+  x = load({ files: { "kb/status/program-requirements.json": PRnone, "kb/status/commons_history.json": thin } });
+  await x.M.boot(); await settle();
+  const noneP = x.w.CPL_PROGRAM_RECORDS.compute(PRnone);
+  check("(3) ⭐ a program window with a count on fewer than 5 of its days reads TBA, never a date", noneP.left > 0 && etaOf(x, "Programs") === "TBA" &&
+    /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), etaOf(x, "Programs") + " | left " + noneP.left);
   x = load({ files: { "kb/status/program-requirements.json": PR, "kb/status/commons_history.json": thin } });
   await x.M.boot(); await settle();
-  const tba = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
-  /* What is left comes from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch moves the page and
-     this check together (hunt-commons-tail-rule-off-six-checks-s803n). A met target (left 0, the tail set aside) says
-     so in place of the window's reason; the cell still reads TBA. The same thin week with the last day's tail removed
-     leaves programs to collect, so the TBA rule's own words are checked on every run, met target or not. */
-  const thinP = x.w.CPL_PROGRAM_RECORDS.compute(PR), title3 = txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"));
-  check("(3) ⭐ a program window with a count on fewer than 5 of its days reads TBA, never a date", tba[0] === "TBA" &&
-    (thinP.left === 0 && thinP.tail ? /Programs are at their target:/.test(title3) : /fewer than 5 days/.test(title3)), tba.join(" | ") + " | left " + thinP.left);
+  const thinP = x.w.CPL_PROGRAM_RECORDS.compute(PR), title3 = txt(x.d.querySelector("#cmf-eta-collect .cmf-title1")), thinEta = etaOf(x, "Programs");
+  const shortN = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  check("(3) ⭐ on the same thin week a met target is dated its headline day and says so; with programs left it reads TBA",
+    thinP.left === 0 && thinP.tail ? thinEta === shortN(L) && thinP.doneN === L && /Programs are at their target:/.test(title3)
+      : thinEta === "TBA" && /fewer than 5 days/.test(title3), thinEta + " | left " + thinP.left + " | tail " + thinP.tail);
   const PRleft = JSON.parse(JSON.stringify(PR)); delete PRleft.headline[PRleft.headline.length - 1].tail;
   x = load({ files: { "kb/status/program-requirements.json": PRleft, "kb/status/commons_history.json": thin } });
   await x.M.boot(); await settle();
-  const tbaLeft = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
-  check("(3) ⭐ …and with programs left, the thin window reads TBA and names its reason", x.w.CPL_PROGRAM_RECORDS.compute(PRleft).left > 0 && tbaLeft[0] === "TBA" &&
-    /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), tbaLeft.join(" | "));
+  const tbaLeft = etaOf(x, "Programs");
+  check("(3) ⭐ …and with programs left, the thin window reads TBA and names its reason", x.w.CPL_PROGRAM_RECORDS.compute(PRleft).left > 0 && tbaLeft === "TBA" &&
+    /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), tbaLeft);
   // bulk curation counts: a set-aside that shrinks the universe dates a reference no person touched
   const days = []; for (let i = 7; i >= 0; i--) days.push(new Date((L - i) * 86400000).toISOString().slice(0, 10));
   const bulk = { pairs: {} };
@@ -210,9 +239,9 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   bulk.pairs[days[days.length - 1]].course = [20, 20, 0];
   x = load({ files: { "kb/status/commons_history.json": bulk } });
   await x.M.boot(); await settle();
-  const cur = x.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2];
-  check("(3) ⭐ curation counts bulk work: set-asides with no hand edit date the Curate ETA (the summed 30-day pace, Sam's ruling)",
-    /^\w+ \d+, \d{4}$/.test(txt(cur.querySelector("td.cmf-eta-cell"))), txt(cur));
+  const cur = etaLine(x, "Curate ETA");
+  check("(3) ⭐ curation counts bulk work: set-asides with no hand edit date the Curate ETA (the four references' 14-day burndown, a set-aside counted done; Sam's ruling)",
+    !!cur && /^\w+ \d+, \d{4}$/.test(etaOf(x, "Curate ETA") || ""), txt(cur));
 
   // ── (4) the headers and the groups ──
   x = load();

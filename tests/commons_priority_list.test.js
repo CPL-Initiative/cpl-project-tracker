@@ -7,13 +7,15 @@
 //   (P2) ⭐ the bar holds only the codes a decision frees, most-freeing first, the first selected and focused;
 //        shell-title-only codes are absent; all the explanation sits in one closed details;
 //   (P3) ⭐ a row's Open puts its panel beside the Priority List (never over it); where the window is short the list
-//        is a number rail, the selected number marked; a wide window keeps the list;
+//        is a number rail, the selected number marked; a wide window keeps the list. The held job's number is its place
+//        on the ranked list (S812, COBIx's audit of Dec 15: the rank sets the order), read from the list, never assumed 1;
 //   (P4) ⭐ Escape closes the topmost surface only, and focus returns to what opened it;
 //   (P5) ⭐ a college-level common code save in the row panel moves the bar's count and the Priority List's metric at
 //        once; a statewide filing says it goes live in tonight's update;
-//   (P6) ⭐ a reload of the older #commons/jobs/1/view/<item>/panel restores the bar, the selection and the panel (an item whose
-//        code holds a slash included), and browser Back closes the panel, then the bar;
-//   (P7) ⭐ Next job closes the bar and the row panel, selects the next job, opens neither, lands on its row;
+//   (P6) ⭐ a reload of the older #commons/jobs/<n>/view/<item>/panel, n the held job's number, restores the bar, the
+//        selection and the panel (an item whose code holds a slash included), and browser Back closes the panel, then the bar;
+//   (P7) ⭐ Next job closes the bar and the row panel, selects the next job (the one after the held job), opens neither,
+//        lands on its row;
 //   (P8) ⭐ the area bots come from kb/reference/cobi_area_bots.json, never from the scripts;
 //   (P9) every new control is a 24px target at least.
 // Run from repo root: `npm test` (or `node tests/commons_priority_list.test.js`).
@@ -108,6 +110,8 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   let x = load("#commons");
   await x.M.boot(); await settle();
   const held = job(x, "held");
+  /* The held job's number on the ranked list, and the list's length (S812: the rank sets the order). */
+  const HN = held ? +held.getAttribute("data-job-n") : 0, JN = x.d.querySelectorAll("#cmf-jobs-list > li").length;
   check("(P1) the opener and the heading read Priority List", txt(x.d.getElementById("cmf-jobs-open")) === "Priority List" && txt(x.d.getElementById("cmf-jobs-h")) === "Your priority list, in order"
     && /CPL Commons \/ Priority List/.test(txt(x.d.querySelector(".cmf-jobs-path"))));
   check("(P1) the held job's metric is the file's: 3 codes, 9 courses a decision frees", metric(x) === "3 local codes; a decision frees 9 courses for an M-ID", metric(x));
@@ -141,12 +145,15 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
     /\.cmf-withjobs\.cmf-row-on \{ grid-template-columns:minmax\(0, 1fr\) var\(--cmf-row-w, 440px\) var\(--cmf-list-w/.test(SRC.front) && /\.cmf-row-on > \.cmf-jobs \{ grid-column:3; \}/.test(SRC.front)
     && /\.cmf-rowhost > \.csb-panel \{ position:relative; top:auto !important; right:auto !important;[^}]*width:auto !important/.test(SRC.front) && /\.cmf-row-on > \.cmf-rowhost \{ display:block; grid-column:2;/.test(SRC.front));
   const rail = x.d.getElementById("cmf-jobs-rail"), nums = rail ? Array.from(rail.querySelectorAll("button")) : [];
+  /* Another job's number: the third, or the second while the held job is third. */
+  const another = HN === 3 ? 1 : 2;
   check("(P3) ⭐ on a 1,000px page the list is a number rail, the selected number marked; the panel keeps at least 320px",
     page.classList.contains("cmf-rail") && page.style.getPropertyValue("--cmf-list-w") === "56px" && parseInt(page.style.getPropertyValue("--cmf-row-w"), 10) >= 320
-    && nums.length === x.d.querySelectorAll("#cmf-jobs-list > li").length && nums[0].getAttribute("aria-current") === "true" && txt(nums[0]) === "1", page.className + " " + page.getAttribute("style"));
-  click(x, nums[2]);
-  check("(P3) a number selects that job and opens nothing over the panel", nums[2].getAttribute("aria-current") === "true" && !!x.d.getElementById("csb-panel") && x.d.querySelectorAll(".csb-panel").length === 1);
-  click(x, nums[0]);
+    && HN > 0 && nums.length === JN && nums[HN - 1].getAttribute("aria-current") === "true" && txt(nums[HN - 1]) === String(HN)
+    && nums.filter((b) => b.getAttribute("aria-current") === "true").length === 1, page.className + " " + page.getAttribute("style") + " | held is " + HN);
+  click(x, nums[another]);
+  check("(P3) a number selects that job and opens nothing over the panel", nums[another].getAttribute("aria-current") === "true" && !!x.d.getElementById("csb-panel") && x.d.querySelectorAll(".csb-panel").length === 1);
+  click(x, nums[HN - 1]);
   x.w.innerWidth = 2400; x.F().layoutFront();
   check("(P3) a wide window keeps the full list beside the panel", !page.classList.contains("cmf-rail") && page.classList.contains("cmf-row-on") && page.style.getPropertyValue("--cmf-list-w") === "480px", page.className + " " + page.getAttribute("style"));
   /* Sam's 1440 desktop: the page's content box is about 1112px (1440 less the 280px nav and the page padding). Under 1360
@@ -198,7 +205,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
     /under your name\. The daily build carries it to every college that uses it; it goes live in tonight's update\."/.test(SRC.subj));
 
   /* ── (P6) reload and Back ── */
-  let y = load("#commons/jobs/1/view/" + encodeURIComponent("ES/L") + "/panel");
+  let y = load("#commons/jobs/" + HN + "/view/" + encodeURIComponent("ES/L") + "/panel");
   await y.M.boot(); await settle();
   const yr = barRows(y).find((r) => r.getAttribute("data-item") === "ES/L");
   check("(P6) ⭐ a reload of .../view/ES%2FL/panel restores the bar, the selection and the panel",
@@ -219,11 +226,12 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   click(y, barRows(y)[0].querySelector(".csb-embed-act")); await settle();
   click(y, job(y, "held").querySelector(".cmf-job-pick")); await settle();
   click(y, y.d.getElementById("cmf-note-next")); await settle();
-  const two = y.d.querySelector('#cmf-jobs-list > li[data-job-n="2"]');
-  check("(P7) ⭐ Next job closes the prompt, the bar and the row panel, and selects job 2 with neither reopened",
-    !y.d.getElementById("cmf-prompt") && !y.d.getElementById("cmf-bar") && !y.d.getElementById("csb-panel") && two.classList.contains("cmf-job-on")
-    && !y.d.querySelector(".cmf-page").classList.contains("cmf-row-on"));
-  check("(P7) ⭐ focus lands on the next row's Prompt Bot", y.d.activeElement === two.querySelector(".cmf-job-pick"));
+  /* The job after the held one (job 1 again when the held job is last). */
+  const two = y.d.querySelector('#cmf-jobs-list > li[data-job-n="' + (HN % JN + 1) + '"]');
+  check("(P7) ⭐ Next job closes the prompt, the bar and the row panel, and selects the next job with neither reopened",
+    !!two && !y.d.getElementById("cmf-prompt") && !y.d.getElementById("cmf-bar") && !y.d.getElementById("csb-panel") && two.classList.contains("cmf-job-on")
+    && !job(y, "held").classList.contains("cmf-job-on") && !y.d.querySelector(".cmf-page").classList.contains("cmf-row-on"), two && (two.getAttribute("data-job-n") + " " + two.getAttribute("data-job")));
+  check("(P7) ⭐ focus lands on the next row's Prompt Bot", !!two && y.d.activeElement === two.querySelector(".cmf-job-pick"));
 
   /* ── (P8) the area bots ── */
   check("(P8) ⭐ no bot id is written in a script", BOTS.bots.every((b) => [SRC.front, SRC.subj, SRC.router].every((s) => s.indexOf(b.id) < 0)));
