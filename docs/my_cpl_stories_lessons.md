@@ -134,3 +134,18 @@ keep three lists in step; the session chose one and recorded it as a decision Sa
 - **The state by 15:06Z:** all 37 rows read Published and all 37 are on the public pages; Sam published Corey at 14:25Z.
   The manager's hint *"Publish and Hide reach the public pages when the Stories sync runs"* (`cpl_stories.js` near line
   1502, pinned by `tests/cpl_stories_tab.test.js`) no longer says the whole truth.
+
+## S815 SkyRedshank (2026-12-15): a schedule is not a trigger, and an edit rule meets a bulk tick
+
+- **An hourly cron is a backstop, never the path.** `stories-sync.yml`'s `'23 * * * *'` fired once in about 21 hours,
+  and a hand run previewed by default, so a saved edit could wait a day. The fix is that the act starts its own
+  consequence: #4852 makes a hand run write, #4853 has the manager call `stories-sync-now` after a save. The cron stays.
+- **A deploy is the person's word.** `stories-sync-now` went out on Sam's *"Deploy sync function"* (run 49591128665);
+  it is not seen end to end until his next save starts a run.
+- **A rule that guards an edit must say which fields are edits.** Ticking *show the college logo* on every story sent
+  26 published stories to Draft between 15:55Z and 16:15Z, because the manager treated every field as content. A
+  display flag belongs in `META` beside the other non-content fields (#4857). Test the rule against a bulk change of
+  the field you add, not only a single save.
+- **One component, one rotation.** The hero's frame and rotation moved into `library/story_hero.js` before a third
+  page copied them (#4855); the Adopt page's accessibility line is keyed to the page's sha, so an edit there reruns
+  `scripts/library_a11y_line.py adopt`.

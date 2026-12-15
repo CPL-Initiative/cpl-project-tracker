@@ -224,8 +224,11 @@ function oneDispatch(r) {
       !!g && /it's shown on the pages that use it/.test(g) && /Reads no table and writes nothing/.test(g) && /no new publishing power/.test(g)
       && /team phrase/.test(g) && /reviewer/.test(g) && !!(GOV.dismissed || {})["function:library-publish-now"] === !!(GOV.dismissed || {})["function:stories-sync-now"], g);
     const WF = fs.readFileSync(".github/workflows/stories-sync.yml", "utf8");
+    // The order of the two choices is not this test's business: #4852 made on the default and listed it first.
+    const OPTS = (WF.match(/mode:[\s\S]*?options: \[([^\]]*)\]/) || [])[1] || "";
+    const CHOICES = OPTS.split(",").map(function (o) { return o.trim().replace(/^["']|["']$/g, ""); }).sort().join(",");
     check("H the workflow still runs on dispatch with a mode input that takes on, and keeps its hourly schedule",
-      /workflow_dispatch:/.test(WF) && /mode:[\s\S]*options: \[preview, "on"\]/.test(WF) && /cron: '23 \* \* \* \*'/.test(WF) && /inputs\.mode == 'on'/.test(WF));
+      /workflow_dispatch:/.test(WF) && CHOICES === "on,preview" && /cron: '23 \* \* \* \*'/.test(WF) && /inputs\.mode == 'on'/.test(WF), OPTS);
   }
 })().catch(function (e) { check("driver threw: " + (e && e.stack), false); }).then(function () {
   let failed = 0;

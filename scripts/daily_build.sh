@@ -455,6 +455,16 @@ step "Build the titles that have left MAP" <<'STEP'
 python3 kb/_build_left_map.py || echo "::warning title=Leftover titles not rebuilt::kb/_build_left_map.py failed; the Exhibits List reads the previous kb/exhibit_left_map.json until the next run. Check the step log."
 STEP
 
+# ── Step 4b2b: local exhibit titles with spacing to correct in MAP (S815) ──
+# kb/exhibit_title_spacing.json: each local title read raw from kb/coci_articulations.json and kb/unified_titles.json
+# that carries a tab, a line break, a non-breaking space, a space at either end, two spaces in a row or a space after an
+# opening bracket, with its suggested spelling, colleges and exhibit ids (Sam, 2026-12-15: "flag the leading and
+# trailing stuff so i can correct on map"). After both sources are final for the night; reads committed files only and
+# never edits a title. tests/exhibit_title_spacing_test.py fails when the committed file is not current.
+step "Build the local titles with spacing to correct in MAP" <<'STEP'
+python3 kb/_exhibit_title_spacing.py || echo "::warning title=Spacing list not rebuilt::kb/_exhibit_title_spacing.py failed; kb/exhibit_title_spacing.json keeps the previous night's list. Check the step log."
+STEP
+
 # ── Step 4b3: identity-anchored triage suggestions (Rule 5c) ──
 # After the auditor refreshes the unclassified queue, regenerate the
 # worklist's 💡 fill chips: CCN > C-ID > COS authority > modal local

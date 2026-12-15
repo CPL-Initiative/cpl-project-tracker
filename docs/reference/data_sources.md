@@ -297,6 +297,17 @@ they fall to *Not Mapped* on the Discipline card. Plug-in: MAP's own TOP table (
 `excel_to_dashboard.py`. Connection: an ask for a MAP teammate who holds the table, never Sam. Lane:
 [`commons`](lanes/commons.md) (#4838).
 
+### MAP's Custom Report with CR IDs
+Found, being connected by its holder (Sam, 2026-12-15, in session with S815 SkyRedshank): *"pedro will fix the spacing
+stuff today and add the CR IDs to the custom report:)"*. Holder: Pedro, on the MAP team, who builds MAP's Custom
+Reports. What it holds: the Custom Report the exhibit audit reads (`CustomReport_latest.json`, not committed) gains each
+credit recommendation's MAP id beside its exhibit's local title. Plug-in: the Common CR Reference and the Military (ACE)
+CR Reference could key a CR row to MAP's id rather than match its freehand text, a second signal for the CR procedures;
+the gap it fills is not yet measured (read a sample once the column appears). Connection: no ask needed, Pedro is
+adding it; the next data pull reads it, and `kb/exhibit_title_spacing.json` (#4854) shows his spacing corrections as a
+falling count. Lanes: [`cer-procedures`](lanes/cer-procedures.md),
+[`common-cr-reference`](lanes/common-cr-reference.md).
+
 ### WestEd's environmental scan of datasets and connections
 Sam, 2026-11-04 (S573): *"west ed has a whole environmental scan of datasets and connections I need to feed to you."*
 When it arrives, each dataset it names gets its own entry here and walks the four steps; a dataset already listed

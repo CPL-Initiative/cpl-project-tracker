@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T16:51:07Z",
+ "written_at": "2026-12-15T18:16:26Z",
  "rows": [
   {
    "key": "requirements",
@@ -120,8 +120,8 @@
     },
     {
      "n": 374,
-     "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-     "owner": "CPL curator (retire or keep each)",
+     "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+     "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
      "recheck_on": "2026-12-09",
      "carry": "keep_call",
      "open": "#exhibits/list/left",
@@ -170,6 +170,10 @@
     "map_titles": 5885,
     "unclassified": 4,
     "left_map": 374,
+    "left_map_titles": 374,
+    "left_map_decided": 0,
+    "left_map_still_used": 319,
+    "left_map_open_still_used": 319,
     "below_80": 1071,
     "below_60": 217,
     "no_subject": 16,
@@ -186,7 +190,9 @@
     "kb/unclassified_fold/*/report.json",
     "kb/exhibit_subject_out/worklist.json",
     "kb/credential_title_moves.json",
-    "kb/returned_titles_acknowledged.json"
+    "kb/returned_titles_acknowledged.json",
+    "kb/exhibit_left_map.json",
+    "kb/left_map_decisions.json"
    ]
   },
   {
@@ -355,7 +361,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-15T00:44:22Z",
+    "at": "2026-12-15T01:34:16Z",
     "every_hours": null
    },
    "facts": {
@@ -784,8 +790,8 @@
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
       "n": 374,
-      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-      "owner": "CPL curator (retire or keep each)",
+      "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+      "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
       "open": "#exhibits/list/left",
       "recheck_on": "2026-12-09"
      },
@@ -1054,8 +1060,8 @@
    "ref": "exhibit",
    "n": 374,
    "title": "Common Exhibit Reference",
-   "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-   "teaches": "CPL curator (retire or keep each)",
+   "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+   "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
    "open": "#exhibits/list/left",
    "reason": "keep_call"
   }
@@ -1065,8 +1071,8 @@
   "ref": "exhibit",
   "n": 374,
   "title": "Common Exhibit Reference",
-  "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-  "teaches": "CPL curator (retire or keep each)",
+  "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+  "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
   "open": "#exhibits/list/left",
   "reason": "keep_call"
  },

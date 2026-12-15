@@ -4102,6 +4102,7 @@
     ["selected", "Selected"],
     ["bare", "No articulation"],
     ["nosubj", "No Common SUBJ"],
+    ["spacing", "A local title with spacing to correct in MAP"],
     ["changed", "Changed this visit"],
     ["suggested", "Suggested combinations"],
     ["outcomes", "Outcomes match"],
@@ -4123,6 +4124,57 @@
      the colleges holding a Strong evidence course, and opens it in the CPL-AI recommendations view. Read once a page load:
      the snapshot is frozen. A related join says so; it is a lead, never the credential's own. */
   var CPLAI_JOIN_URL = "kb/cpl_ai/exhibit_join.json";
+  /* Spacing to correct in MAP (Sam, 2026-12-15: "flag the leading and trailing stuff so i can correct on map"). A local
+     title a college typed with a tab, a line break, a non-breaking space, a space at either end, two spaces in a row or
+     a space after an opening bracket carries a flag in words naming the fault. The local title is never edited here
+     (r-local-exhibit-title-vs-canonical-cer-title-sam-2026-12-15): the flag says what to correct in MAP. The browser port
+     of kb/_exhibit_title_spacing.py (spacing_kinds, normalize_title), read off the reference's own local titles, so no
+     file is fetched; tests/exhibits_list_spacing.test.js fails when the two disagree on kb/exhibit_title_spacing.json. */
+  var SPACING_KINDS = ["tab", "line_break", "nonbreaking_space", "leading", "trailing", "doubled", "after_bracket"];
+  var SP_LINE = /[\n\r\v\f\u2028\u2029\u0085]/;
+  function spacingFaults(t) {
+    t = String(t || "");
+    var f = {};
+    if (t.indexOf("\t") >= 0) f.tab = 1;
+    if (SP_LINE.test(t)) f.line_break = 1;
+    for (var i = 0; i < t.length; i++) { var ch = t.charAt(i); if (/\s/.test(ch) && ch !== " " && ch !== "\t" && !SP_LINE.test(ch)) { f.nonbreaking_space = 1; break; } }
+    if (/^\s/.test(t)) f.leading = 1;
+    if (/\s$/.test(t)) f.trailing = 1;
+    if (/\S\s{2,}(?=\S)/.test(t)) f.doubled = 1;
+    if (/[(\[{]\s/.test(t)) f.after_bracket = 1;
+    return SPACING_KINDS.filter(function (k) { return f[k]; });
+  }
+  function spacingNormalize(t) { return String(t || "").replace(/\s+/g, " ").trim().replace(/([(\[{]) /g, "$1"); }
+  /* The words before a position: its last two words, so "ADJU 222<tab>Profiling" reads "after ADJU 222". */
+  function spAfter(t, at) {
+    var w = t.slice(0, at).trim().split(/\s+/).filter(Boolean).slice(-2).join(" ");
+    return w ? " after " + w : " at the start";
+  }
+  function spPlace(t, re, one) {
+    var g = new RegExp(re.source, "g"), m, at = [];
+    while ((m = g.exec(t))) { at.push(m.index); if (!m[0].length) g.lastIndex++; }
+    if (!at.length) return one;
+    return one + spAfter(t, at[0]) + (at.length > 1 ? " and " + (at.length - 1) + " more" : "");
+  }
+  function spacingWords(t) {
+    t = String(t || "");
+    var parts = spacingFaults(t).map(function (k) {
+      if (k === "tab") return spPlace(t, /\t/, "a tab");
+      if (k === "line_break") return spPlace(t, SP_LINE, "a line break");
+      if (k === "nonbreaking_space") return spPlace(t, /[^\S \t\n\r\v\f\u2028\u2029\u0085]/, "a non-breaking space");
+      if (k === "leading") return "a space at the start";
+      if (k === "trailing") return "a space at the end";
+      if (k === "doubled") return spPlace(t.trim(), /\s{2,}/, "two spaces in a row");
+      return "a space after an opening bracket";
+    });
+    return parts.length ? "Spacing to correct in MAP: " + parts.join("; ") : "";
+  }
+  function listSpacing(r) { return (r.raw_variants || []).map(function (v) { return v.r; }).filter(function (x) { return x && spacingFaults(x).length; }); }
+  /* A local title as the college typed it, untouched, and its flag beside it. */
+  function spacingItem(t) {
+    var w = spacingWords(t);
+    return [el("span", { cls: "exh-sp-raw", text: t })].concat(w ? [". ", el("span", { cls: "exh-sp-flag", "data-spacing": spacingFaults(t).join(" "), text: w })] : []);
+  }
   var CPJ = { data: null, error: null, loading: null };
   function listCplAiLoad() {
     if (CPJ.data || CPJ.loading) return CPJ.loading || Promise.resolve(CPJ.data);
@@ -4795,7 +4847,11 @@
     var ad = credAdopt(r) || {};
     if (name === "Title") {
       line("Local titles in MAP, as colleges typed them:");
-      list((r.raw_variants || []).map(function (v) { return v.r + (v.c != null ? " (title " + Math.round(v.c * 100) + "%)" : "") + (v.q ? ", " + String(v.q).replace(/_/g, " ") : ""); }));
+      list((r.raw_variants || []).map(function (v) {
+        var w = spacingWords(v.r);
+        return [el("span", { cls: "exh-sp-raw", text: v.r }), (v.c != null ? " (title " + Math.round(v.c * 100) + "%)" : "") + (v.q ? ", " + String(v.q).replace(/_/g, " ") : "")]
+          .concat(w ? [". ", el("span", { cls: "exh-sp-flag", "data-spacing": spacingFaults(v.r).join(" "), text: w })] : []);
+      }));
       var cl = listCertLink(r);
       if (cl && (cl.certs.length || (cl.unresolved || []).length)) {
         line(cl.relation === "aligned" ? "Aligned to this test: the college issues the course, and ASE issues only the test."
@@ -4933,6 +4989,7 @@
         if (L.f === "local" && listBasis(r) !== "Local") return false;
         if (L.f === "left" && !listLeft(r).length) return false;
         if (L.f === "cplai" && !listCplAi(r).length) return false;
+        if (L.f === "spacing" && !listSpacing(r).length) return false;
         if (L.cert && listCerts(r).indexOf(L.cert) === -1) return false;
         if (L.fam && !(famOf(r.ut) && famOf(r.ut).name === L.fam)) return false;
         return true;
@@ -5001,6 +5058,7 @@
               + fmt(sc.colleges) + (sc.colleges === 1 ? " college" : " colleges") + " so far, reaching " + fmt(sc.credentials_reached)
               + " credentials. A hint, never a decision: select a row and Move it if the match is right." }));
         }
+        if (L.f === "spacing") wrap.appendChild(listSpacingNote());
         if (L.fam) wrap.appendChild(el("p", { cls: "exh-note", id: "exh-l-famline" }, ["Showing the family " + famWords(L.fam)
           + ". Each title stays its own credential, adopted on its own. ", word("Clear", function () { L.fam = null; L.limit = LIST_LIMIT; render(); })]));
         if (L.cert) wrap.appendChild(el("p", { cls: "exh-note", id: "exh-l-certline" }, ["Showing every exhibit that holds or is aligned to "
@@ -5027,6 +5085,9 @@
           + om.slice(0, SLO_SHOW).map(listOutcomeLabel).join("; ") + (om.length > SLO_SHOW ? "; " + (om.length - SLO_SHOW) + " more" : "") }));
         var cai = listCplAiLine(r);
         if (cai) out.push(cai);
+        var sp = listSpacing(r);
+        if (sp.length) out.push(el("span", { cls: "exh-l-sub exh-l-spc", "data-spacing-row": String(sp.length), text: spacingWords(sp[0])
+          + (sp.length > 1 ? "; " + (sp.length - 1) + (sp.length === 2 ? " more local title" : " more local titles") + " to correct" : "") }));
         return out;
       },
       drawer: listDrawerFill,
@@ -5205,7 +5266,7 @@
       LEFT.decErr = "";
     }, function (e) { LEFT.decErr = String(e && e.message || e); });
   }
-  /* The undecided old titles, by the canonical title they sit under. */
+  /* The undecided local exhibit titles, by the canonical CER title each sits under. */
   function leftIndex() {
     var by = {};
     (LEFT.cards || []).forEach(function (c) { if (!LEFT.dec[c.raw]) (by[c.ut] = by[c.ut] || []).push(c.raw); });
@@ -5264,25 +5325,25 @@
       var keepAll = none.filter(function (c) { return info(c).twin && !info(c).reviewed; });
       var dropAll = none.filter(function (c) { return !info(c).twin && !info(c).reviewed; });
       var lonely = dropAll.filter(function (c) { return info(c).only_local; });
-      box.appendChild(el("p", { cls: "exh-small", "data-left-split": "" }, ["Nothing points to it: " + fmt(none.length) + ". Still used somewhere: " + fmt(used.length)
+      box.appendChild(el("p", { cls: "exh-small", "data-left-split": "" }, ["Local exhibit titles nothing else points to: " + fmt(none.length) + ". Still used somewhere: " + fmt(used.length)
         + " (on a course-credit listing or a Common CR worklist row). Already reviewed by you: " + fmt(mine.length) + ", settled, shown without buttons."]));
       var acts = el("p", { cls: "exh-small" });
-      if (keepAll.length) acts.appendChild(word("Keep all " + fmt(keepAll.length) + " under their title", function () {
-        if (!window.confirm("Keep " + fmt(keepAll.length) + " old titles under the canonical title they sit under? Each has a title still in MAP beside it and nothing else points to it. Their links stay; they leave this list.")) return;
-        leftSave(keepAll.map(function (c) { return c.raw; }), "keep").then(function (ok) { leftDone(ok ? "Kept " + fmt(keepAll.length) + " under their title." : LEFT.note); });
+      if (keepAll.length) acts.appendChild(word("Keep all " + fmt(keepAll.length) + " under their canonical CER title", function () {
+        if (!window.confirm("Keep " + fmt(keepAll.length) + (keepAll.length === 1 ? " local exhibit title under the canonical CER title it sits under? It has" : " local exhibit titles under the canonical CER title each sits under? Each has") + " a title still in MAP beside it and nothing else points to it. The links stay, no local exhibit title changes, and they leave this list.")) return;
+        leftSave(keepAll.map(function (c) { return c.raw; }), "keep").then(function (ok) { leftDone(ok ? "Kept " + fmt(keepAll.length) + " under their canonical CER title." : LEFT.note); });
       }, { "data-left-bulk": "keep" }));
       if (keepAll.length && dropAll.length) acts.appendChild(document.createTextNode(" "));
-      if (dropAll.length) acts.appendChild(word("Remove all " + fmt(dropAll.length) + " from their title", function () {
-        if (!window.confirm("Remove " + fmt(dropAll.length) + " old titles from their canonical title? None has a title still in MAP beside it, and nothing points to it. " + fmt(lonely.length)
-          + " of them are the only local title under their canonical title, so that canonical title will have no local title under it; the canonical title itself stays and is not renamed. Each local title stays in the record and links again if a college enters it.")) return;
-        leftSave(dropAll.map(function (c) { return c.raw; }), "removed").then(function (ok) { leftDone(ok ? "Removed " + fmt(dropAll.length) + " from their title." : LEFT.note); });
+      if (dropAll.length) acts.appendChild(word("Remove all " + fmt(dropAll.length) + " links to their canonical CER title", function () {
+        if (!window.confirm("Remove the links of " + fmt(dropAll.length) + " local exhibit titles to their canonical CER title? None has a title still in MAP beside it, and nothing points to it. " + fmt(lonely.length)
+          + " of them are the only local exhibit title under their canonical CER title, so that canonical CER title will have no local exhibit title under it; the canonical CER title itself stays and is not renamed. Each local exhibit title stays in the record, unchanged, and links again if a college enters it.")) return;
+        leftSave(dropAll.map(function (c) { return c.raw; }), "removed").then(function (ok) { leftDone(ok ? "Removed " + fmt(dropAll.length) + " links; no local exhibit title changed." : LEFT.note); });
       }, { "data-left-bulk": "remove", "data-left-lonely": String(lonely.length) }));
       if (acts.childNodes.length) box.appendChild(acts);
     }
     if (LEFT.note) box.appendChild(el("p", { cls: "exh-small", role: "status", text: LEFT.note }));
     return box;
   }
-  /* One old title's row in the panel: its CPL type, its live twin, the three decisions on its link, and Rename and Combine
+  /* One local exhibit title's row in the panel: its CPL type, its live twin, the three decisions on its link, and Rename and Combine
      on the canonical title it sits under (none for a title Sam reviewed). Rename and Combine are the List's own title Edit
      and the fold its Accept writes (listCellSave, foldWrite), offered here so the job finishes from the row (S679, the lane's NEXT 2). */
   function leftOpenBox(raw, act) {
@@ -5298,27 +5359,27 @@
     if (i.reviewed) { li.appendChild(el("span", { cls: "exh-muted exh-small", text: ". Reviewed by you, settled." })); return li; }
     var row = el("span", { cls: "exh-left-acts" });
     row.appendChild(document.createTextNode(" "));
-    row.appendChild(word("Keep under this title", function () { leftSave([raw], "keep").then(function (ok) { leftDone(ok ? "Kept: " + raw.trim() + " stays under " + ut + "." : LEFT.note); }); }, { "data-left-act": "keep" }));
+    row.appendChild(word("Keep under this canonical CER title", function () { leftSave([raw], "keep").then(function (ok) { leftDone(ok ? "Kept: the local exhibit title " + raw.trim() + " stays under the canonical CER title " + ut + "." : LEFT.note); }); }, { "data-left-act": "keep" }));
     var opened = function (act) { return LEFT.moving === raw && LEFT.act === act ? "true" : "false"; };
     if (!i.used) {
       /* Move and Remove only where nothing uses the title (S679, the conductor's call): a move changes
          kb/unified_titles.json alone, and the articulation rows that carry a used title stay grouped under the old
          canonical title in the reference bake, so the title would sit in two places. */
       row.appendChild(document.createTextNode(" "));
-      row.appendChild(word("Move to another title", function () { leftOpenBox(raw, "move"); }, { "data-left-act": "move", "aria-expanded": opened("move") }));
+      row.appendChild(word("Move its link to another canonical CER title", function () { leftOpenBox(raw, "move"); }, { "data-left-act": "move", "aria-expanded": opened("move") }));
       row.appendChild(document.createTextNode(" "));
-      row.appendChild(word("Remove from this title", function () {
-        if (i.only_local && !window.confirm(raw.trim() + " is the only local title under " + ut + ". Removing it leaves that canonical title with no local title; the canonical title stays and is not renamed.")) return;
-        leftSave([raw], "removed").then(function (ok) { leftDone(ok ? "Removed: " + raw.trim() + " no longer sits under " + ut + "." : LEFT.note); });
+      row.appendChild(word("Remove its link to this canonical CER title", function () {
+        if (i.only_local && !window.confirm(raw.trim() + " is the only local exhibit title under " + ut + ". Removing its link leaves that canonical CER title with no local exhibit title; the canonical CER title stays and is not renamed, and the local exhibit title itself does not change.")) return;
+        leftSave([raw], "removed").then(function (ok) { leftDone(ok ? "Removed the link: the local exhibit title " + raw.trim() + " no longer sits under the canonical CER title " + ut + ". The local exhibit title itself is unchanged." : LEFT.note); });
       }, { "data-left-act": "remove" }));
     }
     if (r) {
       row.appendChild(document.createTextNode(" "));
-      row.appendChild(word("Rename the canonical title", function () { leftOpenBox(raw, "rename"); },
-        { "data-left-act": "rename", "aria-expanded": opened("rename"), "aria-label": "Rename the canonical title " + listTitle(r) }));
+      row.appendChild(word("Rename the canonical CER title", function () { leftOpenBox(raw, "rename"); },
+        { "data-left-act": "rename", "aria-expanded": opened("rename"), "aria-label": "Rename the canonical CER title " + listTitle(r) }));
       row.appendChild(document.createTextNode(" "));
-      row.appendChild(word("Combine the canonical title with another", function () { leftOpenBox(raw, "combine"); },
-        { "data-left-act": "combine", "aria-expanded": opened("combine"), "aria-label": "Combine the canonical title " + listTitle(r) + " with another canonical title" }));
+      row.appendChild(word("Combine the canonical CER title with another", function () { leftOpenBox(raw, "combine"); },
+        { "data-left-act": "combine", "aria-expanded": opened("combine"), "aria-label": "Combine the canonical CER title " + listTitle(r) + " with another canonical CER title" }));
     }
     li.appendChild(row);
     if (LEFT.moving === raw) {
@@ -5332,15 +5393,15 @@
      Combine both draw it; each brings its own act and its own guard. */
   function leftPicker(raw, ut, o) {
     var id = "exh-left-dl-" + o.kind + "-" + Math.abs(hashStr(raw)), box = el("div", { cls: "exh-left-move", "data-left-box": o.kind });
-    var inp = el("input", { type: "search", list: id, "aria-label": o.label, placeholder: "Search canonical titles", cls: "exh-left-q" });
+    var inp = el("input", { type: "search", list: id, "aria-label": o.label, placeholder: "Search canonical CER titles", cls: "exh-left-q" });
     var dl = el("datalist", { id: id });
     var names = Object.keys((LEFT.map && LEFT.map.canonicals) || {});
     names.forEach(function (n) { if (n !== ut) dl.appendChild(el("option", { value: n, label: n + " (" + canonType(n).type + ")" })); });
     var say = el("p", { cls: "exh-small", role: "status" });
     var go = word(o.go, function () {
       var to = String(inp.value || "").trim();
-      if (!to || !canonType(to)) { say.textContent = "Pick a canonical title from the list."; return; }
-      if (to === ut) { say.textContent = "Pick a canonical title other than " + ut + "."; return; }
+      if (!to || !canonType(to)) { say.textContent = "Pick a canonical CER title from the list."; return; }
+      if (to === ut) { say.textContent = "Pick a canonical CER title other than " + ut + "."; return; }
       o.act(to, say);
     }, { "data-left-go": o.kind === "move" ? "" : o.kind });
     inp.addEventListener("input", function () { var t = canonType(String(inp.value || "").trim()); say.textContent = t ? "CPL type: " + t.type + "." : ""; });
@@ -5350,7 +5411,7 @@
   /* Move: a move across Sam's two groups is blocked on the first try and goes through only on a second, explicit one that
      names both groups, which is logged. */
   function leftMoveBox(raw, ut, info) {
-    return leftPicker(raw, ut, { kind: "move", go: "Move here", label: "Canonical title to move " + raw.trim() + " under", act: function (to, say) {
+    return leftPicker(raw, ut, { kind: "move", go: "Move here", label: "Canonical CER title to move the link of " + raw.trim() + " under", act: function (to, say) {
       var cross = crossesGroups(info, canonType(to)), k = guardKey("move", raw + " -> " + to), log = null;
       if (cross && !LEFT.guard[k]) {
         LEFT.guard[k] = true;
@@ -5367,7 +5428,7 @@
      does the merge. */
   function leftCombineBox(raw, r) {
     var ut = r.ut;
-    return leftPicker(raw, ut, { kind: "combine", go: "Combine here", label: "Canonical title to combine " + listTitle(r) + " with", act: function (to, say) {
+    return leftPicker(raw, ut, { kind: "combine", go: "Combine here", label: "Canonical CER title to combine " + listTitle(r) + " with", act: function (to, say) {
       foldWrite(r, to, { again: "Press Combine here again", surface: "combine" }).then(function (res) {
         if (!res.ok) { say.textContent = res.words; return; }
         LEFT.moving = null;
@@ -5379,7 +5440,7 @@
      checks it for a collision and a reviewed apply renames it in the reference. The local title never changes. */
   function leftRenameBox(raw, r) {
     var cur = listTitle(r), box = el("div", { cls: "exh-left-move", "data-left-box": "rename" });
-    var inp = el("input", { type: "text", value: cur, "data-was": cur, "aria-label": "New name for the canonical title " + cur, cls: "exh-left-q" });
+    var inp = el("input", { type: "text", value: cur, "data-was": cur, "aria-label": "New name for the canonical CER title " + cur, cls: "exh-left-q" });
     var say = el("p", { cls: "exh-small", role: "status" });
     var go = word("Save the name", function () {
       var value = String(inp.value || "").replace(/\s+/g, " ").trim();
@@ -5424,6 +5485,14 @@
         return el2("li", null, [word(c.title, function () { openCplAi(c.code); }, { "aria-label": "Open " + c.title + " in the CPL-AI recommendations" }),
           (c.kind === "related" ? " (a related certification)" : "") + ": " + fmt(c.pairs) + " pairs, " + fmt(c.strong) + " with Strong evidence; "
           + fmt(c.strong_colleges) + (c.strong_colleges === 1 ? " college holds" : " colleges hold") + " a Strong evidence course."]);
+      })));
+    }
+    var spl = listSpacing(r);
+    if (spl.length) {
+      out.push(h.heading(spl.length === 1 ? "A local title with spacing to correct in MAP" : "Local titles with spacing to correct in MAP"));
+      out.push(el2("p", { cls: "exh-muted exh-small", text: "The college corrects the spelling in MAP; COBI never edits a local title, and the next data pull brings the corrected one here." }));
+      out.push(el2("ul", { cls: "exh-pn-ul exh-pn-sp" }, spl.map(function (t) {
+        return el2("li", null, spacingItem(t).concat([" Once corrected it reads “" + spacingNormalize(t) + "”."]));
       })));
     }
     var members = ad && Array.isArray(ad.x) ? ad.x.map(function (x) { return { id: x[0], title: x[1], units: x[2] }; }) : [];
@@ -6286,9 +6355,26 @@
           el("tbody", null, rows)])])]);
   }
 
+  /* Every local title with spacing to correct in MAP, together, under the filter that counts its canonical CER titles. */
+  function listSpacingNote() {
+    var rows = (state.cs.rows || []).filter(function (r) { return listSpacing(r).length; });
+    var items = [];
+    rows.forEach(function (r) { listSpacing(r).forEach(function (t) { items.push({ t: t, ut: listTitle(r) }); }); });
+    items.sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
+    var n = items.length;
+    var box = el("div", { cls: "exh-note exh-l-spnote", id: "exh-l-spline", "data-spacing-count": String(n) });
+    box.appendChild(el("p", { text: fmt(n) + (n === 1 ? " local title carries" : " local titles carry") + " spacing to correct in MAP, under "
+      + fmt(rows.length) + (rows.length === 1 ? " canonical CER title" : " canonical CER titles") + " below. Each is corrected in MAP; COBI never edits a local title." }));
+    box.appendChild(el("details", { cls: "exh-l-rxmore" }, [el("summary", { text: "All " + fmt(n) + (n === 1 ? " local title" : " local titles") + ", A to Z" }),
+      el("ul", { cls: "exh-pn-ul exh-pn-sp" }, items.map(function (x) { return el("li", null, spacingItem(x.t).concat([" Under " + x.ut + "."])); }))]));
+    return box;
+  }
+
   /* ── the look: First Light tokens only ── */
   var CSS = [
     ".exh-wrap { display:grid; gap:16px; min-width:0; }",
+    ".exh-sp-raw { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text-strong); }",
+    ".exh-sp-flag, .exh-l-spc { color:var(--text-strong); font-weight:600; }",
     ".exh-ss-pickrow { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; min-width:0; margin:4px 0; }",
     ".exh-ss-pickrow select, .exh-ss-pickrow input { min-height:28px; max-width:100%; min-width:0; font:inherit; }",
     ".exh-ss-pickrow input { width:16ch; }",
@@ -6681,6 +6767,7 @@
     loadRules: loadRules, _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest,
     _switchRequest: switchRequest, _dryRunLines: dryRunLines, _listCsv: listCsv, _listRows: listRows,
     _progressSpec: progressSpec, _credCounts: credCounts, loadCommons: loadCommons,
+    _spacingFaults: spacingFaults, _spacingNormalize: spacingNormalize, _spacingWords: spacingWords,
     _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad, _possibleDuplicate: possibleDuplicate, _cardBasis: cardBasis,
     loadRelated: loadRelated, _relatedFor: relatedFor, _relAligned: relAligned, _relWhyNot: relWhyNot, _POPULAR_MIN: POPULAR_MIN,
     _STATEWIDE_LEAD: STATEWIDE_LEAD, _REL_STOP: REL_STOP, _LOCAL_ISSUER: LOCAL_ISSUER, _relInUse: relInUse, _levelKey: levelKey, _aseOf: aseOf, _renamePlan: renamePlan, _renameRows: renameRows, _nameSourceLine: nameSourceLine, _nameSourceLevel: nameSourceLevel, _seriesLine: seriesLine,

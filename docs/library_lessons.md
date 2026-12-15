@@ -1173,3 +1173,15 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
   are in it), and he said *"sounds good. will carry on next session."* A worker ports it to `library.js` as a draft PR
   (`claude/library-sidebar-mock2-port-s814`) for Session 815 to review; the shared-drive chooser (note 16) needs a drive
   connection and stays out.
+
+### Moved from the lane (S815)
+
+**S814 SkyTurnstone (2026-12-15): a drafted piece is new, the deploy, and mock 2.** #4843 merged (`84073830`): a piece with no public copy whose drafts the Library holds stays new whatever its status reads, one rule on both sides, `isNewPiece` in `library.js` and `library-revise-draft/page_url.mjs`; guard `tests/library_new_piece_by_drafts.test.js` (`d-library-new-piece-by-drafts-s814`). **DEPLOYED:** `library-revise-draft` from `main` (`cpl-chat-deploy.yml` run 49566235107, finished 14:44Z) at Sam's go (*"Deploy Revise function"*), after the permission check refused the session's dispatch twice. Live read: Module 3.3 - Counseling Faculty reads status draft, no url, `based_on_draft` and two `earlier` drafts, so it is a new piece under the fixed rule. **NEXT:** Sam's click on Revise on Module 3.3 is the remaining check. Its pending request (an export button) cannot be met by a draft: a draft's `<main>` passes `new_page.mjs` `ALLOWED_TAGS` (no `<button>`, `<script>` or form), so Export belongs to the Library's own controls. **Mock 2 is being built as shown** ([mock 2](https://claude.ai/artifact/MzNyEf6PBapziGzpgCiMdX), version 1797342309-7c17, with Sam's four answers; source `CPLBrain/decision-sheets/20261215_library_sidebar_mock_2.html`, samueltlee/CPLBrain#1020 merged). Sam asked whether he needed to decide; no, and he said *"sounds good. will carry on next session."* **IN FLIGHT:** a worker ports it to `library.js` on `claude/library-sidebar-mock2-port-s814`, left a DRAFT PR for Session 815 to review, with captures under the S814 scratchpad (`library-port/`); not pushed when this checkpoint was written. **NEXT:** review the draft against the mock and its captures, then mark it ready. **Out of the port, follow-ups:** Export as PDF and Export as Word (note 14) as Library controls in the open page's top row beside Copy link and Close; the shared-drive chooser (note 16), which needs a drive connection.
+
+## S815 SkyRedshank (2026-12-15): mock 2 live, and the stock slides gone
+
+- #4850 ported mock 2 to `library.js`; the one S815 fix was the Save row overlapping Ask Sierra's button, caught by
+  looking at the port beside the mock. #4856 carried S814's three wording fixes.
+- #4855 replaced the Public Library's eleven stock slides and the Adopt page's hero with the shared story hero (Sam's
+  ruling on all public heroes). A page bound to an accessibility line by sha needs the line rerun after any edit.
+- Not verified this run: the live Team Library after #4850 and #4856, and `npm run a11y` on the changed views.

@@ -734,11 +734,11 @@ window.COBI_ADMIN_SURFACE = {
       "reads": [
         "cpl_library_checks",
         "cpl_library_division_settings",
-        "cpl_library_drafts",
         "map_colleges"
       ],
       "writes": [
         "cpl_library",
+        "cpl_library_drafts",
         "cpl_library_pictures"
       ],
       "rpcs": [
