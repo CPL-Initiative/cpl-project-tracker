@@ -106,6 +106,9 @@ withhold kb/subj4_*
 withhold kb/subject_title_hunt
 # Audit provenance: only the slim latest.json summaries are served.
 withhold kb/exhibit_audit/*.md
+# The local exhibit titles with spacing to correct in MAP (S815), written nightly by kb/_exhibit_title_spacing.py for the
+# team; no page fetches it (the Exhibits List finds the same faults in the reference's own local titles).
+withhold kb/exhibit_title_spacing.json
 # The pair-keyed re-point list (S678, #3472): the reviewed apply reads it; no page does.
 withhold kb/exhibit_repoint_list.json
 # The blocker round's rules 1 and 2 (S683, #3480): their scope and pair rows; the reviewed apply reads them; no page does.

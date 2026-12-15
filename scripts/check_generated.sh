@@ -100,6 +100,7 @@ report "status: mid_readiness.json"  "python3 kb/_mid_readiness.py --check" \
 # commons-data-main.yml rebuilds it after each merge. It reads every committed outline read, so it takes about 2 minutes.
 report "status: mapped_remint_readiness.json"  "python3 kb/_mid_mapped_readiness.py --check" \
   "behind this tree (notice only: the compare job and the main job build it; a PR need not commit it)"
+run "exhibit title spacing"     "python3 kb/_exhibit_title_spacing.py --check"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
 # A new map in kb/alias_chain.py ALIAS_MAPS moves the alias era, and kb/_flags.py then sets aside these four as stamped
 # before it (S784: #4404's first head missed them; COBIx caught it, coci_flags_test and noncredit_mirror_pairs_test red).

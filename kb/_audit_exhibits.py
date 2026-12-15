@@ -28,10 +28,16 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+# The one spacing normalizer (S815): both sides of the drift checks compare on it, so a title that differs from MAP's
+# only by a tab, a doubled space, a space after an opening bracket or a space at either end is never stale. The cards
+# keep the raw title unchanged (r-local-exhibit-title-vs-canonical-cer-title-sam-2026-12-15).
+from _exhibit_title_spacing import normalize_title  # noqa: E402
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "exhibit_audit")
 
@@ -111,11 +117,23 @@ def _load_map_raw_titles():
             titles.add(t)
             c = ((row[i_college] if i_college < len(row) else "") or "").strip()
             if c:
-                colleges.setdefault(t, set()).add(c)
+                colleges.setdefault(normalize_title(t), set()).add(c)
         break
     if not titles:
         return None, None
     return titles, {t: sorted(cs) for t, cs in colleges.items()}
+
+
+def stale_kb_keys(kb_keys, map_titles):
+    """The unified_titles.json keys MAP's titles no longer carry, compared on normalize_title on BOTH sides."""
+    live = {normalize_title(t) for t in map_titles}
+    return {k for k in kb_keys if normalize_title(k) not in live}
+
+
+def unclassified_map_titles(map_titles, kb_keys):
+    """MAP's titles no unified_titles.json key carries, compared on normalize_title on BOTH sides."""
+    known = {normalize_title(k) for k in kb_keys}
+    return sorted(t for t in map_titles if normalize_title(t) not in known)
 
 
 # ─── per-row rule classifiers ───────────────────────────────────────────
@@ -206,6 +224,7 @@ def main():
 
     # unified_title → raw count (for compression analysis)
     raw_per_unified = Counter()
+    stale = stale_kb_keys(ut.keys(), map_titles) if map_titles is not None else set()
 
     for raw_title, rec in ut.items():
         unified = rec.get("unified_title")
@@ -216,7 +235,7 @@ def main():
         if rec.get("reviewed_at"):
             reviewed += 1
         tags = _title_tags(rec)
-        if map_titles is not None and raw_title not in map_titles:
+        if raw_title in stale:
             tags.append("stale_kb_entry")
         for t in tags:
             tag_counts[t] += 1
@@ -232,7 +251,7 @@ def main():
         # Originating college(s) on CLASSIFIED cards too (Session 106) — the
         # CER issuer lane renders them so title/agency triage completes without
         # flipping to the main list. Only stamped when non-empty (size).
-        cols = (map_colleges or {}).get(raw_title)
+        cols = (map_colleges or {}).get(normalize_title(raw_title))
         if cols:
             card["colleges"] = cols
         title_cards.append(card)
@@ -240,7 +259,7 @@ def main():
     # ─── unclassified-in-MAP rows (titles in MAP but not in KB) ──
     unclassified = []
     if map_titles is not None:
-        for raw_title in sorted(map_titles - set(ut.keys())):
+        for raw_title in unclassified_map_titles(map_titles, ut.keys()):
             unclassified.append({
                 "raw_title": raw_title,
                 "unified_title": None,
@@ -252,7 +271,7 @@ def main():
                 # originating college(s) — the triage worklist renders these as
                 # chips (Session 104); soft-absent when the CustomReport lacked
                 # the College column
-                "colleges": (map_colleges or {}).get(raw_title, []),
+                "colleges": (map_colleges or {}).get(normalize_title(raw_title), []),
             })
             tag_counts["unclassified_in_map"] += 1
 
