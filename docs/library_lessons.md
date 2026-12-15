@@ -1116,3 +1116,14 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
   and Word buttons). This carries his 2026-12-13 rule that the action taking the next step is a filled button.
 - Guard: `tests/library_open_piece.test.js` gains six checks; the `library_mock` and `library_piece_address` tests
   follow the removed note. Ruling `r-library-sidebar-status-and-revise-sam-2026-12-15`.
+
+## S814 SkyTurnstone (2026-12-15): a status save moved a new piece off the new-piece path
+
+- **A status is not the fact it stood for.** Module 3.3 had no public copy and the Library held its drafts, yet a
+  status save took it off the new-piece path, so Revise could not draft on the page. #4843 (`84073830`) decides *new*
+  from the facts: no public copy, drafts held, whatever the status reads (`d-library-new-piece-by-drafts-s814`).
+- **One rule on both sides.** The page (`isNewPiece` in `library.js`) and the Edge Function
+  (`library-revise-draft/page_url.mjs`) each decide it; #4843 changes both, guarded by
+  `tests/library_new_piece_by_drafts.test.js` on a record shaped like Module 3.3's. The function's side is live only
+  after its deploy, and the session's dispatch of `cpl-chat-deploy.yml` was denied by the permission check: owed to Sam.
+- **Mock 2** took Sam's four answers (version 1797342309-7c17); the port to the page waits on his reaction.

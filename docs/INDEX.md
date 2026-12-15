@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 121 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 762 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1693** | |
+| Session handoffs | 763 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1694** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-15 (S814 SkyTurnstone, Sam's session, light checkpoint under context pressure): #4842 (the funding hero cards keep two columns, `.masthead` on the hero rules) and #4843 (a drafted Library piece stays new whatever its status reads) merged; Sam ruled a Priority 2 attestation counts when submitted, its branch unpushed; the `library-revise-draft` deploy owed. Handoff `session_815_handoff.md`.
 - 2026-12-15 (S812 SkyDunlin, Sam's session, second full checkpoint at WARN): #4832 (the dash's student columns on Top 50, Discipline and Collaborative from `map_student_credit`, k=10) and #4833 (the Library sidebar: one *Status:* line, Kind and Group, Revise for a draft) merged; #4834 open as a draft (COBIx's Dec 15 audit: the tail switch on, one `burndown()` with a ratchet, the ranked Priority List, the remint pin); KB note `methodology-an-eta-needs-a-burndown-and-a-ratchet`; lanes `commons` and `library` compacted (text to `roadmap_archive_10` and `library_lessons_archive_3`); handoff `session_813_handoff.md` rewritten.
 - 2026-12-15 (S812 SkyDunlin, Sam's session, full checkpoint at WARN): main green again (#4825: the ETA spend test, the NAUI issuer row, the pin split); #4826 (the names check catches attributions), #4827, #4806, #4822, #4823 merged; `blank_description` 537 and the census split (1,937, 2,383, 158) read live; curriQunet capture-only waves s812a to c at $0 (59 entries would extract in a and b); Sam's dash ask (wire the Not on file yet student columns, blue for gold) tops S813's queue; lanes commons and program-requirements-harvest compacted; handoff `docs/session_813_handoff.md`.
 - 2026-12-15 (S811 SkyPlover, Sam's session, full checkpoint): #4805 merged (no names on public pages, its migration live-read 0 rows); the Library's sidebar (#4812), kept quiz (#4814, deployed) and Edit text (#4815); blank course descriptions (#4816: 5,303 cards to 537); Not complete yet (#4817, #4818; 102 hand-read records live, 84 public); #4822 open; handoff `session_812_handoff.md`.
