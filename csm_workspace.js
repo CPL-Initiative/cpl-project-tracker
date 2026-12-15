@@ -2096,7 +2096,7 @@
     // A template being edited keeps its cursor and scroll through a repaint (COBIx on PR 3068).
     var caret = focusId === "cw-tpls-body" || focusId === "cw-tpls-subj" ? { a: ae.selectionStart, b: ae.selectionEnd, top: ae.scrollTop } : null;
     el.innerHTML = '<div class="cw"><div class="page"><div class="wrap">' +
-      '<header><div class="top-row"><h1>Funding Follow-up Dashboard</h1><p class="links">' + accessWord() + tplWord() +
+      '<header><div class="top-row"><h1><span aria-hidden="true" style="color:var(--cw-accent)">◆</span> Funding Follow-up Dashboard</h1><p class="links">' + accessWord() + tplWord() +
         fundWord("head", "Implementation Funding") + "</p></div>" +
         '<div class="rule" aria-hidden="true"></div>' + todayHtml() + "</header>" +
       (S.reviewer ? (GRANT.ok === false ? grantHtml() : accessHtml() + tplHtml()) : '<p class="signin">Sign in as a MAP team reviewer to read who sent each request and to accept, deny or follow up. The counts below are the public ones.</p><div id="cw-signin"></div>') +
