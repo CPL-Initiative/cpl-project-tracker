@@ -17079,7 +17079,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-14"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-09-08",
@@ -17334,7 +17334,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-14"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-28",
@@ -17427,7 +17427,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-14"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-28",
@@ -18197,8 +18197,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 758,
+   "count": 759,
    "docs": [
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 811,
+     "path": "docs/session_811_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-811"
+     ],
+     "title": "Session 811 handoff (from SkyGodwit, S810, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-14",
      "governs": [],
@@ -30532,5 +30546,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1687
+ "total": 1688
 }

@@ -1179,3 +1179,30 @@ ways: COBI builds the list from the h2s (`contents.mjs`), the drafter is told ne
 only, two columns, no numbers, regular weight, for every long piece, and a template once Module 4.1 looks right
 (#4786, #4789; drafter deployed by cpl-chat-deploy run 49336327274). A check that asks for what the builder never builds
 is a false ask: checkDoc now asks for no list below two h2s.
+
+## S809 SkyCurlew (2026-12-14, Sam driving)
+
+**A date column sorts newest first on its first press.** Sam wanted *"most recent (by date last edited)"*. A shared list
+that sorts ascending on the first press shows the oldest piece first, which is never what a date column is for. #4801
+added an opt-in `firstDir: -1` to `commons_list.js` and set it on *Last edited* only, so every other list keeps its
+behavior. An a11y finding already on `main` surfaced while checking it: the open piece's versions table squeezes the
+*Open Version 2* link to about 9px at 1440px; it joins the next `npm run a11y` pass on the Library view.
+
+## S810 SkyGodwit (2026-12-15, Sam driving): the demo with Kristen
+
+**A demo is the cheapest usability test the Library gets.** Sam drafted Module 3.3 (Counseling Faculty) beside Kristen
+and named four fixes in one sitting (#4809, #4810) and one shape change: *"Many of the choices are repeated but don't
+carry over from the main entry box to the sidebar"*. Two forms asking the same question drift apart, so the fix is one
+home per choice: Start asks only what files the record, and every drafting choice lives in the sidebar, where *Make the
+draft* PATCHes the record before it drafts. The mock went to Sam first (https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2);
+his approval of a mock that says Start drafts nothing is what supersedes his 2026-11-18 *"draft once you click start"*,
+so the lane names both.
+
+**A UI branch that needs a server field waits on two PRs, not one.** The sidebar (`claude/library-sidebar-s810`) sends
+`quiz_keep` and `based_on`, which the drafting function learns in #4811, and it was built on #4809's commits, so it
+cannot open as a PR until #4809 merges (stacked-PR rule). Building the two halves on separate branches kept the
+low-risk `library.js` change out of the Edge Function's high-risk review.
+
+**A flag inferred from free text needs the evidence it names.** COBIx's note 2 on #4811: `docHasQuiz` also read the
+brief's own words, so *"Quiz: keep it"* set keep-quiz with no quiz in any document, and the checker then demanded a quiz
+part that could not exist (a 502 loop). Infer a document fact only from the documents, and fall back to off.
