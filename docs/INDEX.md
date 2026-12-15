@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 120 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 759 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1688** | |
+| Session handoffs | 760 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1689** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-15 (S811 SkyPlover, Sam's session, full checkpoint): #4805 merged (no names on public pages, its migration live-read 0 rows); the Library's sidebar (#4812), kept quiz (#4814, deployed) and Edit text (#4815); blank course descriptions (#4816: 5,303 cards to 537); Not complete yet (#4817, #4818; 102 hand-read records live, 84 public); #4822 open; handoff `session_812_handoff.md`.
 - 2026-12-15 (S810 SkyGodwit, Sam's session, full checkpoint): #4792 (Rocio in the closing panel) merged; #4807 and #4808 (Sam's "use construction": 8 CNST rows for LATTC ST MAIN, `STMAIN` in the subject map); #4810 (the tag box's Add word); #4809 merged (Start after the Module 3.3 demo, Made for All colleges); #4811 open (`quiz_keep` and `based_on`); the sidebar branch opens its PR next; Edit text approved. Handoff `session_811_handoff.md`.
 - 2026-12-14 (S809 SkyCurlew, Sam's session, full checkpoint): #4800 (`fixes-main`, tests read the live Catalog), #4801 (Library *Last edited* sort), #4802 (one story order, `display_order`, migration applied), #4804 (programs tail set aside, target met at 18,029); #4805 open (no person's name on a public page, `--scrub` in the rebuild); handoff `session_810_handoff.md`.
 - 2026-12-14 (S808 SkyAvocet, Sam's session, full checkpoint at WARN): new-only outline rereads live at Allan Hancock, Cuesta, City College of San Francisco and Long Beach City College (#4781 to #4787); a long Library piece's contents list from its h2s (#4786, #4789); Valencia hidden and synced off (run 49348244677), Save and autosave (#4790), the hourly stories sync (#4793); Sam's 103 held exhibit titles loaded (#4794, run 49359269163, 103 rows live); handoff `session_809_handoff.md`.
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-14 (S807 SkyPlover, Sam's session, light checkpoint): the red main's fix could not reach a green test (#4750: freshen a fixes-main PR on a red main); the census lost its push (#4759: rebuild, never rebase); #4752 and #4753 (My CPL Stories); #4756 and #4757 (the character-reference guard everywhere); four `cpl_memory` rows; handoff `session_808_handoff.md`.
 - 2026-12-14 (S806 SkyKnot, Sam's session, full checkpoint): Sam's Team Library mock rulings (lane *S806*; four `cpl_memory` rows); #4740, #4741, #4742 merged; #4745 (COBIx's follow-ups) and #4747 (the draft writer's `quiz` and `as_written` flags, one Ask Sierra chip at publish) open; #4748 (`fixes-main`: the missed Dec 13 census reddened `hunt_owner_recheck_test`); Library lane compacted (text to `library_lessons_archive_3`); no KB note; handoff `session_807_handoff.md` (SkyPlover).
 - 2026-12-13 (S805 SkyDunlin, Sam's session, full checkpoint at WARN): #4739 (`scripts/cobi_snapshot.js`, a COBI view captured as PNGs and static copies); #4740 (Library Details cleanup, Retire renamed Delete), #4741 (the publish run removes a deleted piece's public folder; COBIx cleared), #4742 (Start a New Document as a filled button); Library lane compacted to 19,970 B; handoff `session_806_handoff.md`.
-- 2026-12-13 (S804 SkyGrebe, Sam's session, full checkpoint): #4718's 29 no-subject credentials loaded live (run 49142269160, 58 rows); #4721 and #4728 (the `cpl_stories` to public pages sync, preview a no-op); #4716 merged, deploy waits on a dispatch; #4729 (page meta lost COCI; the 14-record migration refused by the public-text guard); lanes cer-procedures, sierra-false-absences, my-cpl-stories; handoff 805 (SkyDunlin).

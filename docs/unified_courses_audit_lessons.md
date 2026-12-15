@@ -712,3 +712,17 @@ for the implementation; [`unified_courses.js`](../unified_courses.js) for
 the UCL surface;
 [`docs/coursecontrolnumber_remint.md`](coursecontrolnumber_remint.md)
 for the re-mint playbook this auditor's calibration discipline mirrors.
+
+## S811 SkyPlover (2026-12-15): the card description that two re-mints dropped
+
+Sam (Dec 14): *"check whether we have any and /unblock where possible"*, on COBIx's package `cobix/handoff-20261214`
+(fae1860, `handoffs/20261214/blank-descriptions/`). The lane paragraph as it was first written:
+
+**S811 SkyPlover (2026-12-15, Sam's Dec 14 asks): blank course descriptions and Not complete yet.** **LIVE (#4816):** the re-mints never carried a description, so every card in `kb/coci_minted_courses.json` read null; `kb/_card_descriptions.py` fills a blank card from its members' COCI CatalogDescription (the most common text; on a tie the longest under 1,000 characters from an active course; confidence 95), `_zband_retire_apply.py`, `_remint_apply.py` and `_row_audit.py` keep the field, and `commons-data-main.yml` runs the fill inside `rebuild()` (#4822 moves it there so a lost push race keeps it). 5,031 cards filled; 326 collected descriptions in `kb/reference/local_course_descriptions.json` (300 public, 26 not); 614 cards marked *No public catalog description found (legacy course)* at 0 (`legacy_no_public_description`); the to-do counts a card only when no member has a description: 5,303 before, 537 after (target about 441; the rest wait on reads). **HELD by the sandbox network:** the 164 public outlines (119 currIQunet, 11 Grossmont, the SDCCE 2011-12 PDF) and the 5-row Peralta sample, flagged `public_outline_found_not_read`, two hunt rows in `kb/reference/area_hunt_seeds.json` (recheck 2026-12-16); NOCE `noce_catalog_archive_not_read`. **LIVE (#4818):** the Collect card splits Not complete yet into still to pass, collected with a gap and set aside; the next census fills it. **NEXT:** #4822 through COBIx; read the outlines and the Peralta sample from a runner; check the to-do reads about 537 after the daily run.
+
+**Learned.** A field a re-mint does not name is a field the re-mint deletes: `_zband_retire_apply.py` and
+`_remint_apply.py` built each card from a fixed key list, so `description` read null on all 5,303 cards while 12,512
+local courses held the text in COCI. The fix lives where the card is built, and `_row_audit.py` now keeps the field, so
+the next re-mint cannot drop it again. Counting a card blank only when no member has a description took the to-do from
+5,303 to 537 without one fetch. A fill staged once before a retry loop is lost on the loop's `git reset --hard`; it
+runs inside `rebuild()` (#4822).

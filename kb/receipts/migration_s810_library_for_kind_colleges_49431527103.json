@@ -17,5 +17,10 @@
  "status": 201,
  "response": "[]",
  "ledger_status": 201,
- "ledger_response": "[]"
+ "ledger_response": "[]",
+ "live_check": {
+  "at": "2026-12-15",
+  "by": "S811 SkyPlover (Supabase MCP)",
+  "result": "cpl_library_for_ck accepts 'colleges' (constraint definition read after the apply)"
+ }
 }

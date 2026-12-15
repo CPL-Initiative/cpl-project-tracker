@@ -1206,3 +1206,14 @@ low-risk `library.js` change out of the Edge Function's high-risk review.
 **A flag inferred from free text needs the evidence it names.** COBIx's note 2 on #4811: `docHasQuiz` also read the
 brief's own words, so *"Quiz: keep it"* set keep-quiz with no quiz in any document, and the checker then demanded a quiz
 part that could not exist (a 502 loop). Infer a document fact only from the documents, and fall back to off.
+
+## S811 SkyPlover (2026-12-15): the sidebar, the kept quiz and Edit text, live
+
+- #4812 (the drafting sidebar), #4814 (a kept quiz reads only the documents; with none, the quiz is off) and #4815
+  (Edit text) merged; `library-revise-draft` deployed (cpl-chat-deploy run 49436206168). COBIx probed Edit text with
+  12 script payloads; the sanitizer kept the page's own scripts and let none through.
+- A live read shows `cpl_library_for_ck` accepts `'colleges'` (#4809's migration); it is on the receipt.
+- `npm run a11y` passes on `cobi:library` and the library-cards and library-list views, light and dark. The *Open
+  Version 2* link at about 9px did not reproduce. Left: the human accessibility review.
+- **Learned:** a flag inferred from free text must read only the documents it names: a brief line saying *"Quiz:
+  keep it"* turned on a kept quiz with no quiz to keep, and the check looped a 502 *Try again*.
