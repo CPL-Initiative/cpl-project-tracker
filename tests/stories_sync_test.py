@@ -202,9 +202,12 @@ check("the manager's hero caption says what the sync does (S814): saved changes 
       and "A story set to Published reaches them" not in tab)
 
 wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
-check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch previews by default",
+# A hand run writes by default (S815): the form's default was preview, so a run Sam started by hand to carry a saved
+# change wrote nothing. Preview stays a choice.
+check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch writes by default and preview is a choice",
       "workflow_dispatch" in wf and "cron: '23 * * * *'" in wf and "refs/heads/main" in wf
-      and "environment: live-counts" in wf and "default: preview" in wf)
+      and "environment: live-counts" in wf and 'default: "on"' in wf and "default: preview" not in wf
+      and 'options: ["on", preview]' in wf)
 check("the workflow writes only on mode=on or the hourly run",
       "--write" in wf and wf.count("github.event_name == 'schedule' || inputs.mode == 'on'") == 2
       and "github.event_name != 'schedule' && inputs.mode != 'on'" in wf)
