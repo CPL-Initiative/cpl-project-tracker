@@ -181,6 +181,9 @@ async function build(opts) {
     const x = {
       id: it.key, name: it.name, pillar: it.pillar, wave: !!it.wave, card: F.jobCard(it), metric: it.metric, n: it.n,
       list: it.cobi ? "cobi" : "sam", list_n: n,
+      /* The rank the page sorts by, recomputed on every build (COBIx's audit, Dec 15; S812): what the job frees, in course
+         equivalents, times its readiness; pin marks the Next big move. */
+      rank: it.rank ? JSON.parse(JSON.stringify(it.rank)) : null,
       to: it.to || "#commons/jobs/" + it.key, owner: it.owner, recheck: it.recheck,
       pillars: JSON.parse(JSON.stringify(F.jobStates(it))), next_need: F.nextNeed(it),
       needs_sam: needsSam(it),

@@ -221,6 +221,18 @@ el2 = dict(el)
 el2[("E College 4", "E 4")] = {"credit": True, "carrier": True}
 check("(10) under 5 eligible colleges, the M-ID leaves the pool", "ECON M9010" not in mmr.classify(em, ecmp, key_of, lambda c: c, voice, sims, {}, el2))
 
+# (12) the ready set against the pinned list (COBIx's audit, Dec 15; S812): a ready id off the list is a second-pass
+#      candidate, a pinned id no longer ready is counted, and a missing list reads None, never zero.
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    os.makedirs(os.path.join(tmp, "kb", "reference"))
+    json.dump({"_pinned_on": "2026-12-09", "mids": [{"id": "A M1"}, {"id": "B M2"}, {"id": "C M3"}]},
+              open(os.path.join(tmp, mmr.PINNED), "w"))
+    g = mmr.pinned_gap(["B M2", "C M3", "D M4", "E M5"], tmp)
+    check("(12) the pinned gap: 2 ready not pinned, 1 pinned not ready, the date and the new ids",
+          g == {"on": "2026-12-09", "count": 3, "ready_not_pinned": 2, "pinned_not_ready": 1, "ready_not_pinned_ids": ["D M4", "E M5"]})
+    check("(12) no pinned list reads None", mmr.pinned_gap(["A M1"], os.path.join(tmp, "none")) is None)
+
 # (9) the committed file's shape, when it is on file (main builds it after the nightly compare).
 path = os.path.join(ROOT, mmr.OUT)
 if os.path.exists(path):

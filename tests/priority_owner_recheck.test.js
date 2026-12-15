@@ -69,8 +69,10 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   check("(1) ⭐ every job names an owner and a dated recheck", items.length > 10 && items.every((it) => it.owner && DATE.test(it.recheck || "")),
     items.filter((it) => !it.owner || !DATE.test(it.recheck || "")).map((it) => it.key));
   const by = Object.fromEntries(items.map((it) => [it.key, it]));
-  check("(2) ⭐ Sources COBI cannot read, COR no source found yet and the stuck outlines are COBI's, rechecked by 2026-12-09 or their rows' own date",
-    by.hunts.owner === "COBI" && by.cor.owner === "COBI" && by.stuck.owner === "COBI" && by.cor.recheck === "2026-12-09" && by.stuck.recheck === "2026-12-09"
+  /* The shared recheck is computed, never typed (COBIx's audit, Dec 15; S812): the first Monday after the data day. */
+  const RC = F.jobRecheck(M), isMon = new Date(RC + "T00:00:00Z").getUTCDay() === 1;
+  check("(2) ⭐ Sources COBI cannot read, COR no source found yet and the stuck outlines are COBI's, rechecked on the computed Monday or their rows' own date",
+    isMon && by.hunts.owner === "COBI" && by.cor.owner === "COBI" && by.stuck.owner === "COBI" && by.cor.recheck === RC && by.stuck.recheck === RC
       && by.hunts.recheck === "2999-01-03", [by.hunts, by.cor, by.stuck].map((it) => it.owner + " " + it.recheck));
   check("(2) a curation row is the CPL curator's, a role and never a name", ["held", "nosubj", "exhibit", "titles", "doubt", "decision-0"].every((k) => by[k] && /^CPL curator$/.test(by[k].owner)));
 

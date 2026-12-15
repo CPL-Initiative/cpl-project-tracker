@@ -316,7 +316,15 @@
     }
     var left = open.reduce(function (s, r) { return s + r.remaining; }, 0);
     var need = day != null && day > lastN ? left / (day - lastN) : null;
-    return { day: day, lastN: lastN, fromN: fromN, refs: refs, undated: undated, last: last, days: days, need: need, left: left,
+    /* The phase date's burndown (S812, COBIx's audit of Dec 15): the four dated references summed, done over the last 14
+       days, retired done work out of both sides, new and reopened items shown as added, and the ratchet. A counting-change
+       day adds nothing to done. */
+    var burn = PRG().burndown(CUR_REFS.filter(function (R) { return !R.credit; }).map(function (R) {
+      var S = {}, U = {};
+      dayKeys.forEach(function (d) { var x = v(dnum(d), R.key); if (x) { S[dnum(d)] = x[0]; U[dnum(d)] = x[1]; } });
+      return { S: S, U: U, still: function (n) { return !!curRule(n, R.key); } };
+    }), { shrinkIsDone: true });
+    return { day: day, lastN: lastN, fromN: fromN, refs: refs, undated: undated, last: last, days: days, need: need, left: left, burn: burn,
       why: thin.length ? "days" : undated.length ? "pace" : "" };
   }
 
@@ -542,14 +550,17 @@
        holds a count on MIN_DAYS of its days and the pace rises. Course SLOs and objectives wait on a readable count. */
     var counted = 0;
     if (R.fromN != null) for (var w = R.fromN + 1; w <= lastN; w++) if (byDay[w] != null) counted++;
-    var collectEta = { doneN: R.doneN != null && R.pace > 0 && counted >= MIN_DAYS ? R.doneN : null, counted: counted,
-      why: R.fromN == null || counted < MIN_DAYS ? "days" : !(R.pace > 0) ? "pace" : "" };
+    /* The date is the burndown's (S812, COBIx's audit of Dec 15): the 14-day done rate, with the ratchet. A target
+       already met is dated its day. */
+    var collectEta = { doneN: R.doneN != null && (R.left <= 0 || (R.rate > 0 && counted >= MIN_DAYS)) ? R.doneN : null, counted: counted,
+      why: R.left <= 0 ? "" : R.fromN == null || counted < MIN_DAYS ? "days" : !(R.rate > 0) ? "pace" : "" };
     var needPace = collectEta.doneN != null && collectEta.doneN > lastN ? R.left / (collectEta.doneN - lastN) : null;
     return {
       lastN: lastN, written: PR.written_at || "", commonsAt: (C && C.written_at) || "",
       /* The moment of the last census (the harvest-gap census's live read), for "last census Nov 29, 3:24 PM PT". */
       censusAt: stampMs((D && D.census_live && D.census_live.at) || (D && D.live && D.live.read_at)),
       collectEta: collectEta, needPace: needPace, curation: curation(HIST), spendRead: !!SPEND,
+      outcomeBurns: PRG().outcomeBurns ? PRG().outcomeBurns(HIST) : null,
       cdc: cdcModel(D, collectEta),
       /* Catalog Fixes (item 2): the colleges with no collected catalog, from the same file College Data Collection reads. */
       catalogNeed: ((D && Array.isArray(D.colleges)) ? D.colleges : []).filter(function (c) { return c && !c.harvested; })
@@ -557,6 +568,7 @@
       coverage: COV,
       programs: { complete: progNow ? progNow.complete : R.complete, gapsNoted: progNow ? progNow.gapsNoted : R.gapsNoted || 0, active: R.active || pr.active, target: R.target, setAside: R.setAside, tail: R.tail || 0, share: R.share,
         left: progNow ? progNow.left : R.left, from: progNow ? "census" : "headline", gain: R.gain, pace: R.pace,
+        rate: R.rate, done14: R.done14, added14: R.added14, retired14: R.retired14, removed14: R.removed14, held: R.held,
         fromN: R.fromN, exact: R.exact, doneN: R.doneN, lowN: R.lowN, prevN: R.prevN,
         round: programsRound(PR),
         gap: pr.failing, unread: pr.unread,
@@ -705,7 +717,7 @@
       line,
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       p(["Workspace to collect, curate, and connect common datasets: catalogs with program and course requirements, PLOs, SLOs, objectives, and attributes; CPL credentials and exhibits with credit recommendations and skills; and connections to the related datasets and platforms needed to clarify paths, in one integrated statewide view."], "cmn-lede"),
-      p(["Every date below is estimated from the last 7 days’ pace. Each is a projection, not a promise."], "cmn-sub")
+      p(["Every date below is estimated from the work done in the last 14 days. A date never moves later on a day work was finished and nothing was added. Each is a projection, not a promise."], "cmn-sub")
     ]);
   }
 
@@ -718,8 +730,10 @@
       + "The target is every Active program in its college’s current catalog: " + fmt(P.active) + " minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm (no current catalog prints them), " + fmt(P.target + (P.tail || 0)) + (P.tail ? ". The tail is set aside from the target too and counted beside it: the " + fmt(P.tail) + " programs the gap census still lists, with no course list in the state’s file or no page found (set December 13, 2026). That leaves a target of " + fmt(P.target) + ", and " + pct1(P.share) + " of Active programs are collected, complete or with a gap noted" : "") + ", so about " + fmt(P.left) + " are left. "
       + (P.gain == null ? "The daily count holds no week to measure a pace from. "
         : fmt(P.gain) + " more were collected from " + monthDay(P.fromN) + " to " + monthDay(M.lastN) + " (about " + fmt(Math.round(P.pace)) + " a day), counted on " + E.counted + " of those 7 days. ")
-      + (E.doneN == null ? "The date reads TBA when that week holds a count on fewer than " + MIN_DAYS + " days, or when the count did not rise. "
-        : "At that pace this target finishes in about " + fmt(Math.floor(P.exact)) + " days, on " + dayRange(P.lowN, P.doneN) + (P.lowN !== P.doneN ? "; this page uses " + longDate(P.doneN) : "") + ". ")
+      + (P.done14 == null ? "" : "The date reads the last 14 days instead: " + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added to the target and " + fmt(P.removed14 || 0) + " set aside from it, so new scope shows as added and never as slipping work. ")
+      + (P.left <= 0 ? "The target is met. "
+        : E.doneN == null ? "The date reads TBA when the last 14 days hold too few counts, or when nothing was collected in them. "
+        : "At " + fmt(Math.round(P.rate)) + " a day this target finishes on " + longDate(P.doneN) + (P.held ? "; the date holds at the earlier day because work finished and nothing was added" : "") + ". ")
       + "Programs that appear only in the Chancellor’s Office curriculum inventory are optional cleanup, not part of this date. "
       + "Course student learning outcomes (SLOs) and course objectives join the date once the count of courses that can be read automatically exists; until then they do not set it. "
       + (P.prevN == null ? "" : "The pace of the 7 days before would put program records at " + longDate(P.prevN) + ".");
@@ -761,8 +775,8 @@
     var P = M.programs, E = M.collectEta, Q = M.curation;
     function sd(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
     var colFull = P.left === 0 && P.tail ? "Programs are at their target: " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.active) + " Active programs collected (" + pct1(P.share) + "), complete or with a gap noted; the tail of " + fmt(P.tail) + " is set aside."
-      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.pace)) + " a day."
-      : E.why === "pace" ? "TBA: Active programs collected did not rise over the last 7 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.";
+      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate (" + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added)."
+      : E.why === "pace" ? "TBA: no Active program was collected in the last 14 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.";
     var undated = (Q.undated || []).map(function (r) { return r.name; }).join(", ");
     var curFull = Q.day != null ? (Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day." : "Every reference is complete.")
       : Q.why === "file" ? "TBA: the daily series of the Commons references could not be read." : Q.why === "days" ? "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."
@@ -771,15 +785,15 @@
     function r(n) { return n == null ? "TBA" : fmt(Math.round(n)); }
     var slope = cs.slope == null ? "TBA" : (cs.slope >= 0 ? "+" : "") + (Math.round(cs.slope * 10) / 10).toFixed(1) + "/d";
     var colStrip = E.doneN != null ? [
-      [["Left", fmt(P.left)], ["Pace", r(P.pace) + "/d"], ["7d", r(cs.p7)], ["Need", r(cs.need)], ["Trend", slope]],
-      [["Left", fmt(P.left)], ["Pace", r(P.pace) + "/d"], ["7d", r(cs.p7)], ["Need", r(cs.need)], ["Trend", slope]],
-      [["Left", fmt(P.left)], ["Pace", r(P.pace)], ["7d", r(cs.p7)], ["Need", r(cs.need)], ["", slope, "Trend"]]]
+      [["Left", fmt(P.left)], ["Done 14d", fmt(P.done14 || 0)], ["Added", fmt(P.added14 || 0)], ["14d", r(P.rate) + "/d"], ["7d", r(cs.p7)], ["Need", r(cs.need)]],
+      [["Left", fmt(P.left)], ["Done", fmt(P.done14 || 0)], ["Added", fmt(P.added14 || 0)], ["14d", r(P.rate) + "/d"], ["7d", r(cs.p7)]],
+      [["Left", fmt(P.left)], ["Done", fmt(P.done14 || 0)], ["Added", fmt(P.added14 || 0)], ["14d", r(P.rate)]]]
       : [[["Left", fmt(P.left)], ["7d", r(cs.p7)], ["Trend", slope]]];
     var crs = undated.replace("credit-recommendation wordings", "CR wordings");
     var curStrip = QC.dateN != null ? [
-      [["Left", fmt(QC.left)], ["Pace 30d", r(QC.p30) + "/d"], ["7d", r(QC.p7)], ["Need", r(QC.need)]],
-      [["Left", fmt(QC.left)], ["30d", r(QC.p30) + "/d"], ["7d", r(QC.p7)], ["Need", r(QC.need)]],
-      [["Left", fmt(QC.left)], ["30d", r(QC.p30)], ["7d", r(QC.p7)], ["Need", r(QC.need)]]]
+      [["Left", fmt(QC.left)], ["Done 14d", fmt(QC.done14)], ["Added", fmt(QC.added14)], ["14d", r(QC.p14) + "/d"], ["7d", r(QC.p7)], ["Need", r(QC.need)]],
+      [["Left", fmt(QC.left)], ["Done", fmt(QC.done14)], ["Added", fmt(QC.added14)], ["14d", r(QC.p14) + "/d"], ["7d", r(QC.p7)]],
+      [["Left", fmt(QC.left)], ["Done", fmt(QC.done14)], ["Added", fmt(QC.added14)], ["14d", r(QC.p14)]]]
       : Q.day != null ? [[["Left", Q.last ? fmt(Q.last.remaining) : "0"], ["Pace", Q.last ? r(Q.last.pace) + "/d" : ""], ["Trend", r(qs.trendNow) + "/d"]]]
       : [[["Idle 7d", undated], ["Last", r(qs.last)], ["Trend", r(qs.trendNow) + "/d"]],
          [["Idle 7d", crs], ["Last", r(qs.last)], ["Trend", r(qs.trendNow) + "/d"]],
@@ -806,7 +820,7 @@
       if (btn) { line.appendChild(document.createTextNode(" ")); line.appendChild(btn); }
       return line;
     }
-    var t1 = titleLine(cc, "Collect Progress", E.doneN, colFull, colStrip[0]), t2 = titleLine(qc, "Curate Progress", QC.dateN != null ? QC.dateN : Q.day, QC.dateN != null ? "Date from the summed 30-day pace: " + fmt(QC.left) + " left at the 30-day average of " + r(QC.p30) + " items a day. " + curFull : curFull, curStrip[0]);
+    var t1 = titleLine(cc, "Collect Progress", E.doneN, colFull, colStrip[0]), t2 = titleLine(qc, "Curate Progress", QC.dateN != null ? QC.dateN : Q.day, QC.dateN != null ? "Date from the last 14 days: " + fmt(QC.done14) + " curated, " + fmt(QC.added14) + " added, " + fmt(QC.left) + " left at " + r(QC.p14) + " items a day. " + curFull : curFull, curStrip[0]);
     /* A dense stat row per line (Sam, 8:46 PM PT): real figures only, blank where none exists. */
     function spark(vals, cap) {
       var n = vals.length, mx = 1; vals.forEach(function (v) { if (v != null) mx = Math.max(mx, cap != null ? Math.min(v, cap) : v); });
@@ -824,7 +838,12 @@
     var sloLastN = TW.length ? TW[TW.length - 1].n : null, slo30 = sloV.length ? sloV.reduce(function (s, d) { return s + d.v; }, 0) / sloV.length : null;
     var sloTrend = sloT ? Math.max(0, sloT.at(sloD.length - 1)) : null;
     var sloNeed = Co.sloLeft != null && sloLastN != null && E.doneN != null && E.doneN > sloLastN ? Co.sloLeft / (E.doneN - sloLastN) : null;
-    var sloEta = Co.sloLeft != null && sloLastN != null && slo30 > 0 ? sloLastN + Math.ceil(Co.sloLeft / slo30) : null;
+    /* The SLO and objective lane (S812, COBIx's audit of Dec 15): each its own burndown against the Active-program courses,
+       the 14-day done rate with the ratchet, so the fast lane shows its own date beside program records. */
+    var OB = M.outcomeBurns || {}, sloB = OB.slo, objB = OB.obj;
+    var sloEta = sloB && sloB.dateN != null ? sloB.dateN : Co.sloLeft != null && sloLastN != null && slo30 > 0 ? sloLastN + Math.ceil(Co.sloLeft / slo30) : null;
+    var objEta = objB && objB.dateN != null ? objB.dateN : null;
+    var objNeed = Co.objLeft != null && sloLastN != null && E.doneN != null && E.doneN > sloLastN ? Co.objLeft / (E.doneN - sloLastN) : null;
     /* Curate ETA's collected share: settled of total over the four references' pairs (the same pairs behind Left). */
     var curSet = 0, curOf = 0; (QC.refs || []).forEach(function (q) { curSet += q.settled; curOf += q.of; });
     var curShare = curOf > 0 ? curSet / curOf : null;
@@ -850,6 +869,9 @@
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ SLOs", function () { cc._open && cc._open("courses"); })]), el("td", null, [spark(TW.map(function (q) { return q.slo; }))]),
           td(lastP.slo == null ? "" : "+" + fmt(lastP.slo)), td(M.slo7 && M.slo7.pace != null ? r(M.slo7.pace) + "/d" : ""), td(sloTrend == null ? "" : r(sloTrend) + "/d"), td(sloNeed == null ? "" : r(sloNeed) + "/d"), td(Co.sloLeft == null ? "" : fmt(Co.sloLeft)),
           el("td", null, Co.active > 0 && Co.slo != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.slo) + " of " + fmt(Co.active) + " courses in Active programs have SLOs" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.slo / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.slo / Co.active * 100) + "%"])] : []), td(sloEta == null ? "" : sd(sloEta), "cmf-eta-cell")]),
+        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ objectives", null)]), el("td", null, [spark(TW.map(function (q) { return q.obj; }))]),
+          td(lastP.obj == null ? "" : "+" + fmt(lastP.obj)), td(objB && objB.done7 != null ? r(objB.done7 / 7) + "/d" : ""), td(""), td(objNeed == null ? "" : r(objNeed) + "/d"), td(Co.objLeft == null ? "" : fmt(Co.objLeft)),
+          el("td", null, Co.active > 0 && Co.obj != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.obj) + " of " + fmt(Co.active) + " courses in Active programs have objectives" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.obj / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.obj / Co.active * 100) + "%"])] : []), td(objEta == null ? "" : sd(objEta), "cmf-eta-cell")]),
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Curate ETA", function () { qc._open && qc._open("items"); })]), el("td", null, [spark((Q.days || []).map(function (d) { return d.v; }), qs.axMax)]),
           td(qs.last == null ? "" : fmt(qs.last) + (qs.lastBar ? "*" : "")), td(QC.p7 == null ? "" : r(QC.p7) + "/d"), td(qs.trendNow == null ? "" : r(qs.trendNow) + "/d"), td(QC.need == null ? "TBA" : r(QC.need) + "/d"), td(QC.left == null ? "" : fmt(QC.left)), el("td", null, bar(curShare, fmt(curSet) + " of " + fmt(curOf) + " settled across the four references")), td(QC.dateN == null ? "TBA" : sd(QC.dateN), "cmf-eta-cell")])
       ])]);
@@ -1187,18 +1209,21 @@
     var last7 = Q.days.slice(-7), c7ok = last7.every(function (d) { return d.vp != null; }), c7 = c7ok ? last7.reduce(function (s, d) { return s + d.vp; }, 0) / 7 : null;
     var ruleDays = Q.days.filter(function (d) { return d.bar > 0; });
     var ruleWords = ruleDays.length ? " Counting-change days are drawn with an asterisk and stay out of the pace, the trend and the date: " + ruleDays.map(function (d) { return shortDay(d.n) + ", " + d.rule; }).join("; ") + "." : "";
-    var cLeft = typeof Q.left === "number" ? Q.left : null, cDate = cLeft != null && c30 > 0 ? Q.lastN + Math.ceil(cLeft / c30) : null;
+    /* The date is the burndown's (S812): the last 14 days' done rate, with the ratchet; the 30-day mean stays a figure. */
+    var QB = Q.burn, c14 = QB && QB.rate > 0 ? QB.rate : null;
+    var cLeft = typeof Q.left === "number" ? Q.left : null, cDate = QB && QB.lastN === Q.lastN && QB.dateN != null ? QB.dateN : null;
     var cNeed = cDate != null && cDate > Q.lastN ? cLeft / (cDate - Q.lastN) : null;
     var FIGC = dailyChart({ sfx: "-cur", days: Q.days, need: cNeed, future: cDate != null ? cDate - Q.lastN : 0, cost: false,
       panel: { path: "Phase 1 Dates / Curate", itemsTitle: "Curate ETA", words: {
         items: "Solid line. Exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside that day, summed.",
         need: cNeed != null ? "Dashed line, flat to the date: the daily pace the date needs (" + fmt(cLeft) + " left over " + fmt(cDate - Q.lastN) + " days)." : "Dashed line: TBA while the date is TBA, so it is not drawn.",
         trend: "Dotted line: the 30-day trend of items curated, continued to the date.",
-        date: cDate != null ? "Date: " + fmt(cLeft) + " left (exhibit titles, course cards and credit-recommendation wordings still open) at the 30-day average of " + fmt(Math.round(c30)) + " a day, all four references summed; the last 7 days average " + (c7 == null ? "TBA" : fmt(Math.round(c7))) + " a day." + ruleWords : ruleWords.trim() } }, axis: "Items curated a day", what: "items curated", none: "no count of curation",
+        date: cDate != null ? "Date: " + fmt(cLeft) + " left (exhibit titles, course cards and credit-recommendation wordings still open). In the last 14 days " + fmt(QB.done14) + " were curated, " + fmt(QB.added14) + " were added or reopened, and " + fmt(QB.retired14) + " done items were retired, which counts as neither; at " + fmt(Math.round(c14)) + " a day that is " + longDate(cDate) + (QB.held ? ", held at the earlier day because work finished and nothing was added" : "") + ". The 30-day average is " + (c30 == null ? "TBA" : fmt(Math.round(c30))) + " a day and the last 7 days " + (c7 == null ? "TBA" : fmt(Math.round(c7))) + "." + ruleWords : ruleWords.trim() } }, axis: "Items curated a day", what: "items curated", none: "no count of curation",
       solid: "Solid line: items curated that day", col: "Items curated",
       caption: function (a, b) { return "Items curated each day, " + a + " to " + b + ": exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside, summed."; } });
     FIGC._stats = (FIGC.querySelector(".cmf-plots") || {})._stats || {}; FIGC._open = (FIGC.querySelector(".cmf-plots") || {})._open;
-    FIGC._cur = { left: cLeft, p30: c30, p7: c7, dateN: cDate, need: cNeed, refs: Q.refs, lastN: Q.lastN };
+    FIGC._cur = { left: cLeft, p30: c30, p14: c14, p7: c7, dateN: cDate, need: cNeed, refs: Q.refs, lastN: Q.lastN,
+      done14: QB ? QB.done14 : null, added14: QB ? QB.added14 : null, retired14: QB ? QB.retired14 : null };
     return FIGC;
   }
   function dailyChart(o) {
@@ -1476,7 +1501,11 @@
     var hb = R.held_by;
     return { ready: R.ready, trigger: R.trigger, held: R.held, needsText: R.needs_text, onBar: R.on_the_bar, pool: R.pool,
       weak: hb.weak_agreement || 0, over: hb.over_merge || 0, split: hb.split || 0,
-      pending: Array.isArray(R.split_pending) ? R.split_pending.filter(function (x) { return x && x.mid; }) : [] };
+      pending: Array.isArray(R.split_pending) ? R.split_pending.filter(function (x) { return x && x.mid; }) : [],
+      /* The ready set against the pinned list the Dec 9 remint ran on (kb/_mid_mapped_readiness.py pinned_gap; S812). */
+      pinned: R.pinned && typeof R.pinned.ready_not_pinned === "number" && typeof R.pinned.pinned_not_ready === "number"
+        ? { on: R.pinned.on || "", count: R.pinned.count, notPinned: R.pinned.ready_not_pinned, notReady: R.pinned.pinned_not_ready,
+          ids: Array.isArray(R.pinned.ready_not_pinned_ids) ? R.pinned.ready_not_pinned_ids : [] } : null };
   }
   /* The check's lines (COBIx's follow-up on #4414, Dec 9, 01:33Z, section 4): the figure against the 300 trigger, the
      trigger line, the bar in words, the held line and the cushion line. */
@@ -1560,9 +1589,15 @@
   }
   /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
      visible reason, owner and recheck date; relayed by COBIx to S764). A row whose work is a person's curation is
-     Sam's; the rest are COBI's machine side. A row with no computed recheck takes JOB_RECHECK.
+     Sam's; the rest are COBI's machine side. A row with no computed recheck takes jobRecheck(M): the first Monday after
+     the newest data day the page read (COBIx's audit, Dec 15: a typed date went stale and showed a past recheck).
      tests/hunt_owner_recheck_test.py fails a row drawn without both. */
-  var JOB_RECHECK = "2026-12-09";
+  function jobRecheck(M) {
+    var n = Math.max(M && M.lastN || 0, M && M.commonsAt ? dnum(M.commonsAt) : 0);
+    if (!(n > 0)) n = dnum(new Date().toISOString());
+    var dow = (n + 4) % 7;   /* day 0, Jan 1 1970, was a Thursday; Sunday is 0 */
+    return dstr(n + ((8 - dow) % 7 || 7));
+  }
   /* The person's part of a job names the role, never a person (2026-12-14): the same words for every viewer. */
   var CURATOR = "CPL curator";
   var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator",
@@ -1685,7 +1720,7 @@
     return out;
   }
   function jobItems(M, N, opts) {
-    var items = [];
+    var items = [], JOB_RECHECK = jobRecheck(M);
     function add(o) { if (o) items.push(o); }
     var C = M.cdc, Cl = M.colleges || {}, P = M.programs || {}, LT = M.localTitles, E = M.exhibits || {}, B = M.building || {};
     var CV = M.coverage, CVs = CV && CV.split && CV.split.catalog && CV.split.outlines && CV.split.catalog.needed != null ? CV.split : null;
@@ -1752,7 +1787,7 @@
         holds: "A college leaves once its outlines load." });
     }
     var HU = M.hunts;
-    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
+    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, frees: HU.frees, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
       metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" +
         (HU.due ? " (" + HU.dueBy + ")" : "") +
         /* The row's recheck is the one date on it (S770: the line said "now set for Dec 9" beside a Dec 4 recheck); the
@@ -1843,7 +1878,7 @@
     /* A ruled M-ID leaves the count (foldretireSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
     var FR = FO && FO.emptied.length ? foldretireSplit(FO, M.foldretire || null) : null;
     if (FR) add({ key: "foldretire", pillar: "Curate", n: FR.open.length, to: "#coci-lookup/courses",
-      name: "M-IDs the C-ID pattern folds emptied", recheck: "2026-12-09",
+      name: "M-IDs the C-ID pattern folds emptied",
       metric: plural(FR.open.length, "M-ID", "M-IDs") + " with no member left, to retire"
         + (FR.ruled.length ? "; acted on " + fmt(FR.ruled.length) + " more: " + capNames(FR.ruled.map(function (x) { return x.mid + " " + actDay(x.r.date || x.r.at); })) : ""),
       counted: "kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of " + (FO.asOf || "its build") + "): " + fmt(FO.folded) + " courses folded from " + fmt(FO.shrunk) + " M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live)",
@@ -1854,7 +1889,7 @@
     /* A ruled course leaves the count (foldlookSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
     var FL = FO && FO.flagged.length ? foldlookSplit(FO, M.foldlook || null) : null;
     if (FL) add({ key: "foldlook", pillar: "Curate", n: FL.open.length, to: "#coci-lookup/courses",
-      name: "C-ID pattern folds a person flagged", recheck: "2026-12-09",
+      name: "C-ID pattern folds a person flagged",
       metric: plural(FL.open.length, "course", "courses") + " to fold or keep"
         + (FL.ruled.length ? "; acted on " + fmt(FL.ruled.length) + " more: " + capNames(FL.ruled.map(function (x) { return x.row.college + " " + x.row.course + " " + actDay(x.r.date || x.r.at); })) : ""),
       counted: "kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded; kb/reference/foldlook_rulings.json, less each course a person ruled on since (read live)",
@@ -1866,7 +1901,7 @@
        (COBIx's review of #4101): kb/_mid_readiness.py writes the count and up to 3 examples from load_members. */
     var FN = M.foldsNotApplied;
     if (FN && FN.n > 0) add({ key: "foldstale", pillar: "Curate", n: FN.n, to: "#coci-lookup/courses",
-      name: "C-ID pattern folds not applied", owner: "COBI", recheck: "2026-12-09",
+      name: "C-ID pattern folds not applied", owner: "COBI",
       metric: plural(FN.n, "fold", "folds") + " whose course left its M-ID",
       counted: "kb/status/mid_readiness.json folds_not_applied (kb/_mid_outcomes_compare.py load_members over kb/reference/cid_pattern_folds.json)",
       first: (FN.examples || []).map(function (x) { return x.college + " " + x.course + " (" + x.from_mid + " to " + x.target + "): " + x.why; }).join("; ") + ".",
@@ -1896,10 +1931,53 @@
       holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way.",
       x: SIopen.length,
       cobiLine: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + "); you ruled each, " + waitsOn("signin", SI.map(function (r) { return r.college; })) });
-    items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; it.cobi = !awaitingSam(it); });
-    /* The order the list was built in is the order: wave first, then each pillar in turn. */
+    /* Next big move (COBIx's audit, Dec 15; S812): a milestone already met and not yet acted on is pinned first. The
+       mapped remint's trigger is met, and the ready M-IDs off the list pinned for the Dec 9 remint are the second pass. */
+    var MR = M.mapped, MP = MR && MR.pinned;
+    if (MR && MR.ready >= MR.trigger && MP && MP.notPinned > 0) add({ key: "remint", pin: true, pillar: "Curate", n: MP.notPinned, to: "#coci-lookup/courses",
+      name: "Next big move: the second mapped remint", owner: "CPL curator (pulls the trigger; COBI runs the re-mint playbook)",
+      metric: fmt(MR.ready) + " M-IDs ready against the trigger of " + fmt(MR.trigger) + "; " + plural(MP.notPinned, "ready M-ID is", "ready M-IDs are")
+        + " not on the list pinned " + (MP.on ? longDay(MP.on) : "for the first remint") + ", and " + fmt(MP.notReady) + " of the " + fmt(MP.count) + " pinned no longer pass",
+      counted: "kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json",
+      first: MP.ids.length ? MP.ids.slice(0, 3).join(", ") + "." : "The ready M-IDs off the pinned list.",
+      rule: "Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.",
+      holds: "A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted." });
+    var W = rankWeights(M);
+    items.forEach(function (it, i) {
+      it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; it.cobi = !awaitingSam(it);
+      it.rank = rankOf(it, W);
+    });
+    /* The order is the rank, recomputed on every build: a pinned milestone first, then what a job frees times how ready
+       it is to act on; a tie keeps the order the list is built in (the wave, then each pillar). */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
-    return items.sort(function (a, b) { return band(a) - band(b) || a.i - b.i; });
+    return items.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.rank.score - a.rank.score || band(a) - band(b) || a.i - b.i; });
+  }
+  /* The rank (COBIx's audit of Dec 15, 2026; S812): what a job frees, in course equivalents, times its readiness. The
+     unit is what the job's count counts; its size in courses is computed from the files the page already read, and a
+     unit with no measured size counts 1. Readiness: a ruling a curator can make now 1 (the job is on the ruling list),
+     COBI is on it 0.5, a college or another outside hand 0.2. */
+  var RANK_UNIT = { held: "course", hunt: "course", hunts: "course", foldlook: "course", catalogs: "college", cor: "college", stuck: "college",
+    topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", owed: "M-ID", remint: "M-ID" };
+  var RANK_OUTSIDE = { terms: true, signin: true };
+  function rankWeights(M) {
+    var act = (M.courses || {}).active, cols = M.allColleges || (M.colleges || {}).total, progs = (M.programs || {}).active,
+      LT = M.localTitles, cards = (M.cards || {}).total;
+    return { course: 1, college: act > 0 && cols > 0 ? act / cols : 1, program: act > 0 && progs > 0 ? act / progs : 1,
+      item: 0.25,   /* the four catalog-data fields of one course */
+      code: LT && LT.courses > 0 && LT.codes > 0 ? LT.courses / LT.codes : 1, "M-ID": act > 0 && cards > 0 ? act / cards : 1 };
+  }
+  function rankOf(it, W) {
+    var unit = RANK_UNIT[it.key] || null, n = it.key === "hunts" && it.frees > 0 ? it.frees : it.n || 0, w = unit && W[unit] || 1;
+    var ready = it.cobi ? 0.5 : it.external || RANK_OUTSIDE[it.key] ? 0.2 : 1;
+    return { unit: unit, n: n, weight: Math.round(w * 100) / 100, courses: Math.round(n * w), ready: ready, score: Math.round(n * w * ready), pin: !!it.pin };
+  }
+  function rankWords(it) {
+    var R = it.rank;
+    if (!R) return "";
+    var u = R.unit === "course" ? "" : R.unit ? " " + (R.n === 1 ? R.unit : R.unit + "s") : "";
+    var frees = R.unit && R.unit !== "course" ? fmt(R.n) + u + ", about " + plural(R.courses, "course", "courses") : R.unit === "course" ? plural(R.n, "course", "courses") : fmt(R.n);
+    var who = R.ready === 1 ? "a ruling a curator can make now" : R.ready === 0.2 ? "waits on an outside hand" : "COBI is on it";
+    return (R.pin ? "Next big move. " : "") + "Ranked by what it frees: " + frees + "; " + who + ".";
   }
   /* The note a person pastes into COBI's chat for one job: the job, its metric, the view, how it was counted, where to
      start, what Sam can rule on, and what holds. */
@@ -2076,6 +2154,7 @@
         el("div", { cls: "cmf-job-m cmf-job-more", text: it.metric }),
         liveFailEl(it.liveFail, "cmf-job-more"),
         el("div", { cls: "cmf-job-o cmf-job-more", "data-owner": it.owner || "", "data-recheck": it.recheck || "", text: "Owner: " + it.owner + " · recheck " + it.recheck }),
+        el("div", { cls: "cmf-job-r cmf-job-more", "data-score": it.rank ? String(it.rank.score) : "", text: rankWords(it) }),
         /* The three pillar marks replace the single pillar tag (COBIx's Priority List marks note, 2026-12-02). */
         el("div", { cls: "cmf-job-tags cmf-job-more" }, pillarMarks(jobStates(it), "cmf-mark cmf-job-mark").concat([
           it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null]).filter(Boolean)),
@@ -3731,7 +3810,7 @@
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
     stuck: "colleges", catalogdata: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
-    foldretire: "courses", foldlook: "courses", foldstale: "courses" };
+    foldretire: "courses", foldlook: "courses", foldstale: "courses", remint: "courses" };
   /* Acts filed under a key that is never a Priority List job, and the card that carries them: the statewide Replace
      (rulings_waiting.json job "statewide") belongs on the Subjects card. Read only by cardActs. */
   var ACT_CARD = { statewide: "subjects" };
@@ -4146,7 +4225,7 @@
         stages: {
           Collect: [
             { ref: "target", name: "A complete record for every program in the target", fig: figOf(P.complete, " of about " + fmt(P.target)), meter: meterOf(P.complete, P.target, "in the target complete"),
-              line: "About " + fmt(P.left) + " left" + (P.doneN == null ? "; the date reads TBA." : " at about " + fmt(Math.round(P.pace)) + " a day: " + longDate(P.doneN) + ", estimated."),
+              line: P.left <= 0 ? "The target is met." : "About " + fmt(P.left) + " left" + (P.doneN == null ? "; the date reads TBA." : " at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate: " + longDate(P.doneN) + ", estimated."),
               act: [["The programs list", "#program-requirements/list"], ["College Data Collection", "#collect"]] },
             { ref: "record", name: "A record for every Active program", fig: figOf(P.unread, " with no record yet"),
               line: fmt(P.unread) + " Active programs have no record yet; each college’s catalog read adds them.",
@@ -5579,7 +5658,7 @@
     ".cmf-pill { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; padding:1px 6px; border-radius:2px; }",
     ".cmf-pill-collect { background:var(--cmn-pill-bg); color:var(--cmn-pill-fg); } .cmf-pill-curate { background:var(--cmn-ask-bg); color:var(--cmn-ask-fg); } .cmf-pill-connect { background:var(--cmn-done-bg); color:var(--cmn-done-fg); }",
     ".cmf-job-w { font-size:.8rem; font-weight:600; color:var(--cmn-ask-label); }",
-    ".cmf-job-v, .cmf-job-o { font-size:.78rem; color:var(--cmn-muted); }",
+    ".cmf-job-v, .cmf-job-o, .cmf-job-r { font-size:.78rem; color:var(--cmn-muted); }",
     /* COBI is working on (Clarity, 2026-12-07): under the numbered list, a real button 44px tall in normal-weight blue at
        body size; its rows unnumbered, the job name the one link in each, nothing shown on hover alone. */
     ".cmf-cobi { margin-top:6px; padding-top:8px; border-top:1px solid var(--cmn-line); }",
@@ -5839,7 +5918,7 @@
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
