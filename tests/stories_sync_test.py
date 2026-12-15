@@ -107,6 +107,25 @@ check("Hidden, consent Declined and consent Withdrawn still remove, whatever the
 cn2, cch2 = S.plan(cn, crows, photo_on_disk=lambda k: True)
 check("a second run over the same not-Published row changes nothing", cch2 == [] and cn2 == cn, cch2)
 
+# A row someone is still writing never blanks a public headline or story (COBIx on #4845).
+bpage = [entry("mid", head="A public headline.", story="A public story."), entry("pub", head="Old."),
+         entry("clr", quote="An old quote.")]
+brows = [row("mid", status="Needs a look", headline="", story="   ", quote="A new quote."), row("pub", headline=""),
+         row("clr", status="Draft", quote="")]
+bheld = []
+bn, bch = S.plan(bpage, brows, photo_on_disk=lambda k: True, held=bheld)
+bby = {c["k"]: c for c in bch}
+check("a not-Published row with a blank headline or story keeps the page's words, and its other edits carry",
+      bn[0]["head"] == "A public headline." and bn[0]["story"] == "A public story." and bn[0]["quote"] == "A new quote."
+      and bby["mid"]["fields"] == ["quote"], (bn[0], bby.get("mid")))
+check("the kept fields are named for the log and the receipt",
+      bheld == [{"k": "mid", "fields": ["head", "story"], "status": "Needs a look"}], bheld)
+check("a Published row's blank headline still carries, as before", bn[1]["head"] == "" and bby["pub"]["fields"] == ["head"])
+check("a cleared quote on a not-Published row still carries: only the headline and story are held",
+      bn[2]["quote"] == "" and bby["clr"]["fields"] == ["quote"], bby.get("clr"))
+bn2, bch2 = S.plan(bn, brows, photo_on_disk=lambda k: True, held=[])
+check("a second run over the held row changes nothing", bch2 == [] and bn2 == bn, bch2)
+
 tbd = S.from_row(row("tbd", units=None, units_label="Units: TBD"), entry("tbd", units=None, unitsLabel="Units: TBD"))
 check("units TBD stays null with its label", tbd["units"] is None and tbd["unitsLabel"] == "Units: TBD")
 
