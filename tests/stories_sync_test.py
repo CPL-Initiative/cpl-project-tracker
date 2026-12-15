@@ -2,7 +2,8 @@
 """The sync from cpl_stories to the public story pages (scripts/stories_sync.py; S804, the default of S803's ask).
 
 What has to stay true:
-  - only a Published row changes a page; a story on the page whose row is Draft or Needs a look stays byte-identical;
+  - a story already on the page takes its row's saved words whatever its status (S814: Corey's edit read Needs a look and
+    never reached the funding page); the change names the status (not_published); a new row needs Published to appear;
   - a Hidden row, or consent Declined or Withdrawn, takes the story off the page, whatever its status;
   - a Published row not on the page is added at the end, with its photo_url when no photo is on disk;
   - the text comes from the row; the shown name keeps the page's spelling while the display name is unchanged;
@@ -60,7 +61,10 @@ keys = [e["k"] for e in new]
 check("an unchanged Published row makes no change, its pos kept", "same" not in by and new[0] == page[0])
 check("an edited Published row carries its text", by["edited"]["fields"] == ["story"]
       and next(e for e in new if e["k"] == "edited")["story"] == "A new story.")
-check("a Draft row's story stays exactly as it is", next(e for e in new if e["k"] == "draft") == page[2] and "draft" not in by)
+check("a Draft row already on the page takes its saved words, and the change names its status (S814)",
+      next(e for e in new if e["k"] == "draft")["story"] == "Working copy." and by["draft"]["action"] == "updated"
+      and by["draft"]["fields"] == ["story"] and by["draft"].get("not_published") == "Draft", by.get("draft"))
+check("an edited Published row's change does not carry not_published", "not_published" not in by["edited"])
 check("Hidden and consent Withdrawn come off the page", "hidden" not in keys and "withdrawn" not in keys
       and by["hidden"]["action"] == by["withdrawn"]["action"] == "removed")
 ph = next(e for e in new if e["k"] == "photo")
@@ -86,6 +90,23 @@ _, ch3 = S.plan(new, re_up, photo_on_disk=lambda k: True)
 check("a new upload is fetched again", [c["k"] for c in ch3] == ["photo"] and ch3[0]["photo"]["path"] == "stories/photo-2.png", ch3)
 _, ch4 = S.plan(new, rows, photo_on_disk=lambda k: k != "photo")
 check("a photo recorded but missing from disk is fetched again", [c["k"] for c in ch4] == ["photo"], ch4)
+# ── S814: Corey's case. A story already public whose row reads Needs a look takes its new headline; a not-Published row
+# not yet public is not added; Hidden and consent Declined or Withdrawn still remove, whatever else the row says. ──
+cpage = [entry("corey", head="19 years of firefighting, and still no degree."), entry("hid"), entry("dec"), entry("wd")]
+crows = [row("corey", status="Needs a look", headline="19 years of firefighting, and now received the credit he earned."),
+         row("hid", status="Hidden", headline="Changed."), row("dec", status="Needs a look", consent="Declined"),
+         row("wd", status="Draft", consent="Withdrawn"), row("fresh", status="Needs a look"), row("fresh2", status="Draft")]
+cn, cch = S.plan(cpage, crows, photo_on_disk=lambda k: True)
+cby = {c["k"]: c for c in cch}
+ck = [e["k"] for e in cn]
+check("a Needs a look row already public gets its new headline", cn[0]["head"] == "19 years of firefighting, and now received the credit he earned."
+      and cby["corey"]["fields"] == ["head"] and cby["corey"]["not_published"] == "Needs a look", cby.get("corey"))
+check("a not-Published row not yet public is not added", "fresh" not in ck and "fresh2" not in ck and "fresh" not in cby)
+check("Hidden, consent Declined and consent Withdrawn still remove, whatever the status",
+      ck == ["corey"] and all(cby[k]["action"] == "removed" for k in ("hid", "dec", "wd")), cch)
+cn2, cch2 = S.plan(cn, crows, photo_on_disk=lambda k: True)
+check("a second run over the same not-Published row changes nothing", cch2 == [] and cn2 == cn, cch2)
+
 tbd = S.from_row(row("tbd", units=None, units_label="Units: TBD"), entry("tbd", units=None, unitsLabel="Units: TBD"))
 check("units TBD stays null with its label", tbd["units"] is None and tbd["unitsLabel"] == "Units: TBD")
 
@@ -155,6 +176,11 @@ bad = S.plan(opage, [row("a", display_order=0), row("b", display_order=True), ro
 check("a place that is not a positive whole number is no place", [e["k"] for e in bad] == [e["k"] for e in opage], [e["k"] for e in bad])
 check("the table read asks for display_order, and falls back without it only on a 400",
       S.ORDER_COL == "display_order" and "e.code != 400" in open(os.path.join(ROOT, "scripts", "stories_sync.py"), encoding="utf-8").read())
+
+tab = open(os.path.join(ROOT, "cpl_stories.js"), encoding="utf-8").read()
+check("the manager's hero caption says what the sync does (S814): saved changes after the next sync, new once Published",
+      "A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off." in tab
+      and "A story set to Published reaches them" not in tab)
 
 wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
 check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch previews by default",
