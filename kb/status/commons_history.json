@@ -2119,6 +2119,38 @@
     247,
     null
    ]
+  },
+  "2026-12-15": {
+   "course": [
+    4322,
+    15885,
+    null
+   ],
+   "cr": [
+    491,
+    2344,
+    null
+   ],
+   "exhibit": [
+    3419,
+    6259,
+    null
+   ],
+   "requirements": [
+    15799,
+    20282,
+    null
+   ],
+   "subject_work": [
+    596,
+    596,
+    null
+   ],
+   "subjects": [
+    247,
+    247,
+    null
+   ]
   }
  },
  "schema": 1

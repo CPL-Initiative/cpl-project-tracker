@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cañada College","slug":"ca_ada","basis":"live","census_at":"2026-12-15 07:34Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cañada College","slug":"ca_ada","basis":"live","census_at":"2026-12-15 13:37Z","correction_rules":true,"programs":[
 {"cn":"05733","title":"Economics","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"05719","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"05734","title":"History","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},

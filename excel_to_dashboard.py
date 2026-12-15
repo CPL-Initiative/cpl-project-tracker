@@ -438,9 +438,9 @@ ALGO_DESCRIPTIONS = {
     "exhibit-by-discipline": {
         "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group by CCC Discipline. Count exhibits, rows (credit recs), courses, colleges, and CCC Collaborative adoptions.",
-        "assumptions": "'Not Mapped' = exhibits without a discipline tag.",
-        "caveats":     "Not Mapped (its share is in the table) flags a tagging backlog, not missing articulations.",
-        "last_modified": "2026-04-19",
+        "assumptions": "A credit recommendation takes the discipline of its course's TOP code. One that counts toward a general education area or elective units names no course and sits in General Education Areas.",
+        "caveats":     "Not Mapped holds a course with no TOP code in MAP and a TOP code the lookup does not list; its share is in the table.",
+        "last_modified": "2026-12-15",
     },
     "exhibit-by-college": {
         "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
@@ -6218,6 +6218,56 @@ def _top_disc(top_lookup, code, default="Not Mapped"):
     return entry or default
 
 
+# ── A credit recommendation that names no course in a discipline ──
+# Exam credit (AP, IB, CLEP) is a general education area mapping, never a course
+# (docs/kb-notes/reference-ap-credit-ge-area-canonicalization.md). Its Course in
+# MAP reads "Cal-GETC Area 5A" or "Local GE Area 3", or names units in place of
+# a course ("CPL Units", "Elective Units", "CPL 1"), or the exam itself
+# ("AP Credit SLA"). MAP holds no TOP code for such a row, so it used to fall into
+# "Not Mapped" beside the real gaps: 338,375 of the 365,810 credit
+# recommendations on 2026-12-15, a row that read as a tagging backlog and was not
+# one. It has its own row. "Not Mapped" keeps a course with no TOP code and a TOP
+# code the lookup does not list. A Course string this pattern does not know stays
+# in "Not Mapped", where it is counted and seen.
+DISC_NOT_MAPPED = "Not Mapped"
+DISC_GE_AREA = "General Education Areas"
+NON_DISCIPLINE_ROWS = frozenset((DISC_GE_AREA, DISC_NOT_MAPPED))
+_GE_AREA_COURSE_RE = re.compile(
+    r"^(cal-?getc|igetc|csu ?ge|local ge)\b"       # a named general education pattern
+    r"|\bGE\b|\bgeneral ed"                         # other wording for one ("LACCD GE 5")
+    r"|\bunits$|\belective"                         # units in place of a course
+    r"|^cpl \d+$"                                   # the placeholder course some colleges use
+    r"|^(ap credit|clep) \S+$|^ib ib\w*$",          # the exam itself as the course
+    re.I)
+
+
+def _is_ge_area_course(course):
+    """True when a Course names a general education area, units or an exam, not a course."""
+    return bool(_GE_AREA_COURSE_RE.search(str(course or "").strip()))
+
+
+def _row_discipline(top_lookup, top_code, course):
+    """The discipline row a credit recommendation sits in: its TOP code's
+    discipline; else General Education Areas when its Course is one; else Not Mapped."""
+    disc = _top_disc(top_lookup, top_code, default=DISC_NOT_MAPPED)
+    if disc != DISC_NOT_MAPPED:
+        return disc
+    return DISC_GE_AREA if _is_ge_area_course(course) else DISC_NOT_MAPPED
+
+
+def _disc_rank(disc):
+    """Which discipline an exhibit keeps when its rows disagree: a real
+    discipline, then General Education Areas, then Not Mapped."""
+    if not disc or disc == DISC_NOT_MAPPED:
+        return 0
+    return 1 if disc == DISC_GE_AREA else 2
+
+
+def _n_disciplines(names):
+    """How many of these row names are disciplines (the two other rows are not)."""
+    return len(set(names) - NON_DISCIPLINE_ROWS)
+
+
 def _top_sector(top_lookup, code, default=""):
     """Convenience: SW sector name for a TOP code from _load_top_code_lookup()."""
     entry = top_lookup.get(code)
@@ -7043,6 +7093,10 @@ def build_exhibit_analysis_tables(exhibit_data):
     no_college = defaultdict(int)       # blank Articulation College, by collaborative category
     no_college_src = defaultdict(int)   # ... and by the row's own College field
     exhibit_info = {}                   # exhibit id -> title, disc, collab (student columns)
+    # What the two rows that are not disciplines hold, so the card can say it in counts.
+    ge_exam_recs = 0                    # General Education Areas rows that are standardized exams
+    not_mapped_no_top = 0               # Not Mapped: a course with no TOP code
+    not_mapped_unlisted = defaultdict(int)   # Not Mapped: a TOP code the lookup does not list -> rows
 
     for row in rows:
         college = (row[i_college] or "").strip()
@@ -7055,7 +7109,15 @@ def build_exhibit_analysis_tables(exhibit_data):
         mol = (row[i_mol] or "").strip() or "Unknown"
         cpl = (row[i_cpl] or "").strip() or "Other"
 
-        disc = _top_disc(top_lookup, top_code)
+        disc = _row_discipline(top_lookup, top_code, course)
+        if disc == DISC_GE_AREA:
+            if cpl == "Standardized Assessment":
+                ge_exam_recs += 1
+        elif disc == DISC_NOT_MAPPED:
+            if top_code:
+                not_mapped_unlisted[top_code] += 1
+            else:
+                not_mapped_no_top += 1
         is_ccc = "CCC" in collab
         is_industry = cpl == "Industry Certification"
 
@@ -7112,7 +7174,7 @@ def build_exhibit_analysis_tables(exhibit_data):
         # student-by-exhibit columns (the first mapped discipline wins, as in Top Exhibits)
         if eid:
             ei = exhibit_info.setdefault(eid, {"title": title or None, "disc": disc, "collab": collab_cat})
-            if ei["disc"] == "Not Mapped" and disc != "Not Mapped":
+            if _disc_rank(disc) > _disc_rank(ei["disc"]):
                 ei["disc"] = disc
             if not ei["title"] and title:
                 ei["title"] = title
@@ -7123,7 +7185,7 @@ def build_exhibit_analysis_tables(exhibit_data):
         e["courses"].add(course)
         e["colleges"].add(artic)
         if not e["cpl_type"]: e["cpl_type"] = cpl
-        if not e["disc"] or e["disc"] == "Not Mapped": e["disc"] = disc
+        if not e["disc"] or _disc_rank(disc) > _disc_rank(e["disc"]): e["disc"] = disc
 
         # Collaborative
         cc = by_collab[collab_cat]
@@ -7138,7 +7200,7 @@ def build_exhibit_analysis_tables(exhibit_data):
     tables = {
         "by_college": sorted([
             {"college": k, "credit_recs": v["recs"], "exhibits": len(v["exhibits"]),
-             "disciplines": len(v["disciplines"]), "ccc_collaborative": v["ccc"],
+             "disciplines": _n_disciplines(v["disciplines"]), "ccc_collaborative": v["ccc"],
              "industry_certs": v["industry"], "pct": pct(v["recs"])}
             for k, v in by_college.items()
         ], key=lambda x: -x["credit_recs"]),
@@ -7170,7 +7232,7 @@ def build_exhibit_analysis_tables(exhibit_data):
 
         "collaborative_analysis": sorted([
             {"category": k, "credit_recs": v["recs"], "exhibits": len(v["exhibits"]),
-             "colleges": len(v["colleges"]), "disciplines": len(v["disciplines"]),
+             "colleges": len(v["colleges"]), "disciplines": _n_disciplines(v["disciplines"]),
              "pct": pct(v["recs"])}
             for k, v in by_collab.items()
         ], key=lambda x: -x["credit_recs"]),
@@ -7187,6 +7249,15 @@ def build_exhibit_analysis_tables(exhibit_data):
         # Credit recommendations with no Articulation College: the statewide total
         # less the college rows. Keyed by collaborative category.
         "no_college_recs": dict(no_college),
+        # The two discipline-card rows that are not disciplines, in counts.
+        "discipline_other_rows": {
+            "ge_area_recs": by_disc[DISC_GE_AREA]["recs"] if DISC_GE_AREA in by_disc else 0,
+            "ge_area_exam_recs": ge_exam_recs,
+            "not_mapped_recs": by_disc[DISC_NOT_MAPPED]["recs"] if DISC_NOT_MAPPED in by_disc else 0,
+            "not_mapped_no_top": not_mapped_no_top,
+            "not_mapped_unlisted_top": sum(not_mapped_unlisted.values()),
+            "not_mapped_unlisted_codes": len(not_mapped_unlisted),
+        },
         "generated_at": exhibit_data.get("generated_at", ""),
     }
 
@@ -7212,9 +7283,16 @@ def build_exhibit_analysis_tables(exhibit_data):
         tables["exhibit_students"] = by_exhibit
 
     print(f"  Built exhibit analysis tables: {len(tables['by_college'])} colleges, "
-          f"{len(tables['by_discipline'])} disciplines, {len(tables['by_cpl_type'])} CPL types, "
+          f"{_n_disciplines(r['discipline'] for r in tables['by_discipline'])} disciplines, "
+          f"{len(tables['by_cpl_type'])} CPL types, "
           f"{len(tables['by_mode_of_learning'])} modes, {len(tables['top_exhibits'])} top exhibits"
           + (f", {len(statewide_adoption)} statewide exhibits" if statewide_adoption else ""))
+    _o = tables["discipline_other_rows"]
+    print(f"  Discipline rows that are not disciplines: {_o['ge_area_recs']:,} credit recs in "
+          f"{DISC_GE_AREA} ({_o['ge_area_exam_recs']:,} standardized exams); {_o['not_mapped_recs']:,} "
+          f"{DISC_NOT_MAPPED} ({_o['not_mapped_no_top']:,} with no TOP code, "
+          f"{_o['not_mapped_unlisted_top']:,} on {_o['not_mapped_unlisted_codes']} TOP codes the lookup "
+          f"does not list: {sorted(not_mapped_unlisted.items(), key=lambda kv: -kv[1])[:10]})")
     if no_college:
         top_src = sorted(no_college_src.items(), key=lambda kv: -kv[1])[:5]
         print(f"  {sum(no_college.values()):,} credit recs name no articulation college "
@@ -12032,10 +12110,35 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         "courses": sum(r["courses"] for r in tables["by_discipline"]),
         "ccc_collaborative": sum(r["ccc_collaborative"] for r in tables["by_discipline"]),
     }
+    # The two rows that are not disciplines, said in counts from the tables
+    # (build_exhibit_analysis_tables, "discipline_other_rows"): never a typed figure.
+    _other = tables.get("discipline_other_rows") or {}
+    _disc_recs = {r["discipline"]: r["credit_recs"] for r in tables["by_discipline"]}
+    disc_notes = []
+    if _disc_recs.get(DISC_GE_AREA):
+        _ge = _disc_recs[DISC_GE_AREA]
+        disc_notes.append(
+            f"{DISC_GE_AREA} holds credit recommendations that count toward a general education "
+            "area, such as a Cal-GETC area or a college’s own, or toward elective units. They "
+            "name no course, so they carry no discipline."
+            + (f" {_other['ge_area_exam_recs']:,} of the {_ge:,} are standardized exams such as "
+               "AP, IB and CLEP." if _other.get("ge_area_exam_recs") else ""))
+    if _disc_recs.get(DISC_NOT_MAPPED):
+        _parts = []
+        if _other.get("not_mapped_no_top"):
+            _parts.append(f"{_other['not_mapped_no_top']:,} on a course with no TOP code in MAP")
+        if _other.get("not_mapped_unlisted_top"):
+            _parts.append(f"{_other['not_mapped_unlisted_top']:,} with a TOP code the lookup "
+                          "does not list yet")
+        disc_notes.append(
+            f"{DISC_NOT_MAPPED} holds {_disc_recs[DISC_NOT_MAPPED]:,} credit recommendations"
+            + (": " + " and ".join(_parts) + "." if _parts else
+               " on a course with no TOP code in MAP, or with a TOP code the lookup does not list yet."))
+    n_disc_areas = _n_disciplines(_disc_recs)
     disc_card = table_card(
         "exhibit-by-discipline",
         "Credit Recommendations by CCC Discipline",
-        f"{len(tables['by_discipline'])} discipline areas",
+        f"{n_disc_areas} discipline area{'' if n_disc_areas == 1 else 's'}",
         [("Discipline", "name"), ("Credit Recs", "num"), ("Exhibits", "num"),
          ("Courses", "num"), ("Colleges", "num"), ("CCC Collab", "num"), ("Share", "pct")],
         tables["by_discipline"],
@@ -12050,13 +12153,11 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                       [N_EX,
                        "Students sit in the row for the discipline of the exhibits behind their "
                        "units. A student with units in more than one discipline sits in "
-                       f"“{STUDENT_MULTI_DISC}”, so the rows add to the total.", N_BMS,
-                       "Not Mapped is exhibits with no discipline tag, which points to a tagging "
-                       "backlog rather than missing articulations.", N_PER, N_PRIV]) if ex else
+                       f"“{STUDENT_MULTI_DISC}”, so the rows add to the total.", N_BMS]
+                      + disc_notes + [N_PER, N_PRIV]) if ex else
                  s_nof("discipline is not on the student record",
                        "the discipline of the course each unit was applied to",
-                       ["Not Mapped is exhibits with no discipline tag, which points to a tagging "
-                        "backlog rather than missing articulations."]) if stu else None),
+                       disc_notes) if stu else None),
         totals_row_html=total_row([
             ("Total", "exhibit-cell-name"),
             (fmt(by_disc_totals["credit_recs"]), "exhibit-cell-num"),

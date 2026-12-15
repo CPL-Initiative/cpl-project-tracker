@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-15T03:58:42.522Z",
+  "scraped_at": "2026-12-15T13:15:59.641Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -78,14 +78,14 @@
         },
         {
           "college": "West Los Angeles College",
-          "students": 820,
+          "students": 822,
           "units": 9183,
-          "avgUnits": 11.198780487804878,
+          "avgUnits": 11.171532846715328,
           "transcriptionRate": 86.3,
-          "avgTranscribed": 9.659756097560976,
+          "avgTranscribed": 9.636253041362531,
           "criteriaMetCount": 5,
           "militaryStudents": 160,
-          "nonMilitaryStudents": 664,
+          "nonMilitaryStudents": 666,
           "apprenticeStudents": 0,
           "savings": 9570945,
           "yearImpact": 44909818,
@@ -154,17 +154,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3640,
-          "units": 13244.699999999995,
-          "avgUnits": 3.638653846153845,
+          "units": 13244.699999999993,
+          "avgUnits": 3.6386538461538445,
           "transcriptionRate": 47.6,
-          "avgTranscribed": 1.7315109890109892,
+          "avgTranscribed": 1.7315109890109894,
           "criteriaMetCount": 3,
           "militaryStudents": 1725,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18550795.5,
           "yearImpact": 74365669.80000004,
-          "transcribedUnits": 6302.700000000001
+          "transcribedUnits": 6302.700000000002
         },
         {
           "college": "Merced College",
@@ -1692,7 +1692,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Folsom Lake College",
+          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1708,21 +1708,6 @@
         },
         {
           "college": "Cosumnes River College",
-          "students": 0,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 0,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1765,6 +1750,21 @@
           "savings": 0,
           "yearImpact": 0,
           "transcribedUnits": 0
+        },
+        {
+          "college": "Folsom Lake College",
+          "students": 0,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 0,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
         }
       ]
     }
@@ -1772,7 +1772,7 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "63,456",
+      "value": "63,458",
       "breakdowns": [
         {
           "label": "Military",
@@ -1780,7 +1780,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "29,381"
+          "value": "29,383"
         },
         {
           "label": "Apprentice",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 63456,
+    "Students": 63458,
     "Units": 278749.44999999995,
     "TranscribedUnits": 118516.15,
     "Savings": 413823425.5,
     "YearImpact": 1648782698.3,
     "MilitaryStudents": 34203,
-    "NonMilitaryStudents": 29381,
+    "NonMilitaryStudents": 29383,
     "AprenticeStudents": 990,
-    "AverageUnits": 4.392798947302067,
-    "TranscribedAverage": 1.8676902105395865
+    "AverageUnits": 4.392660499858173,
+    "TranscribedAverage": 1.8676313467175139
   }
 }

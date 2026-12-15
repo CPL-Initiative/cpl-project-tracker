@@ -5042,10 +5042,10 @@ window.CPL_FUNDING_PERF = {
   "Taft": false,
   "Imperial": false,
   "Marin": false,
-  "Folsom Lake": false,
-  "Cosumnes River": false,
   "Palomar": false,
-  "Lake Tahoe": false
+  "Cosumnes River": false,
+  "Lake Tahoe": false,
+  "Folsom Lake": false
  },
  "vet_star_as_of": "2026-12-15",
  "vet_star_threshold": 0.75,
@@ -5605,8 +5605,8 @@ window.CPL_FUNDING_PERF = {
    "jst": null,
    "jst_suppressed": true
   },
-  "Folsom Lake": {
-   "vets": 80,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   },
@@ -5615,13 +5615,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Lake Tahoe": {
+   "vets": 57,
    "jst": 0,
    "pct": 0.0
   },
-  "Lake Tahoe": {
-   "vets": 57,
+  "Folsom Lake": {
+   "vets": 80,
    "jst": 0,
    "pct": 0.0
   }

@@ -219,6 +219,10 @@ const etaOf = (y, name) => { const tr = etaLine(y, name), c = tr && tr.querySele
   const noneP = x.w.CPL_PROGRAM_RECORDS.compute(PRnone);
   check("(3) ⭐ a program window with a count on fewer than 5 of its days reads TBA, never a date", noneP.left > 0 && etaOf(x, "Programs") === "TBA" &&
     /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), etaOf(x, "Programs") + " | left " + noneP.left);
+  /* S813 (#4834's follow-up, COBIx's audit of Dec 15): the Curate date takes the same guard. On this thin week the
+     references are still open, so the burndown's day is not shown: the date reads TBA and no pace-needed line is drawn. */
+  const curEta = etaOf(x, "Curate ETA");
+  check("(3) ⭐ a Curate window with a count on fewer than 5 of its days reads TBA, never the burndown's day", curEta === "TBA", curEta);
   x = load({ files: { "kb/status/program-requirements.json": PR, "kb/status/commons_history.json": thin } });
   await x.M.boot(); await settle();
   const thinP = x.w.CPL_PROGRAM_RECORDS.compute(PR), title3 = txt(x.d.querySelector("#cmf-eta-collect .cmf-title1")), thinEta = etaOf(x, "Programs");

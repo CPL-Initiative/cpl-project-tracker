@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T13:09:01Z",
+ "written_at": "2026-12-15T13:34:53Z",
  "rows": [
   {
    "key": "requirements",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-15T04:10:35Z",
+    "at": "2026-12-15T13:26:07Z",
     "every_hours": 24
    },
    "facts": {
@@ -166,7 +166,7 @@
     "records": 3553,
     "records_stamped": 2799,
     "saved_at": "2026-12-15T04:08:16Z",
-    "fold_at": "2026-12-15T04:10:35Z",
+    "fold_at": "2026-12-15T13:26:07Z",
     "map_titles": 5885,
     "unclassified": 4,
     "left_map": 374,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-15T04:16:53+00:00",
+    "at": "2026-12-15T13:32:17+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T18:21:58Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-15T04:10:30Z",
+    "at": "2026-12-15T13:26:04Z",
     "every_hours": 24
    },
    "facts": {
@@ -1127,7 +1127,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-15T04:11:57+00:00",
+  "at": "2026-12-15T13:28:22+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
