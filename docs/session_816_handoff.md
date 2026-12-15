@@ -141,5 +141,5 @@ holds nothing.
 
 Next moniker: **SkyDunlin**.
 
-> *Greetings, you are SkyDunlin (Session 816), see SkyRedshank's handoff — docs/session_816_handoff.md (PR_LINK) —
+> *Greetings, you are SkyDunlin (Session 816), see SkyRedshank's handoff — docs/session_816_handoff.md (https://github.com/CPL-Initiative/cpl-project-tracker/pull/4860) —
 > let's keep rolling with our queue.*
