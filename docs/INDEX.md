@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 121 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 763 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1694** | |
+| Session handoffs | 764 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1695** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-15 (S814 SkyTurnstone, Sam's session, light checkpoint under context pressure): #4842 (the funding hero cards keep two columns, `.masthead` on the hero rules) and #4843 (a drafted Library piece stays new whatever its status reads) merged; Sam ruled a Priority 2 attestation counts when submitted, its branch unpushed; the `library-revise-draft` deploy owed. Handoff `session_815_handoff.md`.
 - 2026-12-15 (S813 SkyKnot, Sam's session, full checkpoint at the warning line): #4837 and #4838 merged (the dash's cards blue; *General Education Areas* on the Discipline card); #4839 (#4834's follow-ups) open; Library sort, focus and Close in build, sidebar mock 2 waits on Sam; Revise on a drafted piece fell to a session (lane NEXT 0); step 12's stamps not run; no KB note; handoff `session_814_handoff.md` (SkyTurnstone).
 - 2026-12-15 (S812 SkyDunlin, Sam's session, second full checkpoint at WARN): #4832 (the dash's student columns on Top 50, Discipline and Collaborative from `map_student_credit`, k=10) and #4833 (the Library sidebar: one *Status:* line, Kind and Group, Revise for a draft) merged; #4834 open as a draft (COBIx's Dec 15 audit: the tail switch on, one `burndown()` with a ratchet, the ranked Priority List, the remint pin); KB note `methodology-an-eta-needs-a-burndown-and-a-ratchet`; lanes `commons` and `library` compacted (text to `roadmap_archive_10` and `library_lessons_archive_3`); handoff `session_813_handoff.md` rewritten.
 - 2026-12-15 (S812 SkyDunlin, Sam's session, full checkpoint at WARN): main green again (#4825: the ETA spend test, the NAUI issuer row, the pin split); #4826 (the names check catches attributions), #4827, #4806, #4822, #4823 merged; `blank_description` 537 and the census split (1,937, 2,383, 158) read live; curriQunet capture-only waves s812a to c at $0 (59 entries would extract in a and b); Sam's dash ask (wire the Not on file yet student columns, blue for gold) tops S813's queue; lanes commons and program-requirements-harvest compacted; handoff `docs/session_813_handoff.md`.

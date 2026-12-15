@@ -1149,3 +1149,13 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
 ### S808's contents-list paragraph, moved from the lane (S813 checkpoint)
 
 **S808 SkyAvocet (2026-12-14, Sam driving): a long piece's contents list.** Module 4.1 (Supporting CPL for Veterans) was refused (*"the page carried a link that is not https: or mailto:"*): the model wrote its own `#heading` contents list. **RULED (Sam, 2026-12-14):** every long piece's contents list is its main (h2) headings only, two columns, no numbers, regular weight, built by COBI from the headings; the model never writes one. Sam: *"every long piece would be good. I want to use this as a template once it looks good."* **LIVE (#4786, #4789; drafter deployed, cpl-chat-deploy run 49336327274, `library-revise-draft`):** `contents.mjs` lists the h2s as an unnumbered `ul.cpl-contents-list` (no style attribute); the starter CSS `nav.cpl-contents ul{columns:2 14em}` folds to one column on a phone; an `href="#<id>"` passes both gates (`new_page.mjs`, `library_publish.py`, rule ends `\Z`), a bare `#`, a scheme or an entity is still refused; checkDoc asks for every h2 linked and no list below two h2s. **NEXT:** Sam retries Module 4.1 and confirms; then record it as the long-piece template.
+## S814 SkyTurnstone (2026-12-15): a status save moved a new piece off the new-piece path
+
+- **A status is not the fact it stood for.** Module 3.3 had no public copy and the Library held its drafts, yet a
+  status save took it off the new-piece path, so Revise could not draft on the page. #4843 (`84073830`) decides *new*
+  from the facts: no public copy, drafts held, whatever the status reads (`d-library-new-piece-by-drafts-s814`).
+- **One rule on both sides.** The page (`isNewPiece` in `library.js`) and the Edge Function
+  (`library-revise-draft/page_url.mjs`) each decide it; #4843 changes both, guarded by
+  `tests/library_new_piece_by_drafts.test.js` on a record shaped like Module 3.3's. The function's side is live only
+  after its deploy, and the session's dispatch of `cpl-chat-deploy.yml` was denied by the permission check: owed to Sam.
+- **Mock 2** took Sam's four answers (version 1797342309-7c17); the port to the page waits on his reaction.

@@ -304,7 +304,7 @@
   function isDev(r) { return r.status === "requested" || (!!r.brief && r.status === "draft"); }
   function flagsOf(r) {
     var f = [];
-    if (r.status === "requested") return f;
+    if (r.status === "requested" || isNewPiece(r)) return f;
     if (r.home === "not_filed") f.push("not_filed");
     if (r.home === "public_repo" && !r.seen_by) f.push("public_unset");
     var rs = regenState(r);
@@ -1995,6 +1995,11 @@
   // What the card says while a request is open.
   function regenWords(r) {
     var g = r.regen || {}, rs = regenState(r);
+    // A new piece drafts on its card, so its request names no run and no session.
+    if (rs === "waiting" && draftsOnCard(r)) {
+      return esc((g.based_on_draft ? "Changes to the draft asked by " : "Draft asked by ") + (g.requested_by || "the team") + ", " + stamp(g.requested_at) +
+        ". Make the draft makes it right here.");
+    }
     if (rs === "waiting" && sharePointOnly(r)) {
       return esc("Rebuild requested by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ". Its file is on SharePoint, which a session cannot open yet: " +
         "RCCD has not approved the Microsoft 365 connector. Download a copy of the file from SharePoint, then press Change what you asked " +
@@ -2995,7 +3000,18 @@
   // A new piece Claude drafts and publishes on its card needs no File it or File a new version (Sam, 2026-11-18: "The
   // file it now function does not seem to be necessary"); the In development list keeps File it for a piece a session makes from its copied brief.
   function draftsOnCard(r) { return isNewPiece(r) && canDraftNew(r); }
-  function isNewPiece(r) { return !!r && r.status === "requested" && !r.url; }
+  // A new piece has no public copy yet. Its record reads Requested, or the Library already holds a draft of it, and
+  // then it stays new whatever its status reads (Sam, 2026-12-15: Module 3.3's Status box was saved as Draft, and
+  // Revise "did not start the draft process but directed me to a claude session"). library-revise-draft asks the same
+  // question with isNewPiece() in page_url.mjs; tests/library_new_piece_by_drafts.test.js holds the two to one answer.
+  function holdsDrafts(g) {
+    if (!g || typeof g !== "object") return false;
+    return !!(g.draft_id || g.based_on_draft || g.new_piece || (Array.isArray(g.earlier) && g.earlier.some(function (e) { return e && e.draft_id; })));
+  }
+  function isNewPiece(r) { return !!r && !r.url && (r.status === "requested" || holdsDrafts(r.regen)); }
+  // A request on this piece drafts on the page: it has a public copy to revise, or it is a new piece with something
+  // to draft from. Where this is true no wording names a session.
+  function draftsHere(r) { return canDraftHere(r) || draftsOnCard(r); }
   function googleLink(u) { return /^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\//.test(String(u || "")); }
   function canDraftNew(r) {
     return !!((r.brief && r.brief.say) || r.refresh_note || sourceList(r).some(function (x) { return (!x.url && x.text) || googleLink(x.url); }));
@@ -5146,7 +5162,7 @@
     write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }).then(function () {
       say(sharePointOnly(Object.assign({}, r, { sources: list }))
         ? "Requested. " + SP_INSTEAD + " Pick " + name + " there, and the next scheduled run rebuilds it."
-        : canDraftHere(Object.assign({}, r, body))
+        : draftsHere(Object.assign({}, r, body))
         ? "Requested. Press Make the draft on " + name + "'s card, and Claude makes the draft right here; a bar shows the time left."
         : "Requested. The next scheduled run rebuilds " + name + " from its source, your instructions and the documents, checks its accessibility, and puts the draft on its card. Other ways to make it, on the card, starts it in a session now.");
       clearPiece();
@@ -5265,7 +5281,7 @@
     if (rs === "ready") return "Draft to review";
     if (r.status === "requested") return "Requested";
     if (rs === "approved") return "Replacing the public copy";
-    if (rs === "waiting") return canDraftHere(r) ? "Changes asked; make the draft" : "Changes asked; a session makes it";
+    if (rs === "waiting") return draftsHere(r) ? "Changes asked; make the draft" : "Changes asked; a session makes it";
     if (r.refresh_note) return "Changes to make";
     if (r.remediation === "in_remediation") return "In remediation";
     if (r.remediation === "remediated" && !r.url) return "Remediated; file it";
@@ -5790,7 +5806,7 @@
       return progressHtml("redraft", 2, "<p>The new version is ready. Open the draft, below, to read it.</p>");
     }
     if (state.drafting === r.id) return progressHtml("redraft", 1, "<p>Claude is drafting it now; this takes about a minute.</p>");
-    return progressHtml("redraft", 0, "<p>" + (canDraftHere(r) ? "Make the draft, below, makes it right here in about a minute."
+    return progressHtml("redraft", 0, "<p>" + (draftsHere(r) ? "Make the draft, below, makes it right here in about a minute."
       : "A session redrafts it from the request; this bar moves on when the draft is on the record.") + "</p>");
   }
   // The Publish step: every field filled in from the record, every field editable, then a preview, the safety box,
@@ -7722,7 +7738,7 @@
     _knowledgeValue: knowledgeValue,
     _regenState: regenState, _goToRequest: goToRequest,
     _sharePointOnly: sharePointOnly,
-    _regenWords: regenWords, _canDraftHere: canDraftHere, _pagesFolder: pagesFolder, _draftNow: draftNow, _draftSecondsLeft: draftSecondsLeft, _openDraft: openDraft,
+    _regenWords: regenWords, _canDraftHere: canDraftHere, _isNewPiece: isNewPiece, _draftsHere: draftsHere, _standsWord: standsWord, _pagesFolder: pagesFolder, _draftNow: draftNow, _draftSecondsLeft: draftSecondsLeft, _openDraft: openDraft,
     _checkDoc: checkDoc,
     _sierraText: sierraText, _sierraParts: sierraParts,
     _requestText: requestText,

@@ -41,3 +41,19 @@ export function pageUrlFor(r) {
   const f = pageFolderFor(r);
   return f ? PAGES + f + "/" : "";
 }
+
+// Whether the Library holds a draft of this piece: the one on its card, the one a request builds on, or an earlier one.
+export function holdsDrafts(regen) {
+  const g = regen && typeof regen === "object" ? regen : null;
+  if (!g) return false;
+  return !!(g.draft_id || g.based_on_draft || g.new_piece || (Array.isArray(g.earlier) && g.earlier.some((e) => e && e.draft_id)));
+}
+
+// A new piece has no public copy yet: it drafts from the starter and publishes its first copy at library/<slug>/. Its
+// record reads Requested, or the Library already holds a draft of it, and then it stays new whatever its status reads
+// (Sam, 2026-12-15: Module 3.3's Status box was saved as Draft, so the function looked for a public copy to revise,
+// found none, and Revise sent him to a session). library.js mirrors this as isNewPiece();
+// tests/library_new_piece_by_drafts.test.js holds the two to the same cases.
+export function isNewPiece(r) {
+  return !!r && !r.url && (r.status === "requested" || holdsDrafts(r.regen));
+}
