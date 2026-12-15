@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 318,
-  "frees": 30232,
+  "rows": 320,
+  "frees": 30551,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 30232,
+   "courses": 30551,
    "credentials": 881,
    "other": 6304,
    "programs": 2296
@@ -85,6 +85,10 @@
    "outline_read_remainder": {
     "rows": 2,
     "frees": 186
+   },
+   "read_not_run": {
+    "rows": 2,
+    "frees": 319
    },
    "rechecks_not_run": {
     "rows": 3,
@@ -2176,6 +2180,35 @@
    "recheck_on": "2026-12-20"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-blank-desc-public-outlines-s811",
+   "key": "hunt-courses-blank-desc-public-outlines-s811",
+   "kind": "read_not_run",
+   "college": "Statewide",
+   "source": "kb/reference/local_course_descriptions.json rows flagged public_outline_found_not_read (164 of them outside Peralta); the Courses bot's blank-descriptions list, cobix/handoff-20261214 fae1860",
+   "reason": "164 local courses with no COCI description have a public outline or catalog we found and have not read: 119 indexed currIQunet outline reports (SDCCE 70, Feather River 18, College of Alameda 10, City College of San Francisco 6, Merritt 5, San Diego City 4, Allan Hancock 3, Crafton Hills 3), 11 Grossmont outline files and the SDCCE 2011-12 catalog PDF (34 courses). The S811 session could not reach the hosts (its network denies them), so the reads need a runner that can: a course-outline read on a claude/* branch, as kb/_course_outcomes_read.py runs. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title differs; Grossmont 75; SDCCE 65). It leaves when the 164 rows are read.",
+   "examples": [
+    "Allan Hancock College AB 354 Selected Auto Body Paint Projects (hancockcollege.curriqunet.com report 595)",
+    "Grossmont College CD 136 Adult Supervision: Master Teacher's Role (136-cd-2011-05-17.doc)",
+    "San Diego College of Continuing Education AUTO 509 Fleet Service Technician (ce-cat-1112.pdf)"
+   ],
+   "found_on": "2026-12-15",
+   "recheck_on": "2026-12-16",
+   "owner": "Courses area bot",
+   "frees": {
+    "n": 164,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S811 blank descriptions (SkyPlover worker)"
+  },
+  {
    "area": "programs",
    "id": "hunt-collect-rechecks-due-dec-9-not-run",
    "key": "hunt-collect-rechecks-due-dec-9-not-run",
@@ -2258,6 +2291,35 @@
     "No source"
    ],
    "key": "outline_reread|San Bernardino Valley College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-blank-desc-peralta-historical-s811",
+   "key": "hunt-courses-blank-desc-peralta-historical-s811",
+   "kind": "read_not_run",
+   "college": "Statewide",
+   "source": "kb/reference/local_course_descriptions.json Peralta rows flagged public_outline_found_not_read; lan.curriqunet.com Historical outlines, which the Nov 22 index (kb/_course_outline_index.py) skipped",
+   "reason": "155 Merritt (143) and College of Alameda (12) courses may have a Historical outline on lan.curriqunet.com. The one sample the Courses bot opened (id 12653) printed no description section, and the S811 session could not reach the host to sample five more. Next: a runner that can reach it samples 5 Historical rows; a full re-index keeping Historical rows runs only if the sample prints real descriptions. It leaves when the sample is read and either the full read is filed or the sample shows none.",
+   "examples": [
+    "College of Alameda APPR 405A Auto Painting",
+    "College of Alameda APPR 405B Auto Painting",
+    "Merritt College: 143 courses"
+   ],
+   "found_on": "2026-12-15",
+   "recheck_on": "2026-12-16",
+   "owner": "Courses area bot",
+   "frees": {
+    "n": 155,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S811 blank descriptions (SkyPlover worker)"
   },
   {
    "kind": "outline_reread",

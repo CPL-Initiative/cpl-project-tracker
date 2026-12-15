@@ -21429,6 +21429,63 @@
    "hints": "8af32a1852",
    "asked": "2026-12-13"
   },
+  "HS Credit by Exam - Sustainable Operations for Hospitality Industry": {
+   "raw_title": "HS Credit by Exam - Sustainable Operations for Hospitality Industry",
+   "unified_title": "Sustainable Operations for Hospitality Industry",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "local-trainer-is-agency",
+    "Rule 5f",
+    "mechanism-collapses",
+    "Rule 1"
+   ],
+   "_notes": "'HS Credit by Exam' names a high school without saying which one, so the issuer is the Local High School placeholder per Rule 5f item 6; the cx hint kept the mechanism words and the CCC issuer, so it was set aside; trainer left open.",
+   "rules": "9e81e13014ba",
+   "hints": "60aa14b9ce",
+   "asked": "2026-12-15"
+  },
+  "HS Credit by Exam - User Experience, Interface, and Multimedia Design": {
+   "raw_title": "HS Credit by Exam - User Experience, Interface, and Multimedia Design",
+   "unified_title": "User Experience, Interface, and Multimedia Design",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "local-trainer-is-agency",
+    "Rule 5f",
+    "mechanism-collapses",
+    "Rule 1"
+   ],
+   "_notes": "Generic high-school credit by exam with no school named, so the issuer is Local High School; the cx hint left the mechanism in the title and was set aside.",
+   "rules": "9e81e13014ba",
+   "hints": "b57df82817",
+   "asked": "2026-12-15"
+  },
+  "HS Credit by Exam - Web Design and Development 1": {
+   "raw_title": "HS Credit by Exam - Web Design and Development 1",
+   "unified_title": "Web Design and Development 1",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "local-trainer-is-agency",
+    "Rule 5f",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Generic high-school credit by exam with no school named, so the issuer is Local High School; mechanism phrasing stripped and the hint set aside.",
+   "rules": "9e81e13014ba",
+   "hints": "ab9e18c852",
+   "asked": "2026-12-15"
+  },
   "HVACR DAS Journeyman": {
    "raw_title": "HVACR DAS Journeyman",
    "unified_title": "HVACR Journeyman Certificate",
@@ -25905,6 +25962,24 @@
    "hints": "4f53cda18c",
    "asked": "2026-11-19"
   },
+  "Industry Training Evidence for CNT 8001": {
+   "raw_title": "Industry Training Evidence for CNT 8001",
+   "unified_title": "Computer Networking Technology (CNT 8001)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.45,
+   "confidence_issuer": 0.65,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c"
+   ],
+   "_notes": "The title names only a Las Positas course code, and its catalog title is not available here, so this is a discipline-plus-code fallback (CNT discipline name guessed as Computer Networking Technology); it needs a COCI lookup.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-15"
+  },
   "Industry Training Evidence for CNT 8002": {
    "raw_title": "Industry Training Evidence for CNT 8002",
    "unified_title": "Computer Networking Technology (CNT 8002)",
@@ -29745,6 +29820,24 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "NAUI National Association of Underwater Instructors Diver (Scuba Diver)": {
+   "raw_title": "NAUI National Association of Underwater Instructors Diver (Scuba Diver)",
+   "unified_title": "NAUI Scuba Diver",
+   "issuing_agency": "National Association of Underwater Instructors (NAUI)",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "Rule 1",
+    "Rule 6",
+    "issuer-issues-the-card"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-15"
   },
   "NC.BUS-117A at College of the Canyons": {
    "raw_title": "NC.BUS-117A at College of the Canyons",
@@ -34133,6 +34226,311 @@
    "rules": "575c290d755b",
    "asked": "2026-10-18"
   },
+  "Portfolio - Advanced Residential Construction": {
+   "raw_title": "Portfolio - Advanced Residential Construction",
+   "unified_title": "Residential Construction Advanced",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "level-words-last",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": "The hint was mended: the level word moves to the end, which joins the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "4d59c70614",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Advanced Residential Estimating": {
+   "raw_title": "Portfolio - Advanced Residential Estimating",
+   "unified_title": "Residential Estimating Advanced",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "level-words-last",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": "The hint was mended: the level word moves to the end, which joins the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "cbb4df7265",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Air Conditioning And Refrigeration Mechanics": {
+   "raw_title": "Portfolio - Air Conditioning And Refrigeration Mechanics",
+   "unified_title": "Air Conditioning and Refrigeration Mechanics",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.95,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "3931e896df",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+   "raw_title": "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester",
+   "unified_title": "Air Conditioning and Refrigeration Principles and Practices 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "'First Semester' maps to the numeral 1, joining the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "45f84980c3",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester": {
+   "raw_title": "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester",
+   "unified_title": "Air Conditioning and Refrigeration Principles 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "'Second Semester' maps to the numeral 2, joining the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "cf67dc1b68",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+   "raw_title": "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester",
+   "unified_title": "Air Conditioning and Refrigeration Principles and Practices 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "'Third Semester' maps to the numeral 3, joining the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "8cfaedfe05",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Applied Blueprint Reading": {
+   "raw_title": "Portfolio - Applied Blueprint Reading",
+   "unified_title": "Applied Blueprint Reading",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.95,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "c9b4efd920",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Applied Refrigeration And Air Conditioning Principles": {
+   "raw_title": "Portfolio - Applied Refrigeration And Air Conditioning Principles",
+   "unified_title": "Applied Refrigeration and Air Conditioning Principles",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.95,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "ca3626b1fe",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Architectural Design I": {
+   "raw_title": "Portfolio - Architectural Design I",
+   "unified_title": "Architectural Design 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": "The hint was mended: the Roman numeral becomes Arabic, joining the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "a19026f001",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Architectural Design II": {
+   "raw_title": "Portfolio - Architectural Design II",
+   "unified_title": "Architectural Design 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "brand-family",
+    "mechanism-collapses"
+   ],
+   "_notes": "The hint was mended: the Roman numeral becomes Arabic, joining the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "2a35f3c537",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Architectural Drawing I": {
+   "raw_title": "Portfolio - Architectural Drawing I",
+   "unified_title": "Architectural Drawing 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins house family; hint's Roman numeral changed to Arabic.",
+   "rules": "9e81e13014ba",
+   "hints": "941850ca30",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Architectural Drawing II": {
+   "raw_title": "Portfolio - Architectural Drawing II",
+   "unified_title": "Architectural Drawing 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins house family; hint's Roman numeral changed to Arabic.",
+   "rules": "9e81e13014ba",
+   "hints": "63e6f40c12",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Architectural Drawing III": {
+   "raw_title": "Portfolio - Architectural Drawing III",
+   "unified_title": "Architectural Drawing 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins house family; hint's Roman numeral changed to Arabic.",
+   "rules": "9e81e13014ba",
+   "hints": "3d7e1d0b42",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Architectural Drawing IV": {
+   "raw_title": "Portfolio - Architectural Drawing IV",
+   "unified_title": "Architectural Drawing 4",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins house family; hint's Roman numeral changed to Arabic.",
+   "rules": "9e81e13014ba",
+   "hints": "63f92c6dda",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Basic Blueprint Reading And Core Construction Skills": {
+   "raw_title": "Portfolio - Basic Blueprint Reading And Core Construction Skills",
+   "unified_title": "Basic Blueprint Reading and Core Construction Skills",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "6666084b06",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Basic Blueprints And Drawings": {
+   "raw_title": "Portfolio - Basic Blueprints And Drawings",
+   "unified_title": "Basic Blueprints and Drawings",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "68cbe832cf",
+   "asked": "2026-12-15"
+  },
   "Portfolio - Basic Food Preparation": {
    "raw_title": "Portfolio - Basic Food Preparation",
    "unified_title": "Basic Food Preparation",
@@ -34151,6 +34549,357 @@
    "hints": "828f22e8df",
    "asked": "2026-11-03"
   },
+  "Portfolio - Basic House Construction": {
+   "raw_title": "Portfolio - Basic House Construction",
+   "unified_title": "Basic House Construction",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "f303f18fc4",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Blueprint Reading And Estimating I": {
+   "raw_title": "Portfolio - Blueprint Reading And Estimating I",
+   "unified_title": "Blueprint Reading and Estimating 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins existing title; hint's Roman numeral and capitalized 'And' corrected.",
+   "rules": "9e81e13014ba",
+   "hints": "2266eab9a3",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - CAD For Architects": {
+   "raw_title": "Portfolio - CAD For Architects",
+   "unified_title": "CAD for Architects",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "6b512198b3",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Cadd For Building": {
+   "raw_title": "Portfolio - Cadd For Building",
+   "unified_title": "CADD for Building",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "e3021ae0bb",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Cadd For Sustainable Landscape Design": {
+   "raw_title": "Portfolio - Cadd For Sustainable Landscape Design",
+   "unified_title": "CADD for Sustainable Landscape Design",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "58f0a54af2",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Cadd Laboratory": {
+   "raw_title": "Portfolio - Cadd Laboratory",
+   "unified_title": "CADD Laboratory",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "d859e34953",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students I": {
+   "raw_title": "Portfolio - Calculations And Measurement For Woodworking Students I",
+   "unified_title": "Calculations and Measurement for Woodworking Students 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins house family; hint's Roman numeral and title-case corrected.",
+   "rules": "9e81e13014ba",
+   "hints": "68e1f957ee",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students II": {
+   "raw_title": "Portfolio - Calculations And Measurement For Woodworking Students II",
+   "unified_title": "Calculations and Measurement for Woodworking Students 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": "Joins house family; hint's Roman numeral and title-case corrected.",
+   "rules": "9e81e13014ba",
+   "hints": "e0b22d4a5f",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Carpentry And Construction For Renewable Energy Installers": {
+   "raw_title": "Portfolio - Carpentry And Construction For Renewable Energy Installers",
+   "unified_title": "Carpentry and Construction for Renewable Energy Installers",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "brand-family",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "cb6d6d7e26",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Computer-Aided Design For Architecture I": {
+   "raw_title": "Portfolio - Computer-Aided Design For Architecture I",
+   "unified_title": "Computer-Aided Design for Architecture 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Mechanism stripped; joined the existing house family with an Arabic level numeral.",
+   "rules": "9e81e13014ba",
+   "hints": "441a9d7a7b",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Computers For Designers": {
+   "raw_title": "Portfolio - Computers For Designers",
+   "unified_title": "Computers for Designers",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "8196dea1f0",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Concrete Construction": {
+   "raw_title": "Portfolio - Concrete Construction",
+   "unified_title": "Concrete Construction",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "12d4a9030e",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Construction I": {
+   "raw_title": "Portfolio - Construction I",
+   "unified_title": "Construction 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: Roman I becomes 1, joining the existing Construction 1 family.",
+   "rules": "9e81e13014ba",
+   "hints": "dac9ef7a06",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Construction II": {
+   "raw_title": "Portfolio - Construction II",
+   "unified_title": "Construction 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: Roman II becomes 2, joining the existing Construction 2 family.",
+   "rules": "9e81e13014ba",
+   "hints": "f834a64257",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Construction Ia": {
+   "raw_title": "Portfolio - Construction Ia",
+   "unified_title": "Construction 1A",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: Ia becomes 1A, joining the existing Construction 1A family.",
+   "rules": "9e81e13014ba",
+   "hints": "402f285738",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Construction Ib": {
+   "raw_title": "Portfolio - Construction Ib",
+   "unified_title": "Construction 1B",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: Ib becomes 1B, joining the existing Construction 1B family.",
+   "rules": "9e81e13014ba",
+   "hints": "8481cce30b",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Construction Ic": {
+   "raw_title": "Portfolio - Construction Ic",
+   "unified_title": "Construction 1C",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: Ic becomes 1C, joining the existing Construction 1C family.",
+   "rules": "9e81e13014ba",
+   "hints": "9005926e19",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Construction Materials": {
+   "raw_title": "Portfolio - Construction Materials",
+   "unified_title": "Construction Materials",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "c552d88361",
+   "asked": "2026-12-15"
+  },
   "Portfolio - Cost Control for Food Service Organizations": {
    "raw_title": "Portfolio - Cost Control for Food Service Organizations",
    "unified_title": "Cost Control for Food Service Organizations",
@@ -34167,6 +34916,198 @@
    "rules": "d20f2caab9db",
    "hints": "3740294e6a",
    "asked": "2026-11-03"
+  },
+  "Portfolio - Directed Study - Welding Gas And Electric": {
+   "raw_title": "Portfolio - Directed Study - Welding Gas And Electric",
+   "unified_title": "Directed Study: Welding Gas and Electric",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Joined the existing house family; the dash became a colon.",
+   "rules": "9e81e13014ba",
+   "hints": "a19b48b478",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Energy And Utility Industry Careers": {
+   "raw_title": "Portfolio - Energy And Utility Industry Careers",
+   "unified_title": "Energy and Utility Industry Careers",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "1756190e1c",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Energy Auditor - Residential": {
+   "raw_title": "Portfolio - Energy Auditor - Residential",
+   "unified_title": "Energy Auditor: Residential",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Joined the existing house family; the dash became a colon.",
+   "rules": "9e81e13014ba",
+   "hints": "821a4e1506",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Equipment Of Buildings": {
+   "raw_title": "Portfolio - Equipment Of Buildings",
+   "unified_title": "Equipment of Buildings",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.94,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "b42a3e5970",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Foundations Of Design I": {
+   "raw_title": "Portfolio - Foundations Of Design I",
+   "unified_title": "Foundations of Design 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: Arabic numeral and title case, joining the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "c92619e3fd",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Gis Metropolitan Access Planning Systems I": {
+   "raw_title": "Portfolio - Gis Metropolitan Access Planning Systems I",
+   "unified_title": "GIS Metropolitan Access Planning Systems 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: GIS acronym restored and Arabic numeral used, joining the existing family.",
+   "rules": "9e81e13014ba",
+   "hints": "89d8e64608",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Green Jobs for the AEC Industry Cluster": {
+   "raw_title": "Portfolio - Green Jobs for the AEC Industry Cluster",
+   "unified_title": "Green Jobs for the AEC Industry Cluster",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "brand-family"
+   ],
+   "_notes": "Portfolio mechanism stripped; joins the existing CCC house family.",
+   "rules": "9e81e13014ba",
+   "hints": "f6078ddd6f",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Hand And Power Tool Application": {
+   "raw_title": "Portfolio - Hand And Power Tool Application",
+   "unified_title": "Hand and Power Tool Application",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "brand-family"
+   ],
+   "_notes": "Portfolio mechanism stripped and casing tidied; joins the existing CCC house family.",
+   "rules": "9e81e13014ba",
+   "hints": "a7d2806c74",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - History Of Architecture I": {
+   "raw_title": "Portfolio - History Of Architecture I",
+   "unified_title": "History of Architecture 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "brand-family"
+   ],
+   "_notes": "Hint mended: Roman I becomes Arabic 1, matching the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "71ebc59baf",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - History Of Architecture II": {
+   "raw_title": "Portfolio - History Of Architecture II",
+   "unified_title": "History of Architecture 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "brand-family"
+   ],
+   "_notes": "Hint mended: casing tidied and Roman II becomes Arabic 2, matching the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "bb45184da5",
+   "asked": "2026-12-15"
   },
   "Portfolio - Intermediate Food Preparation": {
    "raw_title": "Portfolio - Intermediate Food Preparation",
@@ -34203,6 +35144,268 @@
    "rules": "d20f2caab9db",
    "hints": "66ab71f4ce",
    "asked": "2026-11-03"
+  },
+  "Portfolio - Materials Of Construction": {
+   "raw_title": "Portfolio - Materials Of Construction",
+   "unified_title": "Materials of Construction",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "join-when-likely-one"
+   ],
+   "_notes": "This is an LATTC portfolio course, so the issuer is CCC. The same title exists under the CTCNC issuer; review whether these are one credential.",
+   "rules": "9e81e13014ba",
+   "hints": "3cb23be9f9",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Metal Sculpture I": {
+   "raw_title": "Portfolio - Metal Sculpture I",
+   "unified_title": "Metal Sculpture 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "brand-family"
+   ],
+   "_notes": "Hint mended to an Arabic numeral, matching the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "49068372b5",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Metal Sculpture II": {
+   "raw_title": "Portfolio - Metal Sculpture II",
+   "unified_title": "Metal Sculpture 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "brand-family"
+   ],
+   "_notes": "Hint mended to an Arabic numeral, matching the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "b3b9811a5a",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry": {
+   "raw_title": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+   "unified_title": "OSHA-Based Safety Standards: Construction and Industry",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "join-when-likely-one",
+    "issuer-issues-the-card"
+   ],
+   "_notes": "Hint mended: periods dropped from the abbreviation and & written as and, joining the existing title. This is a local course portfolio, not an OSHA card, so the issuer is CCC.",
+   "rules": "9e81e13014ba",
+   "hints": "bdf39e518e",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements": {
+   "raw_title": "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements",
+   "unified_title": "Applied Trades Calculations and Measurements",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.85,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "join-when-likely-one"
+   ],
+   "_notes": "Hint set aside: the 'Pre-Employment' lead was dropped and the row joins the existing title.",
+   "rules": "9e81e13014ba",
+   "hints": "047db76a62",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Refrigeration Servicing Procedures II": {
+   "raw_title": "Portfolio - Refrigeration Servicing Procedures II",
+   "unified_title": "Refrigeration Servicing Procedures 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "brand-family"
+   ],
+   "_notes": "Hint mended to an Arabic numeral, matching the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "66098dfb47",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Residential Exterior Finish": {
+   "raw_title": "Portfolio - Residential Exterior Finish",
+   "unified_title": "Residential Exterior Finish",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "brand-family"
+   ],
+   "_notes": "Joins the existing CCC house family.",
+   "rules": "9e81e13014ba",
+   "hints": "08184d3db3",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Residential Interior Finish": {
+   "raw_title": "Portfolio - Residential Interior Finish",
+   "unified_title": "Residential Interior Finish",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "brand-family"
+   ],
+   "_notes": "Joins the existing CCC house family.",
+   "rules": "9e81e13014ba",
+   "hints": "b346c495d2",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Residential Planning": {
+   "raw_title": "Portfolio - Residential Planning",
+   "unified_title": "Residential Planning",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "join-when-likely-one"
+   ],
+   "_notes": "Joins the existing title, which has no named issuer; this portfolio is issued by CCC.",
+   "rules": "9e81e13014ba",
+   "hints": "658fe65fe3",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Tungsten Arc Welding I": {
+   "raw_title": "Portfolio - Tungsten Arc Welding I",
+   "unified_title": "Tungsten Arc Welding 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "brand-family"
+   ],
+   "_notes": "Hint mended to an Arabic numeral, matching the existing house family.",
+   "rules": "9e81e13014ba",
+   "hints": "b59bb32e81",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - WELDING-GAS AND ELECTRIC IB": {
+   "raw_title": "Portfolio - WELDING-GAS AND ELECTRIC IB",
+   "unified_title": "Welding: Gas and Electric 1B",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.88,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "course-exam-title",
+    "arabic-level-numerals",
+    "join-when-likely-one"
+   ],
+   "_notes": "Hint mended: capitals title-cased, the dash written as a colon and IB read as 1B, joining the existing title.",
+   "rules": "9e81e13014ba",
+   "hints": "68634650dc",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Weatherization - Practical Energy Efficiency Techniques": {
+   "raw_title": "Portfolio - Weatherization - Practical Energy Efficiency Techniques",
+   "unified_title": "Weatherization: Practical Energy Efficiency Techniques",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Portfolio mechanism stripped; joins the existing CCC house family.",
+   "rules": "9e81e13014ba",
+   "hints": "cbc45eb69c",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Weatherization-Energy Efficiency Practices": {
+   "raw_title": "Portfolio - Weatherization-Energy Efficiency Practices",
+   "unified_title": "Weatherization: Energy Efficiency Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Portfolio mechanism stripped; joins the existing house title, and the portfolio basis takes the CCC issuer.",
+   "rules": "9e81e13014ba",
+   "hints": "105c8a8882",
+   "asked": "2026-12-15"
+  },
+  "Portfolio - Welding & Related Technical Information": {
+   "raw_title": "Portfolio - Welding & Related Technical Information",
+   "unified_title": "Welding and Related Technical Information",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Portfolio mechanism stripped and & written as and; joins the existing CCC house family.",
+   "rules": "9e81e13014ba",
+   "hints": "f6de6e7b59",
+   "asked": "2026-12-15"
   },
   "Portfolio AJ 54": {
    "raw_title": "Portfolio AJ 54",
@@ -37777,6 +38980,24 @@
    "_notes": null,
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
+   "raw_title": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+   "unified_title": "Basic Wildland Firefighter (S-130/S-190 Bundle)",
+   "issuing_agency": "National Wildfire Coordinating Group (NWCG)",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 4"
+   ],
+   "_notes": "S-130/S-190/L-180 with IS-100/IS-700 is the standard NWCG basic wildland firefighter package, so this is joined to the existing S-130/S-190 bundle family. The IS courses are FEMA's, so a curator may prefer the NWCG/FEMA issuer or a separate bundle title.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-15"
   },
   "Wildland Fire Chainsaw Operations - Certification NWCG S-212": {
    "raw_title": "Wildland Fire Chainsaw Operations - Certification NWCG S-212",

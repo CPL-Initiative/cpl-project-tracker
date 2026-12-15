@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-14T19:13:54Z",
-  "count": 3457,
+  "_synced_at": "2026-12-15T04:10:34Z",
+  "count": 3517,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -13007,6 +13007,24 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Software Development With Java"
     },
+    "HS Credit by Exam - Sustainable Operations for Hospitality Industry": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Foundations for Sustainability in Hospitality, Tourism and Leisure Services"
+    },
+    "HS Credit by Exam - User Experience, Interface, and Multimedia Design": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "User Experience Design (UX)"
+    },
+    "HS Credit by Exam - Web Design and Development 1": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "GDS045 : Web Design and Development 1"
+    },
     "HVAC 50: Principles of HVAC": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "map@rccd.edu",
@@ -16960,6 +16978,12 @@
       "reviewed_at": "2026-10-31T16:37:38.911073+00:00",
       "unified_title": "NATE Senior Level Efficiency Analyst (CHP-5)"
     },
+    "NAUI National Association of Underwater Instructors Diver (Scuba Diver)": {
+      "issuing_agency": "National Association of Underwater Instructors (NAUI)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "NAUI Scuba Diver"
+    },
     "NC 190: Maker Innovation": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -18777,17 +18801,281 @@
       "unified_title": "Computer Basics",
       "supersedes": "Portfolio Review"
     },
+    "Portfolio - Advanced Residential Construction": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Residential Construction Advanced"
+    },
+    "Portfolio - Advanced Residential Estimating": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Residential Estimating Advanced"
+    },
+    "Portfolio - Air Conditioning And Refrigeration Mechanics": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Air Conditioning and Refrigeration Mechanics"
+    },
+    "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Air Conditioning and Refrigeration Principles and Practices 1"
+    },
+    "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Air Conditioning and Refrigeration Principles 2"
+    },
+    "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Air Conditioning and Refrigeration Principles and Practices 3"
+    },
+    "Portfolio - Applied Blueprint Reading": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Applied Blueprint Reading"
+    },
+    "Portfolio - Applied Refrigeration And Air Conditioning Principles": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Applied Refrigeration and Air Conditioning Principles"
+    },
+    "Portfolio - Architectural Design I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Architectural Design 1"
+    },
+    "Portfolio - Architectural Design II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Architectural Design 2"
+    },
+    "Portfolio - Architectural Drawing I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Architectural Drawing 1"
+    },
+    "Portfolio - Architectural Drawing II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Architectural Drawing 2"
+    },
+    "Portfolio - Architectural Drawing III": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Architectural Drawing 3"
+    },
+    "Portfolio - Architectural Drawing IV": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Architectural Drawing 4"
+    },
+    "Portfolio - Basic Blueprint Reading And Core Construction Skills": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Basic Blueprint Reading and Core Construction Skills"
+    },
+    "Portfolio - Basic Blueprints And Drawings": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Basic Blueprints and Drawings"
+    },
     "Portfolio - Basic Food Preparation": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-11-03T15:33:09.620078+00:00",
       "unified_title": "Basic Food Preparation"
     },
+    "Portfolio - Basic House Construction": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Basic House Construction"
+    },
+    "Portfolio - Blueprint Reading And Estimating I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Blueprint Reading and Estimating 1"
+    },
+    "Portfolio - CAD For Architects": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "CAD for Architects"
+    },
+    "Portfolio - Cadd For Building": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "CADD for Building"
+    },
+    "Portfolio - Cadd For Sustainable Landscape Design": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "CADD for Sustainable Landscape Design"
+    },
+    "Portfolio - Cadd Laboratory": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "CADD Laboratory"
+    },
+    "Portfolio - Calculations And Measurement For Woodworking Students I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Calculations and Measurement for Woodworking Students 1"
+    },
+    "Portfolio - Calculations And Measurement For Woodworking Students II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Calculations and Measurement for Woodworking Students 2"
+    },
+    "Portfolio - Carpentry And Construction For Renewable Energy Installers": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Carpentry and Construction for Renewable Energy Installers"
+    },
+    "Portfolio - Computer-Aided Design For Architecture I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Computer-Aided Design for Architecture 1"
+    },
+    "Portfolio - Computers For Designers": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Computers for Designers"
+    },
+    "Portfolio - Concrete Construction": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Concrete Construction"
+    },
+    "Portfolio - Construction I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Construction 1"
+    },
+    "Portfolio - Construction II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Construction 2"
+    },
+    "Portfolio - Construction Ia": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Construction 1A"
+    },
+    "Portfolio - Construction Ib": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Construction 1B"
+    },
+    "Portfolio - Construction Ic": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Construction 1C"
+    },
+    "Portfolio - Construction Materials": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Construction Materials"
+    },
     "Portfolio - Cost Control for Food Service Organizations": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-11-03T15:33:09.620078+00:00",
       "unified_title": "Cost Control for Food Service Organizations"
+    },
+    "Portfolio - Directed Study - Welding Gas And Electric": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Directed Study: Welding Gas and Electric"
+    },
+    "Portfolio - Energy And Utility Industry Careers": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Energy and Utility Industry Careers"
+    },
+    "Portfolio - Energy Auditor - Residential": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Energy Auditor: Residential"
+    },
+    "Portfolio - Equipment Of Buildings": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Equipment of Buildings"
+    },
+    "Portfolio - Foundations Of Design I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Foundations of Design 1"
+    },
+    "Portfolio - Gis Metropolitan Access Planning Systems I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "GIS Metropolitan Access Planning Systems 1"
+    },
+    "Portfolio - Green Jobs for the AEC Industry Cluster": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Green Jobs for the AEC Industry Cluster"
+    },
+    "Portfolio - Hand And Power Tool Application": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Hand and Power Tool Application"
+    },
+    "Portfolio - History Of Architecture I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "History of Architecture 1"
+    },
+    "Portfolio - History Of Architecture II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "History of Architecture 2"
     },
     "Portfolio - Intermediate Food Preparation": {
       "issuing_agency": "California Community Colleges",
@@ -18814,17 +19102,89 @@
       "unified_title": "Life Drawing 2",
       "supersedes": "Life Drawing II"
     },
+    "Portfolio - Metal Sculpture I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Metal Sculpture 1"
+    },
+    "Portfolio - Metal Sculpture II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Metal Sculpture 2"
+    },
     "Portfolio - Painting I (ART 227)": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-11-05T15:54:01.971023+00:00",
       "unified_title": "Introduction to Painting"
     },
+    "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Applied Trades Calculations and Measurements"
+    },
+    "Portfolio - Refrigeration Servicing Procedures II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Refrigeration Servicing Procedures 2"
+    },
+    "Portfolio - Residential Exterior Finish": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Residential Exterior Finish"
+    },
+    "Portfolio - Residential Interior Finish": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Residential Interior Finish"
+    },
+    "Portfolio - Residential Planning": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Residential Planning"
+    },
+    "Portfolio - Tungsten Arc Welding I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Tungsten Arc Welding 1"
+    },
+    "Portfolio - WELDING-GAS AND ELECTRIC IB": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Welding: Gas and Electric 1B"
+    },
     "Portfolio - Watercolor Painting (ART 220)": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-11-05T15:54:01.971023+00:00",
       "unified_title": "Watercolor Painting"
+    },
+    "Portfolio - Weatherization - Practical Energy Efficiency Techniques": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Weatherization: Practical Energy Efficiency Techniques"
+    },
+    "Portfolio - Weatherization-Energy Efficiency Practices": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Weatherization: Energy Efficiency Practices"
+    },
+    "Portfolio - Welding & Related Technical Information": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "unified_title": "Welding and Related Technical Information"
     },
     "Portfolio AJ 54": {
       "issuing_agency": "California Community Colleges",

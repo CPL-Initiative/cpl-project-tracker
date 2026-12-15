@@ -2,86 +2,158 @@
  "schema": 1,
  "_about": "Credentials with no Common SUBJ after the subject fill (kb/_exhibit_subject_fill.py), each with why, and a suggested subject from its title words where one exists. A suggestion is never a decision: title words were wrong on ASE MIL7 (Sam, 2026-11-11). The Commons' Exhibit card counts `no_subject`.",
  "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
- "written_at": "2026-12-13T23:13:30Z",
+ "written_at": "2026-12-15T04:08:20Z",
  "mode": "on",
  "live_read": true,
  "by_rung": {
   "courses, several colleges": 0,
-  "courses, one college": 59,
+  "courses, one college": 112,
   "issuer family": 0
  },
- "written": 59,
+ "written": 112,
  "not_yet_written": 0,
- "no_subject": 8,
- "left": 8,
- "left_exhibits": 8,
- "suggested": 1,
+ "no_subject": 16,
+ "left": 16,
+ "left_exhibits": 18,
+ "suggested": 2,
  "not_held": [],
  "items": [
   {
-   "title": "Introduction to Management in Public Works",
+   "title": "California Variable Life and Variable Annuity Authority",
    "why": "no signal",
-   "issuer": "California Community Colleges",
+   "issuer": "",
    "exhibits": [
-    "MAPCxS-CBE-201-1-001"
-   ]
-  },
-  {
-   "title": "Issues and Practices in Public Works",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-CBE-195-1-001"
-   ]
-  },
-  {
-   "title": "Leadership in Public Works",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-CBE-204-1-001"
-   ]
-  },
-  {
-   "title": "Management in Public Works",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-CBE-203-1-001"
-   ]
-  },
-  {
-   "title": "Management in Public Works 2",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-CBE-205-1-001"
-   ]
-  },
-  {
-   "title": "Motor Sweeper Operator",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-CBE-200-1-001"
-   ]
-  },
-  {
-   "title": "Plan Interpretation and Cost Estimating",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-CBE-206-1-001"
+    "MAPICI-CDOI1-1-001"
    ],
-   "suggested": "ESTM",
+   "suggested": "INSR",
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Project Management in Public Works",
+   "title": "Cardiopulmonary Resuscitation for Healthcare Providers",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE28-1-001"
+   ]
+  },
+  {
+   "title": "Computers in Health Occupations",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE27-1-001",
+    "MAPCxH-HCBE33-1-001"
+   ]
+  },
+  {
+   "title": "Digital Video Production 1",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE25-1-001"
+   ]
+  },
+  {
+   "title": "Hyundai Express Technician",
+   "why": "no signal",
+   "issuer": "",
+   "exhibits": [
+    "MAPICI-HET-1-001"
+   ]
+  },
+  {
+   "title": "Kia Elite Certification: Maintenance Technician",
+   "why": "no signal",
+   "issuer": "",
+   "exhibits": [
+    "MAPICI-KUCS-1-001"
+   ]
+  },
+  {
+   "title": "MS Excel I",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE7-1-001"
+   ]
+  },
+  {
+   "title": "MS PowerPoint I",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE6-1-001"
+   ]
+  },
+  {
+   "title": "Nursing Assistant Clinical Experience",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE32-1-001"
+   ],
+   "suggested": "NSCP",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Nursing Assistant Fundamentals",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE30-1-001"
+   ]
+  },
+  {
+   "title": "Nursing Assistant Fundamentals Laboratory",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE31-1-001"
+   ]
+  },
+  {
+   "title": "Personal Health and Life Style",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE29-1-001"
+   ]
+  },
+  {
+   "title": "Small Wind Energy Systems Principles and Practices",
+   "why": "courses split",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-131-1-001",
+    "MAPCxS-CBE-45-1-001"
+   ],
+   "votes": {
+    "CARP": 1,
+    "ELMT": 1
+   }
+  },
+  {
+   "title": "Steam Plant Operation 1",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
-    "MAPCxS-CBE-202-1-001"
+    "MAPCxS-CBE-135-1-001"
+   ]
+  },
+  {
+   "title": "Steam Plant Operation 2",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-136-1-001"
+   ]
+  },
+  {
+   "title": "Uniform Securities Agent State Law Examination (Series 63)",
+   "why": "no signal",
+   "issuer": "",
+   "exhibits": [
+    "MAPICS-FS6–1-1-001"
    ]
   }
  ]

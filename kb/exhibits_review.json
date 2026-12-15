@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-15T02:11:18Z",
+ "written_at": "2026-12-15T04:17:39Z",
  "sources": {
-  "procedures_run": "2026-12-13T23:13:27Z",
-  "suggestions": "2026-12-15T02:11:06Z",
-  "statewide": "2026-12-15T02:00:37",
-  "audit": "2026-12-15T02:10:37+00:00",
+  "procedures_run": "2026-12-15T04:08:06Z",
+  "suggestions": "2026-12-15T04:17:29Z",
+  "statewide": "2026-12-15T03:57:48",
+  "audit": "2026-12-15T04:17:05+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-15T02:11:12Z",
+   "at": "2026-12-15T04:17:34Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
-   "n": 6195,
+   "n": 6255,
    "of": 6259,
-   "waiting": 64
+   "waiting": 4
   },
   "aligned": {
-   "n": 0,
-   "of": 0
+   "n": 3,
+   "of": 4
   },
   "saved_not_folded": 0,
-  "settled_since_run": 103,
+  "settled_since_run": 0,
   "review_list": {
    "n": 20,
    "unacknowledged": 0
@@ -133,12 +133,31 @@
   }
  ],
  "steps": {
-  "Proposed": 0,
-  "Wording check": 0,
+  "Proposed": 3,
+  "Wording check": 1,
   "Two issuers": 0,
   "Conflict with the reference": 0
  },
- "colleges": [],
+ "colleges": [
+  "American River College",
+  "Bakersfield College",
+  "College of the Desert",
+  "Cosumnes River College",
+  "Cuesta College",
+  "Diablo Valley College",
+  "East Los Angeles College",
+  "Feather River College",
+  "Fresno City College",
+  "Las Positas College",
+  "Los Angeles Harbor College",
+  "Los Angeles Pierce College",
+  "Los Angeles Trade Technical College",
+  "MiraCosta College",
+  "Norco College",
+  "San Diego Mesa College",
+  "San Joaquin Delta College",
+  "Victor Valley College"
+ ],
  "issuers": [
   "A.B. Miller High School",
   "Adobe",
@@ -357,6 +376,7 @@
   "National Academy of Sports Medicine (NASM)",
   "National Association of Landscape Professionals (NALP)",
   "National Association of Safety Professionals",
+  "National Association of Underwater Instructors (NAUI)",
   "National Board for Certification in Occupational Therapy (NBCOT)",
   "National Center for Construction Education and Research (NCCER)",
   "National Elevator Industry Educational Program (NEIEP)",
@@ -513,7 +533,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3352,
+  "of": 3351,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {
@@ -939,6 +959,9 @@
   ]
  },
  "held": [
-
+  {"raw": "Industry Training Evidence for CNT 8001", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [9], "title": "Computer Networking Technology (CNT 8001)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF17-1-001"], "art": [9], "could": [], "basis": "", "same": false, "credit_recs": [["CNT 8001", "3 units in CNT 8001 Cisco CCNA1/3 Introduction to Networks (ITN)"]], "local_courses": [[9, "CNT 8001", "Cisco CCNA1/3 Introduction to Networks (ITN)", 3, "CCC000584323", "3 units in CNT 8001 Cisco CCNA1/3 Introduction to Networks (ITN)", "This is course 1 of 3 of the Cisco CCNA Routing and Switching Certification Objectives. The concepts covered in this course include advances in modern network technologies; Protocols and Models: how network protocols enable devices to access local and remote network resources; Physical Layer: how physical layer protocols, services, and network media support…"]], "subject": "Computer Information Systems", "subject_course": 0, "confidence": 0.45},
+  {"raw": "Portfolio - Materials Of Construction", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [12], "title": "Materials of Construction", "issuer": "California Community Colleges", "from": "M-ID ARCH M1107", "proposal_source": "course", "ids": ["MAPPRI-P-MO-1-001"], "art": [12], "could": [0, 1, 2, 3, 4, 5, 6, 8, 10, 11, 13, 14, 15, 16, 17], "basis": "M-ID ARCH M1107", "same": true, "courses_key": "ARCH M1107", "credit_recs": [["ARC 151", "3 hours in MATERIALS OF CONSTRUCTION"]], "local_courses": [[12, "ARC 151", "MATERIALS OF CONSTRUCTION", 3, "CCC000271943", "3 hours in MATERIALS OF CONSTRUCTION", ""]], "subject": "Architecture", "subject_course": 0, "confidence": 0.8, "aligned_id": "ARCH M1107", "course": "ARC 151", "course_college": "Los Angeles Trade Technical College", "under": ["Carpenter’s Training Center CTCNC CARP 860", "Credit by Exam - Materials Of Construction"], "under_count": 2, "exists": true, "trainers": ["Carpenters Training Committee for Northern California (CTCNC)"]},
+  {"raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [12], "title": "OSHA-Based Safety Standards: Construction and Industry", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPPRI-P-OB-1-001"], "art": [12], "could": [], "basis": "M-ID CNST M1113", "same": false, "credit_recs": [["BLDGCTQ 102", "2 hours in O.S.H.A Based Safety Standards: Construction & Industry"]], "local_courses": [[12, "BLDGCTQ 102", "O.S.H.A Based Safety Standards: Construction & Industry", 2, "CCC000526947", "2 hours in O.S.H.A Based Safety Standards: Construction & Industry", "This course provides instruction on industry safety and health rules as it applies to workers and employers within the construction industry. Topics such as fall protection, lock out tag out procedures, PPE, excavations, etc. are covered. Participants that meet the required hourly attendance and successfully pass the final exam will be eligible to receive…"]], "subject": "Construction Technology", "subject_course": 0, "confidence": 0.8, "alternates": ["O.S.H.A Based Safety Standards: Construction & Industry"], "aligned_id": "CNST M1113", "course": "BLDGCTQ 102", "course_college": "Los Angeles Trade Technical College", "under": ["Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry"], "under_count": 1, "exists": true},
+  {"raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [7], "title": "Basic Wildland Firefighter (S-130/S-190 Bundle)", "issuer": "National Wildfire Coordinating Group (NWCG)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-WFBT-1-001"], "art": [7], "could": [], "basis": "the course ENVR 045", "same": false, "credit_recs": [["ENVR 045", "2 hours in Seasonal Firefighting Basic"]], "confidence": 0.72, "course_title_set_aside": {"title": "SEASONAL FIRE FIGHTING BASIC", "basis": "the course ENVR 045", "why": "industry certification, not credit by exam"}, "aligned_id": "FIRE M10YC", "course": "ENVR 045", "course_college": "Feather River College", "under": ["Basic Wildland Firefighter"], "under_count": 1, "exists": true}
  ]
 }
