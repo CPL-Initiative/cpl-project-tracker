@@ -52,6 +52,7 @@
       "#tab-csm-workspace .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }",
       "#tab-csm-workspace .top-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; }",
       "#tab-csm-workspace h1 { margin:0; font-family:var(--cw-serif); font-weight:700; color:var(--cw-title); font-size:clamp(2rem, 1.5rem + 1.8vw, 3rem); line-height:1; letter-spacing:-0.03em; }",
+      "#tab-csm-workspace header h1::before { content:\"\\25C6\" / \"\"; color:var(--cw-accent); font-size:0.6em; vertical-align:0.25em; margin-right:0.35em; }",
       "#tab-csm-workspace .links { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.92rem; align-items:baseline; }",
       "#tab-csm-workspace .rule { width:66px; height:4px; background:var(--cw-gold); margin:10px 0 8px; }",
       // The summary metrics (Malone, 2026-11-10, built on Sam's go): each one scannable, the number above its label, the
