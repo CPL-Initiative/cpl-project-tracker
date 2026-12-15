@@ -423,5 +423,27 @@
  ],
  "rollback": "delete from public.course_outcomes where id in (148026, 148027, 148028, 148029, 148030, 148031, 148032, 148033, 148034, 148035, 148036, 148037, 148038, 148039, 148040, 148041, 148042, 148043, 148044, 148045, 148046, 148047);",
  "rollback_by_key_if_error": null,
- "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "undo": "Run the rollback line: it deletes ids 148026 to 148047, the 22 rows this load inserted.",
+ "live_check": {
+  "at": "2026-12-15T07:30Z",
+  "by": "S812n (Supabase MCP)",
+  "query": "select (select count(*) from course_outcomes) total, count(*) n, min(id) min_id, max(id) max_id, count(distinct course_code) courses, sum(jsonb_array_length(outcomes::jsonb)) items, min(loaded_at) loaded_at, (select count(*) from course_outcomes where college='Diablo Valley College' and kind='slo') dvc_slo from course_outcomes where college='Diablo Valley College' and read_run=49486489981;",
+  "result": {
+   "n": 22,
+   "min_id": 148026,
+   "max_id": 148047,
+   "courses": 22,
+   "items": 111,
+   "loaded_at": "2026-12-15T07:28:35Z",
+   "dvc_slo": 968,
+   "table_rows": 135387
+  },
+  "before": {
+   "at": "2026-12-15T07:25Z",
+   "dvc_slo": 946,
+   "dvc_objective": 0,
+   "table_rows": 135365
+  }
+ }
 }
