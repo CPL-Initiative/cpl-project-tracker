@@ -18,12 +18,12 @@
 // The workflows in concurrency group daily-dashboard (read only). tests/library_publish_now.test.js and
 // tests/group_queue.test.js hold it equal to the workflows that name the group.
 export const GROUP = [
-  "cer-decision-apply.yml", "cred-rename-apply.yml", "credential-family-apply.yml", "daily-dashboard.yml",
+  "cer-decision-apply.yml", "cred-pairs-apply.yml", "cred-rename-apply.yml", "credential-family-apply.yml", "daily-dashboard.yml",
   "docket-process.yml", "esl-sheet-apply.yml", "history-rewrite.yml", "library-publish.yml", "overmerge-apply.yml", "phase-1e-apply.yml",
   "projects-seed-apply.yml", "receipt-slim.yml", "workplan-goals-seed-apply.yml",
 ];
 // Those whose group sits on a job, so a run of theirs can be in progress while the grouped job waits.
-export const JOB_LEVEL = ["cer-decision-apply.yml", "cred-rename-apply.yml", "daily-dashboard.yml"];
+export const JOB_LEVEL = ["cer-decision-apply.yml", "cred-pairs-apply.yml", "cred-rename-apply.yml", "daily-dashboard.yml"];
 export const WAITING = ["queued", "pending", "waiting"];
 
 // A run's workflow file: its path is ".github/workflows/<file>", sometimes with "@<ref>" after it.
