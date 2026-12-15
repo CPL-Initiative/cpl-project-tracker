@@ -54,7 +54,7 @@ window.CPL_COLLEGE_IDENTITY = {
     "map_college_contacts"
    ],
    "has_landing_page": true,
-   "why": "The first CSU campus on MAP. Counted as a MAP participant beside the community colleges (Sam: \"Keep CSU LA in the mix\"). It has no row in map_colleges, so a join on this name finds nothing."
+   "why": "The first CSU campus on MAP. Counted as a MAP participant beside the community colleges (the ruling: \"Keep CSU LA in the mix\"). It has no row in map_colleges, so a join on this name finds nothing."
   },
   {
    "name": "Launch Apprenticeship Non-Credit",

@@ -91,7 +91,7 @@ ROOT = os.path.dirname(HERE)
 COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
 RECEIPTS = os.path.join(HERE, "receipts")
 LABELS_OUT = os.path.join(HERE, "status", "program_named_gaps.json")
-RULING = ("Sam, 2026-11-17, relayed by COBIx on #3358 section 2: collect with gaps noted and confidence scores; "
+RULING = ("Ruling, 2026-11-17, relayed by COBIx on #3358 section 2: collect with gaps noted and confidence scores; "
           "Commons Clarity's Part B (#3480, comment 6967374303); COBIx's D2 decision (major total differs, about 30)")
 
 GAPS = {

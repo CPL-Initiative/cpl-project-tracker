@@ -54,7 +54,7 @@ ROOT = os.path.dirname(HERE)
 COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
 OUT = os.path.join(HERE, "status", "program_discontinued.json")
 
-RULING = ("Sam, 2026-11-17, relayed by COBIx on #3480 (comment 6967372099): flag discontinued programs out "
+RULING = ("Ruling, 2026-11-17, relayed by COBIx on #3480 (comment 6967372099): flag discontinued programs out "
           "of the queue; flag, never delete")
 
 # The collection lane's colleges, left out tonight: the one named constant in kb/collection_lane.py.
