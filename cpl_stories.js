@@ -73,7 +73,7 @@
   var LATE_COLS = ["photos", "show_logo", "display_order"];
   // The fields whose change makes a published story a draft again (the mock's rule): the words and the picture, not
   // the bookkeeping.
-  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "display_order"];
+  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "show_logo", "display_order"];
   var STATUSES = ["Published", "Draft", "Needs a look", "Waiting on permission", "Hidden"];
   var CONSENTS = [["Not recorded", "Not recorded"], ["Asked", "Asked, waiting"], ["Given", "Agreed"], ["Declined", "Declined"], ["Withdrawn", "Withdrawn"]];
   var RELS = [["name", "Name as shown"], ["photo", "Photo"], ["story", "Story and words"], ["video", "Video or audio"]];
@@ -554,6 +554,8 @@
     }).catch(function () { /* the hourly sync still carries the save */ });
   }
   // The mock's rule: changing the words or picture of a published story makes it a draft until published again.
+  // The college logo box is neither (2026-12-15: ticking it on 26 published stories set each back to Draft), so
+  // show_logo sits in META and a published story keeps its status when only that box changes.
   function draftRule(saved, d, extra) {
     if (!saved || saved.status !== "Published" || d.status !== "Published" || (extra && extra.status)) return;
     var changed = COLS.filter(function (c) {
