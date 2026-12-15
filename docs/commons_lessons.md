@@ -911,39 +911,13 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 - **One worker per issue.** S783's worker PR #4402 fixed #4391 (CPL Pathways showed the pilot count while the table
   loaded); S784 stopped its own duplicate worker on finding it.
 
-## S785 (SkyKiwi, Sam's session, 2026-12-09): two sessions, one moniker
+## S785 (SkyKiwi, 2026-12-09): two sessions, one moniker
 
-- **Two sessions answered the same opening line.** One started 22:20Z on Dec 8 and the other at 00:43Z on Dec 9. They
-  split the work by message at start: the first kept #4409/#4410/#4418 (the Simple Syllabus reader and
-  `_wexp_remint.py`'s message), the second the A2 check, the hunt rows and the checkpoint. `list_sessions` at start
-  is what caught it; the earlier session's title was the same.
-- **A hunt row's leave rule is read on live rows, then the worklist.** UA Local 342 and Iron Workers (46 credentials)
-  left the Collect list (#4416) after the subject-fill worklist read `no_subject` 0 and a live `kb_curation` read showed
-  a `subj_override` on each title. `exhibit_credentials` in the seeds' totals is the sum of the exhibit rows' `frees`,
-  so it falls with them.
-- **A ruled list that lives only in a bot's chat cannot be rebuilt.** WEXP A3's 50 courses came from the Subjects
-  bot's `wexp_cleanup.csv`; the best rebuild from the state list (no M-ID, coop status C or a work-experience title)
-  gave El Camino 26 against 24 and Grossmont 42 against 2. No move was written; the hunt row waits on the file.
-- **`git add -A` after a dry run commits its plan.** `kb/pile_mint_out/<date>_v3/plan.json` rode into a hunt-row PR
-  and COBIx blocked it (`_pile_mint_apply.py` lands whatever plan it is pointed at). Stage paths by name after a
-  dry run, or delete its output first.
+Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved from commons_lessons (S812 checkpoint)*.
 
 ## S806 SkyKnot (2026-12-14): a date-bound test went red when a schedule missed
 
-- **`main`'s JS tests went red at 00:00Z on 2026-12-14** in `tests/hunt_owner_recheck_test.py` (7): six
-  `outline_source_found` rows (Ventura, Moorpark, Oxnard, Imperial Valley, Compton, Coalinga) carried recheck
-  2026-12-13 with no `recheck_cause`. The Sunday 2026-12-13 census never ran (the last `course-outline-census` runs
-  were 12-06 and 12-08), so `census_next` was stale and the rule pointed at a date already past.
-- **Fix (#4748, `fixes-main`):** in `kb/_collect_hunts.py` a found row always carries its cause and takes the first
-  census Sunday after both its recheck and the newest census.
-- **Lesson:** a rule that computes a fixed future date from a schedule, checked by a test that compares to today,
-  goes red the day the schedule misses. Derive the date from what actually ran, never from what was meant to run.
-- **Open:** why the 2026-12-13 census did not run; read the `course-outline-census` workflow's schedule and its runs
-  before the next Sunday.
-- **Open (COBIx on #4748, non-blocking, a small new PR):** when the census runs on time, a found row's recheck lands a
-  week past the next census. Use `census_next` directly when it is later than the recheck and not before today in the
-  build's census data, or reword the code comment to "after the next census".
-
+Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved from commons_lessons (S812 checkpoint)*.
 
 ## S807 SkyPlover (2026-12-14): a red main that could not reach its own fix, and a census that lost its push
 
@@ -962,3 +936,19 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
   running the step itself in scratch repos against a conflicting push, not only by a text check.
 - **A list of pairs is not an apply path.** The cer pair apply's dry run works, but nothing runs it on main or
   carries it into Supabase, and its target files are rebuilt daily (lane `cer-procedures`, S807).
+
+## S812 SkyDunlin (2026-12-15): a red main with three causes, one of them a pin split
+
+- **A date-window test goes red when the data stops, not the code.** `tests/cdc_plain_words.test.js` looked for a
+  spend label inside the ETA chart's 30-day window; the hand-pasted billing file (`kb/reference/model_spend_daily.json`)
+  ends 2026-11-15, so once the window passed that day no label drew. #4825 checks `.eta-costs` instead, which draws
+  whatever the file holds. The chart still shows no spend until billing past Nov 15 is pasted.
+- **A new issuer in the data needs its row in `kb/reference/issuer_tags.json`** (#4825 added *National Association of
+  Underwater Instructors (NAUI)* with no tags); the test names the missing issuer, so read its message first.
+- **A pin split.** Human PR #4805 edited `kb/status/harvest_gap_census.json`, so the live-data checks read it live,
+  while the bot-only `commons_history.json` was restored to the pin; `commons_phase1_widget` compared the two and failed.
+  The `live-data` label made both read live; `live-data-checks.yml` ran, the pin moved to 66282bad, main went green.
+  **Follow-up, not done:** `scripts/pin_status_data.sh` should restore or skip paired files together.
+- **The names test catches attribution forms, not only names** (#4826): *Sam, <date>* and *Sam: <quote>* on a public
+  page; sources reworded to *Ruling, ...* and *the ruling:*.
+

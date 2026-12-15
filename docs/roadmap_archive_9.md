@@ -894,3 +894,46 @@ Settled: the census has pushed on its own since (the harvest gap census commit o
 ## Moved from docs/INDEX.md update history (S811 checkpoint)
 
 - 2026-12-13 (S804 SkyGrebe, Sam's session, full checkpoint): #4718's 29 no-subject credentials loaded live (run 49142269160, 58 rows); #4721 and #4728 (the `cpl_stories` to public pages sync, preview a no-op); #4716 merged, deploy waits on a dispatch; #4729 (page meta lost COCI; the 14-record migration refused by the public-text guard); lanes cer-procedures, sierra-false-absences, my-cpl-stories; handoff 805 (SkyDunlin).
+
+
+## Moved from lanes/program-requirements-harvest (S812 checkpoint)
+
+The *Not complete yet, unblocked* paragraph, as it stood:
+
+**Not complete yet, unblocked (S811, Sam's Dec 14 ask; COBIx's handoff `cobix/handoff-20261214` fae1860):** **DECIDED**
+`d-hand-read-batch-public-line-s811`: the 102 hand-read records (`kb/_program_requirements_hand_filed.py`, manifest
+`kb/program_requirements_college/hand_filed_20261214.json`, run `20261214`) load through `step=load` with `only=`, one
+dispatch a college after the merge; `checks.hand_filed` carries batch, confidence and `public` (84 at 80 or more show on
+the display build, 18 load and count but are left off it until a person confirms). Set-asides the catalog prints leave
+the rounds (`kb/reference/programs/set_aside_catalog_prints_s811.json`: ARC 40545, Hancock 43817, Barstow 35100 and
+40067; Barstow 39718 at 30 stays). The census reads a no-closed-list program by title: sub-causes `no_lookup` (lever
+`capture_title_lookup`, a free capture), `lookup_not_matched` (`reader_title_lookup`), and `lookup_found_unfiled`,
+collected with `no_state_course_list_page_found`. The reader takes "Cert of Completion/Competency" curriQunet titles,
+Roman and digit levels as one number, award-first ADT headings and dash subtitles; the title lookup takes a pin where
+its page was read (`ncl_take_pins`). **LIVE (S811, Dec 15):** the seven loads ran
+(runs 49450698296 to 49450755851); a live SELECT reads 102 rows, 84 public (Hancock 40, Cañada 40, Skyline 7, American
+River 6, Barstow 6, Bakersfield 2, Antelope Valley 1); rollback `checks->'hand_filed'->>'batch'='hand_filed_20261214'`.
+The card splits Not complete yet (#4818) into still to pass, collected with a gap and set aside (before 2,090, 2,234
+and 163; projected after the next census about 1,937, 2,383 and 158). **NEXT:** free capture-only reads of the 28
+curriQunet colleges for their new entry counts; the next census fills the split; Bakersfield 09247's pin waits on a
+person's confirm; Hancock 45970 Barbering stays blocked (empty catalog page). Guard: `tests/program_requirements_hand_filed_s811_test.py`.
+
+
+## Moved from lanes/commons.md (S812 checkpoint)
+
+The #4569 line, as it stood:
+
+**SHIPPED (#4569, 2026-12-11): Clarity's dash redesign and the Path to 2030 chart** (`r-commons-dash-clarity-redesign-sam-2026-12-10`; its data checks are in #4569's body). **NEXT (Sam, 2026-12-11, S795; never ahead of the Commons revisions, the Library page or funding): fill the "Not on file yet" student columns** on the CPL Analytics cards Top 50 Exhibits, By Discipline, Collaborative vs Local and Unified Course. Cause: `excel_to_dashboard.py` reads only `View_StudentAggregatedValues_APIDataset`, which has no exhibit field, while `map_student_credit` already holds student x college x exhibit, loaded nightly; #4569 missed it. S795: 133,179 rows with units, 2,039 exhibits, 35,307 on `Default Credit` (its own row). Applied counts only at `Applied to CPL Plan`, transcribed everywhere (`kb/supabase_map_college_credit_sources.sql`); it does not tie to SAV's total (375,729 applied units against 314,793), so each card names its source. Build: page the rows over REST in the dashboard step (the service-key read near line 4927); map `exhibit_id` to title, collaborative category and discipline; a student once per group (*More than one* otherwise); Top 50 has no total row; a test. High-risk (a reviewer-only table on a public page).
+
+The S811 line, as it stood:
+
+**S811 SkyPlover (2026-12-15, Sam's Dec 14 asks): blank course descriptions and Not complete yet.** **LIVE (#4816):** `kb/_card_descriptions.py` fills a blank card from its members' COCI description at 95, the re-mints keep it, Refresh everything runs it; the to-do counts a card only when no member has one: 5,303 before, 537 after (target about 441). **LIVE (#4818):** Collect splits Not complete yet into three groups. The detail: [`unified_courses_audit_lessons`](../../unified_courses_audit_lessons.md), *S811*. **NEXT:** #4822 through COBIx; the 164 public outlines and the Peralta sample from a runner; the to-do at about 537 after the daily run.
+
+
+## Moved from lanes/commons.md (S812 checkpoint), pointer lines
+
+**Moved (S777, S778, S779, S783, S785):** their pointer lines (#4270 to #4281, #4297, #4306, #4313, #4326, #4336; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT), verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S796 checkpoint)*.
+
+**Moved (S809):** S796 and S797's Chaffey read and clarity test samples (#4592, #4646) and S802's Settled and parked (#4689, `r-commons-settled-parked-norm-sam-2026-12-12`): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S809 checkpoint)*.
+
+**Moved (S769):** S766's Priority List LIVE paragraph and its OPEN line (#4100 and #4102 both merged in S768): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S769 checkpoint)*.
