@@ -2,14 +2,14 @@
   "schema": 1,
   "project": "program-requirements",
   "written_at": "2026-12-15T12:41:18Z",
-  "session": 812,
-  "moniker": "SkyDunlin",
+  "session": 813,
+  "moniker": "SkyKnot",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_813_handoff.md",
+  "handoff": "docs/session_814_handoff.md",
   "next_step": {
-    "title": "Confirm the Commons rank and the dash's student columns live",
-    "text": "Once pull request 4834 merges and the Commons data job rebuilds, the live Commons shows the mapped remint first and a ranked line on each job; after the next daily dashboard run, three CPL Analytics cards show their student columns."
+    "title": "Let the Library redraft a drafted piece on the page",
+    "text": "A piece the Library drafted whose record reads Draft with no public copy should redraft on the page with the timing bar, in the Library tab and its drafting function, with a test on a record shaped like Module 3.3; then confirm the dash cards and the Commons pin live."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,26 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-15T13:29:25Z",
+      "text": "Pull request 4838 merged: the Discipline card gains a General Education Areas row for about 336,750 credit recommendations that name a general education area, and Not Mapped keeps about 1,000 real gaps."
+    },
+    {
+      "at": "2026-12-15T13:27:00Z",
+      "text": "Session 813 had open pull request 4839: the Courses with objectives row opens its view in the line sidebar, the Curate date reads TBA on a thin week, and a job COBI owns says COBI can act on it now."
+    },
+    {
+      "at": "2026-12-15T13:26:37Z",
+      "text": "Session 813 published the second Library sidebar mock for the next round of sidebar fixes; the real sidebar waits on the answers."
+    },
+    {
+      "at": "2026-12-15T13:21:54Z",
+      "text": "Pull request 4837 merged: the CPL Analytics cards on the dash read blue instead of gold, with Download Excel as an underlined word."
+    },
+    {
+      "at": "2026-12-15T13:18:38Z",
+      "text": "Session 813 started a capture-only harvest wave for Saddleback College, Santa Ana College and College of Alameda, with no paid reads."
+    },
     {
       "at": "2026-12-15T12:24:00Z",
       "text": "Session 812 opened pull request 4834, which sets the programs tail aside as ruled on Dec 13 (the Dec 15 headline then reads 0 programs left) and dates every Commons job from a 14-day burndown that never moves later on a day the work left fell."

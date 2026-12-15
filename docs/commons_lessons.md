@@ -903,3 +903,31 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
 - **Deferred to the lane's NEXT:** the SLO lane's hunt set-aside (hunt `frees` mixes units and overlaps rereads); a
   ranked CTE top-200 builder (none is committed); rerunning `mid-outcomes-compare.yml` (1,672 outlines outside its
   pairs).
+
+## S813 SkyKnot (2026-12-15): the dash's blue, the Not Mapped row that was GE areas, and a worker that read a giant file
+
+- **Measure the bucket before you style it.** *Not Mapped* read 92.5% of CRs (338,375 of 365,810). A live read of
+  `chatbox_exhibits` (synced 04:02Z) found 336,827 of about 337,770 were Standardized Assessment rows with a blank TOP
+  code whose Course names a GE area ("Cal-GETC Area 5A", "Local GE Area 3") or a units or exam placeholder ("CPL
+  Units", "AP Credit SLA"). The matcher's self-recall on 159 distinct blank-TOP Course strings: 153 read GE, 6 real
+  courses stay Not Mapped (BIOTECH 002, CSCI 7, ES 003, HIS 4, HIS 5, POL 2). #4838 gives them a *General Education
+  Areas* row (`f-not-mapped-is-ge-area-rows-s813`).
+- **58 TOP ids the lookup lacks.** 232 college-exhibit pairs (about 940 CRs) sit on TOP ids missing from
+  `TOP_Code_Lookup.xlsx`; none reads GE. Source: MAP's own TOP table, an ask for Malone
+  ([`data_sources`](reference/data_sources.md)).
+- **Blue for gold (#4837).** Lowest measured pair 5.47:1 (Light/Dark: title 11.80/6.38, Excel word 7.72/6.38, total
+  row 11.02/5.47). The merge gate classed a generator CSS change low-risk (green `test`, no verdict) though S812's
+  handoff had called it high-risk: `HIGH_RISK_PATHS` in `scripts/cobix_merge.py` is the one list, never a handoff's word.
+- **A dispatch reads main at its start.** `daily-dashboard.yml` run 49548101777, dispatched 13:12Z, read main before
+  #4837 merged at 13:21:54Z, so Pages still shows gold after it. Dispatch after the merge you want to see.
+- **The remint pin waits on a rebuild that read the right commit.** Pages' `priority_items.json` (13:09:04Z) held 14
+  ranked jobs and no pin: the readiness file on main had no `pinned` block because the rebuild (run 49544992697) read
+  `77eaf709`, before #4834 (`f-remint-pin-waits-on-readiness-rebuild-s813`).
+- **#4839's three follow-ups.** The Curate date read Aug 26, 2027 from two days of data; a thin week now reads TBA, and
+  the test fails without the guard. A COBI-owned job reads *COBI can act on it now* (`rankWho`; four jobs in the
+  committed file: `hunts`, `skills`, `stuck`, `foldstale`; `d-rank-words-follow-owner-s813`).
+- **PITFALL: a worker briefed on `commons_front.js` read it whole,** used 209,000 tokens in 80 seconds and stopped at
+  its context limit with nothing tested or opened; the conductor finished the PR. A brief on a file that size says grep
+  and short ranges, never a whole read (`p-worker-whole-read-of-giant-file-s813`).
+- Noticed, not fixed: a body row shows around the sticky Total row on the Discipline card; `kb/_test_light_theme.py`
+  fails 3 checks on main.

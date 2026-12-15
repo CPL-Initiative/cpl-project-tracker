@@ -114,3 +114,10 @@ keep three lists in step; the session chose one and recorded it as a decision Sa
 **Lesson 9: a fallback written for an unapplied migration is a debt with a date.** `stories_sync.py` retries without
 `display_order` on HTTP 400 so it ran before the column existed. The migration applied after the merge
 (supabase-migrate run 49398282531), so the fallback now hides a real error; COBIx asked for its removal as a follow-up.
+
+## S813 SkyKnot (2026-12-15): a person's save settles a held question
+
+- A live read of `cpl_stories` at 13:20Z: Valencia P. (Chaffey College) reads consent *Given*, release "The college's
+  own release", consent date 2026-12-14, saved in the manager at 23:01:48Z Dec 14, status Published. The lane's ask on
+  Chaffey's consent was answered by the save, not on a sheet; read the table before asking again
+  (`f-valencia-consent-recorded-in-manager-2026-12-14`). The other 36 still read *Not recorded*.

@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-11-26
+updated: 2026-12-15
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -288,6 +288,14 @@ C070, EMTC C070), which shows COCI's `PHEDC 103` style codes are the letter glue
 Cerro Coso fold in `kb/_build_coci_lookup.py`, never a title source beyond its codes (it lists inactive courses, and it
 prints KINS where COCI keeps PHED). Shared by Sam, 2026-11-27; the file stays with Sam and its note is in the vault,
 `raw/2026-11-27-cerro-coso-long-term-schedule-fall-2024.md` (sha256 `fbc085ab...0615f4c`). Recorded by SkyBrant (S736).
+
+### MAP's own TOP code table, for the ids `TOP_Code_Lookup.xlsx` lacks
+Found, not connected (S813 SkyKnot, 2026-12-15). The dash maps each credit recommendation's MAP TOP id through
+`TOP_Code_Lookup.xlsx`; 58 MAP TOP ids in the data are missing from it (the ten largest: 358, 343, 238, 99, 274, 347,
+67, 341, 178, 23), about 940 credit recommendations across 232 college-exhibit pairs, none reading as a GE area, so
+they fall to *Not Mapped* on the Discipline card. Plug-in: MAP's own TOP table (id, code, title) beside the lookup in
+`excel_to_dashboard.py`. Connection: an ask for a MAP teammate who holds the table, never Sam. Lane:
+[`commons`](lanes/commons.md) (#4838).
 
 ### WestEd's environmental scan of datasets and connections
 Sam, 2026-11-04 (S573): *"west ed has a whole environmental scan of datasets and connections I need to feed to you."*
