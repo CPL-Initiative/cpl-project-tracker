@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 814,
-  "moniker": "SkyTurnstone",
+  "session": 815,
+  "moniker": "SkyRedshank",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_815_handoff.md",
+  "handoff": "docs/session_816_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T15:09:24Z",
+  "written_at": "2026-12-15T17:13:22Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Load the kept titles and flag their spacing",
-    "text": "See pull request 4848 through its merge and apply, record the live check on its receipt, and count how many of the 374 kept titles MAP still lists. Then flag local titles whose MAP spelling has a tab or a stray space, so they can be corrected in MAP, and stop the auditor tagging a title for spacing alone."
+    "title": "Apply the keep load, then check it live",
+    "text": "See pull request 4858 through its merge so the migration runner loads the 374 keep decisions, record one live check on the receipt, and count how many of the 374 MAP still lists. Then make the six places that blur a local exhibit title and its canonical title say which is which."
   },
   "changes": [
+    {
+      "at": "2026-12-15T17:07:00Z",
+      "text": "Session 815 merged pull request 4854: the Exhibits List flags a local title whose MAP spelling has a tab or a stray space so it can be corrected in MAP, and the auditor no longer tags a title for spacing alone. The 374 keep decisions merged in pull request 4848 but did not load, because the insert named a generated column; pull request 4858 loads them again without it."
+    },
     {
       "at": "2026-12-15T15:00:00Z",
       "text": "Session 814 recorded the ruling to keep all 374 titles that MAP no longer lists in this exact spelling under their current reference titles, and opened pull request 4848 to load the 374 keep decisions. A scan found 420 local titles with a tab or a stray space; nine reference titles differ from MAP only by a trailing space."
