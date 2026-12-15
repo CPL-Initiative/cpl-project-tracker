@@ -1,5 +1,4 @@
-index=kb/course_outline_index/index_42434939730.json
-slugs=cuesta
+catalog=diablo_valley
 parts=1
 new_only=1
-run=2026-12-14T15:27Z S808 (SkyAvocet) Cuesta College new-only reread (d-outline-reread-new-only-s808n; hunt-courses-new-only-rereads-three-hosts-s808n): only the wanted courses no complete filed read holds SLOs for (4 measured on main). No load from this push
+run=2026-12-15T07:30Z S812n night run, Diablo Valley College new-only reread (d-outline-reread-new-only-s808n; hunt-courses-reread-repeats-loaded-read): only the wanted courses no complete filed read holds SLOs for (61 of 1,007 measured on main; the November read 44252382792 filed most of them with no SLO heading). No load from this push
