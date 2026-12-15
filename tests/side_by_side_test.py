@@ -7,7 +7,8 @@ What this pins, against the committed files (the fixture cards are COBIx's case_
      TOP table and subject map both Nursing, and its own subject, its colleges' subjects and their TOP codes agree.
      The scorer and the List hold the same three, so the card carries no disagreement.
   2. AGAB M1002 (no college courses in the memberships file): the scorer reads 0 while the List shows 3; the three are
-     Active, TOP 0112.00 is in neither of our tables, AGAB is not in the subject map, and every signal is missing.
+     Active, TOP 0112.00 is in neither of our tables, AGAB is not in the subject map, and every signal is missing;
+     since S811 its own description is its members' COCI text (kb/_card_descriptions.py).
   3. AUTO M9003 (nothing to read): its control number has no row in the program course file and no own description,
      and our tables agree on Automotive Technology.
   4. Exhibits: a Review card's exhibit says its official certification name is not on file and names the course the
@@ -65,7 +66,7 @@ check("2 its three are Active", all(status.get(cn) == "Active" for cn in LIST["A
 check("2 TOP 0112.00 is in neither table", C["tops"].get("0112.00") == ["Agriculture Business, Sales, and Service", None], C["tops"].get("0112.00"))
 check("2 AGAB is not in the subject map", "AGAB" not in C["subjects"])
 check("2 its own subject unmapped, the other signals missing", a.get("r") == ["unmapped", "missing", "missing"], a.get("r"))
-check("2 no own description", "d" not in a)
+check("2 its own description is its members' COCI text (the S811 card fill)", (a.get("d") or "").startswith("The purpose of this course is to focus on the public relations role"), a.get("d"))
 
 # 3. AUTO M9003
 u = C["cards"].get("AUTO M9003") or {}
