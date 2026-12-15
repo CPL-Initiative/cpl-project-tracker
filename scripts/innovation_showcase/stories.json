@@ -1,31 +1,5 @@
 [
  {
-  "k": "rocio",
-  "name": "Rocio",
-  "college": "West Los Angeles College",
-  "path": "Registered dental assistant → college professor",
-  "units": "16",
-  "head": "From adult school to tenure track.",
-  "story": "Rocio started in adult school. Her California Registered Dental Assistant certification earned 16 units, so she finished her B.S. in Dental Hygiene a semester early and started earning sooner. She completed a master’s in education in 2025 and is now a full-time, tenure-track professor at West Los Angeles College.",
-  "quote": "",
-  "src": "web + deck s39",
-  "fullName": "Rocio G.",
-  "cta": true
- },
- {
-  "k": "brody",
-  "name": "Brody",
-  "college": "Chaffey College",
-  "path": "Fire technology worker → Chaffey graduate",
-  "units": null,
-  "unitsLabel": "Units: TBD",
-  "head": "An associate degree in one year.",
-  "story": "Brody works in fire technology in Huntington Beach. Chaffey gave him credit for his EMT certifications and field experience, so he finished his associate degree in just one year and transferred as a junior to Columbia Southern University.",
-  "quote": "You don’t know until you try. It’s worth the conversation.",
-  "src": "web + deck s12",
-  "fullName": "Brody"
- },
- {
   "k": "valencia",
   "name": "Valencia",
   "college": "Chaffey College",
@@ -39,7 +13,34 @@
   "fullName": "Valencia P.",
   "cta": true,
   "logo": "logos/chaffey-college.png",
-  "photoFrom": "stories/valencia-1797135007759.png"
+  "photoFrom": "stories/valencia-1797352377092.png"
+ },
+ {
+  "k": "johnn",
+  "name": "John",
+  "college": "Moreno Valley College",
+  "path": "Firefighter → Fire Technology A.S.",
+  "units": "29",
+  "head": "He never thought a degree was possible.",
+  "story": "John has been a certified firefighter for more than 20 years and works at Camp Pendleton, but he never thought he could earn a college degree. Then his sister told him about CPL. His certifications earned 29 units, and a little more than a year later, in June 2025, he finished his A.S. in Fire Technology. He is now working on a bachelor’s in Public Safety Management.",
+  "quote": "",
+  "src": "web + deck s35",
+  "fullName": "John N.",
+  "logo": "logos/moreno-valley-college.png"
+ },
+ {
+  "k": "brody",
+  "name": "Brody",
+  "college": "Chaffey College",
+  "path": "Fire technology worker → Chaffey graduate",
+  "units": null,
+  "unitsLabel": "Units: TBD",
+  "head": "An associate degree in one year.",
+  "story": "Brody works in fire technology in Huntington Beach. Chaffey gave him credit for his EMT certifications and field experience, so he finished his associate degree in just one year and transferred as a junior to Columbia Southern University.",
+  "quote": "You don’t know until you try. It’s worth the conversation.",
+  "src": "web + deck s12",
+  "fullName": "Brody",
+  "logo": "logos/chaffey-college.png"
  },
  {
   "k": "matthewm",
@@ -51,7 +52,22 @@
   "story": "Matthew served four years on active duty as a Navy information systems technician and is still in the Reserve. SBVC faculty reviewed his JST and approved 12 units, three of them courses that count toward his CSU San Bernardino major. He expects to graduate and transfer by fall 2026.",
   "quote": "",
   "src": "web + deck s6",
-  "fullName": "Matthew M."
+  "fullName": "Matthew M.",
+  "logo": "logos/san-bernardino-valley-college.png"
+ },
+ {
+  "k": "rocio",
+  "name": "Rocio",
+  "college": "West Los Angeles College",
+  "path": "Registered dental assistant → college professor",
+  "units": "16",
+  "head": "From adult school to full-time faculty and a Master's degree.",
+  "story": "Rocio started in adult school. Her California Registered Dental Assistant certification earned 16 units, so she finished her B.S. in Dental Hygiene a semester early and started earning sooner. She completed a master’s in education in 2025 and is now a full-time, tenure-track professor at West Los Angeles College.",
+  "quote": "",
+  "src": "web + deck s39",
+  "fullName": "Rocio G.",
+  "cta": true,
+  "logo": "logos/west-los-angeles-college.png"
  },
  {
   "k": "christian",
@@ -64,7 +80,8 @@
   "story": "Christian learned fire technology in high school at Baldy View ROP. At Chaffey, faculty reviewed what he knew and gave him an A in the eligible fire technology courses. He saved time and money, and he says it boosted his confidence and cut his stress.",
   "quote": "I was really happy and excited since I didn’t have to take those classes again.",
   "src": "web + deck s11",
-  "fullName": "Christian"
+  "fullName": "Christian",
+  "logo": "logos/chaffey-college.png"
  },
  {
   "k": "luis",
@@ -76,7 +93,8 @@
   "story": "Luis is a Marine Corps sergeant studying electronics. His Joint Service Transcript cleared six electronics courses, including DC and AC circuits, semiconductors and solid-state circuits, plus health, first aid and fitness. His goal is to transfer to Cal State.",
   "quote": "",
   "src": "web (26) vs deck s3 (19)",
-  "fullName": "Luis C."
+  "fullName": "Luis C.",
+  "logo": "logos/san-bernardino-valley-college.png"
  },
  {
   "k": "sierra",
@@ -88,20 +106,8 @@
   "story": "Sierra is a Marine Corps veteran. Her first aid and basic military training earned 6 units in personal health and first aid, which she is putting toward a kinesiology degree at Cabrillo.",
   "quote": "",
   "src": "web + deck s45",
-  "fullName": "Sierra"
- },
- {
-  "k": "ismael",
-  "name": "Ismael",
-  "college": "Riverside City College",
-  "path": "Navy veteran → college student",
-  "units": "14",
-  "head": "Eight years in the Navy, counted.",
-  "story": "Ismael served eight years in the U.S. Navy. When he enrolled at Riverside City College, his Joint Service Transcript was worth 14 units: 5 for basic military training and 9 in air conditioning, refrigeration and chiller maintenance.",
-  "quote": "",
-  "src": "web + deck s58",
-  "fullName": "Ismael M.",
-  "pos": "50% 55%"
+  "fullName": "Sierra",
+  "logo": "logos/cabrillo-college.png"
  },
  {
   "k": "koa",
@@ -114,7 +120,22 @@
   "quote": "",
   "src": "web + deck s32",
   "fullName": "Koa M.",
-  "pos": "50% 55%"
+  "pos": "50% 55%",
+  "logo": "logos/cerritos-college.png"
+ },
+ {
+  "k": "ismael",
+  "name": "Ismael",
+  "college": "Riverside City College",
+  "path": "Navy veteran → college student",
+  "units": "14",
+  "head": "Eight years in the Navy, counted.",
+  "story": "Ismael served eight years in the U.S. Navy. When he enrolled at Riverside City College, his Joint Service Transcript was worth 14 units: 5 for basic military training and 9 in air conditioning, refrigeration and chiller maintenance.",
+  "quote": "",
+  "src": "web + deck s58",
+  "fullName": "Ismael M.",
+  "pos": "50% 55%",
+  "logo": "logos/riverside-city-college.png"
  },
  {
   "k": "randy",
@@ -122,11 +143,12 @@
   "college": "Bakersfield College",
   "path": "Police captain → Administration of Justice degree",
   "units": "21",
-  "head": "27 years on the job, and a first for his college.",
+  "head": "27 years on the job, and promoted to Chief with CPL",
   "story": "Randy has spent 27 years in law enforcement and is a captain with the Shafter Police Department. His POST Police Academy earned him 21 units toward an Administration of Justice degree, the first POST CPL ever awarded at Bakersfield College. Next comes a B.S. in Criminal Justice at CSU Bakersfield, which will qualify him to apply for police chief.",
   "quote": "",
   "src": "web + deck s27",
-  "fullName": "Randy M."
+  "fullName": "Randy M.",
+  "logo": "logos/bakersfield-college.png"
  },
  {
   "k": "nadine",
@@ -138,20 +160,8 @@
   "story": "When Nadine learned her aviation training and certification would not earn credit, she stopped attending Miramar. Later, CPL was approved for her field. She returned, earned 33.5 units for her aviation maintenance training, and finished her A.S. in Airframe and Powerplant, saving a year.",
   "quote": "",
   "src": "web + deck s20",
-  "fullName": "Nadine M."
- },
- {
-  "k": "corey",
-  "name": "Corey",
-  "college": "San Diego Miramar College",
-  "path": "Firefighter → Fire Prevention A.S.",
-  "units": null,
-  "unitsLabel": "Units: TBD",
-  "head": "19 years of firefighting, and now received the credit he earned.",
-  "story": "Corey had 19 years in the fire service, but he needed a degree to be promoted. He built a portfolio of his Explorer Program, Fire Academy and EMT experience, and Miramar awarded credit. That put him on track for an A.S. in Fire Prevention, with a bachelor’s degree next.",
-  "quote": "CPL helped me get credit for the things I already learned, so I can focus on the things I need to learn in the classroom.",
-  "src": "web + deck s22",
-  "fullName": "Corey A."
+  "fullName": "Nadine M.",
+  "logo": "logos/san-diego-miramar-college.png"
  },
  {
   "k": "santiagojr",
@@ -164,7 +174,22 @@
   "quote": "",
   "src": "web + deck s14",
   "fullName": "Santiago V., Jr.",
-  "photoFrom": "stories/santiagojr-1797135521814.jpg"
+  "photoFrom": "stories/santiagojr-1797135521814.jpg",
+  "logo": "logos/norco-college.png"
+ },
+ {
+  "k": "corey",
+  "name": "Corey",
+  "college": "San Diego Miramar College",
+  "path": "Firefighter → Fire Prevention A.S.",
+  "units": null,
+  "unitsLabel": "Units: TBD",
+  "head": "19 years of firefighting, and now received the credit he earned.",
+  "story": "Corey had 19 years in the fire service, but he needed a degree to be promoted. He built a portfolio of his Explorer Program, Fire Academy and EMT experience, and Miramar awarded credit. That put him on track for an A.S. in Fire Prevention, with a bachelor’s degree next.",
+  "quote": "CPL helped me get credit for the things I already learned, so I can focus on the things I need to learn in the classroom.",
+  "src": "web + deck s22",
+  "fullName": "Corey A.",
+  "logo": "logos/san-diego-miramar-college.png"
  },
  {
   "k": "april",
@@ -176,7 +201,8 @@
   "story": "April was Barstow College’s first CPL recipient. Her child development training and work experience earned 12 units across four early childhood courses. With that credit on her transcript she applied for a management job at her center and was hired. She is now an assistant director.",
   "quote": "With all their help and persistence, I was able to make this promotion a reality.",
   "src": "web + deck s31 (4 courses × 3 units)",
-  "fullName": "April P."
+  "fullName": "April P.",
+  "logo": "logos/barstow-college.png"
  },
  {
   "k": "jorge",
@@ -188,33 +214,22 @@
   "story": "Jorge is studying culinary arts and hospitality management at Cabrillo. His ServSafe Food Manager certification earned credit for Sanitation and Hygiene, and Cabrillo named him its Industry Certification Champion.",
   "quote": "I can continue my education without compromising the time I need to move my career forward.",
   "src": "web + deck s48",
-  "fullName": "Jorge M."
+  "fullName": "Jorge M.",
+  "logo": "logos/cabrillo-college.png"
  },
  {
-  "k": "marth",
-  "name": "Marth",
-  "college": "Cabrillo College",
-  "path": "Healthcare worker → Community Health Worker certificate",
-  "units": "8",
-  "head": "“CPL changed my life in one day!”",
-  "story": "Marth started in Cabrillo’s noncredit program, but money stood between her and credit classes. CPL moved her into credit courses without retaking classes, with 8 units in two health science courses. Through an apprenticeship program she got a job and started her Community Health Worker certificate.",
-  "quote": "",
-  "src": "web + deck s46",
-  "fullName": "Marth A.",
-  "pos": "50% 55%"
- },
- {
-  "k": "santiagosr",
-  "name": "Santiago Sr.",
+  "k": "matthewh",
+  "name": "Matthew",
   "college": "Norco College",
-  "path": "Marine Corps veteran and business owner → college student",
-  "units": "17",
-  "head": "Father followed son.",
-  "story": "Santiago Sr. owns a successful lighting business and served in the same Marine Corps job as his son. When he learned that he also qualified for 17 units, he enrolled at Norco College. Now the family studies together in the evenings at the dinner table.",
-  "quote": "",
-  "src": "web + deck s14",
-  "fullName": "Santiago V., Sr.",
-  "photoFrom": "stories/santiagosr-1797135574800.jpg"
+  "path": "Army sergeant → Norco College graduate",
+  "units": "15",
+  "head": "From Army sergeant to graduate.",
+  "story": "Matthew served as an Army sergeant. His 15 units of credit for prior learning helped him graduate from Norco College in 2022.",
+  "quote": "Credit for prior learning lowers barriers to higher education, reduces transition stress, and opens doors of opportunity.",
+  "src": "web + deck s19",
+  "fullName": "Matthew H.",
+  "photoFrom": "stories/matthewh-1797135371478-1.jpg",
+  "logo": "logos/norco-college.png"
  },
  {
   "k": "brandon",
@@ -228,19 +243,36 @@
   "quote": "It saved me a lot of time and effort by knocking out my foreign language requirement.",
   "src": "web + deck s63",
   "fullName": "Brandon K.",
-  "pos": "50% 100%"
+  "pos": "50% 100%",
+  "logo": "logos/citrus-college.png"
  },
  {
-  "k": "johnn",
-  "name": "John",
-  "college": "Moreno Valley College",
-  "path": "Firefighter → Fire Technology A.S.",
-  "units": "29",
-  "head": "He never thought a degree was possible.",
-  "story": "John has been a certified firefighter for more than 20 years and works at Camp Pendleton, but he never thought he could earn a college degree. Then his sister told him about CPL. His certifications earned 29 units, and a little more than a year later, in June 2025, he finished his A.S. in Fire Technology. He is now working on a bachelor’s in Public Safety Management.",
+  "k": "marth",
+  "name": "Marth",
+  "college": "Cabrillo College",
+  "path": "Healthcare worker → Community Health Worker certificate",
+  "units": "8",
+  "head": "“CPL changed my life in one day!”",
+  "story": "Marth started in Cabrillo’s noncredit program, but money stood between her and credit classes. CPL moved her into credit courses without retaking classes, with 8 units in two health science courses. Through an apprenticeship program she got a job and started her Community Health Worker certificate.",
   "quote": "",
-  "src": "web + deck s35",
-  "fullName": "John N."
+  "src": "web + deck s46",
+  "fullName": "Marth A.",
+  "pos": "50% 55%",
+  "logo": "logos/cabrillo-college.png"
+ },
+ {
+  "k": "santiagosr",
+  "name": "Santiago Sr.",
+  "college": "Norco College",
+  "path": "Marine Corps veteran and business owner → college student",
+  "units": "17",
+  "head": "Father followed son.",
+  "story": "Santiago Sr. owns a successful lighting business and served in the same Marine Corps job as his son. When he learned that he also qualified for 17 units, he enrolled at Norco College. Now the family studies together in the evenings at the dinner table.",
+  "quote": "",
+  "src": "web + deck s14",
+  "fullName": "Santiago V., Sr.",
+  "photoFrom": "stories/santiagosr-1797135574800.jpg",
+  "logo": "logos/norco-college.png"
  },
  {
   "k": "garet",
@@ -252,7 +284,8 @@
   "story": "Garet tried to restart his degree at several community colleges, but work and family always came first. Near the end of his wastewater career he looked one more time, and CPL turned his experience into 15 units toward an A.S. in Wastewater Treatment Operations.",
   "quote": "As I approached the sunset of my career, I looked one last time and realized that CPL was there to help me complete my degree.",
   "src": "web + deck s38",
-  "fullName": "Garet W."
+  "fullName": "Garet W.",
+  "logo": "logos/santa-rosa-junior-college.png"
  },
  {
   "k": "haley",
@@ -265,20 +298,8 @@
   "quote": "",
   "src": "web + deck s4",
   "fullName": "Haley M.",
-  "pos": "50% 100%"
- },
- {
-  "k": "matthewh",
-  "name": "Matthew",
-  "college": "Norco College",
-  "path": "Army sergeant → Norco College graduate",
-  "units": "15",
-  "head": "From Army sergeant to graduate.",
-  "story": "Matthew served as an Army sergeant. His 15 units of credit for prior learning helped him graduate from Norco College in 2022.",
-  "quote": "Credit for prior learning lowers barriers to higher education, reduces transition stress, and opens doors of opportunity.",
-  "src": "web + deck s19",
-  "fullName": "Matthew H.",
-  "photoFrom": "stories/matthewh-1797135371478-1.jpg"
+  "pos": "50% 100%",
+  "logo": "logos/san-bernardino-valley-college.png"
  },
  {
   "k": "kevin",
@@ -291,20 +312,8 @@
   "story": "After working with the San Diego County Sheriff’s Department, Kevin went back to community college with two police academies and years of work behind him. CPL for three courses helped him reach a B.S. in Public Safety Management.",
   "quote": "CPL gave me the boost for future promotions.",
   "src": "web + deck s23",
-  "fullName": "Kevin B."
- },
- {
-  "k": "david",
-  "name": "David",
-  "college": "San Bernardino Valley College",
-  "path": "Army veteran → Automotive Technology A.S.",
-  "units": "16",
-  "head": "A semester of repeat study he didn’t have to do.",
-  "story": "David spent eight years in the Army as a wheeled vehicle mechanic. At SBVC he uploaded his JST to MAP with a CPL counselor and earned 16 units, including brakes, suspension and leadership courses, toward an A.S. in Automotive Technology. He saved a semester and is transferring to a CSU.",
-  "quote": "",
-  "src": "web (16) = deck course list; deck text says 13",
-  "fullName": "David B.",
-  "pos": "50% 70%"
+  "fullName": "Kevin B.",
+  "logo": "logos/san-diego-miramar-college.png"
  },
  {
   "k": "eric",
@@ -316,7 +325,8 @@
   "story": "Eric was a heavy equipment technician and shop foreman who started teaching part-time at Rio Hondo. His certifications and experience earned 27 units toward a B.S. in Automotive Technology, and he is now on the faculty at Rio Hondo.",
   "quote": "",
   "src": "web + deck s37",
-  "fullName": "Eric O."
+  "fullName": "Eric O.",
+  "logo": "logos/rio-hondo-college.png"
  },
  {
   "k": "connor",
@@ -329,7 +339,22 @@
   "story": "Connor served six years as a Navy Builder, with two deployments. Cabrillo offered him 22 units for his basic and construction training, enough to open a path to an A.S. in Construction Management, and that credit is now open to every student who qualifies. He plans to transfer to UC Santa Cruz for engineering.",
   "quote": "",
   "src": "web + deck s47",
-  "fullName": "Connor B."
+  "fullName": "Connor B.",
+  "logo": "logos/cabrillo-college.png"
+ },
+ {
+  "k": "david",
+  "name": "David",
+  "college": "San Bernardino Valley College",
+  "path": "Army veteran → Automotive Technology A.S.",
+  "units": "16",
+  "head": "A semester of repeat study he didn’t have to do.",
+  "story": "David spent eight years in the Army as a wheeled vehicle mechanic. At SBVC he uploaded his JST to MAP with a CPL counselor and earned 16 units, including brakes, suspension and leadership courses, toward an A.S. in Automotive Technology. He saved a semester and is transferring to a CSU.",
+  "quote": "",
+  "src": "web (16) = deck course list; deck text says 13",
+  "fullName": "David B.",
+  "pos": "50% 70%",
+  "logo": "logos/san-bernardino-valley-college.png"
  },
  {
   "k": "julio",
@@ -342,18 +367,6 @@
   "quote": "",
   "src": "web + deck s50",
   "fullName": "Julio A."
- },
- {
-  "k": "josias",
-  "name": "Josias",
-  "college": "Cabrillo College",
-  "path": "Biodynamic farmer → Horticulture student",
-  "units": "9",
-  "head": "Farm know-how, put on a transcript.",
-  "story": "Josias came to Cabrillo with serious skills in biodynamic farming and permaculture. He documented that work, and Cabrillo faculty matched it to courses in soil science, permaculture design and work experience.",
-  "quote": "",
-  "src": "web + deck s52",
-  "fullName": "Josias H."
  },
  {
   "k": "joey",
@@ -380,6 +393,18 @@
   "fullName": "Darrell P."
  },
  {
+  "k": "josias",
+  "name": "Josias",
+  "college": "Cabrillo College",
+  "path": "Biodynamic farmer → Horticulture student",
+  "units": "9",
+  "head": "Farm know-how, put on a transcript.",
+  "story": "Josias came to Cabrillo with serious skills in biodynamic farming and permaculture. He documented that work, and Cabrillo faculty matched it to courses in soil science, permaculture design and work experience.",
+  "quote": "",
+  "src": "web + deck s52",
+  "fullName": "Josias H."
+ },
+ {
   "k": "mauricio",
   "name": "Mauricio",
   "college": "Norco College",
@@ -392,17 +417,17 @@
   "fullName": "Mauricio C."
  },
  {
-  "k": "harold",
-  "name": "Harold",
-  "college": "Norco College",
-  "path": "Law enforcement officer → Administration of Justice A.S.",
-  "units": "24",
-  "unitsNote": "(plus 6 CSU transferable)",
-  "head": "He never thought his years of service would count.",
-  "story": "Harold has 26 years in law enforcement. His POST Basic Academy certification earned 24 units toward an A.S. in Administration of Justice, plus 6 more units that transfer to the CSU.",
+  "k": "perry",
+  "name": "Perry",
+  "college": "Cabrillo College",
+  "path": "Radiology training center → Radiologic Technology",
+  "units": "8",
+  "unitsNote": "for 4 courses",
+  "head": "Ordinary transfer credit wasn’t an option.",
+  "story": "Perry trained at a radiology center that was not regionally accredited, so his courses could not transfer the usual way. Through CPL, including an oral exam with Cabrillo faculty, he earned credit for four radiologic technology courses and advanced placement in Cabrillo’s Radiologic Technology program.",
   "quote": "",
-  "src": "web + deck s17",
-  "fullName": "Harold S."
+  "src": "web + deck s42 (units summed from 4 listed courses at 2.0)",
+  "fullName": "Perry"
  },
  {
   "k": "johnr",
@@ -443,6 +468,19 @@
   "fullName": "Juan D."
  },
  {
+  "k": "harold",
+  "name": "Harold",
+  "college": "Norco College",
+  "path": "Law enforcement officer → Administration of Justice A.S.",
+  "units": "24",
+  "unitsNote": "(plus 6 CSU transferable)",
+  "head": "He never thought his years of service would count.",
+  "story": "Harold has 26 years in law enforcement. His POST Basic Academy certification earned 24 units toward an A.S. in Administration of Justice, plus 6 more units that transfer to the CSU.",
+  "quote": "",
+  "src": "web + deck s17",
+  "fullName": "Harold S."
+ },
+ {
   "k": "doron",
   "name": "Doron",
   "college": "Cabrillo College",
@@ -453,18 +491,5 @@
   "quote": "",
   "src": "web + deck s44",
   "fullName": "Doron"
- },
- {
-  "k": "perry",
-  "name": "Perry",
-  "college": "Cabrillo College",
-  "path": "Radiology training center → Radiologic Technology",
-  "units": "8",
-  "unitsNote": "for 4 courses",
-  "head": "Ordinary transfer credit wasn’t an option.",
-  "story": "Perry trained at a radiology center that was not regionally accredited, so his courses could not transfer the usual way. Through CPL, including an oral exam with Cabrillo faculty, he earned credit for four radiologic technology courses and advanced placement in Cabrillo’s Radiologic Technology program.",
-  "quote": "",
-  "src": "web + deck s42 (units summed from 4 listed courses at 2.0)",
-  "fullName": "Perry"
  }
 ]

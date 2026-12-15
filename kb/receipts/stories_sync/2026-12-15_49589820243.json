@@ -1,0 +1,390 @@
+{
+ "at": "2026-12-15T16:38:47Z",
+ "run_id": "49589820243",
+ "rows": 37,
+ "by_status": {
+  "Published": 37
+ },
+ "before": 37,
+ "after": 37,
+ "changes": [
+  {
+   "k": "rocio",
+   "action": "updated",
+   "fields": [
+    "head",
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "west-los-angeles-college",
+    "file": "logos/west-los-angeles-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "brody",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "valencia",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/valencia-1797352377092.png",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "matthewm",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-bernardino-valley-college",
+    "file": "logos/san-bernardino-valley-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "christian",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "luis",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-bernardino-valley-college",
+    "file": "logos/san-bernardino-valley-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "sierra",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "cabrillo-college",
+    "file": "logos/cabrillo-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "ismael",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "riverside-city-college",
+    "file": "logos/riverside-city-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "koa",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "cerritos-college",
+    "file": "logos/cerritos-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "randy",
+   "action": "updated",
+   "fields": [
+    "head",
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "bakersfield-college",
+    "file": "logos/bakersfield-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "nadine",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-diego-miramar-college",
+    "file": "logos/san-diego-miramar-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "corey",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-diego-miramar-college",
+    "file": "logos/san-diego-miramar-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "santiagojr",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "norco-college",
+    "file": "logos/norco-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "april",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "barstow-college",
+    "file": "logos/barstow-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "jorge",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "cabrillo-college",
+    "file": "logos/cabrillo-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "marth",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "cabrillo-college",
+    "file": "logos/cabrillo-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "santiagosr",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "norco-college",
+    "file": "logos/norco-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "brandon",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "citrus-college",
+    "file": "logos/citrus-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "johnn",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "moreno-valley-college",
+    "file": "logos/moreno-valley-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "garet",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "santa-rosa-junior-college",
+    "file": "logos/santa-rosa-junior-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "haley",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-bernardino-valley-college",
+    "file": "logos/san-bernardino-valley-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "matthewh",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "norco-college",
+    "file": "logos/norco-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "kevin",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-diego-miramar-college",
+    "file": "logos/san-diego-miramar-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "david",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "san-bernardino-valley-college",
+    "file": "logos/san-bernardino-valley-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "eric",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "rio-hondo-college",
+    "file": "logos/rio-hondo-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "connor",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": {
+    "slug": "cabrillo-college",
+    "file": "logos/cabrillo-college.png",
+    "result": "written"
+   }
+  },
+  {
+   "k": "(order)",
+   "action": "reordered",
+   "why": "the order set in the manager",
+   "order": [
+    "valencia",
+    "johnn",
+    "brody",
+    "matthewm",
+    "rocio",
+    "christian",
+    "luis",
+    "sierra",
+    "koa",
+    "ismael",
+    "randy",
+    "nadine",
+    "santiagojr",
+    "corey",
+    "april",
+    "jorge",
+    "matthewh",
+    "brandon",
+    "marth",
+    "santiagosr",
+    "garet",
+    "haley",
+    "kevin",
+    "eric",
+    "connor",
+    "david",
+    "julio",
+    "joey",
+    "darrell",
+    "josias",
+    "mauricio",
+    "perry",
+    "johnr",
+    "jason",
+    "juan",
+    "harold",
+    "doron"
+   ]
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}
