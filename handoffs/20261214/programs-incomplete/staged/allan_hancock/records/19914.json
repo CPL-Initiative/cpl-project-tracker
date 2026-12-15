@@ -1,0 +1,218 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "19914",
+ "shape": "certificate",
+ "title": "Welding Technology: Metal Fabrication",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30918",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "AB300",
+    "AT300",
+    "ET300",
+    "MT109",
+    "MT300",
+    "WLDT106",
+    "WLDT107",
+    "WLDT300",
+    "WLDT306",
+    "WLDT315"
+   ],
+   "flagged": [
+    "MT109",
+    "WLDT106",
+    "WLDT107",
+    "WLDT300",
+    "WLDT306",
+    "WLDT315"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    20.0,
+    20.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Welding: Metal Fabrication - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Pass at least one welder qualification test (3G-verticle or 4G-overhead) using at least one basic process.",
+    "Have competency in blueprint reading.",
+    "Have a working knowledge of metallurgy.",
+    "Do basic layout, fitting and cutting operation.",
+    "Operate basic welding equipment in a safe manner.",
+    "Weld, cut, and fit ferris and non-ferris materials to industry standard."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (20 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 20,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "MT 109",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 306",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 315",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AB 300",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "AT 300",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 300",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "MT 300",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 92,
+  "machine_bar": 0,
+  "match_confidence": 92,
+  "match_why": "COCI \"Welding Technology: Metal Fabrication\" cert vs catalog \"Welding: Metal Fabrication\" cert",
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30918",
+  "retrieved": "2026-12-14 14:38 PT",
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "for": "Sky: load via kb/_program_requirements_load.py as a hand-filed read; not loaded, not on any branch"
+ }
+}

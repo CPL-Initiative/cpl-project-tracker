@@ -1,0 +1,165 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "45966",
+ "shape": "certificate",
+ "title": "Microsoft Office Basics",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31533",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "CCNC7105",
+    "CCNC7107",
+    "CCNC7112"
+   ],
+   "flagged": [
+    "CCNC7105",
+    "CCNC7107",
+    "CCNC7112"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    70.0,
+    90.0
+   ],
+   "stated": [
+    70.0,
+    90.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Microsoft Office Basics - Cert of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 70,
+    "max": 90
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Use Word to create professional quality letters, certificates, flyers, labels and more.",
+    "Learn the basics of Excel: creating spreadsheets, formulas, charts, and more.",
+    "Learn the basics of creating PowerPoint slide shows for business, home and volunteer use.",
+    "Create slides, and add pictures, animation, and music to presentations."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 70,
+     "max": 70
+    },
+    "courses": [
+     {
+      "code": "CCNC 7105",
+      "units": 28,
+      "units_max": 36,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CCNC 7107",
+      "units": 28,
+      "units_max": 36,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CCNC 7112",
+      "units": 14,
+      "units_max": 18,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Page prints: SP Grade Requirements: Students are assessed according to the course Student Learning Outcomes (SLOs) in order to earn an SP grade. A grade of SP is required in order for this course to be eligible for the certificate. If students don\u2019t earn an SP grade, they will be given no grade and will need to repeat the course. Students must earn a grade of 70% or higher for every course SLO to earn a grade of SP."
+  ]
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 98,
+  "machine_bar": 100,
+  "match_confidence": 98,
+  "match_why": "exact title, noncredit section",
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31533",
+  "retrieved": "2026-12-14 14:38 PT",
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "for": "Sky: load via kb/_program_requirements_load.py as a hand-filed read; not loaded, not on any branch"
+ }
+}

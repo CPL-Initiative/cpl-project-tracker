@@ -1,0 +1,152 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "45964",
+ "shape": "certificate",
+ "title": "Annual Firefighter In-Service Training",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31513",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "FTNC7001",
+    "FTNC7002"
+   ],
+   "flagged": [
+    "FTNC7001",
+    "FTNC7002"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    80.0,
+    270.0
+   ],
+   "stated": [
+    80.0,
+    270.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Annual Firefighter In-Service Training - Cert of Completion ",
+   "measure": "hours",
+   "total_units": {
+    "min": 80,
+    "max": 270
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Provide and maintain the basic and advanced training necessary for professional firefighters to maintain reediness while performing their duties",
+    "Maintain required refresher training to allow for professional growth and the completion of job-related certifications."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 80,
+     "max": 80
+    },
+    "courses": [
+     {
+      "code": "FTNC 7001",
+      "units": 40,
+      "units_max": 135,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FTNC 7002",
+      "units": 40,
+      "units_max": 135,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 98,
+  "machine_bar": 100,
+  "match_confidence": 98,
+  "match_why": "exact title, noncredit section",
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31513",
+  "retrieved": "2026-12-14 14:38 PT",
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "for": "Sky: load via kb/_program_requirements_load.py as a hand-filed read; not loaded, not on any branch"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "45971",
+ "shape": "certificate",
+ "title": "Early Childhood Studies NC: Family Childcare License Preparation",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31610",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "ECSN7300",
+    "ECSN7304"
+   ],
+   "flagged": [
+    "ECSN7300",
+    "ECSN7304"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    40.0
+   ],
+   "stated": [
+    24.0,
+    40.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Studies NC: Family Childcare License Preparation - Cert of Completion ",
+   "measure": "hours",
+   "total_units": {
+    "min": 24,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Understand various factors to consider when starting their own family childcare business.",
+    "Learn about best practices in operating a family childcare business and develop strategies to integrate professional ethics into decision making.",
+    "Apply ethical standards to ensure regulatory compliance."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "ECSN 7300",
+      "units": 9,
+      "units_max": 15,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECSN 7304",
+      "units": 15,
+      "units_max": 25,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Page prints: To earn this certificate, both courses must be completed with an SP grade. Demonstrated proficiency in English is also required."
+  ]
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 95,
+  "machine_bar": 100,
+  "match_confidence": 95,
+  "match_why": "exact title, noncredit section",
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31610",
+  "retrieved": "2026-12-14 14:38 PT",
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "for": "Sky: load via kb/_program_requirements_load.py as a hand-filed read; not loaded, not on any branch"
+ }
+}

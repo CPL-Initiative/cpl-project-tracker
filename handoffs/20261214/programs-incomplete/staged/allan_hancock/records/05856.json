@@ -1,0 +1,269 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "05856",
+ "shape": "degree",
+ "title": "Auto Body Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31131",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "AB300",
+    "AB351",
+    "AB353",
+    "AB356",
+    "AB358",
+    "AB360",
+    "AB370",
+    "ARCH370",
+    "AT303",
+    "AT370",
+    "CNET370",
+    "ET370",
+    "MT370",
+    "WLDT106",
+    "WLDT370"
+   ],
+   "flagged": [
+    "AB300",
+    "AB351",
+    "AB353",
+    "AB356",
+    "AB358",
+    "AB360",
+    "AB370",
+    "AT303",
+    "WLDT106"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    23.0,
+    23.0
+   ],
+   "stated": [
+    23.0,
+    23.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Auto Body Technology - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 23,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AHC GE or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop, practice and apply good work and safety habits while in the auto body workplace.",
+    "Develop work skills, involving plastic filler application, metal finishing, frame alignment, MIG welding and structural repair.",
+    "Apply vehicle service information skills to evaluate major damage and implement repair procedures.",
+    "Develop the ability to refinish vehicles using modern urethane paints and primers.",
+    "Develop occupational skills including; team work, work habits, ethics, and communication skills.",
+    "Identify estimating processes used in the collision industry"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (17 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 17,
+     "max": 17
+    },
+    "courses": [
+     {
+      "code": "AB 351",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AB 353",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AB 356",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AB 358",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AB 360",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 6 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "AB 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AT 303",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AB 370",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARCH 370",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "AT 370",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "CNET 370",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 370",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "MT 370",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "WLDT 370",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 98,
+  "machine_bar": 0,
+  "match_confidence": 98,
+  "match_why": "exact title and award",
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31131",
+  "retrieved": "2026-12-14 14:38 PT",
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "for": "Sky: load via kb/_program_requirements_load.py as a hand-filed read; not loaded, not on any branch"
+ }
+}

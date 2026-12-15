@@ -1,0 +1,728 @@
+[
+ {
+  "cn": "39663",
+  "title": "Plumbers/Pipefitters Apprenticeship Level I",
+  "total": 12,
+  "expect": 12,
+  "blocks": [
+   [
+    "A minimum of 8 units from the following:",
+    "choose_units",
+    8,
+    [
+     [
+      "HVACR 101",
+      2
+     ],
+     [
+      "PLUMB 100",
+      4.5
+     ],
+     [
+      "PLUMB 110",
+      4
+     ],
+     [
+      "PLUMB 111",
+      2
+     ],
+     [
+      "PLUMB 120",
+      2
+     ],
+     [
+      "PLUMB 121",
+      4
+     ],
+     [
+      "PLUMB 122",
+      2
+     ],
+     [
+      "PLUMB 130",
+      4.5
+     ],
+     [
+      "PLUMB 131",
+      2
+     ],
+     [
+      "PLUMB 140",
+      4
+     ],
+     [
+      "PLUMB 141",
+      2
+     ],
+     [
+      "PLUMB 150",
+      6
+     ],
+     [
+      "PLUMB 160",
+      5.5
+     ],
+     [
+      "PLUMB 163",
+      2
+     ],
+     [
+      "PLUMB 164",
+      2
+     ],
+     [
+      "PLUMB 166",
+      2
+     ],
+     [
+      "PLUMB 168",
+      2
+     ],
+     [
+      "PLUMB 169",
+      2
+     ],
+     [
+      "PLUMB 170",
+      4
+     ],
+     [
+      "PLUMB 171",
+      2
+     ],
+     [
+      "PLUMB 200",
+      2
+     ],
+     [
+      "PLUMB 201",
+      2
+     ],
+     [
+      "PLUMB 202",
+      2
+     ],
+     [
+      "PLUMB 210",
+      2
+     ],
+     [
+      "PLUMB 211",
+      2
+     ],
+     [
+      "PLUMB 212",
+      2
+     ],
+     [
+      "PLUMB 240",
+      3
+     ],
+     [
+      "PLUMB 241",
+      2
+     ],
+     [
+      "STMFT 104",
+      2
+     ],
+     [
+      "STMFT 109",
+      3
+     ],
+     [
+      "STMFT 113",
+      2
+     ],
+     [
+      "STMFT 114",
+      2
+     ]
+    ]
+   ],
+   [
+    "A minimum of 4 units from the following:",
+    "choose_units",
+    4,
+    [
+     [
+      "HVACR 298",
+      0.5
+     ],
+     [
+      "PLUMB 298",
+      0.5
+     ],
+     [
+      "STMFT 298",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "arith": "equal",
+  "computed": [
+   12.0,
+   12.0
+  ],
+  "stated": [
+   12.0,
+   12.0
+  ],
+  "cov": [
+   35,
+   35,
+   true
+  ],
+  "inv": 0,
+  "plo": 6,
+  "pass_": true,
+  "bar": 60,
+  "conf": 60,
+  "flags": []
+ },
+ {
+  "cn": "39666",
+  "title": "Plumbers/Pipefitters Apprenticeship Level II",
+  "total": 24,
+  "expect": 24,
+  "blocks": [
+   [
+    "A minimum of 16 units from the following:",
+    "choose_units",
+    16,
+    [
+     [
+      "HVACR 101",
+      2
+     ],
+     [
+      "PLUMB 100",
+      4.5
+     ],
+     [
+      "PLUMB 110",
+      4
+     ],
+     [
+      "PLUMB 111",
+      2
+     ],
+     [
+      "PLUMB 120",
+      2
+     ],
+     [
+      "PLUMB 121",
+      4
+     ],
+     [
+      "PLUMB 122",
+      2
+     ],
+     [
+      "PLUMB 130",
+      4.5
+     ],
+     [
+      "PLUMB 131",
+      2
+     ],
+     [
+      "PLUMB 140",
+      4
+     ],
+     [
+      "PLUMB 141",
+      2
+     ],
+     [
+      "PLUMB 150",
+      6
+     ],
+     [
+      "PLUMB 160",
+      5.5
+     ],
+     [
+      "PLUMB 163",
+      2
+     ],
+     [
+      "PLUMB 164",
+      2
+     ],
+     [
+      "PLUMB 166",
+      2
+     ],
+     [
+      "PLUMB 168",
+      2
+     ],
+     [
+      "PLUMB 169",
+      2
+     ],
+     [
+      "PLUMB 170",
+      4
+     ],
+     [
+      "PLUMB 171",
+      2
+     ],
+     [
+      "PLUMB 200",
+      2
+     ],
+     [
+      "PLUMB 201",
+      2
+     ],
+     [
+      "PLUMB 202",
+      2
+     ],
+     [
+      "PLUMB 210",
+      2
+     ],
+     [
+      "PLUMB 211",
+      2
+     ],
+     [
+      "PLUMB 212",
+      2
+     ],
+     [
+      "PLUMB 240",
+      3
+     ],
+     [
+      "PLUMB 241",
+      2
+     ],
+     [
+      "STMFT 104",
+      2
+     ],
+     [
+      "STMFT 109",
+      3
+     ],
+     [
+      "STMFT 113",
+      2
+     ],
+     [
+      "STMFT 114",
+      2
+     ]
+    ]
+   ],
+   [
+    "A minimum of 8 units from the following:",
+    "choose_units",
+    8,
+    [
+     [
+      "HVACR 298",
+      0.5
+     ],
+     [
+      "PLUMB 298",
+      0.5
+     ],
+     [
+      "STMFT 298",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "arith": "equal",
+  "computed": [
+   24.0,
+   24.0
+  ],
+  "stated": [
+   24.0,
+   24.0
+  ],
+  "cov": [
+   35,
+   35,
+   true
+  ],
+  "inv": 0,
+  "plo": 6,
+  "pass_": true,
+  "bar": 60,
+  "conf": 60,
+  "flags": []
+ },
+ {
+  "cn": "39668",
+  "title": "Plumbers/Pipefitters Apprenticeship Level III",
+  "total": 36,
+  "expect": 36,
+  "blocks": [
+   [
+    "A minimum of 24 units from the following:",
+    "choose_units",
+    24,
+    [
+     [
+      "HVACR 101",
+      2
+     ],
+     [
+      "PLUMB 100",
+      4.5
+     ],
+     [
+      "PLUMB 110",
+      4
+     ],
+     [
+      "PLUMB 111",
+      2
+     ],
+     [
+      "PLUMB 120",
+      2
+     ],
+     [
+      "PLUMB 121",
+      4
+     ],
+     [
+      "PLUMB 122",
+      2
+     ],
+     [
+      "PLUMB 130",
+      4.5
+     ],
+     [
+      "PLUMB 131",
+      2
+     ],
+     [
+      "PLUMB 140",
+      4
+     ],
+     [
+      "PLUMB 141",
+      2
+     ],
+     [
+      "PLUMB 150",
+      6
+     ],
+     [
+      "PLUMB 160",
+      5.5
+     ],
+     [
+      "PLUMB 163",
+      2
+     ],
+     [
+      "PLUMB 164",
+      2
+     ],
+     [
+      "PLUMB 166",
+      2
+     ],
+     [
+      "PLUMB 168",
+      2
+     ],
+     [
+      "PLUMB 169",
+      2
+     ],
+     [
+      "PLUMB 170",
+      4
+     ],
+     [
+      "PLUMB 171",
+      2
+     ],
+     [
+      "PLUMB 200",
+      2
+     ],
+     [
+      "PLUMB 201",
+      2
+     ],
+     [
+      "PLUMB 202",
+      2
+     ],
+     [
+      "PLUMB 210",
+      2
+     ],
+     [
+      "PLUMB 211",
+      2
+     ],
+     [
+      "PLUMB 212",
+      2
+     ],
+     [
+      "PLUMB 240",
+      3
+     ],
+     [
+      "PLUMB 241",
+      2
+     ],
+     [
+      "STMFT 104",
+      2
+     ],
+     [
+      "STMFT 109",
+      3
+     ],
+     [
+      "STMFT 113",
+      2
+     ],
+     [
+      "STMFT 114",
+      2
+     ]
+    ]
+   ],
+   [
+    "A minimum of 12 units from the following:",
+    "choose_units",
+    12,
+    [
+     [
+      "HVACR 298",
+      0.5
+     ],
+     [
+      "PLUMB 298",
+      0.5
+     ],
+     [
+      "STMFT 298",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "arith": "equal",
+  "computed": [
+   36.0,
+   36.0
+  ],
+  "stated": [
+   36.0,
+   36.0
+  ],
+  "cov": [
+   35,
+   35,
+   true
+  ],
+  "inv": 0,
+  "plo": 6,
+  "pass_": true,
+  "bar": 60,
+  "conf": 60,
+  "flags": []
+ },
+ {
+  "cn": "42153",
+  "title": "Sheet Metal Service Technician Apprenticeship Level III",
+  "total": 27,
+  "expect": 27,
+  "blocks": [
+   [
+    "Certificate Requirements",
+    "all",
+    null,
+    [
+     [
+      "SMTEC 120",
+      2.5
+     ],
+     [
+      "SMTEC 121",
+      2.5
+     ]
+    ]
+   ],
+   [
+    "A minimum of 18 units from the following: Sheet Metal Service Technici",
+    "choose_units",
+    18,
+    []
+   ],
+   [
+    "A minimum of 4 units from the following:",
+    "choose_units",
+    4,
+    [
+     [
+      "SHME 298",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "arith": "equal",
+  "computed": [
+   27.0,
+   27.0
+  ],
+  "stated": [
+   27.0,
+   27.0
+  ],
+  "cov": [
+   3,
+   7,
+   true
+  ],
+  "inv": 0,
+  "plo": 5,
+  "pass_": true,
+  "bar": 43,
+  "conf": 43,
+  "flags": []
+ },
+ {
+  "cn": "42154",
+  "title": "Sheet Metal Service Technician Apprenticeship Level IV",
+  "total": 36,
+  "expect": 36,
+  "blocks": [
+   [
+    "Certificate Requirements",
+    "all",
+    null,
+    [
+     [
+      "SMTEC 130",
+      2.5
+     ],
+     [
+      "SMTEC 131",
+      2.5
+     ]
+    ]
+   ],
+   [
+    "A minimum of 27 units from the following: Sheet Metal Service Technici",
+    "choose_units",
+    27,
+    []
+   ],
+   [
+    "A minimum of 4 units from the following:",
+    "choose_units",
+    4,
+    [
+     [
+      "SHME 298",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "arith": "equal",
+  "computed": [
+   36.0,
+   36.0
+  ],
+  "stated": [
+   36.0,
+   36.0
+  ],
+  "cov": [
+   3,
+   9,
+   true
+  ],
+  "inv": 0,
+  "plo": 5,
+  "pass_": true,
+  "bar": 33,
+  "conf": 33,
+  "flags": []
+ },
+ {
+  "cn": "40545",
+  "title": "Electrical Apprenticeship Level III",
+  "total": 32,
+  "expect": 32,
+  "blocks": [
+   [
+    "Certificate Requirements",
+    "all",
+    null,
+    [
+     [
+      "ELECT 130",
+      3
+     ],
+     [
+      "ELECT 131",
+      3
+     ]
+    ]
+   ],
+   [
+    "A minimum of 22 units from the following: Electrical Apprenticeship Le",
+    "choose_units",
+    22,
+    []
+   ],
+   [
+    "A minimum of 4 units from the following:",
+    "choose_units",
+    4,
+    [
+     [
+      "ELECT 298",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "arith": "equal",
+  "computed": [
+   32.0,
+   32.0
+  ],
+  "stated": [
+   32.0,
+   32.0
+  ],
+  "cov": [
+   3,
+   7,
+   true
+  ],
+  "inv": 0,
+  "plo": 3,
+  "pass_": true,
+  "bar": 43,
+  "conf": 43,
+  "flags": []
+ }
+]

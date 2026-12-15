@@ -1,0 +1,182 @@
+[
+ {
+  "slug": "barstow_community",
+  "cn": "35770",
+  "title": "Child Development Level I",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=84",
+  "match_conf": 92,
+  "match_why": "catalog heading adds a subtitle after the dash; the reader title match missed it",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 80,
+  "arith": "equal",
+  "computed": [
+   18.0,
+   18.0
+  ],
+  "stated": [
+   18.0,
+   18.0
+  ],
+  "cov": [
+   4,
+   4,
+   true
+  ],
+  "plo": 3,
+  "courses": 6,
+  "flags": [
+   "course_added"
+  ]
+ },
+ {
+  "slug": "barstow_community",
+  "cn": "40024",
+  "title": "Social Justice",
+  "award": "A.A- T Degree",
+  "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=108",
+  "match_conf": 92,
+  "match_why": "catalog heading is award-first (\"Associate of Arts Degree for Transfer, Social Justice\"); title match missed it",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 80,
+  "arith": "equal",
+  "computed": [
+   18.0,
+   19.0
+  ],
+  "stated": [
+   18.0,
+   19.0
+  ],
+  "cov": [
+   9,
+   9,
+   true
+  ],
+  "plo": 2,
+  "courses": 13,
+  "flags": [
+   "course_added"
+  ]
+ },
+ {
+  "slug": "barstow_community",
+  "cn": "40066",
+  "title": "Warehousing & Logistics Level I",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=74",
+  "match_conf": 90,
+  "match_why": "catalog says \"and\" and \"Level 1\"; COCI says \"&\" and \"Level I\"",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 80,
+  "arith": "equal",
+  "computed": [
+   9.0,
+   9.0
+  ],
+  "stated": [
+   9.0,
+   9.0
+  ],
+  "cov": [
+   3,
+   3,
+   true
+  ],
+  "plo": 3,
+  "courses": 3,
+  "flags": []
+ },
+ {
+  "slug": "barstow_community",
+  "cn": "35100",
+  "title": "Industrial Maintenance Mechanic Technology, Level 3",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=94",
+  "match_conf": 90,
+  "match_why": "SET ASIDE (D) program that the catalog does print",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 80,
+  "arith": "equal",
+  "computed": [
+   16.0,
+   16.0
+  ],
+  "stated": [
+   16.0,
+   16.0
+  ],
+  "cov": [
+   13,
+   13,
+   true
+  ],
+  "plo": 3,
+  "courses": 13,
+  "flags": []
+ },
+ {
+  "slug": "barstow_community",
+  "cn": "40067",
+  "title": "Industrial Maintenance Mechanic Technology, Level 2",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=95",
+  "match_conf": 90,
+  "match_why": "SET ASIDE (D) program that the catalog does print",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 80,
+  "arith": "equal",
+  "computed": [
+   9.0,
+   9.0
+  ],
+  "stated": [
+   9.0,
+   9.0
+  ],
+  "cov": [
+   7,
+   7,
+   true
+  ],
+  "plo": 3,
+  "courses": 7,
+  "flags": []
+ },
+ {
+  "slug": "barstow_community",
+  "cn": "39718",
+  "title": "Industrial Maintenance Electrical and Instrumentation",
+  "award": "A.S. Degree",
+  "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=91",
+  "match_conf": 90,
+  "match_why": "SET ASIDE (D) program that the catalog does print",
+  "status": "staged",
+  "confidence": 30,
+  "bar": 30,
+  "arith": "unequal",
+  "computed": [
+   40.0,
+   40.0
+  ],
+  "stated": [
+   60.0,
+   60.0
+  ],
+  "cov": [
+   13,
+   13,
+   true
+  ],
+  "plo": 3,
+  "courses": 13,
+  "flags": [
+   "units_dont_add_up"
+  ]
+ }
+]

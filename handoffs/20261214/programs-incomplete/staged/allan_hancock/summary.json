@@ -1,0 +1,1239 @@
+[
+ {
+  "cn": "05849",
+  "college": "Allan Hancock College",
+  "title": "Computer Science",
+  "award": "A.A. Degree",
+  "entry": 31076,
+  "catalog_title": "Computer Science - Associate in Arts",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31076",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   18.0,
+   18.0
+  ],
+  "stated": [
+   18.0,
+   18.0
+  ],
+  "courses": 6,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05850",
+  "college": "Allan Hancock College",
+  "title": "Computer Business Information Systems",
+  "award": "A.S. Degree",
+  "entry": 31100,
+  "catalog_title": "Computer Business Information Systems - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31100",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   21.0,
+   21.0
+  ],
+  "stated": [
+   21.0,
+   21.0
+  ],
+  "courses": 7,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05852",
+  "college": "Allan Hancock College",
+  "title": "Engineering Technology",
+  "award": "A.S. Degree",
+  "entry": 31036,
+  "catalog_title": "Engineering Technology - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31036",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   24.0,
+   24.0
+  ],
+  "stated": [
+   24.0,
+   24.0
+  ],
+  "courses": 7,
+  "plo": 5,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05856",
+  "college": "Allan Hancock College",
+  "title": "Auto Body Technology",
+  "award": "A.S. Degree",
+  "entry": 31131,
+  "catalog_title": "Auto Body Technology - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31131",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   23.0,
+   23.0
+  ],
+  "stated": [
+   23.0,
+   23.0
+  ],
+  "courses": 9,
+  "plo": 6,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05863",
+  "college": "Allan Hancock College",
+  "title": "Art",
+  "award": "A.A. Degree",
+  "entry": 31135,
+  "catalog_title": "Art - Associate in Arts",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31135",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   30.0,
+   30.0
+  ],
+  "stated": [
+   30.0,
+   30.0
+  ],
+  "courses": 32,
+  "plo": 2,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05877",
+  "college": "Allan Hancock College",
+  "title": "Early Childhood Studies: General",
+  "award": "A.S. Degree",
+  "entry": 31055,
+  "catalog_title": "Early Childhood Studies: General - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31055",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   43.0,
+   43.0
+  ],
+  "stated": [
+   43.0,
+   43.0
+  ],
+  "courses": 28,
+  "plo": 6,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05884",
+  "college": "Allan Hancock College",
+  "title": "Chemistry",
+  "award": "A.A. Degree",
+  "entry": 31108,
+  "catalog_title": "Chemistry - Associate in Arts",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31108",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   34.0,
+   34.0
+  ],
+  "stated": [
+   34.0,
+   34.0
+  ],
+  "courses": 9,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05892",
+  "college": "Allan Hancock College",
+  "title": "Fire Technology",
+  "award": "A.S. Degree",
+  "entry": 31020,
+  "catalog_title": "Fire Technology - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31020",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   33.0,
+   33.0
+  ],
+  "stated": [
+   33.0,
+   33.0
+  ],
+  "courses": 11,
+  "plo": 2,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05894",
+  "college": "Allan Hancock College",
+  "title": "Social Science",
+  "award": "A.A. Degree",
+  "entry": 30944,
+  "catalog_title": "Social Science - Associate in Arts",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30944",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   18.0,
+   18.0
+  ],
+  "stated": [
+   18.0,
+   18.0
+  ],
+  "courses": 10,
+  "plo": 7,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "07174",
+  "college": "Allan Hancock College",
+  "title": "Computer Business Office Technology: Word/Info Processing",
+  "award": "A.S. Degree",
+  "entry": 31087,
+  "catalog_title": "Computer Business Office Technology: Word/Information Processing - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31087",
+  "match_conf": 92,
+  "match_why": "title differs only by \"Info Processing\" vs \"Information Processing\"",
+  "status": "staged",
+  "confidence": 42,
+  "bar": 42,
+  "arith": "unequal",
+  "computed": [
+   27.0,
+   27.0
+  ],
+  "stated": [
+   24.0,
+   24.0
+  ],
+  "courses": 14,
+  "plo": 4,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "07175",
+  "college": "Allan Hancock College",
+  "title": "Computer Business Office Tech: Legal Secretarial",
+  "award": "A.S. Degree",
+  "entry": 31090,
+  "catalog_title": "Computer Business Office Technology: Legal Secretarial - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31090",
+  "match_conf": 92,
+  "match_why": "title differs only by \"Tech\" vs \"Technology\"",
+  "status": "staged",
+  "confidence": 92,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   27.0,
+   27.0
+  ],
+  "stated": [
+   27.0,
+   27.0
+  ],
+  "courses": 9,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "07185",
+  "college": "Allan Hancock College",
+  "title": "Family & Consumer Sciences: General",
+  "award": "A.S. Degree",
+  "entry": 31028,
+  "catalog_title": "Family and Consumer Science General - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31028",
+  "match_conf": 90,
+  "match_why": "\"Family & Consumer Sciences: General\" vs \"Family and Consumer Science General\"",
+  "status": "staged",
+  "confidence": 90,
+  "bar": 0,
+  "arith": "unequal",
+  "computed": [
+   30.0,
+   30.0
+  ],
+  "stated": [
+   24.0,
+   24.0
+  ],
+  "courses": 12,
+  "plo": 5,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "10153",
+  "college": "Allan Hancock College",
+  "title": "Early Childhood Studies: Special Education",
+  "award": "A.S. Degree",
+  "entry": 31050,
+  "catalog_title": "Early Childhood Studies: Special Education - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31050",
+  "match_conf": 98,
+  "match_why": "exact title and award",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   43.0,
+   43.0
+  ],
+  "stated": [
+   43.0,
+   43.0
+  ],
+  "courses": 19,
+  "plo": 6,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "17582",
+  "college": "Allan Hancock College",
+  "title": "Culinology\u00bf",
+  "award": "A.A. Degree",
+  "entry": 31067,
+  "catalog_title": "Culinology - Associate in Arts",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31067",
+  "match_conf": 95,
+  "match_why": "\"Culinology\" (COCI title has a stray character)",
+  "status": "staged",
+  "confidence": 95,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   23.0,
+   23.0
+  ],
+  "stated": [
+   23.0,
+   23.0
+  ],
+  "courses": 8,
+  "plo": 10,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05844",
+  "college": "Allan Hancock College",
+  "title": "Management",
+  "award": "A.S. Degree",
+  "entry": 31113,
+  "catalog_title": "Business: Management - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31113",
+  "match_conf": 80,
+  "match_why": "COCI \"Management\" vs catalog \"Business: Management\", same award",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   36.0,
+   36.0
+  ],
+  "stated": [
+   36.0,
+   36.0
+  ],
+  "courses": 17,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05845",
+  "college": "Allan Hancock College",
+  "title": "Marketing",
+  "award": "A.S. Degree",
+  "entry": 31112,
+  "catalog_title": "Business: Marketing - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31112",
+  "match_conf": 80,
+  "match_why": "COCI \"Marketing\" vs catalog \"Business: Marketing\", same award",
+  "status": "staged",
+  "confidence": 80,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   36.0,
+   36.0
+  ],
+  "stated": [
+   36.0,
+   36.0
+  ],
+  "courses": 18,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "05862",
+  "college": "Allan Hancock College",
+  "title": "Welding Technology: General Welding",
+  "award": "A.S. Degree",
+  "entry": 30920,
+  "catalog_title": "Welding Technology - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+  "match_conf": 70,
+  "match_why": "COCI \"Welding Technology: General Welding\" AS vs catalog \"Welding Technology\" AS (emphasis not named)",
+  "status": "staged",
+  "confidence": 70,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   31.0,
+   31.0
+  ],
+  "stated": [
+   31.0,
+   31.0
+  ],
+  "courses": 15,
+  "plo": 6,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "13700",
+  "college": "Allan Hancock College",
+  "title": "Restaurant Management",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "entry": 31068,
+  "catalog_title": "Culinary Arts and Management: Restaurant Management - Certificate of Achievement",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31068",
+  "match_conf": 90,
+  "match_why": "COCI \"Restaurant Management\" cert vs catalog \"Culinary Arts and Management: Restaurant Management\" cert",
+  "status": "staged",
+  "confidence": 90,
+  "bar": 0,
+  "arith": "unequal",
+  "computed": [
+   33.0,
+   34.0
+  ],
+  "stated": [
+   32.0,
+   32.0
+  ],
+  "courses": 20,
+  "plo": 6,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "19935",
+  "college": "Allan Hancock College",
+  "title": "Interior Design Merchandising",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "entry": 31026,
+  "catalog_title": "Family and Consumer Science: Interior Design Merchandising - Certificate of Achievement",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31026",
+  "match_conf": 88,
+  "match_why": "COCI \"Interior Design Merchandising\" cert vs catalog \"Family and Consumer Science: Interior Design Merchandising\" cert",
+  "status": "staged",
+  "confidence": 88,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   24.0,
+   24.0
+  ],
+  "stated": [
+   24.0,
+   24.0
+  ],
+  "courses": 16,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "07192",
+  "college": "Allan Hancock College",
+  "title": "Civil Engineering Technology",
+  "award": "A.S. Degree",
+  "entry": 31033,
+  "catalog_title": "Engineering Technology: Civil Engineering - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31033",
+  "match_conf": 85,
+  "match_why": "COCI \"Civil Engineering Technology\" AS vs catalog \"Engineering Technology: Civil Engineering\" AS",
+  "status": "staged",
+  "confidence": 85,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   22.0,
+   22.0
+  ],
+  "stated": [
+   22.0,
+   22.0
+  ],
+  "courses": 6,
+  "plo": 7,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "17480",
+  "college": "Allan Hancock College",
+  "title": "Engineering Technology: Mechatronics",
+  "award": "A.S. Degree",
+  "entry": 31035,
+  "catalog_title": "Engineering Technology w/Emphasis in Mechatronics - Associate in Science",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31035",
+  "match_conf": 88,
+  "match_why": "COCI \"Engineering Technology: Mechatronics\" AS vs catalog \"...w/Emphasis in Mechatronics\" AS",
+  "status": "staged",
+  "confidence": 88,
+  "bar": 0,
+  "arith": "unequal",
+  "computed": [
+   57.5,
+   60.0
+  ],
+  "stated": [
+   49.0,
+   49.0
+  ],
+  "courses": 33,
+  "plo": 7,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "19907",
+  "college": "Allan Hancock College",
+  "title": "Engineering Technology: Mechatronics",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "entry": 31034,
+  "catalog_title": "Engineering Technology w/Emphasis in Mechatronics - Certificate of Achievement",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31034",
+  "match_conf": 88,
+  "match_why": "COCI \"Engineering Technology: Mechatronics\" cert vs catalog \"...w/Emphasis in Mechatronics\" cert",
+  "status": "staged",
+  "confidence": 88,
+  "bar": 0,
+  "arith": "unequal",
+  "computed": [
+   57.5,
+   60.0
+  ],
+  "stated": [
+   49.0,
+   49.0
+  ],
+  "courses": 32,
+  "plo": 7,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "19913",
+  "college": "Allan Hancock College",
+  "title": "Welding Technology: General Welding",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "entry": 30919,
+  "catalog_title": "Welding Technology - Certificate of Achievement",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30919",
+  "match_conf": 92,
+  "match_why": "COCI \"Welding Technology: General Welding\" cert vs catalog \"Welding Technology\" cert",
+  "status": "staged",
+  "confidence": 92,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   31.0,
+   31.0
+  ],
+  "stated": [
+   31.0,
+   31.0
+  ],
+  "courses": 15,
+  "plo": 6,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "19914",
+  "college": "Allan Hancock College",
+  "title": "Welding Technology: Metal Fabrication",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "entry": 30918,
+  "catalog_title": "Welding: Metal Fabrication - Certificate of Achievement",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30918",
+  "match_conf": 92,
+  "match_why": "COCI \"Welding Technology: Metal Fabrication\" cert vs catalog \"Welding: Metal Fabrication\" cert",
+  "status": "staged",
+  "confidence": 92,
+  "bar": 0,
+  "arith": "equal",
+  "computed": [
+   20.0,
+   20.0
+  ],
+  "stated": [
+   20.0,
+   20.0
+  ],
+  "courses": 6,
+  "plo": 6,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "iss": [],
+  "measure": "units"
+ },
+ {
+  "cn": "43741",
+  "college": "Allan Hancock College",
+  "title": "Certified Registered Central Service Technician",
+  "award": "Noncredit program",
+  "entry": 31726,
+  "catalog_title": "Certified Registered Central Service Technician - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31726",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   490.0,
+   500.0
+  ],
+  "stated": [
+   490.0,
+   500.0
+  ],
+  "courses": 2,
+  "plo": 5,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [
+   "CST 7200 printed as Draft",
+   "CST 7201 printed as Draft"
+  ],
+  "measure": "hours"
+ },
+ {
+  "cn": "44658",
+  "college": "Allan Hancock College",
+  "title": "Spanish Literacy",
+  "award": "Noncredit program",
+  "entry": 31455,
+  "catalog_title": "Spanish Literacy - Cert of Competency",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31455",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   168.0,
+   204.0
+  ],
+  "stated": [
+   168.0,
+   204.0
+  ],
+  "courses": 2,
+  "plo": 1,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "44659",
+  "college": "Allan Hancock College",
+  "title": "Basic English Language Development",
+  "award": "Noncredit program",
+  "entry": 31411,
+  "catalog_title": "Basic English Language Development - Cert of Competency",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31411",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 50,
+  "bar": 50,
+  "arith": "unequal",
+  "computed": [
+   112.0,
+   150.0
+  ],
+  "stated": [
+   120.0,
+   390.0
+  ],
+  "courses": 5,
+  "plo": 2,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45282",
+  "college": "Allan Hancock College",
+  "title": "EDUN Instructional Aide",
+  "award": "Noncredit program",
+  "entry": 31393,
+  "catalog_title": "EDUN Instructional Aide NC - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31393",
+  "match_conf": 95,
+  "match_why": "\"EDUN Instructional Aide\" vs \"EDUN Instructional Aide NC\"",
+  "status": "staged",
+  "confidence": 95,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   108.0,
+   263.0
+  ],
+  "stated": [
+   108.0,
+   263.0
+  ],
+  "courses": 5,
+  "plo": 1,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45964",
+  "college": "Allan Hancock College",
+  "title": "Annual Firefighter In-Service Training",
+  "award": "Noncredit program",
+  "entry": 31513,
+  "catalog_title": "Annual Firefighter In-Service Training - Cert of Completion ",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31513",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   80.0,
+   270.0
+  ],
+  "stated": [
+   80.0,
+   270.0
+  ],
+  "courses": 2,
+  "plo": 2,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45965",
+  "college": "Allan Hancock College",
+  "title": "Bulldog Bootcamp for Career Education",
+  "award": "Noncredit program",
+  "entry": 31523,
+  "catalog_title": "Bulldog Bootcamp for Career Education - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31523",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   80.0,
+   80.0
+  ],
+  "stated": [
+   80.0,
+   80.0
+  ],
+  "courses": 2,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45966",
+  "college": "Allan Hancock College",
+  "title": "Microsoft Office Basics",
+  "award": "Noncredit program",
+  "entry": 31533,
+  "catalog_title": "Microsoft Office Basics - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31533",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   70.0,
+   90.0
+  ],
+  "stated": [
+   70.0,
+   90.0
+  ],
+  "courses": 3,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45967",
+  "college": "Allan Hancock College",
+  "title": "Beginning Computer Skills",
+  "award": "Noncredit program",
+  "entry": 31543,
+  "catalog_title": "Beginning Computer Skills - Cert of Completion ",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31543",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   56.0,
+   72.0
+  ],
+  "stated": [
+   56.0,
+   72.0
+  ],
+  "courses": 2,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45968",
+  "college": "Allan Hancock College",
+  "title": "Intermediate Computer Skills",
+  "award": "Noncredit program",
+  "entry": 31553,
+  "catalog_title": "Intermediate Computer Skills - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31553",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 49,
+  "bar": 49,
+  "arith": "unequal",
+  "computed": [
+   42.0,
+   54.0
+  ],
+  "stated": [
+   56.0,
+   102.0
+  ],
+  "courses": 5,
+  "plo": 4,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45970",
+  "college": "Allan Hancock College",
+  "title": "Barbering",
+  "award": "Noncredit program",
+  "entry": 31598,
+  "catalog_title": "Barbering - Cert of Completion ",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31598",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "not_staged",
+  "reason": "no Requirements table printed on the page (the Requirements tab is empty)"
+ },
+ {
+  "cn": "45971",
+  "college": "Allan Hancock College",
+  "title": "Early Childhood Studies NC: Family Childcare License Preparation",
+  "award": "Noncredit program",
+  "entry": 31610,
+  "catalog_title": "Early Childhood Studies NC: Family Childcare License Preparation - Cert of Completion ",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31610",
+  "match_conf": 95,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 95,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   24.0,
+   40.0
+  ],
+  "stated": [
+   24.0,
+   40.0
+  ],
+  "courses": 2,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45972",
+  "college": "Allan Hancock College",
+  "title": "Early Childhood Studies NC: Family, Friend, & Neighbor Childcare",
+  "award": "Noncredit program",
+  "entry": 31639,
+  "catalog_title": "Early Childhood Studies NC: Family, Friend & Neighbor Childcare - Cert of Completion ",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31639",
+  "match_conf": 95,
+  "match_why": "title differs only by punctuation",
+  "status": "staged",
+  "confidence": 95,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   69.0,
+   115.0
+  ],
+  "stated": [
+   69.0,
+   115.0
+  ],
+  "courses": 5,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "45973",
+  "college": "Allan Hancock College",
+  "title": "ELDV Family Childcare License Preparation",
+  "award": "Noncredit program",
+  "entry": 31628,
+  "catalog_title": "ELDV Family Childcare License Preparation - Cert of Competency",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31628",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   40.0,
+   75.0
+  ],
+  "stated": [
+   40.0,
+   75.0
+  ],
+  "courses": 4,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "46126",
+  "college": "Allan Hancock College",
+  "title": "Foundations of Sewing",
+  "award": "Noncredit program",
+  "entry": 31585,
+  "catalog_title": "Foundations of Sewing - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31585",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   144.0,
+   162.0
+  ],
+  "stated": [
+   144.0,
+   162.0
+  ],
+  "courses": 3,
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "46368",
+  "college": "Allan Hancock College",
+  "title": "Foundations of Machine Embroidery",
+  "award": "Noncredit program",
+  "entry": 31690,
+  "catalog_title": "Foundations of Machine Embroidery - Cert of Completion ",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31690",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   144.0,
+   162.0
+  ],
+  "stated": [
+   144.0,
+   162.0
+  ],
+  "courses": 3,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "43817",
+  "college": "Allan Hancock College",
+  "title": "Pathways to U.S. Citizenship",
+  "award": "Noncredit program",
+  "entry": 31415,
+  "catalog_title": "Pathways to U.S. Citizenship - Cert of Completion",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31415",
+  "match_conf": 98,
+  "match_why": "exact title, noncredit section (this one is a SET ASIDE D program: the catalog does print it)",
+  "status": "staged",
+  "confidence": 98,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   42.0,
+   96.0
+  ],
+  "stated": [
+   42.0,
+   96.0
+  ],
+  "courses": 2,
+  "plo": 4,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ },
+ {
+  "cn": "24217",
+  "college": "Allan Hancock College",
+  "title": "Gardening and Landscaping",
+  "award": null,
+  "entry": 31011,
+  "catalog_title": "Green Landscaping and Gardening - Certificate of Competency",
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31011",
+  "match_conf": 65,
+  "match_why": "COCI \"Gardening and Landscaping\" vs catalog \"Green Landscaping and Gardening\" certificate of competency: renamed?",
+  "status": "staged",
+  "confidence": 65,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   50.0,
+   50.0
+  ],
+  "stated": [
+   50.0,
+   50.0
+  ],
+  "courses": 2,
+  "plo": 5,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": [],
+  "measure": "hours"
+ }
+]

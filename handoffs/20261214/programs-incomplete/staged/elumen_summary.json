@@ -1,0 +1,127 @@
+[
+ {
+  "slug": "bakersfield",
+  "cn": "30711",
+  "title": "Communication",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/communication-certificate-of-achievement-summer-2019",
+  "match_conf": 90,
+  "match_why": "Communication certificate: the page the capture marked page_claimed is this program's own page (exact title and award)",
+  "status": "staged",
+  "confidence": 36,
+  "bar": 36,
+  "arith": "equal",
+  "computed": [
+   12.0,
+   12.0
+  ],
+  "stated": [
+   12.0,
+   12.0
+  ],
+  "cov": [
+   5,
+   14,
+   false
+  ],
+  "plo": 4,
+  "flags": [
+   "list_incomplete"
+  ],
+  "iss": []
+ },
+ {
+  "slug": "bakersfield",
+  "cn": "09248",
+  "title": "Industrial Technology (General)",
+  "award": "A.S. Degree",
+  "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/industrial-technology-associate-of-science-summer-2019",
+  "match_conf": 85,
+  "match_why": "COCI \"Industrial Technology (General)\" AS vs catalog \"Industrial Technology\" AS",
+  "status": "staged",
+  "confidence": 85,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   22.0,
+   22.0
+  ],
+  "stated": [
+   22.0,
+   22.0
+  ],
+  "cov": [
+   0,
+   0,
+   false
+  ],
+  "plo": 3,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": []
+ },
+ {
+  "slug": "antelope_valley",
+  "cn": "33786",
+  "title": "Yoga Instructor",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "url": "https://avc.elumenapp.com/catalog/2026-27/program/yoga-instructor-certificate-noncredit-fall-2026",
+  "match_conf": 95,
+  "match_why": "exact title (noncredit certificate)",
+  "status": "staged",
+  "confidence": 10,
+  "bar": 10,
+  "arith": "equal",
+  "computed": [
+   216.0,
+   216.0
+  ],
+  "stated": [
+   216.0,
+   216.0
+  ],
+  "cov": [
+   0,
+   4,
+   false
+  ],
+  "plo": 0,
+  "flags": [
+   "places_none_of_list",
+   "label_not_title_award"
+  ],
+  "iss": []
+ },
+ {
+  "slug": "antelope_valley",
+  "cn": "44807",
+  "title": "Community Modern Policing",
+  "award": "Noncredit program",
+  "url": "https://avc.elumenapp.com/catalog/2026-27/program/community-modern-policing-cert-noncredit-fall-2025",
+  "match_conf": 90,
+  "match_why": "COCI \"Community Modern Policing\" noncredit vs catalog \"Community Modern Policing Cert (Noncredit)\"",
+  "status": "staged",
+  "confidence": 90,
+  "bar": 100,
+  "arith": "equal",
+  "computed": [
+   648.0,
+   648.0
+  ],
+  "stated": [
+   648.0,
+   648.0
+  ],
+  "cov": [
+   0,
+   0,
+   false
+  ],
+  "plo": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "iss": []
+ }
+]
