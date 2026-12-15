@@ -143,6 +143,12 @@ const HERO = '<div class="hero"><div class="hero-in"><div class="eyebrow">Guide<
   check("F: ⭐ quiz_keep wins over quiz, and keeps the quiz only when the documents carry one",
     fk({ quiz: true, quiz_keep: true }, {}, DOC_QUIZ).quiz === false && fk({ quiz: true, quiz_keep: true }, {}, DOC_QUIZ).keep_quiz === true &&
     fk({ quiz_keep: true }, {}, "The memo's words.").keep_quiz === false && fk({ quiz_keep: true }, {}, "The memo's words.").quiz === false);
+  check("F: ⭐ Quiz: keep it with no quiz in any document falls back to quiz off, never a kept quiz with no questions (COBIx #4811 note 2)",
+    (() => { const f = fk({ quiz_keep: true }, {}, "The memo's words."); return f.quiz === false && f.quiz_keep === false && f.keep_quiz === false; })());
+  check("F: a new piece reads only its documents for a quiz: the brief's words and the refresh note never set keep_quiz",
+    (() => { const src = require("fs").readFileSync(require("path").join(__dirname, "..", "chatbox/supabase/functions/library-revise-draft/index.ts"), "utf8");
+      const m = src.match(/const flags = quizKeepFlags\(requestFlags\(body, g, brief\.say, r\.refresh_note\), body, g, ([^)]*)\);/);
+      return !!m && m[1].trim() === "docs"; })());
   check("F: the stored quiz_keep carries to a redraft; the card's choice wins; quiz true alone chooses COBI's quiz",
     fk({}, { quiz_keep: true }, DOC_QUIZ).keep_quiz && !fk({ quiz_keep: false }, { quiz_keep: true }, DOC_QUIZ).quiz_keep &&
     !fk({ quiz: true }, { quiz_keep: true }, DOC_QUIZ).quiz_keep && fk({ quiz: true }, { quiz_keep: true }, DOC_QUIZ).quiz && !fk({}, {}, DOC_QUIZ).quiz_keep);

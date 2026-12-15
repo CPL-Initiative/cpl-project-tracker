@@ -221,7 +221,11 @@ export function quizKeepFlags(flags, body, g, sourceText) {
   const b = body || {};
   const asked = typeof b.quiz_keep === "boolean" ? b.quiz_keep : (b.quiz === true ? false : !!(g && g.quiz_keep === true));
   if (!asked) return { ...flags, quiz_keep: false, keep_quiz: false };
-  return { ...flags, quiz: false, quiz_keep: true, keep_quiz: docHasQuiz(sourceText) };
+  // sourceText is the documents alone (COBIx on #4811, note 2): the brief's words and a refresh note are a request,
+  // never a quiz, so "Quiz: keep it" with no quiz in any document falls back to quiz off rather than a kept quiz
+  // part with no questions, which quizProblems would send back forever.
+  if (!docHasQuiz(sourceText)) return { ...flags, quiz: false, quiz_keep: false, keep_quiz: false };
+  return { ...flags, quiz: false, quiz_keep: true, keep_quiz: true };
 }
 export const KEEP_QUIZ_RULE = `
 - KEEP THE DOCUMENT'S QUIZ. The document carries its own quiz, and the request asks to keep it: the page ends with a section headed "${QUIZ_HEADING}" (id ${QUIZ_ID}), the last section of the body, that holds the document's own questions, choices and answers word for word, in the document's order, every one of them. Write no question of your own, drop none, and change no word of a question, a choice or an answer; only the markup is new. The document's quiz appears there once, never also as plain text in another section.`;
