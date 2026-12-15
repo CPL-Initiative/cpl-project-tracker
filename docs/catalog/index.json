@@ -18197,7 +18197,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 759,
+   "count": 760,
    "docs": [
     {
      "created": "2026-12-15",
@@ -30560,5 +30560,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1688
+ "total": 1689
 }
