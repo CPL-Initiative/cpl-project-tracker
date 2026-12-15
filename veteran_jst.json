@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-15T03:58:42.933798+00:00",
+  "scraped_at": "2026-12-15T13:15:59.874966+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -565,18 +565,13 @@
       "jst": 1,
       "star": false
     },
-    "Folsom Lake College": {
-      "vets": 80,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },
     "Cosumnes River College": {
       "vets": 138,
-      "jst": 0,
-      "star": false
-    },
-    "Palomar College": {
-      "vets": 1091,
       "jst": 0,
       "star": false
     },
@@ -587,6 +582,11 @@
     },
     "Lake Tahoe Community College": {
       "vets": 57,
+      "jst": 0,
+      "star": false
+    },
+    "Folsom Lake College": {
+      "vets": 80,
       "jst": 0,
       "star": false
     }
