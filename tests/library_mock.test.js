@@ -153,7 +153,8 @@ function load(hash, opts) {
   // title and Close.
   check("its head: the step and the title, Close; no Back to list", !bar.querySelector("[data-barback]") && /^Details/.test(doc.getElementById("lib-bar-t").textContent) &&
     !!bar.querySelector('.lib-bhead [data-barclose="k3"]') && !/Back to (list|top)/.test(bar.textContent));
-  check("⭐ an unpublished piece carries the team note", !!bar && /Team only until published\. People need the phrase to open it\./.test(bar.textContent));
+  // Sam, 2026-12-15: "delete the opening text, Team only until..."; the Team only tag on the title says it.
+  check("⭐ an unpublished piece carries no team note, and its title its Team only tag", !!bar && !/Team only until published/.test(bar.textContent) && /Team only/.test(doc.getElementById("lib-bar-t").textContent));
   check("the bar offers Close, Open full page and Copy link", !!bar.querySelector('[data-barclose="k3"]') && !!bar.querySelector('[data-barfull="k3"]') && !!bar.querySelector("[data-barcopy]"));
   check("Copy link is blue with no underline", /\.lib-copy\{[^}]*text-decoration:none/.test(css));
   const copy = bar.querySelector("[data-barcopy]");
@@ -206,7 +207,8 @@ function load(hash, opts) {
   check("Copy link from the Cards copies #library/cards", /#library\/cards$/.test(c.M._pageLink()));
 
   // ── Edit this page ──
-  check("⭐ Revise reads Edit this page", /"Edit this page"/.test(SRC) && !/>Revise</.test(SRC));
+  // A published piece's way in reads Edit this page; Revise is only the draft's button in the sidebar (Sam, 2026-12-15).
+  check("⭐ Revise reads Edit this page", /"Edit this page"/.test(SRC) && (SRC.match(/>Revise</g) || []).length === 1 && /data-revise="' \+ esc\(r\.id\) \+ '">Revise</.test(SRC));
 
   // ── First Light leaves #library uncovered ──
   const fn = FL.match(/function onCommons\(\) \{[\s\S]*?return (\/\^#\([^/]+\)\(\\\/\|\$\)\/)\.test/);
