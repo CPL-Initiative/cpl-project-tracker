@@ -188,7 +188,12 @@
     var m = /^data:([^;,]+)?(;base64)?,(.*)$/i.exec(b.src);
     var got = m ? Promise.resolve(m[2] ? fromBase64(m[3].replace(/\s+/g, ""), env) : null)
       : env.fetch ? env.fetch(b.src).then(function (res) { return res.ok ? res.arrayBuffer() : null; }).then(function (ab) { return ab ? new Uint8Array(ab) : null; }) : Promise.resolve(null);
+    // Word holds PNG, JPEG and GIF. Any other picture the browser can show (the Library's pages keep theirs as
+    // WebP) is redrawn as a PNG first, in the browser.
     return got.then(function (bytes) {
+      if (bytes && !measure(bytes) && env.toPng) return env.toPng(bytes).then(function (png) { return png || bytes; }, function () { return bytes; });
+      return bytes;
+    }).then(function (bytes) {
       var size = bytes && measure(bytes);
       if (!size || !size.width || !size.height) return null;
       var w = b.width || size.width, h = b.width && b.height ? b.height : Math.round(size.height * (w / size.width));
@@ -197,6 +202,17 @@
     }, function () { return null; });
   }
 
+  // In a browser: the picture drawn on a canvas and read back as a PNG. The bytes come from this site's own pages
+  // or from the draft itself, so the canvas is never tainted.
+  function browserToPng(bytes) {
+    if (typeof root.createImageBitmap !== "function" || !root.document) return Promise.resolve(null);
+    return root.createImageBitmap(new root.Blob([bytes])).then(function (bmp) {
+      var k = Math.min(1, (MAX_PIC_W * 2) / bmp.width), c = root.document.createElement("canvas");
+      c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (ok) { c.toBlob(function (b) { if (!b) { ok(null); return; } b.arrayBuffer().then(function (ab) { ok(new Uint8Array(ab)); }, function () { ok(null); }); }, "image/png"); });
+    }, function () { return null; });
+  }
   function fileName(title, ext, date) {
     var d = date || new Date(), p = function (x) { return (x < 10 ? "0" : "") + x; };
     var words = String(title || "Library page").normalize ? String(title || "Library page").normalize("NFKD") : String(title || "Library page");
@@ -215,7 +231,7 @@
   function toDocx(html, opts) {
     opts = opts || {};
     var env = opts.env || {};
-    env = { docx: env.docx || root.docx, DOMParser: env.DOMParser || root.DOMParser, fetch: env.fetch || (root.fetch ? root.fetch.bind(root) : null), atob: env.atob || (root.atob ? root.atob.bind(root) : null) };
+    env = { docx: env.docx || root.docx, DOMParser: env.DOMParser || root.DOMParser, fetch: env.fetch || (root.fetch ? root.fetch.bind(root) : null), atob: env.atob || (root.atob ? root.atob.bind(root) : null), toPng: env.toPng || (root.document ? browserToPng : null) };
     var D = env.docx;
     if (!D) return Promise.reject(new Error("The Word library did not load. Reload and try again."));
     var doc = parse(html, env), list = blocks(doc, opts.base || ""), title = opts.title || titleOf(doc);
