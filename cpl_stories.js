@@ -125,6 +125,9 @@
     "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
     "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
     "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
+    // A story's college logo below the headline (2026-12-15), the rule library/story_hero.js holds for the public heroes.
+    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:clamp(28px,1.5rem + .4vw,32px);width:auto;max-width:min(16rem,100%);" +
+      "object-fit:contain;margin-top:4px;padding:var(--lib-logo-pad);border-radius:4px;background:var(--lib-logo-plate);}",
     // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
     "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
       "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
@@ -133,7 +136,7 @@
     "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
       "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
       "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
-      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}" +
+      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}#lib-teamhero .lib-sig .sh-logo{justify-self:start;}" +
       "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
     "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
   ];
@@ -1495,7 +1498,7 @@
   }
   function previewHtml(d) {
     var phone = state.pvWidth === "phone", p = previewStory() || {};
-    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the hero, the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
+    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the story heroes (the Team Library, the CPL Library, the Credential Catalog and the funding page) draw it just below the headline; the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
     loadPublished();
     switch (state.preview) {
       case "story":

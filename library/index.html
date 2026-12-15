@@ -30,6 +30,8 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 /* Layout: a two-column hero (title, gold rule and the search on the left; the photo in an
    arc on the right) over a three-column grid of cards, a navy band at the foot. */
 :root {
+  /* A story's college logo (2026-12-15): no plate on the light wash; a light plate in Dark, since logos come in any color. */
+  --logo-plate: transparent; --logo-pad: 0;
   --page: #F5FAFF; --page-end: #EEF6FB; --surface: #FFFFFF; --hero-end: #EAF4FB; --glow: rgba(205, 226, 245, .45); --glow-0: rgba(205, 226, 245, 0);
   --ink: #17243B; --muted: #58677D; --heading: #082B61; --title: #072C66;
   --link: #0D5BC6; --accent: #1671D9; --gold: #F4B300;
@@ -55,6 +57,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 }
 /* Dark only when the reader picks it, never from the device setting (Sam, 2026-10-24). */
 :root[data-theme="dark"] {
+  --logo-plate: #FFFFFF; --logo-pad: 3px 6px;
   --page: #0B1628; --page-end: #0E1D33; --surface: #12233D; --hero-end: #10284A; --glow: rgba(60, 100, 160, .25); --glow-0: rgba(60, 100, 160, 0);
   --ink: #E3EAF4; --muted: #A9B7CA; --heading: #D5E3F7; --title: #E8F0FB;
   --link: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
@@ -108,6 +111,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-sig .nm { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-weight: 700; line-height: 1.05; color: var(--title); }
 .hero-sig .cap { font-size: 1rem; color: var(--heading); }
 .hero-sig .hd { font-size: 1.1rem; font-style: italic; color: var(--heading); }
+.hero-sig .sh-logo { display: block; justify-self: end; height: clamp(28px, 1.5rem + .4vw, 32px); width: auto; max-width: min(16rem, 100%); object-fit: contain; margin-top: 4px; padding: var(--logo-pad); border-radius: 4px; background: var(--logo-plate); }
 .hero-markwrap { position: absolute; z-index: 3; left: 20%; bottom: -22px; pointer-events: none; filter: drop-shadow(0 0 2px var(--sig-glow)) drop-shadow(0 0 7px var(--sig-glow)) drop-shadow(0 0 14px var(--sig-glow)); }
 .hero-mark { display: block; width: clamp(200px, 19vw, 280px); aspect-ratio: 1600 / 484; background: var(--sig-mark); -webkit-mask: var(--sigmask) no-repeat center / contain; mask: var(--sigmask) no-repeat center / contain; transform: rotate(-2deg); }
 /* 25px, one past the 24px floor (S641): exactly 24 reads 23.9 at a 90% or 133% browser zoom. */
@@ -149,6 +153,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero-visual { min-height: 240px; }
   .hero-slide img { object-position: 50% var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); }
   .hero-sig { justify-self: stretch; text-align: left; margin: 0; max-width: none; padding: 26px var(--gutter-r) 24px var(--gutter-l); }
+  .hero-sig .sh-logo { justify-self: start; }
   .hero-markwrap { left: var(--gutter-l); bottom: -18px; }
   .hero-mark { width: 190px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
