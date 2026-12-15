@@ -19,7 +19,7 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 
 ## Status
 
-🔨 **In progress (S815, 2026-12-15): all 37 `cpl_stories` rows read Published and all 37 are on the public pages;**
+🔨 **In progress (S817, 2026-12-15): all 37 `cpl_stories` rows read Published and all 37 are on the public pages;**
 a save in the manager now starts the sync itself (#4853), and the story hero is one shared component on every public
 view with a hero (#4855). Valencia P. is Published with her consent recorded; the manager sets one story order (#4802);
 the closing panel shows Valencia since a person's save in the manager marked her (sync run 49589820243, 16:38Z, 2026-12-15); Rocio's Dec 14 legacy `cta` mark is still underneath (S816 finding, for Sam).
@@ -51,34 +51,23 @@ the closing panel shows Valencia since a person's save in the manager marked her
   (headline)"* (`r-hero-shows-college-logo-below-headline-sam-2026-12-15`). **IN REVIEW: #4859** (head
   `14779150`, high-risk): all four heroes draw it (funding, Public Library, Adopt, Team Library), 26 of 37 stories
   carry a logo, the manager's preview does not draw it, the phone funding band grows 180 to 216px. **CLEARED** (COBIx
-  No blockers on `14779150`, a11y pass, S816); it merges once main's `test` is green. **NEXT:** check the hero on the
-  funding page, the Public Library and Adopt in Light and Dark; read the `stories-sync.yml` run Sam's next save starts.
+  No blockers on `14779150`, a11y pass, S816); it merged; seen live at S817 (below).
 
-**S808 SkyAvocet (2026-12-14, Sam driving).**
-- **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
-  P. (Chaffey College) at 17:22Z pending consent: the story came from a Chaffey CPL handout, and whether Chaffey got her
-  consent is not known. `mode=on` run 49348244677 (preview 49347989110 showed that one change) removed her and her photo
-  (commit `73df339f`, receipt `kb/receipts/stories_sync/2026-12-14_49348244677.json`); Pages dispatched (run 49349123556).
-- **Consent (live read of `cpl_stories`, S813, 13:20Z Dec 15):** Valencia P. (Chaffey College) reads consent *Given*,
-  release "The college's own release", consent date 2026-12-14, saved in the manager at 23:01:48Z Dec 14, status
-  Published. A person's save settles the Chaffey question. The other 36 read *Not recorded*. Sam: *"we have most
-  permissions; just haven't recorded them on here yet"*.
-- **#4790 (merged):** Sam: *"the save, publish, hide buttons are way down on the bottom and the save should be a normal
-  button and we need another save button on top--though it should really auto save on entry."* Save, Publish to every
-  view and Hide sit in the panel's frozen top row and at its foot; Save is the one filled button (`.cst-go`, 6.3:1 Light
-  and Dark); a saved story autosaves 1.5 s after typing stops (0.3 s on a list, checkbox, slider or rating); a new story
-  waits for its first Save. Test `tests/cpl_stories_tab.test.js` 17.
-- **#4792 (merged S810; `main` merged in once, both sides of `scripts/stories_sync.py` kept: the `web` column and `display_order`):** Sam: *"Use Rocio's story for any the had valencia's
-  previously...but it would be better to get hard coded pages wiored into our cpl mnanager"*. The closing panel's face
-  is `__CTAFACE__`, filled by `build.py cta_face()` from the story whose `stories.json` entry carries `cta`; the manager's
-  **Closing panel** checkbox writes `web.closing` (no migration) and `stories_sync.py` carries it as `cta`. Rocio is
-  marked; `photos/valencia_cta.jpg` is removed.
-- **#4793 (merged 18:22Z):** `stories-sync.yml` runs hourly (`'23 * * * *'`), dispatches Pages after a run that commits,
-  and has a failure-watch entry. COBIx's blocker fixed with `photoFrom`/`photo_synced`, so an unchanged upload is never
-  fetched again (No blockers on `cdd6d7cd`). Non-blocking: a photo that keeps failing would commit every hour; fix only
-  if it shows.
-- **#4796 (merged 18:37Z, `fixes-main`):** `tests/library_team_library.test.js` expected 37 stories and
-  `tests/innovation_showcase_pages.test.js` expected Valencia first; both now read `stories.json`.
+**S817 SkyKilldeer (2026-12-15, Sam driving).**
+- **Santiago Jr.'s photo lay on its side in the funding page's hero (Sam's screenshot).** Cause: `scripts/stories_sync.py`'s
+  `to_jpeg` and `to_png` saved an upload without applying its EXIF orientation, and the saved file keeps no tags.
+  **IN REVIEW: [CPL-Initiative/cpl-project-tracker#4873](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4873)**
+  (head `8db95c59`): `upright()` (Pillow `ImageOps.exif_transpose`) in both converters, four new checks in
+  `tests/stories_sync_test.py`, `library/my-cpl-story/photos/santiagojr.jpg` and `santiagosr.jpg` (one picture) turned
+  upright to 1200x1600, and the pair's framing moved up (`dy` 40% to 30%, `py` 35% to 27%) in `library.js` `HERO_FRAME`,
+  `library/story_hero.js` `FRAME` and `cpl_stories.js`. Valencia, Matthew H. and John R. stand upright. The framing was
+  checked by simulating the hero's CSS with Pillow, not in a browser (`stories-sync-exif-orientation`).
+- **The heroes with logos are live (#4859):** the Chaffey College logo sits below Valencia's headline on the
+  funding page (Light), the Public Library (Light and Dark) and the Adopt page (Light and Dark); no broken images.
+- **NEXT:** #4873 merges (`test`, then a Ready line and COBIx if the gate reads it high-risk); after deploy, look at
+  Santiago's hero upright on the funding page; read the `stories-sync.yml` run Sam's next save starts.
+
+**S808 SkyAvocet (2026-12-14):** Hide is status Hidden, Valencia's consent, the frozen Save row and autosave (#4790), the closing panel's face from `cta` (#4792), the hourly sync (#4793) and #4796: verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/my-cpl-stories.md (S817 full checkpoint)*.
 
 **S809 SkyCurlew (2026-12-14, Sam driving): one order for the stories (#4802, merged; migration applied, supabase-migrate run 49398282531, receipt `kb/receipts/migration_s809_cpl_stories_display_order_49398282531.json`).** Sam: *"on the story manager, add a place i can set the order the stories appear in the various views"*. `cpl_stories.display_order` and an **Order** view in the manager (Move to top, up, down; Save the order); `scripts/stories_sync.py` sorts the stories by it. **DECIDED (S809): one shared order for every view** (the slide show, the hero, the Fact Sheet), not one per view; reverse it if Sam asks for a per-view order. **NEXT:** a live SELECT of `display_order` on the receipt; then remove `stories_sync.py`'s HTTP 400 fallback (COBIx's non-blocking note on #4802), a small follow-up PR. **#4792 merged (S810).**
 

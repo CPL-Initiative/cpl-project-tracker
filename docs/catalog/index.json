@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 627,
+   "count": 628,
    "docs": [
     {
      "created": "2026-08-14",
@@ -1402,7 +1402,7 @@
      ],
      "title": "A data pin must exclude files derived from code",
      "type": "methodology",
-     "updated": "2026-12-13"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-23",
@@ -4252,6 +4252,24 @@
      "title": "A rule that is right for reading can be wrong for writing",
      "type": "methodology",
      "updated": "2026-09-07"
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [
+      "kb/exhibit_blocker_rules.py",
+      "kb/_cred_rename_apply.py",
+      ".github/workflows/cred-pairs-apply.yml"
+     ],
+     "path": "docs/kb-notes/methodology-a-rule-that-re-decides-its-scope-needs-a-fixed-point.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "exhibit-canonicalization",
+      "data-writes"
+     ],
+     "title": "A rule that re-decides its scope needs a fixed point",
+     "type": "methodology",
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-21",
@@ -18253,8 +18271,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 766,
+   "count": 767,
    "docs": [
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 818,
+     "path": "docs/session_818_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-818"
+     ],
+     "title": "Session 818 handoff (from SkyKilldeer, S817, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-15",
      "governs": [],
@@ -30700,5 +30732,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1698
+ "total": 1700
 }

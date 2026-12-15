@@ -1,7 +1,7 @@
 ---
 title: A data pin must exclude files derived from code
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-15
 tags: [methodology, ci, generated-files]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -36,6 +36,15 @@ loaded from outside, and exclude files a generator derives from the tree.
 
 #4694 (`fixes-main`) excluded `kb/dependency_map.json`; the failure reproduced locally with the file pinned and passed
 with it excluded; `pin_status_data_test` 15/15.
+
+## The other side: a test must not read what the pin sets aside (S817)
+
+The pin also sets aside files a bot *added* after the pin commit. On 2026-12-15 `tests/library_team_library.test.js`
+checked a story's logo against live story data; the 14 logos under `library/my-cpl-story/logos/` were bot-added after
+pin `5676afc7`, so in CI no story had a logo and the test failed only there (run 49623192284; #4872). A test that reads
+data a job writes passes locally and fails under the pin. Give it its own fixture (here, a logo set on the tab's own
+copy of the stories), and reproduce a CI-only failure with `bash scripts/pin_status_data.sh` in a scratch worktree.
+Lessons: [`ci_merge_lessons`](../ci_merge_lessons.md), *S817*.
 
 ## When this applies (and when it doesn't)
 

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 816,
-  "moniker": "SkyDunlin",
+  "session": 817,
+  "moniker": "SkyKilldeer",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_817_handoff.md",
+  "handoff": "docs/session_818_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T18:30:38Z",
+  "written_at": "2026-12-15T20:11:17Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Load the keep decisions, then check them live",
-    "text": "See pull request 4858 through its merge so the migration runner loads the 374 keep decisions, record one live check on the receipt in a small pull request, count how many of the 374 MAP still lists, and check whether the 71 rule-2 keep rows fall inside them."
+    "title": "Dry-run the pair re-points, then ask for the ruling",
+    "text": "Once pull request 4874 merges, run the pair re-point workflow in dry-run mode, send its plan digest and report for review, and ask with one example whether the 68 new canonical names the rule creates may be applied; until that ruling, nothing is applied."
   },
   "changes": [
+    {
+      "at": "2026-12-15T20:09:00Z",
+      "text": "Session 817 opened pull request 4874, a dispatch-only workflow that dry-runs, applies or undoes the exhibit pair re-points, applying only the plan its dry run measured. On today's records the plan re-points 85 local titles and confirms 61, creating 68 new canonical names; the apply waits for a ruling on those names."
+    },
+    {
+      "at": "2026-12-15T19:11:00Z",
+      "text": "The 374 keep decisions for titles MAP no longer lists in this exact spelling are loaded: a live check read 374 rows, one per title, all from the one load. Pull request 4870 records the check on the receipt."
+    },
     {
       "at": "2026-12-15T18:30:00Z",
       "text": "Session 816 opened pull request 4865: the panel for titles that have left MAP names the local exhibit title and the canonical CER title apart. Pull request 4858, which loads the 374 keep decisions, is cleared and waits only on the main branch's tests."

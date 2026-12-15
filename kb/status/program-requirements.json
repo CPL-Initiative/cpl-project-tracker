@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-15T18:28:25Z",
-  "session": 816,
-  "moniker": "SkyDunlin",
+  "written_at": "2026-12-15T20:18:13Z",
+  "session": 817,
+  "moniker": "SkyKilldeer",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_817_handoff.md",
+  "handoff": "docs/session_818_handoff.md",
   "next_step": {
-    "title": "Load the keep decisions, then check them live",
-    "text": "See pull request 4858 through its merge so the migration runner loads the 374 keep decisions, then record one live check on its receipt in a small pull request and count how many of the 374 MAP still lists."
+    "title": "Merge the open pull requests, then dry-run the pair re-point",
+    "text": "See pull requests 4870, 4868, 4873 and 4874 through their merges, then run the pair re-point in dry-run mode and bring its plan digest and report to the team before any apply."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-15T20:40:00Z",
+      "text": "Session 817 changed nothing in the program requirements harvest: it fixed the red main branch, turned a story photo upright and opened a pull request for a runner path for the pair re-point."
+    },
     {
       "at": "2026-12-15T18:30:00Z",
       "text": "Session 816 changed nothing in the program requirements harvest: it fixed the red main branch and opened pull requests for CPL Pathways, the exhibit title words and the funding dialogs."

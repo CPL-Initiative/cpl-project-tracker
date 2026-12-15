@@ -362,3 +362,15 @@ restored a stale `cobi_admin_surface.js` beside the current `docs/reference/depe
 job builds from code must leave the pin together with every sibling built from the same code, or the pin pairs a
 stale file with a fresh one. Four cleared PRs (#4858, #4859, #4860, #4862) waited only on main's green run.
 Rows: `status-pin-code-derived-siblings`, `test-pins-persons-choice-in-data`.
+
+## S817 SkyKilldeer (2026-12-15): a test that reads bot-added data fails only under the status pin
+
+`main`'s JS tests went red on 6b1e3da (run 49623192284, Sam's report); #4872 (`fixes-main`, merged `ee291abd`) fixed two
+causes. (1) `tests/library_team_library.test.js`'s logo check read live story data. CI's suite job runs
+`scripts/pin_status_data.sh` (pin `5676afc7`), which sets aside files a bot added after the pin, including the 14 logos
+under `library/my-cpl-story/logos/`, so in CI no story had a logo. The test now sets a logo on the tab's own copy of the
+stories. (2) `tests/cpl_funding_dialogs_center.test.js` printed *7 checks, 0 failed*, a shape `tests/lib/check_ledger.js`
+cannot read, so its floor of 7 (recorded with #4866) read as a lost count; it now prints *7/7 checks passed*. Both
+reproduced by running the pin script in a scratch worktree. A test passes locally and fails in CI when it reads data a
+job writes: give it its own fixture, and print the ledger's `N/N checks passed` shape. Rows:
+`status-pin-removes-bot-added-files-tests-need-fixtures`, `check-ledger-reads-only-n-of-n-shapes`.

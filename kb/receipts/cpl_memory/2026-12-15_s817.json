@@ -1,0 +1,115 @@
+{
+ "what": "cpl_memory rows for S817 (SkyKilldeer, Sam's session, 2026-12-15), drafted at the S817 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (the insert with on conflict do nothing returning the rows, and the cpl_memory_log append, in one statement), then `verify`.",
+ "drafted_at": "2026-12-15",
+ "row_count": 8,
+ "note": "2 session decisions (unverified, status proposed), 2 facts, 4 pitfalls; no ruling by Sam this run (his input: the red-main report and the photo screenshot, named in the rows). org, author, visibility and share_across_orgs are copied from d-story-hero-is-one-shared-component-s815. No person's email. Each summary is at most 400 characters.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('keep-load-live-374-s817','pair-apply-held-for-sam','rule-1-twin-of-twin-fixed-point','pair-apply-moves-no-kb-curation-row','status-pin-removes-bot-added-files-tests-need-fixtures','check-ledger-reads-only-n-of-n-shapes','stories-sync-exif-orientation','supabase-host-stays-closed-on-default-environment')); delete from public.cpl_memory where slug in ('keep-load-live-374-s817','pair-apply-held-for-sam','rule-1-twin-of-twin-fixed-point','pair-apply-moves-no-kb-curation-row','status-pin-removes-bot-added-files-tests-need-fixtures','check-ledger-reads-only-n-of-n-shapes','stories-sync-exif-orientation','supabase-host-stays-closed-on-default-environment');",
+ "rows": [
+  {
+   "slug": "keep-load-live-374-s817",
+   "kind": "fact",
+   "title": "The 374 left-MAP keep rows are live in kb_curation",
+   "summary": "S817, 2026-12-15: supabase-migrate run 49623192403 applied #4858. Live SELECT 19:10:54Z: 374 rows course_id like '_LEFT_MAP::%', 374 distinct keys, cohort left-map-keep-s814@bot, 0 other reviewers; recorded on the receipt in #4870. Of the rules list's 71 left_map_keep rows, 57 are inside the 374 and 14 left the list, so the rule-2 INSERT is moot.",
+   "tags": [
+    "cer",
+    "exhibits",
+    "left-map"
+   ],
+   "source": "#4870",
+   "human": false
+  },
+  {
+   "slug": "pair-apply-held-for-sam",
+   "kind": "decision",
+   "title": "The exhibit pair apply is held for Sam's word on Rule 1's 68 new canonical names",
+   "summary": "S817's decision (#4874): build cred-pairs-apply.yml, dry-run after merge, relay the plan digest to COBIx, and hold the apply, because Rule 1 creates 68 canonical names and Sam's 2026-12-15 ruling makes the canonical CER title the one he assigns; no row records him approving them. Dec 15 plan: 146 rows (85 re-points, 61 confirms), digest 015194f7b30a4310.",
+   "tags": [
+    "cer",
+    "exhibits",
+    "pairs"
+   ],
+   "source": "#4874",
+   "human": false
+  },
+  {
+   "slug": "rule-1-twin-of-twin-fixed-point",
+   "kind": "pitfall",
+   "title": "Exhibit blocker Rule 1 proposed twins of twins on a rebuild after an apply",
+   "summary": "S817 (#4874): simulating the pair apply in a scratch worktree and rebuilding, Rule 1 in kb/exhibit_blocker_rules.py proposed 92 twins of twins, e.g. Substance Abuse (Industry Certification) (Industry Certification). Fixed with an ON_TWIN skip and a rule_made mark: a rebuild now yields 0 re-points; the 61 confirms repeat harmlessly. A rule that re-decides its own scope needs a fixed point.",
+   "tags": [
+    "cer",
+    "exhibits",
+    "pairs"
+   ],
+   "source": "#4874",
+   "human": false
+  },
+  {
+   "slug": "pair-apply-moves-no-kb-curation-row",
+   "kind": "fact",
+   "title": "The Dec 15 exhibit pair plan moves no kb_curation row and touches none of the 374 keeps",
+   "summary": "S817, measured on 2026-12-15 records (#4874): 0 of the plan's 85 re-points touch a title in the 374 left-MAP keeps, and no kb_curation row needs to move, so the runner needs no Supabase carry. 7 rows are held at exhibit grain; 2 created names carry no credited course (Basic DC Electronics (Industry Certification), Self Defense (Other)).",
+   "tags": [
+    "cer",
+    "exhibits",
+    "pairs"
+   ],
+   "source": "#4874",
+   "human": false
+  },
+  {
+   "slug": "status-pin-removes-bot-added-files-tests-need-fixtures",
+   "kind": "pitfall",
+   "title": "CI's status pin sets aside bot-added files, so a test reading them fails only in CI",
+   "summary": "S817 (#4872, fixes-main): scripts/pin_status_data.sh (pin 5676afc7) sets aside files a bot added after the pin, including the 14 logos under library/my-cpl-story/logos/, so tests/library_team_library.test.js saw no logo in CI only. Give such a test its own fixture; reproduce with bash scripts/pin_status_data.sh in a scratch worktree.",
+   "tags": [
+    "ci",
+    "tests",
+    "stories"
+   ],
+   "source": "#4872",
+   "human": false
+  },
+  {
+   "slug": "check-ledger-reads-only-n-of-n-shapes",
+   "kind": "pitfall",
+   "title": "tests/lib/check_ledger.js reads only the N/N checks passed shape",
+   "summary": "S817 (#4872): tests/cpl_funding_dialogs_center.test.js printed \"7 checks, 0 failed\", which tests/lib/check_ledger.js cannot read, so its recorded floor of 7 (#4866) read as a lost count and main's JS tests went red. It now prints \"7/7 checks passed\". A new jsdom test prints that shape.",
+   "tags": [
+    "ci",
+    "tests",
+    "funding"
+   ],
+   "source": "#4872",
+   "human": false
+  },
+  {
+   "slug": "stories-sync-exif-orientation",
+   "kind": "pitfall",
+   "title": "The Stories sync dropped photos' EXIF orientation, leaving Santiago's photo sideways",
+   "summary": "Sam reported it with a screenshot, 2026-12-15 (S817): Santiago Jr.'s photo lay on its side in the funding page's hero. scripts/stories_sync.py's to_jpeg and to_png re-encoded uploads without applying EXIF orientation. #4873 adds upright() (ImageOps.exif_transpose), turns santiagojr.jpg and santiagosr.jpg upright, and re-measures the pair's FRAME values.",
+   "tags": [
+    "stories",
+    "library",
+    "funding"
+   ],
+   "source": "#4873",
+   "human": false
+  },
+  {
+   "slug": "supabase-host-stays-closed-on-default-environment",
+   "kind": "decision",
+   "title": "The Supabase host stays closed on the Default cloud environment",
+   "summary": "S817's decision, an option for Sam (recommendation: leave closed): the session did not propose opening the Supabase host on the Default cloud environment, because an open host would let sandbox test runs write as anon, and Rule 10(c) routes all Supabase access through the MCP tools. Live looks that need Supabase data go to a browser that reaches it.",
+   "tags": [
+    "governance",
+    "ci",
+    "supabase"
+   ],
+   "source": "S817 checkpoint",
+   "human": false
+  }
+ ],
+ "sql": "with base as (\n  select org, author, visibility, share_across_orgs\n  from public.cpl_memory where slug = 'd-story-hero-is-one-shared-component-s815'\n), v(slug, kind, title, summary, tags, source) as (values\n('keep-load-live-374-s817','fact','The 374 left-MAP keep rows are live in kb_curation','S817, 2026-12-15: supabase-migrate run 49623192403 applied #4858. Live SELECT 19:10:54Z: 374 rows course_id like ''_LEFT_MAP::%'', 374 distinct keys, cohort left-map-keep-s814@bot, 0 other reviewers; recorded on the receipt in #4870. Of the rules list''s 71 left_map_keep rows, 57 are inside the 374 and 14 left the list, so the rule-2 INSERT is moot.',array['cer','exhibits','left-map'],'#4870'),\n('pair-apply-held-for-sam','decision','The exhibit pair apply is held for Sam''s word on Rule 1''s 68 new canonical names','S817''s decision (#4874): build cred-pairs-apply.yml, dry-run after merge, relay the plan digest to COBIx, and hold the apply, because Rule 1 creates 68 canonical names and Sam''s 2026-12-15 ruling makes the canonical CER title the one he assigns; no row records him approving them. Dec 15 plan: 146 rows (85 re-points, 61 confirms), digest 015194f7b30a4310.',array['cer','exhibits','pairs'],'#4874'),\n('rule-1-twin-of-twin-fixed-point','pitfall','Exhibit blocker Rule 1 proposed twins of twins on a rebuild after an apply','S817 (#4874): simulating the pair apply in a scratch worktree and rebuilding, Rule 1 in kb/exhibit_blocker_rules.py proposed 92 twins of twins, e.g. Substance Abuse (Industry Certification) (Industry Certification). Fixed with an ON_TWIN skip and a rule_made mark: a rebuild now yields 0 re-points; the 61 confirms repeat harmlessly. A rule that re-decides its own scope needs a fixed point.',array['cer','exhibits','pairs'],'#4874'),\n('pair-apply-moves-no-kb-curation-row','fact','The Dec 15 exhibit pair plan moves no kb_curation row and touches none of the 374 keeps','S817, measured on 2026-12-15 records (#4874): 0 of the plan''s 85 re-points touch a title in the 374 left-MAP keeps, and no kb_curation row needs to move, so the runner needs no Supabase carry. 7 rows are held at exhibit grain; 2 created names carry no credited course (Basic DC Electronics (Industry Certification), Self Defense (Other)).',array['cer','exhibits','pairs'],'#4874'),\n('status-pin-removes-bot-added-files-tests-need-fixtures','pitfall','CI''s status pin sets aside bot-added files, so a test reading them fails only in CI','S817 (#4872, fixes-main): scripts/pin_status_data.sh (pin 5676afc7) sets aside files a bot added after the pin, including the 14 logos under library/my-cpl-story/logos/, so tests/library_team_library.test.js saw no logo in CI only. Give such a test its own fixture; reproduce with bash scripts/pin_status_data.sh in a scratch worktree.',array['ci','tests','stories'],'#4872'),\n('check-ledger-reads-only-n-of-n-shapes','pitfall','tests/lib/check_ledger.js reads only the N/N checks passed shape','S817 (#4872): tests/cpl_funding_dialogs_center.test.js printed \"7 checks, 0 failed\", which tests/lib/check_ledger.js cannot read, so its recorded floor of 7 (#4866) read as a lost count and main''s JS tests went red. It now prints \"7/7 checks passed\". A new jsdom test prints that shape.',array['ci','tests','funding'],'#4872'),\n('stories-sync-exif-orientation','pitfall','The Stories sync dropped photos'' EXIF orientation, leaving Santiago''s photo sideways','Sam reported it with a screenshot, 2026-12-15 (S817): Santiago Jr.''s photo lay on its side in the funding page''s hero. scripts/stories_sync.py''s to_jpeg and to_png re-encoded uploads without applying EXIF orientation. #4873 adds upright() (ImageOps.exif_transpose), turns santiagojr.jpg and santiagosr.jpg upright, and re-measures the pair''s FRAME values.',array['stories','library','funding'],'#4873'),\n('supabase-host-stays-closed-on-default-environment','decision','The Supabase host stays closed on the Default cloud environment','S817''s decision, an option for Sam (recommendation: leave closed): the session did not propose opening the Supabase host on the Default cloud environment, because an open host would let sandbox test runs write as anon, and Rule 10(c) routes all Supabase access through the MCP tools. Live looks that need Supabase data go to a browser that reaches it.',array['governance','ci','supabase'],'S817 checkpoint')\n), ins as (\n  insert into public.cpl_memory (slug, kind, title, summary, tags, status, source, verified_by, verified_at, author, org, visibility, share_across_orgs, event_date)\n  select v.slug, v.kind, v.title, v.summary, v.tags, 'proposed', v.source, null, null,\n         base.author, base.org, base.visibility, base.share_across_orgs, date '2026-12-15'\n  from v cross join base\n  on conflict (slug) do nothing\n  returning *\n), lg as (\n  insert into public.cpl_memory_log (memory_id, actor, action, note, after)\n  select ins.id, 'SkyKilldeer (S817)', 'create', 'checkpoint auto-write for S817 (2026-12-15)', to_jsonb(ins) from ins\n  returning memory_id\n)\nselect ins.slug, ins.status, length(ins.summary) as summary_len,\n       (select count(*) from lg) as log_rows\nfrom ins order by ins.slug;",
+ "verify": "select m.slug, m.status, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('keep-load-live-374-s817','pair-apply-held-for-sam','rule-1-twin-of-twin-fixed-point','pair-apply-moves-no-kb-curation-row','status-pin-removes-bot-added-files-tests-need-fixtures','check-ledger-reads-only-n-of-n-shapes','stories-sync-exif-orientation','supabase-host-stays-closed-on-default-environment')\ngroup by m.slug, m.status, m.summary order by m.slug;"
+}
