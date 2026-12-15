@@ -1,0 +1,19 @@
+{
+ "what": "cpl_memory rows for S819 (SkyYellowlegs, 2026-12-15). APPLIED by the session before this receipt was written: two rows and their cpl_memory_log create rows, through the Supabase MCP. This receipt records them for rollback; it is not to be run again.",
+ "drafted_at": "2026-12-15",
+ "applied_by": "the S819 session (SkyYellowlegsS819), 2026-12-15",
+ "row_count": 2,
+ "note": "One decision (SC's ask built, #4879 and #4880) and one fact (the pair re-point dry run's digest on main). No row supersedes another.",
+ "slugs": [
+  "d-library-export-and-edit-on-every-doc-built-s819",
+  "f-cer-pair-repoint-dry-run-digest-015194f7-s819"
+ ],
+ "ids": [
+  "ea334ed4-edba-4340-add4-92b05f3d39a4",
+  "dc313dcb-b211-4368-96aa-a6072aaacef5"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where author = 'SkyYellowlegsS819'); delete from public.cpl_memory where author = 'SkyYellowlegsS819';",
+ "sql": null,
+ "verify": "select m.id, m.slug, m.kind, m.status, m.event_date, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.author = 'SkyYellowlegsS819'\ngroup by m.id, m.slug, m.kind, m.status, m.event_date, m.summary order by m.slug;",
+ "expect": "2 rows, the two slugs above, each summary_len <= 400 and creates = 1, both proposed. Read live at insert: summary_len 325 and 340, 2 log rows."
+}
