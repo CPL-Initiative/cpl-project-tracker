@@ -619,6 +619,8 @@
       R + " .lib-btn[disabled]{opacity:.6;cursor:default;}",
       R + " .lib-pubsum{color:var(--text-muted);}",
       R + " .lib-pubwarn{color:var(--text-body);font-weight:600;}",
+      R + " .lib-drafts{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:6px 0 8px;}" + R + " .lib-draftcur{font-weight:600;color:var(--text-body);}",
+      R + " .lib-exportsaid{margin:4px 0 0;}" + R + " .lib-exportsaid:empty{display:none;}" + R + " .lib-exportsaid.err{color:var(--red-alert);}",
       // The team-only lock: the plain line where the publish buttons would be, and the confirmation in Details.
       R + " .lib-teamonly{margin:6px 0;color:var(--text-body);font-weight:600;}",
       R + " .lib-lockask{margin:6px 0 0;}",
@@ -2429,10 +2431,14 @@
   function draftViewHtml(r) {
     var id = state.bar && state.bar.draft, v = id && state.draftView[id];
     var n = newestDraft(r), older = !!(n && n.draft && id && n.draft !== id);
-    var head = '<p class="lib-line">' + esc(isNewPiece(r) ? "Draft " + draftNumber(r) + " of " + r.title + ". Nothing is public until you publish it."
+    var head = '<p class="lib-line">' + esc(older ? draftLabel(r, id) + " of " + r.title + ", kept on the record." + (isNewPiece(r) ? " Nothing is public until you publish it." : " The public copy stays as it is until you replace it.")
+      : isNewPiece(r) ? "Draft " + draftNumber(r) + " of " + r.title + ". Nothing is public until you publish it."
       : publicVersion(r) ? "The draft of Version " + (publicVersion(r) + 1) + ". Version " + publicVersion(r) + " stays public until you replace it."
       : "The draft. The public copy stays as it is until you replace it.") + " Copy link gives the team this draft's address; they need the phrase.</p>" +
-      (older ? '<p class="lib-pubwarn">A newer draft is on the record. ' + openDraftWord(r) + "</p>" : "");
+      (older ? '<p class="lib-pubwarn">This is an earlier draft; a newer one is on the record. ' +
+        '<button type="button" class="lib-word" data-draftopen="' + esc(n.draft) + '" data-draftfor="' + esc(r.id) + '">Open the newest draft<span class="lib-vh"> of ' + esc(r.title) + "</span></button>" +
+        (canMakeNewest(r) ? ' <button type="button" class="lib-word" data-makenewest="' + esc(r.id) + '"' + (state.busy ? " disabled" : "") + ">Make this the newest draft<span class=\"lib-vh\"> of " + esc(r.title) + "</span></button>" : "") + "</p>" : "") +
+      draftListHtml(r);
     if (!v || v.loading) return head + '<p class="lib-line" role="status">Reading the draft&hellip;</p>';
     if (v.err) return head + '<p class="lib-msg err" role="alert">' + esc(v.err) + "</p>";
     return head + '<iframe class="lib-doc lib-draftframe" id="lib-draftframe" title="The draft of ' + esc(r.title) + '" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>' +
@@ -2732,9 +2738,54 @@
     if (rs === "waiting" && g.based_on_draft === id && state.drafting !== r.id && !(state.draftJob && state.draftJob.id === r.id)) return "based_on_draft";
     return null;
   }
+  // An earlier draft takes typing too (SC, 2026-12-15: "previously drafted docs don't have the edit button. if those
+  // can be added to all library docs, that would be great!"): its words are saved as the newest draft, in the slot the
+  // record's newest draft holds now, and the draft that was newest stays in the record's list.
+  function newestSlot(r) {
+    var g = (r && r.regen) || {}, rs = regenState(r);
+    if (rs === "ready" && g.draft_id) return "draft_id";
+    if (rs === "waiting" && g.based_on_draft && state.drafting !== r.id && !(state.draftJob && state.draftJob.id === r.id)) return "based_on_draft";
+    return null;
+  }
+  function earlierSlot(r, id) {
+    var g = (r && r.regen) || {}, slot = newestSlot(r);
+    if (!id || !slot || g[slot] === id) return null;
+    return (Array.isArray(g.earlier) ? g.earlier : []).some(function (x) { return x && x.draft_id === id; }) ? slot : null;
+  }
   function canEditText(r) {
     var id = state.bar && state.bar.draft, v = id && state.draftView[id];
-    return !!(r && draftNextHere(r) && editSlot(r, id) && v && v.raw != null);
+    return !!(r && inDraftView(r) && (draftNextHere(r) ? editSlot(r, id) : earlierSlot(r, id)) && v && v.raw != null);
+  }
+  // The drafts a record holds, oldest first: each earlier one by its place in the list, then the newest.
+  function draftList(r) {
+    var g = (r && r.regen) || {}, n = newestDraft(r), newest = n && n.draft, out = [], seen = {};
+    (Array.isArray(g.earlier) ? g.earlier : []).forEach(function (x, i) {
+      if (!x || !x.draft_id || x.draft_id === newest || seen[x.draft_id]) return;
+      seen[x.draft_id] = true;
+      out.push({ id: x.draft_id, n: i + 1, at: x.ready_at || null });
+    });
+    if (newest) out.push({ id: newest, newest: true });
+    return out;
+  }
+  function draftLabel(r, id) {
+    var d = draftList(r).filter(function (x) { return x.id === id; })[0];
+    return !d ? "The draft" : d.newest ? "The newest draft" : "Draft " + d.n;
+  }
+  // Under the draft's first line when the record holds more than one: every draft by number, the open one marked in
+  // words, so an earlier draft can be read, exported, edited or made the newest again.
+  function draftListHtml(r) {
+    var list = draftList(r), open = state.bar && state.bar.draft;
+    if (list.length < 2 || editingDraft(open)) return "";
+    return '<nav class="lib-drafts" aria-label="The drafts of ' + esc(r.title) + '"><span class="lib-hint">Drafts:</span> ' + list.map(function (d) {
+      var name = d.newest ? "The newest" : "Draft " + d.n;
+      if (d.id === open) return '<span class="lib-draftcur" aria-current="true">' + esc(name) + " (open)</span>";
+      return '<button type="button" class="lib-word" data-draftearlier="1" data-draftopen="' + esc(d.id) + '" data-draftfor="' + esc(r.id) + '">' + esc(name) +
+        '<span class="lib-vh"> of ' + esc(r.title) + (d.at ? ", " + esc(stamp(d.at)) : "") + "</span></button>";
+    }).join(" ") + "</nav>";
+  }
+  function canMakeNewest(r) {
+    var id = state.bar && state.bar.draft, v = id && state.draftView[id];
+    return !!(r && inDraftView(r) && !draftNextHere(r) && earlierSlot(r, id) && v && v.raw != null && !editingDraft(id));
   }
   // The words Edit text, where the open draft can take typing and is not taking it already.
   function editTextWord(r) {
@@ -2749,7 +2800,7 @@
   }
   function startEditText(r) {
     if (!canEditText(r)) return;
-    state.editText = { draft: state.bar.draft, rec: r.id, nonce: editNonce(), edits: {}, saving: false };
+    state.editText = { draft: state.bar.draft, rec: r.id, nonce: editNonce(), edits: {}, saving: false, newest: (r.regen || {})[newestSlot(r)] || null };
     sayOn(r.id, "");
     render();
     var f = document.getElementById("lib-draftframe");
@@ -2782,48 +2833,72 @@
   function saveEditText() {
     var ed = state.editText, r = ed && byId(ed.rec), v = ed && state.draftView[ed.draft];
     if (!ed || !r || !v) return Promise.resolve();
-    var g = r.regen || {}, by = storedAuthor() || signedInName() || "the team", slot = editSlot(r, ed.draft);
-    if (!slot) { ed.saving = false; sayOn(r.id, "A newer draft reached the record while you were editing, so nothing was saved.", true); render(); return Promise.resolve(); }
+    var by = storedAuthor() || signedInName() || "the team", slot = editSlot(r, ed.draft) || earlierSlot(r, ed.draft);
+    // The record's newest draft must still be the one it was when the typing began.
+    if (!slot || (ed.newest && (r.regen || {})[slot] !== ed.newest)) { ed.saving = false; sayOn(r.id, "A newer draft reached the record while you were editing, so nothing was saved.", true); render(); return Promise.resolve(); }
     var out = editedPage(v.raw, ed.edits, false);
     if (!out.changed.length) { ed.saving = false; sayOn(r.id, "Nothing has changed yet, so there is nothing to save."); render(); return Promise.resolve(); }
     if (out.html == null) { ed.saving = false; sayOn(r.id, "This draft's markup could not be matched to its words, so nothing was saved. Use Ask for changes to make this correction.", true); render(); return Promise.resolve(); }
-    var n = out.changed.length, newId = null, at = new Date().toISOString();
+    var n = out.changed.length, earlier = (r.regen || {})[slot] !== ed.draft;
     var row = { library_id: r.id, slug: v.slug || r.slug, html: out.html, based_on: "draft:" + ed.draft, made_by: by, model: null, edits: n,
-      summary: by + " edited the words of " + n + (n === 1 ? " part" : " parts") + " in the Library.",
+      summary: by + " edited the words of " + n + (n === 1 ? " part" : " parts") + (earlier ? " of " + draftLabel(r, ed.draft) : "") + " in the Library.",
       request: { edit_text: true, from_draft: ed.draft, pairs: out.changed.slice(0, 40).map(function (x) { return { was: String(x.was).slice(0, 400), now: String(x.now).slice(0, 400) }; }) } };
+    return putNewest(r, slot, ed.draft, row, v, { parts: n }).catch(function (e) { state.busy = false; ed.saving = false; sayOn(r.id, e.message, true); render(); });
+  }
+  // Make this the newest draft (the way back to an earlier draft, by a person's own press): a copy of the earlier
+  // draft becomes the newest, so the record's drafts stay in the order they were made and Restore undoes it.
+  function makeNewest(id) {
+    var r = byId(id), from = state.bar && state.bar.draft, v = from && state.draftView[from];
+    if (!r || !canMakeNewest(r) || state.busy) return Promise.resolve();
+    var by = storedAuthor() || signedInName() || "the team", slot = earlierSlot(r, from), was = draftLabel(r, from);
+    var row = { library_id: r.id, slug: v.slug || r.slug, html: v.raw, based_on: "draft:" + from, made_by: by, model: null, edits: 0,
+      summary: by + " made " + was + " the newest draft again in the Library.", request: { make_newest: true, from_draft: from } };
+    state.busy = true; render();
+    return putNewest(r, slot, from, row, v, { parts: 0, copyOf: was }).then(function () { state.busy = false; render(); },
+      function (e) { state.busy = false; sayOn(r.id, e.message, true); render(); });
+  }
+  // One new cpl_library_drafts row (rows are kept as made), then the record's regen pointed at it, guarded on the draft
+  // that is newest now (cur), so a newer draft that landed meanwhile is never overwritten. src is the draft the row
+  // was made from: the newest itself, or an earlier one.
+  function putNewest(r, slot, src, row, v, how) {
+    var g = r.regen || {}, by = row.made_by, cur = g[slot], newId = null, at = new Date().toISOString(), n = how.parts;
     return write(DRAFTS_URL, { method: "POST", body: row }).then(function (rows) {
       newId = rows && rows[0] && rows[0].id;
-      if (!newId) throw new Error("The edited draft was not stored.");
+      if (!newId) throw new Error("The " + (how.copyOf ? "copy" : "edited draft") + " was not stored.");
       var regen = {};
       Object.keys(g).forEach(function (k) { regen[k] = g[k]; });
-      // Changes asked, not yet drafted: the request builds on the edited draft from here on. The draft before the edit
-      // is already the last of regen.earlier (the request put it there), so the edited one joins after it, keeping
-      // "the last earlier draft is the one the request builds on"; the request, its note and its choices stay as asked.
+      // Changes asked, not yet drafted: the request builds on the new draft from here on. The draft that was newest is
+      // already the last of regen.earlier (the request put it there), so the new one joins after it, keeping "the last
+      // earlier draft is the one the request builds on"; the request, its note and its choices stay as asked.
       if (slot === "based_on_draft") {
         regen.earlier = (Array.isArray(g.earlier) ? g.earlier : []).slice(-9).concat([{ draft_id: newId, draft_url: null, ready_at: at,
           requested_by: by, note: null, documents: [] }]);
-        regen.edit = { from: ed.draft, to: newId, slot: slot, by: by, at: at, parts: n, before: { edit: g.edit || null } };
+        regen.edit = { from: cur, to: newId, slot: slot, by: by, at: at, parts: n, before: { edit: g.edit || null } };
+        if (src !== cur) regen.edit.source = src;
         regen.based_on_draft = newId;
-        return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>based_on_draft=eq." + encodeURIComponent(ed.draft), { method: "PATCH", body: { regen: regen, updated_by: by } });
+        return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>based_on_draft=eq." + encodeURIComponent(cur), { method: "PATCH", body: { regen: regen, updated_by: by } });
       }
-      regen.earlier = (Array.isArray(g.earlier) ? g.earlier : []).slice(-9).concat([{ draft_id: ed.draft, draft_url: null, ready_at: g.ready_at || null,
+      regen.earlier = (Array.isArray(g.earlier) ? g.earlier : []).slice(-9).concat([{ draft_id: cur, draft_url: null, ready_at: g.ready_at || null,
         requested_by: g.requested_by || null, note: null, documents: [] }]);
-      regen.edit = { from: ed.draft, to: newId, slot: slot, by: by, at: at, parts: n, before: { ready_at: g.ready_at || null, drafted_by: g.drafted_by || null, drafted_with: g.drafted_with || null, edit: g.edit || null } };
-      regen.draft_id = newId; regen.draft_url = null; regen.ready_at = at; regen.drafted_by = by; regen.drafted_with = "edit-text";
-      return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>draft_id=eq." + encodeURIComponent(ed.draft), { method: "PATCH", body: { regen: regen, updated_by: by } });
+      regen.edit = { from: cur, to: newId, slot: slot, by: by, at: at, parts: n, before: { ready_at: g.ready_at || null, drafted_by: g.drafted_by || null, drafted_with: g.drafted_with || null, edit: g.edit || null } };
+      if (src !== cur) regen.edit.source = src;
+      regen.draft_id = newId; regen.draft_url = null; regen.ready_at = at; regen.drafted_by = by; regen.drafted_with = how.copyOf ? "make-newest" : "edit-text";
+      return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>draft_id=eq." + encodeURIComponent(cur), { method: "PATCH", body: { regen: regen, updated_by: by } });
     }).then(function (rows) {
-      if (Array.isArray(rows) && !rows.length) throw new Error("A newer draft reached the record while you were editing, so your words were stored as a draft of their own and the record still names the newer one.");
+      if (Array.isArray(rows) && !rows.length) throw new Error("A newer draft reached the record meanwhile, so " + (how.copyOf ? "the copy was" : "your words were") + " stored as a draft of their own and the record still names the newer one.");
       stopEditText();
-      state.draftView[newId] = { raw: out.html, pics: v.pics, html: draftWithPictures(out.html, v.pics), slug: v.slug, check: null };
+      state.draftView[newId] = { raw: row.html, pics: v.pics, html: draftWithPictures(row.html, v.pics), slug: v.slug, check: null };
       state.drafts[newId] = { summary: row.summary, request: row.request, check: null };
       if (state.bar && state.bar.id === r.id) state.bar.draft = newId;
-      sayOn(r.id, slot === "based_on_draft" ? "Saved as the newest draft. The changes you asked for will be made on top of it. Restore puts the draft before the edit back."
+      var undo = " Restore puts the draft that was newest back.";
+      sayOn(r.id, how.copyOf ? "A copy of " + how.copyOf + " is the newest draft now." + (slot === "based_on_draft" ? " The changes you asked for will be made on top of it." : "") + undo
+        : slot === "based_on_draft" ? "Saved as the newest draft. The changes you asked for will be made on top of it. Restore puts the draft before the edit back."
         : "Saved as the newest draft. The public copy stays as it is until you replace it. Restore puts the draft before the edit back.");
       return load().then(function () {
         var nv = state.draftView[newId];
         return checkDraft(nv.html).then(function (c) { nv.check = c || { error: "not checked" }; if (state.drafts[newId]) state.drafts[newId].check = nv.check; render(); });
       });
-    }).catch(function (e) { state.busy = false; ed.saving = false; sayOn(r.id, e.message, true); render(); });
+    });
   }
   // Restore: the record names the draft before the edit again, and its earlier draft list is as it was. The edited
   // draft's row stays in cpl_library_drafts (rows are kept as made), and regen.undone names it.
@@ -2863,8 +2938,60 @@
         barWord("data-editcancel", r.id, "Cancel", "editing the text") + "</div></div>";
     }
     var restore = canRestoreEdit(r)
-      ? barWord("data-editundo", r.id, "Restore", "the draft before the edit of " + stamp(g.edit.at)) : "";
+      ? barWord("data-editundo", r.id, "Restore", (g.edit.parts ? "the draft before the edit of " : "the draft that was newest before ") + stamp(g.edit.at)) : "";
     return restore ? '<div class="lib-bwords lib-edittext">' + restore + "</div>" : "";
+  }
+  // Export to PDF and Export to Word (SC, 2026-12-15: "i had asked for PDF and Word export buttons, but those don't
+  // appear"; Sam's note 14 on mock 2). A draft's page admits no button, so the two are COBI's words: in the top row of
+  // every draft, earlier ones too, and of every piece whose page is a Library web page. library_export.js does the
+  // work, loaded on the first press: Word is a real .docx built from the page's headings, lists, tables and pictures;
+  // PDF is the browser's print window on the page, where Save as PDF keeps it.
+  function exportSource(r, where) {
+    if (!r) return null;
+    if (where === "draft") {
+      var id = inDraftView(r) && state.bar.draft, v = id && state.draftView[id];
+      return v && v.html != null ? { html: v.html, base: PUBLIC_PAGE + (v.slug || r.slug || "") + "/" } : null;
+    }
+    return pagesFolder(r.url) ? { url: PUBLIC_PAGE + pagesFolder(r.url) + "/" } : null;
+  }
+  function exportWords(r, where) {
+    if (!exportSource(r, where) || (where === "draft" && editingDraft(state.bar.draft))) return "";
+    var of = (where === "draft" ? "this draft of " : "") + r.title;
+    return '<button type="button" class="lib-word" data-exportpdf="' + esc(r.id) + '" data-exportfrom="' + where + '">Export to PDF<span class="lib-vh"> ' + esc(of) + "</span></button>" +
+      '<button type="button" class="lib-word" data-exportword="' + esc(r.id) + '" data-exportfrom="' + where + '">Export to Word<span class="lib-vh"> ' + esc(of) + "</span></button>";
+  }
+  function exportSaidHtml(where) { return '<p class="lib-hint lib-exportsaid" role="status" id="lib-exportsaid-' + where + '"></p>'; }
+  function loadExport() {
+    return (window.CPL_LIBRARY_EXPORT ? Promise.resolve() : loadScript("library_export.js")).then(function () { return window.CPL_LIBRARY_EXPORT; });
+  }
+  // What COBI shows of a page, without the Ask Sierra chip an older draft may carry.
+  function withoutPreviewSierra(html) { var page = String(html || ""); PREVIEW_SIERRA.forEach(function (re) { page = page.replace(re, ""); }); return page; }
+  function exportPiece(id, kind, where, btn) {
+    var r = byId(id), src = exportSource(r, where), said = document.getElementById("lib-exportsaid-" + where);
+    var tell = function (t, err) { if (said) { said.textContent = t; said.classList.toggle("err", !!err); } };
+    if (!r || !src || state.exporting) return Promise.resolve();
+    state.exporting = true;
+    if (btn) btn.setAttribute("aria-disabled", "true");
+    tell(kind === "word" ? "Making the Word file\u2026" : "Getting the page ready to print\u2026");
+    var page = src.html != null ? Promise.resolve(src.html)
+      : window.fetch(src.url, { cache: "no-store" }).then(function (res) { if (!res.ok) throw new Error("The page did not open (" + res.status + "), so nothing was exported."); return res.text(); });
+    return Promise.all([page, loadExport(), kind === "word" && !window.docx ? loadScript("docx.min.js") : null]).then(function (got) {
+      var X = got[1], html = withoutPreviewSierra(got[0]), base = src.base || src.url;
+      if (!X) throw new Error("The export did not load. Reload and try again.");
+      if (kind === "word") {
+        return X.toDocx(html, { base: base, title: r.title }).then(function (out) {
+          var a = document.createElement("a"), u = URL.createObjectURL(out.blob);
+          a.href = u; a.download = out.name; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+          tell("Saved " + out.name + " to your downloads." + (out.picturesLeftOut ? " " + out.picturesLeftOut + (out.picturesLeftOut === 1 ? " picture" : " pictures") + " could not be read, so " + (out.picturesLeftOut === 1 ? "its description stands in its place." : "their descriptions stand in their place.") : "") +
+            " The file keeps the page's headings, lists, tables and links; the page's colors and layout stay on the web page.");
+        });
+      }
+      return X.print(html, { base: base, name: X.fileName(r.title, "pdf") }).then(function () {
+        tell("Your browser's print window is open. Choose Save as PDF as the printer to keep the file.");
+      });
+    }).catch(function (e) { tell(e.message || "The export did not finish.", true); })
+      .then(function () { state.exporting = false; if (btn) btn.removeAttribute("aria-disabled"); });
   }
   // Open brings the section into view (Sam, 2026-12-12, item 3: "open button on rows does not shrink the listview and
   // take user to bottom section so user doesn't know it's open way down on the bottom of the screen"): the List
@@ -6548,11 +6675,11 @@
     // Under the draft: the publish steps. Every redrafting choice is in the sidebar (stateBlock's "side" part).
     var under = draftNextHere(r) && !editingDraft(state.bar.draft) ? stateBlock(r, "under") : "";
     return '<section class="lib-draftsec" id="lib-draftsec" aria-labelledby="lib-draftsec-t">' +
-      '<div class="lib-dtop lib-stickytop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc((isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title) + "</h3>" +
+      '<div class="lib-dtop lib-stickytop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc(draftNextHere(r) || !state.bar.draft ? (isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title : draftLabel(r, state.bar.draft) + " of " + r.title + ", an earlier draft") + "</h3>" +
         // Edit text sits in the top row, which stays in sight while the draft scrolls (Sam, 2026-12-15: "I can't find
         // the button to edit a draft directly in text"), and beside Revise in the sidebar.
-        '<div class="lib-bacts">' + editTextWord(r) + copyCtl(r, "draft") + closeBtn("data-barmode", "view", "the draft of " + r.title, r) + "</div></div>" +
-      editTextHtml(r) + draftViewHtml(r) +
+        '<div class="lib-bacts">' + editTextWord(r) + exportWords(r, "draft") + copyCtl(r, "draft") + closeBtn("data-barmode", "view", "the draft of " + r.title, r) + "</div></div>" +
+      exportSaidHtml("draft") + editTextHtml(r) + draftViewHtml(r) +
       (under ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + under + "</div>" : "") + "</section>";
   }
   // What the taller bar shows: the document itself, in a sandboxed frame (no access to this page or its storage), a
@@ -6571,8 +6698,8 @@
     if (!r) return "";
     return '<section class="lib-fbar" id="lib-full" aria-labelledby="lib-full-t">' +
       '<div class="lib-bhead lib-stickytop"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
-        '<div class="lib-bacts">' + copyCtl(r, "full") + closeBtn("data-fullclose", r.id, "the full page of " + r.title, r) + "</div></div>" +
-      '<div class="lib-bbody">' + metaLine(r, true) +
+        '<div class="lib-bacts">' + exportWords(r, "full") + copyCtl(r, "full") + closeBtn("data-fullclose", r.id, "the full page of " + r.title, r) + "</div></div>" +
+      '<div class="lib-bbody">' + exportSaidHtml("full") + metaLine(r, true) +
         (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
         (r.for_kind ? "<p>Made for: " + esc(forLine(r)) + "</p>" : "") +
         (r.file_name ? "<p>File: " + esc(r.file_name) + "</p>" : "") + docHtml(r) + "</div></section>";
@@ -6795,6 +6922,10 @@
     "data-editsave": "Saves your corrections as the newest draft and checks its accessibility again; the public copy stays until you replace it.",
     "data-editcancel": "Stops editing and drops what you typed; the draft stays as it was.",
     "data-editundo": "Puts the draft from before the text edit back as the newest draft; the edited one stays in the record's history.",
+    "data-exportpdf": "Opens your browser's print window on this page; choose Save as PDF there to keep the file.",
+    "data-exportword": "Saves this page to your downloads as a Word file that keeps its headings, lists, tables and links.",
+    "data-makenewest": "Makes a copy of this earlier draft the newest draft; the draft that was newest stays in the record, and Restore undoes it.",
+    "data-draftearlier": "Opens this draft under the list to read, export or edit.",
     "data-barpiece": "Opens this piece's details.",
     "data-kwdel": "Takes this tag off the piece; nothing changes until you save.",
     "data-detcancel": "Discards your changes and shows the record as it was.",
@@ -7710,6 +7841,9 @@
       else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); showBar(); }
       else if ((v = b.getAttribute("data-barmode"))) { var bmTo = b.getAttribute("data-closeto"); if (state.bar) { if (v !== "draft") { leaveDraftHash(); stopEditText(); } state.bar.mode = v; } render(); if (bmTo) focusTitle(bmTo); else focusBar(); }
       else if ((v = b.getAttribute("data-edittext"))) startEditText(byId(v));
+      else if ((v = b.getAttribute("data-exportpdf"))) exportPiece(v, "pdf", b.getAttribute("data-exportfrom"), b);
+      else if ((v = b.getAttribute("data-exportword"))) exportPiece(v, "word", b.getAttribute("data-exportfrom"), b);
+      else if ((v = b.getAttribute("data-makenewest"))) makeNewest(v);
       else if (b.getAttribute("data-editsave")) askSaveEditText();
       else if ((v = b.getAttribute("data-editcancel"))) { stopEditText(); sayOn(v, "Nothing was saved; the draft is as it was."); render(); var et = document.querySelector("[data-edittext]"); if (et) et.focus(); }
       else if ((v = b.getAttribute("data-editundo"))) restoreEditText(v);
@@ -8015,6 +8149,7 @@
     _ensureSierraBar: ensureSierraBar,
     _newestDraft: newestDraft, _certLine: certLine, _withCertLine: withCertLine, _otherKeywords: otherKeywords, _kwBoxMax: function () { return KW_BOX_MAX; },
     _sideClamp: sideClamp, _previewDoc: previewDoc,
+    _export: { words: exportWords, source: exportSource, piece: exportPiece },
     _editText: { mark: markEditable, take: takeEdits, clean: cleanWords, page: editedPage, script: editScript, state: function () { return state.editText; }, onMessage: onEditMessage },
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,

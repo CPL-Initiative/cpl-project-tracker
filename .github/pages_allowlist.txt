@@ -638,6 +638,7 @@ publish kpi_history.json
 publish kpi_reorder.js
 publish library
 publish library.js
+publish library_export.js
 publish library_remediate.js
 publish live_metrics.json
 publish map_cleanup_views.js
