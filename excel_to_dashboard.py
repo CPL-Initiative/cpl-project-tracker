@@ -6667,9 +6667,10 @@ def _classify_exhibit(raw_title, unified_lookup=None, issuer_pick=None):
 # credit recs, 438,113 against 295,093 applied units on 2026-12-07).
 #
 # The student record carries College, CPL Type Description and CPL Mode of
-# Learning. It carries no exhibit, collaborative type, discipline or course, so
-# those cards show "Not on file yet" until a per-student report with those
-# fields exists. Potential students stay in (the feed counts them); test
+# Learning. It carries no exhibit, collaborative type, discipline or course:
+# the exhibit, discipline and collaborative cards read map_student_credit instead
+# (_build_exhibit_student_groups, below), each with its own total; Unified Course
+# still shows "Not on file yet". Potential students stay in (the feed counts them); test
 # students and test colleges do not.
 #
 # Privacy: this repo and the page are PUBLIC. Suppression happens here, before
@@ -6844,6 +6845,119 @@ def _student_xlsx(a):
     return out
 
 
+# ── Students by exhibit, discipline and collaborative type (Sam, 2026-12-11, S795) ──
+# The student view above carries no exhibit, so those cards read from
+# map_student_credit, which holds student x college x exhibit, loaded nightly.
+# The same rules as the Sierra credit-source tables
+# (kb/supabase_map_college_credit_sources.sql): applied counts only at
+# 'Applied to CPL Plan', transcribed at every status. A student is one person at
+# one college. Discipline and collaborative type: a student whose units sit in
+# one group counts there, in several groups "More than one ...", so the rows add
+# to the card's total. Top 50: a student counts under every exhibit they hold,
+# and the card has no total row. Credit for Basic Military Service (exhibit id
+# 'Default Credit' or blank) is its own row. This table's totals do not tie to
+# the student view's (375,729 against 314,793 applied units, S795), so these
+# cards name their source and carry their own total. A reviewer-only table on a
+# public page: only k-suppressed aggregates leave this function's callers.
+STUDENT_CREDIT_TABLE = "map_student_credit"
+STUDENT_BMS = "Credit for Basic Military Service"
+STUDENT_MULTI_DISC = "More than one discipline"
+STUDENT_MULTI_COLLAB = "More than one type"
+STUDENT_NO_EXHIBIT_INFO = "Exhibit not in the articulation file"
+STUDENT_APPLIED_STATUS = "Applied to CPL Plan"
+
+
+def fetch_student_credit_rows():
+    """map_student_credit rows that carry applied or transcribed units, or None.
+
+    Service key, read-only, Range-paginated, soft: no key or any error gives None
+    and the cards keep "Not on file yet". STUDENT_CREDIT_FILE (a JSON list)
+    stands in for tests."""
+    path = os.environ.get("STUDENT_CREDIT_FILE")
+    if path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError) as e:
+            print(f"  student credit: {path} not read ({e})")
+            return None
+    key = os.environ.get("SUPABASE_SERVICE_KEY")
+    if not key:
+        return None
+    base = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
+    q = ("select=college_id,student_key,exhibit_id,cpl_status_plan,applied_credits,transcribed_credits"
+         "&or=(and(cpl_status_plan.eq.Applied%20to%20CPL%20Plan,applied_credits.gt.0),transcribed_credits.gt.0)"
+         "&order=source_row_id.asc")
+    out, page = [], 1000
+    try:
+        while True:
+            req = urllib.request.Request(
+                f"{base}/rest/v1/{STUDENT_CREDIT_TABLE}?{q}",
+                headers={"apikey": key, "Authorization": f"Bearer {key}", "Accept": "application/json",
+                         "Range-Unit": "items", "Range": f"{len(out)}-{len(out) + page - 1}"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                got = json.loads(r.read() or b"[]")
+            out += got
+            if len(got) < page:
+                break
+            if len(out) > 2_000_000:
+                raise RuntimeError("more rows than the table holds")
+    except Exception as e:
+        print(f"  student credit: {STUDENT_CREDIT_TABLE} not read ({type(e).__name__}); cards stay Not on file yet")
+        return None
+    print(f"  student credit: {len(out):,} rows with units from {STUDENT_CREDIT_TABLE}")
+    return out
+
+
+def _build_exhibit_student_groups(credit_rows, exhibit_info):
+    """Aggregate map_student_credit rows for the exhibit, discipline and
+    collaborative cards. exhibit_info: {exhibit_id: {"title", "disc", "collab"}}
+    from the articulation file. Returns raw (unsuppressed) aggregates, or None."""
+    if not credit_rows:
+        return None
+    people = {}
+    for r in credit_rows:
+        if not isinstance(r, dict) or r.get("college_id") in (None, 0) or r.get("student_key") is None:
+            continue
+        app = _student_float(r.get("applied_credits")) if r.get("cpl_status_plan") == STUDENT_APPLIED_STATUS else 0.0
+        tr = _student_float(r.get("transcribed_credits"))
+        if app <= 0 and tr <= 0:
+            continue
+        eid = str(r.get("exhibit_id") or "").strip()
+        if eid in ("", "Default Credit"):
+            info = {"title": None, "disc": STUDENT_BMS, "collab": STUDENT_BMS}
+        else:
+            info = exhibit_info.get(eid) or {"title": None, "disc": STUDENT_NO_EXHIBIT_INFO,
+                                             "collab": STUDENT_NO_EXHIBIT_INFO}
+        key = (r["college_id"], r["student_key"])
+        s = people.get(key)
+        if s is None:
+            s = people[key] = {"app": 0.0, "tr": 0.0, "discs": {}, "collabs": {}, "titles": {}}
+        s["app"] += app
+        s["tr"] += tr
+        for k, name in (("discs", info["disc"]), ("collabs", info["collab"]), ("titles", info["title"])):
+            if name:
+                v = s[k].setdefault(name, [0.0, 0.0])
+                v[0] += app
+                v[1] += tr
+    if not people:
+        return None
+    out = {"all": _student_agg(), "by_discipline": {}, "by_collab": {}, "by_title": {},
+           "source": STUDENT_CREDIT_TABLE}
+    for s in people.values():
+        _student_add(out["all"], s)
+        for k, dest, multi in (("discs", "by_discipline", STUDENT_MULTI_DISC),
+                               ("collabs", "by_collab", STUDENT_MULTI_COLLAB)):
+            g = next(iter(s[k])) if len(s[k]) == 1 else multi
+            _student_add(out[dest].setdefault(g, _student_agg()), s)
+        for t, (app, tr) in s["titles"].items():
+            _student_add(out["by_title"].setdefault(t, _student_agg()), {"app": app, "tr": tr})
+    a = out["all"]
+    print(f"  Student credit by exhibit: {a['students']:,} students, {a['app']:,.2f} applied units, "
+          f"{a['tr']:,.2f} transcribed units, {len(out['by_title']):,} exhibit titles")
+    return out
+
+
 def _college_gap_note(rows_sum, total_recs, no_college):
     """The College card's footnote on why its rows add to less than the statewide
     total, or "" when they add up. Every figure comes from the tables: the rows'
@@ -6928,6 +7042,7 @@ def build_exhibit_analysis_tables(exhibit_data):
     total_recs = len(rows)
     no_college = defaultdict(int)       # blank Articulation College, by collaborative category
     no_college_src = defaultdict(int)   # ... and by the row's own College field
+    exhibit_info = {}                   # exhibit id -> title, disc, collab (student columns)
 
     for row in rows:
         college = (row[i_college] or "").strip()
@@ -6992,6 +7107,15 @@ def build_exhibit_analysis_tables(exhibit_data):
         m["recs"] += 1
         m["exhibits"].add(eid)
         m["colleges"].add(artic)
+
+        # Exhibit id -> title, discipline, collaborative category for the
+        # student-by-exhibit columns (the first mapped discipline wins, as in Top Exhibits)
+        if eid:
+            ei = exhibit_info.setdefault(eid, {"title": title or None, "disc": disc, "collab": collab_cat})
+            if ei["disc"] == "Not Mapped" and disc != "Not Mapped":
+                ei["disc"] = disc
+            if not ei["title"] and title:
+                ei["title"] = title
 
         # Top Exhibits
         e = by_exhibit_title[title]
@@ -7083,6 +7207,9 @@ def build_exhibit_analysis_tables(exhibit_data):
     students = _build_student_breakdowns(data)
     if students:
         tables["students"] = students
+    by_exhibit = _build_exhibit_student_groups(fetch_student_credit_rows(), exhibit_info)
+    if by_exhibit:
+        tables["exhibit_students"] = by_exhibit
 
     print(f"  Built exhibit analysis tables: {len(tables['by_college'])} colleges, "
           f"{len(tables['by_discipline'])} disciplines, {len(tables['by_cpl_type'])} CPL types, "
@@ -11624,7 +11751,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         a = dict(stu["all"])
         return _student_cells(a), _student_xlsx(a)
 
-    def s_grouped(rows, key_of, groups, n_art, label_of=lambda k: k):
+    def s_grouped(rows, key_of, groups, n_art, label_of=lambda k: k, with_extras=True):
         """Student aggregates for rows keyed by key_of(row), plus extra rows for
         keys on the student record that no articulation row carries (More than
         one type, Not recorded, ...). Suppression runs over everything shown."""
@@ -11636,10 +11763,13 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
             shown[id(r)] = dict(groups[gk]) if gk is not None else _student_agg()
             if gk is not None:
                 matched.add(gk)
+        trailing = (STUDENT_MULTI_TYPE, STUDENT_MULTI_MODE, STUDENT_MULTI_DISC, STUDENT_NOT_RECORDED,
+                    STUDENT_NO_EXHIBIT_INFO)
         extras = [(k, dict(v)) for k, v in sorted(
-            groups.items(), key=lambda kv: (kv[0] in (STUDENT_MULTI_TYPE, STUDENT_MULTI_MODE, STUDENT_NOT_RECORDED),
-                                            kv[0] == STUDENT_NOT_RECORDED, -kv[1]["students"]))
-            if k not in matched]
+            groups.items(), key=lambda kv: (kv[0] in trailing,
+                                            kv[0] in (STUDENT_NOT_RECORDED, STUDENT_NO_EXHIBIT_INFO),
+                                            -kv[1]["students"]))
+            if k not in matched] if with_extras else []
         _suppress_student_rows(list(shown.values()) + [v for _, v in extras])
         extra_html = "".join(
             f'<tr class="t7-extra-row"><td class="exhibit-cell-name">{label_of(k)}</td>'
@@ -11651,6 +11781,32 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
     def s_real(rows, key_of, groups, n_art, notes, lead=1):
         shown, extra_html, extra_x = s_grouped(rows, key_of, groups, n_art)
         tot, tot_x = s_total()
+        return {"lead": lead, "cells": lambda r: _student_cells(shown[id(r)]),
+                "xlsx": lambda r: _student_xlsx(shown[id(r)]),
+                "total": tot, "total_xlsx": tot_x, "extra_rows_html": extra_html,
+                "extra_xlsx": extra_x, "notes": notes}
+
+    ex = tables.get("exhibit_students")
+    N_EX = ("Applied and transcribed columns count students from MAP’s student-by-exhibit "
+            "record, each student once per college: applied units at Applied to CPL Plan, "
+            "transcribed units at every status. That record’s totals differ from the student "
+            "record’s, so this card carries its own. Articulation columns count credit "
+            "recommendations from the exhibit file.")
+    N_EX_TOP = ("Applied and transcribed columns count students from MAP’s student-by-exhibit "
+                "record, each student once per college: applied units at Applied to CPL Plan, "
+                "transcribed units at every status. Articulation columns count credit "
+                "recommendations from the exhibit file.")
+    N_BMS = (f"{STUDENT_BMS} carries no exhibit, so it has its own row. "
+             f"“{STUDENT_NO_EXHIBIT_INFO}” holds units on exhibits the articulation "
+             "file does not list.")
+
+    def s_ex(rows, key_of, gname, n_art, notes, lead=1, with_total=True):
+        """Student columns from map_student_credit (see _build_exhibit_student_groups)."""
+        shown, extra_html, extra_x = s_grouped(rows, key_of, ex[gname], n_art, with_extras=with_total)
+        tot = tot_x = None
+        if with_total:
+            a = dict(ex["all"])
+            tot, tot_x = _student_cells(a), _student_xlsx(a)
         return {"lead": lead, "cells": lambda r: _student_cells(shown[id(r)]),
                 "xlsx": lambda r: _student_xlsx(shown[id(r)]),
                 "total": tot, "total_xlsx": tot_x, "extra_rows_html": extra_html,
@@ -11891,7 +12047,14 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["ccc_collaborative"])}</td>'
                    f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
-        student=(s_nof("discipline is not on the student record",
+        student=(s_ex(tables["by_discipline"], lambda r: r["discipline"], "by_discipline", 6,
+                      [N_EX,
+                       "Students sit in the row for the discipline of the exhibits behind their "
+                       "units. A student with units in more than one discipline sits in "
+                       f"“{STUDENT_MULTI_DISC}”, so the rows add to the total.", N_BMS,
+                       "Not Mapped is exhibits with no discipline tag, which points to a tagging "
+                       "backlog rather than missing articulations.", N_PER, N_PRIV]) if ex else
+                 s_nof("discipline is not on the student record",
                        "the discipline of the course each unit was applied to",
                        ["Not Mapped is exhibits with no discipline tag, which points to a tagging "
                         "backlog rather than missing articulations."]) if stu else None),
@@ -12004,7 +12167,14 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
                    f'<td class="exhibit-cell-num">{r["disciplines"]}</td>'
                    f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
-        student=(s_nof("collaborative type is not on the student record",
+        student=(s_ex(tables["collaborative_analysis"], lambda r: r["category"], "by_collab", 5,
+                      [N_EX,
+                       "Students sit in the row for the collaborative type of the exhibits behind "
+                       "their units. A student with units under more than one type sits in "
+                       f"“{STUDENT_MULTI_COLLAB}”, so the rows add to the total.", N_BMS,
+                       "Share is each group’s part of all credit recommendations.",
+                       N_PER, N_PRIV]) if ex else
+                 s_nof("collaborative type is not on the student record",
                        "the collaborative type of the exhibit behind each unit",
                        ["Each exhibit has one collaborative type. Share is each group\u2019s part "
                         "of all credit recommendations."]) if stu else None),
@@ -12037,7 +12207,11 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
                    f'<td>{r["cpl_type"]}</td>'
                    f'<td>{r["discipline"]}</td></tr>\n'),
-        student=(s_nof("exhibit is not on the student record",
+        student=(s_ex(tables["top_exhibits"], lambda r: r["title"], "by_title", 5,
+                      [N_EX_TOP,
+                       "A student counts under every exhibit they hold units on, so there is no "
+                       "total row.", N_PER, N_PRIV], lead=2, with_total=False) if ex else
+                 s_nof("exhibit is not on the student record",
                        "the exhibit ID behind each unit",
                        ["There is no total row, because students can appear under more than one "
                         "of these exhibits and a count across the top 50 is not on file yet."],
