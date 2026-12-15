@@ -1,0 +1,398 @@
+{
+ "wave": "s812c",
+ "run": "49523398771",
+ "extract": false,
+ "limit_usd": 1.0,
+ "colleges": 8,
+ "total_cost_usd": 0,
+ "total_price_usd": 0.4,
+ "unpriced": 0,
+ "unfinished_allowed_usd": 0,
+ "ready": [],
+ "rows": [
+  {
+   "college": "Las Positas College",
+   "run": "49523398771",
+   "hosts": [
+    "laspositas.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 197,
+   "main_records": 197,
+   "pages": {
+    "listed": 201,
+    "answered": 201,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "las_positas",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Madera College",
+   "run": "49523398771",
+   "hosts": [
+    "madera.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 106,
+   "main_records": 106,
+   "pages": {
+    "listed": 115,
+    "answered": 115,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "madera",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Merritt College",
+   "run": "49523398771",
+   "hosts": [
+    "mc.curriqunet.com"
+   ],
+   "would_extract": 1,
+   "price_usd": 0.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 81,
+   "main_records": 81,
+   "pages": {
+    "listed": 178,
+    "answered": 178,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "merritt",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Palomar College",
+   "run": "49523398771",
+   "hosts": [
+    "palomar.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 284,
+   "main_records": 284,
+   "pages": {
+    "listed": 234,
+    "answered": 234,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "palomar",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Reedley College",
+   "run": "49523398771",
+   "hosts": [
+    "reedley.curriqunet.com"
+   ],
+   "would_extract": 1,
+   "price_usd": 0.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 209,
+   "main_records": 209,
+   "pages": {
+    "listed": 214,
+    "answered": 214,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "reedley",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Riverside City College",
+   "run": "49523398771",
+   "hosts": [
+    "rccd.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 246,
+   "main_records": 246,
+   "pages": {
+    "listed": 245,
+    "answered": 245,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "riverside_city",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "San Diego Miramar College",
+   "run": "49523398771",
+   "hosts": [
+    "sdccd.curriqunet.com"
+   ],
+   "would_extract": 1,
+   "price_usd": 0.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 134,
+   "main_records": 134,
+   "pages": {
+    "listed": 171,
+    "answered": 171,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "san_diego_miramar",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Rio Hondo College",
+   "run": "49523398771",
+   "hosts": [
+    "riohondo.curriqunet.com"
+   ],
+   "would_extract": 1,
+   "price_usd": 0.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 295,
+   "main_records": 295,
+   "pages": {
+    "listed": 328,
+    "answered": 328,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "rio_hondo",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  }
+ ]
+}
