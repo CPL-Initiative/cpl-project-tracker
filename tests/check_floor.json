@@ -125,6 +125,7 @@
     "cpl_funding_cumulative_target.test.js": 11,
     "cpl_funding_delete_confirm.test.js": 11,
     "cpl_funding_detail_trim.test.js": 21,
+    "cpl_funding_dialogs_center.test.js": 7,
     "cpl_funding_dtl_align.test.js": 15,
     "cpl_funding_earn_retired.test.js": 9,
     "cpl_funding_earning.test.js": 50,
