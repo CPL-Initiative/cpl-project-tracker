@@ -611,7 +611,10 @@
     "@media (max-width: 560px) { .cplfund-step1-view, .cplfund-step1-pick { flex-direction: column; align-items: flex-start; gap: 6px; } " +
       ".cplfund-step1-k { border-right: 0; padding-right: 0; } }",
     // The PDF prompt (Sam, 2026-10-15): a dialog, words for every control.
-    ".cplfund-pdfask { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0; max-width: min(92vw, 560px); background: var(--surface-opaque); color: var(--text-body); }",
+    // A modal dialog centers on the browser's own margin: auto, and COBI's page reset (* { margin: 0 }) removes it, so
+    // inside COBI both dialogs opened in the top-left corner while the public page centered them (S816). Each rule
+    // restores it.
+    ".cplfund-pdfask { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0; margin: auto; max-width: min(92vw, 560px); background: var(--surface-opaque); color: var(--text-body); }",
     ".cplfund-pdfask-in { padding: 20px 22px; display: grid; gap: 12px; }",
     ".cplfund-pdfask h2 { margin: 0; font-size: 1.3rem; color: var(--text-strong); }",
     ".cplfund-pdfask p { margin: 0; }",
@@ -633,7 +636,7 @@
     // The line over the table while a count card holds (Sam, 2026-11-24).
     ".cplfund-cardfilt { margin: 0 0 10px; font-size: .95rem; color: var(--text-strong); max-width: var(--cpl-measure, none); }",
     ".cplfund-cardfilt .cplfund-howto-w { margin-left: .2em; }",
-    ".cplfund-howto { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0; width: min(92vw, 680px); max-width: min(92vw, 680px); background: var(--surface-opaque); color: var(--text-body); }",
+    ".cplfund-howto { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0; margin: auto; width: min(92vw, 680px); max-width: min(92vw, 680px); background: var(--surface-opaque); color: var(--text-body); }",
     ".cplfund-howto-in { padding: 20px 22px; display: grid; gap: 12px; }",
     ".cplfund-howto h2 { margin: 0; font-size: 1.3rem; color: var(--text-strong); }",
     ".cplfund-howto h2:focus { outline: none; }",
