@@ -1,19 +1,20 @@
 // The C-ID/CCN pattern folds on the Commons Priority List (S766; Sam, 2026-12-02 3:35 PM PT, COBIx's recommendation
 // approved 4:18 PM PT). kb/reference/cid_pattern_folds.json names the M-IDs the folds left with no member and the
-// strong or likely folds a person flagged; each is one Curate job, on the Courses card, Sam's as curator, rechecked
-// 2026-12-09.
+// strong or likely folds a person flagged; each is one Curate job, on the Courses card, Sam's as curator, rechecked on
+// the first Monday after the data day (S812, COBIx's audit of Dec 15: the typed 2026-12-09 recheck went stale and is
+// gone; the default is computed, F.jobRecheck).
 //
 // WHAT THIS GUARDS (each line names the mutation that turns it red):
 //   (1) foldsOf reads the committed file: the emptied M-IDs, the flagged rows and three real examples. Red when the
 //       builder renames emptied_mids, flagged_for_review or flagged_examples;
 //   (2) jobItems adds the two jobs with their owner, recheck date and Courses card, and the flagged job's first line
 //       names a real example with its flag. Red when either job, its JOB_OWNER or its JOB_CARD entry is removed;
-//   (3) the Priority List, booted from the committed files, draws both rows with "Owner: ... · recheck 2026-12-09".
-//       Red when boot stops reading FILES.folds;
+//   (3) the Priority List, booted from the committed files, draws both rows with "Owner: ... · recheck <the first
+//       Monday after the data day>". Red when boot stops reading FILES.folds;
 //   (4) no job says a fold is an approval. Red when a job's words call a folded course C-ID approved;
 //   (5) a fold not applied (its course left its M-ID; kb/status/mid_readiness.json folds_not_applied) is one COBI job,
-//       rechecked 2026-12-09, drawn exactly when the count is above 0 (COBIx's review of #4101). Red when the job or
-//       its boot read is removed.
+//       rechecked on the same computed Monday, drawn exactly when the count is above 0 (COBIx's review of #4101). Red
+//       when the job or its boot read is removed.
 // Run from repo root: node tests/cid_pattern_folds.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -45,6 +46,11 @@ function load(hash) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 40; i++) await tick(); }
+const dnum = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
+/* The default recheck, restated (S812, COBIx's audit of Dec 15): the first Monday strictly after the data day. */
+function mondayAfter(n) { let m = n + 1; while (new Date(m * 86400000).getUTCDay() !== 1) m++; return new Date(m * 86400000).toISOString().slice(0, 10); }
+/* The models below carry a data day, so the recheck they compute is fixed: Tuesday Dec 15, 2026, to Monday Dec 21. */
+const DAY = dnum("2026-12-15"), RECHECK = mondayAfter(DAY);
 
 (async function () {
   const x = load("#commons");
@@ -58,23 +64,23 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   check("(1) no file, no jobs", F.foldsOf(null) === null);
 
   // (2)
-  const items = F.jobItems({ colleges: {}, programs: {}, folds: FO }, { outline: null, term: { wanted: [] } }, {});
+  const items = F.jobItems({ colleges: {}, programs: {}, folds: FO, lastN: DAY }, { outline: null, term: { wanted: [] } }, {});
   const by = Object.fromEntries(items.map((it) => [it.key, it]));
   const R = by.foldretire, L = by.foldlook;
-  check("(2) ⭐ the emptied M-IDs are one Curate job to retire, Sam's, rechecked 2026-12-09, on the Courses card",
-    R && R.pillar === "Curate" && R.n === FO.emptied.length && R.owner === "CPL curator" && R.recheck === "2026-12-09"
+  check("(2) ⭐ the emptied M-IDs are one Curate job to retire, Sam's, rechecked on the first Monday after the data day (" + RECHECK + "), on the Courses card",
+    RECHECK === "2026-12-21" && R && R.pillar === "Curate" && R.n === FO.emptied.length && R.owner === "CPL curator" && R.recheck === RECHECK
       && F.JOB_CARD.foldretire === "courses" && /to retire/.test(R.metric) && /Nothing is deleted/.test(R.holds), R);
-  check("(2) ⭐ the 238 flagged rows are one Curate job for a person's look, Sam's, rechecked 2026-12-09, on the Courses card",
-    L && L.pillar === "Curate" && L.n === 238 && L.owner === "CPL curator" && L.recheck === "2026-12-09" && F.JOB_CARD.foldlook === "courses", L);
+  check("(2) ⭐ the 238 flagged rows are one Curate job for a person's look, Sam's, rechecked on the first Monday after the data day, on the Courses card",
+    L && L.pillar === "Curate" && L.n === 238 && L.owner === "CPL curator" && L.recheck === RECHECK && F.JOB_CARD.foldlook === "courses", L);
   check("(2) the flagged job's first line names Santa Ana College ART 233 Advanced Drawing to ARTS 205 and its flag",
     L && /^Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(L.first), L && L.first);
   check("(2) the emptied job's first line names a real M-ID", R && R.first.indexOf(FOLDS.emptied_mids[0].mid) === 0, R && R.first);
 
   // (5) a fold not applied is said on the Priority List (COBIx's review of #4101), never skipped in silence
   const NA = { n: 2, examples: [{ college: "A College", course: "MATH 1", from_mid: "MATH M1", target: "MATH 150", why: "the course is no longer under MATH M1" }] };
-  const S = Object.fromEntries(F.jobItems({ colleges: {}, programs: {}, folds: FO, foldsNotApplied: NA }, { outline: null, term: { wanted: [] } }, {}).map((it) => [it.key, it])).foldstale;
-  check("(5) ⭐ folds not applied are one Curate job, COBI's, rechecked 2026-12-09, on the Courses card, naming an example",
-    S && S.n === 2 && S.owner === "COBI" && S.recheck === "2026-12-09" && F.JOB_CARD.foldstale === "courses"
+  const S = Object.fromEntries(F.jobItems({ colleges: {}, programs: {}, folds: FO, foldsNotApplied: NA, lastN: DAY }, { outline: null, term: { wanted: [] } }, {}).map((it) => [it.key, it])).foldstale;
+  check("(5) ⭐ folds not applied are one Curate job, COBI's, rechecked on the first Monday after the data day, on the Courses card, naming an example",
+    S && S.n === 2 && S.owner === "COBI" && S.recheck === RECHECK && F.JOB_CARD.foldstale === "courses"
       && /^A College MATH 1 \(MATH M1 to MATH 150\): the course is no longer under MATH M1\.$/.test(S.first), S);
   check("(5) no job when every fold applied", !F.jobItems({ colleges: {}, programs: {}, folds: FO, foldsNotApplied: { n: 0, examples: [] } },
     { outline: null, term: { wanted: [] } }, {}).some((it) => it.key === "foldstale"));
@@ -85,14 +91,19 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   // (3)
   await x.M.boot(); await settle();
   const li = (k) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + k + '"]');
-  check("(3) ⭐ the Priority List draws both rows from the committed files with owner and recheck",
-    ["foldretire", "foldlook"].every((k) => li(k) && /^Owner: CPL curator · recheck 2026-12-09$/.test(txt(li(k).querySelector(".cmf-job-o")))),
+  /* The page's data day is the newer of the program headline's last day and the Commons build (commons_front.js model:
+     lastN and commonsAt); its recheck is the first Monday after it. */
+  const PRH = JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")).headline.filter((r) => r && r.day && typeof r.complete === "number");
+  const BUILT = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")).written_at;
+  const PAGE_RECHECK = mondayAfter(Math.max(dnum(PRH[PRH.length - 1].day), BUILT ? dnum(BUILT) : 0));
+  check("(3) ⭐ the Priority List draws both rows from the committed files with owner and recheck (" + PAGE_RECHECK + ")",
+    ["foldretire", "foldlook"].every((k) => li(k) && txt(li(k).querySelector(".cmf-job-o")) === "Owner: CPL curator · recheck " + PAGE_RECHECK),
     ["foldretire", "foldlook"].map((k) => li(k) && txt(li(k).querySelector(".cmf-job-o"))));
 
   const READY = JSON.parse(fs.readFileSync("kb/status/mid_readiness.json", "utf8")).folds_not_applied;
   check("(5) the Priority List, booted from the committed files, draws the not-applied row exactly when the readiness file counts one",
-    READY && (READY.n > 0) === !!li("foldstale") && (!li("foldstale") || /^Owner: COBI · recheck 2026-12-09$/.test(txt(li("foldstale").querySelector(".cmf-job-o")))),
-    [READY && READY.n, li("foldstale") && txt(li("foldstale"))]);
+    READY && (READY.n > 0) === !!li("foldstale") && (!li("foldstale") || txt(li("foldstale").querySelector(".cmf-job-o")) === "Owner: COBI · recheck " + PAGE_RECHECK),
+    [READY && READY.n, li("foldstale") && txt(li("foldstale").querySelector(".cmf-job-o"))]);
 
   let pass = 0;
   results.forEach(([n, ok, got]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  got: " + JSON.stringify(got))); if (ok) pass++; });

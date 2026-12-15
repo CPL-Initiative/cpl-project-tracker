@@ -5,10 +5,13 @@
 //
 // WHAT THIS GUARDS (each a way the list would send a person somewhere stale, or the long way round):
 //   (J1) ⭐ Needs you is off the page, and no card holds a ranked list of its own (no "Needs action first" links);
-//   (J2) ⭐ the order is what blocks the next wave, then Collect, then Curate, then Connect;
+//   (J2) ⭐ the order is the rank (S812, COBIx's audit of Dec 15, in place of wave, then Collect, Curate and Connect): a
+//        pinned milestone first, then what a job frees in course equivalents times its readiness, highest first; a tie
+//        keeps the wave, then Collect, then Curate, then Connect;
 //   (J3) ⭐ the worked case: the job's name, the Subjects card's Where to act link and the held codes view's title are
 //        the same words, "Pick a common subject code", and the job's metric is the count a decision frees (4 of
-//        the fixture's 10 held courses), never the total that includes shell titles;
+//        the fixture's 10 held courses), never the total that includes shell titles; the job is a wave blocker placed by
+//        that rank (4 courses, a ruling a curator can make now), so its number is read from the list, never assumed 1;
 //   (J4) ⭐ the work opens in place (the Priority List, Sam 2026-11-30): a job's name is plain text, never a link; each
 //        in-page job carries Detailed View, which opens its bar on the front page (#commons/jobs/<n>/view/<item>) with
 //        the first item selected, and never sends the address to the job's view; an external job carries none;
@@ -107,15 +110,27 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   check("(J1) ⭐ no card holds a ranked list of its own", !x.d.querySelector(".cmf-card .cmf-quick") && !/Needs action first/.test(txt(page)));
   check("(J1) the Jobs sidebar is on the page, beside the cards", !!x.d.querySelector(".cmf-page > aside#cmf-jobs") && !!x.d.querySelector(".cmf-page > .cmf-main .cmf-groups"));
   const R = rows(x), band = (li) => li.getAttribute("data-wave") === "yes" ? 0 : 1 + ["Collect", "Curate", "Connect"].indexOf(li.getAttribute("data-pillar"));
-  check("(J2) ⭐ the order is wave, then Collect, then Curate, then Connect", R.length > 3 && R.every((li, i) => i === 0 || band(R[i - 1]) <= band(li)) && R.every((li) => band(li) >= 0),
-    R.map((li) => band(li) + ":" + li.getAttribute("data-job")).join(" "));
+  /* Each row's rank line carries its score; "Next big move." opens a pinned milestone's line (S812). */
+  const rankLine = (li) => li.querySelector(".cmf-job-r"), pin = (li) => /^Next big move\./.test(txt(rankLine(li)));
+  const score = (li) => { const v = rankLine(li) && rankLine(li).getAttribute("data-score"); return /^\d+$/.test(v || "") ? +v : NaN; };
+  const order = (a, b) => (pin(b) ? 1 : 0) - (pin(a) ? 1 : 0) || score(b) - score(a) || band(a) - band(b);
+  check("(J2) ⭐ the order is the rank: a pinned milestone first, then what a job frees times its readiness, highest first; a tie keeps the wave, then Collect, Curate and Connect",
+    R.length > 3 && R.every((li) => band(li) >= 0 && score(li) >= 0) && R.every((li, i) => i === 0 || order(R[i - 1], li) <= 0),
+    R.map((li) => (pin(li) ? "pin " : "") + score(li) + ":" + band(li) + ":" + li.getAttribute("data-job")).join(" "));
   check("(J2) each pillar the list holds shows up: a wave job, Collect, Curate and Connect", [0, 1, 2, 3].every((b) => R.some((li) => band(li) === b)), R.map(band).join(""));
   check("(J2) each row names its pillar in a word: its own pillar's mark reads needs action", R.every((li) => { const m = li.querySelector('.cmf-job-mark[data-pillar="' + li.getAttribute("data-pillar") + '"]'); return m && txt(m) === li.getAttribute("data-pillar") + ": needs action"; }));
 
   /* ── the worked case: one name, one click ── */
   const held = row(x, "held"), hl = held && held.querySelector(".cmf-job-t");
   const NAME = "Pick a common subject code";
-  check("(J3) ⭐ the held codes job is first, a wave blocker", R[0] === held && held.getAttribute("data-wave") === "yes");
+  /* The held job's place is its rank (S812): 4 courses a decision frees, a ruling a curator can make now, score 4; every
+     job above it frees more, and it leads any job it ties, as a wave blocker. */
+  const HN = held ? +held.getAttribute("data-job-n") : 0;
+  check("(J3) ⭐ the held codes job is a wave blocker placed by its rank: 4 courses, a ruling a curator can make now, below every job that frees more",
+    !!held && held.getAttribute("data-wave") === "yes" && R.indexOf(held) === HN - 1 && score(held) === 4 && !pin(held)
+    && txt(rankLine(held)) === "Ranked by what it frees: 4 courses; a ruling a curator can make now."
+    && R.slice(0, HN - 1).every((li) => pin(li) || score(li) > 4) && R.slice(HN).every((li) => !pin(li) && score(li) <= 4),
+    held && (HN + ": " + txt(rankLine(held))));
   check("(J3) ⭐ its name is the view's name, in plain text, with Detailed View beside it", hl && txt(hl) === NAME && hl.tagName === "SPAN" && !held.querySelector(".cmf-job-name a")
     && txt(held.querySelector(".cmf-job-name .cmf-job-dv")) === "Detailed View" && txt(held.querySelector(".cmf-job-v")) === "view: #commons/subjects/held", hl && held.outerHTML.slice(0, 300));
   check("(J3) ⭐ its metric is what a decision frees (4 courses under 2 codes), never the 10 held in all",
@@ -159,8 +174,8 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   await settle();
   const note = txt(x.d.getElementById("cmf-note")), nh = txt(x.d.getElementById("cmf-note-h"));
   check("(J6) ⭐ the prompt box is inside the numbered row, not in a sibling column", held.contains(x.d.getElementById("cmf-prompt")) && !x.d.querySelector(".cmf-jobs-cols, .cmf-notebox"));
-  check("(J6) ⭐ Prompt Bot writes the job's prompt: job, metric, view, count, start, ruling, holds", nh === "Bot prompt for job 1"
-    && /^COBI, lightning round: job 1 of \d+ \(held\) on CPL Commons \(Curate\)\./.test(note) && note.indexOf("Job: " + NAME + ".") > 0
+  check("(J6) ⭐ Prompt Bot writes the job's prompt: job, metric, view, count, start, ruling, holds", HN > 0 && nh === "Bot prompt for job " + HN
+    && note.indexOf("COBI, lightning round: job " + HN + " of " + R.length + " (held) on CPL Commons (Curate).") === 0 && note.indexOf("Job: " + NAME + ".") > 0
     && /Metric: 2 local codes; a decision frees 4 courses for an M-ID\./.test(note) && /View: https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/#commons\/subjects\/held/.test(note)
     && /How it was counted: kb\/status\/held_subject_codes\.json/.test(note) && /Start with: First row a decision frees: RT at Ohlone College\./.test(note)
     && /I can rule on: /.test(note) && /Holds: The 6 courses with practicum/.test(note), note);
@@ -175,9 +190,11 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   check("(J6) ⭐ closing the prompt returns focus to Prompt Bot on that row", !x.d.getElementById("cmf-prompt") && x.d.activeElement === held.querySelector(".cmf-job-pick"));
   click(x, held.querySelector(".cmf-job-pick")); await settle();
   click(x, x.d.getElementById("cmf-note-next"));
-  check("(J6) ⭐ Next job closes the prompt, selects the second job, opens nothing, and lands on its row",
-    !x.d.getElementById("cmf-prompt") && !x.d.getElementById("cmf-bar") && rows(x)[1].classList.contains("cmf-job-on") && !rows(x)[0].classList.contains("cmf-job-on")
-    && x.d.activeElement === rows(x)[1].querySelector(".cmf-job-pick"));
+  /* The job after the held one by its number (job 1 again when the held job is last). */
+  const after = rows(x)[HN % rows(x).length];
+  check("(J6) ⭐ Next job closes the prompt, selects the next job, opens nothing, and lands on its row",
+    !x.d.getElementById("cmf-prompt") && !x.d.getElementById("cmf-bar") && after.classList.contains("cmf-job-on") && !rows(x)[HN - 1].classList.contains("cmf-job-on")
+    && x.d.activeElement === after.querySelector(".cmf-job-pick"), after.getAttribute("data-job-n") + " " + after.getAttribute("data-job"));
 
   /* ── the sidebar ── */
   const aside = x.d.getElementById("cmf-jobs"), grip = x.d.getElementById("cmf-jobs-grip");

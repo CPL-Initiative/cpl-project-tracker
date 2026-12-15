@@ -3,8 +3,9 @@
 //
 // WHAT THIS GUARDS (each a way the page can mislead the person reading it at a conference table):
 //   (1) ⭐ figures disagree across the page (S490): the programs figure on the widget, the Programs card and the
-//       Colleges card's "left to finish" are one model value; the projected date is the pace rule applied to the
-//       committed series, recomputed here, never a stored date;
+//       Colleges card's "left to finish" are one model value; the projected date is the 14-day burndown with its
+//       ratchet (S812, COBIx's audit of Dec 15, in place of the 7-day pace) applied to the committed series, recomputed
+//       here, never a stored date, and it holds with the tail switch on or off;
 //   (2) ⭐ the 30 daily bars rebuilt from the live files: thirty days ending on the last headline day, each
 //       program bar the day's rise in complete, each skills bar that day's harvested_on credentials;
 //   (3) the page in its order, the nine cards with their fold keys, the Courses data card's id, the labels plain
@@ -98,14 +99,19 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   // (1) one model, figures agree
   const PR = FILES["kb/status/program-requirements.json"].headline.filter((r) => typeof r.complete === "number");
   const last = PR[PR.length - 1], lastN = dnum(last.day);
-  /* The pace rule, restated from the committed series so no day's figure is pinned (commons_program_records.js): the
-     7-day net rise in collected (complete plus gaps noted), a counting_change day adding its rise in complete alone,
-     each window ending on the closest earlier day with a count and divided by the days it really spans. Before
-     2026-12-01 this read complete alone over a flat 7, which held only while every gap-noted rise fell on a rule day. */
+  /* The date rule, restated from the committed series so no day's figure is pinned (commons_program_records.js
+     programBurn; S812, COBIx's audit of Dec 15, in place of the 7-day pace): the 14-day burndown. A day's universe is
+     its own target (Active less the set-aside, less the tail with the switch on) and its settled count is collected
+     (complete plus gaps noted); its done is its rise in collected, a counting_change day adding its rise in complete
+     alone; open programs the target sheds are removed, never done; universe growth and a fall in collected are added.
+     The rate is done over the last 14 days (from the newest day at least 14 days back) over the days it spans, read
+     from a span of 7; the date is the day plus left over the rate, rounded up, and on a day left fell and nothing was
+     added it never moves later than the day before's. A date shows only while the 7-day window (ending on the closest
+     earlier day with a count) holds a count on 5 of its days (MIN_DAYS); a met target is dated its headline day. The
+     restatement holds with the tail switch on or off (S809). */
   const col = (h) => h.complete + (h.gaps_noted || 0), paced = {};
   PR.forEach((h, i) => { paced[dnum(h.day)] = i ? paced[dnum(PR[i - 1].day)] + (h.counting_change ? h.complete - PR[i - 1].complete : col(h) - col(PR[i - 1])) : col(h); });
   let fromN = null; for (let k = lastN - 7; k >= lastN - 14 && fromN == null; k--) if (paced[k] != null) fromN = k;
-  const pace = (paced[lastN] - paced[fromN]) / (lastN - fromN);
   /* The target and what is left come from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch
      (TAIL_SET_ASIDE, Sam's Dec 13 re-plan) moves the page and these checks together. Gaps noted count as collected
      (r-eta-gaps-noted-count-collected-sam-2026-11-28); the set-aside (#4478) and, with the switch on, the tail leave the
@@ -116,17 +122,33 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("the model's target is Active less the set-aside and, with the switch on, the tail; left is what collected has not reached",
     target === Math.max(0, last.active - (last.set_aside || 0) - (TAIL_ON ? (last.tail || 0) : 0)) && left === Math.max(0, target - collected) && PM.tail === (TAIL_ON ? (last.tail || 0) : 0),
     JSON.stringify({ target, left, tail: PM.tail }));
-  const wantN = met ? lastN : lastN + Math.ceil(left / pace), want = longDate(wantN);
+  const uni = (h) => Math.max(0, h.active - (h.set_aside > 0 ? h.set_aside : 0) - (TAIL_ON && h.tail > 0 ? h.tail : 0)), burn = [];
+  PR.forEach((h, i) => {
+    const n = dnum(h.day), p = PR[i - 1], r = { n, left: Math.max(0, uni(h) - col(h)), done: 0, added: 0 };
+    if (p) { const dU = uni(h) - uni(p), sDrop = Math.max(0, col(p) - col(h)), retired = Math.min(Math.max(0, -dU), sDrop);
+      r.added = Math.max(0, dU) + sDrop - retired; r.done = Math.max(0, paced[n] - paced[dnum(p.day)]); }
+    let from = i ? 0 : null; for (let k = i - 1; k >= 0; k--) if (burn[k].n <= n - 14) { from = k; break; }
+    const span = from == null ? 0 : n - burn[from].n, sum = from == null ? 0 : burn.slice(from + 1).reduce((t, b) => t + b.done, 0) + r.done;
+    r.rate = span >= 7 ? sum / span : null;
+    const raw = r.left <= 0 ? n : r.rate > 0 ? n + Math.ceil(r.left / r.rate) : null, q = burn[i - 1];
+    r.dateN = q && q.dateN != null && r.left < q.left && r.added === 0 ? (raw == null ? q.dateN : Math.min(raw, q.dateN)) : raw;
+    burn.push(r);
+  });
+  const B = burn[burn.length - 1], counted = fromN == null ? 0 : PR.filter((h) => dnum(h.day) > fromN && dnum(h.day) <= lastN).length;
+  const wantN = met ? lastN : B.rate > 0 && counted >= 5 ? B.dateN : null, want = wantN == null ? "TBA" : longDate(wantN);
   /* Sam's compact Phase 1 Dates widget (2026-11-29, #3998): the dates are the stat table's ETA cells, the one bold. */
   const short = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-  const statRow = (k) => d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[k];
-  check("⭐ the Collect Phase 1 date is the 7-day pace rule on the committed series (" + want + "), the Programs row's ETA", txt(statRow(0).querySelector("td.cmf-eta-cell")) === short(wantN)
-    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + want + ", estimated.") >= 0);
+  /* A line read by its name, never its position: S812 (COBIx's audit of Dec 15) put Courses w/ objectives just above
+     Curate ETA. */
+  const statLine = (name) => Array.from(d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")).find((tr) => txt(tr.querySelector("th")) === name);
+  check("⭐ the Collect Phase 1 date is the 14-day burndown on the committed series (" + want + "), the Programs row's ETA; a met target reads its headline day",
+    !!statLine("Programs") && txt(statLine("Programs").querySelector("td.cmf-eta-cell")) === (wantN == null ? "TBA" : short(wantN))
+    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + want + (wantN == null ? ". " : ", estimated.")) >= 0);
   /* PR C2 (Sam, 2026-12-01): the Programs headline is collected (complete plus gaps noted) of the target, the same
      unit the date's "left" counts, so the two agree by construction: target - collected = left. */
   const pair = fmt(collected) + " of " + fmt(target);
   const metWords = "Programs are at their target: " + fmt(collected) + " of " + fmt(last.active) + " Active programs collected";
-  check("⭐ S490: the widget and the Programs card agree on what is left", txt(statRow(0)).indexOf(fmt(left)) >= 0
+  check("⭐ S490: the widget and the Programs card agree on what is left", !!statLine("Programs") && txt(statLine("Programs")).indexOf(fmt(left)) >= 0
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf(met && PM.tail ? metWords : "about " + fmt(left) + " Active programs left") >= 0
     && (!met || !PM.tail || txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("the tail of " + fmt(PM.tail) + " is set aside.") >= 0)
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair, txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) + " | " + pair);
@@ -147,11 +169,11 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("the curator owner trails the held titles' line, never a paragraph of its own", !Array.from(d.querySelectorAll(".cmf-need p")).some((p) => txt(p) === "· a curator")
     && (!heldLine || /held for a person.*· a curator$/.test(txt(heldLine))));
   check("no card carries a fixed tall minimum in the CSS", !/\.cmf-card \{[^}]*min-height:\s*44rem/.test(SRC));
-  check("the Curate ETA reads a date or TBA, never Not dated yet", /^(\w+ \d+, \d{4}|TBA)$/.test(txt(statRow(2).querySelector("td.cmf-eta-cell"))) && !/Not dated yet/.test(txt(d.querySelector(".cmf-eta"))));
+  check("the Curate ETA reads a date or TBA, never Not dated yet", !!statLine("Curate ETA") && /^(\w+ \d+, \d{4}|TBA)$/.test(txt(statLine("Curate ETA").querySelector("td.cmf-eta-cell"))) && !/Not dated yet/.test(txt(d.querySelector(".cmf-eta"))));
 
   // (2) the daily figures live in the line's sidebar (Sam, 2026-11-29: no folded daily tables)
   check("no folded daily table and no table toggle in the widget", !d.querySelector(".cmf-eta details.cmf-tablefold") && !d.querySelector(".cmf-eta .cmf-title-table"));
-  statRow(0).querySelector("th button").click();
+  if (statLine("Programs")) statLine("Programs").querySelector("th button").click();
   const side = d.getElementById("cmf-line"), rows = side ? Array.from(side.querySelectorAll(".cmf-table tbody tr")) : [];
   check("⭐ the Programs row opens its sidebar in the Jobs slot, thirty daily rows ending on the last headline day", side && txt(side.querySelector("h2")) === "Programs" && d.getElementById("cmf-jobs").hasAttribute("hidden")
     && rows.length === 30 && txt(rows[29].querySelector("th")) === new Date(lastN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), rows.length);
