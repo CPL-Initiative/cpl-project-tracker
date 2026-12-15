@@ -193,6 +193,7 @@ FIELDS = {
     "read_at": "shareable", "read_kind": "internal", "slug": "internal", "causes": "internal", "programs_file": "internal", "outcomes_file": "internal", "outline_system": "internal",
     "census_causes": "internal", "census_levers": "internal", "census_basis": "internal",
     "census_programs": "shareable", "census_passing": "shareable", "census_gap": "shareable",
+    "census_collected": "shareable", "census_set_aside": "shareable",
     "objectives_printed": "shareable",
     "cost_usd": "internal", "passed_at_read": "internal", "slo_queue": "internal", "slo_next": "internal", "scout": "internal",
     "spot_check": "internal", "confidence": "shareable",
@@ -397,7 +398,15 @@ def read_live_census(root: str, path: str | None):
     held = set(progs)
     for key in ("collected_with_gaps", "discontinued", "set_aside", "tab_only"):
         held |= {e.get("college") for e in (d.get(key) or {}).get("members") or [] if isinstance(e, dict)}
-    return {"programs": progs, "lever": lever, "written_at": d.get("written_at"), "held": held}
+    # Per college, the programs collected with a gap and those set aside (S811; Sam, 2026-12-14): the Collect bar's
+    # "Not complete yet" splits into still to pass, collected with a gap and set aside.
+    counts = {}
+    for key in ("collected_with_gaps", "set_aside"):
+        n = counts.setdefault(key, {})
+        for e in (d.get(key) or {}).get("members") or []:
+            if isinstance(e, dict) and e.get("college"):
+                n[e["college"]] = n.get(e["college"], 0) + 1
+    return {"programs": progs, "lever": lever, "written_at": d.get("written_at"), "held": held, "counts": counts}
 
 
 def slo_next_of(root: str, colleges: list, live: dict) -> list:
@@ -1222,7 +1231,9 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     unmatched = []
 
     harvested, census = harvest(root)
-    merged, cbasis = merge_census(census, read_live_census(root, census_path), harvested, resolve)
+    live_census = read_live_census(root, census_path)
+    merged, cbasis = merge_census(census, live_census, harvested, resolve)
+    lc_counts = {k: {resolve(n): v for n, v in m.items()} for k, m in ((live_census or {}).get("counts") or {}).items()}
     sidecars = cause_programs(root, {"programs": merged}, harvested, cbasis)
     ccount = {}
     for g in merged:
@@ -1334,6 +1345,10 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
         c["census_programs"] = act if ok else None
         c["census_gap"] = cg if ok else None
         c["census_passing"] = act - cg if ok else None
+        # Not complete yet, split (S811): beside still to pass (census_gap), the collected with a gap and the set aside
+        # the same live census names for the college; null where the census row is not live.
+        c["census_collected"] = ((lc_counts.get("collected_with_gaps") or {}).get(c["id"], 0)) if ok else None
+        c["census_set_aside"] = ((lc_counts.get("set_aside") or {}).get(c["id"], 0)) if ok else None
     on = [c for c in colleges if c.get("census_programs") is not None]
     census_card = {"basis": "live" if on else None, "at": (on[0]["census_basis"] or {}).get("at") if on else None,
                    "colleges": len(on), "programs": sum(c["census_programs"] for c in on),

@@ -396,12 +396,20 @@
         return { n: c.census_programs, pass: c.census_passing, base: "census", label: "gap census, as of " + asOf((c.census_basis && c.census_basis.at) || censusAt) };
       return { n: c.programs, pass: c.passing, base: "read", label: "catalog read, as of " + asOf(c.read_at) };
     }
+    /* Not complete yet, split (Sam, 2026-12-14, relayed in S811): the nightly gap census's three groups for the college,
+       still to pass, collected with a gap noted and set aside for the college to confirm; null where its census row is
+       not live, which reads TBA. The live read and the census are read at different times, so the three can differ
+       from Active less complete by the programs that moved between them; the bar names the census day. */
+    function notDone(c) {
+      if (c.census_gap == null || c.census_collected == null || c.census_set_aside == null) return null;
+      return { still: c.census_gap, collected: c.census_collected, aside: c.census_set_aside };
+    }
     var rows = CM.colleges.map(function (c) {
       var pr = progBase(c);
       return { slug: X.slugOf(c), name: c.name, catalog: X.catalogState(CM, c), outline: X.outlineState(CM, c), nothing: LC ? none(c) : false,
         why: LC && none(c) ? why(c) : "", partial: partOf(c),
         fix: X.stuckFix(c, "catalogs"), year: c.catalog_year || "", programs: pr.n, passing: pr.pass, gap: pr.n != null && pr.pass != null ? pr.n - pr.pass : null,
-        progBase: pr.base, progLabel: pr.label };
+        progBase: pr.base, progLabel: pr.label, notDone: notDone(c) };
     }).sort(function (a, b) { return a.name.localeCompare(b.name); });
     return { cm: CM, raw: D, all: all, catalogs: line("catalogs"), outlines: line("outlines"), catalogsEta: collectEta.doneN, top: best, moved: moved, nothing: nothing, rows: rows,
       notRead: CM.colleges.filter(function (c) { return !c.harvested; }).map(function (c) { return { slug: X.slugOf(c), name: c.name }; }) };
@@ -4534,17 +4542,27 @@
     if (tab === "catalogs" && M.coverage) kids.push(coverageTable(M.coverage, pick));
     if (tab === "catalogs") kids.push(barTable("Catalogs by college", [["College", "34%"], ["Catalog", "26%"], ["Catalog year", "14%"], ["Fix", "26%"]],
       rows.map(function (r) { return el("tr", { "data-college": r.slug }, [name(r), el("td", { text: stateWords(r.catalog) }), el("td", { text: r.year || "TBA" }), el("td", { text: r.fix || "" })]); })));
-    if (tab === "programs") kids.push(barTable("Programs by college", [["College", "40%"], [BAR_PROG_COL, "34%"], ["Not complete yet", "26%"]],
-      rows.map(function (r) {
-        return el("tr", { "data-college": r.slug }, [name(r), el("td", { "data-base": r.progBase, text: r.programs == null ? "TBA" : fmt(r.passing) + " of " + fmt(r.programs) + (r.progBase === "live" ? "" : " (" + r.progLabel + ")") }),
-          el("td", { text: r.gap == null ? "TBA" : fmt(r.gap) })]);
-      })));
+    if (tab === "programs") {
+      /* Not complete yet in three columns (S811): what is left to collect, what is collected with its gap noted, and
+         what is set aside for the college to confirm, each from the nightly gap census; the line above says its day. */
+      var censusMs = C.raw && C.raw.census_live && C.raw.census_live.at ? stampMs(C.raw.census_live.at) : null;
+      kids.push(p([el("strong", { text: "Not complete yet, in three groups. " }), "Still to pass has no collected record yet. Collected with a gap has a record with its gap noted. Set aside is active in the state's curriculum inventory and not printed in the college's current catalog, for the college to confirm. The three come from the nightly gap census" + (censusMs != null ? " of " + shortDay(ptDay(censusMs)) : "") + "."], "cmf-notdone-h"));
+      kids.push(barTable("Programs by college", [["College", "28%"], [BAR_PROG_COL, "24%"], [BAR_NOT_DONE[0], "16%"], [BAR_NOT_DONE[1], "16%"], [BAR_NOT_DONE[2], "16%"]],
+        rows.map(function (r) {
+          var nd = r.notDone;
+          function cell(k, f) { return el("td", { "data-notdone": k, text: nd ? fmt(nd[f]) : "TBA" }); }
+          return el("tr", { "data-college": r.slug }, [name(r), el("td", { "data-base": r.progBase, text: r.programs == null ? "TBA" : fmt(r.passing) + " of " + fmt(r.programs) + (r.progBase === "live" ? "" : " (" + r.progLabel + ")") }),
+            cell("still", "still"), cell("collected", "collected"), cell("aside", "aside")]);
+        })));
+    }
     if (tab === "outlines") kids.push(barTable("Course outlines by college", [["College", "40%"], ["Course outlines", "60%"]],
       rows.map(function (r) { return el("tr", { "data-college": r.slug }, [name(r), el("td", { text: stateWords(r.outline) + (r.nothing ? "; nothing loaded: " + r.why : "") + (r.partial ? "; " + r.partial : "") })]); })));
     return kids;
   }
   /* The column names its base: the live read's Active programs complete; a cell on another base says its own. */
   var BAR_PROG_COL = "Active programs complete, live read";
+  /* Not complete yet's three groups, in the order a program moves out of them (S811). */
+  var BAR_NOT_DONE = ["Still to pass", "Collected with a gap", "Set aside"];
   /* College Data Collection's own college list, drawn by commons_data.js into this tab (Sam, 2026-12-04, 7:30 AM PT:
      "Show its college list rows in the Commons bottom bar"): the same columns, order, search and rows that open in
      place, and a college's name opens its panel beside the view. Above it, its ETA widgets (collapsed on every open)
@@ -5825,7 +5843,7 @@
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
-    BAR_TABS: BAR_TABS, BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL };
+    BAR_TABS: BAR_TABS, BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL, BAR_NOT_DONE: BAR_NOT_DONE };
   /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
   window.CPL_COMMONS_FRONT.foldlook = { FOLDLOOK: FOLDLOOK, key: foldlookKey, split: foldlookSplit, acts: foldlookActs, live: foldlookLive, read: foldlookRead,
     merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
