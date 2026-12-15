@@ -186,7 +186,7 @@ const draftReads = (m) => m.calls.filter((c) => /cpl_library_drafts/.test(c.url)
     check("G: ⭐ Seen by offers All Colleges once the migration has applied", seen.indexOf("All Colleges") >= 0, JSON.stringify(seen));
     check("I: ⭐ Made by is its own field, beside Made for", !!m.doc.getElementById("le-madeby") && !!m.doc.getElementById("le-forkind"));
     // Group reads Part of a set of documents in Details since the Team Library mock (Sam, 2026-12-13).
-    check("I: ⭐ the group field reads Part of a set of documents and offers the sets in use (its list, not a paragraph naming them)", /^Part of a set of documents$/.test(m.doc.querySelector('label[for="le-project"]').textContent) &&
+    check("I: ⭐ the group field reads Part of a set of documents and offers the sets in use (its list, not a paragraph naming them)", /^Part of a set of documents:$/.test(m.doc.querySelector('label[for="le-project"]').textContent) &&
       !!m.doc.querySelector('#lib-projects option[value="CPL Training Modules"]') && m.doc.getElementById("le-project").getAttribute("list") === "lib-projects");
     // The KB choice left the Details form (Sam, 2026-12-13); Start and the Cards' Edit keep their own.
     check("I: ⭐ the Details form carries no KB choice", !m.doc.getElementById("le-knowledge") && !m.doc.getElementById("le-kbnote"));

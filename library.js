@@ -1067,6 +1067,44 @@
       R + " .lib-track li.done{border-top-color:var(--lib-primary);color:var(--text-strong);}",
       R + " .lib-track li.now{border-top-color:var(--lib-primary);border-top-width:6px;color:var(--text-strong);font-weight:700;}",
       R + " .lib-stepnow{display:block;font-weight:400;color:var(--text-muted);}",
+      // ── Mock 2 (Sam's answers, 2026-12-15) ──
+      // Published says where (note 5).
+      R + " .lib-stepwhere{display:block;font-size:inherit;font-weight:400;color:var(--text-muted);}",
+      // One fact a line, a label and its value in one typeface, size and color (note 7); labels in sentence case (note 9).
+      // The label column is the same width in every group. Five things keep their own look: the title, an underlined
+      // word, the step now in bold, a box that takes typing, and the Team only tag.
+      R + " .lib-side{--lib-lab:min(42%,13rem);}",
+      R + " .lib-side dl.lib-facts{display:grid;grid-template-columns:var(--lib-lab) minmax(0,1fr);gap:6px 12px;margin:0;align-items:baseline;}",
+      R + " .lib-side dl.lib-facts dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-width:0;overflow-wrap:anywhere;}",
+      R + " .lib-side dl.lib-facts dt," + R + " .lib-side dl.lib-facts dd," + R + " .lib-side .lib-detrow dt," + R + " .lib-side .lib-detrow dt label," +
+        R + " .lib-side .lib-detfor .lib-field > label," + R + " .lib-side .lib-rec dt," + R + " .lib-side .lib-rec dd," + R + " .lib-side .lib-dirty label" +
+        "{font:inherit;font-size:.95rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-body);padding:0;}",
+      R + " .lib-side dl.lib-status{margin-top:12px;}",
+      // The groups: a thin line between them and no section labels (note 11).
+      R + " .lib-side .lib-grp," + R + " .lib-side .lib-details," + R + " .lib-side .lib-recgrp{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}",
+      R + " .lib-side .lib-grp > * + *{margin-top:8px;}",
+      // The form in the same two columns; Seen by, the Public Library question and Made for, then the set, tags and
+      // Made by, then Record status, the link and Template, each group after a thin line.
+      R + " .lib-side .lib-details dl.lib-dets{grid-template-columns:minmax(0,1fr);gap:10px;}",
+      R + " .lib-side .lib-detrow:not(.lib-detfor)," + R + " .lib-side .lib-detfor .lib-field{display:grid;grid-template-columns:var(--lib-lab) minmax(0,1fr);gap:4px 12px;align-items:baseline;}",
+      R + " .lib-side .lib-detrow.lib-dettpl > dt{display:none;}",
+      R + " .lib-side .lib-detrow.lib-dettpl > dd{grid-column:1/-1;}",
+      R + " .lib-side .lib-detrow.lib-grpstart{margin-top:4px;padding-top:12px;border-top:1px solid var(--border);}",
+      // The Public Library question on one line with its answer and the word that changes it (note 10).
+      R + " .lib-side .lib-detrow.lib-oneline > dd{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;}",
+      R + " .lib-side .lib-detrow.lib-oneline .lib-lockask{flex:1 1 100%;}",
+      // Save and Cancel in a bottom row outside the scroller, so they stay in sight (note 13).
+      R + " .lib-side .lib-sfoot{flex:0 0 auto;margin:0;max-width:none;padding:10px 14px;border-top:1px solid var(--border);background:var(--surface-opaque);}",
+      R + " .lib-side .lib-sfoot .lib-field{display:grid;grid-template-columns:var(--lib-lab) minmax(0,1fr);gap:4px 12px;align-items:baseline;}",
+      // Ask Sierra's button sits fixed in the window's bottom right corner, over this row's right end (the scroller
+      // had bottom padding to scroll clear of it; a row that stays in sight cannot). While the button shows, Save,
+      // Cancel and their note keep to its left.
+      "html.sbar-chip-on " + R + " .lib-side .lib-sfoot .lib-bwords{padding-right:150px;}",
+      // The handle is in sight at rest (note 15): a short bar on the sidebar's inner edge, a 3:1 mark on the surface.
+      R + " .lib-sgrip{position:relative;}",
+      R + " .lib-sgrip::before{content:\"\";position:absolute;left:3px;top:50%;width:4px;height:56px;margin-top:-28px;border-radius:2px;background:var(--text-muted);}",
+      R + " .lib-sgrip:hover::before," + R + " .lib-sgrip:focus-visible::before{background:var(--lib-primary);}",
+      "@media (max-width:420px){" + R + " .lib-side dl.lib-facts," + R + " .lib-side .lib-detrow:not(.lib-detfor)," + R + " .lib-side .lib-detfor .lib-field," + R + " .lib-side .lib-sfoot .lib-field{grid-template-columns:minmax(0,1fr);gap:2px 0;}}",
       // The draft under the list, in the list's column.
       R + " .lib-draftsec{margin-top:18px;border:1px solid var(--border);border-top:2px solid var(--lib-primary);border-radius:0 0 8px 8px;padding:0 0 16px;}",
       R + " .lib-dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 16px;background:var(--lib-head-bg);}",
@@ -1091,7 +1129,8 @@
       // Below 900px the sidebar covers the list; below 560px it fills the screen and the grip goes.
       "@media (max-width:899px){" + R + " .lib-bbar.lib-side{position:fixed;top:0;right:0;bottom:0;z-index:900;height:auto;max-height:none;margin:0;" +
         "width:min(var(--lib-side-w,440px),calc(100vw - 12px));max-width:calc(100vw - 12px);box-shadow:-12px 0 32px color-mix(in srgb,var(--text-strong) 16%,transparent);}}",
-      "@media (max-width:560px){" + R + " .lib-bbar.lib-side{width:100vw;max-width:100vw;left:0;}" + R + " .lib-sgrip{display:none;}" + R + " .lib-rec{grid-template-columns:minmax(0,1fr);}}",
+      // The sidebar keeps its Close on a phone (mock 2 note 4): no Back to list stands in for it there.
+      "@media (max-width:560px){" + R + " .lib-bbar.lib-side{width:100vw;max-width:100vw;left:0;}" + R + " .lib-sgrip{display:none;}" + R + " .lib-side .lib-closeword{display:inline;}" + R + " .lib-rec{grid-template-columns:minmax(0,1fr);}}",
       // ── The list and top (the Team Library mock, Sam, 2026-12-13) ──
       // One type style: the sans the site sets for body text, on every heading, title and control in the root.
       R + "{font-family:'Source Sans 3',Arial,sans-serif;}",
@@ -1413,7 +1452,7 @@
     // Details.
     var top = inPlace ? [rows[0], ["Based on", sourceList(r).length ? srcListHtml(sourceList(r)) : "Not recorded."],
       ["Accessibility", esc(accessWords(r))], ["Added and edited", esc(addedWords(r))]] : null;
-    var html = inPlace ? '<dl class="lib-rec">' + dl(top) + '</dl><details class="lib-moredet"><summary>More Details</summary><dl>' + dl(rows.slice(1)) : "<dl>" + dl(rows);
+    var html = inPlace ? '<dl class="lib-rec">' + dl(top) + '</dl><details class="lib-moredet"><summary>More details</summary><dl>' + dl(rows.slice(1)) : "<dl>" + dl(rows);
     var vs = Array.isArray(r.versions) ? r.versions : [];
     var hist = state.repCfg ? versionHistory(r) : "";
     if (hist) html += "<dt>" + esc(RW("history_heading")) + "</dt><dd>" + hist + "</dd>";
@@ -5281,7 +5320,8 @@
     if (rs === "ready") return "Draft to review";
     if (r.status === "requested") return "Requested";
     if (rs === "approved") return "Replacing the public copy";
-    if (rs === "waiting") return draftsHere(r) ? "Changes asked; make the draft" : "Changes asked; a session makes it";
+    // Who is doing what (mock 2 note 6): a piece the page drafts waits on a press; any other is drafted by COBI's run.
+    if (rs === "waiting") return draftsHere(r) ? "Changes asked. Make the new draft." : "Changes asked. COBI is making the new draft.";
     if (r.refresh_note) return "Changes to make";
     if (r.remediation === "in_remediation") return "In remediation";
     if (r.remediation === "remediated" && !r.url) return "Remediated; file it";
@@ -5319,6 +5359,7 @@
   // filed) comes first.
   function nextStepWord(r) {
     var stands = standsWord(r), at = trackStep(r);
+    if (regenState(r) === "waiting" && !draftsHere(r)) return "Wait for the new draft";
     if (stands && stands !== "Requested" && stands !== "Draft to review") return stands;
     if (at === 0) return "Make the draft";
     if (at === 1) return "Drafting now";
@@ -5372,31 +5413,46 @@
     if (trackStep(r) === 1) return "Drafting";
     return standsWord(r) || statusWord(r);
   }
+  // One fact a line (mock 2 note 7, Sam's answer of 2026-12-15): a label and its value share one typeface, size and
+  // color, the label column the same width in every group.
+  function fact(label, html) { return "<dt>" + label + " </dt><dd>" + html + "</dd>"; }
+  // Shared drive (mock 2 note 8, Sam's answer): the copy on the team's drive, or No copy yet. The words Save a copy to a
+  // shared drive open what File it opened (paste the link of the copy), and show only where File it showed; the folder
+  // chooser (note 16) waits on a drive connection COBI does not have yet.
+  function driveFact(r) {
+    var has = r.home === "drive" && /^https:\/\//.test(r.url || "");
+    var val = has ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(homeOf(r).label) + "</a>" : "No copy yet";
+    var can = !(r.url || draftsOnCard(r));
+    return fact("Shared drive:", val + (can ? word("data-file", r.id, "Save a copy to a shared drive", false, ": " + r.title) : "") +
+      '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span>');
+  }
   function panelCard(r, noState) {
-    // The sidebar's cleanup (Sam, 2026-12-15): the kind and the group sit, labeled, in the line above (metaLine); the
-    // status shows once, as Status:, in step with the tracker; Seen by is edited in Details below, so no chip repeats it;
-    // the brief is for a piece with no draft yet.
-    var kicker = [fmtDate(r.made_on)];
-    if (r.version) kicker.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
-    var size = sizeWord(r), fl = cardFlags(r), rs = regenState(r);
-    var words = r.url || draftsOnCard(r) ? "" : word("data-file", r.id, "File it", r.remediation === "remediated");
+    // The sidebar (mock 2, Sam's answers of 2026-12-15): the tracker and one Status line; then one fact a line (Kind,
+    // Group, Made for, Last edited, Version, Size, Shared drive); then the form. No section labels: a thin line
+    // separates the groups (note 11). Seen by is edited in the form, so no chip repeats it; the Public Library tag on
+    // the title says what the chip said; the brief is for a piece with no draft yet.
+    var size = sizeWord(r), fl = cardFlags(r).filter(function (f) { return f !== "not_filed"; }), rs = regenState(r);
+    var words = "";
     if (r.status === "requested" && trackStep(r) < 2 && rs !== "ready") words += word("data-brief", r.id, state.briefShown[r.id] ? "Copied. Copy again" : "Copy the brief", true);
     // Revise (Sam, 2026-12-15: "repurposing the Start or Make the draft button into a Revise button once the draft has
     // been created"): while the draft is open under the list, its next steps sit there, so the sidebar keeps the one
     // filled button that opens What to change for the draft.
     var revise = noState && rs === "ready" && !(state.cardBox && state.cardBox.id === r.id)
       ? '<div class="lib-next"><button type="button" class="lib-btn primary" data-revise="' + esc(r.id) + '">Revise<span class="lib-vh"> ' + esc(r.title) + "</span></button></div>" : "";
-    var chips = (r.public_listed ? chip("In the public library") : "") + (r.home === "not_filed" ? "" : chip(homeOf(r).label));
+    var ver = r.version ? (/^\d+$/.test(r.version) ? "Version " + r.version : r.version) : "";
+    var madeFor = r.for_kind ? forKindWord(r) + (r.for_name ? ", " + r.for_name : "") : "Not set";
+    var facts = fact("Kind:", esc(kindWord(r) || "Not set")) + fact("Group:", esc(groupedWord(r))) + fact("Made for:", esc(madeFor)) +
+      (modified(r) ? fact("Last edited:", esc(fmtDate(modified(r).slice(0, 10)))) : "") + (ver ? fact("Version:", esc(ver)) : "") +
+      (size ? fact("Size:", esc(size)) : "") + driveFact(r);
     // The bar's head names the piece; this heading carries the outline (h2 the tab, h3 the piece, h4 its parts).
     return '<div class="lib-pcard" id="lib-t-' + esc(r.id) + '"><h3 class="lib-vh">' + esc(r.title) + "</h3>" +
-      '<p class="lib-line lib-status">Status: ' + esc(statusLine(r)) + "</p>" + revise +
-      (kicker.filter(Boolean).length || size ? '<p class="lib-kicker">' + esc(kicker.filter(Boolean).join(" · ")) + (size ? (kicker.filter(Boolean).length ? " · " : "") + esc(size) : "") + "</p>" : "") +
-      (r.for_kind ? '<p class="lib-for">Made for <b>' + esc(forKindWord(r)) + "</b>" + (r.for_name ? " · For <b>" + esc(r.for_name) + "</b>" : "") + "</p>" : "") +
-      (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
-      (chips ? '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" : "") + waitLine(r) +
+      '<dl class="lib-facts lib-status">' + fact("Status:", esc(statusLine(r))) + "</dl>" + revise +
+      '<div class="lib-grp">' + (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
+      '<dl class="lib-facts">' + facts + "</dl>" + waitLine(r) +
       (fl.length ? '<ul class="lib-flags" aria-label="Needs attention">' + fl.map(function (f) { return "<li>" + esc(flagText(f, r)) + "</li>"; }).join("") + "</ul>" : "") +
-      (words ? '<div class="lib-next">' + words + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></div>' : "") +
+      (words ? '<div class="lib-next">' + words + "</div>" : "") +
       (r.status === "requested" && state.briefShown[r.id] ? '<label class="lib-vh" for="lib-b-' + esc(r.id) + '">The brief to paste into a new session</label><textarea class="lib-brief" id="lib-b-' + esc(r.id) + '" readonly>' + esc(briefText(r)) + "</textarea>" : "") +
+      "</div>" +
       // While the draft is open under the list, its next steps sit under it there (the Team Library mock, 2026-12-13).
       (noState ? "" : stateBlock(r)) +
       '<div class="lib-details" id="lib-d-' + esc(r.id) + '">' + detailsSection(r) + "</div></div>";
@@ -5416,8 +5472,8 @@
       return "<li><span>" + esc(k) + '</span><button type="button" class="lib-word" data-kwdel="' + n + '">Remove<span class="lib-vh"> ' + esc(k) + "</span></button></li>";
     }).join("") + "</ul>" : "";
   }
-  function detRow(label, forId, html, wide) {
-    return '<div class="lib-detrow' + (wide ? " wide" : "") + '"><dt>' + (forId ? '<label for="' + forId + '">' + label + "</label>" : label) + "</dt><dd>" + html + "</dd></div>";
+  function detRow(label, forId, html, wide, cls) {
+    return '<div class="lib-detrow' + (wide ? " wide" : "") + (cls ? " " + cls : "") + '"><dt>' + (forId ? '<label for="' + forId + '">' + label + "</label>" : label) + "</dt><dd>" + html + "</dd></div>";
   }
   function detailsSection(r) {
     var ask = state.retireAsk === r.id;
@@ -5426,36 +5482,43 @@
     // documents; the tag box; Made by. Then Status, the file's link and Template, which the record still needs. The
     // Knowledge Base choice is gone from the form (the record keeps whatever it holds).
     var fields =
-      detRow("Seen by", "le-seen", '<select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select>") +
-      (lockReady() ? detRow(LOCK_Q, null, lockCtl(r)) : "") +
-      '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made specifically for</dt><dd>' + forFields("le", r, "Made specifically for") + "</dd></div>" +
-      detRow("Part of a set of documents", "le-project", groupInput("le", r.project || "", true)) +
-      detRow("Add a tag that helps Sierra and the team find it", "le-kwadd",
+      // Mock 2 (Sam's answers, 2026-12-15): labels in sentence case, one look with their values; the Public Library
+      // question on one line with its answer and the word that changes it (note 10); a thin line, never a section
+      // label, between the groups (note 11); the box that sets the record's status is Record status (note 12).
+      detRow("Seen by:", "le-seen", '<select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select>") +
+      (lockReady() ? detRow(LOCK_Q, null, lockCtl(r), false, "lib-oneline") : "") +
+      '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made specifically for</dt><dd>' + forFields("le", r, "Made specifically for:") + "</dd></div>" +
+      detRow("Part of a set of documents:", "le-project", groupInput("le", r.project || "", true), false, "lib-grpstart") +
+      detRow("Tags:", "le-kwadd",
         '<span class="lib-kwline"><input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="Type a tag, then press Add" aria-describedby="le-kw-h">' +
         // An Add word beside the box (Sam, 2026-12-15: "it wasn't clear that i should do that. need an add button").
         '<button type="button" class="lib-word lib-kwaddbtn" data-kwaddbtn="1">Add</button></span>' +
-        '<span class="lib-hint" id="le-kw-h">Add, Enter or a comma adds it. Up to ' + KW_MAX + " tags. Sierra also matches the title and whom it was made for.</span>" +
+        '<span class="lib-hint" id="le-kw-h">A tag helps Sierra and the team find it. Add, Enter or a comma adds it. Up to ' + KW_MAX + " tags. Sierra also matches the title and whom it was made for.</span>" +
         '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
         '<div id="le-kwpick">' + kwPickHtml(r) + "</div>", true) +
-      detRow("Made by", "le-madeby", madeByInput("le", r.made_by || "")) +
-      detRow("Status", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || "")) +
+      detRow("Made by:", "le-madeby", madeByInput("le", r.made_by || "")) +
+      detRow("Record status:", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || ""), false, "lib-grpstart") +
       // Link to the file (Sam, 2026-12-12, item 15): a piece Claude drafts on its card takes its address when it is
       // published, so it shows no box; a piece made elsewhere keeps the box.
       (r.url
-        ? detRow("Link to the file", "le-url", '<input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) + '"><span class="lib-hint" id="le-url-h">' + esc(RW("edit_link_note")) + "</span>", true)
+        ? detRow("Link to the file:", "le-url", '<input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) + '"><span class="lib-hint" id="le-url-h">' + esc(RW("edit_link_note")) + "</span>", true)
         : draftsOnCard(r) ? ""
-        : detRow("Link to the file", "le-url", '<input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/...">', true)) +
+        : detRow("Link to the file:", "le-url", '<input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/...">', true)) +
       (publishingReady() ? '<div class="lib-detrow wide lib-dettpl"><dt class="lib-vh">Template</dt><dd>' + templateFields("le", r) + "</dd></div>" : "");
     var acts = (r.public_listed ? barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
       (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
       word("data-fromit", r.id, "Start something new from it") +
       (ask ? '<span>' + esc(deleteAsk(r)) + '</span>' + barWord("data-retireyes", r.id, "Delete", r.title) + barWord("data-retireno", "1", "Keep it")
         : barWord("data-retire", r.id, "Delete", r.title));
-    return '<form class="lib-detform" data-editform="' + esc(r.id) + '" novalidate><dl class="lib-dets">' + fields + "</dl>" +
-      '<div class="lib-dirty" id="le-dirty" hidden><div class="lib-field"><label for="le-by">Your name</label><input id="le-by" type="text" required autocomplete="name" value="' + esc(storedAuthor()) + '"></div>' +
-      '<div class="lib-bwords"><button type="submit" class="lib-btn primary" id="le-save"' + (state.busy ? " disabled" : "") + ">Save</button>" + barWord("data-detcancel", r.id, "Cancel") +
-      '<span class="lib-hint">Each change keeps the record as it was in the history, so it can be undone.</span></div></div></form>' +
-      '<div class="lib-bwords lib-detacts">' + acts + "</div>" + '<h4 class="lib-dethead">The record</h4>' + detailsList(r, true);
+    return '<form class="lib-detform" id="le-form" data-editform="' + esc(r.id) + '" novalidate><dl class="lib-dets">' + fields + "</dl></form>" +
+      '<div class="lib-bwords lib-detacts">' + acts + "</div>" + '<div class="lib-recgrp">' + detailsList(r, true) + "</div>";
+  }
+  // Save and Cancel sit in the sidebar's bottom row, outside the scroller, so they stay in sight; they show only once a
+  // field differs from the record (mock 2 note 13). They belong to the form by its id.
+  function detFootHtml(r) {
+    return '<div class="lib-dirty lib-sfoot" id="le-dirty" hidden><div class="lib-field"><label for="le-by">Your name</label><input id="le-by" form="le-form" type="text" required autocomplete="name" value="' + esc(storedAuthor()) + '"></div>' +
+      '<div class="lib-bwords"><button type="submit" form="le-form" class="lib-btn primary" id="le-save"' + (state.busy ? " disabled" : "") + ">Save</button>" + barWord("data-detcancel", r.id, "Cancel") +
+      '<span class="lib-hint">Each change keeps the record as it was in the history, so it can be undone.</span></div></div>';
   }
   // Save and Cancel show only once a Details field differs from the record (Your name and the keyword box aside).
   function detDirty() {
@@ -5734,7 +5797,7 @@
     return id;
   }
   function copyCtl(r, where) {
-    return '<span class="lib-copywrap"><button type="button" class="lib-copy" data-barcopy="' + esc(r.id) + '" id="lib-copy-' + where + '">' + (where === "bar" ? "Copy link to this view" : "Copy link") + "</button>" +
+    return '<span class="lib-copywrap"><button type="button" class="lib-copy" data-barcopy="' + esc(r.id) + '" id="lib-copy-' + where + '">' + "Copy link" + "</button>" +
       '<span class="lib-toast" role="status" id="lib-toast-' + where + '"></span></span>';
   }
   function barCopy(btn) {
@@ -5807,7 +5870,7 @@
     }
     if (state.drafting === r.id) return progressHtml("redraft", 1, "<p>Claude is drafting it now; this takes about a minute.</p>");
     return progressHtml("redraft", 0, "<p>" + (draftsHere(r) ? "Make the draft, below, makes it right here in about a minute."
-      : "A session redrafts it from the request; this bar moves on when the draft is on the record.") + "</p>");
+      : "COBI is making the new draft from the request; this bar moves on when the draft is on the record.") + "</p>");
   }
   // The Publish step: every field filled in from the record, every field editable, then a preview, the safety box,
   // Publish and Cancel. Publish runs today's path: cpl_library_set_public() when its check has passed, else the piece
@@ -6182,7 +6245,8 @@
   }
   function setSideW(w) { state.sideW = w == null ? null : sideClamp(w); paintSideW(); }
   // The four steps a piece moves through, the one it is at marked by a word and aria-current, never by color alone.
-  var TRACK = ["Requested", "Drafting", "Review", "Public"];
+  // The last step reads Published, and the line under it says where (mock 2 note 5, Sam's answers of 2026-12-15).
+  var TRACK = ["Requested", "Drafting", "Review", "Published"];
   function trackStep(r) {
     var rs = regenState(r);
     if (state.drafting === r.id || (state.draftJob && state.draftJob.id === r.id)) return 1;
@@ -6193,10 +6257,13 @@
   }
   function trackerHtml(r) {
     var at = trackStep(r);
+    var whereLine = function () {
+      return '<small class="lib-stepwhere">' + (at === 3 ? (r.public_listed ? "in the Public Library" : "in the Team Library") : "Team or Public Library") + "</small>";
+    };
     return '<ol class="lib-track" aria-label="Where ' + esc(r.title) + ' stands">' + TRACK.map(function (w, i) {
       // At Review the marker reads Ready for (Sam, 2026-12-15: "Now should be something like Ready").
-      return i === at ? '<li class="now" aria-current="step"><span class="lib-stepnow">' + (i === 2 ? "Ready for" : "Now") + "</span>" + esc(w) + "</li>"
-        : '<li' + (i < at ? ' class="done"' : "") + ">" + esc(w) + '<span class="lib-vh">' + (i < at ? ", done" : ", to come") + "</span></li>";
+      return i === at ? '<li class="now" aria-current="step"><span class="lib-stepnow">' + (i === 2 ? "Ready for" : "Now") + "</span>" + esc(w) + (i === 3 ? whereLine() : "") + "</li>"
+        : '<li' + (i < at ? ' class="done"' : "") + ">" + esc(w) + '<span class="lib-vh">' + (i < at ? ", done" : ", to come") + "</span>" + (i === 3 ? whereLine() : "") + "</li>";
     }).join("") + "</ol>";
   }
   // ── The Guide (the Team Library mock, Sam, 2026-12-13) ──
@@ -6219,7 +6286,7 @@
           step("Requested", "Press Start a New Document, give the piece a title, and paste or drop what it is based on. Answer the questions it asks first: whether it can go in the Public Library (choose team only for anything sensitive; a team-only piece cannot be published until someone allows it), Keep the document's words as written (for contracts, regulations, memos and quotes) and Include a quiz (a short Take a Quiz section at the end).") +
           step("Drafting", "Press Make the draft. Claude writes the page a part at a time, and a bar shows the time left. Keep the tab open until the draft is stored.") +
           step("Review", "Open the draft to read it under the list. Ask for changes to fix anything: click a common fix or say it in your own words, and Claude drafts the changes on top in about a minute. Every earlier draft stays in the record.") +
-          step("Public", "Publish to Internal Library gives the piece its own address for the team. Publish to Public Library lists it where anyone can find it and Sierra can link it.") +
+          step("Published", "Publish to Internal Library gives the piece its own address for the team. Publish to Public Library lists it where anyone can find it and Sierra can link it.") +
         "</ol>" +
         "<h4>Accessibility</h4>" +
         "<p>Claude checks the accessibility of every piece it drafts. The Public Library lists a piece once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Take off the Public Library takes a piece off the Public Library and leaves it in the Library.</p>" +
@@ -6250,10 +6317,10 @@
         '<div class="lib-bacts">' + (mode === "view" || mode === "draft" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, newestDraft(r) && !newestDraft(r).page ? "Open the published page" : "Open full page", "of " + r.title) : "") : "") +
         '<span class="lib-closeword">' + barWord("data-barclose", r.id, "Close", "the sidebar for " + r.title) + "</span></div></div>" +
       // The team-only note is gone from the sidebar (Sam, 2026-12-15); the Team only tag on the title says it.
-      '<div class="lib-bbody">' + trackerHtml(r) + metaLine(r, true, mode === "view" || mode === "draft") + own +
+      '<div class="lib-bbody">' + trackerHtml(r) + (mode === "view" || mode === "draft" ? "" : metaLine(r, true, true)) + own +
         (mode === "draft" ? "" : publishProgress(r) + redraftProgress(r)) +
         (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : mode === "takeoff" ? takeoffPanel(r) : "") +
-        (mode === "view" || mode === "draft" ? panelCard(r, dnext) : "") + "</div></div></aside>";
+        (mode === "view" || mode === "draft" ? panelCard(r, dnext) : "") + "</div>" + (mode === "view" || mode === "draft" ? detFootHtml(r) : "") + "</div></aside>";
   }
   // The draft opens in a section under the list, in the list's column: the list shrinks to a short window above it and
   // the sidebar stays beside both at full height (never a bar of its own). Under the draft, its next steps: Publish to

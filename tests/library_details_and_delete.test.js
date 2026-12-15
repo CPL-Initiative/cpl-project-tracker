@@ -86,9 +86,10 @@ function load() {
       JSON.stringify(m.writes).slice(0, 300) + " " + ((doc.querySelector(".lib-msg") || {}).textContent || ""));
     m.writes.length = 0;
   }
-  const rec = doc.querySelector(".lib-dethead");
+  // Mock 2 note 11 (Sam's answer, 2026-12-15): no section label; a thin line sets the record apart.
+  const rec = doc.querySelector(".lib-recgrp");
   const recText = doc.querySelector(".lib-details").textContent;
-  check("the record has its own heading, and an empty fact is one line", !!rec && rec.textContent === "The record" && /Not recorded yet/.test(recText) && !/ApprovedNone recorded/.test(recText), recText.slice(recText.indexOf("The record"), recText.indexOf("The record") + 300));
+  check("the record sits in its own group with no heading, and an empty fact is one line", !!rec && !doc.querySelector(".lib-dethead") && !/The record/.test(recText) && /Not recorded yet/.test(rec.textContent) && !/ApprovedNone recorded/.test(recText), rec ? rec.textContent.slice(0, 300) : "no group");
 
   // Delete, a team-only piece: one PATCH, no unlisting.
   click(m.w, doc.querySelector('.lib-detacts [data-retire="a2"]')); await settle();
