@@ -1,0 +1,59 @@
+{
+ "at": "2026-12-15T15:48:20Z",
+ "run_id": "49579801225",
+ "rows": 37,
+ "by_status": {
+  "Published": 37
+ },
+ "before": 37,
+ "after": 37,
+ "changes": [
+  {
+   "k": "(order)",
+   "action": "reordered",
+   "why": "the order set in the manager",
+   "order": [
+    "rocio",
+    "brody",
+    "valencia",
+    "matthewm",
+    "christian",
+    "luis",
+    "sierra",
+    "ismael",
+    "koa",
+    "randy",
+    "nadine",
+    "corey",
+    "santiagojr",
+    "april",
+    "jorge",
+    "marth",
+    "santiagosr",
+    "brandon",
+    "johnn",
+    "garet",
+    "haley",
+    "matthewh",
+    "kevin",
+    "david",
+    "eric",
+    "connor",
+    "julio",
+    "josias",
+    "joey",
+    "darrell",
+    "mauricio",
+    "harold",
+    "johnr",
+    "jason",
+    "juan",
+    "doron",
+    "perry"
+   ]
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}
