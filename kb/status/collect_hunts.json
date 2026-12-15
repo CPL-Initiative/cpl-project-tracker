@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 318,
-  "frees": 30031,
+  "frees": 30232,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 30031,
+   "courses": 30232,
    "credentials": 881,
    "other": 6304,
    "programs": 2296
@@ -24,7 +24,7 @@
    },
    "outline_source": {
     "rows": 22,
-    "frees": 15871
+    "frees": 16072
    },
    "programs_source_stale": {
     "rows": 1,
@@ -1005,6 +1005,34 @@
    "key": "outline_reread|Cerritos College"
   },
   {
+   "kind": "outline_source",
+   "college": "Skyline College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-12-14",
+   "path_state": "none_found",
+   "frees": {
+    "n": 563,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-21",
+   "owner": "COBI (the source hunt: nothing public found yet)",
+   "pillar": "Collect",
+   "examples": [
+    "ACTG 100",
+    "ACTG 121",
+    "ACTG 131"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Skyline College"
+  },
+  {
    "kind": "outline_source_found",
    "college": "Imperial Valley College",
    "source": "Course outlines, https://imperial.simplesyllabus.com (tenant probe, Courses Dec 8) ; https://imperial.curriqunet.com/ (census)",
@@ -1147,34 +1175,6 @@
   },
   {
    "kind": "outline_source",
-   "college": "Skyline College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-14",
-   "path_state": "none_found",
-   "frees": {
-    "n": 484,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-21",
-   "owner": "COBI (the source hunt: nothing public found yet)",
-   "pillar": "Collect",
-   "examples": [
-    "ACTG 100",
-    "ACTG 121",
-    "ACTG 131"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Skyline College"
-  },
-  {
-   "kind": "outline_source",
    "college": "Madera College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
@@ -1200,6 +1200,34 @@
     "No source"
    ],
    "key": "outline_source|Madera College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Cañada College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-12-14",
+   "path_state": "none_found",
+   "frees": {
+    "n": 475,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-21",
+   "owner": "COBI (the source hunt: nothing public found yet)",
+   "pillar": "Collect",
+   "examples": [
+    "ACTG 100",
+    "ACTG 121",
+    "ACTG 131"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Cañada College"
   },
   {
    "kind": "outline_reread",
@@ -1469,34 +1497,6 @@
    "from": "S803n night run, the 12:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
    "recheck_on": "2026-12-17"
-  },
-  {
-   "kind": "outline_source",
-   "college": "Cañada College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-14",
-   "path_state": "none_found",
-   "frees": {
-    "n": 353,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-21",
-   "owner": "COBI (the source hunt: nothing public found yet)",
-   "pillar": "Collect",
-   "examples": [
-    "ACTG 100",
-    "ACTG 121",
-    "ACTG 131"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Cañada College"
   },
   {
    "kind": "outline_verdict",
