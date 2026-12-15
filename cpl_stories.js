@@ -1499,7 +1499,7 @@
       (dirty ? '<button type="button" class="cst-w" data-act="undo">Undo edits</button> ' : "") +
       '<button type="button" class="cst-w" data-act="close">Close</button></span>' + actsHtml("top") +
       '<p class="cst-hint cst-sync">' + (state.isNew ? "Save once to start; after that, edits save themselves." : "Edits save themselves as you type.") +
-      " Publish and Hide reach the public pages when the Stories sync runs.</p></div>";
+      " Publish, Hide and edits to a story already public reach the public pages at the next Stories sync.</p></div>";
     if (state.msg) h += '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>";
     h += '<p class="cst-hint">Permission: ' + esc(consentWord(d.consent)) + (d.updated_at ? ". Last saved " + esc(stamp(d.updated_at)) : ". Not saved yet") + ".</p>";
 
