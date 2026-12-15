@@ -679,7 +679,7 @@ the Trust-Card auditor and the CID/CIDx pathway: [`mid_lifecycle`](docs/referenc
 > `stacked_roadmap_cell`: [`lanes/README.md`](docs/reference/lanes/README.md).
 
 > **Anything waiting on Sam is a card on the standing sheet**
-> ([Sheet 200](https://claude.ai/artifact/5ShC7pGgNuz9bJUhkdsc8Y), 2026-11-15; one card waits on Sam). An answer
+> ([Sheet 201](https://claude.ai/artifact/FXuX9xzXfgqKh6uytygjwz), 2026-12-12; no card waits on Sam). An answer
 > changes its lane's marker in one PR (`CPLBrain/decision-sheets/decision_sheets.md`).
 
 | Phase | What | Status |

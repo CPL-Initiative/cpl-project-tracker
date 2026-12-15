@@ -17863,7 +17863,7 @@
      ],
      "title": "Data sources: the register of datasets that could fill a Commons gap",
      "type": null,
-     "updated": "2026-11-26"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-30",
@@ -18234,7 +18234,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 763,
+   "count": 764,
    "docs": [
     {
      "created": "2026-12-15",
@@ -18247,6 +18247,20 @@
       "session-815"
      ],
      "title": "Session 815 handoff (from SkyTurnstone, S814, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 814,
+     "path": "docs/session_814_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-814"
+     ],
+     "title": "Session 814 handoff (from SkyKnot, S813, Dec 15, 2026)",
      "type": null,
      "updated": ""
     },
@@ -30639,5 +30653,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1694
+ "total": 1695
 }

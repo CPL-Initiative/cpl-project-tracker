@@ -1117,6 +1117,38 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
 - Guard: `tests/library_open_piece.test.js` gains six checks; the `library_mock` and `library_piece_address` tests
   follow the removed note. Ruling `r-library-sidebar-status-and-revise-sam-2026-12-15`.
 
+## S813 SkyKnot (2026-12-15, Sam driving): sort, focus, Close, sidebar mock 2, and a Revise that sent Sam to a session
+
+- **Sam's asks (about 13:23Z, verbatim):** *"more tweaks on the library: 1. default sort order should be descending by
+  last updated (most recent) 2. ensure that the selected (clicked on) row maintains focus and the sidebar opens and
+  matches it when clicked and that the sidebar does not open for a particular row when the page is first loaded. 3. The
+  page needs a Close button 4. Sidebar formatting is still inconsistent and unclear in places. show me another mock we
+  can work together on so i don't have to list all the small but important details to correct"*. On his screenshot of
+  Module 3.3's sidebar he marked the *Public* step, "a session makes it" in the Status line, the bare date "15 DECEMBER
+  2026", "Made for" run into "All colleges", "Not filed / File it", and "Can it go in the public library?" with Yes on
+  the next line. Ruling `r-library-sort-focus-close-sidebar-mock-sam-2026-12-15`.
+- **A mock instead of a list.** When the small faults are many, a numbered mock Sam can answer by number costs him less
+  than a list of fixes he must check one by one. Mock 2 carries fourteen notes; nothing in the real sidebar changes
+  until he answers.
+- **Revise sent Sam to a session (about 13:30Z, verbatim):** *"I had asked in the last revision for an export pdf and
+  word button to be added, but it doesn't appear to be. when i clicked revise, i gave it the same request and it did not
+  start the draft process but directed me to a claude session. i believe we stopped that practice and now just have it
+  routinely draft on the fly with the timing bar. advise"*. Cause: the on-page draft fires only for a piece with a Pages
+  copy (`canDraftHere`) or a new request (`status === "requested" && !r.url`, in `library.js` and
+  `library-revise-draft/index.ts` line 127). Module 3.3 reads `draft` with no url, so it is neither. A status test
+  stands in for "the Library holds its drafts"; test the thing itself
+  (`p-library-drafted-piece-status-draft-cannot-redraft-on-page-s813`).
+- **A request a draft cannot carry.** A draft's `<main>` passes `new_page.mjs` `ALLOWED_TAGS` (no `<button>`,
+  `<script>` or form), so "add an export button" can never land through drafting. Controls belong to the Library page
+  itself (mock 2, note 14).
+
+### S809's sort paragraph, moved from the lane (S813 checkpoint)
+
+**S809 SkyCurlew (2026-12-14): the list sorts by Last edited (#4801, merged).** Sam: *"make it so I can sort for most recent (by date last edited) items in the list"*. `library.js` `listCols` gains *Last edited* (widths Piece 22, Status 8, Next step 13, Last edited 7); its first press sorts newest first through a new opt-in `firstDir: -1` in `commons_list.js` (other lists keep ascending).
+
+### S808's contents-list paragraph, moved from the lane (S813 checkpoint)
+
+**S808 SkyAvocet (2026-12-14, Sam driving): a long piece's contents list.** Module 4.1 (Supporting CPL for Veterans) was refused (*"the page carried a link that is not https: or mailto:"*): the model wrote its own `#heading` contents list. **RULED (Sam, 2026-12-14):** every long piece's contents list is its main (h2) headings only, two columns, no numbers, regular weight, built by COBI from the headings; the model never writes one. Sam: *"every long piece would be good. I want to use this as a template once it looks good."* **LIVE (#4786, #4789; drafter deployed, cpl-chat-deploy run 49336327274, `library-revise-draft`):** `contents.mjs` lists the h2s as an unnumbered `ul.cpl-contents-list` (no style attribute); the starter CSS `nav.cpl-contents ul{columns:2 14em}` folds to one column on a phone; an `href="#<id>"` passes both gates (`new_page.mjs`, `library_publish.py`, rule ends `\Z`), a bare `#`, a scheme or an entity is still refused; checkDoc asks for every h2 linked and no list below two h2s. **NEXT:** Sam retries Module 4.1 and confirms; then record it as the long-piece template.
 ## S814 SkyTurnstone (2026-12-15): a status save moved a new piece off the new-piece path
 
 - **A status is not the fact it stood for.** Module 3.3 had no public copy and the Library held its drafts, yet a

@@ -19,17 +19,19 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 
 ## Status
 
-🔨 **In progress (S810, 2026-12-15): 37 stories in the table, 36 on the public pages (Valencia hidden); the sync runs
-hourly; the manager sets one story order (#4802); the closing panel shows Rocio, chosen in the manager (#4792, merged).**
+🔨 **In progress (S813, 2026-12-15): 37 stories in the table (live read 13:20Z: 25 Published, 10 Needs a look, 2
+Draft); Valencia P. is Published again with her consent recorded; the sync runs hourly; the manager sets one story
+order (#4802); the closing panel shows Rocio, chosen in the manager (#4792, merged).**
 
 **S808 SkyAvocet (2026-12-14, Sam driving).**
 - **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
   P. (Chaffey College) at 17:22Z pending consent: the story came from a Chaffey CPL handout, and whether Chaffey got her
   consent is not known. `mode=on` run 49348244677 (preview 49347989110 showed that one change) removed her and her photo
   (commit `73df339f`, receipt `kb/receipts/stories_sync/2026-12-14_49348244677.json`); Pages dispatched (run 49349123556).
-- **Consent is not recorded on any row:** all 37 read *Not recorded*. Sam: *"we have most permissions; just haven't
-  recorded them on here yet"*. NEEDS SAM: record the permissions in the manager; learn from Chaffey whether Valencia
-  consented.
+- **Consent (live read of `cpl_stories`, S813, 13:20Z Dec 15):** Valencia P. (Chaffey College) reads consent *Given*,
+  release "The college's own release", consent date 2026-12-14, saved in the manager at 23:01:48Z Dec 14, status
+  Published. A person's save settles the Chaffey question. The other 36 read *Not recorded*. Sam: *"we have most
+  permissions; just haven't recorded them on here yet"*.
 - **#4790 (merged):** Sam: *"the save, publish, hide buttons are way down on the bottom and the save should be a normal
   button and we need another save button on top--though it should really auto save on entry."* Save, Publish to every
   view and Hide sit in the panel's frozen top row and at its foot; Save is the one filled button (`.cst-go`, 6.3:1 Light
@@ -111,8 +113,8 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   `show_logo` logo from `stories/logos/<slug>` to `library/my-cpl-story/logos/<slug>.png`; the template draws it after the
   college line, `alt=""`. **NEXT:** the one `show_logo` row (Needs a look, live read 02:1xZ Dec 14) shows once it is
   Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
-- **NEXT (Sam):** record each story's permission in the manager (all 37 read *Not recorded*), and ask Chaffey whether
-  Valencia consented; she stays Hidden until then.
+- **NEXT (Sam):** record the other 36 permissions in the manager (each reads *Not recorded*).
+- **NEXT:** confirm the next `mode=on` sync carries Valencia P. back to the public pages.
 - **NEXT:** the closing panel's face is the manager's **Closing panel** checkbox (#4792, merged S810): confirm the next sync run carries Rocio as `cta` and the panel shows her.
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).

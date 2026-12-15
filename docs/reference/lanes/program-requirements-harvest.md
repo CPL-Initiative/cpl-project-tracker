@@ -87,10 +87,12 @@ three-group split as projected: gap 1,937, collected with a gap 2,383, set aside
 $0.10 each: s812a Berkeley City 24, Allan Hancock 11, Cuesta 9, Chaffey 2, Moreno Valley 2, Butte 0, Chabot 0, San
 Diego City 0; s812b Fresno City 5, Gavilan 4, Imperial Valley 1, Norco 1, Feather River 0, Irvine Valley 0, Laney 0,
 San Diego Mesa 0 (59 entries, about $5.90, across a and b). s812c (run 49523398771: Las Positas, Madera, Merritt,
-Palomar, Reedley, Riverside City, San Diego Miramar, Rio Hondo) was running at the checkpoint. 27 curriQunet colleges
-were found, not the 28 this lane said. No reread is ready in a or b. **NEXT:** read `s812c.md` on its branch; capture
-the last three (Saddleback, Santa Ana, College of Alameda); then a paid read only under tail mode (25 or more ready, or a
-hunt row frees a batch); Bakersfield 09247's pin waits on a person's confirm; Hancock 45970 Barbering stays blocked.
+Palomar, Reedley, Riverside City, San Diego Miramar, Rio Hondo) was still on Rio Hondo's capture at S813's checkpoint,
+so `s812c.md` is not filed. 27 curriQunet colleges were found, not 28. No reread is ready in a or b. **S813:** wave
+`s813a` (run 49549293914, dispatched 13:18Z Dec 15, branch `claude/harvest-wave-s813a`, `extract=0`, $0) captures the
+last three: Saddleback, Santa Ana, College of Alameda; in progress at the checkpoint. **NEXT:** read `s812c.md` and
+`s813a.md` on their branches; then a paid read only under tail mode (25 or more ready, or a hunt row frees a batch);
+Bakersfield 09247's pin waits on a person's confirm; Hancock 45970 Barbering stays blocked.
 
 **RULED (Sam, 2026-12-09, about 5:31 PM PT, #4478)** `r-set-aside-not-in-catalog-ad-sam-2026-12-09` amends `r-not-in-catalog-abc-sam-2026-11-28`: the not-in-catalog rounds' letters A and D leave the gap as *set aside, college to confirm* (the census's `set_aside` block; `kb/_program_confidence_bar.py` `SET_ASIDE_LETTERS`), out of the programs and program outcomes targets, replacing the typed `COCI_ONLY = 713`; B and C stay until the title-suffix fix re-runs. `r-catalog-only-programs-count-sam-2026-12-09`: catalog programs missing from COCI count in the target, flagged for the college to fix (the catalog-only census is still to build). Rows: `kb/migrations/2026-12-10_cobix_4478_cpl_memory_rows.sql`.
 
