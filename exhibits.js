@@ -4102,6 +4102,7 @@
     ["selected", "Selected"],
     ["bare", "No articulation"],
     ["nosubj", "No Common SUBJ"],
+    ["spacing", "A local title with spacing to correct in MAP"],
     ["changed", "Changed this visit"],
     ["suggested", "Suggested combinations"],
     ["outcomes", "Outcomes match"],
@@ -4109,8 +4110,7 @@
     ["statewide", "Based on statewide"],
     ["local", "Local only"],
     ["left", "A title that has left MAP"],
-    ["cplai", "CPL-AI recommendations"],
-    ["spacing", "A local title with spacing to correct in MAP"]
+    ["cplai", "CPL-AI recommendations"]
   ];
   /* Outcomes match (Sam, 2026-11-01: "yes to SLO hints and the nightly harvest"): the credentials whose articulated
      courses' SLOs match a row's at cosine 0.5 or more through distinct courses, from kb/exhibit_slo_neighbors.json
