@@ -162,6 +162,10 @@ const factVal = (side, label) => {
   check("13: ⭐ Save and Cancel sit in the sidebar's bottom row, outside the scrolling body", !!foot && !body.contains(foot) && foot.parentNode === body.parentNode &&
     foot.previousElementSibling === body && foot.classList.contains("lib-sfoot"));
   check("13: they are hidden until a field changes", foot.hidden === true);
+  // Ask Sierra's fixed button covers the window's bottom right corner; the row that stays in sight keeps its words
+  // left of it while the button shows (S815: the note under Save read "Each change keeps the record as it wa").
+  check("13: ⭐ Save, Cancel and their note keep left of Ask Sierra's button while it shows",
+    /html\.sbar-chip-on #[\w-]+ \.lib-side \.lib-sfoot \.lib-bwords\{padding-right:150px;\}/.test(m.doc.head.innerHTML));
   const mb = m.doc.getElementById("le-madeby"); mb.value = "Ashley"; mb.dispatchEvent(new m.w.Event("input", { bubbles: true })); await settle();
   check("13: ⭐ a change shows them", m.doc.getElementById("le-dirty").hidden === false);
   const save = m.doc.getElementById("le-save");

@@ -1096,6 +1096,10 @@
       // Save and Cancel in a bottom row outside the scroller, so they stay in sight (note 13).
       R + " .lib-side .lib-sfoot{flex:0 0 auto;margin:0;max-width:none;padding:10px 14px;border-top:1px solid var(--border);background:var(--surface-opaque);}",
       R + " .lib-side .lib-sfoot .lib-field{display:grid;grid-template-columns:var(--lib-lab) minmax(0,1fr);gap:4px 12px;align-items:baseline;}",
+      // Ask Sierra's button sits fixed in the window's bottom right corner, over this row's right end (the scroller
+      // had bottom padding to scroll clear of it; a row that stays in sight cannot). While the button shows, Save,
+      // Cancel and their note keep to its left.
+      "html.sbar-chip-on " + R + " .lib-side .lib-sfoot .lib-bwords{padding-right:150px;}",
       // The handle is in sight at rest (note 15): a short bar on the sidebar's inner edge, a 3:1 mark on the surface.
       R + " .lib-sgrip{position:relative;}",
       R + " .lib-sgrip::before{content:\"\";position:absolute;left:3px;top:50%;width:4px;height:56px;margin-top:-28px;border-radius:2px;background:var(--text-muted);}",
