@@ -93,15 +93,19 @@ function load() {
   check("the next photo brings its own story", doc.getElementById("lib-sig-name").textContent === parsed[1].name &&
     doc.querySelectorAll("#lib-teamhero .lib-slide.on").length === 1);
   // The college logo just below the headline (2026-12-15), as the public story heroes draw it.
+  // The test gives one story a logo and takes another's away, on the tab's own copy of the stories, so the
+  // check holds whatever the story data carries today (CI's status pin sets aside logos a job added later).
   {
-    const wi = parsed.findIndex(function (p) { return !!p.logo; }), wo = parsed.findIndex(function (p) { return !p.logo; });
+    const st = m.M._hero.state.stories, wi = 0, wo = 1, was = [st[wi].logo, st[wo].logo];
+    st[wi].logo = "logos/a-test-college.png"; delete st[wo].logo;
     m.M._hero.show(wi);
     const lg = doc.querySelectorAll("#lib-teamhero img.sh-logo"), hd = doc.getElementById("lib-sig-head");
     check("⭐ a story with a logo shows it just after the headline, the college in its alt, from the story view's logos",
-      wi >= 0 && lg.length === 1 && hd.nextElementSibling === lg[0] && lg[0].getAttribute("alt") === parsed[wi].college + " logo" &&
-      lg[0].getAttribute("src") === "library/my-cpl-story/" + parsed[wi].logo, lg[0] && lg[0].outerHTML);
+      !!st[wi].college && lg.length === 1 && hd.nextElementSibling === lg[0] && lg[0].getAttribute("alt") === st[wi].college + " logo" &&
+      lg[0].getAttribute("src") === "library/my-cpl-story/logos/a-test-college.png", lg[0] && lg[0].outerHTML);
     m.M._hero.show(wo);
-    check("a story without a logo shows none", wo >= 0 && !doc.querySelector("#lib-teamhero img.sh-logo"));
+    check("a story without a logo shows none", !doc.querySelector("#lib-teamhero img.sh-logo"));
+    [wi, wo].forEach(function (n, i) { if (was[i]) st[n].logo = was[i]; else delete st[n].logo; });
     m.M._hero.show(1);
   }
   const pause = doc.getElementById("lib-hero-pause");
