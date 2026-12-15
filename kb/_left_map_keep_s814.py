@@ -35,7 +35,10 @@ PREFIX = "_LEFT_MAP::"
 FIELD = "left_map_decision"
 VALUE = "keep"
 COHORT = "left-map-keep-s814@bot"
-LABEL = "Kept under its canonical CER title (decision of 2026-12-15)"
+# kb_curation.reviewer_label is a generated column: a @bot cohort's label is its reviewer_email, which names no person
+# (Sam, 2026-12-15: "use neutral language"). The first apply listed the column and Postgres refused the whole insert
+# (428C9, supabase-migrate run 49595021348, nothing written), so the insert names four columns and no label.
+INSERT_COLUMNS = ("course_id", "field", "value", "reviewer_email")
 N = 374
 TITLES_SHA256 = "649308533edd8f97bfed35e5fe4b0489f4f43542cc582625e2fbc007d5ee11e3"
 
@@ -67,9 +70,9 @@ def insert_sql(titles):
         "-- ROLLBACK: %s" % ROLLBACK,
         "-- RECEIPT: kb/migrations/2026-12-15_s814_left_map_keep_374_receipt.json",
         "",
-        "insert into public.kb_curation (course_id, field, value, reviewer_email, reviewer_label) values",
+        "insert into public.kb_curation (%s) values" % ", ".join(INSERT_COLUMNS),
     ]
-    rows = ["  (%s, %s, %s, %s, %s)" % (lit(PREFIX + t), lit(FIELD), lit(VALUE), lit(COHORT), lit(LABEL)) for t in titles]
+    rows = ["  (%s, %s, %s, %s)" % (lit(PREFIX + t), lit(FIELD), lit(VALUE), lit(COHORT)) for t in titles]
     tail = [
         "on conflict (course_id, field) do nothing;",
         "",
