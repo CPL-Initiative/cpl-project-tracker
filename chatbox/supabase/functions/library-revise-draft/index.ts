@@ -44,7 +44,7 @@ import { pageFolderFor, pagesFolder, PAGES, SLUG } from "./page_url.mjs";
 import { isNewPiece } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
 import { withContents } from "./contents.mjs";
-import { assembleMain, basedOnId, basedOnRules, buildNewPage, checkPart, checkPlan, cutOffError, EDIT_KEEP_QUIZ, flagRules, googleExport, layoutOf, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizKeepFlags, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
+import { assembleMain, basedOnId, basedOnRules, buildNewPage, checkPart, checkPlan, cutOffError, draftInHand, draftInHandAsk, EDIT_KEEP_QUIZ, flagRules, googleExport, layoutOf, MAX_DRAFT_IN_HAND, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizKeepFlags, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
 import { collegesNamed, exhibitsFor, referenceBlock, VERIFIED_URL } from "./reference_data.mjs";
 import { MAX_TURNS, runTool, STUDENT_RULE, suppressEdits, suppressInHtml, suppressText, TOOL_RULES, TOOLS } from "./cobi_data.mjs";
@@ -152,8 +152,8 @@ Deno.serve(async (req) => {
   // A new piece always drafts from the starter, through plan, part and assemble, even when the request builds on an
   // earlier draft (COBIx on #4523, 2026-12-10): the edit path refused a whole guide as one edit past MAX_EDIT_CHARS
   // and the model's new description meta as a frozen piece. buildNewPage writes the title, the description meta and
-  // the foot line, and <main> passes its allowlist. The earlier draft stays listed under regen.earlier; Ask for
-  // changes on a new piece redrafts it from the brief, the documents and the changes asked.
+  // the foot line, and <main> passes its allowlist. The earlier draft stays listed under regen.earlier, and goes to
+  // the model as the draft in hand, the page the changes are made to (S819; draftInHand in new_page.mjs).
   if (isNew) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred, body, basedOnPiece);
 
   const pageUrl = PAGES + folder + "/";
@@ -465,19 +465,31 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
   const pictures = await readPictures(r.id, cred);
   const ref = await readReference(requestText(r, brief, pasted), cred);
   const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" });
+  // The draft the request builds on (regen.based_on_draft: Revise, or a typed edit saved while changes were asked).
+  // A draft that is named and cannot be read stops the request, so no page is ever rebuilt without it.
+  const baseDraft = g.based_on_draft ? String(g.based_on_draft) : "";
+  let hand = "";
+  if (baseDraft) {
+    if (!/^[0-9a-f-]{36}$/i.test(baseDraft)) return reply(409, { error: "The draft these changes build on is not one the Library stored, so no new draft was made." });
+    const bd = await rest(`cpl_library_drafts?id=eq.${baseDraft}&library_id=eq.${r.id}&select=html`, cred);
+    const rows = bd.ok ? await bd.json() : [];
+    hand = draftInHand(rows[0] && rows[0].html);
+    if (!hand) return reply(409, { error: "The draft these changes build on could not be read just now" + (bd.ok ? "" : " (" + bd.status + ")") + ", so no new draft was made. Start over from the brief drafts the page again without it." });
+    if (hand.length > MAX_DRAFT_IN_HAND) return reply(413, { error: "The draft runs " + hand.length.toLocaleString("en-US") + " characters, past the " + MAX_DRAFT_IN_HAND.toLocaleString("en-US") + " a new draft can carry over, so no new draft was made." });
+  }
   const ask = `The starter page (${starterUrl}), for its look and pattern only; none of its words belong on the new page:\n<starter>\n${starter}\n</starter>\n\n` +
     `Sierra's reading budget: ${SIERRA_MAX.toLocaleString("en-US")} characters of text.\nToday is ${today}.\n\n` +
     `The new piece: ${r.title} (${r.kind || "visual"})` + (r.for_name ? `, made for ${r.for_name}` : "") + (r.occasion ? `, for ${r.occasion}` : "") + ".\n" +
     `Brief from ${brief.requested_by || g.requested_by || "the team"}:\n${brief.say || r.refresh_note || "None typed: make the page from the documents below."}\n` +
     (brief.shape ? `Its shape: ${brief.shape}\n` : "") + (brief.sources ? `Sources named in the brief: ${brief.sources}\n` : "") +
-    (r.refresh_note && brief.say ? `More asked since: ${r.refresh_note}\n` : "") +
+    (hand ? "\n" + draftInHandAsk(hand, r.refresh_note, g.requested_by) : r.refresh_note && brief.say ? `More asked since: ${r.refresh_note}\n` : "") +
     (docs ? `\nDocuments to work from:${docs}` : "") +
     (unopened.length ? `\nDocuments linked on the card, not opened here: ${unopened.map((x: any) => x.title || x.url).join("; ")}. Say in the summary if the page needs one of them.\n` : "") +
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
   // Keep the document's quiz (Sam, 2026-12-15): only when the documents carry one; otherwise no quiz, and nothing said.
   const flags = quizKeepFlags(requestFlags(body, g, brief.say, r.refresh_note), body, g, docs);
-  const ctx = { starter, starterUrl, ask, pictures, ref, flags, basedOnId: basedOnPiece };
+  const ctx = { starter, starterUrl, ask, pictures, ref, flags, basedOnId: basedOnPiece, draftInHand: hand ? baseDraft : null };
   const step = typeof body?.step === "string" ? body.step : "";
   if (step) return draftStep(step, body, ctx, r, g, brief, pasted, linked, google, by, cred);
   const asked = await askModel(NEW_INSTRUCTIONS + flagRules(flags) + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : "") + (await readBasedOn(basedOnPiece, cred)), userContent(ask, pictures), cred);
@@ -536,7 +548,7 @@ async function storeNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
       summary: ans.summary || null, edits: 0,
       request: { new_piece: true, brief: brief.say || null, refresh_note: r.refresh_note || null,
         sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)),
-        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, quiz_keep: ctx.flags.quiz_keep, based_on: ctx.basedOnId || null, ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
+        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, quiz_keep: ctx.flags.quiz_keep, based_on: ctx.basedOnId || null, ...(ctx.draftInHand ? { draft_in_hand: ctx.draftInHand } : {}), ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
     }),
   });
   if (!ins.ok) return reply(502, { error: "The draft could not be stored (" + ins.status + ")." });

@@ -199,6 +199,8 @@ function load(rows, onDraft) {
     console.log("note F: Node " + process.version + " cannot strip TypeScript; F reads the handler's source");
     check("F: ⭐ a new piece built on an earlier draft answers step plan with a plan, not an edits answer (COBIx on #4523)", route > 0 && edit > route);
     check("F: it asks the model for a plan from the starter, never for edits to the earlier draft", !/if \(isNew && !baseDraft\) return draftNew\(/.test(handler));
+    check("F2: ⭐ the earlier draft goes to the model as the draft in hand (S819), and a draft that cannot be read stops the request",
+      /hand = draftInHand\(rows\[0\] && rows\[0\]\.html\);/.test(FN) && /if \(!hand\) return reply\(409,/.test(FN) && /hand \? "\\n" \+ draftInHandAsk\(hand, r\.refresh_note, g\.requested_by\)/.test(FN));
     check("F: the plan step stores nothing", /if \(step\) return draftStep\(step, body, ctx,/.test(FN));
   } else {
     const os = require("os");
@@ -217,17 +219,19 @@ function load(rows, onDraft) {
     const BASE = "66666666-6666-6666-6666-666666666666";
     const row = rec({ refresh_note: "Place the pictures in the guide.",
       regen: { requested_at: "2026-12-10T18:20:00Z", requested_by: "Sam", publish: "show", based_on_draft: BASE, earlier: [{ draft_id: BASE }] } });
-    const seen = [], systems = [];
+    const seen = [], systems = [], asks = [];
+    const FIG = '<figure class="shot"><a href="img/3.webp" target="_blank" rel="noopener"><img src="img/3.webp" alt="MAP Main Menu with Settings &amp; Users boxed in red" width="900" height="500" loading="lazy"></a></figure>';
+    let draftHtml = starter.replace(/<main\b[^>]*>/i, (m) => m + '<nav class="cpl-contents" aria-labelledby="cpl-contents-h"><h2 id="cpl-contents-h">Contents</h2><ul class="cpl-contents-list"><li><a href="#h-a">A</a></li></ul></nav>\n<section aria-labelledby="h-kept"><h2 id="h-kept">Words the team wrote</h2><p>Six thousand words stand in here.</p>' + FIG + "</section>");
     const realFetch = globalThis.fetch;
     globalThis.fetch = async (url, init) => {
       url = String(url); seen.push((init && init.method || "GET") + " " + url);
       const json = (b) => new Response(JSON.stringify(b), { status: 200, headers: { "content-type": "application/json" } });
       if (/\/rpc\/team_pass_ok/.test(url)) return json(true);
       if (/\/cpl_library\?id=eq\./.test(url)) return json([row]);
-      if (/\/cpl_library_drafts\?id=eq\./.test(url)) return json([{ html: starter }]);
+      if (/\/cpl_library_drafts\?id=eq\./.test(url)) return json(draftHtml == null ? [] : [{ html: draftHtml }]);
       if (url.indexOf(N.STARTER_SLUG + "/") >= 0) return new Response(starter, { status: 200 });
       if (/api\.anthropic\.com/.test(url)) {
-        systems.push(JSON.parse(init.body).system);
+        systems.push(JSON.parse(init.body).system); asks.push(JSON.stringify(JSON.parse(init.body).messages));
         return json({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(PLAN) }], usage: { input_tokens: 1, output_tokens: 1 } });
       }
       return json([]);
@@ -240,7 +244,24 @@ function load(rows, onDraft) {
       check("F: ⭐ a new piece built on an earlier draft answers step plan with a plan, not an edits answer (COBIx on #4523)",
         res.status === 200 && out.step === "plan" && !!out.plan && out.plan.sections.length === 3 && !("edits" in out), res.status + " " + JSON.stringify(out).slice(0, 200));
       check("F: it asks the model for a plan from the starter, never for edits to the earlier draft",
-        systems.length === 1 && /^You plan a new public page/.test(systems[0]) && !seen.some((u) => /cpl_library_drafts\?id=eq\./.test(u)), seen.join(" | ").slice(0, 300));
+        systems.length === 1 && /^You plan a new public page/.test(systems[0]) && !/"edits"/.test(systems[0]), seen.join(" | ").slice(0, 300));
+      // S819 (the Module 3.3 finding): the draft the request builds on is the page the changes are made to.
+      const a = asks[0] || "";
+      check("F2: ⭐ the earlier draft is read, for this record only, and goes to the model as the draft in hand",
+        seen.some((u) => u.indexOf("cpl_library_drafts?id=eq." + BASE + "&library_id=eq." + row.id) >= 0) && /<draft>/.test(a) && /Six thousand words stand in here\./.test(a) && /The draft in hand/.test(a), a.slice(0, 200));
+      check("F2: the request says what to change in it, by whom", /Changes asked for by Sam, to make to the draft in hand:\\nPlace the pictures in the guide\./.test(a), a.slice(-600));
+      check("F2: a placed picture goes back as its marker, and the contents list COBI builds is left out",
+        /\[\[picture 3: MAP Main Menu with Settings & Users boxed in red\]\]/.test(a) && !/img\/3\.webp/.test(a) && !/cpl-contents/.test(a.slice(a.indexOf("<draft>"))));
+      draftHtml = null; const before = systems.length;
+      const res2 = await handler(new Request("https://x.supabase.co/functions/v1/library-revise-draft", { method: "POST",
+        headers: { "content-type": "application/json", "x-team-pass": "open-sesame" }, body: JSON.stringify({ id: row.id, by: "Sam", step: "plan" }) }));
+      const out2 = await res2.json().catch(() => ({}));
+      check("F2: ⭐ a draft that cannot be read stops the request before any model call, and the message names Start over from the brief",
+        res2.status === 409 && /could not be read/.test(out2.error || "") && /Start over from the brief/.test(out2.error || "") && systems.length === before, res2.status + " " + JSON.stringify(out2).slice(0, 200));
+      row.regen = { requested_at: "2026-12-10T18:20:00Z", requested_by: "Sam", publish: "show" };
+      const res3 = await handler(new Request("https://x.supabase.co/functions/v1/library-revise-draft", { method: "POST",
+        headers: { "content-type": "application/json", "x-team-pass": "open-sesame" }, body: JSON.stringify({ id: row.id, by: "Sam", step: "plan" }) }));
+      check("F2: a request that names no earlier draft (Start over from the brief, a first draft) carries none", res3.status === 200 && !/<draft>/.test(asks[asks.length - 1] || "x<draft>"));
       check("F: the plan step stores nothing", !seen.some((u) => /^(POST|PATCH) .*\/rest\/v1\/cpl_library/.test(u)));
     } finally {
       globalThis.fetch = realFetch; delete globalThis.Deno;
@@ -248,6 +269,19 @@ function load(rows, onDraft) {
     }
   }
 
+  {
+    const NP = await import(require("url").pathToFileURL(path.resolve("chatbox/supabase/functions/library-revise-draft/new_page.mjs")).href);
+    check("F3: a page with no <main> gives no draft in hand", NP.draftInHand("<html><body><p>x</p></body></html>") === "" && NP.draftInHand(null) === "");
+    const h = NP.draftInHand('<html><body><main id="main"><p>One</p><figure class="shot"><a href="img/12.png" target="_blank" rel="noopener"><img src="img/12.png" alt="A [boxed] &lt;menu&gt;" width="10" height="10" loading="lazy"></a></figure></main><footer>f</footer></body></html>');
+    check("F3: the draft in hand is the <main> alone, and its marker's words carry no bracket or angle", /^<main id="main">/.test(h) && /<\/main>$/.test(h) && !/footer/.test(h) && /<p>\[\[picture 12: A boxed menu\]\]<\/p>/.test(h), h);
+  }
+  {
+    const NP = await import(require("url").pathToFileURL(path.resolve("chatbox/supabase/functions/library-revise-draft/new_page.mjs")).href);
+    const PX = await import(require("url").pathToFileURL(path.resolve("chatbox/supabase/functions/library-revise-draft/pictures.mjs")).href);
+    const fig = PX.figureHtml({ n: 4, mime: "image/webp", width: 800, height: 400 }, 'Settings & "Users" boxed in red');
+    const back = PX.placePictures("<html><head><style>a{}</style></head><body>" + NP.draftInHand("<main>" + fig + "</main>") + "</body></html>", [{ n: 4, mime: "image/webp", width: 800, height: 400 }]);
+    check("F3: ⭐ a picture written back as its marker is placed again as the same figure", back.placed.join() === "4" && back.html.indexOf(fig) >= 0, back.html.slice(0, 300));
+  }
   let pass = 0;
   results.forEach(([n, okk, why]) => { if (okk) pass += 1; console.log((okk ? "ok   " : "FAIL ") + n + (okk || !why ? "" : "  — " + why)); });
   console.log("\n" + pass + "/" + results.length + " passed");

@@ -2893,8 +2893,7 @@
       state.drafts[newId] = { summary: row.summary, request: row.request, check: null };
       if (state.bar && state.bar.id === r.id) state.bar.draft = newId;
       var undo = " Restore puts the draft that was newest back.";
-      // A new piece's next draft is rebuilt from the brief and the documents (draftNew), so it carries no typed edit.
-      var onTop = isNewPiece(r) ? " The changes you asked for make a fresh draft from the brief and the documents, which will not carry this one's words." : " The changes you asked for will be made on top of it.";
+      var onTop = isNewPiece(r) ? " The changes you asked for will be made to it." : " The changes you asked for will be made on top of it.";
       sayOn(r.id, how.copyOf ? "A copy of " + how.copyOf + " is the newest draft now." + (slot === "based_on_draft" ? onTop : "") + undo
         : slot === "based_on_draft" ? "Saved as the newest draft." + onTop + " Restore puts the draft before the edit back."
         : "Saved as the newest draft. The public copy stays as it is until you replace it. Restore puts the draft before the edit back.");
@@ -3366,7 +3365,8 @@
     if (!g || typeof g !== "object") return false;
     return !!(g.draft_id || g.based_on_draft || g.new_piece || (Array.isArray(g.earlier) && g.earlier.some(function (e) { return e && e.draft_id; })));
   }
-  var NEXT_DRAFT_NEW = "Claude makes the next draft from the brief, the documents and what you ask; it does not edit the draft in hand.";
+  // The function carries the draft in hand into a new piece's next draft (library-revise-draft, draftInHand; S819).
+  var NEXT_DRAFT_NEW = "Claude writes the next draft from the draft you have, with your changes made to it; its other words carry over.";
   function isNewPiece(r) { return !!r && !r.url && (r.status === "requested" || holdsDrafts(r.regen)); }
   // A request on this piece drafts on the page: it has a public copy to revise, or it is a new piece with something
   // to draft from. Where this is true no wording names a session.
