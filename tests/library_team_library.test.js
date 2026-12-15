@@ -105,7 +105,7 @@ function load() {
   // tests/library_list_and_top.test.js guards the Status sort both ways.
   check("⭐ only the sorted column carries aria-sort", sorted.length === 1 && sorted[0].getAttribute("aria-sort") === "descending", sorted.length);
   check("and says Sorted in words beside an underlined word, with no arrow glyph",
-    /Sorted descending/.test(sorted[0].textContent) && !/[\u2190-\u21ff\u25b2-\u25bf]/.test(doc.querySelector("#lib-list thead").textContent));
+    /newest first/.test(sorted[0].textContent) && !/[\u2190-\u21ff\u25b2-\u25bf]/.test(doc.querySelector("#lib-list thead").textContent));
   check("every header is a button word", ths.every(function (th) { return !!th.querySelector("button.libl-sort"); }));
 
   // ── Each row ──

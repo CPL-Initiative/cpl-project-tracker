@@ -1104,6 +1104,9 @@
       R + " .lib-sgrip{position:relative;}",
       R + " .lib-sgrip::before{content:\"\";position:absolute;left:3px;top:50%;width:4px;height:56px;margin-top:-28px;border-radius:2px;background:var(--text-muted);}",
       R + " .lib-sgrip:hover::before," + R + " .lib-sgrip:focus-visible::before{background:var(--lib-primary);}",
+      // A phone keeps No copy yet a 44px target, but its extra height overlaps the gap so the Shared drive pair reads as
+      // close as the other pairs.
+      "@media (max-width:560px){" + R + " .lib-side dl.lib-facts .lib-drivebtn{margin:-10px 0;}}",
       "@media (max-width:420px){" + R + " .lib-side dl.lib-facts," + R + " .lib-side .lib-detrow:not(.lib-detfor)," + R + " .lib-side .lib-detfor .lib-field," + R + " .lib-side .lib-sfoot .lib-field{grid-template-columns:minmax(0,1fr);gap:2px 0;}}",
       // The draft under the list, in the list's column.
       R + " .lib-draftsec{margin-top:18px;border:1px solid var(--border);border-top:2px solid var(--lib-primary);border-radius:0 0 8px 8px;padding:0 0 16px;}",
@@ -5352,7 +5355,7 @@
       { h: "Piece", w: 22, v: function (r) { return r.title; }, cell: function (r) { return [titleButton(r)]; } },
       { h: "Status", w: 8, v: function (r) { return TRACK[trackStep(r)]; }, sortBy: trackStep },
       { h: "Next step", w: 13, v: nextStepWord, cell: function (r) { return nextStepCell(r); } },
-      { h: "Last edited", w: 7, v: function (r) { return fmtDate(modified(r)); }, sortBy: updatedAt, firstDir: -1 }
+      { h: "Last edited", w: 7, v: function (r) { return fmtDate(modified(r)); }, sortBy: updatedAt, firstDir: -1, sortWords: { asc: "oldest first", desc: "newest first" } }
     ];
   }
   // The next step, in words, for the step a piece is at; what the piece itself says (changes asked, in remediation, not
@@ -5423,7 +5426,10 @@
     var has = r.home === "drive" && /^https:\/\//.test(r.url || "");
     var val = has ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(homeOf(r).label) + "</a>" : "No copy yet";
     var can = !(r.url || draftsOnCard(r));
-    return fact("Shared drive:", val + (can ? word("data-file", r.id, "Save a copy to a shared drive", false, ": " + r.title) : "") +
+    // The words are the control (note 8: "Press the words"): where the piece can be filed, No copy yet is underlined and
+    // opens what File it opened; elsewhere it is plain.
+    if (!has && can) val = '<button type="button" class="lib-word lib-drivebtn" data-file="' + esc(r.id) + '"' + (state.busy ? " disabled" : "") + ' aria-label="No copy yet. Save a copy to a shared drive: ' + esc(r.title) + '">No copy yet</button>';
+    return fact("Shared drive:", val +
       '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span>');
   }
   function panelCard(r, noState) {
@@ -5596,14 +5602,14 @@
       // Library mock, Sam, 2026-12-13).
       sortFor: function () { return [{ col: 3, dir: -1 }]; },
       hay: function (r) { return [r.title, r.project, r.occasion, r.file_name, r.summary, KIND[r.kind], r.made_by, r.version, r.for_name, forKindWord(r), standsWord(r)].join(" "); },
-      // After the title: its tag (In the Public Library or Team only), Open below while its section is open, its kind and
+      // After the title: its tag (In the Public Library or Team only), Open while its sidebar is open (mock 2, line 169), its kind and
       // set on a line of their own, then the keywords Sierra finds it by. The row's words sit in Next step (2026-12-13).
       titleSubs: function (r) {
         var tag = document.createElement("span");
         tag.className = "lib-pubtag" + (r.public_listed ? " on" : "");
         tag.textContent = r.public_listed ? "In the Public Library" : "Team only";
         var out = [tag];
-        if (inBar(r)) { var s = document.createElement("span"); s.className = "lib-seltag"; s.textContent = "Open below"; out.push(s); }
+        if (inBar(r)) { var s = document.createElement("span"); s.className = "lib-seltag"; s.textContent = "Open"; out.push(s); }
         var kl = kindLine(r);
         if (kl) { var d = document.createElement("span"); d.className = "lib-pmeta"; d.textContent = kl; out.push(d); }
         var k = document.createElement("div");
@@ -6343,7 +6349,7 @@
     try { t.focus({ preventScroll: false }); } catch (e) { t.focus(); }
   }
   // The row whose piece is open is marked (Sam, 2026-12-15: "ensure that the selected (clicked on) row maintains focus
-  // and the sidebar opens and matches it"): a class and aria-current, beside the Open below words, never color alone.
+  // and the sidebar opens and matches it"): a class and aria-current, beside the word Open, never color alone.
   function markOpenRow(host) {
     var id = state.bar && state.bar.id;
     Array.prototype.forEach.call(host.querySelectorAll("tr.lib-rowcur"), function (tr) { tr.classList.remove("lib-rowcur"); tr.removeAttribute("aria-current"); });
@@ -6582,7 +6588,7 @@
     "data-lockask": "Asks you to confirm a change to whether this piece can go in the Public Library.",
     "data-lockyes": "Saves the answer, with your name and the time, on the record.",
     "data-lockno": "Leaves the answer as it is.",
-    "data-baropen": "Opens this piece's details in a section under the list.",
+    "data-baropen": "Opens this piece's details.",
     "data-barkw": "Opens this piece's details at its keywords, the words Sierra finds it by, so you can add or remove them.",
     "data-bartakeoff": "Opens the step that takes this piece off the Public Library.",
     "data-barpub": "Opens the Publish step, filled in from the record; a piece is listed once its accessibility check has passed.",
@@ -6597,7 +6603,7 @@
     "data-editsave": "Saves your corrections as the newest draft and checks its accessibility again; the public copy stays until you replace it.",
     "data-editcancel": "Stops editing and drops what you typed; the draft stays as it was.",
     "data-editundo": "Puts the draft from before the text edit back as the newest draft; the edited one stays in the record's history.",
-    "data-barpiece": "Opens this piece's details in a section under the list.",
+    "data-barpiece": "Opens this piece's details.",
     "data-kwdel": "Takes this tag off the piece; nothing changes until you save.",
     "data-detcancel": "Discards your changes and shows the record as it was.",
     "data-unpub": "Takes the piece off the Public Library; the team keeps the record, and people need the phrase to open it.",

@@ -177,12 +177,12 @@ function load(hash) {
   click(w, editTh().querySelector("button")); await settle();
   const byDate = function (dir) { const a = edited().map(stamp); return a.every(function (x, i) { return !i || dir * (x - a[i - 1]) >= 0; }); };
   check("⭐ a first press on Last edited sorts the most recent first, aria-sort descending",
-    byDate(-1) && titles()[0] === "A listed page" && editTh().getAttribute("aria-sort") === "descending" && /Sorted descending/.test(editTh().textContent),
+    byDate(-1) && titles()[0] === "A listed page" && editTh().getAttribute("aria-sort") === "descending" && /newest first/.test(editTh().textContent),
     titles().join() + " | " + edited().join() + " " + editTh().getAttribute("aria-sort"));
   click(w, editTh().querySelector("button")); await settle();
   check("⭐ a second press sorts the oldest first, aria-sort ascending", byDate(1) && editTh().getAttribute("aria-sort") === "ascending", edited().join());
   check("only Last edited opens high to low: the shared List keeps low to high for every other column",
-    /firstDir: -1 \}/.test(SRC) && (SRC.match(/firstDir/g) || []).length === 2 && /c\.firstDir < 0 \? -1 : 1/.test(LIST));
+    /firstDir: -1(, sortWords: \{[^}]*\})? \}/.test(SRC) && (SRC.match(/firstDir/g) || []).length === 2 && /c\.firstDir < 0 \? -1 : 1/.test(LIST));
 
   // ── The action row ──
   const act = doc.getElementById("lib-actrow");
