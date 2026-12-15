@@ -1,7 +1,7 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-updated: 2026-12-11
+updated: 2026-12-15
 prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
@@ -348,3 +348,17 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
   [`methodology-a-data-pin-must-exclude-files-derived-from-code`](kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md).
 - **The rule:** who commits a file does not say what it is. A pin of bot-written files excludes every file a generator
   derives from code, or the pin and the code disagree.
+
+## S816 SkyDunlin (2026-12-15): three causes of one red main, and the pin's siblings
+
+`main` went red at 16:38Z and #4863 (`fixes-main`, merged 18:08Z) fixed three causes at once. (1) #4852 and #4853 each
+passed alone and disagreed on the order of the Stories sync `mode` options; check H in `tests/stories_sync_now.test.js`
+now compares the choices as a set, since the order carries no meaning. (2) A person's save in the Stories manager
+marked Valencia for the closing panel (sync run 49589820243), and `tests/innovation_showcase_pages.test.js` asserted
+the page never says *valencia*: a test that pins a person's current choice in data fails on that person's next save.
+The guard moved to the template, whose closing figure holds only the placeholder. (3) `scripts/pin_status_data.sh`
+restored a stale `cobi_admin_surface.js` beside the current `docs/reference/dependency_map.md`, failing
+`admin_tab.test.js` in CI only; both joined `CODE_DERIVED`. S802 met the same class with one file: a file the hourly
+job builds from code must leave the pin together with every sibling built from the same code, or the pin pairs a
+stale file with a fresh one. Four cleared PRs (#4858, #4859, #4860, #4862) waited only on main's green run.
+Rows: `status-pin-code-derived-siblings`, `test-pins-persons-choice-in-data`.

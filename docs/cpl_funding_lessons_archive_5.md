@@ -173,3 +173,13 @@ The S797-S798 four-part square paragraph, verbatim as it stood in the lane:
 **LIVE (S814, #4842 merged `ac00ca54`; Sam confirmed it live): the funding page's hero cards keep two columns whichever style block loads last.** Two equal-weight rules in two late style blocks raced on load order; `.masthead` on the hero rules decides it (`p-equal-weight-rules-in-late-style-blocks-s814`). Guard `tests/funding_hero_cards.test.js`.
 
 **S801 (2026-12-12):** #4675 to #4698, `d-funding-p2-tba-on-failed-read-kept-s801` and Sheet 201 card 1's *leave* (the live funding text stays as it is, retired words included): verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S814 checkpoint)*.
+
+## Moved from the lane (S816)
+
+The Alameda check, verbatim as it stood in lanes/implementation-funding.md:
+
+**Checked (S815; `f-alameda-no-p2-attestation-2026-12-15`):** Sam saw Alameda's attestation box unchecked beside a complete square 4; square 4 is the Noncredit CPL Lead (confirmed 2026-11-16), and Alameda has no Priority 2 attestation row, so the page is right.
+
+The noncredit exhibit count paragraph, verbatim:
+
+**The noncredit exhibit count reads MAP's mode of learning, from a table refreshed nightly (Sam, in session 2026-11-12; Malone's finding; #3185):** `chatbox/sync_chatbox_exhibits.py` rebuilds `chatbox_exhibits` in the daily build from `View_ArticulatedMAPExhibits` with `learning_mode`, and `cpl_funding_nc_counts()` counts mode N as channel 5. Open: 289 Las Positas noncredit courses carry a blank funding category in `chatbox_college_courses`, which understates `nc_cdcp`; unmeasured statewide. The paragraph as it stood: `docs/cpl_funding_lessons_archive_4.md`, *Moved from the lane (S679 checkpoint)*.
