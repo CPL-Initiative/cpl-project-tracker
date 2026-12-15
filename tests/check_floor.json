@@ -446,6 +446,7 @@
     "library_storage_bucket.test.js": 22,
     "library_list.test.js": 35,
     "library_list_and_top.test.js": 50,
+    "library_sort_focus_close.test.js": 32,
     "library_team_library.test.js": 42,
     "library_make_draft.test.js": 36,
     "library_mock.test.js": 50,
