@@ -174,8 +174,10 @@ check("the aggregate rung quotes the members' own descriptions",
   /member: /.test(L.ag_ev) && /member course\(s\) describe it/.test(L.ag_ev),
   L.ag_ev.slice(0, 160));
 
-check("it reaches thousands of rows, not a handful",
-  L.counts.aggregate > 1000, String(L.counts.aggregate));
+// S811: the card fill (kb/_card_descriptions.py) now carries the members' COCI text onto the card, so the rung
+// reaches only the cards that fill leaves blank (27 at the fill). Thousands here again means a re-mint dropped it.
+check("it still reaches the cards the fill leaves blank, and never thousands (the card fill holds)",
+  L.counts.aggregate > 0 && L.counts.aggregate < 1000, String(L.counts.aggregate));
 
 /* ── report ──────────────────────────────────────────────────────────────── */
 let pass = 0;
