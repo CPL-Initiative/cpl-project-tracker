@@ -3,8 +3,10 @@ name: Stories sync
 # pages: scripts/innovation_showcase/stories.json, library/my-cpl-story/photos/<k>.jpg and the two built pages, which
 # the Team Library hero and the funding page's hero read. S803 asked Sam whether to build it; the default was yes (S804).
 #
-#   mode=preview (default)  read the table and print what would change; nothing is written or committed.
-#   mode=on                 write, rebuild the pages, commit them with a receipt (kb/receipts/stories_sync/) to main.
+#   mode=on (default)  write, rebuild the pages, commit them with a receipt (kb/receipts/stories_sync/) to main.
+#   mode=preview       read the table and print what would change; nothing is written or committed.
+# A hand run writes by default (S815): Sam ran it by hand on 2026-12-15 to carry a saved change, the form's default was
+# preview, and nothing reached the pages. A hand run does what the hourly run does; preview is the choice to make.
 # A story already on the pages takes its saved words whatever its status; a new story needs Published to appear; a
 # Hidden row, or consent Declined or Withdrawn, takes a story off (S814). The rules:
 # scripts/stories_sync.py. Undo: git revert the commit this run makes. The job runs in `live-counts`
@@ -19,11 +21,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "preview (print the changes, write nothing) or on (write, rebuild and commit)"
+        description: "on (write, rebuild and commit) or preview (print the changes, write nothing)"
         required: true
-        default: preview
+        default: "on"
         type: choice
-        options: [preview, "on"]
+        options: ["on", preview]
 permissions:
   contents: read
 concurrency:
