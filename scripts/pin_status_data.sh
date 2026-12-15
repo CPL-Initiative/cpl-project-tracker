@@ -19,10 +19,15 @@ set -u
 PIN_REF="refs/tags/ci-pin-status-green"
 MAX_COMMITS="${PIN_MAX_COMMITS:-3000}"
 BOT_RE='^github-actions'
-# Files the bot rebuilds from CODE, not from loaded data: a pinned copy would disagree with the code beside it.
-# kb/dependency_map.json is rebuilt hourly from the repo's code; cobi_admin_surface.js (a person's commit) is built
-# from it, so holding the map at the pin turned admin_tab red on main (S802, 2026-12-13, run 49046711474).
-CODE_DERIVED='kb/dependency_map.json'
+# Files the bot rebuilds from CODE, not from loaded data: a pinned copy would disagree with the code beside it. One
+# path per line. kb/dependency_map.json is rebuilt hourly from the repo's code, and holding it at the pin turned
+# admin_tab red on main (S802, 2026-12-13, run 49046711474). The same hourly job now commits what it builds from the
+# map, cobi_admin_surface.js and docs/reference/dependency_map.md, so once only the bot had changed
+# cobi_admin_surface.js since the pin, the pin restored its old copy beside the current map and admin_tab went red
+# again, on main and on every pull request (S816, 2026-12-15, run 49598150769).
+CODE_DERIVED='kb/dependency_map.json
+cobi_admin_surface.js
+docs/reference/dependency_map.md'
 
 say() { echo "pin_status_data: $*"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "- $*" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 open_() { echo "::notice::pin_status_data: $* (tests read the tree as checked out)"; exit 0; }
