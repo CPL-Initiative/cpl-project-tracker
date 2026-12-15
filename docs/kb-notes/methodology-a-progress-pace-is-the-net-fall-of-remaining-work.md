@@ -1,7 +1,7 @@
 ---
 title: A progress pace is the net fall of remaining work
 created: 2026-11-15
-updated: 2026-11-16
+updated: 2026-12-15
 tags: [methodology, measurement, commons, eta, progress]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -40,6 +40,15 @@ Check that the universe does not move with the work it measures. The exhibit uni
 ### Count the work not yet entered, and take the larger reading, never the sum
 
 The universe must include the work that exists but has no entry yet: for exhibits, the audit's unclassified backlog. When the universe comes from two files written at different times (the reference's titles, and the audit's titles plus its backlog), the two overlap, since a title the audit saw may be stamped before the next audit. Take the larger of the two readings; their sum double-counts (COBIx on #3378). Work that arrives and settles between two readings counts as new work and settlement at once, which a net fall reads correctly. Stale entries left in the universe are a constant offset and do not bend the pace.
+
+### The rate's form (S812, 2026-12-15)
+
+A seven-day net fall over lumpy batch work moved the Commons dates later while the work shrank (COBIx's replay: Collect
+left down 56 percent from Nov 25 to Dec 14, its date 304 days later). #4834 keeps the universe rules above and changes
+the rate: the work done over the last 14 days as one total, added and retired work shown beside it, and a ratchet that
+keeps the date from moving later on a day when the work left fell and nothing was added. A count of done reads as a
+pace only beside the added count, which is what the split shows. The method:
+[`methodology-an-eta-needs-a-burndown-and-a-ratchet`](methodology-an-eta-needs-a-burndown-and-a-ratchet.md).
 
 ## How we got here
 

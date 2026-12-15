@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons archive, part 2 (S648 onward)"
 created: 2026-11-22
-updated: 2026-12-03
+updated: 2026-12-15
 tags: [lessons, archive, commons]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/lessons
@@ -273,3 +273,85 @@ Verbatim from `docs/reference/lanes/commons.md`, replaced by the S655 state (#33
 - **Open (COBIx on #4748, non-blocking, a small new PR):** when the census runs on time, a found row's recheck lands a
   week past the next census. Use `census_next` directly when it is later than the recheck and not before today in the
   build's census data, or reword the code comment to "after the next census".
+
+## Moved from commons_lessons (S812 second checkpoint)
+
+## S723 (SkyBooby, Sam's plain session, 2026-11-24): the Commons top section, Rulings to find, Common subject in doubt
+
+Shipped #3778, #3781, #3784, #3785. Sam's five asks on the top section: two ETA columns with matching graphs (later
+no cost bars: *"we just need the trend line"*); Needs you as ranked links only (*"it should not show things I have
+already acted on"*); every link landing on the card link, highlighted; counts that move with an edit; a prompt for
+COBI on owed fixes. Then the Back link lost on Courses and Programs, and the doubt ruling panel.
+
+- **A figure handed in by another agent is a claim, not a fact.** The "five cards you already ruled on" came from a
+  COBIx ASKED figure. `kb_curation` held only bot `unified_title` stamps for them and `kb/coci_curation.json` no
+  `ruling`; Sam: *"I don't remember anything about those rulings..."*. The page now asks (Rulings to find) instead of
+  claiming. Check a typed-in figure's source before a page asserts it as a person's act.
+- **A back link placed into a pane can be wiped by the tab's own first draw.** jsdom did not reproduce it until the
+  test redrew the pane; a MutationObserver on the pane while the link applies puts it back (`watchBack`). The test
+  fails with the watch removed.
+- **A list that drops the signals' choices from the full list reads as missing.** The ruling select put the signal
+  disciplines on top and left them out of "Move to another"; Sam looked for PEDS in the alphabetical group. Show the
+  full list in each group.
+- **Name the object of a curation act.** A ruling assigns a common subject; the old words ("discipline", "Subject")
+  let a reader think a local subject would move. Sam's rule: label common subject and local subject on every surface.
+- **Pitfalls:** the local render and Playwright were refused again (never routed around); a guessed PR number
+  subscribed the wrong PR (#3780), so read the number from the create result.
+
+## S724 (SkySandpiper, Sam's plain session, 2026-11-24): Move in the row's bottom bar, and the anchor-page design
+
+**Shipped (all merged):** #3790 a *why in doubt* line on each band; Cabrillo KIN 38A moved from KINE M1267 to KINE M1344 *Yoga, Beginning* (one `merge_into` row, cohort `commons-s724@bot`, receipt `kb/receipts/commons_kine_m1267_kin38a_move_2026-11-24_s724.sql`). #3792 the Exhibits queue's *Blocked on Sky* heading reads *Blocked on COBI* (a sweep of every shipped JS file with comments stripped found no other rendered internal name). #3793 a box on each band in doubt ticks its courses; the courses ticked move together, a common subject first (with its MQ list and provision, from `kb/status/mq_view.json`), then a table of its common courses with descriptions, units and local courses. #3794 and #3796 the rules below into CLAUDE.md. #3797 the Courses List's selected course opens a bottom bar of tabs (Course, Move, Its common course, Catalog, History); every panel table sorts, filters and resizes.
+
+**How the design was found:** six mocks in one evening, each from Sam's reaction to the last: the Move picker (https://claude.ai/artifact/FUG6rrpDdHhcJzW3UCXnR5, seven versions), a bottom bar (https://claude.ai/artifact/Qds36mo7ovNCy4zR8gV1Cz), the tabbed bar after his MS Access screenshot (https://claude.ai/artifact/MQyz6m26hn5K1Udc43uuux), and the Commons as home base (https://claude.ai/artifact/35uJsJ2ahLQ6XcrvfMS8YE, approved: *"looks great, let's go with it"*).
+
+**Sam's words (verbatim, 2026-11-24):**
+- On the old row Move: *"there is only one choice in the Move drop down and an opportunity to move to another by adding it's ID, but how could I know the id unless I exit here and go over to search for something that looks right and come back here and hope that the id works"*.
+- *"first I need to note that it is PE ... and then select a mid from that common code...but I would need to see a few details in the drop down along with the title--eg. units"*; *"add the description in small font next to the title"*; *"it's unclear to me which of the 2 courses I'm moving"*; *"add a selector box to each and one on the mid, which if selected, selects all the folded courses to move"*.
+- *"for the subject drop down, note which of the 3 mq quals they are and add a not for the special apprentice or licenses ones"*; *"take off the CCR citations but add if they are for noncredit"*; *"love that you listed the MQ language for the selected common subject--great touch!"*
+- *"we have such a variety of view for this curation work that i get confused where i am and how to get back to it later. having one anchor page for each of our commons cards destinations with either sidebars or bottom bars, might be the way to go."* Then *"so sidebar for narrow work and bottom bar for wide work"*, and *"as a rule, I would want to be able to take action in the tabs as well as get the information they provide"*.
+- His Access precedent: *"I used a list view with lots of filtering possibilities in the top half of the screen and a bottom bar with several tabs, so you could choose which bottom view bar you would work on while staying anchored to the row you had selected in the top list view."*
+- *"as with all our list views make the columns sortable, resizable, filterable"*; *"and actionable on the row whenever possible ... all changes were wired to every other dependency dynamically."*
+- The next ask, during this checkpoint: *"looking at the adapted courses on mock I find myself wanting to move all the mids with adapt in the title to one mid: Adaptive Physical Education and set the units to 0-3 ... and would want to find all local courses in another mid or without a mid that have adapt in the title and do a quick view to uncheck any that don't belong in the mid ... and move them all into the 1 mid."*
+
+**Lessons:**
+- A mock settles a layout faster than a description. Each version answered one reaction; the build then had no guesswork.
+- A filter-based list already holds most of a "new page": *Common subject in doubt* was a filter on the full Courses List, so the anchor-page design needed a placement and tabs, not a new view.
+- A rule bullet's wording can satisfy another rule's guard: *"runs full width"* matched the prose-measure rule's pattern and broke `presentation_doctrine`'s 1:1 check. Say it another way (*"spans the page"*).
+- A panel's helper defined inside another helper (`focusId` inside `panelHelp`) is not in scope where the bar draws its tabs; the test caught it only once it clicked a tab.
+- The KINE M1267 PEDS ruling moved the whole card; a course in it that is not adapted (Cabrillo KIN 38A) needed its own move afterward. A card-level ruling can leave one misfit behind.
+
+## S729 (a worker for the conductor, 2026-11-25): the fold in place
+
+**Shipped:** a Commons card's title folds the page, on the same page, to the trail *CPL Commons: all cards / <card>* and that card whole (headline, checks, Where to act) at `#commons/card/<key>`, with *Open the full list* to the card's own tab; the trail's first link, or browser Back, restores every card. **DECIDED** `d-commons-fold-link-not-mount-s729`.
+
+**Lessons:**
+- A fold that hides the page keeps every card in the document: the late live reads redraw a card by `_swap`, which skips a card no longer in the document, so a removed card would come back stale.
+- `[hidden]` loses to a class's `display:grid`; the fold hides its sections with one `.cmf > [hidden]` rule marked important.
+- A press that moves the address with `pushState` fires no `hashchange`, so the page tells commons.js the new address itself (`onCard`), and browser Back reaches commons.js through the tab router's visit.
+
+**The checkpoint (SkyCurlew, S729):** merged as #3817 (squash `023f21f7`). The adapt gather landed in the 06:24Z daily run: none of the 34 merged M-IDs keeps its own member list, and PEDS M1029 holds 293 local courses at 0 to 4 units (S726 estimated about 283). **FACT** `f-adapt-gather-landed-s729`. Not browser-verified; no `npm run a11y` and no phone-width look yet.
+- **Pitfall:** every job on #3817's first attempt died at `npm install` with `ETARGET` for `tldts-core@^7.5.6` (tldts published before its core reached the registry; no lockfile). One `rerun_failed_jobs` cleared it. A failure that names a package is not the PR's.
+- **Pattern:** a worker could not use a worktree the conductor made under `/home/user`; give a worker `isolation: worktree`, which works only from inside the repo's cwd.
+
+## S726 (SkyAvocet, Sam's plain session, 2026-11-25): Gather's saved filters; Rows on the Courses List
+
+**Shipped:** `gather_filters` and its two functions (DR-36), and the Saved filters card at the top of Gather: the team's live filters, Open, Copy its address, Retire on your own, and Save this filter with a name and a note; `#coci-lookup/gather?f=<slug>` opens one. A filter saves no merge. **DECIDED** `d-gather-saved-filters-s726`. Then the anchor page's step 2: Rows on the Courses view, Common courses or Local courses (`#coci-lookup/courses/common`). **DECIDED** `d-courses-rows-common-s726`. ESL measured: 10 common courses, nothing large left for Gather. Then the adapt gather, at Sam's go: 34 merges and 133 moves into PEDS M1029 (#3806, receipt `kb/gather_out/2026-11-25_adapt/`), and the anchor page's step 3, first slice: a card's title opens its own list (#3813).
+
+**Lessons:**
+- A view built once (`GATHER.api` in `coci_lookup.js`) reads its address only at create: an in-page link to another address of the same view would leave its state behind, so a saved filter opens from a word control, and its address is copied, never linked.
+- A second row set on the List is a second engine over the same spec shape, with its own state (`state.cls`): the job filters carry over unchanged when each common row's `mids` holds its own id.
+- A cached row build must key on every async input its words use: the common subject's code arrives after the rows, so the build's signature carries it, or the column keeps the bare name.
+- A session write can equal the page's own: boot the view in jsdom on today's data, press its save with a dry session, and capture the POST bodies as the plan.
+- A privacy guard can stop a command that only names a bot cohort address beside a person's name; it is not routed around: the person says retry.
+- A read that applies the address's filter must run once: after a save, the reload found no row for the new slug and overwrote the result line. The test caught it.
+
+## S725 (SkyPlover, Sam's plain session, 2026-11-25): Gather, the first slice (#3799)
+
+**Shipped:** `commons_gather.js`, the Gather view of Courses and Programs (`#coci-lookup/gather?w=&in=&cs=&ls=&to=`): the mock's words syntax, Look in Title or Description, the common subject, local subject codes and target in the address; starting ticks from the target's common subject and the local subjects carrying it (TOP never ticks); insert-only `kb_curation` `merge_into` rows, an optional title rename, Take it back; the saved decisions a merge ends. On real data, `adapt` into PEDS M1029 lists 55 common courses (35 ticked) and 254 local courses outside them (133 ticked). **DECIDED** `d-gather-first-slice-s725`. No save was made from it this run: the adapt gather is Sam's to run and untick.
+
+**Lessons:**
+- A pinned list of view labels in one test (`coci_progress`'s views row) fails when a view joins the row; grep the tests for the old row before adding a view.
+- `kb_curation_no_anon_email` scans source, not behavior: a read that always carries a token still must add `reviewer_email` conditionally, never in the select literal.
+- A light tint token exists only in dark mode (`--gold-soft`); in light it resolves to nothing. Measure a new tint in both themes, or let words carry the state.
+- An inline `//` comment inside a one-line object literal swallows the rest of the line; the test caught it as an undefined property.
+- Searching descriptions means reading every one (the shards and the common-course details, about 80 MB): it loads only when Look in asks for it.

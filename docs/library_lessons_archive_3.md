@@ -914,3 +914,135 @@ PR in `library.js` (S806's list).
 **#4765 and #4766 merged (Dec 14, 07:05Z and 06:35Z):** the *Open* line as S807 left it, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S808 checkpoint)*.
 
 **Sam's four asks on the New Exhibit Module guide (2026-12-12) are built and merged** (#4649, #4650, #4651, #4655, #4656, #4658; the hero-photo check is done, S798, #4664): the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S800 checkpoint)*. **NEXT (after the S807 build queue above):** topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477).
+
+## Moved from the lane (S812 checkpoint 2)
+
+**S810 SkyGodwit (2026-12-15, Sam driving): Start, the sidebar and Edit text, from Sam's demo with Kristen (Module 3.3 Counseling Faculty).**
+- **#4810 merged:** an Add word beside the tag box (Sam: *"need an add button"*).
+- **#4809 (merged 00:42Z Dec 15, head `dbe834f6`, COBIx No blockers; high-risk for its migration):** a dropped file has no *File it as is*; Start's box folds after Start; opening Start closes the previous sidebar; Made for gains *All colleges* (`for_kind` `'colleges'`) and *A specific college*. Migration `kb/migrations/2026-12-15_s810_library_for_kind_colleges.sql` through `.apply`, applied by supabase-migrate after the merge. **LIVE (S811):** a live read shows `cpl_library_for_ck` accepts `'colleges'`; it is on the migration's receipt.
+- **RULED (Sam, 2026-12-15): every drafting choice lives in the new piece's sidebar.** Sam: *"as i'm working with it, it might make sense to put all the choices needed to draft a new doc into the side bar. Many of the choices are repeated but don't carry over from the main entry box to the sidebar"*. Approved mock https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2. **Start drafts nothing:** it asks the file, title, name and instructions (a dropped file keeps Kind; a fold for the college CPL Opportunity pair, with the public question for the pair only), files the record and opens the sidebar. This supersedes Sam's 2026-11-18 *"draft once you click start"*, by his approval of the mock that says so. The sidebar: words as written, Quiz (keep the document's own, a new one, none), Based on (templates first), the public question (required), Made for, Seen by, Kind, Group, More about it, Instructions; *Make the draft* PATCHes the record, then drafts, sending `quiz_keep` and `based_on`. A published piece shows *Edit this page* (filled), a revision *Revise the draft*. **LIVE (#4812, merged).**
+- **#4811 and its follow-up #4814 (merged; `library-revise-draft` deployed, cpl-chat-deploy run 49436206168):** the drafter takes `quiz_keep` and `based_on`; a kept quiz reads only the documents, and with no quiz in any of them the quiz is off (no more 502 *Try again* loop). Guard: `tests/library_draft_quiz_and_frame.test.js`.
+- **LIVE S811 (#4815, merged; COBIx probed 12 script payloads, all came out clean): Edit text.** Sam: *"how hard would it be to allow user to edit right in the draft?"*, then *"yes, build it as mocked and add Edit text"*. Corrections typed straight into a draft in the sandboxed frame (no `allow-same-origin`): a script injected into the srcdoc turns on `contenteditable` for headings, paragraphs, list items and quiz wording and posts the edited HTML out by `postMessage`; the Library sanitizes it (the page's own scripts kept, nothing new), saves a new draft version (Restore undoes), and re-runs the accessibility check; the public copy stays until Replace. COBIx reviews it.
+
+## Moved from library_lessons.md (S812 checkpoint 2)
+
+Verbatim, six sections of `docs/library_lessons.md` (their headings demoted one level):
+
+### Moved from the lane (S577): remediation items ⑥ to ⑰
+
+✅ **⑥ Headers, footers and text boxes in a Word document's contrast (S512), ⑦ a PDF read at its source (S513; written since S553, ⑮ below), ⑧ a workbook remediated (S514), ⑨ its contrast (S515) and ⑩ its conditional formatting (S516).** Each full record moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane* (S513 to S517).
+
+✅ **⑪ A chart's contrast is measured (S517)** in a deck, a document or a workbook: series against the plot area, Office's own colors as drawn, its words against what they sit on. Detail: [`docs/library_lessons.md`](../../library_lessons.md), *A chart's contrast (S517)*. Tests: `library_remediate` (135).
+
+✅ **⑫ Remediation drafts first and files as it opens (S517, Sam's session, #2552 to #2554).** Each picture is drawn with its slide and drafted before the report opens (Claude from the picture and its slide's words, a QR code from the address the page reads, a video from its name); the person keeps, edits or redrafts, or uses *Keep all*. One bar, a part per WCAG 2.2 check, counts down to the Chancellor's Office review, the standards beside the header (the CO's 2025 certificate, which Sam shared). A file is a Draft in the Library the moment it opens (`cpl_library.remediation`), and two boxes count and filter it; the download opens its form for the SharePoint link. Sam: *"the library is functioning as much as a work space for all docs as a repository."* Detail: [`docs/library_lessons.md`](../../library_lessons.md), *Each picture with its slide (S517, Sam's session)*.
+
+✅ **⑬ Each slide beside its item, empty boxes removed (S518, #2556).** Detail: [`docs/library_lessons.md`](../../library_lessons.md), *Each slide beside its item (S518)*.
+
+✅ **⑭ A title box for every slide, a script in the notes, the deck's own slide order (S518, #2557; `slide-script-draft` v1).** Detail: [`docs/library_lessons.md`](../../library_lessons.md), *A title box for every slide (S518, later)*.
+
+✅ **⑮ Every draft applied as the report opens, and a PDF written (S553, 2026-11-02; Sam: *"a full remediation without waiting for confirmation on each element but then present the elements remediated as it does now for any edits needed"*).** Every alt text, slide title, sheet name and contrast fix is in the file from the start under *Remediated for you, to edit as needed*; *Needs you* holds only what has no words or needs a person in the program; Keep and Keep all are gone. A PDF gets *Download the remediated file*: its title, language and title display written as an incremental update that keeps every byte (55 team PDFs verified); tags, pictures' alt text and a scan's text stay at the source, each an item with the steps and *Choose the source*. `.pptm`, `.ppsx`, `.docm`, `.xlsm` read as their kin; other kinds say what to do. Detail: [`docs/library_lessons.md`](../../library_lessons.md), *Every draft applied, and a PDF written (S553)*. Tests: `library_remediate` (178), `library` (270).
+
+✅ **⑰ Last modified first, a quieter project count, and the draft's version named (Sam, 2026-11-05).** The register
+sorts by each piece's `updated_at` (falling back to `made_on`), so a group sits where its most recently changed piece
+does, and a project card's *Updated* date reads the same field. The project card's 176px "2 pieces" tile became a small
+muted label to the title's right (*"shrink the chip and put it to the right, so it doesn't get focus and the title is the
+focus"*). A ready draft now reads *Version 3 is ready to review* and *Version 2 stays public until you replace it*: the
+card said "Version 2" over "A draft is ready," and Sam read Version 3 as missing. Tests: `library` (279).
+
+✅ **⑯ Finish remediation from the card (S554, 2026-11-02; Sam: the team's remediations sat in the Library with no intuitive way to complete them).** The Library keeps a remediation's record, never its file, so three records (two decks, one PDF, 2026-10-29 and 10-30) sat at *Not filed* and *In remediation* with only *Revise and remediate*, which asks a session to rebuild. A record left In remediation with no link now offers **Finish remediation**: a chooser for the kinds remediation reads, opening the report bound to that record; its download marks the same record Remediated and opens its form for the link. A remediated record with no link makes *File it* its first action. Detail: [`docs/library_lessons.md`](../../library_lessons.md), *Finish remediation from the card (S554)*. Tests: `library` (275).
+
+**NEXT:** the other inputs the bar shows people doing most, in that order (Sam's framing); a chart's per-label colors (`c:dLbl`) when he asks; a tagged PDF's pictures drafted and written (`/Alt` on each Figure, which needs the picture's bytes out of the page's content) when a dropped PDF shows the need. The Chancellor's Office review still certifies.
+
+### 2026-11-05 SkyBarnard (S577): revise a visual from its card
+
+Sam said "Build it" to SkyMice's plan. The card's Draft it now calls `library-revise-draft`, which asks Claude for edits
+to the Pages copy, each an exact passage occurring once, so every byte the request did not ask about stays; the
+draft lands in `cpl_library_drafts` and the card offers Open the draft and Replace the public copy; `library-publish.yml`
+publishes approved drafts every three hours with a receipt (#2791). The function holds no service key: it reads and
+writes with the caller's own credential, so the table's policies and history trigger stand as they do for the page.
+The MCP migration timed out on its confirmation prompt; `supabase-migrate.yml` applied the same file from the branch.
+The function deploys through `cpl-chat-deploy.yml` once #2792 adds it to the choices (Sam: "Deploy it").
+
+### 2026-11-05 SkyCartwheel (Library side session): revise on the card, and the List
+
+Sam pressed *Ask for more changes* on ELL IET's ready Version 3 and "nothing seemed to happen". Three lessons came out of it.
+
+- **A control that acts somewhere else reads as one that did nothing.** The click worked: it scrolled up to the box at the
+  top of the tab and focused its Instructions, with the box's heading and the piece's name off the screen, far from the
+  card he pressed. Version 22 puts the box, its answer and its errors on the card itself (`sayOn`), and a piece found
+  anywhere opens its own card or row.
+- **More changes to a draft must start from the draft.** Start on a ready draft wrote a fresh `regen` (dropping
+  `ready_at`, `draft_id`, `draft_url`), and `library-revise-draft` always read the public copy, so more changes to
+  Version 3 would have come back built on Version 2 with Version 3's changes gone. A request now names its base
+  (`based_on_draft`) and keeps every earlier draft (`regen.earlier`); the box starts with no documents, because the ones
+  the draft was made from are already in it. `tests/library_revise_draft.test.js` D fails on the old behavior.
+- **A draft held only at a claude.ai link is out of reach of the machine.** Neither `library-publish.yml` nor the edge
+  function can read claude.ai, so Replace waited on a queue session. SkyCartwheel stored S557's Version 3 Pages copy as a
+  `cpl_library_drafts` row (migration `2026-11-05_library_ell_iet_v3_stored_draft.sql`, sha256 in its header).
+
+Two smaller ones from the build:
+
+- **An iframe's `srcdoc` set after it is in the page fires its first load for about:blank.** The draft check read an empty
+  page and reported no title and no language; set `srcdoc` before appending the frame.
+- **A seeded a11y target measures what the unseeded one never opens.** `cobi:library` reaches only the locked view. The
+  seeded `library-list` target, with a panel open, found the Details links at 20px and a skipped heading level; the
+  Cards view had hidden both behind a closed Details. A lead word in `--seal-blue` vanished in dark mode, found by the
+  dark screenshot; a lead takes `--cobalt` (the link role every theme defines) and weight, never a second color.
+
+Fable advised on the flow (one public copy, at most one draft, four states, the next step on the card; "promise a check,
+not a repair"). Sam: "Version 22 looks better"; "Do we need the One chip? Why not put focus on the title"; then the List.
+
+### Moved from the lane (SkyCartwheel, 2026-11-05)
+
+- **Revise from the card, no session (built S577, SkyBarnard; Sam, 2026-11-05: "Build it").** On a piece with a Pages
+  copy, Revise and remediate's request now offers **Draft it now**: the edge function `library-revise-draft` reads
+  `library/<slug>/` from Pages, asks Claude for edits (each an exact passage occurring once, all or none, the page's frame
+  kept; `apply_edits.mjs`), stores the draft in `cpl_library_drafts` and sets `regen.ready_at` and `regen.draft_id`, all
+  with the caller's own credential. The card offers **Open the draft** and **Replace the public copy**; every three hours
+  `library-publish.yml` (`scripts/library_publish.py`) writes an approved draft to `library/<slug>/index.html` with a
+  receipt (`kb/receipts/library_publish/`), commits to main, then moves the record (Version N+1 Current, the one before
+  Replaced, Changes to make and regen cleared), guarded on the `updated_at` it read. A piece with no Pages copy, a
+  SharePoint file, or only a linked document still goes to a session (Copy the request). Governance: dismissed with
+  reasons (`table:cpl_library_drafts`, `function:library-revise-draft`, `workflow:library-publish.yml`). Migration
+  `kb/migrations/2026-11-05_library_drafts.sql` (rollback beside it); the function deploys with `cpl-chat-deploy.yml`
+  (`function: library-revise-draft`). Tests: `tests/library_revise_draft.test.js`, `tests/library_publish_test.py`.
+
+### 2026-11-05 SkyRoundoff (ELL IET Version 4; the List's band order)
+
+Sam's Revise request (15:42Z): *"move the grantee sections each to a tab on the visual so there is a main section and a
+tab for each project"*. On seeing the draft: *"new visual looks wonderful!"*
+
+- **The card answers before a session starts.** `library-revise-draft` had a machine draft ready two minutes after the
+  request (b1925d33, 15:44Z). The session's build from the vault source took `regen.draft_id`; the machine draft moved to
+  `regen.earlier`, kept rather than dropped, and the migration's guard named it.
+- **`scripts/library_page.py` writes the public path.** Building a draft with it changes `library/<slug>/index.html`;
+  copy the result aside and restore the file before committing, or the public copy changes without Replace.
+- **axe sees only the shown tab.** `npm run a11y` passed on the Overview while every project tab failed target size
+  (contact emails at 22.8px). A tabbed page needs each tab selected and checked; the 390px and 1440px pass did that.
+- **Tabs add text Sierra counts.** Tab names, a heading per panel and the Overview's project lists took Version 3's
+  33,273 characters to 35,104; trimming the repeats brought it to 33,979 of `LIBRARY_TEXT_MAX` 34,000.
+- **A sort key for "none" must be a letter.** The List engine orders bands A to Z by `localeCompare`, and ICU puts
+  `~` before digits; a band with no modified time takes `z` so it goes last.
+- **Merging `main` into a branch carries `main`'s `kb/migrations/.apply`** and fires `supabase-migrate.yml` on that
+  branch (run 42061383625 on #2808). The V3 migration it named is guarded, so it could not write twice.
+
+### 2026-11-05 SkyFlipFlop: Version 5, the Initiative at a glance
+
+Sam's Revise request (18:30Z): *"add a brief high level overview of the Chancellor's Office CPL Initiative as a visual with a
+link on this page"*. Then, in session: *"is there a way to do this from the Library on the fly without opening a session or
+waiting for an overnight cron?"*, *"I just integrated grokbot, so if we could pass it to a bot to do from the Library,
+advise"* and *"I could add a bot specifically trained for this by you"*.
+
+- **The card already does it on the fly.** `library-revise-draft` drafted the change 27 seconds after the request
+  (22d6f5de, 18:30:45Z). What a session adds: the change lands in the vault source, so the next rebuild keeps it; a browser
+  a11y pass of every tab; and Sierra's character budget, which the machine draft overran (about 900 characters over
+  `LIBRARY_TEXT_MAX`).
+- **Sierra's budget sets the size of any addition.** Version 4 sat 21 characters under 34,000. Version 5 made room by
+  shortening two phrases repeated 14 and 7 times; the build checks both counts, so a moved phrase stops the build.
+- **The top cards open what they count** (Sam, in session: *"can you make the top cards clickable so they go to the items
+  they are counting?"*, then *"this should be a rule for all visuals if advisable"*; now a Presentation rule in `CLAUDE.md`).
+  The figure is the link and the whole card takes the click; the participants card stays plain, its figure summed from a
+  line on six tabs. `npm run a11y` failed the first try: a focus ring moved to the card is no ring on the link.
+- **A stored draft is kept as made.** `cpl_library_drafts_guard` refuses any change but the publish stamp, so the first
+  try at adding the card links to the stored draft failed (receipt `..._v5_card_links_42088269186.json`). The next build of the
+  same version is a new draft row, and the one it replaces joins `regen.earlier`.

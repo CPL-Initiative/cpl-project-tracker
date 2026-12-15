@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-15T03:31:16Z",
-  "session": 811,
-  "moniker": "SkyPlover",
+  "written_at": "2026-12-15T12:41:18Z",
+  "session": 812,
+  "moniker": "SkyDunlin",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_812_handoff.md",
+  "handoff": "docs/session_813_handoff.md",
   "next_step": {
-    "title": "Read the curriQunet entry counts and the next census",
-    "text": "The 102 hand-read records are live and the card splits Not complete yet into three groups. Next come free capture-only reads of the 28 curriQunet colleges and the census that fills the split."
+    "title": "Confirm the Commons rank and the dash's student columns live",
+    "text": "Once pull request 4834 merges and the Commons data job rebuilds, the live Commons shows the mapped remint first and a ranked line on each job; after the next daily dashboard run, three CPL Analytics cards show their student columns."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-15T12:24:00Z",
+      "text": "Session 812 opened pull request 4834, which sets the programs tail aside as ruled on Dec 13 (the Dec 15 headline then reads 0 programs left) and dates every Commons job from a 14-day burndown that never moves later on a day the work left fell."
+    },
     {
       "at": "2026-12-14T16:15:00Z",
       "text": "Session 808 loaded the new-only outline rereads at four colleges (Allan Hancock 123 rows, Cuesta 4, City College of San Francisco 2, Long Beach City College 16)."
@@ -1610,7 +1614,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-15T06:12:00Z"
+    "at": "2026-12-15T13:12:00Z"
   },
   "harvest": {
     "day": "2026-12-15",
@@ -1640,7 +1644,7 @@
       ],
       "outcomes": {
         "slo": [
-          59546,
+          59551,
           88736
         ],
         "plo": [

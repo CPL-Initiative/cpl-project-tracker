@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 625,
+   "count": 626,
    "docs": [
     {
      "created": "2026-08-14",
@@ -3689,7 +3689,7 @@
      ],
      "title": "A progress pace is the net fall of remaining work",
      "type": "methodology",
-     "updated": "2026-11-16"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-10-02",
@@ -6040,6 +6040,28 @@
      "title": "An error that arrives inside a successful response is invisible to every status check",
      "type": "methodology",
      "updated": "2026-09-11"
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [
+      "commons_program_records.js",
+      "commons_front.js",
+      "tests/commons_eta_burndown.test.js",
+      "kb/status/program-requirements.json",
+      "kb/status/commons_history.json"
+     ],
+     "path": "docs/kb-notes/methodology-an-eta-needs-a-burndown-and-a-ratchet.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "measurement",
+      "eta",
+      "commons",
+      "progress"
+     ],
+     "title": "An ETA needs a burndown and a ratchet",
+     "type": "methodology",
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-10-05",
@@ -14556,7 +14578,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-08"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-11-14",
@@ -14782,7 +14804,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 120,
+   "count": 121,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15370,6 +15392,21 @@
       "session-history"
      ],
      "title": "CPL Project Tracker \u2014 Roadmap Archive (completed work)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "path": "docs/roadmap_archive_10.md",
+     "status": null,
+     "tags": [
+      "archive",
+      "roadmap",
+      "project-memory",
+      "session-history"
+     ],
+     "title": "CPL Project Tracker \u2014 Roadmap Archive, part 10",
      "type": null,
      "updated": ""
     },
@@ -16670,7 +16707,7 @@
      ],
      "title": "The Commons \u2014 lessons archive, part 2 (S648 onward)",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-19",
@@ -30588,5 +30625,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1691
+ "total": 1693
 }
