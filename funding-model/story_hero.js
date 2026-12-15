@@ -58,10 +58,14 @@
       ".fh-hero .mh-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end}",
       ".fh-hero h1{text-align:left;font-size:clamp(2.2rem,1.4rem + 2.8vw,3.6rem);line-height:1}",
       ".fh-hero .title-accent{display:none}",
-      // The cards beside the photo: All conditions met across the top, the four conditions two by two under it.
-      ".fh-hero .sv-cards:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:36rem}",
+      // The cards beside the photo: All conditions met across the top, the other conditions two by two under it.
+      // The selector carries .masthead so it outweighs every column rule in simple_view.js, the six-across one
+      // (.sv-cards.sv-six) included. The two style blocks land in whichever order the stories fetch and the live
+      // data finish, so an equal-weight rule here lost on some loads and the cards squeezed six across beside the
+      // photo (Sam, 2026-12-15, on Edge and Firefox; Chrome had the other order). tests/funding_hero_cards.test.js.
+      ".masthead.fh-hero .sv-cards:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:36rem}",
       ".fh-hero .sv-cardw:first-child{grid-column:1 / -1}",
-      ".fh-hero .sv-cardw:nth-child(n+4) .sv-tip{left:0;right:auto}",
+      ".masthead.fh-hero .sv-cardw:nth-child(n+4) .sv-tip{left:0;right:auto}",
       // Beside the photo the labels wrap rather than cut off (the bar view keeps one line).
       ".fh-hero .sv-k{white-space:normal;overflow:visible}",
       ".fh-photo{grid-area:photo;position:relative;min-height:100%}",
