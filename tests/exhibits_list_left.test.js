@@ -176,10 +176,10 @@ const AUDIT = { title_cards: [
   const a = await boot({ hash: "#exhibits/list/left", signedIn: true, files: { "kb/exhibit_audit/latest.json": AUD3, "kb/exhibit_left_map.json": LMAP } });
   await settle(); await settle();
   const sum = a.d.querySelector("[data-left-summary]");
-  check("(5) ⭐ the split: nothing points to it, still used somewhere, already reviewed by you", /Nothing points to it: 2\. Still used somewhere: 1 .*Already reviewed by you: 1, settled/.test(txt(sum)), txt(sum));
+  check("(5) ⭐ the split: nothing points to it, still used somewhere, already reviewed by you", /Local exhibit titles nothing else points to: 2\. Still used somewhere: 1 .*Already reviewed by you: 1, settled/.test(txt(sum)), txt(sum));
   const bk = a.d.querySelector('[data-left-bulk="keep"]'), br = a.d.querySelector('[data-left-bulk="remove"]');
   check("(5) bulk Keep is offered for the titles with a live twin, bulk Remove only for those with none, and the Remove confirm counts the lonely ones",
-    bk && /Keep all 1 under their title/.test(txt(bk)) && br && /Remove all 1 from their title/.test(txt(br)) && br.getAttribute("data-left-lonely") === "1");
+    bk && /Keep all 1 under their canonical CER title/.test(txt(bk)) && br && /Remove all 1 links to their canonical CER title/.test(txt(br)) && br.getAttribute("data-left-lonely") === "1");
   titleBtn(a.d, "Emergency Medical Technician").click(); await settle();
   const rows = Array.from(panel(a.d).querySelectorAll("[data-left-raw]"));
   const rowOf = (raw) => rows.find((x) => x.getAttribute("data-left-raw") === raw);
@@ -229,15 +229,21 @@ const AUDIT = { title_cards: [
   const bRen = acts.querySelector('[data-left-act="rename"]'), bCom = acts.querySelector('[data-left-act="combine"]');
   check("(6) ⭐ the leftover row offers Rename and Combine as underlined words on the canonical title, never a glyph",
     bRen && bCom && bRen.tagName === "BUTTON" && bCom.tagName === "BUTTON" && bRen.classList.contains("exh-w") && bCom.classList.contains("exh-w")
-    && txt(bRen) === "Rename the canonical title" && txt(bCom) === "Combine the canonical title with another"
+    && txt(bRen) === "Rename the canonical CER title" && txt(bCom) === "Combine the canonical CER title with another"
     && /^[A-Za-z ]+$/.test(txt(bRen) + txt(bCom)) && bRen.getAttribute("aria-expanded") === "false"
     && /Emergency Medical Technician/.test(bRen.getAttribute("aria-label")) && /Emergency Medical Technician/.test(bCom.getAttribute("aria-label")),
     acts && acts.outerHTML.slice(0, 400));
   check("(6) a title Sam reviewed still shows no buttons", !rowIn(rn, "EMT Reviewed").querySelector("button"));
+  // Sam, 2026-12-15: a local exhibit title is a college's own wording and never changes; the canonical CER title sits
+  // above it. Every word on the row acts on the link or on the canonical CER title, and says which (S816).
+  const words = Array.from(rn.d.querySelectorAll(".exh-left-acts button")).map((b) => txt(b));
+  check("(6b) ⭐ every word on a leftover row names the canonical CER title or the link, never a bare 'title'",
+    words.length > 0 && words.every((t) => /canonical CER title/.test(t)) && !words.some((t) => /old title/i.test(t)), words.join(" | "));
+
   bRen.click(); await settle();
   const rbox = rowIn(rn, "EMT Basic 1998").querySelector('[data-left-box="rename"]');
   const rin = rbox && rbox.querySelector("input");
-  check("(6) Rename opens a labeled box holding the canonical title's name", rin && rin.value === "Emergency Medical Technician" && /canonical title Emergency Medical Technician/.test(rin.getAttribute("aria-label"))
+  check("(6) Rename opens a labeled box holding the canonical title's name", rin && rin.value === "Emergency Medical Technician" && /canonical CER title Emergency Medical Technician/.test(rin.getAttribute("aria-label"))
     && rowIn(rn, "EMT Basic 1998").querySelector('[data-left-act="rename"]').getAttribute("aria-expanded") === "true");
   rin.value = "Emergency Medical Technician (EMT)";
   rbox.querySelector('[data-left-go="rename"]').click(); await settle(); await settle();

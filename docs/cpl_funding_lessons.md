@@ -742,3 +742,14 @@ Superseded by the S795 change (#4618: the noncredit attestation now serves Prior
   output, which moves only when the run that rebuilds it runs; S814 did not identify that run. Read the live page after
   the merge (Cabrillo checked; the card at 5: Antelope Valley, Cabrillo, LA Pierce and LA Southwest submitted, Santa Ana
   confirmed), and name the run before saying the figure moved.
+
+## S815 SkyRedshank (2026-12-15): the count moved with the daily build, and a box that was right
+
+- Sam's ruling (a Priority 2 attestation counts when submitted, #4846) reached the page through the daily build (run
+  49576523884): five count live, statewide `nc_transition` 1 to 5. The daily build is the run that rebuilds
+  `funding/_build_funding_performance.py`'s output, which answers S814's open question.
+- Sam saw Alameda's attestation box unchecked beside a complete square 4 and assumed it had attested. The live read
+  says otherwise: square 4 is the Noncredit CPL Lead (confirmed 2026-11-16) and Alameda has no Priority 2 attestation
+  row. Two parts of one card read two different records; read both before calling the page wrong.
+- Sam asked for *How to meet it* on Priority 2 (NC) like the other priorities, in his three-item wording; a worker
+  builds it as funding text colleges see, so COBIx reviews it before the merge.
