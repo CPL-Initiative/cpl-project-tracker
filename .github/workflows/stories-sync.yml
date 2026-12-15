@@ -5,7 +5,8 @@ name: Stories sync
 #
 #   mode=preview (default)  read the table and print what would change; nothing is written or committed.
 #   mode=on                 write, rebuild the pages, commit them with a receipt (kb/receipts/stories_sync/) to main.
-# Only a Published row changes a page; a Hidden row, or consent Declined or Withdrawn, takes a story off. The rules:
+# A story already on the pages takes its saved words whatever its status; a new story needs Published to appear; a
+# Hidden row, or consent Declined or Withdrawn, takes a story off (S814). The rules:
 # scripts/stories_sync.py. Undo: git revert the commit this run makes. The job runs in `live-counts`
 # (tests/service_key_environment_test.py), which refuses any ref but main, so there is no branch run.
 #

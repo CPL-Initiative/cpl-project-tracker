@@ -7,10 +7,11 @@ view, library/my-cpl-story/index.html, which scripts/innovation_showcase/build.p
 library/my-cpl-story/photos/<k>.jpg. This script brings stories.json and the photos up to the table, then runs build.py.
 
 The rules (S804, decided and recorded; the manager's own preview, previewStory() in cpl_stories.js, is the model):
-  - Only a row whose status is Published changes a page. A story already on the page whose row is not Published stays
-    exactly as it is, so a story the team is still working on keeps its public copy.
+  - A story already on the page takes its row's saved words on every run, whatever the row's status reads (S814, Sam,
+    2026-12-15: Corey's edited headline never reached the funding page because his row read Needs a look). The receipt
+    names each such row (not_published: its status), so a story edited while not Published is visible in the record.
   - A story whose row is Hidden, or whose consent is Declined or Withdrawn, comes off the pages.
-  - A Published row not yet on the page is added at the end.
+  - Only a Published row not yet on the page is added, at the end; a row with any other status waits for Published.
   - The text fields come from the row: name, college, path, units, unitsLabel, unitsNote, head, story, quote and
     fullName (the display name). The shown name keeps the page's own spelling while the display name is unchanged.
   - A photo dropped in the manager (photo_path, in the private cpl-library bucket) replaces the page's photo, saved as
@@ -136,7 +137,7 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
         if r is not None and off_page(r):
             changes.append({"k": k, "action": "removed", "why": "status %s, consent %s" % (r.get("status"), r.get("consent"))})
             continue
-        if r is None or r.get("status") != "Published":
+        if r is None:
             out.append(old)
             continue
         new = from_row(r, old)
@@ -149,7 +150,10 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
         fields = sorted(f for f in set(old) | set(new) if old.get(f) != new.get(f))
         logo = logo_need(new, logo_on_disk)
         if fields or photo or logo:
-            changes.append({"k": k, "action": "updated", "fields": fields, "photo": photo, "logo": logo})
+            c = {"k": k, "action": "updated", "fields": fields, "photo": photo, "logo": logo}
+            if r.get("status") != "Published":
+                c["not_published"] = r.get("status") or "(none)"
+            changes.append(c)
         out.append(new)
     for r in rows:
         k = r["story_key"]
@@ -290,9 +294,13 @@ def main(argv):
     print("table: %d rows %s; page: %d stories before, %d after" % (len(rows), json.dumps(status, sort_keys=True),
                                                                        len(page), len(new)))
     for c in changes:
-        print("  %s %s %s%s%s" % (c["action"], c["k"], ", ".join(c.get("fields") or []) or c.get("why", ""),
-                                  ("; photo from " + c["photo"]["from"]) if c.get("photo") else "",
-                                  ("; logo " + c["logo"]["slug"]) if c.get("logo") else ""))
+        print("  %s %s %s%s%s%s" % (c["action"], c["k"], ", ".join(c.get("fields") or []) or c.get("why", ""),
+                                    ("; photo from " + c["photo"]["from"]) if c.get("photo") else "",
+                                    ("; logo " + c["logo"]["slug"]) if c.get("logo") else "",
+                                    ("; in place, status " + c["not_published"]) if c.get("not_published") else ""))
+    in_place = [c["k"] for c in changes if c.get("not_published")]
+    if in_place:
+        print("updated in place while not Published: %s" % ", ".join(in_place))
     if not changes:
         print("nothing to carry")
     if not write:
@@ -331,6 +339,7 @@ def main(argv):
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     rec = {"at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "run_id": os.environ.get("GITHUB_RUN_ID", ""),
            "rows": len(rows), "by_status": status, "before": len(page), "after": len(new), "changes": changes,
+           "updated_not_published": [{"k": c["k"], "status": c["not_published"]} for c in changes if c.get("not_published")],
            "undo": "git revert the commit that carries this receipt"}
     name = "%s_%s.json" % (now.strftime("%Y-%m-%d"), rec["run_id"] or now.strftime("%H%M%S"))
     if changes:
