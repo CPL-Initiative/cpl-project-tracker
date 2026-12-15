@@ -2066,6 +2066,8 @@
     }
     if (rs === "waiting" && (g.based_on_draft || g.based_on_url)) {
       var pv = r.version && /^\d+$/.test(r.version) ? parseInt(r.version, 10) : null;
+      if (isNewPiece(r)) return esc("More changes asked by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ". " + NEXT_DRAFT_NEW + " The draft you have stays in the record." +
+        (draftsHere(r) ? "" : " The next scheduled run makes this one; Other ways to make it, below, starts it in a session now."));
       return esc("More changes asked by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ", on top of " +
         (pv ? "Version " + (pv + 1) + ", the draft" : "the draft") + "; its changes are kept. " +
         (pv ? "Version " + pv + " stays public." : "The public copy stays as it is.") +
@@ -2891,8 +2893,10 @@
       state.drafts[newId] = { summary: row.summary, request: row.request, check: null };
       if (state.bar && state.bar.id === r.id) state.bar.draft = newId;
       var undo = " Restore puts the draft that was newest back.";
-      sayOn(r.id, how.copyOf ? "A copy of " + how.copyOf + " is the newest draft now." + (slot === "based_on_draft" ? " The changes you asked for will be made on top of it." : "") + undo
-        : slot === "based_on_draft" ? "Saved as the newest draft. The changes you asked for will be made on top of it. Restore puts the draft before the edit back."
+      // A new piece's next draft is rebuilt from the brief and the documents (draftNew), so it carries no typed edit.
+      var onTop = isNewPiece(r) ? " The changes you asked for make a fresh draft from the brief and the documents, which will not carry this one's words." : " The changes you asked for will be made on top of it.";
+      sayOn(r.id, how.copyOf ? "A copy of " + how.copyOf + " is the newest draft now." + (slot === "based_on_draft" ? onTop : "") + undo
+        : slot === "based_on_draft" ? "Saved as the newest draft." + onTop + " Restore puts the draft before the edit back."
         : "Saved as the newest draft. The public copy stays as it is until you replace it. Restore puts the draft before the edit back.");
       return load().then(function () {
         var nv = state.draftView[newId];
@@ -3362,6 +3366,7 @@
     if (!g || typeof g !== "object") return false;
     return !!(g.draft_id || g.based_on_draft || g.new_piece || (Array.isArray(g.earlier) && g.earlier.some(function (e) { return e && e.draft_id; })));
   }
+  var NEXT_DRAFT_NEW = "Claude makes the next draft from the brief, the documents and what you ask; it does not edit the draft in hand.";
   function isNewPiece(r) { return !!r && !r.url && (r.status === "requested" || holdsDrafts(r.regen)); }
   // A request on this piece drafts on the page: it has a public copy to revise, or it is a new piece with something
   // to draft from. Where this is true no wording names a session.
@@ -3415,7 +3420,8 @@
             : '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Publish to Internal Library</button>" +
               word("data-revise", r.id, "Ask for changes", false, "to " + r.title) +
               word("data-pubask", r.id, "Publish to Public Library", false, r.title)) + "</form>");
-      why = teamOnly(r) ? "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft." : "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft. Publish to Internal Library puts the page at its own address on the CPL Initiative's site for the team to share. Publish to Public Library does the same, and the Public Library lists it once its accessibility check passes.";
+      var askWhy = "Ask for changes says what to add, cut or reword, and " + (isNewPiece(r) ? NEXT_DRAFT_NEW : "Claude drafts it on top of this draft.");
+      why = teamOnly(r) ? askWhy : askWhy + " Publish to Internal Library puts the page at its own address on the CPL Initiative's site for the team to share. Publish to Public Library does the same, and the Public Library lists it once its accessibility check passes.";
       if (g.based_on_draft) extra = changedHtml(r);
     } else if (rs === "approved") {
       if (!pubActive(r)) line = esc((g.approved_by ? "Approved by " + g.approved_by + (g.approved_at ? ", " + stamp(g.approved_at) : "") : "Approved") +
@@ -3600,7 +3606,7 @@
     var etw = editTextWord(r);
     return '<div class="lib-state lib-sidestate" id="lib-sst-' + esc(r.id) + '" tabindex="-1" aria-label="Revise ' + esc(r.title) + '">' +
       '<div class="lib-next"><button type="button" class="lib-btn primary" data-revise="' + esc(r.id) + '">Revise<span class="lib-vh"> ' + esc(r.title) + "</span></button>" + etw + "</div>" +
-      '<p class="why">' + esc("Revise says what to add, cut or reword, and Claude " + (isNewPiece(r) ? "makes the next draft." : "drafts it on top of this draft.") + (etw ? " Edit text lets you type corrections into the draft yourself." : "")) + "</p></div>";
+      '<p class="why">' + esc("Revise says what to add, cut or reword, and " + (isNewPiece(r) ? NEXT_DRAFT_NEW : "Claude drafts it on top of this draft.") + (etw ? " Edit text lets you type corrections into the draft yourself." : "")) + "</p></div>";
   }
   function stateBlock(r, part) {
     if (isNewPiece(r)) return newPieceBlock(r, part);
@@ -3711,7 +3717,7 @@
     var by = storedAuthor();
     var note = isNew
       ? (mode === "fresh" ? "Claude drafts the page again from the brief, the documents and what you say here, in about a minute. The draft you have stays in the record. Nothing is public until you press Publish it."
-                          : "Claude drafts the changes on top of the draft in about a minute and checks its accessibility. The draft you have stays in the record. Nothing is public until you press Publish it.")
+                          : NEXT_DRAFT_NEW + " It takes about a minute and checks its accessibility. The draft you have stays in the record. Nothing is public until you press Publish it.")
       : mode === "more"
       ? (here ? "Make the draft makes the new changes right here, on top of the draft, in about a minute and checks its accessibility. The draft you have stays in the record."
               : "A Claude session makes these changes on top of the draft; the request saves now, and the card says when the new draft is back.")
