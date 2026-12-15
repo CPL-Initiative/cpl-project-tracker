@@ -8,8 +8,8 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 56837,
-  "pa": 49060,
+  "pe": 56949,
+  "pa": 49172,
   "ppa": 124,
   "p2": 5417,
   "p3": 20823,
@@ -17,8 +17,8 @@ window.CPL_FUNDING_PERF = {
   "ppe": 136,
   "pac": 9180,
   "ptc": 8462,
-  "pe_u": 1747202.0,
-  "pa_u": 277983.95,
+  "pe_u": 1751671.0,
+  "pa_u": 278875.95,
   "ppa_u": 765.5,
   "ppe_u": 7461.5,
   "pac_u": 71084.2,
@@ -28,7 +28,7 @@ window.CPL_FUNDING_PERF = {
   "nc_exh": 712,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 1,
+  "nc_transition": 5,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -129,7 +129,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 71,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Bakersfield": {
@@ -254,7 +254,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 100,
    "nc_course": 0,
    "nc_cdcp": 166,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Canada": {
@@ -715,10 +715,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Desert": {
-   "pe": 475,
-   "pe_u": 18905.5,
-   "pa": 475,
-   "pa_u": 2818.5,
+   "pe": 476,
+   "pe_u": 18933.5,
+   "pa": 476,
+   "pa_u": 2822.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 4.0,
@@ -1193,7 +1193,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 62,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "LA Swest": {
@@ -1219,7 +1219,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 37,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "LA Trade": {
@@ -2328,10 +2328,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Santa Monica": {
-   "pe": 38,
-   "pe_u": 1566.0,
-   "pa": 38,
-   "pa_u": 317.0,
+   "pe": 149,
+   "pe_u": 6007.0,
+   "pa": 149,
+   "pa_u": 1205.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 32.0,
@@ -3323,8 +3323,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 422,
-    "pa": 422,
+    "pe": 423,
+    "pa": 423,
     "p3": 0
    },
    "Portfolio Review": {
@@ -4858,8 +4858,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33298,
-   "pa": 29538,
+   "pe": 33410,
+   "pa": 29650,
    "p3": 2774
   },
   "Military | Other": {
@@ -4915,18 +4915,18 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1747202.0,
-   "pa_u": 277983.95,
+   "pe_u": 1751671.0,
+   "pa_u": 278875.95,
    "p3_u": 118452.15
   },
   "map": {
-   "pe_u": 1754663.5,
-   "pa_u": 278749.45,
+   "pe_u": 1759132.5,
+   "pa_u": 279641.45,
    "p3_u": 118516.15
   },
   "ratio": {
    "pe_u": 1.0043,
-   "pa_u": 1.0028,
+   "pa_u": 1.0027,
    "p3_u": 1.0005
   }
  },
@@ -4971,6 +4971,7 @@ window.CPL_FUNDING_PERF = {
   "LA Pierce": true,
   "LA Trade": true,
   "Crafton Hills": false,
+  "Santa Monica": false,
   "Clovis": true,
   "Shasta": true,
   "Antelope Valley": true,
@@ -5006,7 +5007,6 @@ window.CPL_FUNDING_PERF = {
   "Hartnell": true,
   "Skyline": true,
   "Berkeley City": true,
-  "Santa Monica": false,
   "Copper Mountain": true,
   "Foothill": false,
   "Pasadena": false,
@@ -5163,8 +5163,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Desert": {
    "vets": 264,
-   "jst": 430,
-   "pct": 1.6288
+   "jst": 431,
+   "pct": 1.6326
   },
   "Modesto": {
    "vets": 223,
@@ -5250,6 +5250,11 @@ window.CPL_FUNDING_PERF = {
    "vets": 637,
    "jst": 197,
    "pct": 0.3093
+  },
+  "Santa Monica": {
+   "vets": 631,
+   "jst": 150,
+   "pct": 0.2377
   },
   "Clovis": {
    "vets": 135,
@@ -5425,11 +5430,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 29,
    "jst": 52,
    "pct": 1.7931
-  },
-  "Santa Monica": {
-   "vets": 631,
-   "jst": 38,
-   "pct": 0.0602
   },
   "Copper Mountain": {
    "vets": 83,

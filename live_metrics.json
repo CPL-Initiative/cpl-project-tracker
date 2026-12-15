@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-15T13:41:50.621Z",
+  "scraped_at": "2026-12-15T15:39:55.799Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -154,17 +154,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3640,
-          "units": 13244.699999999992,
-          "avgUnits": 3.638653846153844,
+          "units": 13244.699999999995,
+          "avgUnits": 3.638653846153845,
           "transcriptionRate": 47.6,
-          "avgTranscribed": 1.7315109890109894,
+          "avgTranscribed": 1.7315109890109892,
           "criteriaMetCount": 3,
           "militaryStudents": 1725,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18550795.5,
           "yearImpact": 74365669.80000004,
-          "transcribedUnits": 6302.700000000002
+          "transcribedUnits": 6302.700000000001
         },
         {
           "college": "Merced College",
@@ -383,17 +383,17 @@
         },
         {
           "college": "College of the Desert",
-          "students": 479,
-          "units": 2822.5,
-          "avgUnits": 5.892484342379959,
-          "transcriptionRate": 32.3,
-          "avgTranscribed": 1.9008350730688934,
+          "students": 480,
+          "units": 2826.5,
+          "avgUnits": 5.888541666666667,
+          "transcriptionRate": 32.2,
+          "avgTranscribed": 1.896875,
           "criteriaMetCount": 2,
-          "militaryStudents": 430,
+          "militaryStudents": 431,
           "nonMilitaryStudents": 53,
           "apprenticeStudents": 5,
-          "savings": 4083242.5,
-          "yearImpact": 15907719,
+          "savings": 4090162.5,
+          "yearImpact": 15931987,
           "transcribedUnits": 910.5
         },
         {
@@ -802,6 +802,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Santa Monica College",
+          "students": 155,
+          "units": 1237,
+          "avgUnits": 7.980645161290322,
+          "transcriptionRate": 3.6,
+          "avgTranscribed": 0.2903225806451613,
+          "criteriaMetCount": 1,
+          "militaryStudents": 150,
+          "nonMilitaryStudents": 5,
+          "apprenticeStudents": 0,
+          "savings": 2050225,
+          "yearImpact": 7250750,
+          "transcribedUnits": 45
+        },
+        {
           "college": "Evergreen Valley College",
           "students": 145,
           "units": 963.5,
@@ -920,21 +935,6 @@
           "savings": 529380,
           "yearImpact": 1856502,
           "transcribedUnits": 0
-        },
-        {
-          "college": "Santa Monica College",
-          "students": 43,
-          "units": 349,
-          "avgUnits": 8.116279069767442,
-          "transcriptionRate": 12.9,
-          "avgTranscribed": 1.0465116279069768,
-          "criteriaMetCount": 1,
-          "militaryStudents": 38,
-          "nonMilitaryStudents": 5,
-          "apprenticeStudents": 0,
-          "savings": 513985,
-          "yearImpact": 1863254,
-          "transcribedUnits": 45
         },
         {
           "college": "Columbia College",
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "63,458",
+      "value": "63,571",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "34,203"
+          "value": "34,316"
         },
         {
           "label": "Workforce/Other",
@@ -1790,7 +1790,7 @@
     },
     {
       "title": "ELIGIBLE UNITS",
-      "value": "279k",
+      "value": "280k",
       "avg": "4.4 avg",
       "breakdowns": [
         {
@@ -1828,11 +1828,11 @@
     },
     {
       "title": "SAVINGS",
-      "value": "$414M",
+      "value": "$415M",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$234M"
+          "value": "$235M"
         },
         {
           "label": "Workforce/Other",
@@ -1850,7 +1850,7 @@
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$932M"
+          "value": "$937M"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 63458,
-    "Units": 278749.44999999995,
+    "Students": 63571,
+    "Units": 279641.44999999995,
     "TranscribedUnits": 118516.15,
-    "Savings": 413823425.5,
-    "YearImpact": 1648782698.3,
-    "MilitaryStudents": 34203,
+    "Savings": 415366585.5,
+    "YearImpact": 1654194462.3,
+    "MilitaryStudents": 34316,
     "NonMilitaryStudents": 29383,
     "AprenticeStudents": 990,
-    "AverageUnits": 4.392660499858173,
-    "TranscribedAverage": 1.8676313467175139
+    "AverageUnits": 4.398883925060169,
+    "TranscribedAverage": 1.864311557156565
   }
 }

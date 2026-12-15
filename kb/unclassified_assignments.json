@@ -1,7 +1,7 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-15T04:10:34Z",
+  "_synced_at": "2026-12-15T15:51:11Z",
   "count": 3517,
   "assignments": {
     "1st Receiver Ops & Decon": {
@@ -21096,6 +21096,12 @@
     ],
     "Engine Performance II AUTO 029 Cx": [
       "ASE A8 — Engine Performance"
+    ],
+    "HS Credit by Exam - An Introduction to Microsoft Excel": [
+      "MS Excel 1"
+    ],
+    "HS Credit by Exam - Introduction to Microsoft Powerpoint": [
+      "MS PowerPoint 1"
     ],
     "Industry Training Evidence for CIS 66": [
       "Networking Fundamentals"
