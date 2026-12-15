@@ -1,7 +1,7 @@
 // tests/cpl_funding_p2_card_reads_attestation.test.js
 //
 // THE TRANSITION CARD COUNTS A PRIORITY 2 ATTESTATION (Sam, 2026-12-15, on the public funding page: the card
-// "Transition support reported" read 0, and stayed 0 after the CPL Initiative confirmed a college's attestation).
+// then labeled "Transition support reported", read 0, and stayed 0 after the CPL Initiative confirmed a college's attestation).
 // Then the rule: Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12, counts once confirmed).
 //
 // The builder (funding/_build_funding_performance.py) sets nc_transition = 1 for an older counting commitment
@@ -75,6 +75,10 @@ const turn = () => new Promise((r) => setTimeout(r, 0));
     check("d1: an older counting commitment still counts", t.names.indexOf("Laney") >= 0 && k.names.indexOf("Laney") >= 0);
     check("d2: the card and the tally agree: 3 institutions (Alameda, Laney, Mt San Antonio)", t.n === 3 && k.n === 3);
     check("d3: no card returns an awaiting-confirmation count", !("awaiting" in k));
+    // Sam, 2026-12-15, on the header card: "the label should be 'Noncredit course attestation' rather than
+    // transition support reported".
+    check("d4: the card's label is Noncredit course attestation", k.label === "Noncredit course attestation" &&
+      k.phrase === "have a noncredit course attestation on file");
   }
   // e: the attestation feed has not answered.
   {

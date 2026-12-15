@@ -14122,9 +14122,11 @@
     { key: "coord", label: "CPL Coordinator on file", phrase: "have a CPL Coordinator on file" },
     { key: "jst", label: "Veteran JSTs at", phrase: "have veteran JSTs at", star: true },
     { key: "nc", label: "NC Lead attested", phrase: "have the Noncredit CPL Lead attested" },
-    // Priority 2's KPI (#4510 PR 3): "Transition support reported: x of 111", the institutions with a noncredit
-    // share that have a counting commitment. An outcome, never a condition: "All conditions met" does not read it.
-    { key: "nct", label: "Transition support reported", phrase: "have reported noncredit to credit CPL transition support" }
+    // Priority 2's KPI (#4510 PR 3): the institutions with a noncredit share that have a counting commitment or
+    // Priority 2 attestation. Sam, 2026-12-15, on the header card: "the label should be 'Noncredit course
+    // attestation' rather than transition support reported". An outcome, never a condition: "All conditions met"
+    // does not read it.
+    { key: "nct", label: "Noncredit course attestation", phrase: "have a noncredit course attestation on file" }
   ];
   function cardPctWords() { return fmtPctTrim((perf() && perf().vet_star_threshold) || 0.75); }
   function cardLabel(d) { return d.key === "jst" ? d.label + " " + cardPctWords() : d.label; }
