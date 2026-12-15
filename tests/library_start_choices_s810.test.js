@@ -26,7 +26,7 @@ check("Based on lists the Library's pieces, templates first", /id="dn-based-/.te
 check("every call to the drafting function sends quiz_keep and based_on", (src.match(/quiz_keep: !!flags\.quiz_keep, based_on: flags\.based_on \|\| null/g) || []).length === 2);
 check("Make the draft saves the choices on the record, then drafts", /function saveSettingsThenDraft\(id\)/.test(src) && /classList\.contains\("lib-sbform"\)\) saveSettingsThenDraft/.test(src));
 check("Start drafts nothing: it opens the sidebar at the choices", /Set its choices here, then press Make the draft\./.test(src) && !/return draftNow\(id, by, "Requested: "/.test(src));
-check("a published piece's way in is Edit this page, a filled button", /var REDRAFT = "Edit this page";/.test(src) && /next\.push\(reviseBtn\(r\)\);/.test(src));
+check("a published piece's way in is Edit this page, a filled button", /var REDRAFT = "Edit this page";/.test(src) && /next\.push\(reviseBtn\(r\), editPublicWord\(r\)\);/.test(src));
 // Since Sam's ask of 2026-12-15 ("rename the Draft button to Revise") one function words the button: a new piece that
 // holds a draft reads Revise, a first draft Make the draft, a published piece's revision Revise the draft.
 check("a revision's button reads Revise the draft", /var REVISE_DRAFT = "Revise the draft";/.test(src) &&
