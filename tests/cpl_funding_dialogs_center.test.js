@@ -30,5 +30,6 @@ check("(3) every dialog the tab creates takes one of the two centered classes (a
 
 let failed = 0;
 results.forEach(function (r) { if (!r[1]) failed++; console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });
-console.log(results.length + " checks, " + failed + " failed");
+// "N/N checks passed" is a shape the check-count ledger reads (tests/lib/check_ledger.js); "N checks, M failed" is not.
+console.log((results.length - failed) + "/" + results.length + " checks passed");
 process.exit(failed ? 1 : 0);
