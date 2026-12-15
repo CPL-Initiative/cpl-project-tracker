@@ -1,0 +1,72 @@
+{
+ "at": "2026-12-15T15:31:23Z",
+ "run_id": "49576517789",
+ "rows": 37,
+ "by_status": {
+  "Published": 37
+ },
+ "before": 37,
+ "after": 37,
+ "changes": [
+  {
+   "k": "corey",
+   "action": "updated",
+   "fields": [
+    "head"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "santiagojr",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/santiagojr-1797135521814.jpg",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "santiagosr",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/santiagosr-1797135574800.jpg",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "matthewh",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/matthewh-1797135371478-1.jpg",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "johnr",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/johnr-1797135369422-1.png",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}
