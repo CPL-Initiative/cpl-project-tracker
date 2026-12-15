@@ -74,7 +74,7 @@
     no_procedure: { title: "No procedure covers it yet", who: "A person decides it, then teaches the rule so the daily check handles the next one." },
     unsure: { title: "A procedure is unsure", who: "A person confirms it or fixes it; a note settles a difference for good." },
     reaches: { title: "It moves items another reference relies on", who: "The lead decides, and the move happens in one planned window." },
-    keep_call: { title: "It is a keep, retire or rename call", who: "A curator decides, or the lead where a ruling stands." },
+    keep_call: { title: "It is a keep, retire or rename call on a canonical title", who: "A curator decides, or the lead where a ruling stands. A local title never changes: the call is on the canonical title, or on a local title's link to it." },
     unsorted: { title: "Not yet sorted", who: "An issue that names no reason. Give it one in the Commons builder." },
     stalled: { title: "A routine has stalled", who: "The team looks at why, then restarts the routine or gives its backlog a procedure." }
   };
