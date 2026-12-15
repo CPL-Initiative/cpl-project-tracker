@@ -284,6 +284,12 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     const box3 = m.doc.getElementById("le-kwadd"); box3.value = "VETERANS"; key(m.w, box3, "Enter");
     chips = Array.prototype.map.call(m.doc.querySelectorAll("#le-kwlist > li > span"), (x) => x.textContent);
     check("G: the same tag in other letters is not added twice", chips.length === 3, JSON.stringify(chips));
+    // The Add word beside the box (Sam, 2026-12-15: "it wasn't clear that i should do that. need an add button").
+    const addW = m.doc.querySelector("[data-kwaddbtn]");
+    const box4 = m.doc.getElementById("le-kwadd"); box4.value = "Counseling"; click(m.w, addW);
+    chips = Array.prototype.map.call(m.doc.querySelectorAll("#le-kwlist > li > span"), (x) => x.textContent);
+    check("G: ⭐ the Add word beside the box adds the tag, and the box keeps the focus",
+      !!addW && addW.textContent === "Add" && addW.tagName === "BUTTON" && chips.indexOf("Counseling") >= 0 && m.doc.activeElement === m.doc.getElementById("le-kwadd"), JSON.stringify(chips));
     const used = Array.prototype.map.call(m.doc.querySelectorAll("#le-kwpick [data-kwpick]"), (b) => b.getAttribute("data-kwpick"));
     check("G: tags already in use are offered to click", used.indexOf("Noncredit CPL") >= 0, JSON.stringify(used));
     const css = (m.doc.getElementById("lib-css") || {}).textContent || "";
