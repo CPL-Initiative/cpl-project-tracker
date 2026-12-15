@@ -74,6 +74,15 @@ const BASE = "https://cpl-initiative.github.io/cpl-project-tracker/library/modul
   const lostXml = await (await JSZip.loadAsync(lost.blob)).file("word/document.xml").async("string");
   check("C: a picture that cannot be read leaves its description in its place", lost.picturesLeftOut === 1 && /\[Picture: A chart of units\]/.test(lostXml));
 
+  // The Library's own pages keep their pictures as WebP, which Word cannot hold (found on the live training guide, S819).
+  const webp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0x10, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const conv = await X.toDocx('<main><h1>T</h1><img src="img/1.webp" alt="The MAP main menu" width="1046" height="1620"></main>', { base: BASE, buffer: true,
+    env: { docx, DOMParser: dom.window.DOMParser, fetch: async (u) => ({ ok: u === BASE + "img/1.webp", arrayBuffer: async () => webp.buffer }), toPng: async () => new Uint8Array(Buffer.from(PNG, "base64")) } });
+  const convZip = await JSZip.loadAsync(conv.blob), convXml = await convZip.file("word/document.xml").async("string");
+  check("C: ⭐ a WebP picture is redrawn as a PNG and reaches the file with its description, scaled to the page",
+    conv.pictures === 1 && conv.picturesLeftOut === 0 && /descr="The MAP main menu"/.test(convXml) && Object.keys(convZip.files).some((f) => /^word\/media\/.+\.png$/.test(f)) && /cy="7620000"/.test(convXml),
+    JSON.stringify([conv.pictures, conv.picturesLeftOut]) + " " + (convXml.match(/<wp:extent[^>]*>/) || [""])[0]);
+
   check("D: the file is named YYYYMMDD_Title.docx", out.name === "20261215_Module_3_3_and_Counseling.docx", out.name);
   check("D: a title's accents and marks never reach the name", X.fileName("Résumé: ELL/IET — “Version 5”", "pdf", new Date(2026, 0, 5)) === "20260105_Resume_ELL_IET_Version_5.pdf",
     X.fileName("Résumé: ELL/IET — “Version 5”", "pdf", new Date(2026, 0, 5)));
