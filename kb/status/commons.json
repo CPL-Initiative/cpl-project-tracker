@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T01:22:55Z",
+ "written_at": "2026-12-15T01:39:53Z",
  "rows": [
   {
    "key": "requirements",
@@ -112,7 +112,7 @@
     {
      "n": 8,
      "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
      "open": "#exhibits/list/nosubj",
@@ -121,7 +121,7 @@
     {
      "n": 374,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-     "owner": "Sam (retire or keep each, as curator)",
+     "owner": "CPL curator (retire or keep each)",
      "recheck_on": "2026-12-09",
      "carry": "keep_call",
      "open": "#exhibits/list/left",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T05:21:48Z",
+    "at": "2026-12-14T06:15:54Z",
     "every_hours": null
    },
    "facts": {
@@ -785,7 +785,7 @@
       "title": "Common Exhibit Reference",
       "n": 374,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-      "owner": "Sam (retire or keep each, as curator)",
+      "owner": "CPL curator (retire or keep each)",
       "open": "#exhibits/list/left",
       "recheck_on": "2026-12-09"
      },
@@ -822,7 +822,7 @@
     "title": "Common Exhibit Reference",
     "n": 8,
     "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
    },
@@ -1095,7 +1095,7 @@
    "n": 374,
    "title": "Common Exhibit Reference",
    "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-   "teaches": "Sam (retire or keep each, as curator)",
+   "teaches": "CPL curator (retire or keep each)",
    "open": "#exhibits/list/left",
    "reason": "keep_call"
   }

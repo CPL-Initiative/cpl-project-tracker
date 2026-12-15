@@ -1,5 +1,5 @@
 {
- "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
+ "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 318,
@@ -390,7 +390,7 @@
    "reason": "Not in any MAP extract COBI reads; COBI cannot mint or infer it by machine",
    "found_on": "2026-11-16",
    "recheck_on": "2026-12-09",
-   "owner": "Malone Dunlavy (asked by Sam/COBIx; Common CRs never contacts MAP)",
+   "owner": "The MAP team (asked by the CPL curator or COBIx; Common CRs never contacts MAP)",
    "examples": [
     "AR-0702-0030",
     "NV-1704-0404",
@@ -451,7 +451,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-21",
-   "owner": "Sam (hunting a source)",
+   "owner": "CPL curator (hunting a source)",
    "pillar": "Collect",
    "examples": [
     "ACCT 001",
@@ -590,7 +590,7 @@
     "East Los Angeles 21183: absent in the July 16 file, 9 Active course rows in the fresh file",
     "Sierra: 65 no_closed_list members, 0 unlocked (56 absent from the file, 9 list only Inactive courses)"
    ],
-   "owner": "Sam",
+   "owner": "CPL curator",
    "frees": {
     "n": 1189,
     "what": "no_closed_list programs a refresh was meant to test; about 1% would gain a list"
@@ -620,7 +620,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-21",
-   "owner": "Sam (hunting a source)",
+   "owner": "CPL curator (hunting a source)",
    "pillar": "Collect",
    "examples": [
     "AC/R 036",
@@ -666,8 +666,8 @@
     {
      "key": "elumen_guest|Glendale Community College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "COBI, as Sam's eLumen delegate",
+     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
+     "owner": "COBI, as the CPL curator's eLumen delegate",
      "recheck_on": "2026-12-18"
     }
    ]
@@ -797,8 +797,8 @@
     {
      "key": "elumen_guest|Merced College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "COBI, as Sam's eLumen delegate",
+     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
+     "owner": "COBI, as the CPL curator's eLumen delegate",
      "recheck_on": "2026-12-18"
     }
    ]
@@ -1074,8 +1074,8 @@
     {
      "key": "elumen_guest|Compton College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "COBI, as Sam's eLumen delegate",
+     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
+     "owner": "COBI, as the CPL curator's eLumen delegate",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -1111,7 +1111,7 @@
      "key": "hunt-courses-mtsac-outline-42543",
      "source": "Mt. SAC outline 42543, Work Experience in Office Technology, number 81: subject blank in Pedro's extract",
      "reason": "Subject missing in the WebCMS extract; no COCI match for CCC000606893 in program courses or the CB file; cannot key a course_code. Ask Pedro or read the Mt. SAC catalog for the subject.",
-     "owner": "Courses (resolves the subject); the Collect hunt is Sam's",
+     "owner": "Courses (resolves the subject); the Collect hunt is the CPL curator's",
      "recheck_on": "2026-12-09"
     }
    ],
@@ -1764,8 +1764,8 @@
     {
      "key": "elumen_guest|Coalinga College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "COBI, as Sam's eLumen delegate",
+     "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
+     "owner": "COBI, as the CPL curator's eLumen delegate",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -1838,7 +1838,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-21",
-   "owner": "Sam (hunting a source)",
+   "owner": "CPL curator (hunting a source)",
    "pillar": "Collect",
    "examples": [
     "ABED 102",
@@ -1889,7 +1889,7 @@
    "reason": "The re-mint evidence records wait for Sam to adopt the readiness bar; no committed bar-P rule names where the 259 ready M-IDs come from (COBIx names it on #4101)",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Subjects (Sam rules)",
+   "owner": "Subjects (a curator rules)",
    "examples": [
     "ADS 190 X",
     "AG-AB 104",
@@ -2413,7 +2413,7 @@
    "reason": "135 bundled CER identities outside a declared family (ASE bundles are one), serving 3,534 of 30,078 students (11.7%). Each needs a ruling: split, keep as a bundle, or declare a family.",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Credentials area bot (prepare); Sam rules",
+   "owner": "Credentials area bot (prepare); a curator rules",
    "examples": [
     "EMT Certification",
     "Emergency Medical Responder (12 issuers folded)",
@@ -2981,7 +2981,7 @@
    "reason": "40 likely-duplicate CER groups (83 records). A merge goes through the cred-rename apply with its receipt, never this hunt row.",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Credentials area bot (prepare); Sam rules",
+   "owner": "Credentials area bot (prepare); a curator rules",
    "examples": [
     "Brakes (ASE A5 standards) vs Brakes (ASE A5)",
     "Automatic Transmission/Transaxle (ASE A2 standards) vs (ASE A2)",
@@ -3120,7 +3120,7 @@
      "key": "hunt-exhibits-nosig-issuer-missing-las-positas",
      "source": "Issuer missing — Las Positas College apprenticeship training-evidence exhibits",
      "reason": "The Las Positas apprenticeship exhibits among the no-issuer titles; that row hunts them.",
-     "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+     "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -3458,7 +3458,7 @@
     {
      "key": "hunt-courses-sequoias-older-outlines-no-slos",
      "source": "www.cos.edu Curriculum Committee outline PDFs, full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json, shape none); COBIx's review of #4485 at d97de3dd",
-     "reason": "26 College of the Sequoias outlines print no SLOs, so each loads its objectives and no SLO row. 25 are older outlines (2014 to 2018, 22 of them dated 2017) that print one line, SLO: http://cos.edu/CO318, where the SLOs would be; the link is never followed. The read file flags each of the 25 objectives_only_slo_link, but the load (run 48515232472) did not carry that flag: the live objective rows carry pdf_outline_read only, so carrying it is a loader follow-up on this row. The 26th, HLTH 406 (2021), prints Course Objectives and no Course Outcomes heading and no link. The newest version of each outline is the one read (Sam, Dec 8), so nothing newer is on the list today. The row leaves when a newer outline with SLOs is read for each, or Sam resolves it.",
+     "reason": "26 College of the Sequoias outlines print no SLOs, so each loads its objectives and no SLO row. 25 are older outlines (2014 to 2018, 22 of them dated 2017) that print one line, SLO: http://cos.edu/CO318, where the SLOs would be; the link is never followed. The read file flags each of the 25 objectives_only_slo_link, but the load (run 48515232472) did not carry that flag: the live objective rows carry pdf_outline_read only, so carrying it is a loader follow-up on this row. The 26th, HLTH 406 (2021), prints Course Objectives and no Course Outcomes heading and no link. The newest version of each outline is the one read (ruling, Dec 8), so nothing newer is on the list today. The row leaves when a newer outline with SLOs is read for each, or Sam resolves it.",
      "owner": "COBI (Courses)",
      "recheck_on": "2026-12-17"
     },
@@ -3785,11 +3785,11 @@
    "kind": "outline_elumen_guest",
    "college": "Calbright College",
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-   "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
+   "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": "2026-11-28",
    "recheck_on": "2026-12-17",
    "recheck_note": "Rechecked 2026-12-11 (S792 worker), with the recorded method: kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4 (local run id s792-calbright; walk kb/course_outcomes/elumen_walk_s792-calbright.json). The guest sign-in worked and the tenant lists 5 departments, but no course in any of them (listed 0, read 0). The shell holds no course to read yet; the row stays. Earlier: S794n, 2026-12-11 (the 09:12Z firing): the Dec 9 recheck (run 48709371888, as S793's handoff records it) found 5 departments and 0 courses in the guest view; nothing to load. Next recheck 2026-12-14. Calbright's 2026-27 catalog came in by hand-over instead (#4571). S808n, 2026-12-14 (the 13:12Z firing): rechecked with the recorded method (kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4, run locally). The guest sign-in worked; the tenant lists 5 departments and 0 courses (listed 0, read 0). Nothing to load; the row stays.",
-   "owner": "COBI, as Sam's eLumen delegate",
+   "owner": "COBI, as the CPL curator's eLumen delegate",
    "examples": [],
    "frees": {
     "n": 30,
@@ -4073,7 +4073,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Apprenticeship  Chassis Lab). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Apprenticeship  Chassis Lab (MAPICA-ITEF3-1-001)",
     "Apprenticeship Aerial Work Platform Initial (MAPICA-ATEF7-1-001)",
@@ -4975,7 +4975,7 @@
    "kind": "subject_code_remint",
    "college": "Statewide (Saddleback College's travel courses)",
    "source": "kb/receipts/csr_subjects_audit_s776.json (held: TRVL to TOUR); kb/coci_minted_courses.json and kb/coci_minted_singletons.json",
-   "reason": "Sam approved the Subjects bot's audit (2026-12-06 7:13 AM PT), which moves Travel Services from TRVL to TOUR. TRVL prefixes 12 M-IDs (TRVL M1001 to M1004, TRVL M10AA to M10AH, all Saddleback), so the change re-keys M-IDs and waits for a re-mint under docs/coursecontrolnumber_remint.md; Travel Services keeps TRVL until then. S749's re-mint (Sam, 2026-11-28, r-remint-dryrun-defaults-sam-2026-11-28) chose TRVL over TOUR, so this re-mint reverses that ruling on Sam's newer approval: the re-mint pass must read it as the newer ruling, not a conflict.",
+   "reason": "Sam approved the Subjects bot's audit (2026-12-06 7:13 AM PT), which moves Travel Services from TRVL to TOUR. TRVL prefixes 12 M-IDs (TRVL M1001 to M1004, TRVL M10AA to M10AH, all Saddleback), so the change re-keys M-IDs and waits for a re-mint under docs/coursecontrolnumber_remint.md; Travel Services keeps TRVL until then. S749's re-mint (ruling, 2026-11-28, r-remint-dryrun-defaults-sam-2026-11-28) chose TRVL over TOUR, so this re-mint reverses that ruling on Sam's newer approval: the re-mint pass must read it as the newer ruling, not a conflict.",
    "found_on": "2026-12-06",
    "recheck_on": "2026-12-13",
    "owner": "Subjects (COBI runs the re-mint dry run)",
@@ -5003,7 +5003,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Horticultural & Landscape Photography; Remote Sensing & Digital Image Processing). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Darkroom 1 (MAPPRS-P72-1-001)",
     "Horticultural & Landscape Photography (MAPPRA-H9-1-001)",
@@ -5065,7 +5065,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Fire Hydraulics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Acute Medical/Surgical and Nursing of the Childbearing Family (MAPCXS-RAMA-1-001)",
     "Agricultural and Industrial Technical Skills (MAPCXS-AAAI-1-001)",
@@ -5098,7 +5098,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Adobe Photoshop Basics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Adobe Photoshop Basics (MAPCXS-G3AP-1-001)",
     "Applied Graphic Design 1 (MAPCXS-G1AG-1-001)",
@@ -5242,7 +5242,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Engineering Graphics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Engineering Graphics (MAPCXS-DE-E-1-001)",
     "Forensic Photography (MAPCXS-DE-A14-1-001)",
@@ -5274,7 +5274,7 @@
    "reason": "ARTS (current) vs OLAD (proposed, Low): only 1 of 10 courses carries a category, Courses for Older Adults",
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-04",
-   "owner": "Subjects (Sam rules)",
+   "owner": "Subjects (a curator rules)",
    "examples": [
     "Intermediate Techniques in Painting",
     "Advanced Techniques in Painting",
@@ -5305,7 +5305,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (California Residential Code Certification). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Building Plans Examiner (MAPICI-BPE-1-001)",
     "California Building Code Certification (MAPICI-CBCC-1-001)",
@@ -5476,7 +5476,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -5640,7 +5640,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Research Methods & Statistics in Criminal Justice). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Applications in Crime Analysis (MAPCXS-AJ3-1-1-001)",
     "Career Exploration in Criminal Justice (MAPCXS-AJ0-10-1-001)",
@@ -5795,7 +5795,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -6136,7 +6136,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Engineering Drawing; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Basic Mechanical Blueprint Reading (MAPPRA-BMBR-1-001)",
     "Engineering Drawing (MAPPRA-ED-1-001)",
@@ -6236,7 +6236,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -6344,7 +6344,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Class Piano — Beginning 2). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Class Piano — Beginning 2 (MAPCXS-CP-B-1-001)",
     "Internetworking and TCP/IP (MAPCXO-IAT-1-001)",
@@ -6435,7 +6435,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Museum & Gallery Techniques). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Asian Art History (MAPCXS-EFA8-1-001)",
     "Introduction to Art History (MAPCXS-EFA1-1-001)",
@@ -6468,7 +6468,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Intro to Renewable Energy). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Intro to Renewable Energy (MAPCXH-RES-1-001)",
     "Introduction to Systems and Network Cybersecurity (MAPCXH-C1IT-1-001)",
@@ -6639,7 +6639,7 @@
    "kind": "rechecks_not_run",
    "college": "Statewide",
    "source": "The CPL Queue routine's work order at the 09:12Z firing of 2026-12-11",
-   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not. The 10:13Z firing did not run them either: two runners were working through thirteen queued test runs and Chaffey's read, so it started no capture, reread or load behind them. It read the two COR wave loads instead (hunt-courses-cor-wave-w2-receipts-no-pr). The 12:12Z firing opened the Calbright apply (#4588, COBIx: No blockers on 22df0f8f, left a draft while main is red) and loaded Chaffey's outlines; a worker restart cost it an hour and the day session was live by 13:13Z, so it ran no page finder, lookup, reread or steps 6 to 10 either. The 06:12Z firing of Dec 13 (S803n) ran the lookup's land at Allan Hancock (#4702) and steps 6, 7, 9 and 10 (#4703). It ran no page finder (exhausted at the clean cohort until a reader change), no reread by district and no outline run (the outline queue offers no reread behind the Dec 10 reader hold, d-outline-readers-queued-behind-cobi-s791), and did not stamp the session fields of kb/status/program-requirements.json. S808n, 2026-12-14 (the 13:12Z firing): tail mode (Sam, 2026-12-13) governs work orders 2 and 3: 4 programs ready to read against a floor of 25, so no paid read; Monday's five captures ran at 08:12Z. Steps 6, 7 and 9 were read (four Library rows requested, each with a ready draft; no to-do marked done). Step 10 read two issuers. No outline run: the night's one read and one preparation run were spent.",
+   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not. The 10:13Z firing did not run them either: two runners were working through thirteen queued test runs and Chaffey's read, so it started no capture, reread or load behind them. It read the two COR wave loads instead (hunt-courses-cor-wave-w2-receipts-no-pr). The 12:12Z firing opened the Calbright apply (#4588, COBIx: No blockers on 22df0f8f, left a draft while main is red) and loaded Chaffey's outlines; a worker restart cost it an hour and the day session was live by 13:13Z, so it ran no page finder, lookup, reread or steps 6 to 10 either. The 06:12Z firing of Dec 13 (S803n) ran the lookup's land at Allan Hancock (#4702) and steps 6, 7, 9 and 10 (#4703). It ran no page finder (exhausted at the clean cohort until a reader change), no reread by district and no outline run (the outline queue offers no reread behind the Dec 10 reader hold, d-outline-readers-queued-behind-cobi-s791), and did not stamp the session fields of kb/status/program-requirements.json. S808n, 2026-12-14 (the 13:12Z firing): tail mode (ruling, 2026-12-13) governs work orders 2 and 3: 4 programs ready to read against a floor of 25, so no paid read; Monday's five captures ran at 08:12Z. Steps 6, 7 and 9 were read (four Library rows requested, each with a ready draft; no to-do marked done). Step 10 read two issuers. No outline run: the night's one read and one preparation run were spent.",
    "examples": [
     "work order 2: COBIx's PR 6 (105 found pages the finder refused) is the next program load",
     "the apply queue after #4559: Calbright's catalog records, then the MUSC unfold delete (#4581), then VNRS (#4579)",
@@ -6738,7 +6738,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -6787,7 +6787,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Autodesk Certified Professional (MAPICI-ACP; Autodesk Certified User (MAPICI-ACU). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "AutoCAD Beginning (MAPPRP-AI-1-001)",
     "Autodesk Certified Professional (MAPICI-ACP(-1-001)",
@@ -6819,7 +6819,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Game Design Advanced (MAPCxH-VGD2-1-001); Mechatronics 1 (MAPCxH-M1H-1-001); Mechatronics 2 (MAPCxH-M2H-1-001)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Game Design Advanced (MAPCxH-VGD2-1-001)",
     "Mechatronics 1 (MAPCxH-M1H-1-001)",
@@ -6851,7 +6851,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (CAD/CAM Engineering (MAPCxH-CEH-1-001); CAD/CAM Engineering Advanced (MAPCxH-ACEH-1-001); Occupational Safety and Health Administration (OSHA) Standards for General Industry (MAPCxH-HSAW-1-001)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "CAD/CAM Engineering (MAPCxH-CEH-1-001)",
     "CAD/CAM Engineering Advanced (MAPCxH-ACEH-1-001)",
@@ -6883,7 +6883,7 @@
    "reason": "The standalone noncredit institutions hold no CPL exhibits in MAP: North Orange Continuing Education 0, San Diego College of Continuing Education 0, Calbright College Non-Credit 0 (Mt. San Antonio College 75, with no separate noncredit entity). Unchanged since the S119 measurement. Entering exhibits is MAP data entry, which sessions cannot write. Open question: who enters noncredit CPL in MAP for these institutions? (nc-learning-partners NEXT (4); f-standalone-nc-still-zero-2026-12-05-s775).",
    "found_on": "2026-12-05",
    "recheck_on": "2026-12-19",
-   "owner": "Sam (names who enters it); Exhibits rechecks the count",
+   "owner": "CPL curator (names who enters it); Exhibits rechecks the count",
    "examples": [
     "North Orange Continuing Education: 0 exhibits",
     "San Diego College of Continuing Education: 0 exhibits",
@@ -7057,7 +7057,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -7140,7 +7140,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -7263,7 +7263,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -7340,7 +7340,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -7442,7 +7442,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Emergency Management Experience (Lower Division) (MAPICI-HP; Emergency Management Experience (Upper Division) (MAPPRO-EME). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Emergency Management Experience (Lower Division) (MAPICI-HP(-1-001)",
     "Emergency Management Experience (Upper Division) (MAPPRO-EME(-1-001)"
@@ -7472,7 +7472,7 @@
    "reason": "Mixed: one emergency-response course and one tutoring course; COCI category reads Career and Technical Education, statewide proposal was HLSN (Medium)",
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-04",
-   "owner": "Subjects (Sam rules)",
+   "owner": "Subjects (a curator rules)",
    "examples": [
     "COMMUNITY EMERGENCY RESPONSE TEAM",
     "BASIC TUTORING TRAINING AND CERTIFICATION"
@@ -7616,7 +7616,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Adult CPR & Standard First Aid). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Adult CPR & Standard First Aid (MAPICI-HFA-1-001)",
     "Public Safety: Emergency Medical Response (MAPICI-PSEM-1-001)"
@@ -7726,7 +7726,7 @@
    "kind": "sierra_chat_retention",
    "college": "Statewide",
    "source": "kb/migrations/2026-12-09_sierra_chat_retention.sql (not yet named in kb/migrations/.apply)",
-   "reason": "The 90-day retention schedule (Sam, 2026-12-09, 5:31 AM PT) is a committed file that no apply has run: it schedules two pg_cron jobs, the nightly delete of chat_interactions rows older than 90 days and the sweep of chat_quota rows older than 7 days. Its header names the preconditions: a live read confirming pg_cron is enabled and that the migration role may create the runner's backup table in the cron schema. Then a PR names it in .apply.",
+   "reason": "The 90-day retention schedule (ruling, 2026-12-09, 5:31 AM PT) is a committed file that no apply has run: it schedules two pg_cron jobs, the nightly delete of chat_interactions rows older than 90 days and the sweep of chat_quota rows older than 7 days. Its header names the preconditions: a live read confirming pg_cron is enabled and that the migration role may create the runner's backup table in the cron schema. Then a PR names it in .apply.",
    "examples": [
     "cron job sierra-chat-retention (17 3 * * *)",
     "cron job sierra-chat-quota-sweep (27 3 * * *)"
@@ -7930,7 +7930,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -7984,7 +7984,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8010,7 +8010,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8036,7 +8036,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8062,7 +8062,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8088,7 +8088,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8114,7 +8114,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8168,7 +8168,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8194,7 +8194,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8220,7 +8220,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8246,7 +8246,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8330,7 +8330,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8356,7 +8356,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8577,7 +8577,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8631,7 +8631,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8686,7 +8686,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8712,7 +8712,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8738,7 +8738,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8759,7 +8759,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Generic Credit by Exam — San Jose City College). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Generic Credit by Exam — San Jose City College; exhibit MAPCXS-C1CB-1-001; at San Jose City College"
    ],
@@ -8825,7 +8825,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8878,7 +8878,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -8928,7 +8928,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Intro to Addiction Studies: Addiction and the Community). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Intro to Addiction Studies: Addiction and the Community; exhibit MAPICI-ATSC-1-001; at Cuesta College"
    ],
@@ -8959,7 +8959,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Certified Nursing Assistant (CNA)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Certified Nursing Assistant (CNA); exhibit MAPICI-CNA(-1-001; at Los Angeles Pierce College"
    ],
@@ -8990,7 +8990,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Defense Language Proficiency Test (DLPT) — Russian). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Defense Language Proficiency Test (DLPT) — Russian; exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001; at City College of San Francisco"
    ],
@@ -9021,7 +9021,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Building Automation System (BAS) Certification — Manufacturer and Vendor). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "Building Automation System (BAS) Certification — Manufacturer and Vendor; exhibit MAPICI-MSBA-1-001; at San Bernardino Valley College"
    ],
@@ -9052,7 +9052,7 @@
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-12",
    "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (OSHA Safety Training). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+   "owner": "Exhibits (recheck the worklist); Collect hunt is the CPL curator's",
    "examples": [
     "OSHA Safety Training; exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001; at San Jose City College"
    ],
@@ -9168,7 +9168,7 @@
    ],
    "found_on": "2026-12-11",
    "recheck_on": "2026-12-12",
-   "owner": "Sam",
+   "owner": "CPL curator",
    "frees": {
     "n": 1,
     "what": "night run"
@@ -9225,7 +9225,7 @@
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-19",
-   "owner": "Sam's lightning round",
+   "owner": "The CPL curator's lightning round",
    "pillar": "Collect",
    "actions": [
     "Paste a URL",
@@ -9243,7 +9243,7 @@
    "kind": "outline_waits_on_api",
    "college": "Citrus College",
    "source": "catalog.citruscollege.edu/course-outlines/{CODE}/ (CourseLeaf); queue.json citrus row",
-   "reason": "Citrus SLOs wait on a CourseLeaf API (Sam, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
+   "reason": "Citrus SLOs wait on a CourseLeaf API (ruling, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
    "examples": [
     "ACCT 100",
     "ARTH C1100"
@@ -9338,7 +9338,7 @@
     "Chabot ?Exhibit=MAPICA-EMTR-1-001 (54 s, only EMS 1)"
    ],
    "found_on": "2026-12-02",
-   "owner": "MAP / Pedro (Sam has the ask)",
+   "owner": "MAP (a curator has the ask)",
    "recheck_on": "2026-12-09",
    "frees": {
     "n": 0,
@@ -9367,7 +9367,7 @@
     "CABC?Exhibit=MAPICI-EMTN-1-001&Course=FT%20183"
    ],
    "found_on": "2026-12-02",
-   "owner": "MAP / Pedro (same ask)",
+   "owner": "MAP (same ask)",
    "recheck_on": "2026-12-09",
    "frees": {
     "n": 0,
@@ -9568,7 +9568,7 @@
     "A sign-in email with no 6-digit code, for the code box from #4193"
    ],
    "found_on": "2026-12-04",
-   "owner": "A person with Supabase dashboard access (Sam picked the template, 2026-12-04, 11:53 AM PT)",
+   "owner": "A person with Supabase dashboard access (a curator picked the template, 2026-12-04, 11:53 AM PT)",
    "recheck_on": "2026-12-07",
    "frees": {
     "n": 0,
@@ -9591,7 +9591,7 @@
    "found_on": "2026-11-17",
    "recheck_on": "2026-12-09",
    "hunt_since": "2026-12-02",
-   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round)",
    "frees": {
     "n": 207,
     "what": "blocked outlines (local courses)"
@@ -9620,7 +9620,7 @@
    "found_on": "2026-11-17",
    "recheck_on": "2026-12-09",
    "hunt_since": "2026-12-02",
-   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round)",
    "frees": {
     "n": 42,
     "what": "blocked outlines (local courses)"
@@ -9649,7 +9649,7 @@
    "found_on": "2026-11-17",
    "recheck_on": "2026-12-09",
    "hunt_since": "2026-12-02",
-   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round)",
    "frees": {
     "n": 34,
     "what": "blocked outlines (local courses)"
@@ -9679,7 +9679,7 @@
    "found_on": "2026-11-17",
    "recheck_on": "2026-12-09",
    "hunt_since": "2026-12-02",
-   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round)",
    "frees": {
     "n": 32,
     "what": "blocked outlines (local courses)"
@@ -9709,7 +9709,7 @@
    "found_on": "2026-11-17",
    "recheck_on": "2026-12-09",
    "hunt_since": "2026-12-02",
-   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round)",
    "frees": {
     "n": 20,
     "what": "blocked outlines (local courses)"
@@ -9739,7 +9739,7 @@
    "found_on": "2026-11-17",
    "recheck_on": "2026-12-09",
    "hunt_since": "2026-12-02",
-   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round)",
    "frees": {
     "n": 10,
     "what": "blocked outlines (local courses)"
