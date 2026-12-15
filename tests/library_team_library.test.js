@@ -101,11 +101,11 @@ function load() {
   // ── The List's headers ──
   const ths = Array.prototype.slice.call(doc.querySelectorAll("#lib-list thead th"));
   const sorted = ths.filter(function (th) { return th.hasAttribute("aria-sort"); });
-  // The list and top (Sam, 2026-12-13) opens on Status in workflow order; the Updated column and its date sort went with
-  // the six columns (tests/library_list_and_top.test.js guards the Status sort both ways).
-  check("⭐ only the sorted column carries aria-sort", sorted.length === 1 && sorted[0].getAttribute("aria-sort") === "ascending", sorted.length);
+  // The list opens on Last edited, newest first (Sam, 2026-12-15; it opened on Status in workflow order from 2026-12-13);
+  // tests/library_list_and_top.test.js guards the Status sort both ways.
+  check("⭐ only the sorted column carries aria-sort", sorted.length === 1 && sorted[0].getAttribute("aria-sort") === "descending", sorted.length);
   check("and says Sorted in words beside an underlined word, with no arrow glyph",
-    /Sorted ascending/.test(sorted[0].textContent) && !/[\u2190-\u21ff\u25b2-\u25bf]/.test(doc.querySelector("#lib-list thead").textContent));
+    /Sorted descending/.test(sorted[0].textContent) && !/[\u2190-\u21ff\u25b2-\u25bf]/.test(doc.querySelector("#lib-list thead").textContent));
   check("every header is a button word", ths.every(function (th) { return !!th.querySelector("button.libl-sort"); }));
 
   // ── Each row ──

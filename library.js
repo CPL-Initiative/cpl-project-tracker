@@ -967,6 +967,13 @@
       R + " .lib-seltag{display:inline-block;margin-left:6px;font-weight:600;color:var(--text-strong);}",
       R + " .libl-table tr:has(.lib-seltag) td{background:var(--lib-sel-bg);}",
       R + " .libl-table tr:has(.lib-seltag) td:first-child{box-shadow:inset 4px 0 0 var(--lib-primary);}",
+      R + " .libl-table tr.lib-rowcur td{background:var(--lib-sel-bg);}",
+      R + " .libl-table tr.lib-rowcur td:first-child{box-shadow:inset 4px 0 0 var(--lib-primary);}",
+      // The page's Close: a bordered button in a top row that stays in sight while the draft or the full page scrolls.
+      R + " .lib-stickytop{position:sticky;top:0;z-index:3;}",
+      R + " .lib-closebtn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 14px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--surface-opaque);color:var(--text-strong);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;}",
+      R + " .lib-closebtn:hover{background:var(--lib-sel-bg);}",
+      R + " .lib-closebtn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
       R + " .lib-rowacts{flex-wrap:nowrap;white-space:nowrap;}",
       R + " .lib-word{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left;}",
       R + " .libl-sort{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--text-strong);}",
@@ -5311,7 +5318,7 @@
     w.textContent = nextStepWord(r);
     var d = document.createElement("div");
     d.className = "lib-rowacts";
-    d.innerHTML = rowWords(r);
+    d.innerHTML = rowWords(r, true);
     return [w, d];
   }
   function kindLine(r) { return [kindWord(r), r.project && String(r.project).trim() ? String(r.project).trim() : ""].filter(Boolean).join(" \u00b7 "); }
@@ -5322,7 +5329,7 @@
   }
   function titleButton(r) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "lib-word lib-tbtn"; b.setAttribute("data-titleopen", r.id);
+    b.type = "button"; b.className = "lib-word lib-tbtn"; b.setAttribute("data-titleopen", r.id); b.id = "libl-tb-" + r.id;
     b.textContent = r.title;
     var vh = document.createElement("span"); vh.className = "lib-vh"; vh.textContent = ": " + titleWhat(r);
     b.appendChild(vh);
@@ -5505,8 +5512,10 @@
       // None in its Grouped with column; the newest change first.
       quiet: true, noSelect: true, plainTitle: true, filterSelect: { label: "More filters" },
       filters: LIST_FILTERS, filterPass: listPass,
-      // Status in workflow order until a person presses a heading (the Team Library mock, Sam, 2026-12-13).
-      sortFor: function () { return [{ col: 1, dir: 1 }]; },
+      // The newest edit first until a person presses a heading (Sam, 2026-12-15: "default sort order should be descending
+      // by last updated (most recent)"); a piece with no date sorts last. It replaces Status in workflow order (the Team
+      // Library mock, Sam, 2026-12-13).
+      sortFor: function () { return [{ col: 3, dir: -1 }]; },
       hay: function (r) { return [r.title, r.project, r.occasion, r.file_name, r.summary, KIND[r.kind], r.made_by, r.version, r.for_name, forKindWord(r), standsWord(r)].join(" "); },
       // After the title: its tag (In the Public Library or Team only), Open below while its section is open, its kind and
       // set on a line of their own, then the keywords Sierra finds it by. The row's words sit in Next step (2026-12-13).
@@ -5616,8 +5625,8 @@
       (r.public_listed ? " Restoring it does not bring its public page back." : "");
   }
 
-  function barWord(attr, id, label, title) {
-    return '<button type="button" class="lib-word" ' + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
+  function barWord(attr, id, label, title, elId) {
+    return '<button type="button" class="lib-word" ' + (elId ? 'id="' + esc(elId) + '" ' : "") + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
   }
   // Details opens the piece's workflow panel in the bar (Sam, #4456: the title opens the piece itself).
   function barOpenWord(r) { return barWord("data-baropen", r.id, "Details", "of " + r.title); }
@@ -5625,8 +5634,9 @@
   function canReplace(r) { return !!(r && r.url) && !draftsOnCard(r) && !isNewPiece(r); }
   // The row's words, on one line (the Team Library mock, 2026-12-11): Open on every piece; Take off the Public Library on
   // a listed piece, or Publish; Replace file on a piece that already has a link and is not waiting on a Claude draft.
-  function rowWords(r) {
-    var w = barWord("data-baropen", r.id, "Open", r.title);
+  // In the list, Open carries an id, so the focus stays on it across the repaints that follow a press.
+  function rowWords(r, inList) {
+    var w = barWord("data-baropen", r.id, "Open", r.title, inList ? "libl-ob-" + r.id : "");
     if (r.public_listed) w += barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title);
     else if (canPublishNow(r)) w += barWord("data-barpub", r.id, "Publish", r.title);
     if (canReplace(r)) w += barWord("data-barrep", r.id, "Replace file", "of " + r.title);
@@ -6236,12 +6246,41 @@
     var n = r && state.bar && state.bar.mode === "draft" && newestDraft(r);
     return !!(n && n.draft && n.draft === state.bar.draft);
   }
+  // The page's Close (Sam, 2026-12-15: "The page needs a Close button"): the draft under the list and the full page each
+  // keep one bordered Close in a top row that stays in sight while the document scrolls; it returns the focus to the
+  // piece's title in the list (data-closeto).
+  function closeBtn(attr, val, what, r) {
+    return '<button type="button" class="lib-closebtn" ' + attr + '="' + esc(val) + '" data-closeto="' + esc(r.id) + '" aria-label="Close ' + esc(what) + '">Close</button>';
+  }
+  // The piece's title control in the list (or on its card), else the sidebar's title.
+  function focusTitle(id) {
+    var t = document.getElementById("libl-tb-" + id);
+    if (!t) t = Array.prototype.filter.call(document.querySelectorAll("#" + ROOT_ID + " [data-titleopen]"), function (x) { return x.getAttribute("data-titleopen") === id; })[0];
+    if (!t) { focusBar(); return; }
+    try { t.focus({ preventScroll: false }); } catch (e) { t.focus(); }
+  }
+  // The row whose piece is open is marked (Sam, 2026-12-15: "ensure that the selected (clicked on) row maintains focus
+  // and the sidebar opens and matches it"): a class and aria-current, beside the Open below words, never color alone.
+  function markOpenRow(host) {
+    var id = state.bar && state.bar.id;
+    Array.prototype.forEach.call(host.querySelectorAll("tr.lib-rowcur"), function (tr) { tr.classList.remove("lib-rowcur"); tr.removeAttribute("aria-current"); });
+    if (!id) return;
+    var t = document.getElementById("libl-tb-" + id), tr = t && t.closest ? t.closest("tr") : null;
+    if (tr && host.contains(tr)) { tr.classList.add("lib-rowcur"); tr.setAttribute("aria-current", "true"); }
+  }
+  // After a press on a row's control, the focus returns to that control once the piece opens (by its id, so it survives
+  // the repaints that follow); a control with no id (a card) leaves the focus where showBar put it.
+  function refocus(elId) {
+    var c = elId && document.getElementById(elId);
+    if (!c) return;
+    try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
+  }
   function draftSecHtml() {
     var r = state.bar && state.bar.mode === "draft" && byId(state.bar.id);
     if (!r) return "";
     return '<section class="lib-draftsec" id="lib-draftsec" aria-labelledby="lib-draftsec-t">' +
-      '<div class="lib-dtop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc((isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title) + "</h3>" +
-        '<div class="lib-bacts">' + copyCtl(r, "draft") + barWord("data-barmode", "view", "Close", "the draft of " + r.title) + "</div></div>" +
+      '<div class="lib-dtop lib-stickytop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc((isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title) + "</h3>" +
+        '<div class="lib-bacts">' + copyCtl(r, "draft") + closeBtn("data-barmode", "view", "the draft of " + r.title, r) + "</div></div>" +
       editTextHtml(r) + draftViewHtml(r) +
       (draftNextHere(r) && !editingDraft(state.bar.draft) ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + stateBlock(r) + "</div>" : "") + "</section>";
   }
@@ -6260,8 +6299,8 @@
     var r = state.full && state.bar && byId(state.bar.id);
     if (!r) return "";
     return '<section class="lib-fbar" id="lib-full" aria-labelledby="lib-full-t">' +
-      '<div class="lib-bhead"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
-        '<div class="lib-bacts">' + copyCtl(r, "full") + barWord("data-fullclose", r.id, "Close", "the full page of " + r.title) + "</div></div>" +
+      '<div class="lib-bhead lib-stickytop"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
+        '<div class="lib-bacts">' + copyCtl(r, "full") + closeBtn("data-fullclose", r.id, "the full page of " + r.title, r) + "</div></div>" +
       '<div class="lib-bbody">' + metaLine(r, true) +
         (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
         (r.for_kind ? "<p>Made for: " + esc(forLine(r)) + "</p>" : "") +
@@ -6761,7 +6800,7 @@
       : head + controls + list + fullHtml();
     paintSideW();
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
-    if (E) { E.render(lh); decorateFind(lh); fitList(); }
+    if (E) { E.render(lh); decorateFind(lh); markOpenRow(lh); fitList(); }
     fillDraftFrame();
     Object.keys(typed).forEach(function (id) {
       if ((id.indexOf("la-") === 0 && !sameAdd) || (id.indexOf("le-") === 0 && !sameEdit) || false) return;
@@ -7326,18 +7365,24 @@
       if (b.getAttribute("data-guideclose")) { state.guide = false; render(); var gb = root.querySelector("[data-guide]"); if (gb) gb.focus(); return; }
       if ((v = b.getAttribute("data-baropen"))) {
         if (state.view === "list") openInList(v); else openBar(v, "view");
-        say(""); render(); showBar();
+        say(""); render(); showBar(); refocus(b.id);
       }
       // The title opens the piece's newest draft (Sam, 2026-12-12, item 2), or its page when no draft is newer, or its
       // Details when it has neither yet.
       else if ((v = b.getAttribute("data-titleopen"))) {
         var tr0 = byId(v), tn = tr0 && newestDraft(tr0);
-        if (tn && tn.draft) { if (state.view === "list") { state.ls.f = ""; state.ls.q = ""; } openDraft(tn.draft, v); }
-        else if (tn && tn.url && !tn.page) window.open(tn.url, "_blank", "noopener");
+        var pressed = b.id;
+        if (tn && tn.draft) { if (state.view === "list") { state.ls.f = ""; state.ls.q = ""; } openDraft(tn.draft, v); refocus(pressed); }
+        // A file that opens on its own site still opens its piece in the sidebar, so the sidebar matches the row pressed.
+        else if (tn && tn.url && !tn.page) {
+          window.open(tn.url, "_blank", "noopener");
+          if (state.view === "list") openInList(v); else openBar(v, "view");
+          say(""); render(); refocus(pressed);
+        }
         else {
           if (state.view === "list") openInList(v); else openBar(v, "view");
           if (tn && tn.page) state.full = true;
-          say(""); render(); showBar();
+          say(""); render(); showBar(); refocus(pressed);
         }
       }
       // Edit keywords opens Details at the keywords field (the Team Library mock, 2026-12-11).
@@ -7380,7 +7425,7 @@
       else if ((v = b.getAttribute("data-detcancel"))) { state.kw = null; state.retireAsk = null; state.detReset = true; delete state.forPick.le; render(); focusBar(); }
       else if ((v = b.getAttribute("data-barpub"))) { openBar(v, "publish"); say(""); render(); showBar(); var bt = document.getElementById("lb-title"); if (bt) { try { bt.focus({ preventScroll: true }); } catch (e3) { bt.focus(); } } }
       else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); showBar(); }
-      else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) { if (v !== "draft") { leaveDraftHash(); stopEditText(); } state.bar.mode = v; } render(); focusBar(); }
+      else if ((v = b.getAttribute("data-barmode"))) { var bmTo = b.getAttribute("data-closeto"); if (state.bar) { if (v !== "draft") { leaveDraftHash(); stopEditText(); } state.bar.mode = v; } render(); if (bmTo) focusTitle(bmTo); else focusBar(); }
       else if ((v = b.getAttribute("data-edittext"))) startEditText(byId(v));
       else if (b.getAttribute("data-editsave")) askSaveEditText();
       else if ((v = b.getAttribute("data-editcancel"))) { stopEditText(); sayOn(v, "Nothing was saved; the draft is as it was."); render(); var et = document.querySelector("[data-edittext]"); if (et) et.focus(); }
@@ -7393,7 +7438,7 @@
         if (pr && pr.url) { state.full = true; render(); var pt = document.getElementById("lib-full-t"); if (pt) pt.focus(); } else { render(); focusBar(); }
       }
       else if ((v = b.getAttribute("data-barfull"))) { if (!state.bar || state.bar.id !== v) openBar(v, "view"); state.full = true; render(); var ft = document.getElementById("lib-full-t"); if (ft) ft.focus(); }
-      else if (b.getAttribute("data-fullclose")) { state.full = false; render(); focusBar(); }
+      else if (b.getAttribute("data-fullclose")) { var fcTo = b.getAttribute("data-closeto"); state.full = false; render(); if (fcTo) focusTitle(fcTo); else focusBar(); }
       else if (b.getAttribute("data-barcopy")) barCopy(b);
       else if ((v = b.getAttribute("data-restore"))) restoreVersion(v, +b.getAttribute("data-vidx"));
       else if (b.getAttribute("data-browse")) { var at0 = document.getElementById("lib-attach"); if (at0) at0.click(); }
@@ -7579,6 +7624,8 @@
       if (e && e.detail && e.detail.tab === "library") {
         state.view = viewFromHash(); state.tpl = false; state.pubAsk = null;
         state.ls.f = ""; state.ls.q = ""; state.ls.sortMine = false; closeBar(); state.kw = null;
+        // A piece address opens its piece on this visit too; a plain #library opens none (Sam, 2026-12-15).
+        state.arrivePiece = pieceFromHash(); state.arriveDraft = draftFromHash();
         // The organization, the status chip and the Guide start fresh on each visit too (2026-12-13).
         state.org = "cpl"; state.chip = null; state.guide = false;
         load();
@@ -7643,6 +7690,9 @@
     state.view = viewFromHash();
     state.arrivePiece = pieceFromHash();
     state.arriveDraft = draftFromHash();
+    // A plain arrival (#library, or a view with no piece in it) opens no sidebar and no draft for any row (Sam,
+    // 2026-12-15: "the sidebar does not open for a particular row when the page is first loaded").
+    if (!state.arrivePiece) { closeBar(); state.guide = false; }
     return load();
   }
 

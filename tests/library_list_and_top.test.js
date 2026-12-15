@@ -144,14 +144,18 @@ function load(hash) {
     steps().every(function (s) { return STEPS.indexOf(s) >= 0; }), steps().join());
   const statusTh = function () { return doc.querySelectorAll("#lib-list thead th")[1]; };
   const ordered = function (dir) { const a = steps().map(function (s) { return STEPS.indexOf(s); }); return a.every(function (x, i) { return !i || dir * (x - a[i - 1]) >= 0; }); };
-  check("⭐ the list opens on Status in workflow order, Requested first", ordered(1) && steps()[0] === "Requested" && statusTh().getAttribute("aria-sort") === "ascending", steps().join());
+  // The list opens on Last edited, newest first (Sam, 2026-12-15); Status in workflow order is one press away.
+  const editedTh = function () { return doc.querySelectorAll("#lib-list thead th")[3]; };
+  check("⭐ the list opens on Last edited, newest first, and aria-sort says descending there alone", editedTh().getAttribute("aria-sort") === "descending" &&
+    !statusTh().hasAttribute("aria-sort"), editedTh().getAttribute("aria-sort"));
   click(w, statusTh().querySelector("button")); await settle();
-  check("⭐ a press on Status turns it, Public first, and aria-sort says descending", ordered(-1) && steps()[0] === "Public" &&
+  check("⭐ a press on Status sorts in workflow order, Requested first, aria-sort ascending", ordered(1) && steps()[0] === "Requested" &&
+    statusTh().getAttribute("aria-sort") === "ascending", steps().join() + " " + statusTh().getAttribute("aria-sort"));
+  click(w, statusTh().querySelector("button")); await settle();
+  check("⭐ a second press turns it, Public first, and aria-sort says descending", ordered(-1) && steps()[0] === "Public" &&
     statusTh().getAttribute("aria-sort") === "descending", steps().join() + " " + statusTh().getAttribute("aria-sort"));
   check("Sorted descending in words beside the heading, no arrow glyph", /Sorted descending/.test(statusTh().textContent) &&
     !/[←-⇿▲-▿]/.test(doc.querySelector("#lib-list thead").textContent));
-  click(w, statusTh().querySelector("button")); await settle();
-  check("⭐ and again back to workflow order, aria-sort ascending", ordered(1) && statusTh().getAttribute("aria-sort") === "ascending", steps().join());
   click(w, doc.querySelectorAll("#lib-list thead th")[0].querySelector("button")); await settle();
   check("⭐ aria-sort moves to the column pressed", doc.querySelectorAll("#lib-list thead th")[0].getAttribute("aria-sort") === "ascending" && !statusTh().hasAttribute("aria-sort") &&
     titles().join() === titles().slice().sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); }).join(), titles().join());
