@@ -67,6 +67,8 @@ OFF = {"status": {"Hidden"}, "consent": {"Declined", "Withdrawn"}}
 MAX_SIDE = 1600
 # The page's field <- the row's column; units and unitsLabel/unitsNote follow the page's own shape (None, or omitted).
 TEXT = (("college", "college"), ("path", "path"), ("head", "headline"), ("story", "story"), ("quote", "quote"))
+# The two fields every public surface shows. A blank one on a row someone is still writing is not an edit.
+HELD_WHEN_BLANK = ("head", "story")
 
 
 # ── pure ──────────────────────────────────────────────────────────────────────
@@ -121,7 +123,7 @@ def logo_need(entry, logo_on_disk):
     return {"slug": f[len("logos/"):-len(".png")], "file": f}
 
 
-def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
+def plan(page, rows, photo_on_disk=None, logo_on_disk=None, held=None):
     """(new page list, changes). `page` is stories.json's list; `rows` the table's rows; `photo_on_disk(k)` says
     whether photos/<k>.jpg exists (a new story with no photo takes its photo_url); `logo_on_disk(f)` whether the
     page's logos/<slug>.png exists."""
@@ -141,6 +143,14 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
             out.append(old)
             continue
         new = from_row(r, old)
+        if r.get("status") != "Published":
+            # A row someone is still writing (Draft, Needs a look) never blanks a public headline or story
+            # (COBIx on #4845): the page keeps its words for that field until the row holds some.
+            kept = [f for f in HELD_WHEN_BLANK if not (new.get(f) or "").strip() and (old.get(f) or "").strip()]
+            for f in kept:
+                new[f] = old[f]
+            if kept and held is not None:
+                held.append({"k": k, "fields": kept, "status": r.get("status") or "(none)"})
         photo = None
         if r.get("photo_path") and not photo_synced(old, r["photo_path"], k, photo_on_disk):
             # The framing comes off only once the new photo is written (main(): drop_framing), so a failed fetch
@@ -287,7 +297,8 @@ def main(argv):
         raise SystemExit("SUPABASE_SERVICE_KEY is not set (the table admits only the team).")
     page = json.loads(STORIES.read_text(encoding="utf-8"))
     rows = read_rows(key)
-    new, changes = plan(page, rows)
+    held = []
+    new, changes = plan(page, rows, held=held)
     status = {}
     for r in rows:
         status[r.get("status")] = status.get(r.get("status"), 0) + 1
@@ -301,6 +312,9 @@ def main(argv):
     in_place = [c["k"] for c in changes if c.get("not_published")]
     if in_place:
         print("updated in place while not Published: %s" % ", ".join(in_place))
+    for h in held:
+        print("  kept the page's %s for %s: the row's is blank and its status is %s"
+              % (", ".join(h["fields"]), h["k"], h["status"]))
     if not changes:
         print("nothing to carry")
     if not write:
@@ -340,6 +354,7 @@ def main(argv):
     rec = {"at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "run_id": os.environ.get("GITHUB_RUN_ID", ""),
            "rows": len(rows), "by_status": status, "before": len(page), "after": len(new), "changes": changes,
            "updated_not_published": [{"k": c["k"], "status": c["not_published"]} for c in changes if c.get("not_published")],
+           "kept_blank_not_published": held,
            "undo": "git revert the commit that carries this receipt"}
     name = "%s_%s.json" % (now.strftime("%Y-%m-%d"), rec["run_id"] or now.strftime("%H%M%S"))
     if changes:
