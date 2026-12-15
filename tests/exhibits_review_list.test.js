@@ -86,10 +86,12 @@ function tileOf(d, label) { return Array.from(d.querySelectorAll(".exh-tile")).f
   const row = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")).rows.find((r) => r.key === "exhibit");
   check("(3) the scorecard holds both numbers", row.facts.review_list === moves.review_list.length && row.facts.returned_unacknowledged === moves.unacknowledged.length,
     JSON.stringify([row.facts.review_list, row.facts.returned_unacknowledged]));
-  const left = row.issues.findIndex((i) => /^old titles no MAP exhibit uses/.test(i.words));
+  // The line for titles that left MAP: its words changed with Sam's keep ruling of 2026-12-15, and the committed file
+  // holds the earlier words until main rebuilds it, so either opening names the line.
+  const left = row.issues.findIndex((i) => /^(old titles no MAP exhibit uses|local exhibit titles MAP no longer lists in this exact spelling)/.test(i.words));
   const rl = row.issues.findIndex((i) => /^renamed titles on the Exhibits review list/.test(i.words));
   const un = row.issues.findIndex((i) => /^unacknowledged returned titles, target 0/.test(i.words));
-  check("(3) the review list sits beside the old-titles count, its words carry the unacknowledged count, and that count has its own line once above zero",
+  check("(3) the review list sits beside the count of titles that left MAP, its words carry the unacknowledged count, and that count has its own line once above zero",
     left > -1 && rl === left + 1 && new RegExp("; " + moves.unacknowledged.length + " unacknowledged returned titles \\(target 0\\)$").test(row.issues[rl].words)
     && (moves.unacknowledged.length ? un === left + 2 && row.issues[un].n === moves.unacknowledged.length : un === -1),
     rl > -1 ? row.issues[rl].words : "missing");
