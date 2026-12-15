@@ -1116,6 +1116,18 @@
       R + " .lib-dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 16px;background:var(--lib-head-bg);}",
       R + " .lib-draftsec > p," + R + " .lib-draftsec > .lib-doc," + R + " .lib-draftsec > .lib-dnext{margin:12px 16px 0;}",
       R + " .lib-draftsec .lib-draftframe{width:calc(100% - 32px);height:70vh;}",
+      // Fewer scroll bars (Sam, 2026-12-15, on the Module 3.3 mock: "i like seeing the whole draft"). The draft shows at
+      // its full length, so the page's own bar reads it (the height comes from the frame by message, fitDraft below);
+      // the list folds to the open piece's row; Your next step stays at the window's foot while the draft is read. The
+      // sidebar keeps its own bar. A list with no open row in it keeps its short window (the :has guard).
+      R + ".lib-hasbar.lib-listfold .libl-wrap:has(tr.lib-rowcur)," + R + ".lib-hasbar.lib-listfold .libl-split > .libl-wrap:has(tr.lib-rowcur){max-height:none!important;overflow-y:visible;}",
+      R + ".lib-hasbar.lib-listfold .libl-wrap:has(tr.lib-rowcur) tbody tr:not(.lib-rowcur){display:none;}",
+      R + " .lib-listline{margin:6px 0 0;}",
+      "@media (min-width:900px) and (min-height:640px){" +
+        R + " .lib-draftsec.lib-fitted > .lib-dnext{position:sticky;bottom:0;z-index:3;margin:12px 0 0;padding:10px 16px 12px;background:var(--lib-head-bg);border-top:1px solid var(--border-strong);}" +
+        R + " .lib-draftsec.lib-fitted > .lib-dnext .why{display:none;}" +
+        R + " .lib-draftsec.lib-fitted > .lib-dnext .lib-state{margin:0;padding:0;border:0;}" +
+      "}",
       // Edit text (S811): its words sit under the draft's head, in the section's own margin; Save and Cancel wrap.
       R + " .lib-draftsec > .lib-edittext{margin:12px 16px 0;}",
       R + " .lib-edittext > .lib-line{margin:0 0 6px;max-width:var(--cpl-measure,none);}",
@@ -2439,13 +2451,74 @@
     'var a=e.target&&e.target.closest?e.target.closest("a[href]"):null,h=a?a.getAttribute("href")||"":"";' +
     'if(h.charAt(0)!=="#")return;e.preventDefault();var id="";try{id=decodeURIComponent(h.slice(1));}catch(x){id=h.slice(1);}' +
     'var t=id?document.getElementById(id)||document.getElementsByName(id)[0]:null;' +
-    'if(!id){window.scrollTo(0,0);return;}if(!t)return;t.scrollIntoView();' +
+    'function go(y){try{window.parent.postMessage({type:"cpl-draft-fit",goto:y},"*");}catch(x){}}' +
+    'if(!id){window.scrollTo(0,0);go(0);return;}if(!t)return;t.scrollIntoView();go(t.getBoundingClientRect().top+(window.scrollY||0));' +
     'if(t.focus){if(!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");try{t.focus({preventScroll:true});}catch(x){t.focus();}}},true);<\/script>';
+  // The draft at its full length (Sam, 2026-12-15: "i like seeing the whole draft"). The sandboxed frame cannot be
+  // measured from here, so this script in the preview posts the page's height and fitDraft sets the frame to it; the
+  // page's own scroll bar then reads the draft. The first answer, and one asked for after the frame widens, is exact
+  // (it may be shorter than the frame); after that the script only reports growth (a picture that loads, words typed
+  // in Edit text), so a page that fills its window can never set off a loop of shrink and grow.
+  var FIT_SCRIPT = '<script data-cpl-fit>(function(){var P=window.parent,E=document.documentElement,last=0,q=0;' +
+    'function over(){return E.scrollHeight>E.clientHeight+1;}' +
+    'function exact(){var b=document.body,r=b?b.getBoundingClientRect():null,m=b?parseFloat(getComputedStyle(b).marginBottom)||0:0,' +
+    'bot=r?r.bottom+(window.scrollY||0)+m:0,sh=E.scrollHeight;return over()||!bot?sh:Math.min(sh,bot);}' +
+    'function say(first){q=0;var base=first?exact():(over()?E.scrollHeight:0);if(!first&&base<=last)return;last=base;' +
+    'var bar=window.innerHeight-E.clientHeight;try{P.postMessage({type:"cpl-draft-fit",h:Math.ceil(base+(bar>0&&bar<40?bar:0))},"*");}catch(x){}}' +
+    'function soon(){if(!q)q=setTimeout(function(){say(false);},60);}' +
+    'window.addEventListener("message",function(e){var d=e.data;if(e.source===P&&d&&d.type==="cpl-draft-measure")say(true);});' +
+    'window.addEventListener("load",function(){say(true);});' +
+    'if(window.ResizeObserver&&document.body)new ResizeObserver(soon).observe(document.body);' +
+    'say(true);})();<\/script>';
   function previewDoc(html) {
     var page = String(html || "");
     PREVIEW_SIERRA.forEach(function (re) { page = page.replace(re, ""); });
     var i = page.toLowerCase().lastIndexOf("</body>");
-    return i >= 0 ? page.slice(0, i) + ANCHOR_SCRIPT + page.slice(i) : page + ANCHOR_SCRIPT;
+    return i >= 0 ? page.slice(0, i) + ANCHOR_SCRIPT + FIT_SCRIPT + page.slice(i) : page + ANCHOR_SCRIPT + FIT_SCRIPT;
+  }
+  var FIT_MIN = 320, FIT_MAX = 200000, FIT_STEPS = 60;
+  var fitWatch = null;
+  // The height a draft was last fitted to stays with its id for the visit, so a repaint (which makes a new frame)
+  // gives the new frame that height at once and the page keeps its place.
+  function applyFit(f, fit) {
+    f.style.height = fit.h + "px";
+    f.classList.add("lib-fit");
+    var sec = document.getElementById("lib-draftsec");
+    if (sec) sec.classList.add("lib-fitted");
+  }
+  function startFit(f, id) {
+    var fit = state.fit && state.fit.id === id ? state.fit : null;
+    if (fit) { fit.n = 0; if (fit.h) applyFit(f, fit); }
+    if (fitWatch) { try { fitWatch.disconnect(); } catch (e) { /* gone with its frame */ } fitWatch = null; }
+    if (!window.ResizeObserver) return;
+    // A wider frame holds a shorter page: ask for an exact height again. A narrower one grows by itself.
+    var wide = f.clientWidth || 0;
+    fitWatch = new window.ResizeObserver(function () {
+      var w = f.clientWidth || 0;
+      if (w > wide + 24) { try { f.contentWindow.postMessage({ type: "cpl-draft-measure" }, "*"); } catch (e) { /* the frame keeps its height */ } }
+      wide = w;
+    });
+    fitWatch.observe(f);
+  }
+  function onFitMessage(e) {
+    var f = document.getElementById("lib-draftframe"), d = e && e.data, id = state.bar && state.bar.draft;
+    if (!f || !id || !d || d.type !== "cpl-draft-fit" || e.source !== f.contentWindow) return;
+    if (typeof d.goto === "number" && isFinite(d.goto)) { gotoInDraft(f, d.goto); return; }
+    if (typeof d.h !== "number" || !isFinite(d.h)) return;
+    var fit = state.fit && state.fit.id === id ? state.fit : (state.fit = { id: id, h: 0, n: 0 });
+    if (++fit.n > FIT_STEPS) return;  // a page that grows with its window stops here
+    var h = Math.min(FIT_MAX, Math.max(FIT_MIN, Math.ceil(d.h) + 1));
+    if (fit.h && h < fit.h && fit.h - h <= 24) h = fit.h;  // a few pixels' difference after a repaint moves nothing
+    fit.h = h;
+    applyFit(f, fit);
+  }
+  // A contents link in a full-length draft moves the page, since the draft no longer scrolls inside its frame; the
+  // heading lands under the draft's top row, which stays in sight.
+  function gotoInDraft(f, y) {
+    if (!f.classList.contains("lib-fit") || !window.scrollTo) return;
+    var head = document.querySelector("#" + ROOT_ID + " .lib-draftsec .lib-stickytop");
+    var top = f.getBoundingClientRect().top + (window.pageYOffset || 0) + Math.max(0, y) - (head ? head.offsetHeight : 0) - 8;
+    window.scrollTo(0, Math.max(0, top));
   }
   // Fill the draft frame after a paint; a frame whose page has not changed keeps it. While Edit text is on, the frame
   // holds the marked draft with the words typed so far and the small edit script (editFrameDoc).
@@ -2455,7 +2528,7 @@
     var rec = r;
     var page = editingDraft(id) ? editFrameDoc(v) : previewDoc(v.check ? withCertLine(v.html, v.check) : v.html);
     var doc = draftDoc(page, (rec && pagesFolder(rec.url)) || v.slug);
-    if (f.srcdoc !== doc) f.srcdoc = doc;
+    if (f.srcdoc !== doc) { f.srcdoc = doc; startFit(f, id); }
   }
 
   // ── Edit text (Sam, 2026-12-15: "how hard would it be to allow user to edit right in the draft?", then "yes, build
@@ -6437,6 +6510,38 @@
     if (!c) return;
     try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
   }
+  // While a draft is open under the List, the List folds to the open piece's row, so it needs no scroll bar of its
+  // own (Sam, 2026-12-15, on the scroll bar mock: "looks good"; a newer word than the Dec 12 short window of rows,
+  // which Show the list still brings back). The choice lasts while that piece stays open.
+  function listFolded() { return !!(state.bar && state.bar.mode === "draft" && state.view === "list" && state.listOpenFor !== state.bar.id); }
+  function listLineHtml() {
+    if (!(state.bar && state.bar.mode === "draft") || state.view !== "list") return "";
+    return '<p class="lib-hint lib-listline" id="lib-listline" hidden><span id="lib-listsaid" role="status"></span> ' +
+      '<button type="button" class="lib-word" id="lib-listfold" data-listfold="1" aria-controls="lib-list"></button></p>';
+  }
+  function paintListFold() {
+    var root = document.getElementById(ROOT_ID), line = document.getElementById("lib-listline"), host = document.getElementById("lib-list");
+    if (!root) return;
+    var row = host && host.querySelector("tr.lib-rowcur"), fold = listFolded() && !!row;
+    root.classList.toggle("lib-listfold", fold);
+    if (!line) return;
+    line.hidden = !row;  // the open piece is not in the list as filtered: the list keeps its short window, and no line
+    if (!row) return;
+    var n = host.querySelectorAll("tbody tr").length, b = document.getElementById("lib-listfold"), said = document.getElementById("lib-listsaid");
+    if (said) said.textContent = fold ? "Showing the open piece." : "Showing the list.";
+    if (b) { b.textContent = fold ? "Show the list (" + n + (n === 1 ? " piece)" : " pieces)") : "Show only the open piece"; b.setAttribute("aria-expanded", String(!fold)); }
+  }
+  // Show the list and Show only the open piece change the List in place: no repaint, so the open draft keeps its
+  // frame, and the draft's head stays where it was in the window.
+  function toggleListFold() {
+    if (!(state.bar && state.bar.mode === "draft")) return;
+    var sec = document.getElementById("lib-draftsec"), was = sec ? sec.getBoundingClientRect().top : 0;
+    state.listOpenFor = listFolded() ? state.bar.id : null;
+    paintListFold();
+    var wrap = document.querySelector("#" + ROOT_ID + " .libl-wrap"), tr = wrap && wrap.querySelector("tr.lib-rowcur");
+    if (wrap && tr && !listFolded()) wrap.scrollTop = Math.max(0, tr.offsetTop - 8);
+    if (sec && window.scrollBy) window.scrollBy(0, sec.getBoundingClientRect().top - was);
+  }
   function draftSecHtml() {
     var r = state.bar && state.bar.mode === "draft" && byId(state.bar.id);
     if (!r) return "";
@@ -6866,6 +6971,7 @@
     pollChecks();
     root.style.cssText = "";
     root.classList.remove("lib-hasbar");
+    root.classList.remove("lib-listfold");
     // The Team Library mock (Sam, 2026-12-11): the hero above the root carries the title, Team Library, with no gold
     // rule and no welcome line; the view tabs follow it.
     ensureHero();
@@ -6972,7 +7078,7 @@
     if (state.detReset) { Object.keys(typed).forEach(function (id) { if (id.indexOf("le-") === 0) delete typed[id]; }); state.detReset = false; sameEdit = false; }
     // An open piece: the list's column (the list, then the draft when it is open) and the sidebar beside it.
     var side = barHtml();
-    root.innerHTML = side ? head + '<div class="lib-split"><div class="lib-main">' + controls + list + draftSecHtml() + "</div>" + side + "</div>" + fullHtml()
+    root.innerHTML = side ? head + '<div class="lib-split"><div class="lib-main">' + controls + list + listLineHtml() + draftSecHtml() + "</div>" + side + "</div>" + fullHtml()
       : head + controls + list + fullHtml();
     paintSideW();
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
@@ -6985,6 +7091,7 @@
     painted = { form: !!state.form, formFor: state.formFor, edit: state.edit };
     // The list shrinks to a short window only while the draft is open under it; beside the sidebar it keeps its rows.
     if (state.bar && state.bar.mode === "draft") root.classList.add("lib-hasbar");
+    paintListFold();
     var pane = document.getElementById("tab-library");
     if (pane) pane.classList.toggle("lib-secopen", !!state.bar);
     paintDirty();
@@ -7730,9 +7837,11 @@
       else if (b.getAttribute("data-pubcancel")) { state.pub = null; render(); }
       else if ((v = b.getAttribute("data-unpub"))) { if (state.bar && state.bar.id === v) state.bar.mode = "view"; setPublic(v, false); }
       else if ((v = b.getAttribute("data-view"))) setView(v, true);
+      else if (b.getAttribute("data-listfold")) toggleListFold();
     });
     window.addEventListener("resize", fitList);
     window.addEventListener("message", onEditMessage);
+    window.addEventListener("message", onFitMessage);
     window.addEventListener("resize", placeBars);
     window.addEventListener("resize", paintSideW);
     // The open piece's sidebar resizes from its inner (left) edge, so a drag to the left widens it.
