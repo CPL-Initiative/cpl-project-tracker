@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T03:52:40Z",
+ "written_at": "2026-12-15T04:08:34Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,16 +102,16 @@
    ],
    "issues": [
     {
-     "n": 103,
+     "n": 4,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 88, a merge would join two issuers 9, the classifier's title has a course code left in 4, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
+     "owner": "a curator (the classifier is unsure 3, the classifier's title has a course code left in 1)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 8,
-     "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 16,
+     "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-15T03:41:19Z",
+    "at": "2026-12-15T04:08:16Z",
     "every_hours": 24
    },
    "facts": {
@@ -165,14 +165,14 @@
     "confirmed": 1568,
     "records": 3532,
     "records_stamped": 2778,
-    "saved_at": "2026-12-13T23:13:29Z",
+    "saved_at": "2026-12-15T04:08:16Z",
     "fold_at": "2026-12-15T03:41:19Z",
     "map_titles": 5885,
     "unclassified": 64,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
-    "no_subject": 8,
+    "no_subject": 16,
     "review_list": 20,
     "returned_unacknowledged": 0
    },
@@ -733,9 +733,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 103,
+      "n": 4,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 88, a merge would join two issuers 9, the classifier's title has a course code left in 4, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
+      "owner": "a curator (the classifier is unsure 3, the classifier's title has a course code left in 1)",
       "open": "#exhibits/held"
      },
      {
@@ -820,8 +820,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 8,
-    "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 16,
+    "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -856,13 +856,13 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1169,
+     "placed": 1226,
      "untouched": 996,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 103,
+     "left": 160,
      "looked": 51
     },
     {
@@ -889,13 +889,13 @@
     },
     {
      "name": "high-school-rop",
-     "placed": 85,
+     "placed": 88,
      "untouched": 58,
      "kept": 20,
      "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
-     "left": 2,
+     "left": 5,
      "looked": 25
     },
     {
@@ -944,13 +944,13 @@
     }
    ],
    "total": {
-    "placed": 1781,
+    "placed": 1841,
     "untouched": 1540,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 166,
     "looked": 111
    }
   },
