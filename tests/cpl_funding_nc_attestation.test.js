@@ -208,8 +208,9 @@ block(() => {
   det = drill(window, doc, COLLEGE);
   wrap = det && det.querySelector("[data-ncattestwrap]");
   const ack = wrap && wrap.querySelector(".cplfund-optin-ack");
+  // Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12, counts once confirmed).
   check("C1d: an allowed address is acknowledged for Priority 2",
-    !!ack && /ben@mtsac\.edu may attest for .+'s Priority 2 transition commitment\. Once CPL Initiative staff approve the attestation, Priority 2 shows as attested on this dashboard\./.test(flat(ack)));
+    !!ack && /ben@mtsac\.edu may attest for .+'s Priority 2 transition commitment\. Once submitted, the attestation counts toward Priority 2 and shows as attested on this dashboard\./.test(flat(ack)));
   const fields = wrap ? Array.from(wrap.querySelectorAll("[data-ncattestfield]")).map((el) => el.getAttribute("data-ncattestfield")) : [];
   check("C2: the second step asks for the description, the attestor and the confirmation, every control labeled; no lead",
     fields.join(",") === "describe,name,title,titleText,confirm" && !wrap.querySelector("[data-ncattestlead]") &&
@@ -227,12 +228,15 @@ block(() => {
   click(window, wrap.querySelector("[data-ncattestsubmit]"));
   const att = T._ncP2(COLLEGE), after = T._alloc(COLLEGE);
   det = drill(window, doc, COLLEGE);
-  check("C5: a complete submit waits for a MAP team reviewer: the share stays held, the Priority 2 item says so, a thank-you",
+  // Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12): the item reads on file at once; the
+  // noncredit share's gate (the Lead) is untouched, so the share stays held.
+  check("C5: a complete submit counts for Priority 2 at once: the item reads on file, the share stays held on the Lead, a thank-you",
     !!att && att.status === "self_attested" && att.fiscal_year === T._fiscalYearOf() && after.nc_gate_blocked === true &&
     att.kind === "p2" && !T._ncAttest(COLLEGE) &&
-    /Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
+    /Noncredit Priority 2 attestation on file/.test(flat(det.querySelector(".cf-conds-nc"))) &&
+    !/Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
     /Noncredit Lead not yet on file/.test(flat(det.querySelector(".cf-conds-nc"))) &&
-    /Thank you\. CPL Initiative staff will review the Priority 2 attestation for \d{4}-\d{2} and send a confirmation to ben@mtsac\.edu\. Once they approve it, Priority 2 shows as attested on this dashboard\./.test(flat(det)));
+    /Thank you\. The Priority 2 attestation for \d{4}-\d{2} is received and counts toward Priority 2\. CPL Initiative staff will send a confirmation to ben@mtsac\.edu\./.test(flat(det)));
 });
 block(() => {
   const { window, doc } = setup({ elig: {} });

@@ -6487,9 +6487,9 @@
     if (r.kind === "nc_p2") {
       // The item's label is Sam's (2026-12-11): "Noncredit Priority 2 attestation".
       if (r.pending) return { text: "Noncredit Priority 2 attestation status pending", pending: true };
+      // A submitted attestation counts (Sam, 2026-12-15), so nothing reads as awaiting confirmation here.
       if (r.met) return { text: "Noncredit Priority 2 attestation on file" };
-      return { text: r.waiting ? "Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation"
-        : "Noncredit Priority 2 attestation" };
+      return { text: "Noncredit Priority 2 attestation" };
     }
     if (r.kind === "nc_team") {
       if (r.via === "map") return { text: "Noncredit CPL Lead in MAP" };
@@ -6745,7 +6745,7 @@
     if (ui.verified && ui.email) {
       return '<div class="cplfund-optin-ack" role="status"><p>' + esc(ui.email) +
         (kind === "nc"
-          ? " may attest for " + nm + "&#39;s Priority 2 transition commitment. Once CPL Initiative staff approve the attestation, Priority 2 shows as attested on this dashboard."
+          ? " may attest for " + nm + "&#39;s Priority 2 transition commitment. Once submitted, the attestation counts toward Priority 2 and shows as attested on this dashboard."
           : kind === "nct"
           ? " may report " + nm + "&#39;s transition support. A course or a designated role counts toward Priority 2 once reported; other support counts once CPL Initiative staff confirm it."
           : " may confirm " + nm + "&#39;s participation. Once CPL Initiative staff approve the request, the confirmation shows as complete on this dashboard.") +
@@ -6897,10 +6897,13 @@
   // college's description in p2_description (kb/migrations/2026-12-11_s795_funding_nc_attestation_p2_kind.sql).
   var NC_P2_REQ = "Noncredit Priority 2 attestation: noncredit to credit CPL transition support";
   // The noncredit share's Priority 2 item: shown beside the Lead, never part of the share's gate (ncLaneGate).
+  // A p2 attestation counts once submitted (Sam, 2026-12-15: "yes it counts when submitted", replacing 2026-12-12,
+  // counts once confirmed): self_attested or confirmed; rejected and revoked do not. The builder's
+  // nc_p2_attestation_counts reads the same two statuses. The reviewer's Accept and Reject stand.
+  function ncP2Counts(att) { return ncAttestStanding(att) || ncAttestPending(att); }
   function ncP2Item(college) {
     var att = ncAttestOf(ncP2Ref(college));
-    return { kind: "nc_p2", label: NC_P2_REQ, pending: !ELIG.ncAttestOk,
-      met: ncAttestStanding(att), waiting: ncAttestPending(att) };
+    return { kind: "nc_p2", label: NC_P2_REQ, pending: !ELIG.ncAttestOk, met: ncP2Counts(att), waiting: false };
   }
   // An institution whose award carries a noncredit share under the outcomes lane.
   // A table row carries its noncredit award (collegeAlloc's figures ride the shaped row). A ROSTER row does not, and
@@ -7778,7 +7781,15 @@
     return r.kind === "other" && r.status === "confirmed";
   }
   function ncTransRowsOf(college) { return (ELIG.ncTrans && ELIG.ncTrans[college]) || []; }
-  function ncTransReported(college) { return ncTransRowsOf(college).some(ncTransRowCounts); }
+  // THE CARD COUNTS WHAT THE BUILDER COUNTS (Sam, 2026-12-15: the card read 0 while colleges had attested). The
+  // builder's nc_transition is 1 for an older commitment that counts OR a counting p2 attestation
+  // (nc_p2_attestation_counts); the card read only the first store. A p2 row counts once submitted (Sam,
+  // 2026-12-15: "yes it counts when submitted", replacing 2026-12-12): ncP2Counts.
+  function ncTransReported(college) {
+    return ncTransRowsOf(college).some(ncTransRowCounts) || ncP2Counts(ncAttestOf(ncP2Ref(college)));
+  }
+  // Both feeds the count reads have answered: the commitments view and the attestation view.
+  function ncTransFeedsOk() { return !!ELIG.ncTransOk && !!ELIG.ncAttestOk; }
   // An institution with a noncredit share under the outcomes lane: the 111 the KPI counts over.
   function ncTransLive() {
     return ncOutcomesMode() && ncOutcomes("1").some(function (p) { return p.metric_src === NC_TRANS_SRC; });
@@ -7797,13 +7808,13 @@
       if (!ncTransShown(c)) return;
       t.of++;
       var rows = ncTransRowsOf(c.college);
-      if (rows.some(ncTransRowCounts)) { t.n++; t.names.push(dispName(c.college)); }
+      if (ncTransReported(c.college)) { t.n++; t.names.push(dispName(c.college)); }
       Object.keys(t.kinds).forEach(function (k) {
         if (rows.some(function (r) { return r.kind === k && ncTransRowCounts(r); })) t.kinds[k]++;
       });
     });
     t.names.sort(function (a, b) { return a.localeCompare(b); });
-    if (!ELIG.ncTransOk) t.n = null;
+    if (!ncTransFeedsOk()) t.n = null;
     return t;
   }
   function ncTransDateOk(d) {
@@ -8133,14 +8144,16 @@
     if (!ELIG.ncAttestOk || !ncAttestShown(c)) return "";
     var att = ncAttestOf(ncP2Ref(college)), ui = NCATTEST_UI[college] || {}, fy = fiscalYearOf();
     if (ui.done) {
-      return '<div class="cplfund-optin cplfund-optin-done" role="status">Thank you. CPL Initiative staff will review the Priority 2 attestation for ' +
-        esc(fy) + " and send a confirmation to " + (ui.email ? esc(ui.email) : "the address you gave") +
-        ". Once they approve it, Priority 2 shows as attested on this dashboard.</div>";
+      // Sam, 2026-12-15: "yes it counts when submitted"; staff still review it and send the confirmation.
+      return '<div class="cplfund-optin cplfund-optin-done" role="status">Thank you. The Priority 2 attestation for ' +
+        esc(fy) + " is received and counts toward Priority 2. CPL Initiative staff will send a confirmation to " +
+        (ui.email ? esc(ui.email) : "the address you gave") + ".</div>";
     }
     if (ncAttestStanding(att)) return "";
     if (ncAttestPending(att)) {
+      // A submitted attestation counts (Sam, 2026-12-15), so the note says it was received.
       return '<div class="cplfund-optin cplfund-optin-note">The Priority 2 attestation for ' + esc(att.fiscal_year || fy) +
-        (att.requested_at ? ", received " + esc(isoMdy(att.requested_at)) + "," : "") + " is awaiting CPL Initiative confirmation.</div>";
+        " was received" + (att.requested_at ? " " + esc(isoMdy(att.requested_at)) : "") + ".</div>";
     }
     if (att) {
       return '<div class="cplfund-optin cplfund-optin-note cplfund-warn-text">The Chancellor&#39;s Office rejected this college&#39;s Priority 2 attestation for ' +
@@ -8189,7 +8202,7 @@
       (ui.notYet ? ' <span class="cplfund-warn-text">' + NC_P2_NOT_YET + "</span>" : "") +
       "</div>" +
       '<div class="cplfund-optin-note">By submitting, you attest that you are an administrator of ' + esc(nm) +
-      ". Your name, your email and the college&#39;s description go to the Chancellor&#39;s Office alone. CPL Initiative staff review each attestation and email a confirmation once they approve it.</div>" +
+      ". Your name, your email and the college&#39;s description go to the Chancellor&#39;s Office alone. The attestation counts toward Priority 2 once submitted; CPL Initiative staff review each one and email a confirmation.</div>" +
       supportHtml() + "</div>";
   }
   // The CO's view of the attestation, on the Minimum Conditions line: who
@@ -14123,7 +14136,7 @@
     var college = r.college;
     if (key === "nct") {
       if (!ncTransShown(r)) return null;
-      if (!ELIG.ncTransOk) return "pending";
+      if (!ncTransFeedsOk()) return "pending";
       return ncTransReported(college);
     }
     if (key === "nc") {
@@ -21003,6 +21016,8 @@
     _rejectNcAttest: function (c) { return rejectNcAttest(c); },
     _ncAttest: function (c) { return ncAttestOf(c); },
     _ncP2: function (c) { return ncAttestOf(ncP2Ref(c)); },
+    _ncP2Item: ncP2Item,
+    _eligReqWords: function (r, c) { return eligReqWords(r, c); },
     // Priority 2's transition support (#4510 PR 3).
     _ncTransFormRead: ncTransFormRead,
     _ncTransRecords: ncTransRecords,

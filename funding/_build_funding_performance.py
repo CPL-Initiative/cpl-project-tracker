@@ -1032,10 +1032,16 @@ def nc_transition_counts_row(row):
     return False
 
 
+# Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12, counts once confirmed). A rejected or
+# revoked row still drops out; the table's statuses are self_attested, confirmed, rejected, revoked.
+NC_P2_COUNTING = frozenset({"self_attested", "confirmed"})
+
+
 def nc_p2_attestation_counts(row):
-    """Does this one attestation count toward Priority 2? A staff-confirmed
-    'p2' row in a funding-period fiscal year, nothing else."""
-    return (row.get("kind") == "p2" and row.get("status") == "confirmed"
+    """Does this one attestation count toward Priority 2? A 'p2' row,
+    submitted (self_attested) or confirmed, in a funding-period fiscal year;
+    rejected and revoked rows do not (Sam, 2026-12-15)."""
+    return (row.get("kind") == "p2" and row.get("status") in NC_P2_COUNTING
             and str(row.get("fiscal_year") or "") in NC_P2_FISCAL_YEARS)
 
 
@@ -1805,7 +1811,7 @@ def main():
         n_rows = len(nt_data.get("commitments") or [])
         n_att = sum(1 for r in nt_data.get("attestations") or [] if nc_p2_attestation_counts(r))
         print(f"funding-performance: nc_transition for {len(nt)} institutions from {n_rows} commitment row(s) "
-              f"and {n_att} confirmed Priority 2 attestation(s): "
+              f"and {n_att} counting Priority 2 attestation(s): "
               f"{sw['nc_transition']} institution(s) with a counting commitment, "
               f"{sw['nc_transition_coci']} A/B course(s) COCI holds by control number"
               + (f"; {len(nt_unmatched)} college name(s) unmatched: " + ", ".join(nt_unmatched)
