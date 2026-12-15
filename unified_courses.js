@@ -1010,6 +1010,7 @@
     seed_untouched_discipline:        "Discipline set by Phase B seed and never reviewed",
     blank_discipline:                 "Discipline missing",
     blank_description:                "Description missing",
+    description_not_carried:          "Member courses carry a description the card does not (kb/_card_descriptions.py fills it)",
     subject_spread_high_low_confidence: "Possible over-merge (spread ≥ 8, low confidence)",
     mid_id_off_scheme:                "MID off-scheme (likely single-letter SUBJ re-mint artifact)",
     discipline_title_mismatch:        "Title doesn't match assigned discipline — likely misassigned",

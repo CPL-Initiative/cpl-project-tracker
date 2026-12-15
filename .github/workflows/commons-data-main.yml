@@ -146,6 +146,26 @@ jobs:
             git add kb/status/mapped_remint_readiness.json
           fi
 
+      # Every card carries its member courses' catalog description (S811; Sam, 2026-12-14: "check whether we have any
+      # [blank course descriptions] and /unblock where possible"). Two re-mints left 5,155 cards with none while their
+      # courses had COCI text. kb/_card_descriptions.py fills a blank card from its members (COCI, then the collected
+      # outlines and catalogs in kb/reference/local_course_descriptions.json, then the legacy marker at confidence 0),
+      # so a later re-mint or mint that drops the field is filled on main after its merge. --check is a no-op on a
+      # current tree. The fill's receipt goes to the runner's temp folder (kb/receipts/ is not in this checkout); the
+      # undo is one filter on the flag (--undo FLAG). A changed file is staged here and rides the commit below; a
+      # failure warns and keeps main's copy.
+      - name: Fill blank card descriptions when the tree is behind
+        run: |
+          set -uo pipefail
+          if ! python3 kb/_card_descriptions.py --check --quiet >/dev/null 2>&1; then
+            if python3 kb/_card_descriptions.py --apply --quiet --receipt "$RUNNER_TEMP/card_descriptions_receipt.json"; then
+              git add kb/coci_minted_courses.json
+            else
+              echo "::warning title=Card descriptions not filled::kb/_card_descriptions.py failed; kb/coci_minted_courses.json stays as main holds it."
+              git checkout -- kb/coci_minted_courses.json 2>/dev/null || true
+            fi
+          fi
+
       - name: Rebuild the Commons data from this tree and commit it when it changed
         env:
           GH_TOKEN: ${{ github.token }}
