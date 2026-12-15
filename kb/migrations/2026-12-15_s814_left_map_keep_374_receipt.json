@@ -6,7 +6,7 @@
  "test": "tests/left_map_keep_test.py",
  "table": "public.kb_curation",
  "declared_rows": "-- declared-rows: public.kb_curation 374 max",
- "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; course_id '_LEFT_MAP::' || <local exhibit title exactly as kb/exhibit_left_map.json keys it>; field left_map_decision; value keep; reviewer_email left-map-keep-s814@bot (a session cohort); reviewer_label 'Kept under its canonical CER title (decision of 2026-12-15)', neutral at Sam's word (cpl_memory r-left-map-keep-all-374-sam-2026-12-15); reviewed_at the apply's now()",
+ "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; course_id '_LEFT_MAP::' || <local exhibit title exactly as kb/exhibit_left_map.json keys it>; field left_map_decision; value keep; reviewer_email left-map-keep-s814@bot (a session cohort); no reviewer_label in the insert (a generated column: a @bot cohort's label is its reviewer_email), neutral at Sam's word (cpl_memory r-left-map-keep-all-374-sam-2026-12-15); reviewed_at the apply's now()",
  "approval": "Sam, 2026-12-15, relayed in session to S814 (SkyTurnstone)",
  "pre_read": {
   "at": "2026-12-15 14:58Z",
@@ -27,5 +27,17 @@
  },
  "undo": "delete from public.kb_curation where reviewer_email = 'left-map-keep-s814@bot' and field = 'left_map_decision' and course_id like '\\_LEFT\\_MAP::%'; (the rollback file)",
  "restore_note": "The local exhibit titles themselves live in MAP and its Custom Reports; this load only records decisions, and its undo removes them.",
+ "first_apply": {
+  "run": "supabase-migrate 49595021348",
+  "at": "2026-12-15",
+  "result": "refused, nothing written",
+  "error": "428C9 cannot insert a non-DEFAULT value into column reviewer_label (a generated column)",
+  "live_read_after": {
+   "at": "2026-12-15 16:55Z",
+   "by": "S815 conductor, Supabase execute_sql",
+   "rows_with_course_id_like__LEFT_MAP": 0
+  },
+  "fix": "the insert names course_id, field, value, reviewer_email and no label (S815); the 374 titles and their sha256 are unchanged"
+ },
  "live_select_after_apply": null
 }
