@@ -11,7 +11,12 @@
       "text": "The plan renames under 66 new canonical names for 144 local exhibit titles and re-issues 84 listings; two names that credit no course are held out. The report and both digests are on issue 4885.",
       "if_no_reply": "Nothing is applied.",
       "link": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4885",
-      "link_text": "Issue 4885"
+      "link_text": "Issue 4885",
+      "answer": {
+        "by": "Sam",
+        "at": "2026-12-15",
+        "words": "apply the pair re-point with digest e0149e7c75046f47 once #4884 has merged and a dry run on main prints that digest."
+      }
     },
     {
       "title": "Correct seven triage titles?",
@@ -21,7 +26,7 @@
       "link_text": "Open Asks Sheet 163, card 4",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-07",
+        "at": "2026-12-15",
         "words": "Correct all seven"
       }
     },
@@ -33,7 +38,7 @@
       "link_text": "Open Sheet 180",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-10",
+        "at": "2026-12-15",
         "words": "Correct the clear two, on Open Asks Sheet 180 card 6, and go with the recommendation on the other three."
       }
     },
@@ -45,7 +50,7 @@
       "link_text": "Open Sheet 194",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-14",
+        "at": "2026-12-15",
         "words": "Fix both, remove the Water Treatment row (Open Asks Sheet 195 card 4, Complete 01:18Z, sam-sheet-195-answers-2026-11-14). Carried out: both rows read California Veterinary Medical Association (CVMA), and Water Treatment Facilities carries its own issuer (overlay synced 2026-11-16T06:20Z)."
       }
     },
@@ -57,7 +62,7 @@
       "link_text": "Open Sheet 194",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-13",
+        "at": "2026-12-15",
         "words": "I changed those las positas exhibits in the exhibit commons and think we have a loop going where the reanalysis does know I just relied on them and then brings them back endlessly"
       }
     },
@@ -72,7 +77,7 @@
       "todo_id": "slash-whole-name-titles-s679",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-18",
+        "at": "2026-12-15",
         "words": "They stay as printed: the eight titles that join two whole names with a slash keep the slash (his November 18 ruling, recorded on the Commons decision record in S687, #3566)."
       }
     },
@@ -87,18 +92,18 @@
       "todo_id": "automotive-issuer-santiago-summit-s776",
       "answer": {
         "by": "SkyPotoroo (S776), deciding by the newer-save rule",
-        "at": "2026-12-05",
+        "at": "2026-12-15",
         "words": "It shows Summit High School, the later of the two saves by the same reviewer. Anyone can change it in the Exhibits List."
       }
     }
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T23:24:23Z",
+  "written_at": "2026-12-15T23:42:46Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Confirm the pair plan on main, then wait for the answer",
-    "text": "Once pull request 4884 merges, run the pair re-point dry run on the main branch and confirm it prints the plan digest e0149e7c75046f47; apply only when the answer on issue 4885 names that digest."
+    "title": "Apply the pair plan when main prints its digest",
+    "text": "Pull request 4884 has merged. Run the pair re-point dry run on the main branch; when it prints the plan digest e0149e7c75046f47, apply with that digest, then publish with the daily build. Afterward, three re-issued listings keep ACE and State Fire Training as their issuing agency."
   },
   "changes": [
     {

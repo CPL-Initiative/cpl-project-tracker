@@ -77,6 +77,15 @@ current; the pair ask lives on issue #4885 by Sam's own instruction).
 
 ## Priority work (from the lanes' NEXT lines)
 
+> **State at the S819 emergency stop (2026-12-15, 23:45Z; context at 49,043 tokens left).** #4884 and #4886 MERGED.
+> Dry run on main dispatched after the merge: run 49676282602 (main at 9b800363). **Read its job log first.** If it
+> printed `e0149e7c75046f47` and no apply run of `cred-pairs-apply.yml` exists after it, dispatch
+> `mode=apply expect_digest=e0149e7c75046f47` (Sam's go, below), then `daily-dashboard.yml`, then comment the receipt
+> folder on #4885 and record it in the lane. If an apply run already exists, never apply twice. A check-in
+> (`trig_01PxsQe4zYo5TkC3mW81pU2V`, 23:48Z) was set for S819 to do this; check the workflow's runs to see whether it did.
+> This note was added in an emergency checkpoint on top of the full one written at 23:24Z; nothing else was refreshed
+> after 23:24Z (lessons, index and vault note are as the full checkpoint left them).
+
 1. **cer-procedures, the pair apply:** confirm #4884 merged; one `cred-pairs-apply.yml` dry run on main must print
    `e0149e7c75046f47`. **Sam's go (2026-12-15, after this checkpoint's first draft):** *"apply the pair re-point with
    digest e0149e7c75046f47 once #4884 has merged and a dry run on main prints that digest. COBIx checked all 66 names
