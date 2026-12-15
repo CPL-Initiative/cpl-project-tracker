@@ -93,8 +93,8 @@
           [x.mergeN, "merge to confirm", "merges to confirm", TO.merge]];
       } },
     { id: "matches", title: "The reference matches MAP", needs: ["facts"],
-      fact: function (x) { return plural(x.leftMap, "title has", "titles have") + " left MAP"; },
-      left: function (x) { return [[x.leftMap, "title to retire or keep", "titles to retire or keep", TO.all]]; } },
+      fact: function (x) { return plural(x.leftMap, "local exhibit title MAP no longer lists in this exact spelling waits", "local exhibit titles MAP no longer lists in this exact spelling wait") + " on a decision"; },
+      left: function (x) { return [[x.leftMap, "local exhibit title to keep, move or remove", "local exhibit titles to keep, move or remove", TO.all]]; } },
     { id: "stamped", title: "Every title stamped", needs: ["facts"],
       fact: function (x) { return fmtN(x.stamped) + " of " + fmtN(x.titles) + " carry a review stamp"; },
       left: function (x) { return [[x.titles - x.stamped, "title without a review stamp", "titles without a review stamp", TO.all]]; } }
@@ -156,10 +156,16 @@
       meter: function (x) { return [x.titles - x.below80, x.titles, "at 0.80 or above"]; },
       foot: function () { return "A low score is where a curator's look pays most; the auditor tags each one on the reference."; },
       open: function () { return ["Open the reference", TO.all]; } },
-    { id: "left_map", title: "Titles that have left MAP", needs: ["facts"],
+    { id: "left_map", title: "Local exhibit titles MAP no longer lists in this exact spelling", needs: ["facts"],
       status: function (x) { return x.leftMap ? "going" : "done"; },
-      what: function (x) { return plural(x.leftMap, "title in the reference is", "titles in the reference are") + " no longer in MAP's current data."; },
-      foot: function () { return "A curator retires one or keeps it; the auditor tags each on the reference."; },
+      what: function (x) {
+        return plural(x.leftMap, "local exhibit title MAP no longer lists in this exact spelling has", "local exhibit titles MAP no longer lists in this exact spelling have") + " no decision yet"
+          + (x.leftMapUsed != null ? "; " + fmtN(x.leftMapUsed) + " of them still named on a course-credit listing or a Common CR worklist row." : ".");
+      },
+      foot: function (x) {
+        return (x.leftMapDecided ? fmtN(x.leftMapDecided) + " decided so far. " : "")
+          + "Each stays under its canonical CER title while it waits. A curator keeps, moves or removes the link; the local title never changes.";
+      },
       open: function () { return ["Open the reference", TO.all]; } }
   ];
   var SOURCE = {
@@ -221,6 +227,7 @@
       credentials: api.credentials != null ? api.credentials : f && f.credentials,
       records: f && f.records, recordsStamped: f && f.records_stamped,
       mapTitles: f && f.map_titles, unclassified: f && f.unclassified, leftMap: f && f.left_map,
+      leftMapUsed: f && f.left_map_open_still_used != null ? f.left_map_open_still_used : null, leftMapDecided: f && f.left_map_decided,
       below80: f && f.below_80, below60: f && f.below_60,
       held: held, foldHeld: foldHeld, heldWhy: heldWhy,
       rules: procs.filter(function (p) { return p.kind === "rule"; }).length,

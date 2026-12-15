@@ -257,6 +257,8 @@ jobs:
             # kb/unified_titles.json above) and the Exhibits List's leftover-title file (step 4b2a).
             git add kb/receipts/left_map_apply_*.json 2>/dev/null || true
             git add kb/exhibit_left_map.json 2>/dev/null || true
+            # The leftover-title decisions in force (S814): the Commons count and the retire guard read them.
+            git add kb/left_map_decisions.json 2>/dev/null || true
             # Identity-anchored triage suggestions (step 4b3) — the worklist's 💡 chips.
             git add kb/unclassified_suggestions.json 2>/dev/null || true
             # The Exhibits tab's Review queue (kb/_build_exhibits_review.py).

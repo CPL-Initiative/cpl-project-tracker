@@ -37,6 +37,12 @@ the same rows with SUPABASE_SERVICE_KEY (read only, Range-paged, HTTP 416 read a
 per title kept). The script writes repo files alone, and only when something changes: kb/unified_titles.json (a temp
 file renamed into place) and kb/receipts/left_map_apply_<stamp to the second>.json. It writes no Supabase row.
 
+The decisions in force (S814, Sam's call of 2026-12-15): --live --apply also writes kb/left_map_decisions.json, each
+local exhibit title with a saved decision and its newest value (no reviewer, no time, so a quiet night writes nothing),
+whoever saved it: a person's save and a session cohort's load (an @bot reviewer_email) count alike. A keep changes no
+link, so this file is the only committed record of it; kb/_build_commons_status.py counts the leftover titles with no
+decision from it, and kb/_retire_stale_titles_4519.py never offers a title it names.
+
 The nightly (S679): scripts/daily_build.sh runs it in "Sync curation overlay from Supabase", after the unclassified fold
 and before excel_to_dashboard.py reads kb/unified_titles.json. A failed read or write exits non-zero; the step records
 LEFT_MAP_STATUS=failed and daily-dashboard.yml's last step turns the run red, so the workflow failure watch opens its
@@ -54,6 +60,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UT = "kb/unified_titles.json"
+DECISIONS = "kb/left_map_decisions.json"
 LEFT_MAP = "kb/exhibit_left_map.json"
 PREFIX = "_LEFT_MAP::"
 
@@ -162,6 +169,34 @@ def fetch_live(page_size=1000, tries=3, opener=None):
         start += page_size
 
 
+def decisions_doc(rows):
+    """{raw local exhibit title: its newest decision value} as the committed file holds it, from latest()'s rows."""
+    dec = {}
+    for row in latest(rows):
+        val = str(row.get("value") or "").strip()
+        if val:
+            dec[str(row["course_id"])[len(PREFIX):]] = val
+    return {"schema": 1,
+            "what": "The leftover-title decisions in force: each local exhibit title with a saved left_map_decision "
+                    "(keep, moved:<canonical CER title> or removed), the newest per title, whoever saved it. Written "
+                    "nightly by kb/_apply_left_map.py --live --apply from kb_curation; never hand-edited.",
+            "decisions": {k: dec[k] for k in sorted(dec)}}
+
+
+def write_decisions(rows, path=None):
+    """Write kb/left_map_decisions.json when its content changed; True when it wrote."""
+    path = path or os.path.join(ROOT, DECISIONS)
+    text = json.dumps(decisions_doc(rows), indent=1, ensure_ascii=False) + "\n"
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return False
+    except OSError:
+        pass
+    write_atomic(path, text)
+    return True
+
+
 def apply(ut, changes):
     for raw, dec, before, after, at, marker in changes:
         ent = ut[raw]
@@ -235,6 +270,9 @@ def main(argv=None):
     if not a.apply:
         print("dry run: %d changes, %d skips" % (len(changes), len(skips)))
         return 0
+    if a.live:
+        wrote = write_decisions(rows)
+        print(("wrote " if wrote else "unchanged: ") + DECISIONS + " (%d titles decided)" % len(rows))
     if not changes:
         print("nothing to apply: %d skips; no file written" % len(skips))
         return 0

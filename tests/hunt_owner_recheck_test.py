@@ -155,7 +155,7 @@ q = CS.build_queue(fake)
 items = [i for g in q.get("reasons") or [] for i in g.get("items") or []]
 check("(5) the queue carries an issue's recheck date beside its owner", items and items[0].get("recheck_on") == "2026-12-09", q)
 src = open(os.path.join(ROOT, "kb", "_build_commons_status.py"), encoding="utf-8").read()
-for words in ("old titles no MAP exhibit uses any more", "credentials with no Common SUBJ"):
+for words in ("local exhibit titles MAP no longer lists in this exact spelling", "credentials with no Common SUBJ"):
     i = src.index('"words": "' + words)
     block = src[i:src.index("},", i)]
     check("(5) the '%s' row names the CPL curator (a role, never a person) as owner and carries recheck_on" % words,

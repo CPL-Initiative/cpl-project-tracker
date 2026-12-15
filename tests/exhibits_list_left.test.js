@@ -141,11 +141,12 @@ const AUDIT = { title_cards: [
   await settle(); await settle();
   const titles = Array.from(t.d.querySelectorAll("td.exh-l-title .exh-l-open")).map(txt).filter(Boolean);
   check("(1) ⭐ the filter lists the credentials that still fold a title MAP no longer carries", titles.join("|") === "Emergency Medical Technician", titles.join("|"));
-  check("(1) the List says how many titles and what to do", /2 old local titles no MAP exhibit uses any more sit in the reference, under 1 canonical title below\. Nothing breaks while they stay\. Open one to keep each old title under its canonical title, move it to another, or remove it from that title\. The local title itself never changes\./.test(txt(t.d.body)), txt(t.d.body).slice(0, 400));
+  check("(1) the List says how many local exhibit titles wait on a decision, and what to do", /2 local exhibit titles MAP no longer lists in this exact spelling have no decision yet\. Each stays under its canonical CER title while it waits; 1 canonical CER title is below\. Open one to keep each local title under its canonical CER title, move its link to another, or remove its link\. The local title itself never changes\./.test(txt(t.d.body)), txt(t.d.body).slice(0, 400));
+  check("(1) S814: no rendered text says the titles are unused by MAP exhibits or asks to retire them", !/no MAP exhibit uses|no longer used by any MAP exhibit|retire each/i.test(txt(t.d.body)));
   titleBtn(t.d, "Emergency Medical Technician").click(); await settle();
   const pt = txt(panel(t.d));
-  check("(2) ⭐ the panel names its titles that have left MAP and the choice", /Titles that have left MAP/.test(pt) && /EMT Basic 1998/.test(pt) && /EMT-B old/.test(pt)
-    && /keep it under this title, move it to another, or remove it from this title/.test(pt) && !/retire/i.test(pt), pt.slice(0, 300));
+  check("(2) ⭐ the panel names its local exhibit titles MAP no longer lists in this exact spelling and the choice", /Local exhibit titles MAP no longer lists in this exact spelling/.test(pt) && /EMT Basic 1998/.test(pt) && /EMT-B old/.test(pt)
+    && /keep it under this canonical CER title, move its link to another, or remove its link/.test(pt) && !/retire/i.test(pt) && !/no MAP exhibit uses/.test(pt), pt.slice(0, 300));
   const reads = (x) => x.calls.filter((c) => /exhibit_audit/.test(c.url)).length;
   check("(3) the auditor's file is read once for the filter", reads(t) === 1, String(reads(t)));
   const plain = await boot({ hash: "#exhibits/list", files: { "kb/exhibit_audit/latest.json": AUDIT } });
@@ -154,9 +155,15 @@ const AUDIT = { title_cards: [
   await settle(); await settle();
   check("(3) a failed read says so", /kb\/exhibit_audit\/latest\.json answered 404, so this filter shows nothing/.test(txt(bad.d.body)));
   const CM = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8"));
-  const ex = CM.rows.find((r) => r.key === "exhibit"), left = (ex.issues || []).find((i) => /no MAP exhibit uses any more/.test(i.words));
-  check("(4) ⭐ the Commons card says what the titles are and what to do, and its count opens the filter", !!left && left.open === "#exhibits/list/left"
-    && /nothing breaks while they stay; retire each, or keep one a college may enter again/.test(left.words), left && JSON.stringify(left));
+  // S814 (Sam, 2026-12-15): the issue counts only titles with no decision yet, so once every title is kept it is absent;
+  // the committed file is main's (commons-data-main.yml rebuilds it), so the wording is read from the builder itself.
+  const ex = CM.rows.find((r) => r.key === "exhibit"), left = (ex.issues || []).find((i) => i.open === "#exhibits/list/left");
+  const BUILDER = fs.readFileSync("kb/_build_commons_status.py", "utf8");
+  check("(4) ⭐ the Commons card says what the titles are and what to do, and its count opens the filter",
+    (!left || left.open === "#exhibits/list/left")
+    && /"words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision "/.test(BUILDER)
+    && /keep, move or "\s*"remove each link/.test(BUILDER) && /still named on a course-credit listing or a Common CR worklist "/.test(BUILDER)
+    && !/no MAP exhibit uses any more|retire each/.test(BUILDER), left && JSON.stringify(left));
 
   // (5) S678, COBIx's item 2 on #3464: act on each old title from its row, the split, the labels and the guard.
   const LMAP = { schema: 1, counts: {}, titles: {
@@ -476,7 +483,7 @@ const AUDIT = { title_cards: [
   const s9 = await listAt({ "kb/exhibit_left_map.json": LMAP8, "kb/exhibits_ai_sort.json": AIS9("Paramedic") });
   await press(s9);
   const blockedAccept = postsOf(s9).length === 0 && /^Blocked: /.test(cellNote(s9));
-  const leftF = Array.from(s9.d.querySelectorAll("button")).find((b) => /^A title that has left MAP/.test(txt(b)));
+  const leftF = Array.from(s9.d.querySelectorAll("button")).find((b) => /^A local exhibit title MAP no longer lists in this exact spelling/.test(txt(b)));
   if (leftF) { leftF.click(); await settle(); await settle(); await settle(); }
   // Leave Edit every row, so the title opens its panel again.
   const edOff = s9.d.getElementById("exh-l-editall"); if (edOff) { edOff.click(); await settle(); }

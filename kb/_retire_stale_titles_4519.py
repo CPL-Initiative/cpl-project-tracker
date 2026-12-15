@@ -55,6 +55,9 @@ AUDIT = "kb/exhibit_audit/latest.json"
 ART = "kb/coci_articulations.json"
 CRW = "kb/cr_reference_worklist.json"
 LEFT = "kb/exhibit_left_map.json"
+# The leftover-title decisions in force (kb/_apply_left_map.py writes it nightly from kb_curation). A local exhibit title
+# with any saved decision is never retired here: Sam kept all 374 on 2026-12-15 (S814), and a keep is final.
+DECISIONS = "kb/left_map_decisions.json"
 RECEIPT = "kb/stale_title_retires/receipt_2026-12-10.json"
 EXPECT = {"stray": 156, "plain": 254, "fold": 32}
 
@@ -197,6 +200,10 @@ def plan(root, approved=None, expect=None):
     stale = {c["raw_title"] for c in audit.get("title_cards") or []
              if "stale_kb_entry" in (c.get("tags") or []) and "unclassified_in_map" not in (c.get("tags") or [])}
     derived = derive(root)
+    try:
+        decided = load(root, DECISIONS).get("decisions") or {}
+    except FileNotFoundError:
+        decided = {}
     by_title = collections.defaultdict(list)
     for i, a in enumerate(arts):
         by_title[a.get("exhibit_title")].append(i)
@@ -209,7 +216,9 @@ def plan(root, approved=None, expect=None):
             continue
         seen.add(h)
         raw, to, why = r["raw"], r["to"], None
-        if raw not in ut:
+        if raw in decided:
+            why = "a saved leftover-title decision (%s) keeps it: never retired" % decided[raw]
+        elif raw not in ut:
             why = "already gone from kb/unified_titles.json"
         elif raw not in stale:
             why = "no longer tagged stale_kb_entry (it is back in MAP)"

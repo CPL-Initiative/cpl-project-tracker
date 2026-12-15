@@ -3406,6 +3406,11 @@ jobs:
       - name: Retired old exhibit titles stay retired (#4519)
         if: matrix.shard == 3
         run: python3 tests/retire_stale_titles_test.py
+      # Sam's keep on all 374 leftover local exhibit titles (S814, 2026-12-15): the add-only load names exactly the pinned
+      # titles, and a kept title never comes back as a retire ask or an undecided count.
+      - name: Kept leftover titles never come back as a retire ask (S814)
+        if: matrix.shard == 3
+        run: python3 tests/left_map_keep_test.py
       # The daily spend file's measured series and the Commons spent figure (S678, kb/_build_spend_daily.py).
       - name: Daily spend measured series (kb/_build_spend_daily.py)
         if: matrix.shard == 3

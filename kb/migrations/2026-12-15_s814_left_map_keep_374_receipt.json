@@ -1,0 +1,31 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-15_s814_left_map_keep_374.sql (S814): Sam's call of 2026-12-15, relayed in session: keep all 374 local exhibit titles in kb/exhibit_left_map.json under the canonical CER title each points to today; 319 are still named on a course-credit listing or a Common CR worklist row, and none is to be disregarded or relabeled.",
+ "migration": "kb/migrations/2026-12-15_s814_left_map_keep_374.sql",
+ "rollback": "kb/migrations/2026-12-15_s814_left_map_keep_374_rollback.sql",
+ "generator": "kb/_left_map_keep_s814.py",
+ "test": "tests/left_map_keep_test.py",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 374 max",
+ "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; course_id '_LEFT_MAP::' || <local exhibit title exactly as kb/exhibit_left_map.json keys it>; field left_map_decision; value keep; reviewer_email left-map-keep-s814@bot (a session cohort); reviewer_label names Sam's call; reviewed_at the apply's now()",
+ "approval": "Sam, 2026-12-15, relayed in session to S814 (SkyTurnstone)",
+ "pre_read": {
+  "at": "2026-12-15 14:58Z",
+  "by": "S814 conductor, Supabase execute_sql",
+  "rows_with_course_id_like__LEFT_MAP": 0
+ },
+ "rows": 374,
+ "distinct_keys": 374,
+ "titles_sha256": "649308533edd8f97bfed35e5fe4b0489f4f43542cc582625e2fbc007d5ee11e3",
+ "from_left_map": {
+  "built_from": {
+   "audit": "2026-12-15T14:01:16+00:00",
+   "unified_titles": 6255
+  },
+  "titles": 374,
+  "still_used": 319,
+  "nothing_points": 55
+ },
+ "undo": "delete from public.kb_curation where reviewer_email = 'left-map-keep-s814@bot' and field = 'left_map_decision' and course_id like '\\_LEFT\\_MAP::%'; (the rollback file)",
+ "restore_note": "The local exhibit titles themselves live in MAP and its Custom Reports; this load only records decisions, and its undo removes them.",
+ "live_select_after_apply": null
+}
