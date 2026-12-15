@@ -1,0 +1,158 @@
+{
+ "wave": "s813a",
+ "run": "49549293914",
+ "extract": false,
+ "limit_usd": 40.0,
+ "colleges": 3,
+ "total_cost_usd": 0,
+ "total_price_usd": 6.4,
+ "unpriced": 0,
+ "unfinished_allowed_usd": 0,
+ "ready": [],
+ "rows": [
+  {
+   "college": "Saddleback College",
+   "run": "49549293914",
+   "hosts": [
+    "saddleback.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 322,
+   "main_records": 322,
+   "pages": {
+    "listed": 312,
+    "answered": 312,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "saddleback",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Santa Ana College",
+   "run": "49549293914",
+   "hosts": [
+    "sac.curriqunet.com"
+   ],
+   "would_extract": 62,
+   "price_usd": 6.2,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 351,
+   "main_records": 351,
+   "pages": {
+    "listed": 374,
+    "answered": 374,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "santa_ana",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "College of Alameda",
+   "run": "49549293914",
+   "hosts": [
+    "coa.curriqunet.com"
+   ],
+   "would_extract": 2,
+   "price_usd": 0.2,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 70,
+   "main_records": 70,
+   "pages": {
+    "listed": 89,
+    "answered": 89,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "college_of_alameda",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  }
+ ]
+}
