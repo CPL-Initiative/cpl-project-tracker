@@ -1,5 +1,5 @@
 {
- "rule": "Sam, 2026-11-17, relayed by COBIx on #3358 section 2: collect with gaps noted and confidence scores; Commons Clarity's Part B (#3480, comment 6967374303); COBIx's D2 decision (major total differs, about 30)",
+ "rule": "Ruling, 2026-11-17, relayed by COBIx on #3358 section 2: collect with gaps noted and confidence scores; Commons Clarity's Part B (#3480, comment 6967374303); COBIx's D2 decision (major total differs, about 30)",
  "gaps": {
   "major_total_differs": "major total differs from catalog",
   "no_units_printed": "The catalog prints no units for at least one required course.",

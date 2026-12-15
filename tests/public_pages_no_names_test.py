@@ -32,6 +32,8 @@ PATTERNS = [
     ("Sam acted", re.compile(r"\bSam acted\b")),
     ("Sam ruled", re.compile(r"\bSam ruled\b")),
     ("Owner: Sam", re.compile(r"Owner:\s*Sam\b")),
+    ("Sam, <date>", re.compile(r"\bSam,\s*\d{4}-\d{2}-\d{2}")),
+    ("Sam: <quote>", re.compile(r"\bSam:\s*\\?[\"\u201c]")),
     ("staff email", re.compile(r"[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)*(?:cccco|rccd)\.edu\b", re.I)),
 ]
 
@@ -203,11 +205,16 @@ def self_test():
     s = js_strings(js)
     check("the scanner reads string literals and template text", "Acted on this 2026-12-01" in s and any("(Sam, 1)" in x for x in s), s)
     check("the scanner skips comments and regex literals", not any("Owner: Sam" in x or x == "\\(Sam," for x in s), s)
-    check("an @rccd.edu email is caught", PATTERNS[4][1].search("write to someone@rccd.edu today") is not None)
+    check("an @rccd.edu email is caught", PATTERNS[6][1].search("write to someone@rccd.edu today") is not None)
     check("a CSS comment never renders; a CSS content string does", html_strings("<style>/* (Sam, 1) */ a::after{content:'(Sam, 2)'}</style>") [:1] == ["'(Sam, 2)'"], html_strings("<style>/* (Sam, 1) */ a::after{content:'(Sam, 2)'}</style>"))
     check("the scrub turns each hit into its neutral form",
           scrub_text("Owner: Sam (curator). Sam acted on this 2026-12-01 (Sam, 2026-12-01) x@rccd.edu map@rccd.edu")
           == "Owner: CPL curator. Acted on this 2026-12-01 (ruling, 2026-12-01) a reviewer map@rccd.edu")
+    t2 = 'retired; Sam, 2026-11-17: "Why do we need it?" Sam: "When we get an API"'
+    check("a dated or quoted attribution is caught and scrubbed (S812: two forms the rebuild missed)",
+          all(any(rx.search(x) for _, rx in PATTERNS) for x in t2.split("? "))
+          and scrub_text(t2) == 'retired; ruling, 2026-11-17: "Why do we need it?" The ruling: "When we get an API"', scrub_text(t2))
+    check("a name with no date or quote is not a hit", not any(rx.search("Samantha, 2026 cohort; Sam's story") for _, rx in PATTERNS))
     check("a role word is not a hit", not any(rx.search("Owner: CPL curator. Acted on this 2026-12-01 (ruling, 2026-12-01)") for _, rx in PATTERNS))
 
 
@@ -216,13 +223,15 @@ SCRUB = [
     (re.compile(r"\bSam acted\b"), "Acted"),
     (re.compile(r"\bSam ruled\b"), "A ruling held"),
     (re.compile(r"Owner:\s*Sam\b(?:\s*\(curator\))?"), "Owner: CPL curator"),
+    (re.compile(r"\bSam,\s*(?=\d{4}-\d{2}-\d{2})"), "ruling, "),
+    (re.compile(r"\bSam:\s*(?=\\?[\"\u201c])"), "The ruling: "),
 ]
 
 
 def scrub_text(t):
     for rx, rep in SCRUB:
         t = rx.sub(rep, t)
-    return PATTERNS[4][1].sub(lambda m: m.group(0) if m.group(0).lower() in ROLE_ADDRESSES else "a reviewer", t)
+    return PATTERNS[6][1].sub(lambda m: m.group(0) if m.group(0).lower() in ROLE_ADDRESSES else "a reviewer", t)
 
 
 def scrub(only):
