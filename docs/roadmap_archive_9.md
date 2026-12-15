@@ -861,3 +861,36 @@ mock-up, each his words in the lessons doc (`docs/cer_v2_redesign_lessons.md`, 2
 ## Moved from docs/INDEX.md update history (S810 checkpoint)
 
 - 2026-12-13 (S803 SkyAvocet, Sam's session, full checkpoint at WARN): #4696 and #4700 (12 college logos for the stories, run 49069908515), #4699 (the story preview shows the real views; Library Georgia titles), #4697 and open #4716 (Sierra never says COCI; the ban moves to the always-sent rule), #4698 (funding harness summary); the 29 no-subject credentials in flight; lanes my-cpl-stories, sierra-false-absences, cer-procedures (compacted, text to `roadmap_archive_9`) and implementation-funding; new `my_cpl_stories_lessons` and `methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule`; handoff 804 (SkyGrebe).
+
+
+## Moved from lanes/program-requirements-harvest (S811 checkpoint)
+
+The outline lane's reads of Dec 13, as the lane stated them:
+
+Sierra (1,446 rows, load 49148482011, #4731) and College of San Mateo (820 rows, load 49148335383, #4730) are read and live at 18:47Z Dec 13, their remainders in `hunt-courses-sierra-san-mateo-outline-remainders-s803n`; the new-only rereads (#4770) are done and live: Shasta 184 rows (#4772), Allan Hancock 123 of 125 (61 SLO, 62 objective; #4781, receipt `kb/receipts/course_outcomes_hancockcollege_49320705125.json`), Cuesta 4 (#4782), City College of San Francisco 2 SLO (BIO 32L, SC 11L; #4783), Long Beach City College's eight GED/HSET 600 to 635 courses, 16 of 17 rows (#4785's `HSET`→`GEDHSET` alias in `kb/cor_route_templates.py`, load #4787); LBCC's 10 still 404 and are not on the college's list (ADN 11AL, ARCHT 64, CHIN 2, CONST 284, COSA 55, COSA 60, COSA 660, ESL 612, KINPP 17, PSYCH 41; `hunt-courses-lbcc-404-pages`);
+
+NEXT item (3) of the lane, as it stood:
+
+(3) **The found pages are loaded at five colleges** (#4040: Diablo Valley, Alameda, Gavilan, Glendale, Skyline); out of it: Gavilan 06111 (empty list), Lemoore 33017 (rule B), Skyline 39394 (a wrong found_read) and 07651 (13 units against a printed 18 to 19, page not read by hand), San Mateo's 18 (rule B), Saddleback (its repeat window), Napa 11495 (narrative), El Camino's 24 and Delta's 3 (only from a fetch the catalog accepts), Delta's 11 rule-B pages; the 26 Crafton Hills found-page records of #4007 have no load receipt on `main`. The wider wave (`o-found-pages-194-programs-s748`) waits on no person: Sam's Nov 28 no-per-college-gate ruling clears the sample-read wait (Sam, 2026-12-02 6:48-6:49 AM PT; `d-finder-clean-cohort-only-s754` superseded). **Next run:** `load_rows` posts a record with empty blocks though hard rule `no_record` names it. **The finder is exhausted at the clean cohort until a reader change (S763 night):** it searches no-closed-list programs only, and the cohort's 75 page-not-found programs all have closed lists (lessons, *S763 night*). Saddleback's free capture 46824695902 (`claude/s763n-finder-saddleback`) is the next run's to read.
+
+NEXT item (5) of the lane, as it stood:
+
+(5) **Cosumnes River's `set` step** is a plain session's: an option on `set` testing the record's own `ge_pattern`, a test, a second reader, a fresh free reconcile showing 12790 and 35175 untouched, then the load (`d-cosumnes-set-step-not-reread-s757n`); `claude/s757n-pins-cosumnes` holds one stale reconcile and no code, discard it. `python3 kb/_program_named_gaps.py --dry-run` fails self-recall on Modesto 06671 twice on `main` and writes no plan.
+
+NEXT item (7) of the lane, as it stood:
+
+(7) **Los Medanos' four units gaps are gaps noted** (01531, 30466, 32029, 32030; no printed figure reaches 60, `f-los-medanos-four-units-gaps-noted-s759`; named in `kb/program_requirements_college/los_medanos/named_gaps_s763.json`, #4071).
+
+
+## Moved from lanes/commons.md (S811 checkpoint)
+
+Settled: the census has pushed on its own since (the harvest gap census commit of run 49450679860 on main).
+
+**S807 (2026-12-14):** the census push fix (#4759; why, in `commons_lessons` *S807*) worked: rerun 49204036771 committed `2a7d4cd4` on main (`collect_hunts.json` now 319 rows); the 01:53Z scheduled run 49194632217 had failed at push on the pre-#4759 code. **NEXT:** the next scheduled census run should push on its own; if it fails, read the push step's log first.
+
+**S809 SkyCurlew (2026-12-14): no person's name on a public page (#4805, open, high-risk, waits on COBIx).** **RULED (Sam, 2026-12-14):** *"Public pages must not show people's names in internal notes or attributions. Role contacts ... and My CPL Story student names stay."* Neutral words (*Acted on this {date}*, *Owner: CPL curator*, *Filed {date}*); `tests/public_pages_no_names_test.py` fails PR CI on a hit. **RULED (Sam, same day):** a name never stops the Commons rebuild or Refresh everything: `commons-data-main.yml` runs the check with `--scrub` (rewrite, a `::notice`, exit 0). #4804 set the programs tail aside (target met at 18,029). **LIVE (#4805, merged Dec 15; migration `s809_strip_name_attributions`, run 49438970984):** a live read finds 0 rows still carrying the stripped attribution text. **NEXT:** read the first rebuild's `--scrub` notices; check `kb/status/commons.json` for a *Sam (retire…* form the patterns miss; the three non-blocking follow-ups in the S810 handoff's *Late addendum*.
+
+
+## Moved from docs/INDEX.md update history (S811 checkpoint)
+
+- 2026-12-13 (S804 SkyGrebe, Sam's session, full checkpoint): #4718's 29 no-subject credentials loaded live (run 49142269160, 58 rows); #4721 and #4728 (the `cpl_stories` to public pages sync, preview a no-op); #4716 merged, deploy waits on a dispatch; #4729 (page meta lost COCI; the 14-record migration refused by the public-text guard); lanes cer-procedures, sierra-false-absences, my-cpl-stories; handoff 805 (SkyDunlin).

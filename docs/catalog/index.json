@@ -18202,6 +18202,20 @@
     {
      "created": "2026-12-15",
      "governs": [],
+     "n": 812,
+     "path": "docs/session_812_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-812"
+     ],
+     "title": "Session 812 handoff (from SkyPlover, S811, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [],
      "n": 811,
      "path": "docs/session_811_handoff.md",
      "status": null,

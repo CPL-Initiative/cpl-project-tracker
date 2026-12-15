@@ -33,5 +33,10 @@
  "status": 201,
  "response": "[]",
  "ledger_status": 201,
- "ledger_response": "[]"
+ "ledger_response": "[]",
+ "live_check": {
+  "at": "2026-12-15",
+  "by": "S811 SkyPlover (Supabase MCP)",
+  "result": "0 rows still carry the stripped attribution text ('(Sam, open-asks sheet 29', 'supplied by Sam')"
+ }
 }

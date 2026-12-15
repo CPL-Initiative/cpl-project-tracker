@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-14T03:18:13Z",
-  "session": 808,
-  "moniker": "SkyAvocet",
+  "written_at": "2026-12-15T03:31:16Z",
+  "session": 811,
+  "moniker": "SkyPlover",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_809_handoff.md",
+  "handoff": "docs/session_812_handoff.md",
   "next_step": {
-    "title": "Work the outline source hunt rows",
-    "text": "The new-only outline rereads are live at Shasta, Allan Hancock, Cuesta, City College of San Francisco and Long Beach City College. Next come the outline source hunt rows; no college outreach without a ruling."
+    "title": "Read the curriQunet entry counts and the next census",
+    "text": "The 102 hand-read records are live and the card splits Not complete yet into three groups. Next come free capture-only reads of the 28 curriQunet colleges and the census that fills the split."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -1159,6 +1159,14 @@
     {
       "at": "2026-12-14T01:06Z",
       "text": "Main's tests fixed for found course-outline sources whose recheck passed with no census (#4748); no harvest data changed this run."
+    },
+    {
+      "at": "2026-12-15T03:05Z",
+      "text": "Loaded 102 hand-read program records at seven colleges, 84 of them public (#4817, runs 49450698296 to 49450755851); the title read, the curriQunet certificate fix, pins and PDF title matching."
+    },
+    {
+      "at": "2026-12-15T02:40Z",
+      "text": "Not complete yet now splits into still to pass, collected with a gap and set aside (#4818)."
     }
   ],
   "headline": [
@@ -1602,10 +1610,10 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-14T06:12:00Z"
+    "at": "2026-12-15T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-14",
+    "day": "2026-12-15",
     "gaps": 2890,
     "parts": {
       "links": {
@@ -1627,21 +1635,21 @@
         20282
       ],
       "coci": [
-        17836,
+        17938,
         20282
       ],
       "outcomes": {
         "slo": [
-          59420,
+          59546,
           88736
         ],
         "plo": [
-          17836,
+          17938,
           20282
         ]
       },
       "careers": [
-        16868,
+        16970,
         20282
       ]
     }
