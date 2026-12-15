@@ -251,6 +251,7 @@
     ".cplpw-card-n { display:block; font-family: var(--cmn-serif, Georgia, serif); font-size:1.85rem; line-height:1.1; color: var(--text-strong); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; font-variant-numeric:tabular-nums; }",
     ".cplpw-card-l { display:block; margin-top:6px; font-weight:700; color: var(--text-strong); }",
     ".cplpw-card-s { display:block; margin-top:4px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
+    ".cplpw-card-x { display:block; margin-top:6px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
     ".cplpw-list { margin:10px 0 16px; min-width:0; }",
     // A program's title opens its pathway, so it reads as a link (the controls-are-underlined-words rule).
     ".cplpw-list .cplpwl-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
@@ -1439,6 +1440,24 @@
     ".cplpw-rtile:has(> .cplpw-rtop > .cplpw-rcadopt) { container-type:inline-size; }",
     "@container (max-width: 180px) { .cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode { min-width:24px; } }",
     ".cplpw-rcadopt:hover { text-decoration-thickness:2px; }",
+    /* Listed on CVC: an underlined word after the code, shown once CVC's search has answered for the card (hover,
+       focus or its sidebar). The units give way to it first; on a card too narrow it trims, never below 24px. */
+    ".cplpw-cvcslot { display:contents; }",
+    ".cplpw-cvc { flex:0 1 auto; min-width:24px; min-height:24px; display:inline-flex; align-items:center; overflow:hidden; white-space:nowrap; font-size:13px; font-weight:600; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+    ".cplpw-cvc:hover { text-decoration-thickness:2px; }",
+    ".cplpw-cvc:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
+    ".cplpw-rtop:has(.cplpw-cvc) { gap:6px; }",
+    ".cplpw-rtop:has(.cplpw-cvc) > .cplpw-rcode { flex:1 1 auto; gap:6px; }",
+    ".cplpw-rtop:has(.cplpw-cvc) > .cplpw-rcode .u { contain:inline-size; flex:1 1 0; }",
+    /* A card too narrow for the three words says CVC (the link keeps its full name for a screen reader, and its
+       note says the rest) and its units wait in the sidebar; beside the Adopt word on such a card, and on a fork's narrow option, the words wait in
+       the sidebar. */
+    ".cplpw-cvc .short { display:none; }",
+    ".cplpw-rtile:has(.cplpw-cvc) { container-type:inline-size; }",
+    "@container (max-width: 259px) { .cplpw-cvc .full { display:none; } .cplpw-cvc .short { display:inline; } .cplpw-rtop:has(> .cplpw-rcadopt) .cplpw-cvc { display:none; } .cplpw-rtop:has(.cplpw-cvc .short) > .cplpw-rcode .u { display:none; } }",
+    "@container (max-width: 180px) { .cplpw-rtop .cplpw-cvc { display:none; } }",
+    ".cplpw-cside-body .cvc { display:grid; gap:2px; justify-items:start; }",
+    ".cplpw-cside-body .cvc .note { font-size:13px; color: var(--text-muted); }",
     ".cplpw-rcode:focus-visible, .cplpw-rcadopt:focus-visible, .cplpw-rcpl:focus-visible, .cplpw-rgo:focus-visible, .cplpw-cside-close:focus-visible, .cplpw-gbar-close:focus-visible, .cplpw-cside-grip:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-rtip { position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
     ".cplpw-rtip[hidden] { display:none; }",
@@ -1579,7 +1598,9 @@
   var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts";
   var ROEP_RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url,measure,record,checked,display";
   var ROEP_READ_MS = 10000;
-  var roepTable = { index: null, error: null, reading: false, platforms: {}, reviewer: false, records: {} };
+  // counted: the counts read for this index has finished, landed or failed (S816). countsFailed: every counts page
+  // failed, so no figure came from it; one failed page among several leaves countsFailed false and its rows uncounted.
+  var roepTable = { index: null, error: null, reading: false, platforms: {}, reviewer: false, records: {}, counted: false, countsFailed: false };
   // Which read of the list owns roepTable: a session change starts a new one, and an older read that answers late
   // writes nothing.
   var roepReads = 0;
@@ -1660,18 +1681,21 @@
   function readRoepCounts(index) {
     var pages = [];
     for (var i = 0; i < index.length; i += ROEP_PAGE) pages.push([index[i], index[Math.min(index.length, i + ROEP_PAGE) - 1]]);
-    var byId = {};
+    var byId = {}, failed = 0;
     function one(pg) {
       return roepGet("/program_requirement_records?select=" + ROEP_COUNTS_SELECT + roepKeyRange(pg[0], pg[1]) + "&order=college,control_number")
         .then(function (rows) { (rows || []).forEach(function (r) { if (r && r.counts) byId[roepId(r.college, r.control_number)] = r.counts; }); },
-          function () { return null; });
+          function () { failed++; return null; });
     }
     function wave(from) {
       if (from >= pages.length) return Promise.resolve();
       return Promise.all(pages.slice(from, from + ROEP_WAVE).map(one)).then(function () { return wave(from + ROEP_WAVE); });
     }
+    // Resolves with the tally, never rejects: a failed page leaves its programs uncounted and is counted here, so the
+    // cards can tell "some programs have no counts" from "the counts read failed" (S816).
     return wave(0).then(function () {
       index.forEach(function (r) { var k = roepId(r.college, r.control_number); if (byId[k]) r.counts = byId[k]; });
+      return { pages: pages.length, failed: failed };
     });
   }
   // The list of programs, and each college's catalog platform for the record's
@@ -1682,6 +1706,7 @@
     if (typeof window.fetch !== "function") return Promise.resolve();
     var token = ++roepReads;
     roepTable.reading = true;
+    roepTable.counted = false; roepTable.countsFailed = false;
     var S = window.CPL_SESSION;
     var ready = roepSession() && S && typeof S.ensureFresh === "function"
       ? Promise.resolve(S.ensureFresh()).catch(function () { return null; }) : Promise.resolve(null);
@@ -1700,9 +1725,15 @@
         roepTable.reviewer = reviewer;
         roepTable.error = null;
         roepTable.reading = false;
-        roepTable.counting = readRoepCounts(index).then(function () {
-          if (token === roepReads && roepTable.index === index) roepIndexLanded();
-        });
+        // The cards hold "Reading" only while this read is in flight: when it finishes, landed or failed, counted is
+        // set and the tab re-renders, so a program with no counts row can never hold a card on "Reading" (S816).
+        function countsDone(tally) {
+          if (token !== roepReads || roepTable.index !== index) return;
+          roepTable.counted = true;
+          roepTable.countsFailed = !tally || (tally.pages > 0 && tally.failed >= tally.pages);
+          roepIndexLanded();
+        }
+        roepTable.counting = readRoepCounts(index).then(countsDone, function () { countsDone(null); });
       }, function (e) {
         if (token !== roepReads) return;
         roepTable.index = null;
@@ -2274,6 +2305,118 @@
       });
     });
   }
+  /* ── Listed on CVC (Sam, 2026-12-15: "CVC chips on CPL Pathways as a live lookup in the visitor's browser, with no
+     harvest and nothing stored"). The California Virtual Campus course search answers any site, so the visitor's
+     browser asks it whether one course is in CVC's catalog: GET search.json?query=<code, no spaces>&university_id=
+     <the college's CVC id>, which names each course as "course-<number>" with its code leading the text. The ids
+     come from kb/reference/cvc_college_ids.json, read on the first lookup; a college it does not name gets none.
+     A lookup runs only when a course's sidebar opens or its card is hovered or focused, never as the page loads;
+     one request is in flight at a time (the newest card asked goes next), an answer is kept for the visit, and a
+     request ends at three seconds. A course counts as listed only when a result's code equals the course code
+     with spaces and punctuation removed. A match shows the words "Listed on CVC", linking to CVC's page for the
+     course; no match, a timeout or an error shows nothing. An error is not kept, so a later hover asks again. */
+  var CVC_IDS = "kb/reference/cvc_college_ids.json";
+  var CVC_SEARCH = "https://search.cvc.edu/api/search.json";
+  var CVC_COURSE = "https://search.cvc.edu/courses/";
+  var CVC_TIMEOUT = 3000, CVC_HOVER = 150;
+  var CVC_TIP = "Listed in the California Virtual Campus catalog; check CVC for sections this term.";
+  var cvc = { ids: undefined, got: {}, wait: [], busy: false };
+  function cvcIds() {
+    if (cvc.ids !== undefined) return Promise.resolve(cvc.ids);
+    if (cvc.reading) return cvc.reading;
+    try {
+      cvc.reading = Promise.resolve(window.fetch(CVC_IDS, { cache: "no-cache" })).then(function (r) {
+        return r && r.ok && typeof r.json === "function" ? r.json() : null;
+      }).catch(function () { return null; }).then(function (d) {
+        cvc.ids = d && d.colleges && typeof d.colleges === "object" ? d.colleges : null;
+        cvc.reading = null;
+        return cvc.ids;
+      });
+    } catch (e) { cvc.ids = null; return Promise.resolve(null); }
+    return cvc.reading;
+  }
+  // The course in CVC's answer whose code is this one: { href } for its page, or null.
+  function cvcPick(data, want) {
+    var rows = data && Array.isArray(data.results) ? data.results : [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i] || {};
+      var m = /^course-(\d+)$/.exec(String(r.id || ""));
+      if (m && statKey(String(r.text || "").trim().split(/\s+/)[0]) === want) return { href: CVC_COURSE + m[1] };
+    }
+    return null;
+  }
+  function cvcAsk(id, code) {
+    var url = CVC_SEARCH + "?query=" + encodeURIComponent(String(code).replace(/\s+/g, "")) + "&university_id=" + encodeURIComponent(id);
+    var ctl = typeof window.AbortController === "function" ? new window.AbortController() : null;
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () {
+        if (ctl) { try { ctl.abort(); } catch (e) { /* the request ends either way */ } }
+        reject(new Error("CVC did not answer in time"));
+      }, CVC_TIMEOUT);
+      var opts = { credentials: "omit", referrerPolicy: "no-referrer" };
+      if (ctl) opts.signal = ctl.signal;
+      Promise.resolve().then(function () { return window.fetch(url, opts); }).then(function (r) {
+        if (!r || !r.ok || typeof r.json !== "function") throw new Error("CVC answered " + (r && r.status));
+        return r.json();
+      }).then(function (d) { clearTimeout(timer); resolve(cvcPick(d, statKey(code))); },
+        function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+  function cvcNext() {
+    if (cvc.busy) return;
+    var j = cvc.wait.pop();
+    if (!j) return;
+    cvc.busy = true;
+    function free() { cvc.busy = false; cvcNext(); }
+    cvcAsk(j.id, j.code).then(function (v) { free(); j.resolve(v); }, function (e) { free(); j.reject(e); });
+  }
+  // Resolves { href } when CVC lists the course at this college, else null. Never rejects.
+  function cvcLookup(college, code) {
+    var want = statKey(code);
+    if (!college || !want || typeof window.fetch !== "function") return Promise.resolve(null);
+    var key = college + "|" + want;
+    if (cvc.got[key]) return cvc.got[key];
+    var p = cvcIds().then(function (ids) {
+      var id = ids && Object.prototype.hasOwnProperty.call(ids, college) ? ids[college] : null;
+      if (!/^\d+$/.test(String(id))) return null;
+      return new Promise(function (resolve, reject) {
+        cvc.wait.push({ id: id, code: code, resolve: resolve, reject: reject });
+        cvcNext();
+      });
+    }).then(null, function () { delete cvc.got[key]; return null; });
+    cvc.got[key] = p;
+    return p;
+  }
+  function cvcLink(hit, onCard) {
+    var a = el("a", "cplpw-cvc", onCard ? [el("span", "full", "Listed on CVC"), el("span", "short", "CVC")] : "Listed on CVC");
+    if (onCard) a.setAttribute("aria-label", "Listed on CVC");
+    a.href = hit.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+  // The card's words: the link in the top row after the code, its note on hover and focus (the CPL control's frame).
+  function cvcOnTile(tile, hit) {
+    var slot = tile && tile.querySelector(".cplpw-cvcslot");
+    if (!slot || !hit || slot.firstChild) return;
+    var a = cvcLink(hit, true);
+    var tip = el("div", "cplpw-rtip", CVC_TIP);
+    tip.id = "cplpw-rtip-" + (++tipSeq);
+    tip.setAttribute("role", "tooltip");
+    tip.hidden = true;
+    a.setAttribute("aria-describedby", tip.id);
+    cplTip(a, tip);
+    slot.appendChild(a);
+    tile.appendChild(tip);
+  }
+  // Ask for a card once its pointer rests on it or focus enters it; a pointer passing over asks nothing.
+  function cvcWatch(tile, college, code) {
+    var timer = null;
+    function ask() { cvcLookup(college, code).then(function (hit) { cvcOnTile(tile, hit); }); }
+    tile.addEventListener("mouseenter", function () { clearTimeout(timer); timer = setTimeout(ask, CVC_HOVER); });
+    tile.addEventListener("mouseleave", function () { clearTimeout(timer); });
+    tile.addEventListener("focusin", ask);
+  }
   /* o: { rec, code, info, units, group, tile, opener } */
   function openCourseSide(o) {
     if (!side.split) return null;
@@ -2301,6 +2444,12 @@
     if (o.info.title) who.appendChild(el("p", "ttl", o.info.title));
     if (o.group) who.appendChild(el("p", "grp", o.group));
     body.appendChild(who);
+    cvcLookup(o.rec.college, o.code).then(function (hit) {
+      if (!hit) return;
+      cvcOnTile(o.tile, hit);
+      if (side.aside !== aside || who.querySelector(".cvc")) return;
+      who.appendChild(el("p", "cvc", [cvcLink(hit), el("span", "note", CVC_TIP)]));
+    });
     var dsec = el("section", "desc");
     dsec.appendChild(el("h4", null, "Catalog description"));
     var dtext = el("p", "dtext", "Reading the COCI description…");
@@ -3148,6 +3297,7 @@
     open.appendChild(el("span", "code", c.code));
     if (u) { var us = el("span", "u", u); us.title = u; open.appendChild(us); }
     top.appendChild(open);
+    top.appendChild(el("span", "cplpw-cvcslot"));
     var adoptChip = roepAdoptChip(rec, c.code, info);
     /* Adopting is a college action (COBIx on #4022): the word shows in the College viewer only; the sidebar chip stays as it was. */
     var adoptWord = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild) : null;
@@ -3212,6 +3362,7 @@
     open.addEventListener("click", function () {
       openCourseSide({ rec: rec, code: c.code, info: info, units: u, group: group, tile: li, opener: open });
     });
+    cvcWatch(li, rec.college, c.code);
     return li;
   }
 
@@ -5119,10 +5270,20 @@
         clearNode(cards);
         var rs = rows(), roeps = rs.filter(function (r) { return r.kind === "roep"; });
         var maps = rs.length - roeps.length;
-        // A figure the records hold only once read waits for the read; a failed read says so, never a zero.
-        var unread = !recs && roeps.some(function (r) { return r.h == null; });
-        function fig(n) { return reading ? "Reading" : recsErr && unread ? "TBA" : unread ? "Reading" : statNum(n); }
-        function card(n, label, sub, f) {
+        // A count figure waits only while a read that fills it is in flight: the table's counts read, or this
+        // college's own records. Once those have finished it shows the number the List's chip shows (the same
+        // test on the same rows), and says how many programs have no counts yet in a line of its own. It reads TBA
+        // only when no program has counts and a read failed: a failed read says so, never a zero (S816; Sam: the
+        // statewide cards said "Reading" forever beside chips that held real totals).
+        var uncounted = roeps.filter(function (r) { return r.h == null; }).length;
+        var countsInFlight = !!roepTable.index && !roepTable.counted;
+        var recsInFlight = !state && !recs && !recsErr && typeof window.fetch === "function";
+        var waiting = uncounted > 0 && (countsInFlight || recsInFlight);
+        var noneCounted = uncounted > 0 && uncounted === roeps.length && (roepTable.countsFailed || !!recsErr);
+        function fig(n) { return reading || waiting ? "Reading" : noneCounted ? "TBA" : statNum(n); }
+        var notYet = !reading && !waiting && !noneCounted && uncounted > 0
+          ? statNum(uncounted) + (uncounted === 1 ? " program not counted yet" : " programs not counted yet") : "";
+        function card(n, label, sub, f, extra) {
           var b = document.createElement("button");
           b.type = "button"; b.className = "cplpw-card";
           b.setAttribute("aria-pressed", (f === "creds" ? L.lens === "creds" : L.lens !== "creds" && L.f === f) ? "true" : "false");
@@ -5130,6 +5291,7 @@
           b.appendChild(el("span", "cplpw-card-n", n));
           b.appendChild(el("span", "cplpw-card-l", label));
           b.appendChild(el("span", "cplpw-card-s", sub));
+          if (extra) { var x = el("span", "cplpw-card-x", extra); x.setAttribute("data-uncounted", String(uncounted)); b.appendChild(x); }
           b.addEventListener("click", function () {
             if (f === "creds") L.lens = "creds"; else { L.lens = "programs"; L.f = f; L.limit = null; }
             paintList();
@@ -5145,10 +5307,10 @@
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
           ? "Earn credit at a California community college"
           : "Earn credit at " + college + (cs ? "; " + statNum(cs.could.length) + " more it could add" : ""), "creds");
-        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where a student can already earn at least one course through credit for prior learning at " + (college || "that college"), "here");
-        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with a course another college awards credit for prior learning, and " + (college || "this one") + " could adopt", "adopt");
+        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where a student can already earn at least one course through credit for prior learning at " + (college || "that college"), "here", notYet);
+        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with a course another college awards credit for prior learning, and " + (college || "this one") + " could adopt", "adopt", notYet);
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
-        card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs with a course a statewide credit recommendation names", "consider");
+        card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs with a course a statewide credit recommendation names", "consider", notYet);
         // No Confirmed card: a person's confirm is a score input, never a count on the front (Sam, 2026-11-30; S758).
         // The List keeps its Confirmed filter as provenance.
       }
