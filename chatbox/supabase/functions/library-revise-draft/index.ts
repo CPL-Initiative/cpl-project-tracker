@@ -41,6 +41,7 @@
 
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
 import { pageFolderFor, pagesFolder, PAGES, SLUG } from "./page_url.mjs";
+import { isNewPiece } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
 import { withContents } from "./contents.mjs";
 import { assembleMain, basedOnId, basedOnRules, buildNewPage, checkPart, checkPlan, cutOffError, EDIT_KEEP_QUIZ, flagRules, googleExport, layoutOf, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizKeepFlags, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
@@ -124,7 +125,8 @@ Deno.serve(async (req) => {
   if (!got.ok) return reply(502, { error: "The record could not be read (" + got.status + ")." });
   const r = (await got.json())[0];
   if (!r) return reply(404, { error: "No such record." });
-  const isNew = r.status === "requested" && !r.url;
+  // New while it has no public copy: Requested, or a piece whose drafts the Library holds, whatever its status reads.
+  const isNew = isNewPiece(r);
   let g = r.regen && typeof r.regen === "object" ? r.regen : null;
   if (isNew && (!g || !g.requested_at)) g = { requested_at: new Date().toISOString(), requested_by: by, publish: "show" };
   if (!g || !g.requested_at) return reply(409, { error: "Ask for the revision first: Revise and remediate, with what to change." });
