@@ -123,7 +123,8 @@ const CASES = [
     await m.M.activate(); await settle();
     const st = m.root.querySelector("#lib-st-" + r.id);
     const btn = st && st.querySelector('[data-draftnowform="' + r.id + '"] button[type="submit"]');
-    check("C: ⭐ Module 3.3's card offers Make the draft, a filled button", !!btn && btn.textContent === "Make the draft" && btn.classList.contains("primary"),
+    // Sam, 2026-12-15: "rename the Draft button to Revise". The piece holds a draft, so the button that drafts reads Revise.
+    check("C: ⭐ Module 3.3's card offers Revise, a filled button that drafts", !!btn && btn.textContent === "Revise" && btn.classList.contains("primary"),
       st ? st.textContent.slice(0, 300) : "no state block");
     check("C: it names the change he asked for", !!st && /Changes to make to the draft: add export as pdf or word button/.test(st.textContent), st ? st.textContent.slice(0, 200) : "");
     check("C: ⭐ nothing in its state names a session or a scheduled run", !!st && !SESSION.test(st.textContent), st ? st.textContent : "");
@@ -131,7 +132,7 @@ const CASES = [
     const cardEl = card && (card.closest("article") || card.parentNode);
     check("C: ⭐ the card offers no File it and no Not filed flag", !!cardEl && !cardEl.querySelector('[data-file="' + r.id + '"]') && !/Not filed/.test(cardEl.textContent),
       cardEl ? cardEl.textContent.slice(0, 300) : "no card");
-    check("C: ⭐ its status reads Changes asked. Make the new draft. (mock 2 note 6)", m.M._standsWord(r) === "Changes asked. Make the new draft.", m.M._standsWord(r));
+    check("C: ⭐ its status names the press: Changes asked. Press Revise to make the new draft. (mock 2 note 6)", m.M._standsWord(r) === "Changes asked. Press Revise to make the new draft.", m.M._standsWord(r));
     check("C: the request line names no session either", !SESSION.test(m.M._regenWords(r)) && /Changes to the draft asked by Sam/.test(m.M._regenWords(r)), m.M._regenWords(r));
     const f = m.root.querySelector('[data-draftnowform="' + r.id + '"]');
     if (f) f.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
