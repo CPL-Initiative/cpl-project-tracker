@@ -58,6 +58,9 @@
 //                      shows and downloads words, and sorts by the exhibits the M-ID would unlock).
 //   cols()[i].firstDir: -1 where a column's first press sorts high to low (a date column: newest first, the Library's
 //                      Last edited, Sam, 2026-12-14); left out, a first press sorts low to high.
+//   cols()[i].sortWords: { asc: "...", desc: "..." }, optional, quiet lists only: the words under a sorted column in
+//                      place of "Sorted ascending" or "Sorted descending" (the Library's Last edited reads "newest
+//                      first", mock 2 note 1); aria-sort and the screen-reader words stay as they are.
 //   sortFor(L)         The sort levels the List opens on for its state (the Courses List's Needs an M-ID pile opens on
 //                      the exhibits each closest M-ID would unlock), until a person presses a header or Clear the sort;
 //                      their choice then holds for the visit. Null or [] keeps L.sort.
@@ -765,7 +768,7 @@
           var nb2 = document.querySelectorAll("." + P + "sort")[i]; if (nb2) nb2.focus();
         });
         if (S.quiet) return el("th", lvIdx === 0 ? { scope: "col", "aria-sort": dirWord } : { scope: "col" },
-          [b, lvIdx === 0 ? el("span", { cls: P + "sortstate", "aria-hidden": "true", text: "Sorted " + dirWord }) : null, listGrip(i, c.h)]);
+          [b, lvIdx === 0 ? el("span", { cls: P + "sortstate", "aria-hidden": "true", text: c.sortWords && c.sortWords[up ? "asc" : "desc"] ? c.sortWords[up ? "asc" : "desc"] : "Sorted " + dirWord }) : null, listGrip(i, c.h)]);
         return el("th", { scope: "col", "aria-sort": lvIdx === 0 ? (up ? "ascending" : "descending") : "none" }, [b, listGrip(i, c.h)]);
       })).concat(HAS_EDIT && !EDIT_LEAD ? [el("th", { scope: "col" }, [el("span", { cls: CL.vh, text: "Edit" })])] : []));
       var filterRow = el("tr", { cls: P + "cf" }, (SEL ? [el("td")] : []).concat(S.flag ? [el("td")] : []).concat(EDIT_LEAD ? [el("td")] : []).concat(C.map(function (c, i) {

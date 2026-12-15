@@ -94,11 +94,27 @@ const factVal = (side, label) => {
   const m = load();
   await m.M.activate(); await settle();
 
+  // ── Mock note 1 (coordinator's fix 4 on #4850): the sorted Last edited heading says newest first, not Sorted
+  // descending; aria-sort and the screen-reader words are unchanged.
+  const lastTh = Array.prototype.filter.call(m.root.querySelectorAll("#lib-list thead th"), (th) => /Last edited/.test(th.textContent))[0];
+  check("1: ⭐ Last edited reads newest first under it, aria-sort still descending", !!lastTh && /newest first/.test(lastTh.textContent) &&
+    !/Sorted descending/.test(lastTh.textContent) && lastTh.getAttribute("aria-sort") === "descending", lastTh && lastTh.textContent);
+  click(m.w, lastTh.querySelector("button")); await settle();
+  const lastTh2 = Array.prototype.filter.call(m.root.querySelectorAll("#lib-list thead th"), (th) => /Last edited/.test(th.textContent))[0];
+  check("1: a second press reads oldest first", /oldest first/.test(lastTh2.textContent) && lastTh2.getAttribute("aria-sort") === "ascending", lastTh2.textContent);
+  click(m.w, lastTh2.querySelector("button")); await settle();
+
   // ── 6. the list's next step for a piece COBI is redrafting ──
   const row = m.root.querySelector('#lib-list [data-titleopen="' + M33 + '"]').closest("tr");
   check("6: the list's next step reads Wait for the new draft", /Wait for the new draft/.test(row.textContent) && !/a session makes it/.test(row.textContent), row.textContent);
 
   const side = await open(m, M33);
+  // ── Coordinator's fix 1 on #4850: the open row says Open (mock 2 line 169), and the hover words no longer place the
+  // details under the list (they open beside it). The draft's own words, which do open under the list, stay.
+  const tag = m.root.querySelector('#lib-list [data-titleopen="' + M33 + '"]').closest("tr").querySelector(".lib-seltag");
+  check("2: ⭐ the open row's marker reads Open, not Open below", !!tag && tag.textContent === "Open");
+  check("2: the hover words say Opens this piece's details, with no section under the list", /"data-baropen": "Opens this piece's details\.",/.test(SRC) &&
+    /"data-barpiece": "Opens this piece's details\.",/.test(SRC) && !/details in a section under the list/.test(SRC) && /"data-draftopen": "Opens the newest draft in the section under the list/.test(SRC));
   check("the sidebar opens beside the list", !!side && side.classList.contains("lib-side"));
   const head = side.querySelector(".lib-bhead"), body = side.querySelector(".lib-bbody");
 
@@ -137,9 +153,13 @@ const factVal = (side, label) => {
   const drive = factVal(side, "Shared drive:");
   check("8: ⭐ the line reads Shared drive: No copy yet", !!drive && /^No copy yet/.test(drive.textContent.trim()), drive && drive.textContent);
   check("8: File it is gone from the sidebar", !Array.prototype.some.call(side.querySelectorAll("button"), (b) => /^File it/.test(b.textContent.trim())));
-  // Module 3.3 has no link and nothing the page drafts from, so File it showed on it before; the new words show there.
-  check("8: ⭐ the words Save a copy to a shared drive stand where File it stood", !!drive.querySelector("[data-file]") &&
-    /^Save a copy to a shared drive/.test(drive.querySelector("[data-file]").textContent));
+  // Module 3.3 has no link and nothing the page drafts from, so File it showed on it before. Note 8: "Press the words":
+  // the value itself is the control (coordinator's fix on #4850), named for what it does.
+  const dbtn = drive.querySelector("button[data-file]");
+  check("8: ⭐ the words No copy yet are the control where File it stood, and nothing else in the line", !!dbtn && dbtn.textContent === "No copy yet" &&
+    drive.textContent.trim() === "No copy yet" && /^No copy yet\. Save a copy to a shared drive: Module 3\.3/.test(dbtn.getAttribute("aria-label") || ""), drive.textContent);
+  check("8: on a phone the control keeps its 44px target without widening the gap above it",
+    SRC.split("\n").some((ln) => /max-width:560px/.test(ln) && ln.indexOf('" .lib-side dl.lib-facts .lib-drivebtn{margin:-10px 0;}}"') > 0));
 
   // ── 9. sentence case ──
   check("9: ⭐ no sidebar label is set in capitals", !/\.lib-side[^"]*(dt|label)[^{]*\{[^}]*text-transform:uppercase/.test(SRC) &&
@@ -192,7 +212,8 @@ const factVal = (side, label) => {
   const q = Array.prototype.filter.call(s2.querySelectorAll(".lib-detrow"), (r) => /Can it go in the Public Library\?/.test(r.querySelector("dt").textContent))[0];
   check("10: ⭐ the Public Library question, its answer and the word that changes it share one row", !!q && q.classList.contains("lib-oneline") &&
     /^Yes/.test(q.querySelector("dd").textContent) && !!q.querySelector("dd [data-lockask]") && /Change to No/.test(q.querySelector("dd [data-lockask]").textContent));
-  check("8: a piece with a link shows no filing word (none showed File it before)", !!factVal(s2, "Shared drive:") && !factVal(s2, "Shared drive:").querySelector("[data-file]"));
+  check("8: a piece with a link reads plain No copy yet, no control (none showed File it before)", !!factVal(s2, "Shared drive:") &&
+    !factVal(s2, "Shared drive:").querySelector("[data-file]") && factVal(s2, "Shared drive:").textContent.trim() === "No copy yet");
   check("10: that row's value lays out on one line", /\.lib-side \.lib-detrow\.lib-oneline > dd\{display:flex;flex-wrap:wrap/.test(SRC.replace(/" \+ R \+ "/g, "")));
   click(m2.w, s2.querySelector("[data-barclose]")); await settle();
   s2 = await open(m2, TEAM);
@@ -203,7 +224,7 @@ const factVal = (side, label) => {
   s2 = await open(m2, REQ);
   const d2 = factVal(s2, "Shared drive:");
   const sv = d2 && d2.querySelector("[data-file]");
-  check("8: ⭐ where File it showed, Save a copy to a shared drive shows beside No copy yet", !!sv && /^Save a copy to a shared drive/.test(sv.textContent) && /^No copy yet/.test(d2.textContent));
+  check("8: ⭐ where File it showed, the underlined No copy yet is the control", !!sv && sv.tagName === "BUTTON" && sv.classList.contains("lib-word") && sv.textContent === "No copy yet");
   click(m2.w, sv); await settle();
   check("8: and it opens what File it opened (the form to file the copy's link)", !!m2.doc.getElementById("lib-addform") && /File it/.test(m2.doc.getElementById("lib-addform").textContent));
 
