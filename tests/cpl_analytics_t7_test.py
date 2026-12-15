@@ -9,8 +9,11 @@ Guards for the student columns beside the seven articulation tables:
 - k=10 suppression happens in Python, before any HTML: a small cell reads <10 with
   dashed units, and a lone small cell in a column hides the next smallest too;
 - every card gets the grouped header (Applied / Transcribed / Articulations);
-  type, mode and college carry real student cells; collaborative type,
-  discipline, top 50 and unified course read "Not on file yet"; total rows carry
+  type, mode and college carry real student cells; with no map_student_credit
+  rows, collaborative type, discipline, top 50 and unified course read "Not on
+  file yet"; with them, the first three read real cells from that record (its own
+  total, More than one, basic military service as a row) and Top 50 has no
+  total; total rows carry
   the statewide student totals; no small count reaches the page;
 - the Excel rows line up with the page's columns;
 - the cards' footnotes name no college;
@@ -205,6 +208,73 @@ check("algo panel: the default summary is unchanged",
       "<summary>How this is calculated</summary>" in gen.render_algo_details("exhibit-by-college"))
 check("algo panel: the discipline caveat no longer types a stale share",
       "31%" not in gen.ALGO_DESCRIPTIONS["exhibit-by-discipline"]["caveats"])
+
+# ── Students by exhibit from map_student_credit (Sam, 2026-12-11, S795) ──
+INFO = {"AP-BIO": {"title": "AP Biology", "disc": "Biology", "collab": "Local"},
+        "AP-BIO2": {"title": "AP Biology", "disc": "Biology", "collab": "Local"},
+        "CCC-1": {"title": "Calc", "disc": "Mathematics", "collab": "CCC Collaborative"}}
+CR = []
+for i in range(25):   # 25 students at college 1 on AP Biology; 15 of them also Calc
+    CR.append(dict(college_id=1, student_key=i, exhibit_id="AP-BIO", cpl_status_plan="Applied to CPL Plan",
+                   applied_credits=4, transcribed_credits=4 if i < 10 else 0))
+    if i < 15:
+        CR.append(dict(college_id=1, student_key=i, exhibit_id="CCC-1", cpl_status_plan="Applied to CPL Plan",
+                       applied_credits=3, transcribed_credits=0))
+for i in range(12):   # basic military service, both spellings
+    CR.append(dict(college_id=2, student_key=i, exhibit_id="Default Credit" if i % 2 else None,
+                   cpl_status_plan="Applied to CPL Plan", applied_credits=2, transcribed_credits=2))
+# same student key at another college is another student; the same title twice is one exhibit
+CR.append(dict(college_id=2, student_key=0, exhibit_id="AP-BIO2", cpl_status_plan="Needs Action",
+               applied_credits=9, transcribed_credits=1))
+CR.append(dict(college_id=1, student_key=0, exhibit_id="AP-BIO2", cpl_status_plan="Applied to CPL Plan",
+               applied_credits=1, transcribed_credits=0))
+CR.append(dict(college_id=3, student_key=1, exhibit_id="ZZZ", cpl_status_plan="Applied to CPL Plan",
+               applied_credits=5, transcribed_credits=0))
+CR.append(dict(college_id=3, student_key=2, exhibit_id="ZZZ", cpl_status_plan="Needs Action",
+               applied_credits=5, transcribed_credits=0))   # no applied at this status, no transcribed: out
+EX = gen._build_exhibit_student_groups(CR, INFO)
+ea = EX["all"]
+check("ex: a student is one person at one college (38)", ea["students"] == 25 + 12 + 1)
+check("ex: applied counts only at Applied to CPL Plan", abs(ea["app"] - (100 + 45 + 24 + 1 + 5)) < 1e-9)
+check("ex: transcribed counts at every status", abs(ea["tr"] - (40 + 24 + 1)) < 1e-9)
+check("ex: Needs Action units do not count as applied", EX["by_discipline"][gen.STUDENT_BMS]["students"] == 11 and EX["by_discipline"][gen.STUDENT_BMS]["app_stu"] == 11)
+check("ex: units in two disciplines land in More than one discipline",
+      EX["by_discipline"][gen.STUDENT_MULTI_DISC]["students"] == 16 and EX["by_discipline"]["Biology"]["students"] == 10)
+check("ex: discipline rows add to the total", sum(v["students"] for v in EX["by_discipline"].values()) == ea["students"])
+check("ex: collab rows add to the total", sum(v["students"] for v in EX["by_collab"].values()) == ea["students"])
+check("ex: an exhibit outside the file has its own row", EX["by_discipline"][gen.STUDENT_NO_EXHIBIT_INFO]["students"] == 1)
+check("ex: top 50 counts a student under each title once", EX["by_title"]["AP Biology"]["students"] == 26
+      and EX["by_title"]["Calc"]["students"] == 15)
+check("ex: no rows, no aggregate", gen._build_exhibit_student_groups([], INFO) is None
+      and gen._build_exhibit_student_groups(None, INFO) is None)
+
+T = tables_for(S)
+T["exhibit_students"] = EX
+T["collaborative_analysis"].append(dict(category="Industry/Other", credit_recs=0, exhibits=0, colleges=0, disciplines=0, pct=0))
+T["top_exhibits"].append(dict(title="Calc", credit_recs=5, courses=1, colleges=1, cpl_type="Other", discipline="Mathematics"))
+html = gen.render_exhibit_analysis_html(T, xlsx_export_dir=None)
+for cid in ("exhibit-collaborative", "exhibit-by-discipline", "exhibit-top-50"):
+    c = card(cid)
+    check(f"ex {cid}: student columns are real", "t7-nof" not in c and "student-by-exhibit record" in c)
+check("ex: unified course still reads Not on file yet", "t7-nof" in card("articulations-by-course"))
+tp = card("exhibit-top-50")
+check("ex top 50: no total row and no extra rows", "exhibit-total-row" not in tp and "t7-extra-row" not in tp)
+check("ex top 50: AP Biology shows 25 applied students (Needs Action is not applied)", re.search(r"AP Biology</td><td[^>]*>25</td>", tp))
+di = card("exhibit-by-discipline")
+check("ex discipline: the total is this record's own", f">{ea['app_stu']:,}</td>" in di.split("exhibit-total-row")[1])
+check("ex discipline: basic military service and More than one sit before the total",
+      di.index(gen.STUDENT_BMS) < di.index("exhibit-total-row") and di.index(gen.STUDENT_MULTI_DISC) < di.index("exhibit-total-row"))
+check("ex: no small count reaches the page", not re.search(r'class="exhibit-cell-num t7-s[^"]*">[1-9]</td>', html))
+notes = " ".join(re.findall(r'<div class="t7-notes">(.*?)</div>', html))
+check("ex: footnotes name no college", not re.search(r"[A-Z][a-z]+ College", notes))
+
+os.environ["STUDENT_CREDIT_FILE"] = "/nonexistent/x.json"
+check("ex: an unreadable source gives None", gen.fetch_student_credit_rows() is None)
+del os.environ["STUDENT_CREDIT_FILE"]
+_k = os.environ.pop("SUPABASE_SERVICE_KEY", None)
+check("ex: no key, no read", gen.fetch_student_credit_rows() is None)
+if _k:
+    os.environ["SUPABASE_SERVICE_KEY"] = _k
 
 fails = [n for n, ok in results if not ok]
 for n, ok in results:
