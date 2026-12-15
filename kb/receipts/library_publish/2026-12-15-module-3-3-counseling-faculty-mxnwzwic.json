@@ -1,0 +1,73 @@
+{
+  "_about": "Library publish receipt (scripts/library_publish.py): the record's before-values and the update --finish makes, guarded on updated_at; cpl_library_history also files the prior row. Roll back by writing the before-values and reverting the page's commit.",
+  "at": "2026-12-15",
+  "slug": "module-3-3-counseling-faculty-mxnwzwic",
+  "record_id": "d27dcd1b-c963-4967-86c9-62efa79b15a9",
+  "draft_id": "7e9b45cf-ffb4-4253-863b-d8dd1291624a",
+  "page": "library/module-3-3-counseling-faculty-mxnwzwic/index.html",
+  "before": {
+    "file_type": null,
+    "home": "not_filed",
+    "refresh_note": "add export as pdf or word button",
+    "regen": {
+      "quiz": false,
+      "earlier": [
+        {
+          "note": null,
+          "draft_id": "a209f72e-aac0-445d-87fe-47994ef69c6f",
+          "ready_at": "2026-12-14T23:44:00.376Z",
+          "documents": [],
+          "draft_url": null,
+          "requested_by": "Sam"
+        },
+        {
+          "note": null,
+          "draft_id": "e3e8a3b6-8c21-4080-9d67-44b1a7a69351",
+          "ready_at": "2026-12-15T11:27:20.798Z",
+          "documents": [
+            "Module 3.3 - Counseling Faculty"
+          ],
+          "draft_url": null,
+          "requested_by": "Sam"
+        }
+      ],
+      "publish": "show",
+      "based_on": null,
+      "draft_id": "7e9b45cf-ffb4-4253-863b-d8dd1291624a",
+      "ready_at": "2026-12-15T20:56:18.915Z",
+      "draft_url": null,
+      "new_piece": true,
+      "quiz_keep": false,
+      "as_written": false,
+      "drafted_by": "Kristen Himmerick",
+      "approved_at": "2026-12-15T23:14:42.480Z",
+      "approved_by": "Sam",
+      "drafted_with": "library-revise-draft",
+      "requested_at": "2026-12-15T20:55:27.808Z",
+      "requested_by": "Kristen Himmerick",
+      "based_on_draft": "e3e8a3b6-8c21-4080-9d67-44b1a7a69351"
+    },
+    "updated_at": "2026-12-15T23:14:42.665501+00:00",
+    "updated_by": null,
+    "url": null,
+    "version": null,
+    "versions": []
+  },
+  "update": {
+    "versions": [
+      {
+        "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-3-3-counseling-faculty-mxnwzwic/",
+        "date": "2026-12-15",
+        "label": "Version 1",
+        "status": "Current: This plan is for a web view of Module 3.3, Counseling Faculty, in the format of Module 4.1. It keeps the module's words and quiz exactly as written. The module's text wasn't found: its Library record lists no source, and its two saved drafts could not be read before the reads ended. So the plan holds a placeholder for the module's text and quiz, plus links already on the Library pages, and makes up none of the module's content. There is also no export to PDF or Word button, because the page can't carry buttons or scripts, and no document gives an export address to link to. Drafted from the card by Kristen Himmerick (draft 7e9b45cf-ffb4-4253-863b-d8dd1291624a); published the first public copy on Sam's approval."
+      }
+    ],
+    "refresh_note": null,
+    "regen": null,
+    "updated_by": "library-publish@bot",
+    "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-3-3-counseling-faculty-mxnwzwic/",
+    "version": "1",
+    "home": "web",
+    "file_type": "html"
+  }
+}
