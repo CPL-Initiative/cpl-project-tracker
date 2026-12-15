@@ -59,6 +59,11 @@ name: cpl-chat deploy
 # commons-handover-pickup.yml with the hand-over's id. verify_jwt off for the same
 # reason: it checks its caller (a reviewer's session only) itself. It fetches no address.
 #
+# AND stories-sync-now (S815, 2026-12-15): the stories manager asks for the Stories sync
+# a minute after a save, or when its panel closes, and this dispatches stories-sync.yml on
+# main with mode=on. verify_jwt off for the same reason: it checks its caller (the team
+# phrase or a reviewer's session) itself.
+#
 # SHARED CODE (S643): docket-process and library-publish-now import
 # ../_shared/group_queue.mjs, the one check of the daily-dashboard concurrency group's
 # queue. program-requirements-extract imports ../_shared/service_caller.mjs, the check
@@ -91,6 +96,7 @@ on:
           - funding-door
           - library-publish-now
           - handover-try-link
+          - stories-sync-now
 
 concurrency:
   group: cpl-chat-deploy
