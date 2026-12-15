@@ -88,7 +88,7 @@ const btn = (doc, re) => Array.from(doc.querySelectorAll("button")).find((b) => 
   check("the bar names its share", !!page.querySelector('[aria-label="12 percent ready"]'));
   check("the read time is Pacific", /Figures read Nov 2, 10:30 PM PT\./.test(t));
   check("Recently: the run log's first sentence", /Recently: COCI Lookup's Courses view is the Courses List\./.test(t) && !/More words/.test(t));
-  check("no decisions wait", /No decisions wait on Sam\./.test(t));
+  check("no decisions wait", /No decisions wait on a ruling\./.test(t));
   const items = Array.from(page.querySelectorAll(".cplcoci-pg-item")).map(txt);
   check("needs repair leads Needs attention", /^7,335 cards the auditor marks needs repair/.test(items[0] || ""));
   check("an issue names who fixes it", items.some((i) => /14,523 cards carry a discipline no seed has touched.*the Common Subjects reference fixes them\./.test(i)));

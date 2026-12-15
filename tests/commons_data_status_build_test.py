@@ -463,6 +463,15 @@ check("(14) every row's programs_file carries a College-view flag", B.FIELDS.get
 rc = subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_build_commons_data_status.py"), "--root", ROOT, "--check"],
                     capture_output=True, text=True, timeout=300)
 check("(14) --check names the sidecars", "college sidecars current" in rc.stdout and rc.returncode == 0, rc.stdout[-300:])
+# (14c) S811: a college field the builder adds before main's rebuild is set aside by --check, and only that field.
+_old = {"colleges": [{"id": 1, "name": "A"}], "fields": {"id": "shareable", "name": "shareable"}}
+_new = {"colleges": [{"id": 1, "name": "A", "census_collected": 3}],
+        "fields": {"id": "shareable", "name": "shareable", "census_collected": "shareable"}}
+check("(14c) a new college field is pending until main's rebuild, and set aside from the comparison",
+      B.pending_fields(_old, _new) == ["census_collected"] and B.without_fields(_new, ["census_collected"]) == _old)
+check("(14c) a field the committed file carries is still compared",
+      B.pending_fields({"colleges": [{"id": 1, "name": "B"}]}, {"colleges": [{"id": 1, "name": "A"}]}) == []
+      and B.pending_fields({}, _new) == [])
 # (15) the outcome sidecars (S649, Sam's asks 4 and 5): PLO text per program from the records, SLO and objective
 # courses by subject from the committed reads, and a college whose outlines print no objectives says so.
 nob = sorted(c["name"] for c in C if c.get("objectives_printed") is False)

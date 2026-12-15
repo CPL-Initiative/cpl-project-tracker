@@ -1,0 +1,309 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "19935",
+ "shape": "certificate",
+ "title": "Interior Design Merchandising",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31026",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 17,
+   "codes": [
+    "ARCH121",
+    "ART108",
+    "ART110",
+    "ART112",
+    "ART113",
+    "BUS102",
+    "BUS103",
+    "BUS106",
+    "CBIS101",
+    "FASH101",
+    "FASH103",
+    "FCS131",
+    "FCS149",
+    "FCS199",
+    "GRPH108",
+    "INTD170",
+    "INTD171"
+   ],
+   "flagged": [
+    "ARCH121",
+    "ART108",
+    "ART110",
+    "ART112",
+    "ART113",
+    "BUS102",
+    "BUS103",
+    "BUS106",
+    "CBIS101",
+    "FASH101",
+    "FASH103",
+    "FCS131",
+    "FCS149",
+    "FCS199",
+    "INTD170",
+    "INTD171"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Family and Consumer Science: Interior Design Merchandising - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Integrate fashion principles with respect to industry changes and marketing strategies and present project.",
+    "Analyze textile characteristics for sensory appeal and present project.",
+    "Create a portfolio and project using interior design elements and principles by selecting color and furniture combinations and placements which achieve the desired interior character and effect.",
+    "Compare and contrast various types of window treatments, wall coverings, soft and hard surface floor coverings, paints, glass, metals, plastics, woods, fabrics and lighting fixtures. See business department for Business SLO’s (BUS 102 & 103)."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (18 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "BUS 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASH 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASH 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INTD 170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INTD 171",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 6 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ART 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 108",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GRPH 108",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 121",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CBIS 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FCS 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FCS 149",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FCS 199",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 88,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31026",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 88,
+  "match_why": "COCI \"Interior Design Merchandising\" cert vs catalog \"Family and Consumer Science: Interior Design Merchandising\" cert",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "d7f0c0d8d926e6bc64f7fc410fc23d7819cc6f85628635b0526182faf671262b"
+ }
+}

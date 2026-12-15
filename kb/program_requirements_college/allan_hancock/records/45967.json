@@ -1,0 +1,164 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "45967",
+ "shape": "certificate",
+ "title": "Beginning Computer Skills",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31543",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "CCNC7100",
+    "CCNC7101"
+   ],
+   "flagged": [
+    "CCNC7100",
+    "CCNC7101"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    56.0,
+    72.0
+   ],
+   "stated": [
+    56.0,
+    72.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Beginning Computer Skills - Cert of Completion ",
+   "measure": "hours",
+   "total_units": {
+    "min": 56,
+    "max": 72
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Learn the basics of using a computer with the Windows operating system, computer terminology, and navigating the Internet.",
+    "Be introduced to the features of Microsoft Office products including Microsoft Word, basic email skills (using Outlook), Excel, and PowerPoint.",
+    "Identify what to look for when buying a computer."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 56,
+     "max": 56
+    },
+    "courses": [
+     {
+      "code": "CCNC 7100",
+      "units": 28,
+      "units_max": 36,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CCNC 7101",
+      "units": 28,
+      "units_max": 36,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Page prints: SP Grade Requirements: Students are assessed according to the course Student Learning Outcomes (SLOs) in order to earn an SP grade. A grade of SP is required in order for this course to be eligible for the certificate. If students don’t earn an SP grade, they will be given no grade and will need to repeat the course. Students must earn a grade of 70% or higher for every course SLO to earn a grade of SP."
+  ]
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 98,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31543",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 98,
+  "match_why": "exact title, noncredit section",
+  "machine_bar": 100,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "37a336fda5c88b84d926dfb4167bd1a4aeca49b8d584f1891559b3f5af604eda"
+ }
+}

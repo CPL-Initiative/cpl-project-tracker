@@ -7,7 +7,7 @@
 // committed kb/reference/cid_pattern_folds.json:
 //   (1) ⭐ the committed (empty) file leaves n at the emptied count (85), sam_acted empty, the prompt in the unruled
 //       template, and live_overlay named. Red when an empty file moves the job, or LIVE_OVERLAY loses the entry;
-//   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Sam acted on 1 more: AGAS M1090 Dec 6, 2026", Start with at AGPS M1029,
+//   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Acted on 1 more: AGAS M1090 Dec 6, 2026", Start with at AGPS M1029,
 //       the act "retired AGAS M1090", and the prompt opens with Sam's acts. Red when a ruling does not leave the count;
 //   (3) a keep also drops n and reads "kept <mid> (why it stays)";
 //   (4) a ruling on an M-ID no longer emptied is an act and moves no figure;
@@ -38,18 +38,18 @@ const AT = "2026-12-06T09:00:00-08:00";
   check("(1) ⭐ an empty rulings file leaves n at 85 and sam_acted empty", it1 && it1.n === EMPTIED.length && EMPTIED.length === 85 && it1.sam_acted.length === 0
     && it1.metric === "85 M-IDs with no member left, to retire", it1 && [it1.n, it1.metric, it1.sam_acted.length]);
   check("(1) the prompt stays in the unruled template and names the rulings file", it1 && /\nStart with: AGAS M1090 Feeds and Feeding; AGPS M1029 Soil Science; AGPS M1115 Integrated Pest Managment\.\n/.test(it1.prompt)
-    && /kb\/reference\/foldretire_rulings\.json, less each M-ID a person ruled on since \(read live\)\./.test(it1.prompt) && !/Sam acted on this/.test(it1.prompt), it1 && it1.prompt);
+    && /kb\/reference\/foldretire_rulings\.json, less each M-ID a person ruled on since \(read live\)\./.test(it1.prompt) && !/Acted on this/.test(it1.prompt), it1 && it1.prompt);
   check("(1) live_overlay names the overlay; needsSam unchanged", it1 && it1.live_overlay === B.LIVE_OVERLAY.foldretire && /cid_pattern_fold_retire/.test(it1.live_overlay) && it1.needs_sam.ruling === true);
 
   /* ── (2) one retire, through the committed-file path the builder reads ── */
   const RET = { rulings: [row("AGAS M1090", "retire", AT, "Sam retired it.")] };
   const doc2 = await B.build({ files: { "kb/reference/foldretire_rulings.json": RET }, now: "2026-12-06T00:00:00Z", head: null });
   const it2 = doc2.items.find((x) => x.id === "foldretire");
-  check("(2) ⭐ one retire on AGAS M1090: n 84 and the tail Sam acted on 1 more", it2 && it2.n === 84
-    && it2.metric === "84 M-IDs with no member left, to retire; Sam acted on 1 more: AGAS M1090 Dec 6, 2026", it2 && it2.metric);
+  check("(2) ⭐ one retire on AGAS M1090: n 84 and the tail Acted on 1 more", it2 && it2.n === 84
+    && it2.metric === "84 M-IDs with no member left, to retire; acted on 1 more: AGAS M1090 Dec 6, 2026", it2 && it2.metric);
   check("(2) ⭐ Start with begins at AGPS M1029", it2 && /\nStart with: AGPS M1029 Soil Science; /.test(it2.prompt), it2 && it2.prompt);
   check("(2) ⭐ the act reads retired AGAS M1090 and the prompt opens with it", it2 && it2.sam_acted.length === 1 && it2.sam_acted[0].what === "retired AGAS M1090"
-    && /\nSam acted on this Dec 6, 2026: retired AGAS M1090\.\n/.test(it2.prompt), it2 && it2.sam_acted);
+    && /\nActed on this Dec 6, 2026: retired AGAS M1090\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
   /* ── unit cases on one page ── */
   const page = await B.loadPage({});
@@ -63,12 +63,12 @@ const AT = "2026-12-06T09:00:00-08:00";
 
   use([row("KINE M9999", "retire", AT)]);
   const o = job();
-  check("(4) a ruling on an M-ID no longer emptied is an act and moves no figure", o.n === 85 && !/Sam acted on/.test(o.metric)
+  check("(4) a ruling on an M-ID no longer emptied is an act and moves no figure", o.n === 85 && !/acted on/i.test(o.metric)
     && F.jobActs({ key: "foldretire" }).some((a) => a.what === "retired KINE M9999"), [o.n, o.metric]);
 
   use(EMPTIED.map((x) => row(x.mid, "retire", AT)));
   const all = job();
-  check("(5) every emptied M-ID ruled: the job stays at n 0 with the acts", all && all.n === 0 && /^0 M-IDs with no member left, to retire; Sam acted on 85 more: /.test(all.metric)
+  check("(5) every emptied M-ID ruled: the job stays at n 0 with the acts", all && all.n === 0 && /^0 M-IDs with no member left, to retire; acted on 85 more: /.test(all.metric)
     && F.jobActs({ key: "foldretire" }).length === 85 && /^No M-ID left to rule on/.test(all.first), all && [all.n, all.first]);
 
   /* (6) the live read: a later save wins, an earlier one does not */

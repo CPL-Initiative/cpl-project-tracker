@@ -1,9 +1,9 @@
-{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":true,"programs":[
-{"cn":"33471","title":"Criminal Justice: Law Enforcement","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33930","title":"Criminology-Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33474","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33488","title":"Mathematics","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33490","title":"Physical Science","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":true,"programs":[
+{"cn":"33471","title":"Criminal Justice: Law Enforcement","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"33930","title":"Criminology-Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"33474","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"33488","title":"Mathematics","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"33490","title":"Physical Science","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"43376","title":"Agriculture Plant Science","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33434","title":"Business Administration Marketing","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33460","title":"Business Administration: Accounting","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

@@ -8110,6 +8110,16 @@ def _public_curator(v):
     return "reviewer" if "@" in v else v
 
 
+# A unified-course row's reviewer credit (S809, 2026-12-14: no person's name or login on a public page). A cohort's
+# `@bot` id stays (it names a procedure, and the auto-merged chip keys on it); any person, a login like the May
+# 2026 pass's or an email, reads "human-verified". Truthiness is kept, so the Verified status is unchanged.
+def _public_reviewer(v):
+    v = str(v or "").strip()
+    if not v:
+        return v or None
+    return v if v.lower().endswith("@bot") else "human-verified"
+
+
 def _statewide_basis_titles(odir=None):
     """Unified titles based on statewide: the Fact Sheet's statewide set.
 
@@ -9313,7 +9323,7 @@ def legacy_anchor_duplicate_groups(cc, cat, sg, merge_into, rows, disc_of=None, 
         g = {"sig": v.get("common_title") or aid, "n": len(mems) + 1, "score": 1.0,
              "anchor": aid, "origin": v.get("origin"), "members": mems + [anchor]}
         if v.get("reviewed_by"):
-            g["reviewed_by"] = v["reviewed_by"]
+            g["reviewed_by"] = _public_reviewer(v["reviewed_by"])
         if v.get("reviewed_at"):
             g["reviewed_at"] = str(v["reviewed_at"])[:10]
         if v.get("_notes"):
@@ -9481,7 +9491,7 @@ def export_unified_courses():
             "validated_at", "validated_by", "ruling")) else None
 
     def reviewed_by_of(cid):
-        return (curation.get(cid) or {}).get("reviewed_by")
+        return _public_reviewer((curation.get(cid) or {}).get("reviewed_by"))
 
     def reviewed_at_of(cid):
         return ((curation.get(cid) or {}).get("reviewed_at") or "")[:10]
@@ -9708,7 +9718,7 @@ def export_unified_courses():
                      "id_system": v.get("id_system"), "locked": True,
                      "flags": {"over_merged": False, "credit_mixed": False, "top_mixed": False,
                                "ncc_mixed": False, "reviewed": True},
-                     "reviewed_by": v.get("reviewed_by"), "reviewed_at": (v.get("reviewed_at") or "")[:10],
+                     "reviewed_by": _public_reviewer(v.get("reviewed_by")), "reviewed_at": (v.get("reviewed_at") or "")[:10],
                      "adopted": [cidx(c) for c in ad], "potential": [cidx(c) for c in pot]})
 
     # CCN-ID anchor (AB 1111 Common Course Numbers) — read-only/locked reference
@@ -9894,7 +9904,7 @@ def export_unified_courses():
                                "credit_mixed": credit_mixed and not cur.get("credit_status"),
                                "top_mixed":    top_mixed    and not cur.get("top_code"),
                                "ncc_mixed": False, "reviewed": _verified},
-                     "reviewed_by": ((cur.get("validated_by") if _validated else cur.get("reviewed_by"))
+                     "reviewed_by": (_public_reviewer(cur.get("validated_by") if _validated else cur.get("reviewed_by"))
                                      if _verified else None),
                      "reviewed_at": (((cur.get("validated_at") if _validated else cur.get("reviewed_at")) or "")[:10]
                                      if _verified else ""),
@@ -9979,6 +9989,14 @@ def export_unified_courses():
             # multiple non-series descriptors → curation, never auto-route
 
     _title_fixes = []  # mojibake repairs → kb/coci_title_corrections.json (the COCI queue)
+    # The local courses' descriptions COCI leaves blank, collected from outlines and catalogs we hold
+    # (kb/reference/local_course_descriptions.json, kb/_local_descriptions_load.py, S811): a public row with text
+    # fills a member's blank CatalogDescription. A not-public row (a weak title match) and a marker row never do.
+    _local_desc = {}
+    _ld_doc = _load(os.path.join("reference", "local_course_descriptions.json")) or {}
+    for _r in _ld_doc.get("rows") or []:
+        if _r.get("public") and (_r.get("description") or "").strip() and (_r.get("confidence") or 0) > 0:
+            _local_desc.setdefault(_nrm(_r.get("control_number")), _r["description"])
     if _have_raw:
         from openpyxl import load_workbook as _load_wb
         wb = _load_wb(raw_xlsx, read_only=True)
@@ -10024,7 +10042,7 @@ def export_unified_courses():
                 if tcode and ttitle.strip():
                     top_titles.setdefault(tcode, ttitle.strip())
             ent = {"c": _mc(str(college)), "n": code, "t": title or "",
-                   "d": str(desc) if (desc and str(desc).strip()) else "",
+                   "d": str(desc) if (desc and str(desc).strip()) else _local_desc.get(ctrl, ""),
                    "u": units if isinstance(units, (int, float)) else None,
                    "p": tcode, "cn": ctrl,
                    "cid": cidn, "ccn": ccnn}
@@ -11356,6 +11374,10 @@ def export_unified_courses():
     for mid, v in cat.items():
         if v.get("description"):
             base_desc[mid] = {"d": v["description"], "s": v.get("description_source") or ""}
+        elif v.get("description_note"):
+            # The legacy marker kb/_card_descriptions.py leaves when no member course has a description (S811):
+            # shown as a note with its own source, never as a description.
+            base_desc[mid] = {"d": v["description_note"], "s": "note: " + (v.get("description_flag") or "")}
     for uid, v in clusters.items():
         if v.get("synthesized_description"):
             base_desc[uid] = {"d": v["synthesized_description"], "s": "synthesized"}

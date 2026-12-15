@@ -673,7 +673,9 @@
       if (!ups.length) { hist.appendChild(el("div", { "class": "raci-empty" }, ["No updates recorded yet."])); return; }
       ups.forEach(function (u) {
         var entry = el("div", { "class": "raci-upd-entry" }, []);
-        var metaTxt = (u.author || "—") + " · " + relTime(u.created_at) + (u.edited_at ? " · edited" : "");
+        // No author: the column holds a staff email and the history is public, so the
+        // line reads the same for every viewer (S809, 2026-12-14).
+        var metaTxt = relTime(u.created_at) + (u.edited_at ? " · edited" : "");
         entry.appendChild(el("div", { "class": "raci-upd-body" }, [u.body || ""]));
         entry.appendChild(el("div", { "class": "raci-upd-meta" }, [metaTxt]));
         // Reviewers can edit/delete a prior update (e.g. removing a test entry).

@@ -843,3 +843,21 @@ mock-up, each his words in the lessons doc (`docs/cer_v2_redesign_lessons.md`, 2
 ## Moved from docs/INDEX.md update history (S809 checkpoint)
 
 - 2026-12-13 (S802 SkyPhalarope, Sam's session, full checkpoint): Sheet 201 answered (funding text "leave", Library item 13 "split"); #4686, #4687, #4688 (Library fixes, Seen by All Colleges, the long-document split on Sierra's read); #4689 (Commons Settled and parked, `stuck` 34 to 5); #4691 (37 stories live); #4693 (stories v2, waiting); #4694 (red `main`: the pin held a code-derived file). New note: `methodology-a-data-pin-must-exclude-files-derived-from-code`.
+
+## Moved from lanes/cer-procedures.md (S810 checkpoint, 2026-12-15)
+
+**Moved (S779):** the #4304 MERGED and #4299 OPEN lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S779 checkpoint)*.
+
+**Moved (S778):** #4295's ASE entry paragraph (plan `ase-bundle-a6-t6-l3-2026-12-07`, the `overrules` field, apply run 47837175470) and the #4299 OPEN line as S777 left it: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
+
+**LOADED (S804): the 29 credentials with no Common SUBJ** (58 rows, `exhibit-subject-nosubj13-s803@bot`, run 49142269160): the paragraph verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*. **NEXT:** read the nightly CER procedures run's no-subject worklist (expect 29 to 0) and record the count here.
+
+**#4718 (the 29 nosubj picks) merged and loaded (S804):** its OPEN line as S803 left it, verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*.
+
+**PARKED #3482 (issue #3524) and the #3472, #3515, #3520 pointer:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
+
+**IN FLIGHT (S766): credential cleanup batch 1 and Sierra's 89 ghost rows:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
+
+## Moved from docs/INDEX.md update history (S810 checkpoint)
+
+- 2026-12-13 (S803 SkyAvocet, Sam's session, full checkpoint at WARN): #4696 and #4700 (12 college logos for the stories, run 49069908515), #4699 (the story preview shows the real views; Library Georgia titles), #4697 and open #4716 (Sierra never says COCI; the ban moves to the always-sent rule), #4698 (funding harness summary); the 29 no-subject credentials in flight; lanes my-cpl-stories, sierra-false-absences, cer-procedures (compacted, text to `roadmap_archive_9`) and implementation-funding; new `my_cpl_stories_lessons` and `methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule`; handoff 804 (SkyGrebe).

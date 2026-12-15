@@ -205,8 +205,8 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   const pe = n.d.querySelector('.csb-nc tr[data-title="Parent Education"]');
   check("(10) a title shows the headings printed for it, the programs and codes, its courses and its share", /Printed as: Parenting; Parent Education/.test(txt(pe.children[0])) && txt(pe.children[1]) === "2 of 2"
     && txt(pe.children[2]) === "Program One PARN; Program Two PRNT" && txt(pe.children[3]) === "70" && /90% of its noncredit courses/.test(txt(pe.children[4])) && /Also under: Workforce Preparation 1/.test(txt(pe.children[4])));
-  check("(10) ⭐ the note says the titles stand on Sam's word and are his to change, and calls the list no draft",
-    /The titles stand on Sam’s word of November 22, 2026, and are his to change\. A category with no common subject code keeps none and is shown by name\./.test(txt(n.d.querySelector("#csb-nc-note")))
+  check("(10) ⭐ the note says the titles stand on a ruling and a curator may change them, and calls the list no draft",
+    /The titles stand on a ruling of November 22, 2026, and a curator may change them\. A category with no common subject code keeps none and is shown by name\./.test(txt(n.d.querySelector("#csb-nc-note")))
     && !/draft|on hold/i.test(txt(n.d.querySelector("#csb-nc-note"))));
   check("(10) the Subjects list links to it", Array.from(n.d.querySelectorAll(".csb-stamp a")).some((a) => a.getAttribute("href") === "#commons/subjects/noncredit"));
   check("(10) every header cell carries a scope and the table sits in a labeled region", Array.from(n.d.querySelectorAll(".csb-nc th")).every((th) => th.getAttribute("scope")) && n.d.querySelector(".csb-nc").parentNode.getAttribute("aria-label"));

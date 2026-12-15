@@ -806,7 +806,7 @@
         ["ℹ Codes shared by design (" + res.aliasShared.length + " — expected)"]));
       body.appendChild(el("p", { class: "cs-check-note" }, [
         "A converged discipline and its recorded alternate name, a fan-in pair both entries declare (FTVE), or an " +
-        "umbrella code both agriculture umbrellas carry (Sam, 2026-09-03) share one Common SUBJ by design: not an error, nothing to fix."]));
+        "umbrella code both agriculture umbrellas carry (ruling, 2026-09-03) share one Common SUBJ by design: not an error, nothing to fix."]));
       var ulAS = el("ul", { class: "cs-check-list" });
       res.aliasShared.forEach(function (c) {
         var li = el("li");
@@ -1116,6 +1116,26 @@
   function fmtN(n) { return n == null || n === "" ? "" : Number(n).toLocaleString("en-US"); }
   function plural(n, one, many) { return fmtN(n) + " " + (Number(n) === 1 ? one : many); }
   function isCohort(who) { return /@bot$/.test(String(who || "")); }
+  /* No person's name or login on a rendered line (S809, 2026-12-14): a ruling's maker reads as the ruling or the
+     curator's role, the same words for every viewer. Notes, procedures and authority notes pass through here; the
+     sync (kb/_apply_canonical_subj4.py neutral_note) writes the same words into the seed. */
+  function neutralWords(t) {
+    if (t == null) return t;
+    return String(t)
+      .replace(/\(Sam, (\d{4}-\d{2}-\d{2}) rulings/g, "($1 rulings")
+      .replace(/\(Sam, /g, "(ruling, ")
+      .replace(/\bSam's (?=(?:Open Asks )?Sheet\b)/g, "")
+      .replace(/\bSam, (?=(?:Open Asks )?Sheet\b)/g, "")
+      .replace(/\bSam's (\d{4}-\d{2}-\d{2}) (ruling|word|steps?)\b/g, "the $1 $2")
+      .replace(/\bSam's (ruling|rulings|word|pick|steps?|cards?|call)\b/g, "the $1")
+      .replace(/\bwhat Sam rules\b/g, "what the ruling says")
+      .replace(/\bon his (?=(?:Open Asks )?Sheet\b)/g, "on ")
+      .replace(/\bSam's\b/g, "the CPL curator's")
+      .replace(/\bSam\b/g, "the CPL curator")
+      .replace(/(^|[.!?]\s+)the\b/g, "$1The");
+  }
+  /* Who wrote a note, as a role: a session cohort's @bot or a person, never the login or email. */
+  function whoWords(by) { return by ? (isCohort(by) ? "a session cohort" : "a person") : "a reviewer"; }
   function hasCode(e) { return !!(e.canonical_subj4 && SUBJ4_RE.test(e.canonical_subj4)); }
   function isConfirmed(e) { return hasCode(e) && !!(e.reviewed_at || e.source === "curator_override"); }
   function onAuthorityCode(e) { return e.canonical_source === "ccn" || e.canonical_source === "c-id"; }
@@ -1267,7 +1287,7 @@
           plural(x.aliasFamilies, "fan-in family folds", "fan-in families fold") + " " + fmtN(x.aliasNames) + " alternate names, and " +
           plural(x.fanInPairs, "pair shares", "pairs share") + " one code by ruling.";
       },
-      foot: function () { return "A course whose colleges disagree about its discipline goes through the cross-list lane; its sheet is " + "Sam's."; },
+      foot: function () { return "A course whose colleges disagree about its discipline goes through the cross-list lane; its sheet waits on a ruling."; },
       open: function () { return ["Open SkyView's disciplines", TO.skyviewDisciplines]; },
       answer: function () { return ["Answer on the cross-list sheet", TO.crosslistSheet]; },
       more: function () { return ["Procedure", procTarget("cross_listings")]; } },
@@ -1370,7 +1390,7 @@
     var procOn = function (id) { return !!(plist || []).filter(function (p) { return p.id === id && p.on; }).length; };
     var x = {
       rows: rows, Q: Q, scan: scan || null, procs: plist, mq: mqTotal == null ? null : state.mq, errors: errors, now: now,
-      decider: (Q && Q.decider) || "Sam", procOn: procOn,
+      decider: "a ruling", procOn: procOn,
       total: rows.length, confirmed: confirmed.length, person: person, cohort: confirmed.length - person,
       validated: rows.filter(function (e) { return e.validated_at; }).length,
       unconfirmed: unconfirmed.length, unconfirmedAuthority: unconfirmed.filter(onAuthorityCode).length,
@@ -1504,14 +1524,14 @@
     var head = el("summary", { class: "cs-sec-sum" }, [
       el("span", { class: "cs-sec-label" }, [(p.kind || "procedure") + (p.on ? ", in force" : ", not yet on") + (p.cadence ? ", " + p.cadence : "")]),
       el("h4", { class: "cs-sec-t" }, [p.name || p.id]),
-      p.status ? el("span", { class: "cs-sec-meta" }, [p.status]) : null
+      p.status ? el("span", { class: "cs-sec-meta" }, [neutralWords(p.status)]) : null
     ].filter(Boolean));
-    var body = [el("p", { class: "cs-proc-rule" }, [p.rule || ""])];
-    if (Array.isArray(p.steps) && p.steps.length) body.push(el("ol", { class: "cs-proc-steps" }, p.steps.map(function (s) { return el("li", null, [s]); })));
+    var body = [el("p", { class: "cs-proc-rule" }, [neutralWords(p.rule || "")])];
+    if (Array.isArray(p.steps) && p.steps.length) body.push(el("ol", { class: "cs-proc-steps" }, p.steps.map(function (s) { return el("li", null, [neutralWords(s)]); })));
     var meta = [];
-    if (p.owner) meta.push("Owner: " + p.owner);
+    if (p.owner) meta.push("Owner: " + neutralWords(p.owner));
     if (Array.isArray(p.reads) && p.reads.length) meta.push("Reads: " + p.reads.join(", "));
-    if (p.source && (p.source.who || p.source.words)) meta.push("Source: " + [p.source.who, p.source.date].filter(Boolean).join(", ") + (p.source.words ? ": " + p.source.words : ""));
+    if (p.source && (p.source.who || p.source.words)) meta.push("Source: " + [String(neutralWords(p.source.who) || "").replace(/^The /, "the "), p.source.date].filter(Boolean).join(", ") + (p.source.words ? ": " + neutralWords(p.source.words) : ""));
     if (meta.length) body.push(el("p", { class: "cs-proc-meta" }, [meta.join(". ") + "."]));
     return el("details", { class: "cs-sec cs-proc", id: "cs-proc-" + p.id, "data-proc": p.id }, [head, el("div", { class: "cs-sec-b" }, body)]);
   }
@@ -1573,7 +1593,7 @@
         (x.strayIds != null ? ", on " + fmtN(x.strayIds) + " identities" : "") + ", for a re-mint under the playbook." }
     ];
     open.forEach(function (c) {
-      items.push({ n: 1, words: "decision for " + x.decider + ": " + (c.title || "an open call") + ".",
+      items.push({ n: 1, words: "decision waiting on " + x.decider + ": " + (c.title || "an open call") + ".",
         action: c.link && /^https:\/\//.test(c.link) ? { words: "Open the decision sheet", href: c.link } : null });
     });
     items = items.filter(Boolean);
@@ -1947,7 +1967,7 @@
       h.line(e.canonical_subj4 ? "The Common SUBJ is " + e.canonical_subj4 + "." : "No Common SUBJ picked yet.");
       if (e.data_modal) h.line("Most used locally: " + e.data_modal + (e.data_modal_share ? ", " + Math.round(e.data_modal_share * 100) + "% of the local courses" : "") + ".");
       if (r.how === "open") h.line(e.source === "data_modal" ? "The pick is the data's most-used code and waits for a person to confirm it." : "The pick waits for a person.");
-      else h.line(CONFIRM_WORDS[r.how] + (e.reviewed_by ? ", " + e.reviewed_by : "") + (e.reviewed_at ? " " + h.stamp(e.reviewed_at) : "") + ".");
+      else h.line(CONFIRM_WORDS[r.how] + (isCohort(e.reviewed_by) ? ", " + e.reviewed_by : "") + (e.reviewed_at ? " " + h.stamp(e.reviewed_at) : "") + ".");
       var nCid = e.canonical_subj4 ? (state.cidBySubj[e.canonical_subj4] || []).length : 0, nCcn = e.canonical_subj4 ? (state.ccnBySubj[e.canonical_subj4] || []).length : 0;
       if (nCid || nCcn) h.line("An official subject: " + [nCid ? plural(nCid, "C-ID descriptor", "C-ID descriptors") : "", nCcn ? plural(nCcn, "CCN course", "CCN courses") : ""].filter(Boolean).join(" and ") + " use " + e.canonical_subj4 + ".");
       if (r.how === "open" && hasCode(e)) h.box.appendChild(h.el("div", { cls: "csl-acts" }, [h.word("Confirm this pick", function () {
@@ -1980,11 +2000,11 @@
         : "No authority reading recorded.");
       if (e.ccn_subject_code) h.line("CCN: " + e.ccn_subject_code + ".");
       if ((e.cid_subject_codes || []).length) h.line("C-ID: " + e.cid_subject_codes.join(", ") + ".");
-      if (e.authority_note) h.line(e.authority_note);
+      if (e.authority_note) h.line(neutralWords(e.authority_note));
     } else if (name === "Notes") {
       var by = ov._notes_by || e._notes_by, at = ov._notes_at || e._notes_at;
-      h.line(e._notes ? e._notes : "No note yet.");
-      if (e._notes && (by || at)) h.line("Written by " + (by || "a reviewer") + (at ? " " + h.stamp(at) : "") + ".");
+      h.line(e._notes ? neutralWords(e._notes) : "No note yet.");
+      if (e._notes && (by || at)) h.line("Written by " + whoWords(by) + (at ? " " + h.stamp(at) : "") + ".");
     } else {
       var C = listCols()[h.colIndex(name)];
       h.line(name + ": " + ((C && C.v(r)) || "none") + ".");
@@ -2295,7 +2315,7 @@
       e.total_mids != null ? plural(e.total_mids, "M-ID", "M-IDs") : "", authorityWords(r)]));
     out.push(h.el("p", { cls: "csl-pn-dec", text: r.how === "open"
       ? (e.source === "data_modal" ? "Open: the pick is the data's most-used code and waits for a person to confirm it." : "Open: the pick waits for a person.")
-      : CONFIRM_WORDS[r.how] + (e.reviewed_by ? ", " + e.reviewed_by : "") + (e.reviewed_at ? " " + h.stamp(e.reviewed_at) : "") + "." }));
+      : CONFIRM_WORDS[r.how] + (isCohort(e.reviewed_by) ? ", " + e.reviewed_by : "") + (e.reviewed_at ? " " + h.stamp(e.reviewed_at) : "") + "." }));
     var acts = [];
     if (r.how === "open" && hasCode(e)) {
       acts.push(h.word("Confirm this pick", function () {
@@ -2410,11 +2430,11 @@
       : "No authority reading recorded."]));
     if (e.ccn_subject_code) more.push(h.el("p", null, ["CCN: " + e.ccn_subject_code + "."]));
     if ((e.cid_subject_codes || []).length) more.push(h.el("p", null, ["C-ID: " + e.cid_subject_codes.join(", ") + "."]));
-    if (e.authority_note) more.push(h.el("p", null, [e.authority_note]));
+    if (e.authority_note) more.push(h.el("p", null, [neutralWords(e.authority_note)]));
     if (r.drift) more.push(h.el("p", null, [plural(r.drift.nOff, "identity carries", "identities carry") + " a code other than " + r.drift.canonical + ": "
       + r.drift.off.map(function (x) { return x.code + " " + fmtN(x.n) + (x.ownedBy ? " (the code of " + x.ownedBy + ")" : ""); }).join(", ") + ". They fold at the next re-mint."]));
     var by = ov._notes_by || e._notes_by, at = ov._notes_at || e._notes_at;
-    more.push(h.el("p", null, [e._notes ? "Note: " + e._notes + (by || at ? " (written by " + (by || "a reviewer") + (at ? " " + h.stamp(at) : "") + ")" : "") : "No note yet."]));
+    more.push(h.el("p", null, [e._notes ? "Note: " + neutralWords(e._notes) + (by || at ? " (written by " + whoWords(by) + (at ? " " + h.stamp(at) : "") + ")" : "") : "No note yet."]));
     out.push(h.fold("more", "More about this MQ discipline: its authority, note and identity codes", more));
     // The Reference view's CPL and variants windows, carried into the panel (2026-11-04): the credentials colleges
     // articulate to its courses, and the C-ID and CCN courses that share one of its codes.

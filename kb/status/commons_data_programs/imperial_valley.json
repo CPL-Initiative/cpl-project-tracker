@@ -1,8 +1,8 @@
-{"schema":1,"college":"Imperial Valley College","slug":"imperial_valley","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":false,"programs":[
-{"cn":"31442","title":"Mathematics","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"19060","title":"University Studies: Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"19061","title":"University Studies: Behavioral and Social Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"19062","title":"University Studies: Science and Mathematics","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Imperial Valley College","slug":"imperial_valley","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":false,"programs":[
+{"cn":"31442","title":"Mathematics","award":"A.S. T Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"19060","title":"University Studies: Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"19061","title":"University Studies: Behavioral and Social Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"19062","title":"University Studies: Science and Mathematics","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"30263","title":"Building Construction Technology: Carpentry Specialization","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"39802","title":"Chicana/o Studies","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"15727","title":"Child Development - Administration: Specialization","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},

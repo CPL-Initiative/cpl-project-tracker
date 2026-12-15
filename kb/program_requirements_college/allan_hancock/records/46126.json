@@ -1,0 +1,173 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "46126",
+ "shape": "certificate",
+ "title": "Foundations of Sewing",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31585",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "SEWN7200",
+    "SEWN7201",
+    "SEWN7203"
+   ],
+   "flagged": [
+    "SEWN7200",
+    "SEWN7201",
+    "SEWN7203"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    144.0,
+    162.0
+   ],
+   "stated": [
+    144.0,
+    162.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Foundations of Sewing - Cert of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 144,
+    "max": 162
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the safe and effective use of home sewing machines and equipment to successfully construct a sewn project.",
+    "Apply fundamental construction techniques to produce well-constructed personal or household sewing projects.",
+    "Choose appropriate fabrics, threads, and notions that match the requirements of specific sewing projects."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 144,
+     "max": 144
+    },
+    "courses": [
+     {
+      "code": "SEWN 7200",
+      "units": 48,
+      "units_max": 54,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SEWN 7201",
+      "units": 48,
+      "units_max": 54,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SEWN 7203",
+      "units": 48,
+      "units_max": 54,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Page prints: A grade of SP is required in order for this course to be eligible for the certificate of completion. If students don't earn an SP grade, they will be given no grade and will need to repeat the course."
+  ]
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 98,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31585",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 98,
+  "match_why": "exact title, noncredit section",
+  "machine_bar": 100,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "7610fe7c3b1f34f6f69aaa1cf6e8ed759a514f69bb56367f9e57cded0ae43c7e"
+ }
+}

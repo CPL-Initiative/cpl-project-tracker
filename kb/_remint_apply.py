@@ -26,6 +26,9 @@ import re
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys  # noqa: E402
+sys.path.insert(0, HERE)
+import _card_descriptions as CD  # noqa: E402  (a new card carries its members' description, S811)
 RAW = os.path.join(HERE, "reference", "coci_course_list.xlsx")
 OUT_DIR = os.path.join(HERE, "remint_out")
 GENERATED_AT = "2026-05-22"
@@ -241,6 +244,10 @@ def main():
                  "top_code": m["top_code"]}
                 for m in sorted(members, key=lambda x: (x["college"] or "", x["control_number"] or ""))
             ]
+            # A card whose old record had no description carries its members' COCI text, or the legacy marker
+            # (S811: the 2026-05-22 re-mint left 1,231 cards blank while their courses had one).
+            if not courses[nid].get("description"):
+                CD.carry(courses[nid], [(m["college"], m["control_number"]) for m in memberships[nid]])
         else:
             m0 = members[0]
             singletons[nid] = {

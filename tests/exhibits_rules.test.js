@@ -114,16 +114,16 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
     Array.from(t.d.querySelectorAll("#exh-rules-procs ~ .exh-rq-list h4")).map(txt).join("|")
       === "Brand families join the family|Name the ASE test|IB takes the official name|CLEP takes the official name|The classifier decides the rest");
   const bf = Array.from(t.d.querySelectorAll("article.exh-rq")).find(function (a) { return txt(a.querySelector("h4")) === "Brand families join the family"; });
-  check("a procedure shows its words, who set it with their words, each amendment and the last run's tallies",
-    /An AP title takes College Board's official exam name\./.test(txt(bf)) && /Set by Sam, 2026-07-07: “all the APs should be an easy win, right\?”/.test(txt(bf))
-    && /Amended by Sam, 2026-10-31: “rely on the official titles from AP”/.test(txt(bf)) && /settled 30 and held 64 for a person/.test(txt(bf)));
+  check("a procedure shows its words, when it was set and its words (never who), each amendment and the last run's tallies",
+    /An AP title takes College Board's official exam name\./.test(txt(bf)) && /Set by a ruling, 2026-07-07: “all the APs should be an easy win, right\?”/.test(txt(bf))
+    && /Amended, 2026-10-31: “rely on the official titles from AP”/.test(txt(bf)) && !/\bSam\b/.test(txt(bf)) && /settled 30 and held 64 for a person/.test(txt(bf)));
   const ib = Array.from(t.d.querySelectorAll("article.exh-rq")).find(function (a) { return txt(a.querySelector("h4")) === "IB takes the official name"; });
   check("an off procedure sent from the tab says both", /Switched off\. Sent from this tab/.test(txt(ib)));
   check("the last run's time is named", /Last run 2026-11-01 07:47Z/.test(txt(root)));
   const swSec = t.d.getElementById("exh-rules-sweep");
   check("Another look's rules are listed with their words and tonight's cards",
     /Another look: titles already in the reference \(2\)/.test(txt(swSec)) && /An automotive course gets the ASE test in parentheses\./.test(txt(root))
-    && /Sam, 2026-10-31: “Auto exhibits are most often aligned with ASE cert titles”/.test(txt(root)) && /1 card tonight/.test(txt(root)) && /0 cards tonight/.test(txt(root)));
+    && /Ruling, 2026-10-31: “Auto exhibits are most often aligned with ASE cert titles”/.test(txt(root)) && /1 card tonight/.test(txt(root)) && /0 cards tonight/.test(txt(root)));
 
   // the rules sent, newest first, each in its state
   const sent = Array.from(t.d.querySelectorAll("#exh-rules-sent ~ .exh-rq-list .exh-rq-words")).map(txt);

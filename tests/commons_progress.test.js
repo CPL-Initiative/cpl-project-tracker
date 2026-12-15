@@ -135,7 +135,7 @@ function ctx(CP, S, over) {
     /Next milestone/.test(steps[1].textContent), node.querySelector(".prh-pg-left").textContent);
   check("(1) the host's section pattern and count control are what the view uses",
     node.querySelectorAll("details.x-sec").length >= 4 && !!node.querySelector(".prh-pg-grid .x-word.prh-pg-open") &&
-    node.querySelector(".prh-pg-waiting") && /1 call waiting on Sam/.test(node.querySelector(".prh-pg-meta").textContent));
+    node.querySelector(".prh-pg-waiting") && /1 call waiting on a ruling/.test(node.querySelector(".prh-pg-meta").textContent));
   node.querySelector(".prh-pg-grid .x-word.prh-pg-open").click();
   check("(1) a count's control opens the host's own list", H.opened.length === 1 && H.opened[0].view === "list");
   check("(1) the host's quiet and lede classes are the ones it named",
@@ -210,7 +210,7 @@ function ctx(CP, S, over) {
     JSON.stringify(CP.since({ headline: [{ day: "2026-10-08", complete: 1 }, { day: "2026-10-09", checked: 5 }] }, 3)) === JSON.stringify({ day: "Oct 8", complete: 1 }) &&
     CP.since({ headline: [{ day: "2026-10-08", complete: 3 }] }, 3) === null && CP.since(null, 3) === null);
   check("(2) the status words are the shared vocabulary",
-    CP.STATUS.going === "In progress" && CP.STATUS.not === "Not started" && CP.STATUS.call === "Waiting on ");
+    CP.STATUS.going === "In progress" && CP.STATUS.not === "Not started" && CP.STATUS.call === "Waiting on a ruling");
   module.exports = done;
 }
 

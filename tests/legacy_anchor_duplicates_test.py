@@ -134,8 +134,8 @@ check("the twin is the FIRST member (the survivor under the tab's ★ rule)",
 check("the anchor is the LAST member and is flagged anchor:1",
       g and g["members"][-1]["id"] == "BUSI M11TR" and g["members"][-1].get("anchor") == 1)
 check("the twin carries its member count (n) from its live row", g and g["members"][0].get("n") == 27)
-check("the group carries the anchor's provenance (reviewed_by / reviewed_at[:10] / note / n_src / origin)",
-      g and g.get("reviewed_by") == "samueltlee" and g.get("reviewed_at") == "2026-05-20"
+check("the group carries the anchor's provenance (reviewed_by as \"human-verified\", never the login (S809) / reviewed_at[:10] / note / n_src / origin)",
+      g and g.get("reviewed_by") == "human-verified" and g.get("reviewed_at") == "2026-05-20"
       and g.get("note", "").startswith("Accounting is an area") and g.get("n_src") == 1
       and g.get("origin") == "curated common-course anchor (2026-05)")
 check("score is 1.0 (an exact duplicate, not a similarity)", g and g["score"] == 1.0)

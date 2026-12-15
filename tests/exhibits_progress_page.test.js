@@ -47,7 +47,7 @@ check("no figure is copied into the host", !/\b(2,?457|5,?493|2,?644|2,?639|1,?6
   const node = w.CPL_COMMONS_PAGE.render({
     label: "Common Test Reference", lede: "A test.", read: "Figures read today.", status: "In progress",
     links: [{ words: "How it is kept", go: function () { went++; } }],
-    progress: { n: 25, of: 100, words: "things done", recently: "Recently: a thing.", calls: "No decisions wait on Sam." },
+    progress: { n: 25, of: 100, words: "things done", recently: "Recently: a thing.", calls: "No decisions wait on a ruling." },
     attention: { items: [{ n: 3, words: "things to fix.", action: { words: "Fix them", go: function () { went += 10; } } },
       { n: 0, words: "things that need nothing." }, { n: null, words: "things whose read failed." }], next: "Do the next thing." },
     groups: [{ q: "Q1?", rows: [{ label: "Has a name", n: 40 }, { label: "Unread", n: null }] }, { q: "Q2?", rows: [{ label: "Two", n: 2 }] },
@@ -156,7 +156,7 @@ function views(d) { return Array.from(d.querySelectorAll(".exh-views > *")).map(
     /2,402 of 5,492 college-entered titles carry a review stamp/.test(txt(d.querySelector(".exh-pg-page [aria-label=Progress]"))));
   check("host: the line under it reads the run log's latest change, first sentence, and the stamp split",
     /Recently: The cert link gains a family\. 1,088 by a person, 1,314 by a procedure in force or a session cohort\./.test(txt(page)));
-  check("host: with every call answered, no decision waits", /No decisions wait on Sam\./.test(txt(page)) && /In progress/.test(txt(d.querySelector(".exh-pg-status"))));
+  check("host: with every call answered, no decision waits", /No decisions wait on a ruling\./.test(txt(page)) && /In progress/.test(txt(d.querySelector(".exh-pg-status"))));
   const att = d.getElementById("exh-pg-attention");
   check("host: a held title shows with its action", /1 title the nightly run held for a curator\./.test(txt(att)) && /Review them/.test(txt(att)));
   check("host: a conflict shows with its action", /1 saved title disagrees with one a person approved\./.test(txt(att)) && /Decide them/.test(txt(att)));
@@ -188,7 +188,7 @@ function views(d) { return Array.from(d.querySelectorAll(".exh-views > *")).map(
 
   // An open call on Sam.
   t = await boot({ files: { "kb/status/exhibit.json": runlog({ calls: [{ title: "Name the page", link: "https://claude.ai/artifact/OpenSheet" }] }) } });
-  check("host: an open call says a decision waits and reads Needs you", /One decision waits on Sam\./.test(txt(t.d.querySelector(".exh-pg-page")))
+  check("host: an open call says a decision waits and reads Needs you", /One decision waits on a ruling\./.test(txt(t.d.querySelector(".exh-pg-page")))
     && txt(t.d.querySelector(".exh-pg-status")) === "Needs you");
   const call = Array.from(t.d.querySelectorAll("#exh-pg-attention a")).find(function (a) { return txt(a) === "Open the decision sheet"; });
   check("host: the open call is in Needs attention with its sheet", call && call.getAttribute("href") === "https://claude.ai/artifact/OpenSheet");

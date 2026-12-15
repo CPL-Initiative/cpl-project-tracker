@@ -2,6 +2,8 @@
 title: "Session 809 handoff (from SkyAvocet, S808, Dec 14, 2026)"
 date: 2026-12-14
 tags: [handoff, session-809]
+superseded: true
+superseded_by: session_811_handoff.md
 ---
 
 # Session 809 handoff (from SkyAvocet, S808, Dec 14, 2026)

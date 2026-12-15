@@ -154,8 +154,9 @@ function rows(f) {
   check("(2) AGAB M1002: each row is List file only, at Merced College", r.length === 3 && r.every((c) => c[0] === "Merced College (List file only)"), JSON.stringify(r));
   check("(2) AGAB M1002: TOP 0112.00, not in either table, Active",
     r.every((c) => c[3] === "0112.00 (Agriculture Business, Sales, and Service)" && c[4] === "not in our TOP table" && c[5] === "not in the subject map" && c[6] === "Active"), JSON.stringify(r));
-  check("(2) AGAB M1002: own description none; subject unmapped; the other two signals missing",
-    /Its own description: none/.test(p) && /Its own subject code is not in the subject map\./.test(p) && /subject codes name no field our tables hold/.test(p), p);
+  // S811: the card fill carries its members' COCI text, so the card now has its own description.
+  check("(2) AGAB M1002: own description from its members (the S811 card fill); subject unmapped; the other two signals missing",
+    /Its own description: The purpose of this course is to focus on the public relations role/.test(p) && /Its own subject code is not in the subject map\./.test(p) && /subject codes name no field our tables hold/.test(p), p);
 
   // ── (2) AUTO M9003 ──
   await openPanel(t, "8HR TRAN/SMOG TECH");

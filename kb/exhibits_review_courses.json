@@ -1,7 +1,28 @@
 {
  "schema": 1,
- "colleges": [],
+ "colleges": [
+  "American River College",
+  "Bakersfield College",
+  "College of the Desert",
+  "Cosumnes River College",
+  "Cuesta College",
+  "Diablo Valley College",
+  "East Los Angeles College",
+  "Feather River College",
+  "Fresno City College",
+  "Las Positas College",
+  "Los Angeles Harbor College",
+  "Los Angeles Pierce College",
+  "Los Angeles Trade Technical College",
+  "MiraCosta College",
+  "Norco College",
+  "San Diego Mesa College",
+  "San Joaquin Delta College",
+  "Victor Valley College"
+ ],
  "courses": {
-
+  "ARCH M1107": {"0": [["CARPT 224", "Materials of Construction", 1.5]], "1": [["ARCH B6", "Materials of Construction", 3]], "2": [["ARCH 2", "Materials of Construction", 4]], "3": [["CMT 310", "Materials of Construction", 3]], "4": [["CTCH 250", "MATERIALS OF CONSTRUCTION", 3]], "5": [["CONST 144", "Materials of Construction", 3]], "6": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3]], "8": [["ARCH 21", "Materials of Construction", 3]], "10": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3]], "11": [["ARC 151", "Materials of Construction", 3]], "12": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3], ["CRPNTRY 117", "Construction Materials", 2]], "13": [["DESN 105", "Construction Materials", 3]], "14": [["CON 61", "Materials of Construction", 3]], "15": [["ARCH 130", "Materials of Construction", 3]], "16": [["ARCH 8", "Materials of Construction", 3]], "17": [["CT 106", "Materials of Construction", 3]]},
+  "CNST M1113": {"12": [["BLDGCTQ 102", "O.S.H.A Based Safety Standards: Construction & Industry", 2], ["OPMA AP 100", "O.S.H.A. Based Safety Standards & First Aid CPR & AED", 2]]},
+  "FIRE M10YC": {"7": [["ENVR 45", "SEASONAL FIRE FIGHTING BASIC", 2]]}
  }
 }

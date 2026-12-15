@@ -1,6 +1,6 @@
-# Credential Rename Dry-Run — 2026-12-14
+# Credential Rename Dry-Run — 2026-12-15
 
-Generated: `2026-12-14T19:19:46Z`
+Generated: `2026-12-15T04:17:29Z`
 
 **Mode B preview** — projects `unified_title_override` curator entries from `kb/credential_review_overlay.json` onto the post-rename state of the three credential-identity files (`unified_titles.json`, `credentials.json`, `coci_articulations.json`). Reports collisions + downstream impact. **Does NOT apply.** Apply is Cred-Ref PR-5b/1, manual workflow_dispatch.
 
@@ -69,6 +69,7 @@ Generated: `2026-12-14T19:19:46Z`
 - `Basic CNC Machining/Mill` (rename) into `Basic CNC Machining and Mill`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 1` (rename) into `CNC Operator and Programmer 1`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 2` (rename) into `CNC Operator and Programmer 2`, plan slash-to-and-2026-11-18
+- `Home Theater and Commercial Audio/Video Installation Theory and Practice` (rename) into `Home Theater and Commercial Audio and Video Installation Theory and Practice`, plan slash-to-and-2026-11-18
 - `Agriculture Safety` (merge) into `Agricultural Safety`, plan exhibit-common-titles-2026-12-04
 
 ## Issuer of each folded title (preview, kb/fold_issuer.py)
@@ -85,6 +86,7 @@ Rule 1, reviewer: a person's explicit issuer in the group wins (newest on a disa
 | `Beginning/Intermediate Jazz Dance` | → | `Beginning and Intermediate Jazz Dance` | 1 | 0 | ✓ |
 | `CNC Operator/Programmer 1` | → | `CNC Operator and Programmer 1` | 1 | 0 | ✓ |
 | `CNC Operator/Programmer 2` | → | `CNC Operator and Programmer 2` | 1 | 0 | ✓ |
+| `Home Theater and Commercial Audio/Video Installation Theory and Practice` | → | `Home Theater and Commercial Audio and Video Installation Theory and Practice` | 1 | 0 | ✓ |
 
 ## Collisions (queued, non-blocking — curator decision required)
 

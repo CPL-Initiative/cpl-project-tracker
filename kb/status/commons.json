@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T00:51:02Z",
+ "written_at": "2026-12-15T04:20:15Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15790,
+     "n": 15799,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2080,
+     "n": 2173,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2412,
+     "n": 2310,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15790,
-    "failing": 2080,
-    "unread": 2412,
-    "records": 19485,
+    "complete": 15799,
+    "failing": 2173,
+    "unread": 2310,
+    "records": 19587,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3359,
-     "of": 6258,
-     "words": "titles carry a review stamp, counting 63 titles MAP carries with no entry yet; 3,126 credentials, 2,778 of 3,532 records stamped",
+     "n": 3419,
+     "of": 6259,
+     "words": "titles carry a review stamp, counting 4 titles MAP carries with no entry yet; 3,130 credentials, 2,799 of 3,553 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -102,17 +102,17 @@
    ],
    "issues": [
     {
-     "n": 103,
+     "n": 4,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 88, a merge would join two issuers 9, the classifier's title has a course code left in 4, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
+     "owner": "a curator (the classifier is unsure 3, the classifier's title has a course code left in 1)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 8,
-     "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+     "n": 16,
+     "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
      "open": "#exhibits/list/nosubj",
@@ -121,7 +121,7 @@
     {
      "n": 374,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-     "owner": "Sam (retire or keep each, as curator)",
+     "owner": "CPL curator (retire or keep each)",
      "recheck_on": "2026-12-09",
      "carry": "keep_call",
      "open": "#exhibits/list/left",
@@ -152,27 +152,27 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-14T19:13:54Z",
+    "at": "2026-12-15T04:10:35Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6195,
-    "backlog": 63,
-    "stamped": 3359,
+    "titles": 6255,
+    "backlog": 4,
+    "stamped": 3419,
     "person": 1568,
-    "cohort": 1791,
-    "credentials": 3126,
+    "cohort": 1851,
+    "credentials": 3130,
     "confirmed": 1568,
-    "records": 3532,
-    "records_stamped": 2778,
-    "saved_at": "2026-12-13T23:13:29Z",
-    "fold_at": "2026-12-14T19:13:54Z",
-    "map_titles": 5884,
-    "unclassified": 63,
+    "records": 3553,
+    "records_stamped": 2799,
+    "saved_at": "2026-12-15T04:08:16Z",
+    "fold_at": "2026-12-15T04:10:35Z",
+    "map_titles": 5885,
+    "unclassified": 4,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
-    "no_subject": 8,
+    "no_subject": 16,
     "review_list": 20,
     "returned_unacknowledged": 0
    },
@@ -210,9 +210,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 4020,
+     "n": 4322,
      "of": 15885,
-     "words": "cards the auditor scores 0.85 or better; 9,681 at needs review, 2,184 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 11,047 at needs review, 516 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -235,7 +235,7 @@
      "open": "#coci-lookup/list/units"
     },
     {
-     "n": 5303,
+     "n": 537,
      "words": "common courses (cards) with a blank catalog description",
      "owner": "the colleges' COCI entries",
      "carry": "routine",
@@ -263,14 +263,14 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-14T19:19:15+00:00",
+    "at": "2026-12-15T04:16:53+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15885,
-    "ready": 4020,
-    "needs_review": 9681,
-    "needs_repair": 2184,
+    "ready": 4322,
+    "needs_review": 11047,
+    "needs_repair": 516,
     "not_ready": 0,
     "cap": 0.79,
     "kept_not_counted": {
@@ -280,12 +280,12 @@
      "retired": 7
     },
     "confirmed": 296,
-    "confirmed_ready": 145,
+    "confirmed_ready": 160,
     "confirmed_kept": {
      "merged": 350
     },
     "tags": {
-     "blank_description": 5303,
+     "blank_description": 537,
      "discipline_title_mismatch": 944,
      "blank_discipline": 67,
      "seed_untouched_discipline": 9720,
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T04:26:10Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-14T19:13:51Z",
+    "at": "2026-12-15T04:10:30Z",
     "every_hours": 24
    },
    "facts": {
@@ -494,7 +494,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-14",
+    "scanned_at": "2026-12-15",
     "procedures_on": 6
    },
    "sources": [
@@ -733,9 +733,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 103,
+      "n": 4,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 88, a merge would join two issuers 9, the classifier's title has a course code left in 4, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
+      "owner": "a curator (the classifier is unsure 3, the classifier's title has a course code left in 1)",
       "open": "#exhibits/held"
      },
      {
@@ -785,7 +785,7 @@
       "title": "Common Exhibit Reference",
       "n": 374,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-      "owner": "Sam (retire or keep each, as curator)",
+      "owner": "CPL curator (retire or keep each)",
       "open": "#exhibits/list/left",
       "recheck_on": "2026-12-09"
      },
@@ -804,7 +804,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2080,
+    "n": 2173,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -812,7 +812,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2412,
+    "n": 2310,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -820,16 +820,16 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 8,
-    "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "n": 16,
+    "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
    },
    {
     "ref": "course",
     "title": "Common Course Reference",
-    "n": 5303,
+    "n": 537,
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -840,23 +840,12 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2080,
+    "n": 2173,
     "was": 2050,
     "since": "2026-12-08",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
-   },
-   {
-    "ref": "course",
-    "title": "Common Course Reference",
-    "kind": "not_shrinking",
-    "n": 5303,
-    "was": 5303,
-    "since": "2026-12-08",
-    "words": "common courses (cards) with a blank catalog description",
-    "owner": "the colleges' COCI entries",
-    "open": "#coci-lookup/list/nodesc"
    }
   ]
  },
@@ -867,8 +856,8 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1169,
-     "untouched": 996,
+     "placed": 1226,
+     "untouched": 1053,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
@@ -900,8 +889,8 @@
     },
     {
      "name": "high-school-rop",
-     "placed": 85,
-     "untouched": 58,
+     "placed": 88,
+     "untouched": 61,
      "kept": 20,
      "renamed": 5,
      "moved": 0,
@@ -955,8 +944,8 @@
     }
    ],
    "total": {
-    "placed": 1781,
-    "untouched": 1540,
+    "placed": 1841,
+    "untouched": 1600,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
@@ -1095,7 +1084,7 @@
    "n": 374,
    "title": "Common Exhibit Reference",
    "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-   "teaches": "Sam (retire or keep each, as curator)",
+   "teaches": "CPL curator (retire or keep each)",
    "open": "#exhibits/list/left",
    "reason": "keep_call"
   }
@@ -1130,7 +1119,7 @@
   "at": "2026-12-14T01:08:25Z"
  },
  "credential_list": {
-  "of": 3126,
+  "of": 3130,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1138,7 +1127,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-14T19:15:08+00:00",
+  "at": "2026-12-15T04:11:57+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

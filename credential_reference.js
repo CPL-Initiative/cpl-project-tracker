@@ -3979,7 +3979,7 @@
   function buildTitleLookupCtx(ctx, titleInp) {
     var wrap = el("div", { class: "cr-ni-lookup" });
     var searchBtn = el("button", { type: "button", class: "cr-ni-tsearch",
-      title: "Open a web search for this course code at its college — Sam's "
+      title: "Open a web search for this course code at its college — the "
         + "manual lookup, one click (uses the current title input)" },
       ["What is this?"]);
     searchBtn.onclick = function () {

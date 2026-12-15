@@ -75,6 +75,10 @@
   "2026-12-13": [
    0,
    3
+  ],
+  "2026-12-15": [
+   0,
+   149
   ]
  },
  "days": {
@@ -309,6 +313,12 @@
    "exhibit|#exhibits/list/nosubj|credentials with no Common SUBJ (# exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist": 8,
    "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2080,
    "requirements|#program-requirements/list/unread|active programs with no record yet": 2412
+  },
+  "2026-12-15": {
+   "course|#coci-lookup/list/nodesc|blank descriptions": 537,
+   "exhibit|#exhibits/list/nosubj|credentials with no Common SUBJ (# exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist": 16,
+   "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2173,
+   "requirements|#program-requirements/list/unread|active programs with no record yet": 2310
   }
  },
  "outcomes": {
@@ -448,6 +458,11 @@
    88736
   ],
   "2026-12-14": [
+   59546,
+   47074,
+   88736
+  ],
+  "2026-12-15": [
    59546,
    47074,
    88736
@@ -2075,7 +2090,7 @@
   },
   "2026-12-14": {
    "course": [
-    4020,
+    4322,
     15885,
     null
    ],
@@ -2085,12 +2100,12 @@
     null
    ],
    "exhibit": [
-    3359,
-    6258,
+    3419,
+    6259,
     null
    ],
    "requirements": [
-    15790,
+    15799,
     20282,
     null
    ],

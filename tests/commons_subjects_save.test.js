@@ -135,8 +135,8 @@ function typeIn(x, id, v) { const i = x.d.getElementById(id); i.value = v; retur
   check("(2) it is an upsert on the primary key, under the reviewer's token", posts[0].headers.Prefer === "resolution=merge-duplicates,return=minimal"
     && posts[0].headers.Authorization === "Bearer " + ME.access_token);
   const mrow = x.d.querySelector('.csb-codes tr[data-code="MATH"]');
-  check("(2) after the save the row shows the decision and who saved it, and Take it back is offered",
-    mrow.getAttribute("data-saved") === "yes" && /^Mathematics Saved by a person, a@rccd\.edu/.test(txt(mrow.children[2]))
+  check("(2) after the save the row shows the decision, saved by a person (no address), and Take it back is offered",
+    mrow.getAttribute("data-saved") === "yes" && /^Mathematics Saved by a person/.test(txt(mrow.children[2])) && !/@/.test(txt(mrow.children[2]))
     && /^MATH Mathematics Saved by a person/.test(txt(mrow.children[3])) && !!x.d.getElementById("csb-ed-undo")
     && /^Saved\./.test(txt(x.d.getElementById("csb-ed-status"))));
   check("(2) Take it back is a 24px underlined word too", WORD24 && x.d.getElementById("csb-ed-undo").classList.contains("csb-word") && x.d.getElementById("csb-ed-undo").tagName === "BUTTON");
@@ -201,7 +201,7 @@ function typeIn(x, id, v) { const i = x.d.getElementById(id); i.value = v; retur
   check("(6) ⭐ a saved common code wins over the subject map's", /^BIOL Biology Saved by a person/.test(txt(e.children[3])) && txt(e.children[2]) === "English");
   check("(6) a signed-out read names no reviewer", !/a reviewer|@/.test(txt(m.children[2])));
   check("(6) a filed decision reads Filed for Sam with its decision date, never the cohort id",
-    txt(x.d.querySelector('.csb-codes tr[data-code="ZZZ"]').children[3]) === "KINE Kinesiology Filed for Sam, November 21, 2026." && !/@bot/.test(txt(x.d.querySelector(".csb-codes"))));
+    txt(x.d.querySelector('.csb-codes tr[data-code="ZZZ"]').children[3]) === "KINE Kinesiology Filed November 21, 2026." && !/@bot/.test(txt(x.d.querySelector(".csb-codes"))));
   check("(6) ⭐ the page counts the rows that show a save: 7 of the 8 saved rows (the noncredit-only code's credit row shows nowhere)",
     /7 codes carry a person’s save\./.test(txt(x.d.querySelector(".csb-stamp"))) && x.d.querySelectorAll('.csb-codes tr[data-saved="yes"]').length === 7);
   check("(6) a noncredit-only row takes no saved value", !x.d.querySelector('.csb-codes tr[data-code="NCX"]').getAttribute("data-saved"));
@@ -215,7 +215,7 @@ function typeIn(x, id, v) { const i = x.d.getElementById(id); i.value = v; retur
   await x.M.boot(); await settle();
   check("(5) ⭐ another reviewer's save offers no Take it back and says a new Save replaces it",
     !x.d.getElementById("csb-ed-undo") && txt(x.d.getElementById("csb-edit-others")) === "Another reviewer saved this decision. A new Save replaces it."
-    && /^Maths Saved Saved by a person, b@rccd\.edu, November 22, 2026\.$/.test(txt(x.d.querySelector('.csb-codes tr[data-code="MATH"]').children[2])));
+    && /^Maths Saved Saved by a person, November 22, 2026\.$/.test(txt(x.d.querySelector('.csb-codes tr[data-code="MATH"]').children[2])));
   x = load("#commons/subjects/alpha/WELD", { sess: ME, saves: SAVES });
   await x.M.boot(); await settle();
   check("(5) the reviewer's own save offers Take it back and no line about another's", !!x.d.getElementById("csb-ed-undo") && !x.d.getElementById("csb-edit-others"));
@@ -235,7 +235,7 @@ function typeIn(x, id, v) { const i = x.d.getElementById(id); i.value = v; retur
   await x.M.boot(); await settle();
   const apRow = Array.from(x.d.querySelectorAll(".csb-codes tbody tr")).find((r) => r.getAttribute("data-code") === "AP");
   check("(11) ⭐ a save under the other band still shows, and says the band changed since it was saved",
-    apRow.getAttribute("data-saved") === "yes" && /^BIOL Biology Filed for Sam, November 21, 2026\. Saved under the whole band; the code’s band is now credit, so a new Save writes under credit\.$/.test(txt(apRow.children[3]))
+    apRow.getAttribute("data-saved") === "yes" && /^BIOL Biology Filed November 21, 2026\. Saved under the whole band; the code’s band is now credit, so a new Save writes under credit\.$/.test(txt(apRow.children[3]))
     && /saved under the whole band\. COCI’s counts have changed since, and the code’s band is now credit/.test(txt(x.d.getElementById("csb-edit-moved"))));
   check("(11) the stamp still counts it", /7 codes carry a person’s save\./.test(txt(x.d.querySelector(".csb-stamp"))));
   x.d.getElementById("csb-ed-save").click(); await settle();
@@ -318,11 +318,11 @@ function typeIn(x, id, v) { const i = x.d.getElementById(id); i.value = v; retur
   x = load("#commons/subjects/alpha", { saves: PEXLIVE, files: { "kb/status/local_subject_titles.json": DEC } });
   await x.M.boot(); await settle();
   check("(12) ⭐ the file and the live save agree: the row shows one line, not two",
-    txt(pexCell(x)) === "KINE Kinesiology Filed for Sam, November 21, 2026." && pexCell(x).querySelectorAll(".csb-saved").length === 1, txt(pexCell(x)));
+    txt(pexCell(x)) === "KINE Kinesiology Filed November 21, 2026." && pexCell(x).querySelectorAll(".csb-saved").length === 1, txt(pexCell(x)));
   x = load("#commons/subjects/alpha", { readStatus: 500, files: { "kb/status/local_subject_titles.json": DEC } });
   await x.M.boot(); await settle();
   check("(12) ⭐ a failed live read shows the save the daily build carried, once, and says the live read failed",
-    txt(pexCell(x)) === "KINE Kinesiology Filed for Sam, November 21, 2026." && pexCell(x).querySelectorAll(".csb-saved").length === 1
+    txt(pexCell(x)) === "KINE Kinesiology Filed November 21, 2026." && pexCell(x).querySelectorAll(".csb-saved").length === 1
     && x.d.querySelector('.csb-codes tr[data-code="PEX"]').getAttribute("data-saved") === "yes"
     && /the saves the daily build carried/.test(txt(x.d.getElementById("csb-save-err"))), txt(pexCell(x)));
   x = load("#commons/subjects/alpha", { saves: [], files: { "kb/status/local_subject_titles.json": DEC } });

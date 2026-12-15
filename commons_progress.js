@@ -41,9 +41,9 @@
 
   var PT = "America/Los_Angeles";
   var REPO = "https://github.com/CPL-Initiative/cpl-project-tracker/blob/main/";
-  /* The shared vocabulary of a part's state; `call` takes the decider's name after it. */
+  /* The shared vocabulary of a part's state; `call` names no person, the same words for every viewer. */
   var STATUS = { done: "Done", pilot: "Done for the pilot", live: "Live", going: "In progress", next: "Next",
-    not: "Not started", call: "Waiting on " };
+    not: "Not started", call: "Waiting on a ruling" };
   /* The host's classes the view leans on: its section pattern (a <details> whose summary carries
      the heading), its quiet and caution text, its lede. Defaults are the Program Requirements
      tab's; another host passes its own in h.classes, and the CSS is injected once per set. */
@@ -128,7 +128,7 @@
   }
   function answerLine(c) {
     var a = c.answer;
-    return el("p", { cls: "prh-pg-foot", text: (a.by || "Sam") + (a.at ? ", " + a.at : "") + ": " + a.words });
+    return el("p", { cls: "prh-pg-foot", text: "Answered" + (a.at ? ", " + a.at : "") + ": " + a.words });
   }
 
   /* ── the definitions, applied ── */
@@ -159,7 +159,7 @@
     if (missing.length) return { key: "unread", word: "Could not be read", what: missingText(missing, x, sources), foot: "", meter: null };
     var key = p.status(x);
     var note = x.Q && x.Q.notes && typeof x.Q.notes[p.id] === "string" ? x.Q.notes[p.id] : null;
-    return { key: key, word: key === "call" ? STATUS.call + (x.decider || "Sam") : STATUS[key], what: p.what(x),
+    return { key: key, word: STATUS[key], what: p.what(x),
       foot: note != null ? note : p.foot(x), meter: p.meter ? p.meter(x) : null };
   }
   /* The whole measure from the status file's block: each part a [have, of] pair (a part with
@@ -292,7 +292,7 @@
   function render(spec, x, G, h) {
     ensureCss(h);
     var now = x.now || new Date(), C = classes(h), S = spec.sources || {};
-    var Q = x.Q, who = x.decider || "Sam";
+    var Q = x.Q, who = "a ruling";   /* never a person's name: x.decider is not rendered */
     var box = el("div", { cls: "prh-pg" });
 
     /* header: what was read when, and the queue's run */
@@ -395,7 +395,7 @@
           /* A to-do the decider marks done on its card (todo_id; program_requirements.js callDone, S527). */
           h.callDone ? h.callDone(c, i) : null],
           { cls: "prh-pg-box " + (done ? "prh-pg-answered" : "prh-pg-call"), h: "h4", mark: done,
-            label: done ? "Answered" : "Needs " + who + "'s call" });
+            label: done ? "Answered" : "Waiting on a ruling" });
         card.setAttribute("data-call", String(i));
         side.appendChild(card);
       });

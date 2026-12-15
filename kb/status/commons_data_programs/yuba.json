@@ -1,11 +1,11 @@
-{"schema":1,"college":"Yuba College","slug":"yuba","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":true,"programs":[
-{"cn":"10998","title":"Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"07151","title":"Commercial Art","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"07046","title":"Communication Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33029","title":"History","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"17947","title":"Natural Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"07155","title":"School Age Children","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"17946","title":"Social and Behavioral Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"07058","title":"Social Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"07030","title":"Theatre Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null}
+{"schema":1,"college":"Yuba College","slug":"yuba","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":true,"programs":[
+{"cn":"10998","title":"Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"07151","title":"Commercial Art","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"07046","title":"Communication Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"33029","title":"History","award":"A.A- T Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"17947","title":"Natural Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"07155","title":"School Age Children","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"17946","title":"Social and Behavioral Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"07058","title":"Social Science","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"07030","title":"Theatre Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null}
 ]}

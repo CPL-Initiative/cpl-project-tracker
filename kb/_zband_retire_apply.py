@@ -61,6 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _zband_retire_dryrun as zdry  # noqa: E402
+import _card_descriptions as CD  # noqa: E402  (a new card carries its members' description, S811)
 from _authority_recode_apply import (_atomic_dump, _trailing_nl, fresh_read_matches,  # noqa: E402
                                      plan_fidelity, rebuild_overlay)
 
@@ -130,7 +131,7 @@ def materialize(zid, new_id, entry, members, courses, singletons, memberships, t
     nc, nc_mixed = _modal(nccs)
     desc = next((d for d in descs if d), None)
     conf = min((c for c in confs if isinstance(c, (int, float))), default=None)
-    return {
+    rec = {
         "course_id": new_id, "id_system": "M-ID", "ccn_id": None, "c_id": None,
         "common_title": entry.get("unified_title") or next((t for t in titles if t), None),
         "common_title_source": "curation unified_title (machine cluster)",
@@ -156,6 +157,12 @@ def materialize(zid, new_id, entry, members, courses, singletons, memberships, t
         "cte": cte, "origin": ORIGIN_Z, STAMP: zid,
         "_machine_cluster_members": list(members),
     }
+    # The members' own records rarely carry a description (a singleton has none), so the 2026-09-03 apply left
+    # 3,924 cards blank while their courses had COCI text (S811). The one fill carries it now: the members' COCI
+    # CatalogDescription, or the legacy marker when none has one (kb/_card_descriptions.py).
+    if not desc:
+        CD.carry(rec, CD.member_controls(new_id, rec, memberships, singletons, {}))
+    return rec
 
 
 def apply_plan(docs, plan, now):

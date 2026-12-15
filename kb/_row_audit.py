@@ -408,11 +408,35 @@ def _classify_mid_conf(rec):
     return {"state": "real", "value": v}
 
 
-def _classify_mid_description(rec):
+# The legacy marker kb/_card_descriptions.py leaves on a card none of whose members has a description (S811). It is a
+# note, never a description: a card carrying it reads as missing.
+LEGACY_DESCRIPTION_FLAG = "legacy_no_public_description"
+MEMBERS_CARRY = "(members carry descriptions; the card carries none)"
+
+
+def _classify_mid_description(rec, members_have=False):
+    """The card's own description, or its members' (S811; Sam, 2026-12-14). A card counts as blank only when neither
+    it nor any of its member courses has one. A card with none of its own whose members carry one reads
+    aggregated-modal and is tagged description_not_carried: the fill (kb/_card_descriptions.py) dropped or never ran,
+    which is a bug to fix at the source, never a to-do for a person."""
     v = rec.get("description")
-    if not v:
-        return {"state": "missing", "value": None}
-    return {"state": "real", "value_len": len(v)}
+    if v and rec.get("description_flag") != LEGACY_DESCRIPTION_FLAG:
+        return {"state": "real", "value_len": len(v)}
+    if members_have:
+        return {"state": "aggregated-modal", "value": MEMBERS_CARRY}
+    return {"state": "missing", "value": None}
+
+
+def _member_desc_ids(path):
+    """Card ids whose member courses carry a description, from unified_courses_member_desc.js (the page's own file,
+    built by excel_to_dashboard.py before this auditor runs). Absent reads as none: every card then stands on its own
+    field, as before S811."""
+    if not _flags or not os.path.exists(path):
+        return set()
+    d = _flags.loadjs(path) or {}
+    # "/" and "-" are no description (College of the Siskiyous PEMA 1035 carries "/"), as in kb/_card_descriptions.py.
+    return {k for k, v in (d.get("desc") or {}).items()
+            if any((x or "").strip() not in ("", "/", "-") for x in v or [])}
 
 
 def _apply_curation_overlay(card, fields, curation_entry):
@@ -628,6 +652,8 @@ def _tags_for_mid(rec, faculty_fields, disc_bag=None, subject_map=None, top_disc
         tags.append("blank_discipline")
     if faculty_fields["description"]["state"] == "missing":
         tags.append("blank_description")
+    elif faculty_fields["description"].get("value") == MEMBERS_CARRY:
+        tags.append("description_not_carried")
     if rec.get("subject_spread", 0) >= 8 and (rec.get("confidence") or 1) < 0.6:
         tags.append("subject_spread_high_low_confidence")
     if not id_in_scheme(rec.get("course_id", ""), "M-ID"):
@@ -1458,6 +1484,12 @@ def main():
     except (IOError, ValueError):
         list_counts = None
 
+    # The cards whose member courses carry a description (S811): blank_description counts a card only when none does.
+    try:
+        member_desc_ids = _member_desc_ids(os.path.join(os.path.dirname(HERE), "unified_courses_member_desc.js"))
+    except (IOError, ValueError):
+        member_desc_ids = set()
+
     cards = []
 
     # ── M-IDs ─────────────────────────────────────────────────────────
@@ -1469,7 +1501,7 @@ def main():
             "typical_units": _classify_mid_units(rec),
             "top_code":      _classify_mid_top(rec),
             "confidence":    _classify_mid_conf(rec),
-            "description":   _classify_mid_description(rec),
+            "description":   _classify_mid_description(rec, course_id in member_desc_ids),
         }
         _apply_curation_overlay(None, faculty, cur)
         # All MC fields are not_yet_captured for every row right now (SLO
@@ -1697,7 +1729,7 @@ def _write_outputs(cards, flags=None):
         "_generated_by": "kb/_row_audit.py (Phase 1a — trust-card auditor)",
         "_scope": "M-ID + Unified merge targets (full rule set); singletons carry ONLY the subject_discipline_outlier signal; C-ID/CCN reference anchors excluded",
         "_rules_active": [
-            "seed_untouched_discipline", "blank_discipline", "blank_description",
+            "seed_untouched_discipline", "blank_discipline", "blank_description", "description_not_carried",
             "subject_spread_high_low_confidence", "mid_id_off_scheme",
             "discipline_title_mismatch", "generic_title_concrete_discipline",
             "top_discipline_disagreement", "description_discipline_disagreement",

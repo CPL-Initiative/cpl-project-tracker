@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-14T19:19:25+00:00",
-  "unified_titles": 6195
+  "audit": "2026-12-15T04:17:05+00:00",
+  "unified_titles": 6255
  },
  "rule": {
   "graded": [
@@ -10216,6 +10216,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Foundations for Sustainability in Hospitality, Tourism and Leisure Services": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Foundations of Design 1": {
    "type": "CPL type not recorded",
    "group": ""
@@ -10367,6 +10371,10 @@
   "Funeral Service Thanatology": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
+  },
+  "GDS045 : Web Design and Development 1": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "GIAC Certification": {
    "type": "Industry Certification",
@@ -13696,6 +13704,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "NAUI Scuba Diver": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "NCCER CORE Curriculum - Introduction to Basic Construction Skills": {
    "type": "CPL type not recorded",
    "group": ""
@@ -16633,6 +16645,10 @@
    "group": "graded"
   },
   "University of California Master Gardener Certification": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "User Experience Design (UX)": {
    "type": "CPL type not recorded",
    "group": ""
   },

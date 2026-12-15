@@ -499,6 +499,11 @@ jobs:
       - name: Plain words for Sam (insider terms defined or gone)
         if: matrix.shard == 3
         run: python3 tests/plain_words_for_sam_test.py
+      # No person's name in a note or attribution on a published page (Sam, 2026-12-14): PR CI fails on a hit;
+      # Refresh everything runs the same file with --scrub and never stops on one.
+      - name: Public pages carry no person's name
+        if: matrix.shard == 3
+        run: python3 tests/public_pages_no_names_test.py
       # Exhibits production, note 2 of 3 (Sam approved the filing 2026-12-04 5:03 PM PT): the common subjects load
       # writes the deltas alone, holds the six titles, skips a person's newer save, files the receipt with every
       # before-image before the write, and undoes it. Pure-stdlib python.
@@ -1137,6 +1142,11 @@ jobs:
       - name: Harvest gap census (one cause per program, levers count their members)
         if: matrix.shard == 3
         run: python3 tests/harvest_gap_census_test.py
+      # Not complete yet, unblocked (S811): the hand-read batch posts whole, the reader's title fixes, pins, the census
+      # read by title. Pure stdlib.
+      - name: Programs not complete yet, unblocked (hand-read batch, title reads, pins)
+        if: matrix.shard == 3
+        run: python3 tests/program_requirements_hand_filed_s811_test.py
       # Named gaps (S680; Sam, 2026-11-17: collect with gaps noted and confidence scores): the gap and its
       # scores, the census counting the row collected, the guarded SQL. Pure stdlib.
       - name: Named gaps (collected with the gap named, scored, counted collected)
@@ -3470,6 +3480,7 @@ jobs:
           python3 tests/row_audit_subject_outlier_test.py
           python3 tests/row_audit_top_source_score_test.py
           python3 tests/row_audit_zero_members_test.py
+          python3 tests/card_descriptions_carry_test.py
           python3 tests/coci_flags_test.py
           python3 tests/coci_topics_not_applicable_test.py
           python3 kb/_not_applicable_rule.py
