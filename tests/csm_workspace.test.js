@@ -426,7 +426,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     const h = setup({ signedIn: true });
     const R = h.root;
     check("5f1: the page reads Funding Follow-up Dashboard, and its address is still the tab's own",
-      /^(◆ )?Funding Follow-up Dashboard$/.test(flat(R.querySelector("header h1"))) && !/CSM Workspace/.test(flat(R)) && /#csm-workspace/.test(FUND));
+      flat(R.querySelector("header h1")) === "Funding Follow-up Dashboard" && !/CSM Workspace/.test(flat(R)) && /#csm-workspace/.test(FUND));
     check("5f2: the Action center heading and the four-column board are gone; the metrics and the menu carry every count",
       !/Action center/.test(flat(R)) && !R.querySelector(".board") && !R.querySelector("[data-stage]") && !/Where the \d+ stand/.test(flat(R)) &&
       R.querySelectorAll("header .metric").length === 7 && R.querySelectorAll("#cw-view option").length === 12);
