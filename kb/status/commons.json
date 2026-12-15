@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T04:08:34Z",
+ "written_at": "2026-12-15T04:20:15Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3359,
+     "n": 3419,
      "of": 6259,
-     "words": "titles carry a review stamp, counting 64 titles MAP carries with no entry yet; 3,126 credentials, 2,778 of 3,532 records stamped",
+     "words": "titles carry a review stamp, counting 4 titles MAP carries with no entry yet; 3,130 credentials, 2,799 of 3,553 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-15T04:08:16Z",
+    "at": "2026-12-15T04:10:35Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6195,
-    "backlog": 64,
-    "stamped": 3359,
+    "titles": 6255,
+    "backlog": 4,
+    "stamped": 3419,
     "person": 1568,
-    "cohort": 1791,
-    "credentials": 3126,
+    "cohort": 1851,
+    "credentials": 3130,
     "confirmed": 1568,
-    "records": 3532,
-    "records_stamped": 2778,
+    "records": 3553,
+    "records_stamped": 2799,
     "saved_at": "2026-12-15T04:08:16Z",
-    "fold_at": "2026-12-15T03:41:19Z",
+    "fold_at": "2026-12-15T04:10:35Z",
     "map_titles": 5885,
-    "unclassified": 64,
+    "unclassified": 4,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-15T03:49:07+00:00",
+    "at": "2026-12-15T04:16:53+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-15T03:41:15Z",
+    "at": "2026-12-15T04:10:30Z",
     "every_hours": 24
    },
    "facts": {
@@ -857,12 +857,12 @@
     {
      "name": "classifier",
      "placed": 1226,
-     "untouched": 996,
+     "untouched": 1053,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 160,
+     "left": 103,
      "looked": 51
     },
     {
@@ -890,12 +890,12 @@
     {
      "name": "high-school-rop",
      "placed": 88,
-     "untouched": 58,
+     "untouched": 61,
      "kept": 20,
      "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
-     "left": 5,
+     "left": 2,
      "looked": 25
     },
     {
@@ -945,12 +945,12 @@
    ],
    "total": {
     "placed": 1841,
-    "untouched": 1540,
+    "untouched": 1600,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 166,
+    "left": 106,
     "looked": 111
    }
   },
@@ -1119,7 +1119,7 @@
   "at": "2026-12-14T01:08:25Z"
  },
  "credential_list": {
-  "of": 3126,
+  "of": 3130,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1127,7 +1127,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-15T03:42:52+00:00",
+  "at": "2026-12-15T04:11:57+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

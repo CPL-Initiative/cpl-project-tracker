@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-15T03:27:35.301Z",
+  "scraped_at": "2026-12-15T03:58:42.522Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -154,8 +154,8 @@
         {
           "college": "San Diego Miramar College",
           "students": 3640,
-          "units": 13244.699999999993,
-          "avgUnits": 3.6386538461538445,
+          "units": 13244.699999999995,
+          "avgUnits": 3.638653846153845,
           "transcriptionRate": 47.6,
           "avgTranscribed": 1.7315109890109892,
           "criteriaMetCount": 3,
@@ -1722,6 +1722,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Palomar College",
+          "students": 0,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 0,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "California State University Los Angeles",
           "students": 0,
           "units": 0,
@@ -1738,21 +1753,6 @@
         },
         {
           "college": "Lake Tahoe Community College",
-          "students": 0,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 0,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,

@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-15T04:08:23Z",
+ "written_at": "2026-12-15T04:17:39Z",
  "sources": {
   "procedures_run": "2026-12-15T04:08:06Z",
-  "suggestions": "2026-12-15T02:11:06Z",
-  "statewide": "2026-12-15T03:26:38",
-  "audit": "2026-12-15T03:49:20+00:00",
+  "suggestions": "2026-12-15T04:17:29Z",
+  "statewide": "2026-12-15T03:57:48",
+  "audit": "2026-12-15T04:17:05+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-15T04:08:20Z",
+   "at": "2026-12-15T04:17:34Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
-   "n": 6195,
+   "n": 6255,
    "of": 6259,
-   "waiting": 64
+   "waiting": 4
   },
   "aligned": {
    "n": 3,
@@ -376,6 +376,7 @@
   "National Academy of Sports Medicine (NASM)",
   "National Association of Landscape Professionals (NALP)",
   "National Association of Safety Professionals",
+  "National Association of Underwater Instructors (NAUI)",
   "National Board for Certification in Occupational Therapy (NBCOT)",
   "National Center for Construction Education and Research (NCCER)",
   "National Elevator Industry Educational Program (NEIEP)",
@@ -532,7 +533,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3352,
+  "of": 3351,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {

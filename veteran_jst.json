@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-15T03:27:35.748594+00:00",
+  "scraped_at": "2026-12-15T03:58:42.933798+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -575,6 +575,11 @@
       "jst": 0,
       "star": false
     },
+    "Palomar College": {
+      "vets": 1091,
+      "jst": 0,
+      "star": false
+    },
     "California State University Los Angeles": {
       "vets": 0,
       "jst": 0,
@@ -582,11 +587,6 @@
     },
     "Lake Tahoe Community College": {
       "vets": 57,
-      "jst": 0,
-      "star": false
-    },
-    "Palomar College": {
-      "vets": 1091,
       "jst": 0,
       "star": false
     }
