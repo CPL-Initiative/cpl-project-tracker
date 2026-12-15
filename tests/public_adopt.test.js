@@ -529,6 +529,8 @@ function pick(d, id, key, on) {
     !/class="hero-slide[ "]/.test(PAGE) && /<div class="hero-slides" id="ad-hero-slides" aria-hidden="true"><\/div>/.test(PAGE) && /id="ad-hero-pause"/.test(PAGE)
     && /<script src="\.\.\/story_hero\.js"><\/script>\s*<script src="\.\/adopt\.js"><\/script>/.test(PAGE)
     && /SH\.mount\(\{\s*dir: "\.\.\/my-cpl-story\/", photo: "#ad-hero-slides"/.test(AJS) && AJS.indexOf("var FRAME") === -1);
+  check("Clear all filters sits on the hero's glow, so it takes the hero's link color (3.05:1 in Dark with --link)",
+    /\.sel-row #ad-clear-top \{[^}]*color: var\(--hero-link\)/.test(PAGE) && /--hero-link: var\(--title\)/.test(PAGE));
   check("in the a11y sweep, four targets", /"public-adopt"/.test(fs.readFileSync("a11y.config.js", "utf8")) && /"public-adopt-list"/.test(fs.readFileSync("a11y.config.js", "utf8")));
   const wf = fs.readFileSync(".github/workflows/daily-dashboard.yml", "utf8");
   check("the daily run builds the data and the analysis", /kb\/_build_adopt_page\.py/.test(wf) && /kb\/_build_adopt_align\.py/.test(wf) && /adopt_more\.json/.test(wf) && /adopt_align\.json/.test(wf) && /adopt_ai\.json/.test(wf));
