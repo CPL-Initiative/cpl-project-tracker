@@ -2034,28 +2034,113 @@
   // call to library-revise-draft (plan, part, assemble and a revision); the function stores them on the record's regen,
   // so a later redraft starts from what the record says.
   var QUIZ_SECTION_ID = "h-take-a-quiz";
+  // Keep the document's quiz (quiz_keep) and Based on (based_on, a Library piece's id) join them (Sam, 2026-12-15): the
+  // quiz is one choice of three, Keep the document's quiz, Write a new quiz or No quiz.
   function savedFlags(r) {
     var g = (r && r.regen) || {}, b = (r && r.brief) || {};
-    return { quiz: g.quiz === true || b.quiz === true, as_written: g.as_written === true || b.as_written === true };
+    var keep = g.quiz_keep === true || b.quiz_keep === true;
+    return { quiz: !keep && (g.quiz === true || b.quiz === true), quiz_keep: keep, as_written: g.as_written === true || b.as_written === true,
+      based_on: g.based_on || b.based_on || null };
   }
   function flagsFor(r) {
     var id = r && r.id, q = id && document.getElementById("dn-quiz-" + id), a = id && document.getElementById("dn-asis-" + id);
+    var k = id && document.getElementById("dn-quizkeep-" + id), bo = id && document.getElementById("dn-based-" + id);
     var f = (id && state.reqFlags[id]) || savedFlags(r);
-    return { quiz: q ? !!q.checked : !!f.quiz, as_written: a ? !!a.checked : !!f.as_written };
+    var keep = k ? !!k.checked : !!f.quiz_keep;
+    return { quiz: !keep && (q ? !!q.checked : !!f.quiz), quiz_keep: keep, as_written: a ? !!a.checked : !!f.as_written,
+      based_on: bo ? (bo.value || null) : (f.based_on || null) };
   }
   function flagBoxes(r) {
     var f = state.reqFlags[r.id] || savedFlags(r), id = esc(r.id);
     if (state.drafting === r.id || (state.draftJob && state.draftJob.id === r.id))
-      return '<p class="lib-line lib-flagwords">Keep the document\'s words as written: ' + (f.as_written ? "Yes" : "No") + " \u00b7 Include a quiz: " + (f.quiz ? "Yes" : "No") + "</p>";
+      return '<p class="lib-line lib-flagwords">Keep the document\'s words as written: ' + (f.as_written ? "Yes" : "No") + " \u00b7 Include a quiz: " + (f.quiz ? "Yes" : "No") +
+        (f.quiz_keep ? " \u00b7 Keep the document's quiz: Yes" : "") + (f.based_on && byId(f.based_on) ? " \u00b7 Based on: " + esc(byId(f.based_on).title) : "") + "</p>";
     return '<div class="lib-flagboxes">' +
       '<label class="lib-check" for="dn-quiz-' + id + '"><input type="checkbox" id="dn-quiz-' + id + '" data-reqflag="' + id + '"' + (f.quiz ? " checked" : "") + "> Include a quiz</label>" +
       '<span class="lib-hint">Claude writes a short Take a Quiz section at the end, drawn from the page itself.</span>' +
       '<label class="lib-check" for="dn-asis-' + id + '"><input type="checkbox" id="dn-asis-' + id + '" data-reqflag="' + id + '"' + (f.as_written ? " checked" : "") + "> Keep the document's words as written</label>" +
       '<span class="lib-hint">For contracts, regulations, memos and anything quoted: Claude adds only headings, the contents list and accessibility fixes.</span></div>';
   }
+  var REVISE_DRAFT = "Revise the draft";
   function makeDraftForm(r) {
-    return '<form data-draftnowform="' + esc(r.id) + '">' + flagBoxes(r) + nameOrField("dn-by-", r.id) +
-      '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + MAKE_DRAFT + "</button></form>";
+    var first = isNewPiece(r) && !regenState(r) && state.drafting !== r.id && !(state.draftJob && state.draftJob.id === r.id);
+    return '<form data-draftnowform="' + esc(r.id) + '"' + (first ? ' class="lib-sbform"' : "") + ">" + (first ? draftSettings(r) : flagBoxes(r)) + nameOrField("dn-by-", r.id) +
+      '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (isNewPiece(r) ? MAKE_DRAFT : REVISE_DRAFT) + "</button></form>";
+  }
+  // Every choice for a new piece's first draft, once, in its sidebar above Make the draft (Sam, 2026-12-15: "it might
+  // make sense to put all the choices needed to draft a new doc into the side bar. Many of the choices are repeated but
+  // don't carry over"; the mock he approved the same day). Start asks only for the file, the title, the name and the
+  // instructions; what is set here is what the draft uses, saved on the record when Make the draft is pressed.
+  function draftSettings(r) {
+    var id = esc(r.id), b = r.brief || {}, f = state.reqFlags[r.id] || savedFlags(r);
+    var qm = f.quiz_keep ? "keep" : f.quiz ? "new" : "none";
+    var radio = function (v, rid, label, hint) {
+      return '<label class="lib-check" for="' + rid + id + '"><input type="radio" name="dn-quizmode-' + id + '" id="' + rid + id + '" value="' + v + '" data-reqflag="' + id + '"' +
+        (qm === v ? " checked" : "") + "> " + esc(label) + "</label>" + (hint ? '<span class="lib-hint">' + esc(hint) + "</span>" : "");
+    };
+    var models = pieceLabels().filter(function (x) { return x.id !== r.id; });
+    var based = '<div class="lib-field wide"><label for="dn-based-' + id + '">Based on</label><select id="dn-based-' + id + '" data-reqflag="' + id + '" aria-describedby="dn-based-h-' + id + '">' +
+      opt("", "No model: the Library's own look", f.based_on || "") + models.map(function (x) { return opt(x.id, x.label, f.based_on || ""); }).join("") + "</select>" +
+      '<span class="lib-hint" id="dn-based-h-' + id + '">Claude follows the chosen piece\'s sections, their order and its look; the words still come from your documents. Templates are listed first.</span></div>';
+    var held = state.sbPub && Object.prototype.hasOwnProperty.call(state.sbPub, r.id) ? state.sbPub[r.id] : null;
+    var answered = !!b.public_answered, pubYes = held === true || (held === null && answered && !teamOnly(r)), pubNo = held === false || (held === null && answered && teamOnly(r));
+    var pub = lockReady() ? '<fieldset class="lib-uses lib-lockq" id="dn-pubq-' + id + '"><legend>' + esc(LOCK_Q) + ' <span class="lib-hint">(required)</span></legend>' +
+      '<label class="lib-check" for="dn-pubyes-' + id + '"><input type="radio" name="dn-pub-' + id + '" id="dn-pubyes-' + id + '" value="yes"' + (pubYes ? " checked" : "") + "> Yes</label>" +
+      '<label class="lib-check" for="dn-pubno-' + id + '"><input type="radio" name="dn-pub-' + id + '" id="dn-pubno-' + id + '" value="no"' + (pubNo ? " checked" : "") + "> No, keep it team only</label></fieldset>" : "";
+    var kinds = [["visual", "Visual (a page opened in a browser)"], ["deck", "Deck"], ["spreadsheet", "Spreadsheet"], ["film", "Video"], ["document", "Document (Word, PDF)"]];
+    if (r.kind === "keep") kinds.push(["keep", "Keep the original file type"]);
+    return '<fieldset class="lib-uses lib-startflags" id="dn-choices-' + id + '"><legend>Before the draft</legend>' +
+        '<label class="lib-check" for="dn-asis-' + id + '"><input type="checkbox" id="dn-asis-' + id + '" data-reqflag="' + id + '"' + (f.as_written ? " checked" : "") + "> Keep the document's words as written</label>" +
+        '<span class="lib-hint">For a module, contract, regulation, memo or anything quoted: Claude adds only headings, the contents list and accessibility fixes.</span></fieldset>' +
+      '<fieldset class="lib-uses" id="dn-quizq-' + id + '"><legend>Quiz</legend>' +
+        radio("keep", "dn-quizkeep-", "Keep the document's quiz", "Its questions and answers word for word, made clickable and accessible.") +
+        radio("new", "dn-quiz-", "Write a new quiz", "Claude writes a short Take a Quiz section from the page, in place of any quiz the document has.") +
+        radio("none", "dn-quiznone-", "No quiz", "") + "</fieldset>" +
+      based + pub +
+      '<div class="lib-grid">' + forFields("sb", r, "Made for") +
+        '<div class="lib-field"><label for="sb-seen">Seen by</label><select id="sb-seen">' + seenOptions(r.seen_by || "team") + "</select></div>" +
+        '<div class="lib-field"><label for="sb-kind">Kind</label><select id="sb-kind">' + kinds.map(function (k) { return opt(k[0], k[1], r.kind || "visual"); }).join("") + "</select></div>" +
+        '<div class="lib-field"><label for="sb-project">Group</label>' + groupInput("sb", r.project || "") + "</div></div>" +
+      '<details class="lib-more" id="sb-more"' + (state.sbMoreOpen ? " open" : "") + '><summary>More about it (optional): occasion, needed by, made by, data and sources, length or style</summary><div class="lib-grid">' +
+        '<div class="lib-field"><label for="sb-occasion">Occasion</label><input id="sb-occasion" type="text" value="' + esc(r.occasion || "") + '" placeholder="Vision 2030 Noncredit Summit"></div>' +
+        '<div class="lib-field"><label for="sb-due">Needed by</label><input id="sb-due" type="text" value="' + esc(b.due || "") + '" placeholder="The week of the summit"></div>' +
+        '<div class="lib-field"><label for="sb-madeby">Made by</label>' + madeByInput("sb", r.made_by || "") + "</div>" +
+        '<div class="lib-field wide"><label for="sb-sources">Data and sources</label><input id="sb-sources" type="text" value="' + esc(b.sources || "") + '" placeholder="live_metrics.json, the funding model, last year\'s deck"></div>' +
+        '<div class="lib-field wide"><label for="sb-shape">Length or style</label><input id="sb-shape" type="text" value="' + esc(b.shape || "") + '"></div></div></details>' +
+      '<div class="lib-field wide"><label for="sb-say">Instructions</label><textarea id="sb-say" rows="3" aria-describedby="sb-say-h">' + esc(b.say || "") + "</textarea>" +
+        '<span class="lib-hint" id="sb-say-h">What you typed at Start, carried over. Change it here.</span></div>';
+  }
+  // Make the draft on the first draft: the choices go on the record (one PATCH, under the name of whoever presses it),
+  // then the draft starts with them.
+  function saveSettingsThenDraft(id) {
+    var r = byId(id);
+    if (!r) return;
+    var g = function (k) { var n = document.getElementById(k); return n ? n.value.trim() : ""; };
+    var n = document.getElementById("dn-by-" + id), by = (n ? n.value.trim() : "") || storedAuthor();
+    var focus = function (k) { var x = document.getElementById(k); if (x) x.focus(); };
+    if (!by) { sayOn(id, "Add your name, so the record says who asked for the draft.", true); render(); focus("dn-by-" + id); return; }
+    var pubPick = document.querySelector('input[name="dn-pub-' + id + '"]:checked');
+    if (lockReady() && !pubPick) { sayOn(id, "Answer " + LOCK_Q + " with Yes or No.", true); render(); focus("dn-pubyes-" + id); return; }
+    var madeFor = readFor("sb"), fp = forProblem(madeFor);
+    // The system is the Chancellor's Office, never a college (Sam, 2026-12-12), here as at Start.
+    if (madeFor.for_kind === "college" && isSystemName(madeFor.for_name)) madeFor = { for_kind: "co", for_category: null, for_name: madeFor.for_name };
+    if (fp) { sayOn(id, fp, true); render(); return; }
+    var say = g("sb-say");
+    if (!say && !canDraftNew(Object.assign({}, r, { brief: {} }))) { sayOn(id, "Say in Instructions what the piece must say.", true); render(); focus("sb-say"); return; }
+    var flags = flagsFor(r);
+    state.reqFlags[id] = flags;
+    var brief = Object.assign({}, r.brief || {}, { say: say || null, quiz: flags.quiz, quiz_keep: flags.quiz_keep, as_written: flags.as_written,
+      based_on: flags.based_on, public_answered: !!pubPick, due: g("sb-due") || null, sources: g("sb-sources") || null, shape: g("sb-shape") || null });
+    var body = { kind: g("sb-kind") || r.kind, seen_by: g("sb-seen") || r.seen_by || "team", occasion: g("sb-occasion") || null,
+      for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
+      made_by: (g("sb-madeby") || r.made_by || by).slice(0, 300), project: g("sb-project") ? g("sb-project").slice(0, 200) : null, brief: brief, updated_by: by };
+    if (pubPick) body.public_allowed = pubPick.value === "yes";
+    rememberAuthor(by);
+    state.busy = true; render();
+    write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body })
+      .then(function () { state.busy = false; return load(); })
+      .then(function () { return draftNow(id, by); })
+      .catch(function (e) { state.busy = false; sayOn(id, e.message, true); render(); });
   }
   // Other ways to make it: the session route, kept behind one word (Sam, #4456). Closed where Make the draft works,
   // open where it cannot (a SharePoint-only or link-only source, or no public copy to revise); a press flips it.
@@ -2091,7 +2176,7 @@
     var h = headers({ "Content-Type": "application/json" }), tok = reviewerToken();
     if (tok && !teamPhrase()) h.Authorization = "Bearer " + tok;
     state.busy = true; state.drafting = id; state.retryFor = null; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ". This takes about a minute.")); render(); focusState(id);
-    var run = isNewPiece(r) ? draftInParts(id, by, h, flags) : window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by, quiz: flags.quiz, as_written: flags.as_written }) })
+    var run = isNewPiece(r) ? draftInParts(id, by, h, flags) : window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by, quiz: flags.quiz, as_written: flags.as_written, quiz_keep: !!flags.quiz_keep, based_on: flags.based_on || null }) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
     return run
       .then(function (o) {
@@ -2114,7 +2199,7 @@
     var job = state.draftJob = { id: id, phase: "plan", total: 0, done: 0, started: Date.now(), partMs: [] };
     flags = flags || { quiz: false, as_written: false };
     function post(extra) {
-      var payload = { id: id, by: by, quiz: !!flags.quiz, as_written: !!flags.as_written };
+      var payload = { id: id, by: by, quiz: !!flags.quiz, as_written: !!flags.as_written, quiz_keep: !!flags.quiz_keep, based_on: flags.based_on || null };
       Object.keys(extra).forEach(function (k) { payload[k] = extra[k]; });
       return window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify(payload) })
         .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
@@ -2819,9 +2904,9 @@
     if (r.remediation === "in_remediation" && !r.url) next.push(resumeBtn(r));
     else if (!rs && r.refresh_note) {
       line = esc("Changes to make: " + r.refresh_note);
-      next.push(word("data-revise", r.id, REDRAFT, true, r.title), requestWord(r, false));
+      next.push(reviseBtn(r), requestWord(r, false));
     } else if (!rs) {
-      next.push(word("data-revise", r.id, REDRAFT, true, r.title));
+      next.push(reviseBtn(r));
     } else if (rs === "waiting") {
       line = regenWords(r);
       var here = canDraftHere(r);
@@ -2942,7 +3027,7 @@
       (by && !state.cbName
         ? '<p class="why">as ' + esc(by) + ' <button type="button" class="lib-word" data-cbname="' + esc(r.id) + '">change</button></p>'
         : '<div class="lib-field"><label for="cb-by-' + esc(r.id) + '">Your name</label><input id="cb-by-' + esc(r.id) + '" type="text" required autocomplete="name" value="' + esc(by) + '"></div>') +
-      '<div class="lib-next"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (here ? MAKE_DRAFT : "Save the request") + "</button>" +
+      '<div class="lib-next"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (here ? (isNew ? MAKE_DRAFT : REVISE_DRAFT) : "Save the request") + "</button>" +
       (mode === "more" ? word("data-startover", r.id, "Start over from " + (isNew ? "the brief" : pv ? "Version " + pv : "the public copy")) : "") +
       word("data-cboxcancel", r.id, "Cancel") + "</div>" +
       '<p class="why">' + esc(note) + "</p></form>";
@@ -3295,7 +3380,7 @@
       if (rs === "waiting" && canDraftHere(r)) {
         html += '<form class="lib-inline" data-draftnowform="' + esc(r.id) + '"><label for="dn-by-' + esc(r.id) + '">Your name</label>' +
           '<input id="dn-by-' + esc(r.id) + '" type="text" required value="' + esc(storedAuthor()) + '">' +
-          '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + MAKE_DRAFT + "</button></form>" +
+          '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + REVISE_DRAFT + "</button></form>" +
           '<p class="lib-hint">Makes the draft right here, onto the public page, in about a minute. The public copy stays until someone presses Replace the public copy' +
           (g0Replace(r) ? ", except that this request asked to replace it at once." : ".") + "</p>";
       }
@@ -4608,12 +4693,13 @@
     }
     var focus = function (id) { render(); var n = document.getElementById(id); if (n) n.focus(); };
     if (!f.by) { sayPanel("Add your name, so the request says who asked for it."); focus("ls-by"); return; }
-    // The team-only lock: a real answer, Yes or No, before anything is saved.
+    // The team-only lock: a real answer, Yes or No. A new piece answers it in its sidebar, before Make the draft; a
+    // college's CPL Opportunity pair is made from Start, so it answers it in Start's fold.
     var pubPick = document.querySelector('input[name="lsp-pub"]:checked');
     if (pubPick) state.startPub = pubPick.value === "yes";
     var lockOn = lockReady();
-    if (lockOn && typeof state.startPub !== "boolean") { sayPanel("Answer " + LOCK_Q + " with Yes or No."); focus("lsp-yes"); return; }
-    var lock = lockOn ? { public_allowed: state.startPub, updated_by: f.by } : { updated_by: f.by };
+    var pairAsk = function () { if (lockOn && typeof state.startPub !== "boolean") { sayPanel("Answer " + LOCK_Q + " with Yes or No."); focus("lsp-yes"); return true; } return false; };
+    var lock = lockOn && typeof state.startPub === "boolean" ? { public_allowed: state.startPub, updated_by: f.by } : { updated_by: f.by };
     if (fp) { sayPanel(fp); render(); return; }
     // A college visual is its CPL Opportunity pair only when it carries no working title of its own, or the pair's
     // own title; a piece with its own title (Foothill's Sheet Metal CPL Opportunities, 2026-11-18) is a separate piece
@@ -4624,6 +4710,7 @@
     // 2026-12-12) or a name MAP does not know, it is a piece of its own, which asks for its working title.
     if (f.kind === "visual" && madeFor.for_kind === "college" && !separate && !startDocs(srcs) && pairCollege(madeFor.for_name) &&
         (!f.title || isPairTitle(f.title, madeFor.for_name))) {
+      if (pairAsk()) return;
       rememberAuthor(f.by); makePair(madeFor.for_name, f.occasion, f.by, lock); return;
     }
     if (!f.title && f.kind === "visual" && madeFor.for_kind === "college" && !separate && !startDocs(srcs) && !pairCollege(madeFor.for_name)) {
@@ -4641,8 +4728,7 @@
     var srcErr = takeSource("ls", f.by);
     if (srcErr) { sayPanel(srcErr); render(); return; }
     rememberAuthor(f.by);
-    var flags = readStartFlags();
-    var brief = { say: f.say, requested_by: f.by, requested_on: today(), quiz: flags.quiz, as_written: flags.as_written };
+    var brief = { say: f.say, requested_by: f.by, requested_on: today() };
     if (f.sources) brief.sources = f.sources;
     if (f.shape) brief.shape = f.shape;
     if (f.due) brief.due = f.due;
@@ -4652,18 +4738,16 @@
       for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
       // Made by (item 9) and Group (item 11): typed, or whoever asked for it as the maker.
       made_by: (f.made_by || f.by).slice(0, 300), project: f.project ? f.project.slice(0, 200) : null,
-      sources: state.src.ls || [],
-      // The team-only lock's answer and who gave it (the trigger stamps who and when from updated_by).
-      public_allowed: lock.public_allowed, updated_by: lock.updated_by
+      sources: state.src.ls || [], updated_by: f.by
     } }).then(function (saved) {
       var row = Array.isArray(saved) ? saved[0] : saved;
       var id = row && row.id;
-      if (id) { state.briefShown[id] = true; state.reqFlags[id] = flags; }
+      if (id) state.briefShown[id] = true;
       // Start's box folds once the piece is saved, so the eye goes to its card in the sidebar (Sam, 2026-12-15).
       state.boxOpen = false;
       var held = state.pics.ls; state.pics.ls = [];
       if (id && held.length) savePictures(id, held, f.by).then(function (n) { if (n) { sayOn(id, picsWord(n) + " found in the document: Claude places each under the steps it shows."); render(); } });
-      say("Requested: " + f.title + " (" + (KIND[f.kind] || f.kind) + "). " + (note ? note + " " : "") + "Claude starts drafting it on its card now; Copy the brief still hands it to a session.");
+      say("Requested: " + f.title + " (" + (KIND[f.kind] || f.kind) + "). " + (note ? note + " " : "") + "Set its choices in the sidebar, then press Make the draft.");
       // The panel empties for the next piece (render restores typed values, so the fields are cleared first).
       Array.prototype.forEach.call(document.querySelectorAll("[id^='ls-'], #lc-instr, #lc-link"), function (n) { if (n.tagName !== "DETAILS" && n.id !== "ls-by") n.value = n.tagName === "SELECT" ? (n.id === "ls-seen" ? "team" : "") : ""; });
       state.pick = null; state.use = null; state.useChosen = null; state.titleFill = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false; state.startPub = null; state.startFlags = null;
@@ -4677,10 +4761,14 @@
   function draftOnStart(id, by, note) {
     var r = byId(id);
     if (!r || !isNewPiece(r) || !canDraftNew(r)) { goToBrief(id); return; }
-    say("");
+    // Start opens the piece's sidebar at its choices and drafts nothing (Sam, 2026-12-15, the sidebar mock: "Pressing
+    // Start saves the piece as Requested and opens its sidebar"); Make the draft at the sidebar's foot starts it. This
+    // replaces Start drafting at once (Sam, 2026-11-18).
     if (state.view === "list") openInList(id); else state.open[id] = true;
+    sayOn(id, "Requested: " + r.title + "." + (note ? " " + note : "") + " Set its choices here, then press Make the draft.");
     render();
-    return draftNow(id, by, "Requested: " + r.title + "." + (note ? " " + note : ""));
+    var first = document.getElementById("dn-asis-" + id);
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e0) { first.focus(); } }
   }
   function goToBrief(id) {
     var btn = document.querySelector('[data-brief="' + id + '"]');
@@ -4753,42 +4841,24 @@
   // The request's two choices asked at Start (Sam, 2026-12-15: "these need to be choices made before clicking start"),
   // beside Can it go in the Public Library?, so the draft that starts on Start already has them. They go on the record's
   // brief (savedFlags reads brief.quiz and brief.as_written) and into state.reqFlags for the draft Start begins.
-  function startFlagsHtml() {
-    var f = state.startFlags || {};
-    return '<fieldset class="lib-uses lib-startflags" id="lsf-q"><legend>Before the draft</legend>' +
-      '<label class="lib-check" for="lsf-asis"><input type="checkbox" id="lsf-asis"' + (f.as_written ? " checked" : "") + "> Keep the document's words as written</label>" +
-      '<span class="lib-hint">For a module, contract, regulation, memo or anything quoted: Claude puts the document in the Library\'s view and adds only headings, the contents list and accessibility fixes.</span>' +
-      '<label class="lib-check" for="lsf-quiz"><input type="checkbox" id="lsf-quiz"' + (f.quiz ? " checked" : "") + "> Include a quiz</label>" +
-      '<span class="lib-hint">Claude writes a short Take a Quiz section at the end, drawn from the page itself.</span></fieldset>';
-  }
-  function readStartFlags() {
-    var q = document.getElementById("lsf-quiz"), a = document.getElementById("lsf-asis");
-    var f = state.startFlags || {};
-    return { quiz: q ? !!q.checked : !!f.quiz, as_written: a ? !!a.checked : !!f.as_written };
-  }
-
   /* A new piece's fields, in the panel itself (Sam, 2026-11-06: "it opens up a secondary view and process after clicking
      start. need to simplify and clean this up"): the working title and who asks, with the rest of what the old second
      form asked folded under More about it, every field optional. Start saves the record; nothing opens after it. */
   function newFields() {
     var f = state.newMore || {};
+    // Start asks only for the file, the working title, the name and the instructions (Sam, 2026-12-15, the sidebar mock):
+    // every other choice is in the new piece's sidebar, above Make the draft. One fold stays: a college's CPL
+    // Opportunity page and workbook, made from MAP's data with no document, which is made from Start itself.
     return '<div class="lib-grid">' +
       '<div class="lib-field wide"><label for="ls-title">Working title</label><input id="ls-title" type="text" required placeholder="What colleges can expect from the 2026-27 funding" value="' + esc(state.titleFill || "") + '"></div>' +
-      '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' + startLockHtml() + startFlagsHtml() +
-      '<details class="lib-more" id="ls-more"' + (state.moreOpen || state.forPick.ls ? " open" : "") + '><summary>More about it (optional)</summary><div class="lib-grid">' +
-      '<div class="lib-field"><label for="ls-kind">Kind</label><select id="ls-kind">' + opt("", "From the instructions", f.kind) + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) +
-      opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) +
-      (state.pick && state.pick.file ? opt("keep", "Keep the original file type", f.kind) : "") + "</select></div>" +
-      '<div class="lib-field"><label for="ls-occasion">Occasion</label><input id="ls-occasion" type="text" placeholder="Vision 2030 Noncredit Summit"></div>' +
-      forFields("ls", {}) +
-      '<div class="lib-field"><label for="ls-due">Needed by</label><input id="ls-due" type="text" placeholder="The week of the summit"></div>' +
-      // Seen by (item 14), labeled for what it is: this box read For, beside Made for and For (item 9's confusion).
-      '<div class="lib-field"><label for="ls-seen">Seen by</label><select id="ls-seen">' + seenOptions("team") + "</select></div>" +
-      '<div class="lib-field"><label for="ls-madeby">Made by</label>' + madeByInput("ls", "") + "</div>" +
-      '<div class="lib-field wide"><label for="ls-project">Group</label>' + groupInput("ls", "") + "</div>" +
-      '<div class="lib-field wide"><label for="ls-sources">Data and sources</label><input id="ls-sources" type="text" placeholder="live_metrics.json, the funding model, last year\'s deck"></div>' +
-      '<div class="lib-field wide"><label for="ls-shape">Length, template or style</label><input id="ls-shape" type="text" placeholder="From the kind: a deck on the CO template with a speaker script; a memo in the CO styles"></div>' +
-      sourcesFields("ls") + "</div></details>";
+      '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div>' +
+      // A dropped file keeps Kind at Start: Keep the original file type remediates the file here, in this browser.
+      (state.pick && state.pick.file ? '<div class="lib-field"><label for="ls-kind">Kind</label><select id="ls-kind">' + opt("", "From the instructions", f.kind) +
+        opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) + opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) +
+        opt("document", "Document (Word, PDF)", f.kind) + opt("keep", "Keep the original file type", f.kind) + "</select></div>" : "") + "</div>" +
+      (state.pick ? "" : '<details class="lib-more" id="ls-more"' + (state.moreOpen || state.forPick.ls ? " open" : "") + '><summary>A college\'s CPL Opportunity page (no document)</summary>' +
+        '<p class="lib-hint">Pick A specific college and its name from MAP\'s list, and leave the working title empty: Start makes its CPL Opportunity page and workbook from MAP\'s data.</p>' +
+        '<div class="lib-grid">' + forFields("ls", {}) + '<div class="lib-field"><label for="ls-occasion">Occasion</label><input id="ls-occasion" type="text" placeholder="CSM meeting"></div></div>' + startLockHtml() + "</details>");
   }
 
   // Copy the request, beside Edit on any record with changes to make; once
@@ -5197,7 +5267,9 @@
   // stays above it, another Open swaps what it shows, and Close puts the list back in full. Open full page lays a
   // taller bar (about 90%) on top of it, never a new browser tab. Copy link copies the address this tab already opens
   // for the view (viewFromHash), not a new route.
-  var REDRAFT = "Ask a session to redraft";
+  // A published piece's one way in to change it (Sam, 2026-12-15: "it wasn't clear when showing her how to edit a page
+  // after it has been drafted and published"): Edit this page, the filled button at the top of its card in the sidebar.
+  var REDRAFT = "Edit this page";
   var FIND_PLACEHOLDER = "Find a document, or drop a file";
   var COPY_TOAST = "Link copied to clipboard";
   var TEAM_NOTE = "Team only until published. People need the phrase to open it.";
@@ -6783,10 +6855,11 @@
       if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
       // The Start form's team-only question, kept for the visit so a repaint shows the answer given.
       if (e.target.name === "lsp-pub") { state.startPub = e.target.value === "yes"; return; }
+      // The sidebar's answer to it, kept for the visit the same way.
+      if (/^dn-pub-/.test(e.target.name || "")) { (state.sbPub = state.sbPub || {})[e.target.name.slice(7)] = e.target.value === "yes"; return; }
       // Include a quiz and Keep the document's words as written, kept for the visit so a repaint shows them as ticked.
       var rf0 = e.target.getAttribute && e.target.getAttribute("data-reqflag");
       if (rf0) { var rr0 = byId(rf0); if (rr0) state.reqFlags[rf0] = flagsFor(rr0); return; }
-      if (e.target && (e.target.id === "lsf-quiz" || e.target.id === "lsf-asis")) { state.startFlags = readStartFlags(); return; }
       if (e.target.id === "le-knowledge") {
         var kbRow = document.getElementById("le-kbnote-row"), kbIn = document.getElementById("le-kbnote");
         if (kbRow) kbRow.hidden = e.target.value !== "yes" && !(kbIn && kbIn.value);
@@ -6853,7 +6926,7 @@
         var k2 = e.target.getAttribute("data-remfix");
         state.rem.answers[k2] = { fix: e.target.checked }; state.rem.touched = true; paintProgress();
       }
-      else if (/^(la|ls|le)-forkind$/.test(e.target.id || "")) {
+      else if (/^(la|ls|le|sb)-forkind$/.test(e.target.id || "")) {
         // The type picked decides which fields follow it; repaint, keeping the caret's owner.
         var pfx = e.target.id.slice(0, 2);
         state.forPick[pfx] = e.target.value;
@@ -6892,7 +6965,10 @@
       else if ((v0 = e.target.getAttribute("data-barpubform"))) barPublish(v0);
       else if ((v0 = e.target.getAttribute("data-repform"))) submitReplace(v0);
       else if ((v0 = e.target.getAttribute("data-regenokform"))) approveRegen(v0, state.pubAsk && state.pubAsk.id === v0 ? "public" : "internal");
-      else if (e.target.getAttribute("data-draftnowform")) draftNow(e.target.getAttribute("data-draftnowform"));
+      else if (e.target.getAttribute("data-draftnowform")) {
+        var dnId = e.target.getAttribute("data-draftnowform");
+        if (e.target.classList.contains("lib-sbform")) saveSettingsThenDraft(dnId); else draftNow(dnId);
+      }
       else if (e.target.getAttribute("data-cboxform")) submitCardBox(e.target.getAttribute("data-cboxform"));
     });
     root.addEventListener("click", function (e) {

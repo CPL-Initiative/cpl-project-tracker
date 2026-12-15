@@ -205,8 +205,8 @@ function load(hash, opts) {
     !!c.doc.getElementById("lib-bar") && !!c.doc.getElementById("lib-tc-k2") && c.doc.querySelectorAll("#lib-t-k2").length === 1);
   check("Copy link from the Cards copies #library/cards", /#library\/cards$/.test(c.M._pageLink()));
 
-  // ── Ask a session to redraft ──
-  check("⭐ Revise reads Ask a session to redraft", /"Ask a session to redraft"/.test(SRC) && !/>Revise</.test(SRC));
+  // ── Edit this page ──
+  check("⭐ Revise reads Edit this page", /"Edit this page"/.test(SRC) && !/>Revise</.test(SRC));
 
   // ── First Light leaves #library uncovered ──
   const fn = FL.match(/function onCommons\(\) \{[\s\S]*?return (\/\^#\([^/]+\)\(\\\/\|\$\)\/)\.test/);

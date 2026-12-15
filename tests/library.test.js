@@ -418,18 +418,18 @@ block("(9)", function () {
     const vt = (m.w.document.getElementById("lib-d-a2") || {}).textContent || "";
     check("(9) a filed version shows the time it was filed (Sam's call 8)", /5 October 2026, 18:42 UTC/.test(vt), vt.slice(0, 400));
     const doc = m.w.document;
-    check("(9) ⭐ the panel holds a new piece's fields itself, the rest folded under More about it, and no second form",
-      !!doc.getElementById("ls-title") && doc.getElementById("ls-by").value === "Sam" && /More about it \(optional\)/.test((doc.querySelector("#ls-more > summary") || {}).textContent || "") && !doc.getElementById("lib-startform"));
-    doc.getElementById("ls-kind").value = "spreadsheet";
+    // Start asks only for the title, the name and the instructions (Sam, 2026-12-15, the sidebar mock); its one fold
+    // is a college's CPL Opportunity page, and every other choice is in the new piece's sidebar.
+    check("(9) ⭐ the panel holds a new piece's title and name, no More about it, and no second form",
+      !!doc.getElementById("ls-title") && doc.getElementById("ls-by").value === "Sam" && /CPL Opportunity page/.test((doc.querySelector("#ls-more > summary") || {}).textContent || "") &&
+      !doc.getElementById("ls-due") && !doc.getElementById("ls-seen") && !doc.getElementById("ls-project") && !doc.getElementById("lib-startform"));
+    check("(9) Start asks nothing about the quiz, the words or the Public Library", !doc.getElementById("lsf-quiz") && !doc.getElementById("lsf-asis") &&
+      !doc.querySelector("#ls-more ~ #lsp-q, .lib-panel > #lsp-q"));
     doc.getElementById("ls-title").value = "Summit table";
     go(m);
     check("(9) Start with no instructions writes nothing", writes.length === 0 && /say in Instructions what to make/.test(m.root.textContent));
-    check("(9) the typed title survives that repaint", doc.getElementById("ls-title").value === "Summit table" && doc.getElementById("ls-kind").value === "spreadsheet");
-    openStart(m, "Awards by college");
-    doc.getElementById("ls-due").value = "Friday";
-    check("(9) More about it takes documents to work from", !!doc.querySelector("#ls-more .lib-srcset") && !!doc.getElementById("ls-stext"));
-    doc.getElementById("ls-stitle").value = "EDD notice";
-    doc.getElementById("ls-stext").value = "Eight projects funded.";
+    check("(9) the typed title survives that repaint", doc.getElementById("ls-title").value === "Summit table");
+    openStart(m, "A spreadsheet of awards by college");
     go(m);
     return settle();
   }).then(function () {
@@ -437,11 +437,10 @@ block("(9)", function () {
     const b = w0.body.brief || {};
     check("(9) ⭐ Start POSTs one Requested record, with no second step", w0.init.method === "POST" && /\/rest\/v1\/cpl_library$/.test(w0.url) && w0.body.status === "requested", JSON.stringify(w0.body));
     check("(9) it has no file yet", w0.body.home === "not_filed" && w0.body.url === null);
-    check("(9) the brief keeps what it must say, the date needed, and who asked", b.say === "Awards by college" && b.due === "Friday" && b.requested_by === "Sam" && /^\d{4}-\d{2}-\d{2}$/.test(b.requested_on || ""), JSON.stringify(b));
-    check("(9) a spreadsheet is a kind", w0.body.kind === "spreadsheet");
-    check("(9) ⭐ a document typed but not yet added saves with the brief (a new visual from an uploaded document)",
-      Array.isArray(w0.body.sources) && w0.body.sources.length === 1 && w0.body.sources[0].title === "EDD notice" &&
-      w0.body.sources[0].text === "Eight projects funded." && w0.body.sources[0].url === null, JSON.stringify(w0.body.sources));
+    check("(9) the brief keeps what it must say and who asked", b.say === "A spreadsheet of awards by college" && b.requested_by === "Sam" && /^\d{4}-\d{2}-\d{2}$/.test(b.requested_on || ""), JSON.stringify(b));
+    check("(9) the kind reads from the instructions (a spreadsheet)", w0.body.kind === "spreadsheet", w0.body.kind);
+    check("(9) ⭐ Start saves no quiz, words-as-written or public answer: the sidebar asks them",
+      !("quiz" in b) && !("as_written" in b) && !("public_allowed" in w0.body), JSON.stringify(w0.body));
     check("(9) For defaults to the team", w0.body.seen_by === "team");
     check("(9) the write carries the team phrase", w0.init.headers["x-team-pass"] === "p");
     check("(9) the saved brief opens for copying", m.M._state.briefShown.new1 === true);
@@ -823,7 +822,7 @@ block("(14)", function () {
     click(m.w, card("a5").querySelector('[data-revise="a5"]'));
     const box = card("a5").querySelector('form[data-cboxform="a5"]');
     check("(14) ⭐ Revise opens its box on the card it was pressed on, named for the piece (Version 22)",
-      !!box && /Ask a session to redraft: Update to the Board of Governors/.test(box.textContent) && doc.activeElement === doc.getElementById("cb-instr-a5") && !doc.getElementById("lc-pu-revise"),
+      !!box && /Edit this page: Update to the Board of Governors/.test(box.textContent) && doc.activeElement === doc.getElementById("cb-instr-a5") && !doc.getElementById("lc-pu-revise"),
       box ? box.textContent.slice(0, 300) : m.root.textContent.slice(0, 300));
     check("(14) the box says a session makes a deck, and keeps a student's record out", /A Claude session makes the revision/.test(box.textContent) &&
       /Never add a student's record/.test(box.textContent) && /Save the request/.test(box.textContent) && box.querySelector('button[type="submit"].lib-btn.primary'));
@@ -1401,11 +1400,11 @@ block("(19)", function () {
     type("lc-piece", "ELL IET CPL Starting Points (Visual, Version 2)");
     const cbox = function () { return m.root.querySelector('form[data-cboxform="p1"]'); };
     check("(19) choosing one opens its card's box, its documents listed, the finder emptied (Version 22)",
-      !!cbox() && /Ask a session to redraft: ELL IET CPL Starting Points/.test(cbox().textContent) && /ELL IET Ideas/.test(cbox().querySelector(".lib-srcs").textContent) &&
+      !!cbox() && /Edit this page: ELL IET CPL Starting Points/.test(cbox().textContent) && /ELL IET Ideas/.test(cbox().querySelector(".lib-srcs").textContent) &&
       doc.getElementById("lc-piece").value === "" && doc.activeElement === doc.getElementById("cb-instr-p1"));
     check("(19) the top box no longer offers the four radios", !doc.getElementById("lc-pu-revise") && !doc.getElementById("lc-pu-details"));
     check("(19) a public piece drafts on its card, and the box says the public copy stays until replaced",
-      /Make the draft/.test(cbox().querySelector("button.lib-btn.primary").textContent) && /Version 2 stays public until you replace it/.test(cbox().textContent) && !cbox().querySelector("select"));
+      /Revise the draft/.test(cbox().querySelector("button.lib-btn.primary").textContent) && /Version 2 stays public until you replace it/.test(cbox().textContent) && !cbox().querySelector("select"));
     click(m.w, cbox().querySelector('[data-cboxcancel="p1"]'));
     check("(19) Cancel closes the box", !cbox());
     type("lc-link", "https://cpl-initiative.github.io/cpl-project-tracker/library/ell-iet/");
@@ -1466,8 +1465,8 @@ block("(19)", function () {
     const ls = w19.body.sources || [];
     check("(19) Start something new from it saves at once, the piece's own link first, a deck",
       !doc.getElementById("lib-startform") && w19.body.status === "requested" && ls.length >= 1 && ls[0].url === PROJ_ROWS[1].url && w19.body.kind === "deck", JSON.stringify(w19.body).slice(0, 300));
-    check("(19) every row offers its next step: Ask a session to redraft, or Change what you asked once a request waits",
-      rows.every(function (r) { return /^(Ask a session to redraft|Change what you asked)/.test((m.root.querySelector('[data-revise="' + r.id + '"], [data-change="' + r.id + '"]') || {}).textContent || ""); }));
+    check("(19) every row offers its next step: Edit this page, or Change what you asked once a request waits",
+      rows.every(function (r) { return /^(Edit this page|Change what you asked)/.test((m.root.querySelector('[data-revise="' + r.id + '"], [data-change="' + r.id + '"]') || {}).textContent || ""); }));
   });
 });
 
