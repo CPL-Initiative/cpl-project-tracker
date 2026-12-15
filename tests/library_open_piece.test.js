@@ -240,9 +240,13 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     }
     // D: Ask for changes, its chips
     click(m.w, sec.querySelector('[data-revise="' + NEW_ID + '"]')); await settle();
-    const sec2 = m.doc.getElementById("lib-draftsec");
-    const box = sec2 && sec2.querySelector("form[data-cboxform]");
-    check("D: ⭐ Ask for changes opens its box under the draft, the draft still open", !!box && !!sec2.querySelector("#lib-draftframe"));
+    // Sam, 2026-12-15: "move all the redrafting choices into the sidebar". The box opens beside the draft, never under it.
+    const sec2 = m.doc.getElementById("lib-draftsec"), side2 = m.doc.getElementById("lib-bar");
+    const box = side2 && side2.querySelector("form[data-cboxform]");
+    check("D: ⭐ Ask for changes opens its box in the sidebar, the draft still open", !!box && !!sec2.querySelector("#lib-draftframe") &&
+      !sec2.querySelector("form[data-cboxform]") && m.doc.querySelectorAll("form[data-cboxform]").length === 1);
+    check("D: the publish steps stay under the draft while the box is open", !!sec2.querySelector("form[data-regenokform]"));
+    check("D: ⭐ the box's filled button reads Revise", /^Revise$/.test(box.querySelector('button[type="submit"]').textContent), box.querySelector('button[type="submit"]').textContent);
     const chips = box ? Array.prototype.map.call(box.querySelectorAll("[data-askchip]"), (b) => b.textContent) : [];
     check("D: ⭐ the box offers one-click common fixes and, for a draft with a quiz, the quiz's own", chips.indexOf("Format the contents list as one plain list") >= 0 &&
       chips.indexOf("Make the quiz harder") >= 0 && chips.indexOf("Remove the quiz") >= 0 && chips.indexOf("Add a quiz") < 0, chips.join(" | "));

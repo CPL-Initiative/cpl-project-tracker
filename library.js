@@ -2043,7 +2043,7 @@
     // A new piece drafts on its card, so its request names no run and no session.
     if (rs === "waiting" && draftsOnCard(r)) {
       return esc((g.based_on_draft ? "Changes to the draft asked by " : "Draft asked by ") + (g.requested_by || "the team") + ", " + stamp(g.requested_at) +
-        ". Make the draft makes it right here.");
+        ". " + draftWord(r) + " makes it right here.");
     }
     if (rs === "waiting" && sharePointOnly(r)) {
       return esc("Rebuild requested by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ". Its file is on SharePoint, which a session cannot open yet: " +
@@ -2124,10 +2124,19 @@
       '<span class="lib-hint">For contracts, regulations, memos and anything quoted: Claude adds only headings, the contents list and accessibility fixes.</span></div>';
   }
   var REVISE_DRAFT = "Revise the draft";
+  // Revise (Sam, 2026-12-15: "rename the Draft button to Revise"): once the Library holds a draft of a new piece, the
+  // filled button that drafts reads Revise. Make the draft is the first draft's word only; a piece with a public copy
+  // keeps Revise the draft (his ruling of the same day).
+  var REVISE = "Revise";
+  function hasDraft(r) {
+    var g = (r && r.regen) || {};
+    return !!(g.draft_id || g.based_on_draft || (Array.isArray(g.earlier) && g.earlier.some(function (e) { return e && e.draft_id; })));
+  }
+  function draftWord(r) { return isNewPiece(r) ? (hasDraft(r) ? REVISE : MAKE_DRAFT) : REVISE_DRAFT; }
   function makeDraftForm(r) {
     var first = isNewPiece(r) && !regenState(r) && state.drafting !== r.id && !(state.draftJob && state.draftJob.id === r.id);
     return '<form data-draftnowform="' + esc(r.id) + '"' + (first ? ' class="lib-sbform"' : "") + ">" + (first ? draftSettings(r) : flagBoxes(r)) + nameOrField("dn-by-", r.id) +
-      '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (isNewPiece(r) ? MAKE_DRAFT : REVISE_DRAFT) + "</button></form>";
+      '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + draftWord(r) + "</button></form>";
   }
   // Every choice for a new piece's first draft, once, in its sidebar above Make the draft (Sam, 2026-12-15: "it might
   // make sense to put all the choices needed to draft a new doc into the side bar. Many of the choices are repeated but
@@ -2640,10 +2649,30 @@
     else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
     return Array.prototype.map.call(a, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
   }
-  // Edit text is offered on the newest draft of a piece while it is ready to review (never once Replace is pressed).
+  // Edit text is offered on the newest draft of a piece while it is ready to review (never once Replace is pressed),
+  // and while changes are asked but not yet drafted (Sam, 2026-12-15: Module 3.3 read Changes asked, and "I can't find
+  // the button to edit a draft directly in text"): there the draft the request builds on takes the typing.
+  function editSlot(r, id) {
+    var g = (r && r.regen) || {}, rs = regenState(r);
+    if (!id) return null;
+    if (rs === "ready" && g.draft_id === id) return "draft_id";
+    if (rs === "waiting" && g.based_on_draft === id && state.drafting !== r.id && !(state.draftJob && state.draftJob.id === r.id)) return "based_on_draft";
+    return null;
+  }
   function canEditText(r) {
-    var id = state.bar && state.bar.draft, v = id && state.draftView[id], g = (r && r.regen) || {};
-    return !!(r && draftNextHere(r) && regenState(r) === "ready" && g.draft_id === id && v && v.raw != null);
+    var id = state.bar && state.bar.draft, v = id && state.draftView[id];
+    return !!(r && draftNextHere(r) && editSlot(r, id) && v && v.raw != null);
+  }
+  // The words Edit text, where the open draft can take typing and is not taking it already.
+  function editTextWord(r) {
+    return canEditText(r) && !editingDraft(state.bar.draft) ? barWord("data-edittext", r.id, "Edit text", "of the draft of " + r.title) : "";
+  }
+  // Restore is offered on the draft an edit made, while the record still names it.
+  function canRestoreEdit(r) {
+    var g = (r && r.regen) || {}, e = g.edit, id = state.bar && state.bar.draft;
+    if (!r || !e || !e.from || !draftNextHere(r)) return false;
+    var slot = editSlot(r, id);
+    return !!slot && (e.slot || "draft_id") === slot && (!e.to || e.to === id);
   }
   function startEditText(r) {
     if (!canEditText(r)) return;
@@ -2680,7 +2709,8 @@
   function saveEditText() {
     var ed = state.editText, r = ed && byId(ed.rec), v = ed && state.draftView[ed.draft];
     if (!ed || !r || !v) return Promise.resolve();
-    var g = r.regen || {}, by = storedAuthor() || signedInName() || "the team";
+    var g = r.regen || {}, by = storedAuthor() || signedInName() || "the team", slot = editSlot(r, ed.draft);
+    if (!slot) { ed.saving = false; sayOn(r.id, "A newer draft reached the record while you were editing, so nothing was saved.", true); render(); return Promise.resolve(); }
     var out = editedPage(v.raw, ed.edits, false);
     if (!out.changed.length) { ed.saving = false; sayOn(r.id, "Nothing has changed yet, so there is nothing to save."); render(); return Promise.resolve(); }
     if (out.html == null) { ed.saving = false; sayOn(r.id, "This draft's markup could not be matched to its words, so nothing was saved. Use Ask for changes to make this correction.", true); render(); return Promise.resolve(); }
@@ -2693,9 +2723,19 @@
       if (!newId) throw new Error("The edited draft was not stored.");
       var regen = {};
       Object.keys(g).forEach(function (k) { regen[k] = g[k]; });
+      // Changes asked, not yet drafted: the request builds on the edited draft from here on. The draft before the edit
+      // is already the last of regen.earlier (the request put it there), so the edited one joins after it, keeping
+      // "the last earlier draft is the one the request builds on"; the request, its note and its choices stay as asked.
+      if (slot === "based_on_draft") {
+        regen.earlier = (Array.isArray(g.earlier) ? g.earlier : []).slice(-9).concat([{ draft_id: newId, draft_url: null, ready_at: at,
+          requested_by: by, note: null, documents: [] }]);
+        regen.edit = { from: ed.draft, to: newId, slot: slot, by: by, at: at, parts: n, before: { edit: g.edit || null } };
+        regen.based_on_draft = newId;
+        return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>based_on_draft=eq." + encodeURIComponent(ed.draft), { method: "PATCH", body: { regen: regen, updated_by: by } });
+      }
       regen.earlier = (Array.isArray(g.earlier) ? g.earlier : []).slice(-9).concat([{ draft_id: ed.draft, draft_url: null, ready_at: g.ready_at || null,
         requested_by: g.requested_by || null, note: null, documents: [] }]);
-      regen.edit = { from: ed.draft, by: by, at: at, parts: n, before: { ready_at: g.ready_at || null, drafted_by: g.drafted_by || null, drafted_with: g.drafted_with || null, edit: g.edit || null } };
+      regen.edit = { from: ed.draft, to: newId, slot: slot, by: by, at: at, parts: n, before: { ready_at: g.ready_at || null, drafted_by: g.drafted_by || null, drafted_with: g.drafted_with || null, edit: g.edit || null } };
       regen.draft_id = newId; regen.draft_url = null; regen.ready_at = at; regen.drafted_by = by; regen.drafted_with = "edit-text";
       return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>draft_id=eq." + encodeURIComponent(ed.draft), { method: "PATCH", body: { regen: regen, updated_by: by } });
     }).then(function (rows) {
@@ -2704,7 +2744,8 @@
       state.draftView[newId] = { raw: out.html, pics: v.pics, html: draftWithPictures(out.html, v.pics), slug: v.slug, check: null };
       state.drafts[newId] = { summary: row.summary, request: row.request, check: null };
       if (state.bar && state.bar.id === r.id) state.bar.draft = newId;
-      sayOn(r.id, "Saved as the newest draft. The public copy stays as it is until you replace it. Restore puts the draft before the edit back.");
+      sayOn(r.id, slot === "based_on_draft" ? "Saved as the newest draft. The changes you asked for will be made on top of it. Restore puts the draft before the edit back."
+        : "Saved as the newest draft. The public copy stays as it is until you replace it. Restore puts the draft before the edit back.");
       return load().then(function () {
         var nv = state.draftView[newId];
         return checkDraft(nv.html).then(function (c) { nv.check = c || { error: "not checked" }; if (state.drafts[newId]) state.drafts[newId].check = nv.check; render(); });
@@ -2715,18 +2756,23 @@
   // draft's row stays in cpl_library_drafts (rows are kept as made), and regen.undone names it.
   function restoreEditText(id) {
     var r = byId(id), g = (r && r.regen) || {}, e = g.edit;
-    if (!r || !e || !e.from || regenState(r) !== "ready") return Promise.resolve();
+    if (!r || !e || !e.from || !canRestoreEdit(r)) return Promise.resolve();
     var by = storedAuthor() || signedInName() || "the team", regen = {}, b = e.before || {};
+    var slot = e.slot || "draft_id", edited = g[slot];
     Object.keys(g).forEach(function (k) { if (k !== "edit") regen[k] = g[k]; });
     var earlier = Array.isArray(g.earlier) ? g.earlier.slice() : [];
-    if (earlier.length && earlier[earlier.length - 1] && earlier[earlier.length - 1].draft_id === e.from) earlier.pop();
+    // The ready draft's edit put the draft before it last in the list; the asked-changes edit put the edited one last.
+    if (earlier.length && earlier[earlier.length - 1] && earlier[earlier.length - 1].draft_id === (slot === "based_on_draft" ? edited : e.from)) earlier.pop();
     regen.earlier = earlier;
-    regen.draft_id = e.from; regen.draft_url = null; regen.ready_at = b.ready_at || g.ready_at;
-    regen.drafted_by = b.drafted_by; regen.drafted_with = b.drafted_with;
+    if (slot === "based_on_draft") regen.based_on_draft = e.from;
+    else {
+      regen.draft_id = e.from; regen.draft_url = null; regen.ready_at = b.ready_at || g.ready_at;
+      regen.drafted_by = b.drafted_by; regen.drafted_with = b.drafted_with;
+    }
     if (b.edit) regen.edit = b.edit;
-    regen.undone = { draft_id: g.draft_id, by: by, at: new Date().toISOString() };
+    regen.undone = { draft_id: edited, by: by, at: new Date().toISOString() };
     stopEditText();
-    return write(TABLE_URL + "?id=eq." + encodeURIComponent(id) + "&regen->>draft_id=eq." + encodeURIComponent(g.draft_id), { method: "PATCH", body: { regen: regen, updated_by: by } }).then(function (rows) {
+    return write(TABLE_URL + "?id=eq." + encodeURIComponent(id) + "&regen->>" + slot + "=eq." + encodeURIComponent(edited), { method: "PATCH", body: { regen: regen, updated_by: by } }).then(function (rows) {
       if (Array.isArray(rows) && !rows.length) throw new Error("A newer draft reached the record, so nothing was restored.");
       if (state.bar && state.bar.id === id && state.bar.mode === "draft") state.bar.draft = e.from;
       sayOn(id, "Restored. The record names the draft before the edit again; the edited draft stays in the record's history.");
@@ -2743,10 +2789,9 @@
         '<div class="lib-bwords"><button type="button" class="lib-word" data-editsave="' + esc(r.id) + '" aria-describedby="lib-edithelp"' + (state.busy || state.editText.saving ? " disabled" : "") + ">Save</button>" +
         barWord("data-editcancel", r.id, "Cancel", "editing the text") + "</div></div>";
     }
-    var restore = draftNextHere(r) && regenState(r) === "ready" && g.edit && g.edit.from && g.draft_id === state.bar.draft
+    var restore = canRestoreEdit(r)
       ? barWord("data-editundo", r.id, "Restore", "the draft before the edit of " + stamp(g.edit.at)) : "";
-    var edit = canEditText(r) ? barWord("data-edittext", r.id, "Edit text", "of the draft of " + r.title) : "";
-    return edit || restore ? '<div class="lib-bwords lib-edittext">' + edit + restore + "</div>" : "";
+    return restore ? '<div class="lib-bwords lib-edittext">' + restore + "</div>" : "";
   }
   // Open brings the section into view (Sam, 2026-12-12, item 3: "open button on rows does not shrink the listview and
   // take user to bottom section so user doesn't know it's open way down on the bottom of the screen"): the List
@@ -3061,9 +3106,16 @@
   function canDraftNew(r) {
     return !!((r.brief && r.brief.say) || r.refresh_note || sourceList(r).some(function (x) { return (!x.url && x.text) || googleLink(x.url); }));
   }
-  function newPieceBlock(r) {
+  // While a draft is open under the list, the block is shown in two parts (Sam, 2026-12-15: "move all the redrafting
+  // choices into the sidebar"). "side" is the sidebar's: Revise, the quiz and words choices, Add a document, Change what
+  // you asked, Edit text and the What to change box. "under" is what stays under the draft: the publish steps. With no
+  // part the block is whole, as on a card and in a sidebar with no draft open.
+  function newPieceBlock(r, part) {
     var rs = regenState(r), g = r.regen || {}, line = "", why = "", next = [], extra = "", other = "";
     var box = state.cardBox && state.cardBox.id === r.id ? state.cardBox : null;
+    if (part === "under") { if (!rs || rs === "waiting") return ""; box = null; }
+    if (part === "side" && rs === "ready") return sideReady(r, box);
+    if (part === "side" && rs === "approved") return "";
     if (!rs || rs === "waiting") {
       if (rs === "waiting" && g.based_on_draft && r.refresh_note) line = esc("Changes to make to the draft: " + r.refresh_note);
       if (canDraftNew(r)) {
@@ -3074,7 +3126,10 @@
           next.push(word("data-change", r.id, "Change what you asked", false, "for " + r.title));
           if (g.based_on_draft) next.push(openDraftWord(r));
         }
-        why = "Make the draft makes the page right here, a part at a time, with a bar that shows the time left: Claude drafts it in the public library's look from the brief and the documents and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
+        why = hasDraft(r)
+          ? "Revise makes the new draft right here, with a bar that shows the time left, and checks its accessibility. The draft you have stays in the record. Nothing is published until you press Publish to Internal Library or Publish to Public Library."
+          : "Make the draft makes the page right here, a part at a time, with a bar that shows the time left: Claude drafts it in the public library's look from the brief and the documents and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
+        if (part === "side") { var etw = editTextWord(r); if (etw) next.push(etw); }
       } else why = "Say what it must say (Edit record), or add a document to work from, and Claude drafts it here.";
       // The piece's documents, added on the card itself (Sam's request 71931018 was saved before its PDF was read).
       next.push('<label class="lib-word" for="nd-file-' + esc(r.id) + '">Add a document</label><input id="nd-file-' + esc(r.id) + '" class="lib-vh" type="file" data-newdoc="' + esc(r.id) + '">');
@@ -3104,7 +3159,7 @@
         (r.publish_target === "public" ? "; the Public Library lists it once its accessibility check passes." : "."));
       next.push(openDraftWord(r), teamOnly(r) ? '<p class="lib-teamonly">' + esc(TEAM_ONLY_LINE) + "</p>" : publishNowWord(r));
     }
-    var msg = msgHtml(r);
+    var msg = part === "under" && state.cardBox && state.cardBox.id === r.id ? "" : msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands"' + (!rs || rs === "waiting" ? ' data-newdrop="' + esc(r.id) + '"' : "") + ">" +
       (line ? '<p class="now">' + line + "</p>" : "") + (why && !box ? '<p class="why">' + esc(why) + "</p>" : "") +
       (box ? cardBoxHtml(r, box) : (next.length ? '<div class="lib-next">' + next.join("") + "</div>" : "") + other) +
@@ -3129,7 +3184,7 @@
       return write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { sources: list, updated_by: storedAuthor() || null } }).then(function () {
         return readPictures(file).then(function (pics) { return savePictures(id, pics); });
       }).then(function (added) {
-        sayOn(id, "Added " + name + " (" + wordCount(text) + " words read" + (added ? ", " + picsWord(added) + " found" : "") + "). Press Make the draft.");
+        sayOn(id, "Added " + name + " (" + wordCount(text) + " words read" + (added ? ", " + picsWord(added) + " found" : "") + "). Press " + draftWord(r) + ".");
         return load().then(function () { focusState(id); });
       });
     }, function () { sayOn(id, unreadWords(name, ext) + " Nothing was saved.", true); render(); })
@@ -3274,11 +3329,23 @@
       });
     }, n ? LIVE_POLL.ms : LIVE_POLL.first);
   }
-  function stateBlock(r) {
-    if (isNewPiece(r)) return newPieceBlock(r);
+  // The sidebar's part while a ready draft is open under the list: the one filled Revise, which opens What to change
+  // here, and Edit text beside it; the publish steps stay under the draft.
+  function sideReady(r, box) {
+    if (box) return '<div class="lib-state lib-sidestate" id="lib-sst-' + esc(r.id) + '" tabindex="-1" aria-label="Revise ' + esc(r.title) + '">' + cardBoxHtml(r, box) + "</div>";
+    var etw = editTextWord(r);
+    return '<div class="lib-state lib-sidestate" id="lib-sst-' + esc(r.id) + '" tabindex="-1" aria-label="Revise ' + esc(r.title) + '">' +
+      '<div class="lib-next"><button type="button" class="lib-btn primary" data-revise="' + esc(r.id) + '">Revise<span class="lib-vh"> ' + esc(r.title) + "</span></button>" + etw + "</div>" +
+      '<p class="why">' + esc("Revise says what to add, cut or reword, and Claude " + (isNewPiece(r) ? "makes the next draft." : "drafts it on top of this draft.") + (etw ? " Edit text lets you type corrections into the draft yourself." : "")) + "</p></div>";
+  }
+  function stateBlock(r, part) {
+    if (isNewPiece(r)) return newPieceBlock(r, part);
     if (r.status === "requested") return "";
     var rs = regenState(r), g = r.regen || {}, box = state.cardBox && state.cardBox.id === r.id ? state.cardBox : null;
     var line = "", why = "", next = [], extra = "", other = "";
+    if (part === "under") { if (rs !== "ready" && rs !== "approved") return ""; box = null; }
+    if (part === "side" && rs === "ready") return sideReady(r, box);
+    if (part === "side" && rs === "approved") return "";
     if (r.remediation === "in_remediation" && !r.url) next.push(resumeBtn(r));
     else if (!rs && r.refresh_note) {
       line = esc("Changes to make: " + r.refresh_note);
@@ -3308,7 +3375,7 @@
       if (!pubActive(r)) line = regenWords(r);
       next.push(openDraftWord(r), teamOnly(r) ? "" : publishNowWord(r), word("data-keep", r.id, "Keep " + (publicVersion(r) ? "Version " + publicVersion(r) : "the public copy") + " instead"));
     }
-    var msg = msgHtml(r);
+    var msg = part === "under" && state.cardBox && state.cardBox.id === r.id ? "" : msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands">' +
       (line ? '<p class="now">' + line + "</p>" : "") + (why && !box ? '<p class="why">' + esc(why) + "</p>" : "") +
       (box ? cardBoxHtml(r, box) : (next.length ? '<div class="lib-next">' + next.join("") + "</div>" : "") + other) +
@@ -3405,7 +3472,7 @@
       (by && !state.cbName
         ? '<p class="why">as ' + esc(by) + ' <button type="button" class="lib-word" data-cbname="' + esc(r.id) + '">change</button></p>'
         : '<div class="lib-field"><label for="cb-by-' + esc(r.id) + '">Your name</label><input id="cb-by-' + esc(r.id) + '" type="text" required autocomplete="name" value="' + esc(by) + '"></div>') +
-      '<div class="lib-next"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (here ? (isNew ? MAKE_DRAFT : REVISE_DRAFT) : "Save the request") + "</button>" +
+      '<div class="lib-next"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (here ? draftWord(r) : "Save the request") + "</button>" +
       (mode === "more" ? word("data-startover", r.id, "Start over from " + (isNew ? "the brief" : pv ? "Version " + pv : "the public copy")) : "") +
       word("data-cboxcancel", r.id, "Cancel") + "</div>" +
       '<p class="why">' + esc(note) + "</p></form>";
@@ -3440,10 +3507,11 @@
   }
   function closeCardBox(focusId) {
     state.cardBox = null; state.src.cb = []; state.pics.cb = []; render();
-    var b = focusId && document.getElementById("lib-st-" + focusId); if (b && b.focus) b.focus();
+    // With a draft open the box sat in the sidebar's part (lib-sst-), so the focus returns there.
+    var b = focusId && (document.getElementById("lib-sst-" + focusId) || document.getElementById("lib-st-" + focusId)); if (b && b.focus) b.focus();
   }
   function focusState(id) {
-    var b = document.getElementById("lib-st-" + id);
+    var b = document.getElementById("lib-sst-" + id) || document.getElementById("lib-st-" + id);
     if (b) { if (b.scrollIntoView) b.scrollIntoView({ block: "center" }); if (b.focus) b.focus(); }
   }
   // A document dropped or chosen in the card's box: its words travel with the request.
@@ -5327,7 +5395,7 @@
     if (r.status === "requested") return "Requested";
     if (rs === "approved") return "Replacing the public copy";
     // Who is doing what (mock 2 note 6): a piece the page drafts waits on a press; any other is drafted by COBI's run.
-    if (rs === "waiting") return draftsHere(r) ? "Changes asked. Make the new draft." : "Changes asked. COBI is making the new draft.";
+    if (rs === "waiting") return draftsHere(r) ? (draftWord(r) === REVISE ? "Changes asked. Press Revise to make the new draft." : "Changes asked. Make the new draft.") : "Changes asked. COBI is making the new draft.";
     if (r.refresh_note) return "Changes to make";
     if (r.remediation === "in_remediation") return "In remediation";
     if (r.remediation === "remediated" && !r.url) return "Remediated; file it";
@@ -5446,8 +5514,10 @@
     // Revise (Sam, 2026-12-15: "repurposing the Start or Make the draft button into a Revise button once the draft has
     // been created"): while the draft is open under the list, its next steps sit there, so the sidebar keeps the one
     // filled button that opens What to change for the draft.
-    var revise = noState && rs === "ready" && !(state.cardBox && state.cardBox.id === r.id)
-      ? '<div class="lib-next"><button type="button" class="lib-btn primary" data-revise="' + esc(r.id) + '">Revise<span class="lib-vh"> ' + esc(r.title) + "</span></button></div>" : "";
+    // Every redrafting choice sits here too (Sam, 2026-12-15: "move all the redrafting choices into the sidebar"): the
+    // quiz and words boxes, Add a document, Change what you asked, Edit text and the What to change box. While the
+    // draft's text is being edited the sidebar offers no second way to change it.
+    var revise = noState && !editingDraft(state.bar && state.bar.draft) ? stateBlock(r, "side") : "";
     var ver = r.version ? (/^\d+$/.test(r.version) ? "Version " + r.version : r.version) : "";
     var madeFor = r.for_kind ? forKindWord(r) + (r.for_name ? ", " + r.for_name : "") : "Not set";
     var facts = fact("Kind:", esc(kindWord(r) || "Not set")) + fact("Group:", esc(groupedWord(r))) + fact("Made for:", esc(madeFor)) +
@@ -6370,11 +6440,15 @@
   function draftSecHtml() {
     var r = state.bar && state.bar.mode === "draft" && byId(state.bar.id);
     if (!r) return "";
+    // Under the draft: the publish steps. Every redrafting choice is in the sidebar (stateBlock's "side" part).
+    var under = draftNextHere(r) && !editingDraft(state.bar.draft) ? stateBlock(r, "under") : "";
     return '<section class="lib-draftsec" id="lib-draftsec" aria-labelledby="lib-draftsec-t">' +
       '<div class="lib-dtop lib-stickytop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc((isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title) + "</h3>" +
-        '<div class="lib-bacts">' + copyCtl(r, "draft") + closeBtn("data-barmode", "view", "the draft of " + r.title, r) + "</div></div>" +
+        // Edit text sits in the top row, which stays in sight while the draft scrolls (Sam, 2026-12-15: "I can't find
+        // the button to edit a draft directly in text"), and beside Revise in the sidebar.
+        '<div class="lib-bacts">' + editTextWord(r) + copyCtl(r, "draft") + closeBtn("data-barmode", "view", "the draft of " + r.title, r) + "</div></div>" +
       editTextHtml(r) + draftViewHtml(r) +
-      (draftNextHere(r) && !editingDraft(state.bar.draft) ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + stateBlock(r) + "</div>" : "") + "</section>";
+      (under ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + under + "</div>" : "") + "</section>";
   }
   // What the taller bar shows: the document itself, in a sandboxed frame (no access to this page or its storage), a
   // player for a video file, or an image; a site that will not show in a frame still opens on its own.
