@@ -159,8 +159,18 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   check("(I9) the hunts job ranks by the courses its rows free, not its row count",
     !hunts || (hunts.rank.unit === "course" && hunts.rank.n === J("kb/status/collect_hunts.json").totals.frees), hunts && hunts.rank);
   check("(I9) ⭐ each row says what ranked it, in its own line beside owner and recheck",
-    rows.every((li, i) => { const r = li.querySelector(".cmf-job-r"); return r && /^(Next big move\. )?Ranked by what it frees: .+; (a ruling a curator can make now|COBI is on it|waits on an outside hand)\.$/.test(r.textContent)
+    rows.every((li, i) => { const r = li.querySelector(".cmf-job-r"); return r && /^(Next big move\. )?Ranked by what it frees: .+; (a ruling a curator can make now|COBI is on it|COBI is on it, from the curator's list|waits on an outside hand)\.$/.test(r.textContent)
       && r.getAttribute("data-score") === String(sam[i].rank.score); }), rows.map((li) => (li.querySelector(".cmf-job-r") || {}).textContent));
+  /* S813 (#4834's follow-up): the readiness words agree with the owner line. A job owned by COBI (foldstale, on Sam's
+     list with no x) never reads as a curator's ruling, on the drawn rows or in the committed priority file. */
+  const CURATOR_OWNS = /^(CPL curator|Sam)\b/, RULING = /a ruling a curator can make now/;
+  const rowBad = rows.filter((li, i) => sam[i] && !CURATOR_OWNS.test(String(sam[i].owner || "")) && RULING.test((li.querySelector(".cmf-job-r") || {}).textContent || ""));
+  check("(I9) ⭐ a job the curator does not own never reads as a curator's ruling on its rank line (the drawn rows)",
+    rows.length > 0 && rowBad.length === 0, rowBad.map((li) => li.getAttribute("data-job")));
+  const COMMITTED = J("kb/status/priority_items.json").items || [];
+  const fileBad = COMMITTED.filter((x) => x.rank && !CURATOR_OWNS.test(String(x.owner || "")) && (typeof F.rankWho !== "function" || RULING.test(F.rankWho(x))));
+  check("(I9) ⭐ every job in the committed priority file: its readiness words agree with its owner",
+    COMMITTED.length > 3 && fileBad.length === 0, fileBad.map((x) => x.id + ":" + x.owner));
   const wts = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}).filter((it) => it.rank.unit === "college")[0];
   check("(I9) a college counts the Active-program courses per college", !wts || Math.abs(wts.rank.weight - page.M.courses.active / page.M.allColleges) < 0.01, wts && wts.rank);
   /* The Curate burndown on the committed pairs holds the ratchet too (tests/commons_eta_burndown.test.js holds the rest). */

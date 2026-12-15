@@ -184,6 +184,16 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const rise = prevN != null ? fmt(Math.max(0, byDay[lastN] - byDay[prevN])) : "";
   check("each day's Complete is the day's rise in complete since the last day with a count", rows.length && txt(rows[29].querySelectorAll("td")[1]) === rise, [txt(rows[29]), rise]);
   d.getElementById("cmf-line-close").click();
+  /* S813 (#4834's follow-up): the Courses w/ objectives row opens its own view in the line sidebar, as the SLO row
+     does, or carries no button; a button that opens nothing fails. */
+  const objBtn = statLine("Courses w/ objectives") && statLine("Courses w/ objectives").querySelector("th button");
+  if (objBtn) objBtn.click();
+  const objSide = d.getElementById("cmf-line");
+  check("⭐ the Courses w/ objectives row opens its view in the sidebar, or has no button",
+    !!statLine("Courses w/ objectives") && (!objBtn || (!!objSide && txt(objSide.querySelector("h2")) === "Courses with objectives"
+      && /^Day Objective SLO$/.test(txt(objSide.querySelector(".cmf-table thead"))) && objSide.querySelectorAll(".cmf-table tbody tr").length > 0)),
+    objSide ? txt(objSide.querySelector("h2")) : "no sidebar");
+  if (objSide) d.getElementById("cmf-line-close").click();
   check("Close removes the sidebar and the Jobs panel returns", !d.getElementById("cmf-line") && !d.getElementById("cmf-jobs").hasAttribute("hidden"));
 
   // (4) the card collapse

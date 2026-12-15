@@ -850,7 +850,8 @@
     function bar(sh, tip) { return sh == null ? [] : [el("span", { cls: "cmf-breadth", title: tip }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (sh * 100).toFixed(1) + "%" })]), Math.round(sh * 100) + "%"])]; }
     var share = P.target > 0 ? (P.complete + (P.gapsNoted || 0)) / P.target : null;
     function td(t, cls) { return el("td", { cls: t === "" || t == null ? "cmf-na" : cls || null, text: t == null ? "" : t }); }
-    function rowBtn(text, fn) { var b = el("button", { type: "button", cls: "cmn-word", text: text }); if (fn) b.addEventListener("click", fn); return b; }
+    /* A control that opens nothing is no control (S813): with no view to open, the row's name is plain text. */
+    function rowBtn(text, fn) { if (!fn) return el("span", { text: text }); var b = el("button", { type: "button", cls: "cmn-word", text: text }); b.addEventListener("click", fn); return b; }
     /* The Today column (COB-30): "Today" only when the census ran on the PT day the page is read; otherwise it names the
        day and the stamp of the last census, and the screen-reader caption says which day each row's figure is. */
     var nowFresh = M.lastN === ptDay(Date.now()), nowLabel = lastDayLabel(M.lastN, M.censusAt, "census");
@@ -869,7 +870,7 @@
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ SLOs", function () { cc._open && cc._open("courses"); })]), el("td", null, [spark(TW.map(function (q) { return q.slo; }))]),
           td(lastP.slo == null ? "" : "+" + fmt(lastP.slo)), td(M.slo7 && M.slo7.pace != null ? r(M.slo7.pace) + "/d" : ""), td(sloTrend == null ? "" : r(sloTrend) + "/d"), td(sloNeed == null ? "" : r(sloNeed) + "/d"), td(Co.sloLeft == null ? "" : fmt(Co.sloLeft)),
           el("td", null, Co.active > 0 && Co.slo != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.slo) + " of " + fmt(Co.active) + " courses in Active programs have SLOs" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.slo / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.slo / Co.active * 100) + "%"])] : []), td(sloEta == null ? "" : sd(sloEta), "cmf-eta-cell")]),
-        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ objectives", null)]), el("td", null, [spark(TW.map(function (q) { return q.obj; }))]),
+        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ objectives", cc._open ? function () { cc._open("objectives"); } : null)]), el("td", null, [spark(TW.map(function (q) { return q.obj; }))]),
           td(lastP.obj == null ? "" : "+" + fmt(lastP.obj)), td(objB && objB.done7 != null ? r(objB.done7 / 7) + "/d" : ""), td(""), td(objNeed == null ? "" : r(objNeed) + "/d"), td(Co.objLeft == null ? "" : fmt(Co.objLeft)),
           el("td", null, Co.active > 0 && Co.obj != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.obj) + " of " + fmt(Co.active) + " courses in Active programs have objectives" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.obj / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.obj / Co.active * 100) + "%"])] : []), td(objEta == null ? "" : sd(objEta), "cmf-eta-cell")]),
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Curate ETA", function () { qc._open && qc._open("items"); })]), el("td", null, [spark((Q.days || []).map(function (d) { return d.v; }), qs.axMax)]),
@@ -1095,11 +1096,12 @@
       { key: "need", at: function () { return need; } },
       { key: "trend", at: function (i) { return T ? tAt(i) : null; } },
       { key: "pace7", at: function (i) { return p7 != null && p7from != null && i >= p7from ? p7 : null; } }];
-    var NAMES = { programs: "Programs", courses: "Courses with SLOs", need: "Pace needed", trend: "30-day trend", pace7: "Last 7 days’ pace" };
+    var NAMES = { programs: "Programs", courses: "Courses with SLOs", objectives: "Courses with objectives", need: "Pace needed", trend: "30-day trend", pace7: "Last 7 days’ pace" };
     function figure(key, i) {
       var r = i < h ? D[i] : null;
       if (key === "programs") return r && r.v != null ? fmt(r.v) + (r.v > axMax ? "*" : "") : "no collection yet";
       if (key === "courses") return r ? (r.slo == null ? "no count" : fmt(r.slo) + " (drawn at " + fmt(Math.round(r.cv * 10) / 10) + ")") : "no count";
+      if (key === "objectives") return r && r.obj != null ? fmt(r.obj) : "no count";
       if (key === "need") return need == null ? "TBA" : "about " + fmt(Math.round(need)) + " a day";
       if (key === "trend") return T ? "about " + fmt(Math.round(tAt(i))) + " a day" : "TBA";
       return p7 != null ? "about " + fmt(Math.round(p7)) + " a day" : "TBA";
@@ -1146,6 +1148,14 @@
         heads = ["Day", "SLO", "Objective"];
         rowsOf = hist(function (q) { return [q.slo == null ? "no count" : fmt(q.slo), q.obj == null ? "no count" : fmt(q.obj)]; });
         var f0 = D.findIndex(function (q) { return q.slo != null; }); if (f0 > 0) rowsOf = rowsOf.slice(f0);
+      } else if (key === "objectives") {
+        /* The objectives row's view (S813, #4834's follow-up): the same daily rise the SLO view carries, read for
+           objectives. It is not drawn on the chart; the table holds it. */
+        paras = ["The rise in courses with course objectives on Active programs, each day. It is not drawn on the chart; the table holds it. The SLO-course rise is beside it."];
+        if (r) day = day.concat([["Objective courses rose", r.obj == null ? "no count" : fmt(r.obj)], ["SLO courses rose", r.slo == null ? "no count" : fmt(r.slo)]]);
+        heads = ["Day", "Objective", "SLO"];
+        rowsOf = hist(function (q) { return [q.obj == null ? "no count" : fmt(q.obj), q.slo == null ? "no count" : fmt(q.slo)]; });
+        var g0 = D.findIndex(function (q) { return q.obj != null; }); if (g0 > 0) rowsOf = rowsOf.slice(g0);
       } else {
         paras = [key === "need" ? "Dashed line, flat to the date: the daily pace the estimated date needs (about " + fmt(P.left) + " programs left)."
           : key === "trend" ? "Dotted line: the 30-day trend of programs, continued to the date. The confidence-bar rule's programs are out."
@@ -1211,7 +1221,10 @@
     var ruleWords = ruleDays.length ? " Counting-change days are drawn with an asterisk and stay out of the pace, the trend and the date: " + ruleDays.map(function (d) { return shortDay(d.n) + ", " + d.rule; }).join("; ") + "." : "";
     /* The date is the burndown's (S812): the last 14 days' done rate, with the ratchet; the 30-day mean stays a figure. */
     var QB = Q.burn, c14 = QB && QB.rate > 0 ? QB.rate : null;
-    var cLeft = typeof Q.left === "number" ? Q.left : null, cDate = QB && QB.lastN === Q.lastN && QB.dateN != null ? QB.dateN : null;
+    /* The thin-window guard is the program date's (S813, #4834's follow-up): a 7-day window with a count on fewer than
+       MIN_DAYS days (curation()'s why "days") reads TBA; a target already met keeps its day. */
+    var cLeft = typeof Q.left === "number" ? Q.left : null, cThin = Q.why === "days" && !(cLeft != null && cLeft <= 0);
+    var cDate = !cThin && QB && QB.lastN === Q.lastN && QB.dateN != null ? QB.dateN : null;
     var cNeed = cDate != null && cDate > Q.lastN ? cLeft / (cDate - Q.lastN) : null;
     var FIGC = dailyChart({ sfx: "-cur", days: Q.days, need: cNeed, future: cDate != null ? cDate - Q.lastN : 0, cost: false,
       panel: { path: "Phase 1 Dates / Curate", itemsTitle: "Curate ETA", words: {
@@ -1971,12 +1984,23 @@
     var ready = it.cobi ? 0.5 : it.external || RANK_OUTSIDE[it.key] ? 0.2 : 1;
     return { unit: unit, n: n, weight: Math.round(w * 100) / 100, courses: Math.round(n * w), ready: ready, score: Math.round(n * w * ready), pin: !!it.pin };
   }
+  /* The readiness words follow the list the job sits on and its owner line (S813, #4834's follow-up): a job on the
+     curator's list that COBI owns (foldstale, with no x) never reads as a curator's ruling; its score keeps the list's
+     readiness (d-rank-replaces-wave-pillar-order-s812), and the words name COBI as the owner line does. */
+  var CURATOR_OWNS = /^(CPL curator|Sam)\b/;
+  function rankWho(it) {
+    var R = it && it.rank;
+    if (!R) return "";
+    if (R.ready === 0.2) return "waits on an outside hand";
+    if (R.ready !== 1) return "COBI is on it";
+    return CURATOR_OWNS.test(String(it.owner || "")) ? "a ruling a curator can make now" : "COBI is on it, from the curator's list";
+  }
   function rankWords(it) {
     var R = it.rank;
     if (!R) return "";
     var u = R.unit === "course" ? "" : R.unit ? " " + (R.n === 1 ? R.unit : R.unit + "s") : "";
     var frees = R.unit && R.unit !== "course" ? fmt(R.n) + u + ", about " + plural(R.courses, "course", "courses") : R.unit === "course" ? plural(R.n, "course", "courses") : fmt(R.n);
-    var who = R.ready === 1 ? "a ruling a curator can make now" : R.ready === 0.2 ? "waits on an outside hand" : "COBI is on it";
+    var who = rankWho(it);
     return (R.pin ? "Next big move. " : "") + "Ranked by what it frees: " + frees + "; " + who + ".";
   }
   /* The note a person pastes into COBI's chat for one job: the job, its metric, the view, how it was counted, where to
@@ -5918,7 +5942,7 @@
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
