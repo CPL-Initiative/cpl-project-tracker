@@ -56,9 +56,9 @@ for line in sql.split("\n"):
         ids.append(m.group(1).replace("''", "'"))
         labels.add(m.group(2).replace("''", "'"))
 raws = [i[len("_LEFT_MAP::"):] for i in ids]
-check("the load lists 374 rows, each `_LEFT_MAP::<title>`, keep, the cohort, one label naming Sam's call",
+check("the load lists 374 rows, each `_LEFT_MAP::<title>`, keep, the cohort, one neutral label (Sam: \"use neutral language\")",
       len(ids) == 374 == len(set(ids)) and all(i.startswith("_LEFT_MAP::") for i in ids) and labels == {K.LABEL}
-      and "Sam's call of 2026-12-15" in K.LABEL, (len(ids), labels))
+      and K.LABEL == "Kept under its canonical CER title (decision of 2026-12-15)" and "Sam" not in K.LABEL, (len(ids), labels))
 check("its titles are the pinned 374 (sha256 of the sorted list)", K.titles_hash(raws) == K.TITLES_SHA256, K.titles_hash(raws))
 check("the file is exactly what the generator writes from those titles (escaping round-trips byte for byte)",
       K.insert_sql(raws) == sql)

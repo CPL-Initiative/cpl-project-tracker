@@ -96,6 +96,10 @@ withhold kb/*_fold
 withhold kb/*_out
 # The #4519 retire receipt (removed title entries and repointed listing rows); kb/retired_titles.py reads it, no page does.
 withhold kb/stale_title_retires
+# The leftover-title decisions in force (S814), written nightly by kb/_apply_left_map.py; the Commons status builder and the
+# #4519 retire guard read it at build time, no page does (the Exhibits List reads the decisions live). A pattern, not a
+# literal path, because the daily workflow stages it before it is tracked.
+withhold kb/left_map_decision*.json
 # The story logo sources (S803); scripts/story_logos_file.py reads them, no page does.
 withhold kb/stories
 withhold kb/subj4_*

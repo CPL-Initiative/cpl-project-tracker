@@ -6,7 +6,7 @@
  "test": "tests/left_map_keep_test.py",
  "table": "public.kb_curation",
  "declared_rows": "-- declared-rows: public.kb_curation 374 max",
- "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; course_id '_LEFT_MAP::' || <local exhibit title exactly as kb/exhibit_left_map.json keys it>; field left_map_decision; value keep; reviewer_email left-map-keep-s814@bot (a session cohort); reviewer_label names Sam's call; reviewed_at the apply's now()",
+ "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; course_id '_LEFT_MAP::' || <local exhibit title exactly as kb/exhibit_left_map.json keys it>; field left_map_decision; value keep; reviewer_email left-map-keep-s814@bot (a session cohort); reviewer_label 'Kept under its canonical CER title (decision of 2026-12-15)', neutral at Sam's word (cpl_memory r-left-map-keep-all-374-sam-2026-12-15); reviewed_at the apply's now()",
  "approval": "Sam, 2026-12-15, relayed in session to S814 (SkyTurnstone)",
  "pre_read": {
   "at": "2026-12-15 14:58Z",

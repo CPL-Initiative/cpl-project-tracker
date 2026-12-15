@@ -35,7 +35,7 @@ PREFIX = "_LEFT_MAP::"
 FIELD = "left_map_decision"
 VALUE = "keep"
 COHORT = "left-map-keep-s814@bot"
-LABEL = "Sam's call of 2026-12-15: keep every local exhibit title under its canonical CER title; loaded by the tracker"
+LABEL = "Kept under its canonical CER title (decision of 2026-12-15)"
 N = 374
 TITLES_SHA256 = "649308533edd8f97bfed35e5fe4b0489f4f43542cc582625e2fbc007d5ee11e3"
 
