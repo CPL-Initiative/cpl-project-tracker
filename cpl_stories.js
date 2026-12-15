@@ -41,7 +41,7 @@
 //     kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql; until it applies, the tab neither shows nor sends them.
 //   * "Add photos from the deck" reads the story deck (.pptx) in the browser: each slide's words name a story, and
 //     each picture on it is taken as stored in the deck, before the slide's crop zoomed it.
-// Tests: tests/cpl_stories_tab.test.js.
+// Tests: tests/cpl_stories_tab.test.js; the Stories sync asked for after a save, tests/cpl_stories_sync_now.test.js.
 (function () {
   "use strict";
 
@@ -209,7 +209,9 @@
     logos: {}, deck: null, pvWidth: "desktop", pub: null, pubLoading: false,
     // The Order view (Sam, 2026-12-14): the story keys in the order being set, whether it differs from the saved one,
     // and a save on its way. Null until the view opens; a visit starts it fresh.
-    order: null
+    order: null,
+    // The one line that says the Stories sync was asked for after a save (syncSoon below); a visit starts it empty.
+    syncSaid: ""
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -485,6 +487,7 @@
       state.busy = false; state.isNew = false; state.sel = row.story_key; state.saved = row; state.draft = copy(row);
       if (typed) { for (var tk in typed) if (tk !== "id" && tk !== "updated_at" && tk !== "story_key") state.draft[tk] = typed[tk]; autosaveSoon(); }
       say("Saved " + stamp(row.updated_at || new Date().toISOString()) + ".");
+      syncSoon();
       writeAddress(); render();
     }).catch(function (r) {
       state.busy = false;
@@ -510,6 +513,46 @@
       save(null, true);
     }, ms == null ? AUTOSAVE_MS : ms);
   }
+
+  // The Stories sync, asked for after a save (Sam, 2026-12-15, in session: "make sure that's all wired up so when a
+  // change is made on the cpl story manager, it's shown on the pages that use it"). The hourly schedule stays as the
+  // backstop. SYNC_MS after the last successful save, or at once when the panel closes with a save since the last ask,
+  // the page posts once to the stories-sync-now Edge Function with the write headers (the team phrase or a reviewer
+  // sign-in) and no body. The function dispatches .github/workflows/stories-sync.yml; the sync's own rules
+  // (scripts/stories_sync.py) decide what goes up, so the ask moves only when. A too_soon answer retries once after
+  // the seconds it names. A dispatch, or a run already waiting, shows one status line; any other answer (the function
+  // not deployed yet, a refusal, a network failure) shows nothing and changes nothing.
+  var SYNC_URL = SUPABASE_URL + "/functions/v1/stories-sync-now";
+  var SYNC_MS = 60000;
+  var SYNC_SAID = "The public pages update in a few minutes.";
+  var sync = { timer: null, owed: false };
+  function syncSoon() {
+    sync.owed = true;
+    if (sync.timer) clearTimeout(sync.timer);
+    sync.timer = setTimeout(function () { sync.timer = null; askSync(false); }, SYNC_MS);
+  }
+  function syncIfOwed() {
+    if (!sync.owed) return;
+    if (sync.timer) { clearTimeout(sync.timer); sync.timer = null; }
+    askSync(false);
+  }
+  function askSync(retry) {
+    sync.owed = false;
+    if (!unlocked()) return;
+    Promise.resolve().then(function () {
+      return window.fetch(SYNC_URL, { method: "POST", headers: headers() });
+    }).then(function (res) {
+      if (!res || (!res.ok && res.status !== 429)) return;
+      return res.json().then(function (j) {
+        if (res.ok && j && j.ok && j.queued) { state.syncSaid = SYNC_SAID; render(); return; }
+        if (res.status === 429 && !retry && j && j.reason === "too_soon") {
+          var s = Math.max(1, Math.min(600, Number(j.retry_after_s) || 120));
+          if (sync.timer) clearTimeout(sync.timer);
+          sync.timer = setTimeout(function () { sync.timer = null; askSync(true); }, s * 1000);
+        }
+      });
+    }).catch(function () { /* the hourly sync still carries the save */ });
+  }
   // The mock's rule: changing the words or picture of a published story makes it a draft until published again.
   function draftRule(saved, d, extra) {
     if (!saved || saved.status !== "Published" || d.status !== "Published" || (extra && extra.status)) return;
@@ -531,6 +574,7 @@
       if (!row || !row.story_key) row = Object.assign({}, saved, body);
       state.rows = (state.rows || []).filter(function (r) { return r.story_key !== saved.story_key; }).concat([row]);
       if (state.sel === row.story_key && !state.isNew) { state.saved = row; state.draft = copy(row); }
+      syncSoon();
       return row;
     });
   }
@@ -1295,6 +1339,7 @@
     })).then(function () {
       o.busy = false;
       o.dirty = bad > 0;
+      if (bad < moves.length) syncSoon();
       o.said = bad ? bad + " of " + moves.length + " stories did not save their place. Save the order again." :
         "Saved the order. The public pages take it the next time the Stories sync runs (every hour).";
       render();
@@ -1488,6 +1533,8 @@
         d.display_name + " · " + caption(d) + "\n\n" + (d.story || d.short_story || "") +
         "\n\nIf you agree, reply to say which of these we may use: your name as shown, your photo, your story and words, and a video or audio recording. You may withdraw at any time.\n\nThank you,\nThe CPL Initiative team" };
   }
+  // The Stories sync's one line: in the panel while a story is open, else above the list.
+  function syncLine() { return state.syncSaid ? '<p class="cst-msg" id="cst-sync-said" role="status">' + esc(state.syncSaid) + "</p>" : ""; }
   function panelHtml() {
     var d = state.draft;
     if (!d) return "";
@@ -1501,6 +1548,7 @@
       '<p class="cst-hint cst-sync">' + (state.isNew ? "Save once to start; after that, edits save themselves." : "Edits save themselves as you type.") +
       " Publish and Hide reach the public pages when the Stories sync runs.</p></div>";
     if (state.msg) h += '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>";
+    h += syncLine();
     h += '<p class="cst-hint">Permission: ' + esc(consentWord(d.consent)) + (d.updated_at ? ". Last saved " + esc(stamp(d.updated_at)) : ". Not saved yet") + ".</p>";
 
     h += '<h4 class="cst-sec">Status</h4>' + select("Status", "status", d.status, STATUSES) + field("Why it has this status", "status_why", d.status_why);
@@ -1656,6 +1704,7 @@
     var rows = state.rows, list = shown(rows);
     root.innerHTML = '<div class="cst-main">' + headHtml(rows) + toolbar(rows) +
       (state.msg && !state.draft ? '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>" : "") +
+      (state.draft ? "" : syncLine()) +
       (state.view === "order" ? orderHtml(rows) : state.view === "cards" ? cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
     layout(root);
     fitPreviews();
@@ -1709,7 +1758,7 @@
     var r = byKey(key);
     if (!r) return;
     if (state.sel === key && state.draft) return;
-    state.sel = key; state.saved = r; state.draft = copy(r); state.isNew = false; state.errs = {}; state.msg = "";
+    state.sel = key; state.saved = r; state.draft = copy(r); state.isNew = false; state.errs = {}; state.msg = ""; state.syncSaid = "";
     state.mail = false; state.pending = null; state.copied = ""; state.lookNew = "";
     if (!fromAddress) writeAddress();
     render();
@@ -1723,7 +1772,7 @@
     else if (list.length === 1) openStory(list[0].story_key, false, true);
   }
   function startNew() {
-    state.sel = "__new"; state.saved = null; state.draft = blank(); state.isNew = true; state.errs = {}; state.msg = "";
+    state.sel = "__new"; state.saved = null; state.draft = blank(); state.isNew = true; state.errs = {}; state.msg = ""; state.syncSaid = "";
     state.addOpen = false; state.mail = false; state.pending = null;
     render();
     var t = document.getElementById("cst-f-display_name"); if (t && t.focus) t.focus();
@@ -1732,6 +1781,8 @@
     var key = state.sel;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.errs = {}; state.msg = ""; state.pending = null; state.mail = false;
     writeAddress(); render();
+    // A save since the last ask asks for the sync now, so closing the panel does not wait out the minute.
+    syncIfOwed();
     var b = key && document.querySelector('[data-open="' + String(key).replace(/"/g, "") + '"]'); if (b && b.focus) b.focus();
   }
   function setPath(d, f, v) {
@@ -1937,7 +1988,7 @@
   // Each visit starts fresh: the filter and the open story come only from the address (tabs never remember a filter).
   function visit() {
     var a = arrivalParts() || [];
-    state.filter = "all"; state.addOpen = false; state.msg = "";
+    state.filter = "all"; state.addOpen = false; state.msg = ""; state.syncSaid = "";
     state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
     state.view = a[0] === "cards" ? "cards" : a[0] === "order" ? "order" : "list";
@@ -1967,7 +2018,7 @@
     _payload: payload, _guard: guard, _precheck: precheck, _fullSurname: fullSurname, _refusal: refusal, _condense: condense, _address: address, _heldKeys: HELD_KEYS,
     // logoSlug names the logo files: stories/logos/<logoSlug(college)>.png (or .jpg, .webp, .svg).
     logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _collegeKey: collegeKey, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
-    _sharpFilter: sharpFilter, _initials: initials,
+    _sharpFilter: sharpFilter, _initials: initials, _syncUrl: SYNC_URL, _syncMs: SYNC_MS,
     // The story view reads the record being edited from here when it is opened as the preview (?preview=1).
     previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroCss: HERO_CSS, _heroFrame: HERO_FRAME, _shownName: shownName
   };
