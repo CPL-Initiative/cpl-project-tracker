@@ -19,10 +19,40 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 
 ## Status
 
-🔨 **In progress (S814, 2026-12-15): all 37 `cpl_stories` rows read Published and all 37 are on the public pages;**
-Sam published Corey at 14:25Z, and the hourly sync (cron `:23`) carries his new headline (a 15:29Z check-in of S814's
-verifies it). Valencia P. is Published with her consent recorded; the manager sets one story order (#4802); the
-closing panel shows Rocio, chosen in the manager (#4792).
+🔨 **In progress (S815, 2026-12-15): all 37 `cpl_stories` rows read Published and all 37 are on the public pages;**
+a save in the manager now starts the sync itself (#4853), and the story hero is one shared component on every public
+view with a hero (#4855). Valencia P. is Published with her consent recorded; the manager sets one story order (#4802);
+the closing panel shows Rocio, chosen in the manager (#4792).
+
+**S815 SkyRedshank (2026-12-15, Sam driving).**
+- **The sync, both halves (#4851, #4852, #4853, all merged).** Finding: the hourly cron `'23 * * * *'` fired once in
+  about 21 hours, and a hand run previewed by default (`p-stories-sync-hourly-cron-rarely-fires-and-hand-run-previews-s815`).
+  #4851: the hint reads *at the next Stories sync*. #4852: a hand run writes by default; preview is a choice
+  (`d-stories-sync-hand-run-writes-by-default-s815`). #4853: after a save the manager calls the Edge Function
+  `stories-sync-now`, which dispatches `stories-sync.yml` on `main` with `mode=on` (team phrase or reviewer sign-in; it
+  reads and writes no table); the hourly cron stays as the backstop (`d-stories-manager-starts-the-sync-itself-s815`).
+  **DEPLOYED** on Sam's go (*"Deploy sync function"*): `cpl-chat-deploy` run 49591128665, ACTIVE version 1.
+  **NOT SEEN end to end:** Sam's next save in the manager is the test; read the `stories-sync.yml` run it starts.
+- **The logo box set 26 published stories to Draft (fixed, #4857).** Sam ticked *show the college logo* on every story
+  between 15:55Z and 16:15Z; the manager's rule (an edit to a published story returns it to Draft) did it, not a
+  workflow. All 37 read Published again. #4857: `show_logo` joins `META` in `cpl_stories.js`, so ticking it leaves a
+  published story Published (`p-logo-box-set-published-stories-to-draft-s815`). The 16:29Z sync (run 49589820243) put
+  26 logos and 14 logo files on `main`. **11 stories still have the box off:** julio, joey, darrell, josias, mauricio,
+  perry, johnr, jason, juan, harold, doron (Sam's to tick).
+- **RULED (Sam, 2026-12-15): every public COBI view with a hero uses the stories** (*"I want all public cobi views that
+  use a hero to use the stories instead of static pics...advise"*, then *"yes to all 3"*;
+  `r-story-heroes-on-all-public-views-sam-2026-12-15`). **LIVE (#4855, merged 17:02Z):** `library/story_hero.js`
+  (`window.CPL_STORY_HERO`: `frame`, `parse`, `caption`, `mount`) holds the one copy of the frame and the rotation; the
+  funding page, the Public Library index and the Adopt page mount it (`d-story-hero-is-one-shared-component-s815`).
+  After any edit to `library/adopt/index.html`, run `scripts/library_a11y_line.py adopt`: its accessibility line is
+  bound to the page's sha (`p-adopt-a11y-line-binds-to-page-sha-s815`).
+- **RULED (Sam, 2026-12-15): the college logo shows on the hero just below the mini story's headline.** His words:
+  *"i set all to show the college logos and assume they will show on the hero versions just below the mini story
+  (headline)"* (`r-hero-shows-college-logo-below-headline-sam-2026-12-15`). **IN REVIEW: #4859** (head
+  `14779150`, high-risk): all four heroes draw it (funding, Public Library, Adopt, Team Library), 26 of 37 stories
+  carry a logo, the manager's preview does not draw it, the phone funding band grows 180 to 216px. **NEXT:** the Ready
+  line once `test` passes, COBIx, merge; check the hero on the
+  funding page, the Public Library and Adopt in Light and Dark.
 
 **S808 SkyAvocet (2026-12-14, Sam driving).**
 - **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
@@ -109,12 +139,13 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   is not Published stays as it is; Hidden or consent Declined/Withdrawn removes it and its photo; a new Published row is
   appended; `photo_path` replaces the photo as JPEG; it runs `build.py` and writes
   `kb/receipts/stories_sync/<date>_<run>.json`. DECIDED (S804): never "Published only", which would remove 13 stories.
-  **NEXT:** read the first hourly runs after #4793 (a run with no change commits nothing).
+  The hourly runs after #4793 were read at S815: the cron rarely fires, so a save now starts the sync (S815 above).
 - **DONE (S807, #4753):** the story slide show draws the college logo. `stories_sync.py` carries a Published row's
   `show_logo` logo from `stories/logos/<slug>` to `library/my-cpl-story/logos/<slug>.png`; the template draws it after the
   college line, `alt=""`. **NEXT:** the one `show_logo` row (Needs a look, live read 02:1xZ Dec 14) shows once it is
   Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
-- **NEXT (Sam):** record the other 36 permissions in the manager (each reads *Not recorded*).
+- **NEXT (Sam):** record the other 36 permissions in the manager (each reads *Not recorded*); tick the logo box on the
+  11 stories that have it off (S815 above).
 - **NEXT:** the closing panel's face is the manager's **Closing panel** checkbox (#4792, merged S810): confirm the next sync run carries Rocio as `cta` and the panel shows her.
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).
@@ -127,4 +158,4 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 - The Pasadena City College example page is unread (pasadena.edu is off the allowlist).
 - Later, from the mock: *Bring in from the MAP website* and the *Shown in* toggles.
 
-**DECIDED (S814, 2026-12-15; `d-stories-sync-carries-edits-on-public-stories-s814`): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Corey's row held the new headline and short_story (saved 2026-12-14T23:06Z) and read *Needs a look*; the sync had left any story not Published as it stood. **LIVE: #4845 merged 14:52Z** (`scripts/stories_sync.py`). **IN REVIEW: #4847** (COBIx's note on #4845; low-risk, head `595d8e7b`, waits on `test`): a blank headline or story on a row not yet Published keeps the page's words. **NEXT:** (1) the 15:29Z check: Corey's new headline on the public funding page's rotating stories; (2) `cpl_stories.js` near line 1502 still reads *"Publish and Hide reach the public pages when the Stories sync runs"*, now untrue for an edit to a public story; reword it, and `tests/cpl_stories_tab.test.js` line 517 that pins it, in one small PR.
+**DECIDED (S814, 2026-12-15; `d-stories-sync-carries-edits-on-public-stories-s814`): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Corey's row held the new headline and short_story (saved 2026-12-14T23:06Z) and read *Needs a look*; the sync had left any story not Published as it stood. **LIVE: #4845 merged 14:52Z** (`scripts/stories_sync.py`) and **#4847 merged 15:16Z** (a blank headline or story on a row not yet Published keeps the page's words). The hint was reworded in #4851 (above).

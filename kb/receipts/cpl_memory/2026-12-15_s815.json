@@ -1,0 +1,117 @@
+{
+  "what": "cpl_memory rows for S815 (SkyRedshank, Sam's session, 2026-12-15), drafted at the S815 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (the insert with on conflict do nothing returning the rows, and the cpl_memory_log append, in one statement), then `verify`.",
+  "drafted_at": "2026-12-15",
+  "row_count": 8,
+  "note": "2 decisions Sam made (verified_by Sam, verified_at now(); his words verbatim), 1 milestone, 1 fact, 4 pitfalls. org, author, visibility, share_across_orgs and status are copied from d-story-hero-is-one-shared-component-s815 (its status value satisfies the check constraint). No person's email. Each summary is at most 400 characters. Not redrafted: the seven rows S815 already wrote and S814's three.",
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('p-kb-curation-reviewer-label-is-generated-s815','p-logo-box-set-published-stories-to-draft-s815','r-hero-shows-college-logo-below-headline-sam-2026-12-15','r-funding-nc-p2-how-to-meet-it-sam-2026-12-15','m-stories-sync-now-deployed-s815','f-alameda-no-p2-attestation-2026-12-15','p-adopt-a11y-line-binds-to-page-sha-s815','p-daily-build-step-count-test-s815')); delete from public.cpl_memory where slug in ('p-kb-curation-reviewer-label-is-generated-s815','p-logo-box-set-published-stories-to-draft-s815','r-hero-shows-college-logo-below-headline-sam-2026-12-15','r-funding-nc-p2-how-to-meet-it-sam-2026-12-15','m-stories-sync-now-deployed-s815','f-alameda-no-p2-attestation-2026-12-15','p-adopt-a11y-line-binds-to-page-sha-s815','p-daily-build-step-count-test-s815');",
+  "rows": [
+    {
+      "slug": "p-kb-curation-reviewer-label-is-generated-s815",
+      "kind": "pitfall",
+      "title": "kb_curation.reviewer_label is a generated column; an insert must not name it",
+      "summary": "S815, 2026-12-15: #4848 merged and supabase-migrate run 49595021348 refused the whole keep load, 428C9: reviewer_label is generated from reviewer_email (a @bot cohort label is its email). One transaction, 0 _LEFT_MAP:: rows written. #4858 inserts course_id, field, value, reviewer_email only. Read is_generated before writing an insert; a branch cannot dry-run the runner.",
+      "tags": [
+        "exhibits",
+        "cer-procedures",
+        "supabase",
+        "migrations"
+      ],
+      "source": "#4858",
+      "human": false
+    },
+    {
+      "slug": "p-logo-box-set-published-stories-to-draft-s815",
+      "kind": "pitfall",
+      "title": "Ticking the logo box sent 26 published stories to Draft",
+      "summary": "S815, 2026-12-15: Sam ticked show the college logo on every story between 15:55Z and 16:15Z; the manager returns an edited published story to Draft and treated show_logo as content, so 26 went to Draft (no workflow did it). Fixed in #4857: show_logo joins META in cpl_stories.js. All 37 read Published again. Test an edit-guard against a bulk change of each new field.",
+      "tags": [
+        "my-cpl-stories",
+        "stories",
+        "ui"
+      ],
+      "source": "#4857",
+      "human": false
+    },
+    {
+      "slug": "r-hero-shows-college-logo-below-headline-sam-2026-12-15",
+      "kind": "decision",
+      "title": "The story hero shows the college logo just below the mini story headline",
+      "summary": "Sam in session, S815, 2026-12-15: \"i set all to show the college logos and assume they will show on the hero versions just below the mini story (headline)\". Every public hero (library/story_hero.js: funding page, Public Library, Adopt) draws the college logo of a story with show_logo set, below its headline. Building on claude/story-hero-college-logo-s815.",
+      "tags": [
+        "my-cpl-stories",
+        "library",
+        "funding",
+        "ui"
+      ],
+      "source": "Sam, in session 2026-12-15",
+      "human": true
+    },
+    {
+      "slug": "r-funding-nc-p2-how-to-meet-it-sam-2026-12-15",
+      "kind": "decision",
+      "title": "Priority 2 (NC) gets a How to meet it button in Sam's three-item wording",
+      "summary": "Sam in session, S815, 2026-12-15: \"also for nc priority 2 can you add a How to meet it button like the other priorities that lists this in a readable format\". His text: confirm Noncredit to Credit CPL transition support in the funding period by a noncredit CPL course, a college and career exploration counseling course, or a noncredit counselor or transition staff member working with the CPL Lead.",
+      "tags": [
+        "funding",
+        "noncredit",
+        "implementation-funding"
+      ],
+      "source": "Sam, in session 2026-12-15",
+      "human": true
+    },
+    {
+      "slug": "m-stories-sync-now-deployed-s815",
+      "kind": "milestone",
+      "title": "The stories-sync-now Edge Function is deployed",
+      "summary": "S815, 2026-12-15: on Sam's \"Deploy sync function\", cpl-chat-deploy run 49591128665 deployed stories-sync-now (ACTIVE, version 1). After a save the manager calls it and it dispatches stories-sync.yml on main with mode=on (team phrase or reviewer sign-in; reads and writes no table). Built in #4853. Not yet seen end to end: Sam's next save in the manager is the test.",
+      "tags": [
+        "my-cpl-stories",
+        "stories",
+        "edge-functions"
+      ],
+      "source": "#4853; cpl-chat-deploy run 49591128665",
+      "human": false
+    },
+    {
+      "slug": "f-alameda-no-p2-attestation-2026-12-15",
+      "kind": "fact",
+      "title": "Alameda has no Priority 2 attestation; its square 4 is the Noncredit CPL Lead",
+      "summary": "S815 live read, 2026-12-15: Sam saw College of Alameda's attestation box unchecked beside a complete square 4 and assumed it attested. Square 4 is the Noncredit CPL Lead (confirmed 2026-11-16); Alameda has no Priority 2 attestation row, so the funding page is right. The five P2 attestations that count live: Antelope Valley, Cabrillo, LA Pierce, LA Southwest, Santa Ana.",
+      "tags": [
+        "funding",
+        "noncredit",
+        "implementation-funding"
+      ],
+      "source": "S815 live read of the funding attestations",
+      "human": false
+    },
+    {
+      "slug": "p-adopt-a11y-line-binds-to-page-sha-s815",
+      "kind": "pitfall",
+      "title": "The Adopt page's accessibility line is bound to the page's sha",
+      "summary": "S815, 2026-12-15 (#4855): the accessibility line on library/adopt/index.html is keyed to the page's sha, so any edit to the page leaves it stale until it is restamped. After editing the Adopt page, run scripts/library_a11y_line.py adopt and commit the result with the edit.",
+      "tags": [
+        "library",
+        "accessibility",
+        "adopt"
+      ],
+      "source": "#4855",
+      "human": false
+    },
+    {
+      "slug": "p-daily-build-step-count-test-s815",
+      "kind": "pitfall",
+      "title": "A new daily_build.sh step must raise the step count in apply_concurrency_test",
+      "summary": "S815, 2026-12-15 (#4854): tests/apply_concurrency_test.py counts the step blocks in scripts/daily_build.sh (59 since #4854). A PR that adds a step fails it until the expected count rises in the same PR.",
+      "tags": [
+        "daily-build",
+        "tests",
+        "ci"
+      ],
+      "source": "#4854",
+      "human": false
+    }
+  ],
+  "sql": "with base as (\n  select org, author, visibility, share_across_orgs, status\n  from public.cpl_memory where slug = 'd-story-hero-is-one-shared-component-s815'\n), v(slug, kind, title, summary, tags, source, human) as (values\n('p-kb-curation-reviewer-label-is-generated-s815','pitfall','kb_curation.reviewer_label is a generated column; an insert must not name it','S815, 2026-12-15: #4848 merged and supabase-migrate run 49595021348 refused the whole keep load, 428C9: reviewer_label is generated from reviewer_email (a @bot cohort label is its email). One transaction, 0 _LEFT_MAP:: rows written. #4858 inserts course_id, field, value, reviewer_email only. Read is_generated before writing an insert; a branch cannot dry-run the runner.',array['exhibits','cer-procedures','supabase','migrations'],'#4858',false),\n('p-logo-box-set-published-stories-to-draft-s815','pitfall','Ticking the logo box sent 26 published stories to Draft','S815, 2026-12-15: Sam ticked show the college logo on every story between 15:55Z and 16:15Z; the manager returns an edited published story to Draft and treated show_logo as content, so 26 went to Draft (no workflow did it). Fixed in #4857: show_logo joins META in cpl_stories.js. All 37 read Published again. Test an edit-guard against a bulk change of each new field.',array['my-cpl-stories','stories','ui'],'#4857',false),\n('r-hero-shows-college-logo-below-headline-sam-2026-12-15','decision','The story hero shows the college logo just below the mini story headline','Sam in session, S815, 2026-12-15: \"i set all to show the college logos and assume they will show on the hero versions just below the mini story (headline)\". Every public hero (library/story_hero.js: funding page, Public Library, Adopt) draws the college logo of a story with show_logo set, below its headline. Building on claude/story-hero-college-logo-s815.',array['my-cpl-stories','library','funding','ui'],'Sam, in session 2026-12-15',true),\n('r-funding-nc-p2-how-to-meet-it-sam-2026-12-15','decision','Priority 2 (NC) gets a How to meet it button in Sam''s three-item wording','Sam in session, S815, 2026-12-15: \"also for nc priority 2 can you add a How to meet it button like the other priorities that lists this in a readable format\". His text: confirm Noncredit to Credit CPL transition support in the funding period by a noncredit CPL course, a college and career exploration counseling course, or a noncredit counselor or transition staff member working with the CPL Lead.',array['funding','noncredit','implementation-funding'],'Sam, in session 2026-12-15',true),\n('m-stories-sync-now-deployed-s815','milestone','The stories-sync-now Edge Function is deployed','S815, 2026-12-15: on Sam''s \"Deploy sync function\", cpl-chat-deploy run 49591128665 deployed stories-sync-now (ACTIVE, version 1). After a save the manager calls it and it dispatches stories-sync.yml on main with mode=on (team phrase or reviewer sign-in; reads and writes no table). Built in #4853. Not yet seen end to end: Sam''s next save in the manager is the test.',array['my-cpl-stories','stories','edge-functions'],'#4853; cpl-chat-deploy run 49591128665',false),\n('f-alameda-no-p2-attestation-2026-12-15','fact','Alameda has no Priority 2 attestation; its square 4 is the Noncredit CPL Lead','S815 live read, 2026-12-15: Sam saw College of Alameda''s attestation box unchecked beside a complete square 4 and assumed it attested. Square 4 is the Noncredit CPL Lead (confirmed 2026-11-16); Alameda has no Priority 2 attestation row, so the funding page is right. The five P2 attestations that count live: Antelope Valley, Cabrillo, LA Pierce, LA Southwest, Santa Ana.',array['funding','noncredit','implementation-funding'],'S815 live read of the funding attestations',false),\n('p-adopt-a11y-line-binds-to-page-sha-s815','pitfall','The Adopt page''s accessibility line is bound to the page''s sha','S815, 2026-12-15 (#4855): the accessibility line on library/adopt/index.html is keyed to the page''s sha, so any edit to the page leaves it stale until it is restamped. After editing the Adopt page, run scripts/library_a11y_line.py adopt and commit the result with the edit.',array['library','accessibility','adopt'],'#4855',false),\n('p-daily-build-step-count-test-s815','pitfall','A new daily_build.sh step must raise the step count in apply_concurrency_test','S815, 2026-12-15 (#4854): tests/apply_concurrency_test.py counts the step blocks in scripts/daily_build.sh (59 since #4854). A PR that adds a step fails it until the expected count rises in the same PR.',array['daily-build','tests','ci'],'#4854',false)\n), ins as (\n  insert into public.cpl_memory (slug, kind, title, summary, tags, status, source, verified_by, verified_at, author, org, visibility, share_across_orgs, event_date)\n  select v.slug, v.kind, v.title, v.summary, v.tags, base.status, v.source,\n         case when v.human then 'Sam' end, case when v.human then now() end,\n         base.author, base.org, base.visibility, base.share_across_orgs, date '2026-12-15'\n  from v cross join base\n  on conflict (slug) do nothing\n  returning *\n), lg as (\n  insert into public.cpl_memory_log (memory_id, actor, action, note, after)\n  select ins.id, 'SkyRedshank (S815)', 'create', 'checkpoint auto-write for S815 (2026-12-15)', to_jsonb(ins) from ins\n  returning memory_id\n)\nselect ins.slug, ins.status, ins.verified_by, length(ins.summary) as summary_len,\n       (select count(*) from lg) as log_rows\nfrom ins order by ins.slug;",
+  "verify": "select m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('p-kb-curation-reviewer-label-is-generated-s815','p-logo-box-set-published-stories-to-draft-s815','r-hero-shows-college-logo-below-headline-sam-2026-12-15','r-funding-nc-p2-how-to-meet-it-sam-2026-12-15','m-stories-sync-now-deployed-s815','f-alameda-no-p2-attestation-2026-12-15','p-adopt-a11y-line-binds-to-page-sha-s815','p-daily-build-step-count-test-s815')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;"
+}
