@@ -24,9 +24,9 @@ name: Cred-Ref — Pair Re-point Apply
 #            since the apply; rebuilds the derived files and commits.
 #
 # No kb_curation row moves: the source canonical keeps its key and its rows, and a
-# created canonical starts with none (66 of the 68 titles the Dec 15 rebuild creates
-# carry a credited course, so they read a Common SUBJ from it; the report names the
-# others, which the nightly subject fill lists for a person). The one database read
+# created canonical starts with none. A canonical is created only when it credits a
+# course, so it reads a Common SUBJ from it; a row whose new title would credit none
+# is held and listed with the holds (Sam, 2026-12-15). The one database read
 # is the overlay sync, the same first step as cred-rename-apply.yml.
 #
 # statewide_data.js is not rebuilt here (Rule 1, Rule 6): after an apply or an undo,
