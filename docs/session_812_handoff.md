@@ -106,3 +106,61 @@ Next moniker: **SkyDunlin**.
 
 > *Greetings, you are SkyDunlin (Session 812), see SkyPlover's handoff — `docs/session_812_handoff.md` — let's keep
 > rolling with our queue.*
+
+## Night run (S812n), 2026-12-15
+
+**The 07:12Z firing (11:12 PM PT, Dec 14).** One session, no worker agents. Queue lock `S812n 2026-12-15T07:12Z`. No
+session was live: S811's checkpoint merged at 06:13Z, the 06:12Z firing released its lock at 06:24Z, and the merges at
+06:32Z and 06:50Z (#4826, #4827, #4806) were the merge workflow's. No session has started as S812, so this run claims
+no moniker and writes no next handoff. The dashboard had three good runs on Dec 15 UTC (the newest 49480939130), so
+none was dispatched. COBIx's newest note on issue #3358 is Dec 11's (#4560); none is newer.
+
+**Open PRs at the start.** #4726 (the sibling-page split, a draft by decision): its pointer stays
+`hunt-programs-job4-item4-shared-pages`. No other PR was open.
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-15
+03:06Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent ($0). This firing fell on
+Monday night in Pacific time, after Monday's first firing, so no rotation capture; the next is Thursday Dec 17.
+
+**Outlines (step 11), tonight's one full read.** The queue's first offer was City College of San Francisco's new-only
+reread, which ran on Dec 14 (#4783), so it was passed over and the next offer taken: Diablo Valley College's first
+new-only reread (#4828).
+- Read 49486489981: 61 of 1,007 wanted courses asked; all 61 answered HTTP 200; 22 print Student Learning Outcomes
+  (111 items); 39 answered with an empty page.
+- The standing test passed 28 of 28 on the branch; the dry run named 22 rows, all SLO.
+- Load 49487816366: 22 inserted, 0 kept, 39 skipped with their reason. Live SELECT at 07:30Z, on the receipt
+  (`kb/receipts/course_outcomes_dvc_49487816366.json`): 22 rows, ids 148026 to 148047; the college holds 968 SLO rows
+  (946 before); 135,387 rows in `course_outcomes` (135,365 before). Undo: the receipt's rollback line.
+- No preparation run: the queue offers no trial or index.
+
+**Steps 6 to 10.** The Library's six requested rows and three revise rows each hold a draft (`ready_at` is set on
+every one, the newest Module 4.5 at 00:02Z Dec 15), so none waits on the queue; they wait on a person's approval. No
+Exhibits-tab rule and no re-analysis request is open (live read, 07:20Z). **Step 10, the credential watch (#4829):**
+Microsoft, CompTIA, ISC2 and ISACA read from their own pages. Added: CompTIA AgentOps+ (AG0-001, launches Q2 2027),
+ISACA's COBIT 7 Foundation Certificate and ISACA Credentialed Instructor. Changed: Microsoft 365 Certified:
+Administrator Expert (MS-102) retired Nov 30; Microsoft DevOps Engineer Expert (AZ-400) retires Feb 1, 2027; ISC2's
+HCISPP is retired (inactive Dec 1). www.snowflake.com answered HTTP 403 and was not routed around. For the
+exhibit-canonicalization lane: MAP holds a not-yet-articulated exhibit under *Microsoft Certified: Microsoft 365
+Administrator Expert*, the credential retired as MS-102.
+
+**Hunt rows** (`kb/reference/area_hunt_seeds.json`, 196 rows after this firing):
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-diablo-valley-39-empty-pages-s812n` (new) | 39 course pages answer 200 and print nothing (20 BIOSC, 5 PLUMB) | Sky (Courses) | Dec 22 |
+| `hunt-courses-reread-repeats-loaded-read` (updated) | Diablo Valley's new-only reread ran; the wanted list still leaves out courses no record names | Sky (Courses) | Dec 22 |
+| `hunt-courses-lbcc-404-pages` (updated) | the eight HSET courses are live (live SELECT); ten left, none on the public list | The CPL queue | Dec 22 |
+| `hunt-credentials-watch-not-run-since-nov-15` (updated) | four issuers read (#4829); Snowflake 403; Amazon Web Services, IBM, Oracle, Salesforce and Meta next | The CPL queue | Dec 16 |
+| `hunt-courses-new-only-rereads-three-hosts-s808n` (dropped) | all three ran and loaded on Dec 14 (#4781, #4782, #4783) | | |
+| `hunt-courses-ccsf-two-new-outlines-unlanded` (dropped) | BIO 32L and SC 11L are live (ids 148007, 148008; live SELECT) | | |
+
+**Not worked, and where it sits.** 165 hunt rows carried a recheck date of Dec 15 or earlier at the start (41 in
+courses); this firing worked the six above. The handoff's priority 1 (the 164 public outlines and the Peralta sample,
+read from a runner) keeps its rows, recheck Dec 16.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end, each low-risk and
+ready, for the merge workflow: #4828 (Diablo Valley's load, live), #4829 (the credential watch) and this section's PR.
+Branches: `claude/slo-diablo-valley-s812n`, `claude/credential-watch-2026-12-15`, `claude/relaxed-pasteur-iwlhlr`.
+The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; no lane at 25; one outline reread due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 07:12-07:40 UTC. Collected: 22/0 rows; outline rows 22. Substantive PRs merged: 0 (#4828 and #4829 ready, low-risk). Waiting on COBIx: none. Hunt rows added: 1 (3 updated, 2 dropped).
