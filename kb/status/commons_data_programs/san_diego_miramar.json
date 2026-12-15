@@ -1,7 +1,7 @@
-{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":false,"programs":[
-{"cn":"09719","title":"Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"05078","title":"Heavy Duty Transportation Technology (HDTT)","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"22287","title":"Heavy Duty Transportation Technology (HDTT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":false,"programs":[
+{"cn":"09719","title":"Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"05078","title":"Heavy Duty Transportation Technology (HDTT)","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"22287","title":"Heavy Duty Transportation Technology (HDTT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"30512","title":"Graphics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"30532","title":"Graphics","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}

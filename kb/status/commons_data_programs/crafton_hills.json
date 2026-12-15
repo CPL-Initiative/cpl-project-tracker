@@ -1,14 +1,14 @@
-{"schema":1,"college":"Crafton Hills College","slug":"crafton_hills","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":true,"programs":[
-{"cn":"04850","title":"Anthropology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04823","title":"Biology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04829","title":"Computer Information Systems","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"20896","title":"Computer Information Systems","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"20907","title":"EMT-Paramedic","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"35849","title":"Job Readiness Skills","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"18598","title":"Liberal Studies - Teacher Preparation","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04843","title":"Mathematics","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04854","title":"Political Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04855","title":"Sociology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04840","title":"Speech","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Crafton Hills College","slug":"crafton_hills","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":true,"programs":[
+{"cn":"04850","title":"Anthropology","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"04823","title":"Biology","award":"A.S. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"04829","title":"Computer Information Systems","award":"A.S. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"20896","title":"Computer Information Systems","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"20907","title":"EMT-Paramedic","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"35849","title":"Job Readiness Skills","award":null,"cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"18598","title":"Liberal Studies - Teacher Preparation","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"04843","title":"Mathematics","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"04854","title":"Political Science","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"04855","title":"Sociology","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"04840","title":"Speech","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"41365","title":"Computer Information Systems: Programming","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

@@ -1,11 +1,11 @@
-{"schema":1,"college":"Cosumnes River College","slug":"cosumnes_river","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":true,"programs":[
-{"cn":"31318","title":"ADT: Building Information Modeling (BIM)","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"35365","title":"Automotive Brakes","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"35377","title":"Automotive Emission Control","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"35347","title":"CIS - Web Publishing","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"14395","title":"CIS: Computer Programmer - SQL","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"12267","title":"CIS: Computer Programming (workforce entry)","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"04638","title":"Social Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Cosumnes River College","slug":"cosumnes_river","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":true,"programs":[
+{"cn":"31318","title":"ADT: Building Information Modeling (BIM)","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"35365","title":"Automotive Brakes","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"35377","title":"Automotive Emission Control","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"35347","title":"CIS - Web Publishing","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"14395","title":"CIS: Computer Programmer - SQL","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"12267","title":"CIS: Computer Programming (workforce entry)","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
+{"cn":"04638","title":"Social Science","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"39444","title":"Honors","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"14419","title":"Kinesiology","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

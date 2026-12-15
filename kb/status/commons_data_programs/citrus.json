@@ -1,6 +1,6 @@
-{"schema":1,"college":"Citrus College","slug":"citrus","basis":"live","census_at":"2026-12-14 16:15Z","correction_rules":true,"programs":[
-{"cn":"32762","title":"Heating, Ventilation and Air Conditioning Technician","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"02357","title":"Social and Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Citrus College","slug":"citrus","basis":"live","census_at":"2026-12-15 03:06Z","correction_rules":true,"programs":[
+{"cn":"32762","title":"Heating, Ventilation and Air Conditioning Technician","award":null,"cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"cn":"02357","title":"Social and Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"11234","title":"Architectural Design","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"11240","title":"Child Develop. Master Teacher: Early Intervention Specialty","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"31430","title":"English","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
