@@ -1,9 +1,23 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-14T19:19:46Z",
+ "_generated_at": "2026-12-15T02:11:06Z",
  "count": 0,
  "suggestions": {},
  "aligned": {
+  "Portfolio - WELDING-GAS AND ELECTRIC IB": {
+   "kind": "course",
+   "id": "WELD M10QN",
+   "title": "WELDING-GAS AND ELECTRIC I",
+   "code": "WELDG/E 201B",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Tungsten Arc Welding I": {
+   "kind": "mid",
+   "id": "WELD M1143",
+   "title": "Basic Pipe Welding - Gas Tungsten Arc Welding",
+   "code": "WELDG/E 201",
+   "college": "Los Angeles Trade Technical College"
+  },
   "Portfolio - Welding & Related Technical Information": {
    "kind": "mid",
    "id": "WELD M1128",
@@ -18,25 +32,11 @@
    "code": "WELDG/E 100",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - WELDING-GAS AND ELECTRIC IB": {
-   "kind": "course",
-   "id": "WELD M10QN",
-   "title": "WELDING-GAS AND ELECTRIC I",
-   "code": "WELDG/E 201B",
-   "college": "Los Angeles Trade Technical College"
-  },
   "Portfolio - Metal Sculpture II": {
    "kind": "course",
    "id": "INDT M10VI",
    "title": "METAL SCUPTURE II",
    "code": "WELDG/E 200",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Tungsten Arc Welding I": {
-   "kind": "mid",
-   "id": "WELD M1143",
-   "title": "Basic Pipe Welding - Gas Tungsten Arc Welding",
-   "code": "WELDG/E 201",
    "college": "Los Angeles Trade Technical College"
   },
   "HS Credit by Exam - User Experience, Interface, and Multimedia Design": {
@@ -53,18 +53,11 @@
    "code": "FDR 085",
    "college": "Mission College"
   },
-  "Portfolio - Cadd Laboratory": {
-   "kind": "course",
-   "id": "DRAF M10HB",
-   "title": "CADD Laboratory",
-   "code": "DRAFT   064",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Cadd For Building": {
-   "kind": "course",
-   "id": "DRAF M10GF",
-   "title": "CADD FOR BUILDING",
-   "code": "DRAFT   063",
+  "Portfolio - Cadd For Sustainable Landscape Design": {
+   "kind": "mid",
+   "id": "CNST M1023",
+   "title": "CADD for Sustainable Landscape Design",
+   "code": "DRAFT   010",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - CAD For Architects": {
@@ -74,11 +67,18 @@
    "code": "DRAFT   062",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Cadd For Sustainable Landscape Design": {
-   "kind": "mid",
-   "id": "CNST M1023",
-   "title": "CADD for Sustainable Landscape Design",
-   "code": "DRAFT   010",
+  "Portfolio - Cadd For Building": {
+   "kind": "course",
+   "id": "DRAF M10GF",
+   "title": "CADD FOR BUILDING",
+   "code": "DRAFT   063",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Cadd Laboratory": {
+   "kind": "course",
+   "id": "DRAF M10HB",
+   "title": "CADD Laboratory",
+   "code": "DRAFT   064",
    "college": "Los Angeles Trade Technical College"
   },
   "HS Credit by Exam - Web Design and Development 1": {
@@ -87,6 +87,27 @@
    "title": "GDS045 : Web Design and Development 1",
    "code": "GDS 045",
    "college": "Mission College"
+  },
+  "Portfolio - Architectural Drawing IV": {
+   "kind": "mid",
+   "id": "ARCH M1042",
+   "title": "Architectural Drawing 4",
+   "code": "ARC 272",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Drawing III": {
+   "kind": "mid",
+   "id": "ARCH M1041",
+   "title": "Architectural Drawing 3",
+   "code": "ARC 271",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Equipment Of Buildings": {
+   "kind": "mid",
+   "id": "ARCH M1089",
+   "title": "Equipment of Buildings",
+   "code": "ARC 152",
+   "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - History Of Architecture I": {
    "kind": "mid",
@@ -102,18 +123,32 @@
    "code": "ARC 151",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Equipment Of Buildings": {
-   "kind": "mid",
-   "id": "ARCH M1089",
-   "title": "Equipment of Buildings",
-   "code": "ARC 152",
-   "college": "Los Angeles Trade Technical College"
-  },
   "Portfolio - Architectural Drawing I": {
    "kind": "mid",
    "id": "ARCH M1039",
    "title": "Architectural Drawing 1",
    "code": "ARC 172",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Residential Planning": {
+   "kind": "course",
+   "id": "ARCH M10QQ",
+   "title": "RESIDENTIAL PLANNING",
+   "code": "INT 200",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - History Of Architecture II": {
+   "kind": "mid",
+   "id": "ARCH M1064",
+   "title": "History of Architecture 2",
+   "code": "ARC 131",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Gis Metropolitan Access Planning Systems I": {
+   "kind": "course",
+   "id": "ARCH M10CZ",
+   "title": "GIS METROPOLITAN ACCESS PLANNING SYSTEMS I",
+   "code": "ARC 341",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Computer-Aided Design For Architecture I": {
@@ -144,41 +179,6 @@
    "code": "ARC 173",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Residential Planning": {
-   "kind": "course",
-   "id": "ARCH M10QQ",
-   "title": "RESIDENTIAL PLANNING",
-   "code": "INT 200",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - History Of Architecture II": {
-   "kind": "mid",
-   "id": "ARCH M1064",
-   "title": "History of Architecture 2",
-   "code": "ARC 131",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Gis Metropolitan Access Planning Systems I": {
-   "kind": "course",
-   "id": "ARCH M10CZ",
-   "title": "GIS METROPOLITAN ACCESS PLANNING SYSTEMS I",
-   "code": "ARC 341",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Architectural Drawing IV": {
-   "kind": "mid",
-   "id": "ARCH M1042",
-   "title": "Architectural Drawing 4",
-   "code": "ARC 272",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Architectural Drawing III": {
-   "kind": "mid",
-   "id": "ARCH M1041",
-   "title": "Architectural Drawing 3",
-   "code": "ARC 271",
-   "college": "Los Angeles Trade Technical College"
-  },
   "Portfolio - Architectural Design II": {
    "kind": "mid",
    "id": "ARCH M1035",
@@ -193,32 +193,11 @@
    "code": "ENV 101",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Weatherization-Energy Efficiency Practices": {
-   "kind": "mid",
-   "id": "CNST M1135",
-   "title": "Weatherization - Practical Energy Efficiency Techniques",
-   "code": "BLDGCTQ 008",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Energy Auditor - Residential": {
-   "kind": "mid",
-   "id": "CNST M1112",
-   "title": "Energy Auditor - Residential Practices",
-   "code": "BLDGCTQ 009",
-   "college": "Los Angeles Trade Technical College"
-  },
   "Portfolio - Energy And Utility Industry Careers": {
    "kind": "course",
    "id": "CNST M10HL",
    "title": "ENERGY AND UTILITY INDUSTRY CAREERS",
    "code": "BLDGCTQ 010",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements": {
-   "kind": "mid",
-   "id": "MACH M1018",
-   "title": "Measurements and Calculations",
-   "code": "BLDGCTQ 002",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Carpentry And Construction For Renewable Energy Installers": {
@@ -228,11 +207,32 @@
    "code": "BLDGCTQ 014",
    "college": "Los Angeles Trade Technical College"
   },
+  "Portfolio - Energy Auditor - Residential": {
+   "kind": "mid",
+   "id": "CNST M1112",
+   "title": "Energy Auditor - Residential Practices",
+   "code": "BLDGCTQ 009",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements": {
+   "kind": "mid",
+   "id": "MACH M1018",
+   "title": "Measurements and Calculations",
+   "code": "BLDGCTQ 002",
+   "college": "Los Angeles Trade Technical College"
+  },
   "Portfolio - Weatherization - Practical Energy Efficiency Techniques": {
    "kind": "mid",
    "id": "CNST M1135",
    "title": "Weatherization - Practical Energy Efficiency Techniques",
    "code": "BLDGCTQ 007",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Weatherization-Energy Efficiency Practices": {
+   "kind": "mid",
+   "id": "CNST M1135",
+   "title": "Weatherization - Practical Energy Efficiency Techniques",
+   "code": "BLDGCTQ 008",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry": {
@@ -242,32 +242,18 @@
    "code": "BLDGCTQ 102",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Hand And Power Tool Application": {
-   "kind": "mid",
-   "id": "WWKC M1004",
-   "title": "Hand and Power Tool Application",
-   "code": "CRPNTRY 114",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Advanced Residential Construction": {
+  "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
    "kind": "course",
-   "id": "CARP M10AG",
-   "title": "Advanced Residential Construction",
-   "code": "CRPNTRY 134",
-   "college": "Los Angeles Trade Technical College"
+   "id": "FIRE M10YC",
+   "title": "SEASONAL FIRE FIGHTING BASIC",
+   "code": "ENVR 045",
+   "college": "Feather River College"
   },
-  "Portfolio - Residential Exterior Finish": {
+  "Portfolio - Basic House Construction": {
    "kind": "mid",
-   "id": "CNST M1065",
-   "title": "Exterior Finish",
-   "code": "CRPNTRY 144",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Construction Ia": {
-   "kind": "mid",
-   "id": "CARP M1072",
-   "title": "Construction Equipment Operator IA",
-   "code": "CRPNTRY 111A",
+   "id": "CARP M1066",
+   "title": "Basic House Construction",
+   "code": "CRPNTRY 123",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Basic Blueprint Reading And Core Construction Skills": {
@@ -277,39 +263,18 @@
    "code": "CRPNTRY 115",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Construction II": {
-   "kind": "course",
-   "id": "CARP M10CW",
-   "title": "Construction II",
-   "code": "CRPNTRY 126",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Construction I": {
-   "kind": "course",
-   "id": "CARP M10CS",
-   "title": "Construction I",
-   "code": "CRPNTRY 111",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Advanced Residential Estimating": {
-   "kind": "course",
-   "id": "CARP M10AI",
-   "title": "Advanced Residential Estimating",
-   "code": "CRPNTRY 133",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Calculations And Measurement For Woodworking Students I": {
-   "kind": "course",
-   "id": "CARP M10CD",
-   "title": "Calculations and Measurement for Woodworking Students I",
-   "code": "CRPNTRY 105",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Residential Interior Finish": {
+  "Portfolio - Construction Ia": {
    "kind": "mid",
-   "id": "CNST M1025",
-   "title": "Finish Carpentry",
-   "code": "CRPNTRY 145",
+   "id": "CARP M1072",
+   "title": "Construction Equipment Operator IA",
+   "code": "CRPNTRY 111A",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Hand And Power Tool Application": {
+   "kind": "mid",
+   "id": "WWKC M1004",
+   "title": "Hand and Power Tool Application",
+   "code": "CRPNTRY 114",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Construction Ic": {
@@ -319,25 +284,18 @@
    "code": "CRPNTRY 111C",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Blueprint Reading And Estimating I": {
+  "Portfolio - Construction Materials": {
+   "kind": "mid",
+   "id": "ARCH M1107",
+   "title": "Materials of Construction",
+   "code": "CRPNTRY 117",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction I": {
    "kind": "course",
-   "id": "CARP M10BM",
-   "title": "Blueprint Reading and Estimating I",
-   "code": "CRPNTRY 124",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Concrete Construction": {
-   "kind": "mid",
-   "id": "CNMA M1001",
-   "title": "Masonry Construction",
-   "code": "CRPNTRY 135",
-   "college": "Los Angeles Trade Technical College"
-  },
-  "Portfolio - Basic House Construction": {
-   "kind": "mid",
-   "id": "CARP M1066",
-   "title": "Basic House Construction",
-   "code": "CRPNTRY 123",
+   "id": "CARP M10CS",
+   "title": "Construction I",
+   "code": "CRPNTRY 111",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Construction Ib": {
@@ -354,11 +312,60 @@
    "code": "CRPNTRY 132",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Construction Materials": {
+  "Portfolio - Concrete Construction": {
    "kind": "mid",
-   "id": "ARCH M1107",
-   "title": "Materials of Construction",
-   "code": "CRPNTRY 117",
+   "id": "CNMA M1001",
+   "title": "Masonry Construction",
+   "code": "CRPNTRY 135",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Advanced Residential Construction": {
+   "kind": "course",
+   "id": "CARP M10AG",
+   "title": "Advanced Residential Construction",
+   "code": "CRPNTRY 134",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Residential Exterior Finish": {
+   "kind": "mid",
+   "id": "CNST M1065",
+   "title": "Exterior Finish",
+   "code": "CRPNTRY 144",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students I": {
+   "kind": "course",
+   "id": "CARP M10CD",
+   "title": "Calculations and Measurement for Woodworking Students I",
+   "code": "CRPNTRY 105",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Residential Interior Finish": {
+   "kind": "mid",
+   "id": "CNST M1025",
+   "title": "Finish Carpentry",
+   "code": "CRPNTRY 145",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction II": {
+   "kind": "course",
+   "id": "CARP M10CW",
+   "title": "Construction II",
+   "code": "CRPNTRY 126",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Advanced Residential Estimating": {
+   "kind": "course",
+   "id": "CARP M10AI",
+   "title": "Advanced Residential Estimating",
+   "code": "CRPNTRY 133",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Blueprint Reading And Estimating I": {
+   "kind": "course",
+   "id": "CARP M10BM",
+   "title": "Blueprint Reading and Estimating I",
+   "code": "CRPNTRY 124",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Calculations And Measurement For Woodworking Students II": {
@@ -375,11 +382,11 @@
    "code": "AQUA 10A",
    "college": "Santa Monica College"
   },
-  "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester": {
+  "Portfolio - Applied Refrigeration And Air Conditioning Principles": {
    "kind": "course",
-   "id": "HVAC M10HD",
-   "title": "Air Conditioning and Refrigeration Principles - Second Semester",
-   "code": "REF A/C 201",
+   "id": "HVAC M10EP",
+   "title": "Applied Refrigeration and Air Conditioning Principles",
+   "code": "REF A/C 141",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
@@ -396,11 +403,11 @@
    "code": "REF A/C 101",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Air Conditioning And Refrigeration Mechanics": {
+  "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester": {
    "kind": "course",
-   "id": "HVAC M10GW",
-   "title": "Air Conditioning and Refrigeration Mechanics",
-   "code": "REF A/C 145",
+   "id": "HVAC M10HD",
+   "title": "Air Conditioning and Refrigeration Principles - Second Semester",
+   "code": "REF A/C 201",
    "college": "Los Angeles Trade Technical College"
   },
   "Portfolio - Refrigeration Servicing Procedures II": {
@@ -410,11 +417,11 @@
    "code": "REF A/C 143",
    "college": "Los Angeles Trade Technical College"
   },
-  "Portfolio - Applied Refrigeration And Air Conditioning Principles": {
+  "Portfolio - Air Conditioning And Refrigeration Mechanics": {
    "kind": "course",
-   "id": "HVAC M10EP",
-   "title": "Applied Refrigeration and Air Conditioning Principles",
-   "code": "REF A/C 141",
+   "id": "HVAC M10GW",
+   "title": "Air Conditioning and Refrigeration Mechanics",
+   "code": "REF A/C 145",
    "college": "Los Angeles Trade Technical College"
   }
  }
