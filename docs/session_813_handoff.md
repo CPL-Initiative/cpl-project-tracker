@@ -6,15 +6,14 @@ tags: [handoff, session-813]
 
 # Session 813 handoff (from SkyDunlin, S812, Dec 15, 2026)
 
-You are Session 813, **SkyKnot**. S812 (SkyDunlin, Sam driving, cloud, with workers) turned a red `main` green, merged
-the names-check tightening and two checkpoints, confirmed two live counts, and ran free capture-only reads of the
-curriQunet colleges. Sam's last message is a new ask, and it opens your queue (priority 1). This is a **full** Rule 9
-checkpoint, written at the context WARN (107K left). Skipped: steps 2 and 3 (no KB structure or README-listed surface
-changed), 5 (no KB note; the learnings are in two lessons docs), 7 (the pipeline tab did not move). The conductor
-keeps step 10's apply, step 12's headline and harvest reads, and the vault note. §11 of `CLAUDE.md` is untouched: no
-lane row changed state.
+You are Session 813, **SkyKnot**. After its first checkpoint (11:28Z), S812 (SkyDunlin, Sam driving, cloud, with
+workers) filled the dash's student columns, cleaned up the Library sidebar on Sam's asks and built COBIx's Commons
+audit into #4834. This is S812's **second full** Rule 9 checkpoint, at the context WARN. Skipped: steps 2, 3 (no KB
+structure or README surface changed) and 7 (the pipeline did not move); the conductor kept step 10 (rows written,
+below) and step 12's live reads. No lane changed state, so §11 is untouched. The CPL Queue's 12:12Z firing saw this
+session live.
 
-Spend: not available; start not recorded to 2026-12-15T11:28Z.
+Spend: not available; start not recorded to 2026-12-15T12:40Z.
 
 ## Standing block
 
@@ -25,8 +24,9 @@ Spend: not available; start not recorded to 2026-12-15T11:28Z.
    merges on non-draft plus a green `test`. Merge `main` in only on `dirty`, pushed once. Never push to a cleared PR.
    No PR commits a generated status file or rebuilds the dependency map.
 3. **Work order:** collection first (`r-collection-first-sam-2026-11-20`), fixes ranked by the M-ID cards they
-   unblock (`r-collect-for-mids-work-order-sam-2026-11-20`). Sam's new ask below is his direct request and goes first.
-4. **Merge order now:** this checkpoint's PR (docs only, low-risk). #4726 stays a draft by decision. No other PR is open.
+   unblock (`r-collect-for-mids-work-order-sam-2026-11-20`). Sam's direct asks go first.
+4. **Merge order now:** #4834 (low-risk; merges on a green `test` once it leaves draft), then this checkpoint's PR
+   (docs only). #4726 stays a draft by decision.
 
 ## Conductor settings
 
@@ -36,66 +36,68 @@ Opus 5.5; a worker that writes shared data or changes an apply runs at high effo
 cost limits $40 per college per run for program-requirements extraction and a separate $40 per college for SLOs, PLOs
 and objectives, per run, never a pot. Paid runs go through the conductor.
 
-## Shipped in S812
+## Shipped since the first S812 checkpoint
 
-- **#4825 (`66282bad`): main green** (red since `165821d4`): the ETA spend test now checks `.eta-costs` (billing
-  file ends Nov 15); the NAUI issuer row; a pin split fixed by the `live-data` label. Why: `commons_lessons` *S812*.
-- **#4826** (the names check catches *Sam, <date>* and *Sam: <quote>*), **#4827**, **#4806**, **#4822**, **#4823**
-  merged; the S812n night run merged #4828 and #4829.
-- **Live:** `blank_description` 537; the census split as projected (1,937, 2,383, 158; passing 15,804 of 20,282).
-- **curriQunet capture-only waves** s812a to c at $0 (branches `claude/harvest-wave-s812a/b/c`, no PRs): 59 entries
-  would extract in a and b (about $5.90); s812c was running. Detail: the harvest lane.
+- **#4832 (`f0e4c098`):** three CPL Analytics cards (Top 50, Discipline, Collaborative) fill their student columns
+  from `map_student_credit` on the next `daily-dashboard.yml` run (none by 12:36Z). Unified Course stays *Not on file
+  yet*. Rules: the commons lane.
+- **#4833 (`453a8bc5`):** the Library sidebar: one *Status:* line, *Kind* and *Group*, no chips, and **Revise** as
+  the one filled button once a draft is open.
+- **#4834 (draft, head `1bebe334`, `claude/commons-sidebar-eta-s812`):** the tail switch on, one `burndown()` with a
+  ratchet, the Priority List ranked by what a job frees, the mapped remint pinned first. A worker is updating five
+  older tests; S812's challenge to the audit is its first comment.
 
-## Decisions (S812)
+## Decisions this run
 
-- **Sam, 2026-12-15, end of S812** (with a screenshot of the dash's *Credit Recommendations by CCC Discipline* card):
-  *"check in on the cobi dash and the refresh of the metric tables that seems like it didn't complete. a few of the
-  tables don't have all their data wired in and the gold was supposed to go in favor of blue and the new styling"*.
-  Read as a build, not an ask: nothing goes on his sheet.
+`cpl_memory`, written by the conductor; none goes on Sam's sheet:
+- `r-library-sidebar-status-and-revise-sam-2026-12-15` (verified, Sam): the sidebar asks.
+- `r-commons-rank-and-burndown-eta-sam-2026-12-15` (verified, Sam): build COBIx's audit.
+- `d-rank-replaces-wave-pillar-order-s812`, `f-tail-switch-off-until-s812`, `p-eta-mean-of-lumps-drifts-later-s812`,
+  `m-dash-student-columns-filled-s812`. Superseded: `o-dash-student-columns-from-student-details-credits-s812`.
 
 ## Docs to read, in order
 
-1. Rule 8's `cpl_memory` query: tags `commons`, `program-requirements`, `dash`; slugs
-   `r-commons-dash-clarity-redesign-sam-2026-12-10`, `r-path-to-2030-in-dash-redesign-pr-sam-2026-12-11`.
-2. Lanes: [`commons`](reference/lanes/commons.md) (the *SHIPPED (#4569* line and *S811 SkyPlover*),
-   [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) (*curriQunet capture-only waves*).
-3. Lessons, each *S812*: `docs/commons_lessons.md`, `docs/program_requirements_harvest_lessons.md`. #4569's body holds
-   the redesign's data checks.
+1. Rule 8's `cpl_memory` query: tags `commons`, `dash`, `library`; the slugs above.
+2. Lanes: [`commons`](reference/lanes/commons.md) (*#4832*, *#4834*), [`library`](reference/lanes/library.md)
+   (*S812 SkyDunlin*), [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)
+   (*curriQunet capture-only waves*).
+3. Lessons, each *S812 SkyDunlin, second pass*: `docs/commons_lessons.md`, `docs/library_lessons.md`; KB note
+   [`methodology-an-eta-needs-a-burndown-and-a-ratchet`](kb-notes/methodology-an-eta-needs-a-burndown-and-a-ratchet.md).
 
 ## Priority work (from the lanes' NEXT lines)
 
-1. **commons, the dash (Sam's ask):** finish #4569's refresh, in the generator, never the HTML (Rule 1).
-   (a) Wire the student columns on the four CPL Analytics cards that read *Not on file yet* (Collaborative vs Local,
-   Discipline, Top 50 Exhibits, Unified Course). `View_StudentAggregatedValues_APIDataset` has no exhibit field;
-   `View_StudentDetailsCredits_APIDataset` (`map_student_credit`, nightly) carries ExhibitID at credit-rec grain, so
-   count a student once per group (a reviewed dedupe, never a credit-rec sum) with `STUDENT_CELL_K` 10 suppression in
-   Python; a test. The ruling says data is fixed, never footnoted. (b) Blue for gold: `.exhibit-card`'s gold top
-   border and title, `.analytics-export-btn` (Excel) and the sort words, in the dash CSS in `excel_to_dashboard.py`.
-   (c) The Discipline card's *Not Mapped* row is 92.5% of CRs. High-risk; COBIx reviews. Show Sam before and after.
-2. **program-requirements-harvest:** read `s812c.md` on its branch; capture Saddleback, Santa Ana and College of
-   Alameda; a paid read only under tail mode. The Dec 17 rotation; Bakersfield 09247's pin waits on a person.
-3. **commons:** the 164 public outlines and the Peralta sample from a runner; `scripts/pin_status_data.sh` restores
-   or skips paired files together; the ETA chart's spend waits on billing past Nov 15.
-4. **library:** the human accessibility review, then topic chips and #4477 step (2).
-5. **cer-procedures**, **my-cpl-stories**: as S810 left them (the next ST MAIN fill; Rocio as `cta`).
-6. **governance-team-enablement** waits: its NEXT (the `daily-dashboard.yml` concurrency PR, the first
-   *Daily push conflicted* log) is unchanged; a bot receipt touched it this week.
+1. **commons, confirm live:** after #4834 merges and `commons-data-main.yml` rebuilds the readiness and priority
+   files, read the live Commons for the remint pin and each row's *Ranked by what it frees* line; after the next
+   `daily-dashboard.yml` run, read the three cards on Pages.
+2. **commons, the dash's rest** (Sam's Dec 15 ask; the generator, never the HTML; high-risk): blue for gold
+   (`.exhibit-card` in `EXHIBIT_ANALYSIS_CSS`, `.analytics-export-btn`, the sort words) and the Discipline card's
+   *Not Mapped* row (92.5% of CRs). Show Sam before and after.
+3. **commons, deferred:** the SLO lane's hunt set-aside once hunt rows carry course ids; a ranked CTE top-200
+   builder; rerun `mid-outcomes-compare.yml` (ready could reach about 845); the 164 public outlines from a runner;
+   `scripts/pin_status_data.sh` handles paired files together.
+4. **program-requirements-harvest:** read `s812c.md` on its branch; capture Saddleback, Santa Ana and College of
+   Alameda; a paid read only under tail mode. Bakersfield 09247's pin waits on a person.
+5. **library:** the human accessibility review; then topic chips and #4477 step (2).
+6. **cer-procedures** (the pair apply's runner path), **my-cpl-stories** (the hourly sync's first runs),
+   **governance-team-enablement** (`daily-dashboard.yml` in its own PR): as their lanes' NEXT lines say.
 
 ## Open asks for Sam
 
-Unchanged from handoff 812: each story's permission in the manager; Chaffey on Valencia's consent; retry Module 4.1;
-the two role titles on Our Process; the Library's human accessibility review.
+Unchanged: each story's permission in the manager; Chaffey on Valencia's consent; retry Module 4.1; the two role
+titles on Our Process; the Library's human accessibility review.
 
 ## Patterns and safety
 
-- Read a red `main` test by test: each failure had its own cause. A test bound to a date window fails when hand-fed
-  data stops; paired status files are pinned or read live together.
-- Capture-only waves price a paid read at $0 first. The `cpl_memory` rows are drafted in
-  `kb/receipts/cpl_memory/2026-12-15_s812.json` for the conductor to apply.
+- Replay a date over the committed series before trusting it: a mean over lumpy batch work moved both Commons
+  dates about 300 days later while the work left fell.
+- A switch's comment is not its value; a test ties the switch to the code it mirrors (E1).
+- Student counts are suppressed in Python before any HTML (k=10).
+- A checkpoint worker writes in its own worktree; the main checkout keeps one writer.
 
-## Held at sign-off
+## Held at this checkpoint
 
-S812 holds no PR subscription, check-in or artifact watch (all dropped).
+The conductor's brief names no PR subscription, check-in or artifact watch; #4834 is low-risk and needs none. At
+sign-off, drop any that is held and name it here.
 
 Next moniker: **SkyKnot**.
 
