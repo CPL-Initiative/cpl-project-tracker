@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 149,
  "with_closed_list": 142,
- "started": "2026-12-09T06:38:35Z",
+ "started": "2026-12-15T09:15:27Z",
  "curriqunet": {
   "catalog": 15,
   "view_prefix": "https://imperial.curriqunet.com/catalog/iq/",
@@ -41,8 +41,9 @@
    "passed_over": "no_closed_list",
    "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
    "catalog_lookup": {
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "result": "found",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+    "at_pinned_page": true
    }
   },
   "19061": {
@@ -51,8 +52,9 @@
    "passed_over": "no_closed_list",
    "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
    "catalog_lookup": {
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "result": "found",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+    "at_pinned_page": true
    }
   },
   "19062": {
@@ -61,8 +63,9 @@
    "passed_over": "no_closed_list",
    "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
    "catalog_lookup": {
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "result": "found",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+    "at_pinned_page": true
    }
   },
   "31442": {
@@ -71,8 +74,9 @@
    "passed_over": "no_closed_list",
    "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
    "catalog_lookup": {
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "result": "found",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+    "at_pinned_page": true
    }
   }
  },
@@ -94,13 +98,68 @@
   },
   "programs": 7,
   "by_result": {
-   "not_matched": 6,
-   "found": 1
+   "not_matched": 2,
+   "found": 5
   },
-  "found": 1,
-  "found_active": 1,
-  "found_pages": 1,
+  "found": 5,
+  "found_active": 5,
+  "found_pages": 3,
   "found_programs": [
+   {
+    "control_number": "19060",
+    "title": "University Studies: Arts and Humanities",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+    "h1": "UNIVERSITY STUDIES (MAJOR - A.A.)",
+    "page_title": "UNIVERSITY STUDIES (MAJOR - A.A.)",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   },
+   {
+    "control_number": "19061",
+    "title": "University Studies: Behavioral and Social Sciences",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+    "h1": "UNIVERSITY STUDIES (MAJOR - A.A.)",
+    "page_title": "UNIVERSITY STUDIES (MAJOR - A.A.)",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   },
+   {
+    "control_number": "19062",
+    "title": "University Studies: Science and Mathematics",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+    "h1": "UNIVERSITY STUDIES (MAJOR - A.A.)",
+    "page_title": "UNIVERSITY STUDIES (MAJOR - A.A.)",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   },
+   {
+    "control_number": "31442",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "status": "Active",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+    "h1": "MATHEMATICS FOR TRANSFER 2.0 (MAJOR - A.S.-T)",
+    "page_title": "MATHEMATICS FOR TRANSFER 2.0 (MAJOR - A.S.-T)",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   },
    {
     "control_number": "45036",
     "title": "California General Education Transfer Curriculum",
@@ -132,38 +191,6 @@
     "status": "Active",
     "result": "not_matched",
     "why": "title_has_no_words"
-   },
-   {
-    "control_number": "19060",
-    "title": "University Studies: Arts and Humanities",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
-   },
-   {
-    "control_number": "19061",
-    "title": "University Studies: Behavioral and Social Sciences",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
-   },
-   {
-    "control_number": "19062",
-    "title": "University Studies: Science and Mathematics",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
-   },
-   {
-    "control_number": "31442",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
@@ -185,17 +212,18 @@
    "clears": true,
    "reads": true,
    "bar": 91,
-   "filed": 0,
+   "filed": 1,
    "unfiled": {
-    "rule B": 1
+    "rule B": 4
    }
   }
  },
  "loads": 154,
- "seconds": 853.9,
- "found": 124,
+ "seconds": 835.7,
+ "found": 125,
  "by_method": {
-  "no_closed_list": 7,
+  "catalog_lookup": 1,
+  "no_closed_list": 6,
   "not_found": 9,
   "page_claimed": 9,
   "sitemap_page": 124
@@ -525,8 +553,19 @@
   "against": "kb/program_requirements_college/imperial_valley",
   "kept": 124,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "31442",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
@@ -802,6 +841,10 @@
    "sha256": "57dad2570e03323b94ce6552af5927aef77d6a25f382a86bea77c1b41607691d",
    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8273"
   },
+  "31442": {
+   "sha256": "a5fde1c18c96bde36056df8ff5420010817808402f584204d3ca1834aa36973f",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336"
+  },
   "31457": {
    "sha256": "3499704805db40f1c2eb1ad705a96d69cf5eeb03087bad6b4daa3ade7e4e157a",
    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8313"
@@ -1031,5 +1074,5 @@
    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8655"
   }
  },
- "run": "48244929056"
+ "run": "49505324059"
 }

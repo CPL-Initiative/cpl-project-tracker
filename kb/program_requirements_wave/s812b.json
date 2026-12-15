@@ -1,0 +1,398 @@
+{
+ "wave": "s812b",
+ "run": "49505324059",
+ "extract": false,
+ "limit_usd": 1.0,
+ "colleges": 8,
+ "total_cost_usd": 0,
+ "total_price_usd": 1.1,
+ "unpriced": 0,
+ "unfinished_allowed_usd": 0,
+ "ready": [],
+ "rows": [
+  {
+   "college": "Feather River College",
+   "run": "49505324059",
+   "hosts": [
+    "frc.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 50,
+   "main_records": 50,
+   "pages": {
+    "listed": 81,
+    "answered": 81,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "feather_river",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Fresno City College",
+   "run": "49505324059",
+   "hosts": [
+    "fresno.curriqunet.com"
+   ],
+   "would_extract": 5,
+   "price_usd": 0.5,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 233,
+   "main_records": 233,
+   "pages": {
+    "listed": 304,
+    "answered": 304,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "fresno_city",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Gavilan College",
+   "run": "49505324059",
+   "hosts": [
+    "gavilan.curriqunet.com"
+   ],
+   "would_extract": 4,
+   "price_usd": 0.4,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 110,
+   "main_records": 110,
+   "pages": {
+    "listed": 133,
+    "answered": 133,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "gavilan",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Imperial Valley College",
+   "run": "49505324059",
+   "hosts": [
+    "imperial.curriqunet.com"
+   ],
+   "would_extract": 1,
+   "price_usd": 0.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 125,
+   "main_records": 125,
+   "pages": {
+    "listed": 133,
+    "answered": 133,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "imperial_valley",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Irvine Valley College",
+   "run": "49505324059",
+   "hosts": [
+    "irvine.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 155,
+   "main_records": 155,
+   "pages": {
+    "listed": 237,
+    "answered": 237,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "irvine_valley",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Laney College",
+   "run": "49505324059",
+   "hosts": [
+    "lan.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 158,
+   "main_records": 158,
+   "pages": {
+    "listed": 161,
+    "answered": 161,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "laney",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Norco College",
+   "run": "49505324059",
+   "hosts": [
+    "rccd.curriqunet.com"
+   ],
+   "would_extract": 1,
+   "price_usd": 0.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 152,
+   "main_records": 152,
+   "pages": {
+    "listed": 185,
+    "answered": 185,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "norco",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "San Diego Mesa College",
+   "run": "49505324059",
+   "hosts": [
+    "sdccd.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 185,
+   "main_records": 185,
+   "pages": {
+    "listed": 199,
+    "answered": 199,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "san_diego_mesa",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  }
+ ]
+}
