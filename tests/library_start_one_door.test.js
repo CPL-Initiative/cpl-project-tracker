@@ -149,24 +149,22 @@ async function samsForm(m, title) {
     check("B ⭐ a college visual with no document and a MAP college name still makes the pair",
       posts(m).length === 2 && pairPost(m) && /CPL Opportunity page and its workbook/.test(m.root.textContent), JSON.stringify(posts(m).map((x) => x.body.slug)));
   }
-  // ── C. No Remediate purpose; the purpose picked survives a failed Start and a retry ──
+  // ── C. No purpose to pick (Sam, 2026-12-15): a dropped file is always a document to draft from ──
   {
     const m = loadModule(); await m.M.activate(); await tick();
     const f = await docx();
     drop(m, f); await tick();
-    check("C ⭐ no Remediate this file purpose; a document is background for something new by default",
-      !m.doc.getElementById("lc-use-remediate") && !/Remediate this file/.test(m.root.textContent) && m.doc.getElementById("lc-use-background").checked &&
-      !!m.doc.getElementById("lc-use-asis"));
+    check("C ⭐ no Remediate and no File it as is; a document is background for something new",
+      !m.doc.getElementById("lc-use-remediate") && !/Remediate this file/.test(m.root.textContent) && !m.doc.getElementById("lc-use-asis") &&
+      !m.doc.getElementById("lc-use-background") && m.M._state.use === "background");
     m.doc.getElementById("ls-by").value = "";
     m.doc.getElementById("lc-instr").value = "A visual";
     click(m.w, m.doc.getElementById("lib-go"));
     await until(() => panelMsg(m));
-    check("C after a failed Start the purpose stays the one picked", /Add your name/.test(panelMsg(m)) && m.doc.getElementById("lc-use-background").checked && m.M._state.use === "background");
-    const asis = m.doc.getElementById("lc-use-asis"); asis.checked = true; asis.dispatchEvent(new m.w.Event("change", { bubbles: true }));
-    drop(m, f); await tick();
-    check("C ⭐ the same file dropped again (a retry) keeps the purpose picked", m.doc.getElementById("lc-use-asis").checked && m.M._state.use === "asis");
+    check("C after a failed Start the file is still a document to draft from", /Add your name/.test(panelMsg(m)) && m.M._state.use === "background");
     drop(m, { name: "Another.docx", arrayBuffer: f.arrayBuffer }); await tick();
-    check("C a different file starts at the default again", m.doc.getElementById("lc-use-background").checked);
+    check("C a different file is a document to draft from too", m.M._state.use === "background");
+    check("C ⭐ a dropped file asks no \"what is it for?\" question", !/what is it for\?/.test(m.root.textContent));
   }
   // ── D. Keep the original file type remediates the file ──
   {

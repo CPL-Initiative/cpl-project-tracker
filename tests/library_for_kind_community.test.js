@@ -27,13 +27,16 @@ for (const [name, l] of [["library.js", tab], ["library/public_library.js", pub]
 }
 check("the tab and the public page list the same values", JSON.stringify(tab.order) === JSON.stringify(pub.order));
 const fwd = read("kb/migrations/2026-12-10_s789_library_for_kind_community.sql");
+// The newest Made for migration (S810 added All colleges) is the one the tab must agree with now.
+const latest = read("kb/migrations/2026-12-15_s810_library_for_kind_colleges.sql");
 const rb = read("kb/migrations/2026-12-10_s789_library_for_kind_community_rollback.sql");
 const schema = read("kb/supabase_cpl_library.sql");
-check("the migration allows exactly the values the tab lists", JSON.stringify(ckValues(fwd)) === JSON.stringify(tab.order), JSON.stringify(ckValues(fwd)));
+check("the newest migration allows exactly the values the tab lists", JSON.stringify(ckValues(latest)) === JSON.stringify(tab.order), JSON.stringify(ckValues(latest)));
+check("the S789 migration added community to the values before it", (ckValues(fwd) || []).indexOf("community") >= 0);
 check("kb/supabase_cpl_library.sql carries the same check", JSON.stringify(ckValues(schema)) === JSON.stringify(tab.order), JSON.stringify(ckValues(schema)));
 check("the migration writes no rows (DDL only)", !/\b(insert|update|delete)\b/i.test(fwd.replace(/^--.*$/gm, "")));
 check("the rollback refuses while a record is made for community", /for_kind = 'community'/.test(rb) && /raise exception/.test(rb)
-  && JSON.stringify(ckValues(rb.split("end $$;")[1])) === JSON.stringify(tab.order.filter((k) => k !== "community")));
+  && JSON.stringify(ckValues(rb.split("end $$;")[1])) === JSON.stringify(ckValues(fwd).filter((k) => k !== "community")));
 check("a community piece offers a hint, not an entity's name", /kind === "community" \? "Optional: a cohort, program or group"/.test(read("library.js")));
 console.log(pass + "/" + total + " checks passed");
 process.exit(pass === total ? 0 : 1);

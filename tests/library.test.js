@@ -115,7 +115,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
 function keepKind(doc) { doc.getElementById("ls-kind").value = "keep"; }
 function offersKeep(doc) {
   const k = doc.getElementById("ls-kind");
-  return !doc.getElementById("lc-use-remediate") && !!k && !!k.querySelector('option[value="keep"]') && doc.getElementById("lc-use-background").checked;
+  return !doc.getElementById("lc-use-remediate") && !!k && !!k.querySelector('option[value="keep"]') && !doc.getElementById("lc-use-asis");
 }
 // Edit the record lives in a card's Details (Version 22, Sam 2026-11-05); an In development card keeps its own.
 function openEdit(m, id) {
@@ -551,11 +551,11 @@ block("(11)", function () {
   const m = loadFor("Ashley"), doc = m.w.document;
   return Promise.resolve(m.M.activate()).then(settle).then(function () {
     check("(11) the Kind filter offers Visuals", !!m.root.querySelector('[data-kind="visual"]'));
-    check("(11) a record says who it is made for, type and name", /Made for College · For Bakersfield College/.test(doc.getElementById("lib-t-f1").closest("article").textContent));
+    check("(11) a record says who it is made for, type and name", /Made for A specific college · For Bakersfield College/.test(doc.getElementById("lib-t-f1").closest("article").textContent));
     check("(11) an Other record shows its typed category", /Made for Union · For Ironworkers Local 433/.test(doc.getElementById("lib-t-f3").closest("article").textContent));
     check("(11) a record made for no one entity says nothing of it", !/Made for/.test(doc.getElementById("lib-t-a5").closest("article").textContent));
     const forBtns = Array.prototype.map.call(m.root.querySelectorAll("[data-madefor]"), function (b) { return b.getAttribute("data-madefor"); });
-    check("(11) Made for offers the six types (Student/Community since S789), and Other because an Other piece exists", forBtns.join(",") === "all,college,district,agency,vendor,co,community,other", forBtns.join(","));
+    check("(11) Made for offers the six types (Student/Community since S789, All colleges since S810), and Other because an Other piece exists", forBtns.join(",") === "all,colleges,college,district,agency,vendor,co,community,other", forBtns.join(","));
     click(m.w, m.root.querySelector('[data-madefor="agency"]'));
     check("(11) Agencies shows the agency piece alone", m.root.querySelectorAll(".lib-item").length === 1 && /Showing 1 of 4/.test(m.root.textContent));
     click(m.w, m.root.querySelector('[data-madefor="all"]'));
@@ -716,7 +716,7 @@ block("(11d)", function () {
   check("(11d) the schema holds the three made-for columns under one check", /add column if not exists for_kind/.test(SQL) && /add column if not exists for_category/.test(SQL) && /add column if not exists for_name/.test(SQL) && /cpl_library_for_ck/.test(SQL));
   check("(11d) Other needs its category, a name needs a type, and the six types are named",
     /\(for_kind is not distinct from 'other'\) = \(for_category is not null\)/.test(SQL) && /for_name is null or for_kind is not null/.test(SQL) &&
-    /for_kind in \('college', 'district', 'agency', 'vendor', 'co', 'community', 'other'\)/.test(SQL));
+    /for_kind in \('colleges', 'college', 'district', 'agency', 'vendor', 'co', 'community', 'other'\)/.test(SQL));
   const M = loadModule({}).M;
   check("(11d) the pair's slug follows the first twelve", M._collegeSlug("Mt San Antonio College") === "mt-san-antonio" && M._collegeSlug("San Bernardino Valley College") === "san-bernardino-valley" && M._collegeSlug("College of Alameda") === "college-of-alameda");
   check("(11d) who a piece is made for reads in words", M._forLine({ for_kind: "co" }) === "Made for Chancellor's Office" && M._forLine({ for_kind: "other", for_category: "Union", for_name: "Local 433" }) === "Made for Union · For Local 433" && M._forLine({}) === "");
@@ -1007,7 +1007,7 @@ block("(16)", function () {
     let qrReads = 0;
     m.w.jsQR = function () { qrReads++; return qrReads === 2 ? { data: "https://map.rccd.edu/" } : null; };
     drop({ name: "20261030_Webinar.pptx", arrayBuffer: function () { return Promise.resolve(buf); } });
-    check("(16) a dropped deck is background by default and offers Keep the original file type", offersKeep(doc) && /20261030_Webinar\.pptx: what is it for\?/.test(m.root.textContent));
+    check("(16) a dropped deck is background, with no purpose to pick, and offers Keep the original file type", offersKeep(doc) && !/20261030_Webinar\.pptx: what is it for\?/.test(m.root.textContent));
     const auto = doc.getElementById("lc-autodraft");
     check("(16) the panel says what leaves the browser when drafting is on", /with drafting on, each picture and the words around it go to Claude for its alt text, and nothing else leaves until you file it/.test(m.root.textContent));
     check("(16) Claude drafting every picture is on by default, and says each picture goes to Claude (S517)", !!auto && auto.checked && /Each picture and the words around it go to Claude; turn this off for a file that shows a student's record/.test(auto.parentNode.textContent));
@@ -1141,12 +1141,14 @@ block("(16)", function () {
     check("(16) a macro-enabled deck is offered Keep the original file type, with the speaker-notes question", offersKeep(doc) && !!doc.getElementById("lc-notes"));
     drop({ name: "Photo.png" });
     check("(16) a picture is not offered Remediate, and the panel says why", !doc.getElementById("lc-use-remediate") && /This is a picture\. A picture is remediated where it is used/.test((doc.getElementById("lc-whynot") || {}).textContent || ""), (doc.getElementById("lc-whynot") || {}).textContent);
-    doc.getElementById("lc-use-asis").checked = true;
-    doc.getElementById("lc-use-asis").dispatchEvent(new m.w.Event("change", { bubbles: true }));
-    click(m.w, doc.getElementById("lib-go"));
-    check("(16) a dropped file to file as is asks for its SharePoint link (a record holds a link, never bytes)",
-      !!doc.getElementById("lib-addform") && /Put Photo\.png in the CPLLibrary folder/.test(m.root.textContent) && doc.getElementById("la-title").value === "Photo");
+    // Sam, 2026-12-15: a dropped file has no File it as is (it asked for a link the Library no longer uses); it is
+    // always a document to draft from, and the old filing form never opens for it.
+    check("(16) a dropped file offers no File it as is and opens no filing form",
+      !doc.getElementById("lc-use-asis") && m.M._state.use === "background" && !doc.getElementById("lib-addform"));
     drop({ name: "notes.txt", text: function () { return Promise.resolve("Eight projects funded."); } });
+    // The Kind picked for the deck above (Keep the original file type) stays until it is changed: the old File it as is
+    // form used to clear it, and a dropped file no longer goes there (Sam, 2026-12-15).
+    doc.getElementById("ls-kind").value = "";
     doc.getElementById("lc-instr").value = "A visual of the eight projects";
     doc.getElementById("ls-title").value = "The eight projects";
     click(m.w, doc.getElementById("lib-go"));
@@ -1314,8 +1316,6 @@ block("(18)", function () {
     // As background, the choice rides in the brief to the session that makes the new deck.
     doc.getElementById("lc-notes-replace").checked = true;
     doc.getElementById("lc-notes-replace").dispatchEvent(new m.w.Event("change", { bubbles: true }));
-    doc.getElementById("lc-use-background").checked = true;
-    doc.getElementById("lc-use-background").dispatchEvent(new m.w.Event("change", { bubbles: true }));
     doc.getElementById("lc-instr").value = "A deck for the webinar from this one";
     doc.getElementById("ls-title").value = "Webinar deck";
     const before18 = writes.length;

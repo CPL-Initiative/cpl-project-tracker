@@ -137,11 +137,11 @@
   // Kind reads "Video" for a film everywhere in the interface (Sam, 2026-12-02, relayed by COBIx); the database value
   // stays kind = film.
   var KIND = { visual: "Visual", deck: "Deck", film: "Video", document: "Document", spreadsheet: "Spreadsheet" };
-  var FOR_KIND = { college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", community: "Student/Community", other: "Other" };
-  var FOR_PLURAL = { college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", community: "Students and community", other: "Other" };
+  var FOR_KIND = { colleges: "All colleges", college: "A specific college", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", community: "Student/Community", other: "Other" };
+  var FOR_PLURAL = { colleges: "All colleges", college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", community: "Students and community", other: "Other" };
   // Student/Community (Sam, S789, 2026-12-10: "add an audience choice \"Student/Community\""): a piece made for
   // students or the public at large; its name is optional (a cohort, a program, a community group).
-  var FOR_ORDER = ["college", "district", "agency", "vendor", "co", "community", "other"];
+  var FOR_ORDER = ["colleges", "college", "district", "agency", "vendor", "co", "community", "other"];
   // MAP's list of colleges (map_colleges, the college and district identity lane): the
   // For picker offers these names, so a piece's college matches the CPL Pathways pick.
   var NAMES_URL = SUPABASE_URL + "/rest/v1/map_colleges?select=college_name,entity_kind,district&entity_kind=in.(college,continuing_education)&order=college_name.asc";
@@ -1706,7 +1706,8 @@
       : "";
     // Any other kind offers the names already used and takes a new one (Building Trades Meeting, the mock's example).
     var list = kind === "college" ? ' list="lib-names-colleges"' : kind === "district" ? ' list="lib-names-districts"' : kind ? ' list="lib-for-names"' : "";
-    var name = kind
+    // All colleges names no one college, so it asks for no name (Sam, 2026-12-15).
+    var name = kind && kind !== "colleges"
       ? '<div class="lib-field"><label for="' + p + '-forname">' + (kind === "college" ? "College" : kind === "district" ? "District" : kind === "community" ? "Cohort or group" : "Name") + '</label><input id="' + p + '-forname" type="text" maxlength="200"' + list + ' value="' + esc(r.for_name || "") + '" placeholder="' + (kind === "college" ? "Start typing the college\'s name" : kind === "community" ? "Optional: a cohort, program or group" : "The entity\'s name") + '"></div>'
       : "";
     return sel + cat + name;
@@ -1714,7 +1715,7 @@
   function readFor(p) {
     var g = function (id) { var n = document.getElementById(id); return n ? n.value.trim() : ""; };
     var kind = g(p + "-forkind") || null;
-    var out = { for_kind: kind, for_category: kind === "other" ? (g(p + "-forcat") || null) : null, for_name: kind ? (g(p + "-forname") || null) : null };
+    var out = { for_kind: kind, for_category: kind === "other" ? (g(p + "-forcat") || null) : null, for_name: kind && kind !== "colleges" ? (g(p + "-forname") || null) : null };
     if (kind === "college" && out.for_name && state.names && state.names.length) out.for_name = mapCollege(out.for_name) || out.for_name;
     return out;
   }
@@ -2044,6 +2045,8 @@
   }
   function flagBoxes(r) {
     var f = state.reqFlags[r.id] || savedFlags(r), id = esc(r.id);
+    if (state.drafting === r.id || (state.draftJob && state.draftJob.id === r.id))
+      return '<p class="lib-line lib-flagwords">Keep the document\'s words as written: ' + (f.as_written ? "Yes" : "No") + " \u00b7 Include a quiz: " + (f.quiz ? "Yes" : "No") + "</p>";
     return '<div class="lib-flagboxes">' +
       '<label class="lib-check" for="dn-quiz-' + id + '"><input type="checkbox" id="dn-quiz-' + id + '" data-reqflag="' + id + '"' + (f.quiz ? " checked" : "") + "> Include a quiz</label>" +
       '<span class="lib-hint">Claude writes a short Take a Quiz section at the end, drawn from the page itself.</span>' +
@@ -3435,7 +3438,9 @@
     // part of the procedure"): a file is background for something new by default, and the purpose a person picked for
     // a file stays picked when the same file comes back on a retry (his came back on Remediate, not his choice).
     var chosen = state.useChosen && state.useChosen.name === pick.name ? state.useChosen.use : null;
-    state.use = chosen === "asis" || (chosen === "background" && !pick.link) ? chosen : pick.link ? "asis" : "background";
+    // No choice to make (Sam, 2026-12-15): a dropped file is always a document to draft from (File it as is asked a file
+    // for a link the Library no longer uses); a pasted link still files as it stands, with its link already in hand.
+    state.use = !pick.link ? "background" : chosen === "background" ? chosen : "asis";
     // The titles come from the file's name (Sam, 2026-12-12: "the doc titles in both places it asks for it should be
     // preloaded based on the doc name as uploaded"): a real value to edit, never written over what was typed.
     if (pick.file) {
@@ -3797,8 +3802,12 @@
     var picked = pk && !pr
       ? '<p class="lib-line" id="lc-picked">' + (pk.file ? "File: " : "Link: ") + "<b>" + esc(pk.name) + "</b>" +
         ' <button type="button" class="lib-btn" data-unpick="1">Clear<span class="lib-vh"> ' + esc(pk.name) + "</span></button></p>" +
-        '<fieldset class="lib-uses"><legend>' + esc(pk.name) + ": what is it for?</legend>" +
-        useRow("background", "Use it as background for something new") + useRow("asis", "File it as is") + "</fieldset>" +
+        // One road for a dropped file (Sam, 2026-12-15): it is always a document to draft from. File it as is opened the
+        // old filing form, which asked a file for a link, and the Library no longer uses links; Keep the document's words
+        // as written is how a piece keeps its own words in the Library's view. A pasted link keeps its two choices until
+        // the upload-only step drops the link field.
+        (pk.link ? '<fieldset class="lib-uses"><legend>' + esc(pk.name) + ": what is it for?</legend>" +
+          useRow("background", "Use it as background for something new") + useRow("asis", "File it as is") + "</fieldset>" : "") +
         (pk.file && !REMEDIABLE[pk.ext] ? '<p class="lib-hint" id="lc-whynot">' + esc(whyNot(pk.ext)) + "</p>" : "") +
         // Claude drafts every picture as the file is read (Sam, 2026-10-29: "Can you have it
         // draft from the picture as a default in the remediate process before this even opens
@@ -4632,7 +4641,8 @@
     var srcErr = takeSource("ls", f.by);
     if (srcErr) { sayPanel(srcErr); render(); return; }
     rememberAuthor(f.by);
-    var brief = { say: f.say, requested_by: f.by, requested_on: today() };
+    var flags = readStartFlags();
+    var brief = { say: f.say, requested_by: f.by, requested_on: today(), quiz: flags.quiz, as_written: flags.as_written };
     if (f.sources) brief.sources = f.sources;
     if (f.shape) brief.shape = f.shape;
     if (f.due) brief.due = f.due;
@@ -4648,13 +4658,15 @@
     } }).then(function (saved) {
       var row = Array.isArray(saved) ? saved[0] : saved;
       var id = row && row.id;
-      if (id) state.briefShown[id] = true;
+      if (id) { state.briefShown[id] = true; state.reqFlags[id] = flags; }
+      // Start's box folds once the piece is saved, so the eye goes to its card in the sidebar (Sam, 2026-12-15).
+      state.boxOpen = false;
       var held = state.pics.ls; state.pics.ls = [];
       if (id && held.length) savePictures(id, held, f.by).then(function (n) { if (n) { sayOn(id, picsWord(n) + " found in the document: Claude places each under the steps it shows."); render(); } });
       say("Requested: " + f.title + " (" + (KIND[f.kind] || f.kind) + "). " + (note ? note + " " : "") + "Claude starts drafting it on its card now; Copy the brief still hands it to a session.");
       // The panel empties for the next piece (render restores typed values, so the fields are cleared first).
       Array.prototype.forEach.call(document.querySelectorAll("[id^='ls-'], #lc-instr, #lc-link"), function (n) { if (n.tagName !== "DETAILS" && n.id !== "ls-by") n.value = n.tagName === "SELECT" ? (n.id === "ls-seen" ? "team" : "") : ""; });
-      state.pick = null; state.use = null; state.useChosen = null; state.titleFill = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false; state.startPub = null;
+      state.pick = null; state.use = null; state.useChosen = null; state.titleFill = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false; state.startPub = null; state.startFlags = null;
       return load().then(function () { if (id) draftOnStart(id, f.by, note); });
     }).catch(function (e) { state.busy = false; sayPanel(e.message); render(); });
   }
@@ -4738,6 +4750,23 @@
     }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
   }
 
+  // The request's two choices asked at Start (Sam, 2026-12-15: "these need to be choices made before clicking start"),
+  // beside Can it go in the Public Library?, so the draft that starts on Start already has them. They go on the record's
+  // brief (savedFlags reads brief.quiz and brief.as_written) and into state.reqFlags for the draft Start begins.
+  function startFlagsHtml() {
+    var f = state.startFlags || {};
+    return '<fieldset class="lib-uses lib-startflags" id="lsf-q"><legend>Before the draft</legend>' +
+      '<label class="lib-check" for="lsf-asis"><input type="checkbox" id="lsf-asis"' + (f.as_written ? " checked" : "") + "> Keep the document's words as written</label>" +
+      '<span class="lib-hint">For a module, contract, regulation, memo or anything quoted: Claude puts the document in the Library\'s view and adds only headings, the contents list and accessibility fixes.</span>' +
+      '<label class="lib-check" for="lsf-quiz"><input type="checkbox" id="lsf-quiz"' + (f.quiz ? " checked" : "") + "> Include a quiz</label>" +
+      '<span class="lib-hint">Claude writes a short Take a Quiz section at the end, drawn from the page itself.</span></fieldset>';
+  }
+  function readStartFlags() {
+    var q = document.getElementById("lsf-quiz"), a = document.getElementById("lsf-asis");
+    var f = state.startFlags || {};
+    return { quiz: q ? !!q.checked : !!f.quiz, as_written: a ? !!a.checked : !!f.as_written };
+  }
+
   /* A new piece's fields, in the panel itself (Sam, 2026-11-06: "it opens up a secondary view and process after clicking
      start. need to simplify and clean this up"): the working title and who asks, with the rest of what the old second
      form asked folded under More about it, every field optional. Start saves the record; nothing opens after it. */
@@ -4745,7 +4774,7 @@
     var f = state.newMore || {};
     return '<div class="lib-grid">' +
       '<div class="lib-field wide"><label for="ls-title">Working title</label><input id="ls-title" type="text" required placeholder="What colleges can expect from the 2026-27 funding" value="' + esc(state.titleFill || "") + '"></div>' +
-      '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' + startLockHtml() +
+      '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' + startLockHtml() + startFlagsHtml() +
       '<details class="lib-more" id="ls-more"' + (state.moreOpen || state.forPick.ls ? " open" : "") + '><summary>More about it (optional)</summary><div class="lib-grid">' +
       '<div class="lib-field"><label for="ls-kind">Kind</label><select id="ls-kind">' + opt("", "From the instructions", f.kind) + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) +
       opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) +
@@ -6739,7 +6768,11 @@
     });
     // The List's box fold: a toggle does not bubble, so it is caught on the way down.
     root.addEventListener("toggle", function (e) {
-      if (e.target && e.target.id === "lib-boxfold") state.boxOpen = e.target.open;
+      if (e.target && e.target.id === "lib-boxfold") {
+        state.boxOpen = e.target.open;
+        // Starting a new document closes the sidebar of the piece open before it (Sam, 2026-12-15).
+        if (e.target.open && (state.bar || state.guide)) { closeBar(); state.guide = false; render(); }
+      }
       if (e.target && e.target.id === "ls-more") state.moreOpen = e.target.open;
       if (e.target && e.target.classList && e.target.classList.contains("lib-morefilters")) state.moreFilters = e.target.open;
     }, true);
@@ -6753,6 +6786,7 @@
       // Include a quiz and Keep the document's words as written, kept for the visit so a repaint shows them as ticked.
       var rf0 = e.target.getAttribute && e.target.getAttribute("data-reqflag");
       if (rf0) { var rr0 = byId(rf0); if (rr0) state.reqFlags[rf0] = flagsFor(rr0); return; }
+      if (e.target && (e.target.id === "lsf-quiz" || e.target.id === "lsf-asis")) { state.startFlags = readStartFlags(); return; }
       if (e.target.id === "le-knowledge") {
         var kbRow = document.getElementById("le-kbnote-row"), kbIn = document.getElementById("le-kbnote");
         if (kbRow) kbRow.hidden = e.target.value !== "yes" && !(kbIn && kbIn.value);
