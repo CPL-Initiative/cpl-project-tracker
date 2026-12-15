@@ -80,6 +80,7 @@ const BASE = "https://cpl-initiative.github.io/cpl-project-tracker/library/modul
 
   const pr = X.printable(PAGE, { base: BASE, name: "20261215_Module_3_3.pdf" });
   check("E: ⭐ the page handed to the print window carries no script", !/<script/i.test(pr), pr.slice(0, 200));
+  check("E: a refresh that would send the print frame elsewhere is dropped", !/refresh/i.test(X.printable('<head><meta http-equiv="refresh" content="0;url=https://example.org/"></head><p>x</p>', {})));
   check("E: the print page resolves from the page's folder and offers the file's name as its title",
     pr.indexOf('<base href="' + BASE + '">') >= 0 && /<title>20261215_Module_3_3<\/title>/.test(pr) && !/<title>Module 3\.3<\/title>/.test(pr));
   const src = fs.readFileSync("library_export.js", "utf8");

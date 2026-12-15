@@ -294,7 +294,8 @@
   // the browser offers as the PDF's file name.
   function printable(html, opts) {
     opts = opts || {};
-    var page = String(html || "").replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/<script\b[^>]*>/gi, "");
+    var page = String(html || "").replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/<script\b[^>]*>/gi, "")
+      .replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi, "");  // a printed page never sends its frame elsewhere
     var name = String(opts.name || "").replace(/\.pdf$/i, "").replace(/[<>&"]/g, "");
     var head = (opts.base ? '<base href="' + String(opts.base).replace(/"/g, "&quot;") + '">' : "") +
       "<style>@media print{nav,.skip-link,[data-noprint]{display:none!important}body{background:#fff!important}}</style>";
