@@ -41,9 +41,10 @@
 
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
 import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
+import { pagesFolder } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
 import { withContents } from "./contents.mjs";
-import { assembleMain, buildNewPage, checkPart, checkPlan, cutOffError, flagRules, googleExport, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
+import { assembleMain, basedOnId, basedOnRules, buildNewPage, checkPart, checkPlan, cutOffError, EDIT_KEEP_QUIZ, flagRules, googleExport, layoutOf, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizKeepFlags, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
 import { collegesNamed, exhibitsFor, referenceBlock, VERIFIED_URL } from "./reference_data.mjs";
 import { MAX_TURNS, runTool, STUDENT_RULE, suppressEdits, suppressInHtml, suppressText, TOOL_RULES, TOOLS } from "./cobi_data.mjs";
@@ -131,7 +132,10 @@ Deno.serve(async (req) => {
   if (g.ready_at) return reply(409, { error: "A draft is already on the card. Ask for more changes to start a new one." });
   const pasted = (Array.isArray(r.sources) ? r.sources : []).filter((x: any) => x && !x.url && x.text);
   // Include a quiz, and Keep the document's words as written (Sam, 2026-12-13): the card's flags, else the stored ones.
-  const flags = requestFlags(body, g, r.brief && r.brief.say, r.refresh_note);
+  // Keep the document's quiz (Sam, 2026-12-15) joins them once the documents are read, below.
+  const askedFlags = requestFlags(body, g, r.brief && r.brief.say, r.refresh_note);
+  // Based on (Sam, 2026-12-15): a chosen Library piece whose layout a new piece follows; kept on regen for a redraft.
+  const basedOnPiece = basedOnId(body, g, r.id);
   const linked = (Array.isArray(r.sources) ? r.sources : []).filter((x: any) => x && x.url);
   const brief = r.brief && typeof r.brief === "object" ? r.brief : {};
   if (isNew ? !(brief.say || r.refresh_note || pasted.length) : !(r.refresh_note || pasted.length || linked.some((x: any) => googleExport(x.url))))
@@ -149,7 +153,7 @@ Deno.serve(async (req) => {
   // and the model's new description meta as a frozen piece. buildNewPage writes the title, the description meta and
   // the foot line, and <main> passes its allowlist. The earlier draft stays listed under regen.earlier; Ask for
   // changes on a new piece redrafts it from the brief, the documents and the changes asked.
-  if (isNew) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred, body);
+  if (isNew) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred, body, basedOnPiece);
 
   const pageUrl = PAGES + folder + "/";
   if (baseDraft && !/^[0-9a-f-]{36}$/i.test(baseDraft)) return reply(409, { error: "The draft these changes build on is not one the Library stored, so no new draft was made." });
@@ -168,6 +172,8 @@ Deno.serve(async (req) => {
   if (page.length > MAX_PAGE) return reply(413, { error: "The page runs " + page.length.toLocaleString("en-US") + " characters, past the " + MAX_PAGE.toLocaleString("en-US") + " a draft here can read, so no draft was made." });
 
   const docs = docsText(pasted, fromGoogle.read);
+  // Keep the document's quiz: the documents pasted or the page itself carry one.
+  const flags = quizKeepFlags(askedFlags, body, g, docs + "\n" + readingText(page) + (page.indexOf('<h2 id="' + QUIZ_ID + '">') >= 0 ? '\n<h2 id="' + QUIZ_ID + '">' : ""));
   const unopened = linked.filter((x: any) => !fromGoogle.read.some((y) => y.url === x.url));
   const pictures = await readPictures(r.id, cred);
   const ref = await readReference(requestText(r, brief, pasted), cred);
@@ -182,7 +188,7 @@ Deno.serve(async (req) => {
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
 
-  const asked = await askModel(INSTRUCTIONS + flagRules(flags) + (flags.quiz ? EDIT_QUIZ : "") + (flags.as_written ? EDIT_AS_WRITTEN : "") + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
+  const asked = await askModel(INSTRUCTIONS + flagRules(flags) + (flags.quiz ? EDIT_QUIZ : "") + (flags.keep_quiz ? EDIT_KEEP_QUIZ : "") + (flags.as_written ? EDIT_AS_WRITTEN : "") + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
   if (asked.error) return reply(502, { error: asked.error });
   const out = asked.out, text = asked.text;
   const ans = parseAnswer(text);
@@ -210,7 +216,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({
       library_id: r.id, slug: r.slug, html: done.html, based_on: basedOn, made_by: by, model: MODEL,
       summary: ans.summary || null, edits: done.applied,
-      request: { reference_colleges: ref.colleges, refresh_note: r.refresh_note || null, sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)), regen: g, sierra, pictures: pics.placed, quiz: flags.quiz, as_written: flags.as_written,
+      request: { reference_colleges: ref.colleges, refresh_note: r.refresh_note || null, sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)), regen: g, sierra, pictures: pics.placed, quiz: flags.quiz, as_written: flags.as_written, quiz_keep: flags.quiz_keep, based_on: basedOnPiece,
         // Each edit as Was and Now, so the card's What changed shows them (Version 22).
         pairs: (Array.isArray(ans.edits) ? ans.edits : []).slice(0, 40).map((e: any) => ({ was: String(e?.old ?? "").slice(0, 400), now: String(e?.new ?? "").slice(0, 400) })) },
     }),
@@ -218,7 +224,7 @@ Deno.serve(async (req) => {
   if (!ins.ok) return reply(502, { error: "The draft could not be stored (" + ins.status + ")." });
   const draft = (await ins.json())[0];
 
-  const regen = { ...g, ...(isNew ? { new_piece: true } : {}), quiz: flags.quiz, as_written: flags.as_written, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
+  const regen = { ...g, ...(isNew ? { new_piece: true } : {}), quiz: flags.quiz, as_written: flags.as_written, quiz_keep: flags.quiz_keep, based_on: basedOnPiece, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
   const up = await rest(`cpl_library?id=eq.${id}`, cred, { method: "PATCH", body: JSON.stringify({ regen, updated_by: by }) });
   if (!up.ok) return reply(502, { error: "The draft is stored, but the card could not be updated (" + up.status + ")." });
   return reply(200, { draft_id: draft.id, summary: ans.summary, edits: done.applied, replaces_now: g.publish === "replace", new_piece: isNew || undefined, pictures: pics.placed.length, sierra, model: MODEL, usage: out?.usage || null });
@@ -391,12 +397,14 @@ function stepContent(ask: string, pictures: any[], step: string): unknown {
 async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>) {
   const rules = STUDENT_RULE + TOOL_RULES + (ctx.pictures.length ? PICTURE_RULES : "");
   if (step === "plan") {
-    const asked = await askModel(PLAN_INSTRUCTIONS + SHARED_RULES + planRules(ctx.flags) + rules, stepContent(ctx.ask, ctx.pictures, "Answer with the plan's JSON."), cred);
+    const asked = await askModel(PLAN_INSTRUCTIONS + SHARED_RULES + planRules(ctx.flags) + rules + (await readBasedOn(ctx.basedOnId, cred)), stepContent(ctx.ask, ctx.pictures, "Answer with the plan's JSON."), cred);
     if (asked.error) return reply(502, { error: asked.error });
     const p = parsePlan(asked.text);
     if (p.error) return reply(502, { error: p.error + " Try again." });
     // The quiz is the plan's last section, written like any part (Sam, 2026-12-13: Include a quiz).
     if (ctx.flags.quiz) p.plan = withQuizSection(p.plan);
+    // The document's own quiz, kept word for word (Sam, 2026-12-15), takes the same last place.
+    else if (ctx.flags.keep_quiz) p.plan = withQuizSection(p.plan, true);
     return reply(200, { step: "plan", plan: p.plan, usage: asked.out?.usage || null });
   }
   const c = checkPlan(body?.plan);
@@ -414,11 +422,13 @@ async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brie
     const say = `The page's plan:\n${JSON.stringify({ title: plan.title, sections: plan.sections })}\n\n` +
       (pageText ? `The page's sections as written, which the quiz draws from:\n<page-text>\n${pageText}\n</page-text>\n\n` : "") +
       `Write section ${k + 1} of ${plan.sections.length}: id ${sec.id}, heading "${sec.heading}". It covers: ${sec.covers || "what its heading says"}\n\nAnswer with the section's JSON.`;
+    // A plan that carries the quiz under quiz_keep was planned from a document with one: its quiz part keeps that quiz.
+    if (isQuiz && ctx.flags.quiz_keep) ctx.flags = { ...ctx.flags, keep_quiz: true };
     const asked = await askModel(PART_INSTRUCTIONS + SHARED_RULES + partRules(ctx.flags, isQuiz) + rules, stepContent(ctx.ask, ctx.pictures, say), cred);
     if (asked.error) return reply(502, { error: asked.error });
     const part = parsePart(asked.text, sec);
     if (part.error) return reply(502, { error: part.error + " Try again." });
-    const qbad = isQuiz ? quizProblems(part.html) : [];
+    const qbad = isQuiz ? quizProblems(part.html, ctx.flags.quiz_keep) : [];
     if (qbad.length) return reply(502, { error: "The quiz came back with " + qbad.join(", ") + ". Try again." });
     return reply(200, { step: "part", index: k, html: part.html, usage: asked.out?.usage || null });
   }
@@ -430,20 +440,21 @@ async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brie
       const one = checkPart(parts[k], plan.sections[k]);
       if (one.error) return reply(422, { error: "Section " + (k + 1) + ": " + one.error });
       if (plan.sections[k].id === QUIZ_ID) {
-        const qbad = quizProblems(one.html);
+        const qbad = quizProblems(one.html, ctx.flags.quiz_keep);
         if (qbad.length) return reply(422, { error: "Section " + (k + 1) + ": the quiz has " + qbad.join(", ") + "." });
       }
       kept.push(one.html as string);
     }
     // A plan that carries the quiz keeps it stored, whatever flag this call sent.
-    if (plan.sections.some((x: any) => x.id === QUIZ_ID)) ctx.flags = { ...ctx.flags, quiz: true };
+    // Under quiz_keep it is the document's quiz, so quiz stays off and quiz_keep stays on.
+    if (plan.sections.some((x: any) => x.id === QUIZ_ID)) ctx.flags = ctx.flags.quiz_keep ? { ...ctx.flags, keep_quiz: true } : { ...ctx.flags, quiz: true };
     const ans = { title: plan.title, description: plan.description, published: plan.published, summary: plan.summary, main: assembleMain(plan, kept) };
     return storeNew(r, g, brief, pasted, linked, google, by, cred, ctx, ans, { parts: kept.length }, null);
   }
   return reply(400, { error: "Send step plan, part or assemble." });
 }
 
-async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>, body: any = {}) {
+async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>, body: any = {}, basedOnPiece: string | null = null) {
   const starterUrl = PAGES + STARTER_SLUG + "/";
   const sr = await fetch(starterUrl).catch(() => null);
   if (!sr || !sr.ok) return reply(502, { error: "The starter page did not open from GitHub Pages (" + (sr ? sr.status : "no answer") + "), so no draft was made." });
@@ -463,15 +474,40 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
     (unopened.length ? `\nDocuments linked on the card, not opened here: ${unopened.map((x: any) => x.title || x.url).join("; ")}. Say in the summary if the page needs one of them.\n` : "") +
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
-  const flags = requestFlags(body, g, brief.say, r.refresh_note);
-  const ctx = { starter, starterUrl, ask, pictures, ref, flags };
+  // Keep the document's quiz (Sam, 2026-12-15): only when the documents carry one; otherwise no quiz, and nothing said.
+  const flags = quizKeepFlags(requestFlags(body, g, brief.say, r.refresh_note), body, g, docs + "\n" + (brief.say || "") + "\n" + (r.refresh_note || ""));
+  const ctx = { starter, starterUrl, ask, pictures, ref, flags, basedOnId: basedOnPiece };
   const step = typeof body?.step === "string" ? body.step : "";
   if (step) return draftStep(step, body, ctx, r, g, brief, pasted, linked, google, by, cred);
-  const asked = await askModel(NEW_INSTRUCTIONS + flagRules(flags) + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
+  const asked = await askModel(NEW_INSTRUCTIONS + flagRules(flags) + (await readBasedOn(basedOnPiece, cred)) + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
   if (asked.error) return reply(502, { error: asked.error });
   const ans = parseNewAnswer(asked.text);
   if (ans.error) return reply(502, { error: ans.error + " Try again." });
   return storeNew(r, g, brief, pasted, linked, google, by, cred, ctx, ans, null, asked.out?.usage || null);
+}
+
+// Based on (Sam, 2026-12-15): the chosen piece's headings and look, as plan rules. The record is read with the caller's
+// own credential, so cpl_library's policies decide whether it is seen; its public copy when its url is a Library Pages
+// address, else its newest stored draft. Anything unknown or unreadable gives "", with no error.
+async function readBasedOn(id: string | null, cred: Record<string, string>): Promise<string> {
+  if (!id) return "";
+  try {
+    const got = await rest(`cpl_library?id=eq.${id}&select=id,title,url`, cred);
+    const rec = got.ok ? (await got.json())[0] : null;
+    if (!rec || !rec.id) return "";
+    let html = "";
+    const folder = pagesFolder(rec.url);
+    if (folder) {
+      const pr = await fetch(PAGES + folder + "/").catch(() => null);
+      if (pr && pr.ok) html = await pr.text();
+    }
+    if (!html) {
+      const d = await rest(`cpl_library_drafts?library_id=eq.${rec.id}&select=html&order=made_at.desc&limit=1`, cred);
+      const rows = d.ok ? await d.json() : [];
+      html = (rows[0] && typeof rows[0].html === "string") ? rows[0].html : "";
+    }
+    return html ? basedOnRules(rec.title, layoutOf(html.slice(0, MAX_PAGE))) : "";
+  } catch { return ""; }
 }
 
 // Stores a new piece's first draft, from one answer or from the assembled parts: the same checks either way.
@@ -499,12 +535,12 @@ async function storeNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
       summary: ans.summary || null, edits: 0,
       request: { new_piece: true, brief: brief.say || null, refresh_note: r.refresh_note || null,
         sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)),
-        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
+        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, quiz_keep: ctx.flags.quiz_keep, based_on: ctx.basedOnId || null, ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
     }),
   });
   if (!ins.ok) return reply(502, { error: "The draft could not be stored (" + ins.status + ")." });
   const draft = (await ins.json())[0];
-  const regen = { ...g, new_piece: true, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
+  const regen = { ...g, new_piece: true, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, quiz_keep: ctx.flags.quiz_keep, based_on: ctx.basedOnId || null, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
   const up = await rest(`cpl_library?id=eq.${r.id}`, cred, { method: "PATCH", body: JSON.stringify({ regen, updated_by: by }) });
   if (!up.ok) return reply(502, { error: "The draft is stored, but the card could not be updated (" + up.status + ")." });
   return reply(200, { draft_id: draft.id, summary: ans.summary, new_piece: true, title: ans.title, google_closed: google.closed, pictures: pics.placed.length, sierra, model: MODEL, usage, parts: stepped ? stepped.parts : undefined });
