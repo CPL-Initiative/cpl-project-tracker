@@ -1,0 +1,111 @@
+{
+  "what": "cpl_memory rows for S812 (SkyDunlin, Sam's session, 2026-12-15), drafted at the S812 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (insert, cpl_memory_log append, verify).",
+  "drafted_at": "2026-12-15",
+  "row_count": 7,
+  "note": "1 decision Sam made (verified, verified_by Sam, his words verbatim), 6 proposed rows. No person's email. Each summary is at most 400 characters.",
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-dash-refresh-wire-and-blue-sam-2026-12-15','o-dash-student-columns-from-student-details-credits-s812','p-date-window-test-red-when-data-stops-s812','p-pin-split-paired-status-files-s812','m-census-three-group-split-filled-s812','f-curriqunet-capture-waves-s812','f-names-check-catches-attributions-s812')); delete from public.cpl_memory where slug in ('r-dash-refresh-wire-and-blue-sam-2026-12-15','o-dash-student-columns-from-student-details-credits-s812','p-date-window-test-red-when-data-stops-s812','p-pin-split-paired-status-files-s812','m-census-three-group-split-filled-s812','f-curriqunet-capture-waves-s812','f-names-check-catches-attributions-s812');",
+  "rows": [
+    {
+      "slug": "r-dash-refresh-wire-and-blue-sam-2026-12-15",
+      "kind": "decision",
+      "title": "Finish the dash refresh: wire the student columns and replace the gold with blue",
+      "summary": "Sam, end of S812, 2026-12-15, with a screenshot of the Credit Recommendations by CCC Discipline card: \"check in on the cobi dash and the refresh of the metric tables that seems like it didn't complete. a few of the tables don't have all their data wired in and the gold was supposed to go in favor of blue and the new styling\". A build for S813, no ask.",
+      "tags": [
+        "commons",
+        "dash",
+        "cpl-analytics"
+      ],
+      "status": "verified",
+      "source": "Sam in session, S812",
+      "verified_by": "Sam",
+      "event_date": "2026-12-15"
+    },
+    {
+      "slug": "o-dash-student-columns-from-student-details-credits-s812",
+      "kind": "opportunity",
+      "title": "The four Not on file yet dash cards can be filled from StudentDetailsCredits",
+      "summary": "S812: Collaborative vs Local, Discipline, Top 50 Exhibits and Unified Course read Not on file yet because View_StudentAggregatedValues_APIDataset has no exhibit field. View_StudentDetailsCredits_APIDataset (map_student_credit) carries ExhibitID at credit-rec grain: count a student once per group, never a credit-rec sum, with k=10 suppression in Python. The gold is .exhibit-card CSS.",
+      "tags": [
+        "commons",
+        "dash",
+        "cpl-analytics"
+      ],
+      "status": "proposed",
+      "source": "docs/reference/lanes/commons.md (S812)",
+      "verified_by": null,
+      "event_date": "2026-12-15"
+    },
+    {
+      "slug": "p-date-window-test-red-when-data-stops-s812",
+      "kind": "pitfall",
+      "title": "A test bound to a date window goes red when hand-fed data stops",
+      "summary": "S812, #4825: tests/cdc_plain_words.test.js looked for a spend label in the ETA chart's 30-day window; kb/reference/model_spend_daily.json (pasted by hand) ends 2026-11-15, so no label drew and main went red from 165821d4. The test now checks .eta-costs. The chart shows no spend until billing past Nov 15 is pasted.",
+      "tags": [
+        "commons",
+        "tests",
+        "ci"
+      ],
+      "status": "proposed",
+      "source": "#4825",
+      "verified_by": null,
+      "event_date": "2026-12-15"
+    },
+    {
+      "slug": "p-pin-split-paired-status-files-s812",
+      "kind": "pitfall",
+      "title": "Paired status files split when one is read live and the other restored to the pin",
+      "summary": "S812: human PR #4805 edited kb/status/harvest_gap_census.json, so the live-data checks read it live while bot-only commons_history.json was restored to the pin, and commons_phase1_widget failed. The live-data label fixed it. Follow-up, not done: scripts/pin_status_data.sh should restore or skip paired files together.",
+      "tags": [
+        "commons",
+        "tests",
+        "ci"
+      ],
+      "status": "proposed",
+      "source": "docs/commons_lessons.md (S812)",
+      "verified_by": null,
+      "event_date": "2026-12-15"
+    },
+    {
+      "slug": "m-census-three-group-split-filled-s812",
+      "kind": "milestone",
+      "title": "The census filled the Not complete yet split exactly as projected",
+      "summary": "S812, 2026-12-15, live read: gap 1,937, collected with a gap 2,383, set aside 158 (universe 20,282, passing 15,804), the numbers S811 projected. blank_description reads 537 on main, as planned after #4816.",
+      "tags": [
+        "program-requirements",
+        "commons"
+      ],
+      "status": "proposed",
+      "source": "docs/reference/lanes/program-requirements-harvest.md (S812)",
+      "verified_by": null,
+      "event_date": "2026-12-15"
+    },
+    {
+      "slug": "f-curriqunet-capture-waves-s812",
+      "kind": "fact",
+      "title": "curriQunet capture-only waves s812a and s812b: 59 new entries would extract",
+      "summary": "S812, extract=0, $0: s812a Berkeley City 24, Allan Hancock 11, Cuesta 9, Chaffey 2, Moreno Valley 2, four at 0; s812b Fresno City 5, Gavilan 4, Imperial Valley 1, Norco 1, four at 0 (about $5.90 at $0.10). Tables on branches claude/harvest-wave-s812a/b/c. 27 curriQunet colleges found, not 28. s812c (run 49523398771) still running; Saddleback, Santa Ana, Alameda remain.",
+      "tags": [
+        "program-requirements"
+      ],
+      "status": "proposed",
+      "source": "kb/program_requirements_wave/s812a.md, s812b.md",
+      "verified_by": null,
+      "event_date": "2026-12-15"
+    },
+    {
+      "slug": "f-names-check-catches-attributions-s812",
+      "kind": "fact",
+      "title": "The public-pages names check catches attribution forms and scrubs them",
+      "summary": "S812, #4826: tests/public_pages_no_names_test.py now catches \"Sam, <date>\" and \"Sam: <quote>\" attributions on a public page and scrubs them; sources reworded to \"Ruling, ...\" and \"the ruling:\".",
+      "tags": [
+        "commons",
+        "public-pages"
+      ],
+      "status": "proposed",
+      "source": "#4826",
+      "verified_by": null,
+      "event_date": "2026-12-15"
+    }
+  ],
+  "sql": "insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date) values\n('r-dash-refresh-wire-and-blue-sam-2026-12-15','decision','Finish the dash refresh: wire the student columns and replace the gold with blue','Sam, end of S812, 2026-12-15, with a screenshot of the Credit Recommendations by CCC Discipline card: \"check in on the cobi dash and the refresh of the metric tables that seems like it didn''t complete. a few of the tables don''t have all their data wired in and the gold was supposed to go in favor of blue and the new styling\". A build for S813, no ask.',array['commons','dash','cpl-analytics'],'verified','Sam in session, S812','Sam',now(),'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15'),\n('o-dash-student-columns-from-student-details-credits-s812','opportunity','The four Not on file yet dash cards can be filled from StudentDetailsCredits','S812: Collaborative vs Local, Discipline, Top 50 Exhibits and Unified Course read Not on file yet because View_StudentAggregatedValues_APIDataset has no exhibit field. View_StudentDetailsCredits_APIDataset (map_student_credit) carries ExhibitID at credit-rec grain: count a student once per group, never a credit-rec sum, with k=10 suppression in Python. The gold is .exhibit-card CSS.',array['commons','dash','cpl-analytics'],'proposed','docs/reference/lanes/commons.md (S812)',null,null,'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15'),\n('p-date-window-test-red-when-data-stops-s812','pitfall','A test bound to a date window goes red when hand-fed data stops','S812, #4825: tests/cdc_plain_words.test.js looked for a spend label in the ETA chart''s 30-day window; kb/reference/model_spend_daily.json (pasted by hand) ends 2026-11-15, so no label drew and main went red from 165821d4. The test now checks .eta-costs. The chart shows no spend until billing past Nov 15 is pasted.',array['commons','tests','ci'],'proposed','#4825',null,null,'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15'),\n('p-pin-split-paired-status-files-s812','pitfall','Paired status files split when one is read live and the other restored to the pin','S812: human PR #4805 edited kb/status/harvest_gap_census.json, so the live-data checks read it live while bot-only commons_history.json was restored to the pin, and commons_phase1_widget failed. The live-data label fixed it. Follow-up, not done: scripts/pin_status_data.sh should restore or skip paired files together.',array['commons','tests','ci'],'proposed','docs/commons_lessons.md (S812)',null,null,'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15'),\n('m-census-three-group-split-filled-s812','milestone','The census filled the Not complete yet split exactly as projected','S812, 2026-12-15, live read: gap 1,937, collected with a gap 2,383, set aside 158 (universe 20,282, passing 15,804), the numbers S811 projected. blank_description reads 537 on main, as planned after #4816.',array['program-requirements','commons'],'proposed','docs/reference/lanes/program-requirements-harvest.md (S812)',null,null,'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15'),\n('f-curriqunet-capture-waves-s812','fact','curriQunet capture-only waves s812a and s812b: 59 new entries would extract','S812, extract=0, $0: s812a Berkeley City 24, Allan Hancock 11, Cuesta 9, Chaffey 2, Moreno Valley 2, four at 0; s812b Fresno City 5, Gavilan 4, Imperial Valley 1, Norco 1, four at 0 (about $5.90 at $0.10). Tables on branches claude/harvest-wave-s812a/b/c. 27 curriQunet colleges found, not 28. s812c (run 49523398771) still running; Saddleback, Santa Ana, Alameda remain.',array['program-requirements'],'proposed','kb/program_requirements_wave/s812a.md, s812b.md',null,null,'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15'),\n('f-names-check-catches-attributions-s812','fact','The public-pages names check catches attribution forms and scrubs them','S812, #4826: tests/public_pages_no_names_test.py now catches \"Sam, <date>\" and \"Sam: <quote>\" attributions on a public page and scrubs them; sources reworded to \"Ruling, ...\" and \"the ruling:\".',array['commons','public-pages'],'proposed','#4826',null,null,'SkyDunlin (S812), written by the checkpoint documents worker','2026-12-15')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyDunlin (S812)', 'create', 'checkpoint auto-write for S812 (2026-12-15)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-dash-refresh-wire-and-blue-sam-2026-12-15','o-dash-student-columns-from-student-details-credits-s812','p-date-window-test-red-when-data-stops-s812','p-pin-split-paired-status-files-s812','m-census-three-group-split-filled-s812','f-curriqunet-capture-waves-s812','f-names-check-catches-attributions-s812')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-dash-refresh-wire-and-blue-sam-2026-12-15','o-dash-student-columns-from-student-details-credits-s812','p-date-window-test-red-when-data-stops-s812','p-pin-split-paired-status-files-s812','m-census-three-group-split-filled-s812','f-curriqunet-capture-waves-s812','f-names-check-catches-attributions-s812')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;"
+}

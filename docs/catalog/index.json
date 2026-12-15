@@ -17634,7 +17634,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-13"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-28",
@@ -18197,8 +18197,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 761,
+   "count": 762,
    "docs": [
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 813,
+     "path": "docs/session_813_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-813"
+     ],
+     "title": "Session 813 handoff (from SkyDunlin, S812, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-15",
      "governs": [],
@@ -30574,5 +30588,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1690
+ "total": 1691
 }

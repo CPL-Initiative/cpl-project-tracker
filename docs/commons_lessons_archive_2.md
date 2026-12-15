@@ -237,3 +237,39 @@ Verbatim from `docs/reference/lanes/commons.md`, replaced by the S655 state (#33
 - **Honors step 2 (#3315, head `9d065916`; plan and drafted SQL only, nothing applied).** **DECIDED** `d-honors-anchored-rows-s654` (supersedes `d-honors-narrow-positive-rule-s654`, refused the same night; extends `d-honors-two-signals-or-hold-s653`): each `honors_of` row rests on anchors, an Honors and a base course at one college with the same subject and number plus a course-level title signal; a row needs every anchor of the Honors M-ID in one base; a mint also needs every member anchored, one Honors id per base and no CCN-coded course on the base. Cluster rules become report columns naming split candidates. **DECIDED** `d-honors-no-mint-on-split-candidate-s654` (COBIx's design read, comment 6888542165, adopted): on a split-candidate base the row stands and the mint waits. The plan: 382 rows (digest `29667c07`), 129 mints, 157 rows with the mint held; proof 91/91. The anchors review's 3 blocking matcher bugs (padded zeros, an anchor with no Honors word, a label pinning the zero bug) are fixed in it. The paragraph as it stood: lessons, *Moved from the lane (S654 checkpoint)*.
 - **NEXT:** (1) Honors: merge #3315 keeping main's `.apply` exactly; after the 06:17Z daily run one second reader on the regenerated plan, `--check` with its receipt, the apply (Rule 10), a live count; then *Before the mints* (base plus H on the CCN pattern); HUMA M10OI into M1110; `kb/coci_minted_courses.json` still lists LIBR M10CJ under LIBR M1040. (2) FIRE 130 X's row-audit card. (3) Price the model pass (to Sam first). (4) A potential-CPL column. (5) The Leadership outlines. (6) The #3298 and #3302 follow-ups: lessons, *Moved from the lane (S653 checkpoint)*.
 - **APPLIED: Honors step 1 (#3329 merged `7e017287`, S654; applied S653 by `supabase-migrate.yml` run 43627165705, receipt `kb/receipts/migration_s653_honors_of_field_43627165705.json`; at the merge `.apply` equaled main's, so run 43671605511 skipped at its gate).** `honors_of` for HUMA M10ME (HUMA M1110) and LIBR M10CJ (LIBR M1040) under `honors-s653@bot`; the two base rows restamped to `honors-s652@bot`. Before-values `kb/honors_of_s653_out/2026-11-14/step1_restamp_before.json`; undo `kb/migrations/2026-11-14_s653_honors_of_field_rollback.sql`, run BEFORE the S652 follow-ups rollback. **DECIDED** `d-honors-step1-applied-s653`. The paragraph as it stood: lessons, *Moved from the lane (S654 checkpoint)*.
+
+
+## Moved from commons_lessons (S812 checkpoint)
+
+## S785 (SkyKiwi, Sam's session, 2026-12-09): two sessions, one moniker
+
+- **Two sessions answered the same opening line.** One started 22:20Z on Dec 8 and the other at 00:43Z on Dec 9. They
+  split the work by message at start: the first kept #4409/#4410/#4418 (the Simple Syllabus reader and
+  `_wexp_remint.py`'s message), the second the A2 check, the hunt rows and the checkpoint. `list_sessions` at start
+  is what caught it; the earlier session's title was the same.
+- **A hunt row's leave rule is read on live rows, then the worklist.** UA Local 342 and Iron Workers (46 credentials)
+  left the Collect list (#4416) after the subject-fill worklist read `no_subject` 0 and a live `kb_curation` read showed
+  a `subj_override` on each title. `exhibit_credentials` in the seeds' totals is the sum of the exhibit rows' `frees`,
+  so it falls with them.
+- **A ruled list that lives only in a bot's chat cannot be rebuilt.** WEXP A3's 50 courses came from the Subjects
+  bot's `wexp_cleanup.csv`; the best rebuild from the state list (no M-ID, coop status C or a work-experience title)
+  gave El Camino 26 against 24 and Grossmont 42 against 2. No move was written; the hunt row waits on the file.
+- **`git add -A` after a dry run commits its plan.** `kb/pile_mint_out/<date>_v3/plan.json` rode into a hunt-row PR
+  and COBIx blocked it (`_pile_mint_apply.py` lands whatever plan it is pointed at). Stage paths by name after a
+  dry run, or delete its output first.
+
+## S806 SkyKnot (2026-12-14): a date-bound test went red when a schedule missed
+
+- **`main`'s JS tests went red at 00:00Z on 2026-12-14** in `tests/hunt_owner_recheck_test.py` (7): six
+  `outline_source_found` rows (Ventura, Moorpark, Oxnard, Imperial Valley, Compton, Coalinga) carried recheck
+  2026-12-13 with no `recheck_cause`. The Sunday 2026-12-13 census never ran (the last `course-outline-census` runs
+  were 12-06 and 12-08), so `census_next` was stale and the rule pointed at a date already past.
+- **Fix (#4748, `fixes-main`):** in `kb/_collect_hunts.py` a found row always carries its cause and takes the first
+  census Sunday after both its recheck and the newest census.
+- **Lesson:** a rule that computes a fixed future date from a schedule, checked by a test that compares to today,
+  goes red the day the schedule misses. Derive the date from what actually ran, never from what was meant to run.
+- **Open:** why the 2026-12-13 census did not run; read the `course-outline-census` workflow's schedule and its runs
+  before the next Sunday.
+- **Open (COBIx on #4748, non-blocking, a small new PR):** when the census runs on time, a found row's recheck lands a
+  week past the next census. Use `census_next` directly when it is later than the recheck and not before today in the
+  build's census data, or reword the code comment to "after the next census".

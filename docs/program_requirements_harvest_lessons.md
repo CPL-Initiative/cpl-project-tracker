@@ -773,3 +773,14 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - Headline at the checkpoint: 20,282 active, 15,804 complete, 118 colleges.
 - **Learned:** a `--check` against a generated file a PR may not commit must accept fields that only the post-merge
   rebuild adds, or every builder change blocks itself.
+
+## S812 SkyDunlin (2026-12-15): curriQunet capture-only waves, and the split as projected
+
+- **A capture-only wave prices a paid read before it is spent.** Waves s812a, s812b and s812c ran with extract=0 ($0)
+  and filed their tables on their branches (`kb/program_requirements_wave/<wave>.md`, no PRs). Of 16 colleges in a and b,
+  59 new entries would extract (about $5.90 at $0.10 each); Berkeley City (24), Allan Hancock (11) and Cuesta (9) hold
+  three quarters of them, and seven colleges hold none. No reread is ready.
+- **Count the list before trusting it:** the lane said 28 curriQunet colleges; 27 were found.
+- **A projection that holds is worth recording:** the census's three groups filled exactly as S811 projected (gap 1,937,
+  collected with a gap 2,383, set aside 158; universe 20,282, passing 15,804).
+
