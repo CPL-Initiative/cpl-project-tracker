@@ -96,44 +96,47 @@ const panelMsg = (m) => { const n = m.doc.getElementById("lc-msg"); return n ? n
 const buttonsUnder = (sec) => Array.prototype.map.call(sec.querySelectorAll("button"), (b) => b.textContent.replace(/\s+/g, " ").trim());
 
 (async function () {
-  // ── A, B: the question at Start ──
+  // ── A, B: the question, asked in the new piece's sidebar above Make the draft (Sam, 2026-12-15, the sidebar mock).
+  //    Start asks it only in its college fold, for the CPL Opportunity pair it makes itself. ──
+  const newPiece = (id) => ({ id: id, slug: id, title: "Team explainer", kind: "visual", status: "requested", seen_by: "team", home: "not_filed", url: null,
+    public_allowed: true, brief: { say: "A one-page explainer for the team.", requested_by: "Sam" }, sources: [], versions: [] });
+  const submitDraft = (m, id) => m.doc.querySelector('[data-draftnowform="' + id + '"]').dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
   {
-    const m = load([oldRec({ public_allowed: true })]);
+    const m = load([oldRec({ public_allowed: true }), newPiece("np1")]);
     await m.M.activate(); await settle();
-    const fs0 = m.doc.getElementById("lsp-q");
-    const radios = fs0 ? Array.prototype.slice.call(fs0.querySelectorAll('input[type="radio"][name="lsp-pub"]')) : [];
-    check("A: ⭐ Start asks the question as a fieldset whose legend is the question", !!fs0 && fs0.tagName === "FIELDSET" &&
+    const atStart = m.doc.getElementById("lsp-q");
+    check("A: the question at Start sits only in the college fold", !atStart || !!atStart.closest("#ls-more"));
+    m.M._state.bar = { id: "np1", mode: "view" }; m.M.render();
+    const fs0 = m.doc.getElementById("dn-pubq-np1");
+    const radios = fs0 ? Array.prototype.slice.call(fs0.querySelectorAll('input[type="radio"][name="dn-pub-np1"]')) : [];
+    check("A: ⭐ the sidebar asks the question as a fieldset whose legend is the question", !!fs0 && fs0.tagName === "FIELDSET" &&
       /Can it go in the Public Library\?/.test((fs0.querySelector("legend") || {}).textContent || ""));
     check("A: two radios, Yes and No, each with its own label", radios.length === 2 &&
-      radios.every((r) => { const l = m.doc.querySelector('label input#' + r.id); return !!l && !!r.closest("label") && r.closest("label").textContent.trim().length > 1; }) &&
+      radios.every((r) => !!r.closest("label") && r.closest("label").textContent.trim().length > 1) &&
       /^Yes/.test(radios[0].closest("label").textContent.trim()) && /^No/.test(radios[1].closest("label").textContent.trim()));
     check("A: ⭐ nothing is ticked: it is a real choice", radios.length === 2 && radios.every((r) => !r.checked));
-    check("A: the question sits outside the optional fold", !!fs0 && !fs0.closest("#ls-more"));
-    fillStart(m, "Team explainer");
-    click(m.w, m.doc.getElementById("lib-go")); await settle();
-    check("A: ⭐ Start refuses until it is answered, and nothing is saved", inserts(m).length === 0 && /Can it go in the Public Library\? with Yes or No/.test(panelMsg(m)), panelMsg(m));
-    check("A: the refusal moves focus to the question", m.doc.activeElement && m.doc.activeElement.id === "lsp-yes", m.doc.activeElement && m.doc.activeElement.id);
-    pick(m, "lsp-no");
+    submitDraft(m, "np1"); await settle();
+    check("A: ⭐ Make the draft refuses until it is answered, and nothing is saved", patches(m).length === 0 && /Can it go in the Public Library\? with Yes or No/.test(m.root.textContent));
+    check("A: the refusal moves focus to the question", m.doc.activeElement && m.doc.activeElement.id === "dn-pubyes-np1", m.doc.activeElement && m.doc.activeElement.id);
+    pick(m, "dn-pubno-np1");
     m.M.render();
-    check("A: the answer survives a repaint", m.doc.getElementById("lsp-no").checked && !m.doc.getElementById("lsp-yes").checked);
-    fillStart(m, "Team explainer");
-    click(m.w, m.doc.getElementById("lib-go"));
-    await until(() => inserts(m).length);
-    const b = (inserts(m)[0] || { body: {} }).body;
-    check("B: ⭐ No: the insert carries public_allowed false and updated_by, who pressed Start",
-      inserts(m).length === 1 && b.public_allowed === false && b.updated_by === "Sam" && b.added_by === "Sam", JSON.stringify({ p: b.public_allowed, u: b.updated_by }));
-    await settle();
-    check("B: the answer clears for the next piece", m.M._state.startPub == null && !(m.doc.getElementById("lsp-no") || {}).checked);
+    check("A: the answer survives a repaint", m.doc.getElementById("dn-pubno-np1").checked && !m.doc.getElementById("dn-pubyes-np1").checked);
+    submitDraft(m, "np1");
+    await until(() => patches(m).length);
+    const b = (patches(m)[0] || { body: {} }).body;
+    check("B: ⭐ No: the record carries public_allowed false and updated_by, who pressed Make the draft",
+      patches(m).length >= 1 && b.public_allowed === false && b.updated_by === "Sam", JSON.stringify({ p: b.public_allowed, u: b.updated_by }));
+    check("B: the record says the question was answered", !!(b.brief && b.brief.public_answered), JSON.stringify(b.brief));
   }
   {
-    const m = load([oldRec({ public_allowed: true })]);
+    const m = load([oldRec({ public_allowed: true }), newPiece("np2")]);
     await m.M.activate(); await settle();
-    pick(m, "lsp-yes");
-    fillStart(m, "Public explainer");
-    click(m.w, m.doc.getElementById("lib-go"));
-    await until(() => inserts(m).length);
-    const b = (inserts(m)[0] || { body: {} }).body;
-    check("B: ⭐ Yes: the insert carries public_allowed true and updated_by", b.public_allowed === true && b.updated_by === "Sam", JSON.stringify(b).slice(0, 200));
+    m.M._state.bar = { id: "np2", mode: "view" }; m.M.render();
+    pick(m, "dn-pubyes-np2");
+    submitDraft(m, "np2");
+    await until(() => patches(m).length);
+    const b = (patches(m)[0] || { body: {} }).body;
+    check("B: ⭐ Yes: the record carries public_allowed true and updated_by", b.public_allowed === true && b.updated_by === "Sam", JSON.stringify(b).slice(0, 200));
   }
 
   // ── C: before the migration applies ──

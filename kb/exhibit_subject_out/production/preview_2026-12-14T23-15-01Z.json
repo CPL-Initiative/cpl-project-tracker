@@ -1,0 +1,302 @@
+{
+ "mode": "preview",
+ "at": "2026-12-14T23-15-01Z",
+ "run_id": "49416920154",
+ "cohort": "exhibit-subject-nosubj14-s810@bot",
+ "filing": "nosubj_2026-12-14",
+ "ruling": "Sam ruled on 2026-12-14 at 2:18 PM PT, \"use construction\": the 8 LATTC Street Maintenance (ST MAIN) credentials with no common subject take CNST; primaries only, each written only while the credential still has no subject (or only the nightly fill's guess); a person's save is skipped, never overwritten",
+ "csv": [
+  "kb/reference/exhibits_production_2026-12-14/nosubj_rulings.csv"
+ ],
+ "primaries_only": "subj_override and subj_source; no cross-reference",
+ "max_rows": 16,
+ "counts": {
+  "titles written": 8,
+  "rows": 16,
+  "already": 0,
+  "skipped": 0,
+  "actions": {
+   "insert": 8
+  },
+  "codes": {
+   "CNST": 8
+  },
+  "overwrites": {}
+ },
+ "already": [],
+ "ops": [
+  {
+   "title": "Introduction to Management in Public Works",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Introduction to Management in Public Works",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Management in Public Works",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Management in Public Works",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Issues and Practices in Public Works",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Issues and Practices in Public Works",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Issues and Practices in Public Works",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Issues and Practices in Public Works",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Leadership in Public Works",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Leadership in Public Works",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Leadership in Public Works",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Leadership in Public Works",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Management in Public Works",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Management in Public Works",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Management in Public Works",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Management in Public Works",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Management in Public Works 2",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Management in Public Works 2",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Management in Public Works 2",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Management in Public Works 2",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Motor Sweeper Operator",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Motor Sweeper Operator",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Motor Sweeper Operator",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Motor Sweeper Operator",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Plan Interpretation and Cost Estimating",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Plan Interpretation and Cost Estimating",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plan Interpretation and Cost Estimating",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plan Interpretation and Cost Estimating",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Project Management in Public Works",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Project Management in Public Works",
+   "source": "nosubj_2026-12-14",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Project Management in Public Works",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Project Management in Public Works",
+     "field": "subj_source",
+     "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+     "reviewer_email": "exhibit-subject-nosubj14-s810@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

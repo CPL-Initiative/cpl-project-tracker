@@ -1578,6 +1578,9 @@
         '<button type="button" class="cst-w" data-act="droppending">Keep the current one</button></div></div>';
     }
     h += field("Picture already on the MAP website (https address, shown when there is no upload)", "photo_url", d.photo_url, { type: "url" });
+    h += '<h4 class="cst-sec">Closing panel</h4><label class="cst-chk"><input type="checkbox" id="cst-f-web-closing" data-f="web.closing"' +
+      ((d.web || {}).closing ? " checked" : "") + "> Show this story’s photo in the closing panel (Your CPL story starts here)</label>" +
+      '<p class="cst-hint">The story pages show one face there: the first published story checked here, in slide order. Check one story and clear the one before it.</p>';
     h += '<h4 class="cst-sec">College logo</h4>';
     if (state.has.show_logo) {
       var lg = logoSrc(d.college);

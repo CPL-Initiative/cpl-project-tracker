@@ -115,11 +115,17 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
     const src = (posts(m)[0] || { body: {} }).body.sources || [];
     check("A ⭐ a PDF picked as background saves its words with the request", src.length === 1 && /^Page 1\nAdding Your CPL Coordinator\nand Noncredit Lead/.test(src[0].text || "") && /Page 2\n1\. Log in to MAP\./.test(src[0].text || ""), JSON.stringify(src).slice(0, 300));
     
+    // Start drafts nothing now (Sam, 2026-12-15, the sidebar mock): it opens the piece's sidebar at its choices, and
+    // Make the draft at the sidebar's foot starts the draft with them.
+    await until(() => m.doc.querySelector('[data-draftnowform="new1"]'));
+    const said = m.root.textContent;
+    const form = m.doc.querySelector('[data-draftnowform="new1"]');
+    const yes = m.doc.getElementById("dn-pubyes-new1"); if (yes) yes.checked = true;
+    form.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
     await until(() => m.writes.some((x) => /functions\/v1\/library-revise-draft/.test(x.url)));
-    // Start drafts at once (Sam, 2026-11-18: "it should just draft it once you click start and open the side bar").
-    check("A ⭐ Start drafts it on the card at once, with the new record's id, no Draft it now press",
-      m.writes.some((x) => /functions\/v1\/library-revise-draft/.test(x.url) && x.body.id === "new1"), JSON.stringify(m.writes.map((x) => x.url)));
-    check("A the card names how many words it read as the draft starts", /Read \d+ words from Adding_CPL_Coordinator/.test(asked) && /Claude is drafting/.test(asked), asked.slice(0, 300));
+    check("A ⭐ Start opens the sidebar's Make the draft, and pressing it drafts with the new record's id",
+      !!form && m.writes.some((x) => /functions\/v1\/library-revise-draft/.test(x.url) && x.body.id === "new1"), JSON.stringify(m.writes.map((x) => x.url)));
+    check("A the sidebar names how many words it read, and the draft says it is drafting", /Read \d+ words from Adding_CPL_Coordinator/.test(said) && /Claude is drafting/.test(asked), said.slice(0, 300));
   }
   // ── B. A file with no words: nothing saved, said plainly ──
   {
@@ -364,7 +370,7 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
       np.googleExport("https://evil.example/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012") === null);
     const FN = fs.readFileSync("chatbox/supabase/functions/library-revise-draft/index.ts", "utf8");
     check("F the function drafts a Requested piece with no page from the starter, and stores new_piece on the record",
-      /const isNew = r\.status === "requested" && !r\.url/.test(FN) && /draftNew\(/.test(FN) && /new_piece: true, quiz: ctx\.flags\.quiz, as_written: ctx\.flags\.as_written, ready_at/.test(FN) && /based_on: "starter "/.test(FN));
+      /const isNew = r\.status === "requested" && !r\.url/.test(FN) && /draftNew\(/.test(FN) && /new_piece: true, quiz: ctx\.flags\.quiz, as_written: ctx\.flags\.as_written, quiz_keep: ctx\.flags\.quiz_keep, based_on: ctx\.basedOnId \|\| null, ready_at/.test(FN) && /based_on: "starter "/.test(FN));
     check("F it still publishes nothing itself", !/library\/.*index\.html/.test(FN.split("draftNew(r: any")[1] || "x") && !/contents\/library/.test(FN));
   }
   // ── G. The publish run and the vendored reader ──

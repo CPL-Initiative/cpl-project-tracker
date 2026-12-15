@@ -116,7 +116,7 @@ const CASES = [
 
   // ── B. the edge function ─────────────────────────────────────────────────
   check("B: ⭐ the function builds the page address from pageFolderFor(r), never from the slug alone",
-    /import \{ pageFolderFor, PAGES, SLUG \} from "\.\/page_url\.mjs";/.test(FN) && /: pageFolderFor\(r\);/.test(FN) &&
+    /import \{ pageFolderFor, (?:pagesFolder, )?PAGES, SLUG \} from "\.\/page_url\.mjs";/.test(FN) && /: pageFolderFor\(r\);/.test(FN) &&
     /const pageUrl = PAGES \+ folder \+ "\/";/.test(FN) && !/PAGES \+ r\.slug/.test(FN));
   check("B: the SLUG guard checks the folder actually read (a new piece's slug, a revision's folder)",
     /const folder = isNew \? \(SLUG\.test\(r\.slug \|\| ""\) \? r\.slug : ""\) : pageFolderFor\(r\);/.test(FN) && /if \(!folder\) return reply\(409/.test(FN));
@@ -135,7 +135,7 @@ const CASES = [
     await m.M.activate(); await settle();
     const st = m.root.querySelector("#lib-st-" + r.id);
     const btn = st && st.querySelector('[data-draftnowform="' + r.id + '"] button[type="submit"]');
-    check("C: ⭐ the suffixed-slug record offers Make the draft", !!btn && btn.textContent === "Make the draft", st ? st.textContent.slice(0, 300) : "no state block");
+    check("C: ⭐ the suffixed-slug record offers Revise the draft (a published piece, Sam 2026-12-15)", !!btn && btn.textContent === "Revise the draft", st ? st.textContent.slice(0, 300) : "no state block");
     check("C: ⭐ a filled .lib-btn.primary, the only filled button in its box",
       !!btn && btn.classList.contains("lib-btn") && btn.classList.contains("primary") && st.querySelectorAll(".lib-btn.primary").length === 1);
     check("C: its status line says the draft is made right here in about a minute", /Make the draft makes it right here, in about a minute/.test(st.textContent), st.textContent);

@@ -76,8 +76,14 @@ check("(3) one h1, present when the closing slide shows", doc.querySelectorAll("
   doc.querySelector("h1").classList.contains("sr-only") && !doc.getElementById("cta").contains(doc.querySelector("h1")));
 const cta = doc.getElementById("cta");
 check("(3) the closing slide starts inert and aria-hidden", cta.hasAttribute("inert") && cta.getAttribute("aria-hidden") === "true");
-check("(3) the closing slide: Valencia's photo, the headline, Ask Sierra and creditforbeingyou.org in a new tab",
-  /valencia_cta\.jpg$/.test(cta.querySelector(".ctaface img").getAttribute("src")) &&
+const ctaPick = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/innovation_showcase/stories.json"), "utf8")).find((p) => p.cta);
+const ctaImg = cta.querySelector(".ctaface img");
+// The face comes from the story the CPL Story manager marks (cta in stories.json), never from the template (S808).
+check("(3) the closing slide: the marked story's photo, the headline, Ask Sierra and creditforbeingyou.org in a new tab",
+  !!ctaPick && ctaImg.getAttribute("src") === "photos/" + ctaPick.k + ".jpg" &&
+  fs.existsSync(path.join(ROOT, "library/my-cpl-story", ctaImg.getAttribute("src"))) &&
+  ctaImg.getAttribute("alt") === ctaPick.name + ", " + ctaPick.college &&
+  !/__CTAFACE__|valencia/i.test(cta.outerHTML) &&
   cta.querySelector("h2").textContent === "Your CPL story starts here" &&
   /\/sierra\/$/.test(cta.querySelector("a.askchip").href) &&
   cta.querySelector("a.cfby").getAttribute("target") === "_blank");

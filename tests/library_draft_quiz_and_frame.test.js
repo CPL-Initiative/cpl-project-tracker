@@ -13,6 +13,11 @@
 //   E. Keep the document's words as written (Sam: "sometimes we don't want to change the language of a doc, for
 //      contracts, regulations, memos, etc."): a request flag, or the brief's own wording, puts the as-written rule
 //      in the plan and part prompts; both flags ride on the stored regen so a redraft keeps them.
+//   F. Keep the document's quiz (Sam, 2026-12-15, quiz_keep): a document that carries a quiz keeps its questions and
+//      answers word for word, set in the same quiz markup; COBI writes none; quiz_keep wins over quiz; no quiz in the
+//      documents means no quiz and nothing said; stored on regen.
+//   G. Based on (Sam, 2026-12-15, based_on): a chosen Library piece's headings in order and its look go to the plan
+//      prompt, capped; an unknown id is ignored; stored on regen.
 //
 // Run: node tests/library_draft_quiz_and_frame.test.js
 const fs = require("fs");
@@ -129,6 +134,56 @@ const HERO = '<div class="hero"><div class="hero-in"><div class="eyebrow">Guide<
     (FN.match(/quiz: flags\.quiz, as_written: flags\.as_written/g) || []).length === 2 &&
     (FN.match(/quiz: ctx\.flags\.quiz, as_written: ctx\.flags\.as_written/g) || []).length === 2);
 
+  // ── F. keep the document's quiz ─────────────────────────────────────────
+  const DOC_QUIZ = "Module 1\nFaculty review each request.\n\nKnowledge Check\n1. Who reviews a CPL request?\na) Faculty\nb) A vendor\nAnswer: a) Faculty\n2. Is CPL free?\na) Yes\nb) No\nAnswer: a) Yes";
+  check("F: ⭐ a document's quiz is found by its heading, or by questions with lettered choices; plain prose is not one",
+    N.docHasQuiz(DOC_QUIZ) && N.docHasQuiz("1. What is CPL?\na) x\nb) y\n2. Who?\na) z\nb) w") && !N.docHasQuiz("Faculty review each request. Why? Because the law says so?") &&
+    !N.docHasQuiz("The memo's words."));
+  const fk = (b, g, t) => N.quizKeepFlags(N.requestFlags(b, g), b, g, t);
+  check("F: ⭐ quiz_keep wins over quiz, and keeps the quiz only when the documents carry one",
+    fk({ quiz: true, quiz_keep: true }, {}, DOC_QUIZ).quiz === false && fk({ quiz: true, quiz_keep: true }, {}, DOC_QUIZ).keep_quiz === true &&
+    fk({ quiz_keep: true }, {}, "The memo's words.").keep_quiz === false && fk({ quiz_keep: true }, {}, "The memo's words.").quiz === false);
+  check("F: the stored quiz_keep carries to a redraft; the card's choice wins; quiz true alone chooses COBI's quiz",
+    fk({}, { quiz_keep: true }, DOC_QUIZ).keep_quiz && !fk({ quiz_keep: false }, { quiz_keep: true }, DOC_QUIZ).quiz_keep &&
+    !fk({ quiz: true }, { quiz_keep: true }, DOC_QUIZ).quiz_keep && fk({ quiz: true }, { quiz_keep: true }, DOC_QUIZ).quiz && !fk({}, {}, DOC_QUIZ).quiz_keep);
+  check("F: ⭐ the kept-quiz rules say word for word and write none of its own; COBI's own quiz rule is absent",
+    N.flagRules({ keep_quiz: true }).includes(N.KEEP_QUIZ_RULE) && N.flagRules({ keep_quiz: true }).includes(N.KEEP_QUIZ_MARKUP) &&
+    !N.flagRules({ keep_quiz: true }).includes(N.QUIZ_RULE) && /word for word/.test(N.KEEP_QUIZ_RULE) && /Write no question of your own/.test(N.KEEP_QUIZ_RULE) &&
+    N.flagRules({ quiz_keep: true, keep_quiz: false }) === "" && /plan none yourself/.test(N.planRules({ keep_quiz: true })) &&
+    N.partRules({ keep_quiz: true }, true).includes(N.KEEP_QUIZ_MARKUP) && !N.partRules({ keep_quiz: true }, true).includes(N.QUIZ_MARKUP) &&
+    /Leave the document's quiz out/.test(N.partRules({ keep_quiz: true }, false)));
+  const kept = N.withQuizSection(plan, true);
+  check("F: the plan carries the document's quiz last, one of it, with its words kept",
+    kept.sections.length === 2 && kept.sections[1].id === N.QUIZ_ID && /word for word/.test(kept.sections[1].covers));
+  const nine = '<section aria-labelledby="h-take-a-quiz"><h2 id="h-take-a-quiz">Take a Quiz</h2>' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(question).join("") + "</section>";
+  const one = '<section aria-labelledby="h-take-a-quiz"><h2 id="h-take-a-quiz">Take a Quiz</h2>' + question(1) + "</section>";
+  check("F: ⭐ a kept quiz takes the document's own count of questions (one to forty), in the same clickable markup",
+    N.quizProblems(nine, true).length === 0 && N.quizProblems(one, true).length === 0 && N.quizProblems(nine).length > 0 &&
+    N.quizProblems(one.replace(/<details>[\s\S]*?<\/details>/, ""), true).length > 0);
+  check("F: ⭐ quiz_keep is stored on the draft's request and the record's regen, on both paths",
+    (FN.match(/quiz_keep: flags\.quiz_keep, based_on: basedOnPiece/g) || []).length === 2 &&
+    (FN.match(/quiz_keep: ctx\.flags\.quiz_keep, based_on: ctx\.basedOnId \|\| null/g) || []).length === 2 &&
+    /flags\.keep_quiz \? EDIT_KEEP_QUIZ/.test(FN));
+
+  // ── G. based on a chosen Library piece ──────────────────────────────────
+  const PIECE = '<html><head><title>P</title></head><body><header class="cplh"><h2>Site</h2></header><main id="main">' + HERO +
+    '<div class="body"><section aria-labelledby="h-why"><h2 id="h-why">Why CPL &amp; you</h2><ol class="cards four steps"><li class="card"><h3>Step one</h3></li></ol></section>' +
+    '<section aria-labelledby="h-how"><h2 id="h-how">How to ask</h2><p>x</p></section></div></main></body></html>';
+  const lay = N.layoutOf(PIECE);
+  check("G: ⭐ the layout is the piece's headings in order, inside <main> only, read as text",
+    JSON.stringify(lay.headings.map((x) => x.level + x.text)) === JSON.stringify(["1Counseling and CPL", "2Why CPL & you", "3Step one", "2How to ask"]) &&
+    /hero/.test(lay.look) && /2 sections/.test(lay.look) && /numbered steps/.test(lay.look), JSON.stringify(lay));
+  const rules = N.basedOnRules("Steps guide", lay);
+  check("G: ⭐ the plan rule names the piece, follows its sections, order and look, and takes no words from it",
+    /follow the layout of the Library piece "Steps guide"/.test(rules) && /h2: Why CPL & you\n[^]*h2: How to ask/.test(rules) &&
+    /still comes from this request's brief and documents/.test(rules) && N.basedOnRules("x", { headings: [] }) === "");
+  const many = N.basedOnRules("Big", { headings: Array.from({ length: 80 }, (_, i) => ({ level: 2, text: "Heading number " + i + " ".repeat(60) + "x" })), look: "cards" });
+  check("G: the headings passed to the model are capped near " + N.BASED_ON_MAX + " characters", many.length < N.BASED_ON_MAX + 1200 && /Heading number 0/.test(many), String(many.length));
+  const ID2 = "22222222-2222-2222-2222-222222222222";
+  check("G: based_on: the card's id, else the stored one; null clears; a non-uuid or the record itself is ignored",
+    N.basedOnId({ based_on: ID2 }, {}) === ID2 && N.basedOnId({}, { based_on: ID2 }) === ID2 && N.basedOnId({ based_on: null }, { based_on: ID2 }) === null &&
+    N.basedOnId({ based_on: "x; drop" }, {}) === null && N.basedOnId({ based_on: ID2 }, {}, ID2) === null);
+
   // The handler itself, under Node 22+ (TypeScript stripped; Deno, the database, Pages and the model stubbed): with
   // as_written and quiz on, the plan prompt and every part prompt carry the as-written rule, the plan comes back with
   // the quiz last, and only the quiz part gets the quiz's pattern. Node 20 reads the source instead.
@@ -151,14 +206,21 @@ const HERO = '<div class="hero"><div class="hero-in"><div class="eyebrow">Guide<
     const row = { id: "11111111-1111-1111-1111-111111111111", slug: "a-memo-x1", title: "A memo", kind: "guide", status: "requested", url: null,
       refresh_note: null, sources: [{ title: "Memo", text: "The memo's words." }], regen: null, brief: { say: "Post the memo." } };
     const PLAN = { title: "A memo", description: "d", published: "p", summary: "s", hero: HERO, sections: [{ id: "h-a", heading: "Section A" }] };
-    const systems = [], asks = [];
+    const systems = [], asks = [], patches = [], stored = [];
+    let basedRows = [{ id: ID2, title: "Steps guide", url: "https://cpl-initiative.github.io/cpl-project-tracker/library/steps-guide/" }];
     let answer = PLAN;
     const realFetch = globalThis.fetch;
     globalThis.fetch = async (url, init) => {
       url = String(url);
       const json = (b) => new Response(JSON.stringify(b), { status: 200, headers: { "content-type": "application/json" } });
       if (/\/rpc\/team_pass_ok/.test(url)) return json(true);
-      if (/\/cpl_library\?id=eq\./.test(url)) return json([row]);
+      if (/\/cpl_library\?id=eq\./.test(url)) {
+        if (init && init.method === "PATCH") patches.push(JSON.parse(init.body));
+        if (url.indexOf(ID2) >= 0) return json(basedRows);
+        return json([row]);
+      }
+      if (/\/cpl_library_drafts$/.test(url) && init && init.method === "POST") { stored.push(JSON.parse(init.body)); return json([{ id: "33333333-3333-3333-3333-333333333333" }]); }
+      if (url.indexOf("/library/steps-guide/") >= 0) return new Response(PIECE, { status: 200 });
       if (url.indexOf(N.STARTER_SLUG + "/") >= 0) return new Response(starter, { status: 200 });
       if (/api\.anthropic\.com/.test(url)) {
         systems.push(JSON.parse(init.body).system); asks.push(JSON.stringify(JSON.parse(init.body).messages));
@@ -187,6 +249,37 @@ const HERO = '<div class="hero"><div class="hero-in"><div class="eyebrow">Guide<
       answer = { html: '<section aria-labelledby="h-take-a-quiz"><h2 id="h-take-a-quiz">Take a Quiz</h2></section>' };
       const bad = await call({ step: "part", plan: got, index: 1 });
       check("E: a quiz part with no questions is refused with Try again, even with no flag sent", bad.status === 502 && /Try again/.test(bad.out.error || ""));
+
+      // F through the handler: the document carries a quiz, and both quiz and quiz_keep arrive true.
+      row.sources = [{ title: "Module", text: DOC_QUIZ }];
+      answer = PLAN;
+      const fp = await call({ step: "plan", quiz: true, quiz_keep: true, based_on: ID2 });
+      const fplan = fp.out.plan || { sections: [] };
+      const fsys = systems[systems.length - 1];
+      check("F: ⭐ with quiz_keep (and quiz), the plan keeps the document's quiz last and never asks for COBI's own",
+        fp.status === 200 && fplan.sections.length === 2 && fplan.sections[1].id === N.QUIZ_ID && /word for word/.test(fplan.sections[1].covers) &&
+        /holding the document's quiz word for word/.test(fsys) && !/The request asks for a quiz\./.test(fsys), JSON.stringify(fp.out).slice(0, 200));
+      check("G: ⭐ based_on puts the piece's headings, in order, into the plan prompt",
+        /follow the layout of the Library piece "Steps guide"/.test(fsys) && /h2: Why CPL & you[^]*h2: How to ask/.test(fsys));
+      answer = { html: nine };
+      const fq = await call({ step: "part", plan: fplan, index: 1, quiz_keep: true, based_on: ID2 });
+      check("F: ⭐ the quiz part gets the kept-quiz pattern, not COBI's, and a nine-question kept quiz passes",
+        fq.status === 200 && systems[systems.length - 1].includes(N.KEEP_QUIZ_MARKUP) && !systems[systems.length - 1].includes(N.QUIZ_MARKUP), fq.status + " " + JSON.stringify(fq.out).slice(0, 200));
+      const fa = await call({ step: "assemble", plan: fplan, parts: ['<section aria-labelledby="h-a"><h2 id="h-a">Section A</h2><p>Faculty review each request.</p></section>', nine], quiz_keep: true, based_on: ID2 });
+      const reg = (patches[patches.length - 1] || {}).regen || {};
+      const req = (stored[stored.length - 1] || {}).request || {};
+      check("F: ⭐ G: the assembled draft stores quiz_keep and based_on on the regen and the request, with quiz off",
+        fa.status === 200 && reg.quiz_keep === true && reg.quiz === false && reg.based_on === ID2 && req.quiz_keep === true && req.based_on === ID2,
+        fa.status + " " + JSON.stringify(fa.out).slice(0, 200) + " " + JSON.stringify(reg).slice(0, 200));
+      // No quiz in the documents: quiz_keep behaves as quiz off and says nothing. An unreadable piece is ignored.
+      row.sources = [{ title: "Memo", text: "The memo's words." }];
+      basedRows = [];
+      answer = PLAN;
+      const np = await call({ step: "plan", quiz: true, quiz_keep: true, based_on: ID2 });
+      const nsys = systems[systems.length - 1];
+      check("F: ⭐ with no quiz in the documents, quiz_keep gives no quiz and no quiz rule",
+        np.status === 200 && (np.out.plan || { sections: [] }).sections.every((x) => x.id !== N.QUIZ_ID) && !/Take a Quiz/.test(nsys), JSON.stringify(np.out).slice(0, 200));
+      check("G: an unknown or unreadable based_on id is ignored with no error", np.status === 200 && !/BASED ON/.test(nsys));
     } finally {
       globalThis.fetch = realFetch; delete globalThis.Deno;
       fs.rmSync(tmp, { recursive: true, force: true });

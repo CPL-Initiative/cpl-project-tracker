@@ -19,6 +19,7 @@ src note and full name stay in stories.json.
 The pages' images, QR codes and the self-hosted Caladea font live beside each page under library/; this folder
 holds the sources and is not published. Guard: tests/innovation_showcase_pages.test.js.
 """
+import html
 import json
 import re
 import sys
@@ -115,7 +116,22 @@ def stories():
         out.append(q)
     t = (HERE / "stories_template.html").read_text()
     t = t.replace("/*COMMON*/", (HERE / "common.css").read_text().strip())
+    t = t.replace("__CTAFACE__", cta_face(S, out))
     return t.replace("__STORIES__", json.dumps(out, ensure_ascii=False)), len(out), sum(1 for q in out if "photo" in q)
+
+
+def cta_face(S, out):
+    """The closing panel's face: the first story with a photo whose entry carries "cta" (the CPL Story manager's
+    "Show this story's photo in the closing panel", synced by scripts/stories_sync.py), else the first story with a
+    photo. Sam, 2026-12-14: Rocio's photo replaces Valencia's, and the face is chosen in the manager, never written
+    into the template."""
+    shown = [q for q in out if "photo" in q]
+    if not shown:
+        return ""
+    marked = {p["k"] for p in S if p.get("cta")}
+    q = next((q for q in shown if q["k"] in marked), shown[0])
+    label = html.escape(", ".join(x for x in (q.get("name"), q.get("college")) if x), quote=True)
+    return f'<img src="{q["photo"]}" alt="{label}"><figcaption>{label}</figcaption>'
 
 
 # The Library's publish job (scripts/library_check.py) stamps one accessibility line in a marked block before
@@ -142,7 +158,7 @@ def carry_check_line(committed, fresh):
 def main():
     show = showcase()
     story, total, with_photo = stories()
-    left = re.findall(r"\{\{\w+\}\}|__STORIES__|/\*COMMON\*/", show + story)
+    left = re.findall(r"\{\{\w+\}\}|__STORIES__|__CTAFACE__|/\*COMMON\*/", show + story)
     if left:
         raise SystemExit(f"build: placeholders left unfilled: {sorted(set(left))}")
     if "--check" in sys.argv:

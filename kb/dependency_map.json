@@ -568,7 +568,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 573
+     "line": 574
     },
     {
      "id": "script:kb/_program_requirements_college.py",
@@ -608,7 +608,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 236
+     "line": 237
     },
     {
      "id": "edgefn:slide-script-draft",
@@ -926,7 +926,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 597
+     "line": 598
     },
     {
      "id": "script:kb/_program_piles_s741_orangecoast.py",
@@ -1115,7 +1115,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5130,
+     "line": 5137,
      "tabs": [
       "exhibits"
      ]
@@ -2234,7 +2234,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 896,
+     "line": 917,
      "tabs": [
       "cpl-stories"
      ]
@@ -3445,7 +3445,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 736,
+     "line": 757,
      "tabs": [
       "cpl-stories"
      ]
@@ -3455,7 +3455,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3541,
+     "line": 3623,
      "tabs": [
       "library"
      ]
@@ -4568,7 +4568,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 620
+     "line": 621
     },
     {
      "id": "script:kb/_mtsac_webcms_convert.py",
@@ -4994,7 +4994,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 319,
+     "line": 323,
      "tabs": [
       "cpl-stories"
      ]
@@ -5146,7 +5146,7 @@
    ],
    "main_committers": []
   },
-  "external:|mailto:": {
+  "external:|mailto:|#[A-Za-z][A-Za-z0-9_-]*": {
    "consumers": [
     {
      "id": "script:scripts/library_publish.py",
@@ -7434,7 +7434,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4379,
+     "line": 4386,
      "tabs": [
       "exhibits"
      ]
@@ -7718,7 +7718,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5122,
+     "line": 5129,
      "tabs": [
       "exhibits"
      ]
@@ -7728,7 +7728,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5011,
+     "line": 5138,
      "tabs": [
       "library"
      ]
@@ -7811,7 +7811,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5644,
+     "line": 5651,
      "tabs": [
       "exhibits"
      ]
@@ -8693,7 +8693,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 946
+     "line": 966
     },
     {
      "id": "script:kb/_sync_subject_decisions.py",
@@ -9939,7 +9939,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5933,
+     "line": 5940,
      "tabs": [
       "exhibits"
      ]
@@ -10082,7 +10082,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1287,
+     "line": 1417,
      "tabs": [
       "cpl-stories"
      ]
@@ -10336,7 +10336,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 101
+     "line": 102
     },
     {
      "id": "script:kb/_build_occupation_cpl_crosswalk.py",
@@ -10425,7 +10425,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 55
+     "line": 56
     }
    ],
    "producers": [
@@ -10756,14 +10756,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 30
+     "line": 31
     },
     {
      "id": "script:scripts/innovation_showcase/build.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 30
+     "line": 31
     },
     {
      "id": "script:scripts/library_a11y_line.py",
@@ -10931,7 +10931,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4159,
+     "line": 4241,
      "tabs": [
       "library"
      ]
@@ -10947,7 +10947,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3534,
+     "line": 3616,
      "tabs": [
       "library"
      ]
@@ -13721,7 +13721,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1035
+     "line": 1055
     },
     {
      "id": "script:scripts/build_exhibits_list_preview.py",
@@ -17368,7 +17368,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1099
+     "line": 1129
     }
    ],
    "served": false,
@@ -17381,7 +17381,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1112
+     "line": 1142
     }
    ],
    "served": false,
@@ -17394,7 +17394,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1109
+     "line": 1139
     }
    ],
    "served": false,
@@ -17418,7 +17418,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1102
+     "line": 1132
     }
    ],
    "served": false,
@@ -17457,7 +17457,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 622
+     "line": 623
     }
    ],
    "served": false,
@@ -17470,7 +17470,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1107
+     "line": 1137
     }
    ],
    "served": false,
@@ -17503,7 +17503,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1100
+     "line": 1130
     }
    ],
    "served": false,
@@ -17516,7 +17516,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1101
+     "line": 1131
     }
    ],
    "served": false,
@@ -17553,7 +17553,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2983
+     "line": 3013
     }
    ],
    "served": false,
@@ -17566,7 +17566,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4118,
+     "line": 4125,
      "tabs": [
       "exhibits"
      ]
@@ -17983,7 +17983,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1046
+     "line": 1066
     },
     {
      "id": "script:kb/_build_sheet181_rename_plan.py",
@@ -18164,14 +18164,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1044
+     "line": 1064
     },
     {
      "id": "script:kb/_build_it_ai_credential_catalog.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 949
+     "line": 970
     },
     {
      "id": "script:kb/_build_program_certs.py",
@@ -18486,7 +18486,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1287
+     "line": 1307
     }
    ],
    "served": false,
@@ -19303,7 +19303,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1438
+     "line": 1458
     },
     {
      "id": "script:kb/_docket_rulings.py",
@@ -19615,7 +19615,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5154,
+     "line": 5161,
      "tabs": [
       "exhibits"
      ]
@@ -19639,7 +19639,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1048
+     "line": 1068
     },
     {
      "id": "script:kb/_build_left_map.py",
@@ -19796,7 +19796,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5150,
+     "line": 5157,
      "tabs": [
       "exhibits"
      ]
@@ -19925,7 +19925,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4113,
+     "line": 4120,
      "tabs": [
       "exhibits"
      ]
@@ -20038,7 +20038,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 80
+     "line": 81
     },
     {
      "id": "script:kb/_build_program_certs.py",
@@ -20166,7 +20166,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4567,
+     "line": 4574,
      "tabs": [
       "exhibits"
      ]
@@ -20255,7 +20255,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 77
+     "line": 78
     },
     {
      "id": "script:kb/_build_side_by_side.py",
@@ -20323,7 +20323,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 78
+     "line": 79
     },
     {
      "id": "script:scripts/build_exhibits_list_preview.py",
@@ -20370,7 +20370,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 79
+     "line": 80
     },
     {
      "id": "script:kb/_mapped_remint.py",
@@ -20417,7 +20417,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1379
+     "line": 1399
     },
     {
      "id": "script:kb/_build_exhibits_related.py",
@@ -20905,7 +20905,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 100
+     "line": 101
     },
     {
      "id": "script:kb/_build_it_ai_credential_catalog.py",
@@ -23582,7 +23582,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 771
+     "line": 785
     }
    ],
    "served": true,
@@ -24553,7 +24553,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 769
+     "line": 783
     },
     {
      "id": "script:kb/_check_credential_links.py",
@@ -24607,7 +24607,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1064
+     "line": 1085
     }
    ],
    "served": true,
@@ -24760,7 +24760,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1281
+     "line": 1284
     }
    ],
    "served": false,
@@ -24773,7 +24773,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1282
+     "line": 1285
     }
    ],
    "served": false,
@@ -24818,19 +24818,6 @@
    "served": false,
    "main_committers": []
   },
-  "file:kb/reference/exhibits_production_2026-12-13/nosubj_rulings.csv": {
-   "consumers": [
-    {
-     "id": "script:kb/_exhibit_common_subjects_load.py",
-     "kind": "script",
-     "direction": "read",
-     "how": "literal",
-     "line": 1479
-    }
-   ],
-   "served": false,
-   "main_committers": []
-  },
   "file:kb/reference/handout_logos.json": {
    "consumers": [
     {
@@ -24851,7 +24838,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1095
+     "line": 1116
     }
    ],
    "served": false,
@@ -24937,7 +24924,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1342
+     "line": 1363
     }
    ],
    "producers": [
@@ -24958,7 +24945,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 647
+     "line": 667
     }
    ],
    "served": true,
@@ -25031,7 +25018,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1039
+     "line": 1059
     },
     {
      "id": "script:kb/_verify_map_exhibit_links.py",
@@ -26289,7 +26276,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1822,
+     "line": 1824,
      "tabs": [
       "canonical-subj4",
       "coci-lookup",
@@ -26359,7 +26346,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1090
+     "line": 1110
     },
     {
      "id": "script:kb/_cor_still_needed.py",
@@ -26387,7 +26374,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 56
+     "line": 57
     },
     {
      "id": "script:scripts/next_slo_colleges.py",
@@ -26435,7 +26422,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 902
+     "line": 922
     },
     {
      "id": "script:kb/_collected_first_listed.py",
@@ -26690,7 +26677,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1008
+     "line": 1028
     },
     {
      "id": "script:kb/_held_subject_codes.py",
@@ -27431,7 +27418,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1007
+     "line": 1027
     },
     {
      "id": "script:kb/_file_subjects_job6_saves.py",
@@ -28203,7 +28190,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1049
+     "line": 1069
     },
     {
      "id": "script:kb/_fold_unclassified.py",
@@ -28330,7 +28317,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1036
+     "line": 1056
     },
     {
      "id": "script:kb/_cer_procedures.py",
@@ -28445,7 +28432,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1043
+     "line": 1063
     },
     {
      "id": "script:kb/_build_left_map.py",
@@ -28923,7 +28910,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 52
+     "line": 53
     }
    ],
    "producers": [
@@ -29022,7 +29009,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 585
+     "line": 588
     }
    ],
    "served": true,
@@ -29331,7 +29318,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3775,
+     "line": 3857,
      "tabs": [
       "library"
      ]
@@ -29409,7 +29396,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 50
+     "line": 51
     },
     {
      "id": "script:veteran-sprint-map/extract_military.py",
@@ -31171,6 +31158,13 @@
      "line": 279
     },
     {
+     "id": "script:kb/_course_outcomes_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 791
+    },
+    {
      "id": "script:scripts/cor_drop_intake.py",
      "kind": "script",
      "direction": "read",
@@ -31739,7 +31733,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 57
+     "line": 58
     }
    ],
    "served": false,
@@ -31752,7 +31746,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 96
+     "line": 97
     }
    ],
    "served": false,
@@ -31765,21 +31759,21 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 103
+     "line": 104
     },
     {
      "id": "script:scripts/stories_sync.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 46
+     "line": 52
     },
     {
      "id": "script:scripts/stories_sync.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 46
+     "line": 52
     }
    ],
    "producers": [
@@ -31800,7 +31794,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 116
+     "line": 117
     }
    ],
    "served": false,
@@ -31997,7 +31991,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 78
+     "line": 81
     },
     {
      "id": "script:scripts/library_drafts/how-to-confirm-and-qualify-for-cpl-funding-mwdvs6l1/write_receipt.py",
@@ -32017,7 +32011,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 42
+     "line": 44
     }
    ],
    "served": false,
@@ -32361,7 +32355,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6970,
+     "line": 7160,
      "tabs": [
       "library"
      ]
@@ -32402,7 +32396,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 586
+     "line": 589
     },
     {
      "id": "page:library/adult-ed-cpl-starting-points/index.html",
@@ -32507,7 +32501,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 301
+     "line": 308
     },
     {
      "id": "page:library/the-new-exhibit-module-training-guide-mxhsklz6/index.html",
@@ -32636,7 +32630,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2774,
+     "line": 2781,
      "tabs": [
       "exhibits"
      ]
@@ -32712,7 +32706,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1038
+     "line": 1058
     },
     {
      "id": "script:kb/_build_oc_medical_assistant_crosswalk.py",
@@ -32872,7 +32866,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1041
+     "line": 1061
     }
    ],
    "producers": [
@@ -35803,6 +35797,19 @@
    "main_committers": []
   },
   "file:tests/held_subject_codes_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/held_titles_4791_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -41113,7 +41120,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1083
+     "line": 1103
     },
     {
      "id": "script:kb/_build_orphan_parent_worklist.py",
@@ -41526,7 +41533,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2775,
+     "line": 2782,
      "tabs": [
       "exhibits"
      ]
@@ -41602,7 +41609,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1040
+     "line": 1060
     },
     {
      "id": "script:kb/_build_inactive_cards.py",
@@ -42175,7 +42182,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 54
+     "line": 55
     }
    ],
    "producers": [
@@ -43532,7 +43539,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 218
+     "line": 261
     },
     {
      "id": "script:scripts/story_logos_file.py",
@@ -53795,7 +53802,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 1402,
+     "line": 1481,
      "tabs": [
       "library"
      ]
@@ -53872,7 +53879,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2336,
+     "line": 2415,
      "tabs": [
       "library"
      ]
@@ -54051,7 +54058,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 209
+     "line": 247
     }
    ],
    "main_committers": []
@@ -67104,7 +67111,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 962
+     "line": 982
     },
     {
      "id": "script:kb/_cer_decision_apply.py",
@@ -67118,7 +67125,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 764
+     "line": 920
     },
     {
      "id": "script:kb/_cred_fold_resolution_write.py",
@@ -92337,6 +92344,7 @@
     "tests/chatbox_ghost_delete_test.py",
     "tests/credential_catalog_sync_test.py",
     "tests/cer_procedures_test.py",
+    "tests/held_titles_4791_test.py",
     "tests/cer_classifier_rules_size_test.py",
     "tests/ap_official_titles_test.py",
     "tests/ib_official_titles_test.py",
@@ -93107,7 +93115,9 @@
   },
   "stories-sync.yml": {
    "name": "Stories sync",
-   "crons": [],
+   "crons": [
+    "23 * * * *"
+   ],
    "scripts": [
     "scripts/stories_sync.py"
    ],
@@ -93607,6 +93617,7 @@
   "kb/reference/exhibits_production_2026-12-06",
   "kb/reference/exhibits_production_2026-12-07",
   "kb/reference/exhibits_production_2026-12-13",
+  "kb/reference/exhibits_production_2026-12-14",
   "kb/reference/feed_population_units_rounded_history.json",
   "kb/reference/industry_cer_join_check.json",
   "kb/reference/issuer_key_merges.json",

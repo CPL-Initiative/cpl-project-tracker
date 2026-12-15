@@ -92,24 +92,27 @@ async function samsForm(m, title) {
 }
 
 (async function () {
-  // ── A. Sam's exact form ──
+  // ── A. Sam's exact form. Since the sidebar mock (Sam, 2026-12-15) a dropped file shows no Made for at Start, so it can
+  //    never take the pair path; Made for is set in the new piece's sidebar. ──
   {
     const m = loadModule(); await m.M.activate(); await tick();
-    await samsForm(m, "");
+    drop(m, await docx()); await tick();
+    m.doc.getElementById("lc-instr").value = "convert this to a view and format it according to our latest schema--with our hero heading with cpl stories";
+    check("A ⭐ a dropped file shows no Made for and no college fold at Start", !m.doc.getElementById("ls-forkind") && !m.doc.getElementById("ls-more"));
+    m.doc.getElementById("ls-title").value = "";
+    click(m.w, m.doc.getElementById("lib-go"));
     await until(() => panelMsg(m) || posts(m).length, 100);
-    check("A ⭐ Sam's form (a .docx as background, College / Chancellor's Office, no title) never takes the pair path",
-      !pairPost(m) && posts(m).length === 0, JSON.stringify(posts(m).map((x) => x.body.slug)));
+    check("A ⭐ with no title it never takes the pair path", !pairPost(m) && posts(m).length === 0, JSON.stringify(posts(m).map((x) => x.body.slug)));
     check("A ⭐ and never shows the MAP-list error", !/Pick the college from MAP's list/.test(m.root.textContent), panelMsg(m));
     check("A it asks for the working title, beside Start (in the Start form's own line)",
       panelMsg(m) === "Add a working title." && !!m.doc.querySelector(".lib-panelfoot #lc-msg") &&
       !Array.prototype.some.call(m.root.querySelectorAll(".lib-msg"), (n) => n.id !== "lc-msg" && /Add a working title/.test(n.textContent)));
-    check("A For typed as the Chancellor's Office under College reads as Made for Chancellor's Office", m.doc.getElementById("ls-forkind").value === "co");
     m.doc.getElementById("ls-title").value = "Leads and coordinators";
     click(m.w, m.doc.getElementById("lib-go"));
     await until(() => posts(m).length);
     const b = (posts(m)[0] || { body: {} }).body;
-    check("A with a title it saves one piece, Made for Chancellor's Office, the module's words as its document",
-      posts(m).length === 1 && b.status === "requested" && b.kind === "visual" && b.for_kind === "co" && !pairPost(m) &&
+    check("A with a title it saves one piece, the module's words as its document, Made for left to the sidebar",
+      posts(m).length === 1 && b.status === "requested" && b.kind === "visual" && !b.for_kind && !pairPost(m) &&
       (b.sources || []).length === 1 && b.sources[0].title === STEM && /Leads and coordinators run CPL/.test(b.sources[0].text || ""), JSON.stringify(b).slice(0, 400));
   }
   // ── A2. Sam's form as he left it, the title now filled from the file ──
@@ -118,25 +121,22 @@ async function samsForm(m, title) {
     drop(m, await docx()); await tick();
     check("A2 the working title is filled from the file's name", m.doc.getElementById("ls-title").value === STEM, m.doc.getElementById("ls-title").value);
     m.doc.getElementById("lc-instr").value = "convert this to a view";
-    change(m, "ls-forkind", "college"); await until(() => (m.M._state.names || []).length);
-    m.doc.getElementById("ls-forname").value = "CCCCO";
     click(m.w, m.doc.getElementById("lib-go"));
     await until(() => posts(m).length);
     const b = (posts(m)[0] || { body: {} }).body;
-    check("A2 ⭐ Start as Sam pressed it saves the piece under the file's name, for the system", b.title === STEM && b.for_kind === "co" && !pairPost(m), JSON.stringify(b).slice(0, 300));
+    check("A2 ⭐ Start as Sam pressed it saves the piece under the file's name", b.title === STEM && !pairPost(m), JSON.stringify(b).slice(0, 300));
   }
-  // ── A3. A document to work from keeps even a real college's visual off the pair ──
+  // ── A3. Start drafts nothing: it opens the new piece's sidebar at its choices (Sam, 2026-12-15) ──
   {
     const m = loadModule(); await m.M.activate(); await tick();
     drop(m, await docx()); await tick();
     m.doc.getElementById("lc-instr").value = "A visual for Norco from this module";
-    change(m, "ls-forkind", "college"); await until(() => (m.M._state.names || []).length);
-    m.doc.getElementById("ls-forname").value = "Norco College";
-    m.doc.getElementById("ls-title").value = "";
+    m.doc.getElementById("ls-title").value = "Norco module";
     click(m.w, m.doc.getElementById("lib-go"));
-    await until(() => panelMsg(m) || posts(m).length, 100);
-    check("A3 ⭐ a college visual with a document to work from is a piece of its own: no pair, it asks for its title",
-      !pairPost(m) && posts(m).length === 0 && panelMsg(m) === "Add a working title.", panelMsg(m));
+    await until(() => posts(m).length);
+    await tick(); await tick();
+    check("A3 ⭐ after Start nothing is drafted, and no draft call is made",
+      !m.writes.some((x) => /library-revise-draft/.test(x.url)) && !pairPost(m), JSON.stringify(m.writes.map((x) => x.url)));
   }
   // ── B. The pair still comes for a college visual from no document ──
   {
@@ -149,24 +149,22 @@ async function samsForm(m, title) {
     check("B ⭐ a college visual with no document and a MAP college name still makes the pair",
       posts(m).length === 2 && pairPost(m) && /CPL Opportunity page and its workbook/.test(m.root.textContent), JSON.stringify(posts(m).map((x) => x.body.slug)));
   }
-  // ── C. No Remediate purpose; the purpose picked survives a failed Start and a retry ──
+  // ── C. No purpose to pick (Sam, 2026-12-15): a dropped file is always a document to draft from ──
   {
     const m = loadModule(); await m.M.activate(); await tick();
     const f = await docx();
     drop(m, f); await tick();
-    check("C ⭐ no Remediate this file purpose; a document is background for something new by default",
-      !m.doc.getElementById("lc-use-remediate") && !/Remediate this file/.test(m.root.textContent) && m.doc.getElementById("lc-use-background").checked &&
-      !!m.doc.getElementById("lc-use-asis"));
+    check("C ⭐ no Remediate and no File it as is; a document is background for something new",
+      !m.doc.getElementById("lc-use-remediate") && !/Remediate this file/.test(m.root.textContent) && !m.doc.getElementById("lc-use-asis") &&
+      !m.doc.getElementById("lc-use-background") && m.M._state.use === "background");
     m.doc.getElementById("ls-by").value = "";
     m.doc.getElementById("lc-instr").value = "A visual";
     click(m.w, m.doc.getElementById("lib-go"));
     await until(() => panelMsg(m));
-    check("C after a failed Start the purpose stays the one picked", /Add your name/.test(panelMsg(m)) && m.doc.getElementById("lc-use-background").checked && m.M._state.use === "background");
-    const asis = m.doc.getElementById("lc-use-asis"); asis.checked = true; asis.dispatchEvent(new m.w.Event("change", { bubbles: true }));
-    drop(m, f); await tick();
-    check("C ⭐ the same file dropped again (a retry) keeps the purpose picked", m.doc.getElementById("lc-use-asis").checked && m.M._state.use === "asis");
+    check("C after a failed Start the file is still a document to draft from", /Add your name/.test(panelMsg(m)) && m.M._state.use === "background");
     drop(m, { name: "Another.docx", arrayBuffer: f.arrayBuffer }); await tick();
-    check("C a different file starts at the default again", m.doc.getElementById("lc-use-background").checked);
+    check("C a different file is a document to draft from too", m.M._state.use === "background");
+    check("C ⭐ a dropped file asks no \"what is it for?\" question", !/what is it for\?/.test(m.root.textContent));
   }
   // ── D. Keep the original file type remediates the file ──
   {
@@ -183,19 +181,19 @@ async function samsForm(m, title) {
     const m2 = loadModule(); await m2.M.activate(); await tick();
     check("D with no file Kind does not offer it", !m2.doc.querySelector('#ls-kind option[value="keep"]'));
   }
-  // ── E. Both titles come from the file's name ──
+  // ── E. The title comes from the file's name (Start's one title since the sidebar mock, 2026-12-15) ──
   {
     const m = loadModule(); await m.M.activate(); await tick();
     drop(m, await docx()); await tick();
-    const t = () => m.doc.getElementById("ls-title").value, st = () => m.doc.getElementById("ls-stitle").value;
-    check("E ⭐ after a pick, Working title and Document title hold the name, the extension off", t() === STEM && st() === STEM, t() + " | " + st());
+    const t = () => m.doc.getElementById("ls-title").value;
+    check("E ⭐ after a pick, Working title holds the name, the extension off, and Start asks no second title", t() === STEM && !m.doc.getElementById("ls-stitle"), t());
     m.doc.getElementById("ls-title").value = "Leads and coordinators, the view";
     m.M.render();
     check("E ⭐ an edited title survives a repaint", t() === "Leads and coordinators, the view", t());
     drop(m, { name: "Other_Guide.pdf", arrayBuffer: () => Promise.resolve(new ArrayBuffer(1)) }); await tick();
-    check("E a second file never writes over a typed title, and refills the one the first file filled", t() === "Leads and coordinators, the view" && st() === "Other Guide", t() + " | " + st());
+    check("E a second file never writes over a typed title", t() === "Leads and coordinators, the view", t());
     click(m.w, m.doc.querySelector("[data-unpick]")); await tick();
-    check("E Clear takes the filled document title with the file, and keeps the typed title", st() === "" && t() === "Leads and coordinators, the view", t() + " | " + st());
+    check("E Clear takes the file and keeps the typed title", t() === "Leads and coordinators, the view" && !m.M._state.pick, t());
   }
 
   const failed = results.filter((r) => !r[1]);
