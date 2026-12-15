@@ -1,11 +1,18 @@
 {
   "schema": 1,
-  "session": 816,
-  "moniker": "SkyDunlin",
+  "session": 819,
+  "moniker": "SkyYellowlegs",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_817_handoff.md",
+  "handoff": "docs/session_820_handoff.md",
   "calls": [
+    {
+      "title": "Apply the pair re-point plan?",
+      "text": "The plan renames under 66 new canonical names for 144 local exhibit titles and re-issues 84 listings; two names that credit no course are held out. The report and both digests are on issue 4885.",
+      "if_no_reply": "Nothing is applied.",
+      "link": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4885",
+      "link_text": "Issue 4885"
+    },
     {
       "title": "Correct seven triage titles?",
       "text": "Four whole-college Credit by Exam exhibits carry one course's title (Plant Propagation among them), and CompTIA A+, Network+ and Server+ sit under Security+, from the 2026-11-01 triage.",
@@ -87,13 +94,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T18:30:38Z",
+  "written_at": "2026-12-15T23:24:23Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Load the keep decisions, then check them live",
-    "text": "See pull request 4858 through its merge so the migration runner loads the 374 keep decisions, record one live check on the receipt in a small pull request, count how many of the 374 MAP still lists, and check whether the 71 rule-2 keep rows fall inside them."
+    "title": "Confirm the pair plan on main, then wait for the answer",
+    "text": "Once pull request 4884 merges, run the pair re-point dry run on the main branch and confirm it prints the plan digest e0149e7c75046f47; apply only when the answer on issue 4885 names that digest."
   },
   "changes": [
+    {
+      "at": "2026-12-15T23:15:00Z",
+      "text": "Session 819 ran the pair re-point dry run on the main branch twice (digest 015194f7b30a4310), pushed the full report to a review branch with a link on issue 4885, and opened pull request 4884, which holds any row whose new canonical name credits no course (digest e0149e7c75046f47). Nothing was applied."
+    },
     {
       "at": "2026-12-15T18:30:00Z",
       "text": "Session 816 opened pull request 4865: the panel for titles that have left MAP names the local exhibit title and the canonical CER title apart. Pull request 4858, which loads the 374 keep decisions, is cleared and waits only on the main branch's tests."

@@ -1,0 +1,91 @@
+{
+ "what": "cpl_memory rows for S819 (SkyYellowlegs, Sam driving, 2026-12-15), the second receipt, drafted at the full checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "drafted_at": "2026-12-15",
+ "row_count": 4,
+ "note": "1 decision Sam made (verified, verified_by Sam; his words in full in detail, abridged verbatim in summary), 1 fact, 1 session decision and 1 pitfall (proposed). No row supersedes another. No person's email. Each summary is at most 400 characters.",
+ "slugs": [
+  "r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15",
+  "f-cer-pair-no-course-hold-digest-e0149e7c-s819",
+  "d-library-revise-new-piece-carries-draft-in-hand-s819",
+  "p-library-word-export-webp-pictures-s819"
+ ],
+ "ids": [
+  "92c6389d-7266-4e3b-9f8a-bda35cc75fc9",
+  "65dfb2ea-5ff9-4d41-ba9d-eca4f56d7cf8",
+  "9f7f7e54-d06f-4286-b90e-448b4b66ca8e",
+  "82c8241b-6567-47e8-8e3e-5436cd3460db"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15','f-cer-pair-no-course-hold-digest-e0149e7c-s819','d-library-revise-new-piece-carries-draft-in-hand-s819','p-library-word-export-webp-pictures-s819')); delete from public.cpl_memory where slug in ('r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15','f-cer-pair-no-course-hold-digest-e0149e7c-s819','d-library-revise-new-piece-carries-draft-in-hand-s819','p-library-word-export-webp-pictures-s819');",
+ "sql": "insert into public.cpl_memory (id,slug,kind,org,title,summary,detail,plain,tags,source,status,verified_by,verified_at,author,event_date) values\n('92c6389d-7266-4e3b-9f8a-bda35cc75fc9'::uuid,'r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15','decision','cpl','Pair re-point: report first, Sam answers with the digest','Sam, in session, 2026-12-15: \"Not yet. Run cred-pairs-apply.yml in dry-run mode, then push the report to a branch ... COBIx will check the names and I''ll answer with the digest to apply. Leave \"Basic DC Electronics (Industry Certification)\" and \"Self Defense (Other)\" out unless they credit a course.\" Report on claude/pair-repoint-report; issue #4885.','Sam''s words in full, 2026-12-15: \"Not yet. Run `cred-pairs-apply.yml` in dry-run mode, then push the report to a branch: all 146 rows with each local title, its from and to canonical, and the action, plus the 68 new canonical names, the 7 holds with their reasons, the 84 re-issued listings, and the plan digest. Post the branch link and digest on an issue. COBIx will check the names and I''ll answer with the digest to apply. Leave \"Basic DC Electronics (Industry Certification)\" and \"Self Defense (Other)\" out unless they credit a course.\" Carried out by S819: report at reports/pair_repoint_dry_run_2026-12-15/ on branch claude/pair-repoint-report (a review copy, never merged); issue #4885 holds the link and digests; #4884 adds the no-course hold. The apply runs only on his answer with the digest.','Sam asked to see every proposed credential-name change on a branch before any is made, with the two names that credit no college course left out. He will reply with the plan''s fingerprint, and only then is the change applied.',array['cer-procedures','exhibits','pair-repoint'],'docs/reference/lanes/cer-procedures.md; #4885','verified','Sam',now(),'SkyYellowlegsS819','2026-12-15'),\n('65dfb2ea-5ff9-4d41-ba9d-eca4f56d7cf8'::uuid,'f-cer-pair-no-course-hold-digest-e0149e7c-s819','fact','cpl','No-course hold moves the pair digest to e0149e7c','S819, 2026-12-15: before the hold, 146 rows apply, 7 held, 68 new names, 84 re-issued, digest 015194f7b30a4310 (runs 49661077416, 49670695927). #4884 holds a row whose new canonical takes no articulation (NO_COURSE_HOLD): 144 apply, 9 held, 66 new names, 84 re-issued, digest e0149e7c75046f47. Held: MAPICN-BE((-1-002, MAPOO-S(1C-1-001. Both on #4885.','The two newly held exhibits are Basic Electronics (DC) (3-hours) and Self-Defense (KIN 121 C); neither has a row in kb/coci_articulations.json. COBIx: No blockers on 408a2492 at 23:13Z. After #4884 merges, one runner dry run on main must print e0149e7c75046f47 before Sam''s answer is acted on.','Leaving out the two names that credit no course changes the plan from 146 changes to 144, and the plan''s fingerprint changes with it, so the apply must quote the new fingerprint.',array['cer-procedures','exhibits','pair-repoint'],'#4884; #4885; runs 49661077416, 49670695927','proposed',null,null,'SkyYellowlegsS819','2026-12-15'),\n('9f7f7e54-d06f-4286-b90e-448b4b66ca8e'::uuid,'d-library-revise-new-piece-carries-draft-in-hand-s819','decision','cpl','Revise on a new piece keeps the draft in hand','S819, 2026-12-15 (#4886, high-risk Edge Function, open): Revise on a never-published piece carries the draft in hand into the next draft (draftInHand, draftInHandAsk in library-revise-draft/new_page.mjs), still drafting from the starter in parts per COBIx on #4523; a named draft that cannot be read stops with 409. Supersedes nothing until merged and deployed; not yet verified on a real draft.','Closes the S818 finding p-library-revise-on-new-piece-redrafts-from-starter-module-3-3-s818 once merged and deployed. The quiz choice still reads documents alone. library.js words: \"Claude writes the next draft from the draft you have, with your changes made to it; its other words carry over.\" Three tests pin the starter-in-parts route.','When someone asks for changes to a Library piece that has never been published, the next draft will build on the draft they already have instead of starting over from the brief.',array['library','edge-functions'],'#4886','proposed',null,null,'SkyYellowlegsS819','2026-12-15'),\n('82c8241b-6567-47e8-8e3e-5436cd3460db'::uuid,'p-library-word-export-webp-pictures-s819','pitfall','cpl','Word export cannot hold WebP pictures','S819, 2026-12-15: a live check after #4879 deployed found the training guide''s Word export carried 0 of 10 pictures, because a .docx cannot hold WebP; jsdom tests and a stand-in browser run had passed. #4882 (merged) redraws each WebP picture as PNG in the browser before it goes in. Not yet re-checked live after #4882''s deploy.','Lesson: look at a deployed export with a real record before calling it done. docs/library_lessons.md, S819.','The Library''s Export to Word left out every picture saved in the newer WebP format; the fix converts those pictures as the file is built.',array['library','export','testing'],'#4882; docs/library_lessons.md','proposed',null,null,'SkyYellowlegsS819','2026-12-15')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyYellowlegs (S819)', 'create', 'checkpoint auto-write for S819, second receipt (2026-12-15)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15','f-cer-pair-no-course-hold-digest-e0149e7c-s819','d-library-revise-new-piece-carries-draft-in-hand-s819','p-library-word-export-webp-pictures-s819')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15','f-cer-pair-no-course-hold-digest-e0149e7c-s819','d-library-revise-new-piece-carries-draft-in-hand-s819','p-library-word-export-webp-pictures-s819')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+ "verify": "select m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15','f-cer-pair-no-course-hold-digest-e0149e7c-s819','d-library-revise-new-piece-carries-draft-in-hand-s819','p-library-word-export-webp-pictures-s819')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+ "expect": "4 rows, the slugs above, each summary_len <= 400 and creates = 1; the decision verified by Sam, the other three proposed.",
+ "rows": [
+  {
+   "slug": "r-cer-pair-repoint-report-then-digest-and-no-course-names-out-sam-2026-12-15",
+   "kind": "decision",
+   "title": "Pair re-point: report first, Sam answers with the digest",
+   "summary": "Sam, in session, 2026-12-15: \"Not yet. Run cred-pairs-apply.yml in dry-run mode, then push the report to a branch ... COBIx will check the names and I'll answer with the digest to apply. Leave \"Basic DC Electronics (Industry Certification)\" and \"Self Defense (Other)\" out unless they credit a course.\" Report on claude/pair-repoint-report; issue #4885.",
+   "detail": "Sam's words in full, 2026-12-15: \"Not yet. Run `cred-pairs-apply.yml` in dry-run mode, then push the report to a branch: all 146 rows with each local title, its from and to canonical, and the action, plus the 68 new canonical names, the 7 holds with their reasons, the 84 re-issued listings, and the plan digest. Post the branch link and digest on an issue. COBIx will check the names and I'll answer with the digest to apply. Leave \"Basic DC Electronics (Industry Certification)\" and \"Self Defense (Other)\" out unless they credit a course.\" Carried out by S819: report at reports/pair_repoint_dry_run_2026-12-15/ on branch claude/pair-repoint-report (a review copy, never merged); issue #4885 holds the link and digests; #4884 adds the no-course hold. The apply runs only on his answer with the digest.",
+   "plain": "Sam asked to see every proposed credential-name change on a branch before any is made, with the two names that credit no college course left out. He will reply with the plan's fingerprint, and only then is the change applied.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "pair-repoint"
+   ],
+   "source": "docs/reference/lanes/cer-procedures.md; #4885",
+   "status": "verified",
+   "verified_by": "Sam",
+   "id": "92c6389d-7266-4e3b-9f8a-bda35cc75fc9"
+  },
+  {
+   "slug": "f-cer-pair-no-course-hold-digest-e0149e7c-s819",
+   "kind": "fact",
+   "title": "No-course hold moves the pair digest to e0149e7c",
+   "summary": "S819, 2026-12-15: before the hold, 146 rows apply, 7 held, 68 new names, 84 re-issued, digest 015194f7b30a4310 (runs 49661077416, 49670695927). #4884 holds a row whose new canonical takes no articulation (NO_COURSE_HOLD): 144 apply, 9 held, 66 new names, 84 re-issued, digest e0149e7c75046f47. Held: MAPICN-BE((-1-002, MAPOO-S(1C-1-001. Both on #4885.",
+   "detail": "The two newly held exhibits are Basic Electronics (DC) (3-hours) and Self-Defense (KIN 121 C); neither has a row in kb/coci_articulations.json. COBIx: No blockers on 408a2492 at 23:13Z. After #4884 merges, one runner dry run on main must print e0149e7c75046f47 before Sam's answer is acted on.",
+   "plain": "Leaving out the two names that credit no course changes the plan from 146 changes to 144, and the plan's fingerprint changes with it, so the apply must quote the new fingerprint.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "pair-repoint"
+   ],
+   "source": "#4884; #4885; runs 49661077416, 49670695927",
+   "status": "proposed",
+   "verified_by": null,
+   "id": "65dfb2ea-5ff9-4d41-ba9d-eca4f56d7cf8"
+  },
+  {
+   "slug": "d-library-revise-new-piece-carries-draft-in-hand-s819",
+   "kind": "decision",
+   "title": "Revise on a new piece keeps the draft in hand",
+   "summary": "S819, 2026-12-15 (#4886, high-risk Edge Function, open): Revise on a never-published piece carries the draft in hand into the next draft (draftInHand, draftInHandAsk in library-revise-draft/new_page.mjs), still drafting from the starter in parts per COBIx on #4523; a named draft that cannot be read stops with 409. Supersedes nothing until merged and deployed; not yet verified on a real draft.",
+   "detail": "Closes the S818 finding p-library-revise-on-new-piece-redrafts-from-starter-module-3-3-s818 once merged and deployed. The quiz choice still reads documents alone. library.js words: \"Claude writes the next draft from the draft you have, with your changes made to it; its other words carry over.\" Three tests pin the starter-in-parts route.",
+   "plain": "When someone asks for changes to a Library piece that has never been published, the next draft will build on the draft they already have instead of starting over from the brief.",
+   "tags": [
+    "library",
+    "edge-functions"
+   ],
+   "source": "#4886",
+   "status": "proposed",
+   "verified_by": null,
+   "id": "9f7f7e54-d06f-4286-b90e-448b4b66ca8e"
+  },
+  {
+   "slug": "p-library-word-export-webp-pictures-s819",
+   "kind": "pitfall",
+   "title": "Word export cannot hold WebP pictures",
+   "summary": "S819, 2026-12-15: a live check after #4879 deployed found the training guide's Word export carried 0 of 10 pictures, because a .docx cannot hold WebP; jsdom tests and a stand-in browser run had passed. #4882 (merged) redraws each WebP picture as PNG in the browser before it goes in. Not yet re-checked live after #4882's deploy.",
+   "detail": "Lesson: look at a deployed export with a real record before calling it done. docs/library_lessons.md, S819.",
+   "plain": "The Library's Export to Word left out every picture saved in the newer WebP format; the fix converts those pictures as the file is built.",
+   "tags": [
+    "library",
+    "export",
+    "testing"
+   ],
+   "source": "#4882; docs/library_lessons.md",
+   "status": "proposed",
+   "verified_by": null,
+   "id": "82c8241b-6567-47e8-8e3e-5436cd3460db"
+  }
+ ]
+}
