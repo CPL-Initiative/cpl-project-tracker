@@ -164,6 +164,7 @@ async function samsForm(m, title) {
     check("C after a failed Start the file is still a document to draft from", /Add your name/.test(panelMsg(m)) && m.M._state.use === "background");
     drop(m, { name: "Another.docx", arrayBuffer: f.arrayBuffer }); await tick();
     check("C a different file is a document to draft from too", m.M._state.use === "background");
+    check("C ⭐ a dropped file asks no \"what is it for?\" question", !/what is it for\?/.test(m.root.textContent));
   }
   // ── D. Keep the original file type remediates the file ──
   {
