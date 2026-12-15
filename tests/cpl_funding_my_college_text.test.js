@@ -109,9 +109,10 @@ const SEVEN = ["about", "reading", "elig_intro", "nc_rules", "college_intro", "t
     !(groupH[0].compareDocumentPosition(sec.querySelector('.cplfund-prose[data-textblock="x_lede"]')) & 4));
   // Fifteen since 2026-10-15: the four How to meet it passages joined the one
   // text (Sam's calls 4 and 5). Seventeen since S471: the two noncredit
-  // conditions' passages (mc_how_nc_coord, mc_how_nc_team).
-  check("2b: it lists the seventeen passages, each with its editor",
-    sec.querySelectorAll(".cplfund-prose[data-textblock^=\"mc_\"]").length === 17);
+  // conditions' passages (mc_how_nc_coord, mc_how_nc_team). Eighteen since S815: Priority 2 (NC)'s How to meet it
+  // passage (mc_how_nc_p2, Sam, 2026-12-15).
+  check("2b: it lists the eighteen passages, each with its editor",
+    sec.querySelectorAll(".cplfund-prose[data-textblock^=\"mc_\"]").length === 18);
   // A public rendering, as the public page's engine draws it: since 2026-10-15
   // (Sam's call 1) the tab's Public page view frames funding-model/.
   w.CPL_FUNDING_PUBLIC = true; T.render();

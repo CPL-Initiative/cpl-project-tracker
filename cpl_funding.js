@@ -260,11 +260,11 @@
       "border-bottom: 2px solid var(--cobalt, #0D5BC6); transform: rotate(-45deg); transition: transform .15s; }",
     "tr.cplfund-open .cf-chev::before { transform: rotate(45deg); }",
     ".cf-chev.cf-chev-empty::before { content: none; }",
-    ".cplfund-table .cf-maxbtn { margin-left: 12px; padding: 0 2px; min-height: 24px; border: 0; background: none; font: inherit; " +
+    ".cplfund-table .cf-maxbtn, .cplfund-table .cf-howbtn { margin-left: 12px; padding: 0 2px; min-height: 24px; border: 0; background: none; font: inherit; " +
       "font-size: .92em; white-space: nowrap; color: var(--cobalt, #0D5BC6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }",
-    ".cplfund-table .cf-maxbtn:hover { text-decoration-thickness: 2px; }",
-    ".cplfund-table .cf-maxbtn:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 1px; border-radius: 3px; }",
-    "@media print { .cplfund-table .cf-maxbtn { display: none; } }",
+    ".cplfund-table .cf-maxbtn:hover, .cplfund-table .cf-howbtn:hover { text-decoration-thickness: 2px; }",
+    ".cplfund-table .cf-maxbtn:focus-visible, .cplfund-table .cf-howbtn:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 1px; border-radius: 3px; }",
+    "@media print { .cplfund-table .cf-maxbtn, .cplfund-table .cf-howbtn { display: none; } }",
     "button.cf-chev { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; min-width: 24px; min-height: 28px; }",
     "button.cf-chev:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 1px; border-radius: 3px; }",
     ".cplfund-table .cf-lpname { text-decoration: underline; text-decoration-style: solid; text-underline-offset: 3px; color: var(--cobalt, #0D5BC6); }",
@@ -5091,6 +5091,15 @@
     ["noncredit portion", "the institution's noncredit portion of its max award"],
     ["deadline", "the confirmation deadline, spelled out (How to meet it)"],
     ["JST status", "where the institution stands on the veteran JST condition (How to meet it)"]];
+  // The three ways a college meets Noncredit Priority 2, in Sam's words (mock, 2026-12-11; How to meet it,
+  // 2026-12-15), without their closing punctuation: the attestation form (NC_P2_FORM) and the How to meet it
+  // passage (mc_how_nc_p2) each read them here, so the two cannot drift.
+  var NC_P2_WAYS = [
+    "Develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to " +
+      "for-credit pathways or from credit to noncredit certificate programs",
+    "Adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation",
+    "Designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to " +
+      "develop and/or facilitate CPL petitions and requests"];
   var MC_BLOCKS = [
     { key: "mc_intro", where: "Above the chooser, on the tab and the explainer",
       plain: "My CPL Funding is a summary view of CPL funding and expected outcomes." },
@@ -5166,6 +5175,17 @@
         "1. Post each noncredit certificate the institution awards as an exhibit in MAP.\n" +
         "2. Invite the credit colleges in the district to articulate the exhibits.\n\n" +
         "The MAP team helps institutions post exhibits during its [office hours](https://map.rccd.edu/get-involved/)." },
+    // Priority 2 (NC), the noncredit to credit transition commitment (Sam, 2026-12-15: "for nc priority 2 can you
+    // add a How to meet it button like the other priorities that lists this in a readable format"). His words,
+    // verbatim, intro revised the same day ("demonstrated by"); the three ways are NC_P2_WAYS, which the
+    // attestation form's examples also read.
+    { key: "mc_how_nc_p2", how: "nc_p2", title: "Meet Noncredit Priority 2: Noncredit to Credit CPL Transition Support", rows: 10,
+      where: "How to meet it: the Noncredit Priority 2 attestation",
+      plain: "Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, " +
+        "demonstrated by one or more of the following:\n\n" +
+        "1. " + NC_P2_WAYS[0] + ";\n" +
+        "2. " + NC_P2_WAYS[1] + "; or\n" +
+        "3. " + NC_P2_WAYS[2] + "." },
     // The noncredit share's two conditions (Scenario 4, Sheets 113 and 114),
     // both met by the one attestation (S470). S471's draft for Sam to curate.
     { key: "mc_how_nc_coord", how: "nc_coord", title: "Name and publish your Noncredit CPL Lead", rows: 8,
@@ -7640,7 +7660,8 @@
         ? '<button type="button" class="cplfund-howto-w" data-condhowto="' + esc(r.kind) + '" data-condhowtoc="' +
           esc(college) + '" aria-haspopup="dialog">How to meet it</button>' : "";
       // Priority 2's word is the attestation's own (the email step, then the Priority 2 step), in its box.
-      if (r.kind === "nc_p2") how = ncP2Open;
+      // How to meet it rides beside it, as on any unmet condition (Sam, 2026-12-15).
+      if (r.kind === "nc_p2") how = how + ncP2Open;
       // Each item sits in its own thin gray box, with its link (Sam's mock, 2026-12-11).
       return '<span class="cf-item"><span class="cf-cond' + (r.met ? " cf-met" : "") + (w.star ? " cf-vet" : "") + '"' + tip + ">" +
         '<span class="cf-box" aria-hidden="true"></span>' +
@@ -8118,10 +8139,8 @@
   var NC_P2_FORM = {
     heading: "Priority 2 Attestation",
     lede: "Confirm commitment of noncredit to credit CPL transition support completed within the funding period, such as:",
-    examples: [
-      "Develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways or from credit to noncredit certificate programs.",
-      "Adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation.",
-      "Designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests."],
+    // The three ways, from NC_P2_WAYS (one source with the How to meet it passage), each a sentence here.
+    examples: NC_P2_WAYS.map(function (w) { return w + "."; }),
     describe: "Please describe how the college has advanced its efforts to create new opportunities through noncredit and credit CPL."
   };
   // The Attest word rides the Minimum Conditions line, after the Lead's words
@@ -14784,6 +14803,15 @@
     return ' <button type="button" class="cf-maxbtn" data-max-key="' + esc(key) + '" data-max-label="' + esc(c.college + "|" + p.label) +
       '" aria-haspopup="dialog">How to maximize funding</button>';
   }
+  // HOW TO MEET IT ON PRIORITY 2 (NC) (Sam, 2026-12-15: "for nc priority 2 can you add a How to meet it button like
+  // the other priorities"). The transition outcome's row carries the words where a credit row carries How to
+  // maximize funding, on every surface that draws the row, attested or not; they open the How to meet it dialog
+  // (howToOpen, wired in wireTable by data-condhowto) with the mc_how_nc_p2 passage.
+  function ncP2HowBtnHtml(p, c) {
+    if (!ncTransIsP2(p) || !HOW_BY_KIND.nc_p2) return "";
+    return ' <button type="button" class="cf-howbtn" data-condhowto="nc_p2" data-condhowtoc="' + esc(c ? c.college : "") +
+      '" aria-haspopup="dialog">How to meet it</button>';
+  }
   function maximizeInfo(key) { return MAXI[key] ? JSON.parse(JSON.stringify(MAXI[key])) : null; }
   function prioLabelTip(p, slot, np) {
     var lines = [p.label + (p.title ? ": " + p.title : "")];
@@ -15216,7 +15244,8 @@
       if (p.metric) nameTip.push("Counts: " + p.metric);
       if (ncShareSum(slot) > 0) nameTip.push("Share: " + fmtPctTrim(p.share / ncShareSum(slot)) + " of each institution's noncredit share.");
       var CELL = {
-        college: '<td class="t cf-subname" title="' + esc(nameTip.join("\n")) + '">' + rowNameHtml(p.label, p.title, p.goals) + "</td>",
+        college: '<td class="t cf-subname" title="' + esc(nameTip.join("\n")) + '">' + rowNameHtml(p.label, p.title, p.goals) +
+          ncP2HowBtnHtml(p, o.college) + "</td>",
         cr_award: dashT, cr_current: dashT,
         nc_award: '<td class="c" title="' + esc(maxTip) + '">' + fig(fmtMoney(f.maxFunds), tgtLine, f.target == null ? TBA_TIP : "") + "</td>",
         nc_current: '<td class="c' + ncGateCls + '" title="' + esc(curTip) + '">' +
