@@ -1,0 +1,10 @@
+{
+  "check_id": "c2a9b53a-4939-4588-9f40-047dbe5212e7",
+  "library_id": "d27dcd1b-c963-4967-86c9-62efa79b15a9",
+  "version_key": "version:1",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-3-3-counseling-faculty-mxnwzwic/",
+  "result": "pass",
+  "sha256": "09fd1655e31f38578f689dca8e9172a995b6241c116590e66e5d602db9a08fea",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-3-3-counseling-faculty-mxnwzwic/accessibility/20261215-231758Z.txt",
+  "_about": "The page this check saw: sha256 of library/module-3-3-counseling-faculty-mxnwzwic/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}
