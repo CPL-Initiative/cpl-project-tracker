@@ -220,10 +220,19 @@ def drop_logo(entries, k):
             e.pop("logo", None)
 
 
+def upright(im):
+    """The picture as its camera meant it. A phone stores a portrait as sideways pixels plus an orientation tag, and
+    the saves below keep no tags, so the turn is applied to the pixels first (Santiago Jr.'s photo reached the
+    funding page on its side, 2026-12-15)."""
+    from PIL import ImageOps
+    return ImageOps.exif_transpose(im)
+
+
 def to_png(data, side=400):
     from PIL import Image
     im = Image.open(io.BytesIO(data))
     im.load()
+    im = upright(im)
     im = im.convert("RGBA")
     im.thumbnail((side, side))
     buf = io.BytesIO()
@@ -235,6 +244,7 @@ def to_jpeg(data):
     from PIL import Image
     im = Image.open(io.BytesIO(data))
     im.load()
+    im = upright(im)
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")
         bg = Image.new("RGB", im.size, (255, 255, 255))
