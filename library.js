@@ -2941,6 +2941,70 @@
       ? barWord("data-editundo", r.id, "Restore", (g.edit.parts ? "the draft before the edit of " : "the draft that was newest before ") + stamp(g.edit.at)) : "";
     return restore ? '<div class="lib-bwords lib-edittext">' + restore + "</div>" : "";
   }
+  // Edit text on a published page (SC, 2026-12-15: "previously drafted docs don't have the edit button. if those can
+  // be added to all library docs"). A published Library web page with no request open has no draft to type into, so
+  // Edit text starts one from the public copy, as library-revise-draft does (the stamps Pages adds and the Ask Sierra
+  // chip come off; publishing puts them back), and opens it taking typing. The public copy stays until Replace the
+  // public copy. Cancel before any save drops the started draft and puts the record's request back as it was.
+  function unstampPage(html) { return String(html || "").replace(/(\.(?:js|mjs|css))\?v=[0-9a-f]{6,16}(?=["'])/g, "$1"); }
+  function canEditPublic(r) {
+    return !!(r && pagesFolder(r.url) && !regenState(r) && !isNewPiece(r) && !sharePointOnly(r) && r.status !== "requested" && r.remediation !== "in_remediation");
+  }
+  function editPublicWord(r) { return canEditPublic(r) ? barWord("data-editpublic", r.id, "Edit text", "of " + r.title) : ""; }
+  function startedFromPublic(r) {
+    var g = (r && r.regen) || {};
+    return !!(g.drafted_with === "edit-text-start" && g.draft_id && !g.edit && regenState(r) === "ready");
+  }
+  function startEditPublic(id) {
+    var r = byId(id);
+    if (!r || !canEditPublic(r) || state.busy) return Promise.resolve();
+    var by = storedAuthor() || signedInName() || "the team", url = PUBLIC_PAGE + pagesFolder(r.url) + "/", newId = null, page = "";
+    state.busy = true; sayOn(id, "Starting a draft from the public copy\u2026"); render();
+    return window.fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("The public copy did not open (" + res.status + "), so no draft was started.");
+      return res.text();
+    }).then(function (html) {
+      page = withoutPreviewSierra(unstampPage(html));
+      if (!/<\/html>/i.test(page)) throw new Error("The public copy did not read as a whole page, so no draft was started.");
+      return write(DRAFTS_URL, { method: "POST", body: { library_id: r.id, slug: r.slug, html: page, based_on: url, made_by: by, model: null, edits: 0,
+        summary: by + " started a draft from the public copy to edit its words.", request: { edit_text_start: true, from_url: url } } });
+    }).then(function (rows) {
+      newId = rows && rows[0] && rows[0].id;
+      if (!newId) throw new Error("The draft was not stored.");
+      var at = new Date().toISOString(), regen = moreRegen(r, by);
+      regen.ready_at = at; regen.draft_id = newId; regen.draft_url = null; regen.drafted_by = by; regen.drafted_with = "edit-text-start";
+      regen.started_from = r.regen == null ? null : r.regen;
+      // Guarded on no request being open: one that reached the record meanwhile is never overwritten.
+      return write(TABLE_URL + "?id=eq." + encodeURIComponent(id) + "&regen->>requested_at=is.null", { method: "PATCH", body: { regen: regen, updated_by: by } });
+    }).then(function (rows) {
+      if (Array.isArray(rows) && !rows.length) throw new Error("A request reached this piece meanwhile, so the draft you started was stored on its own and the record still names that request. Reload to see it.");
+      state.draftView[newId] = { raw: page, pics: [], html: page, slug: r.slug || "", check: null };
+      state.full = false;
+      return load();
+    }).then(function () {
+      state.busy = false; sayOn(id, "");
+      return openDraft(newId, id);
+    }).then(function () {
+      var now = byId(id);
+      if (now && canEditText(now)) startEditText(now);
+      var v = state.draftView[newId];
+      if (v && !v.check) checkDraft(v.html).then(function (c) { v.check = c || { error: "not checked" }; var n = document.getElementById("lib-draftcert"); if (n && state.bar && state.bar.draft === newId) n.textContent = certLine(v.check); });
+    }).catch(function (e) { state.busy = false; sayOn(id, e.message, true); render(); });
+  }
+  // Cancel on a draft started from the public copy, before any save: the record's request goes back as it was. The
+  // started draft's row stays in cpl_library_drafts (rows are kept as made); the record no longer names it.
+  function dropStartedDraft(id) {
+    var r = byId(id), g = (r && r.regen) || {};
+    if (!r || !startedFromPublic(r) || !state.editText || state.editText.draft !== g.draft_id) return false;
+    var by = storedAuthor() || signedInName() || "the team";
+    stopEditText();
+    write(TABLE_URL + "?id=eq." + encodeURIComponent(id) + "&regen->>draft_id=eq." + encodeURIComponent(g.draft_id), { method: "PATCH", body: { regen: g.started_from == null ? null : g.started_from, updated_by: by } }).then(function () {
+      if (state.bar && state.bar.id === id) { leaveDraftHash(); state.bar.mode = "view"; }
+      sayOn(id, "Nothing was saved. The public copy stands as it is.");
+      return load();
+    }).then(function () { focusTitle(id); }).catch(function (e) { state.busy = false; sayOn(id, e.message, true); render(); });
+    return true;
+  }
   // Export to PDF and Export to Word (SC, 2026-12-15: "i had asked for PDF and Word export buttons, but those don't
   // appear"; Sam's note 14 on mock 2). A draft's page admits no button, so the two are COBI's words: in the top row of
   // every draft, earlier ones too, and of every piece whose page is a Library web page. library_export.js does the
@@ -3549,9 +3613,9 @@
     if (r.remediation === "in_remediation" && !r.url) next.push(resumeBtn(r));
     else if (!rs && r.refresh_note) {
       line = esc("Changes to make: " + r.refresh_note);
-      next.push(reviseBtn(r), requestWord(r, false));
+      next.push(reviseBtn(r), requestWord(r, false), editPublicWord(r));
     } else if (!rs) {
-      next.push(reviseBtn(r));
+      next.push(reviseBtn(r), editPublicWord(r));
     } else if (rs === "waiting") {
       line = regenWords(r);
       var here = canDraftHere(r);
@@ -6698,7 +6762,7 @@
     if (!r) return "";
     return '<section class="lib-fbar" id="lib-full" aria-labelledby="lib-full-t">' +
       '<div class="lib-bhead lib-stickytop"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
-        '<div class="lib-bacts">' + exportWords(r, "full") + copyCtl(r, "full") + closeBtn("data-fullclose", r.id, "the full page of " + r.title, r) + "</div></div>" +
+        '<div class="lib-bacts">' + editPublicWord(r) + exportWords(r, "full") + copyCtl(r, "full") + closeBtn("data-fullclose", r.id, "the full page of " + r.title, r) + "</div></div>" +
       '<div class="lib-bbody">' + exportSaidHtml("full") + metaLine(r, true) +
         (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
         (r.for_kind ? "<p>Made for: " + esc(forLine(r)) + "</p>" : "") +
@@ -6922,6 +6986,7 @@
     "data-editsave": "Saves your corrections as the newest draft and checks its accessibility again; the public copy stays until you replace it.",
     "data-editcancel": "Stops editing and drops what you typed; the draft stays as it was.",
     "data-editundo": "Puts the draft from before the text edit back as the newest draft; the edited one stays in the record's history.",
+    "data-editpublic": "Starts a draft from the public copy and lets you type corrections into it; the public copy stays until you replace it.",
     "data-exportpdf": "Opens your browser's print window on this page; choose Save as PDF there to keep the file.",
     "data-exportword": "Saves this page to your downloads as a Word file that keeps its headings, lists, tables and links.",
     "data-makenewest": "Makes a copy of this earlier draft the newest draft; the draft that was newest stays in the record, and Restore undoes it.",
@@ -7841,10 +7906,12 @@
       else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); showBar(); }
       else if ((v = b.getAttribute("data-barmode"))) { var bmTo = b.getAttribute("data-closeto"); if (state.bar) { if (v !== "draft") { leaveDraftHash(); stopEditText(); } state.bar.mode = v; } render(); if (bmTo) focusTitle(bmTo); else focusBar(); }
       else if ((v = b.getAttribute("data-edittext"))) startEditText(byId(v));
+      else if ((v = b.getAttribute("data-editpublic"))) startEditPublic(v);
       else if ((v = b.getAttribute("data-exportpdf"))) exportPiece(v, "pdf", b.getAttribute("data-exportfrom"), b);
       else if ((v = b.getAttribute("data-exportword"))) exportPiece(v, "word", b.getAttribute("data-exportfrom"), b);
       else if ((v = b.getAttribute("data-makenewest"))) makeNewest(v);
       else if (b.getAttribute("data-editsave")) askSaveEditText();
+      else if ((v = b.getAttribute("data-editcancel")) && dropStartedDraft(v)) { /* the started draft is dropped */ }
       else if ((v = b.getAttribute("data-editcancel"))) { stopEditText(); sayOn(v, "Nothing was saved; the draft is as it was."); render(); var et = document.querySelector("[data-edittext]"); if (et) et.focus(); }
       else if ((v = b.getAttribute("data-editundo"))) restoreEditText(v);
       else if ((v = b.getAttribute("data-barclose"))) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
@@ -8150,6 +8217,7 @@
     _newestDraft: newestDraft, _certLine: certLine, _withCertLine: withCertLine, _otherKeywords: otherKeywords, _kwBoxMax: function () { return KW_BOX_MAX; },
     _sideClamp: sideClamp, _previewDoc: previewDoc,
     _export: { words: exportWords, source: exportSource, piece: exportPiece },
+    _editPublic: { can: canEditPublic, word: editPublicWord, start: startEditPublic, unstamp: unstampPage, withoutSierra: withoutPreviewSierra, started: startedFromPublic },
     _editText: { mark: markEditable, take: takeEdits, clean: cleanWords, page: editedPage, script: editScript, state: function () { return state.editText; }, onMessage: onEditMessage },
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
