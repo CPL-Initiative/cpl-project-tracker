@@ -539,6 +539,9 @@
     "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
     "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
     "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
+    // A story's college logo below the headline (2026-12-15), the rule library/story_hero.js holds for the public heroes.
+    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:clamp(28px,1.5rem + .4vw,32px);width:auto;max-width:min(16rem,100%);" +
+      "object-fit:contain;margin-top:4px;padding:var(--lib-logo-pad);border-radius:4px;background:var(--lib-logo-plate);}",
     // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
     "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
       "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
@@ -547,7 +550,7 @@
     "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
       "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
       "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
-      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}" +
+      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}#lib-teamhero .lib-sig .sh-logo{justify-self:start;}" +
       "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
     "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
   ];
@@ -6501,6 +6504,16 @@
     if (!p) return;
     var set = function (id, v) { var x = document.getElementById(id); if (x) x.textContent = v; };
     set("lib-sig-name", p.name); set("lib-sig-cap", storyCaption(p)); set("lib-sig-head", p.head || "");
+    // The college logo just after the headline; a story without one gets none, and a logo that fails removes itself.
+    var hd = document.getElementById("lib-sig-head"), was = hd && hd.nextElementSibling;
+    if (was && was.classList.contains("sh-logo")) was.parentNode.removeChild(was);
+    if (hd && p.logo) {
+      var img = document.createElement("img");
+      img.className = "sh-logo"; img.alt = (p.college || "College") + " logo"; img.decoding = "async";
+      img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      img.src = STORY_DIR + p.logo;
+      hd.insertAdjacentElement("afterend", img);
+    }
   }
   function heroShow(n) {
     var clips = document.querySelectorAll("#lib-teamhero .lib-slide");

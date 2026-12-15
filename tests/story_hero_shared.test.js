@@ -10,7 +10,11 @@
 //   (c) mount with no stories renders no <img>, hides Pause and throws nothing;
 //   (d) mount with two stories shows the first in the order given (Sam sets the order in the manager: never
 //       shuffled, never sorted) and the timer advances to the second, then wraps;
-//   (e) a reader who asks for reduced motion gets one photo, no timer and no Pause.
+//   (e) a reader who asks for reduced motion gets one photo, no timer and no Pause;
+//   (f) the college logo (2026-12-15: every story hero shows it just below the headline): one <img> after the
+//       headline with the college in its alt; none, and no empty wrapper, for a story without a logo; advancing to a
+//       story without one removes it; a failed load removes it; each page resolves the path to
+//       library/my-cpl-story/logos/ from its own location (the entry's logo is relative to the story view).
 // Run from repo root: `npm test` (or `node tests/story_hero_shared.test.js`).
 "use strict";
 const fs = require("fs");
@@ -104,6 +108,51 @@ const TWO = [
       m.timers.length === 0 && api.state.live === false && m.d.querySelectorAll(".sh-slide.on").length === 1 && m.d.getElementById("pb").hidden === true);
     api.play();
     check("(e) reduced motion: play() starts no timer", m.timers.length === 0);
+  }
+
+  // (f) the college logo
+  {
+    const m = win({});
+    const LOGO = [Object.assign({}, TWO[0], { logo: "logos/alpha-college.png" }), TWO[1]];
+    const api = m.w.CPL_STORY_HERO.mount(mountOpts({ stories: LOGO }));
+    await api.ready;
+    const logos = () => m.d.querySelectorAll("img.sh-logo");
+    const hd = m.d.getElementById("hd"), first = logos()[0];
+    check("(f) ⭐ a story with a logo renders one logo <img> just after the headline, the college in its alt",
+      logos().length === 1 && hd.nextElementSibling === first && first.getAttribute("alt") === "Alpha College logo" &&
+      first.getAttribute("src") === "s/logos/alpha-college.png", first && first.outerHTML);
+    api.show(1);
+    check("(f) ⭐ advancing to a story without a logo removes it and leaves no wrapper",
+      logos().length === 0 && hd.nextElementSibling === null, m.d.body.innerHTML.slice(-200));
+    api.show(0); api.show(0);
+    check("(f) returning to the story draws one logo again, never two", logos().length === 1);
+    logos()[0].dispatchEvent(new m.w.Event("error"));
+    check("(f) ⭐ a logo that fails to load removes itself", logos().length === 0);
+    const m2 = win({});
+    const api2 = m2.w.CPL_STORY_HERO.mount(mountOpts({ stories: TWO.slice() }));
+    await api2.ready;
+    check("(f) a story without a logo renders no logo and no empty wrapper",
+      m2.d.querySelectorAll("img.sh-logo").length === 0 && m2.d.getElementById("hd").nextElementSibling === null);
+  }
+  // (f) each page resolves the logo from its own location
+  {
+    const want = "https://x.test/library/my-cpl-story/logos/a.png";
+    const dirOf = (f, re) => { const mm = read(f).match(re); return mm ? mm[1] : null; };
+    [["funding-model/index.html", dirOf("funding-model/story_hero.js", /DIR = "([^"]+)"/)],
+      ["library/index.html", dirOf("library/public_library.js", /dir: "([^"]+)", photo: "#lib-hero"/)],
+      ["library/adopt/index.html", dirOf("library/adopt/adopt.js", /dir: "([^"]+)", photo: "#ad-hero-slides"/)],
+      ["index.html", dirOf("library.js", /var STORY_DIR = "([^"]+)"/)]].forEach(function (p) {
+      const got = p[1] && new URL(p[1] + "logos/a.png", "https://x.test/" + p[0]).href;
+      check("(f) ⭐ " + p[0] + " resolves a logo to library/my-cpl-story/logos/", got === want, got);
+    });
+    ["library/index.html", "library/adopt/index.html"].forEach(function (f) {
+      const h = read(f);
+      check("(f) " + f + " styles the logo and holds its plate in Light and Dark",
+        /\.sh-logo\s*\{[^}]*height:\s*clamp\(/.test(h) && /object-fit: contain/.test(h) && (h.match(/--logo-plate:/g) || []).length === 2);
+    });
+    const fj = read("funding-model/story_hero.js");
+    check("(f) the funding hero styles the logo and holds its plate in Light and Dark",
+      /\.fh-sig \.sh-logo\{[^}]*height:clamp\(/.test(fj) && (fj.match(/--fh-plate:/g) || []).length === 2);
   }
 
   const failed = results.filter((r) => !r[1]);
