@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T07:06:04Z",
+ "written_at": "2026-12-15T07:42:36Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T15:31:34Z",
+    "at": "2026-12-14T15:41:19Z",
     "every_hours": null
    },
    "facts": {
@@ -517,7 +517,7 @@
    ],
    "pair": [
     {
-     "n": 7492,
+     "n": 7495,
      "of": null,
      "words": "credentials from 1,505 issuers",
      "open": "#exhibits"
@@ -527,7 +527,7 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7492,
+    "credentials": 7495,
     "issuers": 1505,
     "in_map": 220,
     "articulated": 171,
