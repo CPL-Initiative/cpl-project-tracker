@@ -730,3 +730,15 @@ Superseded by the S795 change (#4618: the noncredit attestation now serves Prior
   checkpoint): the builder's `nc_p2_attestation_counts` counts `self_attested` and `confirmed`, the card reads the p2
   attestation, and Priority 2 loses its *awaiting confirmation* wording. When a measure moves stores, grep every reader
   of the old one.
+
+### S814, full checkpoint (15:10Z): the card's name and the gate
+
+- **The card's label is Sam's too.** With the count fixed he renamed it: *"the label should be 'Noncredit course
+  attestation' rather than transition support reported"*. The label names what the college did (attested), not the
+  outcome the priority funds. #4846 (head `e9f63b5e`) carries both; COBIx cleared it at 14:41Z, and it waits on `test`.
+- **No hold label on an ordered change.** #4846 changes funding text colleges see, which the gate can hold for Sam
+  (`funding-to-colleges`); he ordered this change and asked when it lands, so it carries no hold.
+- **A merged builder is not a moved figure.** *Funds Qualified So Far* reads `funding/_build_funding_performance.py`'s
+  output, which moves only when the run that rebuilds it runs; S814 did not identify that run. Read the live page after
+  the merge (Cabrillo checked; the card at 5: Antelope Valley, Cabrillo, LA Pierce and LA Southwest submitted, Santa Ana
+  confirmed), and name the run before saying the figure moved.
