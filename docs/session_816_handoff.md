@@ -36,7 +36,7 @@ read and the routine's next run). No KB note crossed the bar.
 3. **Work order:** collection first (`r-collection-first-sam-2026-11-20`), fixes ranked by the M-ID cards they
    unblock (`r-collect-for-mids-work-order-sam-2026-11-20`). Sam's direct asks go first.
 4. **Merge order now:** #4858 (the keep load's second apply, high-risk: Ready line once `test` passes on `b6adbc42`,
-   then COBIx), this checkpoint's PR (docs only), then #4859 (hero logo, high-risk) and the funding worker's PR when it opens.
+   then COBIx), this checkpoint's PR (docs only), then #4859 (hero logo, high-risk) and #4862 (How to meet it, high-risk).
 
 ## Conductor settings
 
@@ -92,6 +92,11 @@ is S815's only one. Session 816 inherits these, which S815 did not do:**
   draw the logo (funding, Public Library, Adopt, Team Library), 26 of 37 stories carry one, the manager's own preview
   does not draw it, and the funding band on a phone grows from 180 to 216px. S815 dropped its subscriptions to #4858
   and #4859.
+- **(b2) #4862** is *How to meet it* on Priority 2 (NC) (head `1f91e652`, not a draft, high-risk through
+  `cpl_funding.js`). Post the Ready line once `test` passes; S815 posted none and dropped its subscription. The worker
+  reports: the word shows on the Priority 2 (NC) row on the COBI tab and the public funding page, after the unchecked
+  attestation item in Simple view, and (not asked for) in My College; the three items live once in `NC_P2_WAYS`; the
+  passage uses Sam's revised intro. **Open question for Sam:** the attestation form's own intro still reads "such as".
 - **(c)** Verify #4854 and #4855 merged (both read merged at 17:07Z).
 - **(d)** The drafted `cpl_memory` rows (`kb/receipts/cpl_memory/2026-12-15_s815.json`) are applied only if the
   conductor ran that receipt: run its `verify` query first, and apply its `sql` if the eight slugs are missing.
@@ -102,8 +107,7 @@ is S815's only one. Session 816 inherits these, which S815 did not do:**
    local and canonical titles (`exhibits.js` near 5267, 5271, 5276, `leftRow`; `exhibit_progress.js:95`;
    `commons.js:77`; `credential_reference.js:5139`). Pedro is correcting spellings in MAP: expect the flag to fall.
 2. **my-cpl-stories:** #4859 (the hero logo, item b1): review, Ready line, merge; then the three heroes in Light and Dark. Read the `stories-sync.yml` run Sam's next save starts.
-3. **implementation-funding:** the *How to meet it* worker (`claude/funding-nc-p2-how-to-meet-s815`, no PR at 17:08Z;
-   high-risk, funding text colleges see); then the drill-in live.
+3. **implementation-funding:** #4862 (item b2): Ready line, COBIx, merge; then the drill-in live.
 4. **library:** #4840's four behaviors live; Export as PDF and Word as Library controls (note 14); the shared-drive
    chooser (note 16, needs a drive connection).
 5. **commons:** the dash on Pages in Light and Dark; `pinned.ready_not_pinned`. **program-requirements-harvest,
@@ -113,7 +117,7 @@ is S815's only one. Session 816 inherits these, which S815 did not do:**
 
 His next save in the Stories manager (tests `stories-sync-now`); the logo box on 11 stories (julio, joey, darrell,
 josias, mauricio, perry, johnr, jason, juan, harold, doron); the other 36 story permissions (*Not recorded*); his click
-on Revise (Module 3.3); retry Module 4.1; the two role titles on Our Process; the Library's human accessibility review.
+on Revise (Module 3.3); retry Module 4.1; the two role titles on Our Process; whether the attestation form's intro should also read "demonstrated by" (#4862); the Library's human accessibility review.
 The decision sheet was not rebuilt: no NEEDS-SAM marker changed (Sheet 201 stands).
 
 ## Not verified by S815
@@ -133,7 +137,7 @@ Commons dash on Pages in Light and Dark; #4840's four behaviors live.
 
 ## Let go at sign-off (dropped by S815)
 
-PR subscriptions #4854, #4858, #4859 and the funding worker's PR; the check-in `trig_01WL7tZumoAPu4hyXiP4eXDT`; the COBIx comment
+PR subscriptions #4854, #4858, #4859 and #4862; the check-in `trig_01WL7tZumoAPu4hyXiP4eXDT`; the COBIx comment
 watcher (a background task in the conductor's container). Worktrees in the conductor's container, nothing unpushed
 that matters: tracker-library, tracker-stories, tracker-leftmap, tracker-syncdefault, tracker-syncnow, tracker-spacing,
 tracker-hero, tracker-logodraft, tracker-reapply, tracker-ncp2, tracker-herologo, tracker-checkpoint-s815. Session 814
