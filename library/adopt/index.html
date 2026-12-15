@@ -31,6 +31,8 @@ try{a(localStorage.getItem("cpl_theme"))}catch(e){a(null)}
 window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newValue)})})()</script>
 <style>
 :root {
+  /* A story's college logo (2026-12-15): no plate on the light wash; a light plate in Dark, since logos come in any color. */
+  --logo-plate: transparent; --logo-pad: 0;
   --page: #F5FAFF; --page-end: #EEF6FB; --surface: #FFFFFF; --hero-end: #EAF4FB; --glow: rgba(205, 226, 245, .45); --glow-0: rgba(205, 226, 245, 0);
   --ink: #17243B; --muted: #58677D; --heading: #082B61; --title: #072C66;
   --link: #0D5BC6; --accent: #1671D9; --gold: #F4B300;
@@ -57,6 +59,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 }
 /* Dark only when the reader picks it, never from the device setting (Sam, 2026-10-24). */
 :root[data-theme="dark"] {
+  --logo-plate: #FFFFFF; --logo-pad: 3px 6px;
   --page: #0B1628; --page-end: #0E1D33; --surface: #12233D; --hero-end: #10284A; --glow: rgba(60, 100, 160, .25); --glow-0: rgba(60, 100, 160, 0);
   --ink: #E3EAF4; --muted: #A9B7CA; --heading: #D5E3F7; --title: #E8F0FB;
   --link: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
@@ -153,6 +156,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .hero-sig .nm { font-size: clamp(1.3rem, 1rem + .9vw, 1.8rem); font-weight: 700; line-height: 1.05; color: var(--title); }
 .hero-sig .cap { font-size: .92rem; color: var(--heading); }
 .hero-sig .hd { font-size: .98rem; font-style: italic; color: var(--heading); }
+.hero-sig .sh-logo { display: block; justify-self: end; height: clamp(28px, 1.5rem + .4vw, 32px); width: auto; max-width: min(16rem, 100%); object-fit: contain; margin-top: 4px; padding: var(--logo-pad); border-radius: 4px; background: var(--logo-plate); }
 
 /* The results */
 .results { padding-block: 18px 36px; min-width: 0; }
@@ -357,6 +361,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   .hero-frame { min-height: 220px; }
   .hero-slide img { object-position: 50% var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); }
   .hero-sig { text-align: left; padding-left: var(--gutter-l); }
+  .hero-sig .sh-logo { justify-self: start; }
   body.panel-open .shift { padding-right: var(--gutter-r); }
 }
 @media (max-width: 560px) {
@@ -597,7 +602,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 15, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261215-164345Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 15, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261215-171513Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

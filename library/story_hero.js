@@ -44,6 +44,18 @@
       return Array.isArray(S) ? S.filter(function (p) { return p && p.k && p.photo && !/_cta\./.test(p.photo); }) : null;
     } catch (e) { return null; }
   }
+  // The story's college logo (2026-12-15: every story hero shows the college logo just below the headline):
+  // one <img class="sh-logo"> with the college in its alt, its path the entry's logo (relative to the
+  // story view) under dir, the page's own folder for the story view. A story with no logo gets nothing; an image that
+  // fails to load removes itself. Each page sizes it and gives it a light plate in Dark from its own CSS.
+  function logo(p, dir) {
+    if (!p || !p.logo) return null;
+    var img = document.createElement("img");
+    img.className = "sh-logo"; img.alt = (p.college || "College") + " logo"; img.decoding = "async";
+    img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });
+    img.src = (dir || "") + p.logo;
+    return img;
+  }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function el(x) { return !x ? null : typeof x === "string" ? document.querySelector(x) : x; }
   // One slide per story: a frame holding a decorative photo (alt=""), its framing carried as CSS variables the page's
@@ -74,6 +86,9 @@
     function sign(n) {
       var p = st.stories[n], set = function (x, t) { x = el(x); if (x) x.textContent = t; };
       set(o.name, p.name || ""); set(o.cap, caption(p)); set(o.head, p.head || "");
+      var h = el(o.head), was = h && h.nextElementSibling, img;
+      if (was && was.classList.contains("sh-logo")) was.parentNode.removeChild(was);
+      if (h && (img = logo(p, o.dir))) h.insertAdjacentElement("afterend", img);
     }
     function show(n) {
       if (!clips.length) return;
@@ -118,5 +133,5 @@
       .then(function (h) { return build(parse(h)); }, function () { return fail(); });
     return api;
   }
-  window.CPL_STORY_HERO = { frame: FRAME, parse: parse, caption: caption, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { frame: FRAME, parse: parse, caption: caption, logo: logo, mount: mount, MS: MS };
 })();
