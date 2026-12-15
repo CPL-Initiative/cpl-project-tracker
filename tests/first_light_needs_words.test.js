@@ -11,7 +11,7 @@
 //   (c) ⭐ the Apply, end to end on a copy of the files: a drop, a move and an add from the candidates reach the
 //       selection; an added painting carries the token in all three fields; a My CPL Story photo arrives with the
 //       name exactly as MAP printed it, the story's link and nothing else MAP did not publish, at its measured size;
-//       the three views' copies equal the list; (a) then fails on the result until the words are written;
+//       CPL Pathways' copy equals the list and the Library and Catalog get no slide (S815); (a) then fails on the result until the words are written;
 //   (d) ⭐ Drop is the takedown path: the next Apply removes the story photo from the list, all three views and disk;
 //   (e) no marks: nothing changes;
 //   (f) the workflow: an hourly look that reads the pending rows before any checkout, one pull request at a time, the
@@ -152,7 +152,9 @@ try {
     fs.existsSync(T("library/photos/" + skey)) && sp.width === 640 && sp.height === 480 && sp.alt === NEEDS);
   const want = hero2.photos.map((p) => [p.file, p.width, p.height]);
   const [lib, adopt, pw] = copies(TMP);
-  check("(c) ⭐ the three views' copies equal the new list", same(lib, want) && same(adopt, want) && same(pw, want), JSON.stringify([lib.length, adopt.length, pw && pw.length]));
+  // S815 (2026-12-15): the CPL Library and the Credential Catalog show the My CPL Story students; the Apply no longer
+  // writes slides into them, so CPL Pathways holds the one copy and the two pages stay free of stock slides.
+  check("(c) ⭐ CPL Pathways' copy equals the new list, and the Apply writes no slide into the Library or the Catalog", same(pw, want) && lib.length === 0 && adopt.length === 0, JSON.stringify([lib.length, adopt.length, pw && pw.length]));
   const b = build();
   check("(b) M2 the manifest carries the paintings' applied number for the tab", /PAINTINGS\.applied_through_mark_id = 3;/.test(fs.readFileSync(T("first_light.js"), "utf8")));
   check("(b) ⭐ the builder holds the added painting out of the rotation", b.ok && manifestCount() === sel2.length - 1 && /Held out of the rotation/.test(b.out) &&

@@ -523,7 +523,12 @@ function pick(d, id, key, on) {
   check("the intro says many, and the page's own words carry no bare CPL or MAP", /award credit for many of the credentials/.test(main) && !/\bCPL\b(?!-AI)/.test(main.replace(/<!--[\s\S]*?-->/g, "")) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
   check("the Library links the Catalog", /href="\.\/adopt\/"[^>]*>Credential Catalog</.test(fs.readFileSync("library/index.html", "utf8")));
   check("a skip link, one h1, three tiles, five Start with words", /class="skip-link"/.test(PAGE) && (PAGE.match(/<h1/g) || []).length === 1 && (PAGE.match(/class="kpi"/g) || []).length === 5 && (PAGE.match(/data-start=/g) || []).length === 5);
-  check("the Library's photos cycle here too", (PAGE.match(/class="hero-slide( is-on)?"/g) || []).length === 11 && /id="ad-hero-pause"/.test(PAGE));
+  // S815 (2026-12-15): the Library's hero here too, now the My CPL Story students through the shared component.
+  const AJS = JS;
+  check("the Library's story hero cycles here too: no stock slide, the shared component loaded first, the stories read from the story view",
+    !/class="hero-slide[ "]/.test(PAGE) && /<div class="hero-slides" id="ad-hero-slides" aria-hidden="true"><\/div>/.test(PAGE) && /id="ad-hero-pause"/.test(PAGE)
+    && /<script src="\.\.\/story_hero\.js"><\/script>\s*<script src="\.\/adopt\.js"><\/script>/.test(PAGE)
+    && /SH\.mount\(\{\s*dir: "\.\.\/my-cpl-story\/", photo: "#ad-hero-slides"/.test(AJS) && AJS.indexOf("var FRAME") === -1);
   check("in the a11y sweep, four targets", /"public-adopt"/.test(fs.readFileSync("a11y.config.js", "utf8")) && /"public-adopt-list"/.test(fs.readFileSync("a11y.config.js", "utf8")));
   const wf = fs.readFileSync(".github/workflows/daily-dashboard.yml", "utf8");
   check("the daily run builds the data and the analysis", /kb\/_build_adopt_page\.py/.test(wf) && /kb\/_build_adopt_align\.py/.test(wf) && /adopt_more\.json/.test(wf) && /adopt_align\.json/.test(wf) && /adopt_ai\.json/.test(wf));

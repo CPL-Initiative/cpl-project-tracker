@@ -14,9 +14,10 @@
 //       personal sign-in (the receipt the conductor runs);
 //   (f) the door "Edit the rotation" in the window opens #first-light/paintings for a signed-in reviewer;
 //   (g) the filter lasts the visit;
-//   (h) ⭐ the photo list file equals the three hardcoded lists (the CPL Library, the Credential Catalog and
-//       CPL Pathways' HERO_PHOTOS), file by file, with sizes and the 7-second pace, so they cannot drift before
-//       phase B points the views at the file;
+//   (h) ⭐ the photo list file equals CPL Pathways' hardcoded HERO_PHOTOS, file by file, with sizes and the
+//       7-second pace, so they cannot drift before phase B points the view at the file; since S815 (2026-12-15)
+//       the CPL Library and the Credential Catalog show the My CPL Story students instead (library/story_hero.js),
+//       so (h) checks they carry no stock slide and that the file no longer names them;
 //   (i) Sierra's page today shows no paintings, as the tab says.
 //
 // Run from repo root: `npm test` (or `node tests/first_light_tab.test.js`).
@@ -130,7 +131,7 @@ const $$ = (w, sel) => Array.prototype.slice.call(w.document.querySelectorAll(se
       new Set(HERO.photos.map((p) => p.file)).size === HERO.photos.length &&
       cards.every((c, i) => c.querySelector("img").getAttribute("src") === "library/photos/" + HERO.photos[i].file && c.querySelector("img").getAttribute("alt").length > 20));
     check("(b) every listed photo file exists", HERO.photos.every((p) => fs.existsSync("library/photos/" + p.file)));
-    check("(b) the views that play each photo are named", cards.every((c) => /Plays on: CPL Library, Credential Catalog and CPL Pathways \(statewide view\)/.test(c.textContent)));
+    check("(b) the views that play each photo are named", cards.every((c) => /Plays on: CPL Pathways \(statewide view\)/.test(c.textContent) && !/Plays on:[^.]*(CPL Library|Credential Catalog)/.test(c.textContent)));
     check("(b) the pace is said in seconds", $(w, "#first-light-root").textContent.indexOf("every 7 seconds") !== -1);
     const img0 = cards[0].querySelector("img");
     img0.dispatchEvent(new w.Event("error"));
@@ -200,7 +201,7 @@ const $$ = (w, sel) => Array.prototype.slice.call(w.document.querySelectorAll(se
     check("(e) with that row, a signed-in reviewer's menu has it", overlay(true).audienceAllows("first-light") === true);
   }
 
-  // ── (h) the one list equals the three hardcoded lists ────────────────────
+  // ── (h) the one list equals CPL Pathways' hardcoded list; the Library and Catalog carry none ──
   {
     const want = HERO.photos.map((p) => [p.file, p.width, p.height]);
     function slides(html, dirPrefix) {
@@ -217,13 +218,15 @@ const $$ = (w, sel) => Array.prototype.slice.call(w.document.querySelectorAll(se
     const m = /var HERO_PHOTOS = (\[[\s\S]*?\]\]);/.exec(pw);
     const path = m ? JSON.parse(m[1]) : null;
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    check("(h) ⭐ the CPL Library's slides equal hero_photos.json", same(lib, want), JSON.stringify(lib));
-    check("(h) ⭐ the Credential Catalog's slides equal hero_photos.json", same(adopt, want), JSON.stringify(adopt));
+    // S815: the two public pages draw the story hero; a stock slide left in either would play beside the stories.
+    check("(h) ⭐ the CPL Library carries no stock slide and the photo list does not name it", lib.length === 0 && !/hero-(student|welding|ict)/.test(fs.readFileSync("library/index.html", "utf8")) && !HERO.views.some((v) => /library/i.test(v.page)), JSON.stringify(lib));
+    check("(h) ⭐ the Credential Catalog carries no stock slide and the photo list does not name it", adopt.length === 0 && !/hero-(student|welding|ict)/.test(fs.readFileSync("library/adopt/index.html", "utf8")) && !HERO.views.some((v) => /adopt/i.test(v.page)), JSON.stringify(adopt));
     check("(h) ⭐ CPL Pathways' HERO_PHOTOS equals hero_photos.json", same(path, want), JSON.stringify(path));
     check("(h) CPL Pathways reads the same folder", /var HERO_DIR = "library\/photos\/"/.test(pw));
     const pace = (src) => { const x = /HERO_MS = (\d+)/.exec(src); return x ? +x[1] : null; };
-    check("(h) the pace is the file's in all three",
-      pace(fs.readFileSync("library/public_library.js", "utf8")) === HERO.pace_ms && pace(fs.readFileSync("library/adopt/adopt.js", "utf8")) === HERO.pace_ms && pace(pw) === HERO.pace_ms && HERO.pace_ms === 7000);
+    const msOf = (src) => { const x = /var MS = (\d+)/.exec(src); return x ? +x[1] : null; };
+    check("(h) the pace is the file's on CPL Pathways and in the shared story hero",
+      msOf(fs.readFileSync("library/story_hero.js", "utf8")) === HERO.pace_ms && pace(pw) === HERO.pace_ms && HERO.pace_ms === 7000);
     check("(h) every photo plays on all three views it lists", HERO.photos.every((p) => same(p.plays, HERO.views.map((v) => v.id))));
   }
 
