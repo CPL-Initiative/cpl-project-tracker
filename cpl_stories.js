@@ -214,7 +214,9 @@
     // and a save on its way. Null until the view opens; a visit starts it fresh.
     order: null,
     // The one line that says the Stories sync was asked for after a save (syncSoon below); a visit starts it empty.
-    syncSaid: ""
+    syncSaid: "",
+    // Refresh now is waiting on its answer (or on the two-minute hold); the word is off until then.
+    syncBusy: false
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -528,7 +530,7 @@
   var SYNC_URL = SUPABASE_URL + "/functions/v1/stories-sync-now";
   var SYNC_MS = 60000;
   var SYNC_SAID = "The public pages update in a few minutes.";
-  var sync = { timer: null, owed: false };
+  var sync = { timer: null, owed: false, refresh: null };
   function syncSoon() {
     sync.owed = true;
     if (sync.timer) clearTimeout(sync.timer);
@@ -555,6 +557,42 @@
         }
       });
     }).catch(function () { /* the hourly sync still carries the save */ });
+  }
+  // Refresh now (Sam, 2026-12-15: "add a Manual Refresh button to the Stories page that runs the deploy"). The same ask
+  // as the one after a save, started by a press and answered in words every time: stories-sync-now dispatches the
+  // Stories sync, which commits what changed and starts the site's deploy itself. A press covers a save still waiting
+  // on its minute, so that ask is dropped. A too_soon answer says when this one starts and starts it then, once.
+  var REFRESH = "Refresh now";
+  function refreshSay(text, busy) { state.syncSaid = text; state.syncBusy = !!busy; render(); }
+  function refreshNow(retry) {
+    if (state.syncBusy && !retry) return;
+    if (!unlocked()) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock from the About menu in the header."); return; }
+    sync.owed = false;
+    if (sync.timer) { clearTimeout(sync.timer); sync.timer = null; }
+    refreshSay("Asking for a refresh of the public pages\u2026", true);
+    var failed = "The refresh could not be started from here. Saved changes still reach the public pages at the hourly Stories sync.";
+    Promise.resolve().then(function () {
+      return window.fetch(SYNC_URL, { method: "POST", headers: headers() });
+    }).then(function (res) {
+      if (!res) { refreshSay(failed); return; }
+      return res.json().then(function (j) { return j; }, function () { return null; }).then(function (j) {
+        if (res.ok && j && j.ok && j.queued) {
+          refreshSay(j.already ? "A refresh is already waiting to run. The public pages update in a few minutes."
+            : "Refresh started. The Stories sync is running and the site deploys after it; the public pages update in a few minutes.");
+          return;
+        }
+        if (res.status === 429 && j && j.reason === "too_soon") {
+          if (retry) { refreshSay("A refresh started a moment ago and is still running. Press " + REFRESH + " again in two minutes if a change is still missing."); return; }
+          var s = Math.max(1, Math.min(600, Number(j.retry_after_s) || 120));
+          refreshSay("A refresh started less than two minutes ago. This one starts in " + s + (s === 1 ? " second" : " seconds") + "; keep this tab open.", true);
+          // Its own timer: a save's minute (sync.timer) must never cancel the start this line promised.
+          sync.refresh = setTimeout(function () { sync.refresh = null; refreshNow(true); }, s * 1000);
+          return;
+        }
+        if (res.status === 401) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock from the About menu in the header."); return; }
+        refreshSay(failed);
+      });
+    }).catch(function () { refreshSay(failed); });
   }
   // The mock's rule: changing the words or picture of a published story makes it a draft until published again.
   // The college logo box is neither (2026-12-15: ticking it on 26 published stories set each back to Draft), so
@@ -1214,7 +1252,11 @@
       '<button type="button" class="cst-w" data-view="order" aria-pressed="' + (state.view === "order") + '">Order</button>' +
       '<button type="button" class="cst-w" data-act="add" aria-expanded="' + state.addOpen + '">Add a story</button>' +
       '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add photos from the deck</button>' +
-      '<input type="file" id="cst-deck-file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></div>';
+      '<input type="file" id="cst-deck-file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></div>' +
+      // Refresh now: the public pages take the saved stories without waiting for the minute after a save or the hour.
+      '<div class="cst-bar" role="group" aria-label="Public pages"><span class="cst-lbl">Public pages</span>' +
+      '<button type="button" class="cst-w" data-act="refresh" aria-describedby="cst-refresh-h"' + (state.syncBusy ? " disabled" : "") + ">" + REFRESH + "</button>" +
+      '<span class="cst-hint" id="cst-refresh-h">Runs the Stories sync and the site\u2019s deploy, so every saved change shows on the public pages in a few minutes.</span></div>';
     if (state.addOpen) {
       h += '<div class="cst-box" role="region" aria-label="Add a story"><p class="cst-hint">A blank record opens beside the list as a draft. It stays a draft until it has a photo, units, a full story and the student’s permission. Spell the name as the MAP website does first, then the story deck.</p>' +
         '<div class="cst-acts"><button type="button" class="cst-w" data-act="new">Start a new story</button><button type="button" class="cst-w" data-act="add">Close</button></div></div>';
@@ -1831,6 +1873,7 @@
     var d = state.draft;
     switch (a) {
       case "add": state.addOpen = !state.addOpen; render(); return;
+      case "refresh": refreshNow(false); return;
       case "new": startNew(); return;
       case "close": closePanel(); return;
       case "undo": state.draft = copy(state.saved || blank()); state.errs = {}; state.msg = "Edits undone."; render(); return;
