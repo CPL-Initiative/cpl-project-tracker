@@ -1,7 +1,7 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-16T03:00:25Z",
+  "_synced_at": "2026-12-16T21:08:50Z",
   "count": 31205,
   "curations": {
     "AF M10AA": {
@@ -111366,9 +111366,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1152": {
-      "unified_title": "Anatomy and Physiology for Yoga Teachers",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "keep-backfill-s819@bot",
+      "reviewed_at": "2026-11-09T14:57:00+00:00",
+      "unified_title": "Anatomy and Physiology for Yoga Teachers"
     },
     "KINE M1156": {
       "unified_title": "Introduction to Applied Kinesiology and Anatomy",
