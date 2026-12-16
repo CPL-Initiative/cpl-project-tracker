@@ -69,6 +69,9 @@ function run(hasJst) {
 }
 
 let hasCellCount = 0, noneCellCount = 0;
+// Columns a row spans, counting colspans. The fixture's totals row is a <tr>, so its cells sit right in it.
+const colSpan = (tr) => Array.from(tr.children).reduce((n, c) => n + (parseInt(c.getAttribute("colspan"), 10) || 1), 0);
+const totalsTr = (doc) => doc.querySelector("#collegeTotalsRow tr") || doc.getElementById("collegeTotalsRow");
 
 // ── With JST data present ──
 {
@@ -101,6 +104,10 @@ let hasCellCount = 0, noneCellCount = 0;
   // Total JST% = round(1002/892*100) = 112%.
   check("[has] totals show the JST% '(112%)'", /112%/.test(totals.textContent));
   hasCellCount = starRow.querySelectorAll("td").length;
+  // No District column (Sam, 2026-12-16); the fixture's header is the older page's and still carries one.
+  check("[has] the District header is removed and no row carries a District cell",
+    !doc.querySelector('th[data-sort="district"]') && !starRow.querySelector('td[title="D"]'));
+  check("[has] the totals row spans as many columns as a data row", colSpan(totalsTr(doc)) === colSpan(starRow));
 }
 
 // ── With JST data absent → graceful fallback ──
@@ -118,6 +125,7 @@ let hasCellCount = 0, noneCellCount = 0;
   check("[none] legend restored to the criteria-star text",
     /≥1 criterion/.test(doc.getElementById("caStarLegend").textContent));
   noneCellCount = noDataRow.querySelectorAll("td").length;
+  check("[none] the totals row spans as many columns as a data row", colSpan(totalsTr(doc)) === colSpan(noDataRow));
 }
 
 check("a body row has exactly one more cell with JST data than without",
