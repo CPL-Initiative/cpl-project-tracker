@@ -57,6 +57,9 @@ def trial_pages(system):
             if not (os.path.exists(txt) and os.path.exists(page)):
                 continue
             got = read.parse_page(gzip.open(page, "rt").read(), open(txt).read(), sys_, row.get("report"))
+            # A host whose heading carries its lead-in (Clovis, S821n) files its objectives after the base parse,
+            # as the read (settle_row) and a reparse do.
+            got = read.host_objectives_inline_head({**got, "report": row.get("report")}, open(txt).read())
             out.append((os.path.basename(folder), row["code"], {**got, "report": row.get("report"), "text": open(txt).read()}))
     return out
 
@@ -103,6 +106,28 @@ def _():
     miss = [(t, c) for t, c, g in pages if has_slos(g) and not g["objectives"] and read.prints_objectives(g["report"])]
     assert not miss, miss[:6]
     assert read.OBJECTIVES_BY_SYSTEM["curriqunet"]["printed"] is True
+
+
+@check("Clovis (pinned trial 48545354818): 'Objectives: <lead-in>:' on one line files the objectives under it, on that host alone")
+def _():
+    pages = {c: g for t, c, g in trial_pages("curriqunet") if t == "trial_48545354818"}
+    assert len(pages) == 5, sorted(pages)
+    # Counted by eye off the filed pages (S821n): the lines between the heading and "Student Learning Outcomes:".
+    want = {"ACCTG 19": 1, "HOSP 20": 4, "COMM 10": 9}
+    got = {c: len(pages[c]["objectives"]) for c in want}
+    assert got == want, got
+    assert all(g["objectives"] and g["objectives_heading"] == "Objectives" for g in pages.values()), \
+        [c for c, g in pages.items() if not g["objectives"]]
+    hosp = pages["HOSP 20"]
+    assert hosp["objectives"][0].startswith("Apply control systems"), hosp["objectives"][0]
+    assert hosp["objectives_lead"] == "In the process of completing this course, students will:", hosp["objectives_lead"]
+    assert not any(o.lower().startswith("student learning outcomes") for g in pages.values() for o in g["objectives"])
+    # Another host's row with the same text comes back as it was, and so does a row that already files objectives.
+    row = {"report": "https://sjcc.curriqunet.com/x", "objectives": []}
+    assert read.host_objectives_inline_head(row, hosp["text"]) is row
+    held = {"report": "https://clovis.curriqunet.com/x", "objectives": ["Kept."]}
+    assert read.host_objectives_inline_head(held, hosp["text"]) is held
+    assert read.parser_fingerprint("clovis.curriqunet.com") != read.parser_fingerprint(), "the part is not in Clovis's fingerprint"
 
 
 @check("CourseLeaf, the Coast district (pinned trial 38508460207): every page that prints SLOs also files objectives")

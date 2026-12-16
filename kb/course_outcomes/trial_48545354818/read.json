@@ -1,0 +1,249 @@
+{
+ "run": "48545354818",
+ "index": "kb/course_outline_index/index_48544664327.json",
+ "host": "https://clovis.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "clovis_community",
+ "part": 1,
+ "of": 1,
+ "wanted": 428,
+ "slice": 5,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-10T12:32:16Z",
+ "complete": true,
+ "summary": {
+  "read": 5,
+  "shapes": {
+   "paragraph": 1,
+   "list": 4
+  },
+  "status_not_200": 0,
+  "outcomes": 22
+ },
+ "rows": [
+  {
+   "code": "ACCTG 19",
+   "title": "Work Experience Education, Accounting",
+   "course_id": 1357,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1357?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1357?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4251,
+   "text_cut": false,
+   "html_chars": 651080,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Use skills and responsibilities gained in work experience that leads to a career goal in Accounting."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7afa65d8eccc4a69db8b360b2453cfe7",
+   "objectives": [
+    "Implement a planned program of Cooperative Work Education in Accounting, which includes new or expanded responsibilities or learning opportunities."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "b283221928ad49cad19e1c2c9e6c5add"
+  },
+  {
+   "code": "COMM 10",
+   "title": "Intercultural Communication",
+   "course_id": 875,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/875?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/875?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7040,
+   "text_cut": false,
+   "html_chars": 654795,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Compare and contrast perspectives between cultures.",
+    "Identify differences in verbal and nonverbal communication as they pertain to intercultural communication messages.",
+    "Apply intercultural communication skills in various cultural contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6a7a458d20c5ad42620e51fd0f2661b6",
+   "objectives": [
+    "Identify elements of common ground among diverse cultures.",
+    "Recognize barriers to effective intercultural competencies such as stereotyping, prejudice, and ethnocentrism.",
+    "Compare and contrast the contributions, perspectives, and communication strategies of Western and non-Western societies.",
+    "Discuss the diversity of thought, perceptions, and interpretations within contemporary, historical, and geographical settings.",
+    "Identify and explain the social, psychological, and contextual variables of culture and its expression.",
+    "Explain how culture influences verbal and nonverbal communication.",
+    "Identify the components of culture and communication and their interrelationship.",
+    "Recognize and articulate how core values, worldview, and communication patterns shape cultural and individual identity.",
+    "Identify and compare how important theories contribute to the studies and research within intercultural communication."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "9e5bcc2aa3619af055a6d407d6e847e3"
+  },
+  {
+   "code": "ETHNST 32",
+   "title": "A History of Mexican American People",
+   "course_id": 1399,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1399?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1399?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 17383,
+   "text_cut": false,
+   "html_chars": 667877,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Analyze, define, and critically evaluate history and explain its relationship to the human condition throughout time and geography.",
+    "Analyze and critically evaluate race, class, gender, and sexuality as they intersect with each other and with the lived historical experiences ofpeople of Mexican descent in the U.S.",
+    "Describe how resistance, social justice, and liberation as experienced by Chicanas and Chicanos are relevant to current issues (familial,communal, national, and international).",
+    "Apply theory to describe critical events in the histories, cultures, and intellectual traditions of Mexican Americans/Chicanos with an emphasis on agency and group-affirmation in their contributions to the development of U.S. society.",
+    "Critically examine and describe the various ways Anglo American mainstream society has traditionally perceived and created the imaginedMexican.",
+    "Articulate the legal, social, cultural and racial complexities of Mexican immigration.",
+    "Describe the historical, often unbalanced power dynamics between the United States and Mexico.",
+    "Complicate the traditional English foundational narrative, with an understanding that the US began on two coasts, the Western Spanish/Mexican and Eastern British.",
+    "Articulate US phenomena such as Manifest Destiny, nativism, and Anglo Americanism in relation to the Mexican American experience."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8bac629cf81aa4af588eb4ffd8a8a971",
+   "objectives": [
+    "Examine the history of Chicano/a/x Studies as an academic discipline.",
+    "Apply theory and knowledge produced by Mexican and Chicano/a/x authors to describe the histories, critical events, intellectual traditions,contributions, lived-experiences and social struggles of Mexican and Chicano/a/x people.",
+    "Compare and contrast the inter-ethnic and race relations of Mexican Americans/Chicanos with other historically defined racialized groups in theUnited States.",
+    "Assess the status, growth, demographic diversity, and the socioeconomic and political issues of Mexican American/Chicano communities in the United States.",
+    "Explain the importance of Mexican American/ Chicano/a/x racial and ethnic identity in the creation of cultural and artistic expressions with anemphasis on liberation and social justice movements.",
+    "Critically analyze the intersection of Mexican Americans/ Chicano/a/x racialization with other forms of difference affecting hierarchy andoppressionsuch as class, gender, sexuality, immigration status, national origin, religion, spirituality.",
+    "Analyze and articulate how core concepts such as race, ethnicity and white supremacy are socially and politically created and institutionalized intostructures over time and space.",
+    "Develop knowledge and understanding of critical events in the histories, cultures, and intellectual traditions of Mexican Americans/ Chicano/a/xwithan emphasis on agency and group affirmation and self-determination.",
+    "Examine indigenous voices in comparison to Western voices.",
+    "Describe the indigenous origins of Mexican society during the pre-Columbian period and articulate the cultural foundations that bind Mexican culture across millennia.",
+    "Articulate the History of the Mexican People through chronology, with a firm grasp of pivotal dates, events and people throughout time and geography.",
+    "Analyze and synthesize historical sources, including primary and secondary documents, and place them in their historical context."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "72e54653108671af85df0606be26c423"
+  },
+  {
+   "code": "HOSP 20",
+   "title": "Hospitality Cost Control",
+   "course_id": 1268,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1268?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1268?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5875,
+   "text_cut": false,
+   "html_chars": 666472,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Interpret key principles and concepts of cost control in the hospitality industry.",
+    "Apply cost control strategies to decision-making in food and beverage establishments.",
+    "Assess the profitability of a food establishment and identify areas for improved cost management.",
+    "Prepare and analyze an income statement to evaluate financial performance."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6f198b941df5b446747cfe9cf0d80942",
+   "objectives": [
+    "Apply control systems to effectively oversee purchasing, ordering, receiving, storing, issuing, and production processes.",
+    "Develop the knowledge and skills necessary to manage costs and make informed business decisions within a hospitality organization.",
+    "Analyze food and beverage sales strategies to optimize profitability and cost efficiency.",
+    "Evaluate staffing needs in food and beverage operations to balance labor costs with service quality."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "fc22cbfe416050d45d8436a608841efa"
+  },
+  {
+   "code": "OTA 1",
+   "title": "Structural Foundations and Theory of Occupational Therapy",
+   "course_id": 950,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/950?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/950?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9179,
+   "text_cut": false,
+   "html_chars": 656862,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Complete an activity analysis for evaluation, intervention, planning, and outcomes.",
+    "Summarize features of the occupational therapist and occupational therapy assistant partnership, including supervisory roles and responsibilities, as well as various capacities in which the occupational therapy assistant may practice.",
+    "Identify features of the areas of occupation, performance skills, activity demands, contexts, and client factors.",
+    "Demonstrate understanding of theory, practice models, and frames of reference for occupational therapy practice.",
+    "Demonstrate understanding of the history of occupational therapy, philosophical base, and core concepts related to various practice areas."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f6880551b12b6f7919d56a02a451f3a6",
+   "objectives": [
+    "Demonstrate knowledge of the American Occupational Therapy Association (AOTA) Occupational Therapy Code of Ethics and AOTA Standards of Practice and use them as a guide for ethical decision making in professional interactions, client interventions, employment settings, and when confronted with personal and organizational ethical conflicts (ACOTE standard B.7.1)",
+    "Understand the principles of teaching and learning in preparation for work in an academic setting (ACOTE standard B.6.6)",
+    "Demonstrate the skills to understand a scholarly report (ACOTE standard B.6.3)",
+    "Understand the difference between quantitative and qualitative research studies (ACOTE standard B.6.2)",
+    "Explain how scholarly activities and literature contribute to the development of the profession (ACOTE standard B.6.1)",
+    "Locate and demonstrate understanding of professional literature, including the quality of the source of information, to make evidence-based practice decisions in collaboration with the occupational therapist (ACOTE standard B.6.1)",
+    "Demonstrate activity analysis in areas of occupation, performance skills, performance patterns, context(s) and environments, and client factors to implement the intervention plan (ACOTE standard 3.6)",
+    "Demonstrate knowledge of and apply the interaction of occupation and activity, including areas of occupation, performance skills, performance patterns, context(s) and environments, and client factors (ACOTE standard B.3.2)",
+    "Apply knowledge of occupational therapy history, philosophical base, theory, and sociopolitical climate and their importance in meeting society’s current and future occupational needs as well as how these factors influence and are influenced by practice. (ACOTE standard B.3.1)",
+    "Define the process of theory development and its importance to occupational therapy (ACOTE standard B.2.2)",
+    "Apply scientific evidence, theories, models of practice, and frames of reference that underlie the practice of occupational therapy to guide and inform interventions for persons, groups, and populations in a variety of practice contexts and environments (ACOTE standard B.2.1)",
+    "Based on Section B of the ACOTE (Accreditation Council for Occupational Therapy Education) Standards and Interpretative Guidelines (August 2018), the student will:"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "61ebd562f9d956f94b588e1ced9c5214"
+  }
+ ],
+ "reparsed_at": "2026-12-16T10:21:29Z",
+ "reparsed_note": "The filed pages parsed again by parse_page, the read's own parser at the time of the reparse (S374: RCCD's objectives read as SLOs; S376: SDCCD's groups by college)."
+}
