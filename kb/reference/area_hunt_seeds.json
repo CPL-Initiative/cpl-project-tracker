@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 216,
+  "rows": 218,
   "by_area": {
    "exhibits": 28,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 52,
+   "courses": 54,
    "programs": 103,
    "skyview": 4,
    "library": 4,
@@ -6150,6 +6150,44 @@
    ],
    "pillar": "Collect",
    "from": "S812n night run, the 07:12Z firing, 2026-12-15 (docs/session_812_handoff.md, Night run (S812n))"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-canyons-outlines-emailed",
+   "key": "hunt-courses-canyons-outlines-emailed",
+   "kind": "outline_source",
+   "college": "College of the Canyons",
+   "rewords": "outline_source|College of the Canyons",
+   "source": "Course outlines (SLOs and objectives), asked of the college by email",
+   "reason": "Waiting on the college's reply: the CPL curator emailed the college for its course outlines around 2026-12-11 to 2026-12-12.",
+   "found_on": "2026-12-16",
+   "recheck_on": "2026-12-22",
+   "owner": "CPL curator (hunting a source)",
+   "frees": {
+    "n": 0,
+    "what": "courses (the derived row's count stands)"
+   },
+   "pillar": "Collect",
+   "from": "Sam, 2026-12-16 (Session 819); kb/reference/college_collection_paths.json"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-taft-outlines-emailed",
+   "key": "hunt-courses-taft-outlines-emailed",
+   "kind": "outline_source",
+   "college": "Taft College",
+   "rewords": "outline_source|Taft College",
+   "source": "Course outlines (SLOs and objectives), asked of the college by email",
+   "reason": "Waiting on the college's reply: the CPL curator emailed the college for its course outlines around 2026-12-11 to 2026-12-12. Taft's 2026-27 catalog, handed over 2026-12-15, feeds program outcomes only.",
+   "found_on": "2026-12-16",
+   "recheck_on": "2026-12-22",
+   "owner": "CPL curator (hunting a source)",
+   "frees": {
+    "n": 0,
+    "what": "courses (the derived row's count stands)"
+   },
+   "pillar": "Collect",
+   "from": "Sam, 2026-12-16 (Session 819); kb/reference/college_collection_paths.json"
   },
   {
    "area": "programs",

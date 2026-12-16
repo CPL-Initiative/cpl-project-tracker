@@ -1265,3 +1265,35 @@ no-subject worklist at 0), which is still to be read.
 - **A rule that mints canonical names waits on the person who assigns them.** Sam ruled on Dec 15 that the canonical CER
   title is the one he assigns; no memory row records him approving Rule 1's 68 names, so the session held the apply
   for his word (`pair-apply-held-for-sam`) and built everything up to it.
+
+
+## S819 SkyYellowlegs (2026-12-15, Sam driving): the pair report, the no-course hold, and two digests
+
+- **A digest binds an apply to its rows, so leaving rows out is a planner rule, not an exception list.** Sam asked that
+  two names with no credited course stay out; #4884 holds any row whose new canonical takes no articulation with it
+  (`NO_COURSE_HOLD`) and plans again, which moves the digest from `015194f7b30a4310` to `e0149e7c75046f47`. Report
+  both digests beside the rows each binds (#4885).
+- **A local dry run that prints the runner's digest proves the local report is the runner's rows** when the artifact
+  host (productionresultssa5.blob.core.windows.net) is blocked from sessions.
+
+## S820 SkyAvocet (2026-12-16, Sam driving): what an apply leaves behind
+
+- **An apply that moves every exhibit off a canonical title must retire that title in the same run.** The pair
+  re-point emptied five titles and left their keys in `kb/credentials.json`; three checks on `main` went red the next
+  hour. Retire means three files together: the key moves to `kb/credentials_retired.json`, a line goes in the ledger
+  `kb/unclassified_fold/retires.json`, and `kb/credential_title_moves.json` is rebuilt. Without the ledger line the
+  Exhibits review list shows the old title as a dead end (#4890).
+- **A person's save keyed by a title does not follow the exhibit to a new title.** Nine re-pointed titles carried a
+  common subject Sam saved; the new twin read its subject from its listings and differed on eight. Carry the save in
+  the apply, or as an insert-only cohort afterward (#4900).
+- **"A new key takes the row's issuer" was right for the graded split and wrong for a cert-based twin.** Scope a rule
+  to the planner rule that needs it (`keep_listing_issuer`, set by `rule_cert_twin`), and keep the undo file equal to
+  the tree it restores (#4898).
+- **A lint shard stops at its first failing step, so a red `main` can hide a second failure.** Before calling a
+  fixes-main PR done, run every test that reads a file the PR touched; #4890's own CI surfaced two the main run never
+  reached.
+- **A test that compares a committed plan to today's MAP read must allow MAP to move.** Exhibits leave MAP and
+  spellings get corrected daily; count what the plan moved, what a later apply moved and what left the map, and compare
+  spellings with spaces collapsed (#4897).
+- **A file `git ls-files` lists may be absent in CI.** `scripts/pin_status_data.sh` sets aside bot-added files; a
+  test reads only the files that exist (`tests/pages_size_guard.test.js`).
