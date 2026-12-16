@@ -1,0 +1,97 @@
+{
+ "at": "2026-12-16T18:09:09Z",
+ "run_id": "49867746236",
+ "rows": 38,
+ "by_status": {
+  "Published": 38
+ },
+ "before": 37,
+ "after": 38,
+ "changes": [
+  {
+   "k": "josias",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/josias-1797435233814.jpg",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "john-s",
+   "action": "added",
+   "fields": [
+    "college",
+    "fullName",
+    "head",
+    "k",
+    "logo",
+    "name",
+    "path",
+    "quote",
+    "src",
+    "story",
+    "units"
+   ],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/john-s-1797442156805.jpg",
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "(order)",
+   "action": "reordered",
+   "why": "the order set in the manager",
+   "order": [
+    "valencia",
+    "johnn",
+    "brody",
+    "matthewm",
+    "rocio",
+    "christian",
+    "luis",
+    "john-s",
+    "sierra",
+    "koa",
+    "ismael",
+    "randy",
+    "nadine",
+    "santiagojr",
+    "corey",
+    "april",
+    "jorge",
+    "matthewh",
+    "brandon",
+    "marth",
+    "santiagosr",
+    "garet",
+    "haley",
+    "kevin",
+    "eric",
+    "connor",
+    "david",
+    "julio",
+    "joey",
+    "darrell",
+    "josias",
+    "mauricio",
+    "perry",
+    "johnr",
+    "jason",
+    "juan",
+    "harold",
+    "doron"
+   ]
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}
