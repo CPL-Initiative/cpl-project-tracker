@@ -2343,6 +2343,12 @@ jobs:
       - name: Credential catalog issuer key, join check and retired keys
         if: matrix.shard == 4
         run: python3 tests/credential_catalog_issuer_key_test.py
+      # The nightly issuer link check (Sam, 2026-12-16): the slice rotates, every URL left for a later night is
+      # counted, a failing link keeps its line, one host is asked one request at a time, HEAD then GET, and
+      # credential-link-check.yml keeps its schedule and stages only the results file.
+      - name: Credential issuer link check, the slice and the counts
+        if: matrix.shard == 4
+        run: python3 tests/credential_link_check_test.py
       # The credential panel's training sites (Sheet 147 step 2): the overlay sync and exhibits.js
       # resolve the list against the one-trainer field by one rule; Mode A3 fills with the first site.
       - name: Credential panel training sites

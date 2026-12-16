@@ -30,6 +30,7 @@ on:
       - "Commons hand-over pickup"
       - "Course outline census"
       - "Credential catalog sync (Sierra)"
+      - "Credential issuer link check"
       - "Daily CPL Dashboard"
       - "Dependency map"
       - "Deploy Pages (lean)"
