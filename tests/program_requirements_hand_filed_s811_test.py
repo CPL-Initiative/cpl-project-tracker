@@ -12,6 +12,9 @@ Each section pins one failure mode of the S811 changes, on fixtures in a scratch
      fits, and a subtitle after a dash no longer sinks the fit; another level's heading never fits;
   7. the title lookup takes a pin where its page was read (person-settled wins);
   8. the census reads a no-closed-list program by title: its sub-cause and lever, and a found page collected.
+  9. the second batch (S819; Sam, 2026-12-16): the inventory-only programs found in their catalogs after all are filed
+     as their manifest names them, every one posts with its batch, confidence and public flag, the programs the ask
+     lists and no staged record covers are left out with their reason, and the first batch's rows keep their batch.
 
 Run from repo root: python3 tests/program_requirements_hand_filed_s811_test.py
 """
@@ -158,6 +161,92 @@ got = {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
 check("F1" in got and got["F1"].get("named_gap") == G.NCL_PAGE_FOUND and got["F1"].get("record") is False
       and got["F1"].get("found_page") == "https://t.edu/acct",
       "a program whose page the lookup found by title is collected with the gap noted: %r" % got.get("F1"))
+
+# ── 9. the second batch: the inventory-only programs found in their catalogs ─
+m2 = json.load(open(HF.manifest_path(HF.MATCHES)))
+recs2 = [r for c in m2["colleges"].values() for r in c["records"]]
+check(m2["batch"] == HF.MATCHES != HF.BATCH and not HF.check(HF.manifest_path(HF.MATCHES)),
+      "every committed record of the second batch matches its manifest")
+held2 = [r for r in recs2 if HF.NO_SUBJECT in r["flags"]]
+check(m2["records"] == len(recs2) and m2["public"] == sum(1 for r in recs2 if r["public"])
+      and m2["at_or_over_public_line"] == sum(1 for r in recs2 if r["confidence"] >= HF.PUBLIC_AT)
+      and m2["held_from_public_by_flag"] == sum(1 for r in held2 if r["confidence"] >= HF.PUBLIC_AT)
+      and all(r["public"] == (r["confidence"] >= HF.PUBLIC_AT and r not in held2) for r in recs2)
+      and m2["not_public"] == len(recs2) - m2["public"] and m2["with_outcomes"] == sum(1 for r in recs2 if r["outcomes"])
+      and not m2["refused"], "the second manifest's counts are its records' own")
+check(m2["listed"] == m2["records"] + len(m2["left_out"]) and all(x.get("why") for x in m2["left_out"]),
+      "every program the ask lists is filed or left out with its reason: %r" % ((m2["listed"], len(m2["left_out"])),))
+filed2 = {r["control_number"] for r in recs2}
+check(not [x for x in m2["left_out"] if x["control_number"] in filed2], "a program left for a person is not filed")
+check(HF.MATCHES in m2["rollback"] and "checked = false" in m2["rollback"], "the undo names this batch alone")
+first = {(s, r["control_number"]) for s, c in man["colleges"].items() for r in c["records"]}
+for slug, col in m2["colleges"].items():
+    rows, skipped = C.load_rows(col["college"])
+    keys = {r["control_number"] for r in col["records"]}
+    check(not [k for k in keys if (slug, k) in first], "%s: no record sits in both batches" % slug)
+    posted = {r["control_number"]: r for r in rows if r["control_number"] in keys}
+    check(set(posted) == keys and not [s for s in skipped if s["control_number"] in keys],
+          "%s: load_rows posts all %d records of the second batch" % (slug, len(keys)))
+    for r in col["records"]:
+        hf = (posted.get(r["control_number"]) or {}).get("checks", {}).get("hand_filed") or {}
+        check(hf == {"batch": HF.MATCHES, "confidence": r["confidence"], "public": r["public"]},
+              "%s %s: checks.hand_filed carries the second batch, confidence and public flag" % (slug, r["control_number"]))
+        check(("%s_%s" % (slug, r["control_number"]) in shown) == r["public"],
+              "%s_%s: shown on the display only when public" % (slug, r["control_number"]))
+    for p in posted.values():
+        entries = [e for b in p["record"]["blocks"] for c in b.get("courses") or []
+                   for e in [c] + list(c.get("alternatives") or [])]
+        check(all(isinstance(e, dict) and e.get("code") for e in entries),
+              "%s %s: every course and alternative is an object with a code" % (slug, p["control_number"]))
+    check(all(p["extracted_run"] == HF.BATCHES[HF.MATCHES]["extracted_run"] for p in posted.values())
+          and int(HF.BATCHES[HF.MATCHES]["extracted_run"]) < 10 ** 9, "%s: the second batch's hand run" % slug)
+    check("only=" in col["load"] and col["college"] in col["load"], "%s: the manifest names its load line" % slug)
+# The filer on a fixture: a listed program with no staged record is left out and printed; a stray record stops it.
+tmp = tempfile.mkdtemp()
+try:
+    src, dest = os.path.join(tmp, "src"), os.path.join(tmp, "dest")
+    os.makedirs(os.path.join(src, "t_college", "records"))
+    os.makedirs(os.path.join(dest, "t_college"))
+    json.dump({"college": "T College", "control_number": "00001", "title": "A", "award": "A.A. Degree",
+               "record": {"program": {"outcomes": ["x"]}, "blocks": []},
+               "staging": {"confidence": 79, "found_in_catalog_after_all": True}},
+              open(os.path.join(src, "t_college", "records", "00001.json"), "w"))
+    json.dump({"college": "T College", "control_number": "00003", "title": "C", "award": "A.S. Degree",
+               "record": {"program": {}, "blocks": [{"courses": [
+                   {"code": "PHYS 0010", "alternatives": ["0010L"]}, {"code": "MATH 1A", "alternatives": ["MATH 1AH"]}]}]},
+               "staging": {"confidence": 85, "flags": ["course_added"]}},
+              open(os.path.join(src, "t_college", "records", "00003.json"), "w"))
+    head = "college,COCI control number,title,award,status\n"
+    open(os.path.join(src, HF.BATCHES[HF.MATCHES]["summary"]), "w").write(
+        head + "T College,00001,A,A.A. Degree,staged\nT College,00002,B,A.S. Degree,not staged: needs a person\n"
+        "T College,00003,C,A.S. Degree,staged\n")
+    said = []
+    got = HF.file_batch(src, dest, log=said.append, batch=HF.MATCHES)
+    filed = json.load(open(os.path.join(dest, "t_college", "records", "00001.json")))
+    third = json.load(open(os.path.join(dest, "t_college", "records", "00003.json")))
+    alts = [a for c in third["record"]["blocks"][0]["courses"] for a in c["alternatives"]]
+    check(alts == [{"code": "0010L", "units": None, "units_max": None}, {"code": "MATH 1AH", "units": None, "units_max": None}],
+          "a bare alternative code is filed as an object: %r" % alts)
+    check(third["hand_filed"]["public"] is False and third["hand_filed"]["confidence"] == 85
+          and third["hand_filed"]["flags"] == ["course_added", HF.NO_SUBJECT] and len(third["hand_filed"]["filed_changes"]) == 2
+          and got["at_or_over_public_line"] == 1 and got["held_from_public_by_flag"] == 1
+          and any("00003" in line and "no subject" in line for line in said),
+          "a code with no subject keeps the record off the display at any confidence, flagged and printed")
+    check(got["records"] == 2 and got["public"] == 0 and got["with_outcomes"] == 1 and got["listed"] == 3
+          and [x["control_number"] for x in got["left_out"]] == ["00002"]
+          and any("00002" in line and "needs a person" in line for line in said),
+          "a listed program with no staged record is left out and printed with its reason: %r" % said)
+    check(filed["hand_filed"]["batch"] == HF.MATCHES and filed["hand_filed"]["public"] is False
+          and filed["hand_filed"]["found_in_catalog_after_all"] is True and "staging" not in filed,
+          "a record at 79 files under the public line, with the staging block's extra keys carried")
+    open(os.path.join(src, HF.BATCHES[HF.MATCHES]["summary"]), "w").write(head)
+    try:
+        HF.file_batch(src, dest, log=said.append, batch=HF.MATCHES)
+        check(False, "a staged record the list does not name stops the filing")
+    except ValueError:
+        check(True, "")
+finally:
+    shutil.rmtree(tmp)
 
 print("%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

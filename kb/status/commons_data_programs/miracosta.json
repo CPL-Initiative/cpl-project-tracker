@@ -1,15 +1,13 @@
-{"schema":1,"college":"MiraCosta College","slug":"miracosta","basis":"live","census_at":"2026-12-15 13:37Z","correction_rules":false,"programs":[
+{"schema":1,"college":"MiraCosta College","slug":"miracosta","basis":"live","census_at":"2026-12-16 04:49Z","correction_rules":false,"programs":[
 {"cn":"07865","title":"Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"21981","title":"Accounting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"05120","title":"Automotive Technology","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"21993","title":"Automotive Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"38963","title":"Basic Computer Skills","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"36273","title":"Beginning Noncredit ESL","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"14076","title":"California Smog Check Technician","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"11824","title":"Child Development Site Supervisor","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"22007","title":"Child Development Site Supervisor","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"16844","title":"Early Intervention & Inclusion","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"41617","title":"Horticulture Basics","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"05137","title":"Law Enforcement","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"22008","title":"Law Enforcement","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"30007","title":"Liberal Arts: Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
@@ -34,9 +32,8 @@
 {"cn":"39490","title":"English Fundamentals: Reading and Writing for Career Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"41612","title":"Google Apps","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"30725","title":"Liberal Arts: Business and Technology","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"40264","title":"Liberal Arts: Elementary Subject Matter Education","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"41611","title":"Office Clerk","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"17363","title":"Personal Fitness Trainer","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"17363","title":"Personal Fitness Trainer","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
 {"cn":"36442","title":"Research and Development","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"41618","title":"Teacher's Aide Training","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}

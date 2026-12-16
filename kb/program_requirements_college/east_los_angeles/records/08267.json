@@ -1,0 +1,378 @@
+{
+ "college": "East Los Angeles College",
+ "control_number": "08267",
+ "shape": "degree",
+ "title": "Licensed Vocational Nurse to Registered Nurse",
+ "award": "A.S. Degree",
+ "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=302",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware read of the owner-uploaded 2026-27 catalog PDF, two columns read separately, transcribed by hand; staged 2026-12-15; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 22,
+   "codes": [
+    "ANATOMY1",
+    "BIOLOGY20",
+    "COMMC1000",
+    "ENGLC1000",
+    "ENGLISH101Z",
+    "ESL110",
+    "HIGHERLEVELMATH(MINIMUM3SEMESTERUNITS)",
+    "MATH245",
+    "MICRO20",
+    "NURSING267",
+    "NURSING268",
+    "NURSING269",
+    "NURSING270",
+    "NURSING271",
+    "NURSING272",
+    "NURSING274",
+    "PHYSIOL1",
+    "PSYCC1000",
+    "PSYCH41",
+    "SOC1",
+    "STATC1000",
+    "STATC1000E"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    59.0,
+    64.0
+   ],
+   "stated": [
+    29.0,
+    29.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 59.0-64.0; the catalog states 29.0-29.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [
+    "Make reasonable clinical judgments by integrating the nursing process and evidence-based practice by promoting health of individuals.",
+    "Incorporate the Nursing Process, Eric Erikson’s Developmental Theory, and Maslow’s Hierarchy of Needs, the graduate nurse will care for patients, families and significant others."
+   ],
+   "why": [
+    "not in the catalog text as printed: Make reasonable clinical judgments by integrating the nursing process and eviden",
+    "not in the catalog text as printed: Incorporate the Nursing Process, Eric Erikson's Developmental Theory, and Maslow"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Licensed Vocational Nurse to Registered Nurse, Associate in Science Degree (E008267C)",
+   "measure": "units",
+   "total_units": {
+    "min": 29,
+    "max": 29
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Make reasonable clinical judgments by integrating the nursing process and evidence-based practice by promoting health of individuals.",
+    "Incorporate the Nursing Process, Eric Erikson’s Developmental Theory, and Maslow’s Hierarchy of Needs, the graduate nurse will care for patients, families and significant others."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Program prerequisites (24-26 units): Anatomy/Physiology",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANATOMY 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOLOGY 020",
+        "units": 8,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program prerequisites: statistics or math, one of",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "STAT C1000E",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "MATH 245",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "Higher level MATH (minimum 3 semester units)",
+        "units": 3,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program prerequisites: English, one of",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "ENGL C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGLISH 101Z",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "E.S.L. 110",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program prerequisites: microbiology and psychology",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MICRO 020",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Core required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 267",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 268",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 269",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 271",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 270",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 272",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 274",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261215",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261215_matches",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=302",
+  "retrieved": "2026-12-15 16:43 PT",
+  "match_confidence": 90,
+  "match_why": "the catalog prints \"Licensed Vocational Nurse to Registered Nurse, Associate in Science Degree (E008267C)\", the same control number",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "6ce18e2",
+   "folder": "handoffs/20261215/inventory-only/staged_matches",
+   "ask": "FOR_SKY.md, Ask 6",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)"
+  },
+  "staged_sha256": "23f42cdd23b3bc043e7843dfceb354325daeece7b1c7a65a4bb1021d26c0066c",
+  "parser_notes": [
+   "read by hand from the owner-uploaded 2026-27 catalog PDF, pages 302-303 (two columns read separately); the page prints \"TOTAL UNITS REQUIRED FOR MAJOR: 29\" and a degree total of 65-67 including prerequisites and general education",
+   "the Anatomy 001 + Physiology 001 pair (or Biology 020) is recorded as Anatomy 001 with Biology 020 as its alternative; Physiology 001 is listed as required alongside Anatomy 001"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
