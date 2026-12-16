@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 819,
-  "moniker": "SkyYellowlegs",
+  "session": 820,
+  "moniker": "SkyAvocet",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_820_handoff.md",
+  "handoff": "docs/session_821_handoff.md",
   "calls": [
     {
       "title": "Apply the pair re-point plan?",
@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T23:42:46Z",
+  "written_at": "2026-12-16T03:59:37Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Apply the pair plan when main prints its digest",
-    "text": "Pull request 4884 has merged. Run the pair re-point dry run on the main branch; when it prints the plan digest e0149e7c75046f47, apply with that digest, then publish with the daily build. Afterward, three re-issued listings keep ACE and State Fire Training as their issuing agency."
+    "title": "Fix the pair rule at its source",
+    "text": "The pair re-point is applied and must not be applied again. Next, change the apply so a re-point that empties a canonical title retires it, and one that creates a twin title carries the common subject a person saved."
   },
   "changes": [
+    {
+      "at": "2026-12-16T04:20:00Z",
+      "text": "Session 820 cleaned up after the pair re-point applied on Dec 15 (144 local titles under 66 new canonical names): five emptied titles retired (pull request 4890), two tests read a MAP read that moves (4897), three listings show ACE and State Fire Training as issuing agency again (4898), and nine common subjects a person saved were carried to the new titles (4900)."
+    },
     {
       "at": "2026-12-15T23:15:00Z",
       "text": "Session 819 ran the pair re-point dry run on the main branch twice (digest 015194f7b30a4310), pushed the full report to a review branch with a link on issue 4885, and opened pull request 4884, which holds any row whose new canonical name credits no course (digest e0149e7c75046f47). Nothing was applied."
