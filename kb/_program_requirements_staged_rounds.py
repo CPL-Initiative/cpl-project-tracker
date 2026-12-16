@@ -48,6 +48,9 @@ first two are the rules #4892 set for its batch, so the two batches read alike:
                       0205L") names no subject: the reader took a lecture's lab for an alternative. The record files
                       and loads with the flag course_code_without_subject and public false, whatever its confidence,
                       until the page is read again; nothing in it is corrected by hand.
+                      Sierra's (S819; Sam, 2026-12-16): kb/_program_requirements_lab_subject.py gives a lab
+                      code the subject its own catalog line prints and files the record again under its
+                      own run; filing this batch again would put the staged code back.
 
 THE LOAD runs after the merge through the established path, one dispatch a college, naming its keys:
   gh workflow run program-requirements-college.yml -f step=load -f college="<registry name>" -f only=<keys>

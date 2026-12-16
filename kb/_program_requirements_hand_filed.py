@@ -44,6 +44,9 @@ TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_fil
                       0010L") names no subject: the reader took a lecture's lab for an alternative. The record files
                       and loads with the flag course_code_without_subject and public false, whatever its confidence,
                       until the page is read again; nothing in it is corrected by hand.
+                      Sierra's (S819; Sam, 2026-12-16): kb/_program_requirements_lab_subject.py gives a lab
+                      code the subject its own catalog line prints and files the record again under its
+                      own run; filing this batch again would put the staged code back.
 
     python3 kb/_program_requirements_hand_filed.py file --from DIR [--batch NAME]   # write the records and the manifest
     python3 kb/_program_requirements_hand_filed.py --check [--batch NAME]           # the records match the manifest
