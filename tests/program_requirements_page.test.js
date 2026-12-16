@@ -83,12 +83,12 @@ function rowN(root, label) {
     !!nav && !!det0 && (nav.compareDocumentPosition(det0) & 4) !== 0);
   check("(2) the three questions are asked", ["Where is it read from?", "What does it require?", "Does it match the state's record?"]
     .every(function (q) { return text.indexOf(q) >= 0; }));
-  check("(2) the groups count over COCI's active programs", text.indexOf("active programs in COCI") >= 0);
+  check("(2) the groups count over the programs active in COCI", text.indexOf("programs active in COCI") >= 0);
   check("(3) Needs attention names the failing records and the open call, not the answered one",
     /3\s*records fail a machine check/.test(text) && text.indexOf("Keep Glendale parked?") >= 0 && text.indexOf("Answered one") < 0 ||
     (/(records fail|whose record fails) a machine check/.test(text) && text.indexOf("decision waiting on a ruling: Keep Glendale parked?") >= 0 && text.indexOf("decision waiting on a ruling: Answered one") < 0));
-  check("(3a) the failing item counts active programs, as the Commons card does (3, not the 4 records)",
-    /3\s*active programs whose record fails a machine check/.test(text) && !/4\s*records fail a machine check/.test(text), text.slice(text.indexOf("Needs attention"), text.indexOf("Needs attention")+400));
+  check("(3a) the failing item counts programs active in COCI, as the Commons card does (3, not the 4 records)",
+    /3\s*programs active in COCI whose record fails a machine check/.test(text) && !/4\s*records fail a machine check/.test(text), text.slice(text.indexOf("Needs attention"), text.indexOf("Needs attention")+400));
   check("(3a) the page names why it can differ from the Commons card", text.indexOf("the CPL Commons card counts the records committed at the last checkpoint") >= 0);
   check("(3) the next step is the status file's", text.indexOf("Read Columbia") >= 0);
   check("(3) a zero item is left out (no addenda to read)", text.indexOf("catalog addenda to read") < 0 && text.indexOf("catalog addendum to read") < 0);

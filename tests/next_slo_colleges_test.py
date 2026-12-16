@@ -50,7 +50,7 @@ def college(root, slug, name, url, codes, elumen=None):
 
 
 def live(root, by_slug, read_at="2026-12-01T21:56:57Z"):
-    """kb/status/commons_data.json's live block: slug -> (Active-program courses, SLO courses on them, objectives)."""
+    """kb/status/commons_data.json's live block: slug -> (course on a program active in COCIs, SLO courses on them, objectives)."""
     cols, lc = [], {}
     for i, (slug, (of, have, obj)) in enumerate(sorted(by_slug.items()), 1):
         cols.append({"id": i, "slug": slug, "name": slug})
@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory() as root:
 
     check("the list runs in articulation order",
           [r["articulations"] for r in rows] == sorted((r["articulations"] for r in rows), reverse=True))
-    check("a college a load receipt names, with SLOs on every Active-program course, is done",
+    check("a college a load receipt names, with SLOs on every course on a program active in COCI, is done",
           by["Loaded"]["state"] == "done", by["Loaded"])
     check("a host a load proved reads in full, no trial",
           by["Coast Two"]["state"] == "read"

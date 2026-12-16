@@ -164,18 +164,28 @@ ITEM1_ROUND_B = os.path.join(HERE, "reference", "item1_round_b_2026-12-02.json")
 # whole 2026-27 catalog, read from a hand-over of the PDF, prints neither program, so each is letter D. It is read
 # first, so its letter replaces the Nov 28 round's C, which rested on no catalog to check (kb/_calbright_catalog_s793.py).
 CALBRIGHT_ROUND = os.path.join(HERE, "reference", "programs", "calbright_catalog_round_2026-12-11.json")
-NOT_IN_CATALOG_ROUNDS = (CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
+# The inventory-only round (S819; the owner's ruling of 2026-12-16 on COBIx's check of 392 programs active in COCI with
+# no catalog page found, handoffs/20261215/inventory-only on cobix/handoff-20261215-commons-cards). Read first, so its
+# letter replaces an earlier round's B or C. D: not in the catalog, set aside (303). E: a second COCI listing of a
+# program already loaded, out of the denominator and flagged Duplicate in COCI (18). R: a probable rename, which stays
+# in the count and the gap until a person checks it (22). The 49 the catalog prints carry no letter.
+INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_only_round_2026-12-15.json")
+NOT_IN_CATALOG_ROUNDS = (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 # A round's program the current catalog does print (S811, COBIx's Dec 14 read; ARC 40545 first): it leaves the rounds,
 # so it is neither set aside nor flagged not-in-catalog. Its COCI status is never changed.
 CATALOG_PRINTS = os.path.join(HERE, "reference", "programs", "set_aside_catalog_prints_s811.json")
 NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
-                  "C": ("not_in_current_catalog_verify", 15), "D": ("coci_only_not_in_catalog", 20)}
+                  "C": ("not_in_current_catalog_verify", 15), "D": ("coci_only_not_in_catalog", 20),
+                  "E": ("duplicate_in_coci", 20), "R": ("probable_rename_verify", 30)}
 # SET ASIDE, COLLEGE TO CONFIRM (Sam, 2026-12-09, 5:31 PM PT, #4478; amends r-not-in-catalog-abc-sam-2026-11-28): the
 # surest of the rounds' programs, letters A and D, leave the gap and the outstanding count, listed apart for the
 # college to confirm (the census's set_aside block). Their COCI status is never changed. B and C stay in the gap
 # until the title-suffix fix re-runs.
 SET_ASIDE_RULING = "r-set-aside-not-in-catalog-ad-sam-2026-12-09"
-SET_ASIDE_LETTERS = ("A", "D")
+SET_ASIDE_LETTERS = ("A", "D", "E")
+# Of the set aside, the letters that are a second COCI listing of a loaded program, never a missing catalog page: they
+# leave the Offered denominator under their own label, Duplicate in COCI (kb/reference/count_labels.json).
+DUPLICATE_LETTERS = ("E",)
 SET_ASIDE_WORDS = "set aside, college to confirm"
 # THE CATALOG CHECK (Sam's calls of 2026-11-28 about 4:50 PM PT on COBIx's blocked-120 check, kb/_catalog_check_round.py):
 # EXACT adds no factor, so the record's own scores set a high bar; CLOSE is a catalog_check factor (40, and the four
@@ -197,6 +207,10 @@ FLAG_WORDS.update({
                                      "print this program, and nothing yet shows whether it still runs.",
     "coci_only_not_in_catalog": "Active on the CO curriculum inventory but not in the current college catalog: a "
                                 "read of the college's whole catalog listing found no page for this program.",
+    "duplicate_in_coci": "Duplicate in COCI: the CO curriculum inventory lists this program twice, and the other "
+                         "listing is already collected from the same catalog page.",
+    "probable_rename_verify": "Probable rename, to verify: the current catalog prints a program that looks like this "
+                              "one under another title. It stays in the count until a person checks it.",
     CLOSE_MATCH: "Close match, verify: the catalog prints a program close to this one under another title.",
     ITEM1_UNCERTAIN: "Uncertain candidate page: a title-and-award search of the college's catalog found this page "
                      "with a confidence under 85, so it may be a neighboring program's page.",

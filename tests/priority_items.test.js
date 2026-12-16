@@ -172,7 +172,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   check("(I9) ⭐ every job in the committed priority file: its readiness words agree with its owner",
     COMMITTED.length > 3 && fileBad.length === 0, fileBad.map((x) => x.id + ":" + x.owner));
   const wts = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}).filter((it) => it.rank.unit === "college")[0];
-  check("(I9) a college counts the Active-program courses per college", !wts || Math.abs(wts.rank.weight - page.M.courses.active / page.M.allColleges) < 0.01, wts && wts.rank);
+  check("(I9) a college counts the course on a program active in COCIs per college", !wts || Math.abs(wts.rank.weight - page.M.courses.active / page.M.allColleges) < 0.01, wts && wts.rank);
   /* The Curate burndown on the committed pairs holds the ratchet too (tests/commons_eta_burndown.test.js holds the rest). */
   const CB = page.M.curation && page.M.curation.burn, cbad = (CB ? CB.days : []).filter((r, i, a) => i && a[i - 1].dateN != null && r.left < a[i - 1].left && r.added === 0 && (r.dateN == null || r.dateN > a[i - 1].dateN));
   check("(I9) ⭐ Curate: no date moves later on a day when left fell and nothing was added (the committed pairs)", CB && CB.days.length > 7 && cbad.length === 0, cbad.map((r) => r.n));

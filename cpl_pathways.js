@@ -4703,8 +4703,8 @@
   }
   var STAT_SOURCE = { course_outline: "course outlines", catalog: "the catalog" };
   /* A figure opens its list on the Program Requirements tab: the List, its College filter set to the college and
-     its own filter to the figure's (S574: Program records retires into the List; Complete, an active program passing,
-     is the List's Pass the machine checks, since its rows are COCI's active programs).
+     its own filter to the figure's (S574: Program records retires into the List; Complete, a program active in COCI passing,
+     is the List's Pass the machine checks, since its rows are the programs active in COCI).
      That tab loads its own module; this one never does (it would read as reading that tab's tables).
      Loaded already, its goTo runs at once; otherwise the request waits for the tab's first activation,
      which reads it (window.CPL_PROGRAM_REQUIREMENTS_GOTO). */
@@ -4730,10 +4730,10 @@
     var parts = [];
     if (s.active) {
       parts.push([go(s.pct + "% complete", "complete"),
-        ": " + statNum(s.complete) + " of " + statNum(s.active) + " active programs" +
+        ": " + statNum(s.complete) + " of " + statNum(s.active) + " programs active in COCI" +
         (s.updated ? ", records updated " + statDay(s.updated) : "")]);
     } else {
-      parts.push(["No active programs in COCI"]);
+      parts.push(["No programs active in COCI"]);
     }
     if (s.slos) {
       var from = s.kinds.length === 1 ? STAT_SOURCE[s.kinds[0]] || s.kinds[0] : "course outlines and the catalog";

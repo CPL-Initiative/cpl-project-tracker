@@ -551,7 +551,7 @@
   var ADOPT_TEXT = "Request Adopt";
   function sheets(b) {
     var out = [];
-    out.push({ name: "1 Active Programs (COCI)", widths: [12, 34, 18, 26, 12, 12, 7, 8, 11, 13, 13, 24, 60, 22],
+    out.push({ name: "1 Programs Active in COCI", widths: [12, 34, 18, 26, 12, 12, 7, 8, 11, 13, 13, 24, 60, 22],
       headers: ["Program Control Number", "Program Title", "Award Type", "TOP Code", "CIP Code", "Program Status (COCI)", "CTE",
         "Units", "Courses Listed (Catalog)", "Courses with MAP Exhibit (non-AP/IB)", "Courses with Aligned Evidence",
         "CPL Coverage", "Possible CPL Expansion Areas", "Catalog Program Page"],
@@ -559,7 +559,7 @@
         return [p.ctrl, p.title, p.award, p.top, p.cip, p.status, p.cte, p.units, p.nCourses, p.nExisting, p.nOpp,
           p.coverage, p.expansion, L(p.page, "Open catalog page")];
       }) });
-    out.push({ name: "2 Active Courses (COCI)", widths: [12, 36, 15, 7, 10, 9, 26, 12, 16, 11, 10, 12, 30, 10, 10, 30],
+    out.push({ name: "2 Courses Active in COCI", widths: [12, 36, 15, 7, 10, 9, 26, 12, 16, 11, 10, 12, 30, 10, 10, 30],
       headers: ["Course ID", "Course Title", "CB00 Control Number", "Units", "Credit Type", "TOP Code", "Discipline Area (TOP)", "C-ID",
         "Common Course Identity (M-ID / C-ID)", "In Catalog Program Requirements", "Programs Listing It",
         "Existing CPL Coverage (MAP, non-AP/IB)", "Existing Exhibit(s)", "Statewide CR Candidates", "Peer-College CPL Exhibits",
@@ -917,7 +917,7 @@
       + card(n(count["could-adopt"]), "Could adopt", n(matches) + " statewide credit recommendations match these courses", "card", "could-adopt", courses && st.status === "could-adopt" && !st.prio)
       + card(n(pc.high), "High priority", "Courses ranked first to take to faculty", "card", "high", courses && !st.status && st.prio === "high")
       + card(n(count["has-exhibit"]), "Carry CPL now", n((b.existing || []).length) + " MAP exhibit lines, AP and IB left out", "card", "has-exhibit", courses && st.status === "has-exhibit" && !st.prio)
-      + card(n(progs.length), "Active programs", "Opens the Programs view", "card", "programs", !courses)
+      + card(n(progs.length), "Programs active in COCI", "Opens the Programs view", "card", "programs", !courses)
       + "</div></section>";
     var views = '<div class="cpo-views" role="group" aria-label="View">'
       + '<button type="button" class="cpo-word" data-act="view" data-v="courses"' + pressed(courses) + ">Courses</button>"
@@ -1014,8 +1014,8 @@
     }
     function programsHtml() {
       var shown = progs.slice(0, st.plimit);
-      return '<section aria-labelledby="cpo-h-prog"><h2 id="cpo-h-prog">Active programs</h2><p class="cpo-note">Each program\'s CPL coverage, read from the courses its catalog page lists. The link opens that page.</p>'
-        + '<div class="cpo-tbl" role="region" aria-label="Active programs" tabindex="0"><table id="cpo-prog-t"><colgroup><col style="width:32%"><col style="width:26%"><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:10%"></colgroup>'
+      return '<section aria-labelledby="cpo-h-prog"><h2 id="cpo-h-prog">Programs active in COCI</h2><p class="cpo-note">Each program\'s CPL coverage, read from the courses its catalog page lists. The link opens that page.</p>'
+        + '<div class="cpo-tbl" role="region" aria-label="Programs active in COCI" tabindex="0"><table id="cpo-prog-t"><colgroup><col style="width:32%"><col style="width:26%"><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:10%"></colgroup>'
         + '<thead><tr><th scope="col">Program</th><th scope="col">Award</th><th scope="col">Control number</th><th scope="col">TOP</th><th scope="col">CPL coverage</th><th scope="col">Catalog</th></tr></thead><tbody>'
         + shown.map(function (p) {
           return "<tr><td><b>" + e(p.title) + "</b></td><td>" + e(String(p.award || "").split(" requiring")[0]) + "</td><td>" + e(p.ctrl) + "</td><td>" + e(p.top) + "</td><td>" + e(p.coverage) + "</td><td>"

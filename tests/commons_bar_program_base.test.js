@@ -81,7 +81,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const norco = (DATA.colleges || []).filter((c) => /^Norco/.test(c.name))[0], nr = norco && LC[String(norco.id)];
   if (nr) {
     const td = panel.querySelector('tr[data-college="' + SL(norco) + '"] td:nth-of-type(1)');
-    check("(P2) ⭐ Norco College reads the live read's Active complete of Active programs", txt(td) === fmt(nr.records.active_passing) + " of " + fmt(nr.programs.active), txt(td));
+    check("(P2) ⭐ Norco College reads the live read's Active complete of programs active in COCI", txt(td) === fmt(nr.records.active_passing) + " of " + fmt(nr.programs.active), txt(td));
   }
 
   /* (P3): a college the live count does not hold falls back to the census, labeled */
@@ -98,7 +98,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const z = load("#commons/bar/programs/college/" + SL(norco));
   await z.M.boot(); await settle();
   const line = txt(z.d.querySelector("#cmf-cview-programs .cmf-cview-college-line"));
-  check("(P4) ⭐ the Programs-tab college line names its base", /\(live read, [A-Z][a-z]{2} \d{1,2}\)/.test(line) && line.indexOf(fmt(nr.records.active_passing) + " of " + fmt(nr.programs.active) + " Active programs complete") >= 0, line);
+  check("(P4) ⭐ the Programs-tab college line names its base", /\(live read, [A-Z][a-z]{2} \d{1,2}\)/.test(line) && line.indexOf(fmt(nr.records.active_passing) + " of " + fmt(nr.programs.active) + " programs active in COCI complete") >= 0, line);
 
   let bad = 0;
   results.forEach(([name, ok, why]) => { if (!ok) bad++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || why == null ? "" : "  -- " + String(why).slice(0, 300))); });

@@ -99,7 +99,7 @@
     var O = OUTLINE_BLOCK;
     if (!O) return "The courses behind a blocked course outline of record (COR) are TBA until the COR groups are read.";
     return "Course outlines of record (CORs) sit behind a sign-in, a refused page, or an unanswered curriculum-system host at " + fmt(O.colleges) + " colleges, covering "
-      + fmt(O.courses) + " of the " + fmt(O.active) + " courses in Active programs; " + (O.withOutcomes ? fmt(O.withOutcomes) + (O.withOutcomes === 1 ? " of those colleges has" : " of those colleges have") + " SLOs or objectives in our file." : "none of those colleges has an SLO or objective in our file yet.");
+      + fmt(O.courses) + " of the " + fmt(O.active) + " courses on programs active in COCI; " + (O.withOutcomes ? fmt(O.withOutcomes) + (O.withOutcomes === 1 ? " of those colleges has" : " of those colleges have") + " SLOs or objectives in our file." : "none of those colleges has an SLO or objective in our file yet.");
   }
   var NEAR_COMPLETE = 0.9;
 
@@ -118,7 +118,7 @@
     cms: "The goal is a college curriculum-system connection that makes outlines, SLOs, and objectives more accurate, complete, efficient, and current. Not connected yet.",
     cccstart: "The goal is to get major data and aggregate student population and demographic data from CCCStart (totals only, not individual students). It can also help colleges know which military students gave permission for a Joint Services Transcript request. Not connected yet.",
     sis: "The goal is a college student-system connection that eliminates double work by letting records update both ways. Not connected yet.",
-    unblockcatalogs: "Some college catalogs still cannot be read automatically: a site or firewall block at 2 colleges, a robots.txt rule at 2, and a user-agent block on the 4 Los Rios PDF catalogs. The November 13 count also holds 3 colleges whose program rules were waiting on a person that day (Los Medanos, Monterey Peninsula, and Los Angeles Valley); the team has since unparked all three. Together that was 11 colleges and 705 of the 5,751 Active programs that still lacked a passing record on November 13. Unblocking would mean a path the named reader can use, so that stalled share can be read at the same pace as the rest.",
+    unblockcatalogs: "Some college catalogs still cannot be read automatically: a site or firewall block at 2 colleges, a robots.txt rule at 2, and a user-agent block on the 4 Los Rios PDF catalogs. The November 13 count also holds 3 colleges whose program rules were waiting on a person that day (Los Medanos, Monterey Peninsula, and Los Angeles Valley); the team has since unparked all three. Together that was 11 colleges and 705 of the 5,751 programs active in COCI that still lacked a passing record on November 13. Unblocking would mean a path the named reader can use, so that stalled share can be read at the same pace as the rest.",
     get unblockoutlines() { return blockWords() + " Unblocking would mean a public COR view, or a college-granted login, so that stalled share can be read at the same pace as the rest."
       + (OUTLINE_BLOCK && OUTLINE_BLOCK.none != null ? " " + fmt(OUTLINE_BLOCK.none) + " other colleges have no COR source found yet; that is not the same as a measured login or block." : ""); },
     tworeads: "Right now COBI reads each college's course outlines once a day. Reading twice a day would collect SLOs and objectives about twice as fast. It costs very little because it doesn't use AI time.",
@@ -142,20 +142,20 @@
   var LEVERS = [
     { id: "unblockcatalogs", name: "Unblock catalogs", short: "Unblock catalogs", phase: "1", start: "now", moves: true, status: "Assumption, start now", effects: ["speed"],
       get factor() { return F(catalogFactor(), 1); },
-      get why() { return "The 705 programs behind those access holds (counted November 13) are treated as stalled" + (CATALOG_GAP > 0 ? ", " + Math.round(705 / CATALOG_GAP * 100) + "% of the " + fmt(CATALOG_GAP) + " Active programs the latest gap census counts without a passing record" : "") + ". Unblocking lets them move at the same pace as the rest, about " + catalogFactor() + " times faster overall."; },
-      get source() { return "program_source_registry catalog access, database count November 15, 2026 (census checked November 8); the latest harvest gap census (" + (CATALOG_GAP > 0 ? fmt(CATALOG_GAP) : "TBA") + " Active programs without a passing record); the Southwestern College scout of November 12, 2026 (firewall); the harvest lane's November 13 list of three colleges then waiting on a person (Los Medanos, Monterey Peninsula, and Los Angeles Valley; unparked since November 28)."; },
+      get why() { return "The 705 programs behind those access holds (counted November 13) are treated as stalled" + (CATALOG_GAP > 0 ? ", " + Math.round(705 / CATALOG_GAP * 100) + "% of the " + fmt(CATALOG_GAP) + " programs active in COCI the latest gap census counts without a passing record" : "") + ". Unblocking lets them move at the same pace as the rest, about " + catalogFactor() + " times faster overall."; },
+      get source() { return "program_source_registry catalog access, database count November 15, 2026 (census checked November 8); the latest harvest gap census (" + (CATALOG_GAP > 0 ? fmt(CATALOG_GAP) : "TBA") + " programs active in COCI without a passing record); the Southwestern College scout of November 12, 2026 (firewall); the harvest lane's November 13 list of three colleges then waiting on a person (Los Medanos, Monterey Peninsula, and Los Angeles Valley; unparked since November 28)."; },
       replaces: "Reading around site blocks, robots.txt rules, and user-agent refusals.",
       note: "This is an access assumption, not a partner feed. It moves the program-requirements date if the stalled share starts moving at the unblocked pace." },
     { id: "unblockoutlines", name: "Unblock course outlines", short: "Unblock course outlines", phase: "1", start: "now", factor: F(1, 1.09, 1.08), moves: true, status: "Assumption, start now", effects: ["speed"],
       get why() { return "The " + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.courses) : "TBA") + " courses behind a sign-in or a refused or unanswered outline system are treated as stalled. Unblocking lets them move at the same pace as the rest, about 1.09 times faster for SLOs and 1.08 times faster for objectives."; },
-      get source() { return "The COR still needed groups in kb/status/commons_data.json, from the program_source_registry course-outline fields as the course outline census filled them, and the live course counts (" + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.active) : "TBA") + " courses on Active programs). " + blockWords(); },
+      get source() { return "The COR still needed groups in kb/status/commons_data.json, from the program_source_registry course-outline fields as the course outline census filled them, and the live course counts (" + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.active) : "TBA") + " courses on programs active in COCI). " + blockWords(); },
       replaces: "Collecting SLOs and objectives only where a public course outline of record (COR) or catalog page already opens.",
       note: "This moves the SLO and objectives dates. Phase 1 moves only if one of those collections is the last to finish." },
     { id: "comis", name: "COMIS Data Mart (public)", short: "COMIS", phase: "2", start: "2027-03-01", factor: F(1.1, 1), moves: true, status: "In progress", effects: ["speed", "cost", "integrity"],
       why: "An aggregate check against the Chancellor's Office file, not a replacement for the list itself.",
       source: "Integrations registry, November 15, 2026 (#3326). The public Program Course File was loaded by hand (PR #3239); the scheduled fetch has not yet succeeded.",
       replaces: "Asking each college for its program-course lists.",
-      note: "A census written 10:04 AM PT on November 13, 2026 named 1,699 Active programs with no closed list in that file, about 30% of the gap that day. The census has not been rerun. That count is context for an assumption, not a measured time saved." },
+      note: "A census written 10:04 AM PT on November 13, 2026 named 1,699 programs active in COCI with no closed list in that file, about 30% of the gap that day. The census has not been rerun. That count is context for an assumption, not a measured time saved." },
     { id: "coci", name: "COCI full dataset (scheduled export)", short: "COCI", phase: "2", start: "2027-07-01", factor: F(1.4, 1), moves: true, status: "Not dated, the snapshot is live", effects: ["speed", "currency", "scalability"],
       why: "A complete, current course and program list, with some confirmation automated. Unit checks would still take a pass.",
       source: "Integrations registry: coci is live as a saved snapshot. The API checklist row for a scheduled course and program export is planned, with no start date.",
@@ -169,7 +169,7 @@
       why: "Program maps would help us find and check program requirements a little faster.",
       source: "API checklist: planned. An access note was drafted October 17, 2026 and is not recorded as sent. Mapper hosts refuse automated reading.",
       replaces: "Hand-collecting term-by-term program maps. Four maps are committed; 60 colleges are on the public member list copied October 21, 2026.",
-      note: "This lever would change map collection, which has no 7-day pace, so it does not move the Active program-requirements date." },
+      note: "This lever would change map collection, which has no 7-day pace, so it does not move the program-requirements date." },
     { id: "assist", name: "ASSIST", short: "ASSIST", phase: "2", start: "2027-07-01", factor: F(1, 1), moves: false, status: "Not dated", effects: ["integrity"],
       why: "This mainly adds transfer articulations alongside credit for prior learning. It is not assumed to speed the current collections.",
       source: "API checklist: planned. An institutional API key is needed and is not recorded as requested. The v2 agreed plan already moved ASSIST to Next.",
@@ -187,12 +187,12 @@
       why: "Reading outlines, SLOs, and objectives directly from the college curriculum system would be much faster than collecting them from public pages, and would help program requirements too.",
       source: "Registry: proposed. The repo records no college-level CMS connection; each college reads none known until MAP confirms which.",
       replaces: "Reading course outlines page by page, and the sign-in walls in front of outlines, SLOs, and objectives.",
-      note: "This would change SLO and objectives collection, which have no 7-day pace, so it does not move the Active program-requirements date." },
+      note: "This would change SLO and objectives collection, which have no 7-day pace, so it does not move the program-requirements date." },
     { id: "cccstart", name: "CCCStart", short: "CCCStart", phase: "3", start: "2028-07-01", factor: F(1, 1), moves: false, status: "Not connected yet", effects: ["speed"],
       why: "This mainly adds major and student-population totals (no individual students). It is not assumed to speed the current collections.",
       source: "Named for this clock on November 15, 2026. Not recorded as connected in the integrations registry (#3326).",
       replaces: "Colleges would not have a feed of which military students authorized a Joint Services Transcript request.",
-      note: "Student-level data would flow to MAP, not COBI. This would mainly speed JST requests and CPL reach, not catalog collection, so it does not move the Active program-requirements date." },
+      note: "Student-level data would flow to MAP, not COBI. This would mainly speed JST requests and CPL reach, not catalog collection, so it does not move the program-requirements date." },
     { id: "sis", name: "College SIS APIs", short: "College SIS", phase: "3", start: "2028-07-01", factor: F(1.1, 1), moves: false, status: "Not dated, not started", effects: ["governance", "scalability"],
       why: "A live student-system connection would help confirm records and cut double work.",
       source: "Registry: not started. The district profiles name each college's student information system (SIS) first.",
@@ -292,7 +292,7 @@
     return out;
   }
   /* The SLO and objective rise at each live-read day against the read before it (kb/status/commons_history.json
-     `outcomes`), in courses on Active programs, the unit of what is left. {dayN: {slo, obj, since}}. */
+     `outcomes`), in courses on programs active in COCI, the unit of what is left. {dayN: {slo, obj, since}}. */
   function outcomeRises(H) {
     var O = (H && H.outcomes) || {}, days = Object.keys(O).filter(function (d) { return Array.isArray(O[d]) && typeof O[d][0] === "number" && typeof O[d][1] === "number"; }).sort(), out = {};
     for (var i = 1; i < days.length; i++) out[dnum(days[i])] = { slo: O[days[i]][0] - O[days[i - 1]][0], obj: O[days[i]][1] - O[days[i - 1]][1], since: dnum(days[i - 1]) };
@@ -509,27 +509,27 @@
   var COLLEGE_AS_OF = "These counts are from the database count and may be a little behind the statewide total.";
   function collegeDateTip(c, mode) {
     var pace = mode === "soonest" ? "a recent faster week" : "a recent slower week";
-    if (c.r <= 0) return "All active programs at " + c.name + " are done in the database count's counts. " + COLLEGE_AS_OF;
-    if (nearComplete(c)) return "At " + c.name + ", " + fmt(c.p) + " of " + fmt(c.a) + " active programs are done (" + pctWord(c.p, c.a) + "). " + fmt(c.r) + " remain. We don't have a daily pace just for this college, so a calendar date would be an estimate from its share of statewide progress in " + pace + ". " + COLLEGE_AS_OF;
-    return "At " + c.name + ", " + fmt(c.r) + " of " + fmt(c.a) + " active programs remain. We don't have a daily pace just for this college, so this date is an estimate from its share of statewide progress in " + pace + ". " + COLLEGE_AS_OF;
+    if (c.r <= 0) return "All programs active in COCI at " + c.name + " are done in the database count's counts. " + COLLEGE_AS_OF;
+    if (nearComplete(c)) return "At " + c.name + ", " + fmt(c.p) + " of " + fmt(c.a) + " programs active in COCI are done (" + pctWord(c.p, c.a) + "). " + fmt(c.r) + " remain. We don't have a daily pace just for this college, so a calendar date would be an estimate from its share of statewide progress in " + pace + ". " + COLLEGE_AS_OF;
+    return "At " + c.name + ", " + fmt(c.r) + " of " + fmt(c.a) + " programs active in COCI remain. We don't have a daily pace just for this college, so this date is an estimate from its share of statewide progress in " + pace + ". " + COLLEGE_AS_OF;
   }
   function seriesTip(id, B, S, P, college) {
     if (college) {
       var c = college;
-      if (id === "programs") return "At " + c.name + ", " + fmt(c.p) + " of " + fmt(c.a) + " active programs are done (" + pctWord(c.p, c.a) + ", " + leftWord(c.r) + "). " + fmt(c.pl) + " of those programs have learning outcomes. We don't have a daily pace just for this college, so the finish date is an estimate from its share of statewide progress. " + COLLEGE_AS_OF;
+      if (id === "programs") return "At " + c.name + ", " + fmt(c.p) + " of " + fmt(c.a) + " programs active in COCI are done (" + pctWord(c.p, c.a) + ", " + leftWord(c.r) + "). " + fmt(c.pl) + " of those programs have learning outcomes. We don't have a daily pace just for this college, so the finish date is an estimate from its share of statewide progress. " + COLLEGE_AS_OF;
       if (id === "skills") return "Credential skills are collected statewide from issuer pages, not college by college. There is no count for this college. The bars stay statewide.";
-      var have = id === "slo" ? c.sl : c.o, label = id === "slo" ? "course SLOs" : "course objectives", counts = fmt(have) + " of " + fmt(c.c) + " courses in active programs";
+      var have = id === "slo" ? c.sl : c.o, label = id === "slo" ? "course SLOs" : "course objectives", counts = fmt(have) + " of " + fmt(c.c) + " courses on programs active in COCI";
       if (id === "slo" && c.sn) return "At " + c.name + ", the public pages are recorded as not printing SLOs, or the read is on hold. " + counts + " have an SLO in our file. " + COLLEGE_AS_OF;
       if (id === "objectives" && c.on) return "At " + c.name + ", the course outlines of record (CORs) are recorded as not printing objectives. " + counts + " have objectives in our file. " + COLLEGE_AS_OF;
       if (c.c > 0 && have >= c.c) return "At " + c.name + ", " + label + " are complete: " + counts + ". " + COLLEGE_AS_OF;
       if (!have) return "At " + c.name + ", " + label + " have not been read yet (0 of " + fmt(c.c) + " courses). We don't have an estimated date just for this college. " + COLLEGE_AS_OF;
       return "At " + c.name + ", " + counts + " have " + (id === "slo" ? "an SLO" : "objectives") + ". We don't have an estimated date just for this college. " + COLLEGE_AS_OF;
     }
-    if (id === "programs") return "These are the programs in each college catalog, the courses required for each program, and the learning outcomes for those programs. " + fmt(B.collected) + " of the " + fmt(B.target) + " active programs in current catalogs are collected (" + fmt(B.complete) + " complete, " + fmt(B.gapsNoted) + " with a gap noted or a confidence bar). The bars in this row show how many were newly collected each day.";
+    if (id === "programs") return "These are the programs in each college catalog, the courses required for each program, and the learning outcomes for those programs. " + fmt(B.collected) + " of the " + fmt(B.target) + " offered programs are collected (" + fmt(B.complete) + " complete, " + fmt(B.gapsNoted) + " with a gap noted or a confidence bar). The bars in this row show how many were newly collected each day.";
     if (id === "skills") return "These are the skills that certificate and exam issuers publish for their own credentials. The bars in this color show skills newly collected each day from those issuer pages.";
     var part = P.parts.filter(function (p) { return p.id === id; })[0], h = id === "slo" ? B.slo : B.obj;
     return (id === "slo" ? "Course SLOs are the student learning outcomes" : "Course objectives are the course objectives") + " printed on course outlines of record (CORs). We have them for " +
-      fmt(h.have) + " of " + fmt(h.universe) + " courses in active programs. The bars in this row show the courses added each day the database count runs. " +
+      fmt(h.have) + " of " + fmt(h.universe) + " courses on programs active in COCI. The bars in this row show the courses added each day the database count runs. " +
       (B.outMeasured[S.mode] ? "This uses the measured pace of " + outDays(B, S.mode) + "." : S.mode === "soonest" ? "No week is measured yet, so this uses a fixed faster estimate." : "No week is measured yet, so this uses a fixed slower estimate.") +
       (S.twoReads ? " The 2 reads/day option is on, so this assumes we read twice a day, and the date is sooner." : " Right now we read one college's outlines a day.") +
       " Estimated finish: " + (part && part.now.day != null ? longDate(part.now.day) : "pace not measured yet") + "." +
@@ -754,8 +754,8 @@
     var v = b[k], name = k === "slo" ? "Course SLOs" : "Course objectives";
     if (v == null) return name + ": no database count to compare this day with.";
     var span = b.day - b.outSince, from = span > 1 ? " since the database count of " + shortDate(b.outSince) : "";
-    if (v < 0) return name + ": " + fmt(-v) + " fewer courses on Active programs" + from + ".";
-    return name + ": " + (v ? fmt(v) + " more courses on Active programs" : "no change") + from + ".";
+    if (v < 0) return name + ": " + fmt(-v) + " fewer courses on programs active in COCI" + from + ".";
+    return name + ": " + (v ? fmt(v) + " more courses on programs active in COCI" : "no change") + from + ".";
   }
   function barLines(b, S) {
     var out = [longDate(b.day)];
@@ -770,13 +770,13 @@
   /* The 30-day bars, one row a series on one day axis, each row its own scale and unit (Sam, 2026-11-30): catalog
      programs collected (newly complete, then newly counted as collected with a gap noted or a confidence bar; a
      counting change hatched, clipped at the row's top and kept out of the pace), course SLOs and course objectives
-     (the rise in courses on Active programs since the live read before) and credential skills (the day's harvest).
+     (the rise in courses on programs active in COCI since the live read before) and credential skills (the day's harvest).
      With Show costs, each day's spend on a label band above the rows and its own line row. A table of the same counts
      sits under it for screen readers. */
   var ROWS = [
     { id: "programs", label: "Catalog programs collected" },
-    { id: "slo", label: "Course student learning outcomes (SLOs), courses on Active programs" },
-    { id: "objectives", label: "Course objectives, courses on Active programs" },
+    { id: "slo", label: "Course student learning outcomes (SLOs), courses on programs active in COCI" },
+    { id: "objectives", label: "Course objectives, courses on programs active in COCI" },
     { id: "skills", label: "Credential skills collected" }];
   function rowParts(id, b) {
     if (id === "programs") {
@@ -804,7 +804,7 @@
     var W = 640, plotH = 30, n = B.bars.length, padX = 10, slot = (W - padX * 2) / n, barW = Math.max(2, slot * 0.88);
     var wrap = el("div", { cls: "eta-chart" + (college ? " eta-dim" : "") });
     if (college) wrap.appendChild(el("p", { cls: "eta-note eta-center", text: "Statewide only — no day-by-day counts by college yet" }));
-    var box = el("div", { cls: "eta-rows", role: "img", "aria-label": "Daily counts from " + longDate(B.bars[0].day) + " to " + longDate(B.bars[n - 1].day) + ", one row each: catalog programs newly collected, course student learning outcomes (SLOs) and course objectives added on Active programs, and credential skills collected. The table under the chart gives each day's counts." });
+    var box = el("div", { cls: "eta-rows", role: "img", "aria-label": "Daily counts from " + longDate(B.bars[0].day) + " to " + longDate(B.bars[n - 1].day) + ", one row each: catalog programs newly collected, course student learning outcomes (SLOs) and course objectives added on programs active in COCI, and credential skills collected. The table under the chart gives each day's counts." });
     function daySlot(g, i) {
       g.addEventListener("mouseenter", function () { show(i); });
       g.addEventListener("click", function () { S.bar = S.bar === i ? null : i; show(S.bar); });
@@ -916,7 +916,7 @@
     sec.appendChild(sw);
     var pr = function (m) { return paceWords(B, m); };
     sec.appendChild(el("p", { cls: "eta-callout" }, [el("strong", { text: "Projections, not partner commitments. " }), S.phase === "1"
-      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of Active programs collected (" + fmt(B.collected) + ": " + fmt(B.complete) + " complete and " + fmt(B.gapsNoted) + " collected with a gap noted or a confidence bar, which count as collected), toward every Active program in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses). The bars, what is left and the pace all count collected programs, and a counting change stays out of the pace" + (B.changes ? " (" + (B.changes === 1 ? "one day" : B.changes + " days") + " in the last 7)" : "") + ": Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). " + outSentence(B) + " Colleges and partners should not read a lever as a promise."
+      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of programs active in COCI collected (" + fmt(B.collected) + ": " + fmt(B.complete) + " complete and " + fmt(B.gapsNoted) + " collected with a gap noted or a confidence bar, which count as collected), toward every program active in COCI in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses). The bars, what is left and the pace all count collected programs, and a counting change stays out of the pace" + (B.changes ? " (" + (B.changes === 1 ? "one day" : B.changes + " days") + " in the last 7)" : "") + ": Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). " + outSentence(B) + " Colleges and partners should not read a lever as a promise."
       : "Phase 2 and Phase 3 are dated only when a partner or college feed has a start date in the registry. None of those feeds is dated today, so this phase's completion is not dated."]));
     var grid = el("div", { cls: "eta-grid" });
     function cell(h, v, d, key) { grid.appendChild(el("div", { cls: "eta-cell", "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v }), d ? el("p", { cls: "eta-note", text: d }) : null])); }
@@ -928,10 +928,10 @@
       cell(late.moved ? "Latest date (projected)" : "Latest date", lbl(late), "Latest: " + paceDays(B, "latest") + " for programs, and " + rateWords(B, "latest") + ".", "latest");
       cell("Cost per collected record equivalent (CRE)", (function () { var X = creWindow(M, B.asOf); return X.per == null ? "TBA" : "$" + X.per.toFixed(2); })(), creWords(creWindow(M, B.asOf))
         + " The weights are fixed for Phase 1.", "cre");
-      cell("As of", longDate(B.asOf), "The daily count of Active programs collected, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
+      cell("As of", longDate(B.asOf), "The daily count of programs active in COCI collected, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
     } else { cell("Soonest date", "Not dated"); cell("Latest date", "Not dated"); cell("As of", "Integrations registry" + (ST.integ && ST.integ.updated ? ", " + longDate(dnum(ST.integ.updated)) : "")); }
     sec.appendChild(grid);
-    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + remaining units ÷ (7-day rise in the same units ÷ 7), rounded up to a whole day. Programs count collected programs; course SLOs and objectives count courses on Active programs." }));
+    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + remaining units ÷ (7-day rise in the same units ÷ 7), rounded up to a whole day. Programs count collected programs; course SLOs and objectives count courses on programs active in COCI." }));
     if (S.phase === "1") sec.appendChild(progress(B, M));
     sec.appendChild(datasets(B, S, P));
     sec.appendChild(levers(B, S, redraw));
@@ -941,7 +941,7 @@
         el("li", null, [el("a", { href: PLAN_URL, target: "_blank", rel: "noopener", text: "Its source, the plan the team agreed on November 11, 2026" })]),
         el("li", null, [el("a", { href: BRIEF_URL, target: "_blank", rel: "noopener", text: "The ETA clock brief (November 15, 2026)" })])])]));
     sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-real-h" }, [el("h4", { id: "eta-real-h", text: "What is real, and what is not dated" }),
-      el("p", { cls: "eta-p", text: "Real, from committed files: the Active programs collected (complete, and collected with a gap noted or a confidence bar) and their daily series, the database count's SLO, objective and course counts and their daily series (one count each day the database count runs), each college's counts, the references' counts, the integrations by status, and the credential skills by harvest day. The Soonest and Latest program dates are computed from that daily series." }),
+      el("p", { cls: "eta-p", text: "Real, from committed files: the programs active in COCI collected (complete, and collected with a gap noted or a confidence bar) and their daily series, the database count's SLO, objective and course counts and their daily series (one count each day the database count runs), each college's counts, the references' counts, the integrations by status, and the credential skills by harvest day. The Soonest and Latest program dates are computed from that daily series." }),
       el("p", { cls: "eta-p", text: "Estimates and assumptions, labeled where they appear: " + (B.outMeasured.soonest && B.outMeasured.latest ? "" : "the SLO and objectives rates where their daily count does not yet hold a measured week (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night, from reading one host's outlines a night), ") + "the stalled shares behind the two Unblock chips (counted November 13, set against the latest gap census), and every connection's factor and start date. Any date that moves when a connection is on is a projection, not a partner commitment." }),
       el("p", { cls: "eta-p", text: "Data gaps: course SLOs and objectives are counted each day the database count runs, so a day without one shows no bar and the next count's bar holds its rise; some public pages print neither, so those dates may never reach every course. No committed file has day-by-day counts by college, so the bars stay statewide when a college is selected, and a college's date uses its share of statewide progress. Credential skills have no remaining count, so they do not set the date. The account totals for AI time are pasted by hand (October 17 to November 15, 2026 so far); the reading jobs' own cost and the sessions' own figures are measured every day from the committed files, from November 17, 2026 on, and shown beside those totals, never added to them." })]));
     return sec;
@@ -959,9 +959,9 @@
     ((ST.integ && ST.integ.integrations) || []).forEach(function (x) { integ[x.status] = (integ[x.status] || 0) + 1; });
     var tiles = [
       [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "A committed program-requirements capture with records is on file for each college and continuing-education campus in the identity crosswalk."],
-      [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Programs the committed captures listed (Active, Teachout, and Approved) that pass coverage, nothing invented, and units equal or unstated. The date estimate uses the count of Active programs only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
+      [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Programs the committed captures listed (Active, Teachout, and Approved) that pass coverage, nothing invented, and units equal or unstated. The date estimate uses the count of programs active in COCI only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
       [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "Average of catalog source, program requirements passing, and the mean of student learning outcomes (SLOs) and program learning outcomes (PLOs), unread parts counting as zero, from the database count of " + liveDay(B) + "."],
-      [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Distinct courses on Active programs with an SLO, from the database count of " + liveDay(B) + "."],
+      [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Distinct courses on programs active in COCI with an SLO, from the database count of " + liveDay(B) + "."],
       [fmt(conf.strong || 0) + " strong, " + fmt(conf.partial || 0) + " partial, " + fmt(conf.limited || 0) + " limited", "Confidence", ((M && M.rule) || {}).confidence_card || ""],
       [fmt(fr.fresh) + " fresh, " + fmt(fr.recent) + " recent, " + fmt(fr.stale) + " stale", "Collection freshness", "Fresh within " + rule.fresh + " days of the file's written time, recent within " + rule.recent + ", stale after, from each capture's last read."],
       [["live", "in progress", "proposed", "not started"].map(function (k) { return fmt(integ[k] || 0) + " " + k; }).join(", "), "Integrations", "From the integrations registry."]];
@@ -980,8 +980,8 @@
       var outPace = function (k) { return B.outMeasured[S.mode] ? "Measured: " + outDays(B, S.mode) + ", about " + fmt(Math.round(B.outRate[k][S.mode])) + " a night." : "No measured week yet. A fixed estimate of about " + fmt(EST_DAILY[S.mode]) + " courses a night at the " + (S.mode === "soonest" ? "sooner" : "later") + " rate, not measured."; };
       var pp = ST.pr && ST.pr.harvest && ST.pr.harvest.parts || {}, plo = (pp.outcomes || {}).plo, cat = (pp.links || {}).catalog;
       rows = [["Program requirements, Active", fmt(B.collected) + " of " + fmt(B.target) + " collected (" + fmt(B.complete) + " complete)", "Soonest: " + paceDays(B, "soonest") + " (" + paceWords(B, "soonest") + "); Latest: " + paceDays(B, "latest") + " (" + paceWords(B, "latest") + ")", part("programs").now.day != null ? longDate(part("programs").now.day) + (part("programs").now.moved ? " (projected)" : "") : "Pace not measured yet"],
-        ["Course SLOs on Active programs", fmt(B.slo.have) + " of " + fmt(B.slo.universe), outPace("slo"), est("slo")],
-        ["Course objectives on Active programs", fmt(B.obj.have) + " of " + fmt(B.obj.universe), outPace("objectives"), est("objectives")],
+        ["Course SLOs on programs active in COCI", fmt(B.slo.have) + " of " + fmt(B.slo.universe), outPace("slo"), est("slo")],
+        ["Course objectives on programs active in COCI", fmt(B.obj.have) + " of " + fmt(B.obj.universe), outPace("objectives"), est("objectives")],
         ["Program PLOs", plo ? fmt(plo[0]) + " of " + fmt(plo[1]) : "TBA", "Pace not measured yet", "Pace not measured yet"],
         ["Catalog source", cat ? fmt(cat[0]) + " of " + fmt(cat[1]) : "TBA", cat && cat[0] >= cat[1] ? "Already complete" : "Pace not measured yet", cat && cat[0] >= cat[1] ? "Complete" : "Pace not measured yet"]];
       ((ST.refs && ST.refs.rows) || []).forEach(function (r) {
@@ -1011,7 +1011,7 @@
     row.appendChild(chip("Clear levers", null, function () { var f = freshState(); S.on = f.on; S.factors = f.factors; S.start = f.start; S.twoReads = false; S.open = null; S.catalogParts = f.catalogParts; S.outlineParts = f.outlineParts; redraw("clear"); }, { "data-eta": "clear" }));
     box.appendChild(row);
     var active = LEVERS.filter(function (l) { return S.on[l.id]; });
-    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of Active programs collected." }));
+    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of programs active in COCI collected." }));
     active.forEach(function (l) {
       box.appendChild(el("div", { cls: "eta-lever", "data-lever": l.id }, [el("h5", { text: l.name + ": " + l.status }),
         el("p", { cls: "eta-note", text: "Affects " + l.effects.join(", ") + ". " + (l.moves ? "If this lands by " + (S.start[l.id] === "now" ? longDate(B.asOf) : longDate(dnum(S.start[l.id]))) + "; a projection, not a partner commitment." : "Does not move this ETA.") }),
@@ -1052,9 +1052,9 @@
     return root;
   }
   function tbaRoot(root, M) {
-    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs collected could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
+    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of programs active in COCI collected could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
     var B = base(M, ST.pr, ST.skills);
-    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs collected holds no day with a count."]));
+    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of programs active in COCI collected holds no day with a count."]));
     return B;
   }
   function view(key, M, host) {

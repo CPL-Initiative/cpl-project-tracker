@@ -1,0 +1,25 @@
+{
+ "_what": "The one vocabulary for a program or course count (owner ask, 2026-12-15, 4:03 PM PT; cobix/handoff-20261215-commons-cards, FOR_SKY.md section (f) and count-labels-audit.md). A count never prints a bare \"Active\": it names one of these buckets. The pages read the labels through COUNT_LABELS in commons_program_records.js; tests/count_labels.test.js fails when the two disagree, when a rendered count carries a bare \"Active\", or when a progress denominator holds a flagged item. \"Duplicate in COCI\" joined on 2026-12-16 (the owner's ruling on the inventory-only programs). \"flagged\" lists the buckets a progress denominator never holds. \"Approved in COCI\" is never used: COCI has its own status named Approved, which is not Active.",
+ "labels": {
+  "coci_active": "Active in COCI",
+  "offered": "Offered",
+  "not_in_catalog": "Not in catalog",
+  "catalog_only": "Catalog only",
+  "catalog_unchecked": "Catalog not checked",
+  "duplicate_in_coci": "Duplicate in COCI"
+ },
+ "definitions": {
+  "coci_active": "on the state inventory (COCI) with status Active",
+  "offered": "Active in COCI and found in the college's current catalog",
+  "not_in_catalog": "Active in COCI but not found in the current catalog; flagged, probably inactive at the college",
+  "catalog_only": "in the current catalog but not Active in COCI; flagged",
+  "catalog_unchecked": "Active in COCI; no catalog check on file yet",
+  "duplicate_in_coci": "a second COCI listing of a program already collected; flagged, and out of the Offered count"
+ },
+ "progress_denominator": "offered",
+ "flagged": [
+  "not_in_catalog",
+  "duplicate_in_coci",
+  "catalog_only"
+ ]
+}

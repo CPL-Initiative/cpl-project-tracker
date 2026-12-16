@@ -75,6 +75,20 @@
     if (!window.CPL_PROGRAM_RECORDS) throw new Error("commons_program_records.js is not loaded");
     return window.CPL_PROGRAM_RECORDS;
   }
+  /* The one vocabulary for a program or course count (kb/reference/count_labels.json, through
+     commons_program_records.js): Active in COCI, Offered, Not in catalog, Catalog not checked. No count on this page
+     prints a bare "Active"; tests/count_labels.test.js fails when one does. */
+  function CL() { return PRG().COUNT_LABELS; }
+  /* The flagged count beside a Programs bar: never inside its denominator. */
+  function notInCatalogWords(P) { return CL().label("not_in_catalog") + ": " + fmt(P.notInCatalog || 0) + " flagged" + (P.duplicateInCoci ? ", " + CL().label("duplicate_in_coci") + ": " + fmt(P.duplicateInCoci) + " flagged" : ""); }
+  /* The second flagged count inside a sentence that subtracts the flagged from Active in COCI; empty when there is none. */
+  function duplicateMinus(P) { return P.duplicateInCoci ? " and the " + fmt(P.duplicateInCoci) + " flagged " + CL().lower("duplicate_in_coci") + " (a second listing of a program already collected)" : ""; }
+  /* The course base's catalog check, from kb/status/commons_data.json (catalog_coverage.statewide.courses_catalog_checked):
+     "Catalog checked: 19 of 118 colleges"; while the file holds no count, the label alone. */
+  function catalogCheckedWords(M) {
+    var k = (M.courses || {}).catalogChecked;
+    return k && k.colleges != null && k.of != null ? "Catalog checked: " + fmt(k.colleges) + " of " + fmt(k.of) + " colleges" : CL().label("catalog_unchecked");
+  }
   var ASKED = {
     /* The CR inventory as COBIx counted it on November 19, 2026 (#3533); the card says "as of" that day. */
     /* Sam's card goals (2026-12-02): its settled figure is dropped; settled rows come from the cr_inventory table once it
@@ -377,7 +391,7 @@
     });
     var moved = list("fresh").map(function (c) { return { slug: X.slugOf(c), name: c.name }; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
     /* Nothing loaded (the Collect bar's Outlines line): a college the live count holds with no SLOs and no objectives on
-       any course in its Active programs; null while the live count is unread, which reads TBA. */
+       any course in its programs active in COCI; null while the live count is unread, which reads TBA. */
     var L = CM.live || D.live || {}, LC = L.basis === "live" && L.state === "read" && L.colleges ? L.colleges : null;
     function none(c) { var r = LC && LC[String(c.id)], o = r && r.outcomes; return !!r && !(o && (o.slo_courses_on_active || o.objective_courses_on_active)); }
     /* Why a college has nothing loaded, and whether its reads cover only part of its outlines (Sam, 2026-12-10): the
@@ -392,7 +406,7 @@
     function partOf(c) { var r = readOf(c); return r.partial && r.partial.words ? r.partial.words : ""; }
     var nothing = LC ? CM.colleges.filter(none).map(function (c) { return { slug: X.slugOf(c), bslug: c.slug || "", name: c.name, why: why(c), why_kind: readOf(c).why || "", group: readOf(c).group || "", partial: partOf(c) }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }) : null;
     /* Each college's programs on one named base (spec 4.1, d-data-collection-two-bases-s648): the live read's Active
-       programs and Active programs with a complete record where the live count holds the college; otherwise the figure
+       programs and programs active in COCI with a complete record where the live count holds the college; otherwise the figure
        it has, labeled with its base and the day its data carries. */
     function asOf(st) { var ms = stampMs(st); return ms == null ? "date TBA" : shortDay(ptDay(ms)); }
     var liveDay = asOf(L.read_at), censusAt = (D.census_live && D.census_live.at) || "";
@@ -566,7 +580,10 @@
       catalogNeed: ((D && Array.isArray(D.colleges)) ? D.colleges : []).filter(function (c) { return c && !c.harvested; })
         .map(function (c) { return { slug: c.slug || String(c.id), college: c.name, catalog_url: c.catalog_url || "" }; }),
       coverage: COV,
-      programs: { complete: progNow ? progNow.complete : R.complete, gapsNoted: progNow ? progNow.gapsNoted : R.gapsNoted || 0, active: R.active || pr.active, target: R.target, setAside: R.setAside, tail: R.tail || 0, share: R.share,
+      programs: { complete: progNow ? progNow.complete : R.complete, gapsNoted: progNow ? progNow.gapsNoted : R.gapsNoted || 0, active: R.active || pr.active, target: R.target, setAside: R.setAside, tail: R.tail || 0,
+        /* The count labels (count_labels.json): the target is the offered programs, and the not-in-catalog set-aside is flagged beside it. */
+        notInCatalog: R.notInCatalog || 0, duplicateInCoci: R.duplicateInCoci || 0, denominatorBucket: R.denominatorBucket, flagged: R.flagged || { not_in_catalog: 0, duplicate_in_coci: 0 },
+        share: R.target > 0 ? (progNow ? progNow.complete + (progNow.gapsNoted || 0) : R.complete + (R.gapsNoted || 0)) / R.target : null,
         left: progNow ? progNow.left : R.left, from: progNow ? "census" : "headline", gain: R.gain, pace: R.pace,
         rate: R.rate, done14: R.done14, added14: R.added14, retired14: R.retired14, removed14: R.removed14, held: R.held,
         fromN: R.fromN, exact: R.exact, doneN: R.doneN, lowN: R.lowN, prevN: R.prevN,
@@ -578,6 +595,8 @@
       colleges: { collected: sw.harvested, total: sw.colleges, blocked: Math.max(0, (sw.colleges || 0) - (sw.harvested || 0)),
         ce: sw.continuing_education, districts: sw.districts, outlineLinks: reg.course_outline_link, registry: reg.row || sw.colleges, cor: corCounts(D) },
       courses: { active: pc.active_courses, slo: outcomes.slo_courses_on_active, obj: outcomes.objective_courses_on_active,
+        /* How many colleges have a catalog course list on file (kb/_catalog_coverage.py): the course base is not yet Offered. */
+        catalogChecked: (((D && D.catalog_coverage) || {}).statewide || {}).courses_catalog_checked || null,
         sloColleges: sloColleges, objColleges: objColleges, sloGrow: sloGrow, objGrow: objGrow, sloLeft: sloLeft, objLeft: objLeft,
         sloRate: sloRate, objRate: objRate, paceFromN: sw7 ? sw7.fromN : null, paceToN: sw7 ? sw7.lastN : null,
         sloDoneN: sloRate > 0 ? lastN + Math.ceil(sloLeft / sloRate) : null, objDoneN: objRate > 0 ? lastN + Math.ceil(objLeft / objRate) : null },
@@ -726,8 +745,8 @@
 
   function programsMethod(M) {
     var P = M.programs, E = M.collectEta;
-    return "Phase 1 of data collection is what COBI collects itself from public college catalogs and course outlines. Its date today is set by program records: " + fmt(P.complete) + " of " + fmt(P.active) + " Active programs are complete as of " + monthDay(M.lastN) + (P.gapsNoted ? ", and " + fmt(P.gapsNoted) + " more are collected with a gap noted or a confidence bar, which count as collected" : "") + ". The date counts collected programs: what is left and the 7-day pace share that unit, and a day a counting rule moved stays out of the pace. "
-      + "The target is every Active program in its college’s current catalog: " + fmt(P.active) + " minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm (no current catalog prints them), " + fmt(P.target + (P.tail || 0)) + (P.tail ? ". The tail is set aside from the target too and counted beside it: the " + fmt(P.tail) + " programs the gap census still lists, with no course list in the state’s file or no page found (set December 13, 2026). That leaves a target of " + fmt(P.target) + ", and " + pct1(P.share) + " of Active programs are collected, complete or with a gap noted" : "") + ", so about " + fmt(P.left) + " are left. "
+    return "Phase 1 of data collection is what COBI collects itself from public college catalogs and course outlines. Its date today is set by program records: " + fmt(P.complete) + " of " + fmt(P.active) + " programs active in COCI are complete as of " + monthDay(M.lastN) + (P.gapsNoted ? ", and " + fmt(P.gapsNoted) + " more are collected with a gap noted or a confidence bar, which count as collected" : "") + ". The date counts collected programs: what is left and the 7-day pace share that unit, and a day a counting rule moved stays out of the pace. "
+      + "The target is every offered program: " + fmt(P.active) + " " + CL().lower("coci_active") + " minus the " + fmt(P.notInCatalog || 0) + " flagged " + CL().lower("not_in_catalog") + " (set aside for the college to confirm; no current catalog prints them)" + duplicateMinus(P) + ", " + fmt(P.target) + ". " + pct1(P.share) + " of offered programs are collected, complete or with a gap noted, so about " + fmt(P.left) + " are left (ruling, December 15, 2026: progress counts against offered programs, so the programs still to pass stay in the count). "
       + (P.gain == null ? "The daily count holds no week to measure a pace from. "
         : fmt(P.gain) + " more were collected from " + monthDay(P.fromN) + " to " + monthDay(M.lastN) + " (about " + fmt(Math.round(P.pace)) + " a day), counted on " + E.counted + " of those 7 days. ")
       + (P.done14 == null ? "" : "The date reads the last 14 days instead: " + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added to the target and " + fmt(P.removed14 || 0) + " set aside from it, so new scope shows as added and never as slipping work. ")
@@ -774,9 +793,10 @@
        is 11px with shorter wording before an ellipsis. Full words stay as screen-reader text and in the sidebars. */
     var P = M.programs, E = M.collectEta, Q = M.curation;
     function sd(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
-    var colFull = P.left === 0 && P.tail ? "Programs are at their target: " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.active) + " Active programs collected (" + pct1(P.share) + "), complete or with a gap noted; the tail of " + fmt(P.tail) + " is set aside."
-      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate (" + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added)."
-      : E.why === "pace" ? "TBA: no Active program was collected in the last 14 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.";
+    var colCount = "Programs: " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " " + CL().of("offered", "programs") + " collected (" + pct1(P.share) + "). " + notInCatalogWords(P) + ". " + CL().label("coci_active") + ": " + fmt(P.active) + ". ";
+    var colFull = colCount + (P.left <= 0 ? "Every offered program is collected, complete or with a gap noted."
+      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " " + CL().of("offered", "programs") + " left at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate (" + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added)."
+      : E.why === "pace" ? "TBA: no offered program was collected in the last 14 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.");
     var undated = (Q.undated || []).map(function (r) { return r.name; }).join(", ");
     var curFull = Q.day != null ? (Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day." : "Every reference is complete.")
       : Q.why === "file" ? "TBA: the daily series of the Commons references could not be read." : Q.why === "days" ? "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."
@@ -869,10 +889,10 @@
           td(E.doneN == null ? "TBA" : sd(E.doneN), "cmf-eta-cell")]),
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ SLOs", function () { cc._open && cc._open("courses"); })]), el("td", null, [spark(TW.map(function (q) { return q.slo; }))]),
           td(lastP.slo == null ? "" : "+" + fmt(lastP.slo)), td(M.slo7 && M.slo7.pace != null ? r(M.slo7.pace) + "/d" : ""), td(sloTrend == null ? "" : r(sloTrend) + "/d"), td(sloNeed == null ? "" : r(sloNeed) + "/d"), td(Co.sloLeft == null ? "" : fmt(Co.sloLeft)),
-          el("td", null, Co.active > 0 && Co.slo != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.slo) + " of " + fmt(Co.active) + " courses in Active programs have SLOs" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.slo / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.slo / Co.active * 100) + "%"])] : []), td(sloEta == null ? "" : sd(sloEta), "cmf-eta-cell")]),
+          el("td", null, Co.active > 0 && Co.slo != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.slo) + " of " + fmt(Co.active) + " courses on programs active in COCI have SLOs" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.slo / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.slo / Co.active * 100) + "%"])] : []), td(sloEta == null ? "" : sd(sloEta), "cmf-eta-cell")]),
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ objectives", cc._open ? function () { cc._open("objectives"); } : null)]), el("td", null, [spark(TW.map(function (q) { return q.obj; }))]),
           td(lastP.obj == null ? "" : "+" + fmt(lastP.obj)), td(objB && objB.done7 != null ? r(objB.done7 / 7) + "/d" : ""), td(""), td(objNeed == null ? "" : r(objNeed) + "/d"), td(Co.objLeft == null ? "" : fmt(Co.objLeft)),
-          el("td", null, Co.active > 0 && Co.obj != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.obj) + " of " + fmt(Co.active) + " courses in Active programs have objectives" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.obj / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.obj / Co.active * 100) + "%"])] : []), td(objEta == null ? "" : sd(objEta), "cmf-eta-cell")]),
+          el("td", null, Co.active > 0 && Co.obj != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.obj) + " of " + fmt(Co.active) + " courses on programs active in COCI have objectives" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.obj / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.obj / Co.active * 100) + "%"])] : []), td(objEta == null ? "" : sd(objEta), "cmf-eta-cell")]),
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Curate ETA", function () { qc._open && qc._open("items"); })]), el("td", null, [spark((Q.days || []).map(function (d) { return d.v; }), qs.axMax)]),
           td(qs.last == null ? "" : fmt(qs.last) + (qs.lastBar ? "*" : "")), td(QC.p7 == null ? "" : r(QC.p7) + "/d"), td(qs.trendNow == null ? "" : r(qs.trendNow) + "/d"), td(QC.need == null ? "TBA" : r(QC.need) + "/d"), td(QC.left == null ? "" : fmt(QC.left)), el("td", null, bar(curShare, fmt(curSet) + " of " + fmt(curOf) + " settled across the four references")), td(QC.dateN == null ? "TBA" : sd(QC.dateN), "cmf-eta-cell")])
       ])]);
@@ -999,7 +1019,7 @@
   function chart(M) {
     /* (Sam, 2026-11-29): two solid lines on one programs-a-day axis, projected to the Data Collection date.
        Programs: the day's rise in complete, plus named-gap programs on the day a census first listed them, plus the
-       programs a later rule day collected (asterisked above the ordinary scale, out of the pace and the trend). Courses: the day's rise in courses with SLOs on Active programs, drawn at 10 courses to 1 program.
+       programs a later rule day collected (asterisked above the ordinary scale, out of the pace and the trend). Courses: the day's rise in courses with SLOs on programs active in COCI, drawn at 10 courses to 1 program.
        No bars, no cost panel. */
     var D = M.two, h = D.length, E = M.collectEta, P = M.programs, need = M.needPace, T = trendOf(D.map(function (d) { return { v: d.vp }; }));
     var F = E.doneN != null && E.doneN > M.lastN ? E.doneN - M.lastN : 0, N = h + F, W = 600, H1 = 120;
@@ -1143,7 +1163,7 @@
         heads = ["Day", "Drawn", "Complete", "Named gap"].concat(barDays.length ? ["Bar rule"] : []);
         rowsOf = hist(function (q) { return [q.v == null ? "no count" : fmt(q.v), fmt(q.complete), fmt(q.named)].concat(barDays.length ? [q.bar ? fmt(q.bar) : ""] : []); });
       } else if (key === "courses") {
-        paras = ["Thin solid line, open diamonds. The rise in courses with SLOs on Active programs, drawn at 10 courses to 1 program. The objective-course rise is beside it. No course date."];
+        paras = ["Thin solid line, open diamonds. The rise in courses with SLOs on programs active in COCI, drawn at 10 courses to 1 program. The objective-course rise is beside it. No course date."];
         if (r) day = day.concat([["SLO courses rose", r.slo == null ? "no count" : fmt(r.slo)], ["Drawn at", r.cv == null ? "" : fmt(Math.round(r.cv * 10) / 10)], ["Objective courses rose", r.obj == null ? "no count" : fmt(r.obj)]]);
         heads = ["Day", "SLO", "Objective"];
         rowsOf = hist(function (q) { return [q.slo == null ? "no count" : fmt(q.slo), q.obj == null ? "no count" : fmt(q.obj)]; });
@@ -1151,7 +1171,7 @@
       } else if (key === "objectives") {
         /* The objectives row's view (S813, #4834's follow-up): the same daily rise the SLO view carries, read for
            objectives. It is not drawn on the chart; the table holds it. */
-        paras = ["The rise in courses with course objectives on Active programs, each day. It is not drawn on the chart; the table holds it. The SLO-course rise is beside it."];
+        paras = ["The rise in courses with course objectives on programs active in COCI, each day. It is not drawn on the chart; the table holds it. The SLO-course rise is beside it."];
         if (r) day = day.concat([["Objective courses rose", r.obj == null ? "no count" : fmt(r.obj)], ["SLO courses rose", r.slo == null ? "no count" : fmt(r.slo)]]);
         heads = ["Day", "Objective", "SLO"];
         rowsOf = hist(function (q) { return [q.obj == null ? "no count" : fmt(q.obj), q.slo == null ? "no count" : fmt(q.slo)]; });
@@ -1200,7 +1220,7 @@
       el("thead", null, [el("tr", null, heads.map(function (t) { return el("th", { scope: "col", text: t }); }))]),
       el("tbody", null, rows)]);
     var FIG = el("figure", { cls: "cmf-chart" }, [
-      el("figcaption", { cls: "cmf-sr", text: "Programs collected each day, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + ": the rise in complete, plus programs collected with a named gap on the day a census first listed them, not the day the total began counting them. " + (barDays.length ? "* On " + barDays.map(function (r) { return shortDay(r.n); }).join(", ") + " the line stops at the ordinary scale: " + barDays.map(function (r) { return fmt(r.bar); }).join(", ") + " more programs were collected that day when the confidence-bar rule began counting them (the no-hard-gates rule of November 28); a rule-change day stays out of the pace, the trend and the date." : "") + " Courses with SLOs on Active programs are drawn at 10 to 1 so they do not dwarf programs; the rise in courses with objectives is in the table. Issuer skills are not on this chart. The graph continues to the estimated date: the solid lines end " + (lastFresh ? "today" : "on " + longDate(nOf(h - 1)) + ", the last census day") + ", dashed is the pace the date needs, dotted is the 30-day trend, and dash-dot is the last 7 days’ pace." }),
+      el("figcaption", { cls: "cmf-sr", text: "Programs collected each day, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + ": the rise in complete, plus programs collected with a named gap on the day a census first listed them, not the day the total began counting them. " + (barDays.length ? "* On " + barDays.map(function (r) { return shortDay(r.n); }).join(", ") + " the line stops at the ordinary scale: " + barDays.map(function (r) { return fmt(r.bar); }).join(", ") + " more programs were collected that day when the confidence-bar rule began counting them (the no-hard-gates rule of November 28); a rule-change day stays out of the pace, the trend and the date." : "") + " Courses with SLOs on programs active in COCI are drawn at 10 to 1 so they do not dwarf programs; the rise in courses with objectives is in the table. Issuer skills are not on this chart. The graph continues to the estimated date: the solid lines end " + (lastFresh ? "today" : "on " + longDate(nOf(h - 1)) + ", the last census day") + ", dashed is the pace the date needs, dotted is the 30-day trend, and dash-dot is the last 7 days’ pace." }),
       plots, readout, legend,
       el("details", { cls: "cmf-tablefold" }, [el("summary", { text: "Daily figures table" }),
         el("div", { cls: "cmf-tablewrap", role: "region", "aria-label": "Daily figures table", tabindex: "0" }, [table])])
@@ -1770,7 +1790,7 @@
         + fmt(corT.ask) + " you'll ask; a hand-over clears a row",
       counted: "COR still needed, its No COR source found yet group (kb/status/commons_data.json cor_needed.groups, kb/_cor_still_needed.py), with the hunt-or-ask rulings (kb/reference/cor_source_rulings.json, and kb_curation field cor_source_ruling read live)",
       first: corT.wait.length ? corT.wait[0] + (corT.wait.length > 1 ? ", then " + plural(corT.wait.length - 1, "more college", "more colleges") + " with no ruling yet." : ".")
-        : cor.none - corT.hunt - corT.ask > 0 ? "The whole group; the view lists each college with its courses in Active programs."
+        : cor.none - corT.hunt - corT.ask > 0 ? "The whole group; the view lists each college with its courses on programs active in COCI."
         : "No new card: every college here has your ruling, so the work is COBI's hunt or a hand-over.",
       rule: "Which colleges you will ask yourself, and which COBI should keep hunting.",
       holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.",
@@ -1790,7 +1810,7 @@
       var firstL = noL || stuckL;
       add({ key: "stuck", pillar: "Collect", n: SP ? SP.active.length : noN, to: noL ? "#commons/bar/outlines" : "#collect/outlines_stuck", name: "Colleges with no course outlines loaded",
         metric: (SP ? fmt(SP.active.length) + " await your call; " + fmt(noN - SP.active.length) + " more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, " : "")
-          + plural(noN, "college", "colleges") + " with no SLOs and no objectives on any Active-program course; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
+          + plural(noN, "college", "colleges") + " with no SLOs and no objectives on any course on a program active in COCI; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
           + (fixes.length ? " (" + fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + " " + k; }).join("; ") + (fixes.length > 4 ? "; " + fmt(fixes.length - 4) + " other reasons" : "") + ")" : ""),
         counted: "College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run)",
         first: (SP ? SP.active : firstL).slice(0, 3).map(function (c) { return c.name + (SP && c.why ? " (" + c.why + ")" : ""); }).join(", ") + ((SP ? SP.active : firstL).length > 3 ? ", and " + fmt((SP ? SP.active : firstL).length - 3) + " more on the view." : "."),
@@ -1831,13 +1851,13 @@
         recheck: und[0] || JOB_RECHECK, x: 0,
         cobiLine: fmt(miss) + " catalog data items still to collect" });
     }
-    if (P.left > 0) add({ key: "programs", pillar: "Collect", n: P.left, to: "#program-requirements/list", name: "Active programs not collected yet",
-      metric: fmt(P.left) + " of " + fmt(P.target) + " Active programs",
-      counted: "the Programs card: kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " collected (complete, or with a gap noted), the " + fmt(P.setAside || 0) + " set aside, college to confirm, and the tail of " + fmt(P.tail || 0) + " left out (rulings, 2026-12-13 and 2026-12-09)",
+    if (P.left > 0) add({ key: "programs", pillar: "Collect", n: P.left, to: "#program-requirements/list", name: "Offered programs not collected yet",
+      metric: fmt(P.left) + " of " + fmt(P.target) + " " + CL().of("offered", "programs") + "; " + notInCatalogWords(P),
+      counted: "the Programs card: kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " offered programs collected (complete, or with a gap noted); the " + fmt(P.notInCatalog || 0) + " flagged not in catalog (set aside, college to confirm)" + duplicateMinus(P) + " are left out (rulings, 2026-12-15 and 2026-12-09)",
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
       rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
       x: P.round ? P.round.items.filter(function (k) { return !jobRuled("programs", P.round.key + "|" + k); }).length : undefined,
-      cobiLine: P.round ? fmt(P.left) + " of " + fmt(P.target) + " Active programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
+      cobiLine: P.round ? fmt(P.left) + " of " + fmt(P.target) + " offered programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
     if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
       metric: plural(C.top.n, "college", "colleges"),
       counted: "College Data Collection's lever filter (commons_data.js over kb/status/commons_data.json)",
@@ -3995,7 +4015,7 @@
     }
     movedKids.push(".");
     return { checks: [
-        { ref: "cdc-catalogs", name: "Colleges with every Active program collected (College Data Collection)", fig: figOf(C.catalogs.done, " of " + fmt(C.all) + " done"), meter: meterOf(C.catalogs.done, C.all, "colleges and campuses done"),
+        { ref: "cdc-catalogs", name: "Colleges with every offered program collected (College Data Collection)", fig: figOf(C.catalogs.done, " of " + fmt(C.all) + " done"), meter: meterOf(C.catalogs.done, C.all, "colleges and campuses done"),
           extra: [el("ul", { cls: "cmf-cdc-lines" }, [line("Catalogs (programs, PLOs, course requirements)", C.catalogs, "catalogs", C.catalogsEta, "the program-records date reads TBA")]),
             stuckLine("Catalogs", C.catalogs),
             p(C.top ? ["Top fix: " + C.top.what + ", reaching ", a("#collect/fix_" + C.top.key, plural(C.top.n, "college", "colleges")), "."] : ["Top fix: TBA."], "cmf-topfix"),
@@ -4009,7 +4029,7 @@
           extra: [el("ul", { cls: "cmf-cdc-lines" }, [el("li", { "data-dataset": "credentials" }, [el("strong", { text: "Credentials (issuer, skills): " }), "TBA, since the College Data Collection file holds no credential count by college. ETA: TBA."])])],
           next: "a count of credentials by college for this line.",
           act: [["The credential list", "#exhibits/list"]] }],
-      method: [p(["Each College Data Collection count is that tab’s own list, so a count and the list it opens agree. Catalogs are done when every Active program at the college is collected (the gap census lists none left), and stuck when no catalog is collected or the scout found the catalog blocked. Course outlines are done when SLOs and objectives sit on every course in the college’s Active programs, and stuck when nothing is loaded and no read can run: the SLO read has nothing to read or is paused, or the nightly scheduler has no read to run there; the reason beside each college is the file’s own. "
+      method: [p(["Each College Data Collection count is that tab’s own list, so a count and the list it opens agree. Catalogs are done when every offered program at the college is collected (the gap census lists none left), and stuck when no catalog is collected or the scout found the catalog blocked. Course outlines are done when SLOs and objectives sit on every course in the college’s programs active in COCI, and stuck when nothing is loaded and no read can run: the SLO read has nothing to read or is paused, or the nightly scheduler has no read to run there; the reason beside each college is the file’s own. "
         + "The top fix is the one, of the fixes the file names for programs still to pass, that reaches the most colleges. A college moved this week when its catalog was collected within the last 7 days. "
         + "A stuck college waits on a person or on a fix to our reader; the line under the counts names which, college by college. "
         + "The file counts " + fmt(C.all) + " colleges and continuing-education campuses"
@@ -4029,7 +4049,7 @@
       return el("section", { cls: "cmf-phase", "aria-labelledby": "cmf-ph-" + h.slice(6, 7) }, [el("h4", { id: "cmf-ph-" + h.slice(6, 7), text: h }), p([sub], "cmf-phase-sub"), dl]);
     }
     var refsLeft = Q.refs.filter(function (r) { return !r.done; }).map(function (r) { return fmt(r.remaining) + " " + r.name; });
-    var left1 = "About " + fmt(P.left) + " Active programs; SLOs on " + fmt(Co.sloLeft) + " and objectives on " + fmt(Co.objLeft) + " courses in Active programs; "
+    var left1 = "About " + fmt(P.left) + " offered programs; SLOs on " + fmt(Co.sloLeft) + " and objectives on " + fmt(Co.objLeft) + " courses on programs active in COCI; "
       + (Q.refs.length ? (refsLeft.length ? refsLeft.join(", ") + " to curate" : "every common reference curated") : "the references' remaining work TBA")
       + "; a remaining count of issuer-published skills is TBA.";
     var grid = el("div", { cls: "cmf-phases" }, [
@@ -4122,16 +4142,16 @@
     /* kb/status/commons_data.json statewide: colleges with a saved catalog read */
     catalogs_collected: function (M) { var C = M.colleges || {}; return C.collected == null ? null : { n: C.collected, of: C.total, words: "colleges", href: "#collect" }; },
     /* College Data Collection's own list (commons_data.js over kb/status/commons_data.json): every program in the count passes */
-    catalogs_read_in_full: function (M) { return M.cdc ? { n: M.cdc.catalogs.done, of: M.cdc.all, words: "colleges and campuses with every Active program collected", href: "#collect/catalogs_done" } : null; },
+    catalogs_read_in_full: function (M) { return M.cdc ? { n: M.cdc.catalogs.done, of: M.cdc.all, words: "colleges and campuses with every offered program collected", href: "#collect/catalogs_done" } : null; },
     catalogs_blocked: function (M) { var C = M.colleges || {}; return C.blocked == null ? null : { n: C.blocked, words: C.blocked === 1 ? "college" : "colleges", href: "#collect/unread" }; },
     /* COR still needed (kb/status/commons_data.json cor_needed.groups) */
     outline_sources: function (M) { var C = (M.colleges || {}).cor; return C ? { n: C.known, of: C.total, words: "colleges", href: "#collect/outlines-blocked" } : null; },
     /* kb/status/program-requirements.json headline, through commons_program_records.js: the target leaves out the programs set aside, college to confirm */
-    programs_collected: function (M) { var P = M.programs || {}; return P.target == null ? null : { n: P.complete + (P.gapsNoted || 0), of: P.target, words: "Active programs in current catalogs", href: "#program-requirements/list" }; },
-    programs_neither: function (M) { var P = M.programs || {}; return P.left == null ? null : { n: P.left, of: P.target, words: "Active programs in current catalogs", href: "#program-requirements/list" }; },
+    programs_collected: function (M) { var P = M.programs || {}; return P.target == null ? null : { n: P.complete + (P.gapsNoted || 0), of: P.target, words: CL().of("offered", "programs"), href: "#program-requirements/list", bucket: P.denominatorBucket, flagged: P.flagged, tail: "; " + notInCatalogWords(P) }; },
+    programs_neither: function (M) { var P = M.programs || {}; return P.left == null ? null : { n: P.left, of: P.target, words: CL().of("offered", "programs"), href: "#program-requirements/list", bucket: P.denominatorBucket, flagged: P.flagged }; },
     /* kb/status/commons_data.json live: course SLO and objective counts on courses in Active programs */
-    slo_courses: function (M) { var C = M.courses || {}; return C.slo == null ? null : { n: C.slo, of: C.active, words: "courses in Active programs", href: "#coci-lookup/courses/common" }; },
-    objective_courses: function (M) { var C = M.courses || {}; return C.obj == null ? null : { n: C.obj, of: C.active, words: "courses in Active programs", href: "#coci-lookup/courses/common" }; },
+    slo_courses: function (M) { var C = M.courses || {}; return C.slo == null ? null : { n: C.slo, of: C.active, words: CL().coursesOn, href: "#coci-lookup/courses/common", bucket: "catalog_unchecked", checked: C.catalogChecked || null, tail: "; " + catalogCheckedWords(M) }; },
+    objective_courses: function (M) { var C = M.courses || {}; return C.obj == null ? null : { n: C.obj, of: C.active, words: CL().coursesOn, href: "#coci-lookup/courses/common", bucket: "catalog_unchecked", checked: C.catalogChecked || null }; },
     /* kb/status/collect_hunts.json: the outline hunt rows, each with its reason, owner and recheck date */
     course_hunt_rows: function (M) { var H = huntRows(M, "outline_"); return H ? { n: H.rows, words: H.rows === 1 ? "row" : "rows", href: "#collect/hunts", tail: ", covering " + plural(H.frees, "course", "courses") } : null; },
     /* kb/status/local_subject_titles.json with the saves on top (commons_subjects.js) */
@@ -4216,7 +4236,7 @@
         sub: CVs ? ["Course outline items (course SLOs and objectives): " + fmt(CVs.outlines.collected) + " of " + fmt(CVs.outlines.needed) + " (" + Math.round(pct(CVs.outlines.collected, CVs.outlines.needed)) + "%)",
             "#commons/bar/catalogs", "; all four pooled " + fmt(CV.collected) + " of " + fmt(CV.needed) + " (" + Math.round(pct(CV.collected, CV.needed)) + "%); " + COVERAGE_FIELDS.map(function (f) { var x = CV.fields[f[0]] || {}; return f[1].charAt(0).toLowerCase() + f[1].slice(1) + " " + fmt(x.collected) + " of " + fmt(x.needed) + (f[0] === "programs" && x.tail ? " (the tail of " + fmt(x.tail) + " set aside)" : ""); }).join(", ")
               + "; " + fmt(CV.connected) + " of " + fmt(CV.colleges) + " colleges with a saved catalog read"]
-          : ["About " + fmt(P.left) + " Active programs still to finish", "#program-requirements/list"],
+          : ["About " + fmt(P.left) + " offered programs still to finish", "#program-requirements/list"],
         after: CVs ? [meter(pct(CVs.catalog.collected, CVs.catalog.needed), fmt(CVs.catalog.collected) + " of " + fmt(CVs.catalog.needed) + " catalog items collected, " + Math.round(pct(CVs.catalog.collected, CVs.catalog.needed)) + " percent"),
           meter(pct(CVs.outlines.collected, CVs.outlines.needed), fmt(CVs.outlines.collected) + " of " + fmt(CVs.outlines.needed) + " course outline items collected, " + Math.round(pct(CVs.outlines.collected, CVs.outlines.needed)) + " percent")] : null,
         defs: [["Why", "each college’s catalog is the source of its program records: how each course counts toward the award, the program total and the catalog year."],
@@ -4225,7 +4245,7 @@
         stages: { Collect: [
           { ref: "catalog", name: "A collected catalog at every college", fig: figOf(Cl.collected, " of " + fmt(Cl.total) + " colleges"), meter: meterOf(Cl.collected, Cl.total, "colleges"),
             line: [fmt(Cl.collected) + " means we have read each college’s catalog and have saved a read of its ", a("#program-requirements/list", "program requirements"),
-              ", at least once. Catalog blocked: " + fmt(Cl.blocked) + ". " + (P.left > 0 ? "Still missing: about " + fmt(P.left) + " Active programs in current catalogs left to finish (every college still has some). "
+              ", at least once. Catalog blocked: " + fmt(Cl.blocked) + ". " + (P.left > 0 ? "Still missing: about " + fmt(P.left) + " offered programs left to finish (every college still has some). "
                 : "Programs are at their target: none left to finish" + (P.tail ? ", the tail of " + fmt(P.tail) + " set aside" : "") + ". ")
               + (M.oldCatalogs.length ? M.oldCatalogs.map(function (c) { return c.name + "’s saved catalog read is still from the " + c.year.replace("-", "–") + " catalog"; }).join("; ") + ", and " + (M.oldCatalogs.length === 1 ? "it needs" : "they need") + " a re-read for " + M.newestYear.replace("-", "–") + "."
                 : "Every saved catalog read is from the " + (M.newestYear ? M.newestYear.replace("-", "–") + " " : "newest ") + "catalog.")],
@@ -4234,40 +4254,40 @@
           { ref: "outline", name: "A COR source at every college", fig: figOf(corKnown, " of " + fmt(corOf) + " colleges"), meter: meterOf(corKnown, corOf, "colleges"),
             line: ["A COR carries the course’s student learning outcomes and objectives; the ", onPage("courses-data", "Courses data"), " card counts them. A source is known when its SLOs are on file, a link is in the registry, or a route is named on COR still needed."],
             act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }].concat(CDC.checks) },
-        method: (CV ? [p(["The headline pools four fields, every item statewide (ruling, December 6, 2026). The two lines split it (ruling, December 9, 2026): catalog items are programs and program outcomes, read from college catalogs; course outline items are course SLOs and course objectives, read from course outlines of record. Programs count when complete or collected with a gap noted, out of the Active programs less the " + fmt(CV.setAside) + " set aside for the college to confirm (ruling, December 9, 2026: programs active in the CO curriculum inventory that the college’s current catalog does not print, marked likely discontinued or found on no page of a whole catalog listing read)" + (CV.tail ? " and less the tail of " + fmt(CV.tail) + " (ruling, December 13, 2026: the programs the nightly gap census still lists, with no course list in the state’s file or no page found; they are set aside from the target and counted beside it)" : "") + ", each at its own college. Program outcomes count out of the Active programs less those set aside for the college to confirm. A college with a saved catalog read is connected; that is not the same as every program collected. Course SLOs and course objectives each count out of the courses on Active programs. The live read and the nightly gap census supply every figure, and the Commons build adds them up each day and on Refresh. ",
+        method: (CV ? [p(["The headline pools four fields, every item statewide (ruling, December 6, 2026). The two lines split it (ruling, December 9, 2026): catalog items are programs and program outcomes, read from college catalogs; course outline items are course SLOs and course objectives, read from course outlines of record. Programs count when complete or collected with a gap noted, out of the offered programs: the programs active in COCI less the " + fmt(CV.setAside) + " flagged not in catalog and set aside for the college to confirm (ruling, December 9, 2026: active in COCI, but the college’s current catalog does not print them; marked likely discontinued or found on no page of a whole catalog listing read)" + (CV.tail ? " and less the tail of " + fmt(CV.tail) + " (ruling, December 13, 2026: the programs the nightly gap census still lists, with no course list in the state’s file or no page found; they are set aside from the target and counted beside it)" : "") + ", each at its own college. Program outcomes count out of the same offered programs. A college with a saved catalog read is connected; that is not the same as every program collected. Course SLOs and course objectives each count out of the courses on programs active in COCI. The live read and the nightly gap census supply every figure, and the Commons build adds them up each day and on Refresh. ",
           a("#commons/bar/catalogs", "Open each college’s figures, weakest first"), "."])] : []).concat([p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#commons/bar/more", fmt(Cl.total) + "-college list"), " for the college-by-college view."])]).concat(CDC.method),
         links: [[fmt(Cl.total) + "-college list", "#collect"]] }),
       /* One denominator on the card and its job (Sam's card goals, 2026-12-02): the target, every Active program in its
          college's current catalog, leaving out the programs found only on the CO curriculum inventory (COCI). */
       ({ key: "programs", list: "#program-requirements/list", title: "Programs", pill: "In progress",
-        big: fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target), rest: [" Active programs collected (" + Math.round(pct(P.complete + (P.gapsNoted || 0), P.target)) + "%): complete, or with a gap noted; " + fmt(P.complete) + " of " + fmt(P.target) + " complete"],
-        sub: [fmt(P.left) + " of " + fmt(P.target) + " Active programs are not collected yet", "#program-requirements/list"],
+        big: fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target), rest: [" " + CL().of("offered", "programs") + " collected (" + Math.round(pct(P.complete + (P.gapsNoted || 0), P.target)) + "%): complete, or with a gap noted; " + fmt(P.complete) + " of " + fmt(P.target) + " complete"],
+        sub: [fmt(P.left) + " of " + fmt(P.target) + " " + CL().of("offered", "programs") + " are not collected yet", "#program-requirements/list", "; " + notInCatalogWords(P) + " (probably inactive at the college), counted beside the bar and never in it; still to pass: " + fmt(P.left) + " " + CL().of("offered", "programs")],
         after: [meter(pct(P.complete, P.target), fmt(P.complete) + " of " + fmt(P.target) + " complete, " + Math.round(pct(P.complete, P.target)) + " percent")],
         defs: [["Why", "each program’s required, list-choice and elective courses, so the units of credit for prior learning a student saves can be shown."],
-          ["Finished when", "every Active program in its college’s current catalog has a complete record: " + fmt(P.target) + ", the " + fmt(P.active) + " Active programs minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm" + (P.tail ? " and the tail of " + fmt(P.tail) + " set aside on December 13, 2026" : "") + "."],
-          ["Scale", fmt(P.active) + " Active programs at " + fmt(Cl.collected) + " colleges."]],
+          ["Finished when", "every offered program has a complete record: " + fmt(P.target) + ", the " + fmt(P.active) + " " + CL().lower("coci_active") + " minus " + fmt(P.notInCatalog || 0) + " not found in the current catalog" + duplicateMinus(P) + "."],
+          ["Scale", fmt(P.active) + " " + CL().of("coci_active", "programs") + " at " + fmt(Cl.collected) + " colleges; " + fmt(P.target) + " " + CL().lower("offered") + "."]],
         stages: {
           Collect: [
             { ref: "target", name: "A complete record for every program in the target", fig: figOf(P.complete, " of about " + fmt(P.target)), meter: meterOf(P.complete, P.target, "in the target complete"),
               line: P.left <= 0 ? "The target is met." : "About " + fmt(P.left) + " left" + (P.doneN == null ? "; the date reads TBA." : " at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate: " + longDate(P.doneN) + ", estimated."),
               act: [["The programs list", "#program-requirements/list"], ["College Data Collection", "#collect"]] },
-            { ref: "record", name: "A record for every Active program", fig: figOf(P.unread, " with no record yet"),
-              line: fmt(P.unread) + " Active programs have no record yet; each college’s catalog read adds them.",
+            { ref: "record", name: "A record for every offered program", fig: figOf(P.unread, " with no record yet"),
+              line: fmt(P.unread) + " programs active in COCI have no record yet; each college’s catalog read adds them.",
               act: [["Catalogs in progress", "#collect/catalogs_progress"], ["The programs list", "#program-requirements/list"]] }],
           Curate: [
             { ref: "gap", name: "No gap left in a record", fig: figOf(P.gap, " with a gap noted"),
-              line: fmt(P.gap) + " Active programs have a gap noted in their record.",
+              line: fmt(P.gap) + " programs active in COCI have a gap noted in their record.",
               next: top ? "the top fix, which reaches " + plural(top.n, "college", "colleges") + ": " + top.what + "." : null,
               act: [["The programs list", "#program-requirements/list"]].concat(top ? [["The colleges the top fix reaches", "#collect/fix_" + top.key]] : []) }] },
-        method: [p([fmt(P.complete) + " of " + fmt(P.active) + " is the live count of Active programs with a complete record. " + fmt(P.gap) + " have a gap noted; " + fmt(P.unread) + " have no record yet. A wider count of " + fmt(P.wider) + " of " + fmt(P.widerOf) + " adds Approved programs, which are approved but not yet offered (" + fmt(P.approved) + "), and Teachout programs, which are being phased out (" + fmt(P.teachout) + "). The collection target is every Active program in its college’s current catalog: " + fmt(P.active) + " minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm" + (P.tail ? " and the tail of " + fmt(P.tail) + " (Active programs the state's file lists with no course list and no page found; ruling, December 13, 2026)" : "") + ", " + fmt(P.target) + ". " + (P.gapsNoted ? fmt(P.gapsNoted) + " programs collected with a gap noted count as collected, so about " : "That leaves about ") + fmt(P.left) + " remain. The " + fmt(P.setAside || 0) + " set aside (ruling, December 9, 2026) are active in the Chancellor’s Office curriculum inventory, but the college’s current catalog does not print them: each is likely discontinued, or a read of the college’s whole catalog listing found no page for it. They wait for the college to confirm and are not part of that target. The other programs the not-in-catalog rounds flagged stay in the target until the title-suffix fix re-reads them. " + (P.doneN == null ? "" : "On pace, at about " + fmt(Math.round(P.pace)) + " a day, that target finishes " + longDate(P.doneN) + ". ") + "The older 72% “passing” card is cut from this page. ", a("#program-requirements/list", "Open the programs list"), "."]), p([LIVE_WORDS.programs])],
+        method: [p([fmt(P.complete) + " of " + fmt(P.active) + " is the live count of programs active in COCI with a complete record. " + fmt(P.gap) + " have a gap noted; " + fmt(P.unread) + " have no record yet. A wider count of " + fmt(P.wider) + " of " + fmt(P.widerOf) + " adds Approved programs, which are approved but not yet offered (" + fmt(P.approved) + "), and Teachout programs, which are being phased out (" + fmt(P.teachout) + "). The collection target is every offered program: " + fmt(P.active) + " active in COCI minus the " + fmt(P.notInCatalog || 0) + " flagged not in catalog, " + fmt(P.target) + " (ruling, December 15, 2026: progress counts against offered programs). " + (P.gapsNoted ? fmt(P.gapsNoted) + " programs collected with a gap noted count as collected, so about " : "That leaves about ") + fmt(P.left) + " remain. The " + fmt(P.notInCatalog || 0) + " not in catalog (set aside, college to confirm; ruling, December 9, 2026) are active in the Chancellor’s Office curriculum inventory, but the college’s current catalog does not print them: each is likely discontinued, or a read of the college’s whole catalog listing found no page for it. They wait for the college to confirm, are counted beside the bar as a flagged count and are never part of that target. The other programs the not-in-catalog rounds flagged stay in the target until the title-suffix fix re-reads them. " + (P.doneN == null ? "" : "On pace, at about " + fmt(Math.round(P.pace)) + " a day, that target finishes " + longDate(P.doneN) + ". ") + "The older 72% “passing” card is cut from this page. ", a("#program-requirements/list", "Open the programs list"), "."]), p([LIVE_WORDS.programs])],
         links: [["Open Programs", "#program-requirements/list"]] }),
       ({ key: "courses-data", list: "#coci-lookup/courses/common", id: "courses-data", title: "Courses data", pill: "In progress",
-        big: fmt(Co.slo) + " of " + fmt(Co.active), rest: [" courses in Active programs have student learning outcomes"],
-        sub: [fmt(Co.active - Co.slo) + " courses have none yet" + (Co.obj != null ? "; " + fmt(Co.obj) + " have objectives" : "") + ". Next: Course outlines (COR): no source found yet", "#collect/outlines-blocked"],
+        big: fmt(Co.slo) + " of " + fmt(Co.active), rest: [" " + CL().coursesOn + " have student learning outcomes"],
+        sub: [fmt(Co.active - Co.slo) + " courses have none yet" + (Co.obj != null ? "; " + fmt(Co.obj) + " have objectives" : "") + ". Next: Course outlines (COR): no source found yet", "#collect/outlines-blocked", ". " + catalogCheckedWords(M) + ", so this count is not yet of offered courses"],
         after: [meter(pct(Co.slo, Co.active), fmt(Co.slo) + " of " + fmt(Co.active) + " have SLOs, " + Math.round(pct(Co.slo, Co.active)) + " percent")],
         defs: [["Why", "a course’s student learning outcomes (SLOs) and objectives join the score that places it under its M-ID."],
-          ["Finished when", "SLOs and objectives sit on every course in Active programs that can be read automatically; the count of those readable courses is TBA."],
-          ["Scale", fmt(Co.active) + " courses in Active programs statewide."]],
+          ["Finished when", "SLOs and objectives sit on every course on a program active in COCI that can be read automatically; the count of those readable courses is TBA."],
+          ["Scale", fmt(Co.active) + " " + CL().coursesOn + " statewide. " + catalogCheckedWords(M) + "."]],
         stages: { Collect: [
           { ref: "slo", name: "SLOs on every course", fig: figOf(Co.slo, " of " + fmt(Co.active)), meter: meterOf(Co.slo, Co.active, "courses with SLOs"),
             line: fmt(Co.sloColleges) + " colleges have any SLOs in the live statewide count. " + growWords(Co, "SLOs", Co.sloGrow),
@@ -4284,7 +4304,7 @@
             line: "To set aside courses a college no longer offers, the Commons compares the term course files each college reported to the Chancellor’s Office. Fall 2025 is on hand.",
             extra: [termBlock(M, NM)],
             act: [["Hand over a file or link", "#collect"]] }] },
-        method: [p([fmt(Co.active) + " is the number of courses that appear in Active programs statewide. " + fmt(Co.slo) + " of those already have student learning outcomes on file, and " + fmt(Co.obj) + " have course objectives (a course can have both). Those are live statewide counts. A separate Building-line read has " + fmt(M.building.outcomes) + " outcomes from " + fmt(M.building.outcomeCourses) + " courses at " + fmt(M.building.outcomeColleges) + " colleges; it is not the same " + fmt(Co.sloColleges) + "-college live SLO cut. The recent rates are measured from the daily count of those figures, the last 7 days of it: " + (Co.paceFromN == null ? "the count does not yet hold a week, so no rate is measured. "
+        method: [p([fmt(Co.active) + " is the number of courses that appear in programs active in COCI statewide. " + fmt(Co.slo) + " of those already have student learning outcomes on file, and " + fmt(Co.obj) + " have course objectives (a course can have both). Those are live statewide counts. A separate Building-line read has " + fmt(M.building.outcomes) + " outcomes from " + fmt(M.building.outcomeCourses) + " courses at " + fmt(M.building.outcomeColleges) + " colleges; it is not the same " + fmt(Co.sloColleges) + "-college live SLO cut. The recent rates are measured from the daily count of those figures, the last 7 days of it: " + (Co.paceFromN == null ? "the count does not yet hold a week, so no rate is measured. "
             : "from " + monthDay(Co.paceFromN) + " to " + monthDay(Co.paceToN) + ", SLOs grew by " + fmt(Co.sloGrow) + " and objectives by " + fmt(Co.objGrow) + ". ")
           + (Co.objDoneN != null && Co.sloDoneN != null ? "If every one of the " + fmt(Co.active) + " were already readable, objectives at about " + fmt(Math.round(Co.objRate)) + " a night would finish around " + longDate(Co.objDoneN) + " (" + fmt(Co.objLeft) + " left), and SLOs at about " + fmt(Math.round(Co.sloRate)) + " a night around " + longDate(Co.sloDoneN) + " (" + fmt(Co.sloLeft) + " left). " : "")
           + "Those dates are not shown, because a finish date should be set only for courses that can already be read automatically, and that readable-course count is not computed yet."]), p([LIVE_WORDS.coursesData])],
@@ -4298,7 +4318,7 @@
         sub: [fmt(Cd.review) + " need review, " + fmt(Cd.repair) + " need repair" + (M.doubtN ? "; " + fmt(M.doubtN) + " in doubt wait on you" : ""), M.doubtN ? "#coci-lookup/list/doubt" : "#coci-lookup/courses"],
         after: [meter(pct(Cd.ready, Cd.total), fmt(Cd.ready) + " of " + fmt(Cd.total) + " ready, " + Math.round(pct(Cd.ready, Cd.total)) + " percent")],
         defs: [["Why", "each common course carries one shared course ID (an M-ID), so a local course at any college points to the same course."],
-          ["Finished when", "every card scores 90 or better on the automatic check, and every course in an Active program sits under an M-ID."],
+          ["Finished when", "every card scores 90 or better on the automatic check, and every course on a program active in COCI sits under an M-ID."],
           ["Settled", "90 or better on the automatic check’s 0-100 score, from the data or from a person’s confirm. The count at 90 is TBA; the headline counts 85 or better."],
           ["Scale", fmt(Cd.total) + " cards, each one common course and its local courses."],
           ["Owner", "the Courses bot, which also takes the in-doubt cards (the card goals, December 2, 2026)."]],
@@ -4470,7 +4490,7 @@
             extra: IC ? [el("ul", { cls: "cmf-list", id: "cmf-integ-list" }, IC.rows.map(function (x) { return el("li", { "data-integration": x.id, text: x.name + " · " + x.status }); }))] : [],
             line: IC ? "" : "TBA: the integrations list (kb/status/cdc_integrations.json) could not be read.",
             act: [["Integrations", "#collect/integrations"], ["The data dictionary", "#collect/dictionary"]] }] },
-        method: [p(["ACE recommendation text, from the CreditRecommendation column, is fetched nightly but not stored; ask COBI. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; that has been raised with the CPL team. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "" + (M.elumenGuest ? M.elumenGuest.page + " " : "") + "CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to Malone’s new MAP exhibit module; that work is planned. Ask Malone whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " active courses had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
+        method: [p(["ACE recommendation text, from the CreditRecommendation column, is fetched nightly but not stored; ask COBI. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; that has been raised with the CPL team. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "" + (M.elumenGuest ? M.elumenGuest.page + " " : "") + "CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to Malone’s new MAP exhibit module; that work is planned. Ask Malone whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " courses active in COCI had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
         links: [] })
     ];
     /* Item 4 (Sam, 2026-11-21: "check every card sits under the right one"): Credentials and Credit Recommendations are
@@ -4597,7 +4617,7 @@
     var kids = [el("strong", { text: c.name + ": " })];
     if (tab === "catalogs") kids.push("catalog " + stateWords(c.catalog) + (c.fix ? " (" + c.fix + ")" : "") + (c.year ? "; catalog year " + c.year : "") + ". ");
     else if (tab === "programs") kids.push(c.programs == null ? "programs TBA. " : c.progBase === "live"
-      ? fmt(c.passing) + " of " + fmt(c.programs) + " Active programs complete (" + c.progLabel + "); " + fmt(c.gap) + " not complete yet. "
+      ? fmt(c.passing) + " of " + fmt(c.programs) + " programs active in COCI complete (" + c.progLabel + "); " + fmt(c.gap) + " not complete yet. "
       : fmt(c.passing) + " of " + fmt(c.programs) + " programs pass (" + c.progLabel + "); " + fmt(c.gap) + " still to pass. ");
     else if (tab === "outlines") kids.push("course outlines " + stateWords(c.outline) + (c.nothing ? "; nothing loaded yet" : "") + ". ");
     else kids.push("catalog " + stateWords(c.catalog) + "; course outlines " + stateWords(c.outline) + ". ");
@@ -4633,7 +4653,7 @@
     if (tab === "outlines" && C && C.nothing) {
       var N = C.nothing;
       kids.push(el("div", { cls: "cmf-cview-nothing cmf-land", "data-nothing": String(N.length) }, [
-        p([el("strong", { text: "Nothing loaded: " }), plural(N.length, "college has", "colleges have") + " no SLOs and no objectives loaded on any course in its Active programs" + (N.length ? ":" : ".")]),
+        p([el("strong", { text: "Nothing loaded: " }), plural(N.length, "college has", "colleges have") + " no SLOs and no objectives loaded on any course in its programs active in COCI" + (N.length ? ":" : ".")]),
         N.length ? el("ul", { cls: "cmf-need-list" }, N.map(function (c) {
           return el("li", { "data-nothing-why": c.why_kind || "unknown", "data-partial": c.partial ? "yes" : null },
             [a("#collect/college/" + c.slug, c.name, "cmf-need-t"), ": " + c.why + (c.partial ? "; " + c.partial : "") + "."]);
@@ -4663,7 +4683,7 @@
     return kids;
   }
   /* The column names its base: the live read's Active programs complete; a cell on another base says its own. */
-  var BAR_PROG_COL = "Active programs complete, live read";
+  var BAR_PROG_COL = "Programs active in COCI complete, live read";
   /* Not complete yet's three groups, in the order a program moves out of them (S811). */
   var BAR_NOT_DONE = ["Still to pass", "Collected with a gap", "Set aside"];
   /* College Data Collection's own college list, drawn by commons_data.js into this tab (Sam, 2026-12-04, 7:30 AM PT:
@@ -4675,12 +4695,12 @@
     return [el("div", { cls: "cmf-cview-cdc", id: "cmf-cview-cdc-colleges", "data-cdc-host": "colleges" })];
   }
   /* The figures that fold into the Commons cards by each card's mission; a figure no card's mission fits stays in the
-     bar (Sam, 2026-12-04). Each folded figure opens what it counts in the bar. Active programs complete is already the
+     bar (Sam, 2026-12-04). Each folded figure opens what it counts in the bar. Programs active in COCI complete is already the
      Programs card's own headline, from the same program records, so it is drawn once there. */
   var CDC_FOLD = [[/^Collected$/, "colleges"], [/^Not collected yet$/, "colleges"], [/^Collection freshness$/, "colleges"], [/^Needs a .*re-read$/, "colleges"],
     [/^Program requirements passing$/, "programs"], [/^Programs still to pass$/, "programs"],
     [/^Colleges with collected student learning outcomes/, "courses-data"], [/^Student learning outcome \(SLO\) read waiting$/, "courses-data"], [/^APIs connected$/, "interconnect"]];
-  var CDC_ON_CARD = /^Active programs complete$/;
+  var CDC_ON_CARD = /^Programs active in COCI complete$/;
   function cdcFoldCard(label) { var hit = CDC_FOLD.filter(function (f) { return f[0].test(label); })[0]; return hit ? hit[1] : null; }
   function cdcBarTile(t) { return !cdcFoldCard(t.l) && !CDC_ON_CARD.test(t.l); }
   /* What a figure opens in the bar: a figure that counts colleges opens them in the Colleges tab; one of College Data

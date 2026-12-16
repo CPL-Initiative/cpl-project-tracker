@@ -138,9 +138,9 @@ with tempfile.TemporaryDirectory() as d:
     check("--headline keeps the earlier days, oldest first",
           s["headline"][0]["day"] == "2026-10-08" and [e["day"] for e in s["headline"]] == sorted(e["day"] for e in s["headline"]), s["headline"])
 
-# The headline's query: complete is an active program whose record passes the server's own
+# The headline's query: complete is a program active in COCI whose record passes the server's own
 # reading of the machine checks, the same three the view's machineFails() reads.
-check("the headline query counts active programs whose record passes the machine checks",
+check("the headline query counts programs active in COCI whose record passes the machine checks",
       "status = 'Active'" in M.HEADLINE_SQL and "program_record_machine_pass(r.checks)" in M.HEADLINE_SQL
       and " complete" in M.HEADLINE_SQL and "checked" not in M.HEADLINE_SQL, M.HEADLINE_SQL)
 
@@ -153,7 +153,7 @@ hb = M.harvest_block(ROW, "2026-10-13", 308)
 check("the harvest block holds the five parts the view draws, each a [have, of] pair",
       set(hb["parts"]) == {"links", "roep", "coci", "outcomes", "careers"} and hb["parts"]["links"]["ppm"] == [112, 118]
       and hb["parts"]["outcomes"] == {"slo": [4123, 89192], "plo": [2568, 20282]} and hb["parts"]["careers"] == [1518, 20282], hb)
-check("filed gaps count toward ROEP data (a program accounted for), never past the active programs",
+check("filed gaps count toward ROEP data (a program accounted for), never past the programs active in COCI",
       hb["parts"]["roep"] == [2876, 20282] and M.harvest_block(ROW, "2026-10-13", 99999)["parts"]["roep"] == [20282, 20282], hb["parts"]["roep"])
 check("a sound harvest block passes", M.harvest_faults(hb) == [], M.harvest_faults(hb))
 bad = copy.deepcopy(hb)
@@ -161,7 +161,7 @@ bad["parts"]["coci"] = [30000, 20282]
 bad["parts"].pop("careers")
 fs = M.harvest_faults(bad)
 check("have past of, and a missing part, are named", any("coci" in f for f in fs) and any("careers" in f for f in fs), fs)
-check("the query reads every key the block needs, and the active programs from COCI",
+check("the query reads every key the block needs, and the programs active in COCI from COCI",
       all(k in M.HARVEST_SQL for k in M.HARVEST_KEYS) and "status = 'Active'" in M.HARVEST_SQL, M.HARVEST_SQL[:80])
 # One course key in every place (S761, PR 1, superseding d-course-key-normalized-s648 on purpose): the harvest row,
 # the Commons dashboard's live read and the SLO scheduler's gap read kb/course_key.py's key. d-course-key-normalized-s648
