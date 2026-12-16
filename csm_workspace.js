@@ -1176,7 +1176,9 @@
   function keysOf(s) { return [norm(s), norm(shortOf(s)), norm(String(s || "").replace(/\s+college$/i, ""))].filter(Boolean); }
   function rowsFor(r, rows) {
     var want = {};
-    [r.key, r.name].forEach(function (a) { keysOf(a).forEach(function (k) { want[k] = 1; }); });
+    // The aliases carry the name MAP lists a standalone noncredit institution under ("North Orange Continuing
+    // Education" for the row keyed NOCE), which neither its key nor its shown name matches.
+    [r.key, r.name].concat(r.aliases || []).forEach(function (a) { keysOf(a).forEach(function (k) { want[k] = 1; }); });
     return rows.filter(function (x) { return keysOf(x.college).some(function (k) { return want[k]; }); });
   }
   function splitList(v) {

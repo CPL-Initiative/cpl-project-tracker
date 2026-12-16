@@ -236,6 +236,7 @@ window.CPL_FUNDING = {
   {
    "name": "North Orange Continuing Education",
    "short": "NOCE",
+   "map_college_id": 121,
    "headcount": 15560,
    "vintage": "2025-26",
    "noncredit_ftes": 3828.02,
@@ -246,6 +247,7 @@ window.CPL_FUNDING = {
   {
    "name": "San Diego College of Continuing Education",
    "short": "SD Cont. Ed",
+   "map_college_id": 119,
    "headcount": 21561,
    "vintage": "2025-26",
    "noncredit_ftes": 9785.01,
@@ -267,6 +269,7 @@ window.CPL_FUNDING = {
   {
    "name": "Calbright College",
    "short": "Calbright",
+   "map_college_id": 24,
    "headcount": 2484,
    "vintage": "2022-23",
    "noncredit_ftes": 21438.17,
@@ -299,6 +302,7 @@ window.CPL_FUNDING = {
   {
    "order": 1,
    "college": "Alameda",
+   "map_college_id": 33,
    "headcount": 10596,
    "district": "Peralta Community College District",
    "county": "Alameda",
@@ -312,6 +316,7 @@ window.CPL_FUNDING = {
   {
    "order": 7,
    "college": "Berkeley City",
+   "map_college_id": 21,
    "headcount": 11842,
    "district": "Peralta Community College District",
    "county": "Alameda",
@@ -325,6 +330,7 @@ window.CPL_FUNDING = {
   {
    "order": 14,
    "college": "Chabot",
+   "map_college_id": 28,
    "headcount": 6946,
    "district": "Chabot-Las Positas Community College District",
    "county": "Alameda",
@@ -338,6 +344,7 @@ window.CPL_FUNDING = {
   {
    "order": 54,
    "college": "Laney",
+   "map_college_id": 65,
    "headcount": 15242,
    "district": "Peralta Community College District",
    "county": "Alameda",
@@ -351,6 +358,7 @@ window.CPL_FUNDING = {
   {
    "order": 55,
    "college": "Las Positas",
+   "map_college_id": 66,
    "headcount": 4542,
    "district": "Chabot-Las Positas Community College District",
    "county": "Alameda",
@@ -364,6 +372,7 @@ window.CPL_FUNDING = {
   {
    "order": 63,
    "college": "Merritt",
+   "map_college_id": 80,
    "headcount": 11891,
    "district": "Peralta Community College District",
    "county": "Alameda",
@@ -377,6 +386,7 @@ window.CPL_FUNDING = {
   {
    "order": 75,
    "college": "Ohlone",
+   "map_college_id": 88,
    "headcount": 16476,
    "district": "Ohlone Community College District",
    "county": "Alameda",
@@ -390,6 +400,7 @@ window.CPL_FUNDING = {
   {
    "order": 8,
    "college": "Butte",
+   "map_college_id": 22,
    "headcount": 17102,
    "district": "Butte-Glenn Community College District",
    "county": "Butte",
@@ -403,6 +414,7 @@ window.CPL_FUNDING = {
   {
    "order": 21,
    "college": "Contra Costa",
+   "map_college_id": 42,
    "headcount": 12157,
    "district": "Contra Costa Community College District",
    "county": "Contra Costa",
@@ -416,6 +428,7 @@ window.CPL_FUNDING = {
   {
    "order": 30,
    "college": "Diablo Valley",
+   "map_college_id": 48,
    "headcount": 27191,
    "district": "Contra Costa Community College District",
    "county": "Contra Costa",
@@ -429,6 +442,7 @@ window.CPL_FUNDING = {
   {
    "order": 58,
    "college": "Los Medanos",
+   "map_college_id": 76,
    "headcount": 13096,
    "district": "Contra Costa Community College District",
    "county": "Contra Costa",
@@ -442,6 +456,7 @@ window.CPL_FUNDING = {
   {
    "order": 53,
    "college": "Lake Tahoe",
+   "map_college_id": 64,
    "headcount": 9259,
    "district": "Lake Tahoe Community College District",
    "county": "El Dorado",
@@ -455,6 +470,7 @@ window.CPL_FUNDING = {
   {
    "order": 17,
    "college": "Clovis",
+   "map_college_id": 31,
    "headcount": 19365,
    "district": "State Center Community College District",
    "county": "Fresno",
@@ -468,6 +484,7 @@ window.CPL_FUNDING = {
   {
    "order": 37,
    "college": "Fresno City",
+   "map_college_id": 55,
    "headcount": 45131,
    "district": "State Center Community College District",
    "county": "Fresno",
@@ -481,6 +498,7 @@ window.CPL_FUNDING = {
   {
    "order": 83,
    "college": "Reedley College",
+   "map_college_id": 93,
    "display": "Reedley",
    "headcount": 18527,
    "district": "State Center Community College District",
@@ -495,6 +513,7 @@ window.CPL_FUNDING = {
   {
    "order": 112,
    "college": "West Hills Coalinga",
+   "map_college_id": 113,
    "display": "Coalinga",
    "rural": true,
    "headcount": 6593,
@@ -510,6 +529,7 @@ window.CPL_FUNDING = {
   {
    "order": 82,
    "college": "Redwoods",
+   "map_college_id": 37,
    "rural": true,
    "headcount": 8454,
    "district": "Redwoods Community College District",
@@ -524,6 +544,7 @@ window.CPL_FUNDING = {
   {
    "order": 44,
    "college": "Imperial",
+   "map_college_id": 62,
    "display": "Imperial Valley",
    "rural": true,
    "headcount": 11715,
@@ -539,6 +560,7 @@ window.CPL_FUNDING = {
   {
    "order": 5,
    "college": "Bakersfield",
+   "map_college_id": 20,
    "headcount": 46171,
    "district": "Kern Community College District",
    "county": "Kern",
@@ -552,6 +574,7 @@ window.CPL_FUNDING = {
   {
    "order": 13,
    "college": "Cerro Coso",
+   "map_college_id": 27,
    "rural": true,
    "headcount": 11498,
    "district": "Kern Community College District",
@@ -566,6 +589,7 @@ window.CPL_FUNDING = {
   {
    "order": 109,
    "college": "Taft",
+   "map_college_id": 111,
    "rural": true,
    "headcount": 9297,
    "district": "West Kern Community College District",
@@ -580,6 +604,7 @@ window.CPL_FUNDING = {
   {
    "order": 113,
    "college": "West Hills Lemoore",
+   "map_college_id": 114,
    "headcount": 8681,
    "district": "West Hills Community College District",
    "county": "Kings",
@@ -593,6 +618,7 @@ window.CPL_FUNDING = {
   {
    "order": 56,
    "college": "Lassen",
+   "map_college_id": 67,
    "rural": true,
    "headcount": 3790,
    "district": "Lassen Community College District",
@@ -607,6 +633,7 @@ window.CPL_FUNDING = {
   {
    "order": 4,
    "college": "Antelope Valley",
+   "map_college_id": 19,
    "headcount": 20105,
    "district": "Antelope Valley Community College District",
    "county": "Los Angeles",
@@ -620,6 +647,7 @@ window.CPL_FUNDING = {
   {
    "order": 11,
    "college": "Canyons",
+   "map_college_id": 36,
    "headcount": 38052,
    "district": "Santa Clarita Community College District",
    "county": "Los Angeles",
@@ -633,6 +661,7 @@ window.CPL_FUNDING = {
   {
    "order": 12,
    "college": "Cerritos",
+   "map_college_id": 26,
    "headcount": 36129,
    "district": "Cerritos Community College District",
    "county": "Los Angeles",
@@ -646,6 +675,7 @@ window.CPL_FUNDING = {
   {
    "order": 16,
    "college": "Citrus",
+   "map_college_id": 29,
    "headcount": 17283,
    "district": "Citrus Community College District",
    "county": "Los Angeles",
@@ -659,6 +689,7 @@ window.CPL_FUNDING = {
   {
    "order": 20,
    "college": "Compton",
+   "map_college_id": 41,
    "headcount": 6097,
    "district": "Compton Community College District",
    "county": "Los Angeles",
@@ -672,6 +703,7 @@ window.CPL_FUNDING = {
   {
    "order": 31,
    "college": "East LA",
+   "map_college_id": 49,
    "headcount": 64167,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -685,6 +717,7 @@ window.CPL_FUNDING = {
   {
    "order": 32,
    "college": "El Camino",
+   "map_college_id": 50,
    "headcount": 30575,
    "district": "El Camino Community College District",
    "county": "Los Angeles",
@@ -698,6 +731,7 @@ window.CPL_FUNDING = {
   {
    "order": 40,
    "college": "Glendale",
+   "map_college_id": 58,
    "headcount": 24570,
    "district": "Glendale Community College District",
    "county": "Los Angeles",
@@ -711,6 +745,7 @@ window.CPL_FUNDING = {
   {
    "order": 46,
    "college": "LA City",
+   "map_college_id": 69,
    "headcount": 30956,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -724,6 +759,7 @@ window.CPL_FUNDING = {
   {
    "order": 47,
    "college": "LA Harbor",
+   "map_college_id": 70,
    "headcount": 21001,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -737,6 +773,7 @@ window.CPL_FUNDING = {
   {
    "order": 48,
    "college": "LA Mission",
+   "map_college_id": 71,
    "headcount": 24234,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -750,6 +787,7 @@ window.CPL_FUNDING = {
   {
    "order": 49,
    "college": "LA Pierce",
+   "map_college_id": 72,
    "headcount": 31228,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -763,6 +801,7 @@ window.CPL_FUNDING = {
   {
    "order": 50,
    "college": "LA Swest",
+   "map_college_id": 73,
    "display": "LA Southwest",
    "headcount": 12270,
    "district": "Los Angeles Community College District",
@@ -777,6 +816,7 @@ window.CPL_FUNDING = {
   {
    "order": 51,
    "college": "LA Trade",
+   "map_college_id": 74,
    "headcount": 23003,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -790,6 +830,7 @@ window.CPL_FUNDING = {
   {
    "order": 52,
    "college": "LA Valley",
+   "map_college_id": 75,
    "headcount": 32771,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -803,6 +844,7 @@ window.CPL_FUNDING = {
   {
    "order": 57,
    "college": "Long Beach",
+   "map_college_id": 68,
    "headcount": 38622,
    "district": "Long Beach Community College District",
    "county": "Los Angeles",
@@ -816,6 +858,7 @@ window.CPL_FUNDING = {
   {
    "order": 70,
    "college": "Mt San Antonio",
+   "map_college_id": 86,
    "display": "Mt. San Antonio",
    "headcount": 83727,
    "district": "Mt. San Antonio Community College District",
@@ -830,6 +873,7 @@ window.CPL_FUNDING = {
   {
    "order": 80,
    "college": "Pasadena",
+   "map_college_id": 91,
    "headcount": 41521,
    "district": "Pasadena Area Community College District",
    "county": "Los Angeles",
@@ -843,6 +887,7 @@ window.CPL_FUNDING = {
   {
    "order": 84,
    "college": "Rio Hondo",
+   "map_college_id": 94,
    "headcount": 37194,
    "district": "Rio Hondo Community College District",
    "county": "Los Angeles",
@@ -856,6 +901,7 @@ window.CPL_FUNDING = {
   {
    "order": 99,
    "college": "Santa Monica",
+   "map_college_id": 103,
    "headcount": 36714,
    "district": "Santa Monica Community College District",
    "county": "Los Angeles",
@@ -869,6 +915,7 @@ window.CPL_FUNDING = {
   {
    "order": 114,
    "college": "West LA",
+   "map_college_id": 115,
    "headcount": 21012,
    "district": "Los Angeles Community College District",
    "county": "Los Angeles",
@@ -882,6 +929,7 @@ window.CPL_FUNDING = {
   {
    "order": 59,
    "college": "Madera",
+   "map_college_id": 77,
    "headcount": 13744,
    "district": "State Center Community College District",
    "county": "Madera",
@@ -895,6 +943,7 @@ window.CPL_FUNDING = {
   {
    "order": 60,
    "college": "Marin",
+   "map_college_id": 34,
    "headcount": 9827,
    "district": "Marin Community College District",
    "county": "Marin",
@@ -908,6 +957,7 @@ window.CPL_FUNDING = {
   {
    "order": 61,
    "college": "Mendocino",
+   "map_college_id": 78,
    "headcount": 9259,
    "district": "Mendocino-Lake Community College District",
    "county": "Mendocino",
@@ -921,6 +971,7 @@ window.CPL_FUNDING = {
   {
    "order": 62,
    "college": "Merced",
+   "map_college_id": 79,
    "headcount": 21722,
    "district": "Merced Community College District",
    "county": "Merced",
@@ -934,6 +985,7 @@ window.CPL_FUNDING = {
   {
    "order": 43,
    "college": "Hartnell",
+   "map_college_id": 61,
    "headcount": 15185,
    "district": "Hartnell Community College District",
    "county": "Monterey",
@@ -947,6 +999,7 @@ window.CPL_FUNDING = {
   {
    "order": 67,
    "college": "Monterey",
+   "map_college_id": 84,
    "headcount": 10816,
    "district": "Monterey Peninsula Community College District",
    "county": "Monterey",
@@ -960,6 +1013,7 @@ window.CPL_FUNDING = {
   {
    "order": 72,
    "college": "Napa",
+   "map_college_id": 87,
    "headcount": 7493,
    "district": "Napa Valley Community College District",
    "county": "Napa",
@@ -973,6 +1027,7 @@ window.CPL_FUNDING = {
   {
    "order": 18,
    "college": "Coastline",
+   "map_college_id": 32,
    "headcount": 20804,
    "district": "Coast Community College District",
    "county": "Orange",
@@ -986,6 +1041,7 @@ window.CPL_FUNDING = {
   {
    "order": 27,
    "college": "Cypress",
+   "map_college_id": 46,
    "headcount": 24055,
    "district": "North Orange County Community College District",
    "county": "Orange",
@@ -999,6 +1055,7 @@ window.CPL_FUNDING = {
   {
    "order": 38,
    "college": "Fullerton",
+   "map_college_id": 56,
    "headcount": 30857,
    "district": "North Orange County Community College District",
    "county": "Orange",
@@ -1012,6 +1069,7 @@ window.CPL_FUNDING = {
   {
    "order": 41,
    "college": "Golden West",
+   "map_college_id": 59,
    "headcount": 22026,
    "district": "Coast Community College District",
    "county": "Orange",
@@ -1025,6 +1083,7 @@ window.CPL_FUNDING = {
   {
    "order": 45,
    "college": "Irvine",
+   "map_college_id": 63,
    "headcount": 20375,
    "district": "South Orange County Community College District",
    "county": "Orange",
@@ -1038,6 +1097,7 @@ window.CPL_FUNDING = {
   {
    "order": 76,
    "college": "Orange Coast",
+   "map_college_id": 89,
    "headcount": 24967,
    "district": "Coast Community College District",
    "county": "Orange",
@@ -1051,6 +1111,7 @@ window.CPL_FUNDING = {
   {
    "order": 87,
    "college": "Saddleback",
+   "map_college_id": 16,
    "headcount": 36459,
    "district": "South Orange County Community College District",
    "county": "Orange",
@@ -1064,6 +1125,7 @@ window.CPL_FUNDING = {
   {
    "order": 97,
    "college": "Santa Ana",
+   "map_college_id": 101,
    "headcount": 77076,
    "district": "Rancho Santiago Community College District",
    "county": "Orange",
@@ -1077,6 +1139,7 @@ window.CPL_FUNDING = {
   {
    "order": 101,
    "college": "Santiago Canyon",
+   "map_college_id": 105,
    "headcount": 33777,
    "district": "Rancho Santiago Community College District",
    "county": "Orange",
@@ -1090,6 +1153,7 @@ window.CPL_FUNDING = {
   {
    "order": 104,
    "college": "Sierra",
+   "map_college_id": 107,
    "headcount": 30588,
    "district": "Sierra Joint Community College District",
    "county": "Placer",
@@ -1103,6 +1167,7 @@ window.CPL_FUNDING = {
   {
    "order": 34,
    "college": "Feather River",
+   "map_college_id": 52,
    "rural": true,
    "headcount": 2739,
    "district": "Feather River Community College District",
@@ -1117,6 +1182,7 @@ window.CPL_FUNDING = {
   {
    "order": 29,
    "college": "Desert",
+   "map_college_id": 11,
    "headcount": 21112,
    "district": "Desert Community College District",
    "county": "Riverside",
@@ -1130,6 +1196,7 @@ window.CPL_FUNDING = {
   {
    "order": 69,
    "college": "Moreno Valley",
+   "map_college_id": 3,
    "headcount": 21686,
    "district": "Riverside Community College District",
    "county": "Riverside",
@@ -1143,6 +1210,7 @@ window.CPL_FUNDING = {
   {
    "order": 71,
    "college": "Mt. San Jacinto",
+   "map_college_id": 6,
    "headcount": 25950,
    "district": "Mt. San Jacinto Community College District",
    "county": "Riverside",
@@ -1156,6 +1224,7 @@ window.CPL_FUNDING = {
   {
    "order": 73,
    "college": "Norco College",
+   "map_college_id": 1,
    "display": "Norco",
    "headcount": 20731,
    "district": "Riverside Community College District",
@@ -1170,6 +1239,7 @@ window.CPL_FUNDING = {
   {
    "order": 78,
    "college": "Palo Verde",
+   "map_college_id": 13,
    "rural": true,
    "headcount": 6472,
    "district": "Palo Verde Community College District",
@@ -1184,6 +1254,7 @@ window.CPL_FUNDING = {
   {
    "order": 85,
    "college": "Riverside",
+   "map_college_id": 2,
    "display": "Riverside City",
    "headcount": 33234,
    "district": "Riverside Community College District",
@@ -1198,6 +1269,7 @@ window.CPL_FUNDING = {
   {
    "order": 3,
    "college": "American River",
+   "map_college_id": 18,
    "headcount": 49251,
    "district": "Los Rios Community College District",
    "county": "Sacramento",
@@ -1211,6 +1283,7 @@ window.CPL_FUNDING = {
   {
    "order": 23,
    "college": "Cosumnes River",
+   "map_college_id": 43,
    "headcount": 27545,
    "district": "Los Rios Community College District",
    "county": "Sacramento",
@@ -1224,6 +1297,7 @@ window.CPL_FUNDING = {
   {
    "order": 35,
    "college": "Folsom Lake",
+   "map_college_id": 53,
    "headcount": 19697,
    "district": "Los Rios Community College District",
    "county": "Sacramento",
@@ -1237,6 +1311,7 @@ window.CPL_FUNDING = {
   {
    "order": 86,
    "college": "Sacramento City",
+   "map_college_id": 95,
    "headcount": 34915,
    "district": "Los Rios Community College District",
    "county": "Sacramento",
@@ -1250,6 +1325,7 @@ window.CPL_FUNDING = {
   {
    "order": 6,
    "college": "Barstow",
+   "map_college_id": 10,
    "rural": true,
    "headcount": 5091,
    "district": "Barstow Community College District",
@@ -1264,6 +1340,7 @@ window.CPL_FUNDING = {
   {
    "order": 15,
    "college": "Chaffey",
+   "map_college_id": 9,
    "headcount": 36600,
    "district": "Chaffey Community College District",
    "county": "San Bernardino",
@@ -1277,6 +1354,7 @@ window.CPL_FUNDING = {
   {
    "order": 22,
    "college": "Copper Mountain",
+   "map_college_id": 12,
    "rural": true,
    "headcount": 4003,
    "district": "Copper Mountain Community College District",
@@ -1291,6 +1369,7 @@ window.CPL_FUNDING = {
   {
    "order": 24,
    "college": "Crafton Hills",
+   "map_college_id": 7,
    "headcount": 10972,
    "district": "San Bernardino Community College District",
    "county": "San Bernardino",
@@ -1304,6 +1383,7 @@ window.CPL_FUNDING = {
   {
    "order": 88,
    "college": "San Bernardino",
+   "map_college_id": 8,
    "headcount": 23737,
    "district": "San Bernardino Community College District",
    "county": "San Bernardino",
@@ -1317,6 +1397,7 @@ window.CPL_FUNDING = {
   {
    "order": 111,
    "college": "Victor Valley",
+   "map_college_id": 14,
    "headcount": 25427,
    "district": "Victor Valley Community College District",
    "county": "San Bernardino",
@@ -1330,6 +1411,7 @@ window.CPL_FUNDING = {
   {
    "order": 26,
    "college": "Cuyamaca",
+   "map_college_id": 45,
    "headcount": 14754,
    "district": "Grossmont-Cuyamaca Community College District",
    "county": "San Diego",
@@ -1343,6 +1425,7 @@ window.CPL_FUNDING = {
   {
    "order": 42,
    "college": "Grossmont",
+   "map_college_id": 60,
    "headcount": 22185,
    "district": "Grossmont-Cuyamaca Community College District",
    "county": "San Diego",
@@ -1356,6 +1439,7 @@ window.CPL_FUNDING = {
   {
    "order": 64,
    "college": "MiraCosta",
+   "map_college_id": 81,
    "headcount": 22486,
    "district": "MiraCosta Community College District",
    "county": "San Diego",
@@ -1369,6 +1453,7 @@ window.CPL_FUNDING = {
   {
    "order": 79,
    "college": "Palomar",
+   "map_college_id": 15,
    "headcount": 30861,
    "district": "Palomar Community College District",
    "county": "San Diego",
@@ -1382,6 +1467,7 @@ window.CPL_FUNDING = {
   {
    "order": 90,
    "college": "San Diego City",
+   "map_college_id": 96,
    "headcount": 22039,
    "district": "San Diego Community College District",
    "county": "San Diego",
@@ -1395,6 +1481,7 @@ window.CPL_FUNDING = {
   {
    "order": 91,
    "college": "San Diego Mesa",
+   "map_college_id": 97,
    "headcount": 31776,
    "district": "San Diego Community College District",
    "county": "San Diego",
@@ -1408,6 +1495,7 @@ window.CPL_FUNDING = {
   {
    "order": 92,
    "college": "San Diego Miramar",
+   "map_college_id": 98,
    "headcount": 24302,
    "district": "San Diego Community College District",
    "county": "San Diego",
@@ -1421,6 +1509,7 @@ window.CPL_FUNDING = {
   {
    "order": 108,
    "college": "Southwestern",
+   "map_college_id": 110,
    "headcount": 29302,
    "district": "Southwestern Community College District",
    "county": "San Diego",
@@ -1434,6 +1523,7 @@ window.CPL_FUNDING = {
   {
    "order": 93,
    "college": "San Francisco",
+   "map_college_id": 30,
    "headcount": 42781,
    "district": "San Francisco Community College District",
    "county": "San Francisco",
@@ -1447,6 +1537,7 @@ window.CPL_FUNDING = {
   {
    "order": 94,
    "college": "San Joaquin Delta",
+   "map_college_id": 99,
    "headcount": 32068,
    "district": "San Joaquin Delta Community College District",
    "county": "San Joaquin",
@@ -1460,6 +1551,7 @@ window.CPL_FUNDING = {
   {
    "order": 25,
    "college": "Cuesta",
+   "map_college_id": 44,
    "headcount": 18500,
    "district": "San Luis Obispo County Community College District",
    "county": "San Luis Obispo",
@@ -1473,6 +1565,7 @@ window.CPL_FUNDING = {
   {
    "order": 10,
    "college": "Canada",
+   "map_college_id": 25,
    "display": "Cañada",
    "headcount": 11891,
    "district": "San Mateo County Community College District",
@@ -1487,6 +1580,7 @@ window.CPL_FUNDING = {
   {
    "order": 96,
    "college": "San Mateo",
+   "map_college_id": 35,
    "headcount": 15589,
    "district": "San Mateo County Community College District",
    "county": "San Mateo",
@@ -1500,6 +1594,7 @@ window.CPL_FUNDING = {
   {
    "order": 106,
    "college": "Skyline",
+   "map_college_id": 108,
    "headcount": 18042,
    "district": "San Mateo County Community College District",
    "county": "San Mateo",
@@ -1513,6 +1608,7 @@ window.CPL_FUNDING = {
   {
    "order": 2,
    "college": "Allan Hancock",
+   "map_college_id": 17,
    "headcount": 21256,
    "district": "Allan Hancock Joint Community College District",
    "county": "Santa Barbara",
@@ -1526,6 +1622,7 @@ window.CPL_FUNDING = {
   {
    "order": 98,
    "college": "Santa Barbara",
+   "map_college_id": 102,
    "headcount": 25675,
    "district": "Santa Barbara Community College District",
    "county": "Santa Barbara",
@@ -1539,6 +1636,7 @@ window.CPL_FUNDING = {
   {
    "order": 28,
    "college": "De Anza",
+   "map_college_id": 47,
    "display": "DeAnza",
    "headcount": 29664,
    "district": "Foothill-De Anza Community College District",
@@ -1554,6 +1652,7 @@ window.CPL_FUNDING = {
   {
    "order": 33,
    "college": "Evergreen Valley",
+   "map_college_id": 51,
    "headcount": 13401,
    "district": "San Jose-Evergreen Community College District",
    "county": "Santa Clara",
@@ -1567,6 +1666,7 @@ window.CPL_FUNDING = {
   {
    "order": 36,
    "college": "Foothill",
+   "map_college_id": 54,
    "headcount": 25542,
    "district": "Foothill-De Anza Community College District",
    "county": "Santa Clara",
@@ -1581,6 +1681,7 @@ window.CPL_FUNDING = {
   {
    "order": 39,
    "college": "Gavilan",
+   "map_college_id": 57,
    "headcount": 10797,
    "district": "Gavilan Joint Community College District",
    "county": "Santa Clara",
@@ -1594,6 +1695,7 @@ window.CPL_FUNDING = {
   {
    "order": 65,
    "college": "Mission",
+   "map_college_id": 82,
    "headcount": 12685,
    "district": "West Valley-Mission Community College District",
    "county": "Santa Clara",
@@ -1607,6 +1709,7 @@ window.CPL_FUNDING = {
   {
    "order": 95,
    "college": "San Jose City",
+   "map_college_id": 100,
    "headcount": 13032,
    "district": "San Jose-Evergreen Community College District",
    "county": "Santa Clara",
@@ -1620,6 +1723,7 @@ window.CPL_FUNDING = {
   {
    "order": 115,
    "college": "West Valley",
+   "map_college_id": 116,
    "headcount": 16147,
    "district": "West Valley-Mission Community College District",
    "county": "Santa Clara",
@@ -1633,6 +1737,7 @@ window.CPL_FUNDING = {
   {
    "order": 9,
    "college": "Cabrillo",
+   "map_college_id": 23,
    "headcount": 15882,
    "district": "Cabrillo Community College District",
    "county": "Santa Cruz",
@@ -1646,6 +1751,7 @@ window.CPL_FUNDING = {
   {
    "order": 103,
    "college": "Shasta",
+   "map_college_id": 106,
    "rural": true,
    "headcount": 15234,
    "district": "Shasta-Tehama-Trinity Joint Community College District",
@@ -1660,6 +1766,7 @@ window.CPL_FUNDING = {
   {
    "order": 105,
    "college": "Siskiyous",
+   "map_college_id": 39,
    "rural": true,
    "headcount": 4274,
    "district": "Siskiyou Joint Community College District",
@@ -1674,6 +1781,7 @@ window.CPL_FUNDING = {
   {
    "order": 107,
    "college": "Solano",
+   "map_college_id": 109,
    "headcount": 13302,
    "district": "Solano County Community College District",
    "county": "Solano",
@@ -1687,6 +1795,7 @@ window.CPL_FUNDING = {
   {
    "order": 100,
    "college": "Santa Rosa",
+   "map_college_id": 104,
    "headcount": 34538,
    "district": "Sonoma County Junior College District",
    "county": "Sonoma",
@@ -1700,6 +1809,7 @@ window.CPL_FUNDING = {
   {
    "order": 66,
    "college": "Modesto",
+   "map_college_id": 83,
    "headcount": 27271,
    "district": "Yosemite Community College District",
    "county": "Stanislaus",
@@ -1713,6 +1823,7 @@ window.CPL_FUNDING = {
   {
    "order": 81,
    "college": "Porterville",
+   "map_college_id": 92,
    "headcount": 8143,
    "district": "Kern Community College District",
    "county": "Tulare",
@@ -1726,6 +1837,7 @@ window.CPL_FUNDING = {
   {
    "order": 102,
    "college": "Sequoias",
+   "map_college_id": 38,
    "headcount": 19888,
    "district": "Sequoias Community College District",
    "county": "Tulare",
@@ -1739,6 +1851,7 @@ window.CPL_FUNDING = {
   {
    "order": 19,
    "college": "Columbia",
+   "map_college_id": 40,
    "rural": true,
    "headcount": 4795,
    "district": "Yosemite Community College District",
@@ -1753,6 +1866,7 @@ window.CPL_FUNDING = {
   {
    "order": 68,
    "college": "Moorpark",
+   "map_college_id": 85,
    "headcount": 24350,
    "district": "Ventura County Community College District",
    "county": "Ventura",
@@ -1766,6 +1880,7 @@ window.CPL_FUNDING = {
   {
    "order": 77,
    "college": "Oxnard",
+   "map_college_id": 90,
    "headcount": 12835,
    "district": "Ventura County Community College District",
    "county": "Ventura",
@@ -1779,6 +1894,7 @@ window.CPL_FUNDING = {
   {
    "order": 110,
    "college": "Ventura",
+   "map_college_id": 112,
    "headcount": 19290,
    "district": "Ventura County Community College District",
    "county": "Ventura",
@@ -1792,6 +1908,7 @@ window.CPL_FUNDING = {
   {
    "order": 116,
    "college": "Woodland",
+   "map_college_id": 117,
    "headcount": 7323,
    "district": "Yuba Community College District",
    "county": "Yolo",
@@ -1805,6 +1922,7 @@ window.CPL_FUNDING = {
   {
    "order": 117,
    "college": "Yuba",
+   "map_college_id": 118,
    "headcount": 10800,
    "district": "Yuba Community College District",
    "county": "Yuba",

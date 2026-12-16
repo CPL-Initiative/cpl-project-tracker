@@ -2129,8 +2129,66 @@
     if (!_dispMap) {
       _dispMap = {};
       base().colleges.forEach(function (c) { if (c.display) _dispMap[c.college] = c.display; });
+      Object.keys(NC_DISPLAY).forEach(function (k) { _dispMap[k] = NC_DISPLAY[k]; });
     }
     return (name != null && _dispMap[name]) || name;
+  }
+  // THE SHOWN NAME OF A STANDALONE NONCREDIT INSTITUTION (Sam, 2026-12-16: "the row listing of 'NOCE NC Only'
+  // doesn't look good. change it to 'North Orange Continuing Ed.' and make the name format match the others").
+  // The row keys stay "NOCE" and "SD Cont. Ed": saved config, attestations and the district maps are keyed on
+  // them. dispName() reads this map, so every surface that prints a row's name prints these words.
+  var NC_DISPLAY = {
+    "NOCE": "North Orange Continuing Ed.",
+    "SD Cont. Ed": "San Diego Continuing Ed."
+  };
+  // ── MAP'S COLLEGE NAME TO A FUNDING ROW'S KEY: THE ONE STEP (S819, 2026-12-16) ──────────────────────────────
+  // MAP lists a standalone noncredit institution under its full name, and some twice: "North Orange Continuing
+  // Education" and "North Orange Continuing Education Credit", "Calbright College Non-Credit" and "Calbright
+  // College Credit". The funding rows are keyed "NOCE", "SD Cont. Ed" and "Calbright", and the short-name
+  // resolver answers "North Orange Adult" and "San Diego Adult" for the first two, so a join through the short
+  // name alone never reached them: the Noncredit CPL Lead Sam's team added to MAP on 2026-12-15 was in the data
+  // and missing from NOCE's row. Every read that turns a MAP name into a row key goes through fundKey(); the
+  // roster it reads (rosterByShortName) carries the noncredit-only rows under their MAP name, so no second list
+  // of names is kept here. Calbright's old regex special case is the last line of this step.
+  function mapNameBare(n) {
+    return String(n == null ? "" : n).replace(/\s+(non[-\s]?credit|credit)\s*$/i, "").trim();
+  }
+  // MAP's "... Credit" listing of an institution that also has a main row. It fills a gap the main row leaves
+  // and never comes before it (mainRowsFirst), so an all-empty twin cannot erase what the main row says.
+  function mapCreditTwin(n) {
+    var s = String(n == null ? "" : n);
+    return /\s+credit\s*$/i.test(s) && !/non[-\s]?credit\s*$/i.test(s);
+  }
+  //
+  // THE ID FIRST, THE NAME AS THE FALLBACK (Sam, 2026-12-16: "match funding rows to MAP by MAP's institution id
+  // instead of by college name, and keep the name alias only as a fallback. Otherwise the next rename in MAP
+  // drops the lead without any warning again"). Each funding row carries MAP's id (`map_college_id` in
+  // cpl_funding_data.js, from the identity crosswalk) and the roster indexes it; a MAP row that carries the id
+  // (map_coordinator_summary, once its migration adds the column) lands by it,
+  // whatever MAP calls the college that day. A row without one, or a read that carries no id column, lands by
+  // name as before. fundKeyHow() says which way a row landed, for the curator's note (mapJoinNoteHtml).
+  function mapIdKey(id) {
+    var n = Number(id);
+    return id != null && id !== "" && isFinite(n) && n > 0 ? "#map:" + n : "";
+  }
+  function fundKeyByName(roster, name) {
+    if (name == null || name === "" || !roster) return null;
+    var s = String(name), bare = mapNameBare(s);
+    return roster[shortName(s)] || roster[shortName(bare)] || roster[bare] ||
+      (/^calbright/i.test(s) && rosterRow("Calbright") ? "Calbright" : null);
+  }
+  function fundKeyHow(roster, name, id) {
+    var ik = mapIdKey(id), key = ik && roster ? roster[ik] : null;
+    if (key) return { key: key, by: "id" };
+    key = fundKeyByName(roster, name);
+    return { key: key || null, by: key ? "name" : "" };
+  }
+  function fundKey(roster, name, id) { return fundKeyHow(roster, name, id).key; }
+  // The same rows with each institution's main row ahead of its "Credit" twin, the order otherwise kept.
+  function mainRowsFirst(rows, field) {
+    var main = [], twin = [];
+    (rows || []).forEach(function (row) { (row && mapCreditTwin(row[field]) ? twin : main).push(row); });
+    return main.concat(twin);
   }
   // ── SINGLE-SOURCE: the Budget ledger is the authority for the appropriation
   //    figures (Sam, 2026-07-30 — "Budget and Implementation Funding are wired
@@ -2908,13 +2966,14 @@
     return base().colleges.concat(ncOnlyRows().filter(function (r) { return r.short === "Calbright"; }));
   }
   // One institution by name — a college row, or a noncredit-only row by its
-  // short or full name. The single lookup every by-name consumer goes through.
+  // short or full name, or the name its row shows (NC_DISPLAY: the page's own export names it that way, and
+  // Sierra's note reads the export back). The single lookup every by-name consumer goes through.
   function rosterRow(name) {
     var c = baseCollege(name);
     if (c) return c;
     var t = ncOnlyRows(), i;
     for (i = 0; i < t.length; i++) {
-      if (t[i].college === name || t[i].short === name || t[i].name === name) return t[i];
+      if (t[i].college === name || t[i].short === name || t[i].name === name || NC_DISPLAY[t[i].college] === name) return t[i];
     }
     return null;
   }
@@ -4692,8 +4751,8 @@
     "<li>The noncredit priority measures count toward <strong>a college&rsquo;s noncredit share</strong> of its " +
     "combined award (ruled 2026-08-31).</li>" +
     "<li><strong>The noncredit-only institutions qualify by origination</strong> &mdash; CPL that " +
-    "originates from their programs and is transcribed at a credit college. NOCE and SDCCE&rsquo;s " +
-    "origination counts across their district&rsquo;s credit campuses; Calbright&rsquo;s counts " +
+    "originates from their programs and is transcribed at a credit college. For North Orange Continuing Ed. and " +
+    "San Diego Continuing Ed., origination counts across their district&rsquo;s credit campuses; Calbright&rsquo;s counts " +
     "statewide. The receiving college counts the same CPL under its own measures &mdash; the same " +
     "CPL credits both institutions by design (ruled 2026-08-31).</li>" +
     "</ul>";
@@ -6181,8 +6240,9 @@
   // mirror has no such column, so its colleges read primaryKnown false.
   function ingestContacts(rows, roster) {
     var out = {};
-    (rows || []).forEach(function (row) {
-      var f = roster[shortName(row.college)] || (/^calbright/i.test(String(row.college || "")) ? "Calbright" : null);
+    // Main rows first: a field the main row holds is never taken from its "Credit" twin (fundKey's note).
+    mainRowsFirst(rows, "college").forEach(function (row) {
+      var f = row ? fundKey(roster, row.college, row.map_college_id) : null;
       if (!f) return;
       var k = out[f] || (out[f] = { coord: "", primary: "", url: "", primaryKnown: false });
       if (!k.coord) k.coord = contactText(row.cpl_coordinator);
@@ -6193,7 +6253,17 @@
   }
   function rosterByShortName() {
     var roster = {};
-    base().colleges.forEach(function (c) { roster[shortName(c.college)] = c.college; });
+    base().colleges.forEach(function (c) {
+      roster[shortName(c.college)] = c.college;
+      if (mapIdKey(c.map_college_id)) roster[mapIdKey(c.map_college_id)] = c.college;
+    });
+    // The noncredit-only rows under their MAP id, their MAP name and their key (fundKey's note). A college's
+    // entry stands.
+    ncOnlyRows().forEach(function (r) {
+      [mapIdKey(r.feeder && r.feeder.map_college_id), shortName(r.name), r.name, r.college].forEach(function (k) {
+        if (k && !roster[k]) roster[k] = r.college;
+      });
+    });
     return roster;
   }
   // Per-college opt-in FORM ui state (open / submitting / done / error). Kept out
@@ -6250,10 +6320,23 @@
   function ingestCoord(coord, roster) {
     ELIG.coord = {}; ELIG.coordN = 0; ELIG.coordMissing = {};
     ELIG.ncLead = {}; ELIG.ncLeadNear = {};
-    coord.forEach(function (row) {
+    // How MAP's rows landed (fundKey's note): `hasId` once the read carries the id column at all, `byName` the
+    // rows that landed by name alone, `unmatched` the rows with a Noncredit CPL Lead or a landing page that
+    // landed on no funding row (a partner or a test entry, by MAP's own kind, is not expected to).
+    var join = ELIG.mapJoin = { hasId: false, byName: [], unmatched: [] };
+    // Main rows first, so the part an institution lacks is read from its main row and a "Credit" twin with
+    // nothing in it changes no answer, whichever order MAP returns them in.
+    mainRowsFirst(coord, "college").forEach(function (row) {
+      if (!row) return;
       // MAP carries Calbright as "Calbright College Credit" / "Non-Credit";
-      // either one is the Calbright row's contact (Sam, 2026-09-22: 116).
-      var f = roster[shortName(row.college)] || (/^calbright/i.test(String(row.college || "")) ? "Calbright" : null);
+      // either one is the Calbright row's contact (Sam, 2026-09-22: 116). NOCE and SD Cont. Ed
+      // arrive under their full names (fundKey).
+      var how = fundKeyHow(roster, row.college, row.map_college_id), f = how.key;
+      if ("map_college_id" in row) join.hasId = true;
+      if (f && how.by === "name") join.byName.push({ college: String(row.college || ""), key: f, hadId: !!mapIdKey(row.map_college_id) });
+      if (!f && (row.has_nc_cpl_lead === true || row.has_landing_page === true) && !/^(partner|test)$/.test(String(row.entity_kind || ""))) {
+        join.unmatched.push({ college: String(row.college || ""), lead: row.has_nc_cpl_lead === true, page: row.has_landing_page === true });
+      }
       // The Noncredit CPL Lead in MAP (Sam, 2026-11-09): a boolean, never a name. Since 2026-11-25 the RPC answers yes
       // for the lead in MAP's College Contacts report too ("Noncredit CPL Lead" or its email), beside the landing-page title.
       // Read before the early return below, which skips a second row for an institution already met.
@@ -6339,7 +6422,7 @@
         ELIG.ncTransReview = res[8].map(function (row) {
           var r = {};
           Object.keys(row).forEach(function (k) { r[k] = row[k]; });
-          r.key = roster[shortName(row.college)] || row.college;
+          r.key = fundKey(roster, row.college) || row.college;
           return r;
         });
       }
@@ -6347,7 +6430,7 @@
       if (Array.isArray(attest)) {
         ELIG.ncAttest = {}; ELIG.ncP2 = {};
         attest.forEach(function (row) {
-          var key = roster[shortName(row.college)] || row.college;
+          var key = fundKey(roster, row.college) || row.college;
           // One map per kind (S795): a row the view returns without a kind predates the column and is a lead row.
           var m = row.kind === "p2" ? ELIG.ncP2 : ELIG.ncAttest;
           // The view holds this fiscal year and the next; this year's row
@@ -6360,7 +6443,7 @@
         ELIG.ncAttestReview = ncReview.map(function (row) {
           var r = {};
           Object.keys(row).forEach(function (k) { r[k] = row[k]; });
-          r.key = roster[shortName(row.college)] || row.college;
+          r.key = fundKey(roster, row.college) || row.college;
           return r;
         });
       }
@@ -6371,7 +6454,7 @@
       if (Array.isArray(part)) {
         ELIG.optin = {}; ELIG.optinRow = {};
         part.forEach(function (row) {
-          var key = roster[shortName(row.college)] || row.college;
+          var key = fundKey(roster, row.college) || row.college;
           ELIG.optinRow[key] = row;
           // A REQUEST WAITS FOR A MAP TEAM REVIEWER (Sam, 2026-10-27, replacing
           // 2026-08-05's attest-first): only a confirmed row meets the condition.
@@ -6380,7 +6463,7 @@
       }
       if (Array.isArray(review)) {
         ELIG.optinReview = review.map(function (row) {
-          return { college: roster[shortName(row.college)] || row.college, name: row.attestor_name,
+          return { college: fundKey(roster, row.college) || row.college, name: row.attestor_name,
             title: row.attestor_title, email: row.attestor_email, status: row.status,
             source: row.source, requested_at: row.requested_at, confirmed_at: row.confirmed_at,
             confirmed_by: row.confirmed_by, revoked_at: row.revoked_at };
@@ -7357,7 +7440,8 @@
       var key = c.college, a = collegeAlloc(c), row = ELIG.optinRow[key] || null, att = ncAttestOf(key);
       var ncOn = ncAttestShown(c), k = ELIG.contact[key] || null;
       var out = {
-        key: key, name: dispName(key), district: c.district || "",
+        // `aliases`: the names MAP may list the institution under (the workspace matches its people on them).
+        key: key, name: dispName(key), aliases: [c.short, c.name].filter(Boolean), district: c.district || "",
         total: Math.round(a.total || 0), floored: !!a.floored, capped: !!a.capped, ncShare: ncOn,
         gate: baselineGate(key),
         conds: eligReqList(key).map(function (r) {
@@ -7498,7 +7582,7 @@
   function ingestReqCtx(rows, roster) {
     var out = {};
     rows.forEach(function (r) {
-      var key = roster[shortName(r.college)] || r.college;
+      var key = fundKey(roster, r.college) || r.college;
       out[r.kind + "|" + key + (r.kind === "part" ? "" : "|" + (r.fiscal_year || ""))] = {
         map: Array.isArray(r.map_users) ? r.map_users : [],
         landing: Array.isArray(r.landing) ? r.landing : [] };
@@ -7534,7 +7618,7 @@
     return esc(t || "?") + (find ? ", " + find : "");
   }
   function ctxCollegeIs(name, key) {
-    return (rosterByShortName()[shortName(name)] || name) === key;
+    return (fundKey(rosterByShortName(), name) || name) === key;
   }
   // "MAP role: Initiator" or "Not a MAP user"; another college's role names it.
   function mapRoleWords(ctx, key) {
@@ -7588,7 +7672,7 @@
         if (!Array.isArray(rows)) return;   // refused or absent: not asked again for this sign-in on this page
         var roster = rosterByShortName(), m = {};
         rows.forEach(function (x) {
-          var key = roster[shortName(x.college)] || x.college;
+          var key = fundKey(roster, x.college) || x.college;
           m[x.kind + "|" + key + (x.kind === "part" ? "" : "|" + (x.fiscal_year || ""))] = String(x.title_text || "");
         });
         TITLES.map = m;
@@ -7793,7 +7877,7 @@
     var out = {};
     (rows || []).forEach(function (row) {
       if (!row || !row.college) return;
-      var key = (roster && roster[shortName(row.college)]) || row.college;
+      var key = fundKey(roster, row.college) || row.college;
       (out[key] = out[key] || []).push({ kind: String(row.kind || ""), status: String(row.status || "") });
     });
     return out;
@@ -9420,7 +9504,7 @@
       '<div class="dk" style="margin:6px 0;">What each priority counts, and anything to fix. Hover a line for its MAP feed key.' +
       (slots.length === 1 && nYears() > 1 ? " Year 2 mirrors Year 1." : "") + "</div>" +
       "<ul style='margin:0;padding-left:20px;font-size:.8rem;line-height:1.7;'>" + rows.join("") + "</ul>" +
-      unmatchedNoteHtml() + "</details>";
+      unmatchedNoteHtml() + mapJoinNoteHtml() + "</details>";
   }
   // The rung names the diagnostic speaks in.
   var MILESTONE_WORDS = { eligible: "eligible", applied: "applied", accepted: "counselor-accepted",
@@ -14549,16 +14633,10 @@
   }
   function rowChips(c) {
     var chips = "";
-    // Chips are GHOSTED WORDS (Sam's reaction round, 2026-08-31): NC ONLY stays
-    // by the name (an identity); the bound word sits in Total Funds. The space
-    // before it is text, not margin: the print copy has no .cplfund-chip rule,
-    // and without it the page printed "CalbrightNC only" (2026-09-29).
-    if (c.nco) {
-      chips += ' <span class="cplfund-chip" title="' + (ncOutcomesMode()
-        ? "A standalone noncredit institution. It holds the same award window as every college; its whole award is its noncredit share, released on the noncredit outcomes."
-        : "A standalone noncredit institution. It holds the same award window as every college and qualifies by origination: CPL from its programs, transcribed at a credit college.") +
-        '">NC only</span>';
-    }
+    // Chips are GHOSTED WORDS (Sam's reaction round, 2026-08-31); the bound word sits in Total Funds. No chip
+    // names a standalone noncredit institution (Sam, 2026-12-16: "Don't tag them with NC Only"): its name reads
+    // as every other row's, its credit cell's hover says its whole award is the noncredit share, and its
+    // drill-in says how that share is released (collegeDetailHtml).
     // One-click entry (Sam, 2026-08-05): opens THIS row's drill-in with the
     // attestation form focused. Public + private; hidden once opted in. The
     // words carry the deadline (Sam, 2026-09-28: "Confirm by MM-DD-YY", and
@@ -14976,7 +15054,10 @@
         var roster = rosterByShortName(), ids = {};
         (rows || []).forEach(function (row) {
           if (row.is_test || row.entity_kind === "test") return;
-          var k = roster[shortName(row.college_name)];
+          // Colleges alone: a standalone noncredit institution has two MAP ids (its main row and its "Credit"
+          // twin) and its CPL is transcribed at credit colleges, so its row opens no source records here.
+          var k = fundKey(roster, row.college_name);
+          if (k && isNcOnlyName(k)) return;
           if (k && ids[k] == null) ids[k] = row.college_id;
         });
         SRC.ids = ids;
@@ -15426,7 +15507,10 @@
         gated: !!c.gate_blocked,
         reported: reportedDetailRows(slot, false)
       });
-      laneWords = hasNc ? (outcomes ? "" : ncLaneRule())
+      // A standalone noncredit institution's footer carries what the retired name chip's hover said.
+      laneWords = c.nco && outcomes
+        ? "Noncredit only: " + esc(dispName(c.college)) + " is a standalone noncredit institution. It holds the same award window as every college, and its whole award is its noncredit share, released on the noncredit outcomes."
+        : hasNc ? (outcomes ? "" : ncLaneRule())
         : "Credit only: " + esc(dispName(c.college)) + " reports no noncredit FTES, so its whole award is the credit share.";
     }
     // The county and district line that closed the drill-in (one footer line
@@ -15939,7 +16023,7 @@
   // The noncredit feeder section and the "Standalone noncredit
   // institutions" section were retired with one-pool adoption (R9, ruled
   // 2026-08-31): NOCE, SD Cont. Ed and Calbright are ordinary rows in the
-  // institution table (NC only chip), the origination rules live in the
+  // institution table (named as every row is; the NC only chip left 2026-12-16), the origination rules live in the
   // earning-rules fold under the priority cards, and each trio row's expand
   // carries its origination note. The F1 exhibits evidence now feeds the
   // N1 a eligibility sector (ncExhibitsMet) instead of its own section.
@@ -15947,6 +16031,31 @@
   // the statewide totals; this says which names, for a curator to resolve.
   // Curator view only, inside Metric wiring (moved off the table's footnote,
   // Sam, 2026-09-22).
+  // HOW MAP'S ROWS LANDED ON THE FUNDING ROWS (Sam, 2026-12-16: a rename in MAP must never drop a lead "without
+  // any warning again"). Curator view only, beside the unmatched-activity note. It names a MAP college with a
+  // Noncredit CPL Lead or a landing page that landed on no funding row, and a row that landed by its name alone
+  // once MAP's rows carry an id. Nothing prints while every row lands by id.
+  function mapJoinNoteHtml() {
+    var j = ELIG.mapJoin;
+    if (!j) return "";
+    var out = "";
+    if (j.unmatched.length) {
+      out += '<div class="dk cplfund-mapjoin cplfund-mapjoin-none" style="margin:6px 0;">In MAP with no row in the table: ' +
+        j.unmatched.map(function (u) {
+          return esc(u.college) + " (" + [u.lead ? "a Noncredit CPL Lead" : "", u.page ? "a landing page" : ""].filter(Boolean).join(" and ") + ")";
+        }).join("; ") + ". If one of these is a funded institution under a new name, its row is missing what MAP holds.</div>";
+    }
+    if (!j.hasId) {
+      out += '<div class="dk cplfund-mapjoin cplfund-mapjoin-noid" style="margin:6px 0;">MAP&rsquo;s rows carry no institution id yet, ' +
+        "so every institution is matched by its name.</div>";
+    } else if (j.byName.length) {
+      out += '<div class="dk cplfund-mapjoin cplfund-mapjoin-name" style="margin:6px 0;">Matched by name alone, with no institution id from MAP behind the match: ' +
+        j.byName.map(function (b) {
+          return esc(b.college) + " to " + esc(dispName(b.key)) + (b.hadId ? " (its id is on no row)" : " (MAP holds no id for it)");
+        }).join("; ") + ". A rename in MAP would drop these.</div>";
+    }
+    return out;
+  }
   function unmatchedNoteHtml() {
     var pf = perf();
     var un = Object.keys((pf && pf.unmatched) || {});
@@ -20909,6 +21018,9 @@
     _netCollege: netCollege,
     _pool: poolField,
     _csv: csvText,
+    // How MAP's rows landed on the funding rows (fundKey's note), for the landing test and the daily note's check.
+    _mapJoin: function () { return ELIG.mapJoin || null; },
+    _fundKeyHow: function (name, id) { return fundKeyHow(rosterByShortName(), name, id); },
     _printHtml: buildPrintHtml,
     _requirementsText: buildRequirementsText,
     _briefHtml: buildBriefHtml,

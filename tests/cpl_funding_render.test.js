@@ -189,11 +189,11 @@ const money = function (n) { return "$" + Math.round(n).toLocaleString("en-US");
       !/Three Priority Outcome-Based Allocations/.test(mountText) &&
       (mountText.match(/Funding Outcomes Required by/g) || []).length === 1);
     // "Base" / "Cap" chips beside Total Funds since 2026-09-28 (Sam's mockup).
-    check("chips are ghosted WORDS — Base / Cap / NC only, no ⬆/⬇ glyphs in the table",
+    check("chips are ghosted WORDS, Base / Cap, no NC only tag (Sam, 2026-12-16), no ⬆/⬇ glyphs in the table",
       (function () {
         const chips = Array.from(doc.querySelectorAll("#cplFundTable .cf-boundchip")).map(function (c) { return c.textContent; });
         return chips.indexOf("Base") !== -1 && chips.indexOf("Cap") !== -1;
-      })() && /NC only/.test(mountText) &&
+      })() && !/NC only/.test(mountText) &&
       !/[⬆⬇]/.test(doc.getElementById("cplFundTable").textContent));
   }
   // Sam, 2026-08-04: the noncredit FTES rides the surface, LABELLED. The old
