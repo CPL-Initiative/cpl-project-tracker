@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T16:10:00Z",
+ "written_at": "2026-12-16T16:18:32Z",
  "rows": [
   {
    "key": "requirements",
@@ -207,9 +207,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 4322,
+     "n": 9204,
      "of": 15885,
-     "words": "cards the auditor scores 0.85 or better; 11,047 at needs review, 516 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 6,284 at needs review, 397 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -218,7 +218,7 @@
    ],
    "issues": [
     {
-     "n": 9720,
+     "n": 4131,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -260,18 +260,38 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-16T03:07:59+00:00",
+    "at": "2026-12-16T16:17:06+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15885,
-    "ready": 4322,
-    "needs_review": 11047,
-    "needs_repair": 516,
+    "ready": 9204,
+    "needs_review": 6284,
+    "needs_repair": 397,
     "not_ready": 0,
     "cap": 0.79,
-    "at_90": null,
-    "receipt_credit": null,
+    "at_90": 4954,
+    "receipt_credit": {
+     "ai_checked_weight": 0.75,
+     "bulk_confirm_minute": "2026-11-24T12:46",
+     "with": {
+      "at_85": 9204,
+      "at_90": 4954,
+      "needs_repair": 397
+     },
+     "without": {
+      "at_85": 4322,
+      "at_90": 2352,
+      "needs_repair": 516
+     },
+     "cards_up": 7980,
+     "cards_down": 0,
+     "credited": {
+      "person": 1833,
+      "ai_checked": 921,
+      "bulk_confirm": 5526
+     }
+    },
     "kept_not_counted": {
      "merged": 2816,
      "inactive": 1123,
@@ -279,7 +299,7 @@
      "retired": 7
     },
     "confirmed": 296,
-    "confirmed_ready": 160,
+    "confirmed_ready": 206,
     "confirmed_kept": {
      "merged": 350
     },
@@ -287,7 +307,7 @@
      "blank_description": 537,
      "discipline_title_mismatch": 944,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 9720,
+     "seed_untouched_discipline": 4131,
      "top_discipline_disagreement": 1040,
      "unit_anomaly": 3195
     }
@@ -354,7 +374,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-16T00:11:03Z",
+    "at": "2026-12-16T01:11:34Z",
     "every_hours": null
    },
    "facts": {
@@ -703,7 +723,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 9720,
+      "n": 4131,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
