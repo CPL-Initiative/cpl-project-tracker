@@ -323,7 +323,11 @@ for folder in FOLDERS:
                 rec = None
             if rec is not None:
                 cov = (rec.get("score") or {}).get("coverage") or {}
-                ok = (ok and rec.get("source_url") == url and cov.get("pass") is False
+                # A hand-read record (kb/_program_requirements_hand_filed.py) names the address its reader read,
+                # which may be the catalog's PDF where the lookup found the program's web page (El Camino 02533,
+                # S819); it still carries the no-list gap. A record the extraction filed is held to the found page.
+                own = rec.get("source_url") == url or isinstance(rec.get("hand_filed"), dict)
+                ok = (ok and own and cov.get("pass") is False
                       and (cov.get("no_list") or {}).get("gap") == S.NO_LIST_GAP)
             if not ok:
                 not_own.append((slug, s["control_number"]))
