@@ -20,7 +20,12 @@ WHAT THIS GUARDS:
   (9) --check passes on current outputs and fails on stale ones;
   (10) the carve-outs: no DANC, no modal TOP 1001.00 or 1008.00, no group with a KIN, ART or CHICANO member;
   (11) the dry run is a dry run: the builder has no apply, writes only its five outputs, and names no person;
-  (12) the committed reads are stacked: a new-only reread adds to the whole read beneath it and never replaces it.
+  (12) the committed reads are stacked: a new-only reread adds to the whole read beneath it and never replaces it;
+  (13) the split rule (Sam's ruling of Dec 16 2026): a split is automatic only when every part has outline text from
+       2 or more districts, a second source (description or title/code) splits the same way, and the confidence is 85
+       or more. The guard fails a split marked automatic that misses any one of the three (each broken one at a
+       time), fails an automatic split backed only by program outcomes, runs over every committed split, and checks
+       that the splits to review sit in batches of 6 in a stable order.
 
 Run from repo root: python3 tests/content_remint_test.py
 """
@@ -208,7 +213,7 @@ def fixture(root):
 tmp = tempfile.mkdtemp(prefix="content_remint_test_")
 try:
     built = cr.build(tmp, date="2026-12-16", ctx=fixture(tmp))
-    plan, ev_doc, rehearsal, queue, md = built
+    plan, ev_doc, rehearsal, queue, md, splitq = built
     G = plan["groups"]
 
     # (10) carve-outs and the tier
@@ -320,6 +325,79 @@ try:
     check("(7) the rule passes only with all three", cr.apply_rule("C", G["NRSR M1002"]["parts"], True, 85.0)[0] is True
           and cr.apply_rule("C", G["NRSR M1002"]["parts"], False, 99.0)[0] is False and cr.apply_rule("C", G["NRSR M1002"]["parts"], True, 84.9)[0] is False)
     check("(7) a row that proposes no split carries no apply rule", G["FIRE M1001"]["apply_rule_pass"] is None and cr.apply_rule("A", [], False, None)[0] is None)
+    # (13) the split rule
+    good = json.loads(json.dumps(G["NRSR M1002"]["parts"]))
+    for p in good:
+        p["evidence"]["confidence"]["value"] = 90.0
+    ok = cr.split_route(good, ["title_code"], 90.0, ["outline", "title_code"])
+    check("(13) all three conditions make a split automatic, and the block names each one",
+          ok["route"] == "automatic" and ok["conditions_held"] == cr.SPLIT_RULE["conditions"] and ok["reason"] == []
+          and ok["conditions"]["second_source_agrees"]["sources"] == ["title_code"], ok)
+    check("(13) the description alone is a second source too", cr.split_route(good, ["description"], 85.0, ["outline", "description"])["route"] == "automatic")
+    thin = json.loads(json.dumps(good)); thin[1]["evidence"]["counts"]["outline_districts"] = 1
+    low = json.loads(json.dumps(good)); low[1]["evidence"]["confidence"]["value"] = 84.9
+    broken = {"outline_text_2_districts": cr.split_route(thin, ["title_code"], 90.0, ["outline", "title_code"]),
+              "second_source_agrees": cr.split_route(good, [], 90.0, ["outline"]),
+              "confidence_85": cr.split_route(low, ["title_code"], 84.9, ["outline", "title_code"])}
+    for k, got in broken.items():
+        check("(13) without %s the split goes to review, and the block says so" % k,
+              got["route"] == "review" and got["conditions"][k]["held"] is False and got["reason"]
+              and got["conditions_held"] == [x for x in cr.SPLIT_RULE["conditions"] if x != k], got)
+    check("(13) a split with no scored confidence goes to review", cr.split_route(good, ["title_code"], None, ["outline", "title_code"])["route"] == "review")
+    check("(13) a source that is not description or title/code is no second source",
+          cr.split_route(good, ["program_outcomes", "top_cip", "units_hours"], 90.0, ["outline"])["route"] == "review")
+    plo = cr.split_route(good, ["title_code"], 99.0, ["program_outcomes"])
+    check("(13) a split backed only by program outcomes is always review, whatever else holds",
+          plo["route"] == "review" and plo["program_outcomes_only"] is True and plo["conditions_held"] == cr.SPLIT_RULE["conditions"]
+          and any("program outcomes" in w for w in plo["reason"]), plo)
+    check("(13) one part is no split", cr.split_route(good[:1], ["title_code"], 90.0, ["outline"])["route"] == "review")
+
+    def forged(parts, second, backed, route="automatic"):
+        """A row whose block is marked `route` whatever its parts say: what the guard must catch."""
+        sr = cr.split_route(good, ["title_code"], 90.0, ["outline", "title_code"])
+        sr = dict(sr, route=route, backed_by=backed, program_outcomes_only=backed == ["program_outcomes"],
+                  conditions=dict(sr["conditions"], second_source_agrees={"held": bool(second), "sources": second}))
+        return {"mid": "TEST M1", "parts": parts, "evidence": {"split_rule": sr}}
+    check("(13) the guard passes an automatic split that holds all three", cr.split_rule_faults(forged(good, ["title_code"], ["outline", "title_code"])) == [])
+    for k, parts, second in (("outline_text_2_districts", thin, ["title_code"]), ("second_source_agrees", good, []), ("confidence_85", low, ["title_code"])):
+        f = cr.split_rule_faults(forged(parts, second, ["outline"] + second))
+        check("(13) the guard FAILS a split marked automatic that misses %s" % k, any("marked automatic and misses " + k in x for x in f), f)
+    f = cr.split_rule_faults(forged(good, ["title_code"], ["program_outcomes"]))
+    check("(13) the guard FAILS an automatic split backed only by program outcomes", any("only by program outcomes" in x for x in f), f)
+    gone = forged(good, ["title_code"], ["outline"]); del gone["evidence"]["split_rule"]
+    check("(13) the guard FAILS a split with no route, and the evidence guard does too",
+          cr.split_rule_faults(gone) and any("no split rule" in x for x in cr.missing_evidence(dict(gone, evidence={"counts": {}, "sources": {}, "confidence": {}}))))
+    check("(13) a row with no parts has no route to check", cr.split_rule_faults({"mid": "X", "parts": [], "evidence": {}}) == [])
+    for mid in ("NRSR M1002", "NRSR M1003"):
+        sr = G[mid]["evidence"]["split_rule"]
+        check("(13) %s: the built split records its route, each condition and why" % mid,
+              sr["route"] == "review" and set(sr["conditions"]) == set(cr.SPLIT_RULE["conditions"]) and sr["reason"]
+              and not cr.split_rule_faults(G[mid]) and ev_doc["mids"][mid]["evidence"]["split_rule"] == sr, sr)
+    check("(13) the C split holds two conditions and misses only the confidence; the D split has no second source",
+          G["NRSR M1002"]["evidence"]["split_rule"]["conditions_held"] == ["outline_text_2_districts", "second_source_agrees"]
+          and G["NRSR M1003"]["evidence"]["split_rule"]["conditions"]["second_source_agrees"]["held"] is False,
+          [G[m]["evidence"]["split_rule"]["conditions_held"] for m in ("NRSR M1002", "NRSR M1003")])
+    check("(13) a group that is no split carries no route", "split_rule" not in G["FIRE M1001"]["evidence"] and "route" not in G["FIRE M1001"])
+    check("(13) the plan counts splits, parts and routes apart", plan["counts"]["splits"]["splits"] == 2 and plan["counts"]["splits"]["parts"] == 4
+          and plan["counts"]["splits"]["automatic"] == 0 and plan["counts"]["splits"]["review"] == 2 and plan["counts"]["splits"]["review_batches"] == 1,
+          plan["counts"]["splits"])
+    check("(13) the fixture's review queue holds both splits in one Commons-shaped batch",
+          [c_["id"] for b in splitq["batches"] for c_ in b["cards"]] == ["NRSR M1002", "NRSR M1003"] and splitq["dry_run"] is True
+          and set(splitq["batches"][0]) >= {"kind", "n", "of", "title", "teaches", "stop", "cards", "at"} and splitq["automatic"] == [])
+
+    def fake(i, route="review"):
+        sr = dict(cr.split_route(good, [], 10.0, ["outline"]), route=route)
+        return {"mid": "TEST M%04d" % i, "title": "T", "action": "D", "reach": i % 3, "parts": good, "route": route,
+                "split_confidence": 10.0, "evidence": {"counts": {"eligible": 6 + i % 2}, "split_rule": sr}}
+    many = [fake(i) for i in range(14)] + [fake(99, "automatic")]
+    q1, q2 = cr.split_queue(many, "2026-12-16"), cr.split_queue(list(reversed(many)), "2026-12-16")
+    ids = [c_["id"] for b in q1["batches"] for c_ in b["cards"]]
+    check("(13) fourteen splits to review make batches of 6, 6 and 2; an automatic one is in no batch",
+          [b["n"] for b in q1["batches"]] == [6, 6, 2] == [len(b["cards"]) for b in q1["batches"]] and all(b["of"] == 14 for b in q1["batches"])
+          and "TEST M0099" not in ids and q1["automatic"] == ["TEST M0099"] and len(set(ids)) == 14)
+    check("(13) the order is stable: most reach, then most courses, then the id, whatever order the rows arrive in",
+          q1 == q2 and ids == [r["mid"] for r in sorted(many[:14], key=lambda r: (-r["reach"], -r["evidence"]["counts"]["eligible"], r["mid"]))])
+
     check("the determinations: A ready and confirmed, C a partial split, D a limited one",
           (G["FIRE M1001"]["action"], c2["action"], d["action"]) == ("A", "C", "D")
           and [cr.determination(*x) for x in (("ready", "Confirmed", "partial"), ("ready", "Split", "limited"), ("held: split", "Split", "strong"),
@@ -338,9 +416,10 @@ try:
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
     wrote = sorted(os.path.relpath(p, tmp) for p in glob.glob(os.path.join(tmp, "**", "*.*"), recursive=True))
-    check("(11) the builder writes its five outputs and nothing else", wrote == sorted([
+    check("(11) the builder writes its six outputs and nothing else", wrote == sorted([
         "kb/content_remint_out/2026-12-16/plan.json", "kb/content_remint_out/2026-12-16/report.md",
         "kb/content_remint_out/2026-12-16/review_queue.json", "kb/content_remint_out/2026-12-16/split_rehearsal.json",
+        "kb/content_remint_out/2026-12-16/split_review_queue.json",
         "kb/status/remint_evidence.json"]), wrote)
     code, lines = cr.check(tmp, ctx=fixture(tmp))
     check("(9) --check passes on current outputs", code == 0, lines)
@@ -423,6 +502,36 @@ if path:
     check("(11) committed: a dry run, nothing applied", P["dry_run"] is True and P["applied"] is False and E["dry_run"] is True)
     check("(7) committed: no D row passes the apply rule; no A, B or E row carries a pass",
           not [m for m, r in G.items() if r["apply_rule_pass"] is True and r["action"] != "C"])
+    # (13) committed: the split rule over every split of the plan and of the card's file
+    S = [r for r in G.values() if r["parts"]]
+    faults = [x for r in S for x in cr.split_rule_faults(r)] + [x for m, r in E["mids"].items() for x in cr.split_rule_faults(dict(r, mid=m))]
+    check("(13) committed: every one of the %d splits records its route, and no automatic one misses a condition" % len(S), not faults, faults[:5])
+    if not faults:    # the readings below need each split's block
+        again = [r["mid"] for r in S if r["evidence"]["split_rule"]["route"] == "automatic" and not (
+            all(p["evidence"]["counts"]["outline_districts"] >= 2 for p in r["parts"]) and len(r["parts"]) >= 2
+            and set(r["evidence"]["split_rule"]["conditions"]["second_source_agrees"]["sources"]) & {"description", "title_code"}
+            and min(p["evidence"]["confidence"]["value"] or 0 for p in r["parts"]) >= 85)]
+        check("(13) committed: read a second way, no automatic split misses any of the three", not again, again[:5])
+        check("(13) committed: no split backed only by program outcomes is automatic",
+              not [r["mid"] for r in S if r["evidence"]["split_rule"]["route"] == "automatic"
+                   and (r["evidence"]["split_rule"]["program_outcomes_only"] or r["evidence"]["split_rule"]["backed_by"] in ([], ["program_outcomes"]))])
+        check("(13) committed: a row that is no split carries no route", not [m for m, r in G.items() if not r["parts"] and "split_rule" in r["evidence"]])
+        with open(os.path.join(os.path.dirname(path), "split_review_queue.json"), encoding="utf-8") as f:
+            Q = json.load(f)
+        cards = [c_ for b in Q["batches"] for c_ in b["cards"]]
+        want = sorted((r for r in S if r["evidence"]["split_rule"]["route"] == "review"),
+                      key=lambda r: (-r["reach"], -r["evidence"]["counts"]["eligible"], r["mid"]))
+        n_auto = sum(1 for r in S if r["evidence"]["split_rule"]["route"] == "automatic")
+        check("(13) committed: the review queue holds every split to review once, in the stable order, and no automatic one",
+              [c_["id"] for c_ in cards] == [r["mid"] for r in want] and Q["automatic"] == sorted(r["mid"] for r in S if r["evidence"]["split_rule"]["route"] == "automatic"),
+              [len(cards), len(want)])
+        check("(13) committed: batches of 6, the last one the remainder",
+              all(b["n"] == len(b["cards"]) == 6 for b in Q["batches"][:-1]) and (not Q["batches"] or 1 <= len(Q["batches"][-1]["cards"]) <= 6)
+              and [b["batch"] for b in Q["batches"]] == list(range(1, len(Q["batches"]) + 1)), [len(b["cards"]) for b in Q["batches"]][-3:])
+        check("(13) committed: the counts are the rows' own: %d automatic, %d to review, %d parts" % (n_auto, len(want), sum(len(r["parts"]) for r in S)),
+              P["counts"]["splits"]["automatic"] == n_auto == Q["counts"]["automatic"] and P["counts"]["splits"]["review"] == len(want) == Q["counts"]["review"]
+              and P["counts"]["splits"]["splits"] == len(S) and P["counts"]["splits"]["parts"] == sum(len(r["parts"]) for r in S), P["counts"]["splits"])
+        check("(13) committed: the queue is dry-run data with no save key", Q["dry_run"] is True and not any("keys" in c_ for c_ in cards))
     check("(10) committed: no DANC, no modal TOP 1001.00 or 1008.00",
           not [m for m, r in G.items() if m.startswith("DANC ") or r["evidence"]["sources"]["top_cip"]["modal_top"] in cr.OFF_TOPS])
     both = set(G) & (set(P["batch_rule"]["off_ids"]) | set(P["batch_rule"]["pending_subject_ids"]))

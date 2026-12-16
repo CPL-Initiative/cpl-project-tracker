@@ -1937,6 +1937,29 @@
     out.push(el("ul", { "class": "ccl-ev-list" }, EV_ORDER.map(function (k) { return evLine(k, S[k], n, files); })));
     return out;
   }
+  /* The split rule (Sam's ruling of Dec 16 2026): the route the split takes and each of the three conditions, in
+     words. Read-only, as the rest of the fold: the route is a recorded reading of a dry run and nothing is queued. */
+  function evRoute(sr, nParts) {
+    if (!sr || !sr.conditions) return [el("p", { "class": "ccl-ev-route", "data-route": "missing" }, ["The route of this split is missing from the file."])];
+    var c = sr.conditions, a = c.outline_text_2_districts || {}, b = c.second_source_agrees || {}, k = c.confidence_85 || {};
+    var auto = sr.route === "automatic", SECOND = { description: "the catalog descriptions", title_code: "the titles and course numbers" };
+    var below = (a.parts_below || []).length;
+    var lines = [
+      ["outline_text_2_districts", a.held, "Outline text from 2 or more districts in every part: " + (a.held ? "met."
+        : "not met; " + (nParts < 2 ? "only one part holds a counted course." : fmt(below) + " of " + fmt(nParts) + (below === 1 ? " parts holds" : " parts hold") + " outline text from fewer than 2 districts."))],
+      ["second_source_agrees", b.held, "A second source splits the same way: " + (b.held
+        ? "met, " + (b.sources || []).map(function (x) { return SECOND[x] || x; }).join(" and ") + "."
+        : "not met; neither the catalog descriptions nor the titles and course numbers split the same way.")],
+      ["confidence_85", k.held, "Confidence of 85 or higher: " + (k.held ? "met, " : "not met; ")
+        + (k.value == null ? "a part has no score." : (k.held ? "" : "the lowest part is at ") + Math.round(Number(k.value)) + " of 100.")]
+    ];
+    var out = [el("p", { "class": "ccl-ev-route", "data-route": auto ? "automatic" : "review" }, [auto
+      ? "Route: automatic. This split meets all three conditions of the split rule, so it would go through without review. This is a dry run: nothing is applied."
+      : "Route: review. This split goes to a person in the Commons review queue, 6 at a time, because it does not meet all three conditions of the split rule."])];
+    out.push(el("ul", { "class": "ccl-ev-rule" }, lines.map(function (x) { return el("li", { "data-condition": x[0], "data-held": x[1] ? "yes" : "no" }, [x[2]]); })));
+    if (sr.program_outcomes_only) out.push(el("p", { "class": "ccl-ev-plo" }, ["Only program outcomes back this split, so a person reviews it whatever else holds."]));
+    return out;
+  }
   function evBody(mid) {
     var D = EV.data;
     if (EV.failed) return [el("p", { "class": "cplcoci-meta" }, ["The evidence file (" + EV_URL + ") did not arrive: " + EV.failed + ". Close the fold and open it again to try once more."])];
@@ -1954,6 +1977,7 @@
       + " when AI-checked and at 0 when not checked, over the weights of the sources that hold courses. A person's ruling on the grouping sets 100. TOP, CIP and units count only beside a content source that passed its check."]));
     if (r.parts && r.parts.length) {
       out.push(el("h4", null, ["The split the outlines suggest (rehearsed only)"]));
+      evRoute((r.evidence || {}).split_rule, r.parts.length).forEach(function (n) { out.push(n); });
       r.parts.forEach(function (p) {
         out.push(el("p", { "class": "ccl-ev-part" }, [p.label + (p.title ? ", " + p.title : "") + ": " + fmt(p.courses) + (p.courses === 1 ? " course" : " courses") + (p.keeps_id ? ", keeps this ID" : "") + "."]));
         evBlock(p.evidence || {}, files, mid + " " + p.label).forEach(function (n) { out.push(n); });

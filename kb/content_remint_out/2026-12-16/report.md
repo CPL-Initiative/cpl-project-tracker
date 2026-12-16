@@ -33,6 +33,19 @@ Setting: partial credit 0.75 for an AI-checked source. Weights: slo 0.25, object
 Lowest 13.8, median 28.6, highest 100.0; 2 at 85 or more; 0 not scored. A sub-score is a mean cosine or a share, so an AI-checked group cannot pass 75.
 The apply rule (a column, applied nowhere) passes 0 split proposals.
 
+## The split rule (ruling of Dec 16 2026)
+
+A split goes through without review only when every part has outline text from 2 or more districts, a second source (description or title/code) splits the same way, and the confidence is 85 or higher. Every other split, including any backed only by program outcomes, goes to the Commons review queue 6 at a time.
+
+The compare reads 306 of the 443 groups as a split, with 1061 parts between them. By the rule **0 are automatic and 306 go to review**, in 51 batches of 6 (`split_review_queue.json`). Nothing is applied either way.
+Of the splits sent to review, 298 lack outline text from 2 districts in some part, 250 have no second source that splits the same way, and 306 are under 85 in confidence (a split can miss more than one); 8 are backed only by program outcomes. 3 hold the first two conditions and miss only the confidence.
+
+| Determination | Automatic | Review |
+|---|---|---|
+| B | 0 | 39 |
+| C | 0 | 49 |
+| D | 0 | 218 |
+
 ## The 20 largest
 
 | M-ID | Title | Eligible | Colleges | With outline text | Action | State | Confidence | Pin |

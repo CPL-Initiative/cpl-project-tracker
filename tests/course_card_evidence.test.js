@@ -17,6 +17,10 @@
 //   (7) ⭐ the composed confidence in the committed file recomputes from its sources, weights and the partial-credit
 //       setting, and the card's bar shows that number;
 //   (8) a common course the dry run does not cover says so; a file that does not arrive says so;
+//   (10) the split rule (Sam's ruling of Dec 16 2026): a split's fold says its route, review or automatic, and each of
+//       the three conditions in plain words with whether it is met; ⭐ in the committed file every split records its
+//       route and no split marked automatic misses outline text from 2 districts in every part, a second source
+//       (description or title/code) or a confidence of 85; the check is proven able to fail on each;
 //   (9) the python guard of the builder (tests/content_remint_test.py) passes: it runs here so the suite covers it.
 //
 // Run from repo root: `npm test` (or `node tests/course_card_evidence.test.js`).
@@ -94,13 +98,37 @@ function block(o) {
   ev.confidence = { value: recompute(ev, SET), credit_weight_ai: SET.credit_weight_ai };
   return ev;
 }
+// ── The split rule: what is wrong with a split's recorded route. [] when an automatic one holds all three. ──
+function routeFaults(mid, row) {
+  if (!(row.parts || []).length) return [];
+  const sr = (row.evidence || {}).split_rule, out = [];
+  if (!sr || ["automatic", "review"].indexOf(sr.route) < 0 || !sr.conditions) return [mid + ": a split with no route"];
+  const a = row.parts.length >= 2 && row.parts.every((p) => (((p.evidence || {}).counts || {}).outline_districts || 0) >= 2);
+  const b = ((sr.conditions.second_source_agrees || {}).sources || []).some((x) => x === "description" || x === "title_code");
+  const c = row.parts.every((p) => { const v = ((p.evidence || {}).confidence || {}).value; return v != null && v >= 85; });
+  if (sr.route === "automatic") {
+    if (!a) out.push(mid + ": automatic and misses outline text from 2 districts in every part");
+    if (!b) out.push(mid + ": automatic and misses a second source");
+    if (!c) out.push(mid + ": automatic and misses confidence 85");
+    if (sr.program_outcomes_only || !(sr.backed_by || []).some((x) => x !== "program_outcomes")) out.push(mid + ": automatic and backed only by program outcomes");
+  } else if (!(sr.reason || []).length) out.push(mid + ": review with no reason");
+  return out;
+}
+function rule(route, held, more) {
+  const h = (k) => held.indexOf(k) >= 0;
+  return Object.assign({ route: route, ruling: "Dec 16 2026", conditions: {
+    outline_text_2_districts: { held: h("a"), parts: 2, parts_below: h("a") ? [] : ["part 2"], fewest_districts: h("a") ? 2 : 1 },
+    second_source_agrees: { held: h("b"), sources: h("b") ? ["description"] : [] },
+    confidence_85: { held: h("c"), value: h("c") ? 91.2 : 21 } },
+    conditions_held: [], backed_by: ["outline"], program_outcomes_only: false, reason: route === "review" ? ["a reason"] : [] }, more || {});
+}
 const SET = { credit_weight_ai: 0.75, weights: { slo: 0.25, objective: 0.20, description: 0.20, title_code: 0.10, top_cip: 0.10, units_hours: 0.05, program_outcomes: 0.10 },
   content_sources: ["description", "slo", "objective"], corroborating_sources: ["top_cip", "units_hours"] };
 const FIX = { date: "2026-12-16", dry_run: true, settings: SET,
   files: [{ file: "unified_courses_members.js", commit: "50263e015" }, { file: "kb/course_outcomes/butte/read_1_p1of1.json", commit: null }],
   mids: {
     "FIRE M1268": { title: "Fire Behavior and Combustion", action: "A", action_words: "Confirm and pin as mapped: ready, and the outcomes confirm", evidence: block(), parts: [] },
-    "NRSR M1298": { title: "Pharmacology", action: "C", action_words: "Split proposal at strong or partial: the split is rehearsed, nothing is applied", evidence: block({ human: true }),
+    "NRSR M1298": { title: "Pharmacology", action: "C", action_words: "Split proposal at strong or partial: the split is rehearsed, nothing is applied", evidence: Object.assign(block({ human: true }), { split_rule: rule("review", ["b"]) }),
       parts: [{ label: "part 1", title: "Pharmacology", keeps_id: true, courses: 2, evidence: block() }, { label: "part 2", title: "Dosage Calculations", keeps_id: false, courses: 1, evidence: block() }] }
   } };
 
@@ -187,6 +215,19 @@ const lines = (root) => Array.from(root.querySelectorAll(".ccl-ev-list")).map((u
   const named = JSON.parse(JSON.stringify(FIX.mids["NRSR M1298"]));
   named.evidence.sources.human_ruling.rulings[0].by_role = "Pat Example";
   check("(6) the check fails a ruling that names a person", lacks("X", named, FIX.files).some((x) => /not a role word/.test(x)));
+  // ── (10) ⭐ the split rule over the committed file ──
+  const splits = mids.filter((m) => (COMMITTED.mids[m].parts || []).length);
+  const rf = []; splits.forEach((m) => routeFaults(m, COMMITTED.mids[m]).forEach((x) => rf.push(x)));
+  const nAuto = splits.filter((m) => COMMITTED.mids[m].evidence.split_rule && COMMITTED.mids[m].evidence.split_rule.route === "automatic").length;
+  check("(10) ⭐ every committed split records its route and no automatic one misses a condition (" + splits.length + " splits, " + nAuto + " automatic)", rf.length === 0, rf.slice(0, 6).join(" | "));
+  const part = (d, v) => ({ label: "p", evidence: { counts: { outline_districts: d }, confidence: { value: v } } });
+  const autoRow = (parts, held, more) => ({ parts: parts, evidence: { split_rule: rule("automatic", held, more) } });
+  check("(10) the check passes an automatic split that holds all three", routeFaults("X", autoRow([part(2, 90), part(3, 85)], ["a", "b", "c"])).length === 0);
+  check("(10) the check fails an automatic split with a part in one district", routeFaults("X", autoRow([part(2, 90), part(1, 90)], ["a", "b", "c"])).some((x) => /misses outline text/.test(x)));
+  check("(10) the check fails an automatic split with no second source", routeFaults("X", autoRow([part(2, 90), part(2, 90)], ["a", "c"])).some((x) => /misses a second source/.test(x)));
+  check("(10) the check fails an automatic split under 85", routeFaults("X", autoRow([part(2, 90), part(2, 84.9)], ["a", "b", "c"])).some((x) => /misses confidence 85/.test(x)));
+  check("(10) the check fails an automatic split backed only by program outcomes", routeFaults("X", autoRow([part(2, 90), part(2, 90)], ["a", "b", "c"], { backed_by: ["program_outcomes"], program_outcomes_only: true })).some((x) => /only by program outcomes/.test(x)));
+  check("(10) the check fails a split with no route", routeFaults("X", { parts: [part(2, 90), part(2, 90)], evidence: {} }).length === 1);
   check("(6) the fixture itself is whole", Object.keys(FIX.mids).every((m) => lacks(m, FIX.mids[m], FIX.files).length === 0));
   // ── (7) ⭐ the confidence recomputes ──
   const off = [];
@@ -236,6 +277,16 @@ const lines = (root) => Array.from(root.querySelectorAll(".ccl-ev-list")).map((u
   L = lines(f);
   check("(4) the group and each part draw their own eight lines", L.length === 3 && L.every((x) => x.length === 8), String(L.map((x) => x.length)));
   check("(4) the parts are said to be rehearsed only, and which keeps the ID", /The split the outlines suggest \(rehearsed only\)/.test(p) && /part 1, Pharmacology: 2 courses, keeps this ID\./.test(p) && /part 2, Dosage Calculations: 1 course\./.test(p), p.slice(0, 900));
+  // ── (10) the split rule on the card ──
+  const route = f.querySelector(".ccl-ev-route"), conds = Array.from(f.querySelectorAll(".ccl-ev-rule > li"));
+  check("(10) a split says its route in words: review, and where it goes", route && route.getAttribute("data-route") === "review" && /^Route: review\. This split goes to a person in the Commons review queue, 6 at a time/.test(txt(route)), route && txt(route));
+  check("(10) the three conditions are listed, each met or not met", conds.map((li) => li.getAttribute("data-condition") + ":" + li.getAttribute("data-held")).join(",") === "outline_text_2_districts:no,second_source_agrees:yes,confidence_85:no", conds.map(txt).join(" | "));
+  check("(10) the words say what each condition is and why it is not met",
+    /^Outline text from 2 or more districts in every part: not met; 1 of 2 parts holds outline text from fewer than 2 districts\./.test(txt(conds[0]))
+    && /^A second source splits the same way: met, the catalog descriptions\./.test(txt(conds[1]))
+    && /^Confidence of 85 or higher: not met; the lowest part is at 21 of 100\./.test(txt(conds[2])), conds.map(txt).join(" | "));
+  check("(10) a group that is no split shows no route", !/Route:/.test(seen[0]));
+  check("(10) the route is words alone: no control, no bar of its own", route && !route.querySelector("button, a, .cmn-cbar") && !f.querySelector(".ccl-ev-rule .cmn-cbar"));
   const bars = Array.from(f.querySelectorAll(".ccl-ev-conf .cmn-cbar")).map((b) => b.getAttribute("data-conf"));
   check("(4) a person's ruling on the grouping reads 100, and each part has its own bar", bars.length === 3 && bars[0] === "100", JSON.stringify(bars));
   const hr = (L[0] || []).find((li) => li.getAttribute("data-source") === "human_ruling");
@@ -253,6 +304,29 @@ const lines = (root) => Array.from(root.querySelectorAll(".ccl-ev-list")).map((u
   await openPanel(t2, "Fire Behavior and Combustion");
   const f2 = await openFold(t2);
   check("(8) a file that does not arrive says so", /The evidence file \(kb\/status\/remint_evidence\.json\) did not arrive/.test(txt(f2)), txt(f2));
+  // ── (10) an automatic split, and one backed only by program outcomes ──
+  const autoFile = JSON.parse(JSON.stringify(FIX));
+  autoFile.mids["NRSR M1298"].evidence.split_rule = rule("automatic", ["a", "b", "c"]);
+  const tA = tab({ file: autoFile });
+  await openPanel(tA, "Pharmacology");
+  const fA = await openFold(tA, true), rA = fA.querySelector(".ccl-ev-route");
+  check("(10) an automatic split says so, and that the dry run applies nothing", rA && rA.getAttribute("data-route") === "automatic"
+    && /^Route: automatic\. This split meets all three conditions of the split rule, so it would go through without review\. This is a dry run: nothing is applied\./.test(txt(rA))
+    && Array.from(fA.querySelectorAll(".ccl-ev-rule > li")).every((li) => li.getAttribute("data-held") === "yes" && /: met/.test(txt(li)))
+    && /Confidence of 85 or higher: met, 91 of 100\./.test(txt(fA)), rA && txt(fA).slice(0, 900));
+  const ploFile = JSON.parse(JSON.stringify(FIX));
+  ploFile.mids["NRSR M1298"].evidence.split_rule = rule("review", ["a", "b", "c"], { backed_by: ["program_outcomes"], program_outcomes_only: true });
+  const tP = tab({ file: ploFile });
+  await openPanel(tP, "Pharmacology");
+  const fP = await openFold(tP, true);
+  check("(10) a split backed only by program outcomes reads review and says why", fP.querySelector(".ccl-ev-route").getAttribute("data-route") === "review"
+    && /Only program outcomes back this split, so a person reviews it whatever else holds\./.test(txt(fP)), txt(fP).slice(0, 600));
+  const noFile = JSON.parse(JSON.stringify(FIX));
+  delete noFile.mids["NRSR M1298"].evidence.split_rule;
+  const tN = tab({ file: noFile });
+  await openPanel(tN, "Pharmacology");
+  check("(10) a split with no route in the file says it is missing", /The route of this split is missing from the file\./.test(txt(await openFold(tN, true))));
+  check("(10) the route's words hold no null, undefined or NaN", [fA, fP].every((x) => !/\b(null|undefined|NaN)\b/.test(txt(x))));
   const t3 = tab({ noBar: true });
   await openPanel(t3, "Fire Behavior and Combustion");
   const f3 = await openFold(t3);

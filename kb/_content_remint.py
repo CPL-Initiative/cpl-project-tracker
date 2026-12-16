@@ -5,7 +5,7 @@ Sam, Dec 15 2026, 4:17 to 4:22 PM PT (relayed by COBIx): a remint of every M-ID 
 objective samples, strongest batch first, and every determination records its evidence, per source, as part of its
 confidence. Sam, Dec 16 2026: "It's a dry run only ... No apply, no ID changes and no live writes."
 
-THIS FILE HAS NO --apply. It writes five files and nothing else: no M-ID, no alias map, no forwarding row, no catalog
+THIS FILE HAS NO --apply. It writes six files and nothing else: no M-ID, no alias map, no forwarding row, no catalog
 record, no table. The ids a split rehearsal names are allocated in memory with the re-mints' Allocator and are
 reserved nowhere.
 
@@ -49,6 +49,16 @@ DETERMINATIONS (the compare's class against the refreshed readiness state):
 The apply rule is a column, never applied here: a C split would apply only when each part holds outline text from 2 or
 more districts, the descriptions or the titles separate the same way, and the split's confidence is 85 or more
 (Sam's Decision 2, pending). A pinned id is never unpinned; drift is listed per group.
+
+THE SPLIT RULE (Sam's ruling of Dec 16 2026), recorded on every split as evidence.split_rule; split_route() is the one
+function. A split goes through without review only when all three hold:
+  outline_text_2_districts   every part has outline text (SLO or objective text from an outline) from 2 or more
+                             districts; a district comes from the college identity crosswalk, never a college count
+  second_source_agrees       a second source, the descriptions or the titles and course numbers, splits the same way
+  confidence_85              the split's confidence (its lowest part) is 85 or more
+Every other split, and any split backed only by program outcomes, goes to the Commons review queue, 6 at a time
+(split_review_queue.json, the shape of a Commons batch). Nothing is routed anywhere by this file: the route is a
+recorded reading of a dry run.
 
     python3 kb/_content_remint.py --batch 1 --dry-run           # the default; about 6 minutes
     python3 kb/_content_remint.py --check                       # exit 1 when the newest committed outputs are stale
@@ -98,8 +108,17 @@ OFF_PREFIX = "DANC "
 OFF_TOPS = ("1001.00", "1008.00")
 PENDING_SUBJECTS = ("KIN", "ART", "CHICANO")
 APPLY_RULE = {"part_outline_districts": 2, "confidence": 85,
-              "status": "proposed (Sam's Decision 2, pending); shown as a column, applied nowhere"}
+              "status": "the ruling of Dec 16 2026 settled it as the split rule (evidence.split_rule on every split); "
+                        "this column is kept for the C and D rows and is applied nowhere"}
 REVIEW_GROUP = 6
+# The split rule (Sam's ruling of Dec 16 2026). The three conditions are named once, here; split_route() reads them.
+SPLIT_RULE = {"ruling": "Dec 16 2026", "part_outline_districts": 2, "second_sources": ["description", "title_code"],
+              "confidence": 85, "review_batch": REVIEW_GROUP,
+              "conditions": ["outline_text_2_districts", "second_source_agrees", "confidence_85"],
+              "words": "A split goes through without review only when every part has outline text from 2 or more "
+                       "districts, a second source (description or title/code) splits the same way, and the confidence "
+                       "is 85 or higher. Every other split, including any backed only by program outcomes, goes to "
+                       "the Commons review queue 6 at a time."}
 ACTIONS = {
     "A": "Confirm and pin as mapped: ready, and the outcomes confirm",
     "B": "Ready by the bar, but the compare reads a split: evidence only, held for review",
@@ -290,6 +309,79 @@ def apply_rule(action, parts, second_signal, split_confidence):
     return (not why), why
 
 
+def split_route(parts, second_sources, split_confidence, backed_by):
+    """The split rule (Sam's ruling of Dec 16 2026): the route of one split and the conditions it met. Pure.
+    parts: the split's parts, each with its evidence block. second_sources: which of description and title_code split
+    the same way as the outlines. split_confidence: the lowest part's, or None. backed_by: the sources that set the
+    parts apart (outline, description, title_code, program_outcomes).
+    automatic only when all three conditions hold and the split is not backed by program outcomes alone."""
+    need = SPLIT_RULE["part_outline_districts"]
+    thin = [p["label"] for p in parts if p["evidence"]["counts"]["outline_districts"] < need]
+    second = [s for s in SPLIT_RULE["second_sources"] if s in (second_sources or [])]
+    plo_only = list(backed_by or []) == ["program_outcomes"]
+    cond = {
+        "outline_text_2_districts": {"held": len(parts) >= 2 and not thin, "parts": len(parts), "parts_below": thin,
+                                     "fewest_districts": min((p["evidence"]["counts"]["outline_districts"] for p in parts), default=0)},
+        "second_source_agrees": {"held": bool(second), "sources": second},
+        "confidence_85": {"held": split_confidence is not None and split_confidence >= SPLIT_RULE["confidence"],
+                          "value": split_confidence},
+    }
+    reason = []
+    if len(parts) < 2:
+        reason.append("only one part holds a counted course, so there is nothing to split")
+    elif thin:
+        reason.append("%d of %d parts hold outline text from fewer than %d districts" % (len(thin), len(parts), need))
+    if not second:
+        reason.append("neither the descriptions nor the titles and course numbers split the same way")
+    if not cond["confidence_85"]["held"]:
+        reason.append("the confidence is not scored" if split_confidence is None else
+                      "the confidence is %.1f, under %d" % (split_confidence, SPLIT_RULE["confidence"]))
+    if plo_only:
+        reason.append("the split is backed only by program outcomes")
+    if not backed_by:
+        reason.append("no source sets the parts apart")
+    auto = all(cond[k]["held"] for k in SPLIT_RULE["conditions"]) and not plo_only and bool(backed_by)
+    return {"route": "automatic" if auto else "review", "ruling": SPLIT_RULE["ruling"], "conditions": cond,
+            "conditions_held": [k for k in SPLIT_RULE["conditions"] if cond[k]["held"]],
+            "backed_by": list(backed_by or []), "program_outcomes_only": plo_only, "reason": [] if auto else reason}
+
+
+def split_rule_faults(row):
+    """What is wrong with a split's recorded route: [] when it is whole and an automatic one holds all three
+    conditions. Recomputed from the row's own parts, never trusted from the recorded flags. The tests use it."""
+    if not row.get("parts"):
+        return []
+    mid = row.get("mid") or "?"
+    sr = (row.get("evidence") or {}).get("split_rule")
+    if not isinstance(sr, dict) or sr.get("route") not in ("automatic", "review"):
+        return ["%s: a split with no route in its evidence block" % mid]
+    out = []
+    cond = sr.get("conditions") or {}
+    for k in SPLIT_RULE["conditions"]:
+        if not isinstance(cond.get(k), dict) or not isinstance(cond[k].get("held"), bool):
+            out.append("%s: the route does not record %s" % (mid, k))
+    if out:
+        return out
+    parts = row["parts"]
+    districts = [((p.get("evidence") or {}).get("counts") or {}).get("outline_districts") or 0 for p in parts]
+    confs = [((p.get("evidence") or {}).get("confidence") or {}).get("value") for p in parts]
+    a = len(parts) >= 2 and all(d >= SPLIT_RULE["part_outline_districts"] for d in districts)
+    c = all(v is not None for v in confs) and min(confs) >= SPLIT_RULE["confidence"]
+    b = bool(set(cond["second_source_agrees"].get("sources") or []) & set(SPLIT_RULE["second_sources"]))
+    for k, real in (("outline_text_2_districts", a), ("second_source_agrees", b), ("confidence_85", c)):
+        if cond[k]["held"] != real:
+            out.append("%s: %s is recorded %s and its parts say %s" % (mid, k, cond[k]["held"], real))
+    if sr["route"] == "automatic":
+        for k, real in (("outline_text_2_districts", a), ("second_source_agrees", b), ("confidence_85", c)):
+            if not real:
+                out.append("%s: marked automatic and misses %s" % (mid, k))
+        if sr.get("program_outcomes_only") or list(sr.get("backed_by") or []) in ([], ["program_outcomes"]):
+            out.append("%s: marked automatic and backed only by program outcomes" % mid)
+    elif not sr.get("reason"):
+        out.append("%s: sent to review with no reason" % mid)
+    return out
+
+
 def split_parts(eligible, groups, key_of):
     """Each eligible member in exactly one part. groups: the compare's outline groups as [[college, code], ...] lists.
     The largest part by eligible members keeps the id; a member with no outline text stays with it (a missing SLO
@@ -349,6 +441,8 @@ def missing_evidence(row):
     one(row.get("mid") or "?", row.get("evidence"))
     for p in row.get("parts") or []:
         one("%s [%s]" % (row.get("mid"), p.get("label")), p.get("evidence"))
+    if row.get("parts") and not isinstance((row.get("evidence") or {}).get("split_rule"), dict):
+        out.append("%s: a split with no split rule in its evidence block" % row.get("mid"))
     return out
 
 
@@ -795,10 +889,20 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
                                      "members": [[m["college"], m["code"]] for m in ms], "evidence": pev,
                                      "confidence": pev["confidence"]["value"]})
             cross = rec.get("cross") or []
-            second = bool(cross) and (all(x.get("desc_disagrees") for x in cross) or all(x.get("titles_differ") for x in cross))
+            second_sources = [s for s, k in (("description", "desc_disagrees"), ("title_code", "titles_differ"))
+                              if cross and all(x.get(k) for x in cross)]
+            second = bool(second_sources)
             vals = [p["confidence"] for p in row["parts"]]
             row["split_confidence"] = None if any(v is None for v in vals) or not vals else min(vals)
             row["second_signal_separates"] = second
+            # What sets the parts apart. The parts are the compare's outline groups, so the outlines back a split
+            # whose every part holds outline text; program outcomes back it only where every part holds them.
+            pc = [p["evidence"]["counts"] for p in row["parts"]]
+            backed = (["outline"] if all(n["with_outline_text"] for n in pc) else []) + second_sources
+            if len(pc) >= 2 and all(n["with_plo"] for n in pc):
+                backed.append("program_outcomes")
+            ev["split_rule"] = split_route(row["parts"], second_sources, row["split_confidence"], backed)
+            row["route"] = ev["split_rule"]["route"]
             row["apply_rule_pass"], row["apply_rule_why"] = apply_rule(action, row["parts"], second, row["split_confidence"])
         elif action == "D":
             row["apply_rule_pass"], row["apply_rule_why"] = apply_rule("D", [], False, None)
@@ -832,6 +936,7 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
         "settings": {"credit_weight_ai": credit_weight_ai, "weights": dict(WEIGHTS), "content_sources": list(PRIMARY),
                      "corroborating_sources": list(CORROBORATING), "min_independent_pairs": MIN_INDEPENDENT_PAIRS,
                      "strong_tier": dict(STRONG), "description_min_chars": DESC_MIN_CHARS, "apply_rule": dict(APPLY_RULE),
+                     "split_rule": dict(SPLIT_RULE),
                      "formula": "confidence = 100 x sum(weight x credit x score) / sum(weight over sources with data); "
                                 "credit: human 1.0, ai_checked credit_weight_ai, unchecked 0; a person's ruling on the "
                                 "grouping sets 100; top_cip and units_hours count only when a content source passed its check"},
@@ -854,6 +959,7 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
                    "by_action_on_readiness_file_states": {a: by_file.get(a, 0) for a in ACTIONS},
                    "pinned": sum(r["pinned"] for r in rows), "ready": sum(r["state"] == "ready" for r in rows),
                    "apply_rule_pass": sum(1 for r in rows if r["apply_rule_pass"] is True),
+                   "splits": split_counts(rows),
                    "human_ruling_on_grouping": sum(1 for r in rows if r["evidence"]["sources"]["human_ruling"]["state"] == "human"),
                    "confidence": {"min": conf[0] if conf else None, "median": statistics.median(conf) if conf else None,
                                   "max": conf[-1] if conf else None, "at_85_or_more": sum(v >= 85 for v in conf),
@@ -894,7 +1000,58 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
                           "eligible": r["evidence"]["counts"]["eligible"], "confidence": r["confidence"],
                           "why": r["compare"]["why"]} for r in held[i:i + REVIEW_GROUP]]
                         for i in range(0, len(held), REVIEW_GROUP)]}
-    return plan, ev_doc, rehearsal, queue, render(plan)
+    return plan, ev_doc, rehearsal, queue, render(plan), split_queue(rows, date)
+
+
+def split_counts(rows):
+    """Splits (groups the compare reads as a split), their parts and their routes. A split is one group; its parts
+    are counted beside it so the three figures are never confused."""
+    sp = [r for r in rows if r["parts"]]
+    route = Counter(r["route"] for r in sp)
+    miss = Counter(k for r in sp if r["route"] == "review" for k in SPLIT_RULE["conditions"]
+                   if not r["evidence"]["split_rule"]["conditions"][k]["held"])
+    return {"splits": len(sp), "parts": sum(len(r["parts"]) for r in sp),
+            "automatic": route.get("automatic", 0), "review": route.get("review", 0),
+            "review_batches": -(-route.get("review", 0) // REVIEW_GROUP),
+            "by_action": {a: {"automatic": sum(1 for r in sp if r["action"] == a and r["route"] == "automatic"),
+                              "review": sum(1 for r in sp if r["action"] == a and r["route"] == "review")}
+                          for a in ("B", "C", "D")},
+            "review_missing": {k: miss.get(k, 0) for k in SPLIT_RULE["conditions"]},
+            "review_program_outcomes_only": sum(1 for r in sp if r["evidence"]["split_rule"]["program_outcomes_only"]),
+            "miss_only_confidence": sum(1 for r in sp if r["evidence"]["split_rule"]["conditions_held"]
+                                            == SPLIT_RULE["conditions"][:2])}
+
+
+def split_queue(rows, date):
+    """The splits to review, 6 at a time, in a stable order: most student reach first, then most counted courses,
+    then the id. Each batch has the shape of a Commons batch (kb/_build_commons_status.py next_batch: kind, n, of,
+    title, teaches, stop, cards, at), so the Commons review queue can read the file later. DRY-RUN DATA: no page
+    reads it yet and a card carries no save key, because a ruling on a split has no write path in this PR."""
+    todo = sorted((r for r in rows if r["parts"] and r["route"] == "review"),
+                  key=lambda r: (-r["reach"], -r["evidence"]["counts"]["eligible"], r["mid"]))
+    batches = []
+    for i in range(0, len(todo), REVIEW_GROUP):
+        chunk = todo[i:i + REVIEW_GROUP]
+        batches.append({
+            "kind": "remint-split", "batch": len(batches) + 1, "n": len(chunk), "of": len(todo),
+            "title": "Review %d proposed split%s of a common course" % (len(chunk), "" if len(chunk) == 1 else "s"),
+            "teaches": "Split or keep together; each answer decides one common course.",
+            "stop": "The batch ends when its cards are decided.", "at": date,
+            "cards": [{"id": r["mid"], "title": r["title"], "action": r["action"], "reach": r["reach"],
+                       "eligible": r["evidence"]["counts"]["eligible"], "confidence": r.get("split_confidence"),
+                       "conditions_held": r["evidence"]["split_rule"]["conditions_held"],
+                       "reason": r["evidence"]["split_rule"]["reason"],
+                       "parts": [{"label": p["label"], "title": p["title"], "courses": len(p["members"]),
+                                  "outline_districts": p["evidence"]["counts"]["outline_districts"]} for p in r["parts"]]}
+                      for r in chunk]})
+    return {"_about": "The splits the rule of %s sends to review, %d at a time, for the Commons review queue. A DRY RUN: "
+                      "nothing is queued anywhere, no page reads this file yet, and no card can be saved. Order: most "
+                      "student reach, then most counted courses, then the id. The automatic splits are listed by id; "
+                      "none is applied." % (SPLIT_RULE["ruling"], REVIEW_GROUP),
+            "date": date, "dry_run": True, "rule": dict(SPLIT_RULE),
+            "counts": split_counts(rows),
+            "automatic": sorted(r["mid"] for r in rows if r["parts"] and r["route"] == "automatic"),
+            "batches": batches}
 
 
 def render(plan):
@@ -943,7 +1100,21 @@ def render(plan):
           "so an AI-checked group cannot pass %d." % (cf["min"], cf["median"], cf["max"], cf["at_85_or_more"],
                                                        cf["not_scored"], round(100 * plan["settings"]["credit_weight_ai"])),
           "The apply rule (a column, applied nowhere) passes %d split proposals." % c["apply_rule_pass"],
-          "", "## The 20 largest", "",
+          "", "## The split rule (ruling of %s)" % plan["settings"]["split_rule"]["ruling"], "",
+          plan["settings"]["split_rule"]["words"], "",
+          "The compare reads %d of the %d groups as a split, with %d parts between them. By the rule **%d are automatic "
+          "and %d go to review**, in %d batches of %d (`split_review_queue.json`). Nothing is applied either way."
+          % (c["splits"]["splits"], c["groups"], c["splits"]["parts"], c["splits"]["automatic"], c["splits"]["review"],
+             c["splits"]["review_batches"], REVIEW_GROUP),
+          "Of the splits sent to review, %d lack outline text from 2 districts in some part, %d have no second source "
+          "that splits the same way, and %d are under 85 in confidence (a split can miss more than one); %d are backed "
+          "only by program outcomes. %d hold the first two conditions and miss only the confidence."
+          % (c["splits"]["review_missing"]["outline_text_2_districts"], c["splits"]["review_missing"]["second_source_agrees"],
+             c["splits"]["review_missing"]["confidence_85"], c["splits"]["review_program_outcomes_only"],
+             c["splits"]["miss_only_confidence"]),
+          "", "| Determination | Automatic | Review |", "|---|---|---|"]
+    L += ["| %s | %d | %d |" % (a, v["automatic"], v["review"]) for a, v in c["splits"]["by_action"].items()]
+    L += ["", "## The 20 largest", "",
           "| M-ID | Title | Eligible | Colleges | With outline text | Action | State | Confidence | Pin |", "|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: (-r["evidence"]["counts"]["eligible"], r["mid"]))[:20]:
         n = r["evidence"]["counts"]
@@ -983,10 +1154,11 @@ def dump_rows(doc, key):
 
 
 def outputs(root, date, built):
-    plan, ev, rehearsal, queue, md = built
+    plan, ev, rehearsal, queue, md, splitq = built
     d = os.path.join(root, OUT_ROOT, date)
     return {os.path.join(d, "plan.json"): dump_rows(plan, "groups"), os.path.join(d, "report.md"): md,
             os.path.join(d, "split_rehearsal.json"): dump(rehearsal), os.path.join(d, "review_queue.json"): dump(queue),
+            os.path.join(d, "split_review_queue.json"): dump(splitq),
             os.path.join(root, EVIDENCE): dump_rows(ev, "mids")}
 
 
@@ -1025,7 +1197,10 @@ def summary(plan):
              % (b["batch"], b["eligible_courses"], b["strong"], b["off"], b["pending_subject"]),
              "Actions: " + ", ".join("%s %d" % (a, c["by_action"][a]) for a in ACTIONS),
              "Confidence: min %s, median %s, max %s; apply rule passes %d." % (
-                 c["confidence"]["min"], c["confidence"]["median"], c["confidence"]["max"], c["apply_rule_pass"])]
+                 c["confidence"]["min"], c["confidence"]["median"], c["confidence"]["max"], c["apply_rule_pass"]),
+             "Split rule: %d splits (%d parts): %d automatic, %d to review in %d batches of %d." % (
+                 c["splits"]["splits"], c["splits"]["parts"], c["splits"]["automatic"], c["splits"]["review"],
+                 c["splits"]["review_batches"], REVIEW_GROUP)]
     h = b["handoff_list"]
     if h["count"]:
         lines.append("Against COBIx's list of %d: %d not in this batch, %d here not on the list."
