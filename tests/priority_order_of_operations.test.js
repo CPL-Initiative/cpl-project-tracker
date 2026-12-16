@@ -110,6 +110,9 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   let threw = "";
   try { await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/reference/commons_card_goals.json": bad((c) => { c.colleges.depends_on = ["courses"]; }) } }); } catch (e) { threw = String(e && e.message); }
   check("(O6) ⭐ the builder refuses to write the list over a faulty file", /order of operations: .*cycle/.test(threw), threw);
+  check("(O6) the refusal names the file and the cards in the cycle, so the failed job on main says what to fix (COBIx on #4937)",
+    threw.indexOf("kb/reference/commons_card_goals.json") === 0 && /form a cycle: .*colleges/.test(threw) && /courses/.test(threw), threw);
+  check("(O6) a hand-grabbed item counts as collected on both collection gates (Sam, 2026-12-16)", GOALS.cards.colleges.gate.counts_manual_grabs === true && GOALS.cards.programs.gate.counts_manual_grabs === true);
 
   /* ── (O7) the order moves with the data ── */
   const C = J("kb/status/commons.json"), met2 = clone(C);

@@ -41,7 +41,7 @@
       "stage": 4,
       "depends_on": ["courses"],
       "unblocks": ["cr"],
-      "gate": {"metric": "programs_collected", "measure": "share", "direction": "at_least", "threshold": 0.95, "counts_manual_grabs": false, "words": "95 percent of offered programs collected.", "jobs": ["topfix", "programs"]},
+      "gate": {"metric": "programs_collected", "measure": "share", "direction": "at_least", "threshold": 0.95, "counts_manual_grabs": true, "words": "95 percent of offered programs collected. A program a curator grabs by hand is a filed record, so the count holds it.", "jobs": ["topfix", "programs"]},
       "hopper": false,
       "hopper_items": [
         {"job": "programs", "when": "gate_met", "name": "The programs tail", "why": "Long-term once the gate is met: the last programs past 95 percent never hold a stage."}
