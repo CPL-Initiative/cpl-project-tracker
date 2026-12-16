@@ -373,3 +373,47 @@ ready, waiting on COBIx) and this section's PR (low-risk). Branch: `claude/relax
 `kb/receipts/cpl_memory/2026-12-16_s821ne.json`). The queue lock is released at the end.
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 11:12-11:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4913 @ f69f5db091af39782af4f7a050f4913f7b880212. Hunt rows added: 1 (1 updated).
+
+**The 12:12Z firing (4:12 AM PT, Dec 16).** One session, no worker agents. Queue lock `S821 2026-12-16T12:12Z`. No
+session was live: the 11:12Z firing's section merged at 11:32Z, no run was in flight, and the newest open-PR update
+was #4913's Ready line at 11:13Z. `main` was green (JS tests 49786822475). The dashboard had good runs on Dec 16 UTC,
+so none was dispatched. COBIx's newest note on issue #3358 is still Dec 11's, and #4913 holds no COBIx comment yet.
+Open PRs at the start: #4913 (high-risk, ready, waiting on COBIx at `f69f5db0`), and #4893 and #4726, parked drafts,
+as the earlier firings left them. Nothing waited on a merge and nothing was pushed to #4913.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+08:20Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z and the queue offers no trial or index, so none ran. Steps 6 to 10 were not read again
+this firing; they stand as the 11:12Z firing read them at 11:25Z.
+
+**No common-numbered outline page answered at the Coast district catalog, and two more colleges hold unread 404s
+(the firing's one finding).** The outline queue prints *look at the read* for Golden West College (85
+Active-program courses left) and Coastline Community College (25 left), on the same host as Orange Coast, with no
+hunt row. Counted from the filed reads (`kb/course_outcomes/cccd/`):
+- Golden West, full read 44251936045 (Nov 18): 580 of 643 pages answered HTTP 200 and 63 answered 404 (15 common
+  course numbers, 2 records spellings, 46 local codes).
+- Coastline, full read 43984094171 (Nov 17): 527 of 555 answered 200 and 28 answered 404 (12, 1, 15).
+- Live read at 12:14Z: none of the 91 codes holds a row in `course_outcomes` under its college.
+- Across the three Coast reads (Orange Coast's 42585338847 with these two) the reader asked for a common-numbered
+  course page 56 times (31 distinct codes) and all 56 answered 404; none answered 200. 11 codes answered 404 at all
+  three colleges (ENGL C1000, COMM C1000, PSYC C1000, STAT C1000, POLS C1000, ARTH C1100 among them). So the catalog
+  prints its common-numbered courses at an address the reader does not ask for. What that address is stays unknown:
+  the session's network settings refuse `catalog.cccd.edu`, and no page was opened.
+**NEXT:** one read a night on the host. Orange Coast's new-only reread from a runner stays the first outline read of
+Dec 18 UTC; read how its 11 shared codes answer before Golden West's (Dec 19) and Coastline's (Dec 20). If they
+answer 404 again, the address is a reader item ahead of the two rereads.
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-coast-district-outline-404s-s821n` (new) | 91 outline pages answered 404 in November and hold no row (Golden West 63, Coastline 28; ENGL C1000, ETHS G101, CHEM C180); no common-numbered page answered in three reads | The CPL queue | Dec 18 |
+| `hunt-courses-orange-coast-outline-404s-s821n` (updated) | its reread reads the 11 shared common-numbered codes first | The CPL queue | Dec 18 |
+
+**Not worked, and where it sits.** 166 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 229 rows after it); this firing added one and noted one.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end: #4913 (high-risk,
+ready, waiting on COBIx) and this section's PR (low-risk). Branch: `claude/relaxed-pasteur-zenfc5`. Memory row:
+`f-coast-district-common-numbered-outlines-all-404-s821n` (receipt `kb/receipts/cpl_memory/2026-12-16_s821nf.json`).
+The queue lock is released at the end. The vault note merged (CPLBrain #1034).
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 12:12-12:20 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4913 @ f69f5db091af39782af4f7a050f4913f7b880212. Hunt rows added: 1 (1 updated).
