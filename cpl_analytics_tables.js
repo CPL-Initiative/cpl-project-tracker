@@ -5,11 +5,13 @@
 // k=10 suppression already applied: this file never sees a small count. Here we
 // only add what needs a browser:
 //   - every header sorts its column (a real <button>, aria-sort on the <th>):
-//     three clicks, low to high, high to low, then the built order again; the
+//     three clicks, high to low, low to high, then the built order again; the
 //     extra rows ("More than one type", "Not recorded") and the total row
 //     stay pinned at the bottom;
 //   - every column resizes from a grip on its right edge (drag, or the arrow
 //     keys on the focused grip), with table-layout:fixed and a <colgroup>;
+//   - every cell stays on one line; one the column cuts short shows its
+//     complete text on hover (a title, set when the pointer arrives);
 //   - the card CSS, injected once from here so both HTMLs get it (CLAUDE.md:
 //     prefer injecting tab CSS from the tab's JS). Tokens only, no raw hex.
 (function () {
@@ -27,7 +29,9 @@
     '.exhibit-card-t7 .exhibit-card-header { background: linear-gradient(180deg, var(--lib-wash-top), var(--lib-page-end)); }',
     '.exhibit-card-t7 .exhibit-card-title { color: var(--seal-blue-text); }',
     '.exhibit-card-t7 .exhibit-card-body { overflow-x: auto; }',
-    T + ' td, ' + T + ' th { overflow: hidden; text-overflow: ellipsis; }',
+    // One line a cell, cut with an ellipsis where the column is narrower than
+    // the words (Sam, 2026-12-16); the hover title holds the complete text.
+    T + ' td, ' + T + ' th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
     T + ' { width: 100%; }',
     T + ' th { position: relative; text-align: center; background: var(--lib-head-bg); color: var(--seal-blue-text); font-size: 0.72rem; font-weight: 400; text-transform: none; letter-spacing: 0; border: 1px solid var(--border); border-top: 0; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--border); }',
     T + ' th:first-child { border-left: 0; }',
@@ -46,10 +50,15 @@
     '.exhibit-card-t7 .t7-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
     // The header is a real button that reads as a plain word: the sort shows as
     // one small arrow on the sorted column and as aria-sort on its <th>.
-    T + ' button.t7-sort { background: none; border: 0; padding: 0; margin: 0; min-height: 24px; min-width: 24px; text-align: inherit; font: inherit; font-weight: 400; color: inherit; cursor: pointer; text-decoration: none; }',
+    T + ' button.t7-sort { background: none; border: 0; padding: 0; margin: 0; min-height: 24px; min-width: 24px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; text-align: inherit; font: inherit; font-weight: 400; color: inherit; cursor: pointer; text-decoration: none; }',
     T + ' button.t7-sort:focus-visible, ' + T + ' .t7-grip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }',
     T + ' .t7-dir { font-size: 0.6rem; margin-left: 5px; }',
-    T + ' .t7-grip { position: absolute; top: 0; right: 0; bottom: 0; width: 8px; cursor: col-resize; touch-action: none; }',
+    // The column line is the resize handle (Sam, 2026-12-16): the header's right
+    // line is slightly thicker, 2px in the same gentle gray (the cell's own 1px
+    // line plus 1px here; the last column has no line of its own, so 2px here),
+    // and the pointer changes over it. No other mark.
+    T + ' .t7-grip { position: absolute; top: 0; right: 0; bottom: 0; width: 8px; box-sizing: border-box; border-right: 1px solid var(--border); cursor: col-resize; touch-action: none; }',
+    T + ' th:last-child .t7-grip { border-right-width: 2px; }',
     '@media (max-width: 560px) { .exhibit-card-t7 .t7-notes { padding: 0.5rem 0.7rem; } }'
   ].join('\n');
 
@@ -95,11 +104,11 @@
     return tr.classList.contains('exhibit-total-row') || tr.classList.contains('t7-extra-row');
   }
 
-  // Three clicks a column (Sam, 2026-12-16): low to high, high to low, then no
+  // Three clicks a column (Sam, 2026-12-16): high to low, low to high, then no
   // sort, where the rows return to the order the page was built in. Nothing is
   // stored: a reload starts unsorted.
   function nextDir(cur) {
-    return cur === 'ascending' ? 'descending' : cur === 'descending' ? null : 'ascending';
+    return cur === 'descending' ? 'ascending' : cur === 'ascending' ? null : 'descending';
   }
 
   function sortBy(table, idx, th) {
@@ -182,7 +191,7 @@
       btn.className = 't7-sort';
       btn.textContent = label;
       btn.setAttribute('data-label', label);
-      btn.setAttribute('aria-label', 'Sort by ' + label + ', low to high');
+      btn.setAttribute('aria-label', 'Sort by ' + label + ', high to low');
       th.textContent = '';
       th.appendChild(btn);
       (function (idx, cell) { btn.addEventListener('click', function () { sortBy(table, idx, cell); }); })(i, th);
@@ -238,6 +247,34 @@
     // A cell the narrower column cuts short keeps its full words in a title.
     var names = table.querySelectorAll('td.exhibit-cell-name');
     for (var q = 0; q < names.length; q++) if (!names[q].title) names[q].title = names[q].textContent.trim();
+    // Every other cell and header: the title is set when the pointer arrives,
+    // only where the column cuts the words, so it follows a resize and works
+    // on a page built before this script changed.
+    table.addEventListener('mouseover', function (e) {
+      var cell = e.target && e.target.closest ? e.target.closest('td, th') : null;
+      if (cell && table.contains(cell)) hoverTitle(cell);
+    });
+  }
+
+  // True when the column is narrower than the cell's words (or its sort button's).
+  function isCut(cell) {
+    if (cell.scrollWidth > cell.clientWidth) return true;
+    var btn = cell.querySelector('button.t7-sort');
+    return !!btn && btn.scrollWidth > btn.clientWidth;
+  }
+
+  function hoverTitle(cell) {
+    // A title the page or the name loop wrote is left alone.
+    if (cell.title && cell.getAttribute('data-t7-title') !== '1') return;
+    var btn = cell.querySelector('button.t7-sort');
+    var text = (btn ? btn.getAttribute('data-label') : cell.textContent).replace(/\s+/g, ' ').trim();
+    if (text && isCut(cell)) {
+      cell.title = text;
+      cell.setAttribute('data-t7-title', '1');
+    } else if (cell.getAttribute('data-t7-title') === '1') {
+      cell.removeAttribute('title');
+      cell.removeAttribute('data-t7-title');
+    }
   }
 
   function syncGrip(col) {

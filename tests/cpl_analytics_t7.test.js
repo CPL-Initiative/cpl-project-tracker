@@ -3,7 +3,7 @@
 //
 // Guards:
 // - every column header of a t7 card becomes a sort <button>, with aria-sort on
-//   its <th>; three clicks (low to high, high to low, built order; the full cycle is
+//   its <th>; three clicks (high to low, low to high, built order; the full cycle is
 //   in tests/table_headers_format.test.js); sorting keeps the extra rows and the total row pinned last, reads
 //   "<10" as a number just under 10 and a dash as the lowest, and walks the
 //   six-column "Not on file yet" span;
@@ -77,21 +77,20 @@ block("tables", () => {
 
   const sApplied = ths[1].querySelector("button");
   sApplied.click();
-  check("first click sorts low to high and says so", ths[1].getAttribute("aria-sort") === "ascending"
-    && JSON.stringify(names(d, "exhibit-by-cpl-type")) === JSON.stringify(["Credit By Exam", "Other", "Portfolio Review", "Military", "More than one type", "Total"]));
-  sApplied.click();
-  check("second click sorts high to low", ths[1].getAttribute("aria-sort") === "descending");
+  check("first click sorts high to low and says so", ths[1].getAttribute("aria-sort") === "descending");
   check("high to low: numbers first, <10 next, a dash last; extra and total pinned",
     JSON.stringify(names(d, "exhibit-by-cpl-type")) === JSON.stringify(["Military", "Portfolio Review", "Other", "Credit By Exam", "More than one type", "Total"]));
+  sApplied.click();
+  check("second click sorts low to high", ths[1].getAttribute("aria-sort") === "ascending"
+    && JSON.stringify(names(d, "exhibit-by-cpl-type")) === JSON.stringify(["Credit By Exam", "Other", "Portfolio Review", "Military", "More than one type", "Total"]));
   ths[0].querySelector("button").click();
-  check("a text column sorts as words, and only one header carries aria-sort",
-    names(d, "exhibit-by-cpl-type")[0] === "Credit By Exam" && d.querySelectorAll("#exhibit-by-cpl-type th[aria-sort]").length === 1);
+  check("a text column sorts as words, high to low first like every column, and only one header carries aria-sort",
+    names(d, "exhibit-by-cpl-type")[0] === "Portfolio Review" && d.querySelectorAll("#exhibit-by-cpl-type th[aria-sort]").length === 1);
   const k = w.CPL_T7_TABLES.sortKey;
   check("sortKey: <10 sits just under 10, a dash lowest, 12.5% a number", k("<10").n === 9.5 && k("—").n === -Infinity && k("12.5%").n === 12.5);
 
   const t50 = d.querySelectorAll("#exhibit-top-50 tr.t7-cols th");
-  t50[8].querySelector("button").click();
-  t50[8].querySelector("button").click();
+  t50[8].querySelector("button").click(); // one click: high to low
   check("sorting walks the six-column Not on file yet span", names(d, "exhibit-top-50")[0] === "2");
   const col = d.querySelectorAll("#exhibit-by-cpl-type col")[2];
   const before = parseInt(col.style.width, 10);

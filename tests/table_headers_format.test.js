@@ -2,7 +2,7 @@
 // weight, 2026-12-16: "maybe no bold on headers").
 //
 // Guards:
-// - three clicks a column: low to high, high to low, then no sort, where the
+// - three clicks a column: high to low, low to high, then no sort, where the
 //   rows return to the order the page was built in (pinned rows stay last);
 // - aria-sort follows the cycle and sits on one header at most; a small arrow
 //   shows on the sorted column only, and none anywhere when unsorted;
@@ -12,6 +12,10 @@
 //   weight, no underline, the light blue strip, the darker top row of a double
 //   header, thin --border lines, no heavy line, no raw hex, no gold;
 // - numbers centered under their headers; the sort is never stored;
+// - every cell stays on one line, cut with an ellipsis; a cut cell or header
+//   shows its complete text on hover and loses it when it fits again;
+// - every column, first and last included, resizes from its header's edge by
+//   pointer and by arrow keys, and a resize survives a re-sort;
 // - both pages define --table-head-top in the light palette and both dark ones.
 // jsdom has no layout: the look itself is for the browser and `npm run a11y`.
 //
@@ -60,15 +64,15 @@ const arrows = (id) => [...d.querySelectorAll("#" + id + " .t7-dir")];
 check("unsorted at the start: no aria-sort and no arrow anywhere",
   !d.querySelector("#double th[aria-sort]") && arrows("double").length === 0 && same(names("double"), BUILT));
 btn(1).click();
-check("first click: low to high", ths[1].getAttribute("aria-sort") === "ascending"
-  && same(names("double"), ["Credit By Exam", "Portfolio Review", "Military", "More than one type", "Total"]), names("double").join("|"));
-check("the arrow is on the sorted column only, pointing up, hidden from a screen reader",
-  arrows("double").length === 1 && ths[1].querySelector(".t7-dir").textContent === "\u25B2"
+check("first click: high to low", ths[1].getAttribute("aria-sort") === "descending"
+  && same(names("double"), ["Military", "Portfolio Review", "Credit By Exam", "More than one type", "Total"]), names("double").join("|"));
+check("the arrow is on the sorted column only, pointing down, hidden from a screen reader",
+  arrows("double").length === 1 && ths[1].querySelector(".t7-dir").textContent === "\u25BC"
   && ths[1].querySelector(".t7-dir").getAttribute("aria-hidden") === "true");
 btn(1).click();
-check("second click: high to low", ths[1].getAttribute("aria-sort") === "descending"
-  && same(names("double"), ["Military", "Portfolio Review", "Credit By Exam", "More than one type", "Total"]), names("double").join("|"));
-check("the arrow points down, still one", arrows("double").length === 1 && ths[1].querySelector(".t7-dir").textContent === "\u25BC");
+check("second click: low to high", ths[1].getAttribute("aria-sort") === "ascending"
+  && same(names("double"), ["Credit By Exam", "Portfolio Review", "Military", "More than one type", "Total"]), names("double").join("|"));
+check("the arrow points up, still one", arrows("double").length === 1 && ths[1].querySelector(".t7-dir").textContent === "\u25B2");
 btn(1).click();
 check("third click: no sort, the rows return to their built order",
   !ths[1].hasAttribute("aria-sort") && same(names("double"), BUILT), names("double").join("|"));
@@ -76,10 +80,10 @@ check("no arrow anywhere when unsorted, and no header carries aria-sort",
   arrows("double").length === 0 && !d.querySelector("#double th[aria-sort]"));
 check("the header's word is unchanged after a full cycle", btn(1).textContent === "Students");
 btn(1).click(); btn(2).click();
-check("moving to another column starts it low to high and clears the first",
-  ths[2].getAttribute("aria-sort") === "ascending" && !ths[1].hasAttribute("aria-sort")
+check("moving to another column starts it high to low and clears the first",
+  ths[2].getAttribute("aria-sort") === "descending" && !ths[1].hasAttribute("aria-sort")
   && d.querySelectorAll("#double th[aria-sort]").length === 1 && arrows("double").length === 1
-  && ths[2].querySelector(".t7-dir") && names("double")[0] === "Portfolio Review");
+  && ths[2].querySelector(".t7-dir") && names("double")[0] === "Credit By Exam");
 btn(2).click(); btn(2).click();
 check("and its third click restores the built order too", same(names("double"), BUILT) && arrows("double").length === 0);
 {
@@ -87,18 +91,96 @@ check("and its third click restores the built order too", same(names("double"), 
   const l1 = btn(2).getAttribute("aria-label"); btn(2).click();
   const l2 = btn(2).getAttribute("aria-label"); btn(2).click();
   check("the button says what the next click does",
-    /low to high$/.test(l0) && /high to low$/.test(l1) && /^Clear the sort/.test(l2), [l0, l1, l2].join("|"));
+    /high to low$/.test(l0) && /low to high$/.test(l1) && /^Clear the sort/.test(l2), [l0, l1, l2].join("|"));
 }
 
 // ── a card with one header row ──
 const sth = [...d.querySelectorAll("#single thead th")];
 check("a one-row header gets sort buttons too", sth.every((th) => th.querySelector("button.t7-sort")));
 sth[0].querySelector("button").click();
-check("one-row header: first click low to high, total pinned", same(names("single"), ["A", "B", "C", "Total"]) && sth[0].getAttribute("aria-sort") === "ascending");
+check("one-row header: first click high to low, a text column too, total pinned", same(names("single"), ["C", "B", "A", "Total"]) && sth[0].getAttribute("aria-sort") === "descending");
 sth[0].querySelector("button").click();
-check("one-row header: second click high to low", same(names("single"), ["C", "B", "A", "Total"]) && sth[0].getAttribute("aria-sort") === "descending");
+check("one-row header: second click low to high", same(names("single"), ["A", "B", "C", "Total"]) && sth[0].getAttribute("aria-sort") === "ascending");
 sth[0].querySelector("button").click();
 check("one-row header: third click, built order", same(names("single"), ["B", "C", "A", "Total"]) && !d.querySelector("#single th[aria-sort]") && arrows("single").length === 0);
+
+// ── one line a cell, the complete text on hover ──
+{
+  const cssNow = d.getElementById("cpl-t7-tables-css").textContent;
+  check("every cell and header stays on one line, cut with an ellipsis",
+    cssNow.indexOf("table.exhibit-table.t7-on td, table.exhibit-table.t7-on th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }") >= 0);
+  check("a long header word is cut inside its button too",
+    /button\.t7-sort \{[^}]*max-width: 100%;[^}]*overflow: hidden; text-overflow: ellipsis; white-space: nowrap;/.test(cssNow));
+  const size = (el, sw, cw) => {
+    Object.defineProperty(el, "scrollWidth", { configurable: true, get: () => sw });
+    Object.defineProperty(el, "clientWidth", { configurable: true, get: () => cw });
+  };
+  const over = (el) => el.dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true }));
+  const row = d.querySelector("#double tbody tr");
+  const cell = row.cells[2];
+  size(cell, 80, 80); over(cell);
+  check("a cell that fits gets no title", !cell.hasAttribute("title"));
+  size(cell, 140, 80); over(cell);
+  check("a cut cell, in any column, shows its complete text on hover", cell.title === cell.textContent.trim() && cell.title.length > 0, cell.title);
+  size(cell, 80, 80); over(cell);
+  check("widened so it fits again, the cell drops its title", !cell.hasAttribute("title"));
+  const last = ths[ths.length - 1], lb = last.querySelector("button.t7-sort");
+  size(lb, 120, 60); over(lb);
+  check("a cut header shows its complete words on hover", last.title === "Credit Recs", last.title);
+  size(lb, 60, 60); over(lb);
+  check("a header that fits again drops its title", !last.hasAttribute("title"));
+  const nameCell = row.cells[0];
+  const kept = nameCell.title; size(nameCell, 10, 10); over(nameCell);
+  check("the name column keeps the title it always had", kept === nameCell.textContent.trim() && nameCell.title === kept);
+}
+
+// ── every column resizes, and a resize survives a sort ──
+{
+  const cssNow = d.getElementById("cpl-t7-tables-css").textContent;
+  check("the pointer changes over the column line", /\.t7-grip \{[^}]*cursor: col-resize;/.test(cssNow));
+  // The resize cue is the header's right line, slightly thicker in the gentle
+  // gray: the cell's 1px line plus 1px on the grip, 2px on the last column.
+  const gripRule = (cssNow.match(/\.t7-on \.t7-grip \{[^}]*\}/) || [""])[0];
+  check("the resize cue is the header's right line, 2px in the gentle gray",
+    /border-right: 1px solid var\(--border\);/.test(gripRule) && /\ntable\.exhibit-table\.t7-on th \{[^}]*border: 1px solid var\(--border\);/.test("\n" + cssNow)
+    && cssNow.indexOf("table.exhibit-table.t7-on th:last-child .t7-grip { border-right-width: 2px; }") >= 0, gripRule);
+  check("the grip carries no other mark: no fill, no glyph, no darker line",
+    !/background|content:|border-strong|[3-9]px solid/.test(gripRule) && !/\.t7-grip:(hover|before|after)/.test(cssNow)
+    && [...d.querySelectorAll(".t7-grip")].every((g) => g.textContent === ""));
+  for (const id of ["double", "single"]) {
+    const tbl = d.querySelector("#" + id + " table");
+    const heads = id === "double" ? ths : sth;
+    const cols = [...tbl.querySelectorAll("colgroup col")];
+    check(`${id}: a col and a focusable grip for every column, first and last included`,
+      cols.length === heads.length && heads.every((th) => { const g = th.querySelector(".t7-grip"); return g && g.tabIndex === 0 && g.getAttribute("role") === "separator"; }));
+    const grew = heads.map((th, i) => {
+      const g = th.querySelector(".t7-grip"), w0 = parseInt(cols[i].style.width, 10);
+      g.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+      const w1 = parseInt(cols[i].style.width, 10);
+      g.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+      g.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+      const w2 = parseInt(cols[i].style.width, 10);
+      return w1 === w0 + 16 && w2 === w0 - 16 && g.getAttribute("aria-valuenow") === String(w2);
+    });
+    check(`${id}: every column widens and narrows from the arrow keys`, grew.every(Boolean), grew.join(","));
+    const dragged = heads.map((th, i) => {
+      const g = th.querySelector(".t7-grip"), w0 = parseInt(cols[i].style.width, 10);
+      const ev = (type, x) => { const e = new w.Event(type, { bubbles: true, cancelable: true }); e.clientX = x; return e; };
+      g.dispatchEvent(ev("pointerdown", 100));
+      d.dispatchEvent(ev("pointermove", 130));
+      d.dispatchEvent(ev("pointerup", 130));
+      d.dispatchEvent(ev("pointermove", 400));
+      return parseInt(cols[i].style.width, 10) === w0 + 30;
+    });
+    check(`${id}: every column resizes by dragging its header's edge, and stops on release`, dragged.every(Boolean), dragged.join(","));
+  }
+  const cols = [...d.querySelectorAll("#double colgroup col")];
+  const before = cols.map((c) => c.style.width).join(",");
+  btn(1).click(); btn(1).click(); btn(1).click();
+  check("a resize survives a sort, a re-sort and the return to the built order",
+    cols.map((c) => c.style.width).join(",") === before && same(names("double"), BUILT)
+    && d.querySelectorAll("#double colgroup col").length === cols.length);
+}
 
 // ── the control ──
 check("every column header is a <button> in a <th scope=col>",
