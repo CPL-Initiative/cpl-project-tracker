@@ -2,8 +2,6 @@
 -- kb/migrations/2026-11-25_nc_lead_from_contacts.sql created, and the conductor read live on 2026-12-16), with its
 -- grants. The funding page reads a row without map_college_id by name, as it did, so this is safe at any time.
 
-begin;
-
 drop function if exists public.map_coordinator_summary();
 
 create function public.map_coordinator_summary()
@@ -33,5 +31,3 @@ $$;
 
 revoke all on function public.map_coordinator_summary() from public;
 grant execute on function public.map_coordinator_summary() to anon, authenticated, service_role;
-
-commit;

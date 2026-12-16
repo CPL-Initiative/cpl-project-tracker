@@ -4,7 +4,7 @@
  "rollback": "kb/migrations/2026-12-16_s819_coordinator_summary_map_id_rollback.sql",
  "test": "tests/map_coordinator_summary_map_id_migration.test.js",
  "object": "function public.map_coordinator_summary()",
- "shape": "drop and create in one transaction (a return type cannot change in place); STABLE, SECURITY DEFINER, search_path public; two columns appended (map_college_id integer, entity_kind text); the eight existing columns and their expressions unchanged",
+ "shape": "drop and create (a return type cannot change in place); no BEGIN or COMMIT in the file, the runner wraps it in one transaction; STABLE, SECURITY DEFINER, search_path public; two columns appended (map_college_id integer, entity_kind text); the eight existing columns and their expressions unchanged",
  "writes_rows": 0,
  "approval": "Sam, 2026-12-16, relayed by the S819 conductor",
  "grants": {
@@ -52,5 +52,6 @@
    "map_coordinator_summary(): coalesce(c.map_college_id, m.college_id) as map_college_id"
   ]
  },
- "page_side": "PR #4924 (cpl_funding.js reads map_college_id first and the name as the fallback; tests/cpl_funding_map_row_landing.test.js). Either PR may merge first."
+ "page_side": "PR #4924 (cpl_funding.js reads map_college_id first and the name as the fallback; tests/cpl_funding_map_row_landing.test.js). Either PR may merge first.",
+ "schema_source": "map/supabase_map_contacts.sql declares the same ten-column function, body for body"
 }

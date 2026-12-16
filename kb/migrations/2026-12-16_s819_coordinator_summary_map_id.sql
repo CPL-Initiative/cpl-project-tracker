@@ -29,7 +29,8 @@
 --   its landing check (PR #4924, scripts/funding_map_row_landing.js) names the college. To carry MAP's own id on the contact row,
 --   the sync must fetch it from the report: see the receipt's `sync_change`.
 --
--- A RETURN TYPE CANNOT CHANGE IN PLACE, so the function is dropped and created again in one transaction, with the
+-- A RETURN TYPE CANNOT CHANGE IN PLACE, so the function is dropped and created again (the runner wraps the file in one transaction
+--   of its own, so the file carries no BEGIN or COMMIT), with the
 --   same owner-side settings (STABLE, SECURITY DEFINER, search_path public) and the grants re-stated exactly as
 --   2026-11-25 left them (Rule 10 b2): revoked from PUBLIC, EXECUTE to anon, authenticated and service_role. The
 --   page (anon), a signed-in reader (authenticated) and the runners (service_role) all call it.
@@ -38,8 +39,6 @@
 -- GOVERNANCE (Rule 10 a3): no new write surface; a public read gains two non-personal columns.
 -- PRIVACY: no student or staff data. map_colleges is already readable by anon (kb/supabase_map_colleges.sql).
 -- ============================================================================
-
-begin;
 
 drop function if exists public.map_coordinator_summary();
 
@@ -82,5 +81,3 @@ $$;
 
 revoke all on function public.map_coordinator_summary() from public;
 grant execute on function public.map_coordinator_summary() to anon, authenticated, service_role;
-
-commit;

@@ -6,7 +6,7 @@
 //   M1  a column the page reads today is renamed, reordered or dropped.
 //   M2  STABLE, SECURITY DEFINER or search_path is lost in the re-create.
 //   M3  a grant is lost (the page calls it as anon) or PUBLIC is left holding EXECUTE.
-//   M4  the drop and the create are not one transaction (a reader between them finds no function).
+//   M4  a file carries its own BEGIN or COMMIT (the runner refuses it), or the schema source declares another shape.
 //   M5  it returns a name, an email or a person.
 //   M6  the rollback is not the function as the last migration left it.
 //   M7  the apply pointer names it before its grants are read live.
@@ -35,8 +35,14 @@ check("M2: STABLE, SECURITY DEFINER and search_path public are kept, forward and
   [MIG, BACK].every((s) => /language sql stable security definer set search_path = public as \$\$/.test(body(s))));
 check("M3: the grants are re-stated exactly as the last file to state them left them",
   [MIG, BACK, PREV].every((s) => GRANTS.test(s)));
-check("M4: drop and create run in one transaction", [MIG, BACK].every((s) =>
-  /\nbegin;\s*drop function if exists public\.map_coordinator_summary\(\);\s*create function/.test(s) && /\ncommit;\s*$/.test(s)));
+// The runner (scripts/supabase_migrate.py, transaction_control) wraps a file in one transaction of its own and
+// refuses a file that carries BEGIN, COMMIT or ROLLBACK, so the drop and the create are atomic without them.
+check("M4: neither file carries its own transaction control, and the drop comes straight before the create", [MIG, BACK].every((s) =>
+  !/^\s*(begin|start\s+transaction|commit|rollback|end)\b[^;]*;/im.test(s.replace(/--.*$/gm, "").replace(/\$\$[\s\S]*?\$\$/g, "$$$$")) &&
+  /drop function if exists public\.map_coordinator_summary\(\);\s*create function public\.map_coordinator_summary\(\)/.test(s)));
+const SRCSQL = read("map/supabase_map_contacts.sql");
+check("M4b: the schema source (map/supabase_map_contacts.sql) declares the same function, body for body",
+  SRCSQL.indexOf(body(MIG)) >= 0 && (SRCSQL.match(/create function public\.map_coordinator_summary\(\)/g) || []).length === 1 && GRANTS.test(SRCSQL));
 const sel = /\$\$([\s\S]*?)\$\$/.exec(body(MIG))[1];
 const top = sel.split(/\n\s*from public\.map_college_contacts c/)[0];
 check("M5: it returns booleans, a time, an id and a kind, and no name, email or person",
