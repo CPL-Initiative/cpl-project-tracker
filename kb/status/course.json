@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 811,
-  "moniker": "SkyPlover",
+  "session": 822,
+  "moniker": "SkyDunlin",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_812_handoff.md",
+  "handoff": "docs/session_823_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T03:31:57Z",
+  "written_at": "2026-12-16T21:49:09Z",
   "project": "course",
   "next_step": {
-    "title": "Read the public outlines from a runner",
-    "text": "Every card now carries its members' catalog description where COCI holds one, and the to-do counts 537 cards. Next come the 164 public outlines and the Peralta sample, read from a runner the hosts accept."
+    "title": "Read the scores after the discipline rulings",
+    "text": "The four flagged batch-1 cards are ruled, and ten more Philosophy cards about religion list Religious Studies as a second subject. Next, the daily audit re-scores those cards and the count of disciplines to confirm, and one held card waits on a guarded update."
   },
   "changes": [
+    {
+      "at": "2026-12-16T21:52:00Z",
+      "text": "Session 822 filed the rulings on four batch-1 cards: Philosophy M1056 and Administration of Justice M1213 keep their discipline, M1378 moves to Office Technologies and M1129 to Aviation, and ten more Philosophy cards about religion also list Religious Studies (41 curation rows, pull request 4945)."
+    },
     {
       "at": "2026-12-14T16:15:00Z",
       "text": "Session 808 loaded the new-only outline rereads: Allan Hancock 123 rows, Cuesta 4, City College of San Francisco 2, and Long Beach City College's eight GED/HSET courses, 16 rows."
