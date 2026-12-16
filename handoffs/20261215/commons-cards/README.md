@@ -14,6 +14,7 @@ Branch: `cobix/handoff-20261215-commons-cards`, cut from origin/main `dcfc7d193f
 | `/workspace/credentials-audit/12_card_cleanup.md` | `12_card_cleanup.md` | Credentials bot: Credentials card measures, the #4232 nightly sync failure, 4 owner decisions |
 | `/workspace/commons-bots/exhibits/card-unblock-2026-12-15.md` | `card-unblock-2026-12-15.md` | Exhibits bot: Exhibit titles card. Covers the 16 no-subject credentials, the stale hunt rows, the unloaded CIP/TOP v4 (1,699 rows), measured lines, and 4 owner decisions |
 | `/workspace/commons-bots/exhibits/card-unblock-2026-12-15-rulings-entries.json` | `card-unblock-2026-12-15-rulings-entries.json` | Exhibits bot: draft `job_ruling` entries for `kb/reference/rulings_waiting.json` (Dec 13 to 15), for the card's "Acted on" line |
+| (written by COBIx for this handoff) | `count-labels-audit.md` | Count labels audit: "Active" program and course counts, the four buckets, replacement labels, metric before and after, shared definition and CI test. Spec in FOR_SKY.md (f) |
 | Subjects bot reply (sent to COBIx in chat; no report file found on the box) | none | Its findings are in `20261215-commons-cards-audit.md` (Subjects row, section 1, ranked list) and in FOR_SKY.md (c) and (e) |
 
 Wording in these reports may quote people's names. Public page wording must stay neutral: no names in internal notes or attributions, and "the MAP team" in place of a person's name.

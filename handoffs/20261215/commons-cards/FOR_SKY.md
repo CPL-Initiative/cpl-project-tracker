@@ -205,3 +205,46 @@ The Exhibits bot also proposes subject calls for the 16 credentials with no subj
 
 ## Addendum (Programs, 4:02 PM)
 See programs-colleges-card.md. Treat as decided: its section (3) wording (headline, both 100% means lines, bar captions, the "Catalog needs a hand: 4" badge plus "Catalog read missing: 0", stale rule = catalog file newer than our read or the read URL names an older year, addendums 8 of 79, refresh line, drop connection improvements and link the catalog-reader fix item, Copper Mountain line). Land the 446 staged records (COBIx verdict on the load). Hold the setting-aside of the 392 inventory-only programs until the owner rules.
+
+## (f) Count labels: Active in COCI vs found in the catalog (owner ask, Dec 15, 4:03 PM PT)
+
+Full audit: `count-labels-audit.md` in this folder. It has the inventory with file and line, the bucket computation, and the before and after metrics.
+
+**Why the page shows two program totals.** The page shows 18,187 and 20,282, both labeled "Active programs".
+- 20,282 is every program with COCI status Active.
+- 18,187 = 20,282 − 158 set aside (college to confirm) − 1,937 tail (still to pass, set aside from the target on Dec 13).
+- The difference is what was set aside, not catalog presence.
+- The only statewide total near 22k is 22,335: Active + Approved (1,423) + Teachout only (630).
+- 92,019 "program courses" was not found in the repo or on the saved page. 88,736 is the distinct Active or Approved courses on COCI-Active programs.
+
+**Vocabulary.** Use these labels. Do not use "Approved in COCI": COCI has its own status named Approved, which is not Active.
+- **Active in COCI**: status Active in COCI.
+- **Offered**: Active in COCI and found in the college's current catalog.
+- **Not in catalog**: Active in COCI but not found in the current catalog; flagged, probably inactive at the college.
+- **Catalog only**: in the catalog but not Active in COCI; flagged.
+- **Catalog not checked**: Active in COCI, with no catalog check on file.
+
+**Buckets now.**
+- Programs:
+  - Active in COCI: 20,282.
+  - Not in catalog: 550 = 158 set aside + 392 checked by the Programs bot. Up to 262 more (letters B and C) are unconfirmed.
+  - Offered: 19,732 (18,187 collected + 1,545 still to collect).
+  - Catalog only: not computable.
+- Courses:
+  - 88,736 on programs active in COCI.
+  - Catalog course lists exist for only 19 of 118 colleges. In those 19: Offered 13,011, Not in catalog 1,364, unmatched 605, Catalog only 1,873.
+  - A statewide course split is not possible until the other 99 colleges have catalog course lists.
+
+**Do now (no ruling needed):**
+1. Add `kb/reference/count_labels.json` with the five labels and definitions, and `progress_denominator: "offered"`. Read labels only through one helper.
+2. Replace every bare "Active programs" or "courses in Active programs" label in the audit's inventory (items 1-22) with the proposed label. Never print a bare "Active" beside a program or course count.
+3. Show "Not in catalog: 550 flagged" beside the Programs bar, and "Still to pass: 1,937 = 1,545 offered + 392 not in catalog (flagged)". On Courses data, show "Catalog checked: 19 of 118 colleges".
+4. Add `tests/count_labels.test.js`. It fails when:
+   - a rendered count uses bare "Active" next to program or course without a defined label;
+   - a progress metric's denominator includes programs or courses flagged not in catalog. Recount: denominator + flagged not-in-catalog + other named exclusions = Active in COCI.
+   - Once the owner rules on the Offered denominator: a progress denominator whose `denominator_bucket` is not `offered`, unless it is marked `catalog_unchecked`. Leave this check off until that ruling.
+
+**Do NOT do until the owner rules:**
+- Extending the inventory-only rule to all 392 waits on the owner (**call 10**). Do not move the 392 to set-aside until then. This matches the Programs addendum above.
+- Changing the Programs denominator from today's target (18,187) to Offered (19,732). That brings the 1,545 offered tail programs back into the count and moves the headline from 100% to 92.2%. It partly reverses the Dec 13 tail set-aside, so it waits on the owner. Until then, land the labels and the flagged count, and keep today's denominator.
+- Counting the 262 B/C programs as Not in catalog.
