@@ -595,6 +595,22 @@ Collect items in Sam's lightning round. A run never routes around a block. Until
 on `main`, the handoff or night section carries a *Hunt rows* table with the same fields. Never "run it again" in
 prose, never "for a person" with no owner and date, and never a branch left unlanded without a row or a pointer.
 
+**A hunt row on `main` is never rewritten (Sam, 2026-12-16; COBIx's post-merge reviews on #4593, #4645, #4704, #4707,
+#4709 and #4714).** A row records what a wait was waiting for, so its `leaves_when`, `frees` and `owner` stay as
+filed. Write the file with `kb/hunt_rows.py`, never by hand for those three fields:
+
+- the exit test, the scope or the owner changed: `python3 kb/hunt_rows.py add ROW.json --replaces OLD_ID --reason "..."
+  --by "<run>"` adds the later state as its own row and leaves the old row as it was;
+- two rows wait on the same thing: `python3 kb/hunt_rows.py fold OLD_ID --into ID --reason "..." --by "<run>"`; the
+  row leaves and `_row_edits` keeps what it was waiting for;
+- a real correction (a miscount, a typo): `python3 kb/hunt_rows.py correct ID --field frees --value '{...}' --reason
+  "..." --by "<run>"`, which records the value before;
+- a recheck: `python3 kb/hunt_rows.py recheck ID --on YYYY-MM-DD --note "..."`. Recheck dates, notes and every other
+  field change freely.
+
+`tests/hunt_rows_no_rewrite_test.py` compares the file with `main` on every pull request and fails on a guarded
+change with no `_row_edits` entry. A wait that moves to Sam is a new row owned by Sam, never an owner edit.
+
 - **A permission-check denial** is a hunt row with what was asked and why; the run finishes what does not depend on
   it. A Supabase write the connector holds for a person's confirmation names its receipt on the row.
 - **A failed or timed-out read** (`ETIMEDOUT`, a slice past 240 minutes) is a hunt row owned by the queue, rechecked
