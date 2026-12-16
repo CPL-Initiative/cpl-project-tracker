@@ -1,0 +1,798 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "foothill",
+ "load_run": "49744134756",
+ "reads": [
+  "kb/course_outcomes/foothill/read_49742113829_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 128,
+ "inserted": 106,
+ "kept": 22,
+ "skipped": 20,
+ "skipped_rows": [
+  {
+   "course_code": "APPT 190",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 154C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 155B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 159B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "APSM 179A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 004J",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CHLD 91",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 002B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 003B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 004B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 013B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 14",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KINS 82",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KINS 84",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHOT 71",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 148048,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "AHS 55"
+  },
+  {
+   "id": 148049,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "AHS 55"
+  },
+  {
+   "id": 148050,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ASTR 10A"
+  },
+  {
+   "id": 148051,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ASTR 10A"
+  },
+  {
+   "id": 148052,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ASTR 10B"
+  },
+  {
+   "id": 148053,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ASTR 10B"
+  },
+  {
+   "id": 148054,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ASTR 10BH"
+  },
+  {
+   "id": 148055,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ASTR 10BH"
+  },
+  {
+   "id": 148056,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ASTR 10L"
+  },
+  {
+   "id": 148057,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ASTR 10L"
+  },
+  {
+   "id": 148058,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 12"
+  },
+  {
+   "id": 148059,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 12"
+  },
+  {
+   "id": 148060,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 13"
+  },
+  {
+   "id": 148061,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 13"
+  },
+  {
+   "id": 148062,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 28"
+  },
+  {
+   "id": 148063,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 28"
+  },
+  {
+   "id": 148064,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 36AH"
+  },
+  {
+   "id": 148065,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 36AH"
+  },
+  {
+   "id": 148066,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 36BH"
+  },
+  {
+   "id": 148067,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 36BH"
+  },
+  {
+   "id": 148068,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 36CH"
+  },
+  {
+   "id": 148069,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 36CH"
+  },
+  {
+   "id": 148070,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 81"
+  },
+  {
+   "id": 148071,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 81"
+  },
+  {
+   "id": 148072,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "BIOL 9L"
+  },
+  {
+   "id": 148073,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "BIOL 9L"
+  },
+  {
+   "id": 148074,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "CHEM 30B"
+  },
+  {
+   "id": 148075,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "CHEM 30B"
+  },
+  {
+   "id": 148076,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "CHEM 81"
+  },
+  {
+   "id": 148077,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "CHEM 81"
+  },
+  {
+   "id": 148078,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "COMM 54A"
+  },
+  {
+   "id": 148079,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "COMM 54A"
+  },
+  {
+   "id": 148080,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "COMM 54B"
+  },
+  {
+   "id": 148081,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "COMM 54B"
+  },
+  {
+   "id": 148082,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "COMM 54C"
+  },
+  {
+   "id": 148083,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "COMM 54C"
+  },
+  {
+   "id": 148084,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ENGR 11"
+  },
+  {
+   "id": 148085,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ENGR 11"
+  },
+  {
+   "id": 148086,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ENGR 28"
+  },
+  {
+   "id": 148087,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ENGR 28"
+  },
+  {
+   "id": 148088,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ENGR 35"
+  },
+  {
+   "id": 148089,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ENGR 35"
+  },
+  {
+   "id": 148090,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ENGR 47"
+  },
+  {
+   "id": 148091,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ENGR 47"
+  },
+  {
+   "id": 148092,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 148093,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 148094,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HIST 70R"
+  },
+  {
+   "id": 148095,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HIST 70R"
+  },
+  {
+   "id": 148096,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HIST 71R"
+  },
+  {
+   "id": 148097,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HIST 71R"
+  },
+  {
+   "id": 148098,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HIST 72R"
+  },
+  {
+   "id": 148099,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HIST 72R"
+  },
+  {
+   "id": 148100,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HIST 73R"
+  },
+  {
+   "id": 148101,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HIST 73R"
+  },
+  {
+   "id": 148124,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 1"
+  },
+  {
+   "id": 148125,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 1"
+  },
+  {
+   "id": 148126,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 13A"
+  },
+  {
+   "id": 148127,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 13A"
+  },
+  {
+   "id": 148128,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 13B"
+  },
+  {
+   "id": 148129,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 13B"
+  },
+  {
+   "id": 148130,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 14A"
+  },
+  {
+   "id": 148131,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 14A"
+  },
+  {
+   "id": 148132,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 14B"
+  },
+  {
+   "id": 148133,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 14B"
+  },
+  {
+   "id": 148134,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 2"
+  },
+  {
+   "id": 148135,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 2"
+  },
+  {
+   "id": 148136,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "JAPN 3"
+  },
+  {
+   "id": 148137,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "JAPN 3"
+  },
+  {
+   "id": 148138,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "MATH 47"
+  },
+  {
+   "id": 148139,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "MATH 47"
+  },
+  {
+   "id": 148140,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "MATH 48A"
+  },
+  {
+   "id": 148141,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "MATH 48A"
+  },
+  {
+   "id": 148142,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "MATH 48B"
+  },
+  {
+   "id": 148143,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "MATH 48B"
+  },
+  {
+   "id": 148144,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "MATH 48C"
+  },
+  {
+   "id": 148145,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "MATH 48C"
+  },
+  {
+   "id": 148146,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "MATH 83"
+  },
+  {
+   "id": 148147,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "MATH 83"
+  },
+  {
+   "id": 148148,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "PHYS 6"
+  },
+  {
+   "id": 148149,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "PHYS 6"
+  },
+  {
+   "id": 148150,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "RSPT 85"
+  },
+  {
+   "id": 148151,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "RSPT 85"
+  },
+  {
+   "id": 148152,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "RSPT 86"
+  },
+  {
+   "id": 148153,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "RSPT 86"
+  },
+  {
+   "id": 148154,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "RSPT 87"
+  },
+  {
+   "id": 148155,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "RSPT 87"
+  },
+  {
+   "id": 148156,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "RSPT 88"
+  },
+  {
+   "id": 148157,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "RSPT 88"
+  },
+  {
+   "id": 148158,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "SOC 54H"
+  },
+  {
+   "id": 148159,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "SOC 54H"
+  },
+  {
+   "id": 148160,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "SOC 70R"
+  },
+  {
+   "id": 148161,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "SOC 70R"
+  },
+  {
+   "id": 148162,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "SOC 71R"
+  },
+  {
+   "id": 148163,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "SOC 71R"
+  },
+  {
+   "id": 148164,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "SOC 72R"
+  },
+  {
+   "id": 148165,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "SOC 72R"
+  },
+  {
+   "id": 148166,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "SOC 73R"
+  },
+  {
+   "id": 148167,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "SOC 73R"
+  },
+  {
+   "id": 148168,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "WMN 70R"
+  },
+  {
+   "id": 148169,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "WMN 70R"
+  },
+  {
+   "id": 148170,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "WMN 71R"
+  },
+  {
+   "id": 148171,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "WMN 71R"
+  },
+  {
+   "id": 148172,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "WMN 72R"
+  },
+  {
+   "id": 148173,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "WMN 72R"
+  },
+  {
+   "id": 148174,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "WMN 73R"
+  },
+  {
+   "id": 148175,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "WMN 73R"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (148048, 148049, 148050, 148051, 148052, 148053, 148054, 148055, 148056, 148057, 148058, 148059, 148060, 148061, 148062, 148063, 148064, 148065, 148066, 148067, 148068, 148069, 148070, 148071, 148072, 148073, 148074, 148075, 148076, 148077, 148078, 148079, 148080, 148081, 148082, 148083, 148084, 148085, 148086, 148087, 148088, 148089, 148090, 148091, 148092, 148093, 148094, 148095, 148096, 148097, 148098, 148099, 148100, 148101, 148124, 148125, 148126, 148127, 148128, 148129, 148130, 148131, 148132, 148133, 148134, 148135, 148136, 148137, 148138, 148139, 148140, 148141, 148142, 148143, 148144, 148145, 148146, 148147, 148148, 148149, 148150, 148151, 148152, 148153, 148154, 148155, 148156, 148157, 148158, 148159, 148160, 148161, 148162, 148163, 148164, 148165, 148166, 148167, 148168, 148169, 148170, 148171, 148172, 148173, 148174, 148175);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
