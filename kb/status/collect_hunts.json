@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 325,
-    "frees": 30534,
+    "rows": 345,
+    "frees": 30670,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 11,
-      "courses": 30534,
+      "courses": 30670,
       "credentials": 881,
       "other": 6304,
-      "programs": 2302
+      "programs": 2502
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 22,
-        "frees": 16092
+        "frees": 16228
       },
       "programs_source_stale": {
         "rows": 1,
@@ -107,8 +107,8 @@
         "frees": 137
       },
       "programs_reader_fault": {
-        "rows": 5,
-        "frees": 166
+        "rows": 6,
+        "frees": 173
       },
       "programs_lookup_off": {
         "rows": 1,
@@ -170,6 +170,10 @@
         "rows": 1,
         "frees": 22
       },
+      "programs_held_for_person": {
+        "rows": 25,
+        "frees": 211
+      },
       "programs_item1_other_college_page": {
         "rows": 1,
         "frees": 21
@@ -197,10 +201,6 @@
       "programs_item1_pin_no_text": {
         "rows": 3,
         "frees": 17
-      },
-      "programs_held_for_person": {
-        "rows": 6,
-        "frees": 18
       },
       "subject_code_remint": {
         "rows": 1,
@@ -440,6 +440,34 @@
     },
     {
       "kind": "outline_source",
+      "college": "Pasadena City College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census recorded sign_in at login.microsoftonline.com",
+      "found_on": "2026-12-14",
+      "path_state": "blocked",
+      "frees": {
+        "n": 1498,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (the source hunt: the site blocks our reader)",
+      "pillar": "Collect",
+      "examples": [
+        "ABE 3001",
+        "ABE 3002",
+        "ACCT 001A"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Pasadena City College"
+    },
+    {
+      "kind": "outline_source",
       "college": "Fullerton College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census found no course outline system",
@@ -465,34 +493,6 @@
         "No source"
       ],
       "key": "outline_source|Fullerton College"
-    },
-    {
-      "kind": "outline_source",
-      "college": "Pasadena City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census recorded sign_in at login.microsoftonline.com",
-      "found_on": "2026-12-14",
-      "path_state": "blocked",
-      "frees": {
-        "n": 1444,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-21",
-      "owner": "COBI (the source hunt: the site blocks our reader)",
-      "pillar": "Collect",
-      "examples": [
-        "ABE 3001",
-        "ABE 3002",
-        "ACCT 001A"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Pasadena City College"
     },
     {
       "kind": "outline_source",
@@ -812,7 +812,7 @@
       "found_on": "2026-12-14",
       "path_state": "none_found",
       "frees": {
-        "n": 729,
+        "n": 810,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -897,7 +897,7 @@
       "found_on": "2026-12-14",
       "path_state": "blocked",
       "frees": {
-        "n": 677,
+        "n": 678,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -3392,7 +3392,7 @@
       "examples": [
         "ACCTG 001",
         "ACCTG 002",
-        "ACCTG 021"
+        "ACCTG 015"
       ],
       "actions": [
         "Paste a URL",
@@ -4446,6 +4446,36 @@
     },
     {
       "area": "programs",
+      "id": "hunt-programs-foothill-held-below-80-s819",
+      "key": "hunt-programs-foothill-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Foothill College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "21 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is incomplete (9); the catalog match is under 80 (8); the record names courses that the state course list does not list for this program (flag course_added), which caps confidence at 50 (5)",
+      "examples": [
+        "06043 Art: General (A.A. Degree): confidence 50: units check is incomplete; catalog match confidence 70 (one title contains the other (Art: General vs Art))",
+        "06046 Music Technology Pro Tools (Certificate of Achievement: 18  or great): confidence 50: catalog match confidence 50 (one title contains the other (Music Technology Pro Tools vs Pro Tools); ambiguous",
+        "06051 Graphic and Interactive Design (A.A. Degree): confidence 50: units check is incomplete; the record does not cover every course on the state course list"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 21,
+        "what": "program records kept off CPL Pathways at Foothill College"
+      },
+      "leaves_when": "each of the 21 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
+      "area": "programs",
       "id": "hunt-programs-item1-other-college-page",
       "key": "programs_item1_other_college_page|statewide",
       "kind": "programs_item1_other_college_page",
@@ -4532,6 +4562,36 @@
     },
     {
       "area": "programs",
+      "id": "hunt-programs-college-of-marin-held-below-80-s819",
+      "key": "hunt-programs-college-of-marin-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "College of Marin",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "19 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is unequal (15); the catalog match is under 80 (9); units check is incomplete (3)",
+      "examples": [
+        "03371 Communications, Mass Communications (A.A. Degree): confidence 60: units check is incomplete",
+        "03375 Computer Information Systems: Desktop Publishing Specialty (A.S. Degree): confidence 60: units check is unequal; catalog match confidence 70 (one title contains the other (Computer Information System",
+        "03383 Master Collision Repair (A.S. Degree): confidence 60: units check is unequal; catalog match confidence 70 (one title contains the other (Master Collision Repair vs "
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 19,
+        "what": "program records kept off CPL Pathways at College of Marin"
+      },
+      "leaves_when": "each of the 19 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
+      "area": "programs",
       "id": "hunt-programs-sdmesa-lookup-found-rule-b",
       "key": "hunt-programs-sdmesa-lookup-found-rule-b",
       "kind": "programs_finder_not_found",
@@ -4559,6 +4619,36 @@
       "pillar": "Build",
       "from": "S786n night run, the 11:12Z firing of 2026-12-09",
       "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): read 48946604660 filed the 8 ($0.62, 0 errors); load 48953963672 inserted 8 of 8 (add-only; 18270 and 31695 skipped, 'places none of its listed courses'); a live SELECT at 08:46Z reads 185 San Diego Mesa rows, the 8 among them (units 26, 27, 26, 18, 18, 18, 23, 35). The land pull request is #4634 (records, capture and receipt). What stays: the other 10 programs with no listed course (18270 and 31695 have a near-miss page each in the read's summary), and Imperial Valley 45036's entry, not read. S796n, 2026-12-12 (the 09:12Z firing): #4634's test failed three times on what the 8 records moved: three generated status files (rebuilt, 7bb5b98e), the found-pages recall pin (Mesa joins the colleges searched: 44 colleges, 6119 tested, 5327 right; 14d7196f) and two more pinned tests (the lookup census's two Mesa yields, resolved by the filing, and the keep-better plural count, 1863). COBIx cleared 7bb5b98e and 14d7196f; adb886fc (the last two pins) waits on its re-review and a green test."
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-sierra-held-below-80-s819",
+      "key": "hunt-programs-sierra-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Sierra College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "19 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the catalog match is under 80 (8); units check is unequal (7); units check is incomplete (4). 10808 and 12059 (Applied Art and Design: Multimedia, confidence 43) hold the Graphic Design section's courses; the page prints Digital Media as \"formerly Applied Art and Design-Multimedia\", so both want a re-read from that section",
+      "examples": [
+        "10808 Applied Art and Design: Multimedia (A.A. Degree): confidence 43: catalog match confidence 43 (close title (Applied Art and Design: Multimedia vs Applied Art and Design—Graphic",
+        "12059 Applied Art and Design: Multimedia (A.S. Degree): confidence 43: catalog match confidence 43 (close title (Applied Art and Design: Multimedia vs Applied Art and Design—Graphic",
+        "21533 Applied Art and Design: Digital Media (Certificate of Achievement: 18  or great): confidence 50: the record does not cover every course on the state course list"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 19,
+        "what": "program records kept off CPL Pathways at Sierra College"
+      },
+      "leaves_when": "each of the 19 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "programs",
@@ -4617,6 +4707,36 @@
       "pillar": "Collect",
       "from": "S796n night run, the 07:12Z firing of 2026-12-12",
       "leaves_when": "step 10 runs nightly again and each of the four unreadable issuers has a read or a recorded reason"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-east-los-angeles-held-below-80-s819",
+      "key": "hunt-programs-east-los-angeles-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "East Los Angeles College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "18 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is unequal (9); units check is incomplete (4); the catalog prints no plan line for this program (3)",
+      "examples": [
+        "24129 Basic Skills Mathematics Preparation Certificate of Completion (): confidence 50: the record names 5 course(s) that the state course list does not list for this program (flag course_added), wh",
+        "36534 Biotechnology (Certificate of Achievement requiring 16S): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl",
+        "38090 Fitness Specialist Certification (Certificate of Achievement requiring 16S): confidence 50: the record does not cover every course on the state course list"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 18,
+        "what": "program records kept off CPL Pathways at East Los Angeles College"
+      },
+      "leaves_when": "each of the 18 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "programs",
@@ -4821,6 +4941,36 @@
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-grossmont-held-below-80-s819",
+      "key": "hunt-programs-grossmont-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Grossmont College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "14 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the catalog match is under 80 (9); units check is incomplete (5); units check is unequal (4)",
+      "examples": [
+        "04992 Media Communications: Cross-Media Journalism (A.A. Degree): confidence 50: units check is incomplete; catalog match confidence 70 (one title contains the other (Media Communications: Cr",
+        "04993 Media Communications: Audio Production (A.A. Degree): confidence 50: units check is incomplete; catalog match confidence 70 (one title contains the other (Media Communications: Au",
+        "05011 Cardiovascular Technology: Invasive (A.S. Degree): confidence 50: units check is unequal"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 14,
+        "what": "program records kept off CPL Pathways at Grossmont College"
+      },
+      "leaves_when": "each of the 14 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
       "area": "subjects",
       "pillar": "Collect",
       "kind": "subject_not_read",
@@ -4874,6 +5024,36 @@
         "No source"
       ],
       "key": "outline_reread|Los Angeles Valley College"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-el-camino-held-below-80-s819",
+      "key": "hunt-programs-el-camino-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "El Camino College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "13 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is unequal (6); units check is incomplete (5); the catalog match is under 80 (3)",
+      "examples": [
+        "02488 Real Estate (A.A. Degree): confidence 60: units check is unequal; catalog match confidence 75 (exact title and award type; ambiguous with Real Estate: )",
+        "02500 Automotive Technology (A.S. Degree): confidence 60: units check is unequal",
+        "02546 Manufacturing Technology (A.S. Degree): confidence 60: units check is incomplete"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 13,
+        "what": "program records kept off CPL Pathways at El Camino College"
+      },
+      "leaves_when": "each of the 13 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "kind": "outline_reread",
@@ -4939,6 +5119,66 @@
       ],
       "pillar": "Collect",
       "from": "S778, COBIx's review of #4307 (2026-12-07)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-los-angeles-trade-technical-held-below-80-s819",
+      "key": "hunt-programs-los-angeles-trade-technical-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Los Angeles Trade Technical College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "13 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the record does not cover every course on the state course list (4); units check is unequal (4); the record places none of the courses on the state course list (3)",
+      "examples": [
+        "02902 Electronics Communications (A.S. Degree): confidence 50: the record does not cover every course on the state course list",
+        "02907 Automotive Collision Repair (A.S. Degree): confidence 50: the record does not cover every course on the state course list",
+        "02926 Tailoring (Certificate of Achievement: 18  or great): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 13,
+        "what": "program records kept off CPL Pathways at Los Angeles Trade Technical College"
+      },
+      "leaves_when": "each of the 13 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-miracosta-held-below-80-s819",
+      "key": "hunt-programs-miracosta-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "MiraCosta College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "13 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is incomplete (10); the record names courses that the state course list does not list for this program (flag course_added), which caps confidence at 50 (3); the catalog match is under 80 (1)",
+      "examples": [
+        "30725 Liberal Arts: Business and Technology (A.A. Degree): confidence 50: units check is incomplete; the record does not cover every course on the state course list",
+        "31741 Administration of Justice (A.S. T Degree): confidence 50: units check is incomplete",
+        "36442 Research and Development (A.S. Degree): confidence 50: the record names 6 course(s) that the state course list does not list for this program (flag course_added), wh"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 13,
+        "what": "program records kept off CPL Pathways at MiraCosta College"
+      },
+      "leaves_when": "each of the 13 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "programs",
@@ -5241,6 +5481,36 @@
       "recheck_on": "2026-12-17"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-college-of-san-mateo-held-below-80-s819",
+      "key": "hunt-programs-college-of-san-mateo-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "College of San Mateo",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "10 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is unequal (7); the catalog match is under 80 (4); the record does not cover every course on the state course list (1)",
+      "examples": [
+        "31435 History (A.A- T Degree): confidence 50: units check is unequal; the record does not cover every course on the state course list",
+        "32203 English (A.A- T Degree): confidence 50: units check is unequal",
+        "41970 International Business (Certificate of Achievement requiring 16S): confidence 50: units check is unequal; the record places none of the courses on the state course list; the catalog label does"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 10,
+        "what": "program records kept off CPL Pathways at College of San Mateo"
+      },
+      "leaves_when": "each of the 10 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
       "kind": "programs_blocked_site",
       "area": "programs",
       "college": "Crafton Hills College",
@@ -5389,6 +5659,36 @@
       "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-west-los-angeles-held-below-80-s819",
+      "key": "hunt-programs-west-los-angeles-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "West Los Angeles College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "10 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is incomplete (6); the record does not cover every course on the state course list (3); the record places none of the courses on the state course list (3)",
+      "examples": [
+        "15011 Computer Application Office Technology-Legal Secretary (Certificate of Achievement requiring 16S): confidence 50: the record does not cover every course on the state course list",
+        "37264 Workplace Success I: Creative Leadership (Noncredit program): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl",
+        "37276 Workplace Success II: Creativity and Innovation in the Workplace (Noncredit program): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 10,
+        "what": "program records kept off CPL Pathways at West Los Angeles College"
+      },
+      "leaves_when": "each of the 10 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
       "kind": "programs_blocked_site",
       "area": "programs",
       "college": "Cerro Coso Community College",
@@ -5520,6 +5820,36 @@
       "key": "outline_reread|Folsom Lake College"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-southwestern-held-below-80-s819",
+      "key": "hunt-programs-southwestern-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Southwestern College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "9 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is incomplete (3); the record names courses that the state course list does not list for this program (flag course_added), which caps confidence at 50 (3); the record does not cover every course on the state course list (3)",
+      "examples": [
+        "31826 English (A.A- T Degree): confidence 50: the record names 2 course(s) that the state course list does not list for this program (flag course_added), wh",
+        "32184 Music (A.A- T Degree): confidence 50: the record names 1 course(s) that the state course list does not list for this program (flag course_added), wh",
+        "32754 Art History (A.A- T Degree): confidence 50: the record does not cover every course on the state course list"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 9,
+        "what": "program records kept off CPL Pathways at Southwestern College"
+      },
+      "leaves_when": "each of the 9 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
       "kind": "outline_by_hand",
       "college": "Allan Hancock College",
       "source": "The course outline of record for LE 428, WFT 307, LE 367, LE 427, VOCE 7109 and 3 more",
@@ -5604,6 +5934,36 @@
         "what": "programs"
       },
       "leaves_when": "the two self-test readings agree"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-santiago-canyon-held-below-80-s819",
+      "key": "hunt-programs-santiago-canyon-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Santiago Canyon College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "8 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is unequal (3); units check is incomplete (3); the record places none of the courses on the state course list (2)",
+      "examples": [
+        "18790 General Electrician, CA (Certificate of Achievement requiring 30S): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl",
+        "18791 General Electrician, AS (A.S. Degree): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl",
+        "38158 Instructional Assistant: Special Education, CA (Certificate of Achievement requiring 16S): confidence 50: units check is unequal; the record does not cover every course on the state course list"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 8,
+        "what": "program records kept off CPL Pathways at Santiago Canyon College"
+      },
+      "leaves_when": "each of the 8 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "credentials",
@@ -5752,6 +6112,66 @@
       ],
       "pillar": "Collect",
       "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-mt-san-antonio-held-below-80-s819",
+      "key": "hunt-programs-mt-san-antonio-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Mt. San Antonio College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "7 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the catalog match is under 80 (6); the record places none of the courses on the state course list (1); the catalog label does not match the COCI title and award (1)",
+      "examples": [
+        "24284 Computer Systems Technology (Noncredit program): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl",
+        "11595 Business: Small Business Mgmt - Level III (Certificate of Achievement: 18  or great): confidence 63: catalog match confidence 63 (close title (Business: Small Business Mgmt - Level III vs Business: Small Busines",
+        "11596 Business: Small Business Mgmt - Level II (Certificate of Achievement: 18  or great): confidence 63: catalog match confidence 63 (close title (Business: Small Business Mgmt - Level II vs Business: Small Business"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 7,
+        "what": "program records kept off CPL Pathways at Mt. San Antonio College"
+      },
+      "leaves_when": "each of the 7 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-sierra-7-reread-lab-read-as-alternative-s819",
+      "key": "hunt-programs-sierra-7-reread-lab-read-as-alternative-s819",
+      "kind": "programs_reader_fault",
+      "college": "Sierra College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json; kb/program_requirements_college/sierra/records/, https://catalog.sierracollege.edu/departments/",
+      "reason": "re-read the page; the reader took a lecture's lab (a code with no subject, such as 0205L) for an alternative, so 7 records at confidence 85 load with the flag course_code_without_subject and public false",
+      "examples": [
+        "09789 Natural Science (A.S. Degree): confidence 85, flag course_code_without_subject, public false",
+        "10859 Mathematics (A.A. Degree): confidence 85, flag course_code_without_subject, public false",
+        "10862 Natural Science (A.A. Degree): confidence 85, flag course_code_without_subject, public false"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 7,
+        "what": "program records kept off CPL Pathways at Sierra College"
+      },
+      "leaves_when": "each of the 7 is read again with a lecture and its lab as one course, and its record shows on CPL Pathways",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "courses",
@@ -5922,6 +6342,36 @@
       ],
       "pillar": "Build",
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-ohlone-held-below-80-s819",
+      "key": "hunt-programs-ohlone-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Ohlone College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "6 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the catalog match is under 80 (5); ambiguous with Entertainment Design and) (1); ambiguous with Electrical Engineering) (1)",
+      "examples": [
+        "15175 Engineering (A.S. Degree): confidence 50: catalog match confidence 50 (one title contains the other (Engineering vs Civil Engineering); ambiguous with E",
+        "12549 Entertainment Design & Technology (Certificate of Achievement: 18  or great): confidence 60: catalog match confidence 60 (one title contains the other (Entertainment Design & Technology vs Entertainment ",
+        "46034 Esports Management (Noncredit program): confidence 60: units check is incomplete"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 6,
+        "what": "program records kept off CPL Pathways at Ohlone College"
+      },
+      "leaves_when": "each of the 6 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "programs",
@@ -6334,6 +6784,66 @@
       ],
       "pillar": "Collect",
       "from": "COBIx's note on #4158 (144 of 419 page noncredit rows join no COCI program; 8 at colleges with exam credit, 5 of them Approved and now joined); added by Sky (S772)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-ccsf-4-staged-reads-meet-an-earlier-hold-s819",
+      "key": "hunt-programs-ccsf-4-staged-reads-meet-an-earlier-hold-s819",
+      "kind": "programs_held_for_person",
+      "college": "City College of San Francisco",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json (left_out); kb/_program_piles_s720_ccsf.py HAND; kb/program_requirements_college/city_of_san_francisco/no_record_s713.json",
+      "reason": "not filed and not loaded: four records staged at confidence 50 from the 2026-27 catalog PDF meet an earlier verdict that the program has no record. 09178 and 17952 were held by the hand reading of S713; 30907 and 36386 are named gaps (noncredit_not_in_catalog: the catalog prints them under no heading). Each staged record's catalog label is not the program's title and award, or it places a third or none of the listed courses. Does the earlier verdict stand, or does the staged read load held? Needs a person.",
+      "examples": [
+        "09178 Data Journalism (Certificate of Achievement req): staged at confidence 50, left out; an earlier verdict holds it: held with no record by the hand reading of S713 (its list matches a third of the state's list; kb/_program_pile",
+        "17952 Liberal Arts and Sciences Emphasis in Arts and Humanities (A.A. Degree): staged at confidence 50, left out; an earlier verdict holds it: held with no record by the hand reading of S713 (the pages from its heading name none of the state's listed cou",
+        "30907 High Intermediate ESL for Health Professionals (Noncredit program): staged at confidence 50, left out; an earlier verdict holds it: named a gap in the college's own file (no_record_s713.json, noncredit_not_in_catalog: the 2026-27 catalog print"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 4,
+        "what": "programs with no live record at City College of San Francisco"
+      },
+      "leaves_when": "a person rules for each of the four: the earlier verdict stands, or the staged read is filed and loaded with public false",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-city-of-san-francisco-held-below-80-s819",
+      "key": "hunt-programs-city-of-san-francisco-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "City College of San Francisco",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "4 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: units check is unequal (4); the catalog match is under 80 (2); ambiguous with Liberal Arts and Sciences Emphasis in Social and Behavioral Sciences) (1)",
+      "examples": [
+        "16989 Chinese (A.A. Degree): confidence 60: units check is unequal; catalog match confidence 70 (one title contains the other (Chinese vs Chinese (Mandari",
+        "17955 Liberal Arts and Sciences Emphasis in Social and Behavioral Sciences (A.S. Degree): confidence 60: units check is unequal; catalog match confidence 75 (exact title and award type; ambiguous with Liberal Arts a",
+        "22728 Medical Administrative Assisting (Certificate of Achievement: 18  or great): confidence 60: units check is unequal"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 4,
+        "what": "program records kept off CPL Pathways at City College of San Francisco"
+      },
+      "leaves_when": "each of the 4 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "programs",
@@ -6836,6 +7346,36 @@
       ],
       "pillar": "Build",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-pasadena-city-held-below-80-s819",
+      "key": "hunt-programs-pasadena-city-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "Pasadena City College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "3 program records filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the catalog match is under 80 (1); units check is incomplete (1); the record does not cover every course on the state course list (1)",
+      "examples": [
+        "36782 Library Technology - Archives and Digital Collections Assistant (Certificate of Achievement requiring 8S/): confidence 50: the record does not cover every course on the state course list",
+        "19240 Communication Arts (A.A. Degree): confidence 60: units check is incomplete",
+        "03148 Fashion (A.S. Degree): confidence 70: catalog match confidence 70 (one title contains the other (Fashion vs Fashion – Design))"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 3,
+        "what": "program records kept off CPL Pathways at Pasadena City College"
+      },
+      "leaves_when": "each of the 3 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
       "area": "exhibits",
@@ -8350,6 +8890,35 @@
       "examples_note": "one item"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-glendale-11180-page-belongs-to-39406-s819",
+      "key": "hunt-programs-glendale-11180-page-belongs-to-39406-s819",
+      "kind": "programs_held_for_person",
+      "college": "Glendale Community College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json (left_out); kb/program_requirements_college/glendale_community/sources.json, https://catalog.glendale.edu/programs/FLS-AA/completion-requirements-zaZdl",
+      "reason": "not filed and not loaded: the staged record was read from the catalog tab FLS-AA (Foreign Languages - Associate of Arts), whose own program data names control number 39406, and 39406 holds a passing record. The load leaves out a record read from another listed program's tab. Is 11180 (Foreign Language A.A.) the same degree listed twice, or a degree the catalog no longer prints? Needs a person.",
+      "examples": [
+        "11180 Foreign Language (A.A. Degree): staged at confidence 60, left out of the load; 39406 Foreign Languages (A.A. Degree) owns the page"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program with no live record at Glendale Community College"
+      },
+      "leaves_when": "a person says 11180 and 39406 are one degree listed twice (it joins the listed-twice set), or 11180 has a record read from a page of its own",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "examples_note": "one item"
+    },
+    {
       "kind": "outline_by_hand",
       "college": "Golden West College",
       "source": "The course outline of record for CJ G080",
@@ -9439,6 +10008,35 @@
         "No source"
       ],
       "key": "outline_by_hand|Ventura College",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-west-valley-held-below-80-s819",
+      "key": "hunt-programs-west-valley-held-below-80-s819",
+      "kind": "programs_held_for_person",
+      "college": "West Valley College",
+      "pillar": "Collect",
+      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json",
+      "reason": "1 program record filed below confidence 80 and loaded with public false: in the table and counted as collected, left off CPL Pathways until a person confirms each against its catalog page. Why below 80, by count: the record does not cover every course on the state course list (1). 35588 replaced a failed read (run 39035604333); the manifest keeps the earlier file",
+      "examples": [
+        "35588 Liberal Arts (A.A. Degree): confidence 50: the record does not cover every course on the state course list"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program records kept off CPL Pathways at West Valley College"
+      },
+      "leaves_when": "each of the 1 is confirmed against its catalog page by a person and shown, or read again at confidence 80 or more",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
       "examples_note": "one item"
     },
     {

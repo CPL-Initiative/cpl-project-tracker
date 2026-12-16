@@ -1,18 +1,3 @@
-{"schema":1,"college":"College of San Mateo","slug":"college_of_san_mateo","basis":"live","census_at":"2026-12-16 04:49Z","correction_rules":false,"programs":[
-{"cn":"05795","title":"Administration of Justice: 1 General","award":"A.S. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"22218","title":"Administration of Justice: 1 General","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"09110","title":"Basic Police Academy","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"05770","title":"Building Inspection Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"21965","title":"Building Inspection Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"05748","title":"Business Management","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"21843","title":"Business Management","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"21925","title":"CIS: Applications and Development","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":"https://catalog.collegeofsanmateo.edu/current/programs/computer-science-applications-and-development-ca.php"},
-{"cn":"21963","title":"Computer Aided Drafting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"09103","title":"Electronic Music","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":"https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php"},
-{"cn":"05789","title":"Physics","award":"A.S. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":"https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php"},
-{"cn":"42137","title":"Business Analytics","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"32203","title":"English","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"31435","title":"History","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41970","title":"International Business","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"42023","title":"International Business","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
+{"schema":1,"college":"College of San Mateo","slug":"college_of_san_mateo","basis":"live","census_at":"2026-12-16 07:12Z","correction_rules":false,"programs":[
+{"cn":"21963","title":"Computer Aided Drafting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null}
 ]}

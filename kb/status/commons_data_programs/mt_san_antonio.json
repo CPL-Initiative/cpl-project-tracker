@@ -1,17 +1,8 @@
-{"schema":1,"college":"Mt. San Antonio College","slug":"mt_san_antonio","basis":"live","census_at":"2026-12-16 04:49Z","correction_rules":true,"programs":[
-{"cn":"37314","title":"Architecture Foundational Skills","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"11596","title":"Business: Small Business Mgmt - Level II","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"11595","title":"Business: Small Business Mgmt - Level III","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
+{"schema":1,"college":"Mt. San Antonio College","slug":"mt_san_antonio","basis":"live","census_at":"2026-12-16 07:12Z","correction_rules":true,"programs":[
 {"cn":"24173","title":"Electronic Cabling and Wiring Technology Level 1","award":null,"cause":"no_closed_list","lever":"reader_title_lookup","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
 {"cn":"24370","title":"Electronic Cabling and Wiring Technology Level 2","award":null,"cause":"no_closed_list","lever":"reader_title_lookup","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
 {"cn":"30862","title":"Graphic Design Level II","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"24223","title":"Licensed Welder","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"36041","title":"Physical Therapy Aide","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"24406","title":"Welder with Concentration in Automotive Welding, Cutting and Modification","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"24380","title":"Welder with Concentration in Gas tungsten ARC Welding","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"24379","title":"Welder with Concentration in Semiautomatic ARC Welding","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"31598","title":"Adult High School Diploma","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
 {"cn":"24400","title":"Certified Nursing and Acute Care Nursing Assistant","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"24284","title":"Computer Systems Technology","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"24248","title":"Landscape Design and Construction","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]}
 ]}
