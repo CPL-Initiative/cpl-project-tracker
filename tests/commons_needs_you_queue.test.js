@@ -113,7 +113,10 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   /* Each row's rank line carries its score; "Next big move." opens a pinned milestone's line (S812). */
   const rankLine = (li) => li.querySelector(".cmf-job-r"), pin = (li) => /^Next big move\./.test(txt(rankLine(li)));
   const score = (li) => { const v = rankLine(li) && rankLine(li).getAttribute("data-score"); return /^\d+$/.test(v || "") ? +v : NaN; };
-  const order = (a, b) => (pin(b) ? 1 : 0) - (pin(a) ? 1 : 0) || score(b) - score(a) || band(a) - band(b);
+  /* Since Dec 16 (Sam's order of operations) the rank orders the rows inside each group of the order (data-order: the
+     tier and the stage); tests/priority_order_of_operations.test.js holds the order between groups. */
+  const group = (li) => li.getAttribute("data-order") || "";
+  const order = (a, b) => group(a) !== group(b) ? -1 : (pin(b) ? 1 : 0) - (pin(a) ? 1 : 0) || score(b) - score(a) || band(a) - band(b);
   check("(J2) ⭐ the order is the rank: a pinned milestone first, then what a job frees times its readiness, highest first; a tie keeps the wave, then Collect, Curate and Connect",
     R.length > 3 && R.every((li) => band(li) >= 0 && score(li) >= 0) && R.every((li, i) => i === 0 || order(R[i - 1], li) <= 0),
     R.map((li) => (pin(li) ? "pin " : "") + score(li) + ":" + band(li) + ":" + li.getAttribute("data-job")).join(" "));

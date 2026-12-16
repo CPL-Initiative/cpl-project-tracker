@@ -2426,8 +2426,20 @@
   }
   // The rule waits on a denominator the feed has not carried yet: the target
   // is unknown, which is NOT a target of zero and NOT a target met.
+  // ONE INSTITUTION'S OWN TARGET (Malone, 2026-12-16, in session). Calbright has
+  // no CDCP course count in COCI, so the 5% rule never gave it a target. Its
+  // feeder row in cpl_funding_data.js carries `nc_exh_target`, a fixed count for
+  // the exhibits outcome, and that wins over the rule for that institution alone.
+  // Every other institution has no such field and keeps the rule.
+  function ownCountTarget(c, p) {
+    var f = c && c.feeder;
+    if (!f || !p || p.metric_src !== "nc_exh") return null;
+    var n = Number(f.nc_exh_target);
+    return n > 0 ? n : null;
+  }
   function countTargetPending(c, p) {
     var rule = (p && p.target_rule) || {};
+    if (c && ownCountTarget(c, p) != null) return false;
     if (rule.kind !== "pct_floor_cap") return false;
     if (!c) return !oneRoster().some(function (col) { return instSplit(col).nc > 0 && countDenominator(col, rule.of) != null; });
     return countDenominator(c, rule.of) == null;
@@ -2439,6 +2451,8 @@
       oneRoster().forEach(function (col) { if (instSplit(col).nc > 0) t += countTarget(col, p); });
       return t;
     }
+    var own = ownCountTarget(c, p);
+    if (own != null) return own;
     if (rule.kind === "pct_floor_cap") {
       var denom = countDenominator(c, rule.of);
       if (denom == null) return 0;   // not yet delivered: earnFraction reads this as undelivered, never as met
@@ -2453,6 +2467,8 @@
   function countTargetWords(c, p) {
     var rule = (p && p.target_rule) || {};
     var w = ncUnitWord(p, 2);
+    var own = c ? ownCountTarget(c, p) : null;
+    if (own != null) return "Target " + fmtInt(own) + " " + ncUnitWord(p, own === 1 ? 1 : 2) + ", set for this institution.";
     if (rule.kind === "pct_floor_cap") {
       var denom = c ? countDenominator(c, rule.of) : null;
       if (c && denom == null) {

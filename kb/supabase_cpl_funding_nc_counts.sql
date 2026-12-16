@@ -34,6 +34,14 @@
 --                        and the portfolio course the strike team named
 --     portfolio_courses  each attested control number COCI confirms: a CDCP
 --                        course in an active noncredit program at that college
+--     student_exhibits   for the three noncredit-only institutions alone (NOCE,
+--                        San Diego College of Continuing Education, Calbright,
+--                        each under both of its MAP entries): the distinct
+--                        exhibit IDs on at least one of its students, from
+--                        map_student_credit. IDs only, no student and no student
+--                        count. The builder counts each once per college that
+--                        articulates it (Malone, 2026-12-16; applied by
+--                        kb/migrations/2026-12-16_cpl_funding_nc_counts_student_exhibits.sql)
 --   The mirror rule is S449's (title_norm equal at the same college), measured
 --   on Cabrillo in funding/nc_outcome_feasibility/2026-10-24_cabrillo/.
 --
@@ -41,6 +49,9 @@
 --   reviewer-only columns (the exhibits, the course), so it is closed to anon
 --   and authenticated and runs for the service role alone (the daily build).
 --   It returns no attestor, no email and no award count.
+--   student_exhibits reads the reviewer-only student table and returns exhibit
+--   IDs alone: that an exhibit is on at least one student at the institution,
+--   never who or how many. The builder publishes only a sum of college counts.
 -- ============================================================================
 
 create or replace function public.cpl_funding_nc_counts()
@@ -83,6 +94,22 @@ as $$
     from public.cpl_funding_nc_attestation
     where fiscal_year = public.cpl_funding_fy(current_date) and status in ('self_attested', 'confirmed')
   ),
+  -- MAP's entries for the three noncredit-only institutions, both spellings ("... Credit" and the noncredit
+  -- one). map_colleges lists one entry each, so the names also come from the daily student totals, which
+  -- carry the "... Credit" entries' ids (122 and 131 on 2026-12-16).
+  nco as (
+    select college_id, college_name as college from public.map_colleges
+    union
+    select college_id, college from public.map_dash_student_totals_daily
+    where load_date = (select max(load_date) from public.map_dash_student_totals_daily)
+  ),
+  stx as (
+    select distinct n.college, s.exhibit_id::text as exhibit_id
+    from public.map_student_credit s join nco n on n.college_id = s.college_id
+    where s.exhibit_id is not null
+      and (n.college like 'Calbright College%' or n.college like 'North Orange Continuing Education%'
+           or n.college like 'San Diego College of Continuing Education%')
+  ),
   pcs as (
     select distinct c.college, c.control_number
     from att join cc c on c.control_number = att.portfolio_course and c.is_cdcp
@@ -99,7 +126,9 @@ as $$
     'attestations', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'status', status,
                           'exhibits', attested_exhibits, 'portfolio_course', portfolio_course) order by college) from att), '[]'),
     'portfolio_courses', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'control_number', control_number)
-                          order by college, control_number) from pcs), '[]'));
+                          order by college, control_number) from pcs), '[]'),
+    'student_exhibits', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'exhibit_id', exhibit_id)
+                          order by college, exhibit_id) from stx), '[]'));
 $$;
 
 -- Closed to everyone but the daily build (CLAUDE.md Rule 10 b2: PUBLIC holds
