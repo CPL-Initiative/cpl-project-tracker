@@ -6243,7 +6243,7 @@
    "college": "Sierra College",
    "pillar": "Collect",
    "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/04303.json, https://catalog.sierracollege.edu/departments/earth-science/",
-   "reason": "re-read the page, the reader took a lab (0010L) for an alternative",
+   "reason": "re-read the page; the reader took a lab (0010L) for an alternative, so the record loads with public false",
    "examples": [
     "04303 Geology (A.S. Degree): filed at confidence 85 with the flag course_code_without_subject and public false"
    ],
@@ -6271,7 +6271,7 @@
    "college": "Sierra College",
    "pillar": "Collect",
    "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/04308.json, https://catalog.sierracollege.edu/departments/human-development-family/",
-   "reason": "re-read the page, the reader took a lab (0010L) for an alternative",
+   "reason": "re-read the page; the reader took a lab (0010L) for an alternative, so the record loads with public false",
    "examples": [
     "04308 Early Childhood Education (A.S. Degree): filed at confidence 85 with the flag course_code_without_subject and public false"
    ],
@@ -6299,7 +6299,7 @@
    "college": "Sierra College",
    "pillar": "Collect",
    "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/10839.json, https://catalog.sierracollege.edu/departments/human-development-family/",
-   "reason": "re-read the page, the reader took a lab (0010L) for an alternative",
+   "reason": "re-read the page; the reader took a lab (0010L) for an alternative, so the record loads with public false",
    "examples": [
     "10839 Early Childhood Education (A.A. Degree): filed at confidence 85 with the flag course_code_without_subject and public false"
    ],
