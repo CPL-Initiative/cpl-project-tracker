@@ -153,11 +153,14 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
     && (!met || !PM.tail || txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("the tail of " + fmt(PM.tail) + " is set aside.") >= 0)
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair, txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) + " | " + pair);
   const collegesBody = txt(d.querySelector('.cmf-card[data-key="colleges"] .cmf-body')), moreBody = txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-more-body'));
+  /* The census also counts second COCI listings of a collected program (#4894); the sentence names both counts,
+     so its subtraction adds up: active minus not in catalog minus duplicates is the target. */
+  const dupes = Math.min(last.duplicate_in_coci || 0, last.set_aside || 0);
   check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses",
     (met ? collegesBody.indexOf("Programs are at their target: none left to finish" + (PM.tail ? ", the tail of " + fmt(PM.tail) + " set aside" : "") + ".") >= 0 && !/every college still has some/.test(collegesBody)
       : collegesBody.indexOf("about " + fmt(left) + " offered programs left") >= 0)
     && moreBody.indexOf("about " + fmt(left) + " remain") >= 0
-    && moreBody.indexOf(fmt(last.active) + " active in COCI minus the " + fmt(last.set_aside || 0) + " flagged not in catalog") >= 0
+    && moreBody.indexOf(fmt(last.active) + " active in COCI minus the " + fmt((last.set_aside || 0) - dupes) + " flagged not in catalog" + (dupes ? " and the " + fmt(dupes) + " flagged duplicate in COCI" : "")) >= 0
     && moreBody.indexOf(", " + fmt(target) + " (ruling, December 15, 2026") >= 0, (collegesBody.match(/Catalog blocked[^]*?\. [^.]*\./) || [""])[0]);
   check("no link opens #credentials, which is no route", !d.querySelector('a[href="#credentials"]') && d.querySelector('.cmf-card[data-key="credentials"] .cmf-links a[href="#exhibits/list"]'));
   check("the Collect title's words say program records set its date (or that programs are at their target), and the visible title is the name alone",

@@ -188,7 +188,7 @@ if cc.get("basis") == "live":
           and isinstance(cs["set_aside"], int) and cs["set_aside"] > 0, cs["set_aside"])
     check("(7) offered programs: what is left is the census's gap, and nothing else leaves the denominator",
           cs["tail"] == 0 and pf["needed"] - pf["collected"] == lc["gap"] and pf["collected"] == chk[0] + chk[1]
-          and pf["needed"] + pf["flagged"]["not_in_catalog"] == cs["coci_active"] == lc["universe"]
+          and pf["needed"] + pf["flagged"]["not_in_catalog"] + pf["flagged"].get("duplicate_in_coci", 0) == cs["coci_active"] == lc["universe"]
           and pf["denominator_bucket"] == "offered", (cs.get("tail"), lc["gap"], pf))
     check("(7) the builder counts the colleges with a catalog course list on file",
           (cs.get("courses_catalog_checked") or {}).get("colleges") == len(json.load(open(os.path.join(
