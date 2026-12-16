@@ -66,10 +66,46 @@
    "ccr_procedure_request": 4
   }
  },
- "undo": "delete from public.kb_curation where reviewer_email = 'sam-rulings-s822@bot';",
+ "undo": "delete from public.kb_curation where reviewer_email = 'sam-rulings-s822@bot';  -- all 41 rows; the second write alone: add  and reviewed_at = '2026-12-16T21:52:00Z'",
  "not_done": [
   "The RLST secondary tag on the other religion M-IDs under PHIL (about 22 by Sam's count): they need naming one by one first.",
   "Any re-mint of BUSI M1378 under BSOT or INDT M1129 under AVIA: the playbook governs it (docs/coursecontrolnumber_remint.md).",
   "The next audit and fold pick the rows up on main's daily run; this receipt does not confirm the cards' new scores."
- ]
+ ],
+ "second_write": {
+  "what": "Sam, 2026-12-16, after the four: \"tag the other religion courses under PHIL with RLST\". Ten live cards under Philosophy that read as religion keep Philosophy and also list Religious Studies.",
+  "reviewed_at": "2026-12-16T21:52:00Z",
+  "cohort": "sam-rulings-s822@bot",
+  "cards": [
+   "PHIL M1003 The American Religious Experience",
+   "PHIL M1028 Religion: Philosophical and Comparative Inquiry",
+   "PHIL M1029 Religions of the Middle East & the West",
+   "PHIL M1054 Philosophy of the East",
+   "PHIL M1055 Introduction to Eastern Religion and Philosophy",
+   "PHIL M1090 Introduction to the Philosophy of Religion",
+   "PHIL M1093 Introduction to Religion",
+   "PHIL M1109 Philosophy of Religion",
+   "PHIL M1119 Comp World Relig/Near East",
+   "PHIL M1124 Introduction to World Religions Honors"
+  ],
+  "row_count": {
+   "discipline": 10,
+   "cross_listed_disciplines": 10,
+   "ccr_procedure_request": 10,
+   "total": 30
+  },
+  "how_named": "Cards the auditor counts (kb/row_audit/latest.json at main a26609de) whose effective common subject is Philosophy and whose title, or for PHIL M1054 its description, reads as religion. The session named them; Sam ruled the class, not each card.",
+  "guard": "The statement skipped any card already holding a discipline, cross_listed_disciplines, merge_into or discipline_bulk_confirm row; none was skipped (10 clean, 30 inserted).",
+  "left_out": [
+   "PHIL M1095 Introduction to Religious Studies: a July bot row (trailcrew-ccr3-s112@bot) already sets its common subject to Religious Studies, so making Philosophy primary is an UPDATE of that row, not an insert; held for a guarded update.",
+   "HUMA M1102, HUMA M1110 and SOCS M1009 carry Religious Studies as their common subject and are not under PHIL.",
+   "PHIL M1017, M1021, M1031, M1032, M1080, M1094, M1105, M1115, M1116: religion titles that are merged into other cards, so they are not cards of their own.",
+   "Sam's count was about 22; the live count of religion cards under Philosophy is 11 with PHIL M1056."
+  ]
+ },
+ "row_count_all": {
+  "first_write": 11,
+  "second_write": 30,
+  "total": 41
+ }
 }
