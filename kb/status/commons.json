@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T02:05:54Z",
+ "written_at": "2026-12-16T02:17:56Z",
  "rows": [
   {
    "key": "requirements",
@@ -92,7 +92,7 @@
     {
      "n": 3420,
      "of": 6280,
-     "words": "titles carry a review stamp, counting 25 titles MAP carries with no entry yet; 3,196 credentials, 2,799 of 3,619 records stamped",
+     "words": "titles carry a review stamp, counting 25 titles MAP carries with no entry yet; 3,191 credentials, 2,793 of 3,613 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,10 +152,10 @@
     "stamped": 3420,
     "person": 1569,
     "cohort": 1851,
-    "credentials": 3196,
+    "credentials": 3191,
     "confirmed": 1569,
-    "records": 3619,
-    "records_stamped": 2799,
+    "records": 3613,
+    "records_stamped": 2793,
     "saved_at": "2026-12-15T04:08:16Z",
     "fold_at": "2026-12-16T01:56:33Z",
     "map_titles": 5903,
@@ -352,7 +352,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T06:33:26Z",
+    "at": "2026-12-15T12:55:48Z",
     "every_hours": null
    },
    "facts": {
