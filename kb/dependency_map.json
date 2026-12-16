@@ -4,10 +4,10 @@
   "supabase_tables": 521,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1714,
+  "file_datasets": 1728,
   "external_services": 214,
-  "consumers": 845,
-  "workflows": 86,
+  "consumers": 850,
+  "workflows": 87,
   "data_js_files": 71,
   "tabs": 42
  },
@@ -318,7 +318,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 525,
+     "line": 530,
      "tabs": [
       "cpl-stories"
      ]
@@ -896,7 +896,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5005,
+     "line": 5008,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -1116,7 +1116,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3931
+     "line": 3951
     },
     {
      "id": "module:commons_subjects.js",
@@ -1133,7 +1133,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 810,
+     "line": 811,
      "tabs": [
       "cpl-pathways"
      ]
@@ -1143,7 +1143,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5137,
+     "line": 5198,
      "tabs": [
       "exhibits"
      ]
@@ -1417,7 +1417,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1462
+     "line": 1482
     },
     {
      "id": "module:comms.js",
@@ -1434,7 +1434,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 7081,
+     "line": 7106,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -1454,7 +1454,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1309,
+     "line": 1310,
      "tabs": [
       "csm-workspace"
      ]
@@ -1722,7 +1722,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 28
+     "line": 32
     },
     {
      "id": "module:comms.js",
@@ -1834,7 +1834,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4494,
+     "line": 4497,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -1847,7 +1847,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4235,
+     "line": 4386,
      "tabs": [
       "cpl-pathways"
      ]
@@ -2256,7 +2256,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 16756,
+     "line": 16792,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -2269,7 +2269,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 963,
+     "line": 1004,
      "tabs": [
       "cpl-stories"
      ]
@@ -2279,7 +2279,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 374,
+     "line": 375,
      "tabs": [
       "csm-workspace"
      ]
@@ -2697,7 +2697,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4234,
+     "line": 4385,
      "tabs": [
       "cpl-pathways"
      ]
@@ -2712,7 +2712,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5158,
+     "line": 5173,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -2817,7 +2817,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1801,
+     "line": 1802,
      "tabs": [
       "csm-workspace"
      ]
@@ -2893,7 +2893,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4482,
+     "line": 4485,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -3480,7 +3480,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 803,
+     "line": 844,
      "tabs": [
       "cpl-stories"
      ]
@@ -3490,7 +3490,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4089,
+     "line": 4430,
      "tabs": [
       "library"
      ]
@@ -3569,6 +3569,16 @@
   },
   "external:search.cvc.edu": {
    "consumers": [
+    {
+     "id": "module:cpl_pathways.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 2319,
+     "tabs": [
+      "cpl-pathways"
+     ]
+    },
     {
      "id": "module:library/cpl-innovation-showcase/cerritos-iron-steel/app.js",
      "kind": "module",
@@ -3969,7 +3979,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4233,
+     "line": 4384,
      "tabs": [
       "cpl-pathways"
      ]
@@ -4300,7 +4310,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 7502,
+     "line": 7527,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -5012,14 +5022,14 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 905
+     "line": 925
     },
     {
      "id": "module:cpl_pathways.js",
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2545,
+     "line": 2694,
      "tabs": [
       "cpl-pathways"
      ]
@@ -5029,7 +5039,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 325,
+     "line": 330,
      "tabs": [
       "cpl-stories"
      ]
@@ -5717,7 +5727,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 10428,
+     "line": 10454,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -7055,7 +7065,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2259,
+     "line": 2290,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7342,7 +7352,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5026,
+     "line": 5177,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7383,7 +7393,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4339,
+     "line": 4490,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7469,7 +7479,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4386,
+     "line": 4438,
      "tabs": [
       "exhibits"
      ]
@@ -7733,7 +7743,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5318,
+     "line": 5480,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7753,7 +7763,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5129,
+     "line": 5190,
      "tabs": [
       "exhibits"
      ]
@@ -7763,7 +7773,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5658,
+     "line": 6001,
      "tabs": [
       "library"
      ]
@@ -7846,7 +7856,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5651,
+     "line": 5720,
      "tabs": [
       "exhibits"
      ]
@@ -7925,7 +7935,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2449
+     "line": 2469
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -8044,7 +8054,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5305,
+     "line": 5467,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8121,7 +8131,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5299,
+     "line": 5461,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8188,7 +8198,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2475,
+     "line": 2476,
      "tabs": [
       "csm-workspace"
      ]
@@ -8243,7 +8253,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 20303,
+     "line": 20339,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -8338,7 +8348,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 20215,
+     "line": 20251,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -8390,7 +8400,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 20200,
+     "line": 20236,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -8493,7 +8503,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3643,
+     "line": 3794,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8550,7 +8560,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 5265,
+     "line": 5427,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8573,7 +8583,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3815,
+     "line": 3966,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8643,7 +8653,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5313,
+     "line": 5475,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8877,7 +8887,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5286,
+     "line": 5448,
      "tabs": [
       "cpl-pathways"
      ]
@@ -9864,6 +9874,16 @@
      ]
     },
     {
+     "id": "module:library.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 3045,
+     "tabs": [
+      "library"
+     ]
+    },
+    {
      "id": "module:master_report.js",
      "kind": "module",
      "direction": "read",
@@ -9974,7 +9994,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5940,
+     "line": 6009,
      "tabs": [
       "exhibits"
      ]
@@ -10104,7 +10124,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 10552,
+     "line": 10578,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -10117,7 +10137,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1464,
+     "line": 1509,
      "tabs": [
       "cpl-stories"
      ]
@@ -10873,6 +10893,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:inventory_only_round_<date>.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_program_confidence_bar.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 172
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:issuer_resolution.js": {
    "consumers": [
     {
@@ -10920,7 +10953,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 189
+     "line": 201
     }
    ],
    "served": false,
@@ -10966,7 +10999,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4711,
+     "line": 5052,
      "tabs": [
       "library"
      ]
@@ -10982,7 +11015,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4082,
+     "line": 4423,
      "tabs": [
       "library"
      ]
@@ -11085,6 +11118,13 @@
   },
   "file:kb/_apply_credential_review.py": {
    "consumers": [
+    {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
     {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
@@ -11209,6 +11249,13 @@
   },
   "file:kb/_build_ccr_cpl.py": {
    "consumers": [
+    {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
     {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
@@ -11382,6 +11429,13 @@
   },
   "file:kb/_build_cpl_ai_join.py": {
    "consumers": [
+    {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
     {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
@@ -11633,6 +11687,13 @@
   "file:kb/_build_left_map.py": {
    "consumers": [
     {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
      "direction": "run",
@@ -11791,6 +11852,13 @@
   "file:kb/_build_remint_blast_radius.py": {
    "consumers": [
     {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
      "direction": "run",
@@ -11865,6 +11933,13 @@
     },
     {
      "id": "workflow:commons-data-main.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:cred-pairs-apply.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -12173,6 +12248,13 @@
   "file:kb/_cred_rename_apply.py": {
    "consumers": [
     {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
      "direction": "run",
@@ -12350,6 +12432,26 @@
    "consumers": [
     {
      "id": "workflow:cer-procedures.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_exhibit_title_spacing.py": {
+   "consumers": [
+    {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:daily-dashboard.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -14091,7 +14193,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 92
+     "line": 96
     },
     {
      "id": "script:kb/_cred_rename_dryrun.py",
@@ -14127,6 +14229,13 @@
      "direction": "read",
      "how": "literal",
      "line": 442
+    },
+    {
+     "id": "script:kb/_exhibit_title_spacing.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 33
     },
     {
      "id": "script:kb/_fold_unclassified.py",
@@ -14336,10 +14445,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 386
+     "line": 401
     }
    ],
    "producers": [
+    {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
     {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
@@ -14359,6 +14472,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml",
     "workflow:overmerge-apply.yml",
@@ -17640,7 +17754,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4125,
+     "line": 4126,
      "tabs": [
       "exhibits"
      ]
@@ -17679,12 +17793,17 @@
    ],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     }
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml"
    ]
   },
@@ -17913,17 +18032,55 @@
    "consumers": [],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     }
    ],
    "served": false,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml"
    ]
   },
+  "file:kb/cred_rename_out/2026-12-15-pairs/pair_report.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_cred_rename_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 766
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/cred_rename_out/2026-12-15-pairs/pair_undo.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_cred_rename_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 649
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/credential_aliases.py": {
    "consumers": [
+    {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
     {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
@@ -18078,7 +18235,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 82
+     "line": 86
     },
     {
      "id": "script:kb/_cred_rename_dryrun.py",
@@ -18099,10 +18256,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 386
+     "line": 401
     }
    ],
    "producers": [
+    {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
     {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
@@ -18114,6 +18275,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -18137,6 +18299,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -18147,6 +18313,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -18189,7 +18356,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 183
+     "line": 201
     },
     {
      "id": "script:kb/_build_commons_status.py",
@@ -18287,7 +18454,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 90
+     "line": 94
     },
     {
      "id": "script:kb/_cred_rename_dryrun.py",
@@ -18448,7 +18615,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 386
+     "line": 401
     },
     {
      "id": "script:kb/slash_titles.py",
@@ -18460,6 +18627,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -18470,6 +18641,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -19689,7 +19861,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5161,
+     "line": 5222,
      "tabs": [
       "exhibits"
      ]
@@ -19754,6 +19926,19 @@
    "main_committers": [
     "workflow:daily-dashboard.yml"
    ]
+  },
+  "file:kb/exhibit_blocker_rules.py": {
+   "consumers": [
+    {
+     "id": "workflow:cred-pairs-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
   },
   "file:kb/exhibit_blocker_rules_list.json": {
    "consumers": [
@@ -19870,7 +20055,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5157,
+     "line": 5218,
      "tabs": [
       "exhibits"
      ]
@@ -19915,10 +20100,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 387
+     "line": 402
     }
    ],
    "producers": [
+    {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
     {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
@@ -19930,6 +20119,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -19941,7 +20131,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 387
+     "line": 402
     },
     {
      "id": "script:kb/exhibit_repoint.py",
@@ -19991,6 +20181,10 @@
      "how": "commit-to-main"
     },
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -20002,6 +20196,7 @@
    "served": true,
    "main_committers": [
     "workflow:commons-data-main.yml",
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -20013,7 +20208,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4120,
+     "line": 4121,
      "tabs": [
       "exhibits"
      ]
@@ -20080,6 +20275,32 @@
    ],
    "served": true,
    "main_committers": []
+  },
+  "file:kb/exhibit_title_spacing.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_exhibit_title_spacing.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 32
+    }
+   ],
+   "producers": [
+    {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:cred-pairs-apply.yml",
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:kb/exhibits_adoption.json": {
    "consumers": [
@@ -20254,7 +20475,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4574,
+     "line": 4626,
      "tabs": [
       "exhibits"
      ]
@@ -20287,7 +20508,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 84
+     "line": 88
     },
     {
      "id": "script:kb/_cred_rename_dryrun.py",
@@ -21160,7 +21381,29 @@
    "main_committers": []
   },
   "file:kb/left_map_decisions.json": {
-   "consumers": [],
+   "consumers": [
+    {
+     "id": "script:kb/_apply_left_map.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 63
+    },
+    {
+     "id": "script:kb/_build_commons_status.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 198
+    },
+    {
+     "id": "script:kb/_retire_stale_titles_4519.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 60
+    }
+   ],
    "producers": [
     {
      "by": "workflow:daily-dashboard.yml",
@@ -21853,32 +22096,6 @@
    "served": false,
    "main_committers": []
   },
-  "file:kb/program_requirements_handover/calbright_credit_2026-27/manifest.csv": {
-   "consumers": [
-    {
-     "id": "script:kb/_calbright_catalog_s793.py",
-     "kind": "script",
-     "direction": "read",
-     "how": "literal",
-     "line": 104
-    }
-   ],
-   "served": false,
-   "main_committers": []
-  },
-  "file:kb/program_requirements_handover/calbright_credit_2026-27/plo_rows.csv": {
-   "consumers": [
-    {
-     "id": "script:kb/_calbright_catalog_s793.py",
-     "kind": "script",
-     "direction": "read",
-     "how": "literal",
-     "line": 105
-    }
-   ],
-   "served": false,
-   "main_committers": []
-  },
   "file:kb/program_requirements_handover/calbright_credit_2026-27/program_pages_20-51.txt": {
    "consumers": [
     {
@@ -21887,6 +22104,39 @@
      "direction": "read",
      "how": "literal",
      "line": 56
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/program_requirements_handover/taft_2026-27/catalog_lines.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_taft_plo_handover_s819.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 80
+    },
+    {
+     "id": "script:kb/_taft_plo_handover_s819.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 80
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/program_requirements_handover/taft_2026-27/section_certs_manifest.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_taft_plo_handover_s819.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 196
     }
    ],
    "served": false,
@@ -23477,6 +23727,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/receipts/program_requirement_records_taft_plo_handover_s819.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_taft_plo_handover_s819.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 83
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/receipts/stories_sync": {
    "consumers": [],
    "producers": [
@@ -24654,6 +24917,19 @@
     "workflow:cos-authority-sync.yml"
    ]
   },
+  "file:kb/reference/count_labels.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_catalog_coverage.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 43
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/credential_engine_top50.json": {
    "consumers": [
     {
@@ -24749,7 +25025,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 85
+     "line": 89
     },
     {
      "id": "script:kb/_cred_rename_apply_supabase.py",
@@ -24824,6 +25100,22 @@
      "direction": "read",
      "how": "literal",
      "line": 39
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
+  "file:kb/reference/cvc_college_ids.json": {
+   "consumers": [
+    {
+     "id": "module:cpl_pathways.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 2318,
+     "tabs": [
+      "cpl-pathways"
+     ]
     }
    ],
    "served": true,
@@ -25524,7 +25816,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 170
+     "line": 176
     }
    ],
    "served": false,
@@ -26029,6 +26321,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -26039,6 +26335,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -26225,6 +26522,10 @@
      "how": "commit-to-main"
     },
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -26236,6 +26537,7 @@
    "served": true,
    "main_committers": [
     "workflow:commons-data-main.yml",
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -28552,7 +28854,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 182
+     "line": 200
     },
     {
      "id": "script:kb/_build_adopt_page.py",
@@ -28657,7 +28959,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 91
+     "line": 95
     },
     {
      "id": "script:kb/_cred_rename_dryrun.py",
@@ -28700,6 +29002,13 @@
      "direction": "read",
      "how": "literal",
      "line": 191
+    },
+    {
+     "id": "script:kb/_exhibit_title_spacing.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 34
     },
     {
      "id": "script:kb/_flag_hinky_exhibits.py",
@@ -28804,10 +29113,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 386
+     "line": 401
     }
    ],
    "producers": [
+    {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
     {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
@@ -28819,6 +29132,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -29164,7 +29478,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 597
+     "line": 602
     }
    ],
    "served": true,
@@ -29219,7 +29533,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4696,
+     "line": 4847,
      "tabs": [
       "cpl-pathways"
      ]
@@ -29460,7 +29774,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 296
+     "line": 301
     }
    ],
    "served": true,
@@ -29480,14 +29794,30 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 596
+     "line": 601
     },
     {
      "id": "page:library/index.html",
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 295
+     "line": 300
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
+  "file:library_export.js": {
+   "consumers": [
+    {
+     "id": "module:library.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 3032,
+     "tabs": [
+      "library"
+     ]
     }
    ],
    "served": true,
@@ -29500,7 +29830,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4327,
+     "line": 4668,
      "tabs": [
       "library"
      ]
@@ -30489,6 +30819,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -30499,6 +30833,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -30584,6 +30919,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:cred-pairs-apply.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:cred-rename-apply.yml",
      "how": "commit-to-main"
     },
@@ -30594,6 +30933,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:cred-pairs-apply.yml",
     "workflow:cred-rename-apply.yml",
     "workflow:daily-dashboard.yml"
    ]
@@ -31876,7 +32216,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 5886,
+     "line": 5911,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -32527,7 +32867,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2893,
+     "line": 3042,
      "tabs": [
       "cpl-pathways"
      ]
@@ -32537,7 +32877,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 7755,
+     "line": 8158,
      "tabs": [
       "library"
      ]
@@ -32578,7 +32918,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 598
+     "line": 603
     },
     {
      "id": "page:library/adult-ed-cpl-starting-points/index.html",
@@ -32669,7 +33009,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 298
+     "line": 303
     },
     {
      "id": "page:library/jst-how-to-obtain-and-upload-to-map-mwdq6m67/index.html",
@@ -32677,6 +33017,13 @@
      "direction": "read",
      "how": "markup",
      "line": 229
+    },
+    {
+     "id": "page:library/module-3-3-counseling-faculty-mxnwzwic/index.html",
+     "kind": "page",
+     "direction": "read",
+     "how": "markup",
+     "line": 241
     },
     {
      "id": "page:library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html",
@@ -33437,6 +33784,19 @@
    "main_committers": []
   },
   "file:tests/athl_four_remint_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/audit_exhibits_spacing_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -35578,6 +35938,19 @@
    "main_committers": []
   },
   "file:tests/exhibit_subject_nosubj13_load_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/exhibit_title_spacing_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -39451,6 +39824,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_requirements_staged_rounds_s819_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_requirements_units_rules_test.py": {
    "consumers": [
     {
@@ -40494,6 +40880,19 @@
    "main_committers": []
   },
   "file:tests/supabase_table_grants_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/taft_plo_handover_s819_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -42706,7 +43105,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 6710,
+     "line": 6735,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -42812,7 +43211,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 7553,
+     "line": 7578,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -43031,7 +43430,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 2068,
+     "line": 2069,
      "tabs": [
       "csm-workspace"
      ]
@@ -43046,7 +43445,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1975,
+     "line": 1976,
      "tabs": [
       "csm-workspace"
      ]
@@ -43139,7 +43538,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1805,
+     "line": 1808,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -43167,7 +43566,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1989,
+     "line": 1990,
      "tabs": [
       "csm-workspace"
      ]
@@ -43182,7 +43581,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1846,
+     "line": 1849,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -43195,7 +43594,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1935,
+     "line": 1936,
      "tabs": [
       "csm-workspace"
      ]
@@ -43322,7 +43721,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1206,
+     "line": 1207,
      "tabs": [
       "csm-workspace"
      ]
@@ -43454,7 +43853,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9751
+     "line": 9773
     }
    ],
    "main_committers": []
@@ -43794,7 +44193,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 275
+     "line": 285
     },
     {
      "id": "script:scripts/story_logos_file.py",
@@ -47426,7 +47825,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6191,
+     "line": 6216,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -50094,7 +50493,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 4539,
+     "line": 4690,
      "tabs": [
       "cpl-pathways"
      ]
@@ -50133,7 +50532,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2244,
+     "line": 2275,
      "tabs": [
       "cpl-pathways"
      ]
@@ -53344,7 +53743,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2714,
+     "line": 2863,
      "tabs": [
       "cpl-pathways"
      ]
@@ -53684,7 +54083,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 6068,
+     "line": 6093,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53722,7 +54121,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 6960,
+     "line": 6985,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53740,7 +54139,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6136,
+     "line": 6161,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53778,7 +54177,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 7894,
+     "line": 7920,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53809,7 +54208,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 6295,
+     "line": 6320,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53827,7 +54226,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 8360,
+     "line": 8386,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53840,7 +54239,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 8385,
+     "line": 8411,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53871,7 +54270,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 6264,
+     "line": 6289,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53896,7 +54295,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 8425,
+     "line": 8451,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -53909,7 +54308,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 8546,
+     "line": 8572,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -54057,7 +54456,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 1536,
+     "line": 1553,
      "tabs": [
       "library"
      ]
@@ -54119,7 +54518,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2688,
+     "line": 2867,
      "tabs": [
       "library"
      ]
@@ -54144,7 +54543,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2868,
+     "line": 3183,
      "tabs": [
       "library"
      ]
@@ -54433,7 +54832,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 261
+     "line": 271
     }
    ],
    "main_committers": []
@@ -54665,7 +55064,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3581
+     "line": 3601
     },
     {
      "id": "module:cr_reference.js",
@@ -55621,7 +56020,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 7446,
+     "line": 7471,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -55639,7 +56038,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 7121,
+     "line": 7146,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -67829,7 +68228,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1582
+     "line": 1602
     },
     {
      "id": "module:commons_subjects.js",
@@ -71541,7 +71940,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 14982,
+     "line": 15017,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -71619,7 +72018,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6132,
+     "line": 6157,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -71673,7 +72072,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6133,
+     "line": 6158,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -71686,7 +72085,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2015,
+     "line": 2046,
      "tabs": [
       "cpl-pathways"
      ]
@@ -71726,7 +72125,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 14958,
+     "line": 14993,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -72052,7 +72451,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 14937,
+     "line": 14972,
      "tabs": [
       "college-briefing",
       "cpl-pathways",
@@ -76959,7 +77358,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1665,
+     "line": 1686,
      "tabs": [
       "cpl-pathways"
      ]
@@ -77049,7 +77448,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1692,
+     "line": 1717,
      "tabs": [
       "cpl-pathways"
      ]
@@ -92287,7 +92686,8 @@
    "canonical-subj4"
   ],
   "docx.min.js": [
-   "letters"
+   "letters",
+   "library"
   ],
   "exhibit_progress.js": [
    "credential-reference"
@@ -92314,6 +92714,9 @@
    "library"
   ],
   "library.js": [
+   "library"
+  ],
+  "library_export.js": [
    "library"
   ],
   "library_remediate.js": [
@@ -92868,6 +93271,42 @@
    "chain": [],
    "urls": []
   },
+  "cred-pairs-apply.yml": {
+   "name": "Cred-Ref — Pair Re-point Apply",
+   "crons": [],
+   "scripts": [
+    "kb/_apply_credential_review.py",
+    "kb/exhibit_blocker_rules.py",
+    "kb/_cred_rename_apply.py",
+    "kb/_build_remint_blast_radius.py",
+    "kb/_build_ccr_cpl.py",
+    "kb/_build_left_map.py",
+    "kb/_build_cpl_ai_join.py",
+    "kb/_build_side_by_side.py",
+    "kb/_exhibit_title_spacing.py",
+    "kb/credential_aliases.py"
+   ],
+   "adds": [
+    "kb/credentials.json",
+    "kb/unified_titles.json",
+    "kb/coci_articulations.json",
+    "kb/cred_rename_out/",
+    "kb/remint_blast_worklist.json",
+    "prototype/ccr_remint_blast.json",
+    "prototype/ccr_cpl.json",
+    "kb/exhibit_left_map.json",
+    "kb/cpl_ai/exhibit_join.json",
+    "kb/side_by_side.json",
+    "kb/exhibit_side_by_side.json",
+    "kb/exhibit_title_spacing.json",
+    "kb/credential_title_moves.json",
+    "kb/credential_review_overlay.json"
+   ],
+   "push": "main",
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
   "cred-rename-apply.yml": {
    "name": "Cred-Ref PR-5b/1 — Credential Rename Apply",
    "crons": [],
@@ -93024,6 +93463,7 @@
     "kb/_row_audit_prune.py",
     "kb/_audit_exhibits.py",
     "kb/_build_left_map.py",
+    "kb/_exhibit_title_spacing.py",
     "kb/_suggest_unclassified.py",
     "kb/_cred_rename_dryrun.py",
     "fact-sheet/_build_statewide_recs.py",
@@ -93129,6 +93569,7 @@
     "kb/exhibit_left_map.json",
     "kb/left_map_decisions.json",
     "kb/unclassified_suggestions.json",
+    "kb/exhibit_title_spacing.json",
     "kb/exhibits_review.json",
     "kb/exhibits_review_courses.json",
     "kb/exhibits_adoption.json",
@@ -93518,6 +93959,7 @@
     "tests/model_run_gates_test.py",
     "tests/harvest_gap_census_test.py",
     "tests/program_requirements_hand_filed_s811_test.py",
+    "tests/program_requirements_staged_rounds_s819_test.py",
     "tests/program_named_gaps_test.py",
     "tests/program_ge_units_not_read_s703_test.py",
     "tests/program_requirements_units_rules_test.py",
@@ -93871,6 +94313,7 @@
     "tests/simple_syllabus_read_test.py",
     "tests/delta_handover_convert_test.py",
     "tests/calbright_catalog_s793_test.py",
+    "tests/taft_plo_handover_s819_test.py",
     "tests/elumen_campus_prefix_test.py",
     "tests/course_outcomes_objectives_standing_test.py",
     "tests/next_slo_colleges_test.py",
@@ -93899,6 +94342,8 @@
     "tests/citrus_courseleaf_objectives_test.py",
     "tests/sjcc_outline_slo_end_test.py",
     "tests/left_map_build_test.py",
+    "tests/exhibit_title_spacing_test.py",
+    "tests/audit_exhibits_spacing_test.py",
     "tests/retire_stale_titles_test.py",
     "tests/left_map_keep_test.py",
     "tests/spend_daily_build_test.py",
@@ -94948,6 +95393,7 @@
   "kb/exhibit_blocker_rules_list.json",
   "kb/exhibit_blocker_scope.json",
   "kb/exhibit_repoint_list.json",
+  "kb/exhibit_title_spacing.json",
   "kb/found_pages_wrong_verdicts_2026-11-28.json",
   "kb/harvest_scouting",
   "kb/left_map_decision*.json",
@@ -94978,6 +95424,7 @@
   "kb/reference/college_department_lists",
   "kb/reference/cor_source_found.json",
   "kb/reference/cos_certifications.json",
+  "kb/reference/count_labels.json",
   "kb/reference/credential_link_checks.json",
   "kb/reference/dash_aug8_baseline.json",
   "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl",
@@ -95054,6 +95501,7 @@
  "stale_risk": [
   "cpl_pathways_ccr_data.js rebuilt by kb/_build_cpl_pathway_ccr.py under daily-dashboard.yml but not in its commit list",
   "kb/credentials.json rebuilt by kb/_match_cos_authority.py under cos-authority-sync.yml but not in its commit list",
+  "kb/exhibit_blocker_rules_list.json rebuilt by kb/exhibit_blocker_rules.py under cred-pairs-apply.yml but not in its commit list",
   "kb/reference/issuer_key_merges.json rebuilt by kb/_build_it_ai_credential_catalog.py under commons-data-main.yml but not in its commit list"
  ],
  "unresolved": [
@@ -95067,6 +95515,7 @@
   "kb/_program_requirements_extract.py",
   "kb/_row_audit_prune.py",
   "library/story_hero.js",
+  "library_export.js",
   "scripts/supabase_migrate.py"
  ],
  "warnings": []

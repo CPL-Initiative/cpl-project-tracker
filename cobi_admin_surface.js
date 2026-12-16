@@ -725,9 +725,11 @@ window.COBI_ADMIN_SURFACE = {
     "library": {
       "modules": [
         "commons_list.js",
+        "docx.min.js",
         "jsqr.min.js",
         "jszip.min.js",
         "library.js",
+        "library_export.js",
         "library_remediate.js",
         "sierra/sidebar.js"
       ],
