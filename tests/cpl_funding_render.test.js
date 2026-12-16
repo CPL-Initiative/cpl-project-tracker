@@ -119,7 +119,7 @@ const money = function (n) { return "$" + Math.round(n).toLocaleString("en-US");
   check("renders one row per INSTITUTION (" + ROSTER_N + " — the trio included)",
     tables[0].querySelectorAll("tbody tr.cplfund-row").length === ROSTER_N);
   check("the noncredit-only three are ordinary rows; Mt. SAC NC is NOT a row (rides Mt San Antonio)",
-    /NOCE/.test(tables[0].textContent) && /SD Cont\. Ed/.test(tables[0].textContent) &&
+    /North Orange Continuing Ed\./.test(tables[0].textContent) && /San Diego Continuing Ed\./.test(tables[0].textContent) &&
     /Calbright/.test(tables[0].textContent) && tables[0].textContent.indexOf("Mt. SAC NC") === -1);
   // Rows are keyed by the INSTITUTION, not by a roster ordinal: data-id is
   // "c:<college>" (was "c:<order>"), so an expand survives any re-sort and a

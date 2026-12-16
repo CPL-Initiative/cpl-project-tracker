@@ -194,7 +194,9 @@ const TRIO = ["NOCE", "SD Cont. Ed", "Calbright"];
   check("CSV: the Statewide line's pair reconstitutes the pool exactly",
     !!sysLine && Number(sysLine[iCr]) + Number(sysLine[iNc]) === NET && Number(sysLine[iMax]) === NET);
   check("CSV: the trio ride as ordinary institution lines",
-    TRIO.every(function (n) { return dataLines.some(function (f) { return f[1] === n || f[1].indexOf(n) === 0; }); }));
+    // By the names the rows show since 2026-12-16 (the keys are unchanged).
+    ["North Orange Continuing Ed.", "San Diego Continuing Ed.", "Calbright"].every(function (n) { return dataLines.some(function (f) { return f[1] === n; }); }) &&
+    TRIO.length === 3);
 
   // THE SUM, in the memo (the exported document — it leaves the tab, so the
   // conservation matters most there).
