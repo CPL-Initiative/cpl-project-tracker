@@ -1,0 +1,75 @@
+{
+ "what": "kb_curation: the saved common subject of nine canonical titles carried to the cert-based twin the pair re-point of 2026-12-15 created from each (plan digest e0149e7c75046f47). APPLIED by the S820 session through the Supabase MCP before this receipt was written; it is not to be run again.",
+ "session": "S820 (SkyAvocet)",
+ "applied_at": "2026-12-16T03:53:00Z",
+ "table": "public.kb_curation",
+ "cohort": "pair-subject-carry-s820@bot",
+ "why": "The apply moved one exhibit of each title to '<title> (Industry Certification)'. The subject saved on the title (subj_override and subj_source, Sam's Exhibits production filings of Dec 4 to 7) stayed on the old key, and the Catalog read the twin's subject from its listings instead: a different code on 8 of the 9. The carry gives each exhibit back the subject it showed before the apply.",
+ "measured_before": "66 re-pointed title pairs read live: 9 source titles held subj_override, 0 twins held one, no twin had any kb_curation row, and no pending unified_title_merge_confirm named a twin.",
+ "write": "INSERT only, ON CONFLICT DO NOTHING: for each title, its subj_override as stored and its subj_source with '; carried from \"<title>\" after the pair re-point of Dec 15, 2026' appended, on course_id '_CREDENTIAL_REVIEW::<title> (Industry Certification)'.",
+ "rows_inserted": 18,
+ "titles": [
+  {
+   "from": "California Water",
+   "to": "California Water (Industry Certification)",
+   "subj_override": "ENVS",
+   "catalog_read_before_the_carry": "AGPS"
+  },
+  {
+   "from": "Electrical Safety",
+   "to": "Electrical Safety (Industry Certification)",
+   "subj_override": "ELEC",
+   "catalog_read_before_the_carry": "ELEC"
+  },
+  {
+   "from": "Equipment Service and Safety",
+   "to": "Equipment Service and Safety (Industry Certification)",
+   "subj_override": "AGRI",
+   "catalog_read_before_the_carry": "AGMA"
+  },
+  {
+   "from": "Field Studies and Seminar 1",
+   "to": "Field Studies and Seminar 1 (Industry Certification)",
+   "subj_override": "IDST",
+   "catalog_read_before_the_carry": "COUN"
+  },
+  {
+   "from": "Hydraulics and Pneumatics",
+   "to": "Hydraulics and Pneumatics (Industry Certification)",
+   "subj_override": "INDT",
+   "catalog_read_before_the_carry": "AGMA"
+  },
+  {
+   "from": "Introduction to Mechanical Technology",
+   "to": "Introduction to Mechanical Technology (Industry Certification)",
+   "subj_override": "ENGR",
+   "catalog_read_before_the_carry": "AGMA"
+  },
+  {
+   "from": "Irrigation Wells, Pumps, and Drive Systems",
+   "to": "Irrigation Wells, Pumps, and Drive Systems (Industry Certification)",
+   "subj_override": "AGRI",
+   "catalog_read_before_the_carry": "AGMA"
+  },
+  {
+   "from": "Preparation for Mechanical Technology",
+   "to": "Preparation for Mechanical Technology (Industry Certification)",
+   "subj_override": "INDT",
+   "catalog_read_before_the_carry": "AGMA"
+  },
+  {
+   "from": "Profiling Terrorism",
+   "to": "Profiling Terrorism (Industry Certification)",
+   "subj_override": "HLMS",
+   "catalog_read_before_the_carry": "CRIM"
+  }
+ ],
+ "live_select": "select count(*) as n, count(*) filter (where field = 'subj_override') as overrides from public.kb_curation where reviewer_email = 'pair-subject-carry-s820@bot';",
+ "live_select_result": {
+  "n": 18,
+  "overrides": 9,
+  "read": "the INSERT's own RETURNING, 2026-12-16T03:53:00Z"
+ },
+ "undo": "delete from public.kb_curation where reviewer_email = 'pair-subject-carry-s820@bot';",
+ "not_done": "The source fix: a pair re-point that creates a twin carries the title's saved subject itself. The old titles keep their rows; Field Studies and Seminar 1's old key is retired (#4890) and its rows stay as stored."
+}

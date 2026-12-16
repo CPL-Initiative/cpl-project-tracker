@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-15T21:49:01Z",
-  "session": 818,
-  "moniker": "SkyLapwing",
+  "written_at": "2026-12-16T03:59:37Z",
+  "session": 820,
+  "moniker": "SkyAvocet",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_819_handoff.md",
+  "handoff": "docs/session_821_handoff.md",
   "next_step": {
     "title": "Read the last two capture waves",
     "text": "Read the reports of waves s812c and s813a on their branches, then start a paid program read only when 25 or more programs are ready to read or a hunt row frees a batch."
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-16T04:20Z",
+      "text": "Session 820 confirmed the Taft hand-over count: 236 program outcomes were staged on 56 programs and 234 are new, because two Art History outcomes were already on file (pull request 4889, waiting to merge and load)."
+    },
     {
       "at": "2026-12-15T21:48:00Z",
       "text": "Session 818 changed nothing in the program requirements harvest: it worked the Library and the My CPL Stories manager."
@@ -1637,6 +1641,15 @@
       "gaps_noted": 2383,
       "set_aside": 158,
       "tail": 1937
+    },
+    {
+      "day": "2026-12-16",
+      "active": 20282,
+      "complete": 15804,
+      "colleges": 118,
+      "gaps_noted": 2383,
+      "set_aside": 158,
+      "tail": 1937
     }
   ],
   "next_run": {
@@ -1645,7 +1658,7 @@
     "at": "2026-12-16T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-15",
+    "day": "2026-12-16",
     "gaps": 2890,
     "parts": {
       "links": {

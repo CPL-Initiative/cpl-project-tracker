@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 121 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 769 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1703** | |
+| Session handoffs | 770 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1704** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-16 (S820 SkyAvocet, Sam's session, full checkpoint on the commit count): #4890 and #4897 (`fixes-main`: five titles the pair re-point emptied retired, two tests read a MAP read that moves), #4898 (a cert-based twin keeps its listing's issuing agency; three listings set back), #4900 (receipt: nine saved common subjects carried to the twins, 18 `kb_curation` rows); the Taft 234 against 236 answered; `session_821_handoff`.
 - 2026-12-15 (S819 SkyYellowlegs, Sam's session, full checkpoint at WARN): #4879 (Export to PDF and Word, earlier drafts, Make this the newest draft), #4880 (Edit text on a published page), #4881, #4882 (WebP pictures redrawn as PNG for Word), #4883 merged; #4884 (the pair no-course hold, digest `e0149e7c75046f47`) and #4886 (Revise on a new piece keeps the draft in hand) open; the pair report on `claude/pair-repoint-report`, issue #4885; handoff `session_820_handoff.md`.
 - 2026-12-15 (S818 SkyLapwing, Sam's session, full checkpoint at WARN): #4876 (Revise and the redrafting choices in the Library sidebar, Edit text in the draft's top row) and #4877 (Refresh now on the My CPL Stories manager) merged; #4878 (the whole draft, four scroll bars to two; Sam: *"i like seeing the whole draft"*) open; SC's export and edit ask tops S819; KB note `methodology-a-sandboxed-frame-is-fitted-by-message-exact-first-growth-only-after`; handoff `session_819_handoff.md` (SkyYellowlegs).
 - 2026-12-15 (S817 SkyKilldeer, Sam's session, full checkpoint at WARN): #4872 (`fixes-main`: the status pin's bot-added logos, the check ledger's shape); the 374 keep rows live, the SELECT on the receipt (#4870); #4873 (stories sync applies EXIF orientation, Santiago upright); #4874 (the pair re-point runner, Rule 1's fixed point; the apply held for Sam); KB note `methodology-a-rule-that-re-decides-its-scope-needs-a-fixed-point`; handoff `session_818_handoff.md`.

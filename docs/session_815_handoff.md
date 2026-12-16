@@ -2,6 +2,8 @@
 title: "Session 815 handoff (from SkyTurnstone, S814, Dec 15, 2026)"
 date: 2026-12-15
 tags: [handoff, session-815]
+superseded: true
+superseded_by: session_821_handoff.md
 ---
 
 # Session 815 handoff (from SkyTurnstone, S814, Dec 15, 2026)
