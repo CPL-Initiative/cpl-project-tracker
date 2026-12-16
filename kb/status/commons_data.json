@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-16T11:42:20Z",
+  "written_at": "2026-12-16T12:29:17Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27004,15 +27004,11 @@
           "name": "Cañada College"
         },
         "clovis_community": {
-          "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-clovis_community, December 10, 2026)",
+          "why": "read_filed",
+          "words": "read filed December 10, 2026, not loaded",
           "reads": [
-            "kb/course_outcomes/clovis/read_48546903287_p1of2.json",
-            "kb/course_outcomes/clovis/read_48546903287_p2of2.json",
-            "kb/course_outcomes/trial_48545354818/read.json",
             "kb/course_outcomes/trial_48545354818/read.json"
           ],
-          "branch": "claude/slo-clovis_community",
           "name": "Clovis Community College"
         },
         "coalinga": {
