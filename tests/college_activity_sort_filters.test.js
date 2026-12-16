@@ -48,6 +48,7 @@ const DATA = [0, 1, 2, 3, 4].map((i) => {
     default_credit_status: i < 2 ? "not_set_up" : "set_up", default_credit_units: i < 2 ? 0 : 100,
     no_default_credit: i < 2, default_spec_units: i < 2 ? undefined : 1 + k,
     default_spec_course: i < 2 ? undefined : 1 + k, default_spec_area: i === 3 ? 3 : undefined,
+    map_eligible_units: 1000, map_applied_units: 100 + k * 150,   // the Applied Rate column (Sam, 2026-12-16)
   };
 });
 
@@ -68,7 +69,7 @@ check("init does not throw on the template", !threw);
 
 const ths = Array.from(doc.querySelectorAll("#collegeActivityTable thead th"));
 const label = (th) => th.textContent.replace(/[▲▼]/g, "").replace(/\s+/g, " ").trim();
-check("the template has the table's headers, and none is District", ths.length === 18
+check("the template has the table's headers, and none is District", ths.length === 19
   && ths.every((th) => th.getAttribute("data-sort") !== "district" && !/District/.test(th.textContent)));
 const unsortable = ths.filter((th) => !th.getAttribute("data-sort") || !th.querySelector(".sort-indicator"));
 check("every header carries a sort key and a place for its direction" +

@@ -33,6 +33,66 @@
       // before the sort and the column-resize setup count the headers.
       Array.from(document.querySelectorAll('#collegeActivityTable thead th[data-sort="district"]')).forEach(th => th.remove());
 
+      // Applied rate (Sam, 2026-12-16: "maybe in addition to trans rate, we need applied rate"). Applied units over
+      // MAP's eligible units for the college's students, both from the same nightly row
+      // (map_dash_student_totals_daily, baked in as map_applied_units and map_eligible_units by
+      // excel_to_dashboard.py). A row without them has no rate: it shows a dash, never 0%. The column and the
+      // Next step filter are drawn only once the data carries the units for at least one college.
+      function appliedRate(row) {
+        const e = row.map_eligible_units, a = row.map_applied_units;
+        if (typeof e !== 'number' || !(e > 0) || typeof a !== 'number' || a < 0) return null;
+        return a / e * 100;
+      }
+      const hasApplied = allData.some(r => appliedRate(r) != null);
+      const APPLIED_RATE_HEAD = 'Applied rate: the units a college has applied, out of the units MAP counts its students as eligible for. '
+        + 'A low rate means credit on file that no articulation has reached yet.';
+      (function appliedRateColumnHead() {
+        const head = document.querySelector('#collegeActivityTable thead tr');
+        let th = document.getElementById('caAppliedRateHeader');
+        if (!hasApplied) { if (th) th.style.display = 'none'; return; }
+        const trans = head && Array.from(head.children).find(h => h.getAttribute('data-sort') === 'trans_rate'
+          || h.textContent.trim().toLowerCase().indexOf('trans. rate') === 0);
+        if (!th && trans) {
+          th = trans.cloneNode(false);
+          th.id = 'caAppliedRateHeader';
+          th.textContent = 'Applied Rate ';
+          const ind = document.createElement('span');
+          ind.className = 'sort-indicator';
+          th.appendChild(ind);
+          trans.insertAdjacentElement('beforebegin', th);
+        }
+        if (!th) return;
+        th.setAttribute('data-sort', 'applied_rate');
+        th.setAttribute('scope', 'col');
+        th.style.cursor = 'pointer';
+        th.title = APPLIED_RATE_HEAD;
+      })();
+      // The next step toward Veteran Sprint Goal 3 (Sam, 2026-12-16: uploading JSTs "is only step 1 and the real
+      // improvement is creating new artics for the crs on their jsts and then actually awarding (transcribing) the
+      // credit"). One step per college, in order, each read at the Veteran Star's own bar of 75%:
+      //   upload      JSTs on file for under 75% of the college's reported veterans
+      //   apply       under 75% of eligible units applied: create articulations and apply the credit
+      //   transcribe  under 75% of applied units transcribed
+      //   on_track    all three at 75% or more
+      //   unknown     no applied rate for the college yet
+      const STEP_BAR = 75;
+      const NEXT_STEPS = [
+        { key: 'upload', label: 'Upload JSTs' },
+        { key: 'apply', label: 'Create articulations and apply credit' },
+        { key: 'transcribe', label: 'Transcribe credit' },
+        { key: 'on_track', label: 'On track' },
+        { key: 'unknown', label: 'Not known' }
+      ];
+      const NEXT_STEP_LABEL = NEXT_STEPS.reduce((m, k) => { m[k.key] = k.label; return m; }, {});
+      function nextStep(row) {
+        if (hasJst && row.vets > 0 && (row.jst || 0) / row.vets * 100 < STEP_BAR) return 'upload';
+        const ar = appliedRate(row);
+        if (ar == null) return 'unknown';
+        if (ar < STEP_BAR) return 'apply';
+        if ((row.trans_rate || 0) < STEP_BAR) return 'transcribe';
+        return 'on_track';
+      }
+
       // DOM references
       const tableBody = document.getElementById('collegeTableBody');
       const totalsRow = document.getElementById('collegeTotalsRow');
@@ -168,6 +228,11 @@
         const vetsJstTotal = hasJst
           ? `<td style="${s}" title="${sums.vstars} Veteran Star colleges · ${fmtN(sums.jst)} JSTs / ${fmtN(sums.vets)} reported veterans statewide">${fmtN(sums.vets)} / ${fmtN(sums.jst)}${totPct}</td>`
           : '';
+        // The applied rate of the rows shown: their applied units over their eligible units, never a mean of rates.
+        let te = 0, ta = 0;
+        filteredData.forEach(r => { if (appliedRate(r) != null) { te += r.map_eligible_units; ta += r.map_applied_units; } });
+        const appliedTotal = !hasApplied ? ''
+          : `<td class="ca-applied-rate-total" style="${s}text-align:center;" title="${fmtN(Math.round(ta))} applied of ${fmtN(Math.round(te))} eligible units, for the colleges shown">${te ? Math.round(ta / te * 100) + '%' : '—'}</td>`;
         // Blue for gold, like the other dash tables' total rows (Sam, 2026-12-16).
         const sc = standingCounts(filteredData);
         const standingTotal = TOTAL_PARTS.map(k => sc[k.key] + ' ' + k.short).join('<br>');
@@ -188,6 +253,7 @@
           <td style="${s}">${discCount}</td>
           <td style="${s}">${fmtD(sums.savings)}</td>
           <td style="${s}">${fmtD(sums.year_impact)}</td>
+          ${appliedTotal}
           <td style="${s}text-align:center;" colspan="3"></td>
         </tr>`;
       }
@@ -374,6 +440,26 @@
         STANDINGS.filter(k => allStandingCounts[k.key] > 0).forEach(k => opt(k.key, k.option + ' (' + allStandingCounts[k.key] + ')'));
         defaultCreditFilter.value = '';
       }
+      // The Next step filter, drawn like the others, each step with its count from the data. "All next steps"
+      // clears it; nothing is stored. A page built before 2026-12-16 has no such select, so it is made here.
+      let nextStepFilter = document.getElementById('caNextStepFilter');
+      if (!hasApplied) { if (nextStepFilter) nextStepFilter.style.display = 'none'; nextStepFilter = null; }
+      else if (!nextStepFilter && (defaultCreditFilter || disciplineFilter)) {
+        nextStepFilter = document.createElement('select');
+        nextStepFilter.id = 'caNextStepFilter';
+        nextStepFilter.style.cssText = disciplineFilter.style.cssText;
+        (defaultCreditFilter || disciplineFilter).insertAdjacentElement('afterend', nextStepFilter);
+      }
+      if (nextStepFilter) {
+        nextStepFilter.setAttribute('aria-label', 'Filter by next step');
+        nextStepFilter.textContent = '';
+        const counts = {};
+        allData.forEach(r => { const k = nextStep(r); counts[k] = (counts[k] || 0) + 1; });
+        const add = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; nextStepFilter.appendChild(o); };
+        add('', 'All next steps');
+        NEXT_STEPS.filter(k => counts[k.key] > 0).forEach(k => add(k.key, k.label + ' (' + counts[k.key] + ')'));
+        nextStepFilter.value = '';
+      }
       // The underlined words that filtered by standing from 2026-12-10 to 2026-12-16 are gone (Sam, 2026-12-16:
       // "filter is still showing up for no default credit with no way to clear it. shouldn't be there"). A page
       // built before that day still carries #caNoDefaultChip in its markup: it is removed here, with the row
@@ -392,6 +478,24 @@
         const note = document.querySelector('.ca-default-credit-note');
         if (note) note.textContent = DEFAULT_CREDIT_NOTE;
       })();
+
+      // The Applied rate cell: the same bar as Trans. Rate, with the number beside it. The hover gives the units
+      // behind it and the college's next step in words.
+      function appliedRateCell(row) {
+        if (!hasApplied) return '';
+        const ar = appliedRate(row);
+        const step = 'Next step: ' + NEXT_STEP_LABEL[nextStep(row)] + '.';
+        if (ar == null) {
+          return '<td class="ca-applied-rate-cell" data-step="' + nextStep(row) + '" style="padding:0.2rem 0.3rem;text-align:center;font-size:0.67rem;color:var(--text-muted);" title="Applied rate is not known. ' + step + '">'
+            + '<span aria-hidden="true">—</span><span style="display:inline-block;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;vertical-align:top;">Not known</span></td>';
+        }
+        const title = fmtN(Math.round(row.map_applied_units)) + ' applied of ' + fmtN(Math.round(row.map_eligible_units)) + ' eligible units. ' + step;
+        return '<td class="ca-applied-rate-cell" data-step="' + nextStep(row) + '" style="padding:0.2rem 0.3rem;text-align:center;" title="' + escAttr(title) + '">'
+          + '<div style="display:flex;align-items:center;gap:3px;justify-content:center;">'
+          + '<div style="width:40px;height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">'
+          + '<div style="width:' + (Math.min(ar / 100, 1) * 40) + 'px;height:100%;background:' + bc(ar) + ';border-radius:3px;"></div></div>'
+          + '<span style="font-size:0.6rem;color:' + MUTED + ';">' + ar.toFixed(0) + '%</span></div></td>';
+      }
 
       // ── Render data rows ───────────────────────────────────────
       function renderTable() {
@@ -441,6 +545,7 @@
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${ev.disciplines}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtD(row.savings)}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtD(row.year_impact)}</td>
+            ${appliedRateCell(row)}
             <td style="padding:0.2rem 0.3rem;text-align:center;">
               <div style="display:flex;align-items:center;gap:3px;justify-content:center;">
                 <div style="width:40px;height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
@@ -464,6 +569,7 @@
         const district = districtFilter.value;
         const disc = disciplineFilter.value;
         const standing = defaultCreditFilter ? defaultCreditFilter.value : '';
+        const step = nextStepFilter ? nextStepFilter.value : '';
 
         // With no sort on, the rows keep the data's own order (the third click on a header).
         filteredData = allData.filter(row => {
@@ -475,13 +581,17 @@
             if (!cd || !cd[disc]) return false;
           }
           if (standing && defaultCreditStanding(row) !== standing) return false;
+          if (step && nextStep(row) !== step) return false;
           return true;
         });
 
         if (sortKey) {
           filteredData.sort((a, b) => {
             let va = a[sortKey], vb = b[sortKey];
-            if (sortKey === 'default_credit') {
+            if (sortKey === 'applied_rate') {
+              va = appliedRate(a);
+              vb = appliedRate(b);
+            } else if (sortKey === 'default_credit') {
               va = defaultCreditRank(a);
               vb = defaultCreditRank(b);
             } else if (sortKey === 'vstar') {
@@ -520,7 +630,9 @@
         if (disc) parts.push(disc.replace(/[^a-zA-Z0-9]+/g, '_'));
         if (search) parts.push(search.replace(/[^a-zA-Z0-9]+/g, '_'));
         const standing = defaultCreditFilter ? defaultCreditFilter.value : '';
+        const step = nextStepFilter ? nextStepFilter.value : '';
         if (standing) parts.push(STANDING_LABEL[standing].replace(/[^a-zA-Z0-9]+/g, '_'));
+        if (step) parts.push(NEXT_STEP_LABEL[step].replace(/[^a-zA-Z0-9]+/g, '_'));
         if (parts.length === 1) parts.push('All_Colleges');
         return parts.join('_') + '.' + ext;
       }
@@ -559,6 +671,8 @@
             'Transcribed Units': Math.round(r.transcribed_units),
             Exhibits: ev.exhibits, 'Credit Recs': ev.credit_recs, Disciplines: ev.disciplines,
             Savings: r.savings, '20-Year Impact': r.year_impact,
+            ...(hasApplied ? { 'Eligible Units': typeof r.map_eligible_units === 'number' ? Math.round(r.map_eligible_units) : '',
+              'Applied Rate %': appliedRate(r) == null ? '' : Math.round(appliedRate(r)), 'Next step': NEXT_STEP_LABEL[nextStep(r)] } : {}),
             'Trans Rate %': r.trans_rate, 'Criteria Met': r.criteria_met,
             'Last Activity Days': r.last_activity_days
           };
@@ -615,6 +729,7 @@
       districtFilter.addEventListener('change', applyFilters);
       disciplineFilter.addEventListener('change', applyFilters);
       if (defaultCreditFilter) defaultCreditFilter.addEventListener('change', applyFilters);
+      if (nextStepFilter) nextStepFilter.addEventListener('change', applyFilters);
       exportExcelBtn.addEventListener('click', () => exportData('excel'));
 
       // Every column sorts (Sam, 2026-12-16), and a sort only sorts: it sets sortKey and sortAsc and redraws, and

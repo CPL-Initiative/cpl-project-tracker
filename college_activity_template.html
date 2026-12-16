@@ -145,6 +145,13 @@
                       border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
           <option value="">All default credit</option>
         </select>
+        <!-- Next step filter (Sam, 2026-12-16). college_activity.js writes each step with its count: Upload JSTs,
+             Create articulations and apply credit, Transcribe credit, On track. "All next steps" clears it. -->
+        <select id="caNextStepFilter" aria-label="Filter by next step" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">All next steps</option>
+        </select>
         <div style="margin-left:auto;display:flex;gap:0.9rem;align-items:center;">
           <button id="exportExcelBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Export Excel</button>
           <button id="caCustomReportBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Custom Report</button>
@@ -219,6 +226,11 @@
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="year_impact">
                 20-Yr Impact <span class="sort-indicator"></span>
+              </th>
+              <th id="caAppliedRateHeader" scope="col" style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
+                        text-align:center;cursor:pointer;" data-sort="applied_rate"
+                  title="Applied rate: the units a college has applied, out of the units MAP counts its students as eligible for.">
+                Applied Rate <span class="sort-indicator"></span>
               </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;" data-sort="trans_rate">
