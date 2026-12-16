@@ -417,3 +417,44 @@ ready, waiting on COBIx) and this section's PR (low-risk). Branch: `claude/relax
 The queue lock is released at the end. The vault note merged (CPLBrain #1034).
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 12:12-12:20 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4913 @ f69f5db091af39782af4f7a050f4913f7b880212. Hunt rows added: 1 (1 updated).
+
+**The 13:12Z firing (5:12 AM PT, Dec 16).** One session, no worker agents. Queue lock `S821n 2026-12-16T13:12Z`. No
+session was live: the 12:12Z firing's section merged at 12:33Z, no run was in flight, and no open PR was updated after
+02:11Z. `main` was green (JS tests 49797579381). The dashboard had good runs on Dec 16 UTC, so none was dispatched.
+COBIx's newest note on issue #3358 is still Dec 11's. **#4913 merged at 12:21Z** on COBIx's *No blockers on*
+`f69f5db0` (12:20Z), so the Clovis reread is free for the Dec 17 UTC full read, as the 10:12Z firing's NEXT wrote it.
+Open PRs at the start: #4893 and #4726, parked drafts, as the earlier firings left them.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+08:20Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z and the queue offers no trial or index, so none ran. Step 6, read live at 13:15Z: the Library
+holds 5 requested rows (the newest of Dec 14) and 7 revise rows (the newest of Dec 15 00:02Z), none new.
+
+**Eight Long Beach City outline pages are empty at the college, and the reader is right (the firing's one finding).**
+`hunt-courses-lbcc-cor-w1-empty-pages` was due on Dec 6 with no recorded outcome. New-only reread 49326428411
+(Dec 14) had opened the pages again at HTTP 200 and parsed nothing, and it keeps no page text. The session's network
+settings refuse `lbcc-public.courseleaf.com`, so two college page reads ran from a runner (49805296658 and
+49805693818; plans `kb/college_reads/lbcc_empty_outline_pages_s821n.json` and `lbcc_empty_outline_pages_b_s821n.json`):
+- ARTH C1100, AUTO 651, AUTO 652, CMUSIC 18, CONST 283, CONST 285, COSA 631 and COSA 635 each print *Student Learning
+  Outcomes & Course Objectives* followed at once by *Course Content*, with no outcome and no objective. The pages run
+  916 to 2,235 characters and their later sections are empty too.
+- FASH 645 prints seven Course Objectives and no SLO; its objective row is live from read 47279910629.
+- Live SELECT at 13:20Z: none of the eight holds a row in `course_outcomes`; FASH 645 holds one objective row.
+No reader change is owed for Long Beach City. Another route for the eight (a board agenda, the curriculum office) is
+not tried. `hunt-courses-lbcc-cor-w1-remainder` (due Dec 6) named the same pages as `hunt-courses-lbcc-404-pages`;
+the Dec 14 reread asked that row's ten left again and each answered 404.
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-lbcc-cor-w1-empty-pages` (updated) | recorded reason: the eight pages print the outcomes heading with nothing under it (ARTH C1100, AUTO 651, CONST 283); the row stays for the next reread | The CPL queue | Jan 13 |
+| `hunt-courses-lbcc-cor-w1-remainder` (removed) | folded into `hunt-courses-lbcc-404-pages`: the same pages, ten left (ADN 11AL, ARCHT 64, CHIN 2) | The CPL queue | Dec 22 |
+
+**Not worked, and where it sits.** 166 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 228 rows after it); this firing closed two of them.
+Steps 9 and 10 stand as the 07:12Z and 11:12Z firings read them.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end: this section's PR
+(low-risk). Branch: `claude/relaxed-pasteur-xaadqv`. Memory row: `f-lbcc-eight-outline-pages-print-no-outcomes-s821n`
+(receipt `kb/receipts/cpl_memory/2026-12-16_s821ng.json`). The queue lock is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 13:12-13:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (1 updated, 1 folded and removed).
