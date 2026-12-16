@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-16T00:00:53Z",
+  "_generated_at": "2026-12-16T01:56:33Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -25969,6 +25969,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "REALES 1, Real Estate Principles",
+      "assigned": "Real Estate Principles",
+      "issuer": "",
+      "reviewed_by": "map@rccd.edu",
+      "reviewed_at": "2026-06-02T18:32:36.011415+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "REALES 3, Real Estate Practice",
       "assigned": "Real Estate Practice",
       "issuer": "",
@@ -27449,24 +27457,7 @@
       "why": "already classified to the same target"
     }
   ],
-  "supersede": [
-    {
-      "raw": "REALES 1, Real Estate Principles",
-      "assigned": "Real Estate Principles",
-      "issuer": "",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-02T18:32:36.011415+00:00",
-      "spellings": [
-        "REALES 1, Real Estate Principles"
-      ],
-      "disagreeing": [
-        "REALES 1, Real Estate Principles"
-      ],
-      "displaced": [
-        "Real Estate Principles (Industry Certification)"
-      ]
-    }
-  ],
+  "supersede": [],
   "revise": [],
   "credential_moves": [],
   "credential_retires": [],
