@@ -157,7 +157,8 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   const ON = SCRIPTS.map((s) => (s === PRG_SRC ? s.replace(/^  var TAIL_SET_ASIDE = (true|false);$/m, "  var TAIL_SET_ASIDE = true;") : s));
   const loadOn = (hash, files) => { const keep = SCRIPTS.slice(); SCRIPTS.splice(0, SCRIPTS.length, ...ON); try { return load(hash, files); } finally { SCRIPTS.splice(0, SCRIPTS.length, ...keep); } };
   const PRt = clone(PR), lastT = PRt.headline[PRt.headline.length - 1];
-  Object.assign(lastT, { active: 20282, complete: 15795, gaps_noted: 2234, set_aside: 163, tail: 2090 });
+  /* The Dec 14 day as it stood: the census counted no duplicate in COCI until Dec 16, so the fixture carries none. */
+  Object.assign(lastT, { active: 20282, complete: 15795, gaps_noted: 2234, set_aside: 163, duplicate_in_coci: 0, tail: 2090 });
   const xo = loadOn("#commons", { [DATA_PATH]: dataWith(COV), [PR_PATH]: PRt });
   const Rt = xo.w.CPL_PROGRAM_RECORDS.compute(PRt);
   check("(C6) with the Dec 13 switch put back on, the tail leaves the target: 18,029, nothing left",

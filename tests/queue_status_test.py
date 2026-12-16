@@ -126,6 +126,7 @@ with tempfile.TemporaryDirectory() as d:
           rc == 0 and len(today) == 1 and today[0] == dict({"day": s["written_at"][:10], "active": 20282, "complete": 22, "colleges": 6},
                                     **({"gaps_noted": M.census_gaps_noted()} if M.census_gaps_noted() is not None else {}),
                                     **({"set_aside": M.census_set_aside()} if M.census_set_aside() is not None else {}),
+                                    **({"duplicate_in_coci": M.census_duplicates()} if M.census_duplicates() is not None else {}),
                                     **({"tail": M.census_tail()} if M.census_tail() is not None else {}))
           and len(s["headline"]) in (before, before + 1), s["headline"])
     # The tail (Sam, 2026-12-13): the census's gap rides on the headline day, and a row whose parts pass active fails.
