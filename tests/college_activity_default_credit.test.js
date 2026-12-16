@@ -7,15 +7,17 @@
 // - the column reads "Not set up yet" only on a row whose no_default_credit is true
 //   AND whose default_credit_units is a number (the stale-row guard: the generator
 //   leaves the fields off a stale or missing map_dash_student_totals_daily row, and a
-//   flag without units must not draw); "Set up" only for default_credit_status set_up
-//   and not flagged; a dash, with "Not known" for a screen reader, otherwise;
+//   flag without units must not draw); the default itself (Sam, 2026-12-16: "6u elective") for
+//   default_credit_status set_up and not flagged, from the record's units by kind or its named rows,
+//   whole in the title for a hover, and "Set up" only where the record carries no units;
+//   a dash, with "Not known" for a screen reader, otherwise;
 // - the inline chip in the college cell is gone, and every row keeps its cell count;
 // - the totals row counts the "Not set up yet" colleges in the new column;
 // - the filter chip is a button with aria-pressed whose words carry the count; the
 //   first click narrows the table to those colleges, the second shows all again, and
 //   it combines with the search box;
 // - the first click on the column header sorts "Not set up yet" first;
-// - the CSV export carries the column in words;
+// - the export carries the column in the same words (CSV here: the Excel library is not loaded);
 // - every visible column gets a resize grip, and a hidden Vets / JST header gets no
 //   col, so the cols after it stay aligned;
 // - the template wires the chip, the header (scope="col") and a footnote that names
@@ -45,6 +47,13 @@ const DATA = [
   rec({ college: "Grossmont College", jst: 895, default_credit_status: "not_set_up", default_credit_units: 0, no_default_credit: true }),
   rec({ college: "Los Angeles City College", jst: 259, default_credit_status: "set_up", default_credit_units: 0, no_default_credit: true }),
   rec({ college: "El Camino College", jst: 1200, default_credit_status: "set_up", default_credit_units: 0, no_default_credit: false }),
+  rec({ college: "Kinds College", jst: 300, default_credit_status: "set_up", default_credit_units: 900, no_default_credit: false,
+        default_spec_units: 4, default_spec_area: 3, default_spec_course: 1 }),
+  rec({ college: "Elective College", jst: 200, default_credit_status: "set_up", default_credit_units: 600, no_default_credit: false,
+        default_spec_units: 6, default_spec_elective: 6 }),
+  rec({ college: "Named College", jst: 100, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 5, default_spec_course: 5,
+        default_credit_detail: [{ name: "HEAL 100", units: 3, kind: "course" }, { name: "PE 100", units: 2, kind: "course" }] }),
   rec({ college: "Unknown College", jst: 40, default_credit_status: "unknown", default_credit_units: 0, no_default_credit: false }),
   rec({ college: "Held College", jst: 50, no_default_credit: true }),            // flag without units: the hold
   rec({ college: "Stale College", jst: 60 }),                                   // no fields at all: the hold
@@ -99,6 +108,12 @@ const filterChip = window.document.getElementById("caNoDefaultChip");
 check("not set up with JST: column says Not set up yet", dcOf("Grossmont College") === "Not set up yet");
 check("set up, BMS rows at 0 units: column says Not set up yet", dcOf("Los Angeles City College") === "Not set up yet");
 check("set up with applied default credit (El Camino): column says Set up", dcOf("El Camino College") === "Set up");
+check("units by kind: the column shows the default, 3u area, 1u course", dcOf("Kinds College") === "3u area, 1u course");
+check("an elective default reads 6u elective", dcOf("Elective College") === "6u elective");
+check("named default rows win: HEAL 100 3u, PE 100 2u", dcOf("Named College") === "HEAL 100 3u, PE 100 2u");
+check("the full text is on the cell's title for a hover, and the cell cuts a long one with an ellipsis",
+  cellOf("Named College").getAttribute("title") === "HEAL 100 3u, PE 100 2u"
+  && /text-overflow:\s*ellipsis/.test(cellOf("Named College").getAttribute("style")));
 check("unknown setup: column shows a dash", dcOf("Unknown College") === "—");
 check("the dash is hidden from a screen reader, which hears Not known instead",
   cellOf("Unknown College").querySelector('[aria-hidden="true"]').textContent === "—"
@@ -129,29 +144,33 @@ check("the chip combines with the search box", JSON.stringify(bodyNames()) === J
 search.value = ""; search.dispatchEvent(new window.Event("input"));
 check("clearing the search keeps the chip's filter", window.document.querySelectorAll("#collegeTableBody tr").length === 2);
 filterChip.click();
-check("second click shows all 6 colleges again", window.document.querySelectorAll("#collegeTableBody tr").length === 6);
+check("second click shows all 9 colleges again", window.document.querySelectorAll("#collegeTableBody tr").length === 9);
 check("second click marks the chip unpressed", filterChip.getAttribute("aria-pressed") === "false");
 
 window.document.querySelector('#collegeActivityTable th[data-sort="default_credit"]').click();
 const sorted = bodyNames();
-check("first header click sorts Not set up yet first, then Set up, then the dashes",
+check("first header click sorts Not set up yet first, then the defaults by units, then the dashes",
   ["Grossmont College", "Los Angeles City College"].includes(sorted[0])
   && ["Grossmont College", "Los Angeles City College"].includes(sorted[1])
-  && sorted[2] === "El Camino College");
+  && JSON.stringify(sorted.slice(2, 6)) === JSON.stringify(["Elective College", "Named College", "Kinds College", "El Camino College"]));
 
 let csv = null;
 window.URL.createObjectURL = () => "blob:x"; window.URL.revokeObjectURL = () => {};
 const RealBlob = window.Blob;
 window.Blob = function (parts, opts) { csv = parts.join(""); return new RealBlob(parts, opts); };
 window.HTMLAnchorElement.prototype.click = function () {};
-window.document.getElementById("exportCSVBtn").click();
+window.document.getElementById("exportExcelBtn").click();
 const csvLines = (csv || "").split("\n");
 const csvHdr = csvLines[0].split(",");
 const dcCol = csvHdr.indexOf("Default military credit");
-check("the CSV export carries the column", dcCol > -1);
-check("the CSV export says it in words",
+check("the export carries the column", dcCol > -1);
+check("the export says it in words",
   csvLines.some(l => l.startsWith("Advancing,Grossmont College,") && l.split(",")[dcCol] === "Not set up yet")
-  && csvLines.some(l => l.startsWith("Advancing,El Camino College,") && l.split(",")[dcCol] === "Set up"));
+  && csvLines.some(l => l.startsWith("Advancing,El Camino College,") && l.split(",")[dcCol] === "Set up")
+  && csvLines.some(l => l.startsWith("Advancing,Elective College,") && l.split(",")[dcCol] === "6u elective")
+  && csvLines.some(l => l.startsWith("Advancing,Named College,") && l.includes('"HEAL 100 3u, PE 100 2u"')));
+check("a page built before 2026-12-16 has its CSV and JSON buttons hidden",
+  window.document.getElementById("exportCSVBtn").hidden && window.document.getElementById("exportJSONBtn").hidden);
 check("filter chip is a word only: no glyph or emoji", !/[^\x00-\x7F]/.test(filterChip.textContent));
 check("every visible header has a resize grip", window.document.querySelectorAll("#collegeActivityTable thead th .ca-col-grip").length
   === window.document.querySelectorAll("#collegeActivityTable thead th").length);

@@ -4939,7 +4939,8 @@ def fetch_dash_student_totals():
         if not head:
             return None
         return get("select=load_date,college_id,college,jst_students,default_credit_status,"
-                   "default_credit_units,default_credit_applied_units,no_default_credit"
+                   "default_credit_units,default_credit_applied_units,no_default_credit,"
+                   "default_spec_units,default_spec_area,default_spec_course,default_spec_elective"
                    f"&load_date=eq.{head[0]['load_date']}&limit=1000")
     except Exception as e:
         print(f"  default credit: {DASH_TOTALS_TABLE} not read ({type(e).__name__}); no chip tonight")
@@ -4972,11 +4973,18 @@ def _default_credit_fields(r):
     """The record's default-credit fields; none at all when the KPI hold applies."""
     if not r:
         return {}
-    return {
+    out = {
         "default_credit_status": r.get("default_credit_status"),
         "default_credit_units":  r.get("default_credit_units"),
         "no_default_credit":     r.get("no_default_credit") is True,
     }
+    # The default itself, for the column (Sam, 2026-12-16): the most common default-credit
+    # units per student carrying it, in all and by kind. A kind with none is left off.
+    for k in ("default_spec_units", "default_spec_area", "default_spec_course", "default_spec_elective"):
+        v = r.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            out[k] = v
+    return out
 
 
 def render_college_activity_card(live_data, last_activity=None, military_students=None,
