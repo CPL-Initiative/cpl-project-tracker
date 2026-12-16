@@ -1,0 +1,284 @@
+{
+ "college": "Los Angeles Trade Technical College",
+ "control_number": "21846",
+ "shape": "certificate",
+ "title": "Automotive Collision Repair",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=77",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "AUTOCOR112",
+    "AUTOCOR122",
+    "AUTOCOR132",
+    "AUTOCOR142",
+    "AUTOCOR148",
+    "AUTOCOR149",
+    "AUTOCOR185",
+    "AUTOCOR226",
+    "AUTOCOR227",
+    "AUTOCOR248"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [
+    "Analyze collision repair estimates in accordance with industry standards. personal safety equipment. 78           Advanced Transportation & Manufac"
+   ],
+   "why": [
+    "not in the catalog text as printed: Analyze collision repair estimates in accordance with industry standards. person"
+   ],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Automotive Collision Repair",
+   "measure": "units",
+   "total_units": {
+    "min": 36.0,
+    "max": 36.0
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify and repair a variety of vehicle bodies with different frame types, components, and structure chemistries while adhering to industry standard procedures.",
+    "Refinish collision repairs on a vehicle using various paints, primers, sealers, and tools according to I-CAR and ASE standards.",
+    "Analyze collision repair estimates in accordance with industry standards. personal safety equipment. 78           Advanced Transportation & Manufac"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "SEMESTER I                                                                UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTOCOR 112",
+      "units": 9,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   },
+   {
+    "name": "SEMESTER II                                                               UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTOCOR 122",
+      "units": 9,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   },
+   {
+    "name": "SEMESTER III                                                              UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTOCOR 132",
+      "units": 9,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   },
+   {
+    "name": "SEMESTER IV                                                               UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTOCOR 142",
+      "units": 9,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   },
+   {
+    "name": "MAJOR ELECTIVES",
+    "rule": "choose_units",
+    "minimum": 0,
+    "option_group": null,
+    "stated": {
+     "min": 0,
+     "max": 0
+    },
+    "courses": [
+     {
+      "code": "AUTOCOR 148",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTOCOR 149",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTOCOR 185",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTOCOR 226",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTOCOR 227",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTOCOR 248",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=77",
+  "retrieved": "2026-12-14 17:36 PT",
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints this control number as plan 021846D in the program summary table on p.77 (table row: [36.0, None, 36.0]); program block \"Automotive Collision Repair\" (Certificate of Achievement) read by column; catalog pages 77-78; the elective count was not printed; inferred 0 units from major units minus the required lists; the Certificate of Achievement block has no list of its own, so the course list printed under the Associate in Science Degree was used",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "3fd3db06431dfb31dfe26fed0cea81d46fbd0b85abe9548aba09671970d38959",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

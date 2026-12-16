@@ -1147,6 +1147,11 @@ jobs:
       - name: Programs not complete yet, unblocked (hand-read batch, title reads, pins)
         if: matrix.shard == 3
         run: python3 tests/program_requirements_hand_filed_s811_test.py
+      # The 446 staged records of the Dec 14 rounds (S819): the counts, add-only, the one replace (West Valley 35588)
+      # and the undo. Pure stdlib.
+      - name: Programs, the staged rounds filed add-only (counts, the one replace, the undo)
+        if: matrix.shard == 3
+        run: python3 tests/program_requirements_staged_rounds_s819_test.py
       # Named gaps (S680; Sam, 2026-11-17: collect with gaps noted and confidence scores): the gap and its
       # scores, the census counting the row collected, the guarded SQL. Pure stdlib.
       - name: Named gaps (collected with the gap named, scored, counted collected)
