@@ -2,9 +2,30 @@
   "schema": 1,
   "about": "What 100 percent means on each CPL Commons card, in Sam's words, and the measures under it. commons_front.js reads this file and draws, under each card's headline, the goal line and one line per measure. A line with a metric shows the figure the page computes from a committed file or a live read (GOAL_METRICS in commons_front.js names each one and its source); a line marked not_measured reads \"not measured yet\" until a source lands, and then gains a metric here. The goal text lives here, never in code. Guard: tests/commons_card_goals.test.js.",
   "ruled": "Sam, December 2, 2026, relayed by COBIx to session S764: every Commons card gets a one-line 100 percent means statement with its live metric under it; the goal text lives in this file; every number is computed; a field with no source reads not measured yet.",
+  "order_of_operations": {
+    "ruled": "Sam, December 16, 2026: the Commons order of operations. Stages run upstream to downstream; each card keeps its 100 percent mission and gets a gate, good enough to move on. On each card: stage, depends_on and unblocks (cards), gate (metric, measure share or count, direction, threshold, counts_manual_grabs, and jobs: the Priority List jobs that move the gate) and hopper (long-term; a hopper card or item never holds a stage). The file holds thresholds and metric names only: the page computes each gate's figure (GATE_METRICS in commons_front.js), and a gate with no figure reads not measured yet and is never met.",
+    "ranking": "Jobs that move an unmet gate come first, the gate furthest upstream first, since it holds the most stages below it, a curator's decisions ahead of COBI's work on the same gate; then each card's remaining work, upstream first, by what it frees; hopper items last.",
+    "stages": [
+      { "n": 1, "name": "Sources" },
+      { "n": 2, "name": "Subjects and disciplines" },
+      { "n": 3, "name": "Courses, ending in the remint" },
+      { "n": 4, "name": "Programs" },
+      { "n": 5, "name": "Connect" },
+      { "n": 6, "name": "Credentials and skills" }
+    ]
+  },
   "cards": {
     "colleges": {
       "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
+      "stage": 1,
+      "depends_on": [],
+      "unblocks": ["subjects"],
+      "gate": {"metric": "catalogs_collected", "measure": "share", "direction": "at_least", "threshold": 1, "counts_manual_grabs": true, "words": "Every college's catalog collected. An item a curator grabs by hand counts as collected.", "jobs": ["catalogs"]},
+      "hopper": false,
+      "hopper_items": [
+        {"job": "hunts", "name": "Sources COBI cannot read", "why": "Long-term: each source is read when its recheck comes up, and it never holds a stage."},
+        {"job": null, "name": "Per-college data playbooks", "why": "Long-term: no stage waits on a playbook."}
+      ],
       "lines": [
         { "label": "Catalogs collected", "metric": "catalogs_collected" },
         { "label": "Colleges with every offered program collected", "metric": "catalogs_read_in_full" },
@@ -17,6 +38,14 @@
     },
     "programs": {
       "goal": "Every offered program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
+      "stage": 4,
+      "depends_on": ["courses"],
+      "unblocks": ["cr"],
+      "gate": {"metric": "programs_collected", "measure": "share", "direction": "at_least", "threshold": 0.95, "counts_manual_grabs": false, "words": "95 percent of offered programs collected.", "jobs": ["topfix", "programs"]},
+      "hopper": false,
+      "hopper_items": [
+        {"job": "programs", "when": "gate_met", "name": "The programs tail", "why": "Long-term once the gate is met: the last programs past 95 percent never hold a stage."}
+      ],
       "lines": [
         { "label": "Complete or collected with a named gap", "metric": "programs_collected" },
         { "label": "Neither yet", "metric": "programs_neither" },
@@ -26,6 +55,13 @@
     },
     "courses-data": {
       "goal": "Every course on a program active in COCI has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
+      "stage": 1,
+      "depends_on": [],
+      "unblocks": ["courses"],
+      "gate": null,
+      "gate_note": "The order of operations (Sam, 2026-12-16) names no gate for this card; it never holds a stage.",
+      "hopper": false,
+      "hopper_items": [],
       "lines": [
         { "label": "SLOs loaded", "metric": "slo_courses" },
         { "label": "Objectives loaded", "metric": "objective_courses" },
@@ -34,6 +70,12 @@
     },
     "subjects": {
       "goal": "Every local code has its college title and a common code at 90 or better, and no course is held for want of a code.",
+      "stage": 2,
+      "depends_on": ["colleges"],
+      "unblocks": ["courses"],
+      "gate": {"metric": "disciplines_batch1_to_confirm", "measure": "count", "direction": "at_most", "threshold": 0, "counts_manual_grabs": false, "words": "Every batch 1 M-ID with a discipline to confirm is confirmed, the flagged M-IDs ruled one by one.", "rule_one_by_one": ["PHIL M1056", "CRIM M1213", "BUSI M1378", "INDT M1129"], "jobs": ["subjrule", "confirm"]},
+      "hopper": false,
+      "hopper_items": [],
       "lines": [
         { "label": "Local codes with the college's title", "metric": "local_codes_titled" },
         { "label": "Common code at 90 or better", "metric": "subject_pairs_90" },
@@ -42,6 +84,12 @@
     },
     "courses": {
       "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range, CIP and skills, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+      "stage": 3,
+      "depends_on": ["subjects", "courses-data"],
+      "unblocks": ["programs"],
+      "gate": {"metric": "remint_pool_below_text_bar", "measure": "share", "direction": "at_most", "threshold": 0.2, "counts_manual_grabs": false, "words": "No more than 20 percent of the remint pool sits below the text bar adopted Dec 8, 2026.", "first_step": "Commit the pair reads for the M-IDs that already pass on outlines not yet in the reads (needs_text_bar_only_with_unpaired in kb/status/mapped_remint_readiness.json), then score them again.", "ends_in": "The second mapped remint, batch 1.", "jobs": ["remint"]},
+      "hopper": false,
+      "hopper_items": [],
       "lines": [
         { "label": "Cards that score ready", "metric": "cards_ready" },
         { "label": "Cards waiting on a person", "metric": "cards_in_doubt" },
@@ -57,6 +105,13 @@
     },
     "exhibit": {
       "goal": "Every local MAP title reviewed and filed under one credential name, and every credential has a common subject code and skills, and where possible training locations, issuing agency, and CIP and SOC sectors.",
+      "stage": 6,
+      "depends_on": ["cr"],
+      "unblocks": [],
+      "gate": null,
+      "gate_note": "The order of operations (Sam, 2026-12-16) names no gate for this card; it never holds a stage.",
+      "hopper": false,
+      "hopper_items": [],
       "lines": [
         { "label": "Local titles reviewed and filed", "metric": "titles_filed" },
         { "label": "Credentials with no common subject code", "metric": "credentials_no_subject" },
@@ -68,6 +123,12 @@
     },
     "credentials": {
       "goal": "Every credential counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills, and where possible training locations, issuing agency, and CIP and SOC sectors.",
+      "stage": 6,
+      "depends_on": ["cr"],
+      "unblocks": [],
+      "gate": {"metric": "map_credentials_with_issuer_skills", "measure": "share", "direction": "at_least", "threshold": 0.5, "counts_manual_grabs": false, "words": "Issuer-published skills on 50 percent of the credentials in MAP.", "jobs": ["skills"]},
+      "hopper": false,
+      "hopper_items": [],
       "lines": [
         { "label": "Credit at one or more colleges", "metric": "credentials_with_credit" },
         { "label": "Issuer-published skills", "metric": "industry_skills" },
@@ -80,6 +141,12 @@
     },
     "cr": {
       "goal": "Every CR row has one settled wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+      "stage": 5,
+      "depends_on": ["programs"],
+      "unblocks": ["credentials", "exhibit"],
+      "gate": {"metric": "cr_rows_settled", "measure": "share", "direction": "at_least", "threshold": 0.8, "counts_manual_grabs": false, "words": "Credit-recommendation wordings settled for 80 percent of exhibit uses (the rows under the wordings), counted by use, never by wording.", "jobs": []},
+      "hopper": false,
+      "hopper_items": [],
       "lines": [
         { "label": "Rows of the full CR inventory settled (the cr_inventory table)", "not_measured": true },
         { "label": "Wordings the Commons tracks, settled", "metric": "cr_wordings_settled" },
@@ -88,6 +155,16 @@
     },
     "interconnect": {
       "goal": "Every dataset on the integrations list is live or ruled not needed, and nothing on it is blocked.",
+      "stage": 5,
+      "depends_on": [],
+      "unblocks": [],
+      "gate": null,
+      "gate_note": "A hopper card (Sam, 2026-12-16): long-term, and it never holds a stage.",
+      "hopper": true,
+      "hopper_items": [
+        {"job": "signin", "name": "A curriculum system behind sign-ins", "why": "Long-term: a college connection, and it never holds a stage."},
+        {"job": null, "name": "Automated college connections", "why": "Long-term: no stage waits on an automated connection."}
+      ],
       "lines": [
         { "label": "Live", "metric": "integrations_live" },
         { "label": "Not live yet", "metric": "integrations_not_live" },
@@ -97,6 +174,13 @@
     },
     "plan": {
       "goal": "Every phase finished by its date: Phase 1 by January 1, 2027, and Phases 2 and 3 by May 28, 2027.",
+      "stage": null,
+      "depends_on": [],
+      "unblocks": [],
+      "gate": null,
+      "gate_note": "The plan card sits outside the stages.",
+      "hopper": false,
+      "hopper_items": [],
       "phases": [
         { "name": "Phase 1", "due": "2027-01-01", "measure": "phase_1_left" },
         { "name": "Phase 2", "due": "2027-05-28", "integrations": ["comis_datamart", "ppm", "assist", "cvc", "credential_registry"] },

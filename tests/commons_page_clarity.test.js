@@ -75,6 +75,8 @@ function rankOf(li) {
 }
 function inRank(list) {
   return list.every((li, i) => { const b = rankOf(li); if (!(b.score >= 0) || b.band < 0) return false; if (!i) return true;
+    /* Since Dec 16 (Sam's order of operations) the rank orders the rows inside each group of the order (data-order). */
+    if ((list[i - 1].getAttribute("data-order") || "") !== (li.getAttribute("data-order") || "")) return true;
     const a = rankOf(list[i - 1]); return ((b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.score - a.score || a.band - b.band) <= 0; });
 }
 const rankWords = (list) => list.map((li) => { const r = rankOf(li); return (r.pin ? "pin " : "") + r.score + ":" + r.band + ":" + li.getAttribute("data-job"); }).join(" ");
