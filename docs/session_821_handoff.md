@@ -414,6 +414,6 @@ firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 229 rows after it);
 **Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end: #4913 (high-risk,
 ready, waiting on COBIx) and this section's PR (low-risk). Branch: `claude/relaxed-pasteur-zenfc5`. Memory row:
 `f-coast-district-common-numbered-outlines-all-404-s821n` (receipt `kb/receipts/cpl_memory/2026-12-16_s821nf.json`).
-The queue lock is released at the end.
+The queue lock is released at the end. The vault note merged (CPLBrain #1034).
 
-Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 12:12-12:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4913 @ f69f5db091af39782af4f7a050f4913f7b880212. Hunt rows added: 1 (1 updated).
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 12:12-12:20 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4913 @ f69f5db091af39782af4f7a050f4913f7b880212. Hunt rows added: 1 (1 updated).
