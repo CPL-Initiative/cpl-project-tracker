@@ -1648,8 +1648,9 @@
       "complete": 15804,
       "colleges": 118,
       "gaps_noted": 2383,
-      "set_aside": 158,
-      "tail": 1937
+      "set_aside": 479,
+      "duplicate_in_coci": 18,
+      "tail": 1616
     }
   ],
   "next_run": {
