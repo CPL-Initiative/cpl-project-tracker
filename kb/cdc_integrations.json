@@ -41,7 +41,7 @@
     { "id": "comis_datamart", "name": "COMIS Data Mart (public)", "scope": "statewide", "status": "in progress", "cadence": "",
       "replaces": "Asking for each college's program-course lists.", "owner": "co_mis", "agreement": "",
       "evidence": ["kb/reference/coci_program_course_file.csv.gz", ".github/workflows/program-course-fetch.yml", "kb/_fetch_program_course_files.py"],
-      "note": "The public Program Course File in the repo was loaded by hand (PR #3239). The workflow that fetches it on the runner succeeded on a dispatch of 2026-12-13 (run 49140859548), after its three runs of 2026-07-16 failed. Its weekly schedule was cleared on 2026-12-16 (Sundays, about 08:23 UTC)." },
+      "note": "The public Program Course File in the repo was loaded by hand (PR #3239). The workflow that would fetch it on the runner has not yet fetched: its three runs of 2026-07-16 and its four fetch runs of 2026-12-13 failed at the fetch step. The run that succeeded on 2026-12-13 (49140859548) compared an earlier run's partial files with the July file and asked the Data Mart for nothing. The weekly schedule stays commented out until a fetch succeeds." },
     { "id": "co_data_lake", "name": "Chancellor's Office data lake and dataset APIs", "scope": "statewide", "status": "proposed", "cadence": "",
       "replaces": "Saved snapshots: the July COCI copy and the one Fall 2025 COMIS course file.", "owner": "co_research_data", "agreement": "co_data_lake",
       "evidence": ["docs/reference/data_dictionary.md::Common Cloud"],
