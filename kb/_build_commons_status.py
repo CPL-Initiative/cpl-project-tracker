@@ -783,7 +783,8 @@ def building_credentials(root):
             "pair": [{"n": n, "of": None, "words": "credentials from %s issuers" % fmt_int(issuers), "open": "#exhibits"}],
             "tests": ["issuer-published"],
             "facts": {"credentials": n, "issuers": issuers, "in_map": st.get("in_map"), "articulated": st.get("articulated"),
-                      "with_issuer_skills": st.get("with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
+                      "with_issuer_skills": st.get("with_issuer_skills"),
+                      "in_map_with_issuer_skills": st.get("in_map_with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
                       "with_ctid": st.get("with_ctid")},
             "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
 
