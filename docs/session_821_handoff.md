@@ -52,6 +52,33 @@ tab (7), no M-ID re-mint ran; the §11 rows, no lane changed state; the decision
    Art History at 5; on the receipt through #4902), #4892 (the 46 inventory-only programs: live SELECT 46 rows at 11
    colleges, 33 public), #4900, #4901.
 
+## Emergency addendum (S820, 2026-12-16, 17:55Z; context at 48,324 tokens left)
+
+This is an **EMERGENCY** checkpoint on top of the second full one. Only this section was written. **Not refreshed
+since the second full checkpoint:** lanes, lessons, the index, `cpl_memory`, the status files, the vault note, the KB
+note, `kb/README.md`, `README.md`, the pipeline tab, the lint. S820 changed no lane and wrote no data after that
+checkpoint; everything below is S819's work as S819 reported it by message, **not verified by S820**. Read S819's own
+PRs, receipts and memory rows before acting on any figure here.
+
+- **`main`:** #4904 merged and `main` went green on `e52c3a13`; #4905 (the second checkpoint) merged.
+- **Merged, per S819:** #4899 (441 of the 446 staged program records live at 18 colleges, 246 public; census after it:
+  18,674 of 19,803 offered programs collected, 1,129 left, 18 colleges at 100%); #4919 (Sierra lab codes take their
+  subject; 10 Sierra records public); #4920 (course-card rescore: 85 or higher went from 4,322 to 9,204, no card
+  down; the rendered Commons card is not yet seen, it is behind sign-in); #4922 (KINE M1152 Keep backfill, applied;
+  `kb/migrations/.apply` is free); #4923 (Disciplines to confirm; three subject filings owed, recheck Dec 18);
+  #4926 (the public Library hero on a wide window).
+- **Sam's rulings relayed by S819** (row `r-staged-446-ccsf-four-glendale-hunt-sierra-seven-hidden-until-subject-sam-2026-12-16`):
+  the four CCSF records do not load (hunt row, recheck Dec 23); Glendale 11180 stays on its hunt row; the Sierra
+  seven stay hidden until their codes carry a subject (done in #4919).
+- **Open, all S819's (one writer each, never push to them):** #4924 (funding rows match MAP by institution id, then
+  name; COBIx cleared; its `fast` job times out at 30 minutes); #4927 (one line: the `fast` job's limit from 30 to 45
+  minutes in `js-tests.yml`; needs COBIx's verdict; S819 asked whether S820 prefers another fix, and S820 did not
+  answer before this checkpoint, so the default is S819's PR); #4925 (a draft migration for
+  `map_coordinator_summary()`, COBIx blocker being fixed; it will need `.apply`); #4893 (the re-mint dry run, a draft:
+  the Dec 16 split rule measured 0 automatic and 306 for review against Sam's expected 46 and 216; COBIx left two
+  notes; no apply).
+- **S820 holds nothing:** no PR subscription, no check-in, no artifact watch, except this section's own PR.
+
 ## Shipped
 
 - **#4890** (merged, `fixes-main`): the five canonical titles the pair re-point emptied are retired

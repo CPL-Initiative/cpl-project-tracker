@@ -1,7 +1,7 @@
 ---
 title: "MAP Users / student contact — lane state"
 created: 2026-08-28
-updated: 2026-08-28
+updated: 2026-12-16
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -20,6 +20,8 @@ related:
 **What this lane is:** Every college landing page routes a student's CPL request to a real person. MAP routes on `primary_contact_email`.
 
 ## Status
+
+**IN REVIEW (#4925, S819, a draft): `map_coordinator_summary()` returns `map_college_id` and `entity_kind`,** so the funding rows (#4924) and the coordinator view match MAP by id. COBIx Blockers on `f261662c` (17:52Z): the migration file carries its own `BEGIN`/`COMMIT`, which `scripts/supabase_migrate.py` refuses, and `map/supabase_map_contacts.sql` must carry the same change; a worker is fixing it. **NEXT:** the fix, COBIx's verdict, the merge, a later `.apply` PR and the after-SELECTs on the receipt. Carrying MAP's own id end to end needs a MAP sync change (the steps are in its receipt under `sync_change`).
 
 ✅ **The landing pages' contacts beside the MAP users (Sam, 2026-10-31, SkyCloudberry; his words in `tests/map_users.test.js`).** Signed in, the tab carries a *Landing page* column (*3 listed, 1 not MAP user*), a stat box (*landing-page contacts not MAP users*), and in each roster an *On the landing page* table: the title the page gives each person, name, email, and their MAP role or *Not a MAP user*, a role the MAP team may add. `map_landing_contacts_roster()` (`map/supabase_map_landing_contacts_roster.sql`; reviewer or team phrase) reads the mirror `map_landing_contacts` that `map/sync_landing_contacts.py` rebuilds daily in `map-users-sync.yml` from each landing page's `api/ui-settings/<slug>`, and matches MAP users by email, else first and last name at the same college or domain. The funding tab's requester lines read the same mirror (lane *implementation-funding*).
 
