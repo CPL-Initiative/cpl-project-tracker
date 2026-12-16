@@ -6772,6 +6772,45 @@
    "hints": "3e479d71e3",
    "asked": "2026-10-31"
   },
+  "American Heart Association Basic Life Support (BLS)": {
+   "raw_title": "American Heart Association Basic Life Support (BLS)",
+   "unified_title": "Basic Life Support (BLS) Certification",
+   "issuing_agency": "American Heart Association (AHA)",
+   "training_agency": null,
+   "confidence_title": 0.96,
+   "confidence_issuer": 0.97,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "brand-family",
+    "Rule 4",
+    "Rule 6",
+    "Rule 7"
+   ],
+   "_notes": "Joined the existing AHA house family; the hint's short title and issuer were expanded to the house names.",
+   "rules": "9e81e13014ba",
+   "hints": "6afa1e789c",
+   "asked": "2026-12-16"
+  },
+  "American Heart Association Heartsaver Pediatric First Aid CPR AED": {
+   "raw_title": "American Heart Association Heartsaver Pediatric First Aid CPR AED",
+   "unified_title": "Heartsaver Pediatric First Aid CPR AED",
+   "issuing_agency": "American Heart Association (AHA)",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 1",
+    "Rule 4",
+    "Rule 6",
+    "Rule 7",
+    "issuer-issues-the-card"
+   ],
+   "_notes": "This is AHA's own Heartsaver course name, which is distinct from BLS and from the Red Cross First Aid families, so it gets a new title.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-16"
+  },
   "American Sign Language Beginner Level - Credit by Exam": {
    "raw_title": "American Sign Language Beginner Level - Credit by Exam",
    "unified_title": "American Sign Language 1",
@@ -17713,6 +17752,25 @@
    "rules": "575c290d755b",
    "asked": "2026-10-18"
   },
+  "Design Fundamentals-VMD 101": {
+   "raw_title": "Design Fundamentals-VMD 101",
+   "unified_title": "Design Fundamentals",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 1",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mended the cx hint by stripping the CCSF course code VMD 101. The title assumes the local course title is Design Fundamentals, since no CCN or C-ID is known.",
+   "rules": "9e81e13014ba",
+   "hints": "ccfcc505c4",
+   "asked": "2026-12-16"
+  },
   "Design Process and Concepts - Credit by Exam (CADD 43 )": {
    "raw_title": "Design Process and Concepts - Credit by Exam (CADD 43 )",
    "unified_title": "Design Process and Concepts",
@@ -25266,6 +25324,25 @@
    "rules": "e9d6bb7f8641",
    "hints": "1a121fec64",
    "asked": "2026-10-31"
+  },
+  "Incident Commander- Cal OES": {
+   "raw_title": "Incident Commander- Cal OES",
+   "unified_title": "Incident Commander HAZMAT",
+   "issuing_agency": "California Governor's Office of Emergency Services (Cal OES)",
+   "training_agency": null,
+   "confidence_title": 0.55,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "Rule 4",
+    "Rule 6",
+    "join-when-likely-one",
+    "Rule 9"
+   ],
+   "_notes": "Cal OES (through CSTI) issues an Incident Commander certificate mainly as Hazardous Materials Incident Commander, so this joins the existing HAZMAT Incident Commander family with Cal OES as the discriminating issuer. That is an educated guess because the raw title does not say hazmat; it could also be an all-hazards ICS incident commander.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-16"
   },
   "Industry Training Evidence for AJ 50": {
    "raw_title": "Industry Training Evidence for AJ 50",
@@ -38909,6 +38986,24 @@
    "_notes": "Virtual Lab School is the DoD-funded online child-care training developed with Ohio State; the issuer and trainer attribution need verification.",
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "Visual Media Design Skills": {
+   "raw_title": "Visual Media Design Skills",
+   "unified_title": "Visual Media Design Skills",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.65,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 5c",
+    "course-identity",
+    "Rule 2"
+   ],
+   "_notes": "This CCSF portfolio exhibit names no specific course and may be a batch exhibit across VMD courses. The program-area umbrella is kept verbatim from the hint and needs review against the member courses.",
+   "rules": "9e81e13014ba",
+   "hints": "ca7d15c4a2",
+   "asked": "2026-12-16"
   },
   "Visual Merchandising - Credit by Exam (FASH 28 )": {
    "raw_title": "Visual Merchandising - Credit by Exam (FASH 28 )",

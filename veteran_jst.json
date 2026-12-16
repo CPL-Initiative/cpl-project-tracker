@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-16T01:55:15.849688+00:00",
+  "scraped_at": "2026-12-16T02:59:21.073034+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -570,23 +570,23 @@
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
-      "jst": 0,
-      "star": false
-    },
     "Palomar College": {
       "vets": 1091,
       "jst": 0,
       "star": false
     },
-    "California State University Los Angeles": {
-      "vets": 0,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     },
     "Lake Tahoe Community College": {
       "vets": 57,
+      "jst": 0,
+      "star": false
+    },
+    "California State University Los Angeles": {
+      "vets": 0,
       "jst": 0,
       "star": false
     }
