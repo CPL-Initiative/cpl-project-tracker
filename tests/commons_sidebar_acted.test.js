@@ -5,7 +5,8 @@
 //   (S1) ⭐ with every card ruled live, the doubt row reads 0 cards to rule on with Acted on this Dec 3, 2026 (S770: it
 //        stays until main's rebuild empties kb/ccr_doubt.json, as the doubt page reads "0 wait, 14 ruled"); since the
 //        drop-when-ruled PR (2026-12-07) it stays under "COBI is working on", off Sam's numbered list;
-//   (S2) ⭐ the titles row shows "Acted on this Dec 1, 2026" from its Subjects card, 30 earlier in Earlier actions;
+//   (S2) ⭐ the Subjects card shows "Acted on this Dec 1, 2026", 30 earlier in Earlier actions; the titles row shows
+//        none of them (Sam, 2026-12-16: a row shows only its own acts);
 //   (S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none;
 //   (S4) the Courses card shows "Acted on this Dec 3, 2026";
 //   (S5) Prompt Bot sits on the title row, after Detailed View;
@@ -111,26 +112,31 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   // (S2)
   /* The Subjects card's entries: a job ruling (S778, #4309) belongs to its own job's card. */
   const W = RULINGS.rulings.filter((e) => e.field !== "job_ruling"), wDates = W.map((e) => e.date).sort();
-  const ta = job(x, "titles") && job(x, "titles").querySelector(".cmf-job-acted");
-  const tl = ta ? Array.from(ta.querySelectorAll("details.cmf-acted-more li")) : [];
-  check("(S2) ⭐ the titles row renders Acted on this Dec 1, 2026 from its Subjects card",
-    !!job(x, "titles") && lead(ta).indexOf("Acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0 && actDay(wDates[wDates.length - 1]) === "Dec 1, 2026",
-    job(x, "titles") ? lead(ta) || "no marker on the titles row" : "no titles row");
-  const tm = ta && ta.querySelector("details.cmf-acted-more");
-  check("(S2) ⭐ the other " + (W.length - 1) + " Subjects card actions sit in the collapsed Earlier actions", W.length === 31 && tm && !tm.open && tl.length === 30, tl.length);
+  /* Since Dec 16 (Sam: "each card should show only its own latest action") a row draws its own job's acts; the Subjects
+     card's 31 actions belong to the held job and the statewide Replace, so they sit on the Subjects card's marker and
+     never on the titles row. */
+  const sa = cardActed(x, "subjects"), tr = job(x, "titles");
+  const tl = sa ? Array.from(sa.querySelectorAll("details.cmf-acted-more li")) : [];
+  check("(S2) ⭐ the Subjects card's marker renders Acted on this Dec 1, 2026",
+    lead(sa).indexOf("Acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0 && actDay(wDates[wDates.length - 1]) === "Dec 1, 2026", lead(sa) || "no marker on the Subjects card");
+  const sm = sa && sa.querySelector("details.cmf-acted-more");
+  check("(S2) ⭐ the other " + (W.length - 1) + " Subjects card actions sit in its collapsed Earlier actions", W.length === 31 && sm && !sm.open && tl.length === 30, tl.length);
+  check("(S2) ⭐ the titles row shows none of them: they are not the titles job's own", !!tr && !tr.querySelector(".cmf-job-acted"), tr ? lead(tr.querySelector(".cmf-job-acted")) : "no titles row");
+  /* A row that holds acts of its own, for (S6). */
+  const actedRow = rows().find((li) => li.querySelector(".cmf-job-acted details.cmf-acted-more")) || rows().find((li) => li.querySelector(".cmf-job-acted"));
+  const ta = actedRow && actedRow.querySelector(".cmf-job-acted"), tm = ta && ta.querySelector("details.cmf-acted-more");
 
   // (S3)
   const cardOf = (k) => F.JOB_CARD[k] || null;
   const bad = [];
   rows().forEach((li) => {
-    const k = li.getAttribute("data-job"), c = cardOf(k), has = !!li.querySelector(".cmf-job-acted");
-    if (!c) return;
-    const n = F.cardActs(c).length;
-    if (n && !has) bad.push(k + " (card " + c + ", " + n + " acts) has no marker");
-    if (!n && has) bad.push(k + " (card " + c + ", no acts) has a marker");
-    if (n && has && lead(li.querySelector(".cmf-job-acted")).indexOf("Acted on this " + actDay(F.cardActs(c)[0].date) + ":") !== 0) bad.push(k + " shows the wrong date");
+    const k = li.getAttribute("data-job"), has = !!li.querySelector(".cmf-job-acted");
+    const it = F.droplist.JOBS.all.find((j) => j.key === k), own = it ? F.rowActs(it) : [], n = own.length;
+    if (n && !has) bad.push(k + " (" + n + " acts of its own) has no marker");
+    if (!n && has) bad.push(k + " (no acts of its own) has a marker");
+    if (n && has && lead(li.querySelector(".cmf-job-acted")).indexOf("Acted on this " + actDay(own[0].date) + ":") !== 0) bad.push(k + " shows the wrong date");
   });
-  check("(S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none", !bad.length && rows().length > 2, bad.join(" | "));
+  check("(S3) ⭐ every row whose job holds acts of its own renders the marker, and every other row renders none", !bad.length && rows().length > 2, bad.join(" | "));
   const ownOnly = rows().filter((li) => !cardOf(li.getAttribute("data-job")));
   check("(S3) a row with no card reads its own acts only", ownOnly.every((li) => !!li.querySelector(".cmf-job-acted") === (F.jobActs({ key: li.getAttribute("data-job") }).length > 0)),
     ownOnly.map((li) => li.getAttribute("data-job")).join());
@@ -159,7 +165,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     rows().every((li) => parts.every((s) => li.querySelector(s) && li.querySelector(s).classList.contains("cmf-job-more")))
       && /li\.cmf-job-shut > \.cmf-job-more \{[^}]*display:none/.test(css), css.indexOf("cmf-job-shut") >= 0 ? "" : "no cmf-job-shut rule");
   check("(S6) ⭐ the acted lead stays visible on a collapsed row; Earlier actions stays closed inside it",
-    ta && !ta.classList.contains("cmf-job-more") && !ta.closest(".cmf-job-more") && shut(job(x, "titles")) && !tm.open);
+    ta && !ta.classList.contains("cmf-job-more") && !ta.closest(".cmf-job-more") && shut(actedRow) && (!tm || !tm.open), actedRow ? actedRow.getAttribute("data-job") : "no row holds an act of its own");
   const all = x.d.getElementById("cmf-jobs-all");
   check("(S6) the header's control reads Expand all while everything is collapsed, an underlined-word button in the head",
     all && all.tagName === "BUTTON" && txt(all) === "Expand all" && all.classList.contains("cmn-word") && !!all.closest(".cmf-jobs-head"), all ? txt(all) : "no control");

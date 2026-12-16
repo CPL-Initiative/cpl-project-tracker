@@ -625,6 +625,7 @@
       /* Step a's queue (S695): the local subject codes the pile mint holds on, and the held courses they release. */
       heldCodes: HS && HS.totals ? heldSplit(HS) : null,
       building: { skillsCreds: (facts("skills").with_issuer_skills != null ? facts("skills").with_issuer_skills : cred.with_issuer_skills),
+        inMap: cred.in_map == null ? null : cred.in_map, mapSkills: cred.in_map_with_issuer_skills == null ? null : cred.in_map_with_issuer_skills,
         industry: cred.credentials, issuers: cred.issuers, ctid: cred.with_ctid, outcomes: out.outcomes, outcomeCourses: out.courses,
         outcomeColleges: Array.isArray(out.colleges) ? out.colleges.length : out.colleges }
     };
@@ -2035,6 +2036,7 @@
        mapped remint's trigger is met, and the ready M-IDs off the list pinned for the Dec 9 remint are the second pass. */
     var MR = M.mapped, MP = MR && MR.pinned;
     if (MR && MR.ready >= MR.trigger && MP && MP.notPinned > 0) add({ key: "remint", pin: true, pillar: "Curate", n: MP.notPinned, to: "#coci-lookup/courses",
+      since: MP.on || null,   /* its current state began when the list was last pinned */
       name: "Next big move: the second mapped remint", owner: "CPL curator (pulls the trigger; COBI runs the re-mint playbook)",
       metric: fmt(MR.ready) + " M-IDs ready against the trigger of " + fmt(MR.trigger) + "; " + plural(MP.notPinned, "ready M-ID is", "ready M-IDs are")
         + " not on the list pinned " + (MP.on ? longDay(MP.on) : "for the first remint") + ", and " + fmt(MP.notReady) + " of the " + fmt(MP.count) + " pinned no longer pass",
@@ -2047,10 +2049,117 @@
       it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; it.cobi = !awaitingSam(it);
       it.rank = rankOf(it, W);
     });
-    /* The order is the rank, recomputed on every build: a pinned milestone first, then what a job frees times how ready
-       it is to act on; a tie keeps the order the list is built in (the wave, then each pillar). */
+    /* The order (Sam, 2026-12-16): the order of operations (orderJobs), and inside each of its groups the rank,
+       recomputed on every build: a pinned milestone first, then what a job frees times how ready it is to act on; a tie
+       keeps the order the list is built in (the wave, then each pillar). */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
-    return items.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.rank.score - a.rank.score || band(a) - band(b) || a.i - b.i; });
+    var out = orderJobs(items.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.rank.score - a.rank.score || band(a) - band(b) || a.i - b.i; }), M);
+    out.forEach(function (it) { it.order.stage_name = stageName(M, it.order.stage); });
+    return out;
+  }
+  /* ── The order of operations (Sam, 2026-12-16) ──
+     kb/reference/commons_card_goals.json gives each card its stage, the cards it depends on and unblocks, its gate (a
+     metric, a threshold and the jobs that move it) and its hopper mark. Nothing about the order is typed here: the
+     gate's figure is computed (GATE_METRICS), and a gate with no figure is never met. */
+  var GATE_METRICS = {
+    /* kb/status/commons.json course facts to_confirm.batch1 (kb/_disciplines_to_confirm.py): batch 1 M-IDs still to confirm */
+    disciplines_batch1_to_confirm: function (M) { var T = M.toConfirm; return T && T.batch1 != null ? { n: T.batch1, source: "kb/status/commons.json course facts to_confirm.batch1" } : null; },
+    /* kb/status/mapped_remint_readiness.json: the pool's M-IDs that need text to reach the bar, of the pool */
+    remint_pool_below_text_bar: function (M) { var R = M.mapped; return R && R.pool > 0 && R.needsText != null ? { n: R.needsText, of: R.pool, source: "kb/status/mapped_remint_readiness.json needs_text of pool" } : null; },
+    /* kb/it_ai_credential_catalog.json _stats, through kb/status/commons.json: credentials in MAP that carry issuer skills */
+    map_credentials_with_issuer_skills: function (M) { var B = M.building || {}; return B.mapSkills != null && B.inMap > 0 ? { n: B.mapSkills, of: B.inMap, source: "kb/status/commons.json credentials facts in_map_with_issuer_skills of in_map" } : null; }
+  };
+  function gateFigure(M, metric) {
+    var f = GATE_METRICS[metric] || GOAL_METRICS[metric];
+    try { return f ? f(M) : null; } catch (e) { return null; }
+  }
+  /* One card's gate as it stands: { metric, threshold, direction, measure, n, of, value, measured, met, ... }; null for a
+     card with no gate. A share is n over of; a gate that cannot be measured reads measured false and is not met. */
+  function gateOf(M, k) {
+    var c = ((M.goals || {}).cards || {})[k], g = c && c.gate;
+    if (!g || !g.metric) return null;
+    var f = gateFigure(M, g.metric), share = g.measure === "share";
+    var value = !f || typeof f.n !== "number" ? null : share ? (f.of > 0 ? f.n / f.of : null) : f.n;
+    var met = value != null && (g.direction === "at_most" ? value <= g.threshold : value >= g.threshold);
+    return { card: k, metric: g.metric, measure: g.measure, direction: g.direction, threshold: g.threshold, counts_manual_grabs: !!g.counts_manual_grabs,
+      n: f && typeof f.n === "number" ? f.n : null, of: f && typeof f.of === "number" ? f.of : null,
+      value: value == null ? null : Math.round(value * 10000) / 10000, measured: value != null, met: met,
+      source: (f && f.source) || (GOAL_METRICS[g.metric] ? "the card's own measure " + g.metric : null), jobs: (g.jobs || []).slice(), words: g.words || "" };
+  }
+  /* The file's own faults, as sentences: a card that depends on or unblocks an unknown card, a stage that runs backward,
+     a gate whose metric the page cannot compute, a cycle. The builder refuses to write the list while any stands. */
+  function orderFaults(goals) {
+    var cards = (goals && goals.cards) || {}, out = [], mark = {};
+    Object.keys(cards).forEach(function (k) {
+      var c = cards[k];
+      (c.depends_on || []).concat(c.unblocks || []).forEach(function (d) { if (!cards[d]) out.push(k + " names an unknown card: " + d); });
+      (c.depends_on || []).forEach(function (d) { if (cards[d] && c.stage != null && cards[d].stage != null && cards[d].stage > c.stage) out.push(k + " (stage " + c.stage + ") depends on " + d + " (stage " + cards[d].stage + "), a later stage"); });
+      (c.unblocks || []).forEach(function (d) { if (cards[d] && (cards[d].depends_on || []).indexOf(k) < 0) out.push(k + " unblocks " + d + ", and " + d + " does not depend on it"); });
+      if (c.gate && !(GATE_METRICS[c.gate.metric] || GOAL_METRICS[c.gate.metric])) out.push(k + "'s gate names a metric the page does not compute: " + c.gate.metric);
+      if (c.gate && (typeof c.gate.threshold !== "number" || ["at_least", "at_most"].indexOf(c.gate.direction) < 0 || ["share", "count"].indexOf(c.gate.measure) < 0)) out.push(k + "'s gate needs a number threshold, a direction (at_least or at_most) and a measure (share or count)");
+    });
+    function walk(k, path) {
+      if (mark[k] === 2 || !cards[k]) return;
+      if (mark[k] === 1) { out.push("the cards' depends_on form a cycle: " + path.slice(path.indexOf(k)).concat([k]).join(" to ")); return; }
+      mark[k] = 1;
+      (cards[k].depends_on || []).forEach(function (d) { walk(d, path.concat([k])); });
+      mark[k] = 2;
+    }
+    Object.keys(cards).forEach(function (k) { walk(k, []); });
+    return out;
+  }
+  /* Every card a card depends on, directly or through another. */
+  function upstreamOf(cards, k) {
+    var seen = {}, out = [];
+    (function walk(x) { ((cards[x] || {}).depends_on || []).forEach(function (d) { if (!seen[d] && cards[d]) { seen[d] = true; out.push(d); walk(d); } }); })(k);
+    return out;
+  }
+  /* Where one job sits in the order: the card whose gate it moves (else its own card), that card's stage, whether the
+     gate is unmet, and whether it is a hopper item (its card is a hopper card, or the card lists the job as one; an
+     item marked when gate_met joins the hopper once its card's gate is met). */
+  function jobOrder(M, it) {
+    var cards = ((M.goals || {}).cards) || {}, own = jobCard(it), at = null;
+    Object.keys(cards).forEach(function (k) {
+      var g = cards[k].gate;
+      if (g && (g.jobs || []).indexOf(it.key) >= 0 && (at == null || (cards[k].stage || 99) < (cards[at].stage || 99))) at = k;
+    });
+    var k = at || own, c = cards[k] || {}, G = gateOf(M, k), hopper = !!(cards[own] || {}).hopper;
+    Object.keys(cards).forEach(function (x) {
+      (cards[x].hopper_items || []).forEach(function (h) {
+        if (!h || h.job !== it.key) return;
+        var gx = gateOf(M, x);
+        if (h.when !== "gate_met" || (gx && gx.met)) hopper = true;
+      });
+    });
+    var onGate = !hopper && !!at && !!G && !G.met;
+    return { card: k, stage: c.stage == null ? null : c.stage, gate_job: !!at, gate_met: G ? G.met : null, hopper: hopper, tier: hopper ? "hopper" : onGate ? "gate" : "mission" };
+  }
+  /* The order (Sam, 2026-12-16: "the first unmet gate that blocks the most downstream work goes to #1, with Sam's
+     decisions on that path first. Hopper items go last"; and "sort prerequisites first, then by blast radius"). Over the
+     list as the rank sorted it: the jobs that move an unmet gate first, the gate furthest upstream first (it holds the
+     most stages below it), a curator's decisions ahead of COBI's work on the same gate; then each card's remaining
+     work, upstream stage first; then the hopper. Inside each group the rank's order stands. With no goals file every
+     job is remaining work with no stage, and the order is the rank alone. */
+  var ORDER_TIER = { gate: 0, mission: 1, hopper: 2 };
+  function orderJobs(ranked, M) {
+    var pos = {};
+    ranked.forEach(function (it, i) { pos[it.key] = i; it.order = jobOrder(M || {}, it); });
+    function st(it) { return it.order.stage == null ? 99 : it.order.stage; }
+    return ranked.slice().sort(function (a, b) {
+      return ORDER_TIER[a.order.tier] - ORDER_TIER[b.order.tier] || st(a) - st(b)
+        || (a.order.tier === "gate" ? (a.cobi ? 1 : 0) - (b.cobi ? 1 : 0) : 0) || pos[a.key] - pos[b.key];
+    });
+  }
+  /* The gates, one per card that has one, and the stages, for the data file and the row's words. */
+  function orderState(M) {
+    var G = (M && M.goals) || {}, cards = G.cards || {}, gates = {};
+    Object.keys(cards).forEach(function (k) { var g = gateOf(M, k); if (g) gates[k] = g; });
+    return { stages: ((G.order_of_operations || {}).stages || []).slice(), gates: gates };
+  }
+  function stageName(M, n) {
+    var S = (((M && M.goals) || {}).order_of_operations || {}).stages || [];
+    var x = S.filter(function (s) { return s.n === n; })[0];
+    return x ? x.name : "";
   }
   /* The rank (COBIx's audit of Dec 15, 2026; S812): what a job frees, in course equivalents, times its readiness. The
      unit is what the job's count counts; its size in courses is computed from the files the page already read, and a
@@ -2089,7 +2198,12 @@
     var u = R.unit === "course" ? "" : R.unit ? " " + (R.n === 1 ? R.unit : R.unit + "s") : "";
     var frees = R.unit && R.unit !== "course" ? fmt(R.n) + u + ", about " + plural(R.courses, "course", "courses") : R.unit === "course" ? plural(R.n, "course", "courses") : fmt(R.n);
     var who = rankWho(it);
-    return (R.pin ? "Next big move. " : "") + "Ranked by what it frees: " + frees + "; " + who + ".";
+    /* Where the order of operations puts the job (Sam, 2026-12-16), ahead of what ranks it inside that group. */
+    var O = it.order, stage = O && O.stage != null ? "Stage " + O.stage + (O.stage_name ? ", " + O.stage_name : "") : "";
+    var feeds = !O ? "" : O.tier === "hopper" ? "Long-term: it never holds a stage. "
+      : O.tier === "gate" ? stage + ": it moves this stage's gate, which is not met yet. "
+      : stage ? stage + (O.gate_met === true ? ": the stage's gate is met; this is the rest of its work. " : ": the rest of this stage's work. ") : "";
+    return (R.pin ? "Next big move. " : "") + feeds + "Ranked by what it frees: " + frees + "; " + who + ".";
   }
   /* The note a person pastes into COBI's chat for one job: the job, its metric, the view, how it was counted, where to
      start, what Sam can rule on, and what holds. */
@@ -2097,7 +2211,7 @@
   /* A job under "COBI is working on" has no number and asks Sam nothing: its Prompt Bot is a sweep note for the area bot,
      never a lightning round (Clarity's review, relayed by COBIx, 2026-12-07). */
   function sweepNote(it) {
-    var bot = botFor(it.key), acts = jobActs(it);
+    var bot = botFor(it.key), acts = rowActs(it);
     return [(bot ? "COBI " + bot.area + " bot" : "COBI") + ", sweep: " + it.name + " on CPL Commons (" + it.pillar + "), under COBI is working on.",
       "Nothing on this job awaits a ruling; the work left is yours.",
       "Metric: " + it.metric + "."].concat(acts.length ? ["Acted on this " + longDay(acts[0].date) + ": " + acts[0].what + "."] : [], [
@@ -2113,7 +2227,7 @@
     /* Once Sam acted on a job (Sam, 2026-12-02, 3:22 PM PT), its prompt opens with what he did, drops the finished parts
        (the metric already counts only what is open) and asks only for the next need, read from the same pillar states
        as the marks. */
-    var acts = jobActs(it);
+    var acts = rowActs(it);
     if (acts.length) return ["COBI, lightning round: job " + n + " of " + of + " (" + it.key + ") on CPL Commons (" + it.pillar + ").",
       "Acted on this " + actDay(acts[0].date) + ": " + acts.map(function (a, i) { return (i && a.date !== acts[i - 1].date ? actDay(a.date) + ": " : "") + a.what; }).join("; ") + ".",
       "Job: " + it.name + ", what is still open.",
@@ -2255,10 +2369,11 @@
       var dv = it.external ? null : el("button", { type: "button", cls: "cmn-word cmf-job-dv", "aria-label": "Detailed View: " + it.name, text: "Detailed View" });
       var view = it.external ? el("a", { cls: "cmf-job-x", href: it.to, target: "_blank", rel: "noopener", text: "Open a new tracker issue" })
         : it.on ? "on this page: " + it.on.id : "view: " + it.to;
-      /* A row draws the acts of its card, as the card's own marker does (Sam, 2026-12-03, 7:52 AM PT): a job's acts
-         stay on the card's other rows after the job leaves the list. A row with no card reads its own. */
-      var card = jobCard(it);
-      var li = el("li", { "data-job": it.key, "data-job-n": String(n), "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
+      /* A row draws its own acts only (Sam, 2026-12-16: "each card should show only its own latest action"; it
+         replaces the Dec 3 rule that a row drew every act of its Commons card, which put one act on several rows).
+         The Commons card's own marker still gathers the acts of all its jobs (cardActs). */
+      var li = el("li", { "data-job": it.key, "data-job-n": String(n), "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null,
+        "data-order": it.order ? it.order.tier + ":" + (it.order.stage == null ? "" : it.order.stage) : null }, [
         /* Each part is a block of its own, so the name and the metric never run together beside the list number
            (Sam, 2026-11-29, on #3992): the title row (the disclosure, the name, Detailed View, Prompt Bot), then
            the metric, then the tags. Collapsed hides the cmf-job-more parts by class; they stay in the DOM. */
@@ -2270,7 +2385,7 @@
         /* The three pillar marks replace the single pillar tag (COBIx's Priority List marks note, 2026-12-02). */
         el("div", { cls: "cmf-job-tags cmf-job-more" }, pillarMarks(jobStates(it), "cmf-mark cmf-job-mark").concat([
           it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null]).filter(Boolean)),
-        actedLine(it, card ? cardActs(card) : jobActs(it)),
+        actedLine(it, rowActs(it)),
         el("div", { cls: "cmf-job-v cmf-job-more" }, [view])]);
       if (JOBS_OPEN.pick === n) { JOBS_OPEN.keys[it.key] = true; JOBS_OPEN.pick = 0; }
       shutRow(li, it, !JOBS_OPEN.keys[it.key]);
@@ -2364,7 +2479,7 @@
     if (body) { if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", ""); }
   }
   function cobiRow(it) {
-    var acts = jobActs(it), k = jobCard(it);
+    var acts = rowActs(it), k = jobCard(it);
     var name = k ? el("a", { href: "#commons/card/" + encodeURIComponent(k), cls: "cmf-cobi-name", text: it.name })
       : el("span", { cls: "cmf-cobi-name", text: it.name });
     if (k) name.addEventListener("click", function (e) {
@@ -2375,7 +2490,8 @@
     write.addEventListener("click", function () { cobiPrompt(it.key, true); });
     var line = ". " + cap(it.cobiLine || it.metric) + ". Owner: " + it.owner + ". Recheck " + longDay(it.recheck) + "."
       + (acts.length ? " Acted on this " + longDay(acts[0].date) + "." : "");
-    var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-owner": it.owner || "", "data-recheck": it.recheck || "" }, [
+    var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-owner": it.owner || "", "data-recheck": it.recheck || "",
+      "data-order": it.order ? it.order.tier + ":" + (it.order.stage == null ? "" : it.order.stage) : null }, [
       p([name, line], "cmf-cobi-row"), liveFailEl(it.liveFail), el("div", { cls: "cmf-cobi-acts" }, [write])]);
     if (COBI_SEC.mark === it.key) li.classList.add("cmf-job-on");
     return li;
@@ -3465,6 +3581,14 @@
     return ((L && L.saved) || []).filter(function (x) { return x && x.at; }).map(function (x) {
       return { date: String(x.at).slice(0, 10), what: "named “" + x.raw + "” as " + x.value };
     });
+  }
+  /* A Priority List row's acts (Sam, 2026-12-16): the job's own, newest first, and none older than the job's current
+     state. An act is keyed to one job (its entry's job, or the one source jobActs reads for that key), so no act shows
+     on two rows. it.since is the day the job's current state began, where the job's data carries one (the remint: the
+     day its list was last pinned); an act dated before it describes an earlier state and is dropped. */
+  function rowActs(it) {
+    var since = it && it.since ? String(it.since).slice(0, 10) : "";
+    return jobActs(it).filter(function (a) { return !since || String(a.date || "").slice(0, 10) >= since; });
   }
   /* A card's acts: every act on a job that belongs to the card, whether or not that job is on the list now (the held
      job left the list once only shell titles remained, and the statewide Replace was never a job). */
@@ -5844,7 +5968,11 @@
     ".cmf-jobs .cmn-word { min-height:24px; }",
     /* The Priority List (Sam, 2026-11-30): Detailed View beside the name, the prompt under its own row, a close × on
        every surface, each control a 24px target at least. */
-    ".cmf-job-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }",
+    /* The disclosure sits out of the wrapping row, at the start of its first line (Sam, 2026-12-16): as a flex item it
+       took the first line alone whenever the title was too long to fit beside it, and the title dropped below. */
+    ".cmf-job-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; position:relative; padding-inline-start:34px; }",
+    ".cmf-page .cmf-job-name > button.cmf-job-fold { position:absolute; inset-inline-start:0; top:0; }",
+    ".cmf-job-name > .cmf-job-t { min-width:0; overflow-wrap:anywhere; }",
     ".cmf-jobs-list li > div.cmf-job-name { display:flex; }",
     /* Collapsed (Sam, 2026-12-03): the title row and the acted line show; the details hide by class, never removed. */
     ".cmf-jobs-list li.cmf-job-shut > .cmf-job-more { display:none; }",
@@ -6085,7 +6213,7 @@
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, confirmOf: confirmOf, jobItems: jobItems, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, confirmOf: confirmOf, jobItems: jobItems, orderJobs: orderJobs, jobOrder: jobOrder, gateOf: gateOf, orderState: orderState, orderFaults: orderFaults, upstreamOf: upstreamOf, GATE_METRICS: GATE_METRICS, rowActs: rowActs, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,

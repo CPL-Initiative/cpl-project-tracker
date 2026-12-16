@@ -1037,7 +1037,11 @@ def build(root=ROOT, allow_all_merges=False):
 
     # Issuer-published skills: joined like everything else, on (issuer, exam
     # code) first and (issuer, core name) second.
-    skills_attached = 0
+    # The count is the catalog rows that carry skills, each once: two entries
+    # in the skills file can name one credential (CCNA and "CCNA Certification",
+    # Certified Ethical Hacker and its "(CEH)" form), and counting entries read
+    # 223 where 221 rows held skills (Sam, 2026-12-16).
+    skilled = {}
     for sk in skills.get("credentials", []):
         if not sk.get("verified") or not sk.get("skills"):
             continue
@@ -1051,7 +1055,8 @@ def build(root=ROOT, allow_all_merges=False):
         hit["skills"] = {"kind": sk.get("skills_kind"), "exam_version": sk.get("exam_version"),
                          "domains": sk["skills"], "source_url": sk.get("source_url"),
                          "harvested_on": skills.get("_harvested_on")}
-        skills_attached += 1
+        skilled[id(hit)] = hit
+    skills_attached = len(skilled)
 
     # Credential Engine's most-referenced credentials: the Registry's CTID and
     # CTDL terms ride on the catalog row they are, joined on the core name and
@@ -1213,6 +1218,7 @@ def build(root=ROOT, allow_all_merges=False):
             "in_map": sum(r["map_status"] != "not in MAP" for r in rows),
             "articulated": sum(r["map_status"] == "articulated" for r in rows),
             "with_issuer_skills": skills_attached,
+            "in_map_with_issuer_skills": sum(bool(r.get("skills")) and r["map_status"] != "not in MAP" for r in rows),
             "wide_rows_joined_to_map": wide_joined,
             "ce_top50_hand_joined": hand_joined,
             "ce_top50_hand_kept_out": hand_kept_out,

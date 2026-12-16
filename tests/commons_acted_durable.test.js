@@ -132,11 +132,18 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
 
   // (A5) the general guard, on this boot
   function guard(x, label) {
-    const D = FIX["kb/ccr_doubt.json"], byJob = {};
+    const D = FIX["kb/ccr_doubt.json"], byJob = {}, bad = [];
     J("kb/reference/rulings_waiting.json").rulings.forEach((e) => { (byJob[e.job] = byJob[e.job] || []).push(e.date); });
     (D.settled || []).forEach((s) => { (byJob.doubt = byJob.doubt || []).push(s.at); });
-    ((x.w.CPL_COMMONS_FRONT.cardActs ? x.w.CPL_COMMONS_FRONT.cardActs("exhibit") : [])).forEach((a) => { (byJob.exhibit = byJob.exhibit || []).push(a.date); });
-    const bad = [];
+    /* A row draws its own acts only (Sam, 2026-12-16): the exhibit row reads the exhibit job's saves, never the acts of
+       the other job on its card (nosubj). The card's marker still gathers both. */
+    x.w.CPL_COMMONS_FRONT.jobActs({ key: "exhibit" }).forEach((a) => { (byJob.exhibit = byJob.exhibit || []).push(a.date); });
+    if (!byJob.exhibit && x.w.CPL_COMMONS_FRONT.cardActs("exhibit").length) {
+      const ex = job(x, "exhibit");
+      if (ex && ex.querySelector(".cmf-job-acted")) bad.push("job exhibit shows an act that is not its own: " + lead(ex.querySelector(".cmf-job-acted")));
+      const k = "exhibit";
+      if (card(x, k) && lead(cardActed(x, k)).indexOf("Acted on this ") !== 0) bad.push("card exhibit has no marker");
+    }
     Object.keys(byJob).forEach((j) => {
       const d = actDay(byJob[j].sort().pop()), want = "Acted on this " + d + ":";
       const li = job(x, j);

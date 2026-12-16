@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-16T02:59:21.073034+00:00",
+  "scraped_at": "2026-12-16T21:06:37.243530+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34364,
+    "jst": 34496,
     "star_colleges": 85
   },
   "computed_star_colleges": 85,
@@ -47,7 +47,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 627,
+      "jst": 633,
       "star": true
     },
     "Norco College": {
@@ -82,7 +82,7 @@
     },
     "De Anza College": {
       "vets": 273,
-      "jst": 1004,
+      "jst": 1009,
       "star": true
     },
     "El Camino College": {
@@ -127,7 +127,7 @@
     },
     "Modesto Junior College": {
       "vets": 223,
-      "jst": 171,
+      "jst": 173,
       "star": true
     },
     "Barstow Community College": {
@@ -149,6 +149,11 @@
       "vets": 249,
       "jst": 387,
       "star": true
+    },
+    "Santa Monica College": {
+      "vets": 631,
+      "jst": 265,
+      "star": false
     },
     "Los Angeles Valley College": {
       "vets": 213,
@@ -197,7 +202,7 @@
     },
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 217,
+      "jst": 219,
       "star": true
     },
     "Los Angeles Trade Technical College": {
@@ -210,14 +215,9 @@
       "jst": 197,
       "star": false
     },
-    "Santa Monica College": {
-      "vets": 631,
-      "jst": 150,
-      "star": false
-    },
     "Clovis Community College": {
       "vets": 135,
-      "jst": 201,
+      "jst": 202,
       "star": true
     },
     "Shasta College": {
@@ -442,7 +442,7 @@
     },
     "Los Medanos College": {
       "vets": 154,
-      "jst": 264,
+      "jst": 265,
       "star": true
     },
     "Cañada College": {
@@ -570,13 +570,13 @@
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
+    "California State University Los Angeles": {
+      "vets": 0,
       "jst": 0,
       "star": false
     },
@@ -585,8 +585,8 @@
       "jst": 0,
       "star": false
     },
-    "California State University Los Angeles": {
-      "vets": 0,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     }

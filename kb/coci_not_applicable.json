@@ -27,11 +27,11 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"85597d21442210ff937e2bacd24669a6bd8413a882f58375af12e759b2b93dd2"
+"sha256":"be405c604740c9407ea411105d59880fac9fcd784d9dc1876d1423546a4bd694"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"8c05a3c7f5d5bec51b61c0b5fdcb7d3c37dad0eae1cda005d4ca70661ce42967"
+"sha256":"63c13ba971a4be06839cf606a68776986f0458fe84cc597ac3b7c026f830eb7b"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
