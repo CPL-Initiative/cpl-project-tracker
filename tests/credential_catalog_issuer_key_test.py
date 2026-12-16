@@ -204,7 +204,9 @@ class JoinCheck(unittest.TestCase):
 
 class RetiredKeys(unittest.TestCase):
     """Stale kb/credentials.json keys move to kb/credentials_retired.json, records intact: 23 on Dec 2 (S766), and 9
-    on Dec 11 (S793) when the daily export stopped naming them (six were old spellings whose new titles are keyed)."""
+    on Dec 11 (S793) when the daily export stopped naming them (six were old spellings whose new titles are keyed), and 5
+    on Dec 16 (S820) that the pair re-point of Dec 15 emptied: each one's only exhibit moved to its Industry Certification
+    canonical."""
 
     def test_keys_are_the_reference_titles(self):
         creds = load("kb/credentials.json")
@@ -214,11 +216,11 @@ class RetiredKeys(unittest.TestCase):
 
     def test_retired_file(self):
         ret = load("kb/credentials_retired.json")
-        self.assertEqual(len(ret), 32)
+        self.assertEqual(len(ret), 37)
         by_day = {}
         for v in ret.values():
             by_day[v["retired_on"]] = by_day.get(v["retired_on"], 0) + 1
-        self.assertEqual(by_day, {"2026-12-02": 23, "2026-12-11": 9})
+        self.assertEqual(by_day, {"2026-12-02": 23, "2026-12-11": 9, "2026-12-16": 5})
         creds = load("kb/credentials.json")
         # A retired key stays out of the reference unless a ruled rename since made it a title again (S776 moved
         # "Automotive Maintenance & Light Repair" onto "Automotive Maintenance and Light Repair"): then some earlier
@@ -229,7 +231,7 @@ class RetiredKeys(unittest.TestCase):
         for t, v in ret.items():
             if t in creds:
                 self.assertIn(t, renamed_onto, "%r is live again and no rename names it" % t)
-            self.assertIn(v["retired_on"], ("2026-12-02", "2026-12-11"))
+            self.assertIn(v["retired_on"], ("2026-12-02", "2026-12-11", "2026-12-16"))
             self.assertTrue(v["records"])
         reviewed = sum(1 for v in ret.values() if v["retired_on"] == "2026-12-02" and "map@rccd.edu" in json.dumps(v["records"]))
         self.assertEqual(reviewed, 16)
