@@ -1,0 +1,56 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql (S819): map_coordinator_summary() returns map_college_id and entity_kind beside its booleans, so the funding page matches MAP's rows to its own by MAP's institution id and keeps the name as a fallback (Sam, 2026-12-16).",
+ "migration": "kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql",
+ "rollback": "kb/migrations/2026-12-16_s819_coordinator_summary_map_id_rollback.sql",
+ "test": "tests/map_coordinator_summary_map_id_migration.test.js",
+ "object": "function public.map_coordinator_summary()",
+ "shape": "drop and create in one transaction (a return type cannot change in place); STABLE, SECURITY DEFINER, search_path public; two columns appended (map_college_id integer, entity_kind text); the eight existing columns and their expressions unchanged",
+ "writes_rows": 0,
+ "approval": "Sam, 2026-12-16, relayed by the S819 conductor",
+ "grants": {
+  "live_read": {
+   "at": "2026-12-16",
+   "by": "S819 conductor, Supabase execute_sql (routine_privileges)",
+   "execute_held_by": [
+    "postgres",
+    "anon",
+    "authenticated",
+    "service_role"
+   ],
+   "public_holds_execute": false
+  },
+  "restated": "revoke all from public; grant execute to anon, authenticated, service_role. A new function grants EXECUTE to PUBLIC at creation, so the revoke puts PUBLIC back where the live read found it (not held); the three named grants are the three the live read found; postgres holds it as the owner that creates it.",
+  "live_check_before_apply": "read again if the apply is later than 2026-12-16: select r.rolname, has_function_privilege(r.rolname, 'public.map_coordinator_summary()', 'execute') from pg_roles r where r.rolname in ('anon','authenticated','service_role');"
+ },
+ "pre_read": {
+  "at": "2026-12-16",
+  "by": "S819 conductor, Supabase execute_sql",
+  "returns": "college, has_coordinator, has_primary_contact, has_landing_page, last_synced, has_cpl_assistant, has_nc_cpl_lead, nc_lead_title_near",
+  "map_college_contacts_has_id_column": false,
+  "map_landing_contacts_has": "map_college_id, slug, college, contact_title"
+ },
+ "apply": {
+  "status": "NOT APPLIED. kb/migrations/.apply is not pointed at this file: another S819 migration holds the pointer.",
+  "step": "after this PR merges and the pointer is free, a one-line PR sets kb/migrations/.apply to file=kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql and name=s819_coordinator_summary_map_id; supabase-migrate.yml applies it from main",
+  "merge_order": "safe either way: the page reads a row without map_college_id by name"
+ },
+ "before_select": "select pg_get_function_result('public.map_coordinator_summary()'::regprocedure); -- eight columns, ending nc_lead_title_near boolean",
+ "after_selects": [
+  "select pg_get_function_result('public.map_coordinator_summary()'::regprocedure); -- ten columns, ending map_college_id integer, entity_kind text",
+  "select college, map_college_id, entity_kind, has_nc_cpl_lead, has_landing_page from public.map_coordinator_summary() where college ilike 'North Orange%' or college ilike 'San Diego College of Continuing%' or college ilike 'Calbright%' or college ilike 'Mt. San Antonio%' order by college; -- expect 121 on both North Orange rows, 119 on both San Diego rows, 24 on Calbright College Non-Credit, null on Calbright College Credit, 86 on Mt. San Antonio College",
+  "select count(*) filter (where map_college_id is null) as no_id, count(*) as rows from public.map_coordinator_summary(); -- record both; each no_id name is one the identity crosswalk does not hold",
+  "select r.rolname, has_function_privilege(r.rolname, 'public.map_coordinator_summary()', 'execute') from pg_roles r where r.rolname in ('anon','authenticated','service_role'); -- all three true"
+ ],
+ "undo": "run the rollback file: the function returns to its eight columns with the same grants. No row is written by either file.",
+ "sync_change": {
+  "status": "NOT BUILT: it cannot be tested from a session (an unconfirmed column name makes MAP refuse the whole report).",
+  "why": "The id this migration returns is resolved in the database from MAP's college name through map_colleges and its variants. MAP's own id on the contact row would survive a rename with no crosswalk edit.",
+  "steps": [
+   "probe View_CollegeContacts_APIDataset for an id column (value-signature probe, as map/probe_users_schema.py does for the users report): the users report calls it CollegeId",
+   "if it exists: add (\"CollegeId\", \"map_college_id\") to CONTACTS_FIELD_MAP in map/sync_map_users.py; if not, ask ITPI to add it to the College Contacts report",
+   "alter table public.map_college_contacts add column if not exists map_college_id integer; map_contacts_replace(p_rows) carries it",
+   "map_coordinator_summary(): coalesce(c.map_college_id, m.college_id) as map_college_id"
+  ]
+ },
+ "page_side": "PR #4924 (cpl_funding.js reads map_college_id first and the name as the fallback; tests/cpl_funding_map_row_landing.test.js). Either PR may merge first."
+}
