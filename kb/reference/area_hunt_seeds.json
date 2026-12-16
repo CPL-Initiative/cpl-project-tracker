@@ -6967,18 +6967,18 @@
    "kind": "capture_not_landed",
    "college": null,
    "source": "kb/program_requirements_wave/s812a.md, s812b.md, s812c.md and s813a.md, each on its own branch (claude/harvest-wave-s812a, -s812b, -s812c, -s813a; runs 49482856651, 49505324059, 49523398771, 49549293914; extract 0, $0 spent); python3 scripts/programs_ready_to_read.py on main, 2026-12-16",
-   "reason": "The four curriQunet capture-only waves of Dec 15 list 129 entries that would extract (s812a 48, s812b 11, s812c 4, s813a 66), priced at $12.90, and none is on main: no PR names a wave branch. The census on main counts only captures main holds, so it reads 3 programs ready to read against a floor of 25 and tail mode sends no paid read. Santa Ana College alone lists 62. Whether the 129 are programs with no record, or programs the 446 records landed on Dec 16 (#4899) already cover, is not recorded. It leaves when the captures land on main and the next census counts them, or a read of the wave files shows they add nothing.",
+   "reason": "The four curriQunet capture-only waves of Dec 15 list 129 entries that would extract (s812a 48, s812b 11, s812c 4, s813a 66), priced at $12.90, and none is on main: no PR names a wave branch. The census on main counts only captures main holds, so it reads 3 programs ready to read against a floor of 25 and tail mode sends no paid read. Santa Ana College alone lists 62. Whether the 129 are programs with no record, or programs the 446 records landed on Dec 16 (#4899) already cover, is not recorded. It leaves when the captures land on main and the next census counts them, or a read of the wave files shows they add nothing. Update, the 09:12Z firing of 2026-12-16 (S821n): the four waves' 27 capture_preview.json files are read against main's filed records and the census of 08:20Z. They list 127 entries, not 129 (s813a lists 64: Santa Ana 62, College of Alameda 2). 65 have a filed record that passes: rereads, which tail mode does not send. 43 have a filed record that does not pass on file and none of the 43 is in the census gap (Berkeley City 24, Allan Hancock 10, Santa Ana 5, Cuesta 2, College of Alameda 1, San Diego Miramar 1): rereads too. 19 have no filed record. Of those, 10 found a page with coverage above 0 that the census still counts as page not found: Fresno City 13639, 21216, 21225, 21243 and 33532 (each 100%), Allan Hancock 45970 Barbering (100%; blocked, per the lane), Santa Ana 32396 (80%), Norco 30056 (56%), Chaffey 36629 (42%) and 46302 (33%). The other 9 read coverage 0 (7 have no closed list). So landing the wave branches would add nothing: the census reads sources.json and capture.json, and takes a preview only where no capture.json exists (kb/_harvest_gap_census.py, read_college_dir). With the 3 ready today, the 10 would make 13, under the floor of 25, so no paid read was sent. It leaves when a filing capture at Fresno City, Santa Ana, Norco and Chaffey puts the found pages in sources.json (the Thursday rotation can take Fresno City first), or the census learns to count a newer preview's found pages.",
    "examples": [
-    "Santa Ana College: 62 would extract ($6.20), 374 of 374 pages answered (s813a)",
-    "Berkeley City College: 24 would extract ($2.40) (s812a)",
-    "Allan Hancock College 11 and Cuesta College 9 (s812a); Fresno City College 5 and Gavilan College 4 (s812b)"
+    "Fresno City College: five certificates with no record, each page found at 100% coverage (13639 Child Development, 21216 Networking/Computer Technician, 21225 Computer Aided Drafting and Design, 21243 Paralegal Studies, 33532 Clinical Medical Assistant; s812b, run 49505324059)",
+    "Santa Ana College: 62 listed, 53 with a passing filed record; 32396 Computer Science A.S.-T has no record and a page at 80% coverage (s813a)",
+    "Berkeley City College: all 24 listed hold a filed record and none is in the census gap (s812a)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-17",
+   "recheck_on": "2026-12-18",
    "owner": "Sky (Programs)",
    "frees": {
-    "n": 129,
-    "what": "captured program pages no extraction has read"
+    "n": 9,
+    "what": "programs with no record whose page a capture-only wave found (Fresno City 5, Chaffey 2, Norco 1, Santa Ana 1)"
    },
    "actions": [
     "Paste a URL",
@@ -6987,7 +6987,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))"
+   "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
+   "recheck_note": "S821n, 2026-12-16 (the 09:12Z firing): read, not landed. 127 listed: 108 rereads of filed records, 19 with no record, 10 of those with a found page (9 readable, Barbering blocked). Recheck at the Thursday rotation's first firing (Dec 18 06:12Z)."
   },
   {
    "area": "exhibits",
