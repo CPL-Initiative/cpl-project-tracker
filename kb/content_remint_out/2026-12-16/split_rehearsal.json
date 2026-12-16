@@ -1,0 +1,4175 @@
+{
+ "_about": "The split of every C row, rehearsed in memory. A rehearsal id is reserved nowhere and no record is written; an apply allocates again.",
+ "date": "2026-12-16",
+ "dry_run": true,
+ "splits": {
+  "AGAS M1082": {
+   "title": "Advanced Livestock Selection and Carcass Evaluation",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "AGAS M1082",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Livestock Selection and Evaluation",
+     "members": [
+      [
+       "Bakersfield College",
+       "ANSC B11"
+      ],
+      [
+       "Reedley College",
+       "AS 6"
+      ],
+      [
+       "College of the Sequoias",
+       "ASCI 2"
+      ],
+      [
+       "Mt. San Antonio College",
+       "ASCI 34"
+      ],
+      [
+       "Madera College",
+       "AS 6"
+      ],
+      [
+       "Victor Valley College",
+       "AGNR 107"
+      ],
+      [
+       "Modesto Junior College",
+       "ANSC 210"
+      ],
+      [
+       "Modesto Junior College",
+       "ANSC 212"
+      ]
+     ],
+     "confidence": 39.6
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "AGAS M1022",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Poultry Breeding & Selection",
+     "members": [
+      [
+       "Modesto Junior College",
+       "ANSC 236"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "AGAS M1023",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Livestock Evaluation",
+     "members": [
+      [
+       "San Joaquin Delta College",
+       "ASCI 11A"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ARCH M1054": {
+   "title": "Architectural Rendering and Visual Communication",
+   "eligible": 11,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ARCH M1054",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Architectural Rendering",
+     "members": [
+      [
+       "East Los Angeles College",
+       "ARC 221"
+      ],
+      [
+       "Los Angeles Pierce College",
+       "ARC 221"
+      ],
+      [
+       "Southwestern College",
+       "ARCH 112"
+      ],
+      [
+       "Mt. San Antonio College",
+       "ARCH 221"
+      ],
+      [
+       "West Valley College",
+       "ARCH 52"
+      ],
+      [
+       "San Bernardino Valley College",
+       "ARCH 103"
+      ],
+      [
+       "Saddleback College",
+       "ARCH 44"
+      ],
+      [
+       "Norco College",
+       "ARE 26"
+      ],
+      [
+       "Southwestern College",
+       "ARCH 114"
+      ],
+      [
+       "El Camino College",
+       "ARCH 172"
+      ]
+     ],
+     "confidence": 28.2
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ARCH M1176",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Architectural Rendering",
+     "members": [
+      [
+       "Los Angeles Valley College",
+       "ARC 221"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "AUTO M1049": {
+   "title": "Alternative Fuels (F1/H1)",
+   "eligible": 13,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "AUTO M1049",
+     "how": "keeps the id",
+     "why": "the largest outline group; 6 members with no outline text stay with it",
+     "title": "Alternative Fuels",
+     "members": [
+      [
+       "American River College",
+       "AT 316"
+      ],
+      [
+       "American River College",
+       "AT 341"
+      ],
+      [
+       "Santa Ana College",
+       "AUTO 340"
+      ],
+      [
+       "Palomar College",
+       "DMT 115"
+      ],
+      [
+       "Santa Ana College",
+       "AUTO 287"
+      ],
+      [
+       "Long Beach City College",
+       "AUTO 292"
+      ],
+      [
+       "Cypress College",
+       "AT 280 C"
+      ],
+      [
+       "Los Medanos College",
+       "AUTO 140"
+      ],
+      [
+       "Pasadena City College",
+       "AUTO 228B"
+      ]
+     ],
+     "confidence": 21.8
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "AUTO M1322",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Alternative Fuels Technician",
+     "members": [
+      [
+       "Los Angeles Pierce College",
+       "A S T 53"
+      ],
+      [
+       "Los Angeles Trade Technical College",
+       "DIESLTK 301"
+      ],
+      [
+       "Rio Hondo College",
+       "AUTO 144"
+      ]
+     ],
+     "confidence": 31.4
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "AUTO M1323",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Heavy/Medium Duty Truck Alternative Fuels",
+     "members": [
+      [
+       "San Bernardino Valley College",
+       "HMDT 34"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "AUTO M1107": {
+   "title": "Automotive Engines",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "AUTO M1107",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Automotive Engines",
+     "members": [
+      [
+       "Chabot College",
+       "ATEC 1"
+      ],
+      [
+       "Los Angeles Pierce College",
+       "A S T 1"
+      ],
+      [
+       "Saddleback College",
+       "AUTO 104B"
+      ],
+      [
+       "Saddleback College",
+       "AUTO 104A"
+      ],
+      [
+       "Santa Barbara City College",
+       "AUTO 140"
+      ],
+      [
+       "Cerritos College",
+       "AUTO 111"
+      ],
+      [
+       "Chabot College",
+       "APAU 9747"
+      ],
+      [
+       "Mendocino College",
+       "AUT 140"
+      ],
+      [
+       "Merced College",
+       "AUTO 61"
+      ]
+     ],
+     "confidence": 30.6
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "AUTO M1324",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Automotive Engines",
+     "members": [
+      [
+       "Cerritos College",
+       "AUTO 110"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "BUSI M1203": {
+   "title": "Social Media for Business",
+   "eligible": 7,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "BUSI M1203",
+     "how": "keeps the id",
+     "why": "the largest outline group; 2 members with no outline text stay with it",
+     "title": "Social Media for Business",
+     "members": [
+      [
+       "College of Marin",
+       "BUS 161"
+      ],
+      [
+       "Orange Coast College",
+       "BUS A101"
+      ],
+      [
+       "Palomar College",
+       "BUS 152"
+      ],
+      [
+       "San Diego Mesa College",
+       "BUSE 127"
+      ],
+      [
+       "Cabrillo College",
+       "CABT 108"
+      ],
+      [
+       "MiraCosta College",
+       "CSIT 155"
+      ]
+     ],
+     "confidence": 29.4
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "BUSI M1523",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Social Media For Business",
+     "members": [
+      [
+       "Los Angeles Southwest College",
+       "CAOT 150"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "BUSI M1330": {
+   "title": "Human Relations in Organizations",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "6 of 6 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "BUSI M1330",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Human Relations in Organizations",
+     "members": [
+      [
+       "Columbia College",
+       "BUSAD 24"
+      ],
+      [
+       "Compton College",
+       "BUS 122"
+      ],
+      [
+       "El Camino College",
+       "BUS 22"
+      ],
+      [
+       "Fullerton College",
+       "BUS 266 F"
+      ]
+     ],
+     "confidence": 40.3
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "BUSI M1524",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Human Relations in Organizations",
+     "members": [
+      [
+       "El Camino College",
+       "BUS 122"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "BUSI M1525",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Human Relations in Organizations",
+     "members": [
+      [
+       "Las Positas College",
+       "BUSN 48"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "BUSI M1526",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Human Relations in Organizations",
+     "members": [
+      [
+       "Santa Rosa Junior College",
+       "BAD 52"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 5",
+     "keeps_id": false,
+     "rehearsal_id": "BUSI M1527",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Human Relations In Organizations",
+     "members": [
+      [
+       "Southwestern College",
+       "BUS 152"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 6",
+     "keeps_id": false,
+     "rehearsal_id": "BUSI M1528",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Human Behavior in Organizations",
+     "members": [
+      [
+       "San Joaquin Delta College",
+       "BUS 37"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "CDEV M1180": {
+   "title": "Care of Infants and Toddlers: Curriculum and Environments",
+   "eligible": 11,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "CDEV M1180",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "Care of Infants and Toddlers: Curriculum and Environments",
+     "members": [
+      [
+       "Solano Community College",
+       "CDFS 76"
+      ],
+      [
+       "College of the Sequoias",
+       "CHLD 139"
+      ],
+      [
+       "Merritt College",
+       "CHDEV 056B"
+      ],
+      [
+       "Los Medanos College",
+       "ECE 41"
+      ],
+      [
+       "Southwestern College",
+       "CD 172"
+      ],
+      [
+       "Cabrillo College",
+       "ECE 139C"
+      ],
+      [
+       "Cabrillo College",
+       "ECE 134C"
+      ],
+      [
+       "Modesto Junior College",
+       "CLDDV 122"
+      ],
+      [
+       "Las Positas College",
+       "ECE 87"
+      ],
+      [
+       "Glendale Community College",
+       "CHLDV 147"
+      ]
+     ],
+     "confidence": 24.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "CDEV M1294",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Parenting Infants & Toddlers",
+     "members": [
+      [
+       "College of the Desert",
+       "CDE 226A"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "CNSM M1003": {
+   "title": "Analysis of Construction Drawings and Specifications",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "3 of 4 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "CNSM M1003",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Analysis of Construction Drawings and Specifications",
+     "members": [
+      [
+       "Santiago Canyon College",
+       "PBLC 140"
+      ],
+      [
+       "San Diego City College",
+       "AIRE 122"
+      ],
+      [
+       "Mt. San Antonio College",
+       "ECT 67"
+      ],
+      [
+       "Gavilan College",
+       "CMGT 104"
+      ],
+      [
+       "Pasadena City College",
+       "DT 150"
+      ],
+      [
+       "Barstow Community College",
+       "IMMT 66"
+      ]
+     ],
+     "confidence": 17.9
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "CNSM M1042",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Analysis of Construction Drawings and Specifications",
+     "members": [
+      [
+       "Butte College",
+       "CNST 21"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "CNSM M1043",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Construction Drawings & Graphics",
+     "members": [
+      [
+       "Chabot College",
+       "CMGT 12"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "CNSM M1044",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Reading Technical Drawings",
+     "members": [
+      [
+       "Cerro Coso Community College",
+       "DRFT C108"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "CNST M1042": {
+   "title": "Introduction to Construction",
+   "eligible": 6,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "3 of 4 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "CNST M1042",
+     "how": "keeps the id",
+     "why": "the largest outline group; 1 member with no outline text stays with it",
+     "title": "Introduction to Construction",
+     "members": [
+      [
+       "Bakersfield College",
+       "CNST B1"
+      ],
+      [
+       "Orange Coast College",
+       "CNST A170"
+      ],
+      [
+       "Victor Valley College",
+       "CT 90"
+      ]
+     ],
+     "confidence": 12.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "CNST M1188",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Construction",
+     "members": [
+      [
+       "Butte College",
+       "CNST 1"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "CNST M1189",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Construction",
+     "members": [
+      [
+       "Fresno City College",
+       "CONS 149"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "CNST M1190",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Construction",
+     "members": [
+      [
+       "Norco College",
+       "CON 60"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "CNST M1072": {
+   "title": "Stair Building and Framing",
+   "eligible": 15,
+   "split_confidence": 21.0,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "the split's confidence is 21.0, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "CNST M1072",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "Roof Framing",
+     "members": [
+      [
+       "Laney College",
+       "CARP 231"
+      ],
+      [
+       "Santa Barbara City College",
+       "CT 113"
+      ],
+      [
+       "Norco College",
+       "CRP 423C"
+      ],
+      [
+       "Santiago Canyon College",
+       "ACA 023C"
+      ],
+      [
+       "Norco College",
+       "CRP 422E"
+      ],
+      [
+       "Santiago Canyon College",
+       "ACA 022E"
+      ],
+      [
+       "Long Beach City College",
+       "CONST 235"
+      ],
+      [
+       "American River College",
+       "CARPT 170"
+      ],
+      [
+       "El Camino College",
+       "CTEC 131"
+      ],
+      [
+       "Rio Hondo College",
+       "CARP 050N"
+      ],
+      [
+       "El Camino College",
+       "CTEC 132"
+      ],
+      [
+       "El Camino College",
+       "CTEC 120"
+      ]
+     ],
+     "confidence": 33.6
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "CNST M1191",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Stair Building",
+     "members": [
+      [
+       "Laney College",
+       "CARP 230"
+      ],
+      [
+       "Orange Coast College",
+       "CNST A112"
+      ],
+      [
+       "American River College",
+       "CARPT 180"
+      ]
+     ],
+     "confidence": 21.0
+    }
+   ]
+  },
+  "COMP M1085": {
+   "title": "History of Games and Play",
+   "eligible": 12,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "COMP M1085",
+     "how": "keeps the id",
+     "why": "the largest outline group; 6 members with no outline text stay with it",
+     "title": "History of Video Games",
+     "members": [
+      [
+       "Saddleback College",
+       "GD 51"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "CS 40"
+      ],
+      [
+       "San Diego Mesa College",
+       "MULT 148"
+      ],
+      [
+       "Norco College",
+       "GAM 2"
+      ],
+      [
+       "Orange Coast College",
+       "FILM A107"
+      ],
+      [
+       "College of the Desert",
+       "DDP 160"
+      ],
+      [
+       "Santa Monica College",
+       "DMPOST 21"
+      ],
+      [
+       "Pasadena City College",
+       "DMA 4"
+      ],
+      [
+       "Ohlone College",
+       "DAID 102"
+      ],
+      [
+       "Cañada College",
+       "MART 442"
+      ],
+      [
+       "Fullerton College",
+       "CISG 103 F"
+      ]
+     ],
+     "confidence": 29.1
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "COMP M1117",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Business of Video Games",
+     "members": [
+      [
+       "Norco College",
+       "GAM 1"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "CULN M1118": {
+   "title": "Small Business and Catering Management",
+   "eligible": 12,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "CULN M1118",
+     "how": "keeps the id",
+     "why": "the largest outline group; 1 member with no outline text stays with it",
+     "title": "Catering and Events Management",
+     "members": [
+      [
+       "Monterey Peninsula College",
+       "HOSP 60"
+      ],
+      [
+       "Saddleback College",
+       "HRM 152"
+      ],
+      [
+       "Allan Hancock College",
+       "CA 129"
+      ],
+      [
+       "Allan Hancock College",
+       "HOSP 129"
+      ],
+      [
+       "San Bernardino Valley College",
+       "CULART 80"
+      ],
+      [
+       "Orange Coast College",
+       "HTT A278"
+      ],
+      [
+       "Bakersfield College",
+       "FDSV B55T"
+      ],
+      [
+       "Bakersfield College",
+       "CULN B24"
+      ],
+      [
+       "Mission College",
+       "FDR 105"
+      ],
+      [
+       "Diablo Valley College",
+       "CULN 224"
+      ]
+     ],
+     "confidence": 24.7
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "CULN M1213",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Catering and Production Cooking",
+     "members": [
+      [
+       "College of the Desert",
+       "CART  42"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "CULN M1214",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Winery Special Events",
+     "members": [
+      [
+       "San Joaquin Delta College",
+       "CUL ART 93"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "DENT M1036": {
+   "title": "Clinical Dental Hygiene #2",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "DENT M1036",
+     "how": "keeps the id",
+     "why": "the largest outline group; 2 members with no outline text stay with it",
+     "title": "Clinical Dental Hygiene II",
+     "members": [
+      [
+       "Cabrillo College",
+       "DH 181"
+      ],
+      [
+       "Cerritos College",
+       "DH 325C"
+      ],
+      [
+       "Diablo Valley College",
+       "DENHY 122B"
+      ],
+      [
+       "Fresno City College",
+       "DH 5B"
+      ],
+      [
+       "Fresno City College",
+       "DH 714"
+      ],
+      [
+       "West Los Angeles College",
+       "DEN HY 351"
+      ],
+      [
+       "Foothill College",
+       "D H 320B"
+      ],
+      [
+       "Moreno Valley College",
+       "DEH 20B"
+      ]
+     ],
+     "confidence": 32.9
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "DENT M1143",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Clinical Dental Hygiene II",
+     "members": [
+      [
+       "Sacramento City College",
+       "DHYG 121"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "DIES M1042": {
+   "title": "Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "DIES M1042",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Transit Vehicle Heating, Ventilation, Air Conditioning",
+     "members": [
+      [
+       "Palomar College",
+       "AT 165"
+      ],
+      [
+       "Monterey Peninsula College",
+       "AUTO 162"
+      ],
+      [
+       "Los Angeles Trade Technical College",
+       "DIESLTK 122C"
+      ],
+      [
+       "Santa Ana College",
+       "DSL 208"
+      ],
+      [
+       "Santa Ana College",
+       "DETT 208"
+      ],
+      [
+       "Rio Hondo College",
+       "HET 240"
+      ],
+      [
+       "Merced College",
+       "INDT 51"
+      ]
+     ],
+     "confidence": 22.0
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "DIES M1049",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics",
+     "members": [
+      [
+       "Fresno City College",
+       "ATGM 57"
+      ],
+      [
+       "Fresno City College",
+       "AUTOT 57"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "DIES M1050",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Heating, Ventilation, and Air Conditioning",
+     "members": [
+      [
+       "Santa Ana College",
+       "DETT 171"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "DRAF M1055": {
+   "title": "Machine Design Applications Using Solid Modeling",
+   "eligible": 15,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "DRAF M1055",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "Solid Modeling",
+     "members": [
+      [
+       "Cabrillo College",
+       "ENGR 26"
+      ],
+      [
+       "Cuyamaca College",
+       "ENGR 125"
+      ],
+      [
+       "Cuyamaca College",
+       "CADD 125"
+      ],
+      [
+       "Cuyamaca College",
+       "CADD 129"
+      ],
+      [
+       "Cuyamaca College",
+       "ENGR 129"
+      ],
+      [
+       "Fresno City College",
+       "CADD 16"
+      ],
+      [
+       "Antelope Valley College",
+       "AM 135B"
+      ],
+      [
+       "Santa Ana College",
+       "MNFG 103"
+      ],
+      [
+       "Santa Ana College",
+       "ENGR 103"
+      ],
+      [
+       "MiraCosta College",
+       "DESN 203"
+      ],
+      [
+       "Modesto Junior College",
+       "ENGTC 310"
+      ],
+      [
+       "Ventura College",
+       "DRFT V42"
+      ],
+      [
+       "Santa Barbara City College",
+       "DRFT 148"
+      ],
+      [
+       "Cerritos College",
+       "ENGT 153"
+      ]
+     ],
+     "confidence": 25.1
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "DRAF M1095",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "3D Printing & Solid Modeling",
+     "members": [
+      [
+       "City College of San Francisco",
+       "CAD 99A"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "EDUC M1028": {
+   "title": "Introduction to Special Education",
+   "eligible": 8,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "EDUC M1028",
+     "how": "keeps the id",
+     "why": "the largest outline group; 2 members with no outline text stay with it",
+     "title": "Introduction to Special Education",
+     "members": [
+      [
+       "Antelope Valley College",
+       "ED 141"
+      ],
+      [
+       "Coastline Community College",
+       "EDUC C210"
+      ],
+      [
+       "Golden West College",
+       "EDUC G210"
+      ],
+      [
+       "Los Angeles Pierce College",
+       "EDUC 200"
+      ],
+      [
+       "Rio Hondo College",
+       "CD 226"
+      ],
+      [
+       "Fullerton College",
+       "CDES 204 F"
+      ],
+      [
+       "Reedley College",
+       "EDUC 6"
+      ]
+     ],
+     "confidence": 28.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "EDUC M1069",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Special Education",
+     "members": [
+      [
+       "Fresno City College",
+       "EDUC 6"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ELET M1071": {
+   "title": "Introduction to Microcontrollers and Embedded Design",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ELET M1071",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Microcontroller Systems",
+     "members": [
+      [
+       "Mission College",
+       "MTT 32"
+      ],
+      [
+       "Mt. San Antonio College",
+       "ELEC 74"
+      ],
+      [
+       "Irvine Valley College",
+       "ET 122A"
+      ],
+      [
+       "Orange Coast College",
+       "ELEC A223"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "ELEC 54C"
+      ],
+      [
+       "Pasadena City College",
+       "ELTN 117"
+      ],
+      [
+       "Sierra College",
+       "MECH 90"
+      ],
+      [
+       "Cypress College",
+       "ENGT 103 C"
+      ]
+     ],
+     "confidence": 27.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ELET M1094",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Embedded Systems Development",
+     "members": [
+      [
+       "Butte College",
+       "ENGR 11"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ENGL M1053": {
+   "title": "African American Literature - Honors",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ENGL M1053",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "African American History - Honors",
+     "members": [
+      [
+       "Antelope Valley College",
+       "ENGL 253H"
+      ],
+      [
+       "West Valley College",
+       "ENGL 012H"
+      ],
+      [
+       "West Valley College",
+       "ETHN 012H"
+      ],
+      [
+       "American River College",
+       "ENGLT 486"
+      ],
+      [
+       "Mt. San Jacinto College",
+       "LIT 260H"
+      ],
+      [
+       "Mission College",
+       "HIS 044H"
+      ],
+      [
+       "Mission College",
+       "ETH 044H"
+      ],
+      [
+       "Fullerton College",
+       "ETHS 130HF"
+      ],
+      [
+       "Fullerton College",
+       "ETHS 129HF"
+      ]
+     ],
+     "confidence": 21.7
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ENGL M1446",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "The African-American in U.S. History from Civil Rights to Present-Honors",
+     "members": [
+      [
+       "Santa Barbara City College",
+       "BLST 102H"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ENVR M1007": {
+   "title": "Conservation of Natural Resources",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ENVR M1007",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "Conservation of Natural Resources",
+     "members": [
+      [
+       "Bakersfield College",
+       "FORE B9"
+      ],
+      [
+       "Gavilan College",
+       "ECOL 1"
+      ],
+      [
+       "Reedley College",
+       "FOR 7"
+      ],
+      [
+       "Madera College",
+       "NR 7"
+      ],
+      [
+       "Sierra College",
+       "ESS 10"
+      ],
+      [
+       "Ventura College",
+       "ESRM V14"
+      ],
+      [
+       "Ventura College",
+       "AG V54A"
+      ],
+      [
+       "College of the Siskiyous",
+       "NR 1002"
+      ]
+     ],
+     "confidence": 28.2
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ENVR M1034",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Natural Resources Conservation",
+     "members": [
+      [
+       "Los Angeles Pierce College",
+       "PLNT SC 901"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ENVR M1008": {
+   "title": "Xeriscape: Water Conservation in the Landscape",
+   "eligible": 6,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ENVR M1008",
+     "how": "keeps the id",
+     "why": "the largest outline group; 1 member with no outline text stays with it",
+     "title": "Sustainable Water Management & Conservation",
+     "members": [
+      [
+       "Los Angeles Pierce College",
+       "PLNT SC 828"
+      ],
+      [
+       "Foothill College",
+       "HORT 090X"
+      ],
+      [
+       "Cuyamaca College",
+       "OH 102"
+      ],
+      [
+       "College of the Sequoias",
+       "OH 218"
+      ],
+      [
+       "Yuba College",
+       "NTRSC 5"
+      ]
+     ],
+     "confidence": 27.7
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ENVR M1035",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Water Resources and Conservation",
+     "members": [
+      [
+       "American River College",
+       "NATR 346"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ETHS M1213": {
+   "title": "History of Race and Ethnicity in the United States",
+   "eligible": 11,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ETHS M1213",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "History of Race & Ethnicity in the United States",
+     "members": [
+      [
+       "Cuyamaca College",
+       "ETHN 107"
+      ],
+      [
+       "Cuyamaca College",
+       "HIST 107"
+      ],
+      [
+       "Grossmont College",
+       "ETHN 107"
+      ],
+      [
+       "Grossmont College",
+       "HIST 107"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "HIST 21"
+      ],
+      [
+       "Irvine Valley College",
+       "HIST 30"
+      ],
+      [
+       "Los Medanos College",
+       "HIST 37"
+      ],
+      [
+       "Woodland Community College",
+       "ETHN 6"
+      ],
+      [
+       "San Jose City College",
+       "Ethnic Studies (ETH) 27"
+      ],
+      [
+       "Compton College",
+       "SOCI 107"
+      ]
+     ],
+     "confidence": 27.1
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ETHS M1288",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Race, Ethnicity and Social Movements in the United States",
+     "members": [
+      [
+       "Santa Barbara City College",
+       "ETHS 120"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "FASH M1060": {
+   "title": "Clothing Design and Flat Pattern 2",
+   "eligible": 13,
+   "split_confidence": 0.0,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "the split's confidence is 0.0, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "FASH M1060",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Flat Pattern Drafting",
+     "members": [
+      [
+       "Long Beach City College",
+       "FASH 36"
+      ],
+      [
+       "Sacramento City College",
+       "FASHN 364"
+      ],
+      [
+       "Orange Coast College",
+       "FASH A150"
+      ],
+      [
+       "Santa Ana College",
+       "FDM 109"
+      ],
+      [
+       "San Diego Mesa College",
+       "FASH 141"
+      ],
+      [
+       "San Diego Mesa College",
+       "FASH 172"
+      ],
+      [
+       "Santa Ana College",
+       "FDM 112"
+      ],
+      [
+       "Glendale Community College",
+       "FASH 104"
+      ],
+      [
+       "San Joaquin Delta College",
+       "FASHION 37"
+      ],
+      [
+       "Fullerton College",
+       "FASH 109 F"
+      ],
+      [
+       "Cañada College",
+       "FASH 118"
+      ]
+     ],
+     "confidence": 24.4
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "FASH M1137",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Millinery Design",
+     "members": [
+      [
+       "San Diego Mesa College",
+       "FASH 161"
+      ],
+      [
+       "Saddleback College",
+       "FASH 223"
+      ]
+     ],
+     "confidence": 0.0
+    }
+   ]
+  },
+  "FIRE M1089": {
+   "title": "Basic Air Operations (S-270)",
+   "eligible": 8,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "FIRE M1089",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Basic Air Operations (S-270)",
+     "members": [
+      [
+       "Cosumnes River College",
+       "FIRE 1872"
+      ],
+      [
+       "Lassen College",
+       "FS 26"
+      ],
+      [
+       "East Los Angeles College",
+       "PUBSERV 740"
+      ],
+      [
+       "Monterey Peninsula College",
+       "FPTC 270"
+      ],
+      [
+       "Allan Hancock College",
+       "WFT 321"
+      ],
+      [
+       "American River College",
+       "FIRE 1872"
+      ],
+      [
+       "Shasta College",
+       "FTWO 130"
+      ]
+     ],
+     "confidence": 38.1
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "FIRE M1479",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Basic Air Operations",
+     "members": [
+      [
+       "East Los Angeles College",
+       "PUBSERV 736"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "FIRE M1135": {
+   "title": "Fire Marshal Certification: Company Officer 2E - Wildland Fire Operations",
+   "eligible": 13,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "FIRE M1135",
+     "how": "keeps the id",
+     "why": "the largest outline group; 7 members with no outline text stay with it",
+     "title": "Fire Company Officer 2E",
+     "members": [
+      [
+       "Santa Ana College",
+       "FOT 150E"
+      ],
+      [
+       "Bakersfield College",
+       "FIRE B52E"
+      ],
+      [
+       "College of the Sequoias",
+       "FIRE 234"
+      ],
+      [
+       "San Diego Miramar College",
+       "FIPT 344"
+      ],
+      [
+       "East Los Angeles College",
+       "PUBSERV 635"
+      ],
+      [
+       "Cabrillo College",
+       "FT 134"
+      ],
+      [
+       "Gavilan College",
+       "JFT 216"
+      ],
+      [
+       "Ohlone College",
+       "FT 266"
+      ],
+      [
+       "Sierra College",
+       "FIRE 178"
+      ],
+      [
+       "American River College",
+       "FIRE 1134"
+      ],
+      [
+       "College of the Redwoods",
+       "FT 138E"
+      ],
+      [
+       "Cosumnes River College",
+       "FIRE 1134"
+      ]
+     ],
+     "confidence": 41.8
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "FIRE M1480",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Fire Marshal Certification: Fire Management 2E",
+     "members": [
+      [
+       "East Los Angeles College",
+       "PUBSERV 759"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "FIRE M1219": {
+   "title": "Firefighter Academy",
+   "eligible": 11,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "FIRE M1219",
+     "how": "keeps the id",
+     "why": "the largest outline group; 6 members with no outline text stay with it",
+     "title": "Firefighter Academy",
+     "members": [
+      [
+       "American River College",
+       "FIRE 1500"
+      ],
+      [
+       "Merritt College",
+       "FISCI 211"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "FIRE 290"
+      ],
+      [
+       "College of the Sequoias",
+       "FIRE 285"
+      ],
+      [
+       "College of San Mateo",
+       "FIRE 722"
+      ],
+      [
+       "Merritt College",
+       "FISCI 210"
+      ],
+      [
+       "Monterey Peninsula College",
+       "FPTC 105A"
+      ],
+      [
+       "Sierra College",
+       "FIRE 100"
+      ],
+      [
+       "Oxnard College",
+       "FT R170"
+      ],
+      [
+       "Lake Tahoe Community College",
+       "FIR 162G"
+      ]
+     ],
+     "confidence": 30.0
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "FIRE M1481",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Firefighter 1 Acadeny",
+     "members": [
+      [
+       "Los Medanos College",
+       "FIRE 120"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "FTVE M1095": {
+   "title": "Screenwriting: Intermediate",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "FTVE M1095",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Intermediate Screenwriting",
+     "members": [
+      [
+       "City College of San Francisco",
+       "CINE 75B"
+      ],
+      [
+       "College of Marin",
+       "FILM 162"
+      ],
+      [
+       "Irvine Valley College",
+       "WR 17"
+      ],
+      [
+       "Riverside City College",
+       "ENGL 38B"
+      ],
+      [
+       "Santa Ana College",
+       "DM 121"
+      ],
+      [
+       "Cypress College",
+       "ENGL 226 C"
+      ],
+      [
+       "Fullerton College",
+       "CRTV 227 F"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "FMA 123"
+      ]
+     ],
+     "confidence": 24.9
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "FTVE M1168",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Intermediate Screenwriting",
+     "members": [
+      [
+       "Monterey Peninsula College",
+       "THEA 8B"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "HIST M1096": {
+   "title": "Military History of the United States Since 1900",
+   "eligible": 14,
+   "split_confidence": 30.0,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "the split's confidence is 30.0, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "HIST M1096",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "American Military History",
+     "members": [
+      [
+       "College of the Siskiyous",
+       "HIST 1023"
+      ],
+      [
+       "Grossmont College",
+       "HIST 113"
+      ],
+      [
+       "Riverside City College",
+       "HIST 12"
+      ],
+      [
+       "Riverside City College",
+       "MIL 2"
+      ],
+      [
+       "Riverside City College",
+       "HIST 11"
+      ],
+      [
+       "Riverside City College",
+       "MIL 1"
+      ],
+      [
+       "MiraCosta College",
+       "HIST 113"
+      ],
+      [
+       "Sierra College",
+       "HIST 22"
+      ],
+      [
+       "Riverside City College",
+       "HIS 12"
+      ],
+      [
+       "Riverside City College",
+       "HIS 11"
+      ],
+      [
+       "Napa Valley College",
+       "HIST 152"
+      ]
+     ],
+     "confidence": 30.0
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "HIST M1248",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Europe Since 1900",
+     "members": [
+      [
+       "City College of San Francisco",
+       "HIST 5"
+      ],
+      [
+       "City College of San Francisco",
+       "HIST 1"
+      ],
+      [
+       "Mt. San Jacinto College",
+       "HIST 106"
+      ]
+     ],
+     "confidence": 39.7
+    }
+   ]
+  },
+  "HIST M1112": {
+   "title": "History of Asia from Pre-History to Early Modern",
+   "eligible": 18,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "HIST M1112",
+     "how": "keeps the id",
+     "why": "the largest outline group; 8 members with no outline text stay with it",
+     "title": "History of East Asia",
+     "members": [
+      [
+       "Diablo Valley College",
+       "HIST 151"
+      ],
+      [
+       "Mt. San Antonio College",
+       "HIST 10"
+      ],
+      [
+       "Mt. San Antonio College",
+       "HIST 11"
+      ],
+      [
+       "Fresno City College",
+       "HIST 35"
+      ],
+      [
+       "Grossmont College",
+       "HIST 137"
+      ],
+      [
+       "Mission College",
+       "HIS 31"
+      ],
+      [
+       "Porterville College",
+       "HIST P121"
+      ],
+      [
+       "Riverside City College",
+       "HIST 42"
+      ],
+      [
+       "Diablo Valley College",
+       "HIST 150"
+      ],
+      [
+       "Ohlone College",
+       "HIST 109"
+      ],
+      [
+       "Sierra College",
+       "HIST 0019B"
+      ],
+      [
+       "Ventura College",
+       "HIST V79"
+      ],
+      [
+       "Clovis Community College",
+       "HIST 35"
+      ],
+      [
+       "Sierra College",
+       "HIST 0019A"
+      ],
+      [
+       "Cerritos College",
+       "HIST 260"
+      ],
+      [
+       "Riverside City College",
+       "HIS 42"
+      ],
+      [
+       "Santa Monica College",
+       "HIST 24"
+      ]
+     ],
+     "confidence": 31.3
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "HIST M1249",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Politics in Modern Asia",
+     "members": [
+      [
+       "Laney College",
+       "ASAME 26"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "HORT M1043": {
+   "title": "Principles of Environmental Horticulture",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "HORT M1043",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Principles of Environmental Horticulture",
+     "members": [
+      [
+       "Reedley College",
+       "EH 30"
+      ],
+      [
+       "American River College",
+       "HORT 143"
+      ],
+      [
+       "Monterey Peninsula College",
+       "HORT 52"
+      ],
+      [
+       "Fresno City College",
+       "DEVSER 276"
+      ],
+      [
+       "Los Angeles Pierce College",
+       "PLNT SC 714"
+      ],
+      [
+       "Madera College",
+       "EH 30"
+      ],
+      [
+       "Fullerton College",
+       "HORT 002 F"
+      ],
+      [
+       "Fullerton College",
+       "F HORT002"
+      ]
+     ],
+     "confidence": 25.7
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "HORT M1116",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Environmental Horticulture Winter Skills",
+     "members": [
+      [
+       "Foothill College",
+       "HORT 080B"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "HUMA M1107": {
+   "title": "Creative Writing: A Workshop in Poetry",
+   "eligible": 17,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "HUMA M1107",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Poetry Writing I",
+     "members": [
+      [
+       "Cabrillo College",
+       "ENGL 14B"
+      ],
+      [
+       "El Camino College",
+       "ENGL 24B"
+      ],
+      [
+       "Berkeley City College",
+       "ENGL 093A"
+      ],
+      [
+       "Long Beach City College",
+       "ENGL 50D"
+      ],
+      [
+       "Cuyamaca College",
+       "ENGL 140"
+      ],
+      [
+       "Grossmont College",
+       "ENGL 140"
+      ],
+      [
+       "Orange Coast College",
+       "ENGL A126"
+      ],
+      [
+       "Irvine Valley College",
+       "WR 13"
+      ],
+      [
+       "West Valley College",
+       "ENGL 72"
+      ],
+      [
+       "American River College",
+       "ENGCW 420"
+      ],
+      [
+       "Folsom Lake College",
+       "ENGCW 420"
+      ],
+      [
+       "Sacramento City College",
+       "ENGCW 420"
+      ],
+      [
+       "Napa Valley College",
+       "ENGL 203"
+      ],
+      [
+       "Victor Valley College",
+       "ENGL 2412"
+      ],
+      [
+       "Cerritos College",
+       "ENGL 242"
+      ],
+      [
+       "Pasadena City College",
+       "ENGL 8"
+      ]
+     ],
+     "confidence": 29.4
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "HUMA M1128",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Poetry Writing Workshop",
+     "members": [
+      [
+       "Cosumnes River College",
+       "ENGCW 420"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "INTD M1020": {
+   "title": "Interior Design Studio 1",
+   "eligible": 8,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "INTD M1020",
+     "how": "keeps the id",
+     "why": "the largest outline group; 1 member with no outline text stays with it",
+     "title": "Interior Design Studio I",
+     "members": [
+      [
+       "City College of San Francisco",
+       "INTD 102"
+      ],
+      [
+       "Mt. San Antonio College",
+       "ID 29"
+      ],
+      [
+       "Saddleback College",
+       "ID 111"
+      ],
+      [
+       "Chaffey College",
+       "ID 30"
+      ],
+      [
+       "Orange Coast College",
+       "ID A105"
+      ],
+      [
+       "Fullerton College",
+       "IDES 105 F"
+      ]
+     ],
+     "confidence": 38.3
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "INTD M1051",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Interior Design Studio",
+     "members": [
+      [
+       "Allan Hancock College",
+       "INTD 172"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "INTD M1052",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Interior Design Studio",
+     "members": [
+      [
+       "Santa Rosa Junior College",
+       "INDE 71"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "ITIS M1295": {
+   "title": "Data Analytics and Visualization (Tableau)",
+   "eligible": 14,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ITIS M1295",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Data Visualization",
+     "members": [
+      [
+       "Coastline Community College",
+       "CIS C280"
+      ],
+      [
+       "Mission College",
+       "CIS 52"
+      ],
+      [
+       "Palomar College",
+       "CSIT 226"
+      ],
+      [
+       "Irvine Valley College",
+       "CIM 254"
+      ],
+      [
+       "Irvine Valley College",
+       "ACCT 254"
+      ],
+      [
+       "East Los Angeles College",
+       "CIS 125"
+      ],
+      [
+       "Las Positas College",
+       "CIS 11"
+      ],
+      [
+       "De Anza College",
+       "CIS 064G"
+      ],
+      [
+       "Cypress College",
+       "CIS 172 C"
+      ],
+      [
+       "El Camino College",
+       "CIS 172"
+      ],
+      [
+       "Foothill College",
+       "C S 048A"
+      ],
+      [
+       "Cerro Coso Community College",
+       "IT C275X"
+      ]
+     ],
+     "confidence": 28.1
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ITIS M1634",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Data Visualization",
+     "members": [
+      [
+       "City College of San Francisco",
+       "CS 256"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "ITIS M1635",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Security Analytics and Visualization",
+     "members": [
+      [
+       "San Diego City College",
+       "CISC 450"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "KINE M1172": {
+   "title": "Self-Defense, Martial Arts",
+   "eligible": 11,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "KINE M1172",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Mixed Martial Arts II",
+     "members": [
+      [
+       "College of the Desert",
+       "KINE 78"
+      ],
+      [
+       "Mt. San Antonio College",
+       "KINI 29"
+      ],
+      [
+       "San Diego City College",
+       "EXSC 148B"
+      ],
+      [
+       "San Diego Mesa College",
+       "EXSC 148B"
+      ],
+      [
+       "Monterey Peninsula College",
+       "PHED 23B"
+      ],
+      [
+       "Mt. San Antonio College",
+       "KINI 30B"
+      ],
+      [
+       "Hartnell College",
+       "PEAC 56"
+      ],
+      [
+       "San Diego Miramar College",
+       "EXSC 148B"
+      ],
+      [
+       "Oxnard College",
+       "KIN R123B"
+      ],
+      [
+       "MiraCosta College",
+       "KINE 162"
+      ]
+     ],
+     "confidence": 26.9
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "KINE M2026",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Martial Arts/Self Defense",
+     "members": [
+      [
+       "Reedley College",
+       "PE 8"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "MACH M1051": {
+   "title": "Machine Tool Technology Specialization",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "MACH M1051",
+     "how": "keeps the id",
+     "why": "the largest outline group; 1 member with no outline text stays with it",
+     "title": "Machine Tool Processes",
+     "members": [
+      [
+       "Bakersfield College",
+       "MFGT B1AB"
+      ],
+      [
+       "College of Marin",
+       "MACH 103"
+      ],
+      [
+       "Chabot College",
+       "MTT 60B"
+      ],
+      [
+       "Chabot College",
+       "APPM 9760B"
+      ],
+      [
+       "Cerritos College",
+       "MTT 100"
+      ],
+      [
+       "San Joaquin Delta College",
+       "MACH 16"
+      ],
+      [
+       "San Joaquin Delta College",
+       "MACH 87A"
+      ],
+      [
+       "Bakersfield College",
+       "MFGT B55"
+      ],
+      [
+       "College of Marin",
+       "MACH 140"
+      ]
+     ],
+     "confidence": 27.6
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "MACH M1082",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Industrial and Machine Tool Safety",
+     "members": [
+      [
+       "Cerritos College",
+       "MTT 140"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "MACH M1063": {
+   "title": "Advanced CNC Lathe Programming, Setup, and Operation",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "MACH M1063",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "Advanced CNC Lathe Programming, Setup, and Operation",
+     "members": [
+      [
+       "Santa Ana College",
+       "MNFG 186"
+      ],
+      [
+       "Cerritos College",
+       "MTT 152"
+      ],
+      [
+       "Orange Coast College",
+       "MACH A110"
+      ],
+      [
+       "East Los Angeles College",
+       "ENG TEK 125"
+      ],
+      [
+       "San Jose City College",
+       "Machine Technology (MACH) 151B"
+      ],
+      [
+       "Cerritos College",
+       "MTT 157"
+      ],
+      [
+       "Sierra College",
+       "ADVM 0005E"
+      ],
+      [
+       "Sierra College",
+       "ADVM 0005A"
+      ],
+      [
+       "Sierra College",
+       "ADVM 0005B"
+      ]
+     ],
+     "confidence": 25.8
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "MACH M1083",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Setup and Operation of Multi-Axis CNC Machines",
+     "members": [
+      [
+       "Cerritos College",
+       "MTT 280"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "MULT M1084": {
+   "title": "Interaction Design (UX/UI)",
+   "eligible": 13,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "3 of 4 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "MULT M1084",
+     "how": "keeps the id",
+     "why": "the largest outline group; 7 members with no outline text stay with it",
+     "title": "Interaction Design",
+     "members": [
+      [
+       "Orange Coast College",
+       "DMAD A203"
+      ],
+      [
+       "Lemoore College",
+       "DIME 2"
+      ],
+      [
+       "Cañada College",
+       "MART 394"
+      ],
+      [
+       "College of San Mateo",
+       "DGME 680MG"
+      ],
+      [
+       "College of San Mateo",
+       "DGME 175"
+      ],
+      [
+       "Pasadena City College",
+       "DMA 32"
+      ],
+      [
+       "Ohlone College",
+       "DAID 105B"
+      ],
+      [
+       "Long Beach City College",
+       "DMA 27"
+      ],
+      [
+       "Sierra College",
+       "AAD 90"
+      ]
+     ],
+     "confidence": 17.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "MULT M1180",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "2D Game Art and Interaction",
+     "members": [
+      [
+       "El Camino College",
+       "DART 150"
+      ],
+      [
+       "El Camino College",
+       "DART 155"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "MULT M1181",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Interaction Design (UX/UI)",
+     "members": [
+      [
+       "Mt. San Jacinto College",
+       "DES 151"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "MULT M1182",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Interaction Design for Mobile",
+     "members": [
+      [
+       "Golden West College",
+       "DART G160"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "MUSC M1027": {
+   "title": "Introduction to Live Sound Systems",
+   "eligible": 12,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "MUSC M1027",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Live Concert Sound",
+     "members": [
+      [
+       "Cerritos College",
+       "MUS 145A"
+      ],
+      [
+       "Long Beach City College",
+       "CMUSIC 220"
+      ],
+      [
+       "Mt. San Jacinto College",
+       "AUD 546"
+      ],
+      [
+       "Citrus College",
+       "REC 255"
+      ],
+      [
+       "Chabot College",
+       "MURT 25"
+      ],
+      [
+       "Las Positas College",
+       "MUS 50"
+      ],
+      [
+       "Riverside City College",
+       "MUS P11"
+      ],
+      [
+       "Mt. San Jacinto College",
+       "MUS 546"
+      ],
+      [
+       "College of San Mateo",
+       "MUS. 222"
+      ],
+      [
+       "Cabrillo College",
+       "MUS 31LS"
+      ],
+      [
+       "Diablo Valley College",
+       "MUSX 150LS"
+      ]
+     ],
+     "confidence": 31.4
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "MUSC M1042",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Fundamentals of Live Sound",
+     "members": [
+      [
+       "East Los Angeles College",
+       "MUSIC 166"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "MUSI M1035": {
+   "title": "Voice - Advanced",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "MUSI M1035",
+     "how": "keeps the id",
+     "why": "the largest outline group; 2 members with no outline text stay with it",
+     "title": "Advanced Voice",
+     "members": [
+      [
+       "Golden West College",
+       "MUS G147"
+      ],
+      [
+       "Long Beach City College",
+       "MUSIC 8AD"
+      ],
+      [
+       "Mt. San Antonio College",
+       "MUS 21"
+      ],
+      [
+       "Sacramento City College",
+       "MUIVI 330"
+      ],
+      [
+       "Santa Ana College",
+       "MUS 123"
+      ],
+      [
+       "Santiago Canyon College",
+       "MUS 123"
+      ],
+      [
+       "Citrus College",
+       "MUSE 231"
+      ],
+      [
+       "Cypress College",
+       "MUSA 210 C"
+      ],
+      [
+       "Fullerton College",
+       "MUSA 210 F"
+      ]
+     ],
+     "confidence": 23.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "MUSI M1652",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Advanced Voice",
+     "members": [
+      [
+       "Cabrillo College",
+       "MUS 17C"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "MUSI M1407": {
+   "title": "Jazz Improvisation 2",
+   "eligible": 8,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "MUSI M1407",
+     "how": "keeps the id",
+     "why": "the largest outline group; 2 members with no outline text stay with it",
+     "title": "Jazz Improvisation II",
+     "members": [
+      [
+       "Citrus College",
+       "MUSC 141"
+      ],
+      [
+       "Grossmont College",
+       "MUS 102"
+      ],
+      [
+       "San Diego Mesa College",
+       "MUSI 230B"
+      ],
+      [
+       "San Joaquin Delta College",
+       "MUSIC 63B"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "MUSC 5B"
+      ],
+      [
+       "College of San Mateo",
+       "MUS. 125"
+      ],
+      [
+       "De Anza College",
+       "MUSI 048B"
+      ]
+     ],
+     "confidence": 24.6
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "MUSI M1653",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Jazz Improvisation Ii",
+     "members": [
+      [
+       "Saddleback College",
+       "MUS 190"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "NRSR M1170": {
+   "title": "Medical-Surgical Nursing A",
+   "eligible": 8,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "3 of 4 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "NRSR M1170",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Medical-Surgical Nursing",
+     "members": [
+      [
+       "De Anza College",
+       "NURS 92"
+      ],
+      [
+       "Los Angeles Southwest College",
+       "NURSING 502A"
+      ],
+      [
+       "Coalinga College",
+       "PT 52"
+      ],
+      [
+       "College of San Mateo",
+       "NURS 232"
+      ],
+      [
+       "Saddleback College",
+       "N 172"
+      ]
+     ],
+     "confidence": 24.9
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "NRSR M1299",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Medical Surgical Nursing",
+     "members": [
+      [
+       "Cerro Coso Community College",
+       "HCRSC 103"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "NRSR M1300",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Medical Surgical Nursing",
+     "members": [
+      [
+       "College of Marin",
+       "NE 185"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "NRSR M1301",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Medical Surgical Nursing",
+     "members": [
+      [
+       "San Joaquin Delta College",
+       "NURSPT 51"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "PHIL M1089": {
+   "title": "Introduction to Social and Political Philosophy",
+   "eligible": 13,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "3 of 4 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "PHIL M1089",
+     "how": "keeps the id",
+     "why": "the largest outline group; 5 members with no outline text stay with it",
+     "title": "Introduction to Social and Political Philosophy",
+     "members": [
+      [
+       "Contra Costa College",
+       "PHILO 160"
+      ],
+      [
+       "Mission College",
+       "PHI 5"
+      ],
+      [
+       "Norco College",
+       "PHI 33"
+      ],
+      [
+       "Riverside City College",
+       "PHI 33"
+      ],
+      [
+       "Foothill College",
+       "PHIL 2"
+      ],
+      [
+       "Clovis Community College",
+       "PHIL 3"
+      ],
+      [
+       "College of the Canyons",
+       "PHILOS 130"
+      ],
+      [
+       "Glendale Community College",
+       "PHILO 130"
+      ],
+      [
+       "Moorpark College",
+       "PHIL M03"
+      ],
+      [
+       "Sierra College",
+       "PHIL 30"
+      ]
+     ],
+     "confidence": 29.9
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "PHIL M1126",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Social and Political Philosophy",
+     "members": [
+      [
+       "Diablo Valley College",
+       "PHILO 160"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "PHIL M1127",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Social and Political Philosophy",
+     "members": [
+      [
+       "Santiago Canyon College",
+       "PHIL 120"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "PHIL M1128",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Social and Political Philosophy",
+     "members": [
+      [
+       "West Valley College",
+       "PHIL 5"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "PSYC M1058": {
+   "title": "Introduction to Counseling",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "PSYC M1058",
+     "how": "keeps the id",
+     "why": "the largest outline group; 0 members with no outline text stay with it",
+     "title": "Introduction to Counseling",
+     "members": [
+      [
+       "Lake Tahoe Community College",
+       "COU 109"
+      ],
+      [
+       "Los Angeles Mission College",
+       "PSYCH 90"
+      ],
+      [
+       "Los Angeles Valley College",
+       "SOC 17"
+      ],
+      [
+       "Los Angeles Valley College",
+       "PSYCH 90"
+      ],
+      [
+       "San Diego City College",
+       "PSYC 161"
+      ],
+      [
+       "San Diego Mesa College",
+       "PSYC 161"
+      ],
+      [
+       "San Diego Miramar College",
+       "PSYC 161"
+      ]
+     ],
+     "confidence": 25.4
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "PSYC M1143",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Counseling",
+     "members": [
+      [
+       "Antelope Valley College",
+       "PSY 244"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "PSYC M1144",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Introduction to Counseling",
+     "members": [
+      [
+       "Monterey Peninsula College",
+       "HUMS 53"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "PSYC M1087": {
+   "title": "Psychology of Gender",
+   "eligible": 15,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "PSYC M1087",
+     "how": "keeps the id",
+     "why": "the largest outline group; 6 members with no outline text stay with it",
+     "title": "Psychology of Gender",
+     "members": [
+      [
+       "City College of San Francisco",
+       "PSYC 25"
+      ],
+      [
+       "Cuyamaca College",
+       "GEND 119"
+      ],
+      [
+       "Cuyamaca College",
+       "PSY 119"
+      ],
+      [
+       "De Anza College",
+       "PSYC 12"
+      ],
+      [
+       "De Anza College",
+       "WMST 12"
+      ],
+      [
+       "Mt. San Jacinto College",
+       "PSYC 104"
+      ],
+      [
+       "Santiago Canyon College",
+       "PSYC 180"
+      ],
+      [
+       "Irvine Valley College",
+       "PSYC 20"
+      ],
+      [
+       "Mendocino College",
+       "PSYC 220"
+      ],
+      [
+       "Modesto Junior College",
+       "PSYCH 111"
+      ],
+      [
+       "Oxnard College",
+       "PSY R122"
+      ],
+      [
+       "Palomar College",
+       "PSYC 130"
+      ],
+      [
+       "Woodland Community College",
+       "PSYCH 31"
+      ],
+      [
+       "El Camino College",
+       "PSYC 125"
+      ]
+     ],
+     "confidence": 30.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "PSYC M1145",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Psychology of Gender",
+     "members": [
+      [
+       "Cerritos College",
+       "PSYC 265"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "PTAS M1011": {
+   "title": "Clinical Experience 3",
+   "eligible": 9,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "4 of 5 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "PTAS M1011",
+     "how": "keeps the id",
+     "why": "the largest outline group; 2 members with no outline text stay with it",
+     "title": "Clinical Experience III",
+     "members": [
+      [
+       "Merritt College",
+       "RADSC 009C"
+      ],
+      [
+       "El Camino College",
+       "RTEC 109"
+      ],
+      [
+       "Santa Rosa Junior College",
+       "RADT 71C"
+      ],
+      [
+       "College of the Canyons",
+       "PTA 254"
+      ],
+      [
+       "Merced College",
+       "SONO 43B"
+      ]
+     ],
+     "confidence": 19.6
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "PTAS M1037",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Clinical Experience III",
+     "members": [
+      [
+       "Cosumnes River College",
+       "SONOG 235"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "PTAS M1038",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Clinical Experience 3",
+     "members": [
+      [
+       "Orange Coast College",
+       "DA A165"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 4",
+     "keeps_id": false,
+     "rehearsal_id": "PTAS M1039",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Clinical Experience 3",
+     "members": [
+      [
+       "Orange Coast College",
+       "NDT A286"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 5",
+     "keeps_id": false,
+     "rehearsal_id": "PTAS M1040",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Clinical Experience III (formerly DMS-136)",
+     "members": [
+      [
+       "Mt. San Jacinto College",
+       "DMS 534"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "REAL M1013": {
+   "title": "Real Estate Residential License Appraisal Techniques and Applications",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "REAL M1013",
+     "how": "keeps the id",
+     "why": "the largest outline group; 1 member with no outline text stays with it",
+     "title": "Principles of Real Estate Appraisal I",
+     "members": [
+      [
+       "Santa Rosa Junior College",
+       "RE 53"
+      ],
+      [
+       "Santiago Canyon College",
+       "RE 116"
+      ],
+      [
+       "San Diego City College",
+       "REAL 110"
+      ],
+      [
+       "San Diego Mesa College",
+       "REAL 110"
+      ],
+      [
+       "Coastline Community College",
+       "RE C130"
+      ],
+      [
+       "West Los Angeles College",
+       "REAL ES 48"
+      ],
+      [
+       "West Los Angeles College",
+       "REAL ES 46"
+      ],
+      [
+       "West Los Angeles College",
+       "REAL ES 50"
+      ],
+      [
+       "Glendale Community College",
+       "RE 163"
+      ]
+     ],
+     "confidence": 31.3
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "REAL M1054",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Real Estate Appraisal: Residential Cost Approach",
+     "members": [
+      [
+       "West Los Angeles College",
+       "REAL ES 43"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "REAL M1044": {
+   "title": "Real Estate Appraisal 3 Market Analysis and Studies",
+   "eligible": 31,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "REAL M1044",
+     "how": "keeps the id",
+     "why": "the largest outline group; 11 members with no outline text stay with it",
+     "title": "Real Property Management",
+     "members": [
+      [
+       "Coastline Community College",
+       "RE C160"
+      ],
+      [
+       "Cosumnes River College",
+       "RE 190"
+      ],
+      [
+       "Sacramento City College",
+       "RE 350"
+      ],
+      [
+       "San Diego City College",
+       "REAL 130"
+      ],
+      [
+       "San Diego Mesa College",
+       "REAL 130"
+      ],
+      [
+       "Santiago Canyon College",
+       "RE 112"
+      ],
+      [
+       "Chaffey College",
+       "RE 486"
+      ],
+      [
+       "Citrus College",
+       "REAL 220"
+      ],
+      [
+       "Cuyamaca College",
+       "RE 201"
+      ],
+      [
+       "De Anza College",
+       "REST 55"
+      ],
+      [
+       "Diablo Valley College",
+       "RE 167"
+      ],
+      [
+       "Monterey Peninsula College",
+       "REAL 56"
+      ],
+      [
+       "Mt. San Antonio College",
+       "BUSR 59"
+      ],
+      [
+       "Mt. San Jacinto College",
+       "RE 505"
+      ],
+      [
+       "Evergreen Valley College",
+       "LA 36"
+      ],
+      [
+       "American River College",
+       "RE 350"
+      ],
+      [
+       "Compton College",
+       "RE 119"
+      ],
+      [
+       "El Camino College",
+       "RE 19"
+      ],
+      [
+       "Victor Valley College",
+       "BRE 140"
+      ],
+      [
+       "City College of San Francisco",
+       "R E 192"
+      ],
+      [
+       "Compton College",
+       "RE 141"
+      ],
+      [
+       "Long Beach City College",
+       "REAL 86"
+      ],
+      [
+       "Shasta College",
+       "REAL 138"
+      ],
+      [
+       "City College of San Francisco",
+       "R E 183"
+      ],
+      [
+       "Ohlone College",
+       "RE 149"
+      ],
+      [
+       "Victor Valley College",
+       "BRE 121"
+      ]
+     ],
+     "confidence": 31.1
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "REAL M1055",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Advanced Real Estate Appraisal",
+     "members": [
+      [
+       "Chaffey College",
+       "RE 472"
+      ],
+      [
+       "Palomar College",
+       "RE 111"
+      ],
+      [
+       "Saddleback College",
+       "RE 176C"
+      ],
+      [
+       "West Los Angeles College",
+       "REAL ES 44"
+      ]
+     ],
+     "confidence": 24.2
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "REAL M1056",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Real Estate Appraisal: Income Approach",
+     "members": [
+      [
+       "West Los Angeles College",
+       "REAL ES 45"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "SPAN M1084": {
+   "title": "Spanish Conversation for the Health Professions 2",
+   "eligible": 15,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "SPAN M1084",
+     "how": "keeps the id",
+     "why": "the largest outline group; 8 members with no outline text stay with it",
+     "title": "Practical Spanish for the Professions",
+     "members": [
+      [
+       "Golden West College",
+       "SPAN G161"
+      ],
+      [
+       "Monterey Peninsula College",
+       "SPAN 12"
+      ],
+      [
+       "San Joaquin Delta College",
+       "SPAN 12"
+      ],
+      [
+       "Sierra College",
+       "SPAN 20"
+      ],
+      [
+       "Sacramento City College",
+       "SPAN 434"
+      ],
+      [
+       "Madera College",
+       "SPAN 251"
+      ],
+      [
+       "Madera College",
+       "SPAN 252"
+      ],
+      [
+       "Reedley College",
+       "SPAN 251"
+      ],
+      [
+       "Reedley College",
+       "SPAN 252"
+      ],
+      [
+       "Cypress College",
+       "SPAN 210 C"
+      ],
+      [
+       "Santa Monica College",
+       "SPAN 25"
+      ]
+     ],
+     "confidence": 28.0
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "SPAN M1136",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Spanish for the Professions",
+     "members": [
+      [
+       "Cosumnes River College",
+       "SPAN 434"
+      ],
+      [
+       "Los Medanos College",
+       "SPAN 46"
+      ],
+      [
+       "Solano Community College",
+       "SPAN 70"
+      ]
+     ],
+     "confidence": 37.3
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "SPAN M1137",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Spanish for the Professions",
+     "members": [
+      [
+       "Monterey Peninsula College",
+       "SPAN 10"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "WELD M1061": {
+   "title": "Shielded Metal Arc Welding (Stick Electrode)",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "WELD M1061",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Shielded Metal Arc Welding",
+     "members": [
+      [
+       "Bakersfield College",
+       "WELD B53A"
+      ],
+      [
+       "Cerro Coso Community College",
+       "WELD C102"
+      ],
+      [
+       "College of the Sequoias",
+       "WELD 162"
+      ],
+      [
+       "Palomar College",
+       "WELD 110"
+      ],
+      [
+       "Los Angeles Pierce College",
+       "WELDING 261"
+      ],
+      [
+       "Butte College",
+       "WLD 24"
+      ],
+      [
+       "Palo Verde College",
+       "WEL 101"
+      ],
+      [
+       "Taft College",
+       "WELD 1510"
+      ],
+      [
+       "Laney College",
+       "WELD 211D"
+      ]
+     ],
+     "confidence": 34.8
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "WELD M1181",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Shielded Metal Arc Welding (Pipe)",
+     "members": [
+      [
+       "American River College",
+       "WELD 322"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
+  "WELD M1074": {
+   "title": "Blueprint Reading for Welders and Machinists",
+   "eligible": 12,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "2 of 3 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "WELD M1074",
+     "how": "keeps the id",
+     "why": "the largest outline group; 3 members with no outline text stay with it",
+     "title": "Blueprint Reading for Welders",
+     "members": [
+      [
+       "Los Medanos College",
+       "WELD 35"
+      ],
+      [
+       "Riverside City College",
+       "WEL 20"
+      ],
+      [
+       "Bakersfield College",
+       "WELD B54A"
+      ],
+      [
+       "Santa Ana College",
+       "WELD 153"
+      ],
+      [
+       "Lassen College",
+       "WT 51"
+      ],
+      [
+       "Fresno City College",
+       "WELD 56"
+      ],
+      [
+       "Palomar College",
+       "WELD 135"
+      ],
+      [
+       "College of the Siskiyous",
+       "WELD 2111"
+      ],
+      [
+       "College of the Canyons",
+       "CONST 103"
+      ],
+      [
+       "Santa Ana College",
+       "WELD 153A"
+      ]
+     ],
+     "confidence": 31.5
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "WELD M1182",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Welding Symbol & Blueprint Applications",
+     "members": [
+      [
+       "Mt. San Jacinto College",
+       "WELD 701"
+      ]
+     ],
+     "confidence": null
+    },
+    {
+     "label": "part 3",
+     "keeps_id": false,
+     "rehearsal_id": "WELD M1183",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Math & Layout for Welders",
+     "members": [
+      [
+       "Orange Coast College",
+       "WELD A120"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  }
+ }
+}

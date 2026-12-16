@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""The content remint dry run (kb/_content_remint.py, S819) on hand-built M-IDs and on its committed outputs.
+
+Sam, Dec 15 2026, 4:22 PM PT (relayed by COBIx, handoffs/20261215/remint/FOR_SKY.md): every remint determination
+carries its evidence per source as part of its confidence, and no remint row ships without its evidence block.
+Sam, Dec 16 2026: a dry run only; no apply, no ID changes and no live writes.
+
+WHAT THIS GUARDS:
+  (1) every plan row and every split part has an evidence block with counts and all eight source keys, and every
+      scored source has a receipt whose files are in the plan's table; the guard is proven to fail on a row with its
+      block removed and on a part missing a source;
+  (2) the confidence recomputes exactly from the sources, the weights and credit_weight_ai, and moves with the setting;
+  (3) a person's ruling on the grouping sets 100; an unchecked source adds 0; a source with no members is null, never
+      0; TOP/CIP and units never make a confidence alone (Rule 7);
+  (4) a C-ID/CCN carrier, a noncredit course and a pattern-folded course are counted in no row;
+  (5) split conservation: each eligible member sits in exactly one part, and the kept part is the largest;
+  (6) the district guard: a part whose outlines sit in one district is unchecked and never passes the apply rule;
+  (7) a D row never carries apply_rule_pass true; a row that proposes no split carries none;
+  (8) the batch rule on the loader's posted reads reproduces COBIx's 443 ids (the committed plan records it);
+  (9) --check passes on current outputs and fails on stale ones;
+  (10) the carve-outs: no DANC, no modal TOP 1001.00 or 1008.00, no group with a KIN, ART or CHICANO member;
+  (11) the dry run is a dry run: the builder has no apply, writes only its five outputs, and names no person;
+  (12) the committed reads are stacked: a new-only reread adds to the whole read beneath it and never replaces it.
+
+Run from repo root: python3 tests/content_remint_test.py
+"""
+import glob
+import importlib.util
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+spec = importlib.util.spec_from_file_location("content_remint", os.path.join(ROOT, "kb", "_content_remint.py"))
+cr = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cr)
+
+FAILS = []
+
+
+def check(name, ok, why=""):
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok or not why else "\n     " + str(why)[:600]))
+    if not ok:
+        FAILS.append(name)
+
+
+# ── The fixture ────────────────────────────────────────────────────────────────────────────────────────────────────
+mmr = cr._load("_mid_mapped_readiness", "_mid_mapped_readiness.py")
+cmp = mmr._compare_module()
+mmr.LINK = cmp.LINK
+
+TOPIC = {
+    "fire": "combustion flame oxidation pyrolysis ignition flashover backdraft ventilation hydrant nozzle extinguishment "
+            "smoke heat conduction convection radiation fuel oxygen",
+    "pharm": "pharmacology dosage medication antibiotic analgesic toxicity prescription pharmacokinetics absorption "
+             "metabolism excretion contraindication injection intravenous receptor",
+    "dose": "arithmetic ratio proportion milligram conversion decimal fraction calculation metric apothecary dimensional "
+            "titration infusion drip weight",
+}
+
+
+def _vocab(seed):
+    """Eighteen made-up words no other topic shares: the compare drops a stem more than 15% of the courses print, so
+    each fixture group needs a vocabulary of its own."""
+    cons, vow = "bdfgklmnprstvz", "aeiou"
+    return " ".join("".join(cons[(seed * 7 + i * 3 + j * 5) % len(cons)] + vow[(seed + i + j * 2) % len(vow)] for j in range(3))
+                    + vow[seed % 5] + cons[(seed * 3 + i) % len(cons)] for i in range(18))
+
+
+for _i, _t in enumerate(("t3a", "t3b", "t4", "t5", "t6", "t7", "t8")):
+    TOPIC[_t] = _vocab(_i + 1)
+
+DISTRICT = {"Alder College": "d1", "Birch College": "d2", "Cedar College": "d3", "Dogwood College": "d4",
+            "Elm College": "d5", "Fir College": "d6", "Gum College": "d6", "Hazel College": "d7"}
+
+
+def voice(college):
+    return DISTRICT.get(cmp.norm_college(college)) or DISTRICT.get(college) or ("college:" + cmp.norm_college(college))
+
+
+VOICE = {cmp.norm_college(k): v for k, v in DISTRICT.items()}
+
+
+def voice(college):  # noqa: F811  (keyed the way the builder keys a college)
+    return VOICE.get(cmp.norm_college(college)) or ("college:" + cmp.norm_college(college))
+
+
+def desc(topic, n):
+    words = TOPIC[topic].split()
+    return "This course covers " + " ".join(words[n % 3:] + words[:n % 3]) + " for the working practitioner in the field."
+
+
+def member(college, code, title, topic, n, units=3.0, top="2133.00", text=True, described=True):
+    return {"college": college, "code": code, "title": title, "units": units, "top": top,
+            "desc": desc(topic, n) if described else "", "_topic": topic, "_text": text, "_n": n}
+
+
+def outcome_rows(m):
+    if not m["_text"]:
+        return []
+    w = TOPIC[m["_topic"]].split()
+    n, L = m["_n"] + sum(map(ord, m["code"])), len(w)   # each course words its lines its own way: no line is boilerplate
+    q = sum(map(ord, m["college"]))
+    lines = ["Explain %s and %s in %s." % (w[(n * 3 + i) % L], w[(q * 5 + i * 2 + 1) % L], w[((n + q) * 7 + i * 3 + 2) % L]) for i in range(8)]
+    base = {"college": m["college"], "course_code": m["code"], "course_title": m["title"], "read_run": "1",
+            "source_url": "https://example.org/%s/%s" % (m["college"], m["code"])}
+    return [dict(base, kind="slo", outcomes=lines[:5]), dict(base, kind="objective", outcomes=lines[3:])]
+
+
+COLS = ["Alder College", "Birch College", "Cedar College", "Dogwood College", "Elm College", "Fir College"]
+MEMBERS = {
+    # A: ready and confirmed. Six eligible courses in six districts, five with outlines; one carrier, one noncredit.
+    "FIRE M1001": [member(c, "FIRE %d" % (i + 1), "Fire Behavior and Combustion", "fire", i, text=i < 5) for i, c in enumerate(COLS)]
+    + [member("Hazel College", "FT 9", "Fire Behavior and Combustion", "fire", 7, text=False, described=False),    # a C-ID carrier
+       member("Hazel College", "FT 800", "Fire Behavior Noncredit", "fire", 8, units=0, text=False, described=False)],   # noncredit
+    # C: a partial split the compare reads: three colleges teach pharmacology, three teach dosage calculation.
+    "NRSR M1002": [member(c, "NURS %d" % (i + 10), "Pharmacology" if i < 3 else "Dosage Calculations",
+                          "pharm" if i < 3 else "dose", i, top="1230.10") for i, c in enumerate(COLS)],
+    # D: a limited split whose second group sits in one district (Fir and Gum share d6).
+    "NRSR M1003": [member(c, "NSG %d" % (i + 20), "Pharmacology", "t3a", i, top="1230.10") for i, c in enumerate(COLS[:4])]
+    + [member("Fir College", "NSG 30", "Pharmacology", "t3b", 1, top="1230.10"),
+       member("Gum College", "NSG 31", "Pharmacology", "t3b", 2, top="1230.10")],
+    # A person ruled on this grouping.
+    "FIRE M1004": [member(c, "FTEC %d" % (i + 40), "Fire Prevention", "t4", i + 1) for i, c in enumerate(COLS)],
+    # Carve-outs: Dance, Fine Arts General by TOP, and a group with a KIN member.
+    "DANC M1005": [member(c, "DANCE %d" % (i + 50), "Ballet", "t5", i) for i, c in enumerate(COLS)],
+    "ARTS M1006": [member(c, "FA %d" % (i + 60), "Drawing", "t6", i, top="1001.00") for i, c in enumerate(COLS)],
+    "KINE M1007": [member(c, ("KIN %d" if i == 0 else "PE %d") % (i + 70), "Fitness", "t7", i) for i, c in enumerate(COLS)],
+    # Not Strong: outlines from four districts only.
+    "FIRE M1008": [member(c, "FS %d" % (i + 80), "Fire Hydraulics", "t8", i, text=i < 4) for i, c in enumerate(COLS)],
+}
+
+
+def fixture(root):
+    c = cr.Ctx()
+    c.root, c.mmr, c.cmp, c.voice = root, mmr, cmp, voice
+    import alias_chain as ac
+    c.ac, c.era = ac, ac.ALIAS_MAPS[-1]
+    c.members = {mid: [dict(m) for m in rows] for mid, rows in MEMBERS.items()}
+    c.members_at, c.crosswalk, c.reads, c.hosts, c.posted_sims = "fixture", None, "stacked", ["fixture"], None
+    c.raw_codes = {mid: [m["code"] for m in rows] for mid, rows in MEMBERS.items()}
+    key = cmp.course_key
+    c.elig = {key("Hazel College", "FT 9"): {"credit": True, "carrier": True},
+              key("Hazel College", "FT 800"): {"credit": False, "carrier": False}}
+    c.index = {mid: {"title": rows[0]["title"]} for mid, rows in MEMBERS.items()}
+    rows = [r for ms in MEMBERS.values() for m in ms for r in outcome_rows(m)]
+    c.rows_n = len(rows)
+    c.read_file = {(key(r["college"], r["course_code"]), r["kind"]): {"kb/course_outcomes/fixture/read_1_p1of1.json"} for r in rows}
+    c.courses, _ = cmp.build_courses(rows)
+    c.sims = mmr.Sims(cmp, c.courses)
+    c.kind = {}
+    for kind in ("slo", "objective"):
+        courses, _ = cmp.build_courses([r for r in rows if r["kind"] == kind])
+        c.kind[kind] = mmr.Sims(cmp, courses)
+        c.kind[kind].any = {k for k, v in courses.items() if v["lines"]}
+    c.plos = {key("Alder College", "FIRE 1"): {"programs": {"alder/1"}, "lines": ["Apply combustion theory to fire attack."], "files": {"kb/program_requirements_college/alder/records/1.json"}}}
+    c.plo_space = cmp.Space({k: cmp.stems_of(" ".join(v["lines"])) for k, v in c.plos.items()})
+    docs = {}
+    for mid, ms in c.members.items():
+        for i, m in enumerate(ms):
+            toks = cmp.stems_of(cmp.DESC_NOISE.sub(" ", m.get("desc") or ""))
+            if len(toks) >= cmp.MIN_LEX:
+                docs[("d", mid, i)] = toks
+    c.desc_space = cmp.Space(docs)
+    c.top_table = {"2133.00": {"title": "Fire Technology", "cte": True}, "1230.10": {"title": "Registered Nursing", "cte": True}}
+    c.topcip = {"2133.00": {"t": "Fire Technology", "c": [["43.0203", "o"]]}}
+    c.rulings = {"FIRE M1004": [{"by_role": cr.ROLE_LEAD, "at": "2026-12-09", "scope": "grouping", "file": "kb/mapped_remint_out/2026-12-09/plan.json",
+                                 "line_or_id": "alias[FIRE M1004] part a", "what": "a ruled split part of FIRE M1004"}],
+                 "FIRE M1001": [{"by_role": cr.ROLE_REVIEWER, "at": "2026-11-09", "scope": "title", "file": "kb/coci_curation.json",
+                                 "line_or_id": "FIRE M1001", "what": "a person set the title"}]}
+    c.pinned = {"FIRE M1001", "NRSR M1003"}
+    c.pins_doc, c.readiness_file = {}, {"ready_ids": ["FIRE M1001"], "held_ids": {"split": ["NRSR M1002"]}, "outlines_not_in_pairs": 0}
+
+    def text_rows(mid):
+        return [[m["college"], m["code"], m["title"], m["units"], m["top"], 1, 8] for m in MEMBERS[mid] if m["_text"]]
+
+    def ref(mid, idx):
+        return [[MEMBERS[mid][i]["college"], MEMBERS[mid][i]["code"]] for i in idx]
+    c.compare_path = "kb/status/mid_outcomes_compare_fixture.json"
+    c.compare = {"date": "2026-12-12", "mids": {
+        "FIRE M1001": {"title": "Fire Behavior and Combustion", "cls": "Confirmed", "level": "partial", "why": "outcomes agree",
+                       "members_with_text": text_rows("FIRE M1001"), "cbe_titled_from_mid": [["Fire Behavior", "", 5]]},
+        "NRSR M1002": {"title": "Pharmacology", "cls": "Split", "level": "partial", "why": "outcomes and titles say the groups differ",
+                       "members_with_text": text_rows("NRSR M1002"),
+                       "groups": [{"members": ref("NRSR M1002", [0, 1, 2]), "districts": 3}, {"members": ref("NRSR M1002", [3, 4, 5]), "districts": 3}],
+                       "cross": [{"groups": [0, 1], "desc_disagrees": True, "titles_differ": True}]},
+        "NRSR M1003": {"title": "Pharmacology", "cls": "Split", "level": "limited", "why": "only the outcomes say the groups differ",
+                       "members_with_text": text_rows("NRSR M1003"),
+                       "groups": [{"members": ref("NRSR M1003", [0, 1, 2, 3]), "districts": 4}, {"members": ref("NRSR M1003", [4, 5]), "districts": 1}],
+                       "cross": [{"groups": [0, 1], "desc_disagrees": False, "titles_differ": False}]},
+        "FIRE M1004": {"title": "Fire Prevention", "cls": "Confirmed", "level": "partial", "members_with_text": text_rows("FIRE M1004")},
+    }}
+
+    class Alloc:
+        n = 0
+
+        def place(self, old, prefix, prefer_keep=True, reason=""):
+            Alloc.n += 1
+            return "%s M19%02d" % (prefix, Alloc.n), "gap-filled"
+    c.allocator = Alloc()
+    return c
+
+
+tmp = tempfile.mkdtemp(prefix="content_remint_test_")
+try:
+    built = cr.build(tmp, date="2026-12-16", ctx=fixture(tmp))
+    plan, ev_doc, rehearsal, queue, md = built
+    G = plan["groups"]
+
+    # (10) carve-outs and the tier
+    check("(10) batch 1 is the four Strong groups left after the carve-outs", sorted(G) == ["FIRE M1001", "FIRE M1004", "NRSR M1002", "NRSR M1003"], sorted(G))
+    check("(10) Dance and Fine Arts General are off; the KIN group waits on its ruling",
+          plan["batch_rule"]["off_ids"] == ["ARTS M1006", "DANC M1005"] and plan["batch_rule"]["pending_subject_ids"] == ["KINE M1007"], plan["batch_rule"])
+    check("(10) outlines from four districts are not Strong", "FIRE M1008" not in G and plan["batch_rule"]["strong"] == 7)
+    check("(10) carve_out reads the local subject, never the common one",
+          cr.carve_out("KINE M1", "0835.00", ["PE 1", "KIN 2"]) == "pending_subject" and cr.carve_out("KINE M1", "0835.00", ["KINE 1"]) is None
+          and cr.carve_out("ARTS M1", "1002.00", ["ART 1"]) == "pending_subject" and cr.carve_out("ETHN M1", "2203.00", ["CHICANO 7"]) == "pending_subject"
+          and cr.carve_out("DANC M1", "", []) == "off" and cr.carve_out("MUSI M1", "1008.00", ["MUS 1"]) == "off")
+
+    # (1) the evidence block
+    lack = [x for r in G.values() for x in cr.missing_evidence(r)]
+    check("(1) every row and every split part has its whole evidence block", not lack, lack)
+    nfiles = len(plan["files"])
+    ok = all(all(0 <= i < nfiles for i in s["receipt"]["files"]) and s["receipt"]["id"]
+             for r in G.values() for e in [r["evidence"]] + [p["evidence"] for p in r["parts"]]
+             for k, s in e["sources"].items() if k != "human_ruling" and s["score"] is not None)
+    check("(1) every scored source's receipt names files in the plan's table", ok)
+    check("(1) the counts are whole", all(set(r["evidence"]["counts"]) >= {"members", "eligible", "colleges", "districts", "with_description", "with_slo",
+          "with_objectives", "with_all_three", "with_outline_text", "in_programs", "with_plo"} for r in G.values()))
+    gone = dict(G["NRSR M1002"]); gone.pop("evidence")
+    check("(1) the guard fails a row with no evidence block", any("no evidence block" in x for x in cr.missing_evidence(gone)))
+    part = json.loads(json.dumps(G["NRSR M1002"])); del part["parts"][1]["evidence"]["sources"]["slo"]
+    check("(1) the guard fails a split part missing a source", any("part 2" in x and "no slo source" in x for x in cr.missing_evidence(part)))
+    bare = json.loads(json.dumps(G["FIRE M1001"])); bare["evidence"]["sources"]["description"]["receipt"] = None
+    check("(1) the guard fails a scored source with no receipt", any("description has a score and no receipt" in x for x in cr.missing_evidence(bare)))
+    check("(1) the card's file carries the same blocks", set(ev_doc["mids"]) == set(G) and all(
+        ev_doc["mids"][m]["evidence"] == G[m]["evidence"] and len(ev_doc["mids"][m]["parts"]) == len(G[m]["parts"]) for m in G))
+
+    # (2) the confidence recomputes
+    def recompute(ev, w, ai):
+        S = ev["sources"]
+        if S["human_ruling"]["state"] == "human":
+            return 100.0
+        have = [s for s in w if S[s]["score"] is not None]
+        ok_ = any(s in have and S[s]["state"] != "unchecked" for s in cr.PRIMARY)
+        use = [s for s in have if ok_ or s not in cr.CORROBORATING]
+        num = sum(w[s] * (1.0 if S[s]["state"] == "human" else ai if S[s]["state"] == "ai_checked" else 0.0) * S[s]["score"] for s in use)
+        den = sum(w[s] for s in use)
+        return round(100.0 * num / den, 1) if den else None
+    blocks = [(m, r["evidence"]) for m, r in G.items()] + [(m + p["label"], p["evidence"]) for m, r in G.items() for p in r["parts"]]
+    wrong = [(m, e["confidence"]["value"], recompute(e, plan["settings"]["weights"], 0.75)) for m, e in blocks
+             if e["confidence"]["value"] != recompute(e, plan["settings"]["weights"], 0.75)]
+    check("(2) every confidence recomputes exactly from its sources, the weights and credit_weight_ai", not wrong, wrong)
+    check("(2) the weights sum to 1 and the setting defaults to 0.75", abs(sum(cr.WEIGHTS.values()) - 1.0) < 1e-9 and cr.CREDIT_WEIGHT_AI == 0.75
+          and plan["settings"]["credit_weight_ai"] == 0.75)
+    lower = cr.build(tmp, date="2026-12-16", credit_weight_ai=0.5, ctx=fixture(tmp))[0]
+    a, b = G["FIRE M1001"]["confidence"], lower["groups"]["FIRE M1001"]["confidence"]
+    check("(2) the partial-credit weight is a setting: 0.5 scores two thirds of 0.75", a and b and abs(b - a * 0.5 / 0.75) < 0.11
+          and lower["settings"]["credit_weight_ai"] == 0.5, (a, b))
+    check("(2) the composed_from list names each source it used", all(
+        {x["source"] for x in e["confidence"]["composed_from"]} <= set(cr.SOURCES) for _, e in blocks))
+
+    # (3) human sets 100; unchecked adds 0; no members is null; the corroborators never stand alone
+    check("(3) a person's ruling on the grouping sets 100", G["FIRE M1004"]["confidence"] == 100.0
+          and G["FIRE M1004"]["evidence"]["sources"]["human_ruling"]["state"] == "human")
+    check("(3) a person's title save is listed and sets nothing", G["FIRE M1001"]["evidence"]["sources"]["human_ruling"]["state"] == "none"
+          and len(G["FIRE M1001"]["evidence"]["sources"]["human_ruling"]["rulings"]) == 1 and G["FIRE M1001"]["confidence"] < 100)
+    src = {"description": {"score": 0.9, "state": "unchecked"}, "slo": {"score": 0.8, "state": "ai_checked"},
+           "objective": {"score": None, "state": "unchecked"}, "title_code": {"score": None, "state": "unchecked"},
+           "top_cip": {"score": None, "state": "unchecked"}, "units_hours": {"score": None, "state": "unchecked"},
+           "program_outcomes": {"score": None, "state": "unchecked"}, "human_ruling": {"state": "none", "rulings": []}}
+    got = cr.compose(src)["value"]
+    check("(3) an unchecked source adds 0 and still counts in the weights", got == round(100 * (0.25 * 0.75 * 0.8) / 0.45, 1), got)
+    alone = dict(src, description={"score": None, "state": "unchecked"}, slo={"score": None, "state": "unchecked"},
+                 top_cip={"score": 1.0, "state": "ai_checked"}, units_hours={"score": 1.0, "state": "ai_checked"})
+    check("(3) TOP/CIP and units alone make no confidence (Rule 7)", cr.compose(alone)["value"] is None and not cr.compose(alone)["corroborators_counted"])
+    beside = dict(alone, slo={"score": 0.5, "state": "ai_checked"})
+    check("(3) beside a checked content source they count", cr.compose(beside)["corroborators_counted"]
+          and cr.compose(beside)["value"] == round(100 * 0.75 * (0.25 * 0.5 + 0.10 + 0.05) / 0.40, 1))
+    unch = dict(alone, slo={"score": 0.5, "state": "unchecked"})
+    check("(3) beside an unchecked content source they do not", not cr.compose(unch)["corroborators_counted"] and cr.compose(unch)["value"] == 0.0)
+    po = G["FIRE M1001"]["evidence"]["sources"]["program_outcomes"]
+    check("(3) a source with too few members is null with its count, never 0", po["score"] is None and po["members_with_data"] == 1 and po["programs"] == 1)
+    check("(3) TOP/CIP and units are marked as corroborating", all(e["sources"][s]["role"] == "corroborates only" for _, e in blocks for s in cr.CORROBORATING))
+    check("(3) TOP and units weigh 0.15 of 1.00 together", abs(sum(cr.WEIGHTS[s] for s in cr.CORROBORATING) - 0.15) < 1e-9)
+
+    # (4) eligibility
+    n = G["FIRE M1001"]["evidence"]["counts"]
+    check("(4) a carrier and a noncredit course are members and are not counted", n["members"] == 8 and n["eligible"] == 6 and n["colleges"] == 6, n)
+    check("(4) no source reads them", all(s.get("members_with_data", 0) <= 6 for k, s in G["FIRE M1001"]["evidence"]["sources"].items() if k != "human_ruling"))
+
+    # (5) split conservation
+    for mid in ("NRSR M1002", "NRSR M1003"):
+        elig = {(m["college"], m["code"]) for m in MEMBERS[mid]}
+        seen = [tuple(x) for p in G[mid]["parts"] for x in p["members"]]
+        check("(5) %s: each eligible member in exactly one part" % mid, sorted(seen) == sorted(elig) and len(seen) == len(set(seen)), seen)
+        check("(5) %s: the first part keeps the id and is the largest" % mid, G[mid]["parts"][0]["keeps_id"] and not any(p["keeps_id"] for p in G[mid]["parts"][1:])
+              and len(G[mid]["parts"][0]["members"]) == max(len(p["members"]) for p in G[mid]["parts"]))
+    members = [{"college": "A", "code": "1"}, {"college": "B", "code": "2"}, {"college": "C", "code": "3"}, {"college": "D", "code": "4"}]
+    parts = cr.split_parts(members, [[["A", "1"], ["Z", "9"]], [["B", "2"], ["C", "3"], ["A", "1"]]], lambda a, b: (a, b))
+    check("(5) a member with no outline text stays with the kept part; a course outside the eligible set joins none; none is placed twice",
+          [sorted(m["code"] for m in p) for p, _ in parts] == [["2", "3", "4"], ["1"]], parts)
+
+    # (6) the district guard, (7) the apply rule
+    d = G["NRSR M1003"]
+    p2 = d["parts"][1]["evidence"]
+    check("(6) a part whose outlines sit in one district is unchecked and unscored on its text",
+          p2["counts"]["outline_districts"] == 1 and all(p2["sources"][s]["state"] == "unchecked" and p2["sources"][s]["score"] is None
+                                                         for s in ("slo", "objective", "description")), p2["sources"]["slo"])
+    one = json.loads(json.dumps(G["NRSR M1002"]["parts"])); one[1]["evidence"]["counts"]["outline_districts"] = 1
+    check("(6) one district never makes a split pass the apply rule", cr.apply_rule("C", one, True, 99.0)[0] is False)
+    check("(7) a D row never carries apply_rule_pass true", d["action"] == "D" and d["apply_rule_pass"] is False and cr.apply_rule("D", one, True, 100.0)[0] is False)
+    c2 = G["NRSR M1002"]
+    check("(7) a C row's rule needs 85: this one does not pass, and says why", c2["action"] == "C" and c2["apply_rule_pass"] is False
+          and any("under 85" in w for w in c2["apply_rule_why"]) and c2["second_signal_separates"] is True, c2["apply_rule_why"])
+    check("(7) the rule passes only with all three", cr.apply_rule("C", G["NRSR M1002"]["parts"], True, 85.0)[0] is True
+          and cr.apply_rule("C", G["NRSR M1002"]["parts"], False, 99.0)[0] is False and cr.apply_rule("C", G["NRSR M1002"]["parts"], True, 84.9)[0] is False)
+    check("(7) a row that proposes no split carries no apply rule", G["FIRE M1001"]["apply_rule_pass"] is None and cr.apply_rule("A", [], False, None)[0] is None)
+    check("the determinations: A ready and confirmed, C a partial split, D a limited one",
+          (G["FIRE M1001"]["action"], c2["action"], d["action"]) == ("A", "C", "D")
+          and [cr.determination(*x) for x in (("ready", "Confirmed", "partial"), ("ready", "Split", "limited"), ("held: split", "Split", "strong"),
+                                              ("needs_text", "Split", "limited"), ("held: weak_agreement", "Confirmed", "partial"))] == list("ABCDE"))
+    r = rehearsal["splits"]
+    check("the split rehearsal names an id for each part and reserves none", list(r) == ["NRSR M1002"] and r["NRSR M1002"]["parts"][0]["rehearsal_id"] == "NRSR M1002"
+          and r["NRSR M1002"]["parts"][1]["rehearsal_id"].startswith("NRSR M19") and "reserved nowhere" in rehearsal["_about"])
+    check("pin drift is said per group and no pin is removed", "pinned and ready" in G["FIRE M1001"]["pin_drift"] and "pin stays" in d["pin_drift"]
+          and "not pinned" in c2["pin_drift"])
+    q = [x["mid"] for g in queue["groups"] for x in g]
+    check("the review queue holds B, D and E in groups of six, never A or C", q == ["NRSR M1003"] and all(len(g) <= 6 for g in queue["groups"]))
+
+    # (9) --check
+    for path, text in cr.outputs(tmp, "2026-12-16", built).items():
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+    wrote = sorted(os.path.relpath(p, tmp) for p in glob.glob(os.path.join(tmp, "**", "*.*"), recursive=True))
+    check("(11) the builder writes its five outputs and nothing else", wrote == sorted([
+        "kb/content_remint_out/2026-12-16/plan.json", "kb/content_remint_out/2026-12-16/report.md",
+        "kb/content_remint_out/2026-12-16/review_queue.json", "kb/content_remint_out/2026-12-16/split_rehearsal.json",
+        "kb/status/remint_evidence.json"]), wrote)
+    code, lines = cr.check(tmp, ctx=fixture(tmp))
+    check("(9) --check passes on current outputs", code == 0, lines)
+    ev_path = os.path.join(tmp, "kb", "status", "remint_evidence.json")
+    text = open(ev_path, encoding="utf-8").read()
+    with open(ev_path, "w", encoding="utf-8") as f:
+        f.write(text.replace('"credit_weight_ai": 0.75', '"credit_weight_ai": 0.7', 1))
+    code, lines = cr.check(tmp, ctx=fixture(tmp))
+    check("(9) --check fails on a stale evidence file, and names it", code == 1 and "remint_evidence.json" in lines[0], lines)
+    with open(ev_path, "w", encoding="utf-8") as f:
+        f.write(text.replace('"commit": null', '"commit": "abc1234"'))
+    check("(9) a receipt's commit alone (a shallow clone) does not make it stale", cr.check(tmp, ctx=fixture(tmp))[0] == 0)
+    os.remove(os.path.join(tmp, "kb", "content_remint_out", "2026-12-16", "plan.json"))
+    check("(9) --check fails with no plan", cr.check(tmp, ctx=fixture(tmp))[0] == 1)
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+# (11) a dry run: no apply, no write beyond its outputs, no name
+SRC = open(os.path.join(ROOT, "kb", "_content_remint.py"), encoding="utf-8").read()
+check("(11) the builder has no --apply and writes no alias map, promotion or table",
+      '"--apply"' not in SRC and "add_argument(\"--apply" not in SRC and "requests" not in SRC.split('"""', 2)[2].split("def load_rulings")[0]
+      and "urllib" not in SRC and "supabase" not in SRC.lower() and "promotions.json" not in SRC)
+check("(11) it declares no alias chain of its own", "ALIAS_MAPS =" not in SRC and "ALIAS_MAPS=" not in SRC)
+check("(11) the role words stand in for every person", cr.ROLE_LEAD == "project lead" and cr.ROLE_REVIEWER == "reviewer")
+
+# (12) the stacked reads
+class Load:
+    @staticmethod
+    def _slug_set(d):
+        return frozenset(x for x in str(d.get("slugs") or "").split(",") if x)
+
+    @staticmethod
+    def read_ranks(heads):
+        return {str(h["run"]): (h["at"], int(h["run"])) for _, h in heads}
+
+
+d2 = tempfile.mkdtemp(prefix="content_remint_reads_")
+try:
+    host = os.path.join(d2, "kb", "course_outcomes", "alder")
+    os.makedirs(host)
+
+    def put(run, part, of, at, **more):
+        p = os.path.join(host, "read_%s_p%dof%d.json" % (run, part, of))
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(dict({"run": run, "part": part, "of": of, "slugs": "alder", "complete": True, "at": at, "rows": []}, **more), f)
+        return p
+    old = [put("100", 1, 2, "2026-11-01T00:00:00Z"), put("100", 2, 2, "2026-11-01T01:00:00Z")]
+    whole = [put("200", 1, 2, "2026-12-01T00:00:00Z"), put("200", 2, 2, "2026-12-01T01:00:00Z")]
+    add = put("300", 1, 1, "2026-12-14T00:00:00Z", new_only=4)
+    Load.read_files = staticmethod(lambda host_: [add])       # what the loader posts: the reread alone
+    w, a = cmp.committed_read_paths(Load, "alder")
+    check("(12) a new-only reread adds to the newest whole read beneath it", w == sorted(whole) and a == [add], (w, a))
+    Load.read_files = staticmethod(lambda host_: sorted(whole))
+    w, a = cmp.committed_read_paths(Load, "alder")
+    check("(12) a host with no reread reads what the loader posts", w == sorted(whole) and a == [])
+    with open(os.path.join(d2, "kb", "course_outcomes", "queue.json"), "w", encoding="utf-8") as f:
+        json.dump({"never_load": {"200": "a void read"}}, f)
+    Load.read_files = staticmethod(lambda host_: [add])
+    w, a = cmp.committed_read_paths(Load, "alder")
+    check("(12) a read the queue voids never stands beneath a reread", w == sorted(old) and a == [add], (w, a))
+finally:
+    shutil.rmtree(d2, ignore_errors=True)
+
+# ── The committed outputs ──────────────────────────────────────────────────────────────────────────────────────────
+path = cr.newest_plan(ROOT)
+check("the committed dry run is present", bool(path), "run python3 kb/_content_remint.py")
+if path:
+    with open(path, encoding="utf-8") as f:
+        P = json.load(f)
+    with open(os.path.join(ROOT, cr.EVIDENCE), encoding="utf-8") as f:
+        E = json.load(f)
+    G = P["groups"]
+    lack = [x for r in G.values() for x in cr.missing_evidence(r)]
+    check("(1) committed: every one of the %d plan rows and every split part has its whole evidence block" % len(G), not lack, lack[:5])
+    lack = [x for m, r in E["mids"].items() for x in cr.missing_evidence(dict(r, mid=m))]
+    check("(1) committed: every row of kb/status/remint_evidence.json has it too", not lack and set(E["mids"]) == set(G), lack[:5])
+    bad = [m for m, r in G.items() for e in [r["evidence"]] + [p["evidence"] for p in r["parts"]]
+           if e["confidence"] != cr.compose(e["sources"], P["settings"]["weights"], P["settings"]["credit_weight_ai"])]
+    check("(2) committed: every confidence recomputes from its sources and the plan's settings", not bad, bad[:5])
+    check("(11) committed: a dry run, nothing applied", P["dry_run"] is True and P["applied"] is False and E["dry_run"] is True)
+    check("(7) committed: no D row passes the apply rule; no A, B or E row carries a pass",
+          not [m for m, r in G.items() if r["apply_rule_pass"] is True and r["action"] != "C"])
+    check("(10) committed: no DANC, no modal TOP 1001.00 or 1008.00",
+          not [m for m, r in G.items() if m.startswith("DANC ") or r["evidence"]["sources"]["top_cip"]["modal_top"] in cr.OFF_TOPS])
+    both = set(G) & (set(P["batch_rule"]["off_ids"]) | set(P["batch_rule"]["pending_subject_ids"]))
+    check("(10) committed: no carved-out group is in the batch", not both and P["batch_rule"]["batch"] == len(G), sorted(both)[:5])
+    for m, r in G.items():
+        if r["action"] in ("B", "C", "D") and r["parts"]:
+            n = sum(len(p["members"]) for p in r["parts"])
+            homes = {}
+            for i, p in enumerate(r["parts"]):
+                for x in p["members"]:
+                    homes.setdefault(tuple(x), set()).add(i)
+            if n != r["evidence"]["counts"]["eligible"] or any(len(v) > 1 for v in homes.values()):
+                FAILS.append("(5) committed: %s parts hold %d of %d" % (m, n, r["evidence"]["counts"]["eligible"]))
+                print("FAIL " + FAILS[-1])
+    check("(5) committed: every split's parts hold each eligible member once", not [x for x in FAILS if x.startswith("(5) committed")])
+    text = json.dumps(P) + json.dumps(E)
+    import re
+    check("(11) committed: no email address and only role words in by_role", not re.search(r"[A-Za-z0-9._-]+@[A-Za-z0-9-]+\.[a-z]{2,}", text)
+          and set(re.findall(r'"by_role": "([^"]*)"', text)) <= {cr.ROLE_LEAD, cr.ROLE_REVIEWER})
+    rule = P["batch_rule"]
+    hl = rule["handoff_list"]
+    stamp = P["inputs"]["members_generated_at"]
+    # The 443 was counted on origin/main 50263e0154, whose members file is stamped 2026-12-16 00:03. A plan rebuilt on a
+    # later members file states its own count and its difference from the list; the pin holds for the pinned inputs.
+    if stamp == "2026-12-16 00:03":
+        check("(8) the batch is COBIx's 443 ids, by the rule on the loader's posted reads", rule["batch"] == 443 == len(G)
+              and hl["count"] == 443 and hl["in_list_not_in_batch"] == [] and hl["in_batch_not_in_list"] == [],
+              [rule["batch"], len(hl["in_list_not_in_batch"]), len(hl["in_batch_not_in_list"])])
+    else:
+        check("(8) a plan on later inputs states its difference from the list", isinstance(hl.get("in_list_not_in_batch"), list))
+    ref = rule.get("on_refreshed_reads") or {}
+    check("(8) the plan names what the refreshed reads would add, and adds none of it",
+          isinstance(ref.get("would_join"), list) and not set(ref["would_join"]) & set(G)
+          and ref.get("batch") == len(G) + len(ref["would_join"]) - len(ref.get("would_leave") or []), ref.get("batch"))
+    check("(8) the actions on the readiness file's states are counted beside the refreshed ones",
+          sum(P["counts"]["by_action_on_readiness_file_states"].values()) == len(G) == sum(P["counts"]["by_action"].values()))
+
+print("\n%d FAILED" % len(FAILS) if FAILS else "\nALL PASS")
+sys.exit(1 if FAILS else 0)

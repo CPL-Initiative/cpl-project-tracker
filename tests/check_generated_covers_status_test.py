@@ -29,6 +29,10 @@ STATUS = os.path.join(REPO, "kb", "status")
 
 # file name -> why scripts/check_generated.sh cannot check it. Read the builder before adding one.
 NOT_CHECKED = {
+    "remint_evidence.json":
+        "the content remint's dated dry run (kb/_content_remint.py, S819): a rebuild rescoring every outline takes "
+        "about ten minutes and reads the nightly members file, so it differs by design after the next daily run; "
+        "tests/content_remint_test.py and tests/course_card_evidence.test.js hold its shape",
     "subject_title_guesses.json":
         "the lightning round's best-guess titles (S737), written once by four model reviewers and their web checks; "
         "no committed input rebuilds a guess, and a person's accept, never the file, makes a title",

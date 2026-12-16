@@ -173,6 +173,20 @@
     ".ccl-sbs-table th { text-align:left; vertical-align:bottom; padding:5px 6px; background: var(--surface-subtle); border-bottom:1px solid var(--border-strong); color: var(--text-body); }",
     ".ccl-sbs-table td { vertical-align:top; padding:5px 6px; border-bottom:1px solid var(--border); color: var(--text-body); overflow-wrap:anywhere; }",
     ".ccl-sbs-table .ccl-sbs-desc button { font-size:.76rem; }",
+    /* The read-only Evidence fold (S819; Sam, Dec 15 2026): each source behind a content remint determination. */
+    ".ccl-ev { margin:8px 0; }",
+    ".ccl-ev > summary { cursor:pointer; min-height:24px; line-height:24px; font-size:.86rem; font-weight:700; color: var(--navy-primary); }",
+    ".ccl-ev h4 { margin:10px 0 4px; font-size:.84rem; color: var(--navy-primary); }",
+    ".ccl-ev p, .ccl-ev li { font-size:.8rem; max-width:var(--cpl-measure,none); color: var(--text-body); overflow-wrap:anywhere; }",
+    ".ccl-ev ul { margin:0 0 6px; padding-left:18px; }",
+    ".ccl-ev li { margin:0 0 4px; }",
+    ".ccl-ev a { color: var(--cobalt); min-height:24px; display:inline-block; }",
+    ".ccl-ev a:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
+    ".ccl-ev-conf { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }",
+    ".ccl-ev .cmn-cbar { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-size:.8rem; font-variant-numeric:tabular-nums; color: var(--text-body); }",
+    ".ccl-ev .cmn-cbar-track { display:inline-block; width:64px; height:6px; border-radius:3px; background: var(--surface-subtle); border:1px solid var(--border-strong); overflow:hidden; }",
+    ".ccl-ev .cmn-cbar-fill { display:block; height:100%; background: var(--cobalt); }",
+    ".ccl-ev .cmn-cbar-n { min-width:2ch; text-align:right; }",
   ].join("\n");
 
   // Program rows (COCI Lookup > Programs view). Built by kb/_build_coci_programs.py.
@@ -1849,6 +1863,117 @@
     // Wrapped, as the sign-in fold is: the engine anchors the Title drawer before the panel's first direct-child <details>.
     return el("div", { "class": "ccl-sbs-outer" }, [d]);
   }
+  /* ── Evidence (S819; Sam, Dec 15 2026, 4:22 PM PT: every remint determination records its evidence, per source, as
+     part of its confidence, and the course card shows it) ───────────────────────────────────────────────────────────
+     Read-only: no button writes. The fold reads kb/status/remint_evidence.json (kb/_content_remint.py, a dry run: no
+     M-ID changed) the first time it opens, the way Side by side reads its file. One line per source: its score, its
+     state (a person ruled, AI-checked or not checked), how many courses hold it and its receipt; then the composed
+     confidence on the one 0-100 bar (CPL_COMMONS.confBar, loaded with commons.js when the fold opens; the number in
+     words stands until it arrives). TOP, CIP and units are said to corroborate only (Rule 7). */
+  var EV = { data: null, loading: false, failed: "", open: {}, bar: false };
+  var EV_URL = "kb/status/remint_evidence.json";
+  var EV_BLOB = "https://github.com/CPL-Initiative/cpl-project-tracker/blob/";
+  var EV_NAMES = { description: "Catalog descriptions", slo: "Student learning outcomes", objective: "Course objectives",
+    title_code: "Titles and course numbers", top_cip: "TOP code and CIP (corroborates only)", units_hours: "Units (corroborates only)",
+    program_outcomes: "Program outcomes", human_ruling: "A person's ruling" };
+  var EV_ORDER = ["description", "slo", "objective", "title_code", "top_cip", "units_hours", "program_outcomes", "human_ruling"];
+  var EV_STATE = { human: "a person ruled", ai_checked: "AI-checked", unchecked: "not checked" };
+  function evLoad() {
+    if (!EV.bar && !(window.CPL_COMMONS && CPL_COMMONS.confBar) && window.CPL_TABS && CPL_TABS.loadScript) {
+      EV.bar = true;
+      CPL_TABS.loadScript("commons.js", "CPL_COMMONS", function () { ccRedraw(); });
+    }
+    // A failed read is not retried by a redraw (that would loop): closing the fold clears it, and opening reads again.
+    if (EV.data || EV.loading || EV.failed) return;
+    EV.loading = true;
+    fetch(EV_URL, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error(EV_URL + " answered " + res.status);
+      return res.json();
+    }).then(function (d) { EV.loading = false; EV.data = d || {}; ccRedraw(); },
+      function (e) { EV.loading = false; EV.failed = String((e && e.message) || e); ccRedraw(); });
+  }
+  function evConf(value, about) {
+    if (value == null) return el("span", null, ["not scored: no source holds enough courses"]);
+    var C = window.CPL_COMMONS, bar = C && typeof C.confBar === "function" ? C.confBar(Number(value) / 100, about) : null;
+    return bar || el("span", { "class": "ccl-ev-n" }, [Math.round(Number(value)) + " of 100"]);
+  }
+  function evReceipt(r, files) {
+    if (!r || !r.files || !r.files.length) return [];
+    var f = files[r.files[0]] || {}, out = [" Receipt: "];
+    // A receipt for program outcomes names each college's records folder, so its link opens the folder.
+    var folder = /\/$/.test(f.file || ""), base = folder ? EV_BLOB.replace(/\/blob\/$/, "/tree/") : EV_BLOB;
+    if (f.file && f.commit) out.push(el("a", { href: base + encodeURIComponent(f.commit) + "/" + f.file.replace(/\/$/, "").split("/").map(encodeURIComponent).join("/"), target: "_blank", rel: "noopener" }, [f.file]));
+    else out.push(f.file || "its file");
+    if (r.files.length > 1) out.push(" and " + fmt(r.files.length - 1) + (folder ? (r.files.length === 2 ? " more folder" : " more folders") : (r.files.length === 2 ? " more file" : " more files")));
+    if (r.records) out.push(", " + fmt(r.records) + (r.records === 1 ? " program record" : " program records"));
+    out.push(" (" + r.id + ").");
+    return out;
+  }
+  function evLine(key, src, n, files) {
+    var name = EV_NAMES[key] || key;
+    if (!src) return el("li", { "data-source": key }, [name + ": missing from the file."]);
+    if (key === "human_ruling") {
+      var rs = src.rulings || [];
+      var lead = src.state === "human" ? "a person ruled on the grouping, so the confidence is 100." : "none on the grouping.";
+      var kids = [name + ": " + lead];
+      if (rs.length) kids.push(el("ul", null, rs.slice(0, 6).map(function (x) {
+        return el("li", null, ["A " + x.by_role + ", " + (x.at || "undated") + ": " + x.what + " (" + x.file + ", " + x.line_or_id + ")."]);
+      })));
+      if (rs.length > 6) kids.push(el("p", null, ["And " + fmt(rs.length - 6) + " more in the file."]));
+      return el("li", { "data-source": key, "data-state": src.state }, kids);
+    }
+    var have = src.members_with_data == null ? 0 : src.members_with_data;
+    var of = fmt(have) + " of " + fmt(n) + (n === 1 ? " course" : " courses");
+    if (src.score == null) return el("li", { "data-source": key, "data-state": src.state }, [name + ": no score; " + of + " hold it, too few to compare across districts."]);
+    var words = name + ": score " + Number(src.score).toFixed(2) + ", " + (EV_STATE[src.state] || src.state) + ", " + of;
+    if (src.independent_pairs != null) words += ", " + fmt(src.independent_pairs) + (src.independent_pairs === 1 ? " pair" : " pairs") + " across districts";
+    if (key === "top_cip" && src.modal_top) words += "; most common TOP code " + src.modal_top + (src.modal_cip && src.modal_cip.length ? ", CIP " + src.modal_cip.slice(0, 3).join(", ") : "");
+    if (key === "units_hours" && src.range) words += "; " + (src.range[0] === src.range[1] ? fmt(src.range[0]) + " units" : fmt(src.range[0]) + " to " + fmt(src.range[1]) + " units");
+    return el("li", { "data-source": key, "data-state": src.state }, [words + "."].concat(evReceipt(src.receipt, files)));
+  }
+  function evBlock(ev, files, about) {
+    var out = [], n = (ev.counts || {}).eligible || 0, S = ev.sources || {}, cf = ev.confidence || {};
+    out.push(el("p", { "class": "ccl-ev-conf" }, ["Confidence: ", evConf(cf.value, about)]));
+    out.push(el("ul", { "class": "ccl-ev-list" }, EV_ORDER.map(function (k) { return evLine(k, S[k], n, files); })));
+    return out;
+  }
+  function evBody(mid) {
+    var D = EV.data;
+    if (EV.failed) return [el("p", { "class": "cplcoci-meta" }, ["The evidence file (" + EV_URL + ") did not arrive: " + EV.failed + ". Close the fold and open it again to try once more."])];
+    if (!D) return [el("p", { "class": "cplcoci-meta" }, ["Reading the evidence file…"])];
+    var r = (D.mids || {})[mid], files = D.files || [], set = D.settings || {};
+    if (!r) return [el("p", { "class": "cplcoci-meta" }, ["The content remint dry run of " + (D.date || "its date") + " does not cover this common course, so it has no evidence here yet."])];
+    var out = [], c = (r.evidence || {}).counts || {};
+    out.push(el("p", null, ["A dry run of " + (D.date || "its date") + ": nothing is applied and no ID changed. " + (r.action_words || "") + "."]));
+    out.push(el("p", null, [fmt(c.eligible || 0) + " courses counted at " + fmt(c.colleges || 0) + " colleges in " + fmt(c.districts || 0) + " districts: "
+      + fmt(c.with_description || 0) + " with a description, " + fmt(c.with_slo || 0) + " with student learning outcomes, " + fmt(c.with_objectives || 0) + " with objectives, "
+      + fmt(c.with_all_three || 0) + " with all three."]));
+    out.push(el("h4", null, ["Each source"]));
+    evBlock(r.evidence || {}, files, mid).forEach(function (n) { out.push(n); });
+    out.push(el("p", { "class": "cplcoci-meta" }, ["How the confidence is built: each source's score times its weight, counted at " + (set.credit_weight_ai == null ? "its partial credit" : String(set.credit_weight_ai))
+      + " when AI-checked and at 0 when not checked, over the weights of the sources that hold courses. A person's ruling on the grouping sets 100. TOP, CIP and units count only beside a content source that passed its check."]));
+    if (r.parts && r.parts.length) {
+      out.push(el("h4", null, ["The split the outlines suggest (rehearsed only)"]));
+      r.parts.forEach(function (p) {
+        out.push(el("p", { "class": "ccl-ev-part" }, [p.label + (p.title ? ", " + p.title : "") + ": " + fmt(p.courses) + (p.courses === 1 ? " course" : " courses") + (p.keeps_id ? ", keeps this ID" : "") + "."]));
+        evBlock(p.evidence || {}, files, mid + " " + p.label).forEach(function (n) { out.push(n); });
+      });
+    }
+    return out;
+  }
+  function evFold(mid) {
+    var body = el("div", { "class": "ccl-ev-body" });
+    var d = el("details", { "class": "ccl-ev", id: "ccl-ev" }, [el("summary", null, ["Evidence: what each source says about this common course"]), body]);
+    var fill = function () { clearNode(body); evBody(mid).forEach(function (n) { body.appendChild(n); }); };
+    if (EV.open[mid]) { d.open = true; evLoad(); fill(); }
+    d.addEventListener("toggle", function () {
+      EV.open[mid] = d.open;
+      if (!d.open) { if (EV.failed) EV.failed = ""; return; }
+      evLoad(); fill();
+    });
+    // Wrapped, as Side by side is: the engine anchors the Title drawer before the panel's first direct-child <details>.
+    return el("div", { "class": "ccl-ev-outer" }, [d]);
+  }
   /* The panel's Closest common courses: the first three, why each, the measured confidence in words, each one a word
      away in SkyView, and for a signed-in reviewer the word that assigns the course to it (assignSave). */
   function closestPanel(r, h) {
@@ -1931,6 +2056,7 @@
       assignedLine(r, h, ccSession()).forEach(function (n) { out.push(n); });
       ccCard(r.mid, h).forEach(function (n) { out.push(n); });
       out.push(sbsFold(r.mid, members));
+      out.push(evFold(r.mid));
       out.push(el("p", { "class": "ccl-pn-acts ccl-pn-sky" }, [skyLink(r.mid, "Open " + r.mid + " in SkyView")]));
       out.push(h.table({ id: "members", label: "The local courses " + r.mid + " holds",
         note: idWords(r.mid) + ", holding " + fmt(members.length) + (members.length === 1 ? " local course" : " local courses") + " at "
