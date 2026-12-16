@@ -171,5 +171,9 @@
       "id": "cbd81cf5-5858-5845-94fb-bdfd641d3b86"
     }
   ],
-  "ran": "not yet run (drafted by the checkpoint documents worker)"
+  "ran": {
+    "at": "2026-12-16T19:58Z",
+    "by": "SkyPhalarope (S821), Supabase MCP",
+    "result": "8 rows in cpl_memory, each summary 400 characters or fewer, 8 create lines in cpl_memory_log (one live SELECT after the insert)"
+  }
 }
