@@ -247,9 +247,30 @@ def outcome_rows_from_files(root=ROOT):
         if not paths:
             continue
         got, _skipped = load.rows_from(paths, host)
+        if host == "elumen_deanza":
+            got = de_anza_rekeyed(got, root)
         rows.extend(got)
         hosts.append(host)
     return rows, hosts
+
+
+def de_anza_rekeyed(rows, root=ROOT):
+    """De Anza's filed read keeps eLumen's printed codes ("ACCT D067.", "ARTS D001C"); the live table moved them to
+    the records' codes ("ACCT 67", "ARTS 1C") by kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql, row by
+    row in kb/course_outcomes/elumen_deanza/code_rekey_plan_s781n.json. The compare reads the live table, so its
+    outlines sit under the records' codes, while the committed reads pair under the printed ones and never join.
+    Apply the same plan here, so a committed De Anza outline pairs under the code the compare counts it by."""
+    path = os.path.join(root, "kb", "course_outcomes", "elumen_deanza", "code_rekey_plan_s781n.json")
+    if not os.path.exists(path):
+        return rows
+    with open(path, encoding="utf-8") as f:
+        plan = json.load(f).get("plan") or []
+    move = {p["old_code"]: p["new_code"] for p in plan if p.get("old_code") and p.get("new_code")}
+    out = []
+    for r in rows:
+        new_code = move.get(r.get("course_code"))
+        out.append(dict(r, course_code=new_code) if new_code else r)
+    return out
 
 
 def _get_page(endpoint, key, start, page):
