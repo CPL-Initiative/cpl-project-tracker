@@ -4828,6 +4828,7 @@
    },
    "last_run_date": null,
    "blockers": [
+    "Waiting on the college's reply: the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12 (recorded 2026-12-16)",
     "no public COR found",
     "eLumen reads are COBI-only as Sam's delegate (Courses skipped it)"
    ],
@@ -4835,22 +4836,23 @@
    "robots_basis": "no robots record",
    "fields_given": [],
    "automation_level": "none",
-   "path_state": "none_found",
+   "path_state": "sam_hunting",
    "trace": "retraced",
    "missing": null,
    "needed": 1188,
    "collected": 0,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Nothing to run: the next step is waiting on the college's reply. Recheck 2026-12-22; a hand-over (the reply's file or link on the college row), a new public link or a ruling changes this row."
    ],
    "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
+    "A hand-over from Sam (the college's reply, a file or a link) clears the row; then a reader."
    ],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-21.md",
-    "collect_hunts.json row outline_source|College of the Canyons (the census found no course outline system; found 2026-12-06; frees 1256 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|College of the Canyons (the census found no course outline system; found 2026-12-06; frees 1256 courses; recheck 2026-12-13)",
+    "Sam, recorded 2026-12-16 (Session 819): emailed the college for course outlines around 2026-12-11 to 2026-12-12; next step waiting on the college's reply; recheck 2026-12-22"
    ],
-   "notes": null
+   "notes": "Hand-over recorded 2026-12-16 (who: Sam): the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12. Next step: waiting on the college's reply. Recheck: 2026-12-22."
   },
   {
    "college": "College of the Canyons",
@@ -4867,6 +4869,7 @@
    "confidence": null,
    "last_run_date": null,
    "blockers": [
+    "Waiting on the college's reply: the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12 (recorded 2026-12-16)",
     "no public COR found",
     "eLumen reads are COBI-only as Sam's delegate (Courses skipped it)"
    ],
@@ -4874,22 +4877,23 @@
    "robots_basis": "no robots record",
    "fields_given": [],
    "automation_level": "none",
-   "path_state": "none_found",
+   "path_state": "sam_hunting",
    "trace": "retraced",
    "missing": null,
    "needed": 1188,
    "collected": 0,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Nothing to run: the next step is waiting on the college's reply. Recheck 2026-12-22; a hand-over (the reply's file or link on the college row), a new public link or a ruling changes this row."
    ],
    "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
+    "A hand-over from Sam (the college's reply, a file or a link) clears the row; then a reader."
    ],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-21.md",
-    "collect_hunts.json row outline_source|College of the Canyons (the census found no course outline system; found 2026-12-06; frees 1256 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|College of the Canyons (the census found no course outline system; found 2026-12-06; frees 1256 courses; recheck 2026-12-13)",
+    "Sam, recorded 2026-12-16 (Session 819): emailed the college for course outlines around 2026-12-11 to 2026-12-12; next step waiting on the college's reply; recheck 2026-12-22"
    ],
-   "notes": null
+   "notes": "Hand-over recorded 2026-12-16 (who: Sam): the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12. Next step: waiting on the college's reply. Recheck: 2026-12-22."
   },
   {
    "college": "College of the Desert",
@@ -23888,7 +23892,8 @@
    },
    "last_run_date": "2026-11-29",
    "blockers": [
-    "4 Active programs with no page found at last capture"
+    "4 Active programs with no page found at last capture",
+    "Hand-over not loaded yet: Taft's 2026-27 catalog, handed over by Sam on 2026-12-15, is being loaded by the Programs bot (program outcomes only)"
    ],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first and refuses a disallowed path; the 2026-11-29 capture read 67 pages/pdf pages",
@@ -23903,7 +23908,8 @@
    "collected": 10,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/taft.outcomes.json and plo_programs=10 of 80 Active programs after the next census."
+    "Check kb/status/commons_data_programs/taft.outcomes.json and plo_programs=10 of 80 Active programs after the next census.",
+    "The 2026-12-15 hand-over: the Programs bot loads its staged program outcomes (kb/_program_requirements_load.py --outcomes-delta); recount plo_programs after the load."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -23912,9 +23918,10 @@
    "evidence": [
     "kb/program_requirements_college/taft/capture.json (run 46253466705)",
     "kb/program_requirements_college/taft/summary.json",
-    "kb/status/commons_data.json (colleges[111], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[111], catalog_coverage)",
+    "Sam, recorded 2026-12-16 (Session 819): Taft's 2026-27 catalog was handed over 2026-12-15; it feeds program outcomes only, and the Programs bot is loading it (cobix/handoff-20261215-commons-cards, handoffs/20261215/taft-plo/FOR_SKY.md)"
    ],
-   "notes": null
+   "notes": "Hand-over recorded 2026-12-16 (who: Sam): Taft's 2026-27 catalog, handed over 2026-12-15, feeds program outcomes only; the Programs bot is loading it. Course outlines are a separate ask: see this college's course SLOs row."
   },
   {
    "college": "Taft College",
@@ -23931,29 +23938,31 @@
    "confidence": null,
    "last_run_date": null,
    "blockers": [
+    "Waiting on the college's reply: the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12 (recorded 2026-12-16)",
     "Client Challenge on the COR page (not bypassed)"
    ],
    "robots_status": "unknown",
    "robots_basis": "robots answer for taftcollege.edu not recorded; the COR page returned a challenge",
    "fields_given": [],
    "automation_level": "none",
-   "path_state": "none_found",
+   "path_state": "sam_hunting",
    "trace": "retraced",
    "missing": null,
    "needed": 356,
    "collected": 0,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Nothing to run: the next step is waiting on the college's reply. Recheck 2026-12-22; a hand-over (the reply's file or link on the college row), a new public link or a ruling changes this row."
    ],
    "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
+    "A hand-over from Sam (the college's reply, a file or a link) clears the row; then a reader."
    ],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-23-2026-12-03.md",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|Taft College (the census found no course outline system; found 2026-12-06; frees 453 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Taft College (the census found no course outline system; found 2026-12-06; frees 453 courses; recheck 2026-12-13)",
+    "Sam, recorded 2026-12-16 (Session 819): emailed the college for course outlines around 2026-12-11 to 2026-12-12; next step waiting on the college's reply; recheck 2026-12-22"
    ],
-   "notes": null
+   "notes": "Hand-over recorded 2026-12-16 (who: Sam): the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12. Next step: waiting on the college's reply. Recheck: 2026-12-22. Taft's 2026-27 catalog (handed over 2026-12-15) feeds program outcomes only, not course outlines; the Programs bot is loading it."
   },
   {
    "college": "Taft College",
@@ -23970,29 +23979,31 @@
    "confidence": null,
    "last_run_date": null,
    "blockers": [
+    "Waiting on the college's reply: the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12 (recorded 2026-12-16)",
     "Client Challenge on the COR page (not bypassed)"
    ],
    "robots_status": "unknown",
    "robots_basis": "robots answer for taftcollege.edu not recorded; the COR page returned a challenge",
    "fields_given": [],
    "automation_level": "none",
-   "path_state": "none_found",
+   "path_state": "sam_hunting",
    "trace": "retraced",
    "missing": null,
    "needed": 356,
    "collected": 0,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Nothing to run: the next step is waiting on the college's reply. Recheck 2026-12-22; a hand-over (the reply's file or link on the college row), a new public link or a ruling changes this row."
    ],
    "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
+    "A hand-over from Sam (the college's reply, a file or a link) clears the row; then a reader."
    ],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-23-2026-12-03.md",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|Taft College (the census found no course outline system; found 2026-12-06; frees 453 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Taft College (the census found no course outline system; found 2026-12-06; frees 453 courses; recheck 2026-12-13)",
+    "Sam, recorded 2026-12-16 (Session 819): emailed the college for course outlines around 2026-12-11 to 2026-12-12; next step waiting on the college's reply; recheck 2026-12-22"
    ],
-   "notes": null
+   "notes": "Hand-over recorded 2026-12-16 (who: Sam): the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12. Next step: waiting on the college's reply. Recheck: 2026-12-22. Taft's 2026-27 catalog (handed over 2026-12-15) feeds program outcomes only, not course outlines; the Programs bot is loading it."
   },
   {
    "college": "Ventura College",
