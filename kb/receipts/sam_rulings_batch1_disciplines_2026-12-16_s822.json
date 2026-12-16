@@ -1,0 +1,143 @@
+{
+ "what": "Sam's rulings on the 4 flagged batch-1 discipline M-IDs, 2026-12-16, given in session S822 and filed as kb_curation rows. The common course's discipline is the only change: no college's local subject code changes, no membership moves, nothing re-mints (a Move keeps its M-ID until a re-mint under the playbook).",
+ "session": "S822",
+ "table": "kb_curation",
+ "cohort": "sam-rulings-s822@bot",
+ "reviewed_at": "2026-12-16T21:38:00Z",
+ "sams_words": [
+  "PHIL M1056 (Eastern Religions): keep PHIL primary; tag secondary RLST. (RLST has 0 M-IDs today; keep PHIL primary for all ~22 religion M-IDs in PHIL and give them secondary tag RLST so they stay together in Skyview's PHIL circle.)",
+  "CRIM M1213 (Introduction to Emergency Management): keep CRIM primary; tag secondary PUBS. (HLMS has 0 M-IDs.)",
+  "BUSI M1378 (Microcomputer Keyboarding): move to BSOT primary; tag secondary BUSI. (Keep all 408 credit + noncredit BSOT M-IDs together in BSOT.)",
+  "INDT M1129 (Reciprocating Powerplant Systems and Components Applications): move to AVIA primary. Please file/apply the 4 batch-1 rulings (never changing any college's local subject code). For the secondary discipline tags (e.g. secondary_disciplines / also_in on M-ID cards), add a lightweight optional field when convenient; don't let the secondary-tag schema block batch 1."
+ ],
+ "rows": [
+  {
+   "course_id": "PHIL M1056",
+   "discipline": "Philosophy",
+   "cross_listed_disciplines": "Religious Studies",
+   "ruling": "keep"
+  },
+  {
+   "course_id": "CRIM M1213",
+   "discipline": "Administration of Justice",
+   "cross_listed_disciplines": "Public Safety",
+   "ruling": "keep"
+  },
+  {
+   "course_id": "BUSI M1378",
+   "discipline": "Office Technologies",
+   "cross_listed_disciplines": "Business",
+   "ruling": "move",
+   "discipline_was": "Business"
+  },
+  {
+   "course_id": "INDT M1129",
+   "discipline": "Aviation",
+   "cross_listed_disciplines": null,
+   "ruling": "move",
+   "discipline_was": "Industrial Technology"
+  }
+ ],
+ "row_count": {
+  "discipline": 4,
+  "cross_listed_disciplines": 3,
+  "ccr_procedure_request": 4,
+  "total": 11
+ },
+ "ruling_row_keys": "_CCR_PROCEDURE_REQUEST::2026-12-16T21:38:00Z-<SUBJ>_<M-ID> for each of the four",
+ "secondary_tag": "The secondary tag is the existing cross_listed_disciplines field (the daily fold reads it as xdisc; a cross-list never re-mints, discipline-crosslist lane item 8). No new schema was needed.",
+ "before": "Live read 2026-12-16 ~21:40Z: none of the four held a discipline, cross_listed_disciplines, merge_into, ruling or validated row; no pending unified_title_merge_confirm names one. All four are live ids in kb/coci_minted_courses.json at main a26609de and are in kb/reference/remint_batch1_mids.json.",
+ "method": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING, through the Supabase MCP; RETURNING showed all 11 keys inserted.",
+ "live_select": {
+  "at": "2026-12-16T21:42Z",
+  "query": "select field, value, count(*) from public.kb_curation where reviewer_email = 'sam-rulings-s822@bot' group by 1, 2",
+  "result": {
+   "discipline": {
+    "Philosophy": 1,
+    "Administration of Justice": 1,
+    "Office Technologies": 1,
+    "Aviation": 1
+   },
+   "cross_listed_disciplines": {
+    "Religious Studies": 1,
+    "Public Safety": 1,
+    "Business": 1
+   },
+   "ccr_procedure_request": 4
+  }
+ },
+ "undo": "Run the third write's undo first (it restores the machine row), then: delete from public.kb_curation where reviewer_email = 'sam-rulings-s822@bot';",
+ "not_done": [
+  "The RLST secondary tag on the other religion M-IDs under PHIL (about 22 by Sam's count): they need naming one by one first.",
+  "Any re-mint of BUSI M1378 under BSOT or INDT M1129 under AVIA: the playbook governs it (docs/coursecontrolnumber_remint.md).",
+  "The next audit and fold pick the rows up on main's daily run; this receipt does not confirm the cards' new scores."
+ ],
+ "second_write": {
+  "what": "Sam, 2026-12-16, after the four: \"tag the other religion courses under PHIL with RLST\". Ten live cards under Philosophy that read as religion keep Philosophy and also list Religious Studies.",
+  "reviewed_at": "2026-12-16T21:52:00Z",
+  "cohort": "sam-rulings-s822@bot",
+  "cards": [
+   "PHIL M1003 The American Religious Experience",
+   "PHIL M1028 Religion: Philosophical and Comparative Inquiry",
+   "PHIL M1029 Religions of the Middle East & the West",
+   "PHIL M1054 Philosophy of the East",
+   "PHIL M1055 Introduction to Eastern Religion and Philosophy",
+   "PHIL M1090 Introduction to the Philosophy of Religion",
+   "PHIL M1093 Introduction to Religion",
+   "PHIL M1109 Philosophy of Religion",
+   "PHIL M1119 Comp World Relig/Near East",
+   "PHIL M1124 Introduction to World Religions Honors"
+  ],
+  "row_count": {
+   "discipline": 10,
+   "cross_listed_disciplines": 10,
+   "ccr_procedure_request": 10,
+   "total": 30
+  },
+  "how_named": "Cards the auditor counts (kb/row_audit/latest.json at main a26609de) whose effective common subject is Philosophy and whose title, or for PHIL M1054 its description, reads as religion. The session named them; Sam ruled the class, not each card.",
+  "guard": "The statement skipped any card already holding a discipline, cross_listed_disciplines, merge_into or discipline_bulk_confirm row; none was skipped (10 clean, 30 inserted).",
+  "left_out": [
+   "HUMA M1102, HUMA M1110 and SOCS M1009 carry Religious Studies as their common subject and are not under PHIL.",
+   "PHIL M1017, M1021, M1031, M1032, M1080, M1094, M1105, M1115, M1116: religion titles that are merged into other cards, so they are not cards of their own.",
+   "Sam's count was about 22; the live count of religion cards under Philosophy is 11 with PHIL M1056.",
+   "PHIL M1095 was left out of the second write and done in the third."
+  ]
+ },
+ "row_count_all": {
+  "first_write": 11,
+  "second_write": 30,
+  "third_write": "1 updated, 2 inserted",
+  "cohort_rows": 44
+ },
+ "third_write": {
+  "what": "Sam, 2026-12-16: \"make PHIL M1095 Philosophy primary with RLST secondary\". One guarded UPDATE of a machine row, then two inserts.",
+  "reviewed_at": "2026-12-16T21:58:00Z",
+  "cohort": "sam-rulings-s822@bot",
+  "update": {
+   "key": [
+    "PHIL M1095",
+    "discipline"
+   ],
+   "before": {
+    "value": "Religious Studies",
+    "reviewer_email": "trailcrew-ccr3-s112@bot",
+    "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+    "validated_at": null,
+    "validated_by": null,
+    "reviewer_label": "trailcrew-ccr3-s112@bot"
+   },
+   "after": {
+    "value": "Philosophy",
+    "reviewer_email": "sam-rulings-s822@bot",
+    "reviewed_at": "2026-12-16T21:58:00Z"
+   },
+   "guard": "where value = 'Religious Studies' and reviewer_email = 'trailcrew-ccr3-s112@bot'; 1 row updated",
+   "note": "reviewer_label was not changed and still reads trailcrew-ccr3-s112@bot."
+  },
+  "inserts": [
+   "PHIL M1095 cross_listed_disciplines = Religious Studies",
+   "_CCR_PROCEDURE_REQUEST::2026-12-16T21:58:00Z-PHIL_M1095"
+  ],
+  "undo": "delete from public.kb_curation where reviewer_email = 'sam-rulings-s822@bot' and reviewed_at = '2026-12-16T21:58:00Z' and field <> 'discipline'; update public.kb_curation set value = 'Religious Studies', reviewer_email = 'trailcrew-ccr3-s112@bot', reviewed_at = '2026-07-12T21:17:48.970211+00:00' where course_id = 'PHIL M1095' and field = 'discipline' and reviewer_email = 'sam-rulings-s822@bot';"
+ }
+}

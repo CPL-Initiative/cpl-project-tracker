@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-16_cpl_funding_nc_counts_student_exhibits.sql",
+ "name": "cpl_funding_nc_counts_student_exhibits",
+ "version": "20261216221946",
+ "sha256": "54923ac9dd598a0fa9d5f5f746f6edc65e96e0ea3a04df450a1b4caa04ac2aec",
+ "run": "49917486890",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
