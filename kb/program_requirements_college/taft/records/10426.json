@@ -158,7 +158,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+    "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+    "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -285,5 +289,57 @@
   ]
  },
  "extracted_run": "46253466705",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 92,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Administrative Services: : Associate of Science",
+   "award_heading_in_catalog": "Administrative Services: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 2,
+   "docx_paragraph_index": 4258,
+   "text_file_line": 2469,
+   "block_lead_in": "After completing the Administrative Services major, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+    "text_file_lines": [
+     2471
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+    "text_file_lines": [
+     2472
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations.",
+    "text_file_lines": [
+     2473
+    ]
+   }
+  ]
+ }
 }

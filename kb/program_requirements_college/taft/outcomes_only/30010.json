@@ -1,0 +1,64 @@
+{
+ "college": "Taft College",
+ "control_number": "30010",
+ "title": "Liberal Arts Arts and Humanities",
+ "award": "A.A. Degree",
+ "catalog_year": "2026-2027",
+ "source_url": null,
+ "outcomes_only": true,
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts",
+   "outcomes": [
+    "Cross-correlate cultural, historical, or biographical motifs, ideas, objects, or issues for similarity or distinction.",
+    "Analyze subject-specific ideas, objects issues, or motifs."
+   ]
+  },
+  "blocks": []
+ },
+ "extracted_run": "20261216",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "outcomes_only_no_record_yet",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Liberal Arts with an Area of Emphasis",
+   "award_heading_in_catalog": "Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 32,
+   "docx_paragraph_index": 7858,
+   "text_file_line": 3798,
+   "block_lead_in": "After completing the Liberal Arts Area of Emphasis: Arts and Humanities major, a student will be able to:"
+  },
+  "before": null,
+  "added": [
+   {
+    "seq": 1,
+    "text": "Cross-correlate cultural, historical, or biographical motifs, ideas, objects, or issues for similarity or distinction.",
+    "text_file_lines": [
+     3800
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze subject-specific ideas, objects issues, or motifs.",
+    "text_file_lines": [
+     3801
+    ]
+   }
+  ]
+ },
+ "note": "Outcomes only: the program has no requirements record yet. Not a requirements record, so it is filed outside records/ and the college load never posts it."
+}

@@ -130,7 +130,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the safe and correct operating procedures in the use and treatment of common laboratory equipment and materials.",
+    "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critically analyzing experimental data, and formulating conclusions based on the experimental data.",
+    "Demonstrate proficiency in physical science computations.",
+    "Employ evidence based reasoning when analyzing information in the completion of non-computational physical science problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -234,5 +239,64 @@
    "Course titles on the page differ slightly from the closed list for CHEM 2211 ('General Chemistry') and CHEM 2212 ('General Chemistry and Qualitative Analysis')."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Physical Science",
+   "award_heading_in_catalog": "Physical Science: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 45,
+   "docx_paragraph_index": 9562,
+   "text_file_line": 4291,
+   "block_lead_in": "Upon successful completion of the Physical Science major, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the safe and correct operating procedures in the use and treatment of common laboratory equipment and materials.",
+    "text_file_lines": [
+     4293
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critically analyzing experimental data, and formulating conclusions based on the experimental data.",
+    "text_file_lines": [
+     4294
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate proficiency in physical science computations.",
+    "text_file_lines": [
+     4295
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Employ evidence based reasoning when analyzing information in the completion of non-computational physical science problems.",
+    "text_file_lines": [
+     4296
+    ]
+   }
+  ]
+ }
 }

@@ -9717,6 +9717,12 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
                        # 0-100 confidence and whether the display shows it, so one filter finds the batch.
                        **({"hand_filed": {k: rec["hand_filed"].get(k) for k in ("batch", "confidence", "public")}}
                           if isinstance(rec.get("hand_filed"), dict) else {}),
+                       # Program outcomes added from a handed-over catalog (kb/_taft_plo_handover_s819.py, S819): the
+                       # batch, its bare flag, the 0-100 confidence and which rule attached the block, so one filter
+                       # on checks->'plo_handover'->>'batch' finds the batch after any later load or reread.
+                       **({"plo_handover": {k: rec["plo_handover"].get(k)
+                                            for k in ("batch", "flag", "confidence", "application")}}
+                          if isinstance(rec.get("plo_handover"), dict) else {}),
                        # One 0-100 bar and its public flags (kb/_program_confidence_bar.py names both fields).
                        **B.checks_fields(bar)},
             "extracted_run": run})
