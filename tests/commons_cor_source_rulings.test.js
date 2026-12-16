@@ -233,7 +233,11 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   check("(D7) ⭐ the section sits under the numbered list, collapsed by default", sec && PD.getElementById("cmf-jobs-list").compareDocumentPosition(sec) & 4
     && fb && fb.tagName === "BUTTON" && fb.getAttribute("aria-expanded") === "false" && fb.getAttribute("aria-controls") === "cmf-cobi-body" && body && body.hasAttribute("hidden")
     && PW.localStorage.getItem(KEY) == null, sec && sec.outerHTML.slice(0, 200));
-  check("(D7) ⭐ collapsed it reads COBI is working on: 1 job, plus Expand", PD.getElementById("cmf-cobi-h").textContent === "COBI is working on: " + (1 + doc.items.filter((x) => x.id === "catalogdata").length) + " job" + (doc.items.some((x) => x.id === "catalogdata") ? "s" : "") && fb.textContent === "Expand");
+  /* cor, plus each other job the tree's data puts in the section: the catalog data still to collect, and the subject
+     rulings whose statewide filing COBI owes (#4923, 2026-12-16: the first count read 1 or 2 and went red in the
+     fast job, which reads the tree's data, once the three rulings of Dec 16 were on file). */
+  const cobiN = 1 + doc.items.filter((x) => x.id === "catalogdata" || x.id === "subjrule").length;
+  check("(D7) ⭐ collapsed it reads COBI is working on: 1 job, plus Expand", PD.getElementById("cmf-cobi-h").textContent === "COBI is working on: " + cobiN + " job" + (cobiN === 1 ? "" : "s") && fb.textContent === "Expand");
   check("(D7) its rows are unnumbered and cor is not a numbered row", PD.querySelector("#cmf-cobi-list").tagName === "UL" && !PD.querySelector('#cmf-jobs-list > li[data-job="cor"]'));
   fb.click(); await settle();
   check("(D7) ⭐ Expand opens it and keeps the choice", fb.getAttribute("aria-expanded") === "true" && fb.textContent === "Collapse" && !body.hasAttribute("hidden") && PW.localStorage.getItem(KEY) === "expanded");
