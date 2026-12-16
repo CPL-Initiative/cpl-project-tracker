@@ -57,7 +57,7 @@ OUT_JSON = "kb/status/cdc_sharing.json"
 OUT_MD = "docs/reference/cdc_data_dictionary.md"
 REGISTRY = "kb/cdc_integrations.json"
 OUT_INTEGRATIONS = "kb/status/cdc_integrations.json"
-INTEGRATION_STATUS = ("live", "in progress", "proposed", "not started")
+INTEGRATION_STATUS = ("live", "in progress", "proposed", "not started", "not needed")
 SCOPES = ("statewide", "district", "per_college")   # district (S755): one district's colleges, named in `district`
 SCOPE_WORDS = {"statewide": "statewide", "district": "district", "per_college": "per college"}
 
@@ -405,6 +405,12 @@ def registry_problems(r: dict, d: dict, root: str) -> list[str]:
         for e in x.get("evidence") or []:
             if not evidence_ok(root, e):
                 out.append("integration %s cites evidence %r, which the repo does not hold" % (i, e))
+        if "blocked" in x and not (isinstance(x["blocked"], str) and x["blocked"].strip()):
+            out.append("integration %s has an empty blocked line; say what holds it up, or drop the line" % i)
+        if x.get("status") in ("live", "not needed") and x.get("blocked"):
+            out.append("integration %s is %s and also blocked; drop the blocked line" % (i, x.get("status")))
+        if x.get("status") == "not needed" and not x.get("note"):
+            out.append("integration %s is ruled not needed with no note naming the ruling" % i)
         if x.get("status") in ("live", "in progress") and not x.get("evidence"):
             out.append("integration %s is %s with no evidence in the repo" % (i, x.get("status")))
     per = r.get("per_college") or {}
@@ -448,6 +454,7 @@ def build_integrations(r: dict, d: dict) -> dict:
         "integrations": rows,
         "per_college": r["per_college"],
         "counts": {s: sum(1 for x in rows if x["status"] == s) for s in INTEGRATION_STATUS},
+        "blocked": sum(1 for x in rows if x.get("blocked")),
     }
 
 
