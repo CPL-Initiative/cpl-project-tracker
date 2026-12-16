@@ -54,6 +54,16 @@ const DATA = [
   rec({ college: "Named College", jst: 100, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
         default_spec_units: 5, default_spec_course: 5,
         default_credit_detail: [{ name: "HEAL 100", units: 3, kind: "course" }, { name: "PE 100", units: 2, kind: "course" }] }),
+  rec({ college: "Three College", jst: 90, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 8, default_credit_detail: [{ name: "HEAL 100", units: 3, kind: "course" },
+          { name: "PE 100", units: 2, kind: "course" }, { name: "Area E", units: 3, kind: "area" }] }),
+  rec({ college: "Twice College", jst: 80, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 5, default_credit_detail: [{ name: "Fitness & Wellness", units: 1, kind: "course" },
+          { name: "Fitness & Wellness", units: 1, kind: "course" }, { name: null, units: 3, kind: "area" }] }),
+  rec({ college: "Untitled College", jst: 70, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 6, default_spec_elective: 6, default_credit_detail: [{ name: null, units: 6, kind: "elective" }] }),
+  rec({ college: "Markup College", jst: 60, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 1, default_credit_detail: [{ name: 'A <b>"x"</b>', units: 1, kind: "course" }] }),
   rec({ college: "Unknown College", jst: 40, default_credit_status: "unknown", default_credit_units: 0, no_default_credit: false }),
   rec({ college: "Held College", jst: 50, no_default_credit: true }),            // flag without units: the hold
   rec({ college: "Stale College", jst: 60 }),                                   // no fields at all: the hold
@@ -110,9 +120,16 @@ check("set up, BMS rows at 0 units: column says Not set up yet", dcOf("Los Angel
 check("set up with applied default credit (El Camino): column says Set up", dcOf("El Camino College") === "Set up");
 check("units by kind: the column shows the default, 3u area, 1u course", dcOf("Kinds College") === "3u area, 1u course");
 check("an elective default reads 6u elective", dcOf("Elective College") === "6u elective");
-check("named default rows win: HEAL 100 3u, PE 100 2u", dcOf("Named College") === "HEAL 100 3u, PE 100 2u");
+check("MAP's titles: HEAL 100 3u and PE 100 2u", dcOf("Named College") === "HEAL 100 3u and PE 100 2u");
+check("three titled rows read a, b and c", dcOf("Three College") === "HEAL 100 3u, PE 100 2u and Area E 3u");
+check("the same title and units twice is one phrase, and a row with no title keeps its kind",
+  dcOf("Twice College") === "Fitness & Wellness 2 × 1u and 3u area");
+check("fallback: detail with no title on any row shows the unit text (6u elective)", dcOf("Untitled College") === "6u elective");
+check("fallback: no detail at all shows the unit text", dcOf("Elective College") === "6u elective");
+check("a title is escaped in the cell and the hover", cellOf("Markup College").querySelector("b") === null
+  && cellOf("Markup College").getAttribute("title") === 'A <b>"x"</b> 1u' && dcOf("Markup College") === 'A <b>"x"</b> 1u');
 check("the full text is on the cell's title for a hover, and the cell cuts a long one with an ellipsis",
-  cellOf("Named College").getAttribute("title") === "HEAL 100 3u, PE 100 2u"
+  cellOf("Named College").getAttribute("title") === "HEAL 100 3u and PE 100 2u"
   && /text-overflow:\s*ellipsis/.test(cellOf("Named College").getAttribute("style")));
 check("unknown setup: column shows a dash", dcOf("Unknown College") === "—");
 check("the dash is hidden from a screen reader, which hears Not known instead",
@@ -144,7 +161,7 @@ check("the chip combines with the search box", JSON.stringify(bodyNames()) === J
 search.value = ""; search.dispatchEvent(new window.Event("input"));
 check("clearing the search keeps the chip's filter", window.document.querySelectorAll("#collegeTableBody tr").length === 2);
 filterChip.click();
-check("second click shows all 9 colleges again", window.document.querySelectorAll("#collegeTableBody tr").length === 9);
+check("second click shows all 13 colleges again", window.document.querySelectorAll("#collegeTableBody tr").length === 13);
 check("second click marks the chip unpressed", filterChip.getAttribute("aria-pressed") === "false");
 
 window.document.querySelector('#collegeActivityTable th[data-sort="default_credit"]').click();
@@ -152,7 +169,8 @@ const sorted = bodyNames();
 check("first header click sorts Not set up yet first, then the defaults by units, then the dashes",
   ["Grossmont College", "Los Angeles City College"].includes(sorted[0])
   && ["Grossmont College", "Los Angeles City College"].includes(sorted[1])
-  && JSON.stringify(sorted.slice(2, 6)) === JSON.stringify(["Elective College", "Named College", "Kinds College", "El Camino College"]));
+  && sorted[2] === "Three College" && sorted.indexOf("Kinds College") < sorted.indexOf("El Camino College")
+  && sorted.indexOf("El Camino College") < sorted.indexOf("Unknown College"));
 
 let csv = null;
 window.URL.createObjectURL = () => "blob:x"; window.URL.revokeObjectURL = () => {};
@@ -168,7 +186,8 @@ check("the export says it in words",
   csvLines.some(l => l.startsWith("Advancing,Grossmont College,") && l.split(",")[dcCol] === "Not set up yet")
   && csvLines.some(l => l.startsWith("Advancing,El Camino College,") && l.split(",")[dcCol] === "Set up")
   && csvLines.some(l => l.startsWith("Advancing,Elective College,") && l.split(",")[dcCol] === "6u elective")
-  && csvLines.some(l => l.startsWith("Advancing,Named College,") && l.includes('"HEAL 100 3u, PE 100 2u"')));
+  && csvLines.some(l => l.startsWith("Advancing,Named College,") && l.split(",")[dcCol] === "HEAL 100 3u and PE 100 2u")
+  && csvLines.some(l => l.startsWith("Advancing,Three College,") && l.includes('"HEAL 100 3u, PE 100 2u and Area E 3u"')));
 check("a page built before 2026-12-16 has its CSV and JSON buttons hidden",
   window.document.getElementById("exportCSVBtn").hidden && window.document.getElementById("exportJSONBtn").hidden);
 check("filter chip is a word only: no glyph or emoji", !/[^\x00-\x7F]/.test(filterChip.textContent));
