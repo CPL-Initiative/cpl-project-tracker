@@ -155,7 +155,9 @@ function literals(src) {
   const pc = G.programs_collected(stub), pn = G.programs_neither(stub), sc = G.slo_courses(stub), oc = G.objective_courses(stub);
   check("(D3) ⭐ the two program measures count against offered programs", [pc, pn].every((m) => m.bucket === "offered" && m.of === R.target && m.words === "offered programs" && m.of + m.flagged.not_in_catalog + m.flagged.duplicate_in_coci === R.active), JSON.stringify(pc));
   check("(D3) ⭐ a duplicate count is shown beside the bar under its own label", G.programs_collected({ programs: Dp }).tail === "; Not in catalog: 62 flagged, Duplicate in COCI: 18 flagged", G.programs_collected({ programs: Dp }).tail);
-  check("(D3) the collected measure shows the flagged count beside it", pc.tail === "; Not in catalog: " + fmt(R.notInCatalog) + " flagged", pc.tail);
+  /* The live headline carries duplicates once the census counts them (first on Dec 16, 2026): the words name both. */
+  const flaggedWords = "Not in catalog: " + fmt(R.notInCatalog) + " flagged" + (R.duplicateInCoci ? ", Duplicate in COCI: " + fmt(R.duplicateInCoci) + " flagged" : "");
+  check("(D3) the collected measure shows the flagged count beside it", pc.tail === "; " + flaggedWords, pc.tail);
   check("(D3) ⭐ the two course measures are marked catalog_unchecked, with the count of colleges checked",
     [sc, oc].every((m) => m.bucket === "catalog_unchecked" && m.words === "courses on programs active in COCI" && m.checked && m.checked.colleges === 19 && m.checked.of === 118) && sc.tail === "; Catalog checked: 19 of 118 colleges", JSON.stringify(sc));
   const noCount = G.slo_courses({ courses: { active: 5, slo: 1 } });
@@ -188,7 +190,7 @@ function literals(src) {
   check("(R1) ⭐ the not-in-catalog count sits beside the bar as a flagged count, computed", sub.indexOf("Not in catalog: " + fmt(R.notInCatalog) + " flagged") >= 0 && sub.indexOf("of " + fmt(R.target) + " offered programs are not collected yet") >= 0, sub);
   const pageText = txt(d.body);
   check("(R1) ⭐ the ETA line names the three buckets", pageText.indexOf("of " + fmt(R.target) + " offered programs collected (") >= 0
-    && pageText.indexOf("Not in catalog: " + fmt(R.notInCatalog) + " flagged. Active in COCI: " + fmt(R.active) + ".") >= 0, (pageText.match(/Programs: [^.]*\.[^.]*\.[^.]*\./) || [""])[0]);
+    && pageText.indexOf(flaggedWords + ". Active in COCI: " + fmt(R.active) + ".") >= 0, (pageText.match(/Programs: [^.]*\.[^.]*\.[^.]*\./) || [""])[0]);
   check("(R1) no figure of 550 or 19,732 is typed into a page", PAGES.every((f) => !/\b550\b.*flagged|19,732|\b19732\b/.test(fs.readFileSync(f, "utf8"))));
   const cd = d.querySelector('.cmf-card[data-key="courses-data"]');
   check("(R1) the Courses data card names its base", /courses on programs active in COCI have student learning outcomes/.test(txt(cd && cd.querySelector(".cmf-headline"))), txt(cd && cd.querySelector(".cmf-headline")));
