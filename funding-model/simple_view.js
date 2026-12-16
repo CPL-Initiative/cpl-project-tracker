@@ -108,7 +108,7 @@
       // qual funds"). A .84rem rule on td.c and th.c outranked the header's .78rem and the drill-in band's .8em, so Max
       // Funds and Funds Qualified So Far read larger than the words around them; tests/funding_phone_fonts.test.js.
       "  body.simple .cplfund-coltable > thead th{font-size:.78rem; line-height:1.2}",
-      // The lead (open, the square, the star) hangs in a 76px gutter, so a long name, the NC only chip and
+      // The lead (open, the square, the star) hangs in a 76px gutter, so a long name and
       // the Confirm word all wrap under the name, never under the square.
       "  body.simple td.cf-inst{padding-left:84px !important}",
       "  body.simple td.cf-inst .cplfund-instname{white-space:normal}",
