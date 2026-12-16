@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T00:10:57Z",
+ "written_at": "2026-12-16T02:05:54Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3420,
-     "of": 6264,
-     "words": "titles carry a review stamp, counting 9 titles MAP carries with no entry yet; 3,196 credentials, 2,799 of 3,619 records stamped",
+     "of": 6280,
+     "words": "titles carry a review stamp, counting 25 titles MAP carries with no entry yet; 3,196 credentials, 2,799 of 3,619 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -143,12 +143,12 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-16T00:00:53Z",
+    "at": "2026-12-16T01:56:33Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6255,
-    "backlog": 9,
+    "backlog": 25,
     "stamped": 3420,
     "person": 1569,
     "cohort": 1851,
@@ -157,9 +157,9 @@
     "records": 3619,
     "records_stamped": 2799,
     "saved_at": "2026-12-15T04:08:16Z",
-    "fold_at": "2026-12-16T00:00:53Z",
-    "map_titles": 5890,
-    "unclassified": 9,
+    "fold_at": "2026-12-16T01:56:33Z",
+    "map_titles": 5903,
+    "unclassified": 25,
     "left_map": 0,
     "left_map_titles": 374,
     "left_map_decided": 374,
@@ -260,7 +260,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-16T00:07:49+00:00",
+    "at": "2026-12-16T02:02:36+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -478,7 +478,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-16T00:00:50Z",
+    "at": "2026-12-16T01:56:29Z",
     "every_hours": 24
    },
    "facts": {
@@ -526,8 +526,8 @@
    "facts": {
     "credentials": 7495,
     "issuers": 1505,
-    "in_map": 218,
-    "articulated": 169,
+    "in_map": 220,
+    "articulated": 171,
     "with_issuer_skills": 223,
     "tech_giant": 567,
     "with_ctid": 51
@@ -1173,7 +1173,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-16T00:03:43+00:00",
+  "at": "2026-12-16T01:58:51+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
