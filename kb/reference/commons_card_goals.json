@@ -44,7 +44,7 @@
       "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range, CIP and skills, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
       "lines": [
         { "label": "Cards that score ready", "metric": "cards_ready" },
-        { "label": "In-doubt cards to rule on", "metric": "cards_in_doubt" },
+        { "label": "Cards waiting on a person", "metric": "cards_in_doubt" },
         { "label": "Cards missing from the M-ID membership list", "metric": "cards_missing_membership" },
         { "label": "Description", "metric": "cards_blank_description" },
         { "label": "SLOs", "not_measured": true },

@@ -100,6 +100,8 @@ function goalLine(F, M, line) {
   if (!f) return { label: line.label, metric: line.metric, value: "TBA", met: false };
   if (f.text != null) return { label: line.label, metric: line.metric, value: f.text, met: /^finished/.test(f.text) };
   const met = LEFT.test(line.metric) ? f.n === 0 : f.of != null ? f.n >= f.of : false;
+  /* A measure in parts (cards_in_doubt: the cards in doubt and the disciplines to confirm): the value names each part. */
+  if (f.parts) return { label: line.label, metric: line.metric, n: f.n, of: null, value: f.parts.map((x) => x.n + " " + x.words).join(" and "), met: met };
   return { label: line.label, metric: line.metric, n: f.n, of: f.of == null ? null : f.of, value: f.n + (f.of != null ? " of " + f.of : "") + (f.words ? " " + f.words : ""), met: met };
 }
 

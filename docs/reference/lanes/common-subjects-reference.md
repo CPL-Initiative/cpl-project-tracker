@@ -35,6 +35,8 @@ umbrella has several
 
 ## Status
 
+**IN REVIEW (S819; Sam, 2026-12-16): two pending subject rulings on the Priority List.** `kb/reference/pending_subject_rulings.json` lists local subject KIN to common subject KINE Kinesiology and local subject ART to common subject ARTS Art; `kb/_disciplines_to_confirm.py` counts the cards and held remint groups under each, and a statewide filing for the local code in `kb/status/subject_decisions.json` settles one. While a ruling is pending its cards are held out of the bulk discipline confirm. State: [`commons`](commons.md).
+
 **LIVE (#3726, S717; merged 2026-11-23): a Common SUBJ for every MQ discipline.** The reference was seeded from the
 M-IDs' disciplines, so 95 of the handbook's disciplines had no code and the statewide calls could pick only an
 existing one (`f-csr-seeded-from-mids-left-95-mq-disciplines-uncoded-s717`;
