@@ -1,6 +1,6 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-16T03:16:28Z",
+ "_generated_at": "2026-12-16T18:26:17Z",
  "procedures_hash": "9e81e13014ba",
  "queue": 25,
  "saved_not_folded": 0,
@@ -316,31 +316,19 @@
   }
  ],
  "classifier_run": {
-  "ran": true,
-  "reason": "ran: 1 calls answered",
-  "at": "2026-12-16T03:16:28Z",
-  "offered": 5,
-  "asked": 5,
-  "calls": 1,
-  "answered": 1,
-  "titles_answered": 5,
+  "ran": false,
+  "reason": "nothing to ask: every waiting title no rule settles already has an answer under tonight's procedures and hints",
+  "at": "2026-12-16T18:26:17Z",
+  "offered": 0,
+  "asked": 0,
+  "calls": 0,
+  "answered": 0,
+  "titles_answered": 0,
   "error_count": 0,
   "first_error": null,
   "errors": [],
-  "cost_usd": 0.44,
-  "spend": {
-   "estimate_usd": 5.99,
-   "limit_usd": 40.0,
-   "calls_priced": 1,
-   "asked": 5,
-   "remaining": 0,
-   "ceiling_usd": 40.0,
-   "charge_usd": 0.439,
-   "in_flight_usd": 0.0,
-   "stopped": false,
-   "sent": 1,
-   "posts_held": 0
-  }
+  "cost_usd": 0,
+  "spend": {}
  },
  "needs_you": [
   {
