@@ -7,7 +7,7 @@
 
       <!-- Header -->
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem;">
-        <span style="font-family:Georgia,serif;font-size:1rem;font-weight:bold;color:var(--seal-blue-text);">
+        <span id="caTitle" style="font-family:Georgia,serif;font-size:1rem;font-weight:bold;color:var(--seal-blue-text);">
           College Activity
         </span>
         <div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;">
@@ -138,25 +138,24 @@
           <option value="Public and Protective Services">Public and Protective Services</option>
           <option value="Social Sciences">Social Sciences</option>
         </select>
+        <!-- Default credit filter (Sam, 2026-12-16). college_activity.js writes one option per combination the
+             data holds, each with its count, course only first; "All default credit" clears it. -->
+        <select id="caDefaultCreditFilter" aria-label="Filter by default credit" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">All default credit</option>
+        </select>
+        <!-- Next step filter (Sam, 2026-12-16). college_activity.js writes each step with its count: Upload JSTs,
+             Create articulations and apply credit, Transcribe credit, On track. "All next steps" clears it. -->
+        <select id="caNextStepFilter" aria-label="Filter by next step" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">All next steps</option>
+        </select>
         <div style="margin-left:auto;display:flex;gap:0.9rem;align-items:center;">
           <button id="exportExcelBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Export Excel</button>
           <button id="caCustomReportBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Custom Report</button>
         </div>
-      </div>
-
-      <!-- Default credit standing filter (Sam 2026-12-10; three standings, Sam 2026-12-16). college_activity.js
-           writes each word's count and look; caNoDefaultChip keeps the id it has had since 2026-12-10. -->
-      <div role="group" aria-labelledby="caStandingLabel" style="margin:0 0 0.5rem 0;display:flex;flex-wrap:wrap;gap:0.2rem 0.4rem;align-items:center;">
-        <span id="caStandingLabel" style="font-size:0.75rem;color:var(--text-muted);margin-right:0.2rem;">Default credit standing:</span>
-        <button type="button" id="caStandingCourseChip" class="ca-standing-filter" data-standing="course" aria-pressed="false"
-                style="min-height:24px;padding:2px 0;font-size:0.75rem;font-weight:600;background:none;border:0;
-                       color:var(--cobalt);text-decoration:underline;cursor:pointer;">Course credit</button>
-        <button type="button" id="caStandingAreaChip" class="ca-standing-filter" data-standing="area_elective" aria-pressed="false"
-                style="min-height:24px;padding:2px 0;font-size:0.75rem;font-weight:600;background:none;border:0;
-                       color:var(--cobalt);text-decoration:underline;cursor:pointer;">Area or elective only</button>
-        <button type="button" id="caNoDefaultChip" class="ca-standing-filter" data-standing="not" aria-pressed="false"
-                style="min-height:24px;padding:2px 0;font-size:0.75rem;font-weight:600;background:none;border:0;
-                       color:var(--cobalt);text-decoration:underline;cursor:pointer;">Not set up yet</button>
       </div>
 
       <!-- Main Table Container -->
@@ -179,10 +178,6 @@
                 College <span class="sort-indicator"></span>
               </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
-                        text-align:left;cursor:pointer;" data-sort="district">
-                District <span class="sort-indicator"></span>
-              </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="students">
                 Students <span class="sort-indicator"></span>
               </th>
@@ -193,7 +188,7 @@
               </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;min-width:112px;padding-right:12px !important;" data-sort="default_credit" scope="col"
-                  title="Where the college stands on default credit for Basic Military Service (JST) in MAP, with the default itself under it. Course credit meets Veteran Sprint Goal 2. Area or elective only is the traditional way. Not set up yet means no default credit.">
+                  title="Where the college stands on default credit for Basic Military Service (JST) in MAP, with the default itself under it. Course only meets Veteran Sprint Goal 2. A combination of course with area or elective is the old style. Not set up yet means no default credit.">
                 Default military credit <span class="sort-indicator"></span>
               </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
@@ -232,6 +227,11 @@
                         text-align:right;cursor:pointer;" data-sort="year_impact">
                 20-Yr Impact <span class="sort-indicator"></span>
               </th>
+              <th id="caAppliedRateHeader" scope="col" style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
+                        text-align:center;cursor:pointer;" data-sort="applied_rate"
+                  title="Applied rate: the units a college has applied, out of the units MAP counts its students as eligible for.">
+                Applied Rate <span class="sort-indicator"></span>
+              </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;" data-sort="trans_rate">
                 Trans. Rate <span class="sort-indicator"></span>
@@ -267,7 +267,7 @@
         <span style="font-size:0.61rem;color:var(--crimson);margin-left:0.3rem;">● 90+d</span>
       </div>
       <div class="ca-default-credit-note" style="margin-top:0.35rem;font-size:0.61rem;color:var(--text-muted);line-height:1.45;">
-        Default military credit: the column shows where a college stands and, under it, the default it has set up in MAP for Basic Military Service, in units (u). "Course credit" means the default gives units for a course, which meets the Veteran Sprint goal for course credit. "Area or elective only" means the default gives area or elective units and no course, the traditional way; adding a course to the default meets the goal. "Not set up yet" means the college has JST students and no default credit is set up or applied in MAP. A default with no standing above it has no units by kind in MAP, and a dash means the status is not known. JST students are counted at every college; the default units are applied only where a default is set up. The words above the table show only the colleges at that standing; "Clear filter" beside them shows all colleges again. The Excel export carries the standing in its own column.
+        Default military credit: the column shows where a college stands and, under it, the default it has set up in MAP for Basic Military Service, in units (u). "Course only" means the default gives course credit and nothing else, which meets the Veteran Sprint goal for course credit. A combination, such as "Course and area", is the old style: the goal asks for course credit only. "Area only", "Elective only" and "Area and elective" give no course credit. "Not set up yet" means the college has JST students and no default credit is set up or applied in MAP. A default with no standing above it has no units by kind in MAP, and a dash means the status is not known. JST students are counted at every college; the default units are applied only where a default is set up. The default credit filter beside the discipline filter shows only the colleges at one standing; "All default credit" shows all colleges again. The Excel export carries the standing in its own column.
       </div>
 
     </div>

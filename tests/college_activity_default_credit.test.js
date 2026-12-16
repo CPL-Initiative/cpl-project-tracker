@@ -1,27 +1,40 @@
-// college_activity.js — the "Default military credit" column and the
-// "No default credit set up: N colleges" filter chip above the College Activity
-// table (dash source fix 2, Sam 2026-12-06; column and filter chip, Sam 2026-12-10).
-// The inline chip that used to sit in the college cell moved into the column.
+// college_activity.js — the "Default military credit" column and the default credit
+// filter of the College Activity table (dash source fix 2, Sam 2026-12-06; column,
+// Sam 2026-12-10; the standing as a combination, the dropdown, no District column,
+// no chips and the blue title, Sam 2026-12-16).
 //
-// Guards (#4524, Sam approved 2026-12-10, dash only):
+// The page here is one built BEFORE 2026-12-16: it still carries #caNoDefaultChip in
+// its own row, a District header, a gold title with no id and no default credit
+// select. The script has to put all of that right when it starts, because the live
+// page keeps its old markup until the next dashboard run.
+//
+// Guards:
 // - the column reads "Not set up yet" only on a row whose no_default_credit is true
-//   AND whose default_credit_units is a number (the stale-row guard: the generator
-//   leaves the fields off a stale or missing map_dash_student_totals_daily row, and a
-//   flag without units must not draw); the default itself (Sam, 2026-12-16: "6u elective") for
-//   default_credit_status set_up and not flagged, from the record's units by kind or its named rows,
-//   whole in the title for a hover, and "Set up" only where the record carries no units;
-//   a dash, with "Not known" for a screen reader, otherwise;
-// - the inline chip in the college cell is gone, and every row keeps its cell count;
-// - the totals row counts the "Not set up yet" colleges in the new column;
-// - the filter chip is a button with aria-pressed whose words carry the count; the
-//   first click narrows the table to those colleges, the second shows all again, and
-//   it combines with the search box;
+//   AND whose default_credit_units is a number (the stale-row guard); the default
+//   itself for default_credit_status set_up and not flagged, whole in the title for
+//   a hover, and "Set up" only where the record carries no units; a dash, with
+//   "Not known" for a screen reader, otherwise;
+// - the standing is the combination of kinds with units: "Course only" is the one
+//   standing that meets Veteran Sprint Goal 2, and a default that mixes course with
+//   area or elective is NOT course only and its hover never says Goal 2 is met;
+// - no chip id is left after load, nor the row that held the chip;
+// - no District header or cell, and the totals row spans as many columns as a data
+//   row, counting colspans; the export still carries District;
+// - the dropdown sits right after the discipline filter, drawn like it, with "All
+//   default credit" first and one option per combination the data holds, each with
+//   its count, course only first; choosing one narrows the table, All clears it,
+//   it combines with the search box, and nothing is stored;
+// - the totals row counts course only, other defaults and not set up yet, from the
+//   rows shown;
 // - the first click on the column header sorts "Not set up yet" first;
-// - the export carries the column in the same words (CSV here: the Excel library is not loaded);
+// - the export carries the column and the standing in the same words (CSV here: the
+//   Excel library is not loaded), and the file name carries the chosen option;
+// - the title is seal blue;
 // - every visible column gets a resize grip, and a hidden Vets / JST header gets no
 //   col, so the cols after it stay aligned;
-// - the template wires the chip, the header (scope="col") and a footnote that names
-//   no college, and the generator's algo-panel marker still matches.
+// - the template has the select, no chips, no District header, the header
+//   (scope="col") and a footnote that names no college, and the generator's
+//   algo-panel marker still matches.
 // jsdom has no layout, so contrast, the no-jump scroll and the column widths are
 // for `npm run a11y` and the browser.
 //
@@ -64,12 +77,22 @@ const DATA = [
         default_spec_units: 6, default_spec_elective: 6, default_credit_detail: [{ name: null, units: 6, kind: "elective" }] }),
   rec({ college: "Markup College", jst: 60, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
         default_spec_units: 1, default_credit_detail: [{ name: 'A <b>"x"</b>', units: 1, kind: "course" }] }),
+  rec({ college: "Area College", jst: 45, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 3, default_spec_area: 3 }),
+  rec({ college: "Both College", jst: 44, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 6, default_spec_area: 3, default_spec_elective: 3 }),
+  rec({ college: "Full College", jst: 43, default_credit_status: "set_up", default_credit_units: 500, no_default_credit: false,
+        default_spec_units: 7, default_spec_course: 3, default_spec_area: 2, default_spec_elective: 2 }),
   rec({ college: "Unknown College", jst: 40, default_credit_status: "unknown", default_credit_units: 0, no_default_credit: false }),
   rec({ college: "Held College", jst: 50, no_default_credit: true }),            // flag without units: the hold
   rec({ college: "Stale College", jst: 60 }),                                   // no fields at all: the hold
 ];
 
 const HTML = `<!DOCTYPE html><html><body>
+ <div style="grid-column:1/-1;">
+  <div><span style="color:var(--mustard-text);">
+    College Activity
+  </span><span>As of today</span></div>
   <table id="collegeActivityTable">
     <thead><tr>
       <th data-sort="tier">Tier <span class="sort-indicator"></span></th>
@@ -87,10 +110,15 @@ const HTML = `<!DOCTYPE html><html><body>
   <input id="collegeSearchBox" />
   <select id="tierFilter"><option value="">all</option></select>
   <select id="caDistrictFilter"><option value="">all</option></select>
-  <select id="caDisciplineFilter"><option value="">all</option></select>
-  <button type="button" id="caNoDefaultChip" aria-pressed="false"></button>
+  <select id="caDisciplineFilter" style="padding:0.35rem 0.3rem;font-size:0.68rem;border:1px solid var(--border);"><option value="">all</option></select>
+  <div id="oldChipRow" style="margin:0 0 0.5rem 0;">
+    <!-- Default military credit filter chip (Sam 2026-12-10) -->
+    <button type="button" id="caNoDefaultChip" class="ca-no-default-filter" aria-pressed="false">No default credit set up</button>
+  </div>
   <button id="exportExcelBtn"></button><button id="exportCSVBtn"></button>
   <button id="exportJSONBtn"></button><button id="caCustomReportBtn"></button>
+  <div class="ca-default-credit-note">The words above the table show only the colleges at that standing.</div>
+ </div>
 </body></html>`;
 
 const dom = new JSDOM(HTML, { runScripts: "outside-only", url: "https://example.org/" });
@@ -115,7 +143,10 @@ const dcOf = name => {
 };
 const bodyNames = () => Array.from(window.document.querySelectorAll("#collegeTableBody tr"))
   .map(tr => tr.children[2].textContent.trim());
-const filterChip = window.document.getElementById("caNoDefaultChip");
+const CHIP_IDS = ["caNoDefaultChip", "caStandingCourseChip", "caStandingAreaChip", "caStandingLabel", "caNoDefaultClear"];
+const sel = window.document.getElementById("caDefaultCreditFilter");
+const choose = v => { sel.value = v; sel.dispatchEvent(new window.Event("change")); };
+const colSpan = tr => Array.from(tr.children).reduce((n, c) => n + (parseInt(c.getAttribute("colspan"), 10) || 1), 0);
 // The standing a sighted reader sees on the row, in words (Sam, 2026-12-16).
 const standingOf = name => { const c = cellOf(name); const s = c && c.querySelector(".ca-dc-standing"); return s ? s.textContent.trim() : null; };
 
@@ -133,7 +164,7 @@ check("fallback: no detail at all shows the unit text", dcOf("Elective College")
 check("a title is escaped in the cell and the hover", cellOf("Markup College").querySelector("b") === null
   && cellOf("Markup College").getAttribute("title").endsWith('Default: A <b>"x"</b> 1u') && dcOf("Markup College") === 'A <b>"x"</b> 1u');
 check("the full text is on the cell's title for a hover, and the cell cuts a long one with an ellipsis",
-  cellOf("Named College").getAttribute("title") === "Course credit: the default gives units for a course. Veteran Sprint Goal 2 is met. Default: HEAL 100 3u and PE 100 2u"
+  cellOf("Named College").getAttribute("title") === "Course only: the default gives course credit and nothing else. Veteran Sprint Goal 2 is met. Default: HEAL 100 3u and PE 100 2u"
   && /text-overflow:\s*ellipsis/.test(cellOf("Named College").getAttribute("style")));
 check("unknown setup: column shows a dash", dcOf("Unknown College") === "—");
 check("the dash is hidden from a screen reader, which hears Not known instead",
@@ -145,21 +176,56 @@ check("stale-row guard: flag without default_credit_units shows a dash", dcOf("H
 check("stale-row guard: no default-credit fields shows a dash", dcOf("Stale College") === "—");
 check("no inline chip remains in the college cell", window.document.querySelectorAll("#collegeTableBody .ca-no-default-credit").length === 0);
 check("every row has the same cell count", new Set(rows.map(tr => tr.querySelectorAll("td").length)).size === 1);
-check("the column sits right after Vets / JST", rows[0].children[6].classList.contains("ca-default-credit-cell"));
+check("the column sits right after Vets / JST", rows[0].children[5].classList.contains("ca-default-credit-cell"));
 const totalsCells = () => Array.from(window.document.querySelectorAll("#collegeTotalsRow td"));
-check("the totals row counts each standing in words, from the rows shown",
-  totalsCells()[5].innerHTML.replace(/<br>/g, ", ") === "5 course credit, 2 area or elective only, 2 not set up yet");
+const totalWords = () => window.document.querySelector("#collegeTotalsRow .ca-default-credit-total").innerHTML.replace(/<br>/g, ", ");
+check("the totals row counts course only, other defaults and not set up yet, from the rows shown",
+  totalWords() === "2 course only, 8 other defaults, 2 not set up yet" && totalsCells()[4].classList.contains("ca-default-credit-total"));
 
-// The standing (Sam, 2026-12-16: "clearly reflect each college's standing on the row (and in the Excel export /
-// filter): course credit (Goal 2 met), area/elective only (traditional), or not set up yet").
-check("a default with course units stands at Course credit, beside the default itself",
-  standingOf("Named College") === "Course credit" && standingOf("Kinds College") === "Course credit"
-  && cellOf("Kinds College").getAttribute("data-standing") === "course");
-check("course units on the named rows alone still stand at Course credit",
-  standingOf("Three College") === "Course credit" && standingOf("Twice College") === "Course credit");
-check("area or elective units and no course stand at Area or elective only",
-  standingOf("Elective College") === "Area or elective only" && standingOf("Untitled College") === "Area or elective only"
-  && cellOf("Elective College").getAttribute("data-standing") === "area_elective");
+// No District column (Sam, 2026-12-16: "hide the district column to save space and since we can pick a district
+// from the filter").
+const headRow = window.document.querySelector("#collegeActivityTable thead tr");
+check("the District header on an older page is removed, and no header reads District",
+  !window.document.querySelector('#collegeActivityTable th[data-sort="district"]')
+  && Array.from(headRow.children).every(th => !/District/.test(th.textContent)));
+check("no row has a District cell", rows.every(tr => !/^D$/.test(tr.children[3].textContent.trim()) && !tr.querySelector('td[title="D"]')));
+check("the totals row spans as many columns as a data row, counting colspans",
+  colSpan(window.document.querySelector("#collegeTotalsRow tr") || window.document.getElementById("collegeTotalsRow")) === colSpan(rows[0]) && colSpan(rows[0]) === 18);
+check("the leading columns line up under the headers that are left: Tier, Star, College, Students, Vets / JST, Default",
+  Array.from(headRow.children).map(th => th.getAttribute("data-sort")).join(",") === "tier,vstar,college,students,jst_rate,default_credit");
+check("the District filter stays", !!window.document.getElementById("caDistrictFilter"));
+
+// No chips (Sam, 2026-12-16: "filter is still showing up for no default credit with no way to clear it.
+// shouldn't be there").
+check("no chip id is left after load, though the page's markup carried #caNoDefaultChip",
+  /id="caNoDefaultChip"/.test(HTML) && CHIP_IDS.every(id => !window.document.getElementById(id)));
+check("the row that held the chip is gone with it", !window.document.getElementById("oldChipRow"));
+check("nothing on the page reads No default credit set up, and no standing word is a button",
+  !/No default credit set up/.test(window.document.body.textContent)
+  && !window.document.querySelector(".ca-standing-filter, .ca-no-default-filter, [aria-pressed]"));
+
+// The title (Sam, 2026-12-16: "make the title co blue").
+const titleSpan = Array.from(window.document.querySelectorAll("span")).find(sp => sp.textContent.trim() === "College Activity");
+check("the title on an older page, gold and with no id, is set to seal blue",
+  titleSpan.style.color === "var(--seal-blue-text)" && !/mustard/.test(titleSpan.getAttribute("style")));
+check("no other span is recolored", Array.from(window.document.querySelectorAll("span"))
+  .filter(sp => sp !== titleSpan && sp.textContent.trim() === "As of today").every(sp => !sp.style.color));
+
+// The standing (Sam, 2026-12-16: "whether a college offers only course credit for default or some combination
+// (which is the old style, even if the combo includes course with area or elective").
+check("a default with course units and nothing else stands at Course only",
+  standingOf("Named College") === "Course only" && standingOf("Markup College") === "Course only"
+  && cellOf("Named College").getAttribute("data-standing") === "course");
+check("course with area is NOT course only: it stands at Course and area",
+  standingOf("Kinds College") === "Course and area" && cellOf("Kinds College").getAttribute("data-standing") === "course_area");
+check("the kinds on the named rows alone still make the combination",
+  standingOf("Three College") === "Course and area" && standingOf("Twice College") === "Course and area");
+check("course, area and elective together read Course, area and elective",
+  standingOf("Full College") === "Course, area and elective" && cellOf("Full College").getAttribute("data-standing") === "course_area_elective");
+check("no course units: Area only, Elective only, Area and elective",
+  standingOf("Area College") === "Area only" && standingOf("Elective College") === "Elective only"
+  && standingOf("Untitled College") === "Elective only" && standingOf("Both College") === "Area and elective"
+  && cellOf("Both College").getAttribute("data-standing") === "area_elective");
 check("no default stands at Not set up yet", standingOf("Grossmont College") === "Not set up yet"
   && cellOf("Los Angeles City College").getAttribute("data-standing") === "not");
 check("a stale or unknown row never stands at Not set up yet, and a default with no units by kind has no standing",
@@ -169,55 +235,59 @@ check("the standing is words set apart by weight, with no color of its own and n
   /font-weight:\s*600/.test(cellOf("Named College").querySelector(".ca-dc-standing").getAttribute("style"))
   && !/var\(--(hunter|crimson|mustard|green|red|gold)/.test(cellOf("Named College").innerHTML)
   && !/[^\x00-\x7F]/.test(standingOf("Named College")));
-check("the hover says what the standing means", /Goal 2 is met/.test(cellOf("Named College").getAttribute("title"))
-  && /traditional way/.test(cellOf("Elective College").getAttribute("title")));
-const courseChip = window.document.getElementById("caStandingCourseChip");
-const areaChip = window.document.getElementById("caStandingAreaChip");
-check("a page built before 2026-12-16 gets the two other standing words drawn, before the one it has, with a label",
-  courseChip && areaChip && courseChip.tagName === "BUTTON" && courseChip.getAttribute("type") === "button"
-  && (courseChip.compareDocumentPosition(areaChip) & 4) !== 0 && (areaChip.compareDocumentPosition(filterChip) & 4) !== 0
-  && window.document.getElementById("caStandingLabel").textContent === "Default credit standing:");
-check("each standing word carries its count, computed from the data",
-  courseChip.textContent === "Course credit: 5 colleges" && areaChip.textContent === "Area or elective only: 2 colleges");
-check("the standing words are underlined words: no border, no fill, no pill, tokens only",
-  [courseChip, areaChip, filterChip].every(c => /text-decoration:\s*underline/.test(c.getAttribute("style"))
-    && /border:\s*0/.test(c.getAttribute("style")) && !/background[^;]*(var|rgb|#|gradient)/.test(c.getAttribute("style"))
-    && !/999px|#[0-9a-fA-F]{3,6}\b/.test(c.getAttribute("style"))));
-check("no filter is on at the start of a visit", [courseChip, areaChip, filterChip].every(c => c.getAttribute("aria-pressed") === "false")
+check("only the course only hover says Goal 2 is met",
+  /Goal 2 is met/.test(cellOf("Named College").getAttribute("title"))
+  && rows.filter(tr => tr.querySelector(".ca-default-credit-cell").getAttribute("data-standing") !== "course")
+    .every(tr => !/Goal 2 is met|Goal 2 met/.test(tr.querySelector(".ca-default-credit-cell").getAttribute("title") || "")));
+check("a combination's hover says it is the old style and that Goal 2 asks for course credit only",
+  ["Kinds College", "Three College", "Full College"].every(n => /old style, a combination/.test(cellOf(n).getAttribute("title"))
+    && /Goal 2 asks for course credit only/.test(cellOf(n).getAttribute("title"))));
+check("a default with no course says so in its hover",
+  /gives no course credit/.test(cellOf("Elective College").getAttribute("title")) && /gives no course credit/.test(cellOf("Both College").getAttribute("title")));
+check("the column's hover and the footnote on an older page take today's words",
+  /Course only meets Veteran Sprint Goal 2/.test(window.document.querySelector('th[data-sort="default_credit"]').title)
+  && /"All default credit" shows all colleges again/.test(window.document.querySelector(".ca-default-credit-note").textContent)
+  && !/words above the table/.test(window.document.querySelector(".ca-default-credit-note").textContent));
+
+// The dropdown (Sam, 2026-12-16: "just use a drop down filter ... one of them needs to be course only").
+const optText = () => Array.from(sel.options).map(o => o.textContent);
+check("a page with no default credit select gets one, right after the discipline filter, drawn like it",
+  sel && sel.tagName === "SELECT" && sel.getAttribute("aria-label") === "Filter by default credit"
+  && window.document.getElementById("caDisciplineFilter").nextElementSibling === sel
+  && sel.style.cssText !== "" && sel.style.cssText === window.document.getElementById("caDisciplineFilter").style.cssText
+  && !/#[0-9a-fA-F]{3,6}\b/.test(sel.getAttribute("style")));
+check("All default credit is first, then one option per combination the data holds, each with its count, course only first",
+  JSON.stringify(optText()) === JSON.stringify(["All default credit", "Course only: Goal 2 met (2)", "Course and area (3)",
+    "Course, area and elective (1)", "Area only (1)", "Elective only (2)", "Area and elective (1)", "Not set up yet (2)", "Not known (4)"]));
+check("the counts add up to every college, and a combination no college has gets no option",
+  optText().slice(1).reduce((n, t) => n + parseInt(t.match(/\((\d+)\)$/)[1], 10), 0) === DATA.length
+  && !optText().some(t => /^Course and elective/.test(t)));
+check("the option words carry no glyph", optText().every(t => !/[^\x00-\x7F]/.test(t)));
+check("a visit starts on All, and nothing is stored", sel.value === "" && sel.options[0].value === ""
   && !/localStorage|sessionStorage/.test(src));
-courseChip.click();
-check("Course credit narrows the table to the 5 colleges at that standing",
-  JSON.stringify(bodyNames().sort()) === JSON.stringify(["Kinds College", "Markup College", "Named College", "Three College", "Twice College"])
-  && courseChip.getAttribute("aria-pressed") === "true");
-check("the totals follow the standing filter", totalsCells()[5].innerHTML.replace(/<br>/g, ", ") === "5 course credit, 0 area or elective only, 0 not set up yet");
-areaChip.click();
-check("another standing replaces the first: one at a time",
-  JSON.stringify(bodyNames().sort()) === JSON.stringify(["Elective College", "Untitled College"])
-  && courseChip.getAttribute("aria-pressed") === "false" && areaChip.getAttribute("aria-pressed") === "true");
-check("Clear filter shows while a standing is on", window.document.getElementById("caNoDefaultClear").hidden === false);
-window.document.getElementById("caNoDefaultClear").click();
-check("Clear filter shows all 13 colleges and hides itself", window.document.querySelectorAll("#collegeTableBody tr").length === 13
-  && window.document.getElementById("caNoDefaultClear").hidden === true && areaChip.getAttribute("aria-pressed") === "false");
-check("the new cells use tokens, not a raw hex", rows.every(tr => !/#[0-9a-fA-F]{3,6}\b/.test(tr.querySelector(".ca-default-credit-cell").getAttribute("style") || "")));
-check("Not set up yet is muted", /var\(--text-muted\)/.test(rowOf("Grossmont College").querySelector(".ca-default-credit-cell").getAttribute("style")));
-check("filter chip reads Not set up yet: 2 colleges", filterChip.textContent.trim() === "Not set up yet: 2 colleges");
-check("filter chip starts unpressed", filterChip.getAttribute("aria-pressed") === "false");
-const restWeight = filterChip.style.fontWeight;
-filterChip.click();
-check("click filters to the 2 flagged colleges",
+choose("course");
+check("Course only narrows the table to the 2 colleges that met Goal 2, and leaves out course with area",
+  JSON.stringify(bodyNames().sort()) === JSON.stringify(["Markup College", "Named College"]));
+check("the totals follow the filter", totalWords() === "2 course only, 0 other defaults, 0 not set up yet"
+  && window.document.querySelector("#collegeTotalsRow .ca-total-colleges").textContent.trim() === "2 colleges");
+choose("course_area");
+check("another option replaces the first", JSON.stringify(bodyNames().sort()) === JSON.stringify(["Kinds College", "Three College", "Twice College"])
+  && totalWords() === "0 course only, 3 other defaults, 0 not set up yet");
+choose("unknown");
+check("Not known shows the dashes and the default with no units by kind",
+  JSON.stringify(bodyNames().sort()) === JSON.stringify(["El Camino College", "Held College", "Stale College", "Unknown College"]));
+choose("not");
+check("Not set up yet shows the 2 flagged colleges",
   JSON.stringify(bodyNames().sort()) === JSON.stringify(["Grossmont College", "Los Angeles City College"]));
-check("click marks the chip pressed", filterChip.getAttribute("aria-pressed") === "true");
-check("pressed is shown by more than color (weight changes too)", filterChip.style.fontWeight !== restWeight);
-check("the totals follow the filter: 2 colleges", totalsCells()[2].textContent.trim() === "2 colleges");
 const search = window.document.getElementById("collegeSearchBox");
 search.value = "grossmont"; search.dispatchEvent(new window.Event("input"));
-check("the chip combines with the search box", JSON.stringify(bodyNames()) === JSON.stringify(["Grossmont College"]));
+check("the dropdown combines with the search box", JSON.stringify(bodyNames()) === JSON.stringify(["Grossmont College"]));
 search.value = ""; search.dispatchEvent(new window.Event("input"));
-check("clearing the search keeps the chip's filter", window.document.querySelectorAll("#collegeTableBody tr").length === 2);
-filterChip.click();
-check("second click shows all 13 colleges again", window.document.querySelectorAll("#collegeTableBody tr").length === 13);
-check("second click marks the chip unpressed", filterChip.getAttribute("aria-pressed") === "false");
-
+check("clearing the search keeps the dropdown's choice", bodyNames().length === 2 && sel.value === "not");
+choose("");
+check("All default credit clears the filter: all 16 colleges again", bodyNames().length === DATA.length && DATA.length === 16);
+check("the new cells use tokens, not a raw hex", rows.every(tr => !/#[0-9a-fA-F]{3,6}\b/.test(tr.querySelector(".ca-default-credit-cell").getAttribute("style") || "")));
+check("Not set up yet is muted", /var\(--text-muted\)/.test(rowOf("Grossmont College").querySelector(".ca-default-credit-cell").getAttribute("style")));
 window.document.querySelector('#collegeActivityTable th[data-sort="default_credit"]').click();
 const sorted = bodyNames();
 check("first header click sorts Not set up yet first, then the defaults by units, then the dashes",
@@ -230,7 +300,8 @@ let csv = null;
 window.URL.createObjectURL = () => "blob:x"; window.URL.revokeObjectURL = () => {};
 const RealBlob = window.Blob;
 window.Blob = function (parts, opts) { csv = parts.join(""); return new RealBlob(parts, opts); };
-window.HTMLAnchorElement.prototype.click = function () {};
+let dlName = null;
+window.HTMLAnchorElement.prototype.click = function () { dlName = this.download; };
 window.document.getElementById("exportExcelBtn").click();
 const csvLines = (csv || "").split("\n");
 const csvHdr = csvLines[0].split(",");
@@ -240,8 +311,23 @@ const stCol = csvHdr.indexOf("Default credit standing");
 check("the export carries Default credit standing right beside Default military credit", stCol === dcCol + 1);
 const stOf = name => { const l = csvLines.find(x => x.startsWith("Advancing," + name + ",")); return l ? l.split(",")[stCol] : null; };
 check("the export says each standing in words, and Not known where there is none",
-  stOf("Grossmont College") === "Not set up yet" && stOf("Elective College") === "Area or elective only"
-  && stOf("Named College") === "Course credit" && stOf("El Camino College") === "Not known" && stOf("Stale College") === "Not known");
+  stOf("Grossmont College") === "Not set up yet" && stOf("Elective College") === "Elective only"
+  && stOf("Named College") === "Course only" && stOf("Area College") === "Area only"
+  // A default with a comma in it is quoted, so these two are read by the words that follow the quote.
+  && csvLines.some(l => l.startsWith("Advancing,Kinds College,") && l.includes('"3u area, 1u course",Course and area,'))
+  && csvLines.some(l => l.startsWith("Advancing,Both College,") && l.includes('"3u area, 3u elective",Area and elective,'))
+  && stOf("El Camino College") === "Not known" && stOf("Stale College") === "Not known");
+check("the export still carries District, though the table does not", csvHdr.indexOf("District") === 2
+  && csvLines.slice(1).every(l => l.split(",")[2] === "D"));
+check("with no filter the file is All_Colleges", dlName === "College_Activity_All_Colleges.csv");
+choose("course_area");
+window.document.getElementById("exportExcelBtn").click();
+check("the file name carries the chosen option, and the file holds only those colleges",
+  dlName === "College_Activity_Course_and_area.csv" && csv.split("\n").length === 4);
+choose("course");
+window.document.getElementById("exportExcelBtn").click();
+check("course only exports as Course_only", dlName === "College_Activity_Course_only.csv" && csv.split("\n").length === 3);
+choose("");
 check("the export says it in words",
   csvLines.some(l => l.startsWith("Advancing,Grossmont College,") && l.split(",")[dcCol] === "Not set up yet")
   && csvLines.some(l => l.startsWith("Advancing,El Camino College,") && l.split(",")[dcCol] === "Set up")
@@ -250,7 +336,6 @@ check("the export says it in words",
   && csvLines.some(l => l.startsWith("Advancing,Three College,") && l.includes('"HEAL 100 3u, PE 100 2u and Area E 3u"')));
 check("a page built before 2026-12-16 has its CSV and JSON buttons hidden",
   window.document.getElementById("exportCSVBtn").hidden && window.document.getElementById("exportJSONBtn").hidden);
-check("filter chip is a word only: no glyph or emoji", !/[^\x00-\x7F]/.test(filterChip.textContent));
 check("a page built before 2026-12-16 has its Custom Report button drawn as an underlined word too",
   /text-decoration:\s*underline/.test(window.document.getElementById("caCustomReportBtn").getAttribute("style"))
   && !/gradient/.test(window.document.getElementById("caCustomReportBtn").getAttribute("style")));
@@ -282,23 +367,27 @@ check("every visible header has a resize grip", window.document.querySelectorAll
 {
   const tpl = fs.readFileSync("college_activity_template.html", "utf8");
   const t = new JSDOM(tpl).window.document;
-  const chip = t.getElementById("caNoDefaultChip");
-  check("template: the chip is a button with aria-pressed", chip && chip.tagName === "BUTTON"
-    && chip.getAttribute("type") === "button" && chip.getAttribute("aria-pressed") === "false");
-  check("template: the chip sits above the table", chip
-    && (chip.compareDocumentPosition(t.getElementById("collegeActivityTable")) & 4) !== 0);
+  check("template: no chip, no standing word and no Clear filter", CHIP_IDS.every(id => !t.getElementById(id))
+    && !/caNoDefault|caStanding|ca-standing-filter|aria-pressed/.test(tpl));
+  const tsel = t.getElementById("caDefaultCreditFilter");
+  const tdisc = t.getElementById("caDisciplineFilter");
+  check("template: the default credit select follows the discipline filter, labelled, drawn like it",
+    tsel && tsel.tagName === "SELECT" && tsel.getAttribute("aria-label") === "Filter by default credit"
+    && tdisc.nextElementSibling === tsel
+    && tsel.getAttribute("style").replace(/\s+/g, "") === tdisc.getAttribute("style").replace(/\s+/g, ""));
+  check("template: its one option is All default credit; the script writes the rest from the data",
+    tsel.options.length === 1 && tsel.options[0].value === "" && tsel.options[0].textContent === "All default credit");
+  check("template: no District header, and the District filter stays",
+    !t.querySelector('#collegeActivityTable th[data-sort="district"]') && !!t.getElementById("caDistrictFilter"));
+  check("template: the title has its id and reads seal blue", t.getElementById("caTitle")
+    && t.getElementById("caTitle").textContent.trim() === "College Activity"
+    && /color:var\(--seal-blue-text\)/.test(t.getElementById("caTitle").getAttribute("style")));
   const ths = Array.from(t.querySelectorAll("#collegeActivityTable thead th"));
   const i = ths.findIndex(th => th.getAttribute("data-sort") === "default_credit");
   check("template: the header follows Vets / JST", i > 0 && ths[i - 1].id === "caVetsJstHeader");
   check("template: the header reads Default military credit with scope col",
     i > 0 && /^Default military credit/.test(ths[i].textContent.trim()) && ths[i].getAttribute("scope") === "col");
   check("template: the header uses tokens, not a raw hex", i > 0 && !/#[0-9a-fA-F]{3,6}\b/.test(ths[i].getAttribute("style")));
-  const words = ["caStandingCourseChip", "caStandingAreaChip", "caNoDefaultChip"].map(id => t.getElementById(id));
-  check("template: three standing words, in order, each a button with aria-pressed, in a labelled group",
-    words.every(w => w && w.tagName === "BUTTON" && w.getAttribute("aria-pressed") === "false")
-    && words.map(w => w.textContent.trim()).join("|") === "Course credit|Area or elective only|Not set up yet"
-    && words[0].parentElement.getAttribute("role") === "group"
-    && words[0].parentElement.getAttribute("aria-labelledby") === "caStandingLabel" && !!t.getElementById("caStandingLabel"));
   // Sam, 2026-12-16: "remove the yellow/mustard accent bar and align the Export Excel, filter, and action
   // chips/buttons with the other dash tables".
   check("template: no gold gradient, no raw hex and no pill anywhere in the card", !/linear-gradient|#[0-9a-fA-F]{6}\b|999px/.test(tpl));
@@ -314,6 +403,11 @@ check("every visible header has a resize grip", window.document.querySelectorAll
   const note = t.querySelector(".ca-default-credit-note");
   check("template: the footnote names no college and types no figure",
     note && !/College\b/.test(note.textContent) && !/\d/.test(note.textContent));
+  check("template: the footnote and the column's hover are the words the script writes on an older page",
+    src.includes("'" + note.textContent.trim() + "'") && src.includes("'" + ths[i].getAttribute("title") + "'"));
+  check("template: the footnote says course only meets the goal and a combination is the old style",
+    /"Course only" means the default gives course credit and nothing else/.test(note.textContent)
+    && /A combination, such as "Course and area", is the old style/.test(note.textContent));
   check("template: the generator's algo-panel marker still matches",
     tpl.includes("      </div>\n\n    </div>"));
 }
