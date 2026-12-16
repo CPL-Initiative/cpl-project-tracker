@@ -12,11 +12,12 @@ the auditor credits, loses the tag at the next audit and leaves this count. Noth
 is never read (Rule 7).
 
 BATCH 1 FIRST. The content remint's first batch is kb/status/remint_evidence.json (its `mids`). While that file is
-not in the tree, no card is marked batch 1 and `batch_source` is null; the ranking turns on by itself once the file
-lands. Common subjects sort by their batch-1 cards, then by their cards; a card's batch never comes from a typed list.
+not in the tree, the batch is the committed copy of its ids, kb/reference/remint_batch1_mids.json, which names the
+commit and file it was taken from; `batch_source` says which was read. A stored id resolves through
+kb/alias_chain.py. Common subjects sort by their batch-1 cards, then by their cards.
 
 STATEWIDE FILINGS OWED. kb/reference/subject_filings_owed.json names the local subject codes a person has ruled on
-whose statewide filing is still owed (KIN to KINE, ART to ARTS: Sam, 2026-12-16), with who owes the filing and the
+whose statewide filing is still owed (KIN to KINE and ART to ARTS: Sam, 2026-12-16; CHICANO to ETHN: Sam, 2026-12-15), with who owes the filing and the
 date to recheck. A row is settled once kb/status/subject_decisions.json carries the statewide filing for the local
 code. Until then each card holding a local course under that code is counted as `pending` in its common subject, and
 the confirm action on the Courses List leaves it out, naming the owner and the recheck date. The remint groups a
@@ -44,6 +45,7 @@ MEMBERS = "kb/coci_minted_memberships.json"
 LISTED = "unified_courses_members.js"
 CODES = "kb/discipline_canonical_subj4.json"
 BATCH = "kb/status/remint_evidence.json"
+BATCH_LIST = "kb/reference/remint_batch1_mids.json"
 OWED = "kb/reference/subject_filings_owed.json"
 DECISIONS = "kb/status/subject_decisions.json"
 REMINT_PLANS = "kb/content_remint_out/*/plan.json"
@@ -78,12 +80,31 @@ def _loadjs(root, rel):
 
 
 def batch_ids(root):
-    """(ids, source): the content remint's batch 1, or (None, None) while its file is not in the tree."""
+    """(ids, source): the content remint's batch 1. The remint's own evidence file when it is in the tree; until then
+    the committed copy of its ids (BATCH_LIST, which names the commit and file it came from); (None, None) with neither."""
     doc = _maybe(root, BATCH)
     mids = doc.get("mids") if isinstance(doc, dict) else None
-    if not isinstance(mids, dict) or not mids:
-        return None, None
-    return set(mids), BATCH
+    if isinstance(mids, dict) and mids:
+        return set(mids), BATCH
+    doc = _maybe(root, BATCH_LIST)
+    mids = doc.get("mids") if isinstance(doc, dict) else None
+    if isinstance(mids, list) and mids:
+        return set(mids), BATCH_LIST
+    return None, None
+
+
+def current_map(ids, live):
+    """{stored id: today's id}: an id that is not a live card resolves through kb/alias_chain.py (Rule 7), never a copy."""
+    ids = list(ids)
+    if not any(i not in live for i in ids):
+        return {i: i for i in ids}
+    import alias_chain
+    maps = alias_chain.load_maps(alias_chain.ALIAS_MAPS)
+    return {i: (i if i in live else alias_chain.resolve_id(i, maps)) for i in ids}
+
+
+def _current(ids, live):
+    return set(current_map(ids, live).values())
 
 
 def filings_owed(root):
@@ -144,6 +165,8 @@ def build(root=ROOT):
         if TAG in (r.get("tags") or []):
             tagged.add(i)
     batch, batch_source = batch_ids(root)
+    if batch:
+        batch = _current(batch, courses)
     rulings = filings_owed(root)
     open_codes = {r["local_code"] for r in rulings if not r["settled"]}
 

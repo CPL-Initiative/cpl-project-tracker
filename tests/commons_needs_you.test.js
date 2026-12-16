@@ -477,6 +477,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
       { discipline: "Business", code: "BUSI", cards: 213, batch1: 28, pending: 0, first: "BUSI M1450" }],
     filings_owed: [{ local_code: "KIN", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 695, to_confirm: 173, remint_held: 29 },
       { local_code: "ART", common_code: "ARTS", common_subject: "Art", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 634, to_confirm: 539, remint_held: 63 },
+      { local_code: "CHICANO", common_code: "ETHN", common_subject: "Ethnic Studies", ruled_by: "Sam", ruled_on: "2026-12-15", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 21, to_confirm: 18, remint_held: 2 },
       { local_code: "PE", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-01", filing_owed_by: "COBI", recheck_on: "2026-12-03", settled: { discipline: "Kinesiology", at: "2026-12-15" }, cards: 40, to_confirm: 3, remint_held: 0 }] };
   const bk = load("#commons", { files: { "kb/status/commons.json": withFacts({ to_confirm: BLOCK }), "kb/reference/commons_card_goals.json": J("kb/reference/commons_card_goals.json"),
     "kb/ccr_doubt.json": { cards: [], settled: [], counts: { description: 0 }, discipline: "Kinesiology", generated_at: "2026-12-16T03:11:24Z" } } });
@@ -497,11 +498,12 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   /* (3) The Subjects rows: ruled, statewide filing owed. Sam ruled yes on both (2026-12-16), so the job is COBI's and
      never on the curator's numbered list (COBIx's review of #4923). */
   const sj = bk.d.querySelector('#cmf-cobi-list li[data-job="subjrule"]'), sm = sj ? txt(sj) : "";
-  check("(D) ⭐ KIN to KINE and ART to ARTS read as ruled, statewide filing owed, under COBI's name with a recheck date", sj && /Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS/.test(sm)
+  check("(D) ⭐ KIN to KINE, ART to ARTS and CHICANO to ETHN read as ruled, statewide filing owed, under COBI's name with a recheck date", sj && /Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS, CHICANO to ETHN/.test(sm)
     && sj.getAttribute("data-owner") === "COBI" && sj.getAttribute("data-recheck") === "2026-12-18" && bk.F.JOB_CARD.subjrule === "subjects" && sj.getAttribute("data-pillar") === "Curate", sm.slice(0, 200));
   check("(D) ⭐ a ruling already made is never a needs-you item: it is not on the numbered list", !jobLi(bk, "subjrule") && !/Pending subject rulings/.test(txt(bk.d.querySelector(".cmf"))));
   check("(D) ⭐ each ruling is labeled local subject and common subject, with the held remint groups it holds, computed",
-    sm.indexOf("2 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 29 held remint groups, 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 63 held remint groups, 634 cards hold a course under it); together 92 of the 94 remint groups held for a subject filing") >= 0, sm);
+    sm.indexOf("3 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 29 held remint groups, 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 63 held remint groups, 634 cards hold a course under it); local subject CHICANO to common subject ETHN Ethnic Studies (ruled 2026-12-15; 2 held remint groups, 21 cards hold a course under it); together 94 of the 94 remint groups held for a subject filing") >= 0, sm);
+  check("(D) ⭐ the three filings cover every held remint group: 94 of 94, summed from the block", BLOCK.filings_owed.filter((r) => !r.settled).reduce((n, r) => n + r.remint_held, 0) === BLOCK.remint_held);
   check("(D) a settled ruling has left the job", !/\bPE\b/.test(sm));
   check("(D) its row sits under COBI is working on and opens the Subjects card", sj && sj.querySelector("a.cmf-cobi-name").getAttribute("href") === "#commons/card/subjects", sj && sj.innerHTML.slice(0, 300));
   /* (4) The Courses card's line: a zero in doubt never reads as nothing waiting. */

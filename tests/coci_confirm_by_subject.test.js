@@ -15,6 +15,8 @@
 //       and with the filings owed unread no confirm is offered.
 //   (7) ⭐ Take this confirm back removes exactly the rows the press added, matched on the exact stamp: a later save of
 //       one card by the same person is never taken back.
+//  (11) ⭐ credit by choice (Sam, 2026-12-16, 8:59 AM PT): a batch 1 confirm writes field discipline (full credit); an all
+//       cards confirm writes field discipline_bulk_confirm (partial credit), and never blocks a later full confirm.
 //  (10) ⭐ batch 1 only is the default choice; all cards under the common subject is the second; each shows its count.
 //   (8) every view has an address: the bar and its picked common subject open from the address and report it.
 //   (9) signed out, no confirm is offered; plain words, tokens only, American spelling, no internal names.
@@ -78,7 +80,8 @@ function tab(opts) {
     const fieldEq = (q.get("field") || "").replace(/^eq\./, "");
     if (method === "GET") {
       reads.push({ url: url, auth: (o.headers || {}).Authorization, range: (o.headers || {}).Range });
-      let rows = db.filter((r) => !fieldEq || /^in\./.test(q.get("field") || "") || r.field === fieldEq);
+      const fieldIn = /^in\./.test(q.get("field") || "") ? q.get("field").replace(/^in\.\(|\)$/g, "").split(",") : null;
+      let rows = db.filter((r) => fieldIn ? fieldIn.indexOf(r.field) >= 0 : !fieldEq || r.field === fieldEq);
       if (/^in\./.test(q.get("course_id") || "")) rows = rows.filter((r) => inIds.indexOf(r.course_id) >= 0);
       else if (/^like\./.test(q.get("course_id") || "")) rows = rows.filter((r) => r.course_id.indexOf("_CCR_PROCEDURE_REQUEST::") === 0);
       else if (/^eq\./.test(q.get("course_id") || "")) rows = rows.filter((r) => r.course_id === q.get("course_id").slice(3));
@@ -153,7 +156,7 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
   check("(8) the picked common subject is in the address", t.w.location.hash === "#coci-lookup/list/seedless/confirm/Kinesiology" && t.address() === "coci-lookup/list/seedless/confirm/Kinesiology", t.w.location.hash);
   check("(3) ⭐ every card is listed with its state before the confirm", cards(t).join("|") === "KINE M1004:confirm|KINE M1001:confirm|KINE M1002:pending|KINE M1003:saved|KINE M1005:saved", cards(t).join("|"));
   await until(() => go(t));
-  check("(10) ⭐ batch 1 only is the default choice, and each choice shows its count before the press", choices(t).join("|") === "[x] Batch 1 of the content remint only: 1 card|[ ] All cards under this common subject: 2 cards"
+  check("(10) ⭐ batch 1 only is the default choice, and each choice shows its count and the credit it earns before the press", choices(t).join("|") === "[x] Batch 1 of the content remint only: 1 card. Full credit, as a person's confirm of each card.|[ ] All cards under this common subject: 2 cards. Partial credit, as a confirm of many cards at once."
     && txt(go(t)) === "Confirm KINE Kinesiology for this 1 batch 1 card" && go(t).getAttribute("data-confirm-scope") === "batch", choices(t).join("|") + " / " + (go(t) && txt(go(t))));
   await choose(t, "all");
   check("(3) ⭐ the filled button names the common subject and the count", go(t) && txt(go(t)) === "Confirm KINE Kinesiology for these 2 cards" && go(t).getAttribute("data-confirm-scope") === "all", txt(go(t)));
@@ -167,18 +170,20 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
   const post = t.writes.filter((x) => x.method === "POST");
   const rows = post.length ? post[0].body : [];
   check("(4) ⭐ one press, one insert, one receipt a card", post.length === 1 && rows.length === 2 && rows.map((r) => r.course_id).sort().join("|") === "KINE M1001|KINE M1004", JSON.stringify(rows));
-  check("(4) ⭐ each receipt is the List's discipline row: the card's own common subject, the reviewer's sign-in, one stamp",
-    rows.every((r) => Object.keys(r).sort().join(",") === "course_id,field,reviewed_at,reviewer_email,value" && r.field === "discipline" && r.value === "Kinesiology" && r.reviewer_email === SESS.email
+  check("(11) ⭐ an all cards confirm says so on the row itself: the field is discipline_bulk_confirm, never discipline, so the check gives it partial credit",
+    rows.every((r) => Object.keys(r).sort().join(",") === "course_id,field,reviewed_at,reviewer_email,value" && r.field === "discipline_bulk_confirm" && r.value === "Kinesiology" && r.reviewer_email === SESS.email
       && r.reviewed_at === rows[0].reviewed_at && /^\d{4}-\d\d-\d\dT/.test(r.reviewed_at)), JSON.stringify(rows));
   check("(4) ⭐ the insert never replaces a row: ignore-duplicates on (course_id, field), with the reviewer's token", post.length === 1 && /\/kb_curation\?on_conflict=course_id,field$/.test(post[0].url)
     && /resolution=ignore-duplicates/.test(post[0].headers.Prefer) && /return=representation/.test(post[0].headers.Prefer) && post[0].headers.Authorization === "Bearer tok-1");
   check("(5) ⭐ a person-settled card is skipped: the earlier save and the ruled card are in no write", !rows.some((r) => r.course_id === "KINE M1003" || r.course_id === "KINE M1005")
     && t.db.find((r) => r.course_id === "KINE M1003").reviewer_email === "other@example.org");
   check("(6) ⭐ the card waiting on a statewide subject filing is skipped", !rows.some((r) => r.course_id === "KINE M1002") && !t.db.some((r) => r.course_id === "KINE M1002"));
-  check("(5) the press reads the cards' rows first, with the reviewer's token", t.reads.some((r) => /course_id=in\./.test(r.url) && /field=eq\.discipline/.test(r.url) && r.auth === "Bearer tok-1"));
+  check("(5) the press reads the cards' rows first, with the reviewer's token", t.reads.some((r) => /course_id=in\./.test(r.url) && /field=in\.\(discipline,discipline_bulk_confirm\)/.test(r.url) && r.auth === "Bearer tok-1"));
   const told = said(t);
-  check("the page says what landed, with the stamp that names the rows", /Confirmed common subject KINE Kinesiology on 2 cards, one saved row each, under your sign-in \(stamp \d{4}-\d\d-\d\dT[^)]+\)/.test(told) && /credits each in full/.test(told), told);
-  check("the confirmed cards now read as saved, and no confirm is left to offer", cards(t).filter((c) => /:confirm$/.test(c)).length === 0 && !go(t), cards(t).join("|"));
+  check("the page says what landed, with the stamp that names the rows", /Confirmed common subject KINE Kinesiology on 2 cards, one saved row each, under your sign-in \(stamp \d{4}-\d\d-\d\dT[^)]+\)/.test(told) && /gives each partial credit, as a confirm of many cards at once/.test(told) && !/in full/.test(told), told);
+  check("(11) the confirmed cards read as confirmed with all cards, never as a person's save, and nothing is left under that choice", cards(t).filter((c) => /:bulk$/.test(c)).join("|") === "KINE M1004:bulk|KINE M1001:bulk"
+    && !go(t) && !t.db.some((r) => r.field === "discipline" && r.reviewer_email === SESS.email), cards(t).join("|"));
+  check("(11) ⭐ an all cards confirm never blocks the full one: the batch 1 card is still offered under batch 1 only", choices(t)[0] === "[ ] Batch 1 of the content remint only: 1 card. Full credit, as a person's confirm of each card." && choices(t)[1] === "[x] All cards under this common subject: 0 cards. Partial credit, as a confirm of many cards at once.", choices(t).join("|"));
 
   /* (7) Take this confirm back. The same person saved KINE M1001 again, alone, after the press: that later save has its
      own stamp and is never taken back (COBIx's review of #4923: the delete matched reviewed_at=gte., a range). */
@@ -186,7 +191,7 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
   t.db.find((r) => r.course_id === "KINE M1001").reviewed_at = "2099-01-01T00:00:00.000Z";
   bar(t).querySelector(".ccl-confirm-undo").click(); await until(() => /Taken back|not taken back|stands/.test(said(t)));
   const del = t.writes.filter((x) => x.method === "DELETE");
-  check("(7) ⭐ Take this confirm back matches the press's exact stamp, the reviewer's own rows and the value", del.length === 1 && /reviewer_email=eq\.curator%40example\.org/.test(del[0].url) && /value=eq\.Kinesiology/.test(del[0].url)
+  check("(7) ⭐ Take this confirm back matches the press's exact stamp, the reviewer's own rows and the value", del.length === 1 && /reviewer_email=eq\.curator%40example\.org/.test(del[0].url) && /value=eq\.Kinesiology/.test(del[0].url) && /field=eq\.discipline_bulk_confirm&/.test(del[0].url)
     && del[0].url.indexOf("reviewed_at=eq." + encodeURIComponent(pressed)) > 0 && !/reviewed_at=(gte|gt|lte|lt)\./.test(del[0].url), del.map((x) => x.url).join(" "));
   check("(7) ⭐ a later save of one card by the same person is never taken back", !t.db.some((r) => r.course_id === "KINE M1004") && !!t.db.find((r) => r.course_id === "KINE M1001" && r.reviewer_email === SESS.email) && t.db.length === 3,
     JSON.stringify(t.db.map((r) => r.course_id)));
@@ -196,15 +201,18 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
   /* (10) A fresh pick goes back to batch 1 only, and its press writes the batch 1 cards alone. */
   await pick(t, "Welding");
   await until(() => bar(t).querySelector(".ccl-confirm-scope"));
-  check("(10) ⭐ with no batch 1 card under the common subject, the default offers nothing to press; all cards is the second choice", choices(t).join("|") === "[x] Batch 1 of the content remint only: 0 cards|[ ] All cards under this common subject: 5 cards"
+  check("(10) ⭐ with no batch 1 card under the common subject, the default offers nothing to press; all cards is the second choice", choices(t).join("|") === "[x] Batch 1 of the content remint only: 0 cards. Full credit, as a person's confirm of each card.|[ ] All cards under this common subject: 5 cards. Partial credit, as a confirm of many cards at once."
     && !go(t) && /No batch 1 card here is ready to confirm/.test(txt(bar(t).querySelector(".ccl-confirm-none"))), choices(t).join("|"));
   await pick(t, "Kinesiology");
   await until(() => go(t));
-  check("(10) a fresh pick is batch 1 only again", choices(t)[0] === "[x] Batch 1 of the content remint only: 1 card" && txt(go(t)) === "Confirm KINE Kinesiology for this 1 batch 1 card", choices(t).join("|"));
+  check("(10) a fresh pick is batch 1 only again", choices(t)[0] === "[x] Batch 1 of the content remint only: 1 card. Full credit, as a person's confirm of each card." && txt(go(t)) === "Confirm KINE Kinesiology for this 1 batch 1 card", choices(t).join("|"));
   const before = t.writes.filter((x) => x.method === "POST").length;
   go(t).click(); await until(() => /Confirmed|Nothing|did not land/.test(said(t)));
   const postB = t.writes.filter((x) => x.method === "POST")[before];
   check("(10) ⭐ the default press writes the batch 1 card alone", postB && postB.body.length === 1 && postB.body[0].course_id === "KINE M1004" && /on 1 card,/.test(said(t)), postB && JSON.stringify(postB.body));
+  check("(4) ⭐ a batch 1 receipt is the List's own discipline row: the card's common subject, the reviewer's sign-in, one stamp, credited in full",
+    postB && postB.body.every((r) => Object.keys(r).sort().join(",") === "course_id,field,reviewed_at,reviewer_email,value" && r.field === "discipline" && r.value === "Kinesiology" && r.reviewer_email === SESS.email)
+    && /credits each in full/.test(said(t)) && cards(t).indexOf("KINE M1004:saved") >= 0, postB && JSON.stringify(postB.body) + " " + said(t));
 
   /* (5) A card saved between the page's read and the press. */
   await pick(t, "Welding");
@@ -225,7 +233,7 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
   /* (8) An arrival at the bar's address. */
   const a = tab({ hash: "#coci-lookup/list/seedless/confirm/Welding" });
   await until(() => bar(a) && bar(a).querySelector(".ccl-confirm-scope"));
-  check("(8) ⭐ #coci-lookup/list/seedless/confirm/Welding opens the bar on Welding", !!bar(a) && bar(a).querySelector("tr.on").getAttribute("data-subject") === "Welding" && choices(a)[1] === "[ ] All cards under this common subject: 5 cards"
+  check("(8) ⭐ #coci-lookup/list/seedless/confirm/Welding opens the bar on Welding", !!bar(a) && bar(a).querySelector("tr.on").getAttribute("data-subject") === "Welding" && choices(a)[1] === "[ ] All cards under this common subject: 5 cards. Partial credit, as a confirm of many cards at once."
     && a.address() === "coci-lookup/list/seedless/confirm/Welding", bar(a) ? txt(bar(a)).slice(0, 200) : "no bar");
   a.w.dispatchEvent(new a.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   a.w.location.hash = "#coci-lookup";

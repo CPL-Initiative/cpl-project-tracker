@@ -25,6 +25,18 @@
    "filing_owed_by": "COBI",
    "recheck_on": "2026-12-18",
    "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15)."
+  },
+  {
+   "local_code": "CHICANO",
+   "common_code": "ETHN",
+   "common_subject": "Ethnic Studies",
+   "ruled_by": "Sam",
+   "ruled_on": "2026-12-15",
+   "ruled_at": "4:46 PM PT",
+   "answer": "Yes, ETHN",
+   "filing_owed_by": "COBI",
+   "recheck_on": "2026-12-18",
+   "source": "Sam, 2026-12-15, 4:46 PM PT, decision card \"Subject refiles from the outcomes check\": \"Yes, ETHN\" (docs/reference/sam_rulings.md: CHICANO at 9 colleges, 101 courses, is filed under ETHN; common-subject filings only). Added here on his word of 2026-12-16: \"add CHICANO→ETHN to the filings owed, since it was ruled in the Dec 15 subject refiles, so all 94 held groups free up, not 92.\""
   }
  ]
 }

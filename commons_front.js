@@ -1762,8 +1762,8 @@
      empty"). The cards carrying the auditor's seed-untouched tag, by the common subject each carries, batch 1 of the
      content remint first: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py). A status file
      built before that block reads the tag's count alone, so the job never waits on a rebuild; null when neither is read.
-     rulings: the subject rulings made whose statewide filing COBI owes (KIN to KINE, ART to ARTS: Sam ruled yes on both,
-     2026-12-16), each with its recheck date and the cards and held remint groups under it. */
+     rulings: the subject rulings made whose statewide filing COBI owes (KIN to KINE and ART to ARTS, ruled 2026-12-16; CHICANO to
+     ETHN, ruled 2026-12-15), each with its recheck date and the cards and held remint groups under it. */
   var CONFIRM_TO = "#coci-lookup/list/seedless";
   function confirmOf(course) {
     var T = course && course.to_confirm, tag = ((course && course.tags) || {}).seed_untouched_discipline;
@@ -1774,7 +1774,7 @@
     by = by.slice().sort(function (a, b) { return (b.batch1 || 0) - (a.batch1 || 0) || b.cards - a.cards || String(a.discipline || "").localeCompare(String(b.discipline || "")); });
     return { n: n, by: by, subjects: T && typeof T.disciplines === "number" ? T.disciplines : by.length || null,
       batch1: T && typeof T.batch1 === "number" ? T.batch1 : null, lifts: T && typeof T.lifts_to_ready === "number" ? T.lifts_to_ready : null,
-      pending: T && typeof T.pending === "number" ? T.pending : null, cap: course.cap == null ? null : course.cap,
+      pending: T && typeof T.pending === "number" ? T.pending : null, batchSource: T && T.batch_source || null, cap: course.cap == null ? null : course.cap,
       rulings: T && Array.isArray(T.filings_owed) ? T.filings_owed.filter(function (r) { return r && r.local_code && !r.settled; }) : [],
       held: T && typeof T.remint_held === "number" ? T.remint_held : null };
   }
@@ -1924,9 +1924,9 @@
           + (TC.batch1 != null ? "; " + fmt(TC.batch1) + " in batch 1 of the content remint, listed first" : "")
           + (TC.lifts != null ? "; a confirm brings " + fmt(TC.lifts) + " to ready" : "")
           + (TC.pending ? "; " + fmt(TC.pending) + " wait on a statewide subject filing COBI owes" + (owedCheck(TC.rulings) ? ", recheck " + owedCheck(TC.rulings) : "") : ""),
-        sub: "One confirm is for one common subject: you see its cards and their count first.",
+        sub: "One confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.",
         counted: "kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json"
-          + (TC.batch1 != null ? ", batch 1 from kb/status/remint_evidence.json" : "; batch 1 is ranked first once the content remint's batch file is on file"),
+          + (TC.batch1 != null ? ", batch 1 from " + (TC.batchSource || "the content remint's batch list") : "; batch 1 is ranked first once the content remint's batch list is on file"),
         first: t0 ? cap(commonSubj(t0.code, t0.discipline)) + ": " + plural(t0.cards, "card", "cards") + (t0.batch1 ? ", " + fmt(t0.batch1) + " in batch 1" : "") + (t0.first ? "; first card " + t0.first : "") + "."
           : "The first common subject on the view.",
         rule: "Per common subject: confirm it for its cards, or open a card and set another.",
