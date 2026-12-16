@@ -111,5 +111,25 @@
    "id": "bfd54faa-4b8e-456f-b33b-81178a204ded"
   }
  ],
- "ran": "2026-12-16, one execute_sql call; verify read 5 rows, each creates = 1, summary_len 275 to 395."
+ "ran": "2026-12-16, one execute_sql call; verify read 5 rows, each creates = 1, summary_len 275 to 395.",
+ "second_checkpoint": {
+  "written_at": "2026-12-16",
+  "rows": [
+   {
+    "slug": "p-commons-first-duplicate-in-coci-count-turned-main-red-s820",
+    "kind": "pitfall",
+    "status": "proposed",
+    "id": "7c2f6c1e-0a3b-4d0e-9a51-5b8e2f4d9a10"
+   }
+  ],
+  "updated": [
+   {
+    "slug": "f-taft-plo-236-staged-234-added-art-history-s820",
+    "change": "summary, status verified, verified_by \"live SELECT (S819, #4902)\" after the load; logged as an update in cpl_memory_log"
+   }
+  ],
+  "rollback": "delete from public.cpl_memory_log where memory_id = '7c2f6c1e-0a3b-4d0e-9a51-5b8e2f4d9a10'; delete from public.cpl_memory where slug = 'p-commons-first-duplicate-in-coci-count-turned-main-red-s820';",
+  "verify": "select slug, status from public.cpl_memory where slug = 'p-commons-first-duplicate-in-coci-count-turned-main-red-s820';",
+  "ran": "one row, proposed, summary 376 characters"
+ }
 }

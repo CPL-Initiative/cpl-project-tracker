@@ -349,6 +349,10 @@
   },
   "changes": [
     {
+      "at": "2026-12-16T05:27Z",
+      "text": "Session 820 recorded two live checks reported by session 819: the Taft hand-over reads 236 program outcomes on 56 programs, and the 46 programs found in their catalogs are filed at 11 colleges, 33 of them public. The Programs card now names the 18 second listings in the state inventory beside the 461 not in catalog (pull request 4904, waiting on its tests)."
+    },
+    {
       "at": "2026-12-16T04:20Z",
       "text": "Session 820 confirmed the Taft hand-over count: 236 program outcomes were staged on 56 programs and 234 are new, because two Art History outcomes were already on file (pull request 4889, waiting to merge and load)."
     },

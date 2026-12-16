@@ -1297,3 +1297,6 @@ no-subject worklist at 0), which is still to be read.
   spellings with spaces collapsed (#4897).
 - **A file `git ls-files` lists may be absent in CI.** `scripts/pin_status_data.sh` sets aside bot-added files; a
   test reads only the files that exist (`tests/pages_size_guard.test.js`).
+- **A field a census writes for the first time is new data for every test that reads its file.** #4894 taught the
+  page to show *Duplicate in COCI*; the census wrote the first 18 an hour later and five checks on `main` went red,
+  one of them a real fault (a sentence that subtracted 461 and printed a target that needs 479). Fix in #4904.
