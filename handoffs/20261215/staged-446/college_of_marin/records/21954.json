@@ -1,0 +1,546 @@
+{
+ "college": "College of Marin",
+ "control_number": "21954",
+ "shape": "certificate",
+ "title": "Master Collision Repair",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-collision-repair-technology-master-collision-repair-fall-2025-credit-noncredit",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 32,
+   "codes": [
+    "ACRT100",
+    "ACRT101A",
+    "ACRT101B",
+    "ACRT101C",
+    "ACRT102A",
+    "ACRT102B",
+    "ACRT102C",
+    "ACRT103A",
+    "ACRT103B",
+    "ACRT103C",
+    "ACRT104A",
+    "ACRT104B",
+    "ACRT104C",
+    "ACRT105A",
+    "ACRT105B",
+    "ACRT105C",
+    "ACRT160A",
+    "ACRT161A",
+    "ACRT162A",
+    "ACRT163A",
+    "ACRT201A",
+    "ACRT201B",
+    "ACRT201C",
+    "ACRT202A",
+    "ACRT202B",
+    "ACRT202C",
+    "AUTO111A",
+    "AUTO111B",
+    "AUTO111C",
+    "AUTO113A",
+    "AUTO113B",
+    "AUTO113C"
+   ],
+   "flagged": [
+    "ACRT100",
+    "ACRT101A",
+    "ACRT101B",
+    "ACRT101C",
+    "ACRT102A",
+    "ACRT102B",
+    "ACRT102C",
+    "ACRT103A",
+    "ACRT103B",
+    "ACRT103C",
+    "ACRT104A",
+    "ACRT104B",
+    "ACRT104C",
+    "ACRT105A",
+    "ACRT105B",
+    "ACRT105C",
+    "ACRT160A",
+    "ACRT161A",
+    "ACRT162A",
+    "ACRT163A",
+    "ACRT201A",
+    "ACRT201B",
+    "ACRT201C",
+    "ACRT202A",
+    "ACRT202B",
+    "ACRT202C",
+    "AUTO111A",
+    "AUTO111B",
+    "AUTO111C",
+    "AUTO113A",
+    "AUTO113B",
+    "AUTO113C"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    89.0,
+    89.0
+   ],
+   "stated": [
+    37.0,
+    37.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 89.0-89.0; the catalog states 37.0-37.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement, Automotive Collision Repair Technology: Master Collision Repair",
+   "measure": "units",
+   "total_units": {
+    "min": 37,
+    "max": 37
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the skills and competencies for a successful career in the auto body repair and painting industry and related areas.",
+    "Demonstrate the work habits and attitudes necessary to work in a highly competitive and rewarding field.",
+    "Display the basic skills necessary to become a lifelong learner in order to keep abreast of the latest technological changes in the auto body industry as measured by voluntary participation such as attendance in seminars and ASE Certifications."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "1. Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "ACRT100",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ACRT101A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT101B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT101C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ACRT102A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT102B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT102C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "4. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ACRT103A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT103B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT103C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "5. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ACRT104A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT104B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT104C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "6. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ACRT105A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT105B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT105C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "7. Complete all of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ACRT160A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT161A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT162A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT163A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "8. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ACRT201A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT201B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT201C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "9. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ACRT202A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT202B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACRT202C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "10. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "AUTO111A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO111B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO111C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "11. Complete one of the following:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "AUTO113A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO113B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO113C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 60,
+  "machine_bar": 20,
+  "match_confidence": 70,
+  "match_why": "one title contains the other (Master Collision Repair vs , Automotive Collision Repair Technology: Master Collision Repair)",
+  "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-collision-repair-technology-master-collision-repair-fall-2025-credit-noncredit",
+  "retrieved": "2026-12-14 17:59 PT",
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

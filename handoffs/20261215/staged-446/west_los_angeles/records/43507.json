@@ -1,0 +1,186 @@
+{
+ "college": "West Los Angeles College",
+ "control_number": "43507",
+ "shape": "certificate",
+ "title": "Data Analytics",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=93",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 6,
+   "share": 0.5,
+   "missing": [
+    "CIS112",
+    "CIS124",
+    "CIS193"
+   ],
+   "unexplained": [
+    "CIS112",
+    "CIS124",
+    "CIS193"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "CIS106",
+    "CIS107",
+    "CIS148"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "COMPUTER SCIENCE & APPLICATION DIVISION AI-POWERED WEB AND DATA MANAGEMENT (CA)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply Data Analysis Techniques: Students will collect, clean, analyze, and interpret datasets using appropriate tools and techniques to support data- driven decision-making. Develop skills to perform data manipulation, data analysis, data visualization and data reporting.",
+    "Develop AI-Enhanced Web and Data Solutions: Students will design and implement web and data management solutions that incorporate AI technologies to improve functionality, automation, and user experience. Develop skills to perform data manipulation, data analysis, data visualization and data reporting.",
+    "Utilize Generative AI and Prompt Engineering: Students will effectively use generative AI tools by designing and refining prompts to produce accurate, relevant, and ethical outputs for web and data- related tasks.",
+    "Communicate Data Insights Effectively: Students will create clear and professional data visualizations, reports, and presentations to communicate findings to technical and non- technical audiences."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "CIS 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 148",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 192",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 219",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 50,
+  "machine_bar": 50,
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints \"ACADEMIC PROGRAM CODE: W043507D\" for this program (p.93); read from the Internet Archive copy of the catalog PDF (snapshot 2026-12-11; the wlac.edu host sends the box HTTP 403)",
+  "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=93",
+  "retrieved": "2026-12-14 17:56 PT",
+  "flags": [
+   "list_incomplete",
+   "course_added",
+   "source_internet_archive_copy"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

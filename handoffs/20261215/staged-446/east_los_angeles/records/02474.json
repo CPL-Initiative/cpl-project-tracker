@@ -1,0 +1,474 @@
+{
+ "college": "East Los Angeles College",
+ "control_number": "02474",
+ "shape": "degree",
+ "title": "Chicano Studies",
+ "award": "A.A. Degree",
+ "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=147",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 47,
+   "codes": [
+    "ANTHRO102",
+    "ARTHIST151",
+    "ARTHIST191",
+    "ASIAN1",
+    "CHICANO12",
+    "CHICANO2",
+    "CHICANO24",
+    "CHICANO25",
+    "CHICANO26",
+    "CHICANO27",
+    "CHICANO3",
+    "CHICANO30",
+    "CHICANO31",
+    "CHICANO32",
+    "CHICANO33",
+    "CHICANO34",
+    "CHICANO36",
+    "CHICANO37",
+    "CHICANO4",
+    "CHICANO42",
+    "CHICANO44",
+    "CHICANO46",
+    "CHICANO47",
+    "CHICANO50",
+    "CHICANO51",
+    "CHICANO52",
+    "CHICANO54",
+    "CHICANO57",
+    "CHICANO7",
+    "CHICANO8",
+    "CHICANO80",
+    "HISTORY23",
+    "HISTORY5",
+    "HISTORY6",
+    "SOC11",
+    "SPANISH1",
+    "SPANISH12",
+    "SPANISH16",
+    "SPANISH2",
+    "SPANISH26",
+    "SPANISH3",
+    "SPANISH35",
+    "SPANISH36",
+    "SPANISH4",
+    "SPANISH5",
+    "SPANISH6",
+    "THEATER121"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    39.0,
+    39.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": null,
+   "why": [],
+   "minimum": true,
+   "fill": [
+    21.0,
+    21.0
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Chicano Studies, Associate in Arts Degree",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Critically examine and interpret cultural expressions of Chicana/o and Latina/o communities within a critical context.",
+    "Evaluate the historical experiences of the Chicana/o people within the legal, political cultural, and social structures found in the United States, Mexico, and Central America."
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED CORE\t\t                                                                                                           21",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHICANO 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 007",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 037",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 050",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 044",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       "SPANISH 016"
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "ELECTIVES: COMPLETE 18 UNITS FROM THE FOLLOWING:                                                                              18",
+    "rule": "choose_units",
+    "minimum": 18.0,
+    "option_group": null,
+    "stated": {
+     "min": 18.0,
+     "max": 18.0
+    },
+    "courses": [
+     {
+      "code": "ANTHRO 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 151",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 191",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASIAN 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 024",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 025",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 026",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 027",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 030",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       "THEATER 121"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 032",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 033",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 034",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 036",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 042",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 046",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 052",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 054",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 057",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 080",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 023",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 011",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 026",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       "SPANISH 012"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "SPANISH 002",
+       "SPANISH 003",
+       "SPANISH 004",
+       "SPANISH 005",
+       "SPANISH 006",
+       "SPANISH 035",
+       "SPANISH 036"
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 85,
+  "machine_bar": 0,
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints this control number (Academic Plan E002474C) under \"Chicano Studies, Associate in Arts Degree\"; catalog pages 147",
+  "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=147",
+  "retrieved": "2026-12-14 17:30 PT",
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

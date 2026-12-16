@@ -1,0 +1,303 @@
+{
+ "college": "Sierra College",
+ "control_number": "41803",
+ "shape": "certificate",
+ "title": "Web and Interaction Design",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 13,
+   "listed": 14,
+   "share": 0.929,
+   "missing": [
+    "AAD95"
+   ],
+   "unexplained": [
+    "AAD95"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "AAD54",
+    "AAD70",
+    "AAD96",
+    "BUS280",
+    "IT65"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     27.0,
+     27.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     33.0,
+     33.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [
+    "AAD13 in 'Select 6 units from the following: 6'",
+    "AAD12 in 'Select 6 units from the following: 6'"
+   ],
+   "pass": false
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Applied Art and Design\u2014Web and Interaction Design - ",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AAD 0085",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0086",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0087",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0090",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 9 units from the following: 9",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "AAD 0052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0062",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0070",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0075",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       "PHOT 0075"
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 6 units from the following: 6",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "AAD 0013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       "AAD 0012"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       "COMM 0012",
+       "AAD 0013"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0054",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0060",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0096",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0280",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT 0065",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 50,
+  "machine_bar": 60,
+  "match_confidence": 60,
+  "match_why": "one title contains the other (Web and Interaction Design vs Applied Art and Design\u2014Web and Interaction Design); ambiguous with Applied Art and Design\u2014Web and Interaction Design",
+  "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+  "retrieved": "2026-12-14 17:08 PT",
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

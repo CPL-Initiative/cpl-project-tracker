@@ -1,0 +1,176 @@
+{
+ "college": "Grossmont College",
+ "control_number": "42576",
+ "shape": "certificate",
+ "title": "Prep Cook",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/visual-performing-arts/prep-cook-cert-achievement/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 5,
+   "share": 0.4,
+   "missing": [
+    "CA174",
+    "CA176",
+    "CA177"
+   ],
+   "unexplained": [
+    "CA174",
+    "CA176",
+    "CA177"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "CA160",
+    "CA172",
+    "CA180"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    13.0,
+    13.0
+   ],
+   "stated": [
+    13.0,
+    13.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Prep Cook Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 13,
+    "max": 13
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Perform technical and practical food prep skills and kitchen tasks proficiently.",
+    "Demonstrate culinary professionalism and communication skills for career success"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Certificate of Achievement Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CA-160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CA-165",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CA-169",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CA-172",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CA-180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 50,
+  "machine_bar": 40,
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/visual-performing-arts/prep-cook-cert-achievement/",
+  "retrieved": "2026-12-14 17:50 PT",
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

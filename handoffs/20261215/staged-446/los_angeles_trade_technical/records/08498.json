@@ -1,0 +1,225 @@
+{
+ "college": "Los Angeles Trade Technical College",
+ "control_number": "08498",
+ "shape": "degree",
+ "title": "Nursing Science LVN-RN",
+ "award": "A.S. Degree",
+ "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=196",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "REGNRSG135",
+    "REGNRSG172",
+    "REGNRSG173",
+    "REGNRSG175",
+    "REGNRSG176",
+    "REGNRSG178",
+    "REGNRSG179",
+    "REGNRSG180"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     30.0,
+     30.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     30.0,
+     30.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [
+    "Students entering at the intermediate level will apply scientific and social theories to nursing practice. Please note: Students enter in 2nd semester and take all courses in the generic RN Program. Career Ladder students may challenge RN 176 and RN 179. Please consult the Department Chair. PREREQUISITES                                                                  UNITS Current valid California LVN license, plus the following: -or- MICRO 020 General Microbiology (4) ENGL C1000:       Academic Reading and Writing                                     3 TEAS EXAM (passing grade 62%) (Must be taken after all other prerequisites have been completed)"
+   ],
+   "why": [
+    "not in the catalog text as printed: Students entering at the intermediate level will apply scientific and social the"
+   ],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nursing, Registered: Lvn To Rn Career Ladder",
+   "measure": "units",
+   "total_units": {
+    "min": 30.0,
+    "max": 30.0
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students entering at the intermediate level will provide effective nursing care to patients according to recognized industry standards.",
+    "Students entering at the intermediate level will apply scientific and social theories to nursing practice. Please note: Students enter in 2nd semester and take all courses in the generic RN Program. Career Ladder students may challenge RN 176 and RN 179. Please consult the Department Chair. PREREQUISITES                                                                  UNITS Current valid California LVN license, plus the following: -or- MICRO 020 General Microbiology (4) ENGL C1000:       Academic Reading and Writing                                     3 TEAS EXAM (passing grade 62%) (Must be taken after all other prerequisites have been completed)"
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "REGNRSG 135",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 172",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 173",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 175",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 176",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 178",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 179",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REGNRSG 180",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 85,
+  "machine_bar": 0,
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints this control number as plan 008498C in the program summary table on p.196 (table row: [21.0, 30.0, None, 30.0]); program block \"Nursing, Registered: Lvn To Rn Career Ladder\" (Associate in Science Degree) read by column; catalog pages 196-199 (the \"PREREQUISITES\" list is not counted in the printed major units, so it was left out of the arithmetic)",
+  "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=196",
+  "retrieved": "2026-12-14 17:36 PT",
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

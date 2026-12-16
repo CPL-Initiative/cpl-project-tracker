@@ -1,0 +1,395 @@
+{
+ "college": "Grossmont College",
+ "control_number": "21389",
+ "shape": "certificate",
+ "title": "Cardiovascular Technology: Invasive",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 21,
+   "codes": [
+    "CVTE100",
+    "CVTE101",
+    "CVTE102",
+    "CVTE103",
+    "CVTE109",
+    "CVTE110",
+    "CVTE111",
+    "CVTE113",
+    "CVTE114",
+    "CVTE115",
+    "CVTE116",
+    "CVTE117",
+    "CVTE130",
+    "CVTE220",
+    "CVTE221",
+    "CVTE222",
+    "CVTE223",
+    "CVTE250",
+    "CVTE251",
+    "CVTE252",
+    "CVTE253"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    105.0,
+    105.0
+   ],
+   "stated": [
+    29.0,
+    29.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 105.0-105.0; the catalog states 29.0-29.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Cardiovascular Technology Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 29,
+    "max": 29
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop and maintain professional behaviors such as, striving for excellence in skills and knowledge, sharing knowledge and skills with others, caring for self, caring for and supporting patients, and protecting patients\u2019 rights, privacy and dignity. Continue life-long learning habits and professional growth.",
+    "Students of Invasive Cardiology will apply principles of cardiovascular anatomy, physiology, pathophysiology and medical instrumentation to perform and interpret diagnostic and interventional studies in the cardiac catheterization laboratory.",
+    "Students of Invasive Cardiology will set up, calibrate and operate diagnostic and interventional instrumentation in the Cardiac Catheterization Laboratory.",
+    "Students of Adult Echocardiography will apply principles of cardiovascular anatomy, physiology, pathophysiology and medical instrumentation to perform, analyze and interpret diagnostic studies.",
+    "Students of Adult Echocardiography will perform diagnostic cardiac ultrasound studies using standard and Doppler ultrasound instruments equipped with surface and transesophageal transducers. Calculate prescribed hemodynamic function indices for interpretation by the physician.",
+    "Students of Vascular Technology will apply principles of vascular anatomy, physiology, pathophysiology and medical instrumentation to perform and interpret diagnostic studies.",
+    "Students of Vascular Technology will perform vascular diagnostic studies using duplex ultrasound, continuous-wave Doppler, arterial and venous plethysmography and photoplethysmography."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "All students complete the following core courses in the first year of the program:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CVTE-100",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-103",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-111",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-113",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-114",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program Learning Outcomes",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CVTE-109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-116",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-130",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-222",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-250",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-252",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program Learning Outcomes",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CVTE-110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-115",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-130",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-221",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-250",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-251",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program Learning Outcomes",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CVTE-110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-117",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-130",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-223",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-250",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CVTE-253",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 60,
+  "machine_bar": 0,
+  "match_confidence": 80,
+  "match_why": "one title contains the other (Cardiovascular Technology: Invasive vs Cardiovascular Technology)",
+  "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
+  "retrieved": "2026-12-14 17:50 PT",
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "college": "College of Marin",
+ "control_number": "03368",
+ "shape": "degree",
+ "title": "Real Estate",
+ "award": "A.S. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-real-estate-occupational-summer-2020-credit-noncredit",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "BUS101",
+    "BUS107",
+    "BUS112",
+    "REAL115",
+    "REAL116",
+    "REAL117",
+    "REAL210",
+    "REAL212",
+    "REAL215"
+   ],
+   "flagged": [
+    "BUS101",
+    "BUS107",
+    "BUS112",
+    "REAL115",
+    "REAL116",
+    "REAL117",
+    "REAL210",
+    "REAL212",
+    "REAL215"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    28.0,
+    28.0
+   ],
+   "stated": [
+    28.0,
+    28.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Real Estate, Occupational",
+   "measure": "units",
+   "total_units": {
+    "min": 28,
+    "max": 28
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Perform the necessary tasks assigned to an entry-level employee within the broader real estate professions at both for profit companies or at non-profits that require real estate expertise in their employees.",
+    "Articulate and comprehend a client\u2019s transactional goals in order to identify potential issues that might arise within the real estate marketplace as they seek to achieve those goals.",
+    "Investigate, analyze, and discriminate between alternative solutions to these complex real estate problems in order to achieve the transactional goals of their clients.",
+    "Evaluate and support the outcome of each transaction in order to meet the standards of best practices and ethical conduct as delineated in the Real Estate Law in the California State Business and Professions Code."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS112",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "REAL115",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "REAL116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "REAL117",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "REAL210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "REAL212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "REAL215",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 80,
+  "machine_bar": 60,
+  "match_confidence": 80,
+  "match_why": "one title contains the other (Real Estate vs Real Estate, Occupational)",
+  "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-real-estate-occupational-summer-2020-credit-noncredit",
+  "retrieved": "2026-12-14 17:59 PT",
+  "flags": [
+   "no_state_course_list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "college": "Foothill College",
+ "control_number": "06033",
+ "shape": "degree",
+ "title": "Engineering",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/engineering/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 29,
+   "codes": [
+    "BIOL28",
+    "CHEM1A",
+    "CHEM1B",
+    "CS10",
+    "CS1A",
+    "CS2A",
+    "CS3A",
+    "ENGR10",
+    "ENGR11",
+    "ENGR28",
+    "ENGR35",
+    "ENGR37",
+    "ENGR45",
+    "ENGR47",
+    "ENGR6",
+    "ENGR61A",
+    "ENGR61B",
+    "MATH1A",
+    "MATH1AH",
+    "MATH1B",
+    "MATH1BH",
+    "MATH1C",
+    "MATH1D",
+    "MATH2A",
+    "MATH2B",
+    "PHYS4A",
+    "PHYS4B",
+    "PHYS4C",
+    "PHYS4D"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    73.0,
+    73.0
+   ],
+   "stated": [
+    73.0,
+    73.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     73.0,
+     73.0
+    ],
+    "stated": [
+     90.0,
+     90.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     17.0,
+     17.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [
+    "Students will be able to formulate logical problem-solving approaches, generate solutions, and assess the reasonableness of the solutions for engineering-type analysis problems.",
+    "Students will be able to design, construct, and produce creative solutions to engineering problems by applying the engineering design process and identifying pertinent design parameters based on the fundamental physics governing a system.",
+    "Students will be able to demonstrate understanding of the fundamental knowledge necessary for the practice of, or for advanced study in, engineering, including scientific principles, rigorous analysis, and problem solving.",
+    "Students will be able to demonstrate clear communication skills, responsible teamwork, professional attitudes, and ethics.",
+    "Students will be able to demonstrate a preparation for the complex work environment and continuous learning."
+   ],
+   "why": [
+    "not in the catalog text as printed: Students will be able to formulate logical problem-solving approaches, generate ",
+    "not in the catalog text as printed: Students will be able to design, construct, and produce creative solutions to en",
+    "not in the catalog text as printed: Students will be able to demonstrate understanding of the fundamental knowledge ",
+    "not in the catalog text as printed: Students will be able to demonstrate clear communication skills, responsible tea",
+    "not in the catalog text as printed: Students will be able to demonstrate a preparation for the complex work environm"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Engineering (Associate Degree)",
+   "measure": "units",
+   "total_units": {
+    "min": 73,
+    "max": 73
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 90,
+    "max": 90
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Students will be able to formulate logical problem-solving approaches, generate solutions, and assess the reasonableness of the solutions for engineering-type analysis problems.",
+    "Students will be able to design, construct, and produce creative solutions to engineering problems by applying the engineering design process and identifying pertinent design parameters based on the fundamental physics governing a system.",
+    "Students will be able to demonstrate understanding of the fundamental knowledge necessary for the practice of, or for advanced study in, engineering, including scientific principles, rigorous analysis, and problem solving.",
+    "Students will be able to demonstrate clear communication skills, responsible teamwork, professional attitudes, and ethics.",
+    "Students will be able to demonstrate a preparation for the complex work environment and continuous learning."
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 1A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 1B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 10",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 1A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "MATH 1AH"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 1B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "MATH 1BH"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 1C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 1D",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 2A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 4A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 4B",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 4C",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 15 units from the following: 15",
+    "rule": "choose_units",
+    "minimum": 15,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "C S 1A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 3A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 28",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       "BIOL 28"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 35",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 37",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 45",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 47",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 61A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 61B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 2B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 4D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 85,
+  "machine_bar": 0,
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/engineering/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

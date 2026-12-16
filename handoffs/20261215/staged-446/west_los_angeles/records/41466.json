@@ -1,0 +1,172 @@
+{
+ "college": "West Los Angeles College",
+ "control_number": "41466",
+ "shape": "certificate",
+ "title": "Academic & Workforce Success",
+ "award": "Noncredit program",
+ "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=227",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 1,
+   "listed": 4,
+   "share": 0.25,
+   "missing": [
+    "BASICSKILLS0",
+    "BASICSKILLSB",
+    "BSICSKL44CE"
+   ],
+   "unexplained": [
+    "BASICSKILLS0",
+    "BASICSKILLSB",
+    "BSICSKL44CE"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "BSICSKL105CE",
+    "BSICSKL73CE",
+    "BSICSKL98CE"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    72.0,
+    126.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ACADEMIC & WORKFORCE SUCCESS (CY)",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Effectively navigate and utilize college website, email system, student portal, and student services.",
+    "Effectively document his/her educational goals and develop and utilize an action plan to successfully undertake or progress in an academic or career program.",
+    "Demonstrate a basic knowledge of available careers in the U.S. and compare and contrast",
+    "Demonstrate basic skills to successfully undertake or progress in college-level credit courses."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BSICSKL 105CE",
+      "units": 18,
+      "units_max": 36,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BSICSKL 073CE",
+      "units": 18,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BSICSKL 027CE",
+      "units": 18,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BSICSKL 098CE",
+      "units": 18,
+      "units_max": 54,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 50,
+  "machine_bar": 20,
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints \"ACADEMIC PROGRAM CODE: W041466F\" for this program (p.227); read from the Internet Archive copy of the catalog PDF (snapshot 2026-12-11; the wlac.edu host sends the box HTTP 403)",
+  "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=227",
+  "retrieved": "2026-12-14 17:56 PT",
+  "flags": [
+   "units_dont_add_up",
+   "list_incomplete",
+   "course_added",
+   "source_internet_archive_copy"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

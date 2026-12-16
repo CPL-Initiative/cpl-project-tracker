@@ -1,0 +1,222 @@
+{
+ "college": "College of Marin",
+ "control_number": "03408",
+ "shape": "degree",
+ "title": "Administration of Justice",
+ "award": "A.S. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-administration-of-justice-occupational-fall-2025-credit-noncredit",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "AJ110",
+    "AJ111",
+    "AJ113",
+    "AJ116",
+    "AJ118",
+    "AJ204",
+    "AJ212",
+    "AJ215",
+    "AJ220"
+   ],
+   "flagged": [
+    "AJ110",
+    "AJ111",
+    "AJ113",
+    "AJ116",
+    "AJ118",
+    "AJ204",
+    "AJ212",
+    "AJ215",
+    "AJ220"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Administration of Justice, Occupational",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Define and use criminal justice system key terms, concepts and theories.",
+    "Identify how the U.S. Constitution applies to the actions and conduct of peace officers.",
+    "Demonstrate effective communication orally and in writing, resulting in thorough analysis and understanding of criminal justice topics.",
+    "Develop a plan to enter and succeed in a career within the criminal justice system.",
+    "Recognize elements, classifications and definitions involving crimes against persons and crimes against property.",
+    "Reflect critically on developments in criminal justice policy and implementation and the relationship of these policies to the wider political and social environment."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AJ110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ204",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ215",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AJ220",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 80,
+  "machine_bar": 60,
+  "match_confidence": 80,
+  "match_why": "one title contains the other (Administration of Justice vs Administration of Justice, Occupational); same title and award also recorded on main under 33061",
+  "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-administration-of-justice-occupational-fall-2025-credit-noncredit",
+  "retrieved": "2026-12-14 17:59 PT",
+  "flags": [
+   "no_state_course_list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

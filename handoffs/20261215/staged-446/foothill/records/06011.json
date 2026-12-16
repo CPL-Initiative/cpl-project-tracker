@@ -1,0 +1,293 @@
+{
+ "college": "Foothill College",
+ "control_number": "06011",
+ "shape": "degree",
+ "title": "Biological Sciences",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/biological-sciences/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 19,
+   "codes": [
+    "BIOL1A",
+    "BIOL1B",
+    "BIOL1BH",
+    "BIOL1C",
+    "CHEM12A",
+    "CHEM12AL",
+    "CHEM12B",
+    "CHEM12BL",
+    "CHEM12C",
+    "CHEM12CL",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM1C",
+    "PHYS2A",
+    "PHYS2B",
+    "PHYS2C",
+    "PHYS4A",
+    "PHYS4B",
+    "PHYS4C"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    34.0,
+    34.0
+   ],
+   "stated": [
+    48.0,
+    51.0
+   ],
+   "against": "program",
+   "why": [
+    "a required course in 'Option 1: Organic Chemistry' has no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [
+    "The biology majors sequence prepares students to use the scientific method to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources.",
+    "The biology majors sequence prepares students to apply evolutionary theory at the molecular, cellular, organismal, and population levels to explain the unity and diversity of living things."
+   ],
+   "why": [
+    "not in the catalog text as printed: The biology majors sequence prepares students to use the scientific method to fo",
+    "not in the catalog text as printed: The biology majors sequence prepares students to apply evolutionary theory at th"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Biological Sciences (Associate Degree)",
+   "measure": "units",
+   "total_units": {
+    "min": 48,
+    "max": 51
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 90,
+    "max": 90
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "The biology majors sequence prepares students to use the scientific method to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources.",
+    "The biology majors sequence prepares students to apply evolutionary theory at the molecular, cellular, organismal, and population levels to explain the unity and diversity of living things."
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 1A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 1B",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [
+       "BIOL 1BH"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 1C",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 1A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 1B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 1C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Option 1: Organic Chemistry",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 12A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 12AL",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 12B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 12BL",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 12C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 12CL",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following sequences:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "PHYS 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       "PHYS 2B",
+       "PHYS 2C"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 4A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       "PHYS 4B",
+       "PHYS 4C"
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 60,
+  "machine_bar": 0,
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/biological-sciences/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

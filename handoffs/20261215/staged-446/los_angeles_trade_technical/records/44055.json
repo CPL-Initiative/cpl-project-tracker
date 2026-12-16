@@ -1,0 +1,166 @@
+{
+ "college": "Los Angeles Trade Technical College",
+ "control_number": "44055",
+ "shape": "certificate",
+ "title": "English as a Second Language (ESL): Intermediate",
+ "award": "Noncredit program",
+ "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=228",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 3,
+   "share": 0.0,
+   "missing": [
+    "ESLNC51CE",
+    "ESLNC8CE",
+    "ESLNC9CE"
+   ],
+   "unexplained": [
+    "ESLNC51CE",
+    "ESLNC8CE",
+    "ESLNC9CE"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "ESLNC50CE",
+    "ESLNC6CE",
+    "ESLNC7CE"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    0.0,
+    0.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "English As A Second Language: Beginning",
+   "measure": "units",
+   "total_units": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Comprehend spoken English at the beginning level to meet basic needs at home and in the community and to advance employment and academic goals.",
+    "Read and comprehend written English at the beginning level to meet basic needs at home and in the community and to advance employment and academic goals.",
+    "Communicate orally at a beginning level to meet basic needs at home and in the community and to advance employment and academic goals."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESL NC 006 CE",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL NC 007 CE",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL NC 050 CE",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 50,
+  "machine_bar": 0,
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints this control number as plan 044055E in the program summary table on p.228 (table row: []); program block \"English As A Second Language: Beginning\" (noncredit section) read by column; catalog pages 228-229",
+  "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=228",
+  "retrieved": "2026-12-14 17:36 PT",
+  "flags": [
+   "places_none_of_list",
+   "label_not_title_award",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

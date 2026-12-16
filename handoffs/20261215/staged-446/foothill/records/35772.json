@@ -1,0 +1,187 @@
+{
+ "college": "Foothill College",
+ "control_number": "35772",
+ "shape": "certificate",
+ "title": "Music History & Literature",
+ "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/music-general/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "MUS2AH",
+    "MUS2BH",
+    "MUS2CH"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    25.0,
+    25.0
+   ],
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [
+    "Through the study of music history/literature, students examine music masterpieces from multiple eras and cultures, synthesizing information and making judgments as they evaluate how music reflects individual composers' lives, as well as the contemporary social/historical context in which the compositions were created and performed.",
+    "Through music theory/composition, students analyze the structure of music and learn to create their own original works satisfying specific and complex compositional requirements.",
+    "Through music performance, students learn how to apply and express their historical, theoretical, and artistic understandings in a presentation addressing an appropriate audience.",
+    "Using this three-lens framework, students increase their community/global consciousness as they learn to appreciate how music is a potent tool for understanding individual and cultural uniqueness within the larger context of our common humanity."
+   ],
+   "why": [
+    "not in the catalog text as printed: Through the study of music history/literature, students examine music masterpiec",
+    "not in the catalog text as printed: Through music theory/composition, students analyze the structure of music and le",
+    "not in the catalog text as printed: Through music performance, students learn how to apply and express their histori",
+    "not in the catalog text as printed: Using this three-lens framework, students increase their community/global consci"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Music History and Literature",
+   "measure": "units",
+   "total_units": {
+    "min": 25,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Through the study of music history/literature, students examine music masterpieces from multiple eras and cultures, synthesizing information and making judgments as they evaluate how music reflects individual composers' lives, as well as the contemporary social/historical context in which the compositions were created and performed.",
+    "Through music theory/composition, students analyze the structure of music and learn to create their own original works satisfying specific and complex compositional requirements.",
+    "Through music performance, students learn how to apply and express their historical, theoretical, and artistic understandings in a presentation addressing an appropriate audience.",
+    "Using this three-lens framework, students increase their community/global consciousness as they learn to appreciate how music is a potent tool for understanding individual and cultural uniqueness within the larger context of our common humanity."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUS 2A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "MUS 2AH"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 2B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "MUS 2BH"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 2C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "MUS 2CH"
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 2D",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 8",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       "MUS 8H"
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 50,
+  "machine_bar": 60,
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/music-general/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "flags": [
+   "course_added"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch"
+ }
+}

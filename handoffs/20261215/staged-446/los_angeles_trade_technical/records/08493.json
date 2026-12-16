@@ -1,0 +1,387 @@
+{
+ "college": "Los Angeles Trade Technical College",
+ "control_number": "08493",
+ "shape": "degree",
+ "title": "Visual Communications",
+ "award": "A.A. Degree",
+ "source_url": "https://www.lattc.edu/academics/aos/visual-communications",
+ "record_shape": 6,
+ "model": "none (owner-saved program page, read by hand-checked parse; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 21,
+   "listed": 24,
+   "share": 0.875,
+   "missing": [
+    "VISCOM185",
+    "VISCOM285",
+    "VISCOM385"
+   ],
+   "unexplained": [
+    "VISCOM185",
+    "VISCOM285",
+    "VISCOM385"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "VISCOM112",
+    "VISCOM118",
+    "VISCOM204"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    69.0,
+    69.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": [
+    21.0,
+    21.0
+   ],
+   "why": [
+    "the blocks and general education sum to 69.0-69.0; the catalog prints 60.0-60.0 for the degree"
+   ],
+   "major": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     48.0,
+     48.0
+    ],
+    "stated": [
+     48.0,
+     48.0
+    ],
+    "against": "program",
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Visual Communications",
+   "measure": "units",
+   "total_units": {
+    "min": 48,
+    "max": 48
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to design original layouts utilizing creative marketing concepts that reflect Graphic Design and related industry standards.",
+    "Students will be able to use advanced traditional and digital artist tools with technical proficiency, aesthetic sensitivity, and refinement."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses, Semester I",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VISCOM 100",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 103",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 105",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 106",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 108",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 118",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required courses, Semester II",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VISCOM 112",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 114",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 115",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 116",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 119",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 129",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required courses, Semester III",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VISCOM 120",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 124",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 126",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 127",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 128",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 135",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required courses, Semester IV",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VISCOM 130",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 131",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 132",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 133",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VISCOM 134",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Major electives (2 units)",
+    "rule": "choose_units",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "VISCOM 204",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "course list taken from the LATTC Visual Communications program sheet (PDF dated 2022-10 with a 2018-2020 catalog header; screenshots Sam saved as pdf_uploads_20261214/lattc_viscom_2018-20_p1.png and p2.png): 23 required VISCOM courses at 2 units (46) plus 2 elective units from VISCOM 204 Flash Motion Graphics (48 major units). These totals match the current 2026-27 program page (46 required, 48 major), but the list itself still needs confirming against the current Program Map (programmap.lattc.edu sends plain requests HTTP 403); the page labels this award \"AS\" while COCI lists an A.A."
+  ],
+  "course_outcomes": [],
+  "missing_explained": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 80,
+  "machine_bar": 41,
+  "match_confidence": 70,
+  "match_why": "the 2026-27 catalog names the program (index p.172, pathway p.73) without requirements; units and outcomes read from the LATTC program page Sam saved on 2026-12-14 (table row: AS, required course units 46, total major units 48, GE units 21); course list from the 2018-20 program sheet (2022-10 PDF), still to be confirmed against the current Program Map",
+  "source_url": "https://www.lattc.edu/academics/aos/visual-communications",
+  "retrieved": "2026-12-14 17:53 PT",
+  "flags": [
+   "units_dont_add_up",
+   "list_incomplete",
+   "course_added",
+   "course_list_from_older_catalog",
+   "confirm_against_current_program_map",
+   "owner_saved_page",
+   "two_older_sources_agree",
+   "current_catalog_prints_totals_only",
+   "owner_saved_program_map_2022_23"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "for": "Sky: load as a hand-filed read; not loaded, not on any branch",
+  "confidence_note": "raised to 80 on Sam's instruction (2026-12-14, 5:57 PM PT): two older list sources agree with each other and with the current 2026-27 page totals (46 required / 48 major units) and its 2 outcomes: the 2018-20 program sheet (2022-10 PDF, owner screenshots lattc_viscom_2018-20_p1/p2.png) and the certificate Program Map for catalog year 2022-23 (owner-saved lattc_viscom_cert_programmap.mhtml/.txt: 23 required VISCOM courses plus VISCOM 204, 48.0 units). The 2026-27 catalog and page print only the totals, not the course list. Automatic checks alone would give 50 (state course file lists VISCOM 185/285/385 and DIGLMD 101, which neither source shows; the degree arithmetic reads 48 major + 21 GE = 69 against a 60-unit degree because GE overlap is not stated)."
+ }
+}
