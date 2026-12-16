@@ -55,7 +55,8 @@ Supabase and `get_trigger`: the conductor's); the decision sheet, no card change
    - [#4957](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4957), a star per Veteran Sprint goal and a
      *Goals met* dropdown (head `3049b98c`). **High-risk:** post "Ready for COBIx review on <head SHA>" once `test`
      passes on its head.
-   - This checkpoint's PR (docs), then close #4936 as folded in.
+   - [#4960](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4960), this checkpoint's docs; then close
+     #4936 as folded in.
    **Merged this run:** [#4949](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4949),
    [#4952](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4952),
    [#4953](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4953); S822's #4940, #4945, #4946, #4947 landed too.
@@ -139,4 +140,4 @@ The conductor holds no PR subscription, check-in or artifact watch after sign-of
 
 Next moniker: **SkyPlover**.
 
-Greetings, you are SkyPlover (Session 824), see SkyGodwit's handoff — `docs/session_824_handoff.md` (PR_LINK) — let's keep rolling with our queue.
+Greetings, you are SkyPlover (Session 824), see SkyGodwit's handoff — `docs/session_824_handoff.md` (https://github.com/CPL-Initiative/cpl-project-tracker/pull/4960) — let's keep rolling with our queue.
