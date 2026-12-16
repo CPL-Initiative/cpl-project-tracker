@@ -2759,17 +2759,17 @@
    "kind": "outline_reader_not_run",
    "college": "Reedley College",
    "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
-   "reason": "The full read is loaded. Read 47617130972 (2026-12-06): 722 of 722 pages answered HTTP 200 and every page prints Student Learning Outcomes and objectives. Load 47622414509 inserted 1,444 rows (722 SLO, 722 objective, ids 109298 to 110741; receipt kb/receipts/course_outcomes_reedley_47622414509.json with its undo line; PR #4238). What is left is the 26 wanted course codes the index does not name. 26 wanted codes are missing from the index. First sort of the 26 (S776n, 2026-12-05): four are the index's own course in another printed form (ANTHRO 2 is ANTH 2, BIOLOGY 20 and 22 are BIOL 20 and 22, SOCIC 1000 is SOCI C1000); five drop a V or carry a renamed subject (IS 19V, SURV 19V, WLF 19V to IS 19, SURV 19, WLF 19; NR 19V to FOR 19, NR 36 to FOR 36), each to confirm by title; ENGL 1B, 1BH, 2, 2H and MATH 5A, 5B predate the common course numbers (ENGL C1001 to C1003, MATH C2210) and need the catalog's crosswalk; ART 2 may be ARTH 2; ENGR 40, FLGHT 113, HLTH 314 to 316, MATH 11C, MATH C2220, NR 34, NR 305 and NR 359 have no Active outline in the index. Next: confirm the nine renamed or re-printed codes by title and add them to the read's code map; the eleven with no Active outline wait on the college's next catalog. Butte's index run is the next preparation run. It leaves when the 26 are read or each is shown to have no outline.",
+   "reason": "Reedley College has 26 Active-program courses with no SLO row (live read 2026-12-16 14:17Z: 663 of 689), and they are in three kinds. 18 hold SLO and objective rows under the code the catalog prints now; the state's program course list still prints the old code: ANTHRO 2 and 3 (ANTH 2 and 3), ART 2 (ARTH 2), ENGL 1B and 1BH (ENGL C1002 and C1002H), ENGL 2 and 2H (ENGL C1003 and C1003H), HLTH 314 to 316 (HCI 314 to 316), IS 19V (IS 19), MATH 5A (MATH C2210), NR 19V (FOR 19), NR 305 and 359 (WLF 305 and 359), NR36 (FOR 36), SURV 19V (SURV 19) and WLF 19V (WLF 19). Nine titles agree apart from letter case; nine changed with the number (Cooperative Work Experience reads Work Experience Education; Calculus I reads Calculus I: Early Transcendentals). Nothing is left to read for the 18: the count credits them when hunt-courses-active-programs-name-renumbered-codes lands its rule. 7 noncredit courses have an Active outline in index 47301412578 that no read asked for: COMM 301, 303 and 305, ETHNST 302, INTDS 304, 305 and 306. The read asks only for the courses a loaded program record names, and no Reedley record names them (the same kind as the 43 in hunt-courses-rccd-renamed-subject-codes). 1 has no outline: MATH 5B is MATH C2220, which had no Active outline in the Dec 4 index. The index's own list of 26 missing codes is another list: 19 of its codes come from the records' missing_explained notes, the codes a record says its catalog does not print, which record_codes (kb/_course_outline_index.py) reads as wanted courses. The full read is loaded (read 47617130972, load 47622414509, 1,444 rows, receipt kb/receipts/course_outcomes_reedley_47622414509.json). It leaves when the 7 are read and loaded and MATH C2220 is read or shown to have no outline.",
    "examples": [
-    "load 47622414509: 1,444 rows inserted, 0 skipped",
-    "ANTHRO 2 is ANTH 2 in the index; IS 19V may be IS 19",
-    "ENGR 40, FLGHT 113, MATH 11C: no Active outline in the index"
+    "COMM 301 Basics of Public Speaking: Active outline in the index, on one Active program, never asked for",
+    "ANTHRO 2 Cultural Anthropology: SLO and objective rows live under ANTH 2",
+    "MATH 5B Calculus II: MATH C2220 has no Active outline in the Dec 4 index"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-13",
-   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-19",
+   "owner": "Sky (Courses)",
    "frees": {
-    "n": 26,
+    "n": 8,
     "what": "courses"
    },
    "actions": [
@@ -2779,7 +2779,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)"
+   "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
+   "recheck_note": "S821n, 2026-12-16 (the 14:12Z firing). Recorded outcome for the Dec 13 recheck: the 26 are split by live read and by title against the index (18 loaded under the current code, 7 indexed and never asked for, 1 with no outline). Next: the read's wanted list takes an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43; then one new-only reread of reedley.curriqunet.com. record_codes stops reading missing_explained codes as wanted in the same change. Memory row f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n."
   },
   {
    "area": "programs",
