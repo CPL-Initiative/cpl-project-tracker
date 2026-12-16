@@ -28,6 +28,32 @@ re-mint ran; the §11 rows, no lane changed state; the decision sheet, no card c
 addendum to the 821 handoff) and #4929 (S819's night part `session_821n_2026-12-16.md`) are open, so neither is copied
 here; the pointer line from the 821 handoff to the 821n file is still owed after #4929 merges.
 
+## After the checkpoint: an EMERGENCY addendum (19:55Z, 48,581 tokens left)
+
+The full checkpoint above ran at the WARN line. This addendum is the emergency one: only this handoff changed. Not
+refreshed after the full checkpoint: the lane files, the lessons docs, the index, the vault note and the status files
+(Program Requirements' headline pair, harvest row and next run were already not refreshed).
+
+- **Sam's new rule (2026-12-16):** *"add just a bit on what the prs do so i know what's landing beyond the pr
+  numbers"*. Every PR number in a status carries a few plain words on what it changes. It is in `CLAUDE.md` under
+  Short replies (this PR) and in `cpl_memory` (`r-status-says-what-each-pr-does-sam-2026-12-16`). The nine memory
+  rows of this run are live; the receipt's `ran` says so for the first eight.
+- **The titles branch is pushed, with no PR:** `claude/default-credit-titles-s821` (36e35a6c on top of #4933's
+  commit). After #4933 merges: `git rebase --onto origin/main 0bd47ced claude/default-credit-titles-s821`, force-push
+  with lease, open as a draft, and mark it ready only once #4934's column is live (one SELECT on
+  `information_schema.columns` for `default_credit_detail`).
+- **The Priority List worker had committed nothing at sign-off.** It was told to push its work in progress to
+  `claude/priority-list-order-actions-s821` with its state in `docs/notes/priority-list-s821-worker-state.md`. If the
+  branch is not on origin, the work is lost with the container: rebuild from Sam's two messages, quoted under
+  *Decisions* below and in `cpl_memory` (`r-priority-list-prerequisites-first-sam-2026-12-16`,
+  `r-commons-order-of-operations-sam-2026-12-16`). Review before any PR: gates computed from data and never typed,
+  Disciplines to confirm first with the second mapped remint after it, both tests failing on a planted violation.
+- **PRs at sign-off, all open:** #4933 (the five College Activity table fixes; cleared, waits on a green `test`),
+  #4934 (the `default_credit_detail` column; cleared), #4935 (hunt rows added or folded, and the compare-to-main
+  test; cleared), #4930 (hunt list upkeep for Sierra and the two held exhibits; checks clean), #4936 (this handoff).
+  #4934 and #4925 both re-point `kb/migrations/.apply`; the second to merge needs `main` merged in once.
+- **Let go:** subscriptions to #4930, #4933, #4934, #4935 and #4936 were dropped at sign-off; no check-in is pending.
+
 ## Standing block
 
 1. **Restart the COBIx watcher** in the background: `bash scripts/cobix_watch.sh [state dir]`, or search
