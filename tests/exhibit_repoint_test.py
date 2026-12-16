@@ -299,6 +299,94 @@ def test_force_undo_skips_whole():
     check(("credentials", "Made2") in {x[:2] for x in skipped3}, "the changed canonical was not listed as skipped")
 
 
+def test_emptied_title_is_retired():
+    """A re-point that leaves a canonical with no local title retires it (S821; the apply of 2026-12-15 left five
+    keys behind and #4890 retired them by hand): the key leaves the catalog with its records, the receipt names it
+    and where its exhibits went, the retired file and the ledger each take a line, and the undo puts it all back. A
+    canonical another local title still names stays a key."""
+    ut, creds, arts = fixture()
+    # One more title whose only local title moves away: "Lone" is emptied; "Rigging" keeps its graded title.
+    ut["Lone title - Industry Certificate"] = {"unified_title": "Lone", "confidence_title": 0.8,
+                                               "source_exhibit_ids": ["MAPICI-LONE-1-001"]}
+    creds["Lone"] = [{"issuing_agency": "California Community Colleges", "reviewed_by": "a person"}]
+    arts.append({"course_id": "LONE M1", "exhibit_id": "MAPICI-LONE-1-001",
+                 "exhibit_title": "Lone title - Industry Certificate", "unified_title": "Lone",
+                 "issuing_agency": "orig", "cpl_type_description": ""})
+    lone = {"batch": "cert_twin", "exhibit_id": "MAPICI-LONE-1-001", "local_title": "Lone title - Industry Certificate",
+            "action": "repoint", "from": "Lone", "to": "Lone (Industry Certification)",
+            "target_issuer": "California Community Colleges"}
+    ut1, creds1, arts1, undo, rep = xr.apply_rows(rows() + [lone], ut, creds, arts, today="2026-11-17")
+    check("Lone" not in creds1 and "Lone (Industry Certification)" in creds1, "the emptied canonical is still a key")
+    check("Rigging" in creds1 and "CompTIA A+" in creds1, "a canonical a local title still names was retired")
+    check(undo["credentials_retired"] == {"Lone": {"records": creds["Lone"], "to": ["Lone (Industry Certification)"]}},
+          "the undo does not hold the retired canonical whole: %r" % undo.get("credentials_retired"))
+    check(rep["retired"] == [{"title": "Lone", "to": ["Lone (Industry Certification)"]}]
+          and rep["counts"]["credentials_retired"] == 1, "the report does not name the retire")
+    named = set()
+    for r in ut1.values():
+        named |= xr.names_of(r)
+    check(set(creds1) >= named - {None} and "Lone" not in named, "a named canonical has no key after the apply")
+    ut2, creds2, arts2, skipped = xr.undo_pairs(undo, ut1, creds1, arts1)
+    check(not skipped and (ut2, creds2, arts2) == (ut, creds, arts), "the undo did not put the retired key back")
+    # Live again before the undo (a rename since made it a title): left as it stands, and listed.
+    creds1b = copy.deepcopy(creds1)
+    creds1b["Lone"] = [{"issuing_agency": "someone else"}]
+    _, creds3, _, skipped3 = xr.undo_pairs(undo, ut1, creds1b, arts1, force=True)
+    check(creds3["Lone"] == creds1b["Lone"] and ("credentials", "Lone") in {x[:2] for x in skipped3},
+          "the undo overwrote a key that came back since")
+    # --force with the retired title's own local title changed since: the title is left whole, nothing names the
+    # retired canonical, so it stays retired and the skipped list says so (COBIx on #4931).
+    ut1c = copy.deepcopy(ut1)
+    ut1c["Lone title - Industry Certificate"]["reviewed_by"] = "a person"
+    _, creds4, _, skipped4 = xr.undo_pairs(undo, ut1c, creds1, arts1, force=True)
+    check("Lone" not in creds4 and ("credentials", "Lone", "retired by the apply; no restored title names it") in skipped4,
+          "a retired canonical that stayed retired under --force is not listed: %r" % skipped4)
+    # The command line: three files together, and the undo takes the retired file's entry back out.
+    tmp = tempfile.mkdtemp()
+    names = ["UNIFIED_TITLES", "CREDENTIALS", "ARTICULATIONS", "CREDENTIALS_RETIRED", "RETIRE_ROOT", "OUT_ROOT", "TODAY"]
+    saved = {k: getattr(app, k) for k in names}
+    try:
+        app.UNIFIED_TITLES = os.path.join(tmp, "unified_titles.json")
+        app.CREDENTIALS = os.path.join(tmp, "credentials.json")
+        app.ARTICULATIONS = os.path.join(tmp, "coci_articulations.json")
+        app.CREDENTIALS_RETIRED = os.path.join(tmp, "credentials_retired.json")
+        app.RETIRE_ROOT, app.OUT_ROOT, app.TODAY = tmp, os.path.join(tmp, "out"), "2026-11-17"
+        app._atomic_write_json(app.UNIFIED_TITLES, ut)
+        app._atomic_write_json(app.CREDENTIALS, creds)
+        app._atomic_write_json(app.ARTICULATIONS, {"articulations": arts})
+        app._atomic_write_json(app.CREDENTIALS_RETIRED, {"Earlier": {"records": [{}], "retired_on": "2026-12-02",
+                                                                    "reason": "kept"}})
+        lst = os.path.join(tmp, "list.json")
+        app._atomic_write_json(lst, {"rows": rows() + [lone]})
+        with contextlib.redirect_stdout(io.StringIO()):
+            app.pairs_main(["--pairs", lst, "--dry-run"])
+        check(set(json.load(open(app.CREDENTIALS_RETIRED, encoding="utf-8"))) == {"Earlier"}
+              and not os.path.exists(os.path.join(tmp, "kb")), "a dry run wrote a retire")
+        with contextlib.redirect_stdout(io.StringIO()):
+            app.pairs_main(["--pairs", lst])
+        rec = os.path.join(app.OUT_ROOT, "2026-11-17-pairs")
+        ret = json.load(open(app.CREDENTIALS_RETIRED, encoding="utf-8"))
+        check(set(ret) == {"Earlier", "Lone"} and ret["Lone"]["records"] == creds["Lone"]
+              and ret["Lone"]["retired_on"] == "2026-11-17" and "Lone (Industry Certification)" in ret["Lone"]["reason"],
+              "the retired file does not hold the emptied canonical: %r" % ret.get("Lone"))
+        check("Lone" not in json.load(open(app.CREDENTIALS, encoding="utf-8")), "the CLI apply left the emptied key")
+        ledger = json.load(open(os.path.join(tmp, "kb", "unclassified_fold", "retires.json"), encoding="utf-8"))["retires"]
+        check(len(ledger) == 1 and ledger[0]["title"] == "Lone" and ledger[0]["to"] == ["Lone (Industry Certification)"]
+              and "pair re-point" in ledger[0]["by"] and "not a nightly fold" in ledger[0]["by"],
+              "the retire has no ledger line: %r" % ledger)
+        check("`Lone` to `Lone (Industry Certification)`" in open(os.path.join(rec, "validation.md"), encoding="utf-8").read(),
+              "the receipt does not name the retire")
+        with contextlib.redirect_stdout(io.StringIO()):
+            app.pairs_main(["--undo-pairs", rec])
+        check(json.load(open(app.CREDENTIALS, encoding="utf-8")) == creds, "--undo-pairs did not put the key back")
+        check(set(json.load(open(app.CREDENTIALS_RETIRED, encoding="utf-8"))) == {"Earlier"},
+              "--undo-pairs left the key in the retired file")
+    finally:
+        for k, v in saved.items():
+            setattr(app, k, v)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def test_cli_end_to_end():
     """The reviewed path: --pairs --dry-run writes nothing; --pairs writes a receipt; --undo-pairs restores."""
     ut, creds, arts = fixture()
@@ -306,10 +394,11 @@ def test_cli_end_to_end():
     try:
         paths = {"UNIFIED_TITLES": "unified_titles.json", "CREDENTIALS": "credentials.json",
                  "ARTICULATIONS": "coci_articulations.json"}
-        saved = {k: getattr(app, k) for k in paths}
+        saved = {k: getattr(app, k) for k in list(paths) + ["CREDENTIALS_RETIRED", "RETIRE_ROOT"]}
         saved_out, saved_today = app.OUT_ROOT, app.TODAY
         for k, f in paths.items():
             setattr(app, k, os.path.join(tmp, f))
+        app.CREDENTIALS_RETIRED, app.RETIRE_ROOT = os.path.join(tmp, "credentials_retired.json"), tmp
         app.OUT_ROOT = os.path.join(tmp, "out")
         app.TODAY = "2026-11-17"
         app._atomic_write_json(app.UNIFIED_TITLES, ut)
@@ -350,11 +439,12 @@ def test_cli_force_undo():
     tmp = tempfile.mkdtemp()
     paths = {"UNIFIED_TITLES": "unified_titles.json", "CREDENTIALS": "credentials.json",
              "ARTICULATIONS": "coci_articulations.json"}
-    saved = {k: getattr(app, k) for k in paths}
+    saved = {k: getattr(app, k) for k in list(paths) + ["CREDENTIALS_RETIRED", "RETIRE_ROOT"]}
     saved_out, saved_today = app.OUT_ROOT, app.TODAY
     try:
         for k, f in paths.items():
             setattr(app, k, os.path.join(tmp, f))
+        app.CREDENTIALS_RETIRED, app.RETIRE_ROOT = os.path.join(tmp, "credentials_retired.json"), tmp
         app.OUT_ROOT = os.path.join(tmp, "out")
         app.TODAY = "2026-11-17"
         app._atomic_write_json(app.UNIFIED_TITLES, ut)
@@ -673,6 +763,7 @@ if __name__ == "__main__":
     test_created_title_needs_a_credited_course()
     test_force_undo_skips_whole()
     test_cert_twin_keeps_a_listings_issuer()
+    test_emptied_title_is_retired()
     test_cli_end_to_end()
     test_cli_force_undo()
     test_naming()

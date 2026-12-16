@@ -94,6 +94,8 @@ OUT_ROOT = os.path.join(HERE, "cred_rename_out")
 CREDENTIALS = os.path.join(HERE, "credentials.json")
 UNIFIED_TITLES = os.path.join(HERE, "unified_titles.json")
 ARTICULATIONS = os.path.join(HERE, "coci_articulations.json")
+CREDENTIALS_RETIRED = os.path.join(HERE, "credentials_retired.json")
+RETIRE_ROOT = os.path.dirname(HERE)   # the repo root the retire ledger is written under (a test points it elsewhere)
 
 TODAY = date.today().isoformat()
 NOW_ISO = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -667,6 +669,12 @@ def _pairs_receipt_md(report, list_path, dry_run):
     if bare:
         lines += ["%d created canonical title(s) carry no credited course, so the nightly subject fill lists each for "
                   "a person: %s." % (len(bare), "; ".join("`%s`" % b for b in bare)), ""]
+    gone = report.get("retired") or []
+    if gone:
+        lines += ["%d canonical title(s) the apply emptied are retired (`kb/credentials_retired.json`, with a line "
+                  "each in `kb/unclassified_fold/retires.json`): %s."
+                  % (len(gone), "; ".join("`%s` to %s" % (g["title"], ", ".join("`%s`" % t for t in g["to"]) or "none")
+                                          for g in gone)), ""]
     lines += ["## Held", ""]
     why = Counter(h["why"].split(":")[0] for h in report["held"])
     lines += ["- %s: %d" % (w, n) for w, n in why.most_common()] or ["_None._"]
@@ -674,9 +682,50 @@ def _pairs_receipt_md(report, list_path, dry_run):
               "`python3 kb/_cred_rename_apply.py --undo-pairs <this folder>` puts back every value in "
               "`pair_undo.json` and refuses one changed since. `--force` leaves each local title that holds a "
               "changed value whole (its link and its articulations) and any created canonical that changed or is "
-              "still named, restores the rest, and lists what it left in `pair_undo_skipped.json`. No local title "
-              "is edited and no canonical is renamed, so nothing else needs reversing.", ""]
+              "still named, restores the rest, and lists what it left in `pair_undo_skipped.json`. A canonical the "
+              "apply retired goes back as a key and leaves `kb/credentials_retired.json`; its ledger line stays. No "
+              "local title is edited and no canonical is renamed, so nothing else needs reversing.", ""]
     return "\n".join(lines) + "\n"
+
+
+def retire_emptied_files(undo, report, out_dir):
+    """The two files a retire needs beside kb/credentials.json (a retire is three files together, S820): each
+    canonical the apply emptied goes to kb/credentials_retired.json with its records, and gets one line in the
+    append-only ledger kb/unclassified_fold/retires.json, so the Exhibits review list and the search aliases follow
+    the title to where its exhibits went. Returns the titles retired."""
+    retired = undo.get("credentials_retired") or {}
+    if not retired:
+        return []
+    import credential_aliases
+    root = RETIRE_ROOT
+    folder = os.path.relpath(out_dir, os.path.dirname(HERE))
+    digest = report.get("plan_digest", "")
+    doc = _load_optional(CREDENTIALS_RETIRED)
+    for title, v in retired.items():
+        to = v.get("to") or []
+        doc[title] = {"records": v["records"], "retired_on": TODAY,
+                      "reason": "the pair re-point of %s (plan digest %s, receipt %s) moved its exhibits to %s; no "
+                                "local title names it, so it left the reference"
+                                % (TODAY, digest, folder, ", ".join("'%s'" % t for t in to) or "no other title")}
+    _atomic_write_json(CREDENTIALS_RETIRED, doc)
+    by = "the pair re-point of %s (plan digest %s, receipt %s), not a nightly fold" % (TODAY, digest, folder)
+    credential_aliases.append_retires(root, TODAY, NOW_ISO,
+                                      [{"title": t, "to": v.get("to") or [], "by": by} for t, v in retired.items()])
+    return sorted(retired)
+
+
+def unretire_restored_files(undo, creds_after):
+    """An undo's half of retire_emptied_files: a canonical the undo put back as a key leaves
+    kb/credentials_retired.json. The ledger is append-only and keeps its line; a retired title that is live again
+    is no alias (kb/credential_aliases.py retired())."""
+    back = [t for t in (undo.get("credentials_retired") or {}) if t in creds_after]
+    if not back:
+        return []
+    doc = _load_optional(CREDENTIALS_RETIRED)
+    for t in back:
+        doc.pop(t, None)
+    _atomic_write_json(CREDENTIALS_RETIRED, doc)
+    return sorted(back)
 
 
 def pairs_main(argv):
@@ -712,6 +761,9 @@ def pairs_main(argv):
         _atomic_write_json(CREDENTIALS, creds2)
         art_doc["articulations"] = arts2
         _atomic_write_json(ARTICULATIONS, art_doc)
+        back = unretire_restored_files(undo, creds2)
+        if back:
+            print(f"[pairs undo] {len(back)} retired title(s) are keys again: {back}")
         print(f"[pairs undo] restored from {a.undo_pairs}; left {len(skipped)} value(s) as they stand")
         for store, key, why in skipped:
             print(f"  left {store} {key!r}: {why}")
@@ -738,6 +790,8 @@ def pairs_main(argv):
           f"{c['titles_changed']} titles, {c['credentials_created']} new keys, "
           f"{c['articulations_reissued']} articulations re-issued")
     print(f"  by batch: {c['by_batch_applied']}  by grain: {c['by_grain']}")
+    if report.get("retired"):
+        print(f"  {len(report['retired'])} canonical title(s) emptied and retired: {[r['title'] for r in report['retired']]}")
     report["plan_digest"] = pairs_digest(report["applied"])
     report["created_without_a_course"] = created_without_a_course(undo)
     print(f"  plan digest: {report['plan_digest']}")
@@ -762,6 +816,7 @@ def pairs_main(argv):
     undo["_applied_at"] = NOW_ISO
     undo["_list"] = os.path.relpath(a.pairs, os.path.dirname(HERE))
     undo["_plan_digest"] = report["plan_digest"]
+    retire_emptied_files(undo, report, out_dir)
     _atomic_write_json(os.path.join(out_dir, "pair_undo.json"), undo)
     _atomic_write_json(os.path.join(out_dir, "pair_report.json"), report)
     with open(os.path.join(out_dir, "validation.md"), "w", encoding="utf-8") as f:
