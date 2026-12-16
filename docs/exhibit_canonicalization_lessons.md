@@ -1265,3 +1265,13 @@ no-subject worklist at 0), which is still to be read.
 - **A rule that mints canonical names waits on the person who assigns them.** Sam ruled on Dec 15 that the canonical CER
   title is the one he assigns; no memory row records him approving Rule 1's 68 names, so the session held the apply
   for his word (`pair-apply-held-for-sam`) and built everything up to it.
+
+
+## S819 SkyYellowlegs (2026-12-15, Sam driving): the pair report, the no-course hold, and two digests
+
+- **A digest binds an apply to its rows, so leaving rows out is a planner rule, not an exception list.** Sam asked that
+  two names with no credited course stay out; #4884 holds any row whose new canonical takes no articulation with it
+  (`NO_COURSE_HOLD`) and plans again, which moves the digest from `015194f7b30a4310` to `e0149e7c75046f47`. Report
+  both digests beside the rows each binds (#4885).
+- **A local dry run that prints the runner's digest proves the local report is the runner's rows** when the artifact
+  host (productionresultssa5.blob.core.windows.net) is blocked from sessions.
