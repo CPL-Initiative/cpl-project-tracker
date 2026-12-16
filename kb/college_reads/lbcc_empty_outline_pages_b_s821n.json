@@ -1,0 +1,46 @@
+{
+ "_readme": "S821n night run, 2026-12-16 (the 13:12Z firing). The second half of the recheck of hunt-courses-lbcc-cor-w1-empty-pages: run 49805296658 (plan lbcc_empty_outline_pages_s821n) read AUTO 651, CONST 283 and ARTH C1100 with nothing printed under 'Student Learning Outcomes & Course Objectives', and FASH 645 with objectives only. This read opens the other five pages read 49326428411 parsed nothing from.",
+ "college": "Long Beach City College",
+ "questions": {
+  "empty": "What the page prints under 'Student Learning Outcomes & Course Objectives': outcomes the reader missed, or nothing."
+ },
+ "keywords": [
+  "Student Learning Outcomes",
+  "Course Objectives",
+  "Learning Outcomes",
+  "Upon (successful )?completion",
+  "students will"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/auto-652/"
+  },
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/cmusic-18/"
+  },
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/const-285/"
+  },
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/cosa-631/"
+  },
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/cosa-635/"
+  }
+ ]
+}
