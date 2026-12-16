@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-15T15:51:11Z",
-  "count": 3517,
+  "_synced_at": "2026-12-16T21:08:53Z",
+  "count": 3536,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -1455,6 +1455,18 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP English Language and Composition"
     },
+    "AP English Language & Composition, ENGL C1000": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP English Language and Composition"
+    },
+    "AP English Language & Composition, ESL 122": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP English Language and Composition"
+    },
     "AP English Language (Score 3-5)": {
       "issuing_agency": "College Board",
       "reviewed_by": "preseed-v1@bot",
@@ -1541,6 +1553,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "AP English Literature and Composition"
+    },
+    "AP English Literature & Composition, ENGL C1000": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP English Literature and Composition"
+    },
+    "AP English Literature & Composition, ESL 122 and ENGL C1002": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "unified_title": "AP English Literature and Composition"
     },
     "AP English Literature & Language Comp. - Score of 3-4": {
@@ -1775,6 +1799,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "unified_title": "AP European History"
+    },
+    "AP European History, HIST 105": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP European History"
+    },
+    "AP European History, HIST 106": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "unified_title": "AP European History"
     },
     "AP Exam Art History (Score of 3, 4 or 5)": {
@@ -2562,6 +2598,18 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Music Theory"
     },
+    "AP Music Theory, MUS 105": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP Music Theory"
+    },
+    "AP Music Theory, MUS 106": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP Music Theory"
+    },
     "AP Music Theory, Score of 3": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
@@ -2873,6 +2921,12 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Physics C: Mechanics"
     },
+    "AP Physics C: Electricity & Magnetism": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP Physics C: Electricity and Magnetism"
+    },
     "AP Physics C: Electricity & Magnt (Score of 3)": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -2997,6 +3051,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
+      "unified_title": "AP Precalculus"
+    },
+    "AP PreCalculus, MATH 170 and MATH 175": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP Precalculus"
+    },
+    "AP PreCalculus, MATH 176": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "unified_title": "AP Precalculus"
     },
     "AP Precalculus (MATH-100)": {
@@ -3737,6 +3803,12 @@
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
       "unified_title": "AP United States Government and Politics"
     },
+    "AP US Government & Politics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP United States Government and Politics"
+    },
     "AP US Government and Politics": {
       "issuing_agency": "College Board",
       "reviewed_by": "preseed-v1@bot",
@@ -3771,6 +3843,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "unified_title": "AP United States History"
+    },
+    "AP US History, HIST C1001": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP United States History"
+    },
+    "AP US History, HIST C1002": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "unified_title": "AP United States History"
     },
     "AP United States Government and Politics - Area 4": {
@@ -3843,6 +3927,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
+      "unified_title": "AP World History: Modern"
+    },
+    "AP World History Modern, HIST 100": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "AP World History: Modern"
+    },
+    "AP World History Modern, HIST 101": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "unified_title": "AP World History: Modern"
     },
     "AP World History, Area 3": {
@@ -4524,6 +4620,18 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:33:14.857089+00:00",
       "unified_title": "American Government and Politics"
+    },
+    "American Heart Association Basic Life Support (BLS)": {
+      "issuing_agency": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "Basic Life Support (BLS) Certification"
+    },
+    "American Heart Association Heartsaver Pediatric First Aid CPR AED": {
+      "issuing_agency": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "Heartsaver Pediatric First Aid CPR AED"
     },
     "American National Standard Institute (ANSI) Food Manager Certificate": {
       "unified_title": "ANSI-Accredited Food Protection Manager Certification",
@@ -10857,6 +10965,12 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-09T23:38:17.858232+00:00",
       "unified_title": "Dental Hygiene Bachelors Degree Completion"
+    },
+    "Design Fundamentals-VMD 101": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "unified_title": "Design Fundamentals"
     },
     "Design Process and Concepts - Credit by Exam (CADD 43 )": {
       "issuing_agency": "California Community Colleges",

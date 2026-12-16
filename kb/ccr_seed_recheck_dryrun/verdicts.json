@@ -8465,7 +8465,7 @@
 "verdict": "unsettled"
 },
 "ATHL M1088": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -8675,11 +8675,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "ATHL M1378": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "ATHL M1379": {
 "desc": "desc_agrees_clear",
@@ -17208,7 +17208,7 @@
 "verdict": "unsettled"
 },
 "BUSI M1149": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Business",
 "source": null,
 "top": "top_agrees",
@@ -22143,11 +22143,11 @@
 "verdict": "unsettled"
 },
 "CHEM M1018": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Chemistry",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "CHEM M1019": {
 "desc": "desc_differs_clear",
@@ -29192,7 +29192,7 @@
 "verdict": "unsettled"
 },
 "CRIM M1248": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Administration of Justice",
 "source": null,
 "top": "no_top",
@@ -33595,7 +33595,7 @@
 "verdict": "for_a_curator"
 },
 "DANC M1391": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Dance",
 "source": null,
 "top": "no_top",
@@ -33686,7 +33686,7 @@
 "verdict": "confirmed_by_description"
 },
 "DANC M1407": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_thin",
 "discipline": "Dance",
 "source": null,
 "top": "no_top",
@@ -34568,7 +34568,7 @@
 "verdict": "unsettled"
 },
 "DENT M1012": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Dental Technology",
 "source": null,
 "top": "no_top",
@@ -46433,11 +46433,11 @@
 "verdict": "unsettled"
 },
 "FCSH M9080": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Family and Consumer Studies/ Home Economics",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "FCSH M9081": {
 "desc": "desc_differs_clear",
@@ -46608,7 +46608,7 @@
 "verdict": "unsettled"
 },
 "FDNT M1023": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Nutritional Science/Dietetics",
 "source": null,
 "top": "top_differs",
@@ -46902,11 +46902,11 @@
 "verdict": "unsettled"
 },
 "FDNT M9003": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Nutritional Science/Dietetics",
 "source": "title_keyword",
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "for_a_curator"
 },
 "FDNT M9004": {
 "desc": "desc_agrees_clear",
@@ -54434,7 +54434,7 @@
 "verdict": "unsettled"
 },
 "HLTH M1148": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Health",
 "source": "top_code",
 "top": "top_agrees",
@@ -55176,7 +55176,7 @@
 "verdict": "for_a_curator"
 },
 "HLTH M9030": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Health",
 "source": "top_code",
 "top": "top_agrees",
@@ -58452,7 +58452,7 @@
 "verdict": "for_a_curator"
 },
 "IDST M1041": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Interdisciplinary Studies",
 "source": "top_division",
 "top": "no_top",
@@ -66061,7 +66061,7 @@
 "verdict": "unsettled"
 },
 "ITIS M1569": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Computer Information Systems",
 "source": null,
 "top": "top_agrees",
@@ -66670,7 +66670,7 @@
 "verdict": "for_a_curator"
 },
 "ITIS M9046": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Computer Information Systems",
 "source": null,
 "top": "no_top",
@@ -67468,7 +67468,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1078": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -67503,7 +67503,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1093": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -67580,7 +67580,7 @@
 "verdict": "unsettled"
 },
 "KINE M1145": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
@@ -67599,13 +67599,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"KINE M1152": {
-"desc": "desc_agrees_thin",
-"discipline": "Kinesiology",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "KINE M1153": {
 "desc": "desc_differs_thin",
@@ -67671,14 +67664,14 @@
 "verdict": "unsettled"
 },
 "KINE M1180": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
 },
 "KINE M1181": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
@@ -67755,7 +67748,7 @@
 "verdict": "unsettled"
 },
 "KINE M1199": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -67902,7 +67895,7 @@
 "verdict": "unsettled"
 },
 "KINE M1250": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -67972,7 +67965,7 @@
 "verdict": "unsettled"
 },
 "KINE M1272": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -67986,11 +67979,11 @@
 "verdict": "unsettled"
 },
 "KINE M1274": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description"
 },
 "KINE M1275": {
 "desc": "desc_differs_thin",
@@ -68000,7 +67993,7 @@
 "verdict": "unsettled"
 },
 "KINE M1297": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -68021,7 +68014,7 @@
 "verdict": "unsettled"
 },
 "KINE M1306": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Kinesiology",
 "source": "top_code",
 "top": "top_agrees",
@@ -68042,7 +68035,7 @@
 "verdict": "unsettled"
 },
 "KINE M1343": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": "top_code",
 "top": "top_agrees",
@@ -68084,7 +68077,7 @@
 "verdict": "unsettled"
 },
 "KINE M1373": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -68154,7 +68147,7 @@
 "verdict": "unsettled"
 },
 "KINE M1422": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Kinesiology",
 "source": "top_code",
 "top": "top_agrees",
@@ -68175,7 +68168,7 @@
 "verdict": "unsettled"
 },
 "KINE M1429": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -68203,14 +68196,14 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1438": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
 "KINE M1439": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -68462,11 +68455,11 @@
 "verdict": "unsettled"
 },
 "KINE M1511": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Kinesiology",
 "source": "top_code",
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "KINE M1514": {
 "desc": "desc_agrees_thin",
@@ -68623,11 +68616,11 @@
 "verdict": "unsettled"
 },
 "KINE M1549": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description_and_top"
 },
 "KINE M1554": {
 "desc": "desc_differs_close",
@@ -68637,7 +68630,7 @@
 "verdict": "unsettled"
 },
 "KINE M1555": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -68728,7 +68721,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1622": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -68952,7 +68945,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1745": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -69127,11 +69120,11 @@
 "verdict": "unsettled"
 },
 "KINE M1807": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description_and_top"
 },
 "KINE M1810": {
 "desc": "desc_differs_clear",
@@ -69183,7 +69176,7 @@
 "verdict": "unsettled"
 },
 "KINE M1817": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -69288,11 +69281,11 @@
 "verdict": "unsettled"
 },
 "KINE M1845": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "KINE M1846": {
 "desc": "desc_agrees_clear",
@@ -69372,7 +69365,7 @@
 "verdict": "unsettled"
 },
 "KINE M1866": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -69463,7 +69456,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1892": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
@@ -69652,7 +69645,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1947": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
@@ -69722,7 +69715,7 @@
 "verdict": "unsettled"
 },
 "KINE M1960": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -69806,7 +69799,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1972": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -69855,18 +69848,18 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "KINE M1979": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
 },
 "KINE M1980": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "KINE M1981": {
 "desc": "desc_agrees_clear",
@@ -69932,7 +69925,7 @@
 "verdict": "unsettled"
 },
 "KINE M1993": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -69960,7 +69953,7 @@
 "verdict": "unsettled"
 },
 "KINE M2011": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Kinesiology",
 "source": null,
 "top": "top_agrees",
@@ -70114,11 +70107,11 @@
 "verdict": "unsettled"
 },
 "KINE M9016": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Kinesiology",
 "source": null,
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description"
 },
 "KINE M9017": {
 "desc": "desc_agrees_close",
@@ -80327,7 +80320,7 @@
 "verdict": "unsettled"
 },
 "OLAD M9021": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Older Adults: Noncredit",
 "source": "title_keyword",
 "top": "top_differs",
@@ -81405,7 +81398,7 @@
 "verdict": "unsettled"
 },
 "PEDS M1007": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Physical Education Disabled Students",
 "source": null,
 "top": "top_agrees",
@@ -87551,7 +87544,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "RSPT M1047": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Respiratory Technologies",
 "source": "title_keyword",
 "top": "top_agrees",
@@ -90659,7 +90652,7 @@
 "verdict": "unsettled"
 },
 "THES M9001": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Stagecraft",
 "source": null,
 "top": "top_agrees",
@@ -92654,7 +92647,7 @@
 "verdict": "unsettled"
 },
 "THTR M1300": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Drama/Theater Arts",
 "source": null,
 "top": "top_agrees",
@@ -95861,9 +95854,9 @@
 }
 },
 "counts": {
-"confirmed_by_description": 1181,
-"confirmed_by_description_and_top": 1279,
-"for_a_curator": 3334,
+"confirmed_by_description": 1183,
+"confirmed_by_description_and_top": 1277,
+"for_a_curator": 3333,
 "unsettled": 7900
 }
 }
