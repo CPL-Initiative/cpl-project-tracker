@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 347,
-    "frees": 30670,
+    "frees": 30667,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 11,
-      "courses": 30670,
+      "courses": 30667,
       "credentials": 881,
       "other": 6434,
       "programs": 2502
@@ -124,7 +124,7 @@
       },
       "outline_read_fault": {
         "rows": 5,
-        "frees": 286
+        "frees": 283
       },
       "programs_addenda_unread": {
         "rows": 1,
@@ -2891,7 +2891,7 @@
       "reason": "its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-16",
       "frees": {
-        "n": 94,
+        "n": 91,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
