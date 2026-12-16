@@ -1,11 +1,11 @@
 {"schema":1,"college":"Cañada College","slug":"ca_ada","basis":"live","census_at":"2026-12-16 04:49Z","correction_rules":true,"programs":[
-{"cn":"05733","title":"Economics","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05719","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05734","title":"History","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05707","title":"Kinesiology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05725","title":"Physics","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05729","title":"Psychology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05737","title":"Sociology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05715","title":"Spanish","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"05711","title":"Theater Arts","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"05733","title":"Economics","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/economics-aa.php"},
+{"cn":"05719","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/english-aa.php"},
+{"cn":"05734","title":"History","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/history-aa.php"},
+{"cn":"05707","title":"Kinesiology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php"},
+{"cn":"05725","title":"Physics","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/physics-as.php"},
+{"cn":"05729","title":"Psychology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/psychology-aa.php"},
+{"cn":"05737","title":"Sociology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/sociology-aa.php"},
+{"cn":"05715","title":"Spanish","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":"https://catalog.canadacollege.edu/current/programs/spanish-aa.php"},
+{"cn":"05711","title":"Theater Arts","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":"https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php"}
 ]}

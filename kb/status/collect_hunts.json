@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 319,
-    "frees": 30514,
+    "rows": 325,
+    "frees": 30534,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 11,
-      "courses": 30514,
+      "courses": 30534,
       "credentials": 881,
       "other": 6304,
-      "programs": 2296
+      "programs": 2302
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 22,
-        "frees": 16072
+        "frees": 16092
       },
       "programs_source_stale": {
         "rows": 1,
@@ -107,8 +107,8 @@
         "frees": 137
       },
       "programs_reader_fault": {
-        "rows": 2,
-        "frees": 163
+        "rows": 5,
+        "frees": 166
       },
       "programs_lookup_off": {
         "rows": 1,
@@ -199,8 +199,8 @@
         "frees": 17
       },
       "programs_held_for_person": {
-        "rows": 3,
-        "frees": 15
+        "rows": 6,
+        "frees": 18
       },
       "subject_code_remint": {
         "rows": 1,
@@ -812,7 +812,7 @@
       "found_on": "2026-12-14",
       "path_state": "none_found",
       "frees": {
-        "n": 716,
+        "n": 729,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -1013,7 +1013,7 @@
       "found_on": "2026-12-14",
       "path_state": "none_found",
       "frees": {
-        "n": 563,
+        "n": 566,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -1176,6 +1176,34 @@
     },
     {
       "kind": "outline_source",
+      "college": "Cañada College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census found no course outline system",
+      "found_on": "2026-12-14",
+      "path_state": "none_found",
+      "frees": {
+        "n": 479,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (the source hunt: nothing public found yet)",
+      "pillar": "Collect",
+      "examples": [
+        "ACTG 100",
+        "ACTG 121",
+        "ACTG 131"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Cañada College"
+    },
+    {
+      "kind": "outline_source",
       "college": "Madera College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
@@ -1201,34 +1229,6 @@
         "No source"
       ],
       "key": "outline_source|Madera College"
-    },
-    {
-      "kind": "outline_source",
-      "college": "Cañada College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
-      "found_on": "2026-12-14",
-      "path_state": "none_found",
-      "frees": {
-        "n": 475,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-21",
-      "owner": "COBI (the source hunt: nothing public found yet)",
-      "pillar": "Collect",
-      "examples": [
-        "ACTG 100",
-        "ACTG 121",
-        "ACTG 131"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Cañada College"
     },
     {
       "kind": "outline_reread",
@@ -8053,6 +8053,35 @@
       "examples_note": "one item"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-san-mateo-21963-needs-a-person-s819",
+      "key": "hunt-programs-san-mateo-21963-needs-a-person-s819",
+      "kind": "programs_held_for_person",
+      "college": "College of San Mateo",
+      "pillar": "Collect",
+      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892)",
+      "reason": "not staged: the rename is not confirmed. The only drafting certificate printed is \"CAD/Drafting Technology\" Certificate of Achievement, 18 units, while COCI lists \"Computer Aided Drafting\" at 21 units, and the catalog prints no \"formerly\" note. Needs a person.",
+      "examples": [
+        "21963 Computer Aided Drafting (Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u): listed in the ask, no staged record, left out of the load"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program with no live record at College of San Mateo"
+      },
+      "leaves_when": "21963 has a record read from its own catalog page and loaded with its receipt, or a person says the current catalog does not print it",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "examples_note": "one item"
+    },
+    {
       "kind": "outline_by_hand",
       "college": "College of the Redwoods",
       "source": "The course outline of record for AJ 170",
@@ -8183,6 +8212,64 @@
       ],
       "pillar": "Collect",
       "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-el-camino-02529-needs-a-person-s819",
+      "key": "hunt-programs-el-camino-02529-needs-a-person-s819",
+      "kind": "programs_held_for_person",
+      "college": "El Camino College",
+      "pillar": "Collect",
+      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892)",
+      "reason": "not staged: the El Camino catalog prints the heading \"Physics, AS\" and a description, but no course list, units or outcomes under it. There is no full record to stage. Needs a person.",
+      "examples": [
+        "02529 Physics (A.S. Degree): listed in the ask, no staged record, left out of the load"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program with no live record at El Camino College"
+      },
+      "leaves_when": "02529 has a record read from its own catalog page and loaded with its receipt, or a person says the current catalog does not print it",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-el-camino-02540-needs-a-person-s819",
+      "key": "hunt-programs-el-camino-02540-needs-a-person-s819",
+      "kind": "programs_held_for_person",
+      "college": "El Camino College",
+      "pillar": "Collect",
+      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892)",
+      "reason": "not staged: the El Camino catalog prints the heading \"Geography, AS\" and a description, but no course list, units or outcomes under it. There is no full record to stage. Needs a person.",
+      "examples": [
+        "02540 Geography (A.S. Degree): listed in the ask, no staged record, left out of the load"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program with no live record at El Camino College"
+      },
+      "leaves_when": "02540 has a record read from its own catalog page and loaded with its receipt, or a person says the current catalog does not print it",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "examples_note": "one item"
     },
     {
       "kind": "outline_by_hand",
@@ -8893,6 +8980,93 @@
       "pillar": "Build",
       "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
       "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-sierra-04303-reread-lab-read-as-alternative-s819",
+      "key": "hunt-programs-sierra-04303-reread-lab-read-as-alternative-s819",
+      "kind": "programs_reader_fault",
+      "college": "Sierra College",
+      "pillar": "Collect",
+      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/04303.json, https://catalog.sierracollege.edu/departments/earth-science/",
+      "reason": "re-read the page; the reader took a lab (0010L) for an alternative, so the record loads with public false",
+      "examples": [
+        "04303 Geology (A.S. Degree): filed at confidence 85 with the flag course_code_without_subject and public false"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program record kept off CPL Pathways at Sierra College"
+      },
+      "leaves_when": "04303 is read again with each lecture and its lab as one course, and its record shows on CPL Pathways",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-sierra-04308-reread-lab-read-as-alternative-s819",
+      "key": "hunt-programs-sierra-04308-reread-lab-read-as-alternative-s819",
+      "kind": "programs_reader_fault",
+      "college": "Sierra College",
+      "pillar": "Collect",
+      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/04308.json, https://catalog.sierracollege.edu/departments/human-development-family/",
+      "reason": "re-read the page; the reader took a lab (0010L) for an alternative, so the record loads with public false",
+      "examples": [
+        "04308 Early Childhood Education (A.S. Degree): filed at confidence 85 with the flag course_code_without_subject and public false"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program record kept off CPL Pathways at Sierra College"
+      },
+      "leaves_when": "04308 is read again with each lecture and its lab as one course, and its record shows on CPL Pathways",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-sierra-10839-reread-lab-read-as-alternative-s819",
+      "key": "hunt-programs-sierra-10839-reread-lab-read-as-alternative-s819",
+      "kind": "programs_reader_fault",
+      "college": "Sierra College",
+      "pillar": "Collect",
+      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/10839.json, https://catalog.sierracollege.edu/departments/human-development-family/",
+      "reason": "re-read the page; the reader took a lab (0010L) for an alternative, so the record loads with public false",
+      "examples": [
+        "10839 Early Childhood Education (A.A. Degree): filed at confidence 85 with the flag course_code_without_subject and public false"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program record kept off CPL Pathways at Sierra College"
+      },
+      "leaves_when": "10839 is read again with each lecture and its lab as one course, and its record shows on CPL Pathways",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "examples_note": "one item"
     },
     {
       "kind": "outline_by_hand",
