@@ -1,0 +1,450 @@
+{
+ "college": "East Los Angeles College",
+ "control_number": "02455",
+ "shape": "degree",
+ "title": "Nursing, Registered",
+ "award": "A.S. Degree",
+ "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=301",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 20,
+   "codes": [
+    "ANATOMY1",
+    "BIOLOGY20",
+    "COMMC1000",
+    "ENGLC1000",
+    "ENGLISH101Z",
+    "MATH245",
+    "MICRO20",
+    "NURSING265",
+    "NURSING266",
+    "NURSING267",
+    "NURSING268",
+    "NURSING269",
+    "NURSING271",
+    "NURSING275",
+    "PHYSIOL1",
+    "PSYCC1000",
+    "PSYCH41",
+    "SOC1",
+    "STATC1000",
+    "STATC1000E"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    93.5,
+    93.5
+   ],
+   "stated": [
+    65.0,
+    67.0
+   ],
+   "against": "degree",
+   "ge": null,
+   "why": [],
+   "minimum": true,
+   "fill": null
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nursing, Registered (R.N).",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 65,
+    "max": 67
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Make reasonable clinical judgments by integrating the nursing process and evidence-based practice by promoting health of individuals.",
+    "Incorporate the Nursing Process, Eric Erikson’s Developmental Theory, and Maslow’s Hierarchy of Needs, the graduate nurse will care for patients, families and significant others. The Registered Nursing AS Degree program prerequisites and nursing core courses consists of the following:",
+    "Make reasonable clinical judgments by integrating the nursing process and evidence-based practice by promoting health of individuals.",
+    "Incorporate the Nursing Process, Eric Erikson’s Developmental Theory, and Maslow’s Hierarchy of Needs, the graduate nurse will care for patients, families and significant others. The Licensed Vocational Nurse to Registered Nurse AS Degree program prerequisites and nursing core courses consists of the following:"
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "PROGRAM PREREQUISITES\t\t                                                     24-26",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANATOMY 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOLOGY 020",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "STAT C1000E",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "MATH 245",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "ENGL C1000",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "ENGLISH 101Z",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "MICRO 020",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "CORE REQUIRED COURSES:\t\t                                                                                                        43.5",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 266",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 265",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 275",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 267",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 268",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 269",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 271",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "PROGRAM PREREQUISITES\t\t                                           24-26",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANATOMY 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOLOGY 020",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "STAT C1000E",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "MATH 245",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "ENGL C1000",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "ENGLISH 101Z",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "MICRO 020",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "CORE REQUIRED COURSES:\t\t                                                                                                 35",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 267",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 268",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 269",
+      "units": 5.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSING 271",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=301",
+  "retrieved": "2026-12-14 17:30 PT",
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints this control number (Academic Plan E002455C) under \"Nursing, Registered (R.N).\"; catalog pages 301-304",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "7cae370968de2e7ff5b52fea492a081dab329aa46dc972dfd19c4fbfba1acd2e",
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "filed_changes": [
+   "12 bare alternative codes written as objects"
+  ]
+ }
+}

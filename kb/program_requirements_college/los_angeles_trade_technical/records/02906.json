@@ -1,0 +1,291 @@
+{
+ "college": "Los Angeles Trade Technical College",
+ "control_number": "02906",
+ "shape": "degree",
+ "title": "Automotive and Related Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=75",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the owner-uploaded 2026-27 catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "AUTORTK100",
+    "AUTORTK113",
+    "AUTORTK114",
+    "AUTORTK121",
+    "AUTORTK122",
+    "AUTORTK123",
+    "AUTORTK130",
+    "AUTORTK131",
+    "AUTORTK135",
+    "AUTORTK140",
+    "AUTORTK141",
+    "AUTORTK142"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     36.0,
+     36.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     24.0,
+     24.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A Automotive And Related Technology                                                                        ▌",
+   "measure": "units",
+   "total_units": {
+    "min": 36.0,
+    "max": 36.0
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Diagnose and repair various types of vehicles using tools and equipment in accordance with industry standards and NATEF safety.",
+    "Students will demonstrate problem solving skills and technical skills in the automotive industry.",
+    "Write vehicle repair estimates in accordance with NATEF standards. Students should take the 6 basic courses during Semester I and Semester II:"
+   ],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "SEMESTER I & II                                                          UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTORTK 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 114",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   },
+   {
+    "name": "SEMESTER III                                                             UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTORTK 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   },
+   {
+    "name": "SEMESTER IV                                                              UNITS",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTORTK 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AUTORTK 142",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ],
+    "_sel": null
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=75",
+  "retrieved": "2026-12-14 17:36 PT",
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints this control number as plan 002906C in the program summary table on p.75 (table row: []); program block \"A Automotive And Related Technology                                                                        ▌\" (Associate in Science Degree) read by column; catalog pages 75-77",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "hand_filed_catalog_owner_upload"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "b6ba1f2a3e19889b316e6fdd47c5ae3b8b98e5db18e1101455695ddb60c5b81b",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

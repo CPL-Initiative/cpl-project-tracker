@@ -1,0 +1,397 @@
+{
+ "college": "Sierra College",
+ "control_number": "21533",
+ "shape": "certificate",
+ "title": "Applied Art and Design: Digital Media",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 21,
+   "listed": 24,
+   "share": 0.875,
+   "missing": [
+    "AAD54",
+    "ART2",
+    "ART5A"
+   ],
+   "unexplained": [
+    "AAD54",
+    "ART2",
+    "ART5A"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "AAD13",
+    "AAD87",
+    "AAD88",
+    "AAD90",
+    "AAD94",
+    "AAD96",
+    "AAD97",
+    "BUS242",
+    "BUS280",
+    "COMM12",
+    "COMM31A",
+    "PHOT89"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    33.0,
+    33.0
+   ],
+   "stated": [
+    33.0,
+    33.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Applied Art and Design—Digital Media - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 33,
+    "max": 33
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Select 9 units from the following: 9",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "AAD 0012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "COMM 0012",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "AAD 0013",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "AAD 0088",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ART 0004A",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0060",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0070",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 24 units from the following: 24",
+    "rule": "choose_units",
+    "minimum": 24,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "AAD 0028",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0052",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0062",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0071",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0073",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0075",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0076",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0079",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "COMM 0031A",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0082",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0083",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0085",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0087",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0089",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHOT 0089",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0090",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0093",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0094",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0095",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0096",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AAD 0097",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 0006C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0242",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 0280",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+  "retrieved": "2026-12-14 17:08 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "machine_bar": 60,
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "a005cc1c713f2c168b9a847d0f789ce67dc9982c2f1fe31721fe4e469f6b08b4",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "why_below_80": "the record does not cover every course on the state course list",
+  "filed_changes": [
+   "6 bare alternative codes written as objects"
+  ]
+ }
+}

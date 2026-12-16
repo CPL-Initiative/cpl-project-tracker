@@ -1,0 +1,226 @@
+{
+ "college": "Foothill College",
+ "control_number": "06046",
+ "shape": "certificate",
+ "title": "Music Technology Pro Tools",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "MTEC50A",
+    "MTEC52A",
+    "MTEC53A",
+    "MTEC70A",
+    "MTEC70B",
+    "MTEC70C",
+    "MTEC70D",
+    "MTEC70E"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [
+    "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+    "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "why": [
+    "not in the catalog text as printed: Demonstrate proficiency with various aspects of digital media content creation, ",
+    "not in the catalog text as printed: Apply concepts from audio engineering, acoustics, sound synthesis, music theory,",
+    "not in the catalog text as printed: Demonstrate proficiency with audio-video equipment, including live content acqui",
+    "not in the catalog text as printed: Evaluate merits of professional media productions with an understanding of techn",
+    "not in the catalog text as printed: Distinguish between related career paths associated with the discipline of Music"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Pro Tools",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+    "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MTEC 50A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MTEC 52A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MTEC 53A",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MTEC 70A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MTEC 70B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MTEC 70C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MTEC 70D",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MTEC 70E",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "match_confidence": 50,
+  "match_why": "one title contains the other (Music Technology Pro Tools vs Pro Tools); ambiguous with Music Technology",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "cd808b6061855b61d34462a04b4d1e0ff97f0d73238a266e2234a8d2e4d0e7d4",
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "why_below_80": "catalog match confidence 50 (one title contains the other (Music Technology Pro Tools vs Pro Tools); ambiguous with Music Technology)",
+  "filed_changes": [
+   "2 bare alternative codes written as objects"
+  ]
+ }
+}

@@ -58,15 +58,15 @@
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1083,
-    "asked": 1930,
-    "share": 0.561,
+    "right": 1096,
+    "asked": 1940,
+    "share": 0.565,
     "score": 56
    },
    "several agree": {
-    "right": 710,
-    "asked": 1116,
-    "share": 0.636,
+    "right": 735,
+    "asked": 1149,
+    "share": 0.64,
     "score": 64
    }
   },
@@ -25484,7 +25484,7 @@
         "from": [
          "program_titles"
         ],
-        "why": "program titles: 1 of 3 programs (one or mixed, right 56% of the time)."
+        "why": "program titles: 1 of 4 programs (one or mixed, right 56% of the time)."
        }
       ],
       "search": {

@@ -64,6 +64,16 @@ name: Commons data on main
 # dashboard or the CER procedures is running on main, this job leaves the files to it and runs again when it
 # completes, so neither side's push meets a conflict on a file the other built.
 
+#
+# THE GAP CENSUS FIRST, ON A DISPATCH (Sam, 2026-12-16: "Rerun the gap census after the load and wire it into Refresh
+# everything"). The Commons Refresh button dispatches this workflow (commons_refresh.js), and a rebuild reads the gap
+# census as main holds it, so a Refresh after a program load showed the census of the morning. On a workflow_dispatch
+# alone, the job first starts harvest-gap-census.yml on main (or takes the run already going), waits for it, and takes
+# main as the census left it; then it rebuilds as before. The census stays the one writer of its files. Fails soft: a
+# census that does not start, fails or runs past the wait warns, and the rebuild reads the census main holds. NO LOOP:
+# the census's completion starts this workflow by workflow_run, never by a dispatch, so that run starts no census.
+# Starting a workflow asks actions: write of the built-in token; a dispatch is the one event that token may start.
+
 on:
   push:
     branches: [main]
@@ -87,10 +97,12 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 50, not 20 (S819): a dispatch waits for the gap census (7 to 14 minutes measured, 25 at most) before it rebuilds.
+    timeout-minutes: 50
     permissions:
       contents: write
-      actions: read
+      # write, not read (S819): a dispatch starts the gap census (gh workflow run), and the job still lists runs.
+      actions: write
     steps:
       # main's newest tree, whatever push started the run. Everything but kb/receipts/ (1.6 GB of the tree), which
       # the Commons builder never reads; the Collect hunt rows read the course-outcome load receipts (11 MB), the
@@ -123,6 +135,50 @@ jobs:
         with:
           node-version: '20'
       - run: npm install --no-save --ignore-scripts
+
+      # A Refresh (or any dispatch) reads the live program records again before it rebuilds: the gap census runs on
+      # main first, and this job takes main as the census left it. It runs before any file is staged below, so the
+      # reset drops nothing. Every failure warns and goes on: the rebuild then reads the census main holds.
+      - name: On a dispatch, run the gap census first and wait for it (fails soft)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          census_runs() {
+            gh run list -R "$GITHUB_REPOSITORY" --workflow harvest-gap-census.yml --branch main --limit 20 \
+              --json status -q '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0
+          }
+          if [ "$(census_runs)" = "0" ]; then
+            if ! gh workflow run harvest-gap-census.yml -R "$GITHUB_REPOSITORY" --ref main; then
+              echo "::warning title=Gap census not started::harvest-gap-census.yml did not start; the rebuild reads the census main holds."
+              exit 0
+            fi
+            # A dispatched run takes a few seconds to list.
+            for i in $(seq 1 12); do
+              [ "$(census_runs)" != "0" ] && break
+              sleep 10
+            done
+          else
+            echo "::notice::A gap census run on main is already going; this run waits for it and starts no second one."
+          fi
+          # 100 looks, 15 s apart: 25 minutes at most.
+          for i in $(seq 1 100); do
+            [ "$(census_runs)" = "0" ] && break
+            sleep 15
+          done
+          if [ "$(census_runs)" != "0" ]; then
+            echo "::warning title=Gap census still running::the census ran past 25 minutes; this run leaves the files to it, and its completion starts the rebuild."
+            exit 0
+          fi
+          last=$(gh run list -R "$GITHUB_REPOSITORY" --workflow harvest-gap-census.yml --branch main --limit 1 \
+                   --json conclusion,databaseId -q '.[0] | "\(.conclusion) (run \(.databaseId))"' 2>/dev/null || echo unknown)
+          case "$last" in
+            success*) echo "The gap census finished: $last." ;;
+            *) echo "::warning title=Gap census did not succeed::the newest census run on main ended $last; the rebuild reads the census main holds." ;;
+          esac
+          git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+          git reset -q --hard origin/main
 
       # The M-ID readiness count (kb/_mid_readiness.py) is built here after each merge, so a COR wave PR that adds reads
       # never commits it (COBIx relay, 2026-12-05). It reads the noncredit categories from an .xlsx, so openpyxl, pinned

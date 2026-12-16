@@ -129,8 +129,29 @@ cond = str(job.get("if", ""))
 check("one job, on main only (a census run on another branch starts nothing)",
       len(jobs) == 1 and "github.ref == 'refs/heads/main'" in cond
       and "github.event.workflow_run.head_branch == 'main'" in cond, cond)
-check("it may write contents and read runs, nothing more",
-      job.get("permissions") == {"contents": "write", "actions": "read"}, job.get("permissions"))
+check("it may write contents and start and read runs (the gap census on a dispatch, S819), nothing more",
+      job.get("permissions") == {"contents": "write", "actions": "write"}, job.get("permissions"))
+# S819 (Sam, 2026-12-16: "Rerun the gap census after the load and wire it into Refresh everything"): the Commons
+# Refresh dispatches this workflow, so a dispatch runs the gap census first, waits, and takes main as it left it.
+_cf = next((s for s in (job.get("steps") or []) if "gap census first" in str(s.get("name", ""))), {})
+_cfr = str(_cf.get("run", ""))
+_names = [str(s.get("name", "")) for s in (job.get("steps") or [])]
+check("a dispatch, and only a dispatch, starts the gap census on main first (a census's completion starts no census)",
+      _cf.get("if") == "github.event_name == 'workflow_dispatch'"
+      and "gh workflow run harvest-gap-census.yml" in _cfr and "--ref main" in _cfr
+      and sum(str(s.get("run", "")).count("gh workflow run") for s in (job.get("steps") or [])) == 1, _cf.get("if"))
+check("it starts no second census while one is going, waits for it, then takes main as the census left it",
+      _cfr.find('if [ "$(census_runs)" = "0" ]; then') >= 0
+      and _cfr.find('if [ "$(census_runs)" = "0" ]; then') < _cfr.find("gh workflow run harvest-gap-census.yml")
+      and _cfr.find("sleep 15") > _cfr.find("gh workflow run harvest-gap-census.yml")
+      and _cfr.rstrip().endswith("git reset -q --hard origin/main"))
+check("the census step fails soft (no set -e; each failure warns) and holds no secret",
+      "set -uo pipefail" in _cfr and "set -e" not in _cfr and _cfr.count("::warning") == 3
+      and "secrets." not in str(_cf))
+check("it runs before any step stages a file, so its reset drops nothing",
+      _cf and all("git add" not in str(s.get("run", "")) for s in (job.get("steps") or [])[:_names.index(_cf.get("name"))]))
+check("the job's time covers the wait for the census (25 minutes) and the rebuild",
+      job.get("timeout-minutes", 0) >= 45 and "seq 1 100" in _cfr, job.get("timeout-minutes"))
 steps = job.get("steps") or []
 co = next((s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")), {})
 w = co.get("with") or {}

@@ -1,0 +1,217 @@
+{
+ "college": "City College of San Francisco",
+ "control_number": "30907",
+ "shape": "certificate",
+ "title": "High Intermediate ESL for Health Professionals",
+ "award": "Noncredit program",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=165",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 1,
+   "share": 0.0,
+   "missing": [
+    "ESLV3842"
+   ],
+   "unexplained": [
+    "ESLV3842"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "ESLA3180",
+    "ESLN3580",
+    "ESLN3700",
+    "ESLN3705",
+    "ESLN3780",
+    "ESLN3800",
+    "ESLN3805"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    175.0,
+    350.0
+   ],
+   "stated": [
+    175.0,
+    350.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL Intermediate High – Certificate of Competency",
+   "measure": "units",
+   "total_units": {
+    "min": 175,
+    "max": 350
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify essential points and details of spoken English on familiar and unfamiliar topics.",
+    "Apply high intermediate language structures and forms in extended oral discourse.",
+    "Identify essential points of written English on familiar and unfamiliar topics.",
+    "Apply high intermediate language structures and forms in extended written discourse. Program Requirements and Completion Time The minimum time for completion of this certificate is 2 semesters. Completion time will vary based on student preparation and number of classes completed per semester."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Choose one course from the following                                                             HOURS 87.5-175.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "ESLA 3180",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3700",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3705",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose one course from the following                                                             HOURS 87.5-175.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "ESLN 3580",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3780",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3800",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3805",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=165",
+  "retrieved": "2026-12-14 17:20 PT",
+  "match_confidence": 70,
+  "match_why": "one title contains the other (High Intermediate ESL for Health Professionals vs ESL Intermediate High)",
+  "machine_bar": 0,
+  "flags": [
+   "places_none_of_list",
+   "label_not_title_award",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "8096a0b393c7f2765b6449bab284bb6f488746664535386068008a2997168cf9",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "why_below_80": "the record places none of the courses on the state course list; the catalog label does not match the COCI title and award; catalog match confidence 70 (one title contains the other (High Intermediate ESL for Health Professionals vs ESL Intermediate High))"
+ }
+}

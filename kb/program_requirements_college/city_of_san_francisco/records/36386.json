@@ -1,0 +1,204 @@
+{
+ "college": "City College of San Francisco",
+ "control_number": "36386",
+ "shape": "certificate",
+ "title": "ESL Beginning Low Conversation",
+ "award": "Noncredit program",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 1,
+   "share": 0.0,
+   "missing": [
+    "COMP9909"
+   ],
+   "unexplained": [
+    "COMP9909"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ESLN3100",
+    "ESLN3105",
+    "ESLN3120",
+    "ESLN3200",
+    "ESLN3205"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    175.0,
+    350.0
+   ],
+   "stated": [
+    174.5,
+    350.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 175.0-350.0; the catalog states 174.5-350.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL Beginning Low – Certificate of Competency",
+   "measure": "units",
+   "total_units": {
+    "min": 174.5,
+    "max": 350
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Interpret commonly used beginning-low statements and questions in familiar contexts.",
+    "Employ simple learned phrases and sentences to engage in basic social conversations.",
+    "Construct general meaning from simplified reading materials on familiar topics.",
+    "Write simple words and sentences. Program Requirements and Completion Time CCSF Catalog - 2026/27                                                                               Page 162 The minimum time for completion of this certificate is 2 semesters. Completion time will vary based on student preparation and number of classes completed per semester."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Choose one course from the following                                                           HOURS 87.0-175.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "ESLN 3100",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3105",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose one course from the following                                                           HOURS 87.5-175.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 1
+    },
+    "courses": [
+     {
+      "code": "ESLN 3120",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3200",
+      "units": 175,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 3205",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
+  "retrieved": "2026-12-14 17:20 PT",
+  "match_confidence": 80,
+  "match_why": "one title contains the other (ESL Beginning Low Conversation vs ESL Beginning Low)",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "places_none_of_list",
+   "label_not_title_award",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "683e20a9e3b8effbee7c81fb6dcfe9f088716941d3357bdf7735c6fff7a7ea3e",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "why_below_80": "units check is unequal; the record places none of the courses on the state course list; the catalog label does not match the COCI title and award"
+ }
+}

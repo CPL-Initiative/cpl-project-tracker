@@ -9,6 +9,10 @@
 // token reaches the browser. The page polls the worker's reviewer-gated GET /trigger/status until the run finishes,
 // then reads the public files again past every cache and draws the page from them.
 //
+// THE GAP CENSUS (Sam, 2026-12-16: "Rerun the gap census after the load and wire it into Refresh everything"). A
+// dispatched rebuild runs the gap census on main first and waits for it (commons-data-main.yml), so a Refresh after a
+// program load shows the load. The run takes about 20 minutes, inside this page's 30-minute poll.
+//
 // "Last rebuilt <time> PT" is the newest of four stamps: commons_data.json and commons.json written_at,
 // exhibits_review.json written_at and priority_items.json generated_at.
 //
@@ -199,7 +203,7 @@
           var since = res.data.since || (res.data.run && res.data.run.created_at) || new Date(now(ctx)).toISOString();
           say(ctx, liveNote + (res.data.already_running
             ? " A rebuild is already running (started " + pt(since) + "); no second run was started. This page shows the committed figures when it finishes."
-            : " Rebuilding the committed figures on GitHub, started " + pt(since) + "; it takes about 5 minutes. This page shows them when it finishes."));
+            : " Rebuilding the committed figures on GitHub, started " + pt(since) + "; it reads the program records again first (the gap census), so it takes about 20 minutes. This page shows them when it finishes."));
           return watch(ctx, tok, since, before);
         });
       });

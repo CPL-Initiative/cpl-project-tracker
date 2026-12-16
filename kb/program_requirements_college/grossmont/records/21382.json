@@ -1,0 +1,720 @@
+{
+ "college": "Grossmont College",
+ "control_number": "21382",
+ "shape": "certificate",
+ "title": "Dance",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/visual-performing-arts/dance-aa-cert-achievement/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 70,
+   "codes": [
+    "DANC110",
+    "DANC118A",
+    "DANC118B",
+    "DANC118C",
+    "DANC118D",
+    "DANC120",
+    "DANC200A",
+    "DANC200B",
+    "DANC201A",
+    "DANC201B",
+    "DANC202A",
+    "DANC202B",
+    "DANC203A",
+    "DANC203B",
+    "DANC205A",
+    "DANC205B",
+    "DANC208A",
+    "DANC208B",
+    "DANC223",
+    "DANC224",
+    "DANC225",
+    "DANC227A",
+    "DANC227B",
+    "DANC228A",
+    "DANC228B",
+    "DANC229A",
+    "DANC229B",
+    "DANC230A",
+    "DANC230B",
+    "DANC68",
+    "DANC70A",
+    "DANC70B",
+    "DANC74A",
+    "DANC74B",
+    "DANC76A",
+    "DANC76B",
+    "DANC78A",
+    "DANC78B",
+    "DANC79A",
+    "DANC79B",
+    "DANC80A",
+    "DANC80B",
+    "DANC80C",
+    "DANC80D",
+    "DANC81A",
+    "DANC81B",
+    "DANC81C",
+    "DANC81D",
+    "DANC82A",
+    "DANC82B",
+    "DANC83A",
+    "DANC83B",
+    "DANC84A",
+    "DANC84B",
+    "DANC84C",
+    "DANC84D",
+    "DANC88A",
+    "DANC88B",
+    "DANC88C",
+    "DANC88D",
+    "DANC94A",
+    "DANC94B",
+    "DANC94C",
+    "DANC94D",
+    "DANC95A",
+    "DANC95B",
+    "DANC99A",
+    "DANC99B",
+    "DANC99C",
+    "DANC99D"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    25.5,
+    30.5
+   ],
+   "stated": [
+    25.5,
+    30.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Dance Associate in Arts and Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 25.5,
+    "max": 30.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Upon successful completion of this program, students will be able to: Demonstrate an awareness of the concept of artistic expression through movement.",
+    "Identify and practice proper body alignment for dance.",
+    "Demonstrate a working knowledge of vocabulary as related to dance.",
+    "Develop aesthetic values as they relate to dance. Based upon these values; will critically think about and analyze dance as an art form."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Associate Degree Major Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "DANC-080A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-080B",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-081A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-084A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-084B",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-088A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-088B",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-094A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-120",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-205A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-208A",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select two of the following: 3",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "DANC-080C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-080D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-084C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-084D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-088C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-088D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select two of the following: 2-5",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "DANC-201A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-201B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-202A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-202B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-203A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-203B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-223",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-224",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-225",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-227A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-227B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-228A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-228B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-229A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-229B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-230A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-230B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select two of the following: 2-4",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "DANC-068",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-070A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-070B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-074A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-074B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-076A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-076B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-078A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-078B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-079A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-079B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-081B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-081C",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "DANC-081D",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-082A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-082B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-083A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-083B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-094B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-094C",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "DANC-094D",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-095A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-095B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-099A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-099B",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "DANC-099C",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "DANC-099D",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-118A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-118B",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "DANC-118C",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "DANC-118D",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-200A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DANC-200B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-205B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC-208B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/visual-performing-arts/dance-aa-cert-achievement/",
+  "retrieved": "2026-12-14 17:50 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "8507b25bb4d9e61b5c49ca0bf2dd309a393e43ca6b9fc444e60680443a68470f",
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "filed_changes": [
+   "20 bare alternative codes written as objects"
+  ]
+ }
+}
