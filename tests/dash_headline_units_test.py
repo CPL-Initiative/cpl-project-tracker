@@ -197,7 +197,83 @@ check("savings population rows show the quarterly increase only (no 30-day value
 check("the savings calculation names the per-unit factor and the multiple", "implies $1,430 per unit" in card_html and "4.03 times" in card_html and "3.96 times" in card_html)
 check("Veteran Sprint reads 78 star colleges, quarterly increase +23, +41.8%, no '55 to 78'", 'kpi-label">Veteran Sprint' in card_html and "55 to 78" not in card_html and "+23 \u00b7 +41.8%" in card_html)
 check("Veteran Sprint JSTs quarterly increase +24.7% and veterans +1.3%, no 'since Aug 8'", "+24.7%" in card_html and "+1.3%" in card_html and "since Aug 8" not in card_html)
-check("Veteran Sprint basic training credit shows no invented change", "93 Colleges" in card_html and card_html.index("Basic training credit") < card_html.index("Military applied units"))
+check("Veteran Sprint with no default credit reading holds the row: no old stand-in, no count",
+      "93 Colleges" not in card_html and "Basic training credit" not in card_html and "Course credit for basic training is held today" in card_html
+      and 'kpi-bd-label">Course credit for basic training' not in card_html)
+
+# ── Goal 2 (Sam, 2026-12-16): course credit for basic training, over the credit colleges only ──
+import datetime as _dtm
+_TODAY = _dtm.date(2026, 12, 16)
+_KINDS = {"as_of": "2026-11-10",
+          "by_id": {1: "college", 2: "college", 3: "college", 4: "college", 5: "college", 6: "college", 7: "college",
+                    119: "continuing_education", 121: "continuing_education", 132: "partner"},
+          "by_name": {"north orange continuing education credit": "continuing_education", "by name college": "college"}}
+def _dc(cid, name, course=None, area=None, elective=None, units=3.0, flag=False, day="2026-12-16"):
+    return {"load_date": day, "college_id": cid, "college": name, "default_credit_units": units, "no_default_credit": flag,
+            "default_credit_status": "not_set_up" if flag else "set_up",
+            "default_spec_course": course, "default_spec_area": area, "default_spec_elective": elective}
+_ROWS = [
+    _dc(1, "Course Only College", course=3),
+    _dc(2, "Course Plus Area College", course=3, area=2),
+    _dc(3, "Course Plus Elective College", course=2, elective=1),
+    _dc(4, "Area Only College", area=3),
+    _dc(5, "Area Plus Elective College", area=3, elective=3),
+    _dc(6, "Nothing Yet College", units=0, flag=True),
+    _dc(7, "Kind Not Shown College"),                                    # a default, no units by kind
+    _dc(900, "By Name College", course=3),                               # an id the identity list lacks: the name places it
+    _dc(119, "San Diego College of Continuing Education", course=3),     # course credit, and still not a credit college
+    _dc(121, "North Orange Continuing Education", area=3),
+    _dc(901, "North Orange Continuing Education Credit", course=1),      # resolves by its variant name
+    _dc(132, "Launch Apprenticeship", units=0, flag=True),
+    _dc(902, "Nobody Knows Institute", course=3),                        # under no identity: left out, and said so
+    _dc(0, "ALL COLLEGES", course=99),
+]
+g2 = gen.basic_training_course_credit(_ROWS, _TODAY, kinds=_KINDS)
+check("Goal 2 counts the credit colleges with course units: 4 of 8, and a noncredit entity with a course never counts",
+      g2["course"] == 4 and g2["credit_colleges"] == 8 and g2["course_only"] == 2 and g2["course_plus"] == 2)
+check("area or elective only is the traditional way and stays out of the count", g2["area_elective"] == 2)
+check("not set up and not known are counted apart", g2["not_set_up"] == 1 and g2["unknown"] == 1)
+check("continuing education, partner and unidentified rows leave the denominator and are counted",
+      g2["left_out"] == {"continuing_education": 3, "partner": 1, "unidentified": 1})
+check("every credit college lands in exactly one standing",
+      g2["course"] + g2["area_elective"] + g2["not_set_up"] + g2["unknown"] == g2["credit_colleges"])
+note = gen.basic_training_calc_note(g2)
+check("the note states the full breakdown, who is left out and the date of the data",
+      "4 of 8 credit colleges" in note and "2 a course only, 2 a course plus area or elective units" in note
+      and "2 colleges give area or elective units only, the traditional way" in note and "1 college has no default set up yet" in note
+      and "1 college is not known" in note and "3 continuing education (noncredit) entities" in note
+      and "1 partner program such as an apprenticeship" in note and "1 entity MAP lists under no known college identity" in note
+      and "Dec 16, 2026" in note and "2026-11-10" in note)
+check("KPI hold: rows older than two days give no count", gen.basic_training_course_credit(
+      [dict(r, load_date="2026-12-13") for r in _ROWS], _TODAY, kinds=_KINDS) is None)
+check("KPI hold: no rows, or no college identity, give no count",
+      gen.basic_training_course_credit(None, _TODAY, kinds=_KINDS) is None and gen.basic_training_course_credit(_ROWS, _TODAY, kinds={}) is None)
+check("course units on the named default rows alone still count, and a flagged row never does",
+      gen.default_credit_standing({"default_credit_units": 5, "default_credit_status": "set_up",
+                                   "default_credit_detail": [{"name": "HEAL 100", "units": 3, "kind": "course"}]}) == "course"
+      and gen.default_credit_standing({"default_credit_units": 0, "no_default_credit": True, "default_credit_status": "set_up",
+                                       "default_spec_course": 3}) == "not_set_up")
+check("a stale flag with no numeric default_credit_units reads not known, never not set up",
+      gen.default_credit_standing({"no_default_credit": True, "default_credit_units": None}) == "unknown")
+real = gen._college_entity_kinds()
+check("the committed college identity list names the kinds the count needs",
+      real is not None and "college" in real["by_id"].values() and "continuing_education" in real["by_id"].values()
+      and "partner" in real["by_id"].values()
+      and real["by_name"].get(gen._college_key("North Orange Continuing Education Credit")) == "continuing_education")
+kp2 = cards()
+kp2["veteran_sprint"] = {"value": "78", "label": "VETERAN SPRINT", "sub": "Star Colleges", "star": True, "breakdowns": [
+    {"label": "JSTs Uploaded", "value": "33,271 / 30,000"}, {"label": "Basic Training Credit", "value": "93 Colleges", "note": "\u22651 student JST on file"}]}
+gen.apply_headline_units(kp2, LIVE3, HIST3)
+gen.apply_headline_cards(kp2, LIVE3, HIST3, veteran_jst=VJ, pathways=PW, basic_training=g2)
+vs_html = gen.render_kpi_section_html(kp2, ["veteran_sprint"])
+check("the card row reads the Goal 2 count with its denominator, before Military applied units",
+      'kpi-bd-label">Course credit for basic training' in vs_html and "4 colleges" in vs_html and "of 8 credit colleges" in vs_html
+      and vs_html.index("Course credit for basic training") < vs_html.index("Military applied units"))
+check("the old stand-in is gone from the card: no 93 Colleges, no JST-on-file note",
+      "93 Colleges" not in vs_html and "student JST on file" not in vs_html and "JST carries military credit" not in vs_html)
+check("the card's calculation note carries the breakdown", "4 of 8 credit colleges" in vs_html and "the traditional way" in vs_html)
+check("the card's method text describes the new count, not the old stand-in",
+      "Having a JST on file is the qualifying signal" not in open(gen.__file__, encoding="utf-8").read())
 check("Veteran Sprint draws a line-icon star, no emoji", "<svg class=\"kpi-star\"" in card_html and "\u2b50" not in card_html and "&#11088;" not in card_html)
 check("no emoji anywhere on the cards", not re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]", card_html))
 check("Veteran Sprint explains JST in the star footnote or the calculation", "Joint Services Transcripts" in card_html)
