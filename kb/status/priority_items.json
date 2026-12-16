@@ -71,9 +71,9 @@
     "direction": "at_most",
     "threshold": 0,
     "counts_manual_grabs": false,
-    "n": 132,
+    "n": 126,
     "of": null,
-    "value": 132,
+    "value": 126,
     "measured": true,
     "met": false,
     "source": "kb/status/commons.json course facts to_confirm.batch1",
@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-16T22:50:38Z",
- "head": "8c35339cecd75566ba15f9cbc7d94d894b7492ee",
+ "generated_at": "2026-12-16T23:30:33Z",
+ "head": "602940742853df3f22a9955a504667074d7e78df",
  "items": [
   {
    "id": "confirm",
@@ -245,17 +245,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "4,132 cards to confirm under 135 common subjects; 132 in batch 1 of the content remint, listed first; a confirm brings 3,902 to ready; 729 wait on a statewide subject filing COBI owes, recheck 2026-12-18",
-   "n": 4132,
+   "metric": "4,101 cards to confirm under 135 common subjects; 126 in batch 1 of the content remint, listed first; a confirm brings 3,873 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-18",
+   "n": 4101,
    "list": "sam",
    "list_n": 1,
    "rank": {
     "unit": "M-ID",
-    "n": 4132,
+    "n": 4101,
     "weight": 5.59,
-    "courses": 23082,
+    "courses": 22909,
     "ready": 1,
-    "score": 23082,
+    "score": 22909,
     "pin": false
    },
    "order": {
@@ -283,14 +283,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 13 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 4,132 cards to confirm under 135 common subjects; 132 in batch 1 of the content remint, listed first; a confirm brings 3,902 to ready; 729 wait on a statewide subject filing COBI owes, recheck 2026-12-18.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/reference/remint_batch1_mids.json.\nStart with: Common subject BUSI Business: 213 cards, 28 in batch 1; first card BUSI M1282.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 13 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 4,101 cards to confirm under 135 common subjects; 126 in batch 1 of the content remint, listed first; a confirm brings 3,873 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-18.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/reference/remint_batch1_mids.json.\nStart with: Common subject BUSI Business: 212 cards, 27 in batch 1; first card BUSI M1282.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "b8c81dd80f761d06ee65b96dbe21f180a64070c9e373902281b5359f1b9227a4",
+   "state_hash": "2f072ace34e9b3401f66b208266b983286044d361b275432d75e4395b611e572",
    "live_overlay": null
   },
   {
@@ -353,17 +353,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "credentials",
-   "metric": "7,274 credentials",
-   "n": 7274,
+   "metric": "7,270 credentials",
+   "n": 7270,
    "list": "sam",
    "list_n": 3,
    "rank": {
     "unit": null,
-    "n": 7274,
+    "n": 7270,
     "weight": 1,
-    "courses": 7274,
+    "courses": 7270,
     "ready": 1,
-    "score": 7274,
+    "score": 7270,
     "pin": false
    },
    "order": {
@@ -390,8 +390,8 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 3 of 13 (skills) on CPL Commons (Curate).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,274 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (221 of 7,495 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 13 on CPL Commons (Curate), Industry credentials with no issuer-published skills.\nState hash: e1758d674289a15dfa0a37e6e0ef694f967718caaa334bb68109acd71844584c. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,274 credentials.\nNext need: Curate: needs action; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"e1758d674289a15dfa0a37e6e0ef694f967718caaa334bb68109acd71844584c\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 3 of 13 (skills) on CPL Commons (Curate).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,270 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (221 of 7,491 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 13 on CPL Commons (Curate), Industry credentials with no issuer-published skills.\nState hash: 206925cd7d06bef3832c99bb757a6c3171855451b58551307f0ed57baf3f628f. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,270 credentials.\nNext need: Curate: needs action; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"206925cd7d06bef3832c99bb757a6c3171855451b58551307f0ed57baf3f628f\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Credentials",
     "id": "193e1ce6-e0b6-4a85-9564-0b6970ebd657"
@@ -402,7 +402,7 @@
      "id": "ff833fba-edf3-407b-a962-23c584262d2a"
     }
    ],
-   "state_hash": "e1758d674289a15dfa0a37e6e0ef694f967718caaa334bb68109acd71844584c",
+   "state_hash": "206925cd7d06bef3832c99bb757a6c3171855451b58551307f0ed57baf3f628f",
    "live_overlay": null
   },
   {
@@ -3237,17 +3237,17 @@
     {
      "label": "Cards that score ready",
      "metric": "cards_ready",
-     "n": 9202,
+     "n": 9229,
      "of": 15885,
-     "value": "9202 of 15885 cards",
+     "value": "9229 of 15885 cards",
      "met": false
     },
     {
      "label": "Cards waiting on a person",
      "metric": "cards_in_doubt",
-     "n": 4132,
+     "n": 4101,
      "of": null,
-     "value": "0 in doubt to rule on and 4132 with a discipline to confirm",
+     "value": "0 in doubt to rule on and 4101 with a discipline to confirm",
      "met": false
     },
     {
@@ -3419,8 +3419,8 @@
      "label": "Issuer-published skills",
      "metric": "industry_skills",
      "n": 221,
-     "of": 7495,
-     "value": "221 of 7495 industry credentials",
+     "of": 7491,
+     "value": "221 of 7491 industry credentials",
      "met": false
     },
     {

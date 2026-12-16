@@ -572,13 +572,14 @@ function D_names(T) { return H.D.colleges.map((c) => c.college); }
     /"participation_deadline": "2026-12-31"/.test(require("fs").readFileSync(require("path").join(__dirname, "..", "cpl_funding_data.js"), "utf8")));
   check("9i: the retired drill-in summary line leaves no CSS behind",
     !/\.cplfund-dtl-sum/.test(consumerSrc));
-  // The print copy has no .cplfund-chip rule, so the chip's margin never
-  // reached paper: the page printed "CalbrightNC only".
+  // The print copy once ran the name into its chip ("CalbrightNC only"); the chip left the name cell on
+  // 2026-12-16 (Sam: "Don't tag them with NC Only"), so the printed name stands alone.
   const JSDOM = require("jsdom").JSDOM;
   const pd = new JSDOM(T._printHtml()).window.document;
   const pRow = Array.from(pd.querySelectorAll("table.cplfund-table tbody tr")).find((r) => /Calbright/.test(r.textContent));
-  check("9j: the printed name and its NC only chip stay two words",
-    !!pRow && /Calbright\s+NC only/.test(pRow.textContent) && !/CalbrightNC only/.test(pRow.textContent));
+  check("9j: the printed row names the institution and carries no NC only chip",
+    !!pRow && /Calbright/.test(pRow.textContent) && !/NC only/.test(pd.body.textContent) &&
+    /North Orange Continuing Ed\./.test(pd.body.textContent) && !/\bNOCE\b|SD Cont\. Ed/.test(pd.body.textContent));
 }
 {
   // THE CSV (S300): Demonstrated is what the measures show, the minimum

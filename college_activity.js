@@ -236,8 +236,12 @@
         // Blue for gold, like the other dash tables' total rows (Sam, 2026-12-16).
         const sc = standingCounts(filteredData);
         const standingTotal = TOTAL_PARTS.map(k => sc[k.key] + ' ' + k.short).join('<br>');
+        // The hover on the count under the star column: how many of the colleges shown are at three, two and one.
+        const goalsTotalTitle = !hasJst ? '' : ' title="' + escAttr(GOAL_COUNT_OPTIONS.filter(o => o.n > 0)
+          .map(o => filteredData.filter(r => goalsMet(r).count === o.n).length + ' at ' + o.words).join(', ')
+          + ', for the colleges shown') + '"';
         totalsRow.innerHTML = `<tr style="background:var(--lib-head-bg);">
-          <td style="${s}text-align:center;" colspan="2">
+          <td class="ca-goal-stars-total" style="${s}text-align:center;" colspan="2"${goalsTotalTitle}>
             <span style="font-size:0.63rem;color:var(--seal-blue-text);font-weight:700;">${filteredData.length}</span>
           </td>
           <td style="${s}text-align:left;color:var(--seal-blue-text);">Totals <span class="ca-total-colleges" style="font-size:0.6rem;font-weight:400;color:${MUTED};">${filteredData.length} colleges</span></td>
@@ -381,6 +385,76 @@
         });
         return n;
       }
+      // Goal stars (2026-12-16, asked for so colleges can see who has made good progress on all three Veteran
+      // Sprint goals and want to compete). One star per goal a college has met, each read by the predicate the
+      // page already had:
+      //   Goal 1  jst        the Veteran Star, row.vstar: JSTs uploaded for GOAL_JST_BAR% of reported veterans
+      //   Goal 2  course     defaultCreditStanding(row) === 'course', the filter's "Course only: Goal 2 met"
+      //   Goal 3  delivered  creditDelivered(row) >= GOAL_DELIVERED_BAR
+      // Credit delivered is MAP's transcribed units over MAP's eligible units, from the same nightly row as the
+      // Applied rate (map_dash_student_totals_daily; map_transcribed_units and map_eligible_units, baked in by
+      // excel_to_dashboard.py). A goal with no reading is "not measured" (null): it is never met and never counted
+      // as missed. The stars are drawn only when JST data is loaded; without it the column keeps its older star.
+      const GOAL_JST_BAR = 75;
+      const GOAL_DELIVERED_BAR = 25;
+      function creditDelivered(row) {
+        const e = row.map_eligible_units, t = row.map_transcribed_units;
+        if (typeof e !== 'number' || !(e > 0) || typeof t !== 'number' || t < 0) return null;
+        return t / e * 100;
+      }
+      const GOALS = [
+        { key: 'jst', met: 'JSTs uploaded', want: 'JSTs uploaded for ' + GOAL_JST_BAR + '% of reported veterans', column: 'Goal 1 JSTs uploaded',
+          now: row => (row.vets > 0 ? (row.jst_rate || 0) + '%' : '') },
+        { key: 'course', met: 'course credit only', want: 'course credit only as the default for basic training', column: 'Goal 2 course credit only',
+          now: row => STANDING_LABEL[defaultCreditStanding(row)].toLowerCase() },
+        { key: 'delivered', met: 'credit delivered ' + GOAL_DELIVERED_BAR + '% or more', want: 'credit delivered ' + GOAL_DELIVERED_BAR + '% or more',
+          column: 'Goal 3 credit delivered', now: row => Math.floor(creditDelivered(row)) + '%' }
+      ];
+      GOALS.forEach((g, i) => { g.option = 'Goal ' + (i + 1) + ' met: ' + g.want; });
+      function goalsMet(row) {
+        const standing = defaultCreditStanding(row), cd = creditDelivered(row);
+        const m = { jst: !!row.vstar, course: standing === 'unknown' ? null : standing === 'course', delivered: cd == null ? null : cd >= GOAL_DELIVERED_BAR };
+        m.count = GOALS.filter(g => m[g.key] === true).length;
+        return m;
+      }
+      // The cell's words, for the hover and for a screen reader: what is met, what is not yet (with where the
+      // college is now), and what has no reading.
+      function goalWords(row) {
+        const m = goalsMet(row);
+        const met = GOALS.filter(g => m[g.key] === true).map(g => g.met);
+        const notYet = GOALS.filter(g => m[g.key] === false).map(g => { const now = g.now(row); return g.want + (now ? ' (now ' + now + ')' : ''); });
+        const unread = GOALS.filter(g => m[g.key] == null).map(g => g.met);
+        return m.count + ' of ' + GOALS.length + ' Veteran Sprint goals met' + (met.length ? ': ' + met.join('; ') : '') + '.'
+          + (notYet.length ? ' Not yet: ' + notYet.join('; ') + '.' : '')
+          + (unread.length ? ' Not measured: ' + unread.join('; ') + '.' : '');
+      }
+      const GOAL_STARS_HEAD = 'Veteran Sprint goals met, one star for each. ' + GOALS.map((g, i) => 'Goal ' + (i + 1) + ': ' + g.want + '.').join(' ');
+      const GOAL_STARS_LEGEND = 'One star for each Veteran Sprint goal a college has met. ' + GOALS.map((g, i) => 'Goal ' + (i + 1) + ': ' + g.want + '.').join(' ')
+        + ' Credit delivered is the units a college has transcribed, out of the units MAP counts its students as eligible for.';
+      const SR_ONLY = 'display:inline-block;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;vertical-align:top;';
+      // One star mark per goal met, the column's own mark. The stars may wrap inside the cell, so three never
+      // widen the table. With none met the cell is empty to the eye and still says so in words.
+      function goalStarsCell(row) {
+        const n = goalsMet(row).count, words = escAttr(goalWords(row));
+        const stars = Array(n).fill('<span aria-hidden="true">&#11088;</span>').join('');
+        return '<td class="ca-goal-stars-cell" data-goals="' + n + '" title="' + words + '" style="padding:0.2rem 0.2rem;text-align:center;font-size:0.6rem;line-height:1.2;white-space:nowrap;">'
+          + '<span class="ca-goal-stars" role="img" aria-label="' + words + '"' + (n ? '' : ' style="' + SR_ONLY + '"') + '>' + stars + '</span></td>';
+      }
+      const GOAL_COUNT_OPTIONS = [
+        { key: 'n3', n: 3, label: 'All three goals', words: 'three goals' },
+        { key: 'n2', n: 2, label: 'Two goals', words: 'two' },
+        { key: 'n1', n: 1, label: 'One goal', words: 'one' },
+        { key: 'n0', n: 0, label: 'No goals yet' }
+      ];
+      function goalFilterMatch(row, key) {
+        const m = goalsMet(row);
+        const byCount = GOAL_COUNT_OPTIONS.find(o => o.key === key);
+        return byCount ? m.count === byCount.n : m[key] === true;
+      }
+      const GOAL_FILTER_LABEL = {};
+      GOAL_COUNT_OPTIONS.forEach(o => { GOAL_FILTER_LABEL[o.key] = o.label; });
+      GOALS.forEach((g, i) => { GOAL_FILTER_LABEL[g.key] = 'Goal ' + (i + 1) + ' met'; });
+
       // Words for the export and the hover: the same text the cell draws, in full.
       function defaultCreditWords(row) {
         const st = defaultCreditState(row);
@@ -460,6 +534,28 @@
         NEXT_STEPS.filter(k => counts[k.key] > 0).forEach(k => add(k.key, k.label + ' (' + counts[k.key] + ')'));
         nextStepFilter.value = '';
       }
+      // The Goals met filter, drawn like the others: by the number of goals met, then one option per goal, each
+      // with its count from the data. The first option clears it; nothing is stored, so a visit starts there. A
+      // page built before 2026-12-16 has no such select, so it is made here. Without JST data there are no goal
+      // stars and no filter.
+      let goalsFilter = document.getElementById('caGoalsFilter');
+      if (!hasJst) { if (goalsFilter) goalsFilter.style.display = 'none'; goalsFilter = null; }
+      else if (!goalsFilter && (nextStepFilter || defaultCreditFilter || disciplineFilter)) {
+        goalsFilter = document.createElement('select');
+        goalsFilter.id = 'caGoalsFilter';
+        goalsFilter.style.cssText = disciplineFilter.style.cssText;
+        (nextStepFilter || defaultCreditFilter || disciplineFilter).insertAdjacentElement('afterend', goalsFilter);
+      }
+      if (goalsFilter) {
+        goalsFilter.setAttribute('aria-label', 'Filter by Veteran Sprint goals met');
+        goalsFilter.textContent = '';
+        const add = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; goalsFilter.appendChild(o); };
+        const count = key => allData.filter(r => goalFilterMatch(r, key)).length;
+        add('', 'Goals met: all colleges');
+        GOAL_COUNT_OPTIONS.forEach(o => add(o.key, o.label + ' (' + count(o.key) + ')'));
+        GOALS.forEach(g => add(g.key, g.option + ' (' + count(g.key) + ')'));
+        goalsFilter.value = '';
+      }
       // The underlined words that filtered by standing from 2026-12-10 to 2026-12-16 are gone (Sam, 2026-12-16:
       // "filter is still showing up for no default credit with no way to clear it. shouldn't be there"). A page
       // built before that day still carries #caNoDefaultChip in its markup: it is removed here, with the row
@@ -508,9 +604,8 @@
           const brc = bc(row.trans_rate);
           const ev = getExhibitVals(row);
 
-          const star = isStar(row)
-            ? '<span title="' + (hasJst ? 'Veteran Star — JST ≥ 75% of reported veterans (Vets)' : 'MAP Star College (≥1 criterion)') + '">&#11088;</span>'
-            : '';
+          // With JST data the star cell is goalStarsCell; this is the older star, kept for a page without it.
+          const star = isStar(row) ? '<span title="MAP Star College (≥1 criterion)">&#11088;</span>' : '';
           const vetsJstTd = hasJst
             ? `<td style="padding:0.2rem 0.3rem;font-size:0.67rem;text-align:right;white-space:nowrap;">${vetsJstCell(row)}</td>`
             : '';
@@ -531,7 +626,7 @@
             <td style="padding:0.2rem 0.3rem;text-align:center;font-size:0.6rem;">
               <span style="color:${tc};font-weight:700;border:1px solid ${tc};border-radius:2px;padding:0.02rem 0.2rem;font-size:0.55rem;text-transform:uppercase;letter-spacing:0.3px;">${row.tier}</span>
             </td>
-            <td style="padding:0.2rem 0.2rem;text-align:center;font-size:0.7rem;">${star}</td>
+            ${hasJst ? goalStarsCell(row) : `<td style="padding:0.2rem 0.2rem;text-align:center;font-size:0.7rem;">${star}</td>`}
             <td style="padding:0.2rem 0.3rem;font-size:0.68rem;color:${nc};white-space:nowrap;">${row.college}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtN(row.students)}</td>
             ${vetsJstTd}
@@ -570,6 +665,7 @@
         const disc = disciplineFilter.value;
         const standing = defaultCreditFilter ? defaultCreditFilter.value : '';
         const step = nextStepFilter ? nextStepFilter.value : '';
+        const goal = goalsFilter ? goalsFilter.value : '';
 
         // With no sort on, the rows keep the data's own order (the third click on a header).
         filteredData = allData.filter(row => {
@@ -582,6 +678,7 @@
           }
           if (standing && defaultCreditStanding(row) !== standing) return false;
           if (step && nextStep(row) !== step) return false;
+          if (goal && !goalFilterMatch(row, goal)) return false;
           return true;
         });
 
@@ -595,8 +692,9 @@
               va = defaultCreditRank(a);
               vb = defaultCreditRank(b);
             } else if (sortKey === 'vstar') {
-              va = isStar(a) ? 1 : 0;
-              vb = isStar(b) ? 1 : 0;
+              // The number of goals met; without JST data, the older star.
+              va = hasJst ? goalsMet(a).count : (isStar(a) ? 1 : 0);
+              vb = hasJst ? goalsMet(b).count : (isStar(b) ? 1 : 0);
             } else if (disc && (sortKey === 'exhibits' || sortKey === 'credit_recs' || sortKey === 'disciplines')) {
               const aev = getExhibitVals(a), bev = getExhibitVals(b);
               va = sortKey === 'disciplines' ? aev.disciplines : aev[sortKey];
@@ -633,6 +731,8 @@
         const step = nextStepFilter ? nextStepFilter.value : '';
         if (standing) parts.push(STANDING_LABEL[standing].replace(/[^a-zA-Z0-9]+/g, '_'));
         if (step) parts.push(NEXT_STEP_LABEL[step].replace(/[^a-zA-Z0-9]+/g, '_'));
+        const goal = goalsFilter ? goalsFilter.value : '';
+        if (goal) parts.push(GOAL_FILTER_LABEL[goal].replace(/[^a-zA-Z0-9]+/g, '_'));
         if (parts.length === 1) parts.push('All_Colleges');
         return parts.join('_') + '.' + ext;
       }
@@ -656,6 +756,12 @@
         setTimeout(() => { toast.style.opacity = '0'; }, 3500);
       }
 
+      function goalExport(r) {
+        const m = goalsMet(r), cd = creditDelivered(r), out = { 'Goals met': m.count };
+        GOALS.forEach(g => { out[g.column] = m[g.key] === true ? 'Yes' : ''; });
+        out['Credit delivered %'] = cd == null ? '' : Math.round(cd * 10) / 10;
+        return out;
+      }
       function exportData(format) {
         const disc = disciplineFilter.value;
         const rows = filteredData.map(r => {
@@ -664,6 +770,7 @@
             Tier: r.tier, College: r.college, District: r.district,
             Students: r.students,
             ...(hasJst ? { Vets: r.vets, JST: r.jst, 'JST %': r.jst_rate, 'Veteran Star': r.vstar ? 'Yes' : '' } : {}),
+            ...(hasJst ? goalExport(r) : {}),
             'Default military credit': defaultCreditWords(r),
             'Default credit standing': STANDING_LABEL[defaultCreditStanding(r)],
             'Working Adults': r.working_adults,
@@ -730,6 +837,7 @@
       disciplineFilter.addEventListener('change', applyFilters);
       if (defaultCreditFilter) defaultCreditFilter.addEventListener('change', applyFilters);
       if (nextStepFilter) nextStepFilter.addEventListener('change', applyFilters);
+      if (goalsFilter) goalsFilter.addEventListener('change', applyFilters);
       exportExcelBtn.addEventListener('click', () => exportData('excel'));
 
       // Every column sorts (Sam, 2026-12-16), and a sort only sorts: it sets sortKey and sortAsc and redraws, and
@@ -785,6 +893,13 @@
       // The Vets/JST column + Veteran-Star legend depend on veteran_jst.json
       // being published. Until it is, hide the column header and restore the
       // criteria-star legend text (the data rows already skip the cell).
+      if (hasJst) {
+        // The star column's hover and the legend explain the three stars, with each bar read from its constant.
+        const starHead = document.querySelector('#collegeActivityTable thead th[data-sort="vstar"]');
+        if (starHead) { starHead.title = GOAL_STARS_HEAD; starHead.setAttribute('scope', 'col'); }
+        const legend = document.getElementById('caStarLegend');
+        if (legend) legend.textContent = GOAL_STARS_LEGEND;
+      }
       if (!hasJst) {
         const vetsJstHeader = document.getElementById('caVetsJstHeader');
         if (vetsJstHeader) vetsJstHeader.style.display = 'none';
