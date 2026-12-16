@@ -286,3 +286,46 @@ date. `hunt-programs-unlanded-census-wave` (Santa Rosa's 8 tied rereads) and `hu
 `kb/receipts/cpl_memory/2026-12-16_s821nc.json`). The queue lock is released at the end.
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 09:12-09:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (1 updated).
+
+**The 10:12Z firing (2:12 AM PT, Dec 16).** One session, no worker agents. Queue lock `night 2026-12-16T10:12Z`. No
+session was live: the 09:12Z firing's section merged at 09:33Z and its lock was released; no run was in flight and no
+open PR was updated after 02:11Z. `main` was green (JS tests 49765159459). COBIx's newest note on issue #3358 is still
+Dec 11's. Open PRs at the start: #4893 and #4726, parked drafts, as the earlier firings left them.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+08:20Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z and the queue offers no trial or index, so none ran.
+
+**Clovis's outcomes never loaded, and the reader fix that frees them (the firing's one finding, #4913).** The due
+hunt row `hunt-courses-sjcc-clovis-outline-leads` said full read 48546903287 (Dec 10) had a result nobody read. It
+finished that day (success, 428 courses, both parts complete) on `claude/slo-clovis_community` and was never loaded:
+it filed objectives on 2 of 428, so the standing test's checks 4 and 11 refuse the load. Clovis Community College
+holds 0 rows in `course_outcomes` (live read, 10:16Z). The page prints `Objectives: In the process of completing this
+course, students will:` on one line, and the reader takes a heading alone on its line. The S801 blocker said the fix
+could not be built from a cloud session; the trial's five filed pages show the heading, so it could.
+- #4913 (`claude/slo-clovis-s821n`, low-risk, marked ready): `host_objectives_inline_head` in
+  `kb/_course_outcomes_read.py`, for clovis.curriqunet.com alone, after the base parse, in the read and in a reparse.
+  Only Clovis's parser fingerprint moves (base, San Jose City, Citrus, Chaffey and Sierra measured the same before
+  and after). The trial reparses to 1, 9, 12, 4 and 12 objectives (ACCTG 19, COMM 10, ETHNST 32, HOSP 20, OTA 1), each
+  count read off the filed page. The standing test gains a Clovis check: 29 of 29. The index the reread needs
+  (`index_48544664327.json`) comes with it.
+- The Dec 10 read holds no page text, so it cannot be parsed again; it stays on its branch and is not loaded.
+- **NEXT (the Dec 17 UTC full read, first firing):** once #4913 is on `main`, a new `claude/slo-<slug>` branch with
+  `kb/course_outcomes/.run`: `index=kb/course_outline_index/index_48544664327.json`, `slugs=clovis_community`,
+  `parts=2` and a `run=` line; then the standing test, a dry run and one load of both kinds. The helper still prints
+  *skip: the census found no course outline system* for Clovis, so the trigger is written by hand, as S788n did.
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-sjcc-clovis-outline-leads` (updated) | the Dec 10 read was never loaded (0 rows live); reader fix #4913; reread and load owed; frees 428 courses | The CPL queue | Dec 17 |
+
+**Not worked, and where it sits.** 167 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 227 rows); this firing worked the one above and moved its
+date. Steps 6 to 10 are as the 07:12Z firing recorded them.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end for the merge
+workflow: #4913 (low-risk, ready) and this section's PR. Branches: `claude/slo-clovis-s821n`,
+`claude/relaxed-pasteur-kjzdd1`. Memory row: `f-clovis-objectives-heading-carries-its-lead-in-s821n` (receipt
+`kb/receipts/cpl_memory/2026-12-16_s821nd.json`). The queue lock is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 10:12-10:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (#4913 ready, low-risk). Waiting on COBIx: none. Hunt rows added: 0 (1 updated).
