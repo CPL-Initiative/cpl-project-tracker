@@ -494,8 +494,17 @@ STATE_SCORE["ai-checked"] = _ai_checked_weight()
 BULK_CONFIRM_MINUTE = "2026-11-24T12:46"
 
 
-def _load_receipts(courses, singletons, curation, memberships, list_doc):
-    """{card_id: {"class": "human"|"ai", "source": str, "value": discipline}}; absent files read as no receipts."""
+# The all-cards confirm by common subject (ruling, Dec 16, 8:59 AM PT: "a confirm with 'batch 1 only' counts as a full
+# human confirm, but a confirm with 'all cards' gets partial credit at 0.75 weight, like the Nov 24 bulk confirm").
+# The Courses List writes an all-cards confirm as its own kb_curation field, so the row itself says which it is; the
+# daily sync folds those rows into the overlay's _bulk_confirms (kb/_apply_curation.py). A batch-1 confirm is a plain
+# `discipline` row and reads curated through the overlay, as any person's save does.
+BULK_CONFIRM_FIELD = "discipline_bulk_confirm"
+BULK_CONFIRMS_KEY = "_bulk_confirms"
+
+
+def _load_receipts(courses, singletons, curation, memberships, list_doc, bulk_confirms=None):
+    """{card_id: {"class": "human"|"ai"|"bulk", "source": str, "value": discipline}}; absent files read as no receipts."""
     import glob as _glob
     try:
         from _alias_canon import alternate_to_canonical
@@ -544,6 +553,20 @@ def _load_receipts(courses, singletons, curation, memberships, list_doc):
                     # Depends on at least one Nov 24 bulk filing: partial credit (ruling, Dec 16).
                     add(cid, "bulk", "Nov 24 bulk confirm by subject code (partial credit), all %d member codes" % len(codes),
                         rec["discipline"])
+    # 1b. the all-cards confirms by common subject: partial credit, and only for the value the card still carries.
+    # A stored id that is no longer a card resolves through the one applied chain before it is compared (Rule 7):
+    # kb/_disciplines_to_confirm.py current_map imports the one resolver, so nothing is restated here.
+    if bulk_confirms:
+        try:
+            from _disciplines_to_confirm import current_map
+            _now = current_map(bulk_confirms, courses)
+        except Exception:  # pragma: no cover
+            _now = {}
+        for old, b in sorted(bulk_confirms.items()):
+            cid = _now.get(old, old)
+            rec = courses.get(cid) or {}
+            if isinstance(b, dict) and rec.get("discipline") and uncurated(cid) and canon(rec["discipline"]) == canon(b.get("discipline")):
+                add(cid, "bulk", "all-cards confirm by common subject (partial credit), saved %s" % str(b.get("at") or "")[:10], rec["discipline"])
     # 2. per-discipline seed confirms: the receipt lists the card and the card still carries that stamp.
     for f in sorted(_glob.glob(os.path.join(HERE, SEED_CONFIRM_GLOB))):
         try:
@@ -1636,7 +1659,7 @@ def audit(use_receipts=True, with_before=True):
         list_doc = None
     list_counts = _list_member_counts(list_doc, curation)
     # The curation receipts beside the overlay (see _load_receipts).
-    receipts = _load_receipts(courses, singletons, curation, memberships, list_doc)
+    receipts = _load_receipts(courses, singletons, curation, memberships, list_doc, curation_blob.get(BULK_CONFIRMS_KEY))
 
     # The cards whose member courses carry a description (S811): blank_description counts a card only when none does.
     try:
