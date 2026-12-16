@@ -63,5 +63,6 @@ Nothing goes quiet (Sam, Dec 2, 3:31 AM PT, relayed by COBIx): any wait has a vi
 - [ ] **Receipts vs live coverage:** for every college a receipt calls done, compare to the live Active-program gap. List the colleges where the gap is above zero.
 - [ ] **Holds and queue rows:** any with a past date and no outcome, or contradicted by loaded data.
 - [ ] **Tests that pin the old answer:** any fixture or live-data test that would fail if the fix landed.
+- [ ] **A hunt row on `main` is never rewritten (Sam, 2026-12-16):** a changed exit test, scope or owner is a new row (`kb/hunt_rows.py add --replaces`) or a recorded fold; `tests/hunt_rows_no_rewrite_test.py` fails a pull request that edits `leaves_when`, `frees` or `owner` in place. Recheck dates and notes change freely.
 - [ ] **Quiet blockers:** any wait or hold with no hunt row, or a hunt row past its recheck date (Sam, Dec 2, 4:46 AM PT).
 - [ ] Report findings only, with 2 or 3 examples each, to COBIx. No PRs from the sweep itself.
