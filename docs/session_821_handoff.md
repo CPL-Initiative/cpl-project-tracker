@@ -8,10 +8,10 @@ tags: [handoff, session-821]
 
 You are Session 821, **SkyPhalarope**. S820 (SkyAvocet, Sam driving, cloud, one session) turned `main` green twice
 after the pair re-point applied, set three listings' issuing agency back, and carried nine saved common subjects to
-the re-point's new titles. This is a **FULL** Rule 9 checkpoint, fired by the commit count once S819's handoff merged
-(context at 04:00Z: 235,882 tokens left).
+the re-point's new titles. This is a **FULL** Rule 9 checkpoint, the second of the session, fired by the context WARN line
+(109,125 tokens left at 05:26Z); the first ran at 04:00Z on the commit count.
 
-Spend: not available; 2026-12-16T00:05Z to 2026-12-16T04:40Z. (The start time is approximate.)
+Spend: not available; 2026-12-16T00:05Z to 2026-12-16T05:45Z. (The start time is approximate.)
 
 **Refreshed:** the lint (0, and `--apply`), the lane (1: `cer-procedures`, the pair paragraph rewritten as current
 truth, the old one verbatim in `roadmap_archive_10`), lessons (4: `exhibit_canonicalization_lessons`, *S820*), the
@@ -36,23 +36,21 @@ tab (7), no M-ID re-mint ran; the §11 rows, no lane changed state; the decision
 3. **Work order (Sam, 2026-11-20):** collection first, data waves before fixes, a fix ahead of a wave only when it
    blocks it (`r-collection-first-sam-2026-11-20`); collection fixes ranked by the M-ID cards they unblock
    (`r-collect-for-mids-work-order-sam-2026-11-20`). Sam's and the team's direct asks go first.
-4. **Merge order now** (states read at 04:05Z; `main` green since 03:29Z on `5102fef6`):
-   - [CPL-Initiative/cpl-project-tracker#4889](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4889), the
-     Taft program outcomes: COBIx carry-over No blockers on `d6333a5e`; merges on a green `test`, then S819 runs the
-     load and one live SELECT (expected: 56 rows, 236 outcomes, Art History 31290 at 5).
-   - [CPL-Initiative/cpl-project-tracker#4894](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4894), count
-     labels (303 of the 392 set aside): COBIx carry-over No blockers on `a087b537`; merges on a green `test`.
-   - [CPL-Initiative/cpl-project-tracker#4892](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4892), the 46
-     inventory-only programs: COBIx carry-over on `1471df08`, but GitHub read it `dirty` at 04:05Z; its writer merges
-     `main` once.
-   - [CPL-Initiative/cpl-project-tracker#4900](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4900), the
-     nine-subject carry's receipt (S820, low-risk, one new file).
+4. **Merge order now** (read at 05:27Z). **`main` is red**: the gap census first counted second COCI listings (18)
+   on Dec 16, after #4894, and five checks expect no duplicate count.
+   - [CPL-Initiative/cpl-project-tracker#4904](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4904)
+     (`fixes-main`, S820, branch `claude/fixes-main-offered-words-s820`): a draft until `test` is green, then mark it
+     ready (`gh api -X POST repos/CPL-Initiative/cpl-project-tracker/pulls/4904/ccr/ready_for_review`). Low-risk.
+     If its lints still fail on `commons_data_status_build_test` (14), read the note under Priority work 1.
+   - [CPL-Initiative/cpl-project-tracker#4899](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4899), the
+     446 staged records (S819's, a draft, COBIx cleared `02f37341`): waits on #4904.
    - [CPL-Initiative/cpl-project-tracker#4893](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4893), the
-     content re-mint dry run: a draft by design, `test` red on `db37379d`; no apply.
+     content re-mint dry run: a parked draft with questions for Sam and COBIx; no apply.
    - This checkpoint's PR. #4726 stays a draft by decision.
-   **One writer per branch:** S819 (SkyYellowlegs) and its workers write #4889, #4892, #4893 and #4894 through merge,
-   load and live check. Read them and report; never push to them. Merged this run from S819: #4887 (its checkpoint) and
-   #4891 (the College of the Canyons and Taft course outline hand-overs, recheck Dec 22).
+   **One writer per branch:** S819 (SkyYellowlegs) writes #4899 and #4893. Read them and report; never push to them.
+   **Merged and live this run:** #4887, #4891, #4894 (count labels), #4889 (Taft: live SELECT 56 rows, 236 outcomes,
+   Art History at 5; on the receipt through #4902), #4892 (the 46 inventory-only programs: live SELECT 46 rows at 11
+   colleges, 33 public), #4900, #4901.
 
 ## Shipped
 
@@ -64,9 +62,11 @@ tab (7), no M-ID re-mint ran; the §11 rows, no lane changed state; the decision
   compares spellings with spaces collapsed. `main` green at 03:29Z.
 - **#4898** (merged; COBIx No blockers on `cdeebf97`): a cert-based twin keeps its listing's issuing agency; three
   listings set back; `pair_undo.json` updated to match.
-- **#4900** (open): the receipt for 18 `kb_curation` rows, live since 03:53Z, cohort `pair-subject-carry-s820@bot`.
+- **#4900** (merged): the receipt for 18 `kb_curation` rows, live since 03:53Z, cohort `pair-subject-carry-s820@bot`.
+- **#4904** (open, `fixes-main`): the Programs card's method sentence names both flagged counts (not in catalog and
+  duplicate in COCI), and five checks count the duplicates.
 - **Taft 234 against 236, answered:** 236 staged; 2 Art History (31290) outcomes are already on its row, so 234 are
-  new. Nothing was dropped. The live SELECT is still owed after #4889 loads.
+  new. Nothing was dropped. The live SELECT after the load read 236 (S819, 04:44Z).
 
 ## Decisions and rulings this run (each has a `cpl_memory` row)
 
@@ -93,8 +93,12 @@ tab (7), no M-ID re-mint ran; the §11 rows, no lane changed state; the decision
 
 ## Priority work (from the lanes' NEXT lines)
 
-1. **See the open PRs through** (merge order above): the Taft load's live SELECT on its receipt; #4892 off `dirty`;
-   #4900 merged. Ask S819 (`list_sessions`) before touching anything it writes.
+1. **Turn `main` green:** see #4904 through. One open point: `python3 kb/_build_commons_data_status.py --check`
+   reads the committed `kb/status/commons_data.json` as stale in a cloud session even right after main rebuilds it
+   (measured at `4cc5f8da`: a local build writes *Sam* in two strings where main's build writes *ruling*, and nothing
+   else differs but `written_at`). If CI is red on that check too, find the step in main's rebuild that rewrites the
+   name and make the check use it; if CI is green, it is a local difference and needs a line in `troubleshooting`.
+   Then #4899 and the S819 follow-ups.
 2. **cer-procedures, the source fix:** in `apply_rows` (`kb/exhibit_repoint.py`), a re-point that empties a canonical
    retires it with its ledger line, and one that creates a twin carries the title's saved common subject. Then
    COBIx's note on #4884: the two held rows join the nightly subject-fill and hunt list with a recheck date.
@@ -123,6 +127,8 @@ tab (7), no M-ID re-mint ran; the §11 rows, no lane changed state; the decision
 ## Patterns and safety
 
 - After any apply, run every test that reads a file it wrote; a lint shard stops at its first failing step.
+- When a census or a load writes a field for the first time, run every test that reads that status file: five
+  checks went red when `duplicate_in_coci` first appeared.
 - A retire is three files together; a person's save keyed by a title needs carrying when the title changes.
 - The SQL guard refuses a write whose text holds a banned word even inside a function name; write the statement
   without it, never route around a denial.
@@ -131,8 +137,8 @@ tab (7), no M-ID re-mint ran; the §11 rows, no lane changed state; the decision
 
 ## Let go at sign-off
 
-S820 holds a PR subscription to #4900 and one check-in (`trig_01UgKdTJdJ63pq4CaBQVWF9f`, 04:19Z); it drops both at
-sign-off and holds no artifact watch. While Sam keeps the session open it keeps watching the open PRs.
+S820 holds a PR subscription to #4904 and one check-in (`trig_01LpXbRenpnGBf2ok3tTzShp`, 05:10Z, fired); it drops
+them at sign-off and holds no artifact watch. While Sam keeps the session open it sees #4904 through.
 
 Next moniker: **SkyPhalarope**.
 
