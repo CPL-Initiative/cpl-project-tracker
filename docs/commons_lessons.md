@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -931,3 +931,25 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   and short ranges, never a whole read (`p-worker-whole-read-of-giant-file-s813`).
 - Noticed, not fixed: a body row shows around the sticky Total row on the Discipline card; `kb/_test_light_theme.py`
   fails 3 checks on main.
+
+## S819 SkyYellowlegs (2026-12-16): credit by scope, a rescore with no card down, and a CI limit that blocks a cleared PR
+
+- **The scope of a person's confirm is the row's own `field` (Sam, 8:59 AM PT).** A confirm of batch 1 writes
+  `discipline`, full credit; a confirm of all cards under a common subject writes `discipline_bulk_confirm`, scored at
+  the partial-credit setting in `kb/status/confidence_settings.json`, as the Nov 24 bulk confirm was. No schema change
+  was needed, and every reader that counts a person's confirm must now read both names (COBIx's note for #4893's
+  apply guard, `kb/_alignment_remint_apply.py` `person_n`).
+- **A rescore is checked by what fell, not only by what rose.** #4920 set `AI_CHECKED_WEIGHT_DEFAULT` to 0.75: cards
+  at 85 or higher went from 4,322 to 9,204 and no card went down. A figure Sam quoted (121 of 145; 5,107) did not
+  reproduce (a worker read 120 and 5,226); the difference is recorded, not explained.
+- **A CI time limit can hold a cleared PR with no failing test.** #4924 carried COBIx's No blockers, but its `fast`
+  job ran into `timeout-minutes` 30 (its jsdom tests take about 23 minutes), so `test` never went green. #4927 raises it
+  to 45; the lasting fix is `scripts/ci_fast_select.py` choosing full mode once a selection is large.
+- **A wide window is its own layout.** The public Library hero (#4926) failed only past the 1320px page, where the left
+  gutter grows: a cap that holds the gutter inside it leaves the caption about 130px at 2,170px. Measure at 901, 1011,
+  1517 and 2170 px before calling a hero fixed.
+- **Match on the id the source system owns, then the name.** The funding rows (#4924) now read MAP's institution id
+  first; the name stays the fallback. A lookup by shown name (Sierra's funding note) still misses the nine colleges
+  with a display alias.
+- Not run in the sandbox: `npm run a11y` for #4920, #4923 and #4926 (the browser closes); the Commons cards behind
+  sign-in were not seen.
