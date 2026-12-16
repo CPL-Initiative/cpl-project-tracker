@@ -1,4 +1,4 @@
-{"schema":1,"college":"West Los Angeles College","slug":"west_los_angeles","basis":"live","census_at":"2026-12-16 06:57Z","correction_rules":false,"programs":[
+{"schema":1,"college":"West Los Angeles College","slug":"west_los_angeles","basis":"live","census_at":"2026-12-16 07:12Z","correction_rules":false,"programs":[
 {"cn":"19434","title":"Liberal Arts & Science Math, Sciences & Computer Science","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"19432","title":"Liberal Arts & Sciences Behavioral & Social Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"39510","title":"21st Century Employability Skills: Empathy and Adaptability","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
