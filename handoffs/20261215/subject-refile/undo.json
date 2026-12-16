@@ -1,0 +1,336 @@
+{
+ "_what": "Undo of refile.json. Every staged row is a new college-level decision (none of these keys has a college save today), so deleting the staged rows restores the exact prior values below.",
+ "_cohort": "subjects-refile-20261215@bot",
+ "rows": [
+  {
+   "key": "SUBJ:allan_hancock|PE|credit",
+   "field": "subject_decision",
+   "college": "Allan Hancock College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:antelope_valley|CA|credit",
+   "field": "subject_decision",
+   "college": "Antelope Valley College",
+   "local_code": "CA",
+   "staged_common": "ITIS",
+   "restore_common": null,
+   "restore_source": "none: CA is in the subject map's deliberately-unmapped list, so the statewide CA filing (CULN) does not reach it",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:ca_ada|P.E.|credit",
+   "field": "subject_decision",
+   "college": "Cañada College",
+   "local_code": "P.E.",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|PE|credit",
+   "field": "subject_decision",
+   "college": "City College of San Francisco",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:clovis_community|PE|credit",
+   "field": "subject_decision",
+   "college": "Clovis Community College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:coalinga|PE|credit",
+   "field": "subject_decision",
+   "college": "Coalinga College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:coastline_community|PE|credit",
+   "field": "subject_decision",
+   "college": "Coastline Community College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:college_of_marin|PE|credit",
+   "field": "subject_decision",
+   "college": "College of Marin",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:college_of_san_mateo|P.E.|credit",
+   "field": "subject_decision",
+   "college": "College of San Mateo",
+   "local_code": "P.E.",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:college_of_the_redwoods|PE|credit",
+   "field": "subject_decision",
+   "college": "College of the Redwoods",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:compton|PE|credit",
+   "field": "subject_decision",
+   "college": "Compton College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:contra_costa|PE|credit",
+   "field": "subject_decision",
+   "college": "Contra Costa College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:copper_mountain|PE|credit",
+   "field": "subject_decision",
+   "college": "Copper Mountain College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:de_anza|PE|credit",
+   "field": "subject_decision",
+   "college": "De Anza College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:el_camino|PE|credit",
+   "field": "subject_decision",
+   "college": "El Camino College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:fresno_city|PE|credit",
+   "field": "subject_decision",
+   "college": "Fresno City College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:fullerton|PE|credit",
+   "field": "subject_decision",
+   "college": "Fullerton College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:glendale_community|PE|credit",
+   "field": "subject_decision",
+   "college": "Glendale Community College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:golden_west|PE|credit",
+   "field": "subject_decision",
+   "college": "Golden West College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:grossmont|PE|credit",
+   "field": "subject_decision",
+   "college": "Grossmont College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:lassen|PE|credit",
+   "field": "subject_decision",
+   "college": "Lassen College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:lemoore|PE|credit",
+   "field": "subject_decision",
+   "college": "Lemoore College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:madera|PE|credit",
+   "field": "subject_decision",
+   "college": "Madera College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:madera|PLS|credit",
+   "field": "subject_decision",
+   "college": "Madera College",
+   "local_code": "PLS",
+   "staged_common": "HORT",
+   "restore_common": "LEGL",
+   "restore_source": "statewide filing _SUBJ_DISC::PLS (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:modesto_junior|PLSC|credit",
+   "field": "subject_decision",
+   "college": "Modesto Junior College",
+   "local_code": "PLSC",
+   "staged_common": "HORT",
+   "restore_common": "POLS",
+   "restore_source": "statewide filing _SUBJ_DISC::PLSC (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:mt_san_jacinto|PE|credit",
+   "field": "subject_decision",
+   "college": "Mt. San Jacinto College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:ohlone|PE|credit",
+   "field": "subject_decision",
+   "college": "Ohlone College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:oxnard|PE|credit",
+   "field": "subject_decision",
+   "college": "Oxnard College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:reedley|PE|credit",
+   "field": "subject_decision",
+   "college": "Reedley College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|PE|credit",
+   "field": "subject_decision",
+   "college": "Santa Barbara City College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:shasta|PE|credit",
+   "field": "subject_decision",
+   "college": "Shasta College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:skyline|P.E.|credit",
+   "field": "subject_decision",
+   "college": "Skyline College",
+   "local_code": "P.E.",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  },
+  {
+   "key": "SUBJ:woodland_community|PE|credit",
+   "field": "subject_decision",
+   "college": "Woodland Community College",
+   "local_code": "PE",
+   "staged_common": "KINE",
+   "restore_common": "PEDS",
+   "restore_source": "statewide filing _SUBJ_DISC::PE (a reviewer, 2026-11-24)",
+   "action": "delete the staged row (reviewer_email subjects-refile-20261215@bot)"
+  }
+ ]
+}

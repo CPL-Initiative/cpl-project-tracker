@@ -1,0 +1,89 @@
+[
+ {
+  "college": "East Los Angeles College",
+  "slug": "east_los_angeles",
+  "local_code": "CHICANO",
+  "courses": 37,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles City College",
+  "slug": "los_angeles_city",
+  "local_code": "CHICANO",
+  "courses": 5,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles Harbor College",
+  "slug": "los_angeles_harbor",
+  "local_code": "CHICANO",
+  "courses": 11,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles Mission College",
+  "slug": "los_angeles_mission",
+  "local_code": "CHICANO",
+  "courses": 18,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles Pierce College",
+  "slug": "los_angeles_pierce",
+  "local_code": "CHICANO",
+  "courses": 10,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles Southwest College",
+  "slug": "los_angeles_southwest",
+  "local_code": "CHICANO",
+  "courses": 2,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles Trade-Technical College",
+  "slug": "los_angeles_trade_technical",
+  "local_code": "CHICANO",
+  "courses": 4,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Los Angeles Valley College",
+  "slug": "los_angeles_valley",
+  "local_code": "CHICANO",
+  "courses": 9,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ },
+ {
+  "college": "Orange Coast College",
+  "slug": "orange_coast",
+  "local_code": "PE",
+  "reason": "catalog-only PE with 0 state-list courses; not one of the 30 colleges; current PEDS"
+ },
+ {
+  "college": "West Los Angeles College",
+  "slug": "west_los_angeles",
+  "local_code": "CHICANO",
+  "courses": 5,
+  "current_common": "ETHN",
+  "current_source": "subject_map",
+  "reason": "already reads ETHN (subject map draft); nothing to refile. A save would only record the confirm."
+ }
+]
