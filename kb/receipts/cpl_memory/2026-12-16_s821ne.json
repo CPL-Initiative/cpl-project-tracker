@@ -1,0 +1,15 @@
+{
+ "what": "cpl_memory row for the S821n night run (the 11:12Z firing, 2026-12-16), written in one execute_sql call (insert on conflict (slug) do nothing, cpl_memory_log append, verify).",
+ "written_at": "2026-12-16",
+ "row_count": 1,
+ "slugs": [
+  "f-outline-reader-fix-4913-is-high-risk-orange-coast-60-s821n"
+ ],
+ "ids": [
+  "b56fe70c-6f65-4af8-9864-a34dea9e30be"
+ ],
+ "note": "One fact, proposed. No row supersedes another. No person's email.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('f-outline-reader-fix-4913-is-high-risk-orange-coast-60-s821n')); delete from public.cpl_memory where slug in ('f-outline-reader-fix-4913-is-high-risk-orange-coast-60-s821n');",
+ "verify": "select m.slug, m.status, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates from public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id where m.slug in ('f-outline-reader-fix-4913-is-high-risk-orange-coast-60-s821n') group by 1,2,3;",
+ "ran": "2026-12-16 11:33Z, one execute_sql call; the statement's own return read 1 row, kind fact, creates = 1, summary_len 348."
+}

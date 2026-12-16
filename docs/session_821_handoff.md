@@ -329,3 +329,47 @@ workflow: #4913 (low-risk, ready) and this section's PR. Branches: `claude/slo-c
 `kb/receipts/cpl_memory/2026-12-16_s821nd.json`). The queue lock is released at the end.
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 10:12-10:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (#4913 ready, low-risk). Waiting on COBIx: none. Hunt rows added: 0 (1 updated).
+
+**The 11:12Z firing (3:12 AM PT, Dec 16).** One session, no worker agents. Queue lock `S821n 2026-12-16T11:12Z`. No
+session was live: the 10:12Z firing's section merged at 10:37Z, no run was in flight, and the newest open-PR update
+was #4913's at 10:27Z. `main` was green (JS tests 49776863449). The dashboard had good runs on Dec 16 UTC (the newest
+49730893640), so none was dispatched. COBIx's newest comment anywhere is 06:34Z on #4899 (merged); none on #3358
+since Dec 11. Open PRs at the start: #4913, and #4893 and #4726, parked drafts, as the earlier firings left them.
+
+**#4913 is high-risk, and it had no Ready line (the firing's first finding).** The 10:12Z firing wrote *low-risk,
+ready*. The merge workflow's sweep 49780111573 (10:55Z) printed *left alone: no COBIx comment* with the tier
+*high-risk*: `tests/course_outcomes_objectives_standing_test.py` is a file `cor-wave-intake.yml` runs, so the derived
+rule holds the PR for a verdict. `test` was green on head `f69f5db0` and GitHub read it `clean`. This firing posted
+*Ready for COBIx review on f69f5db091af39782af4f7a050f4913f7b880212* on the PR at 11:20Z and the waiting line on
+issue #3358. Nothing was pushed to the PR. The Dec 17 UTC Clovis reread still waits on its merge.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+08:20Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z and the queue offers no trial or index, so none ran. Steps 6 to 10, read live at 11:25Z: the
+Library holds 5 requested rows (the newest of Dec 14) and 7 revise rows (the newest of Dec 15 00:02Z), none new since
+the 07:12Z firing; no re-analysis request without a done row; no sent rule without a built row.
+
+**Orange Coast's 60 outline pages nobody asked for again (the second finding).** The outline queue prints *look at
+the read* for Orange Coast College (52 Active-program courses left) and no hunt row covered it. Full read 42585338847
+(Nov 9, `catalog.cccd.edu`): 1,519 of 1,584 pages answered HTTP 200 and 65 answered 404. Live read at 11:30Z: 60 of
+the 65 codes hold no row in `course_outcomes`. 29 are common course numbers (ENGL C1000, COMM C1000, PSYC C1000, STAT
+C1000, POLS C1000), 5 are a records spelling (ARTHC 1100, ENGLC 1001) and 26 are local codes (ART A100, WELD A100).
+The read predates #4389's second address after a 404. The session's network settings refuse `catalog.cccd.edu`, so
+no page was opened and no cause is claimed. **NEXT:** a new-only reread from a runner, the first outline read of
+Dec 18 UTC (Dec 17's is Clovis's).
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-orange-coast-outline-404s-s821n` (new) | 60 outline pages answered 404 on Nov 9 and hold no row (ENGL C1000, ARTHC 1100, WELD A100); a new-only reread from a runner | The CPL queue | Dec 18 |
+| `hunt-courses-sjcc-clovis-outline-leads` (updated) | #4913 is high-risk and waits on COBIx; Ready line posted on `f69f5db0` | The CPL queue | Dec 17 |
+
+**Not worked, and where it sits.** 166 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 228 rows after it; 39 of the 166 in courses, 68 in
+programs); this firing added one and noted one.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end: #4913 (high-risk,
+ready, waiting on COBIx) and this section's PR (low-risk). Branch: `claude/relaxed-pasteur-gwcf25`. Memory row:
+`f-outline-reader-fix-4913-is-high-risk-orange-coast-60-s821n` (receipt
+`kb/receipts/cpl_memory/2026-12-16_s821ne.json`). The queue lock is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 11:12-11:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4913 @ f69f5db091af39782af4f7a050f4913f7b880212. Hunt rows added: 1 (1 updated).
