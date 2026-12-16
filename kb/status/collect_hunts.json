@@ -1305,7 +1305,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-11",
+      "recheck_on": "2026-12-17",
       "owner": "COBI (the source hunt: nothing public found yet)",
       "pillar": "Collect",
       "examples": [
@@ -1324,9 +1324,9 @@
         {
           "key": "hunt-courses-sjcc-clovis-outline-leads",
           "source": "COBIx's ask 4 on #4474; clovis.curriqunet.com, report 362 (Course Outline); kb/course_outline_index/index_48544664327.json on claude/slo-clovis_community",
-          "reason": "Clovis Community College's curriQunet host is public: index run 48544664327 (2026-12-10, from an Actions runner; the sandbox cannot reach the host) answered 200 with the Dashboard and no sign-in, 543 Active rows, report 362 (Course Outline), and 428 of the 456 courses the loaded program records name have an outline. The collection-path registry still records the host as behind a sign-in. Trial 48545354818 parsed SLOs on 5 of 5 pages (1, 3, 9, 4 and 5, each read by eye off the filed page). The page prints its objectives under 'Objectives: In the process of completing this course, students will:', a heading with its lead-in on one line, and the reader took none on 5 of 5 pages. Full read 48546903287 (428 courses, two parts) started at 12:33Z on claude/slo-clovis_community and its result is not read. Owed: read the result, the standing test, a dry run and a load with kind=slo; a host-scoped objectives heading in the reader with a test on the five filed trial pages, then an objectives reread loaded with kind=objective; the registry's two Clovis course records; and the 28 record courses with no outline row. San Jose City College, the other lead, is loaded (#4492).",
+          "reason": "Clovis Community College's curriQunet host is public: index run 48544664327 (2026-12-10, from an Actions runner; the sandbox cannot reach the host) answered 200 with the Dashboard and no sign-in, 543 Active rows, report 362 (Course Outline), and 428 of the 456 courses the loaded program records name have an outline. The collection-path registry still records the host as behind a sign-in. Trial 48545354818 parsed SLOs on 5 of 5 pages (1, 3, 9, 4 and 5, each read by eye off the filed page). The page prints its objectives under 'Objectives: In the process of completing this course, students will:', a heading with its lead-in on one line, and the reader took none on 5 of 5 pages. Full read 48546903287 (428 courses, two parts) started at 12:33Z on claude/slo-clovis_community and its result is not read. Owed: read the result, the standing test, a dry run and a load with kind=slo; a host-scoped objectives heading in the reader with a test on the five filed trial pages, then an objectives reread loaded with kind=objective; the registry's two Clovis course records; and the 28 record courses with no outline row. San Jose City College, the other lead, is loaded (#4492). Update, the 10:12Z firing of 2026-12-16 (S821n): full read 48546903287 finished on 2026-12-10 (success, both parts complete, 428 courses) and was never loaded: it filed objectives on 2 of 428, so the standing test's checks 4 and 11 refuse the load, and Clovis holds 0 rows in course_outcomes (live read, 10:16Z). The read holds no page text, so it cannot be parsed again. The reader fix is built and tested on the five filed trial pages (#4913: 1, 9, 12, 4 and 12 objectives, each count read off the page). Owed now: after #4913 merges, one reread on a new claude/slo-<slug> branch off main, kb/course_outcomes/.run with index=kb/course_outline_index/index_48544664327.json, slugs=clovis_community, parts=2 and a run= line (the Dec 17 UTC full read; Dec 16's was Foothill's), then the standing test, a dry run and one load of both kinds; then the registry's two Clovis course records and the 28 record courses with no outline row.",
           "owner": "the CPL queue",
-          "recheck_on": "2026-12-11"
+          "recheck_on": "2026-12-17"
         }
       ]
     },
