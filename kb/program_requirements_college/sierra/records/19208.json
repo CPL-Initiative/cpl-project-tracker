@@ -26,10 +26,6 @@
   "invented": {
    "count": 22,
    "codes": [
-    "0105L",
-    "0110L",
-    "0205L",
-    "0210L",
     "BUS250",
     "CHEM1A",
     "CHEM1B",
@@ -45,9 +41,13 @@
     "MATH29",
     "MECH10",
     "PHYS105",
+    "PHYS105L",
     "PHYS110",
+    "PHYS110L",
     "PHYS205",
-    "PHYS210"
+    "PHYS205L",
+    "PHYS210",
+    "PHYS210L"
    ],
    "flagged": [],
    "pass": false
@@ -198,7 +198,7 @@
       "units_max": null,
       "alternatives": [
        {
-        "code": "0105L",
+        "code": "PHYS 0105L",
         "units": null,
         "units_max": null
        }
@@ -211,7 +211,7 @@
       "units_max": null,
       "alternatives": [
        {
-        "code": "0205L",
+        "code": "PHYS 0205L",
         "units": null,
         "units_max": null
        }
@@ -278,7 +278,7 @@
       "units_max": null,
       "alternatives": [
        {
-        "code": "0110L",
+        "code": "PHYS 0110L",
         "units": null,
         "units_max": null
        }
@@ -291,7 +291,7 @@
       "units_max": null,
       "alternatives": [
        {
-        "code": "0210L",
+        "code": "PHYS 0210L",
         "units": null,
         "units_max": null
        }
@@ -305,12 +305,12 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "202612161",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
   "confidence": 85,
-  "public": false,
+  "public": true,
   "source_url": "https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer",
   "retrieved": "2026-12-14 17:08 PT",
   "match_confidence": 95,
@@ -318,8 +318,7 @@
   "machine_bar": 0,
   "flags": [
    "no_state_course_list",
-   "course_added",
-   "course_code_without_subject"
+   "course_added"
   ],
   "parser_issues": [],
   "handoff": {
@@ -334,7 +333,59 @@
   "closed_list": "none: the state Program Course File lists no course for this program",
   "filed_changes": [
    "6 bare alternative codes written as objects",
-   "public false: a code with no subject (0105L, 0205L, 0110L, 0210L)"
-  ]
+   "public false: a code with no subject (0105L, 0205L, 0110L, 0210L)",
+   "subject given to 0105L, 0205L, 0110L, 0210L from the page's own '&' line (lab_code_takes_its_line_subject); the flag course_code_without_subject is off and public follows confidence",
+   "rescored by the repo scorer over the rewritten record"
+  ],
+  "subject_fix": {
+   "rule": "lab_code_takes_its_line_subject",
+   "by": "S819",
+   "ruling": "Sam, 2026-12-16",
+   "page": {
+    "file": "engineering.html",
+    "sha256": "61d8b555db5c33eeb3dbe252d4dfd0bb93ee23a594e6f94cd33835227edcc43c",
+    "branch": "cobix/handoff-20261215-commons-cards",
+    "folder": "handoffs/20261215/inventory-only/sierra_pages"
+   },
+   "before_extracted_run": "20261216",
+   "codes": [
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    }
+   ]
+  }
  }
 }

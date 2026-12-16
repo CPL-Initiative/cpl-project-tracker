@@ -16,9 +16,9 @@
  "records": 441,
  "at_or_over_public_line": 253,
  "below_public_line": 188,
- "public": 246,
- "not_public": 195,
- "held_from_public_by_flag": 7,
+ "public": 253,
+ "not_public": 188,
+ "held_from_public_by_flag": 0,
  "added": 440,
  "replaced_failed_reads": 1,
  "with_outcomes": 285,
@@ -6145,17 +6145,16 @@
      "title": "Natural Science",
      "award": "A.S. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/natural-science/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "01e8f9c10662121f52120eb27950f32a60750e5b33504877d8710fdf3a01c1ec"
+     "sha256": "bdffc66ab00dcd2b88c015a4819f6b12af5a2b48c053e2b0979943e9ba0c2f37"
     },
     {
      "control_number": "09790",
@@ -6308,34 +6307,32 @@
      "title": "Mathematics",
      "award": "A.A. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/mathematics/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "e9ebc26b25a5761a3ceb3ebebfa118beadcaf0d4206d73f5144129fc9f7d7fb9"
+     "sha256": "4482cf0f0c803cc6b807849bdeee6d62af20c0f4e348f45100d18518d6b010f8"
     },
     {
      "control_number": "10862",
      "title": "Natural Science",
      "award": "A.A. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/natural-science/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "7efa5abcdda2b518e1bceaa4c36247f5b1fe3f4cd2f1b3991eff7629c2bb8580"
+     "sha256": "e9d9718657704c99e04116bb3c78820e507ba50484cd305c140e3df09089420e"
     },
     {
      "control_number": "10878",
@@ -6472,17 +6469,16 @@
      "title": "Mathematics",
      "award": "A.S. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/mathematics/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "dc735d941de08a6238eeff1a6aac6347b14bc04cbdec67f4dcefcb529837c3ee"
+     "sha256": "6fe352d816e51abfaca34f156e2b50062a8871fb9201a9d01b27f3bcceed46cc"
     },
     {
      "control_number": "16096",
@@ -6537,17 +6533,16 @@
      "title": "Liberal Studies: Elementary Education",
      "award": "A.A. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/education/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "6eb93628b0b153c9ba8776ace6c822d720d7fb7d1b86d2f6d8816a2ee17a6f99"
+     "sha256": "78f694e1dc51db2e3b1d38a1c2e06fc2a42dfea50c38cd70800d962cee87cd64"
     },
     {
      "control_number": "19206",
@@ -6570,34 +6565,32 @@
      "title": "Civil Engineering Technology",
      "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "74cd54ba5a8d256d5ceda9ae002af50ba8893d987ab5467db3e9254190e29686"
+     "sha256": "6709954a7dd18a4662d429fb39a26d7a34f581b453956c2ee5441db5a88847be"
     },
     {
      "control_number": "19208",
      "title": "General Engineering Technology",
      "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "why_below_80": null,
      "source_url": "https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "7635373441e994bf152cea37ff35a29843c96608a649b217997d4c00eb83fe34"
+     "sha256": "1357923225dfcd4b9db39b98ea705d3b9f04cf838f8ad1b29bcba830effe0a85"
     },
     {
      "control_number": "21527",

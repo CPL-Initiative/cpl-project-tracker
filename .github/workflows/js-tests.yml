@@ -1152,6 +1152,12 @@ jobs:
       - name: Programs, the staged rounds filed add-only (counts, the one replace, the undo)
         if: matrix.shard == 3
         run: python3 tests/program_requirements_staged_rounds_s819_test.py
+      # Sierra's lab codes printed without a subject (S819; Sam, 2026-12-16): a bare code takes its subject only from
+      # the page's own pairing line, one with no line stays flagged and hidden, and the undo restores the files.
+      # Pure stdlib.
+      - name: Programs, a lab code takes the subject its catalog line prints (Sierra; hidden without one; the undo)
+        if: matrix.shard == 3
+        run: python3 tests/program_requirements_lab_subject_s819_test.py
       # Named gaps (S680; Sam, 2026-11-17: collect with gaps noted and confidence scores): the gap and its
       # scores, the census counting the row collected, the guarded SQL. Pure stdlib.
       - name: Named gaps (collected with the gap named, scored, counted collected)
