@@ -316,6 +316,8 @@ def test_rule_fixtures():
     check(got[0][:2] == ("repoint", "Advanced Agricultural Welding (Industry Certification)"),
           "the welding twin: %r" % (got[0],))
     check(rows[0]["target_issuer"] == "California Community Colleges", "the twin's issuer is not the college")
+    check(all(r.get("keep_listing_issuer") is True for r in rows if r["action"] == "repoint"),
+          "a cert-based twin row does not ask the apply to keep a listing's own issuer (Sam, 2026-12-15)")
     check(got[1][0] == "person" and "specific credential" in rows[1]["reason"], "Firefighter 1 re-pointed")
     check(got[2][0] == "person" and "outside licensing issuer" in rows[2]["reason"], "the DRE title re-pointed")
     check(got[3][0] == "person" and "AP, CLEP" in rows[3]["reason"], "the AP title re-pointed")
