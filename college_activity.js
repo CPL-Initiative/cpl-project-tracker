@@ -436,8 +436,8 @@
       // widen the table. With none met the cell is empty to the eye and still says so in words.
       function goalStarsCell(row) {
         const n = goalsMet(row).count, words = escAttr(goalWords(row));
-        const stars = Array(n).fill('<span aria-hidden="true">&#11088;</span>').join('<wbr>');
-        return '<td class="ca-goal-stars-cell" data-goals="' + n + '" title="' + words + '" style="padding:0.2rem 0.2rem;text-align:center;font-size:0.6rem;line-height:1.2;">'
+        const stars = Array(n).fill('<span aria-hidden="true">&#11088;</span>').join('');
+        return '<td class="ca-goal-stars-cell" data-goals="' + n + '" title="' + words + '" style="padding:0.2rem 0.2rem;text-align:center;font-size:0.6rem;line-height:1.2;white-space:nowrap;">'
           + '<span class="ca-goal-stars" role="img" aria-label="' + words + '"' + (n ? '' : ' style="' + SR_ONLY + '"') + '>' + stars + '</span></td>';
       }
       const GOAL_COUNT_OPTIONS = [
