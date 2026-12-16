@@ -1,0 +1,56 @@
+{
+ "_what": "COBIx check: the Dec 16 patch (Dec 15 patch + bulk-confirm-as-partial + weight setting) applied to 0431aed and to origin/main 0109d887e8, auditor rerun.",
+ "origin_main": "0109d887e8",
+ "results": {
+  "0431aed baseline": {
+   "counted": 15885,
+   "at_85_or_better": 4322,
+   "at_90_or_better": 2352,
+   "needs_repair": 516
+  },
+  "0431aed + Dec 15 patch (bulk full)": {
+   "counted": 15885,
+   "at_85_or_better": 9954,
+   "at_90_or_better": 8016,
+   "needs_repair": 397
+  },
+  "0431aed + Dec 16 patch": {
+   "counted": 15885,
+   "at_85_or_better": 9204,
+   "at_90_or_better": 4954,
+   "needs_repair": 397
+  },
+  "origin/main baseline": {
+   "counted": 15885,
+   "at_85_or_better": 4322,
+   "at_90_or_better": 2352,
+   "needs_repair": 516
+  },
+  "origin/main + Dec 16 patch": {
+   "counted": 15885,
+   "at_85_or_better": 9204,
+   "at_90_or_better": 4954,
+   "needs_repair": 397
+  },
+  "origin/main + Dec 16 patch, weight 0.50": {
+   "counted": 15885,
+   "at_85_or_better": 5913,
+   "at_90_or_better": 2764,
+   "needs_repair": 411
+  },
+  "origin/main + Dec 16 patch, weight 0.80": {
+   "counted": 15885,
+   "at_85_or_better": 9543,
+   "at_90_or_better": 5616,
+   "needs_repair": 397
+  }
+ },
+ "cards_moved_down_main": 0,
+ "cards_moved_up_main": 7980,
+ "discipline_only_reviews_cleared_to_85_main": "4,542 of 9,044",
+ "per_card_differences_vs_courses_rerun_csv_at_0.75": 0,
+ "KINE_M1152": {
+  "baseline": 0.8,
+  "with_patch": 0.96
+ }
+}
