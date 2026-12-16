@@ -244,3 +244,45 @@ firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 227 rows after it);
 lock is released at the end.
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 08:12-08:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#4910, the port of #4895, merged 08:33Z by the workflow). Waiting on COBIx: none. Hunt rows added: 1 (1 updated).
+
+**The 09:12Z firing (1:12 AM PT, Dec 16).** One session, no worker agents. Queue lock `S821n 2026-12-16T09:12Z`. No
+session was live: the 08:12Z firing's last PR (#4911) merged at 08:46Z and its lock was released; no run was in flight.
+The dashboard had good runs on Dec 16 UTC (the newest 49730893640), so none was dispatched. COBIx's newest note on
+issue #3358 is still Dec 11's. No to-do was marked done since Dec 15 (live read). Open PRs: #4893 and #4726, parked
+drafts, as the earlier firings left them; nothing waited on a merge.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+08:20Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z and the queue offers no trial or index, so none ran. Steps 6 to 10 are as the 07:12Z firing
+recorded them (the Library's requested rows read live again: none new since Dec 14).
+
+**The four capture-only waves, read (the firing's one finding).** `hunt-programs-capture-waves-unlanded-s821n` asked
+whether the waves' listed entries are new programs. The 27 `capture_preview.json` files (read through the contents
+API from `claude/harvest-wave-s812a`, `-s812b`, `-s812c`, `-s813a`) list **127** entries, not 129: s813a lists 64
+(Santa Ana 62, College of Alameda 2). Against `main`'s filed records and the census:
+- 65 hold a passing filed record: rereads, which tail mode does not send.
+- 43 hold a filed record that does not pass on file, and none is in the census gap (Berkeley City 24, Allan Hancock
+  10, Santa Ana 5, Cuesta 2, College of Alameda 1, San Diego Miramar 1): rereads too.
+- 19 have no filed record. 10 of them found a page with coverage above 0 that the census still counts as page not
+  found: Fresno City 13639, 21216, 21225, 21243 and 33532 (each 100%), Allan Hancock 45970 Barbering (100%, blocked
+  per the lane), Santa Ana 32396 (80%), Norco 30056 (56%), Chaffey 36629 (42%) and 46302 (33%). The other 9 read
+  coverage 0.
+Landing the branches would move no count: the census reads `sources.json` and `capture.json` and takes a preview only
+where no `capture.json` exists (`read_college_dir`, `kb/_harvest_gap_census.py`). With today's 3, the 10 make 13, under
+the floor, so no paid read was sent and the branches stay as they are. **NEXT:** the Thursday rotation (first firing,
+Dec 18 06:12Z) takes Fresno City among its five, so its five found pages reach `sources.json` and the next census.
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-capture-waves-unlanded-s821n` (updated) | read: 127 listed, 108 rereads, 19 with no record, 10 with a found page (9 readable); frees 9 | Sky (Programs) | Dec 18 |
+
+**Not worked, and where it sits.** 167 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 227 rows); this firing worked the one above and moved its
+date. `hunt-programs-unlanded-census-wave` (Santa Rosa's 8 tied rereads) and `hunt-programs-unlanded-item1-paid-read`
+(College of the Desert, behind robots.txt) were read and stay as written.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Branch: `claude/relaxed-pasteur-wa7mj6`
+(this section's PR). Memory row: `f-capture-waves-127-listed-108-rereads-10-found-pages-s821n` (receipt
+`kb/receipts/cpl_memory/2026-12-16_s821nc.json`). The queue lock is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 09:12-09:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (1 updated).
