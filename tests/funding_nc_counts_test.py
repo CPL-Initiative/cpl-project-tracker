@@ -353,6 +353,88 @@ def main():
                   "grant execute on function public.cpl_funding_nc_counts() to service_role;" in t for t in (ms, rs))
               and "'cpl_type', cpl_type" in ms and "'cpl_type'" not in rs)
 
+    # ── 11. the student-articulation count, for the noncredit-only institutions (Malone, 2026-12-16) ──
+    def scoped(payload_, key):
+        return ((payload_.get("origination") or {}).get("in_scope") or {}).get(key, {})
+
+    fx11 = json.loads(json.dumps(FIXTURE))
+    fx11["attestations"].append({"college": "Calbright", "status": "confirmed", "exhibits": None,
+                                 "portfolio_course": None})
+    # Three Noncredit-mode exhibits somewhere in the state: Calbright's channel count would be 3 (plus none of its own).
+    for i in range(3):
+        e = ex("Santa Ana College", f"NM-{i}", f"Noncredit Mode {i}", f"noncredit mode {i}", [])
+        e["nc_mode"] = True
+        fx11["exhibits"].append(e)
+    p11a, log11a = run_builder(fx11)
+    noce_a, cal_a = scoped(p11a, "NOCE"), scoped(p11a, "Calbright")
+    check("11a: a payload without student_exhibits keeps NOCE's channel count and says which count it is",
+          noce_a.get("nc_exh") == noce.get("nc_exh") and noce_a.get("nc_exh_listed") == noce.get("nc_exh") and
+          "nc_exh_on_students" not in noce_a, f"got {noce_a}")
+    check("11b: without student_exhibits Calbright's exhibit count is absent, never the statewide channel count",
+          "nc_exh" not in cal_a and cal_a.get("nc_exh_listed") == 3 and "Calbright: listed=3" in log11a and
+          "counted=absent" in log11a, f"got {cal_a}")
+
+    fx11["student_exhibits"] = [
+        # NOCE, under both of its MAP entries. CY-1 is at Cypress and Fullerton (2), SA-1 at Santa Ana (1),
+        # NO-SUCH at no college (0). CY-1 on both entries counts once: 2 + 1 + 0 = 3.
+        {"college": "North Orange Continuing Education Credit", "exhibit_id": "CY-1"},
+        {"college": "North Orange Continuing Education", "exhibit_id": "CY-1"},
+        {"college": "North Orange Continuing Education Credit", "exhibit_id": "SA-1"},
+        {"college": "North Orange Continuing Education", "exhibit_id": "NO-SUCH"},
+        # Calbright: SA-1 (1) + C-3 at Cabrillo (1) = 2, below its channel count of 3.
+        {"college": "Calbright College Credit", "exhibit_id": "SA-1"},
+        {"college": "Calbright College Credit", "exhibit_id": "C-3"},
+        # A college that is not a noncredit-only institution: ignored.
+        {"college": "Cabrillo College", "exhibit_id": "CY-1"},
+    ]
+    p11, log11 = run_builder(fx11)
+    noce11, cal11, cab11 = scoped(p11, "NOCE"), scoped(p11, "Calbright"), p11["colleges"].get("Cabrillo", {})
+    check("11c: NOCE takes the higher count: each exhibit on its students once per college that articulates it "
+          "(2 + 1 + 0 = 3 against a channel count of 1), an exhibit on both of its MAP entries counted once",
+          noce11.get("nc_exh") == 3 and noce11.get("nc_exh_on_students") == 3 and noce11.get("nc_exh_listed") == 1,
+          f"got {noce11}")
+    check("11d: Calbright takes the student count alone, even below its channel count (2, never 3)",
+          cal11.get("nc_exh") == 2 and cal11.get("nc_exh_on_students") == 2 and cal11.get("nc_exh_listed") == 3,
+          f"got {cal11}")
+    check("11e: a credit college's count never reads student_exhibits",
+          cab11.get("nc_exh") == cab.get("nc_exh") and "nc_exh_on_students" not in cab11)
+    fx11f = json.loads(json.dumps(fx11))
+    fx11f["student_exhibits"] = [r for r in fx11f["student_exhibits"] if r["exhibit_id"] == "NO-SUCH"]
+    p11f, _ = run_builder(fx11f)
+    check("11f: where the student count is lower, NOCE keeps its channel count; Calbright with no exhibit on a "
+          "student counts a measured 0",
+          scoped(p11f, "NOCE").get("nc_exh") == 1 and scoped(p11f, "Calbright").get("nc_exh") == 0,
+          f"got {scoped(p11f, 'NOCE')} {scoped(p11f, 'Calbright')}")
+    check("11g: the receipt names each institution's two counts, the rule, and the exhibit IDs at no college",
+          "NOCE: listed=1, on students=3 from 3 exhibit ID(s) on its students, counted=3 (the higher)" in log11 and
+          "at no college in the exhibit list: NO-SUCH" in log11 and
+          "Calbright: listed=3, on students=2 from 2 exhibit ID(s) on its students, counted=2 (on students alone)" in log11)
+    check("11h: the statewide exhibit sum follows the counts it adds",
+          p11["statewide"]["nc_exh"] == p11a["statewide"]["nc_exh"] + (3 - 1) + 2,
+          f"got {p11['statewide']['nc_exh']} against {p11a['statewide']['nc_exh']}")
+    stx = sql[sql.index("  stx as ("):sql.index("  pcs as (")]
+    built = sql.split("'student_exhibits'")[1].split("from stx")[0]
+    check("11i: the SQL returns exhibit IDs alone for the three institutions: no student key, no count",
+          "select distinct n.college, s.exhibit_id::text as exhibit_id" in stx and "student_key" not in stx and
+          "count(" not in stx and "student" not in built and
+          all(n in stx for n in ("Calbright College%", "North Orange Continuing Education%",
+                                 "San Diego College of Continuing Education%")))
+    mig11 = os.path.join(ROOT, "kb", "migrations", "2026-12-16_cpl_funding_nc_counts_student_exhibits.sql")
+    ms11, rs11 = (open(f, encoding="utf-8").read() for f in (mig11, mig11.replace(".sql", "_rollback.sql")))
+    fn = lambda t: t[t.index("create or replace function"):].split("$$;")[0]
+    check("11j: the migration carries the SQL of record's function; it and its rollback close the function "
+          "(Rule 10 b2); only the migration returns student_exhibits",
+          fn(ms11) == fn(sql) and "'student_exhibits'" in ms11 and "student_exhibits" not in fn(rs11) and
+          all("revoke all on function public.cpl_funding_nc_counts() from public, anon, authenticated;" in t and
+              "grant execute on function public.cpl_funding_nc_counts() to service_role;" in t for t in (ms11, rs11)))
+    import re as _re
+    data_js = open(os.path.join(ROOT, "cpl_funding_data.js"), encoding="utf-8").read()
+    feeders = json.loads(_re.search(r"window\.CPL_FUNDING = (\{.*\});\s*$", data_js, _re.S).group(1))["feeders"]
+    own = {f["short"]: (f.get("nc_exh_target"), f.get("nc_exh_count")) for f in feeders
+           if f.get("nc_exh_target") is not None or f.get("nc_exh_count")}
+    check("11k: Calbright alone carries its own exhibit target (10) and the student-count rule",
+          own == {"Calbright": (10, "student_articulations")}, f"got {own}")
+
     print(f"\n{checks[0] - len(failures)}/{checks[0]} passed")
     sys.exit(1 if failures else 0)
 

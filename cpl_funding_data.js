@@ -273,7 +273,10 @@ window.CPL_FUNDING = {
    "noncredit_ftes_placeholder": 1000,
    "noncredit_ftes_placeholder_basis": "Sam's stand-in (2026-08-06), inside the peer-plausible band: the other three feeders run 0.25-0.43 noncredit FTES per student, which puts Calbright's 2,484 headcount at 611-1,076 FTES. The reported 21,438.17 implies 8.63 FTES per student, which is not physically possible (a full-time year is ~1.0) and most plausibly counts enrollments, not FTES. Pending Malone's verification.",
    "ftes_vintage": "2025-26",
-   "origin_scope": "statewide"
+   "origin_scope": "statewide",
+   "nc_exh_target": 10,
+   "nc_exh_count": "student_articulations",
+   "nc_exh_basis": "Malone, 2026-12-16, in session: Calbright has no district colleges and no CDCP course count in COCI, so its exhibit target is a fixed 10 and its count is the exhibits on its own students, each counted once per college that articulates it."
   }
  ],
  "feeder_metric": "CPL-ready noncredit completions handed off to a partner credit college",
