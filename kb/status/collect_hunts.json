@@ -3379,7 +3379,16 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_read_fault|Orange Coast College"
+      "key": "outline_read_fault|Orange Coast College",
+      "also": [
+        {
+          "key": "hunt-courses-orange-coast-outline-404s-s821n",
+          "source": "Full read 42585338847 (2026-11-09, catalog.cccd.edu, CourseLeaf; kb/course_outcomes/cccd/read_42585338847_p1of4.json to p4of4.json); the outline queue's line for the college (python3 scripts/next_slo_colleges.py --all)",
+          "reason": "65 of the 1,584 Orange Coast outline pages the Nov 9 full read asked for answered HTTP 404 at catalog.cccd.edu/courses/{code}/, and no later read asked again; the queue has printed 'look at the read' with no hunt row. Live read 2026-12-16T11:30Z: 60 of the 65 codes hold no row in course_outcomes (5 do: CDEA 201, MATHA 170, MATHA 180, MATHA 185, PHYSA 185). Of the 60, 29 are common course numbers (ENGL C1000, COMM C1000, PSYC C1000, STAT C1000, POLS C1000 among them), 5 are a records spelling with the C run into the subject (ARTHC 1100, ARTHC 1100H, ARTHC 1200, ARTHC 1200H, ENGLC 1001), and 26 are local codes (ART A100, PHYSICS A185, WELD A100). The read predates #4389, which taught the reader to try a second address after a 404 at Citrus; whether Coast's catalog addresses its common numbers another way is not known. The sandbox cannot reach catalog.cccd.edu (the session's network settings refuse the host), so no page was opened tonight: the recheck is a new-only reread from an Actions runner, as Foothill's was (#4907). It leaves when the reread loads the pages that answer and names the ones that still do not.",
+          "owner": "The CPL queue (nightly)",
+          "recheck_on": "2026-12-18"
+        }
+      ]
     },
     {
       "kind": "outline_reread",
