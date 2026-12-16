@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T15:58:19Z",
+ "generated_at": "2026-12-16T00:08:34Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -56,10 +56,1500 @@
   "ase": 0,
   "numerals": 0,
   "language": 0,
-  "course-code": 0,
+  "course-code": 55,
   "level": 0,
   "fold": 0
  },
- "local_titles": 0,
- "cards": []
+ "local_titles": 55,
+ "cards": [
+  {
+   "current": "Advanced Agricultural Welding (Industry Certification)",
+   "proposed": "Advanced Agricultural Welding",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 211\tAdvanced Agricultural Welding - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 211",
+     "credit": "3 hours in Advanced Agricultural Welding"
+    }
+   ],
+   "id": "14eb3ec6945b",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Agricultural Welding (Industry Certification)",
+   "proposed": "Agricultural Welding",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 210\tAgricultural Welding - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 210",
+     "credit": "3 hours in Agricultural Welding"
+    }
+   ],
+   "id": "83a7471d0898",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Arc and Gas Welding (Industry Certification)",
+   "proposed": "Arc and Gas Welding",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "WELD 200\tArc & Gas Welding - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "WELD 200",
+     "credit": "3 hours in Arc & Gas Welding"
+    }
+   ],
+   "id": "740d5ae6b9c0",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 3,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Automotive Brake Inspection (Industry Certification)",
+   "proposed": "Automotive Brake Inspection",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "Auto 603 Completion",
+     "colleges": [
+      "Long Beach City College"
+     ],
+     "course": "AUTO 203",
+     "credit": "1 hour in Automotive Brake Inspection"
+    }
+   ],
+   "id": "da7c1bbc297b",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 0,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Basic Automotive Systems (Industry Certification)",
+   "proposed": "Basic Automotive Systems",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AUTEC 311\tBasic Automotive Systems - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AUTEC 311",
+     "credit": "4 hours in Basic Automotive Systems"
+    }
+   ],
+   "id": "5cb3c106a388",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 3,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "BIM and Sustainable Design Strategies 1 (Industry Certification)",
+   "proposed": "BIM and Sustainable Design Strategies 1",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "BIM and Sustainable Design Strategies I",
+     "colleges": [
+      "Cabrillo College"
+     ],
+     "course": "ETECH 75",
+     "credit": "3 hours in BIM and Sustainable Design Strategies I"
+    }
+   ],
+   "id": "282fc5ca51c3",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 0,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Building Construction for Fire Protection (Industry Certification)",
+   "proposed": "Building Construction for Fire Protection",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+     "colleges": [
+      "Lake Tahoe Community College",
+      "Modesto Junior College"
+     ],
+     "course": "FIR 104",
+     "credit": "3 hours in Building Construction for Fire Protection"
+    }
+   ],
+   "id": "32a963481282",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 8,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "California Water (Industry Certification)",
+   "proposed": "California Water",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ENSCI 110",
+     "credit": "3 hours in California Water"
+    }
+   ],
+   "id": "940060d927ba",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "College Algebra (Industry Certification)",
+   "proposed": "College Algebra",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "MATH 111\tCollege Algebra - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "MATH 111",
+     "credit": "3 hours in College Algebra"
+    }
+   ],
+   "id": "ec6b2fc1cf98",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 3,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Communications in Criminal Justice (Industry Certification)",
+   "proposed": "Communications in Criminal Justice",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ADJU 310",
+     "credit": "3 hours in Communications in Criminal Justice"
+    }
+   ],
+   "id": "57d72d090967",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Dairy Management (Industry Certification)",
+   "proposed": "Dairy Management",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ANSC 228\tDairy Management - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ANSC 228",
+     "credit": "3 hours in Dairy Management"
+    }
+   ],
+   "id": "1387e083d8ec",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Diesel Engine Principles (Industry Certification)",
+   "proposed": "Diesel Engine Principles",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 241",
+     "credit": "3 hours in Diesel Engine Principles"
+    }
+   ],
+   "id": "e9f6824a3ede",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Digital Principles and Circuits (Industry Certification)",
+   "proposed": "Digital Principles and Circuits",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ELTEC 212",
+     "credit": "3 hours in Digital Principles and Circuits"
+    }
+   ],
+   "id": "9b8ceab963af",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Electrical Safety (Industry Certification)",
+   "proposed": "Electrical Safety",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ELTEC 320",
+     "credit": "1 hour in Electrical Safety"
+    }
+   ],
+   "id": "fdcb733bf8ce",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Equipment Service and Safety (Industry Certification)",
+   "proposed": "Equipment Service and Safety",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 214",
+     "credit": "1 hour in Equipment Service and Safety"
+    }
+   ],
+   "id": "986ffe02e4b7",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Field Studies and Seminar 1 (Industry Certification)",
+   "proposed": "Field Studies and Seminar 1",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "HUMSR 147",
+     "credit": "3 hours in Field Studies & Seminar I"
+    }
+   ],
+   "id": "39437e4339e7",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 0,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Fire Behavior and Combustion (Industry Certification)",
+   "proposed": "Fire Behavior and Combustion",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+     "colleges": [
+      "Lake Tahoe Community College",
+      "Modesto Junior College"
+     ],
+     "course": "FTECH 305",
+     "credit": "3 hours in Fire Behavior and Combustion"
+    }
+   ],
+   "id": "e30f466f67b6",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 8,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Fire Protection Systems (Industry Certification)",
+   "proposed": "Fire Protection Systems",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "FTECH 303",
+     "credit": "3 hours in Fire Protection Systems"
+    }
+   ],
+   "id": "3cf476f6e3f3",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 5,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Fire Science Career Development Promotions (Industry Certification)",
+   "proposed": "Fire Science Career Development Promotions",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "FTECH 308",
+     "credit": "3 hours in Fire Science Career Devopment Promotions"
+    }
+   ],
+   "id": "b8f322552fff",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Floral Design Advanced (Industry Certification)",
+   "proposed": "Floral Design Advanced",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "EHS 281\tAdvanced Floral Design - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "EHS 281",
+     "credit": "3 hours in Advanced Floral Design"
+    }
+   ],
+   "id": "7d5f4cb1d743",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
+   "proposed": "Garde Manger: Intermediate Professional Culinary Cookery",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+     "colleges": [
+      "Napa Valley College"
+     ],
+     "course": "HCTM 112",
+     "credit": "3 hours in Garde Manger"
+    }
+   ],
+   "id": "179f42abf3d4",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 0,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Hydraulics and Pneumatics (Industry Certification)",
+   "proposed": "Hydraulics and Pneumatics",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 262\tHydraulics/Pneumatics - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 262",
+     "credit": "3 hours in Hydraulics/Pneumatics"
+    }
+   ],
+   "id": "957f6e933ea1",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Instrumentation Devices and Systems (Industry Certification)",
+   "proposed": "Instrumentation Devices and Systems",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ELTEC 221",
+     "credit": "3 hours in Instrumentation Devices and Systems"
+    }
+   ],
+   "id": "39fe3ccb7a10",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Agriculture Education (Industry Certification)",
+   "proposed": "Introduction to Agriculture Education",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AG 120\tIntroduction to Agriculture Education - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AG 120",
+     "credit": "2 hours in Introduction to Agriculture Education"
+    }
+   ],
+   "id": "9beddd14243a",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Animal Science (Industry Certification)",
+   "proposed": "Introduction to Animal Science",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ANSC 200\tIntroduction to Animal Science - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ANSC 200",
+     "credit": "3 hours in Introduction to Animal Science"
+    }
+   ],
+   "id": "6f07dfa5774c",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 3,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Chemistry (Industry Certification)",
+   "proposed": "Introduction to Chemistry",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "CHEM 143\tIntroductory College Chemistry - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "CHEM 143",
+     "credit": "4 hours in Introductory College Chemistry"
+    }
+   ],
+   "id": "5d3335f2fc8d",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Customer Service (Industry Certification)",
+   "proposed": "Introduction to Customer Service",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "LOGST 207\tIntroduction to Customer Service - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "LOGST 207",
+     "credit": "3 hours in Introduction to Customer Service"
+    }
+   ],
+   "id": "4cdd731475cf",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Environmental Science (Industry Certification)",
+   "proposed": "Introduction to Environmental Science",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ENSCI 108\tEnvironmental Conservation - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ENSCI 108",
+     "credit": "3 hours in Environmental Conservation"
+    }
+   ],
+   "id": "3c2c7e5c6b1c",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Mechanical Technology (Industry Certification)",
+   "proposed": "Introduction to Mechanical Technology",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 200\tIntroduction to Mechanical Technology - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 200",
+     "credit": "3 hours in Introduction to Mechanical Technology"
+    }
+   ],
+   "id": "8a656ec9c46f",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to PACS: Programmable Automation Controllers (Industry Certification)",
+   "proposed": "Introduction to PACS: Programmable Automation Controllers",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ELTEC 234\tIntroduction to PACs:Programmable Automation Controllers - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ELTEC 234",
+     "credit": "3 hours in Introduction to PACS: Programmable Automation Controllers"
+    }
+   ],
+   "id": "8cbb936f89ba",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Programmable Logic Controllers (Industry Certification)",
+   "proposed": "Introduction to Programmable Logic Controllers",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ELTEC 232\tIntroduction to Programmable Logic Controllers - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ELTEC 232",
+     "credit": "3 hours in Introduction to Programmable Logic Controllers"
+    }
+   ],
+   "id": "14d6e70177c0",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Purchasing and Contracting (Industry Certification)",
+   "proposed": "Introduction to Purchasing and Contracting",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "LOGST 206\tIntroduction to Purchasing and Contracting - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "LOGST 206",
+     "credit": "3 hours in Introduction to Purchasing and Contracting"
+    }
+   ],
+   "id": "4c89b439fc25",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Transportation Management (Industry Certification)",
+   "proposed": "Introduction to Transportation Management",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "LOGST 203\tIntroduction to Transportation Management - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "LOGST 203",
+     "credit": "3 hours in Introduction to Transportation Management"
+    }
+   ],
+   "id": "c5069c8f7532",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Veterinary Technology (Industry Certification)",
+   "proposed": "Introduction to Veterinary Technology",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ANSC 55\tIntroduction to Veterinary Technology - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ANSC 55",
+     "credit": "3 hours in Introduction to Veterinary Technology"
+    }
+   ],
+   "id": "d529937a6f84",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Introduction to Warehouse Management (Industry Certification)",
+   "proposed": "Introduction to Warehouse Management",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "LOGST 205\tIntroduction to Warehouse Management - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "LOGST 205",
+     "credit": "3 hours in Introduction to Warehouse Management"
+    }
+   ],
+   "id": "0b3ef310a38c",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Irrigation and Drainage (Industry Certification)",
+   "proposed": "Irrigation and Drainage",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 235\tIrrigation and Drainage",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 235",
+     "credit": "3 hours in Irrigation and Drainage"
+    }
+   ],
+   "id": "5d6d0869288e",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Irrigation Wells, Pumps, and Drive Systems (Industry Certification)",
+   "proposed": "Irrigation Wells, Pumps, and Drive Systems",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 237\tIrrigation Wells, Pumps, and Drive Systems - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 237",
+     "credit": "3 hours in Irrigation Wells, Pumps, and Drive Systems"
+    }
+   ],
+   "id": "c2d522df0752",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "IT Support Fundamentals 1 (Industry Certification)",
+   "proposed": "IT Support Fundamentals 1",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "CMPET 311\tIT Support Fundamentals 1 - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "CMPET 311",
+     "credit": "2.5 hours in IT Support Fundamentals 1"
+    }
+   ],
+   "id": "4cb0099f0257",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 0,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Leadership in Agriculture B (Industry Certification)",
+   "proposed": "Leadership in Agriculture B",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AG 101\tLeadership in Agriculture B - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AG 101",
+     "credit": "2 hours in Leadership in Agriculture B"
+    }
+   ],
+   "id": "1329dafdd849",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Legal Aspects of Real Estate (Industry Certification)",
+   "proposed": "Legal Aspects of Real Estate",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "RLES 382\tLegal Aspects of Real Estate - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College",
+      "West Los Angeles College",
+      "Fullerton College"
+     ],
+     "course": "RLES 382",
+     "credit": "3 hours in Legal Aspects of Real Estate"
+    }
+   ],
+   "id": "0fbfbc6fb735",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Non-Structural Plan Review (Industry Certification)",
+   "proposed": "Non-Structural Plan Review",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "INSPEC 026 - Non-Structural Plan Review",
+     "colleges": [
+      "San Bernardino Valley College"
+     ],
+     "course": "INSPEC 26",
+     "credit": "3 hours in Non-Structural Plan Review"
+    }
+   ],
+   "id": "36bb1e3f8d46",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Personal Health and Wellness (Industry Certification)",
+   "proposed": "Personal Health and Wellness",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "HE 110\tHealthful Living - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "HE 110",
+     "credit": "3 hours in Healthful Living"
+    }
+   ],
+   "id": "5e8b55aca46f",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 4,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Photoshop Beginning (Industry Certification)",
+   "proposed": "Photoshop Beginning",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "CMPGR 235\tBeginning Photoshop - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "CMPGR 235",
+     "credit": "3 hours in Beginning Photoshop"
+    }
+   ],
+   "id": "f43907c50ef4",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Poultry Science (Industry Certification)",
+   "proposed": "Poultry Science",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ANSC 230\tPoultry Science - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ANSC 230",
+     "credit": "3 hours in Poultry Science"
+    }
+   ],
+   "id": "e2bf99c46343",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Pre-General Chemistry (Industry Certification)",
+   "proposed": "Pre-General Chemistry",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "CHEM 142\tPre-General Chemistry - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "CHEM 142",
+     "credit": "3 hours in Pre-General Chemistry"
+    }
+   ],
+   "id": "abbb62ed8e3c",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Preparation for Mechanical Technology (Industry Certification)",
+   "proposed": "Preparation for Mechanical Technology",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "AGM 50\tPreparation for Mechanical Technology - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "AGM 50",
+     "credit": "3 hours in Preparation for Mechanical Technology"
+    }
+   ],
+   "id": "a65dd09c0e45",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Principles of Emergency Services (Industry Certification)",
+   "proposed": "Principles of Emergency Services",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "FTECH 301\tPrinciples of Emergency Services - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "FTECH 301",
+     "credit": "3 hours in Principles of Emergency Services"
+    }
+   ],
+   "id": "cc584f23a7ae",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 6,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Principles of Floral Art and Design (Industry Certification)",
+   "proposed": "Principles of Floral Art and Design",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "EHS 280\tPrinciples of Floral Art and Design - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "EHS 280",
+     "credit": "3 hours in Principles of Floral Art and Design"
+    }
+   ],
+   "id": "8aa0592d6986",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Profiling Terrorism (Industry Certification)",
+   "proposed": "Profiling Terrorism",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ADJU 222\tProfiling Terrorism - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ADJU 222",
+     "credit": "3 hours in Profiling Terrorism"
+    }
+   ],
+   "id": "4e85b07c0d68",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Real Estate Principles (Industry Certification)",
+   "proposed": "Real Estate Principles",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "RLES 380\tReal Estate Principles - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "RLES 380",
+     "credit": "3 hours in Real Estate Principles"
+    }
+   ],
+   "id": "66feba1ab60d",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 3,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Self Defense (Industry Certification)",
+   "proposed": "Self Defense",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "PEC 164\tSelf Defense - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "PEC 164",
+     "credit": "1 hour in Self Defense"
+    }
+   ],
+   "id": "67f587d357ae",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Spanish for Heritage Speakers 1 (Industry Certification)",
+   "proposed": "Spanish for Heritage Speakers 1",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "SPAN 109\tSpanish for Spanish Speakers 1 - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "SPAN 109",
+     "credit": "5 hours in Spanish for Spanish Speakers 1"
+    }
+   ],
+   "id": "962cf7c95fa4",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Spanish for Heritage Speakers 2 (Industry Certification)",
+   "proposed": "Spanish for Heritage Speakers 2",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "SPAN 110\tSpanish for Spanish Speakers 2 - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "SPAN 110",
+     "credit": "5 hours in Spanish for Spanish Speakers 2"
+    }
+   ],
+   "id": "7165ead103af",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 3,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Substance Abuse (Industry Certification)",
+   "proposed": "Substance Abuse",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ADJU 217\tSubstance Abuse - Industry Certificate",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ADJU 217",
+     "credit": "3 hours in Substance Abuse"
+    }
+   ],
+   "id": "8c2836876188",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Troubleshooting Techniques (Industry Certification)",
+   "proposed": "Troubleshooting Techniques",
+   "rules": [
+    "course-code"
+   ],
+   "why": [
+    "drops a method word"
+   ],
+   "locals": [
+    {
+     "raw": "ELTEC 265\tTroubleshooting Techniques - Industry Certification",
+     "colleges": [
+      "Modesto Junior College"
+     ],
+     "course": "ELTEC 265",
+     "credit": "2 hours in Troubleshooting Techniques"
+    }
+   ],
+   "id": "b2e83d9d547c",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 2,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  }
+ ]
 }

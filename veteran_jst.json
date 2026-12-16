@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-15T15:39:56.108729+00:00",
+  "scraped_at": "2026-12-15T23:59:39.646315+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34316,
+    "jst": 34324,
     "star_colleges": 85
   },
   "computed_star_colleges": 85,
@@ -37,7 +37,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1099,
+      "jst": 1098,
       "star": true
     },
     "San Diego Miramar College": {
@@ -52,12 +52,12 @@
     },
     "Norco College": {
       "vets": 686,
-      "jst": 591,
+      "jst": 595,
       "star": true
     },
     "Cabrillo College": {
       "vets": 93,
-      "jst": 189,
+      "jst": 190,
       "star": true
     },
     "Merced College": {
@@ -70,14 +70,14 @@
       "jst": 160,
       "star": true
     },
+    "Riverside City College": {
+      "vets": 1508,
+      "jst": 1138,
+      "star": true
+    },
     "Long Beach City College": {
       "vets": 880,
       "jst": 890,
-      "star": true
-    },
-    "Riverside City College": {
-      "vets": 1508,
-      "jst": 1134,
       "star": true
     },
     "De Anza College": {
@@ -107,7 +107,7 @@
     },
     "Fresno City College": {
       "vets": 709,
-      "jst": 807,
+      "jst": 799,
       "star": true
     },
     "Mt. San Antonio College": {
@@ -182,7 +182,7 @@
     },
     "East Los Angeles College": {
       "vets": 642,
-      "jst": 539,
+      "jst": 541,
       "star": true
     },
     "Mission College": {
@@ -197,7 +197,7 @@
     },
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 215,
+      "jst": 217,
       "star": true
     },
     "Los Angeles Trade Technical College": {
@@ -230,6 +230,11 @@
       "jst": 285,
       "star": true
     },
+    "Solano Community College": {
+      "vets": 293,
+      "jst": 143,
+      "star": false
+    },
     "Cerro Coso Community College": {
       "vets": 158,
       "jst": 187,
@@ -254,11 +259,6 @@
       "vets": 227,
       "jst": 180,
       "star": true
-    },
-    "Solano Community College": {
-      "vets": 293,
-      "jst": 143,
-      "star": false
     },
     "Las Positas College": {
       "vets": 234,
@@ -502,7 +502,7 @@
     },
     "Los Angeles City College": {
       "vets": 330,
-      "jst": 259,
+      "jst": 258,
       "star": true
     },
     "Gavilan College": {
@@ -522,12 +522,12 @@
     },
     "Ohlone College": {
       "vets": 56,
-      "jst": 138,
+      "jst": 142,
       "star": true
     },
     "Sacramento City College": {
       "vets": 233,
-      "jst": 125,
+      "jst": 126,
       "star": false
     },
     "Santa Barbara City College": {

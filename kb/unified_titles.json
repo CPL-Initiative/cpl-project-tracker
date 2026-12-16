@@ -36198,16 +36198,16 @@
     "_notes": null
   },
   "REALES 1, Real Estate Principles": {
-    "unified_title": "Real Estate Principles (Industry Certification)",
-    "confidence_title": 0.8,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Real Estate Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-06-02T18:32:36.011415+00:00",
+    "reviewed_by": "map@rccd.edu",
     "source_exhibit_ids": [
       "MAPICI-R1RE-1-001"
     ],
-    "_notes": "Real Estate Principles is a DRE-required salesperson licensing course; articulated locally."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Real Estate Principles (Industry Certification)' (conf 0.8)."
   },
   "RLES 380\tReal Estate Principles - Industry Certification": {
     "unified_title": "Real Estate Principles (Industry Certification)",

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-15T15:57:48+00:00",
+  "audit": "2026-12-16T00:08:01+00:00",
   "unified_titles": 6255
  },
  "rule": {
@@ -15289,8 +15289,8 @@
    "group": "mixed"
   },
   "Real Estate Principles": {
-   "type": "Credit By Exam",
-   "group": "graded"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Real Estate Principles (Industry Certification)": {
    "type": "Industry Certification",

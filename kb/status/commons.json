@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T23:52:46Z",
+ "written_at": "2026-12-16T00:10:57Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3419,
-     "of": 6259,
-     "words": "titles carry a review stamp, counting 4 titles MAP carries with no entry yet; 3,196 credentials, 2,795 of 3,615 records stamped",
+     "n": 3420,
+     "of": 6264,
+     "words": "titles carry a review stamp, counting 9 titles MAP carries with no entry yet; 3,196 credentials, 2,799 of 3,619 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -116,15 +116,6 @@
      "recheck_on": "2026-12-09",
      "carry": "routine",
      "open": "#exhibits/list/nosubj",
-     "error": null
-    },
-    {
-     "n": 374,
-     "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
-     "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
-     "recheck_on": "2026-12-09",
-     "carry": "keep_call",
-     "open": "#exhibits/list/left",
      "error": null
     },
     {
@@ -152,28 +143,28 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-15T15:51:11Z",
+    "at": "2026-12-16T00:00:53Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6255,
-    "backlog": 4,
-    "stamped": 3419,
-    "person": 1568,
+    "backlog": 9,
+    "stamped": 3420,
+    "person": 1569,
     "cohort": 1851,
     "credentials": 3196,
-    "confirmed": 1568,
-    "records": 3615,
-    "records_stamped": 2795,
+    "confirmed": 1569,
+    "records": 3619,
+    "records_stamped": 2799,
     "saved_at": "2026-12-15T04:08:16Z",
-    "fold_at": "2026-12-15T15:51:11Z",
-    "map_titles": 5885,
-    "unclassified": 4,
-    "left_map": 374,
+    "fold_at": "2026-12-16T00:00:53Z",
+    "map_titles": 5890,
+    "unclassified": 9,
+    "left_map": 0,
     "left_map_titles": 374,
-    "left_map_decided": 0,
+    "left_map_decided": 374,
     "left_map_still_used": 319,
-    "left_map_open_still_used": 319,
+    "left_map_open_still_used": 0,
     "below_80": 1071,
     "below_60": 217,
     "no_subject": 16,
@@ -269,7 +260,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-15T15:57:38+00:00",
+    "at": "2026-12-16T00:07:49+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -361,7 +352,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-15T11:51:41Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -487,7 +478,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-15T15:51:08Z",
+    "at": "2026-12-16T00:00:50Z",
     "every_hours": 24
    },
    "facts": {
@@ -500,7 +491,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-15",
+    "scanned_at": "2026-12-16",
     "procedures_on": 6
    },
    "sources": [
@@ -789,15 +780,6 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 374,
-      "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
-      "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
-      "open": "#exhibits/list/left",
-      "recheck_on": "2026-12-09"
-     },
-     {
-      "ref": "exhibit",
-      "title": "Common Exhibit Reference",
       "n": 20,
       "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
@@ -847,11 +829,23 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 2173,
-    "was": 2050,
-    "since": "2026-12-08",
+    "was": 2052,
+    "since": "2026-12-09",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
+   },
+   {
+    "ref": "exhibit",
+    "title": "Common Exhibit Reference",
+    "kind": "not_shrinking",
+    "n": 16,
+    "was": 3,
+    "since": "2026-12-09",
+    "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
    }
   ]
  },
@@ -1056,36 +1050,130 @@
  "docket": [],
  "batches": [
   {
-   "kind": "job",
-   "ref": "exhibit",
-   "n": 374,
-   "title": "Common Exhibit Reference",
-   "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
-   "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
-   "open": "#exhibits/list/left",
-   "reason": "keep_call"
+   "kind": "another-look",
+   "n": 6,
+   "of": 55,
+   "open": "#exhibits/another-look/batch",
+   "title": "Another look at 6 exhibit titles",
+   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
+   "stop": "The batch ends when its cards are decided.",
+   "rules": [
+    "course-code"
+   ],
+   "cards": [
+    {
+     "id": "14eb3ec6945b",
+     "current": "Advanced Agricultural Welding (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::AGM 211\tAdvanced Agricultural Welding - Industry Certification"
+     ]
+    },
+    {
+     "id": "83a7471d0898",
+     "current": "Agricultural Welding (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::AGM 210\tAgricultural Welding - Industry Certification"
+     ]
+    },
+    {
+     "id": "740d5ae6b9c0",
+     "current": "Arc and Gas Welding (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::WELD 200\tArc & Gas Welding - Industry Certificate"
+     ]
+    },
+    {
+     "id": "da7c1bbc297b",
+     "current": "Automotive Brake Inspection (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::Auto 603 Completion"
+     ]
+    },
+    {
+     "id": "5cb3c106a388",
+     "current": "Basic Automotive Systems (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::AUTEC 311\tBasic Automotive Systems - Industry Certification"
+     ]
+    },
+    {
+     "id": "282fc5ca51c3",
+     "current": "BIM and Sustainable Design Strategies 1 (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::BIM and Sustainable Design Strategies I"
+     ]
+    }
+   ],
+   "at": "2026-12-16T00:08:34Z"
   }
  ],
  "next_batch": {
-  "kind": "job",
-  "ref": "exhibit",
-  "n": 374,
-  "title": "Common Exhibit Reference",
-  "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (319 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
-  "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
-  "open": "#exhibits/list/left",
-  "reason": "keep_call"
+  "kind": "another-look",
+  "n": 6,
+  "of": 55,
+  "open": "#exhibits/another-look/batch",
+  "title": "Another look at 6 exhibit titles",
+  "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
+  "stop": "The batch ends when its cards are decided.",
+  "rules": [
+   "course-code"
+  ],
+  "cards": [
+   {
+    "id": "14eb3ec6945b",
+    "current": "Advanced Agricultural Welding (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::AGM 211\tAdvanced Agricultural Welding - Industry Certification"
+    ]
+   },
+   {
+    "id": "83a7471d0898",
+    "current": "Agricultural Welding (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::AGM 210\tAgricultural Welding - Industry Certification"
+    ]
+   },
+   {
+    "id": "740d5ae6b9c0",
+    "current": "Arc and Gas Welding (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::WELD 200\tArc & Gas Welding - Industry Certificate"
+    ]
+   },
+   {
+    "id": "da7c1bbc297b",
+    "current": "Automotive Brake Inspection (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::Auto 603 Completion"
+    ]
+   },
+   {
+    "id": "5cb3c106a388",
+    "current": "Basic Automotive Systems (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::AUTEC 311\tBasic Automotive Systems - Industry Certification"
+    ]
+   },
+   {
+    "id": "282fc5ca51c3",
+    "current": "BIM and Sustainable Design Strategies 1 (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::BIM and Sustainable Design Strategies I"
+    ]
+   }
+  ],
+  "at": "2026-12-16T00:08:34Z"
  },
  "credential_list": {
-  "of": 3130,
-  "credit": 1576,
-  "one": 1228,
-  "two5": 252,
+  "of": 3191,
+  "credit": 1637,
+  "one": 1288,
+  "two5": 253,
   "six10": 56,
   "eleven": 40,
   "max": 32,
-  "lines": 4228,
-  "at": "2026-12-15T15:53:36+00:00",
+  "lines": 4288,
+  "at": "2026-12-16T00:03:43+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

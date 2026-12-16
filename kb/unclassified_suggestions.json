@@ -1,9 +1,25 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-15T04:17:29Z",
- "count": 0,
- "suggestions": {},
+ "_generated_at": "2026-12-16T00:08:24Z",
+ "count": 1,
+ "suggestions": {
+  "American Heart Association Basic Life Support (BLS)": [
+   {
+    "kind": "cos",
+    "id": "8650-E",
+    "title": "Basic Life Support",
+    "org": "American Heart Association"
+   }
+  ]
+ },
  "aligned": {
+  "Visual Media Design Skills": {
+   "kind": "course",
+   "id": "GFCD M10GR",
+   "title": "Visual Media Digital Skills",
+   "code": "VMD 105",
+   "college": "City College of San Francisco"
+  },
   "Portfolio - Materials Of Construction": {
    "kind": "mid",
    "id": "ARCH M1107",
@@ -17,6 +33,13 @@
    "title": "O.S.H.A Based Safety Standards: Construction & Industry",
    "code": "BLDGCTQ 102",
    "college": "Los Angeles Trade Technical College"
+  },
+  "American Heart Association Heartsaver Pediatric First Aid CPR AED": {
+   "kind": "mid",
+   "id": "EMST M9004",
+   "title": "Heartsaver First Aid/CPR/AED",
+   "code": "VOC ED 663CE",
+   "college": "Los Angeles Pierce College"
   },
   "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
    "kind": "course",
