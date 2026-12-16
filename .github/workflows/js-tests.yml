@@ -3552,7 +3552,10 @@ jobs:
     needs: gate
     if: needs.gate.outputs.mode == 'fast'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 45, not 30 (S819, 2026-12-16): a PR that edits cpl_funding.js selects every funding suite, and #4924's selected
+    # jsdom tests alone ran 22m54s, all passing; the job then reached 30 minutes inside the data checks and was
+    # cancelled, twice, so `test` read red with no failing test.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
