@@ -112,8 +112,11 @@
     // that section. Each photo keeps the hero's rounded right corners on its own clip.
     "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
     "#lib-teamhero .lib-slide.on{opacity:1;}",
-    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
+    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
     "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
+    // A story framed in the manager with Show the whole photo (S822): the photo whole, over a soft blurred copy of itself.
+    "#lib-teamhero .lib-slide.fit img{position:relative;object-fit:contain;}",
+    "#lib-teamhero .lib-slide.fit img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8);}",
     "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
     "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
     "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
@@ -126,7 +129,7 @@
     "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
     "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
     // A story's college logo below the headline (2026-12-15), the rule library/story_hero.js holds for the public heroes.
-    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:clamp(28px,1.5rem + .4vw,32px);width:auto;max-width:min(16rem,100%);" +
+    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:auto;width:auto;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);" +
       "object-fit:contain;margin-top:4px;padding:var(--lib-logo-pad);border-radius:4px;background:var(--lib-logo-plate);}",
     // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
     "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
@@ -137,7 +140,7 @@
       "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
       "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
       "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}#lib-teamhero .lib-sig .sh-logo{justify-self:start;}" +
-      "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
+      "#lib-teamhero .lib-slide img{object-position:var(--dx,50%) var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));transform-origin:var(--po,var(--do,50% 50%));}}",
     "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
   ];
   var HERO_FRAME = {
@@ -155,6 +158,11 @@
     doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
   var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4, sharpen: 0 };
+  // Frame version 2 (S822, Sam, 2026-12-16: "they come in zoomed with no room to crop (or zoom out)"). A frame a person
+  // set with one of these controls carries v: 2 and "fit" (Show the whole photo); only such a frame reaches the public
+  // pages (scripts/stories_sync.py carries it on the story's entry, and the heroes and the slide show read it there).
+  // A frame without v: 2 changes nothing public: the heroes keep their own measured framing (HERO_FRAME).
+  var FRAME_V = 2, FRAME_PUBLIC = { dx: 1, dy: 1, py: 1, zoom: 1, fit: 1 }, ZOOM_MAX = 300;
   var PHOTO_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
   var VIEW_MIN = 360, PANEL_MIN = 360, PANEL_STEP = 40;
   var LOGO_EXTS = ["png", "jpg", "webp", "svg"];
@@ -258,6 +266,12 @@
   function frameOf(r) {
     var f = (r && r.frame) || {}, o = {};
     for (var k in FRAME0) { var n = parseFloat(f[k]); o[k] = isFinite(n) ? n : FRAME0[k]; }  // the mock kept "50%"
+    if (f.v === FRAME_V) { o.fit = !!f.fit; o.v = FRAME_V; return o; }
+    // An older frame opens showing what the heroes draw today: the whole photo where HERO_FRAME says contain, and its
+    // scale as the zoom. Reading it marks nothing; the frame becomes version 2 when a person changes a control.
+    var h = HERO_FRAME[r && r.story_key] || {}, ds = Math.round(parseFloat(h.ds) * 100);
+    o.fit = typeof f.fit === "boolean" ? f.fit : !!h.contain;
+    if (o.zoom === FRAME0.zoom && isFinite(ds) && ds > 100) o.zoom = Math.min(ZOOM_MAX, ds);
     return o;
   }
   function webOf(r) { var w = (r && r.web) || {}; return { name: w.name || "", path: w.path || "", quote: w.quote || "", college: w.college || "" }; }
@@ -1102,6 +1116,10 @@
       ".cst-rate button[aria-pressed='true']{background:var(--cst-link);border-color:var(--cst-link);color:var(--cst-surface);font-weight:700;}",
       ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--cst-ph-bg);cursor:grab;touch-action:none;margin-top:6px;}",
       ".cst-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}",
+      // Show the whole photo: the photo whole in the frame, over a soft blurred, dimmed copy of itself (decorative).
+      ".cst-frame .cst-frame-back{display:none;transform:scale(1.15);filter:blur(16px) brightness(.8);}",
+      ".cst-frame.cst-fit .cst-frame-back{display:block;}",
+      ".cst-frame.cst-fit #cst-frame-img{object-fit:contain;}",
       ".cst-frame .cst-noimg{position:absolute;inset:0;}",
       ".cst-frame .cst-noimg .cst-ini{font-size:2.4rem;}",
       ".cst-frame.cst-drop{outline:3px dashed var(--cst-accent);outline-offset:-3px;}",
@@ -1117,7 +1135,7 @@
       // A real view in a frame at its own width, scaled down to the panel (fitPreviews sets the scale and the height).
       ".cst-pv{position:relative;overflow:hidden;margin:8px 0 6px;border:1px solid var(--cst-line);border-radius:6px;background:var(--cst-surface);}",
       ".cst-pvf{display:block;border:0;transform-origin:0 0;background:var(--cst-surface);}",
-      ".cst-prev .cst-logo{display:block;max-height:40px;max-width:160px;width:auto;height:auto;object-fit:contain;border-radius:0;margin-top:10px;}",
+      ".cst-prev .cst-logo{display:block;max-height:64px;max-width:220px;width:auto;height:auto;object-fit:contain;border-radius:0;margin-top:10px;}",
       ".cst-hl{color:var(--cst-strong);}",
       ".cst-mail{white-space:pre-wrap;font-size:.9rem;line-height:1.55;border:1px solid var(--cst-line);border-radius:8px;padding:14px;background:var(--cst-head-bg);}",
       ".cst-acts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;}",
@@ -1416,6 +1434,16 @@
     return '<label class="cst-f" for="cst-fr-' + k + '"><span>' + esc(label) + ': <span data-live="frame.' + k + '">' + val + "%" + "</span></span>" +
       '<input type="range" id="cst-fr-' + k + '" data-f="frame.' + k + '" min="' + min + '" max="' + max + '" value="' + val + '"></label>';
   }
+  // What the public pages will do with this frame, said under the framing controls.
+  function framePubNote(fr) {
+    return fr.v === FRAME_V ? "The story heroes and the slide show take this framing after you save and the next Stories sync runs. The slide show uses the position and Show the whole photo; it keeps its own slow zoom, so Zoom does not apply there."
+      : "The public pages keep the framing they have today until you change a control here.";
+  }
+  // The frame in the shape the story view carries it (scripts/stories_sync.py pub_frame): x, y, py, z, fit.
+  function pubFrame(fr) {
+    var n = function (v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v * 10) / 10)); };
+    return { x: n(fr.dx, 0, 100), y: n(fr.dy, 0, 100), py: n(fr.py, 0, 100), z: n(fr.zoom, 100, ZOOM_MAX), fit: !!fr.fit };
+  }
   function frameStyle(fr) {
     return "object-position:" + fr.dx + "% " + fr.dy + "%;transform:scale(" + fr.zoom / 100 + ");transform-origin:" + fr.dx + "% " + fr.dy + "%;" +
       sharpFilter(Math.max(0, Math.min(100, Math.round(fr.sharpen || 0))));
@@ -1454,6 +1482,11 @@
     if (d.show_logo && d.college) p.logo = logoSrc(d.college) || "";  // the page draws it after the college (S807)
     if (base.fit && !up) p.fit = true;
     if (base.pos && !up) p.pos = base.pos;
+    // The framing a person set here (version 2) shows in the previews as the pages will draw it once synced; without
+    // one, a published story keeps the frame its entry carries.
+    var fr = frameOf(d);
+    if (fr.v === FRAME_V) p.frame = pubFrame(fr);
+    else if (base.frame && !up) p.frame = base.frame;
     Object.keys(p).forEach(function (k) { if (p[k] === "") delete p[k]; });
     return p;
   }
@@ -1474,17 +1507,26 @@
   }
   // The Team Library hero with this one story, built as library.js builds it (ensureHero, heroSlides, heroSign).
   function heroDoc(p) {
-    // A story's framing was measured on its published photo; another photo takes the hero's default framing.
-    var f = (p.photo && !/^(blob:|data:|https?:|\/)/.test(p.photo) && HERO_FRAME[p.k]) || {}, vars = [];
-    if (f.dy) vars.push("--dy:" + f.dy);
-    if (f.py) vars.push("--py:" + f.py);
-    if (f.ds) vars.push("--ds:" + f.ds);
-    if (f.ps) vars.push("--ps:" + f.ps);
-    if (f.d0) vars.push("--do:" + f.d0);
+    // A story's framing was measured on its published photo; another photo takes the hero's default framing. A frame
+    // on the story (set in the manager, version 2) wins, as it does in library.js heroFraming().
+    var f = (p.photo && !/^(blob:|data:|https?:|\/)/.test(p.photo) && HERO_FRAME[p.k]) || {}, vars = [], e = p.frame, cls, back = false;
+    if (e && typeof e === "object") {
+      var z = e.z / 100;
+      vars = ["--dx:" + e.x + "%", "--dy:" + e.y + "%", "--py:" + e.py + "%", "--ds:" + z, "--ps:" + z, "--do:" + e.x + "% " + e.y + "%", "--po:" + e.x + "% " + e.py + "%"];
+      cls = e.fit ? " fit" : ""; back = !!e.fit;
+    } else {
+      if (f.dy) vars.push("--dy:" + f.dy);
+      if (f.py) vars.push("--py:" + f.py);
+      if (f.ds) vars.push("--ds:" + f.ds);
+      if (f.ps) vars.push("--ps:" + f.ps);
+      if (f.d0) vars.push("--do:" + f.d0);
+      cls = (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "");
+    }
     var css = HERO_CSS.join("\n"), page = "body{margin:0;padding:0 0 28px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;" +
       "background:linear-gradient(180deg,var(--lib-wash-top) 0,var(--lib-page) 38rem,var(--lib-page-end) 100%);}";
-    var slide = p.photo ? '<div class="lib-slide on' + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + '"' + (vars.length ? ' style="' + vars.join(";") + '"' : "") +
-      '><img src="' + esc(absPhoto(p.photo)) + '" alt=""></div>' : "";
+    var slide = p.photo ? '<div class="lib-slide on' + cls + '"' + (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" +
+      (back ? '<img class="sh-back" src="' + esc(absPhoto(p.photo)) + '" alt="" aria-hidden="true">' : "") +
+      '<img src="' + esc(absPhoto(p.photo)) + '" alt=""></div>' : "";
     return frameDoc("<style>:root{" + rootTokens(css + page) + "}" + page + css + "</style>",
       '<header class="lib-teamhero" id="lib-teamhero" style="--sigmask:url(' + STORY_DIR + 'assets/sam_signature.png)">' +
       '<div class="lib-hero-text"><h2 class="lib-hero-title">Team Library</h2></div>' +
@@ -1546,7 +1588,7 @@
       case "story":
         return widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 810, "The story slide show with " + (p.name || "this story"),
           'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"') +
-          '<p class="cst-dim">The story slide show (library/my-cpl-story), paused on this story. It shows the slide story, not the full story.</p>' + SYNC_NOTE + logoNote;
+          '<p class="cst-dim">The story slide show (library/my-cpl-story), paused on this story. It shows the slide story, not the full story. It uses the photo’s position and Show the whole photo; it keeps its own slow zoom, so Zoom does not apply here.</p>' + SYNC_NOTE + logoNote;
       case "fact":
         return framed("fact", phone ? 390 : 1000, 420, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"') +
           '<p class="cst-dim">The Fact Sheet shows four of these cards at random. It reads them from the MAP website, so the card uses the MAP website card’s name, path and quote, and its photo.</p>';
@@ -1632,11 +1674,16 @@
         hint: String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate." });
 
     var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
-    h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders; zoom crops in. Drop one or more pictures on it to add them. The original stays as uploaded.</p>' +
-      '<div class="cst-frame" id="cst-frame">' + (src ? picture(d, src, "", frameStyle(fr), "").replace("<img", '<img id="cst-frame-img"') : placeholder(d, "", "No photo yet")) +
+    h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders. To see the whole photo with nothing cut off, check Show the whole photo; Zoom then crops in from there. Drop one or more pictures on it to add them. The original stays as uploaded.</p>' +
+      '<div class="cst-frame' + (fr.fit ? " cst-fit" : "") + '" id="cst-frame">' +
+      (src && !state.failed[src] ? '<img class="cst-frame-back" src="' + esc(src) + '" alt="" aria-hidden="true">' : "") +
+      (src ? picture(d, src, "", frameStyle(fr), "").replace("<img", '<img id="cst-frame-img"') : placeholder(d, "", "No photo yet")) +
       '<span class="cst-sig" id="cst-sig" aria-hidden="true" style="left:' + fr.sigX + "%;bottom:" + fr.sigY + '%">My CPL Story</span></div>' +
+      '<label class="cst-chk"><input type="checkbox" id="cst-fr-fit" data-f="frame.fit"' + (fr.fit ? " checked" : "") + "> Show the whole photo</label>" +
+      '<p class="cst-hint">Nothing is cut off; the space around the photo shows a soft blurred copy of it. Zoom then crops in from the whole photo.</p>' +
       range("Left to right", "dx", fr.dx, 0, 100) + range("Top to bottom, desktop hero and cards", "dy", fr.dy, 0, 100) +
-      range("Top to bottom, phone band", "py", fr.py, 0, 100) + range("Zoom (crop)", "zoom", fr.zoom, 100, 250) +
+      range("Top to bottom, phone band", "py", fr.py, 0, 100) + range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
+      '<p class="cst-hint" id="cst-frame-pub">' + esc(framePubNote(fr)) + "</p>" +
       range("Signature from the left", "sigX", fr.sigX, 0, 56) + range("Signature from the bottom", "sigY", fr.sigY, 0, 85) +
       '<div class="cst-acts"><button type="button" class="cst-w" data-act="sigreset">Put the signature back in the corner</button>' +
       '<button type="button" class="cst-w" data-act="sharpen" aria-expanded="' + !!state.sharpOpen + '" aria-controls="cst-sharp-box">Sharpen' + (sharp ? " (" + sharp + ")" : "") + "</button></div>";
@@ -1682,7 +1729,7 @@
       var lg = logoSrc(d.college);
       h += '<label class="cst-chk"><input type="checkbox" id="cst-f-show_logo" data-f="show_logo"' + (d.show_logo ? " checked" : "") + "> Show the college logo below the story</label>";
       if (!d.college) h += '<p class="cst-hint">Give the story its college first.</p>';
-      else if (lg) h += '<p class="cst-hint">' + esc(d.college) + '’s logo is on file.</p><img class="cst-logo" src="' + esc(lg) + '" alt="' + esc(d.college + " logo") + '" style="max-height:40px;max-width:160px">';
+      else if (lg) h += '<p class="cst-hint">' + esc(d.college) + '’s logo is on file.</p><img class="cst-logo" src="' + esc(lg) + '" alt="' + esc(d.college + " logo") + '" style="max-height:64px;max-width:220px">';
       else if (lg === "") h += '<p class="cst-hint" role="status">Looking for ' + esc(d.college) + "’s logo…</p>";
       else {
         h += '<p class="cst-hint" id="cst-nologo">No logo for this college yet.</p>' +
@@ -1844,7 +1891,7 @@
     if (!d || !f) return;
     var v = el.type === "checkbox" ? !!el.checked : el.type === "range" ? parseInt(el.value, 10) : el.value;
     if (f.indexOf("release.") === 0) { var rel = relOf(d); rel[f.slice(8)] = v; d.release = rel; }
-    else if (f.indexOf("frame.") === 0) { var fr = frameOf(d); fr[f.slice(6)] = v; d.frame = fr; }
+    else if (f.indexOf("frame.") === 0) { var fr = frameOf(d); fr[f.slice(6)] = v; if (FRAME_PUBLIC[f.slice(6)]) fr.v = FRAME_V; d.frame = fr; }
     else setPath(d, f, v);
     if (f === "display_name" && state.isNew) {
       var auto = slugFor(v);
@@ -1861,8 +1908,10 @@
     if (f.indexOf("frame.") === 0) {
       var fr = frameOf(d), img = document.getElementById("cst-frame-img"), sig = document.getElementById("cst-sig"), lab = document.querySelector('[data-live="' + f + '"]');
       if (img) img.setAttribute("style", frameStyle(fr));
+      var box = document.getElementById("cst-frame"); if (box) box.classList.toggle("cst-fit", !!fr.fit);
       if (sig) { sig.style.left = fr.sigX + "%"; sig.style.bottom = fr.sigY + "%"; }
       if (lab) lab.textContent = Math.round(fr[f.slice(6)]) + (f === "frame.sharpen" ? "" : "%");
+      var note = document.getElementById("cst-frame-pub"); if (note) note.textContent = framePubNote(fr);
     }
     if (f === "full_story") { var h = document.querySelector('[data-live="full_story"]'); if (h) h.textContent = words(d.full_story) + " of 250 words" + (words(d.full_story) > 250 ? ". Over the limit: trim it before generating." : "."); }
     if (f === "story") { var s = document.querySelector('[data-live="story"]'); if (s) s.textContent = String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate."; }
@@ -2023,7 +2072,7 @@
         var clamp = function (n) { return Math.max(0, Math.min(100, Math.round(n))); };
         var mv = function (ev) {
           var f = frameOf(state.draft); f.dx = clamp(f0.dx - (ev.clientX - x0) / wd * 100); f.dy = clamp(f0.dy - (ev.clientY - y0) / ht * 100);
-          state.draft.frame = f; refreshLive("frame.dx"); refreshLive("frame.dy");
+          f.v = FRAME_V; state.draft.frame = f; refreshLive("frame.dx"); refreshLive("frame.dy");
           var a = document.getElementById("cst-fr-dx"), b = document.getElementById("cst-fr-dy"); if (a) a.value = f.dx; if (b) b.value = f.dy;
         };
         var upf = function () { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", upf); };

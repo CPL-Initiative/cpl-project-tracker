@@ -213,6 +213,84 @@ check("a place that is not a positive whole number is no place", [e["k"] for e i
 check("the table read asks for display_order, and falls back without it only on a 400",
       S.ORDER_COL == "display_order" and "e.code != 400" in open(os.path.join(ROOT, "scripts", "stories_sync.py"), encoding="utf-8").read())
 
+# ── the frame a person set in the manager (S822, 2026-12-16) ─────────────────────────────────────────────────────────
+# Sam: "they come in zoomed with no room to crop (or zoom out)". The manager's framing reached no public view; a
+# version 2 frame (a person changed a framing control) now rides on the story's entry, and no other frame does.
+V2 = {"dx": 40, "dy": 12.5, "py": "30%", "zoom": 150, "fit": True, "sigX": 5, "sigY": 4, "sharpen": 0, "v": 2}
+fpage = [{"k": "garet", "name": "Garet", "college": "Cabrillo College", "path": "a → b", "units": "6", "head": "Head",
+          "story": "Story.", "quote": "", "src": "note", "fullName": "Garet Q."}]
+fnew, fch = S.plan(fpage, [row("garet", frame=V2)], photo_on_disk=lambda k: True)
+check("a version 2 frame reaches the entry as x, y, py, z, fit (numbers, fit a boolean)",
+      fnew[0].get("frame") == {"x": 40, "y": 12.5, "py": 30, "z": 150, "fit": True}, fnew[0].get("frame"))
+check("the frame counts as a changed field in the plan", len(fch) == 1 and fch[0]["fields"] == ["frame"], fch)
+for label, fr in (("a seeded frame of strings", {"dx": "50%", "dy": "70%", "py": "22%"}),
+                  ("a frame saved before version 2", {"dx": 50, "dy": 35, "py": 35, "zoom": 180, "sigX": 5, "sigY": 4, "sharpen": 0}),
+                  ("a frame of another version", dict(V2, v=1)), ("no frame", None), ("a frame that is not an object", "50%")):
+    n2, c2 = S.plan(fpage, [row("garet", frame=fr)], photo_on_disk=lambda k: True)
+    check("%s leaves the entry without a frame and makes no change" % label, "frame" not in n2[0] and c2 == [], (n2[0].get("frame"), c2))
+stale = [dict(fpage[0], frame={"x": 40, "y": 12.5, "py": 30, "z": 150, "fit": True})]
+n3, c3 = S.plan(stale, [row("garet", frame={"dx": 50, "dy": 35})], photo_on_disk=lambda k: True)
+check("a stale frame comes off the entry once the row's frame is no longer version 2, and the change names it",
+      "frame" not in n3[0] and len(c3) == 1 and c3[0]["fields"] == ["frame"], (n3[0].get("frame"), c3))
+n4, c4 = S.plan(stale, [row("garet", frame=V2)], photo_on_disk=lambda k: True)
+check("an unchanged version 2 frame makes no change", c4 == [] and n4[0]["frame"] == stale[0]["frame"], c4)
+check("a frame out of range is clamped; a blank value takes the default; fit is on only when true",
+      S.pub_frame({"v": 2, "dx": 400, "dy": "x", "zoom": 5, "fit": "yes"}) == {"x": 100, "y": 35, "py": 35, "z": 100, "fit": False},
+      S.pub_frame({"v": 2, "dx": 400, "dy": "x", "zoom": 5, "fit": "yes"}))
+check("the table read asks for frame", ",frame," in S.COLUMNS)
+bp = open(os.path.join(ROOT, "scripts", "innovation_showcase", "build.py"), encoding="utf-8").read()
+check("the page build keeps an entry's frame (SHOWN)", '"frame")' in bp.split("SHOWN = ")[1].split("\n")[0])
+
+# ── logos sized to their mark (S822): "many of the college logos come in too small" ─────────────────────────────────
+from PIL import Image, ImageDraw  # noqa: E402
+
+
+def png(im):
+    b = io.BytesIO()
+    im.save(b, "PNG")
+    return b.getvalue()
+
+
+def size_of(data):
+    return Image.open(io.BytesIO(data)).size
+
+
+# A mark in the middle of a clear canvas, as Santa Rosa's file held it (168 by 283, the mark 103 by 164 inside).
+clear = Image.new("RGBA", (168, 283), (0, 0, 0, 0))
+ImageDraw.Draw(clear).rectangle((33, 67, 135, 230), fill=(0, 60, 120, 255))
+check("a logo padded with clear margins comes out tight: the mark plus a small pad", size_of(S.to_png(png(clear))) == (109, 170), size_of(S.to_png(png(clear))))
+white = Image.new("RGB", (170, 100), (255, 255, 255))
+ImageDraw.Draw(white).rectangle((10, 22, 158, 77), fill=(120, 20, 30))
+check("a logo padded with white margins comes out tight too", size_of(S.to_png(png(white))) == (155, 62), size_of(S.to_png(png(white))))
+tight = Image.new("RGBA", (120, 40), (0, 60, 120, 255))
+check("a logo with no margin is unchanged", size_of(S.to_png(png(tight))) == (120, 40), size_of(S.to_png(png(tight))))
+once = S.to_png(png(clear))
+check("a trimmed logo trimmed again is unchanged (the files on disk were re-trimmed once)", size_of(S.to_png(once)) == size_of(once))
+small = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+ImageDraw.Draw(small).rectangle((20, 20, 39, 39), fill=(0, 60, 120, 255))
+check("nothing is scaled up: a small mark keeps its own pixels", size_of(S.to_png(png(small))) == (24, 24), size_of(S.to_png(png(small))))
+ghost = Image.new("RGBA", (100, 60), (0, 0, 0, 0))
+ImageDraw.Draw(ghost).rectangle((20, 15, 79, 44), fill=(255, 255, 255, 255))
+check("a white mark on a clear background is kept, never trimmed away", size_of(S.to_png(png(ghost))) == (64, 34), size_of(S.to_png(png(ghost))))
+half = Image.new("RGBA", (100, 60), (0, 0, 0, 0))
+ImageDraw.Draw(half).rectangle((20, 15, 49, 44), fill=(255, 255, 255, 255))
+ImageDraw.Draw(half).rectangle((50, 15, 79, 44), fill=(0, 60, 120, 255))
+check("a mark with a white part on a clear background keeps its white part", size_of(S.to_png(png(half))) == (64, 34), size_of(S.to_png(png(half))))
+emblem = Image.new("RGB", (100, 100), (255, 255, 255))
+ImageDraw.Draw(emblem).ellipse((0, 0, 99, 99), fill=(0, 46, 103))
+check("a mark that reaches the edge of a white picture is unchanged", size_of(S.to_png(png(emblem))) == (100, 100), size_of(S.to_png(png(emblem))))
+big = Image.new("RGBA", (1200, 600), (0, 0, 0, 0))
+ImageDraw.Draw(big).rectangle((300, 200, 899, 399), fill=(0, 60, 120, 255))
+check("the trim comes before the size cap, so a big padded logo keeps the most detail", size_of(S.to_png(png(big))) == (400, 144), size_of(S.to_png(png(big))))
+logo_dir = os.path.join(ROOT, "library", "my-cpl-story", "logos")
+loose = []
+for f in sorted(os.listdir(logo_dir)):
+    im = Image.open(os.path.join(logo_dir, f))
+    im.load()
+    if S.trim_logo(im).size != im.size:
+        loose.append(f)
+check("every logo on the page is already trimmed (one on disk is not fetched again)", not loose, loose)
+
 tab = open(os.path.join(ROOT, "cpl_stories.js"), encoding="utf-8").read()
 check("the manager's hero caption says what the sync does (S814): saved changes after the next sync, new once Published",
       "A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off." in tab

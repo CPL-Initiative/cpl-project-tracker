@@ -145,8 +145,11 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .hero-slides { position: absolute; inset: 0; }
 .hero-slide { position: absolute; inset: 0; overflow: hidden; clip-path: ellipse(67% 60% at 75% 50%); opacity: 0; transition: opacity 1.2s ease; }
 .hero-slide.is-on { opacity: 1; }
-.hero-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% var(--dy, 30%); transform: scale(var(--ds, 1)); transform-origin: var(--do, 50% 50%); }
+.hero-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--dx, 50%) var(--dy, 30%); transform: scale(var(--ds, 1)); transform-origin: var(--do, 50% 50%); }
 .hero-slide.contain img { object-fit: contain; object-position: 100% 0%; }
+/* A story framed in the manager with Show the whole photo: the photo whole, over a soft blurred copy of itself. */
+.hero-slide.fit img { position: relative; object-fit: contain; }
+.hero-slide.fit img.sh-back { position: absolute; inset: 0; object-fit: cover; object-position: 50% 50%; transform: scale(1.15); transform-origin: 50% 50%; filter: blur(18px) brightness(.8); }
 .hero-slide.bg-black { background: var(--photo-black); }
 .hero-slide.bg-kevin { background: var(--photo-kevin); }
 .hero.has-stories .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-0) 38%); clip-path: ellipse(67% 60% at 75% 50%); }
@@ -156,7 +159,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .hero-sig .nm { font-size: clamp(1.3rem, 1rem + .9vw, 1.8rem); font-weight: 700; line-height: 1.05; color: var(--title); }
 .hero-sig .cap { font-size: .92rem; color: var(--heading); }
 .hero-sig .hd { font-size: .98rem; font-style: italic; color: var(--heading); }
-.hero-sig .sh-logo { display: block; justify-self: end; height: clamp(28px, 1.5rem + .4vw, 32px); width: auto; max-width: min(16rem, 100%); object-fit: contain; margin-top: 4px; padding: var(--logo-pad); border-radius: 4px; background: var(--logo-plate); }
+.hero-sig .sh-logo { display: block; justify-self: end; height: auto; width: auto; max-height: clamp(40px, 2rem + 1.4vw, 56px); max-width: min(16rem, 100%); object-fit: contain; margin-top: 4px; padding: var(--logo-pad); border-radius: 4px; background: var(--logo-plate); }
 
 /* The results */
 .results { padding-block: 18px 36px; min-width: 0; }
@@ -359,7 +362,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   .hero-content { padding-right: var(--gutter-r); }
   .hero-visual { grid-template-rows: minmax(220px, 1fr) auto; }
   .hero-frame { min-height: 220px; }
-  .hero-slide img { object-position: 50% var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); }
+  .hero-slide img { object-position: var(--dx, 50%) var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); transform-origin: var(--po, var(--do, 50% 50%)); }
   .hero-sig { text-align: left; padding-left: var(--gutter-l); }
   .hero-sig .sh-logo { justify-self: start; }
   body.panel-open .shift { padding-right: var(--gutter-r); }
@@ -602,7 +605,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 15, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261215-171513Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 16, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261216-202518Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

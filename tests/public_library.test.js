@@ -578,7 +578,7 @@ block("(6e)", function () {
   check("(6e) Pause photos is a button outside the hidden frame", !!btn && btn.tagName === "BUTTON" && !btn.closest('[aria-hidden="true"]'));
   check("(6e) the page ships no stock photo: the arc is empty until the stories fill it", d.querySelectorAll("#lib-hero img").length === 0 && !/photos\/hero-[a-z0-9-]+\.jpg/.test(PAGE));
   check("(6e) the page loads the shared story hero before its own script", /<script src="\.\/story_hero\.js"><\/script>\s*<script src="\.\/public_library\.js"><\/script>/.test(PAGE));
-  check("(6e) a slide's photo takes its framing from the story's FRAME (--dy), not one fixed middle", /\.hero-slide img\s*\{[^}]*object-position:\s*50% var\(--dy, 30%\)/.test(PAGE));
+  check("(6e) a slide's photo takes its framing from the story's FRAME (--dy), not one fixed middle", /\.hero-slide img\s*\{[^}]*object-position:\s*var\(--dx, 50%\) var\(--dy, 30%\)/.test(PAGE));
   // Every photo the story view as shipped names is on disk beside it.
   const SH = (function () { const w = new JSDOM("", { runScripts: "outside-only" }).window; w.eval(SH_JS); return w.CPL_STORY_HERO; })();
   const shipped = SH.parse(fs.readFileSync("library/my-cpl-story/index.html", "utf8")) || [];
