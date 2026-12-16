@@ -14633,7 +14633,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-11-14",
@@ -14859,7 +14859,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 121,
+   "count": 122,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16477,6 +16477,24 @@
      "updated": ""
     },
     {
+     "created": "2026-12-16",
+     "governs": [],
+     "path": "docs/session_821n_2026-12-16.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session-821",
+      "program-requirements-harvest",
+      "commons",
+      "common-subjects-reference",
+      "implementation-funding",
+      "library"
+     ],
+     "title": "Session 821 handoff, S819's part (from SkyYellowlegs, S819, Dec 16, 2026)",
+     "type": null,
+     "updated": "2026-12-16"
+    },
+    {
      "created": "2026-12-13",
      "governs": [],
      "path": "docs/session_803n_2026-12-13.md",
@@ -17242,7 +17260,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17394,7 +17412,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-10-23",
@@ -17426,7 +17444,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17465,7 +17483,7 @@
      ],
      "title": "MAP Users / student contact \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17584,7 +17602,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -30806,5 +30824,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1705
+ "total": 1706
 }

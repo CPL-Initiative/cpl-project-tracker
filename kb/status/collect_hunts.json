@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 349,
+    "rows": 347,
     "frees": 30740,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 30740,
       "credentials": 881,
-      "other": 6322,
+      "other": 6324,
       "programs": 2511
     },
     "kinds": {
@@ -107,7 +107,7 @@
         "frees": 137
       },
       "programs_reader_fault": {
-        "rows": 6,
+        "rows": 3,
         "frees": 173
       },
       "programs_lookup_off": {
@@ -299,6 +299,10 @@
         "frees": 2
       },
       "subject_reader_miss": {
+        "rows": 1,
+        "frees": 2
+      },
+      "exhibits_held_no_course": {
         "rows": 1,
         "frees": 2
       },
@@ -5663,6 +5667,36 @@
       "what_is_unreachable": "Noncredit category for 9 of 10 NCART courses (blank in COCI export)"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-sierra-lab-taken-with-read-as-alternative-s821",
+      "key": "hunt-programs-sierra-lab-taken-with-read-as-alternative-s821",
+      "kind": "programs_reader_fault",
+      "college": "Sierra College",
+      "pillar": "Collect",
+      "source": "kb/program_requirements_college/sierra_lab_subject_s819.json (kb/_program_requirements_lab_subject.py); kb/program_requirements_college/sierra/records/ (hand_filed.subject_fix.codes[].printed); https://catalog.sierracollege.edu/departments/",
+      "reason": "Sierra's catalog prints a lab on its lecture's line with '&' (the lab is taken with the lecture). The reader filed each such lab among its lecture's alternatives, so the record reads as lecture or lab where the page says lecture and lab. The record shape has no field for a course taken with its row's course. Ten public records hold 29 such lab codes; each keeps the page's own wording (subject_fix.codes[].printed) for the fix. The subjects are settled and the ten rows are live and public (live SELECT 2026-12-16: extracted_run 202612161, hand_filed public true, no bare lab code, no course_code_without_subject flag).",
+      "examples": [
+        "04308 Early Childhood Education (A.S. Degree): the page prints HDEV 0010 & 0010L; the record holds HDEV 0010L as an alternative of HDEV 0010",
+        "10859 Mathematics (A.A. Degree): the page prints PHYS 0205 & 0205L; the record holds PHYS 0205L as an alternative of PHYS 0205",
+        "04303 Geology (A.S. Degree): the page prints PHYS 0105 / & 0105L (General Physics I / and General Physics I Laboratory); the record holds PHYS 0105L as an alternative of PHYS 0105"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 10,
+        "what": "program records that show a lab as its lecture's alternative at Sierra College"
+      },
+      "leaves_when": "the record shape holds a course taken with its row's course, the ten records carry each lab that way, and CPL Pathways shows lecture and lab together",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S821, 2026-12-16 (the four rows ending -reread-lab-read-as-alternative-s819 left when the re-read replaced the live rows; their leave rule made the pairing a reader item of its own)"
+    },
+    {
       "area": "exhibits",
       "id": "hunt-exhibits-nosig-issuer-international-code-council-icc",
       "kind": "exhibit_no_signal",
@@ -6239,36 +6273,6 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-sierra-7-reread-lab-read-as-alternative-s819",
-      "key": "hunt-programs-sierra-7-reread-lab-read-as-alternative-s819",
-      "kind": "programs_reader_fault",
-      "college": "Sierra College",
-      "pillar": "Collect",
-      "source": "the handoff cobix/handoff-20261215-commons-cards (339688851d), handoffs/20261215/staged-446/FOR_SKY.md; kb/program_requirements_college/hand_filed_20261214_rounds.json; kb/program_requirements_college/sierra/records/, https://catalog.sierracollege.edu/departments/; kb/program_requirements_college/sierra_lab_subject_s819.json (kb/_program_requirements_lab_subject.py)",
-      "reason": "the subject is settled from the page's own line (0010L, 0105L, 0110L, 0205L, 0210L, 0215L), so the flag course_code_without_subject is off and the record is public by the 80+ line in its file; the live row still holds the earlier read until the re-read of run 202612161 replaces it, and the record still holds each lab as its lecture's alternative where the page prints '&' (taken with it)",
-      "examples": [
-        "09789 Natural Science (A.S. Degree): 0105L is PHYS 0105L, 0110L is PHYS 0110L, 0205L is PHYS 0205L, 0210L is PHYS 0210L, 0215L is PHYS 0215L; confidence 85, public true in its file",
-        "10859 Mathematics (A.A. Degree): 0205L is PHYS 0205L; confidence 85, public true in its file",
-        "10862 Natural Science (A.A. Degree): 0105L is PHYS 0105L, 0110L is PHYS 0110L, 0205L is PHYS 0205L, 0210L is PHYS 0210L, 0215L is PHYS 0215L; confidence 85, public true in its file"
-      ],
-      "found_on": "2026-12-16",
-      "recheck_on": "2026-12-18",
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 7,
-        "what": "program records whose live rows wait on the re-read at Sierra College"
-      },
-      "leaves_when": "the re-read of run 202612161 has replaced the live rows (extracted_run 202612161, checks hand_filed public true) and CPL Pathways shows each; the lab read as an alternative is then a reader item of its own",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds); S819, 2026-12-16 (Sam's ruling on the seven: the subject first, then public by the 80+ line)"
     },
     {
       "area": "courses",
@@ -8306,6 +8310,34 @@
       "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
     },
     {
+      "area": "exhibits",
+      "id": "hunt-exhibits-pair-repoint-held-no-credited-course-s821",
+      "key": "hunt-exhibits-pair-repoint-held-no-credited-course-s821",
+      "kind": "exhibits_held_no_course",
+      "college": "Statewide",
+      "source": "kb/cred_rename_out/2026-12-15-pairs/pair_report.json (held, batch cert_twin); NO_COURSE_HOLD in kb/exhibit_repoint.py; cred-pairs-apply.yml run 49677358037; COBIx's note on #4884",
+      "reason": "The pair re-point of 2026-12-15 held two exhibits because neither credits a course: the canonical title each would create takes no articulation with it (Sam's ruling of 2026-12-15). The hold clears itself only when someone runs the plan again after the exhibit credits a course, and the apply runs on dispatch, so nothing rechecks them. This row is that recheck: read each exhibit's articulations in MAP's data; when one credits a course, the next pair plan (dry-run) takes it. The applied batch is never applied again.",
+      "examples": [
+        "MAPICN-BE((-1-002 | Basic Electronics (DC) (3-hours)",
+        "MAPOO-S(1C-1-001 | Self-Defense (KIN 121 C)"
+      ],
+      "found_on": "2026-12-15",
+      "recheck_on": "2026-12-23",
+      "owner": "Exhibits area bot",
+      "frees": {
+        "n": 2,
+        "what": "exhibits held out of the pair re-point"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S821, 2026-12-16 (COBIx's non-blocking note 3 on #4884: put the two held rows on the hunt list with a recheck date)"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-i1read-price-refusals-s773n",
       "key": "hunt-programs-i1read-price-refusals-s773n",
@@ -9646,93 +9678,6 @@
       "pillar": "Build",
       "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
       "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-sierra-04303-reread-lab-read-as-alternative-s819",
-      "key": "hunt-programs-sierra-04303-reread-lab-read-as-alternative-s819",
-      "kind": "programs_reader_fault",
-      "college": "Sierra College",
-      "pillar": "Collect",
-      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/04303.json, https://catalog.sierracollege.edu/departments/earth-science/; kb/program_requirements_college/sierra_lab_subject_s819.json (kb/_program_requirements_lab_subject.py)",
-      "reason": "the subject is settled from the page's own line (0010L, 0105L, 0110L, 0205L, 0210L, 0215L), so the flag course_code_without_subject is off and the record is public by the 80+ line in its file; the live row still holds the earlier read until the re-read of run 202612161 replaces it, and the record still holds each lab as its lecture's alternative where the page prints '&' (taken with it)",
-      "examples": [
-        "04303 Geology (A.S. Degree): 0010L is PHYS 0010L, 0105L is PHYS 0105L, 0205L is PHYS 0205L, 0110L is PHYS 0110L, 0210L is PHYS 0210L, 0215L is PHYS 0215L; confidence 85, public true in its file"
-      ],
-      "found_on": "2026-12-15",
-      "recheck_on": "2026-12-18",
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 1,
-        "what": "program record whose live row waits on the re-read at Sierra College"
-      },
-      "leaves_when": "the re-read of run 202612161 has replaced the live row (extracted_run 202612161, checks hand_filed public true) and CPL Pathways shows it; the lab read as an alternative is then a reader item of its own",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9); S819, 2026-12-16 (Sam's ruling on the seven: the subject first, then public by the 80+ line)",
-      "examples_note": "one item"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-sierra-04308-reread-lab-read-as-alternative-s819",
-      "key": "hunt-programs-sierra-04308-reread-lab-read-as-alternative-s819",
-      "kind": "programs_reader_fault",
-      "college": "Sierra College",
-      "pillar": "Collect",
-      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/04308.json, https://catalog.sierracollege.edu/departments/human-development-family/; kb/program_requirements_college/sierra_lab_subject_s819.json (kb/_program_requirements_lab_subject.py)",
-      "reason": "the subject is settled from the page's own line (0010L), so the flag course_code_without_subject is off and the record is public by the 80+ line in its file; the live row still holds the earlier read until the re-read of run 202612161 replaces it, and the record still holds each lab as its lecture's alternative where the page prints '&' (taken with it)",
-      "examples": [
-        "04308 Early Childhood Education (A.S. Degree): 0010L is HDEV 0010L; confidence 85, public true in its file"
-      ],
-      "found_on": "2026-12-15",
-      "recheck_on": "2026-12-18",
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 1,
-        "what": "program record whose live row waits on the re-read at Sierra College"
-      },
-      "leaves_when": "the re-read of run 202612161 has replaced the live row (extracted_run 202612161, checks hand_filed public true) and CPL Pathways shows it; the lab read as an alternative is then a reader item of its own",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9); S819, 2026-12-16 (Sam's ruling on the seven: the subject first, then public by the 80+ line)",
-      "examples_note": "one item"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-sierra-10839-reread-lab-read-as-alternative-s819",
-      "key": "hunt-programs-sierra-10839-reread-lab-read-as-alternative-s819",
-      "kind": "programs_reader_fault",
-      "college": "Sierra College",
-      "pillar": "Collect",
-      "source": "COBIx's handoff cobix/handoff-20261215-commons-cards (6ce18e2), handoffs/20261215/inventory-only/FOR_SKY.md, Ask 6; kb/program_requirements_college/hand_filed_20261215_matches.json (#4892); kb/program_requirements_college/sierra/records/10839.json, https://catalog.sierracollege.edu/departments/human-development-family/; kb/program_requirements_college/sierra_lab_subject_s819.json (kb/_program_requirements_lab_subject.py)",
-      "reason": "the subject is settled from the page's own line (0010L), so the flag course_code_without_subject is off and the record is public by the 80+ line in its file; the live row still holds the earlier read until the re-read of run 202612161 replaces it, and the record still holds each lab as its lecture's alternative where the page prints '&' (taken with it)",
-      "examples": [
-        "10839 Early Childhood Education (A.A. Degree): 0010L is HDEV 0010L; confidence 85, public true in its file"
-      ],
-      "found_on": "2026-12-15",
-      "recheck_on": "2026-12-18",
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 1,
-        "what": "program record whose live row waits on the re-read at Sierra College"
-      },
-      "leaves_when": "the re-read of run 202612161 has replaced the live row (extracted_run 202612161, checks hand_filed public true) and CPL Pathways shows it; the lab read as an alternative is then a reader item of its own",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9); S819, 2026-12-16 (Sam's ruling on the seven: the subject first, then public by the 80+ line)",
-      "examples_note": "one item"
     },
     {
       "kind": "outline_by_hand",
