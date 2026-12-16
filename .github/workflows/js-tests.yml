@@ -3339,6 +3339,24 @@ jobs:
       - name: Hunt seed totals (kb/reference/area_hunt_seeds.json)
         if: matrix.shard == 5
         run: python3 tests/area_hunt_seeds_totals_test.py
+      # A hunt row already on main is not rewritten (S821; Sam, 2026-12-16; COBIx on #4593, #4645, #4704, #4707, #4709,
+      # #4714): no change to an existing row's leaves_when, frees or owner unless _row_edits records it with a reason.
+      # The base is the merge commit's first parent, the main this pull request was merged onto (as the repo size
+      # guard reads it). A push to main has no base and runs the rule's own cases.
+      - name: Hunt rows are added or folded, never rewritten (kb/hunt_rows.py)
+        if: matrix.shard == 5
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          ARGS=""
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BASE_SHA=$(git cat-file -p HEAD | awk '/^parent /{print $2; exit}')
+            [ -n "$BASE_SHA" ] || BASE_SHA="$EVENT_BASE"
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            ARGS="--base $BASE_SHA --require-base"
+          fi
+          python3 tests/hunt_rows_no_rewrite_test.py $ARGS
       # Every hunt row has an owner and a recheck date; nothing blocked is set aside (S764; Sam, 2026-12-02).
       - name: Hunt rows, owners and recheck dates (kb/_collect_hunts.py, kb/_blocked_catalogs.py)
         if: matrix.shard == 5
