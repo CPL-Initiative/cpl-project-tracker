@@ -42,12 +42,14 @@ refreshed after the full checkpoint: the lane files, the lessons docs, the index
   commit). After #4933 merges: `git rebase --onto origin/main 0bd47ced claude/default-credit-titles-s821`, force-push
   with lease, open as a draft, and mark it ready only once #4934's column is live (one SELECT on
   `information_schema.columns` for `default_credit_detail`).
-- **The Priority List worker had committed nothing at sign-off.** It was told to push its work in progress to
-  `claude/priority-list-order-actions-s821` with its state in `docs/notes/priority-list-s821-worker-state.md`. If the
-  branch is not on origin, the work is lost with the container: rebuild from Sam's two messages, quoted under
-  *Decisions* below and in `cpl_memory` (`r-priority-list-prerequisites-first-sam-2026-12-16`,
-  `r-commons-order-of-operations-sam-2026-12-16`). Review before any PR: gates computed from data and never typed,
-  Disciplines to confirm first with the second mapped remint after it, both tests failing on a planted violation.
+- **The Priority List work is pushed and is draft PR #4937, not reviewed.** Branch
+  `claude/priority-list-order-actions-s821` (head f16856b5); the worker's state is in
+  `docs/notes/priority-list-s821-worker-state.md` on it. Review before marking it ready: gates computed from data and
+  never typed, Disciplines to confirm first with the second mapped remint after it, both tests failing on a planted
+  violation. The worker computed: Sources 118 of 118 (met), Disciplines 132 to confirm, Courses 980 of 2,622 below
+  the text bar (gate 524), Programs 94.3% (gate 95%), Connect 65.5% (gate 80%), Credentials not measured until main
+  rebuilds. Its readings to confirm against Sam's words are listed in the PR body. It also fixed the credential
+  double count (223 shown, 221 real) in `kb/_build_it_ai_credential_catalog.py`. The lane's DECIDED line is owed.
 - **PRs at sign-off, all open:** #4933 (the five College Activity table fixes; cleared, waits on a green `test`),
   #4934 (the `default_credit_detail` column; cleared), #4935 (hunt rows added or folded, and the compare-to-main
   test; cleared), #4930 (hunt list upkeep for Sierra and the two held exhibits; checks clean), #4936 (this handoff).
