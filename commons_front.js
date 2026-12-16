@@ -603,6 +603,9 @@
       noSubjectWas: noSubjectWas, oldCatalogs: oldCatalogs, newestYear: newestYear,
       credentials: CL, missingMembership: typeof MB.missing === "number" ? MB.missing : null,
       cards: { ready: course.ready, total: course.total, review: course.needs_review, repair: course.needs_repair, notReady: course.not_ready,
+        /* The rescore (the rulings of December 15 and 16, 2026): the cards at 90 or better, and what the curation
+           receipts moved, both from the auditor's own two scorings (kb/_row_audit.py receipt_credit). */
+        at90: typeof course.at_90 === "number" ? course.at_90 : null, credit: rescoreOf(course.receipt_credit),
         blankDescription: (course.tags || {}).blank_description, unitAnomaly: (course.tags || {}).unit_anomaly },
       exhibits: { stamped: ex.stamped, titles: (ex.titles || 0) + (ex.backlog || 0), person: ex.person, cohort: ex.cohort, backlog: ex.backlog,
         names: ex.credentials, noSubject: ex.no_subject, left: ex.left_map, renamed: ex.review_list, foldAt: ex.fold_at || "" },
@@ -3711,6 +3714,34 @@
     });
     return body.filter(Boolean);
   }
+  /* The Courses and M-IDs rescore (the rulings of December 15 and 16, 2026): curation already done counts toward a
+     card's score. A person's ruling or confirm counts in full; a value an automatic check confirmed, with its receipt
+     on file, counts at the partial-credit setting (75 of 100 unless the setting says otherwise); a match that rests on
+     the subject codes filed together in one minute counts at that same partial credit. Every figure is the auditor's
+     own count with and without the receipts (kb/row_audit/latest.json stats.receipt_credit, through
+     kb/status/commons.json); an audit written before the rescore carries none, and the card then says nothing. */
+  function rescoreOf(rc) {
+    if (!rc || !rc.with || !rc.without || typeof rc.with.at_85 !== "number" || typeof rc.without.at_85 !== "number") return null;
+    var c = rc.credited || {}, day = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(rc.bulk_confirm_minute || ""));
+    return { now85: rc.with.at_85, was85: rc.without.at_85, now90: rc.with.at_90, was90: rc.without.at_90,
+      nowRepair: rc.with.needs_repair, wasRepair: rc.without.needs_repair, up: rc.cards_up, down: rc.cards_down,
+      weight: typeof rc.ai_checked_weight === "number" ? Math.round(rc.ai_checked_weight * 100) : null,
+      person: c.person || 0, checked: c.ai_checked || 0, bulk: c.bulk_confirm || 0,
+      bulkDay: day ? monthDay(Date.UTC(+day[1], +day[2] - 1, +day[3]) / 86400000) : "" };
+  }
+  function rescoreHeadline(R) { return R && R.now85 !== R.was85 ? ", " + (R.now85 > R.was85 ? "up" : "down") + " from " + fmt(R.was85) + " now that curation already done counts" : ""; }
+  function rescoreLines(R) {
+    if (!R) return [];
+    var partial = R.checked + R.bulk, at = R.weight == null ? "partial credit" : R.weight + " of 100";
+    return [
+      p(["Curation already done counts toward a card’s score. A person’s ruling or confirm counts in full, on " + fmt(R.person) + (R.person === 1 ? " card. " : " cards. ")
+        + "A value an automatic check confirmed, with its receipt on file, counts at " + at + ", on " + fmt(partial) + (partial === 1 ? " card" : " cards")
+        + (R.bulk ? "; " + fmt(R.bulk) + " of those rest on the subject codes filed together" + (R.bulkDay ? " on " + R.bulkDay : "") + ", which count at that same " + at : "") + "."], "cmf-check-line cmf-rescore"),
+      p(["With that credit, cards at 85 or better went from " + fmt(R.was85) + " to " + fmt(R.now85)
+        + (R.now90 != null && R.was90 != null ? ", cards at 90 or better from " + fmt(R.was90) + " to " + fmt(R.now90) : "")
+        + (R.nowRepair != null && R.wasRepair != null ? ", and cards that need repair from " + fmt(R.wasRepair) + " to " + fmt(R.nowRepair) : "") + ". "
+        + (R.up != null ? fmt(R.up) + (R.up === 1 ? " card scores" : " cards score") + " higher and " + (R.down ? fmt(R.down) + (R.down === 1 ? " scores" : " score") + " lower." : "none scores lower.") : "")], "cmf-check-line cmf-rescore")];
+  }
   function checksCard(o) {
     return card({ key: o.key, id: o.id, title: o.title, list: o.list, cls: "cmf-checks", pill: o.pill, pillCls: o.pillCls, big: o.big, rest: o.rest, sub: o.sub,
       after: o.after, body: checksBody(o.key, o), method: o.method, links: o.links });
@@ -4314,12 +4345,12 @@
     var curate = [
       subjectsCard(M),
       checksCard({ key: "courses", list: "#coci-lookup/courses", title: "Courses and M-IDs", pill: "In progress",
-        big: fmt(Cd.ready) + " of " + fmt(Cd.total), rest: [" cards the automatic check scores as ready (85 or better of 100)"],
+        big: fmt(Cd.ready) + " of " + fmt(Cd.total), rest: [" cards the automatic check scores as ready (85 or better of 100)" + rescoreHeadline(Cd.credit)],
         sub: [fmt(Cd.review) + " need review, " + fmt(Cd.repair) + " need repair" + (M.doubtN ? "; " + fmt(M.doubtN) + " in doubt wait on you" : ""), M.doubtN ? "#coci-lookup/list/doubt" : "#coci-lookup/courses"],
         after: [meter(pct(Cd.ready, Cd.total), fmt(Cd.ready) + " of " + fmt(Cd.total) + " ready, " + Math.round(pct(Cd.ready, Cd.total)) + " percent")],
         defs: [["Why", "each common course carries one shared course ID (an M-ID), so a local course at any college points to the same course."],
           ["Finished when", "every card scores 90 or better on the automatic check, and every course on a program active in COCI sits under an M-ID."],
-          ["Settled", "90 or better on the automatic check’s 0-100 score, from the data or from a person’s confirm. The count at 90 is TBA; the headline counts 85 or better."],
+          ["Settled", "90 or better on the automatic check’s 0-100 score, from the data or from a person’s confirm. " + (Cd.at90 == null ? "The count at 90 is TBA" : fmt(Cd.at90) + " cards score 90 or better") + "; the headline counts 85 or better."],
           ["Scale", fmt(Cd.total) + " cards, each one common course and its local courses."],
           ["Owner", "the Courses bot, which also takes the in-doubt cards (the card goals, December 2, 2026)."]],
         stages: {
@@ -4327,6 +4358,7 @@
             mappedCheck(M),
             { ref: "ready", name: "Every card scores ready", fig: figOf(Cd.ready, " of " + fmt(Cd.total)), meter: meterOf(Cd.ready, Cd.total, "cards ready"),
               line: fmt(Cd.review) + " need review and " + fmt(Cd.repair) + " need repair.",
+              extra: rescoreLines(Cd.credit),
               next: "Jev as a second stage, a same-course yes or no on the top candidates; then SLOs and objectives in the score where the outcomes are on file.",
               act: [["The Courses List", "#coci-lookup/courses"]] },
             { ref: "doubt", name: "Every card whose common subject is in doubt ruled on", fig: M.doubtN == null ? ["TBA"] : figOf(M.doubtN, " to rule on"),

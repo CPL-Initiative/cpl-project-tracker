@@ -317,6 +317,47 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("no write path", !/method:\s*"(POST|PATCH|PUT|DELETE)"|\/rpc\//.test(SRC));
   check("American spelling", !/\b(colour|behaviour|organisation|analyse|centre|catalogue|whilst|amongst)\b/i.test(SRC));
 
+  // (7) The Courses and M-IDs rescore (S819; the rulings of December 15 and 16, 2026). The figures are a fixture with
+  // the shape kb/_row_audit.py writes (stats.receipt_credit, carried by kb/status/commons.json), so the card is checked
+  // whatever the day's audit holds; tests/course_rescore_test.py checks the auditor's own counts.
+  {
+    const withCredit = (rc, more) => {
+      const C = JSON.parse(JSON.stringify(FILES["kb/status/commons.json"]));
+      const row = C.rows.find((r) => r.key === "course");
+      Object.assign(row.facts, { total: 2000, ready: 1200, needs_review: 760, needs_repair: 40, not_ready: 0 }, more || {});
+      if (rc) row.facts.receipt_credit = rc; else delete row.facts.receipt_credit;
+      return { "kb/status/commons.json": C };
+    };
+    const RC = { ai_checked_weight: 0.75, bulk_confirm_minute: "2026-11-24T12:46", with: { at_85: 1200, at_90: 640, needs_repair: 40 },
+      without: { at_85: 560, at_90: 300, needs_repair: 52 }, cards_up: 1010, cards_down: 0, credited: { person: 230, ai_checked: 120, bulk_confirm: 700 } };
+    const y = load("#commons", { files: withCredit(RC, { at_90: 640 }) });
+    await y.M.boot(); await settle();
+    const card = y.d.querySelector('.cmf-card[data-key="courses"]'), head = txt(card.querySelector(".cmf-headline"));
+    check("⭐ (7) the Courses and M-IDs headline shows the new count at 85 or better and what it was",
+      head === "1,200 of 2,000 cards the automatic check scores as ready (85 or better of 100), up from 560 now that curation already done counts");
+    const lines = Array.from(card.querySelectorAll('.cmf-check[data-ref="ready"] .cmf-rescore')).map(txt);
+    check("(7) the ready check says what counts: a person's receipt in full, a checked value at the setting, the codes filed together at that same credit",
+      lines.length === 2 && lines[0] === "Curation already done counts toward a card’s score. A person’s ruling or confirm counts in full, on 230 cards. "
+        + "A value an automatic check confirmed, with its receipt on file, counts at 75 of 100, on 820 cards; 700 of those rest on the subject codes filed together on November 24, which count at that same 75 of 100.");
+    check("(7) and the three figures before and after, with the cards that moved up and none down",
+      lines[1] === "With that credit, cards at 85 or better went from 560 to 1,200, cards at 90 or better from 300 to 640, and cards that need repair from 52 to 40. 1,010 cards score higher and none scores lower.");
+    check("(7) the count at 90 or better is on the card", /640 cards score 90 or better; the headline counts 85 or better\./.test(txt(card)));
+    check("(7) the setting's value is read, never typed in: a weight of 0.6 reads 60 of 100",
+      await (async () => { const z = load("#commons", { files: withCredit(Object.assign({}, RC, { ai_checked_weight: 0.6 })) }); await z.M.boot(); await settle();
+        return /counts at 60 of 100, on 820 cards/.test(txt(z.d.querySelector('.cmf-card[data-key="courses"]'))); })());
+    check("(7) a card that moved down is said, never hidden",
+      await (async () => { const z = load("#commons", { files: withCredit(Object.assign({}, RC, { cards_down: 3 })) }); await z.M.boot(); await settle();
+        return /1,010 cards score higher and 3 score lower\./.test(txt(z.d.querySelector('.cmf-card[data-key="courses"]'))); })());
+    const n = load("#commons", { files: withCredit(null, { at_90: undefined }) });
+    await n.M.boot(); await settle();
+    const plain = n.d.querySelector('.cmf-card[data-key="courses"]');
+    check("(7) an audit written before the rescore draws the headline alone: no before figure, no rescore lines, the count at 90 TBA",
+      txt(plain.querySelector(".cmf-headline")) === "1,200 of 2,000 cards the automatic check scores as ready (85 or better of 100)"
+      && !plain.querySelector(".cmf-rescore") && /The count at 90 is TBA/.test(txt(plain)));
+    check("(7) no internal name and no person's name in the rescore words", !/\b(Sky|COBIx|Sam)\b/.test(head + lines.join(" ")));
+    check("(7) the rescore draws no glyph and no raw color", !/[^\x00-\x7F’]/.test(lines.join(" ")) && !/rescore[^\n]*#[0-9a-fA-F]{3,6}\b/.test(SRC));
+  }
+
   const failed = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0]));
   console.log("\n" + (results.length - failed.length) + "/" + results.length + " checks passed");
