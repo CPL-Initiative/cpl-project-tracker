@@ -1,0 +1,451 @@
+allan_hanc|15599|a|Welding Technology: Metal Fabrication|A.S. Degree
+   CAT ('Welding: Metal Fabrication - Certificate of A', '', '')
+   REC ('19914', 'Welding Technology: Metal Fabrication', 'Certificate of Achie')
+allan_hanc|15600|a|Welding Technology: Pipe Welding|A.S. Degree
+   CAT ('Welding Technology - Associate in Science', '', '')
+   CAT ('Welding Technology - Certificate of Achieveme', '', '')
+   CAT ('Welding: Pipe Welding Technology - Certificat', '', '')
+   REC ('19915', 'Welding Technology: Pipe Welding', 'Certificate of Achie')
+antelope_v|33786|a|Yoga Instructor|Certificate of Achie
+   REC ('45780', 'Yoga Instructor', 'Noncredit program')
+ca_ada|05700|a2|Business Administration|A.S. Degree
+   CAT ('Business Administration', 'Associate in Science Degree ', 'ege.edu/current/programs/business-administration-as.php')
+   CAT ('Business Administration', 'Certificate of Achievement', 'ege.edu/current/programs/business-administration-ca.php')
+   REC ('43514', 'Business Administration', 'A.S. Degree')
+   REC ('20425', 'Business Administration', 'Certificate of Achie')
+ca_ada|05707|a2|Kinesiology|A.A. Degree
+   CAT ('Kinesiology', 'Associate in Arts Degree Pro', 'g.canadacollege.edu/current/programs/kinesiology-aa.php')
+   CAT ('Kinesiology', 'Associate in Arts Degree for', 'canadacollege.edu/current/programs/kinesiology-aa-t.php')
+   REC ('30910', 'Kinesiology', 'A.A- T Degree')
+ca_ada|05711|a|Theater Arts|A.A. Degree
+   CAT ('Theatre Arts', 'Associate in Arts Degree Pro', '.canadacollege.edu/current/programs/theatre-arts-aa.php')
+   CAT ('Theatre Arts', 'Associate in Arts Degree for', 'anadacollege.edu/current/programs/theatre-arts-aa-t.php')
+   REC ('32795', 'Theatre Arts', 'A.A- T Degree')
+ca_ada|05715|a2|Spanish|A.A. Degree
+   CAT ('Spanish', 'Associate in Arts Degree Pro', 'talog.canadacollege.edu/current/programs/spanish-aa.php')
+   CAT ('Spanish', 'Associate in Arts Degree for', 'log.canadacollege.edu/current/programs/spanish-aa-t.php')
+   REC ('33828', 'Spanish', 'A.A- T Degree')
+ca_ada|05719|a2|English|A.A. Degree
+   CAT ('English', 'Associate in Arts Degree Pro', 'talog.canadacollege.edu/current/programs/english-aa.php')
+   CAT ('English', 'Associate in Arts Degree for', 'log.canadacollege.edu/current/programs/english-aa-t.php')
+   REC ('32730', 'English', 'A.A- T Degree')
+ca_ada|05725|a2|Physics|A.S. Degree
+   CAT ('Physics', 'Associate in Science Degree ', 'talog.canadacollege.edu/current/programs/physics-as.php')
+   REC ('30881', 'Physics', 'A.S. T Degree')
+ca_ada|05729|a2|Psychology|A.A. Degree
+   CAT ('Psychology', 'Associate in Arts Degree Pro', 'og.canadacollege.edu/current/programs/psychology-aa.php')
+   CAT ('Psychology', 'Associate in Arts Degree for', '.canadacollege.edu/current/programs/psychology-aa-t.php')
+   REC ('30834', 'Psychology', 'A.A- T Degree')
+ca_ada|05733|a2|Economics|A.A. Degree
+   CAT ('Economics', 'Associate in Arts Degree Pro', 'log.canadacollege.edu/current/programs/economics-aa.php')
+   CAT ('Economics', 'Associate in Arts Degree for', 'g.canadacollege.edu/current/programs/economics-aa-t.php')
+   REC ('32716', 'Economics', 'A.A- T Degree')
+ca_ada|05734|a2|History|A.A. Degree
+   CAT ('History', 'Associate in Arts Degree Pro', 'talog.canadacollege.edu/current/programs/history-aa.php')
+   CAT ('History', 'Associate in Arts Degree for', 'log.canadacollege.edu/current/programs/history-aa-t.php')
+   REC ('32576', 'History', 'A.A- T Degree')
+ca_ada|05737|a2|Sociology|A.A. Degree
+   CAT ('Sociology', 'Associate in Arts Degree Pro', 'log.canadacollege.edu/current/programs/sociology-aa.php')
+   CAT ('Sociology', 'Associate in Arts Degree for', 'g.canadacollege.edu/current/programs/sociology-aa-t.php')
+   REC ('30825', 'Sociology', 'A.A- T Degree')
+city_of_sa|12354|a|Child Development: General|Certificate of Achie
+   REC ('22731', 'Child Development', 'Certificate of Achie')
+city_of_sa|16546|a|Child Development Paraprofessional|A.S. Degree
+   REC ('22731', 'Child Development', 'Certificate of Achie')
+college_of|03367|a|Business Management|A.S. Degree
+   CAT (', Small Business Management', 'Skills Certificate Skills Ce', '-small-business-management-spring-2021-credit-noncredit')
+college_of|03399|a2|English|A.A. Degree
+   REC ('31717', 'English', 'A.A- T Degree')
+college_of|03404|a2|Physics|A.S. Degree
+   REC ('33056', 'Physics', 'A.S. T Degree')
+college_of|03415|a2|History|A.A. Degree
+   REC ('33077', 'History', 'A.A- T Degree')
+college_of|03416|a2|Geography|A.S. Degree
+   REC ('33069', 'Geography', 'A.A- T Degree')
+college_of|07633|a|Business Administration -- Transfer|A.A. Degree
+   REC ('21935', 'Business: Business Administration', 'Certificate of Achie')
+college_of|07635|a|Applied Accounting|A.S. Degree
+   CAT ('Applied Accounting, Occupational', 'Certificate of Achievement C', 'lied-accounting-occupational-fall-2020-credit-noncredit')
+   REC ('21934', 'Applied Accounting', 'Certificate of Achie')
+college_of|05789|a2|Physics|A.S. Degree
+   CAT ('Physics', 'Associate in Science Degree ', 'g.collegeofsanmateo.edu/current/programs/physics-as.php')
+   REC ('31255', 'Physics', 'A.S. T Degree')
+college_of|09103|a2|Electronic Music|A.A. Degree
+   CAT ('Electronic Music', 'Associate in Arts Degree Pro', 'ofsanmateo.edu/current/programs/electronic-music-aa.php')
+   CAT ('Electronic Music', 'Certificate of Achievement', 'ofsanmateo.edu/current/programs/electronic-music-ca.php')
+   REC ('21967', 'Electronic Music', 'Certificate of Achie')
+college_of|21925|a|CIS: Applications and Development|Certificate of Achie
+   REC ('05756', 'CIS: Applications and Development AS', 'A.S. Degree')
+college_of|21963|a|Computer Aided Drafting|Certificate of Achie
+   REC ('05766', 'Computer Aided Drafting', 'A.S. Degree')
+college_of|30818|a|Mathematics|A.S. T Degree
+   CAT ('Mathematics', 'Associate in Science Degree ', 'llegeofsanmateo.edu/current/programs/mathematics-as.php')
+   REC ('05787', 'Mathematics', 'A.S. Degree')
+crafton_hi|04823|a|Biology|A.S. Degree
+   REC ('35149', 'Biology', 'A.S. T Degree')
+crafton_hi|04829|a|Computer Information Systems|A.S. Degree
+   REC ('41025', 'Computer Information Systems: Network Ad', 'A.S. Degree')
+   REC ('20896', 'Computer Information Systems', 'Certificate of Achie')
+crafton_hi|04843|a|Mathematics|A.A. Degree
+   REC ('30559', 'Mathematics', 'A.S. T Degree')
+crafton_hi|04850|a|Anthropology|A.A. Degree
+   REC ('33145', 'Anthropology', 'A.A- T Degree')
+crafton_hi|04854|a|Political Science|A.A. Degree
+   REC ('31389', 'Political Science', 'A.A- T Degree')
+crafton_hi|04855|a|Sociology|A.A. Degree
+   REC ('30555', 'Sociology', 'A.A- T Degree')
+crafton_hi|41365|a|Computer Information Systems: Programmin|A.S. Degree
+   REC ('20896', 'Computer Information Systems', 'Certificate of Achie')
+east_los_a|08267|a|Licensed Vocational Nurse to Registered |A.S. Degree
+   REC ('21180', 'Licensed Vocational Nurse to Registered ', 'Certificate of Achie')
+east_los_a|21178|a|Respiratory Therapy|Certificate of Achie
+   REC ('45540', 'Respiratory Therapy', 'Baccalaureate of Sci')
+   REC ('02458', 'Respiratory Therapy', 'A.S. Degree')
+el_camino|02529|a2|Physics|A.S. Degree
+   REC ('31684', 'Physics', 'A.S. T Degree')
+el_camino|02532|a2|Psychology|A.A. Degree
+   REC ('31445', 'Psychology', 'A.A- T Degree')
+el_camino|02533|a2|Administration of Justice|A.A. Degree
+   REC ('31942', 'Administration of Justice', 'A.S. T Degree')
+   REC ('19890', 'Administration of Justice', 'Certificate of Achie')
+el_camino|02539|a2|History|A.A. Degree
+   REC ('32165', 'History', 'A.A- T Degree')
+el_camino|02540|a2|Geography|A.S. Degree
+   REC ('32141', 'Geography', 'A.A- T Degree')
+el_camino|02541|a|Political Science|A.A. Degree
+   REC ('32332', 'Political Science', 'A.A- T Degree')
+el_camino|19862|a2|Real Estate|Certificate of Achie
+   REC ('41401', 'Real Estate Salesperson', 'Certificate of Achie')
+   REC ('41396', 'Real Estate Escrow', 'Certificate of Achie')
+   REC ('41395', 'Real Estate Broker', 'Certificate of Achie')
+   REC ('41531', 'Real Estate Investments', 'Certificate of Achie')
+   REC ('41532', 'Real Estate Finance', 'Certificate of Achie')
+   REC ('19863', 'Real Estate: Appraisal', 'Certificate of Achie')
+   REC ('02488', 'Real Estate', 'A.A. Degree')
+   REC ('13432', 'Real Estate: Appraisal', 'A.A. Degree')
+el_camino|19879|a|Machine Tool Technology: Machinist|Certificate of Achie
+   REC ('02505', 'Machine Tool Technology: Machinist', 'A.S. Degree')
+el_camino|32354|a2|Art History|A.A- T Degree
+   REC ('02508', 'Art History', 'A.A. Degree')
+foothill|06044|a2|Art History|A.A. Degree
+   CAT ('Art History, AA-T', 'Associate Degree for Transfe', 'alog.foothill.edu/degrees-certificates/art-history-aat/')
+   CAT ('Art History', 'Associate Degree AA = Associ', '/catalog.foothill.edu/degrees-certificates/art-history/')
+   REC ('32772', 'Art History', 'A.A- T Degree')
+foothill|06057|a2|Spanish|A.A. Degree
+   CAT ('Spanish', 'Certificate of Achievement', 'catalog.foothill.edu/degrees-certificates/spanish-fall/')
+   CAT ('Spanish', 'Associate Degree AA = Associ', 'ps://catalog.foothill.edu/degrees-certificates/spanish/')
+   CAT ('Spanish', 'Certificate of Achievement', 'ps://catalog.foothill.edu/degrees-certificates/spanish/')
+   REC ('43828', 'Spanish', 'Certificate of Achie')
+   REC ('33003', 'Spanish', 'A.A- T Degree')
+foothill|06086|a2|Physics|A.S. Degree
+   CAT ('Physics', 'Associate Degree AS = Associ', 'ps://catalog.foothill.edu/degrees-certificates/physics/')
+   REC ('32362', 'Physics', 'A.S. T Degree')
+foothill|06097|a2|History|A.A. Degree
+   CAT ('History', 'Associate Degree AA = Associ', 'ps://catalog.foothill.edu/degrees-certificates/history/')
+   REC ('32152', 'History', 'A.A- T Degree')
+foothill|06099|a2|Political Science|A.A. Degree
+   CAT ('Political Science', 'Associate Degree AA = Associ', 'og.foothill.edu/degrees-certificates/political-science/')
+   REC ('33033', 'Political Science', 'A.A- T Degree')
+foothill|06100|a2|Sociology|A.A. Degree
+   CAT ('Sociology', 'Associate Degree AA = Associ', '://catalog.foothill.edu/degrees-certificates/sociology/')
+   CAT ('Sociology', 'Certificate of Achievement', '://catalog.foothill.edu/degrees-certificates/sociology/')
+   REC ('30912', 'Sociology', 'A.A- T Degree')
+foothill|06104|a|General Studies: Humanities|A.A. Degree
+   CAT ('General Studies: Science', 'Associate Degree AS = Associ', 'thill.edu/degrees-certificates/general-studies-science/')
+   REC ('06103', 'General Studies: Science', 'A.S. Degree')
+foothill|11042|a|Diagnostic Medical Sonography|Certificate of Achie
+   REC ('30483', 'Diagnostic Medical Sonography', 'A.S. Degree')
+foothill|19484|a|Art History|Certificate of Achie
+   CAT ('Art History, AA-T', 'Associate Degree for Transfe', 'alog.foothill.edu/degrees-certificates/art-history-aat/')
+   CAT ('Art History', 'Associate Degree AA = Associ', '/catalog.foothill.edu/degrees-certificates/art-history/')
+   REC ('32772', 'Art History', 'A.A- T Degree')
+foothill|31970|a|Sheet Metal Building Trades|A.S. Degree
+   REC ('11830', 'Sheet Metal Building Trades', 'Certificate of Achie')
+grossmont|21391|a|Vascular Technology|Certificate of Achie
+   REC ('08781', 'Cardiovascular Technology: Vascular Tech', 'A.S. Degree')
+los_angele|08486|a|Machine Shop: CNC-Adjunct|Certificate of Achie
+   REC ('02914', 'Machine Shop: CNC', 'A.S. Degree')
+   REC ('21860', 'Machine Shop: CNC', 'Certificate of Achie')
+los_angele|41014|a|Master Auto Technician (ASE 1-8 Test Pre|Noncredit program
+   REC ('41011', 'Advanced Master Auto Technician (ASE A1-', 'Noncredit program')
+miracosta|17363|a|Personal Fitness Trainer|Certificate of Achie
+   CAT ('Personal Fitness Trainer', 'Certificate of Specializatio', 'https://catalog.miracosta.edu/disciplines/kinesiology/')
+miracosta|34012|a2|Biomanufacturing|Baccalaureate of Sci
+   CAT ('Biomanufacturing', 'Associate Degree Bachelor of', 'ttps://catalog.miracosta.edu/disciplines/biotechnology/')
+   CAT ('Biomanufacturing', 'Certificate of Achievement C', 'ttps://catalog.miracosta.edu/disciplines/biotechnology/')
+   CAT ('Biomanufacturing', 'Associate Degree Associate i', 'ttps://catalog.miracosta.edu/disciplines/biotechnology/')
+   REC ('35768', 'Biomanufacturing', 'A.S. Degree')
+   REC ('35767', 'Biomanufacturing', 'Certificate of Achie')
+mt_san_ant|15574|a|Radio Broadcasting On-the-Air|A.S. Degree
+   REC ('22161', 'Radio Broadcasting: On-Air', 'Certificate of Achie')
+mt_san_ant|24070|a2|Manufacturing Technology|
+   CAT ('Manufacturing Technology', 'Certificate of Achievement', 'mtsac.edu/programs/programsaz/manufacturing-technology/')
+   CAT ('Manufacturing Technology (', 'Certificate of Achievement', 'turing-technology/manufacturing-technology-certificate/')
+   CAT ('Manufacturing Technology (AS Degree S0918)', 'Associate Degree', 'nufacturing-technology/manufacturing-technology-degree/')
+   REC ('03030', 'Manufacturing Technology', 'A.S. Degree')
+   REC ('22179', 'Manufacturing Technology', 'Certificate of Achie')
+mt_san_ant|24075|a2|Sports Turf Management|
+   CAT ('Park and Sports Turf Management (AS Degree S0', 'Associate Degree', '/landscape-park-management/park-sports-turf-management/')
+   CAT ('Sports Turf Management (', 'Certificate of Achievement', 'ape-park-management/sports-turf-management-certificate/')
+   REC ('08052', 'Sports Turf Management', 'Certificate of Achie')
+   REC ('02996', 'Park and Sports Turf Management', 'A.S. Degree')
+mt_san_ant|24088|a2|Landscape Irrigation|
+   CAT ('Landscape Irrigation (', 'Certificate of Achievement', 'scape-park-management/landscape-irrigation-certificate/')
+   REC ('08049', 'Landscape Irrigation', 'Certificate of Achie')
+mt_san_ant|24113|a2|Landscape and Park Maintenance|
+   CAT ('Landscape and Park Maintenance (', 'Certificate of Achievement', 'park-management/landscape-park-maintenance-certificate/')
+   REC ('08047', 'Landscape and Park Maintenance', 'Certificate of Achie')
+mt_san_ant|24173|a2|Electronic Cabling and Wiring Technology|
+   CAT ('Electronic Systems Technology - Cabling and W', 'Noncredit Certificate of Com', 'ectronics/electronic_systems_technology_cabling_wiring/')
+   REC ('35909', 'Electronic Systems Technology - Cabling ', 'Noncredit program')
+mt_san_ant|24215|a2|Tree Care and Maintenance|
+   CAT ('Tree Care and Maintenance (', 'Certificate of Achievement', 'cape-park-management/tree-care-maintenance-certificate/')
+   REC ('08051', 'Tree Care & Maintenance', 'Certificate of Achie')
+mt_san_ant|24248|a2|Landscape Design and Construction|
+   CAT ('Landscape Construction (', 'Certificate of Achievement', 'ape-park-management/landscape-construction-certificate/')
+mt_san_ant|24342|a2|Interior Landscaping|
+   CAT ('Interior Landscaping (', 'Certificate of Achievement', 'scape-park-management/interior-landscaping-certificate/')
+   REC ('08046', 'Interior Landscaping', 'Certificate of Achie')
+mt_san_ant|24370|a2|Electronic Cabling and Wiring Technology|
+   CAT ('Electronic Systems Technology - Cabling and W', 'Noncredit Certificate of Com', 'ectronics/electronic_systems_technology_cabling_wiring/')
+   REC ('35909', 'Electronic Systems Technology - Cabling ', 'Noncredit program')
+mt_san_ant|24374|a2|Park Management|
+   CAT ('Landscape and Park Management', 'Certificate of Achievement', 'tsac.edu/programs/programsaz/landscape-park-management/')
+   CAT ('Park Management (', 'Certificate of Achievement', '/landscape-park-management/park-management-certificate/')
+   REC ('22150', 'Park Management', 'Certificate of Achie')
+ohlone|01244|a|Accounting|A.A. Degree
+   REC ('36521', 'Accounting', 'Certificate of Achie')
+ohlone|01250|a|Journalism|A.A. Degree
+   REC ('22195', 'Journalism', 'Certificate of Achie')
+ohlone|01285|a2|Administration of Justice|A.A. Degree
+   REC ('33549', 'Administration of Justice', 'A.S. T Degree')
+ohlone|12550|a2|Entertainment Design & Technology: Stage|A.A. Degree
+   REC ('12555', 'Entertainment Design and Technology', 'A.A. Degree')
+   REC ('12549', 'Entertainment Design & Technology', 'Certificate of Achie')
+ohlone|12551|a2|Entertainment Design & Technology: Costu|A.A. Degree
+   REC ('22211', 'Entertainment Design and Technology: Sta', 'Certificate of Achie')
+   REC ('22208', 'Entertainment Design & Technology: Costu', 'Certificate of Achie')
+   REC ('12555', 'Entertainment Design and Technology', 'A.A. Degree')
+   REC ('22212', 'Entertainment Design and Technology: Lig', 'Certificate of Achie')
+   REC ('22207', 'Entertainment Design & Technology: Audio', 'Certificate of Achie')
+   REC ('12549', 'Entertainment Design & Technology', 'Certificate of Achie')
+ohlone|12552|a2|Entertainment Design & Technology: Theat|A.A. Degree
+   REC ('22212', 'Entertainment Design and Technology: Lig', 'Certificate of Achie')
+ohlone|15179|a|Geology|A.S. Degree
+   REC ('32423', 'Geology', 'A.S. T Degree')
+ohlone|36533|a|Journalism|A.A- T Degree
+   REC ('22195', 'Journalism', 'Certificate of Achie')
+pasadena_c|03123|a2|CAD DESIGNER - MECHANICAL DESIGN & FABRI|A.S. Degree
+   CAT ('CAD Designer – Mechanical Design and Fabricat', 'Associate Degree', 'nology/cad-designer-mech-design-and-fab-level-2-as-coa/')
+   CAT ('CAD Designer – Mechanical Design and Fabricat', 'Certificate of Achievement', 'nology/cad-designer-mech-design-and-fab-level-2-as-coa/')
+   REC ('22617', 'CAD Designer - Mechanical Design & Fabri', 'Certificate of Achie')
+pasadena_c|03163|a2|Fire Technology|A.S. Degree
+   CAT ('Wildland Fire Technology', 'Associate Degree', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   CAT ('Wildland Fire Technology', 'Certificate of Achievement', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   CAT ('Wildland Fire Technology - Associate in Scien', 'Associate Degree', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   CAT ('Wildland Fire Technology - Associate in Scien', 'Certificate of Achievement', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   REC ('46492', 'Wildland Fire Technology', 'Certificate of Achie')
+   REC ('46462', 'Wildland Fire Technology', 'A.S. Degree')
+   REC ('44434', 'Wildland Fire Technology', 'Certificate of Achie')
+pasadena_c|09352|a|Construction Inspection|A.S. Degree
+   CAT ('Building Construction Inspection', 'Certificate of Achievement', 'tion/building-construction-inspection-cert-achievement/')
+   CAT ('Building Construction Inspection – Certificat', 'Certificate of Achievement', 'tion/building-construction-inspection-cert-achievement/')
+   REC ('22622', 'Construction Inspection', 'Certificate of Achie')
+   REC ('42141', 'Building Construction Inspection', 'Certificate of Achie')
+pasadena_c|14689|a2|AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHN|A.S. Degree
+   CAT ('Automotive Technology – Powertrain Technician', 'Associate Degree', 'e-technology-powertrain-technician-as-cert-achievement/')
+   CAT ('Automotive Technology – Powertrain Technician', 'Certificate of Achievement', 'e-technology-powertrain-technician-as-cert-achievement/')
+   CAT ('Automotive Technology – Undercar Technician', 'Associate Degree', 'ive-technology-undercar-technician-as-cert-achievement/')
+   CAT ('Automotive Technology – Undercar Technician', 'Certificate of Achievement', 'ive-technology-undercar-technician-as-cert-achievement/')
+   CAT ('Automotive Technology – Undercar Technician –', 'Associate Degree', 'ive-technology-undercar-technician-as-cert-achievement/')
+   CAT ('Automotive Technology – Undercar Technician –', 'Certificate of Achievement', 'ive-technology-undercar-technician-as-cert-achievement/')
+   REC ('22613', 'Automotive Technology - Powertrain Techn', 'Certificate of Achie')
+   REC ('14690', 'Automotive Technology - Undercar Technic', 'A.S. Degree')
+   REC ('22614', 'Automotive Technology - Undercar Technic', 'Certificate of Achie')
+pasadena_c|19245|a2|Music|A.A. Degree
+   CAT ('Music', 'Associate Degree', 'rriculum.pasadena.edu/academic-programs/music/music-aa/')
+   CAT ('Music', 'Associate Degree for Transfe', 'riculum.pasadena.edu/academic-programs/music/music-aat/')
+   CAT ('Music', 'Associate Degree', 'riculum.pasadena.edu/academic-programs/music/music-aat/')
+   CAT ('Music', 'Certificate of Achievement', 'ena.edu/academic-programs/music/music-cert-achievement/')
+   CAT ('Music – Associate in Arts Degree', 'Associate Degree', 'rriculum.pasadena.edu/academic-programs/music/music-aa/')
+   CAT ('Music – Associate in Arts Degree for Transfer', 'Associate Degree for Transfe', 'riculum.pasadena.edu/academic-programs/music/music-aat/')
+   CAT ('Music – Associate in Arts Degree for Transfer', 'Associate Degree', 'riculum.pasadena.edu/academic-programs/music/music-aat/')
+   CAT ('Music – Certificate of Achievement', 'Certificate of Achievement', 'ena.edu/academic-programs/music/music-cert-achievement/')
+   REC ('37858', 'Music', 'Certificate of Achie')
+   REC ('33624', 'MUSIC', 'A.A- T Degree')
+pasadena_c|22595|a2|VIDEO PRODUCTION|Certificate of Achie
+   CAT ('Video Production', 'Associate Degree', '/television-radio/video-production-as-cert-achievement/')
+   CAT ('Video Production', 'Certificate of Achievement', '/television-radio/video-production-as-cert-achievement/')
+   CAT ('Video Production – Associate in Science Degre', 'Associate Degree', '/television-radio/video-production-as-cert-achievement/')
+   CAT ('Video Production – Associate in Science Degre', 'Certificate of Achievement', '/television-radio/video-production-as-cert-achievement/')
+   REC ('09338', 'VIDEO PRODUCTION', 'A.S. Degree')
+pasadena_c|22640|a2|Fashion|Certificate of Achie
+   REC ('03148', 'Fashion', 'A.S. Degree')
+pasadena_c|22652|a2|Fire Technology|Certificate of Achie
+   CAT ('Wildland Fire Technology', 'Associate Degree', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   CAT ('Wildland Fire Technology', 'Certificate of Achievement', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   CAT ('Wildland Fire Technology - Associate in Scien', 'Associate Degree', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   CAT ('Wildland Fire Technology - Associate in Scien', 'Certificate of Achievement', 'technology/wildland-fire-technology-as-cert-of-achieve/')
+   REC ('46492', 'Wildland Fire Technology', 'Certificate of Achie')
+   REC ('46462', 'Wildland Fire Technology', 'A.S. Degree')
+   REC ('44434', 'Wildland Fire Technology', 'Certificate of Achie')
+pasadena_c|24043|a2|Business Office Systems Program|
+   CAT ('Business Office Systems', 'Noncredit Certificate of Com', 'ical-education/business-office-systems-cert-completion/')
+   CAT ('Business Office Systems – Certificate of Comp', 'Noncredit Certificate of Com', 'ical-education/business-office-systems-cert-completion/')
+   REC ('31101', 'BUSINESS OFFICE SYSTEMS', 'Noncredit program')
+pasadena_c|33408|a2|FAMILY HOME CHILD CARE PROVIDER|
+   CAT ('Child Care Provider', 'Noncredit Certificate of Com', 'echnical-education/child-care-provider-cert-completion/')
+   CAT ('Child Care Provider – Certificate of Completi', 'Noncredit Certificate of Com', 'echnical-education/child-care-provider-cert-completion/')
+   REC ('33695', 'CHILD CARE PROVIDER', '')
+pasadena_c|33414|a2|INTRODUCTION TO STARTING A SMALL BUSINES|
+   CAT ('Introduction to Starting a Small Business', 'Noncredit Certificate of Com', 'n/introduction-starting-small-business-cert-completion/')
+   CAT ('Introduction to Starting a Small Business – C', 'Noncredit Certificate of Com', 'n/introduction-starting-small-business-cert-completion/')
+   REC ('33558', 'INTRODUCTION TO STARTING A SMALL BUSINES', '')
+pasadena_c|33559|a2|INTRODUCTION TO MEDICAL INTERPRETATION A|
+   CAT ('Medical Translation and Interpretation', 'Noncredit Certificate of Com', 'ion-medical-interpretation-translation-cert-completion/')
+   CAT ('Medical Translation and Interpretation – Cert', 'Noncredit Certificate of Com', 'ion-medical-interpretation-translation-cert-completion/')
+   REC ('41953', 'Medical Translation and Interpretation', 'Noncredit program')
+pasadena_c|33696|a2|INTRODUCTION TO LEGAL INTERPRETATION AND|
+   CAT ('Legal Translation and Interpretation', 'Noncredit Certificate of Com', 'ction-legal-interpretation-translation-cert-completion/')
+   CAT ('Legal Translation and Interpretation – Certif', 'Noncredit Certificate of Com', 'ction-legal-interpretation-translation-cert-completion/')
+   REC ('41939', 'Legal Translation and Interpretation', 'Noncredit program')
+pasadena_c|36784|a|Yoga Teacher Training|A.S. Degree
+   CAT ('Yoga Teacher Training', 'Certificate of Achievement', 'ams/kinesiology/yoga-teacher-training-cert-achievement/')
+   CAT ('Yoga Teacher Training – Certificate of Achiev', 'Certificate of Achievement', 'ams/kinesiology/yoga-teacher-training-cert-achievement/')
+   REC ('36783', 'Yoga Teacher Training', 'Certificate of Achie')
+pasadena_c|42197|a2|ESLN Beginning - Intermediate Condensed |Noncredit program
+   CAT ('ESLN Intermediate Condensed (Levels 2-3)', 'Noncredit Certificate of Com', 'esln-intermediate-condensed-levels-2-3-cert-competency/')
+   CAT ('ESLN Beginning Condensed (Levels Literacy - 1', 'Noncredit Certificate of Com', 'termediate-condensed-levels-literacy-1-cert-competency/')
+   CAT ('ESLN Intermediate Condensed (Levels 2-3) - Ce', 'Noncredit Certificate of Com', 'esln-intermediate-condensed-levels-2-3-cert-competency/')
+   REC ('44897', 'ESLN Intermediate Condensed (Levels 2-3)', 'Noncredit program')
+   REC ('44896', 'ESLN Beginning Condensed (Levels Literac', 'Noncredit program')
+pasadena_c|43088|a2|CAD/BIM DESIGNER - BUILDING DESIGN & ENV|A.S. Degree
+   CAT ('CAD/BIM Designer – Building Design and Enviro', 'Associate Degree', 'ad-bim-designer-building-design-and-env-level-2-as-coa/')
+   CAT ('CAD/BIM Designer – Building Design and Enviro', 'Certificate of Achievement', 'ad-bim-designer-building-design-and-env-level-2-as-coa/')
+   REC ('43087', 'CAD/BIM DESIGNER - BUILDING DESIGN & ENV', 'Certificate of Achie')
+sierra|04292|a2|Music|A.S. Degree
+   REC ('33293', 'Music', 'A.A- T Degree')
+sierra|04302|a2|Chemistry|A.S. Degree
+   REC ('33637', 'Chemistry', 'A.S. T Degree')
+sierra|04303|a2|Geology|A.S. Degree
+   REC ('31261', 'Geology', 'A.S. T Degree')
+sierra|04308|a2|Early Childhood Education|A.S. Degree
+   REC ('31260', 'Early Childhood Education', 'A.S. T Degree')
+sierra|10509|a|Drafting and Engineering Support: Mechan|A.S. Degree
+   REC ('21573', 'Drafting and Engineering Support: Archit', 'Certificate of Achie')
+   REC ('10833', 'Drafting and Engineering Support: Archit', 'A.A. Degree')
+   REC ('07974', 'Drafting and Engineering Support: Archit', 'A.S. Degree')
+sierra|10794|a2|Accounting|A.A. Degree
+   REC ('04271', 'Accounting', 'A.S. Degree')
+sierra|10806|a2|Applied Art and Design: Graphic Design|A.A. Degree
+   REC ('08307', 'Applied Art and Design: Graphic Design', 'A.S. Degree')
+   REC ('21586', 'Applied Art and Design: Illustration', 'Certificate of Achie')
+   REC ('12059', 'Applied Art and Design: Multimedia', 'A.S. Degree')
+   REC ('10807', 'Applied Art and Design: Illustration', 'A.A. Degree')
+   REC ('12058', 'Applied Art and Design: Illustration', 'A.S. Degree')
+   REC ('10808', 'Applied Art and Design: Multimedia', 'A.A. Degree')
+   REC ('21589', 'Applied Art and Design: Graphic Design', 'Certificate of Achie')
+sierra|10836|a|Drafting and Engineering Support: Mechan|A.A. Degree
+   REC ('21573', 'Drafting and Engineering Support: Archit', 'Certificate of Achie')
+   REC ('10833', 'Drafting and Engineering Support: Archit', 'A.A. Degree')
+   REC ('07974', 'Drafting and Engineering Support: Archit', 'A.S. Degree')
+sierra|10839|a2|Early Childhood Education|A.A. Degree
+   REC ('31260', 'Early Childhood Education', 'A.S. T Degree')
+sierra|10848|a2|Engineering|A.A. Degree
+   REC ('04281', 'Engineering', 'A.S. Degree')
+sierra|10861|a2|Music|A.A. Degree
+   REC ('33293', 'Music', 'A.A- T Degree')
+sierra|10863|a2|Photography|A.A. Degree
+   REC ('07978', 'Photography', 'A.S. Degree')
+   REC ('21584', 'Photography', 'Certificate of Achie')
+sierra|10870|a2|Psychology|A.A. Degree
+   REC ('30554', 'Psychology', 'A.A- T Degree')
+   REC ('17046', 'Psychology', 'A.S. Degree')
+sierra|13871|a2|Philosophy|A.A. Degree
+   REC ('31837', 'Philosophy', 'A.A- T Degree')
+sierra|15307|a|Interdisciplinary Entrepreneurship|A.S. Degree
+   REC ('21525', 'Interdisciplinary Entrepreneurship', 'Certificate of Achie')
+sierra|19205|a2|Theater Arts|A.A. Degree
+   REC ('32725', 'Theatre Arts', 'A.A- T Degree')
+   REC ('19206', 'Theater Arts', 'A.A. Degree')
+sierra|21575|a|Drafting and Engineering Support: Mechan|Certificate of Achie
+   REC ('21573', 'Drafting and Engineering Support: Archit', 'Certificate of Achie')
+   REC ('10833', 'Drafting and Engineering Support: Archit', 'A.A. Degree')
+   REC ('07974', 'Drafting and Engineering Support: Archit', 'A.S. Degree')
+skyline|05828|a2|Mathematics|A.A. Degree
+   CAT ('Mathematics', 'Associate in Science Degree ', '.skylinecollege.edu/current/programs/mathematics-as.php')
+   REC ('30882', 'Mathematics', 'A.S. T Degree')
+skyline|05832|a2|Administration of Justice|A.A. Degree
+   CAT ('Administration of Justice for Transfer', 'Associate in Science Degree ', 'rograms/administration-of-justice-for-transfer-as-t.php')
+   REC ('32774', 'Administration of Justice', 'A.S. T Degree')
+skyline|07641|a|Office Assistant|A.S. Degree
+   CAT ('Office Assistant', 'Certificate of Achievement', 'inecollege.edu/current/programs/office-assistant-ca.php')
+   REC ('21491', 'Office Assistant', 'Certificate of Achie')
+skyline|12297|a|Automotive Technology Apprenticeship|Certificate of Achie
+   CAT ('Automotive Technology', 'Associate in Science Degree ', 'llege.edu/current/programs/automotive-technology-as.php')
+   REC ('05817', 'Automotive Technology', 'A.S. Degree')
+skyline|18614|a|Interdisciplinary Studies (Opt II,III,IV|A.A. Degree
+   REC ('18613', 'Interdisciplinary Studies (Opt II,III,IV', 'A.A. Degree')
+   REC ('18612', 'Interdisciplinary Studies (Opt II,III,IV', 'A.A. Degree')
+skyline|21508|a|Administration of Justice|Certificate of Achie
+   CAT ('Administration of Justice for Transfer', 'Associate in Science Degree ', 'rograms/administration-of-justice-for-transfer-as-t.php')
+   REC ('32774', 'Administration of Justice', 'A.S. T Degree')
+skyline|32337|a2|Asian Engine Performance Technology|Certificate of Achie
+   CAT ('Automotive Engine Performance Technology', 'Certificate of Achievement', 'rograms/automotive-engine-performance-technology-ca.php')
+   REC ('10528', 'Automotive Engine Performance Technology', 'Certificate of Achie')
+southweste|05374|a2|Accounting|A.S. Degree
+   CAT ('Accounting', 'Associate Degree', 'e-degree-certificate-programs/accounting/aa-accounting/')
+   CAT ('Accounting', 'Associate Degree', 'e-degree-certificate-programs/accounting/as-accounting/')
+   CAT ('Accounting', 'Certificate of Achievement', 'certificate-programs/accounting/certificate-accounting/')
+   REC ('08156', 'Accounting', 'A.A. Degree')
+   REC ('20618', 'Accounting', 'Certificate of Achie')
+southweste|05398|a|Spanish|A.A. Degree
+   CAT ('Spanish', 'Associate Degree for Transfe', 'ociate-degree-certificate-programs/spanish/spanish-aat/')
+   CAT ('Spanish Proficiency', 'Certificate of Specializatio', 'icate-programs/spanish/spanish-proficiency-certificate/')
+   CAT ('Spanish', 'Associate Degree for Transfe', 'egree-certificate-programs/spanish/spanish-transfer-aa/')
+southweste|05425|a2|Travel and Tourism|A.S. Degree
+   CAT ('Travel and Tourism Management', 'Associate Degree', 'anagement/hospitality-travel-and-tourism-management-as/')
+   CAT ('Travel and Tourism', 'Certificate of Achievement', 'itality-travel-tourism-management-advanced-certificate/')
+   REC ('20734', 'Travel and Tourism', 'Certificate of Achie')
+   REC ('16897', 'Travel and Tourism Management', 'A.S. Degree')
+   REC ('31744', 'Travel and Tourism---Advanced', 'Certificate of Achie')
+southweste|08151|a|Floral Design|A.S. Degree
+   CAT ('Floral Design', 'Certificate of Achievement', 'landscape-nursery-technology/floral-design-certificate/')
+   REC ('20612', 'Floral Design', 'Certificate of Achie')
+southweste|08159|a2|Business Administration|A.A. Degree
+   CAT ('Business Administration', 'Associate Degree for Transfe', 'istration/business-administration-2.0-aa-transfer-prep/')
+   CAT ('Business Administration', 'Associate Degree', 'ams/business-administration/business-administration-aa/')
+southweste|08185|a|CIS---Systems Programming Emphasis|A.S. Degree
+   CAT ('CIS---Systems Programming Emphasis', 'Certificate of Achievement', '/cis-computer-programming-emphasis-applications-as/sys/')
+   CAT ('CIS---Systems Programming Emphasis', 'Certificate of Achievement', 'n-systems/cis-systems-programming-emphasis-certificate/')
+   REC ('20665', 'CIS---Systems Programming Emphasis', 'Certificate of Achie')
+southweste|12017|a|Golf and Sports Turf Management|A.S. Degree
+   CAT ('Golf and Sports Turf Management', 'Certificate of Achievement', 'ery-technology/golf-sports-turf-management-certificate/')
+   REC ('20614', 'Golf and Sports Turf Management', 'Certificate of Achie')
+southweste|16862|a2|Travel and Tourism---Basic|Certificate of Achie
+   CAT ('Travel and Tourism', 'Certificate of Achievement', 'itality-travel-tourism-management-advanced-certificate/')
+   REC ('20734', 'Travel and Tourism', 'Certificate of Achie')
+southweste|16896|a2|Hospitality: Travel and Tourism Manageme|Certificate of Achie
+   CAT ('Travel and Tourism Management', 'Associate Degree', 'anagement/hospitality-travel-and-tourism-management-as/')
+   REC ('16897', 'Travel and Tourism Management', 'A.S. Degree')
+southweste|16898|a|Hospitality: Event and Convention Manage|Certificate of Achie
+   CAT ('Event and Convention Management', 'Associate Degree', '-management/hospitality-event-convention-management-as/')
+   REC ('16899', 'Event and Convention Management', 'A.S. Degree')
+southweste|19319|a2|Liberal Arts: Emphasis in Social and Beh|A.A. Degree
+   CAT ('Liberal Arts: Emphasis in Social and Behavior', 'Associate Degree', 'is/liberal-arts-emphasis-social-behavioral-sciences-aa/')
+southweste|30909|a2|Mathematics|A.S. T Degree
+   CAT ('Mathematics', 'Associate Degree for Transfe', 'e-certificate-programs/mathematics/mathematics-2.0-adt/')
+southweste|31683|a2|Physics|A.S. T Degree
+   CAT ('Physics', 'Associate Degree for Transfe', 'te-degree-certificate-programs/physics/physics-2.0-adt/')
+   CAT ('Physics', 'Associate Degree', 'sociate-degree-certificate-programs/physics/physics-as/')
+   REC ('05408', 'Physics', 'A.S. Degree')
+southweste|33655|a2|Journalism|A.A- T Degree
+   CAT ('Journalism', 'Associate Degree', 'e-degree-certificate-programs/journalism/journalism-aa/')
+   CAT ('Journalism', 'Associate Degree for Transfe', 'certificate-programs/journalism/journalism-transfer-aa/')
+   REC ('05378', 'Journalism', 'A.A. Degree')
+southweste|38018|a2|Social Work and Human Services|A.A- T Degree
+   CAT ('Social Work and Human Services', 'Certificate of Achievement', 'certificate-programs/swhs/socialworkhumanservices-cert/')
+   CAT ('Social Work and Human Services', 'Associate Degree', 'edu/associate-degree-certificate-programs/swhs/swhs-aa/')
+   CAT ('Social Work and Human Services', 'Associate Degree for Transfe', 'du/associate-degree-certificate-programs/swhs/swhs-adt/')
+   REC ('05414', 'Social Work and Human Services', 'A.A. Degree')
+   REC ('44327', 'Social Work and Human Services', 'Certificate of Achie')

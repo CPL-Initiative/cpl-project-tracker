@@ -1,0 +1,459 @@
+{
+"ca_ada|05700": {
+"url": "https://catalog.canadacollege.edu/current/programs/business-administration-as.php",
+"status": "200",
+"title": "Business Administration Associates in Science Degree Program",
+"has_title": true,
+"words": 634,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05707": {
+"url": "https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php",
+"status": "200",
+"title": "Kinesiology Associate in Arts Degree Program",
+"has_title": true,
+"words": 1573,
+"has_assoc": true,
+"units": [
+"1"
+]
+},
+"ca_ada|05711": {
+"url": "https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php",
+"status": "200",
+"title": "Theatre Arts Associate in Arts Degree Program",
+"has_title": false,
+"words": 649,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05715": {
+"url": "https://catalog.canadacollege.edu/current/programs/spanish-aa.php",
+"status": "200",
+"title": "Spanish Associate in Arts Degree Program",
+"has_title": true,
+"words": 760,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05719": {
+"url": "https://catalog.canadacollege.edu/current/programs/english-aa.php",
+"status": "200",
+"title": "English Associate in Arts Degree Program",
+"has_title": true,
+"words": 596,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05725": {
+"url": "https://catalog.canadacollege.edu/current/programs/physics-as.php",
+"status": "200",
+"title": "Physics Associates in Science Degree Program",
+"has_title": true,
+"words": 469,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05729": {
+"url": "https://catalog.canadacollege.edu/current/programs/psychology-aa.php",
+"status": "200",
+"title": "Psychology Associate in Arts Degree Program",
+"has_title": true,
+"words": 651,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05733": {
+"url": "https://catalog.canadacollege.edu/current/programs/economics-aa.php",
+"status": "200",
+"title": "Economics Associate in Arts Degree Program",
+"has_title": true,
+"words": 540,
+"has_assoc": true,
+"units": []
+},
+"ca_ada|05734": {
+"url": "https://catalog.canadacollege.edu/current/programs/history-aa.php",
+"status": "200",
+"title": "History Associate in Arts Degree Program",
+"has_title": true,
+"words": 566,
+"has_assoc": true,
+"units": [
+"6"
+]
+},
+"ca_ada|05737": {
+"url": "https://catalog.canadacollege.edu/current/programs/sociology-aa.php",
+"status": "200",
+"title": "Sociology Associate in Arts Degree Program",
+"has_title": true,
+"words": 529,
+"has_assoc": true,
+"units": [
+"10"
+]
+},
+"college_of_san_mateo|05789": {
+"url": "https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php",
+"status": "200",
+"title": "Physics Associate in Science Degree Program",
+"has_title": true,
+"words": 963,
+"has_assoc": true,
+"units": [
+"12",
+"6"
+]
+},
+"college_of_san_mateo|09103": {
+"url": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+"status": "200",
+"title": "Electronic Music Associate in Arts Degree Program",
+"has_title": true,
+"words": 1117,
+"has_assoc": true,
+"units": [
+"12",
+"4"
+]
+},
+"foothill|06086": {
+"url": "https://catalog.foothill.edu/degrees-certificates/physics/",
+"status": "200",
+"title": "Physics &lt; Foothill College",
+"has_title": true,
+"words": 576,
+"has_assoc": true,
+"units": []
+},
+"foothill|06097": {
+"url": "https://catalog.foothill.edu/degrees-certificates/history/",
+"status": "200",
+"title": "History &lt; Foothill College",
+"has_title": true,
+"words": 774,
+"has_assoc": true,
+"units": []
+},
+"foothill|19484": {
+"url": "https://catalog.foothill.edu/degrees-certificates/art-history/",
+"status": "200",
+"title": "Art History &lt; Foothill College",
+"has_title": true,
+"words": 985,
+"has_assoc": true,
+"units": []
+},
+"miracosta|17363": {
+"url": "https://catalog.miracosta.edu/disciplines/kinesiology/",
+"status": "200",
+"title": "Kinesiology | MiraCosta College Catalog",
+"has_title": true,
+"words": 4526,
+"has_assoc": true,
+"units": []
+},
+"miracosta|34012": {
+"url": "https://catalog.miracosta.edu/disciplines/biotechnology/",
+"status": "200",
+"title": "Biotechnology | MiraCosta College Catalog",
+"has_title": true,
+"words": 6243,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24070": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/",
+"status": "200",
+"title": "Manufacturing Technology &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4313,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24075": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/sports-turf-management-certificate/",
+"status": "200",
+"title": "Sports Turf Management (Certificate N0639) &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4513,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24088": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/",
+"status": "200",
+"title": "Landscape Irrigation (Certificate N0627) &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4508,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24113": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-park-maintenance-certificate/",
+"status": "200",
+"title": "Landscape and Park Maintenance (Certificate N0623) &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4500,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24215": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/tree-care-maintenance-certificate/",
+"status": "200",
+"title": "Tree Care and Maintenance (Certificate N0641) &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4500,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24342": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/interior-landscaping-certificate/",
+"status": "200",
+"title": "Interior Landscaping (Certificate N0621) &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4502,
+"has_assoc": true,
+"units": []
+},
+"mt_san_antonio|24374": {
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/park-management-certificate/",
+"status": "200",
+"title": "Park Management (Certificate N0629) &lt; Mt. San Antonio College",
+"has_title": true,
+"words": 4486,
+"has_assoc": true,
+"units": []
+},
+"pasadena_city|03123": {
+"url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/",
+"status": "200",
+"title": "CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2 \u2013 Associate in Science, Certifi",
+"has_title": false,
+"words": 4387,
+"has_assoc": true,
+"units": []
+},
+"pasadena_city|14689": {
+"url": "https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-powertrain-technician-as-cert-achievement/",
+"status": "200",
+"title": "Automotive Technology \u2013 Powertrain Technician \u2013 Associate in Science Degree, Certificate o",
+"has_title": false,
+"words": 4067,
+"has_assoc": true,
+"units": []
+},
+"pasadena_city|19245": {
+"url": "https://curriculum.pasadena.edu/academic-programs/music/music-aa/",
+"status": "200",
+"title": "Music \u2013 Associate in Arts Degree | Pasadena City College Academic Catalog",
+"has_title": true,
+"words": 4440,
+"has_assoc": true,
+"units": [
+"1"
+]
+},
+"pasadena_city|22595": {
+"url": "https://curriculum.pasadena.edu/academic-programs/television-radio/video-production-as-cert-achievement/",
+"status": "200",
+"title": "Video Production \u2013 Associate in Science Degree, Certificate of Achievement | Pasadena City",
+"has_title": true,
+"words": 4136,
+"has_assoc": true,
+"units": []
+},
+"pasadena_city|24043": {
+"url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/business-office-systems-cert-completion/",
+"status": "200",
+"title": "Business Office Systems \u2013 Certificate of Completion | Pasadena City College Academic Catal",
+"has_title": false,
+"words": 3862,
+"has_assoc": true,
+"units": []
+},
+"pasadena_city|43088": {
+"url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/",
+"status": "200",
+"title": "CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2 \u2013 Associate in Science Degree",
+"has_title": false,
+"words": 4304,
+"has_assoc": true,
+"units": []
+},
+"sierra|04292": {
+"url": "https://catalog.sierracollege.edu/music/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|04302": {
+"url": "https://catalog.sierracollege.edu/chemistry/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|04303": {
+"url": "https://catalog.sierracollege.edu/earth-science/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|04308": {
+"url": "https://catalog.sierracollege.edu/human-development-and-family/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|10839": {
+"url": "https://catalog.sierracollege.edu/human-development-and-family/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|10848": {
+"url": "https://catalog.sierracollege.edu/engineering/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|10861": {
+"url": "https://catalog.sierracollege.edu/music/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|10863": {
+"url": "https://catalog.sierracollege.edu/photography/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|10870": {
+"url": "https://catalog.sierracollege.edu/psychology/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|13871": {
+"url": "https://catalog.sierracollege.edu/philosophy/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"sierra|19205": {
+"url": "https://catalog.sierracollege.edu/theatre-arts/",
+"status": "404",
+"title": "404 Not Found",
+"has_title": false,
+"words": 14,
+"has_assoc": false,
+"units": []
+},
+"skyline|05828": {
+"url": "https://catalog.skylinecollege.edu/current/programs/mathematics-as.php",
+"status": "200",
+"title": "Mathematics Associate in Science Degree Program",
+"has_title": true,
+"words": 761,
+"has_assoc": true,
+"units": [
+"18"
+]
+},
+"southwestern|05374": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/accounting/aa-accounting/",
+"status": "200",
+"title": "Accounting | Southwestern College Catalog",
+"has_title": true,
+"words": 676,
+"has_assoc": true,
+"units": []
+},
+"southwestern|08159": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+"status": "200",
+"title": "Business Administration | Southwestern College Catalog",
+"has_title": true,
+"words": 536,
+"has_assoc": true,
+"units": []
+},
+"southwestern|19319": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/",
+"status": "200",
+"title": "Liberal Arts: Emphasis in Social and Behavioral Sciences | Southwestern College Catalog",
+"has_title": true,
+"words": 1228,
+"has_assoc": true,
+"units": []
+},
+"southwestern|30909": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mathematics/mathematics-2.0-adt/",
+"status": "200",
+"title": "Mathematics 2.0 | Southwestern College Catalog",
+"has_title": true,
+"words": 744,
+"has_assoc": true,
+"units": []
+},
+"southwestern|31683": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/physics/physics-2.0-adt/",
+"status": "200",
+"title": "Physics 2.0 | Southwestern College Catalog",
+"has_title": true,
+"words": 779,
+"has_assoc": true,
+"units": []
+},
+"southwestern|33655": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/journalism/journalism-transfer-aa/",
+"status": "200",
+"title": "Journalism  | Southwestern College Catalog",
+"has_title": true,
+"words": 727,
+"has_assoc": true,
+"units": []
+},
+"southwestern|38018": {
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-adt/",
+"status": "200",
+"title": "Social Work and Human Services | Southwestern College Catalog",
+"has_title": true,
+"words": 944,
+"has_assoc": true,
+"units": []
+}
+}

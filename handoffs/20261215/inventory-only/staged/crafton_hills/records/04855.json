@@ -1,0 +1,27 @@
+{
+ "college": "Crafton Hills College",
+ "control_number": "04855",
+ "shape": "inventory_only_setaside",
+ "title": "Sociology",
+ "award": "A.A. Degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci",
+ "record_shape": null,
+ "model": "none (no catalog page exists to parse; this is a verified set-aside, written 2026-12-15, not an extraction)",
+ "score": null,
+ "record": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "status": "set aside from the Offered denominator",
+  "flag": "active on the Chancellor's Office curriculum inventory but not in the current college catalog",
+  "cpl_pathways_wording": "active on the Chancellor's Office curriculum inventory but not in the current college catalog",
+  "optional_coci_cleanup": true,
+  "is_gap": false,
+  "pass_fail": null,
+  "catalog_url_checked": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci",
+  "reason": "the Sociology page lists only the Sociology A.A.-T and the Social Justice Studies A.A.-T",
+  "verified": "2026-12-15 16:33 PT",
+  "retrieved": "2026-12-15 16:33 PT",
+  "confidence": null,
+  "for": "Sky: load as a set-aside (not a program record, no blocks): reduce the college's Offered denominator by one and show the flag wording in CPL Pathways; not loaded, not pass/fail."
+ }
+}

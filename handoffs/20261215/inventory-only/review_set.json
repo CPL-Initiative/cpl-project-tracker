@@ -1,0 +1,7475 @@
+[
+{
+"college": "Allan Hancock College",
+"slug": "allan_hancock",
+"cn": "15600",
+"bucket": "a",
+"src": "incomplete_why_20261214.csv",
+"title": "Welding Technology: Pipe Welding",
+"award": "A.S. Degree",
+"reason": "COCI lists an AS in Welding: Pipe Welding; the catalog prints only the certificate (page 30917), also true in 2025-26",
+"url": "",
+"status": "",
+"twin": "",
+"core": [
+"welding",
+"technology",
+"pipe",
+"welding"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Welding: Pipe Welding Technology - Certificate of Achievement",
+"",
+"index:hancock_entries",
+""
+],
+[
+1.0,
+"cert",
+"Welding: Pipe Welding Technology - Certificate of Achievement",
+"",
+"index:hancock_entries",
+""
+],
+[
+1.0,
+"cert",
+"Welding Technology: Pipe Welding",
+"Certificate of Achievement: 18",
+"main_record:19915",
+"https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30917"
+],
+[
+0.67,
+"degree",
+"Welding Technology - Associate in Science",
+"",
+"index:hancock_entries",
+""
+],
+[
+0.67,
+"cert",
+"Welding Technology - Certificate of Achievement",
+"",
+"index:hancock_entries",
+""
+],
+[
+0.67,
+"degree",
+"Welding Technology - Associate in Science",
+"",
+"index:hancock_entries",
+""
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"Welding Technology - Associate in Science",
+"",
+"index:hancock_entries",
+""
+],
+[
+0.67,
+"degree",
+"Welding Technology - Associate in Science",
+"",
+"index:hancock_entries",
+""
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05700",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Business Administration",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 43514; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/business-administration-as.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"business",
+"administration"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Business Administration",
+"Associate in Science Degree Pr",
+"index:fixit_next/canadacollege",
+"alog.canadacollege.edu/current/programs/business-administration-as.php"
+],
+[
+1.0,
+"cert",
+"Business Administration",
+"Certificate of Achievement",
+"index:fixit_next/canadacollege",
+"alog.canadacollege.edu/current/programs/business-administration-ca.php"
+],
+[
+1.0,
+"degree",
+"Business Administration",
+"A.S. Degree",
+"main_record:43514",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=147"
+],
+[
+1.0,
+"cert",
+"Business Administration",
+"Certificate of Achievement req",
+"main_record:20425",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=151"
+],
+[
+0.5,
+"adt",
+"Business Administration 2.0",
+"Associate in Science Degree fo",
+"index:fixit_next/canadacollege",
+"anadacollege.edu/current/programs/business-administration-2-0-as-t.php"
+],
+[
+0.5,
+"degree",
+"Business Administration 2.0",
+"A.S. T Degree",
+"main_record:41287",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=151"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Business Administration",
+"Associate in Science Degree Pr",
+"index:fixit_next/canadacollege",
+"alog.canadacollege.edu/current/programs/business-administration-as.php"
+],
+[
+1.0,
+"degree",
+"Business Administration",
+"A.S. Degree",
+"main_record:43514",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=147"
+],
+[
+0.5,
+"degree",
+"Business Administration 2.0",
+"A.S. T Degree",
+"main_record:41287",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=151"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05707",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Kinesiology",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 30910; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"kinesiology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Kinesiology",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php"
+],
+[
+1.0,
+"adt",
+"Kinesiology",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"ttps://catalog.canadacollege.edu/current/programs/kinesiology-aa-t.php"
+],
+[
+1.0,
+"degree",
+"Kinesiology",
+"A.A- T Degree",
+"main_record:30910",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=209"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Kinesiology",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php"
+],
+[
+1.0,
+"degree",
+"Kinesiology",
+"A.A- T Degree",
+"main_record:30910",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=209"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05711",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Theater Arts",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"theater"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Theatre Arts",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php"
+],
+[
+1.0,
+"adt",
+"Theatre Arts",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"tps://catalog.canadacollege.edu/current/programs/theatre-arts-aa-t.php"
+],
+[
+1.0,
+"degree",
+"Theatre Arts",
+"A.A- T Degree",
+"main_record:32795",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=239"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Theatre Arts",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php"
+],
+[
+1.0,
+"degree",
+"Theatre Arts",
+"A.A- T Degree",
+"main_record:32795",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=239"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05715",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Spanish",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 33828; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/spanish-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"spanish"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Spanish",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/spanish-aa.php"
+],
+[
+1.0,
+"adt",
+"Spanish",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/spanish-aa-t.php"
+],
+[
+1.0,
+"degree",
+"Spanish",
+"A.A- T Degree",
+"main_record:33828",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=236"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Spanish",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/spanish-aa.php"
+],
+[
+1.0,
+"degree",
+"Spanish",
+"A.A- T Degree",
+"main_record:33828",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=236"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05719",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "English",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 32730; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/english-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"english"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"English",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/english-aa.php"
+],
+[
+1.0,
+"adt",
+"English",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/english-aa-t.php"
+],
+[
+1.0,
+"degree",
+"English",
+"A.A- T Degree",
+"main_record:32730",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=181"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"English",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/english-aa.php"
+],
+[
+1.0,
+"degree",
+"English",
+"A.A- T Degree",
+"main_record:32730",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=181"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05725",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Physics",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 30881; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/physics-as.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"physics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate in Science Degree Pr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/physics-as.php"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:30881",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=226"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate in Science Degree Pr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/physics-as.php"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:30881",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=226"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05729",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Psychology",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 30834; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/psychology-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"psychology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Psychology",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/psychology-aa.php"
+],
+[
+1.0,
+"adt",
+"Psychology",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/psychology-aa-t.php"
+],
+[
+1.0,
+"degree",
+"Psychology",
+"A.A- T Degree",
+"main_record:30834",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=231"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Psychology",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/psychology-aa.php"
+],
+[
+1.0,
+"degree",
+"Psychology",
+"A.A- T Degree",
+"main_record:30834",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=231"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05733",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Economics",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 32716; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/economics-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"economics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Economics",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/economics-aa.php"
+],
+[
+1.0,
+"adt",
+"Economics",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/economics-aa-t.php"
+],
+[
+1.0,
+"degree",
+"Economics",
+"A.A- T Degree",
+"main_record:32716",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=172"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Economics",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/economics-aa.php"
+],
+[
+1.0,
+"degree",
+"Economics",
+"A.A- T Degree",
+"main_record:32716",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=172"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05734",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "History",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 32576; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/history-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"history"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"History",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/history-aa.php"
+],
+[
+1.0,
+"adt",
+"History",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/history-aa-t.php"
+],
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:32576",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=194"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"History",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/history-aa.php"
+],
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:32576",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=194"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "05737",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Sociology",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 30825; this control number looks like an older duplicate COCI listing (catalog page https://catalog.canadacollege.edu/current/programs/sociology-aa.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"sociology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Sociology",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/sociology-aa.php"
+],
+[
+1.0,
+"adt",
+"Sociology",
+"Associate in Arts Degree for T",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/sociology-aa-t.php"
+],
+[
+1.0,
+"degree",
+"Sociology",
+"A.A- T Degree",
+"main_record:30825",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=234"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Sociology",
+"Associate in Arts Degree Progr",
+"index:fixit_next/canadacollege",
+"https://catalog.canadacollege.edu/current/programs/sociology-aa.php"
+],
+[
+1.0,
+"degree",
+"Sociology",
+"A.A- T Degree",
+"main_record:30825",
+".edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=234"
+]
+]
+},
+{
+"college": "Ca\u00f1ada College",
+"slug": "ca_ada",
+"cn": "10253",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Kitchen and Bath",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"kitchen",
+"bath"
+],
+"ac": "cert",
+"cands": [
+[
+0.29,
+"cert",
+"Kitchen and Bath Design (Affiliated with NKBA, National Kitchen & Bath",
+"Certificate of Achievement",
+"index:fixit_next/canadacollege",
+"h-design-affiliated-with-nkba-national-kitchen-bath-association-ca.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.29,
+"cert",
+"Kitchen and Bath Design (Affiliated with NKBA, National Kitchen & Bath",
+"Certificate of Achievement",
+"index:fixit_next/canadacollege",
+"h-design-affiliated-with-nkba-national-kitchen-bath-association-ca.php"
+]
+]
+},
+{
+"college": "City College of San Francisco",
+"slug": "city_of_san_francisco",
+"cn": "05448",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Labor & Community Studies",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"labor",
+"community",
+"studies"
+],
+"ac": "degree",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+2923,
+"Labor & Community Studies"
+],
+[
+11697,
+"LABOR AND COMMUNITY STUDIES"
+],
+[
+23834,
+"Labor and Community Studies"
+],
+[
+23843,
+"List of Labor and Community Studies Programs"
+],
+[
+38124,
+"LBCS - Labor & Community Studies"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "City College of San Francisco",
+"slug": "city_of_san_francisco",
+"cn": "12354",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Child Development: General",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"child",
+"development",
+"general"
+],
+"ac": "cert",
+"cands": [
+[
+0.67,
+"cert",
+"Child Development",
+"Certificate of Achievement: 18",
+"staged:22731",
+"du/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=190"
+],
+[
+0.67,
+"cert",
+"Child Development",
+"Certificate of Achievement: 18",
+"staged:22731",
+"du/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=190"
+]
+],
+"cn_hits": [],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"cert",
+"Child Development",
+"Certificate of Achievement: 18",
+"staged:22731",
+"du/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=190"
+],
+[
+0.67,
+"cert",
+"Child Development",
+"Certificate of Achievement: 18",
+"staged:22731",
+"du/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=190"
+]
+]
+},
+{
+"college": "City College of San Francisco",
+"slug": "city_of_san_francisco",
+"cn": "24220",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Small Business",
+"award": "",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"small",
+"business"
+],
+"ac": "?",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+43447,
+"SMBU - Small Business"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "City College of San Francisco",
+"slug": "city_of_san_francisco",
+"cn": "24449",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Computer Applications for Business",
+"award": "Noncredit program",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"computer",
+"applications",
+"business"
+],
+"ac": "noncredit",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+30357,
+"COMP - Computer Applications for Business"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "City College of San Francisco",
+"slug": "city_of_san_francisco",
+"cn": "31602",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "CCSF High School Diploma",
+"award": "Noncredit program",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"ccsf",
+"high",
+"school",
+"diploma"
+],
+"ac": "noncredit",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+11910,
+"CCSF High School Diploma Program"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "College of Marin",
+"slug": "college_of_marin",
+"cn": "03396",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Nursing: Registered",
+"award": "A.S. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"nursing",
+"registered"
+],
+"ac": "degree",
+"cands": [
+[
+0.5,
+"degree",
+"Nursing, Registered, Occupational or Transfer",
+"Associate Degree A.S. in Nursi",
+"index:fixit_round2/marin_ix.js",
+"nursing-registered-occupational-or-transfer-fall-2026-credit-noncredit"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.5,
+"degree",
+"Nursing, Registered, Occupational or Transfer",
+"Associate Degree A.S. in Nursi",
+"index:fixit_round2/marin_ix.js",
+"nursing-registered-occupational-or-transfer-fall-2026-credit-noncredit"
+]
+]
+},
+{
+"college": "College of Marin",
+"slug": "college_of_marin",
+"cn": "03399",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "English",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list; same title and award recorded on main under 31717",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"english"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"English",
+"A.A- T Degree",
+"main_record:31717",
+"pp.com/catalog/current/program/aa-t-english-fall-2026-credit-noncredit"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"English",
+"A.A- T Degree",
+"main_record:31717",
+"pp.com/catalog/current/program/aa-t-english-fall-2026-credit-noncredit"
+]
+]
+},
+{
+"college": "College of Marin",
+"slug": "college_of_marin",
+"cn": "03404",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Physics",
+"award": "A.S. Degree",
+"reason": "not in the current catalog program list; same title and award recorded on main under 33056",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"physics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:33056",
+"pp.com/catalog/current/program/as-t-physics-fall-2025-credit-noncredit"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:33056",
+"pp.com/catalog/current/program/as-t-physics-fall-2025-credit-noncredit"
+]
+]
+},
+{
+"college": "College of Marin",
+"slug": "college_of_marin",
+"cn": "03415",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "History",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list; same title and award recorded on main under 33077",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"history"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:33077",
+"pp.com/catalog/current/program/aa-t-history-fall-2026-credit-noncredit"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:33077",
+"pp.com/catalog/current/program/aa-t-history-fall-2026-credit-noncredit"
+]
+]
+},
+{
+"college": "College of Marin",
+"slug": "college_of_marin",
+"cn": "03416",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Geography",
+"award": "A.S. Degree",
+"reason": "not in the current catalog program list; same title and award recorded on main under 33069",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"geography"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Geography",
+"A.A- T Degree",
+"main_record:33069",
+".com/catalog/current/program/aa-t-geography-fall-2026-credit-noncredit"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Geography",
+"A.A- T Degree",
+"main_record:33069",
+".com/catalog/current/program/aa-t-geography-fall-2026-credit-noncredit"
+]
+]
+},
+{
+"college": "College of Marin",
+"slug": "college_of_marin",
+"cn": "07633",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Business Administration -- Transfer",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"business",
+"administration"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Business: Business Administration",
+"Certificate of Achievement: 18",
+"main_record:21935",
+"tificate-of-achievement-in-business-general-fall-2026-credit-noncredit"
+],
+[
+0.5,
+"degree",
+"Business Administration 2.0",
+"A.S. T Degree",
+"main_record:41765",
+"nt/program/as-t-business-administration-2-0-fall-2026-credit-noncredit"
+],
+[
+0.4,
+"adt",
+"AS-T Business Administration 2.0",
+" AS-T Business Administration ",
+"index:fixit_round2/marin_ix.js",
+"nt/program/as-t-business-administration-2-0-fall-2026-credit-noncredit"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.5,
+"degree",
+"Business Administration 2.0",
+"A.S. T Degree",
+"main_record:41765",
+"nt/program/as-t-business-administration-2-0-fall-2026-credit-noncredit"
+]
+]
+},
+{
+"college": "College of San Mateo",
+"slug": "college_of_san_mateo",
+"cn": "05789",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Physics",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 31255; this control number looks like an older duplicate COCI listing (catalog page https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"physics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate in Science Degree Pr",
+"index:fixit_round2/csm_ix.json",
+"https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:31255",
+"http://catalog.collegeofsanmateo.edu/current/programs/physics-as.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate in Science Degree Pr",
+"index:fixit_round2/csm_ix.json",
+"https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:31255",
+"http://catalog.collegeofsanmateo.edu/current/programs/physics-as.php"
+]
+]
+},
+{
+"college": "College of San Mateo",
+"slug": "college_of_san_mateo",
+"cn": "09103",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Electronic Music",
+"award": "A.A. Degree",
+"reason": "the catalog page (https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php) is already read on main for control number 33393; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"electronic",
+"music"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Electronic Music",
+"Associate in Arts Degree Progr",
+"index:fixit_round2/csm_ix.json",
+"catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php"
+],
+[
+1.0,
+"cert",
+"Electronic Music",
+"Certificate of Achievement",
+"index:fixit_round2/csm_ix.json",
+"catalog.collegeofsanmateo.edu/current/programs/electronic-music-ca.php"
+],
+[
+1.0,
+"cert",
+"Electronic Music",
+"Certificate of Achievement: 18",
+"main_record:21967",
+"catalog.collegeofsanmateo.edu/current/programs/electronic-music-ca.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Electronic Music",
+"Associate in Arts Degree Progr",
+"index:fixit_round2/csm_ix.json",
+"catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php"
+]
+]
+},
+{
+"college": "College of San Mateo",
+"slug": "college_of_san_mateo",
+"cn": "30818",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Mathematics",
+"award": "A.S. T Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"mathematics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Mathematics",
+"Associate in Science Degree Pr",
+"index:fixit_round2/csm_ix.json",
+"ps://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php"
+],
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. Degree",
+"staged:05787",
+"ps://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php"
+],
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. Degree",
+"staged:05787",
+"ps://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Mathematics",
+"Associate in Science Degree Pr",
+"index:fixit_round2/csm_ix.json",
+"ps://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php"
+],
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. Degree",
+"staged:05787",
+"ps://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php"
+],
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. Degree",
+"staged:05787",
+"ps://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php"
+]
+]
+},
+{
+"college": "Crafton Hills College",
+"slug": "crafton_hills",
+"cn": "04823",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Biology",
+"award": "A.S. Degree",
+"reason": "the Biology department page lists only the Biology A.S.-T; Sam checked that the 2025-26 Biology A.S. page (https://craftonhills.smartcatalogiq.com/2025-2026/catalog/credit-programs/biology-biol/biology-associate-of-science-degree) returns 404",
+"url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/biology-biol",
+"status": "not active: not in current catalog (optional COCI cleanup, not a gap)",
+"twin": "",
+"core": [
+"biology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Biology",
+"A.S. T Degree",
+"main_record:35149",
+"ams/biology-biol/biology-associate-of-science-for-transfer-degree-as-t"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Biology",
+"A.S. T Degree",
+"main_record:35149",
+"ams/biology-biol/biology-associate-of-science-for-transfer-degree-as-t"
+]
+]
+},
+{
+"college": "Crafton Hills College",
+"slug": "crafton_hills",
+"cn": "04829",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Computer Information Systems",
+"award": "A.S. Degree",
+"reason": "the CIS department page lists a Network Administration A.S. (its own control number 41025), one CIS certificate and three specialist certificates, and no plain Computer Information Systems A.S.",
+"url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"status": "not active: not in current catalog (optional COCI cleanup, not a gap)",
+"twin": "",
+"core": [
+"computer",
+"information",
+"systems"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Computer Information Systems",
+"Certificate of Achievement: 18",
+"staged:20896",
+"on-systems-cis/computer-information-systems-certificate-of-achievement"
+],
+[
+1.0,
+"cert",
+"Computer Information Systems",
+"Certificate of Achievement: 18",
+"staged:20896",
+"on-systems-cis/computer-information-systems-certificate-of-achievement"
+],
+[
+0.6,
+"degree",
+"Computer Information Systems: Network Administration",
+"A.S. Degree",
+"main_record:41025",
+"information-systems-network-administration-associate-of-science-degree"
+],
+[
+0.33,
+"?",
+"/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"",
+"index:crafton_progs",
+"stems-cis/cisco-certified-network-associate-certificate-of-achievement"
+],
+[
+0.33,
+"?",
+"/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"",
+"index:crafton_progs",
+"ion-systems-cis/cloud-technology-specialist-certificate-of-achievement"
+],
+[
+0.33,
+"?",
+"/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"",
+"index:crafton_progs",
+"on-systems-cis/computer-information-systems-certificate-of-achievement"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.6,
+"degree",
+"Computer Information Systems: Network Administration",
+"A.S. Degree",
+"main_record:41025",
+"information-systems-network-administration-associate-of-science-degree"
+],
+[
+0.33,
+"?",
+"/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"",
+"index:crafton_progs",
+"stems-cis/cisco-certified-network-associate-certificate-of-achievement"
+],
+[
+0.33,
+"?",
+"/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"",
+"index:crafton_progs",
+"ion-systems-cis/cloud-technology-specialist-certificate-of-achievement"
+],
+[
+0.33,
+"?",
+"/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+"",
+"index:crafton_progs",
+"on-systems-cis/computer-information-systems-certificate-of-achievement"
+]
+]
+},
+{
+"college": "Crafton Hills College",
+"slug": "crafton_hills",
+"cn": "04843",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Mathematics",
+"award": "A.A. Degree",
+"reason": "the Mathematics page lists only the Mathematics A.S.-T",
+"url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math",
+"status": "not active: not in current catalog (optional COCI cleanup, not a gap)",
+"twin": "",
+"core": [
+"mathematics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. T Degree",
+"main_record:30559",
+"ematics-math/mathematics-associate-in-science-for-transfer-degree-as-t"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. T Degree",
+"main_record:30559",
+"ematics-math/mathematics-associate-in-science-for-transfer-degree-as-t"
+]
+]
+},
+{
+"college": "Crafton Hills College",
+"slug": "crafton_hills",
+"cn": "04850",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Anthropology",
+"award": "A.A. Degree",
+"reason": "the Anthropology page lists only the Anthropology A.A.-T",
+"url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/anthropology-anth",
+"status": "not active: not in current catalog (optional COCI cleanup, not a gap)",
+"twin": "",
+"core": [
+"anthropology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Anthropology",
+"A.A- T Degree",
+"main_record:33145",
+"hropology-anth/anthropology-associate-in-arts-for-transfer-degree-aa-t"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Anthropology",
+"A.A- T Degree",
+"main_record:33145",
+"hropology-anth/anthropology-associate-in-arts-for-transfer-degree-aa-t"
+]
+]
+},
+{
+"college": "Crafton Hills College",
+"slug": "crafton_hills",
+"cn": "04854",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Political Science",
+"award": "A.A. Degree",
+"reason": "the Political Science page lists only the Political Science A.A.-T and the Law, Public Policy and Society A.A.-T",
+"url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols",
+"status": "not active: not in current catalog (optional COCI cleanup, not a gap)",
+"twin": "",
+"core": [
+"political"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"main_record:31389",
+"ence-pols/political-science-associate-in-arts-for-transfer-degree-aa-t"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"main_record:31389",
+"ence-pols/political-science-associate-in-arts-for-transfer-degree-aa-t"
+]
+]
+},
+{
+"college": "Crafton Hills College",
+"slug": "crafton_hills",
+"cn": "04855",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Sociology",
+"award": "A.A. Degree",
+"reason": "the Sociology page lists only the Sociology A.A.-T and the Social Justice Studies A.A.-T",
+"url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci",
+"status": "not active: not in current catalog (optional COCI cleanup, not a gap)",
+"twin": "",
+"core": [
+"sociology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Sociology",
+"A.A- T Degree",
+"main_record:30555",
+"ms/sociology-soci/sociology-associate-in-arts-for-transfer-degree-aa-t"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Sociology",
+"A.A- T Degree",
+"main_record:30555",
+"ms/sociology-soci/sociology-associate-in-arts-for-transfer-degree-aa-t"
+]
+]
+},
+{
+"college": "East Los Angeles College",
+"slug": "east_los_angeles",
+"cn": "08267",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Licensed Vocational Nurse to Registered Nurse",
+"award": "A.S. Degree",
+"reason": "the 2026-27 catalog prints no program with this control number or title. Note: the Licensed Vocational Nurse certificate is printed (plan E021180D, p.300) under a different control number; the A.S. is named only in the index pages (10, 22, 23).",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"licensed",
+"vocational",
+"nurse",
+"registered",
+"nurse"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Licensed Vocational Nurse to Registered Nurse",
+"Certificate of Achievement: 18",
+"staged:21180",
+".edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=300"
+],
+[
+1.0,
+"cert",
+"Licensed Vocational Nurse to Registered Nurse",
+"Certificate of Achievement: 18",
+"staged:21180",
+".edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=300"
+]
+],
+"cn_hits": [
+[
+23951,
+"(E008267C) Upon successful completion of this program, students will"
+]
+],
+"text_hits": [
+[
+726,
+"Mathematics, Associate in Science Degree . . . . . . . . . . . 260 Licensed Vocational Nurse to Registered Nur"
+],
+[
+1629,
+"Licensed Vocational Nurse to Registered Nurse AS Nursing"
+],
+[
+1673,
+"Licensed Vocational Nurse to Registered Nurse COA Nursing"
+],
+[
+23799,
+"\u2022 \u0007Licensed Vocational Nurse to Registered Nurse, (30 unit"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "East Los Angeles College",
+"slug": "east_los_angeles",
+"cn": "14872",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Architectural Drawing",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the 2026-27 catalog prints no program with this control number or title",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"architectural",
+"drawing"
+],
+"ac": "cert",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+8262,
+"in the creation of architectural drawings. Topics include"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "East Los Angeles College",
+"slug": "east_los_angeles",
+"cn": "21178",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Respiratory Therapy",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the 2026-27 catalog prints no program with this control number or title",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"respiratory",
+"therapy"
+],
+"ac": "cert",
+"cands": [
+[
+1.0,
+"degree",
+"Respiratory Therapy",
+"Baccalaureate of Science (B.S.",
+"main_record:45540",
+".edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=343"
+],
+[
+1.0,
+"degree",
+"Respiratory Therapy",
+"A.S. Degree",
+"staged:02458",
+".edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=343"
+],
+[
+1.0,
+"degree",
+"Respiratory Therapy",
+"A.S. Degree",
+"staged:02458",
+".edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=343"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+297,
+"211 Respiratory Therapy"
+],
+[
+1613,
+"Respiratory Therapy BS Respiratory Therapy"
+],
+[
+1635,
+"Respiratory Therapy AS Respiratory Therapy"
+],
+[
+1845,
+"Respiratory Therapy AS Respiratory Therapy"
+],
+[
+3655,
+"A.S. Respiratory Therapy"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "East Los Angeles College",
+"slug": "east_los_angeles",
+"cn": "44374",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Data Science",
+"award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+"reason": "the 2026-27 catalog prints no program with this control number or title",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"data"
+],
+"ac": "cert",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+9741,
+"\u2022 Data Analytics"
+],
+[
+10435,
+"sheets, databases and presentations in a business"
+],
+[
+10869,
+"data are also covered."
+],
+[
+13821,
+"database management system."
+],
+[
+21123,
+"Intro to Data"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02529",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Physics",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 31684; this control number looks like an older duplicate COCI listing (catalog page http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=180)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"physics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:31684",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3645&print"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+3711,
+"Physics C"
+],
+[
+3721,
+"Physics C - PHYS 1C"
+],
+[
+12020,
+"Physics, AS"
+],
+[
+12032,
+"Preparation for the Physics Transfer Major"
+],
+[
+12631,
+"Physics, AS-T"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:31684",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3645&print"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02532",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Psychology",
+"award": "A.A. Degree",
+"reason": "no separate catalog program; the same title and award is already recorded on main under 31445",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"psychology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Psychology",
+"A.A- T Degree",
+"main_record:31445",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3650&print"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+3876,
+"Psychology"
+],
+[
+9268,
+"Psychology, AA-T"
+],
+[
+37865,
+"PE 275 - Sport Psychology"
+],
+[
+38401,
+"Psychology"
+],
+[
+38403,
+"PSYC C1000 - Introduction to Psychology"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Psychology",
+"A.A- T Degree",
+"main_record:31445",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3650&print"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02533",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Administration of Justice",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 31942; this control number looks like an older duplicate COCI listing (catalog page http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=74)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"administration",
+"justice"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Administration of Justice",
+"A.S. T Degree",
+"main_record:31942",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3517&print"
+],
+[
+1.0,
+"cert",
+"Administration of Justice",
+"Certificate of Achievement: 18",
+"staged:19890",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=192"
+],
+[
+1.0,
+"cert",
+"Administration of Justice",
+"Certificate of Achievement: 18",
+"staged:19890",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=192"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+5311,
+"Administration of Justice, AA"
+],
+[
+5355,
+"Preparation for the Administration of Justice Transfer Major"
+],
+[
+12373,
+"Administration of Justice, AS-T"
+],
+[
+12827,
+"Administration of Justice Certificate of Achievement"
+],
+[
+18676,
+"Administration of Justice"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Administration of Justice",
+"A.S. T Degree",
+"main_record:31942",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3517&print"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02537",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Anthropology",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"anthropology"
+],
+"ac": "degree",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+8113,
+"Anthropology, AA-T"
+],
+[
+19925,
+"Anthropology"
+],
+[
+40258,
+"or Anthropology 2"
+],
+[
+42041,
+"Davidson, Jason (2005) Anthropology"
+],
+[
+42811,
+"Counseling Anthropology"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02539",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "History",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 32165; this control number looks like an older duplicate COCI listing (catalog page http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=75)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"history"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:32165",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3619&print"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+103,
+"Trustee History"
+],
+[
+2667,
+"and complete academic history."
+],
+[
+3242,
+"Art Examination (History of Art):"
+],
+[
+5375,
+"Art - Art History Option:"
+],
+[
+8212,
+"Art History, AA-T"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:32165",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3619&print"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02540",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Geography",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 32141; this control number looks like an older duplicate COCI listing (catalog page http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=169)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"geography"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Geography",
+"A.A- T Degree",
+"main_record:32141",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3616&print"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+8597,
+"Geography, AA-T"
+],
+[
+11303,
+"Geography, AS"
+],
+[
+11314,
+"Preparation for the Geography Transfer Major"
+],
+[
+31469,
+"Geography"
+],
+[
+31471,
+"GEOG 1 - Physical Geography"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Geography",
+"A.A- T Degree",
+"main_record:32141",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3616&print"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "02541",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Political Science",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"political"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"staged:32332",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=135"
+],
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"staged:32332",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=135"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+9173,
+"Political Science, AA-T"
+],
+[
+18645,
+"Political Science C1000, C1000H"
+],
+[
+36097,
+"PHIL 117 - Political Philosophy"
+],
+[
+38255,
+"Political Science"
+],
+[
+38312,
+"POLI 7 - Political Philosophy"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"staged:32332",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=135"
+],
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"staged:32332",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=135"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "13438",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Program Administration",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"administration"
+],
+"ac": "cert",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+62,
+"Administration .............................................................. 6"
+],
+[
+2335,
+"Administration Building, Room 140"
+],
+[
+5311,
+"Administration of Justice, AA"
+],
+[
+5355,
+"Preparation for the Administration of Justice Transfer Major"
+],
+[
+10353,
+"Business Office Administration, AS"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "15253",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Digital Arts: Illustration",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"digital",
+"illustration"
+],
+"ac": "cert",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+5553,
+"Digital Illustration:"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "19862",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Real Estate",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "two COCI listings with the same award read from one catalog program (Real Estate); staged under the newer control number 19864, this one moved to staged/el_camino/duplicates/ for the college to retire or confirm",
+"url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=231",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"real",
+"estate"
+],
+"ac": "cert",
+"cands": [
+[
+1.0,
+"degree",
+"Real Estate",
+"A.A. Degree",
+"staged:02488",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=113"
+],
+[
+1.0,
+"degree",
+"Real Estate",
+"A.A. Degree",
+"staged:02488",
+"no.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=113"
+],
+[
+0.67,
+"cert",
+"Real Estate Salesperson",
+"Certificate of Achievement req",
+"main_record:41401",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3716&print"
+],
+[
+0.67,
+"cert",
+"Real Estate Escrow",
+"Certificate of Achievement req",
+"main_record:41396",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3712&print"
+],
+[
+0.67,
+"cert",
+"Real Estate Broker",
+"Certificate of Achievement req",
+"main_record:41395",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3711&print"
+],
+[
+0.67,
+"cert",
+"Real Estate Investments",
+"Certificate of Achievement req",
+"main_record:41531",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3714&print"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+7726,
+"Real Estate, AA"
+],
+[
+7776,
+"Real Estate Option:"
+],
+[
+7806,
+"Real Estate Appraisal Option:"
+],
+[
+15246,
+"Real Estate Appraisal Certificate of Achievement"
+],
+[
+15272,
+"Real Estate Broker Certificate of Achievement"
+]
+],
+"same_class_cands": [
+[
+0.67,
+"cert",
+"Real Estate Salesperson",
+"Certificate of Achievement req",
+"main_record:41401",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3716&print"
+],
+[
+0.67,
+"cert",
+"Real Estate Escrow",
+"Certificate of Achievement req",
+"main_record:41396",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3712&print"
+],
+[
+0.67,
+"cert",
+"Real Estate Broker",
+"Certificate of Achievement req",
+"main_record:41395",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3711&print"
+],
+[
+0.67,
+"cert",
+"Real Estate Investments",
+"Certificate of Achievement req",
+"main_record:41531",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3714&print"
+]
+]
+},
+{
+"college": "El Camino College",
+"slug": "el_camino",
+"cn": "32354",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Art History",
+"award": "A.A- T Degree",
+"reason": "the same title and award is already recorded on main under 02508; this control number looks like an older duplicate COCI listing (catalog page http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=120)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"art",
+"history"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Art History",
+"A.A. Degree",
+"main_record:02508",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3501&print"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+3348,
+"Art History 6 semester units"
+],
+[
+5375,
+"Art - Art History Option:"
+],
+[
+8212,
+"Art History, AA-T"
+],
+[
+21259,
+"Art History"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Art History",
+"A.A. Degree",
+"main_record:02508",
+"p://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3501&print"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06044",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Art History",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 32772; this control number looks like an older duplicate COCI listing (catalog page https://catalog.foothill.edu/degrees-certificates/art-history/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"art",
+"history"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Art History",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/art-history/"
+],
+[
+1.0,
+"degree",
+"Art History",
+"A.A- T Degree",
+"main_record:32772",
+"https://catalog.foothill.edu/degrees-certificates/art-history-aat/"
+],
+[
+0.67,
+"adt",
+"Art History, AA-T",
+"Associate Degree for Transfer ",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/art-history-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Art History",
+"A.A- T Degree",
+"main_record:32772",
+"https://catalog.foothill.edu/degrees-certificates/art-history-aat/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06057",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Spanish",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 33003; this control number looks like an older duplicate COCI listing (catalog page https://catalog.foothill.edu/degrees-certificates/spanish/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"spanish"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Spanish",
+"Certificate of Achievement",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/spanish-fall/"
+],
+[
+1.0,
+"cert",
+"Spanish",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/spanish/"
+],
+[
+1.0,
+"cert",
+"Spanish",
+"Certificate of Achievement",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/spanish/"
+],
+[
+1.0,
+"cert",
+"Spanish",
+"Certificate of Achievement req",
+"main_record:43828",
+"https://catalog.foothill.edu/degrees-certificates/spanish/"
+],
+[
+1.0,
+"degree",
+"Spanish",
+"A.A- T Degree",
+"main_record:33003",
+"https://catalog.foothill.edu/degrees-certificates/spanish-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Spanish",
+"A.A- T Degree",
+"main_record:33003",
+"https://catalog.foothill.edu/degrees-certificates/spanish-aat/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06086",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Physics",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 32362; this control number looks like an older duplicate COCI listing (catalog page https://catalog.foothill.edu/degrees-certificates/physics/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"physics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate Degree AS = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/physics/"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:32362",
+"https://catalog.foothill.edu/degrees-certificates/physics-2-ast/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate Degree AS = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/physics/"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. T Degree",
+"main_record:32362",
+"https://catalog.foothill.edu/degrees-certificates/physics-2-ast/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06097",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "History",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 32152; this control number looks like an older duplicate COCI listing (catalog page https://catalog.foothill.edu/degrees-certificates/history/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"history"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"History",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/history/"
+],
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:32152",
+"https://catalog.foothill.edu/degrees-certificates/history-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"History",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/history/"
+],
+[
+1.0,
+"degree",
+"History",
+"A.A- T Degree",
+"main_record:32152",
+"https://catalog.foothill.edu/degrees-certificates/history-aat/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06099",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Political Science",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 33033; this control number looks like an older duplicate COCI listing (catalog page https://catalog.foothill.edu/degrees-certificates/political-science/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"political"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Political Science",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/political-science/"
+],
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"main_record:33033",
+"tps://catalog.foothill.edu/degrees-certificates/political-science-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Political Science",
+"A.A- T Degree",
+"main_record:33033",
+"tps://catalog.foothill.edu/degrees-certificates/political-science-aat/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06100",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Sociology",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 30912; this control number looks like an older duplicate COCI listing (catalog page https://catalog.foothill.edu/degrees-certificates/sociology/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"sociology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Sociology",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/sociology/"
+],
+[
+1.0,
+"cert",
+"Sociology",
+"Certificate of Achievement",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/sociology/"
+],
+[
+1.0,
+"cert",
+"Sociology",
+"Certificate of Achievement",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/sociology/"
+],
+[
+1.0,
+"degree",
+"Sociology",
+"A.A- T Degree",
+"main_record:30912",
+"https://catalog.foothill.edu/degrees-certificates/sociology-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Sociology",
+"A.A- T Degree",
+"main_record:30912",
+"https://catalog.foothill.edu/degrees-certificates/sociology-aat/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "06104",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "General Studies: Humanities",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"general",
+"studies",
+"humanities"
+],
+"ac": "degree",
+"cands": [
+[
+0.67,
+"degree",
+"General Studies: Science",
+"Associate Degree AS = Associat",
+"index:fixit_round2/foot_ix.jso",
+"s://catalog.foothill.edu/degrees-certificates/general-studies-science/"
+],
+[
+0.67,
+"degree",
+"General Studies: Science",
+"A.S. Degree",
+"staged:06103",
+"s://catalog.foothill.edu/degrees-certificates/general-studies-science/"
+],
+[
+0.67,
+"degree",
+"General Studies: Science",
+"A.S. Degree",
+"staged:06103",
+"s://catalog.foothill.edu/degrees-certificates/general-studies-science/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"General Studies: Science",
+"Associate Degree AS = Associat",
+"index:fixit_round2/foot_ix.jso",
+"s://catalog.foothill.edu/degrees-certificates/general-studies-science/"
+],
+[
+0.67,
+"degree",
+"General Studies: Science",
+"A.S. Degree",
+"staged:06103",
+"s://catalog.foothill.edu/degrees-certificates/general-studies-science/"
+],
+[
+0.67,
+"degree",
+"General Studies: Science",
+"A.S. Degree",
+"staged:06103",
+"s://catalog.foothill.edu/degrees-certificates/general-studies-science/"
+]
+]
+},
+{
+"college": "Foothill College",
+"slug": "foothill",
+"cn": "19484",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Art History",
+"award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"art",
+"history"
+],
+"ac": "cert",
+"cands": [
+[
+1.0,
+"cert",
+"Art History",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/art-history/"
+],
+[
+1.0,
+"degree",
+"Art History",
+"A.A- T Degree",
+"main_record:32772",
+"https://catalog.foothill.edu/degrees-certificates/art-history-aat/"
+],
+[
+0.67,
+"adt",
+"Art History, AA-T",
+"Associate Degree for Transfer ",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/art-history-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Art History",
+"Associate Degree AA = Associat",
+"index:fixit_round2/foot_ix.jso",
+"https://catalog.foothill.edu/degrees-certificates/art-history/"
+]
+]
+},
+{
+"college": "Grossmont College",
+"slug": "grossmont",
+"cn": "12336",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "University Studies",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"university",
+"studies"
+],
+"ac": "degree",
+"cands": [
+[
+0.5,
+"degree",
+"University Studies - Business and Economics (AA)",
+"Associate Degree",
+"index:grossmont_ix",
+"ograms-certificates/business/university-studies-business-economics-aa/"
+],
+[
+0.5,
+"cert",
+"University Studies - Business and Economics (AA)",
+"Certificate of Achievement",
+"index:grossmont_ix",
+"ograms-certificates/business/university-studies-business-economics-aa/"
+],
+[
+0.5,
+"degree",
+"University Studies - Humanities and Fine Arts (AA)",
+"Associate Degree",
+"index:grossmont_ix",
+"ms-certificates/humanities/university-studies-humanities-fine-arts-aa/"
+],
+[
+0.5,
+"cert",
+"University Studies - Humanities and Fine Arts (AA)",
+"Certificate of Achievement",
+"index:grossmont_ix",
+"ms-certificates/humanities/university-studies-humanities-fine-arts-aa/"
+],
+[
+0.5,
+"degree",
+"University Studies - Communication and Language Arts (AA)",
+"Associate Degree",
+"index:grossmont_ix",
+"guage-communication/university-studies-communication-language-arts-aa/"
+],
+[
+0.5,
+"cert",
+"University Studies - Communication and Language Arts (AA)",
+"Certificate of Achievement",
+"index:grossmont_ix",
+"guage-communication/university-studies-communication-language-arts-aa/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.5,
+"degree",
+"University Studies - Business and Economics (AA)",
+"Associate Degree",
+"index:grossmont_ix",
+"ograms-certificates/business/university-studies-business-economics-aa/"
+],
+[
+0.5,
+"degree",
+"University Studies - Humanities and Fine Arts (AA)",
+"Associate Degree",
+"index:grossmont_ix",
+"ms-certificates/humanities/university-studies-humanities-fine-arts-aa/"
+],
+[
+0.5,
+"degree",
+"University Studies - Communication and Language Arts (AA)",
+"Associate Degree",
+"index:grossmont_ix",
+"guage-communication/university-studies-communication-language-arts-aa/"
+]
+]
+},
+{
+"college": "Los Angeles Trade Technical College",
+"slug": "los_angeles_trade_technical",
+"cn": "08486",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Machine Shop: CNC-Adjunct",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the 2026-27 catalog prints no program with this control number or title. The catalog prints Machine Shop: CNC (T002914C and T021860D, p.83) but no Adjunct version.",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"machine",
+"shop",
+"cnc",
+"adjunct"
+],
+"ac": "cert",
+"cands": [
+[
+0.75,
+"degree",
+"Machine Shop: CNC",
+"A.S. Degree",
+"main_record:02914",
+"/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83"
+],
+[
+0.75,
+"cert",
+"Machine Shop: CNC",
+"Certificate of Achievement: 18",
+"staged:21860",
+"/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83"
+],
+[
+0.75,
+"cert",
+"Machine Shop: CNC",
+"Certificate of Achievement: 18",
+"staged:21860",
+"/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83"
+]
+],
+"cn_hits": [],
+"text_hits": [],
+"same_class_cands": [
+[
+0.75,
+"cert",
+"Machine Shop: CNC",
+"Certificate of Achievement: 18",
+"staged:21860",
+"/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83"
+],
+[
+0.75,
+"cert",
+"Machine Shop: CNC",
+"Certificate of Achievement: 18",
+"staged:21860",
+"/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83"
+]
+]
+},
+{
+"college": "Los Angeles Trade Technical College",
+"slug": "los_angeles_trade_technical",
+"cn": "30001",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Correctional Science",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the 2026-27 catalog prints no program with this control number or title. Correctional Science appears only as a course discipline in the index (p.370), with no program.",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"correctional"
+],
+"ac": "cert",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+28532,
+"Accounting 100 Correctional Science 116"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Los Angeles Trade Technical College",
+"slug": "los_angeles_trade_technical",
+"cn": "30002",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Correctional Science",
+"award": "A.S. Degree",
+"reason": "the 2026-27 catalog prints no program with this control number or title. Correctional Science appears only as a course discipline in the index (p.370), with no program.",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"correctional"
+],
+"ac": "degree",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+28532,
+"Accounting 100 Correctional Science 116"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Los Angeles Trade Technical College",
+"slug": "los_angeles_trade_technical",
+"cn": "41014",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Master Auto Technician (ASE 1-8 Test Prep)",
+"award": "Noncredit program",
+"reason": "the 2026-27 catalog prints no program with this control number or title. The catalog prints a similarly named noncredit program, Advanced Master Auto Technician (ASE A1-8 and L1 Test Prep), plan T041011E on p.225, under a different control number; a person should confirm whether COCI 41014 is an older or duplicate listing of it.",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"master",
+"auto",
+"technician",
+"ase",
+"1",
+"8",
+"test",
+"prep"
+],
+"ac": "noncredit",
+"cands": [
+[
+0.64,
+"noncredit",
+"Advanced Master Auto Technician (ASE A1-8 & L1 Test Prep)",
+"Noncredit program",
+"main_record:41011",
+"sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=225"
+]
+],
+"cn_hits": [],
+"text_hits": [],
+"same_class_cands": [
+[
+0.64,
+"noncredit",
+"Advanced Master Auto Technician (ASE A1-8 & L1 Test Prep)",
+"Noncredit program",
+"main_record:41011",
+"sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=225"
+]
+]
+},
+{
+"college": "MiraCosta College",
+"slug": "miracosta",
+"cn": "17363",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Personal Fitness Trainer",
+"award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"personal",
+"fitness",
+"trainer"
+],
+"ac": "cert",
+"cands": [
+[
+1.0,
+"cert",
+"Personal Fitness Trainer",
+"Certificate of Specialization ",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/kinesiology/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Personal Fitness Trainer",
+"Certificate of Specialization ",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/kinesiology/"
+]
+]
+},
+{
+"college": "MiraCosta College",
+"slug": "miracosta",
+"cn": "34012",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Biomanufacturing",
+"award": "Baccalaureate of Science (B.S.) Degree.",
+"reason": "the same title and award is already recorded on main under 35768; this control number looks like an older duplicate COCI listing (catalog page https://catalog.miracosta.edu/disciplines/biotechnology/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"biomanufacturing"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Biomanufacturing",
+"Associate Degree Bachelor of S",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+],
+[
+1.0,
+"cert",
+"Biomanufacturing",
+"Certificate of Achievement Cer",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+],
+[
+1.0,
+"degree",
+"Biomanufacturing",
+"Associate Degree Associate in ",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+],
+[
+1.0,
+"degree",
+"Biomanufacturing",
+"A.S. Degree",
+"main_record:35768",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+],
+[
+1.0,
+"cert",
+"Biomanufacturing",
+"Certificate of Achievement req",
+"main_record:35767",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Biomanufacturing",
+"Associate Degree Bachelor of S",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+],
+[
+1.0,
+"degree",
+"Biomanufacturing",
+"Associate Degree Associate in ",
+"index:fixit_round2/mira_ix.jso",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+],
+[
+1.0,
+"degree",
+"Biomanufacturing",
+"A.S. Degree",
+"main_record:35768",
+"https://catalog.miracosta.edu/disciplines/biotechnology/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24070",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Manufacturing Technology",
+"award": "",
+"reason": "the same title and award is already recorded on main under 22179; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"manufacturing",
+"technology"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Manufacturing Technology",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"ttps://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/"
+],
+[
+1.0,
+"cert",
+"Manufacturing Technology (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"gramsaz/manufacturing-technology/manufacturing-technology-certificate/"
+],
+[
+1.0,
+"degree",
+"Manufacturing Technology",
+"A.S. Degree",
+"main_record:03030",
+"s/programsaz/manufacturing-technology/manufacturing-technology-degree/"
+],
+[
+1.0,
+"cert",
+"Manufacturing Technology",
+"Certificate of Achievement: 18",
+"main_record:22179",
+"gramsaz/manufacturing-technology/manufacturing-technology-certificate/"
+],
+[
+0.67,
+"degree",
+"Manufacturing Technology (AS Degree S0918)",
+"Associate Degree",
+"index:fixit_round2/mtsac_ix.js",
+"s/programsaz/manufacturing-technology/manufacturing-technology-degree/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Manufacturing Technology",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"ttps://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/"
+],
+[
+1.0,
+"cert",
+"Manufacturing Technology (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"gramsaz/manufacturing-technology/manufacturing-technology-certificate/"
+],
+[
+1.0,
+"degree",
+"Manufacturing Technology",
+"A.S. Degree",
+"main_record:03030",
+"s/programsaz/manufacturing-technology/manufacturing-technology-degree/"
+],
+[
+1.0,
+"cert",
+"Manufacturing Technology",
+"Certificate of Achievement: 18",
+"main_record:22179",
+"gramsaz/manufacturing-technology/manufacturing-technology-certificate/"
+],
+[
+0.67,
+"degree",
+"Manufacturing Technology (AS Degree S0918)",
+"Associate Degree",
+"index:fixit_round2/mtsac_ix.js",
+"s/programsaz/manufacturing-technology/manufacturing-technology-degree/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24075",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Sports Turf Management",
+"award": "",
+"reason": "the same title and award is already recorded on main under 08052; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/sports-turf-management-certificate/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"sports",
+"turf",
+"management"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Sports Turf Management (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"ogramsaz/landscape-park-management/sports-turf-management-certificate/"
+],
+[
+1.0,
+"cert",
+"Sports Turf Management",
+"Certificate of Achievement: 18",
+"main_record:08052",
+"ogramsaz/landscape-park-management/sports-turf-management-certificate/"
+],
+[
+0.75,
+"degree",
+"Park and Sports Turf Management",
+"A.S. Degree",
+"main_record:02996",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+],
+[
+0.6,
+"degree",
+"Park and Sports Turf Management (AS Degree S0116)",
+"Associate Degree",
+"index:fixit_round2/mtsac_ix.js",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Sports Turf Management (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"ogramsaz/landscape-park-management/sports-turf-management-certificate/"
+],
+[
+1.0,
+"cert",
+"Sports Turf Management",
+"Certificate of Achievement: 18",
+"main_record:08052",
+"ogramsaz/landscape-park-management/sports-turf-management-certificate/"
+],
+[
+0.75,
+"degree",
+"Park and Sports Turf Management",
+"A.S. Degree",
+"main_record:02996",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+],
+[
+0.6,
+"degree",
+"Park and Sports Turf Management (AS Degree S0116)",
+"Associate Degree",
+"index:fixit_round2/mtsac_ix.js",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24088",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Landscape Irrigation",
+"award": "",
+"reason": "the same title and award is already recorded on main under 08049; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"landscape",
+"irrigation"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Landscape Irrigation (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"programsaz/landscape-park-management/landscape-irrigation-certificate/"
+],
+[
+1.0,
+"cert",
+"Landscape Irrigation",
+"Certificate of Achievement: 18",
+"main_record:08049",
+"programsaz/landscape-park-management/landscape-irrigation-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Landscape Irrigation (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"programsaz/landscape-park-management/landscape-irrigation-certificate/"
+],
+[
+1.0,
+"cert",
+"Landscape Irrigation",
+"Certificate of Achievement: 18",
+"main_record:08049",
+"programsaz/landscape-park-management/landscape-irrigation-certificate/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24113",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Landscape and Park Maintenance",
+"award": "",
+"reason": "the same title and award is already recorded on main under 08047; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-park-maintenance-certificate/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"landscape",
+"park",
+"maintenance"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Landscape and Park Maintenance (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"msaz/landscape-park-management/landscape-park-maintenance-certificate/"
+],
+[
+1.0,
+"cert",
+"Landscape and Park Maintenance",
+"Certificate of Achievement: 18",
+"main_record:08047",
+"msaz/landscape-park-management/landscape-park-maintenance-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Landscape and Park Maintenance (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"msaz/landscape-park-management/landscape-park-maintenance-certificate/"
+],
+[
+1.0,
+"cert",
+"Landscape and Park Maintenance",
+"Certificate of Achievement: 18",
+"main_record:08047",
+"msaz/landscape-park-management/landscape-park-maintenance-certificate/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24173",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Electronic Cabling and Wiring Technology Level 1",
+"award": "",
+"reason": "the catalog page (https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/) is already read on main for control number 35909; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"electronic",
+"cabling",
+"wiring",
+"technology",
+"1"
+],
+"ac": "?",
+"cands": [
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit Certificate of Compl",
+"index:fixit_round2/mtsac_ix.js",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+],
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit program",
+"main_record:35909",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit Certificate of Compl",
+"index:fixit_round2/mtsac_ix.js",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+],
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit program",
+"main_record:35909",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24215",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Tree Care and Maintenance",
+"award": "",
+"reason": "the same title and award is already recorded on main under 08051; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/tree-care-maintenance-certificate/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"tree",
+"care",
+"maintenance"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Tree Care and Maintenance (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"rogramsaz/landscape-park-management/tree-care-maintenance-certificate/"
+],
+[
+1.0,
+"cert",
+"Tree Care & Maintenance",
+"Certificate of Achievement: 18",
+"main_record:08051",
+"rogramsaz/landscape-park-management/tree-care-maintenance-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Tree Care and Maintenance (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"rogramsaz/landscape-park-management/tree-care-maintenance-certificate/"
+],
+[
+1.0,
+"cert",
+"Tree Care & Maintenance",
+"Certificate of Achievement: 18",
+"main_record:08051",
+"rogramsaz/landscape-park-management/tree-care-maintenance-certificate/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24248",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Landscape Design and Construction",
+"award": "",
+"reason": "the catalog page (https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-construction-certificate/) is already read on main for control number 33309; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-construction-certificate/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"landscape",
+"design",
+"construction"
+],
+"ac": "?",
+"cands": [
+[
+0.67,
+"cert",
+"Landscape Construction (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"ogramsaz/landscape-park-management/landscape-construction-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"cert",
+"Landscape Construction (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"ogramsaz/landscape-park-management/landscape-construction-certificate/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24342",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Interior Landscaping",
+"award": "",
+"reason": "the same title and award is already recorded on main under 08046; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/interior-landscaping-certificate/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"interior",
+"landscaping"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Interior Landscaping (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"programsaz/landscape-park-management/interior-landscaping-certificate/"
+],
+[
+1.0,
+"cert",
+"Interior Landscaping",
+"Certificate of Achievement: 18",
+"main_record:08046",
+"programsaz/landscape-park-management/interior-landscaping-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Interior Landscaping (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"programsaz/landscape-park-management/interior-landscaping-certificate/"
+],
+[
+1.0,
+"cert",
+"Interior Landscaping",
+"Certificate of Achievement: 18",
+"main_record:08046",
+"programsaz/landscape-park-management/interior-landscaping-certificate/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24370",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Electronic Cabling and Wiring Technology Level 2",
+"award": "",
+"reason": "the catalog page (https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/) is already read on main for control number 35909; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"electronic",
+"cabling",
+"wiring",
+"technology",
+"2"
+],
+"ac": "?",
+"cands": [
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit Certificate of Compl",
+"index:fixit_round2/mtsac_ix.js",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+],
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit program",
+"main_record:35909",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit Certificate of Compl",
+"index:fixit_round2/mtsac_ix.js",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+],
+[
+0.67,
+"noncredit",
+"Electronic Systems Technology - Cabling and Wiring",
+"Noncredit program",
+"main_record:35909",
+"programs/voc-electronics/electronic_systems_technology_cabling_wiring/"
+]
+]
+},
+{
+"college": "Mt. San Antonio College",
+"slug": "mt_san_antonio",
+"cn": "24374",
+"bucket": "a2",
+"src": "fixit_round2_20261214.csv",
+"title": "Park Management",
+"award": "",
+"reason": "the same title and award is already recorded on main under 22150; this control number looks like an older duplicate COCI listing (catalog page https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/park-management-certificate/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"park",
+"management"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"cert",
+"Park Management (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"rams/programsaz/landscape-park-management/park-management-certificate/"
+],
+[
+1.0,
+"cert",
+"Park Management",
+"Certificate of Achievement req",
+"main_record:22150",
+"rams/programsaz/landscape-park-management/park-management-certificate/"
+],
+[
+0.67,
+"cert",
+"Landscape and Park Management",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"tps://catalog.mtsac.edu/programs/programsaz/landscape-park-management/"
+],
+[
+0.5,
+"degree",
+"Park and Sports Turf Management",
+"A.S. Degree",
+"main_record:02996",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+],
+[
+0.4,
+"degree",
+"Park and Sports Turf Management (AS Degree S0116)",
+"Associate Degree",
+"index:fixit_round2/mtsac_ix.js",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Park Management (",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"rams/programsaz/landscape-park-management/park-management-certificate/"
+],
+[
+1.0,
+"cert",
+"Park Management",
+"Certificate of Achievement req",
+"main_record:22150",
+"rams/programsaz/landscape-park-management/park-management-certificate/"
+],
+[
+0.67,
+"cert",
+"Landscape and Park Management",
+"Certificate of Achievement",
+"index:fixit_round2/mtsac_ix.js",
+"tps://catalog.mtsac.edu/programs/programsaz/landscape-park-management/"
+],
+[
+0.5,
+"degree",
+"Park and Sports Turf Management",
+"A.S. Degree",
+"main_record:02996",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+],
+[
+0.4,
+"degree",
+"Park and Sports Turf Management (AS Degree S0116)",
+"Associate Degree",
+"index:fixit_round2/mtsac_ix.js",
+"rams/programsaz/landscape-park-management/park-sports-turf-management/"
+]
+]
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "01244",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Accounting",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"accounting"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Accounting",
+"Certificate of Achievement req",
+"main_record:36521",
+"lt/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=5"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+141,
+"Accounting Page 66"
+],
+[
+377,
+"Certificate of Achievement in Accounting"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "01250",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Journalism",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"journalism"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Journalism",
+"Certificate of Achievement: 18",
+"main_record:22195",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=87"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+6610,
+"Certificate of Accomplishment in Journalism"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "01285",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Administration of Justice",
+"award": "A.A. Degree",
+"reason": "no separate catalog program; the same title and award is already recorded on main under 33549",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"administration",
+"justice"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Administration of Justice",
+"A.S. T Degree",
+"main_record:33549",
+"lt/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=5"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+266,
+"Research Associate Administration of Justice Page 66"
+],
+[
+406,
+"ADMINISTRATION OF JUSTICE FOR TRANSFER"
+],
+[
+407,
+"Associate in Science in Administration of Justice for Transfer (ADT)"
+],
+[
+417,
+"The Associate in Science in Administration of Justice for Transfer is intended"
+],
+[
+445,
+"Students who complete the Associate in Science in Administration of Justice"
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Administration of Justice",
+"A.S. T Degree",
+"main_record:33549",
+"lt/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=5"
+]
+]
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "12550",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Entertainment Design & Technology: Stage Craft",
+"award": "A.A. Degree",
+"reason": "two COCI listings with the same award read from one catalog program (Entertainment Design and Technology); staged under the newer control number 12554, this one moved to staged/ohlone/duplicates/ for the college to retire or confirm",
+"url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=32",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"entertainment",
+"design",
+"technology",
+"stage",
+"craft"
+],
+"ac": "degree",
+"cands": [
+[
+0.6,
+"degree",
+"Entertainment Design and Technology",
+"A.A. Degree",
+"main_record:12555",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=32"
+],
+[
+0.6,
+"cert",
+"Entertainment Design & Technology",
+"Certificate of Achievement: 18",
+"staged:12549",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33"
+],
+[
+0.6,
+"cert",
+"Entertainment Design & Technology",
+"Certificate of Achievement: 18",
+"staged:12549",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33"
+]
+],
+"cn_hits": [],
+"text_hits": [],
+"same_class_cands": [
+[
+0.6,
+"degree",
+"Entertainment Design and Technology",
+"A.A. Degree",
+"main_record:12555",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=32"
+]
+]
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "12551",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Entertainment Design & Technology: Costuming",
+"award": "A.A. Degree",
+"reason": "two COCI listings with the same award read from one catalog program (Entertainment Design and Technology); staged under the newer control number 12554, this one moved to staged/ohlone/duplicates/ for the college to retire or confirm",
+"url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=32",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"entertainment",
+"design",
+"technology",
+"costuming"
+],
+"ac": "degree",
+"cands": [
+[
+0.75,
+"degree",
+"Entertainment Design and Technology",
+"A.A. Degree",
+"main_record:12555",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=32"
+],
+[
+0.75,
+"cert",
+"Entertainment Design & Technology",
+"Certificate of Achievement: 18",
+"staged:12549",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33"
+],
+[
+0.75,
+"cert",
+"Entertainment Design & Technology",
+"Certificate of Achievement: 18",
+"staged:12549",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33"
+],
+[
+0.6,
+"cert",
+"Entertainment Design and Technology: Stagecraft",
+"Certificate of Achievement req",
+"main_record:22211",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=34"
+],
+[
+0.6,
+"cert",
+"Entertainment Design & Technology: Costume Design",
+"Certificate of Achievement req",
+"main_record:22208",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33"
+],
+[
+0.6,
+"cert",
+"Entertainment Design and Technology: Lighting Design",
+"Certificate of Achievement req",
+"main_record:22212",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=34"
+]
+],
+"cn_hits": [],
+"text_hits": [],
+"same_class_cands": [
+[
+0.75,
+"degree",
+"Entertainment Design and Technology",
+"A.A. Degree",
+"main_record:12555",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=32"
+]
+]
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "15178",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Mathematics",
+"award": "A.S. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"mathematics"
+],
+"ac": "degree",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+39,
+"\u25a0 Science, Technology, Engineering, and Mathematics (STEM)"
+],
+[
+244,
+"Mathematics (STEM) Mathematics (STEM)"
+],
+[
+340,
+"Natural Science: Mathematics"
+],
+[
+680,
+"The Certificate of Achievement in Applied Mathematics provides students with"
+],
+[
+691,
+"applied mathematics."
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "15179",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Geology",
+"award": "A.S. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"geology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Geology",
+"A.S. T Degree",
+"staged:32423",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=41"
+],
+[
+1.0,
+"degree",
+"Geology",
+"A.S. T Degree",
+"staged:32423",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=41"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+3121,
+"Upon successful completion of the Associate in Science in Geology for Transfer,"
+],
+[
+6499,
+"GEOLOGY"
+],
+[
+6500,
+"Certificate of Accomplishment in Geology"
+],
+[
+6508,
+"geology."
+]
+],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Geology",
+"A.S. T Degree",
+"staged:32423",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=41"
+],
+[
+1.0,
+"degree",
+"Geology",
+"A.S. T Degree",
+"staged:32423",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=41"
+]
+]
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "36533",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Journalism",
+"award": "A.A- T Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"journalism"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Journalism",
+"Certificate of Achievement: 18",
+"main_record:22195",
+"t/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=87"
+]
+],
+"cn_hits": [],
+"text_hits": [
+[
+6610,
+"Certificate of Accomplishment in Journalism"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Ohlone College",
+"slug": "ohlone",
+"cn": "42090",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Entrepreneurship",
+"award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"entrepreneurship"
+],
+"ac": "cert",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+185,
+"Esports Entrepreneurship and"
+],
+[
+310,
+"Design, and Entrepreneurship"
+],
+[
+7267,
+"Certificate of Completion in Esports Entrepreneurship and"
+],
+[
+7414,
+"STUDENT LEARNING OUTCOMES AND ENTREPRENEURSHIP"
+]
+],
+"same_class_cands": []
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "03123",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "CAD DESIGNER - MECHANICAL DESIGN & FABRICATION - LEVEL 2",
+"award": "A.S. Degree",
+"reason": "the catalog page (https://curriculum.pasadena.edu/academic-programs/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/) is already read on main for control number 22617; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"cad",
+"designer",
+"mechanical",
+"design",
+"fabrication",
+"2"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"ams/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"ams/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2 \u2013 Associate",
+"Associate Degree",
+"index:full",
+"ams/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2 \u2013 Associate",
+"Certificate of Achievement",
+"index:full",
+"ams/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD Designer - Mechanical Design & Fabrication - Level 2",
+"Certificate of Achievement req",
+"main_record:22617",
+"ams/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"ams/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "03163",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Fire Technology",
+"award": "A.S. Degree",
+"reason": "the catalog page (https://curriculum.pasadena.edu/academic-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/) is already read on main for control number 44434,46462,46492; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/academic-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"fire",
+"technology"
+],
+"ac": "degree",
+"cands": [
+[
+0.67,
+"degree",
+"Wildland Fire Technology",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology - Associate in Science Degree, Certificate of",
+"Associate Degree",
+"index:full",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology - Associate in Science Degree, Certificate of",
+"Certificate of Achievement",
+"index:full",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology",
+"Certificate of Achievement req",
+"main_record:46492",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"degree",
+"Wildland Fire Technology",
+"A.S. Degree",
+"main_record:46462",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"Wildland Fire Technology",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"degree",
+"Wildland Fire Technology",
+"A.S. Degree",
+"main_record:46462",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "14689",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHNICIAN",
+"award": "A.S. Degree",
+"reason": "the catalog page (https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-powertrain-technician-as-cert-achievement/) is already read on main for control number 22613; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-powertrain-technician-as-cert-achievement/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"automotive",
+"technology",
+"powertrain",
+"technician"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Automotive Technology \u2013 Powertrain Technician",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"ology/automotive-technology-powertrain-technician-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Automotive Technology \u2013 Powertrain Technician",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"ology/automotive-technology-powertrain-technician-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Automotive Technology \u2013 Powertrain Technician \u2013 Associate in Science D",
+"Associate Degree",
+"index:full",
+"ology/automotive-technology-powertrain-technician-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Automotive Technology \u2013 Powertrain Technician \u2013 Associate in Science D",
+"Certificate of Achievement",
+"index:full",
+"ology/automotive-technology-powertrain-technician-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Automotive Technology - Powertrain Technician",
+"Certificate of Achievement: 18",
+"main_record:22613",
+"ology/automotive-technology-powertrain-technician-as-cert-achievement/"
+],
+[
+0.6,
+"degree",
+"Automotive Technology \u2013 Undercar Technician",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"hnology/automotive-technology-undercar-technician-as-cert-achievement/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Automotive Technology \u2013 Powertrain Technician",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"ology/automotive-technology-powertrain-technician-as-cert-achievement/"
+],
+[
+0.6,
+"degree",
+"Automotive Technology \u2013 Undercar Technician",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"hnology/automotive-technology-undercar-technician-as-cert-achievement/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "19245",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Music",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 33624; this control number looks like an older duplicate COCI listing (catalog page https://curriculum.pasadena.edu/academic-programs/music/music-aa/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"music"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Music",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aa/"
+],
+[
+1.0,
+"adt",
+"Music",
+"Associate Degree for Transfer",
+"index:fixit_next/pcc_ix.json",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aat/"
+],
+[
+1.0,
+"degree",
+"Music",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aat/"
+],
+[
+1.0,
+"cert",
+"Music",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"urriculum.pasadena.edu/academic-programs/music/music-cert-achievement/"
+],
+[
+1.0,
+"degree",
+"Music \u2013 Associate in Arts Degree",
+"Associate Degree",
+"index:full",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aa/"
+],
+[
+1.0,
+"adt",
+"Music \u2013 Associate in Arts Degree for Transfer",
+"Associate Degree for Transfer",
+"index:full",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aat/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Music",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aa/"
+],
+[
+1.0,
+"degree",
+"Music",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aat/"
+],
+[
+1.0,
+"degree",
+"Music \u2013 Associate in Arts Degree",
+"Associate Degree",
+"index:full",
+"https://curriculum.pasadena.edu/academic-programs/music/music-aa/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "22595",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "VIDEO PRODUCTION",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the catalog page (https://curriculum.pasadena.edu/academic-programs/television-radio/video-production-as-cert-achievement/) is already read on main for control number 09338; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/academic-programs/television-radio/video-production-as-cert-achievement/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"video",
+"production"
+],
+"ac": "cert",
+"cands": [
+[
+1.0,
+"degree",
+"Video Production",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Video Production",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Video Production \u2013 Associate in Science Degree, Certificate of Achieve",
+"Associate Degree",
+"index:full",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Video Production \u2013 Associate in Science Degree, Certificate of Achieve",
+"Certificate of Achievement",
+"index:full",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+1.0,
+"degree",
+"VIDEO PRODUCTION",
+"A.S. Degree",
+"main_record:09338",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+0.4,
+"cert",
+"Television and Radio \u2013 Video Post-Production",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"evision-radio/television-radio-video-post-production-cert-achievement/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"cert",
+"Video Production",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Video Production \u2013 Associate in Science Degree, Certificate of Achieve",
+"Associate Degree",
+"index:full",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+1.0,
+"cert",
+"Video Production \u2013 Associate in Science Degree, Certificate of Achieve",
+"Certificate of Achievement",
+"index:full",
+"ademic-programs/television-radio/video-production-as-cert-achievement/"
+],
+[
+0.4,
+"cert",
+"Television and Radio \u2013 Video Post-Production",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"evision-radio/television-radio-video-post-production-cert-achievement/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "22652",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Fire Technology",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the catalog page (https://curriculum.pasadena.edu/academic-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/) is already read on main for control number 44434,46462,46492; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/academic-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"fire",
+"technology"
+],
+"ac": "cert",
+"cands": [
+[
+0.67,
+"degree",
+"Wildland Fire Technology",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology - Associate in Science Degree, Certificate of",
+"Associate Degree",
+"index:full",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology - Associate in Science Degree, Certificate of",
+"Certificate of Achievement",
+"index:full",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology",
+"Certificate of Achievement req",
+"main_record:46492",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"degree",
+"Wildland Fire Technology",
+"A.S. Degree",
+"main_record:46462",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"cert",
+"Wildland Fire Technology",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology - Associate in Science Degree, Certificate of",
+"Associate Degree",
+"index:full",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology - Associate in Science Degree, Certificate of",
+"Certificate of Achievement",
+"index:full",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+],
+[
+0.67,
+"cert",
+"Wildland Fire Technology",
+"Certificate of Achievement req",
+"main_record:46492",
+"-programs/fire-technology/wildland-fire-technology-as-cert-of-achieve/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "24043",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Business Office Systems Program",
+"award": "",
+"reason": "the catalog page (https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/business-office-systems-cert-completion/) is already read on main for control number 31101; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/business-office-systems-cert-completion/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"business",
+"office",
+"systems"
+],
+"ac": "?",
+"cands": [
+[
+1.0,
+"noncredit",
+"Business Office Systems",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"rm-career-technical-education/business-office-systems-cert-completion/"
+],
+[
+1.0,
+"noncredit",
+"Business Office Systems \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"rm-career-technical-education/business-office-systems-cert-completion/"
+],
+[
+1.0,
+"noncredit",
+"BUSINESS OFFICE SYSTEMS",
+"Noncredit program",
+"main_record:31101",
+"rm-career-technical-education/business-office-systems-cert-completion/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"noncredit",
+"Business Office Systems",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"rm-career-technical-education/business-office-systems-cert-completion/"
+],
+[
+1.0,
+"noncredit",
+"Business Office Systems \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"rm-career-technical-education/business-office-systems-cert-completion/"
+],
+[
+1.0,
+"noncredit",
+"BUSINESS OFFICE SYSTEMS",
+"Noncredit program",
+"main_record:31101",
+"rm-career-technical-education/business-office-systems-cert-completion/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "33408",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "FAMILY HOME CHILD CARE PROVIDER",
+"award": "",
+"reason": "two COCI listings with the same award read from one catalog program (Child Care Provider); staged under the newer control number 33695, this one moved to staged/pasadena_city/duplicates/ for the college to retire or confirm",
+"url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/child-care-provider-cert-completion/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"family",
+"home",
+"child",
+"care",
+"provider"
+],
+"ac": "?",
+"cands": [
+[
+0.6,
+"noncredit",
+"Child Care Provider",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+],
+[
+0.6,
+"noncredit",
+"Child Care Provider \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+],
+[
+0.6,
+"?",
+"CHILD CARE PROVIDER",
+"",
+"staged:33695",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+],
+[
+0.6,
+"?",
+"CHILD CARE PROVIDER",
+"",
+"staged:33695",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.6,
+"noncredit",
+"Child Care Provider",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+],
+[
+0.6,
+"noncredit",
+"Child Care Provider \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+],
+[
+0.6,
+"?",
+"CHILD CARE PROVIDER",
+"",
+"staged:33695",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+],
+[
+0.6,
+"?",
+"CHILD CARE PROVIDER",
+"",
+"staged:33695",
+"t-term-career-technical-education/child-care-provider-cert-completion/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "33414",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "INTRODUCTION TO STARTING A SMALL BUSINESS - BI",
+"award": "",
+"reason": "two COCI listings with the same award read from one catalog program (Introduction to Starting a Small Business); staged under the newer control number 33558, this one moved to staged/pasadena_city/duplicates/ for the college to retire or confirm",
+"url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-starting-small-business-cert-completion/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"introduction",
+"starting",
+"small",
+"business",
+"bi"
+],
+"ac": "?",
+"cands": [
+[
+0.8,
+"noncredit",
+"Introduction to Starting a Small Business",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+],
+[
+0.8,
+"noncredit",
+"Introduction to Starting a Small Business \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+],
+[
+0.8,
+"?",
+"INTRODUCTION TO STARTING A SMALL BUSINESS",
+"",
+"staged:33558",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+],
+[
+0.8,
+"?",
+"INTRODUCTION TO STARTING A SMALL BUSINESS",
+"",
+"staged:33558",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.8,
+"noncredit",
+"Introduction to Starting a Small Business",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+],
+[
+0.8,
+"noncredit",
+"Introduction to Starting a Small Business \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+],
+[
+0.8,
+"?",
+"INTRODUCTION TO STARTING A SMALL BUSINESS",
+"",
+"staged:33558",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+],
+[
+0.8,
+"?",
+"INTRODUCTION TO STARTING A SMALL BUSINESS",
+"",
+"staged:33558",
+"hnical-education/introduction-starting-small-business-cert-completion/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "33559",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "INTRODUCTION TO MEDICAL INTERPRETATION AND TRANSLATION",
+"award": "",
+"reason": "the catalog page (https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-medical-interpretation-translation-cert-completion/) is already read on main for control number 41953; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-medical-interpretation-translation-cert-completion/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"introduction",
+"medical",
+"interpretation",
+"translation"
+],
+"ac": "?",
+"cands": [
+[
+0.75,
+"noncredit",
+"Medical Translation and Interpretation",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"ation/introduction-medical-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Medical Translation and Interpretation \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"ation/introduction-medical-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Medical Translation and Interpretation",
+"Noncredit program",
+"main_record:41953",
+"ation/introduction-medical-interpretation-translation-cert-completion/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.75,
+"noncredit",
+"Medical Translation and Interpretation",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"ation/introduction-medical-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Medical Translation and Interpretation \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"ation/introduction-medical-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Medical Translation and Interpretation",
+"Noncredit program",
+"main_record:41953",
+"ation/introduction-medical-interpretation-translation-cert-completion/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "33696",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "INTRODUCTION TO LEGAL INTERPRETATION AND TRANSLATION",
+"award": "",
+"reason": "the catalog page (https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-legal-interpretation-translation-cert-completion/) is already read on main for control number 41939; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-legal-interpretation-translation-cert-completion/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"introduction",
+"legal",
+"interpretation",
+"translation"
+],
+"ac": "?",
+"cands": [
+[
+0.75,
+"noncredit",
+"Legal Translation and Interpretation",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"ucation/introduction-legal-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Legal Translation and Interpretation \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"ucation/introduction-legal-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Legal Translation and Interpretation",
+"Noncredit program",
+"main_record:41939",
+"ucation/introduction-legal-interpretation-translation-cert-completion/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.75,
+"noncredit",
+"Legal Translation and Interpretation",
+"Noncredit Certificate of Compl",
+"index:fixit_next/pcc_ix.json",
+"ucation/introduction-legal-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Legal Translation and Interpretation \u2013 Certificate of Completion",
+"Noncredit Certificate of Compl",
+"index:full",
+"ucation/introduction-legal-interpretation-translation-cert-completion/"
+],
+[
+0.75,
+"noncredit",
+"Legal Translation and Interpretation",
+"Noncredit program",
+"main_record:41939",
+"ucation/introduction-legal-interpretation-translation-cert-completion/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "42197",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "ESLN Beginning - Intermediate Condensed (Levels 1-3)",
+"award": "Noncredit program",
+"reason": "the catalog page (https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-condensed-levels-2-3-cert-competency/) is already read on main for control number 44897; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-condensed-levels-2-3-cert-competency/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"esln",
+"beginning",
+"intermediate",
+"condensed",
+"levels",
+"1",
+"3"
+],
+"ac": "noncredit",
+"cands": [
+[
+0.62,
+"noncredit",
+"ESLN Intermediate Condensed (Levels 2-3)",
+"Noncredit Certificate of Compe",
+"index:fixit_next/pcc_ix.json",
+"econd-language/esln-intermediate-condensed-levels-2-3-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Beginning Condensed (Levels Literacy - 1)",
+"Noncredit Certificate of Compe",
+"index:fixit_next/pcc_ix.json",
+"anguage/esln-intermediate-condensed-levels-literacy-1-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Intermediate Condensed (Levels 2-3) - Certificate of Competency",
+"Noncredit Certificate of Compe",
+"index:full",
+"econd-language/esln-intermediate-condensed-levels-2-3-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Beginning Condensed (Levels Literacy - 1) - Certificate of Compet",
+"Noncredit Certificate of Compe",
+"index:full",
+"anguage/esln-intermediate-condensed-levels-literacy-1-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Intermediate Condensed (Levels 2-3)",
+"Noncredit program",
+"main_record:44897",
+"econd-language/esln-intermediate-condensed-levels-2-3-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Beginning Condensed (Levels Literacy - 1)",
+"Noncredit program",
+"main_record:44896",
+"anguage/esln-intermediate-condensed-levels-literacy-1-cert-competency/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.62,
+"noncredit",
+"ESLN Intermediate Condensed (Levels 2-3)",
+"Noncredit Certificate of Compe",
+"index:fixit_next/pcc_ix.json",
+"econd-language/esln-intermediate-condensed-levels-2-3-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Beginning Condensed (Levels Literacy - 1)",
+"Noncredit Certificate of Compe",
+"index:fixit_next/pcc_ix.json",
+"anguage/esln-intermediate-condensed-levels-literacy-1-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Intermediate Condensed (Levels 2-3) - Certificate of Competency",
+"Noncredit Certificate of Compe",
+"index:full",
+"econd-language/esln-intermediate-condensed-levels-2-3-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Beginning Condensed (Levels Literacy - 1) - Certificate of Compet",
+"Noncredit Certificate of Compe",
+"index:full",
+"anguage/esln-intermediate-condensed-levels-literacy-1-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Intermediate Condensed (Levels 2-3)",
+"Noncredit program",
+"main_record:44897",
+"econd-language/esln-intermediate-condensed-levels-2-3-cert-competency/"
+],
+[
+0.62,
+"noncredit",
+"ESLN Beginning Condensed (Levels Literacy - 1)",
+"Noncredit program",
+"main_record:44896",
+"anguage/esln-intermediate-condensed-levels-literacy-1-cert-competency/"
+]
+]
+},
+{
+"college": "Pasadena City College",
+"slug": "pasadena_city",
+"cn": "43088",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "CAD/BIM DESIGNER - BUILDING DESIGN & ENVIRONMENT - LEVEL 2",
+"award": "A.S. Degree",
+"reason": "the catalog page (https://curriculum.pasadena.edu/academic-programs/design-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/) is already read on main for control number 43087; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"cad",
+"bim",
+"designer",
+"building",
+"design",
+"environment",
+"2"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"gn-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2",
+"Certificate of Achievement",
+"index:fixit_next/pcc_ix.json",
+"gn-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2 \u2013 Associa",
+"Associate Degree",
+"index:full",
+"gn-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2 \u2013 Associa",
+"Certificate of Achievement",
+"index:full",
+"gn-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/"
+],
+[
+1.0,
+"cert",
+"CAD/BIM DESIGNER - BUILDING DESIGN & ENVIRONMENT - LEVEL 2",
+"Certificate of Achievement req",
+"main_record:43087",
+"gn-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2",
+"Associate Degree",
+"index:fixit_next/pcc_ix.json",
+"gn-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "04292",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Music",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 33293; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/music/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"music"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Music",
+"A.A- T Degree",
+"main_record:33293",
+"https://catalog.sierracollege.edu/departments/music/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Music",
+"A.A- T Degree",
+"main_record:33293",
+"https://catalog.sierracollege.edu/departments/music/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "04302",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Chemistry",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 33637; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/chemistry/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"chemistry"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Chemistry",
+"A.S. T Degree",
+"main_record:33637",
+"https://catalog.sierracollege.edu/departments/chemistry/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Chemistry",
+"A.S. T Degree",
+"main_record:33637",
+"https://catalog.sierracollege.edu/departments/chemistry/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "04303",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Geology",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 31261; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/earth-science/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"geology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Geology",
+"A.S. T Degree",
+"main_record:31261",
+"https://catalog.sierracollege.edu/departments/earth-science/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Geology",
+"A.S. T Degree",
+"main_record:31261",
+"https://catalog.sierracollege.edu/departments/earth-science/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "04308",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Early Childhood Education",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 31260; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/human-development-family/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"early",
+"childhood",
+"education"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Early Childhood Education",
+"A.S. T Degree",
+"main_record:31260",
+"ttps://catalog.sierracollege.edu/departments/human-development-family/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Early Childhood Education",
+"A.S. T Degree",
+"main_record:31260",
+"ttps://catalog.sierracollege.edu/departments/human-development-family/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10509",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Drafting and Engineering Support: Mechanical/Civil",
+"award": "A.S. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"drafting",
+"engineering",
+"support",
+"mechanical",
+"civil"
+],
+"ac": "degree",
+"cands": [
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10794",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Accounting",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 04271; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/business/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"accounting"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Accounting",
+"A.S. Degree",
+"main_record:04271",
+"https://catalog.sierracollege.edu/departments/business/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Accounting",
+"A.S. Degree",
+"main_record:04271",
+"https://catalog.sierracollege.edu/departments/business/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10806",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Applied Art and Design: Graphic Design",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 08307; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"applied",
+"art",
+"design",
+"graphic",
+"design"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Applied Art and Design: Graphic Design",
+"A.S. Degree",
+"main_record:08307",
+"https://catalog.sierracollege.edu/departments/applied-art-design/"
+],
+[
+1.0,
+"cert",
+"Applied Art and Design: Graphic Design",
+"Certificate of Achievement: 18",
+"staged:21589",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+],
+[
+1.0,
+"cert",
+"Applied Art and Design: Graphic Design",
+"Certificate of Achievement: 18",
+"staged:21589",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+],
+[
+0.6,
+"cert",
+"Applied Art and Design: Illustration",
+"Certificate of Achievement: 18",
+"staged:21586",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+],
+[
+0.6,
+"degree",
+"Applied Art and Design: Multimedia",
+"A.S. Degree",
+"staged:12059",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+],
+[
+0.6,
+"degree",
+"Applied Art and Design: Illustration",
+"A.A. Degree",
+"staged:10807",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Applied Art and Design: Graphic Design",
+"A.S. Degree",
+"main_record:08307",
+"https://catalog.sierracollege.edu/departments/applied-art-design/"
+],
+[
+0.6,
+"degree",
+"Applied Art and Design: Multimedia",
+"A.S. Degree",
+"staged:12059",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+],
+[
+0.6,
+"degree",
+"Applied Art and Design: Illustration",
+"A.A. Degree",
+"staged:10807",
+"e.edu/departments/applied-art-design/#degreescertificatestextcontainer"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10836",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Drafting and Engineering Support: Mechanical/Civil",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"drafting",
+"engineering",
+"support",
+"mechanical",
+"civil"
+],
+"ac": "degree",
+"cands": [
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10839",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Early Childhood Education",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 31260; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/human-development-family/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"early",
+"childhood",
+"education"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Early Childhood Education",
+"A.S. T Degree",
+"main_record:31260",
+"ttps://catalog.sierracollege.edu/departments/human-development-family/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Early Childhood Education",
+"A.S. T Degree",
+"main_record:31260",
+"ttps://catalog.sierracollege.edu/departments/human-development-family/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10848",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Engineering",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 04281; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"engineering"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Engineering",
+"A.S. Degree",
+"main_record:04281",
+"https://catalog.sierracollege.edu/departments/engineering/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Engineering",
+"A.S. Degree",
+"main_record:04281",
+"https://catalog.sierracollege.edu/departments/engineering/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10861",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Music",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 33293; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/music/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"music"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Music",
+"A.A- T Degree",
+"main_record:33293",
+"https://catalog.sierracollege.edu/departments/music/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Music",
+"A.A- T Degree",
+"main_record:33293",
+"https://catalog.sierracollege.edu/departments/music/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10863",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Photography",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 07978; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/photography/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"photography"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Photography",
+"A.S. Degree",
+"main_record:07978",
+"https://catalog.sierracollege.edu/departments/photography/"
+],
+[
+1.0,
+"cert",
+"Photography",
+"Certificate of Achievement req",
+"main_record:21584",
+"https://catalog.sierracollege.edu/departments/photography/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Photography",
+"A.S. Degree",
+"main_record:07978",
+"https://catalog.sierracollege.edu/departments/photography/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "10870",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Psychology",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 17046,30554; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/psychology/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"psychology"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Psychology",
+"A.A- T Degree",
+"main_record:30554",
+"https://catalog.sierracollege.edu/departments/psychology/"
+],
+[
+1.0,
+"degree",
+"Psychology",
+"A.S. Degree",
+"main_record:17046",
+"https://catalog.sierracollege.edu/departments/psychology/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Psychology",
+"A.A- T Degree",
+"main_record:30554",
+"https://catalog.sierracollege.edu/departments/psychology/"
+],
+[
+1.0,
+"degree",
+"Psychology",
+"A.S. Degree",
+"main_record:17046",
+"https://catalog.sierracollege.edu/departments/psychology/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "13871",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Philosophy",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 31837; this control number looks like an older duplicate COCI listing (catalog page https://catalog.sierracollege.edu/departments/philosophy/#degreescertificatestextcontainer)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"philosophy"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Philosophy",
+"A.A- T Degree",
+"main_record:31837",
+"https://catalog.sierracollege.edu/departments/philosophy/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Philosophy",
+"A.A- T Degree",
+"main_record:31837",
+"https://catalog.sierracollege.edu/departments/philosophy/"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "19205",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Theater Arts",
+"award": "A.A. Degree",
+"reason": "two COCI listings with the same award read from one catalog program (Theatre Arts); staged under the newer control number 19206, this one moved to staged/sierra/duplicates/ for the college to retire or confirm",
+"url": "https://catalog.sierracollege.edu/departments/thea/#degreescertificatestextcontainer",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"theater"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Theatre Arts",
+"A.A- T Degree",
+"main_record:32725",
+"https://catalog.sierracollege.edu/departments/thea/"
+],
+[
+1.0,
+"degree",
+"Theater Arts",
+"A.A. Degree",
+"staged:19206",
+"g.sierracollege.edu/departments/thea/#degreescertificatestextcontainer"
+],
+[
+1.0,
+"degree",
+"Theater Arts",
+"A.A. Degree",
+"staged:19206",
+"g.sierracollege.edu/departments/thea/#degreescertificatestextcontainer"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Theatre Arts",
+"A.A- T Degree",
+"main_record:32725",
+"https://catalog.sierracollege.edu/departments/thea/"
+],
+[
+1.0,
+"degree",
+"Theater Arts",
+"A.A. Degree",
+"staged:19206",
+"g.sierracollege.edu/departments/thea/#degreescertificatestextcontainer"
+],
+[
+1.0,
+"degree",
+"Theater Arts",
+"A.A. Degree",
+"staged:19206",
+"g.sierracollege.edu/departments/thea/#degreescertificatestextcontainer"
+]
+]
+},
+{
+"college": "Sierra College",
+"slug": "sierra",
+"cn": "21575",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Drafting and Engineering Support: Mechanical/Civil",
+"award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"drafting",
+"engineering",
+"support",
+"mechanical",
+"civil"
+],
+"ac": "cert",
+"cands": [
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.A. Degree",
+"staged:10833",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"degree",
+"Drafting and Engineering Support: Architectural/Civil",
+"A.S. Degree",
+"staged:07974",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+],
+[
+0.67,
+"cert",
+"Drafting and Engineering Support: Architectural/Civil",
+"Certificate of Achievement req",
+"staged:21573",
+"e.edu/departments/buildingindustries/#degreescertificatestextcontainer"
+]
+]
+},
+{
+"college": "Skyline College",
+"slug": "skyline",
+"cn": "05828",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Mathematics",
+"award": "A.A. Degree",
+"reason": "the same title and award is already recorded on main under 30882; this control number looks like an older duplicate COCI listing (catalog page https://catalog.skylinecollege.edu/current/programs/mathematics-as.php)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"mathematics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Mathematics",
+"Associate in Science Degree Pr",
+"index:fixit_next/skylinecolleg",
+"https://catalog.skylinecollege.edu/current/programs/mathematics-as.php"
+],
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. T Degree",
+"main_record:30882",
+"linecollege.edu/current/programs/mathematics-for-transfer-2-0-as-t.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Mathematics",
+"Associate in Science Degree Pr",
+"index:fixit_next/skylinecolleg",
+"https://catalog.skylinecollege.edu/current/programs/mathematics-as.php"
+],
+[
+1.0,
+"degree",
+"Mathematics",
+"A.S. T Degree",
+"main_record:30882",
+"linecollege.edu/current/programs/mathematics-for-transfer-2-0-as-t.php"
+]
+]
+},
+{
+"college": "Skyline College",
+"slug": "skyline",
+"cn": "05832",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Administration of Justice",
+"award": "A.A. Degree",
+"reason": "no separate catalog program; the same title and award is already recorded on main under 32774",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"administration",
+"justice"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"adt",
+"Administration of Justice for Transfer",
+"Associate in Science Degree fo",
+"index:fixit_next/skylinecolleg",
+"e.edu/current/programs/administration-of-justice-for-transfer-as-t.php"
+],
+[
+1.0,
+"degree",
+"Administration of Justice",
+"A.S. T Degree",
+"main_record:32774",
+"e.edu/current/programs/administration-of-justice-for-transfer-as-t.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Administration of Justice",
+"A.S. T Degree",
+"main_record:32774",
+"e.edu/current/programs/administration-of-justice-for-transfer-as-t.php"
+]
+]
+},
+{
+"college": "Skyline College",
+"slug": "skyline",
+"cn": "18614",
+"bucket": "a",
+"src": "fixit_next_20261214.csv",
+"title": "Interdisciplinary Studies (Opt II,III,IV): Organ. Structures",
+"award": "A.A. Degree",
+"reason": "not in the current catalog program list",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"interdisciplinary",
+"studies",
+"opt",
+"2",
+"3",
+"4",
+"organ",
+"structures"
+],
+"ac": "degree",
+"cands": [
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+"A.A. Degree",
+"main_record:18613",
+"/current/programs/interdisciplinary-studies-letters-and-science-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+"A.A. Degree",
+"main_record:18612",
+"/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+"A.A. Degree",
+"staged:18613",
+"/current/programs/interdisciplinary-studies-letters-and-science-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+"A.A. Degree",
+"staged:18612",
+"/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+"A.A. Degree",
+"staged:18613",
+"/current/programs/interdisciplinary-studies-letters-and-science-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+"A.A. Degree",
+"staged:18612",
+"/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+"A.A. Degree",
+"main_record:18613",
+"/current/programs/interdisciplinary-studies-letters-and-science-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+"A.A. Degree",
+"main_record:18612",
+"/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+"A.A. Degree",
+"staged:18613",
+"/current/programs/interdisciplinary-studies-letters-and-science-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+"A.A. Degree",
+"staged:18612",
+"/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+"A.A. Degree",
+"staged:18613",
+"/current/programs/interdisciplinary-studies-letters-and-science-aa.php"
+],
+[
+0.67,
+"degree",
+"Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+"A.A. Degree",
+"staged:18612",
+"/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php"
+]
+]
+},
+{
+"college": "Skyline College",
+"slug": "skyline",
+"cn": "32337",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Asian Engine Performance Technology",
+"award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+"reason": "the catalog page (https://catalog.skylinecollege.edu/current/programs/automotive-engine-performance-technology-ca.php) is already read on main for control number 10528; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.skylinecollege.edu/current/programs/automotive-engine-performance-technology-ca.php",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"asian",
+"engine",
+"performance",
+"technology"
+],
+"ac": "cert",
+"cands": [
+[
+0.6,
+"cert",
+"Automotive Engine Performance Technology",
+"Certificate of Achievement",
+"index:fixit_next/skylinecolleg",
+"e.edu/current/programs/automotive-engine-performance-technology-ca.php"
+],
+[
+0.6,
+"cert",
+"Automotive Engine Performance Technology",
+"Certificate of Achievement: 18",
+"main_record:10528",
+"e.edu/current/programs/automotive-engine-performance-technology-ca.php"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.6,
+"cert",
+"Automotive Engine Performance Technology",
+"Certificate of Achievement",
+"index:fixit_next/skylinecolleg",
+"e.edu/current/programs/automotive-engine-performance-technology-ca.php"
+],
+[
+0.6,
+"cert",
+"Automotive Engine Performance Technology",
+"Certificate of Achievement: 18",
+"main_record:10528",
+"e.edu/current/programs/automotive-engine-performance-technology-ca.php"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "05374",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Accounting",
+"award": "A.S. Degree",
+"reason": "the same title and award is already recorded on main under 08156; this control number looks like an older duplicate COCI listing (catalog page https://catalog.swccd.edu/associate-degree-certificate-programs/accounting/aa-accounting/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"accounting"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Accounting",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"cd.edu/associate-degree-certificate-programs/accounting/aa-accounting/"
+],
+[
+1.0,
+"degree",
+"Accounting",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"cd.edu/associate-degree-certificate-programs/accounting/as-accounting/"
+],
+[
+1.0,
+"cert",
+"Accounting",
+"Certificate of Achievement",
+"index:fixit_next/swc_ix.json",
+"sociate-degree-certificate-programs/accounting/certificate-accounting/"
+],
+[
+1.0,
+"degree",
+"Accounting",
+"A.A. Degree",
+"main_record:08156",
+"rtificate-programs/business-administration/business-administration-aa/"
+],
+[
+1.0,
+"cert",
+"Accounting",
+"Certificate of Achievement req",
+"main_record:20618",
+"sociate-degree-certificate-programs/accounting/certificate-accounting/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Accounting",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"cd.edu/associate-degree-certificate-programs/accounting/aa-accounting/"
+],
+[
+1.0,
+"degree",
+"Accounting",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"cd.edu/associate-degree-certificate-programs/accounting/as-accounting/"
+],
+[
+1.0,
+"degree",
+"Accounting",
+"A.A. Degree",
+"main_record:08156",
+"rtificate-programs/business-administration/business-administration-aa/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "05425",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Travel and Tourism",
+"award": "A.S. Degree",
+"reason": "the catalog page (https://catalog.swccd.edu/associate-degree-certificate-programs/hospitality-tourism-management/hospitality-travel-and-tourism-management-as/) is already read on main for control number 16897; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/hospitality-tourism-management/hospitality-travel-and-tourism-management-as/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"travel",
+"tourism"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Travel and Tourism",
+"Certificate of Achievement",
+"index:fixit_next/swc_ix.json",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+],
+[
+1.0,
+"cert",
+"Travel and Tourism",
+"Certificate of Achievement req",
+"main_record:20734",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+],
+[
+0.67,
+"degree",
+"Travel and Tourism Management",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"ality-tourism-management/hospitality-travel-and-tourism-management-as/"
+],
+[
+0.67,
+"degree",
+"Travel and Tourism Management",
+"A.S. Degree",
+"main_record:16897",
+"ality-tourism-management/hospitality-travel-and-tourism-management-as/"
+],
+[
+0.67,
+"cert",
+"Travel and Tourism---Advanced",
+"Certificate of Achievement req",
+"main_record:31744",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"degree",
+"Travel and Tourism Management",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"ality-tourism-management/hospitality-travel-and-tourism-management-as/"
+],
+[
+0.67,
+"degree",
+"Travel and Tourism Management",
+"A.S. Degree",
+"main_record:16897",
+"ality-tourism-management/hospitality-travel-and-tourism-management-as/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "08159",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Business Administration",
+"award": "A.A. Degree",
+"reason": "the catalog page (https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/) is already read on main for control number 08156; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"business",
+"administration"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"adt",
+"Business Administration",
+"Associate Degree for Transfer",
+"index:fixit_next/swc_ix.json",
+"/business-administration/business-administration-2.0-aa-transfer-prep/"
+],
+[
+1.0,
+"degree",
+"Business Administration",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"rtificate-programs/business-administration/business-administration-aa/"
+],
+[
+0.5,
+"degree",
+"Business Administration 2.0",
+"A.S. T Degree",
+"main_record:41779",
+"/business-administration/business-administration-2.0-aa-transfer-prep/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Business Administration",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"rtificate-programs/business-administration/business-administration-aa/"
+],
+[
+0.5,
+"degree",
+"Business Administration 2.0",
+"A.S. T Degree",
+"main_record:41779",
+"/business-administration/business-administration-2.0-aa-transfer-prep/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "16862",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Travel and Tourism---Basic",
+"award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+"reason": "the catalog page (https://catalog.swccd.edu/associate-degree-certificate-programs/hospitality-tourism-management/hospitality-travel-tourism-management-advanced-certificate/) is already read on main for control number 20734,31744; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/hospitality-tourism-management/hospitality-travel-tourism-management-advanced-certificate/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"travel",
+"tourism",
+"basic"
+],
+"ac": "cert",
+"cands": [
+[
+0.67,
+"cert",
+"Travel and Tourism",
+"Certificate of Achievement",
+"index:fixit_next/swc_ix.json",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+],
+[
+0.67,
+"cert",
+"Travel and Tourism",
+"Certificate of Achievement req",
+"main_record:20734",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+0.67,
+"cert",
+"Travel and Tourism",
+"Certificate of Achievement",
+"index:fixit_next/swc_ix.json",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+],
+[
+0.67,
+"cert",
+"Travel and Tourism",
+"Certificate of Achievement req",
+"main_record:20734",
+"management/hospitality-travel-tourism-management-advanced-certificate/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "19319",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+"award": "A.A. Degree",
+"reason": "the catalog page (https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/) is already read on main for control number 05418; this control number looks like an older or duplicate COCI listing of the same program",
+"url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"liberal",
+"emphasis",
+"social",
+"behavioral",
+"sciences"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Liberal Arts: Emphasis in Social and Behavioral Sciences",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"ts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Liberal Arts: Emphasis in Social and Behavioral Sciences",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"ts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "31683",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Physics",
+"award": "A.S. T Degree",
+"reason": "the same title and award is already recorded on main under 05408; this control number looks like an older duplicate COCI listing (catalog page https://catalog.swccd.edu/associate-degree-certificate-programs/physics/physics-2.0-adt/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"physics"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"adt",
+"Physics",
+"Associate Degree for Transfer",
+"index:fixit_next/swc_ix.json",
+"ccd.edu/associate-degree-certificate-programs/physics/physics-2.0-adt/"
+],
+[
+1.0,
+"degree",
+"Physics",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"og.swccd.edu/associate-degree-certificate-programs/physics/physics-as/"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. Degree",
+"main_record:05408",
+"og.swccd.edu/associate-degree-certificate-programs/physics/physics-as/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Physics",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"og.swccd.edu/associate-degree-certificate-programs/physics/physics-as/"
+],
+[
+1.0,
+"degree",
+"Physics",
+"A.S. Degree",
+"main_record:05408",
+"og.swccd.edu/associate-degree-certificate-programs/physics/physics-as/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "33655",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Journalism",
+"award": "A.A- T Degree",
+"reason": "the same title and award is already recorded on main under 05378; this control number looks like an older duplicate COCI listing (catalog page https://catalog.swccd.edu/associate-degree-certificate-programs/journalism/journalism-transfer-aa/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"journalism"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"degree",
+"Journalism",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"cd.edu/associate-degree-certificate-programs/journalism/journalism-aa/"
+],
+[
+1.0,
+"adt",
+"Journalism",
+"Associate Degree for Transfer",
+"index:fixit_next/swc_ix.json",
+"sociate-degree-certificate-programs/journalism/journalism-transfer-aa/"
+],
+[
+1.0,
+"degree",
+"Journalism",
+"A.A. Degree",
+"main_record:05378",
+"cd.edu/associate-degree-certificate-programs/journalism/journalism-aa/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Journalism",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"cd.edu/associate-degree-certificate-programs/journalism/journalism-aa/"
+],
+[
+1.0,
+"degree",
+"Journalism",
+"A.A. Degree",
+"main_record:05378",
+"cd.edu/associate-degree-certificate-programs/journalism/journalism-aa/"
+]
+]
+},
+{
+"college": "Southwestern College",
+"slug": "southwestern",
+"cn": "38018",
+"bucket": "a2",
+"src": "fixit_next_20261214.csv",
+"title": "Social Work and Human Services",
+"award": "A.A- T Degree",
+"reason": "the same title and award is already recorded on main under 05414; this control number looks like an older duplicate COCI listing (catalog page https://catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-adt/)",
+"url": "",
+"status": "COCI cleanup: listed twice",
+"twin": "",
+"core": [
+"social",
+"work",
+"human",
+"services"
+],
+"ac": "degree",
+"cands": [
+[
+1.0,
+"cert",
+"Social Work and Human Services",
+"Certificate of Achievement",
+"index:fixit_next/swc_ix.json",
+"sociate-degree-certificate-programs/swhs/socialworkhumanservices-cert/"
+],
+[
+1.0,
+"degree",
+"Social Work and Human Services",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"/catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-aa/"
+],
+[
+1.0,
+"adt",
+"Social Work and Human Services",
+"Associate Degree for Transfer",
+"index:fixit_next/swc_ix.json",
+"catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-adt/"
+],
+[
+1.0,
+"degree",
+"Social Work and Human Services",
+"A.A. Degree",
+"main_record:05414",
+"/catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-aa/"
+],
+[
+1.0,
+"cert",
+"Social Work and Human Services",
+"Certificate of Achievement req",
+"main_record:44327",
+"sociate-degree-certificate-programs/swhs/socialworkhumanservices-cert/"
+]
+],
+"text_hits": [],
+"same_class_cands": [
+[
+1.0,
+"degree",
+"Social Work and Human Services",
+"Associate Degree",
+"index:fixit_next/swc_ix.json",
+"/catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-aa/"
+],
+[
+1.0,
+"degree",
+"Social Work and Human Services",
+"A.A. Degree",
+"main_record:05414",
+"/catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-aa/"
+]
+]
+},
+{
+"college": "West Los Angeles College",
+"slug": "west_los_angeles",
+"cn": "40106",
+"bucket": "a",
+"src": "fixit_round2_20261214.csv",
+"title": "Environmental Science",
+"award": "A.S. T Degree",
+"reason": "the 2026-27 catalog prints no program with this control number or title",
+"url": "",
+"status": "COCI cleanup (3 angles)",
+"twin": "",
+"core": [
+"environmental"
+],
+"ac": "degree",
+"cands": [],
+"cn_hits": [],
+"text_hits": [
+[
+190,
+"CLIMATE CHANGE AND ENVIRONMENTAL STUDIES"
+],
+[
+2271,
+"Climate Change & Environmental Studies AA"
+],
+[
+2583,
+"Leadership for Environmental Conservation CN"
+],
+[
+3368,
+"Climate Change & Environmental Justice"
+],
+[
+3372,
+"\u2022 Climate Change & Environmental Studies"
+]
+],
+"same_class_cands": []
+}
+]

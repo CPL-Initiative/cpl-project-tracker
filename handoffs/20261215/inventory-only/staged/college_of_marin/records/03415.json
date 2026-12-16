@@ -1,0 +1,27 @@
+{
+ "college": "College of Marin",
+ "control_number": "03415",
+ "shape": "inventory_only_setaside",
+ "title": "History",
+ "award": "A.A. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/",
+ "record_shape": null,
+ "model": "none (no catalog page exists to parse; this is a verified set-aside, written 2026-12-15, not an extraction)",
+ "score": null,
+ "record": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "status": "set aside from the Offered denominator",
+  "flag": "active on the Chancellor's Office curriculum inventory but not in the current college catalog",
+  "cpl_pathways_wording": "active on the Chancellor's Office curriculum inventory but not in the current college catalog",
+  "optional_coci_cleanup": true,
+  "is_gap": false,
+  "pass_fail": null,
+  "catalog_url_checked": "https://marin.elumenapp.com/catalog/current/",
+  "reason": "Checked the 2026-27 catalog for this title and award, including renamed or re-numbered versions and the same title under another award; the catalog prints no matching program. It does print: the same title as a A.A- T Degree (already on file as 33077). Optional COCI cleanup, not a gap.",
+  "verified": "2026-12-15 16:33 PT",
+  "retrieved": "2026-12-15 16:33 PT",
+  "confidence": null,
+  "for": "Sky: load as a set-aside (not a program record, no blocks): reduce the college's Offered denominator by one and show the flag wording in CPL Pathways; not loaded, not pass/fail."
+ }
+}

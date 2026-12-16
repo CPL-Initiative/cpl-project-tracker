@@ -1,0 +1,11 @@
+Counter({'ASIDE': 301, 'MATCH': 49, 'NEEDS': 22, 'LISTED': 11, 'LISTED?': 8, 'MATCH?': 1})
+mt_san_ant 24070 LISTED? LISTED_TWICE Manufacturing Technology |  | ["['03030', 'A.S. Degree', 'Manufacturing Technology"]
+mt_san_ant 24075 LISTED? LISTED_TWICE Sports Turf Management |  | ["['08052', 'Certificate of Achievemen', 'Sports Tur"]
+mt_san_ant 24088 LISTED? LISTED_TWICE Landscape Irrigation |  | ["['08049', 'Certificate of Achievemen', 'Landscape "]
+mt_san_ant 24113 LISTED? LISTED_TWICE Landscape and Park Maintenance |  | ["['08047', 'Certificate of Achievemen', 'Landscape "]
+mt_san_ant 24215 LISTED? LISTED_TWICE Tree Care and Maintenance |  | ["['08051', 'Certificate of Achievemen', 'Tree Care "]
+mt_san_ant 24342 LISTED? LISTED_TWICE Interior Landscaping |  | ["['08046', 'Certificate of Achievemen', 'Interior L"]
+mt_san_ant 24374 LISTED? LISTED_TWICE Park Management |  | ["['22150', 'Certificate of Achievemen', 'Park Manag"]
+skyline 05828 MATCH? MATCH_NEW Mathematics | A.A. Degree | ["['Mathematics', 'Associate in Science Degree Pr', "]
+southweste 05374 LISTED? LISTED_TWICE Accounting | A.S. Degree | ["['08156', 'A.A. Degree', 'Accounting', 'main_recor"]
+missing ids []

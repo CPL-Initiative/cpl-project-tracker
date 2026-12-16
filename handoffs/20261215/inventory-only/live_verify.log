@@ -1,0 +1,49 @@
+ca_ada|05700 200 True 634 [] | Business Administration Associates in Science Degree Program
+ca_ada|05707 200 True 1573 ['1'] | Kinesiology Associate in Arts Degree Program
+ca_ada|05711 200 False 649 [] | Theatre Arts Associate in Arts Degree Program
+ca_ada|05715 200 True 760 [] | Spanish Associate in Arts Degree Program
+ca_ada|05719 200 True 596 [] | English Associate in Arts Degree Program
+ca_ada|05725 200 True 469 [] | Physics Associates in Science Degree Program
+ca_ada|05729 200 True 651 [] | Psychology Associate in Arts Degree Program
+ca_ada|05733 200 True 540 [] | Economics Associate in Arts Degree Program
+ca_ada|05734 200 True 566 ['6'] | History Associate in Arts Degree Program
+ca_ada|05737 200 True 529 ['10'] | Sociology Associate in Arts Degree Program
+college_of_san_mateo|05789 200 True 963 ['12', '6'] | Physics Associate in Science Degree Program
+college_of_san_mateo|09103 200 True 1117 ['12', '4'] | Electronic Music Associate in Arts Degree Program
+foothill|06086 200 True 576 [] | Physics &lt; Foothill College
+foothill|06097 200 True 774 [] | History &lt; Foothill College
+foothill|19484 200 True 985 [] | Art History &lt; Foothill College
+miracosta|17363 200 True 4526 [] | Kinesiology | MiraCosta College Catalog
+miracosta|34012 200 True 6243 [] | Biotechnology | MiraCosta College Catalog
+mt_san_antonio|24070 200 True 4313 [] | Manufacturing Technology &lt; Mt. San Antonio College
+mt_san_antonio|24075 200 True 4513 [] | Sports Turf Management (Certificate N0639) &lt; Mt. San Anto
+mt_san_antonio|24088 200 True 4508 [] | Landscape Irrigation (Certificate N0627) &lt; Mt. San Antoni
+mt_san_antonio|24113 200 True 4500 [] | Landscape and Park Maintenance (Certificate N0623) &lt; Mt. 
+mt_san_antonio|24215 200 True 4500 [] | Tree Care and Maintenance (Certificate N0641) &lt; Mt. San A
+mt_san_antonio|24342 200 True 4502 [] | Interior Landscaping (Certificate N0621) &lt; Mt. San Antoni
+mt_san_antonio|24374 200 True 4486 [] | Park Management (Certificate N0629) &lt; Mt. San Antonio Col
+pasadena_city|03123 200 False 4387 [] | CAD Designer – Mechanical Design and Fabrication – Level 2 –
+pasadena_city|14689 200 False 4067 [] | Automotive Technology – Powertrain Technician – Associate in
+pasadena_city|19245 200 True 4440 ['1'] | Music – Associate in Arts Degree | Pasadena City College Aca
+pasadena_city|22595 200 True 4136 [] | Video Production – Associate in Science Degree, Certificate 
+pasadena_city|24043 200 False 3862 [] | Business Office Systems – Certificate of Completion | Pasade
+pasadena_city|43088 200 False 4304 [] | CAD/BIM Designer – Building Design and Environment – Level 2
+sierra|04292 404 False 14 [] | 404 Not Found
+sierra|04302 404 False 14 [] | 404 Not Found
+sierra|04303 404 False 14 [] | 404 Not Found
+sierra|04308 404 False 14 [] | 404 Not Found
+sierra|10839 404 False 14 [] | 404 Not Found
+sierra|10848 404 False 14 [] | 404 Not Found
+sierra|10861 404 False 14 [] | 404 Not Found
+sierra|10863 404 False 14 [] | 404 Not Found
+sierra|10870 404 False 14 [] | 404 Not Found
+sierra|13871 404 False 14 [] | 404 Not Found
+sierra|19205 404 False 14 [] | 404 Not Found
+skyline|05828 200 True 761 ['18'] | Mathematics Associate in Science Degree Program
+southwestern|05374 200 True 676 [] | Accounting | Southwestern College Catalog
+southwestern|08159 200 True 536 [] | Business Administration | Southwestern College Catalog
+southwestern|19319 200 True 1228 [] | Liberal Arts: Emphasis in Social and Behavioral Sciences | S
+southwestern|30909 200 True 744 [] | Mathematics 2.0 | Southwestern College Catalog
+southwestern|31683 200 True 779 [] | Physics 2.0 | Southwestern College Catalog
+southwestern|33655 200 True 727 [] | Journalism  | Southwestern College Catalog
+southwestern|38018 200 True 944 [] | Social Work and Human Services | Southwestern College Catalo
