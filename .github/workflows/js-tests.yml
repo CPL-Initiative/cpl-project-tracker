@@ -3349,14 +3349,14 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
+          ARGS=""
           if [ "$EVENT_NAME" = "pull_request" ]; then
             BASE_SHA=$(git cat-file -p HEAD | awk '/^parent /{print $2; exit}')
             [ -n "$BASE_SHA" ] || BASE_SHA="$EVENT_BASE"
             git fetch --no-tags --depth=1 origin "$BASE_SHA"
-            python3 tests/hunt_rows_no_rewrite_test.py --base "$BASE_SHA" --require-base
-          else
-            python3 tests/hunt_rows_no_rewrite_test.py
+            ARGS="--base $BASE_SHA --require-base"
           fi
+          python3 tests/hunt_rows_no_rewrite_test.py $ARGS
       # Every hunt row has an owner and a recheck date; nothing blocked is set aside (S764; Sam, 2026-12-02).
       - name: Hunt rows, owners and recheck dates (kb/_collect_hunts.py, kb/_blocked_catalogs.py)
         if: matrix.shard == 5
