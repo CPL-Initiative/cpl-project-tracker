@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 345,
+    "rows": 347,
     "frees": 30670,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 30670,
       "credentials": 881,
-      "other": 6304,
+      "other": 6434,
       "programs": 2502
     },
     "kinds": {
@@ -109,6 +109,10 @@
       "programs_reader_fault": {
         "rows": 6,
         "frees": 173
+      },
+      "capture_not_landed": {
+        "rows": 1,
+        "frees": 129
       },
       "programs_lookup_off": {
         "rows": 1,
@@ -319,6 +323,10 @@
         "frees": 1
       },
       "programs_read_refused": {
+        "rows": 1,
+        "frees": 1
+      },
+      "artifact_not_reached": {
         "rows": 1,
         "frees": 1
       },
@@ -2374,7 +2382,7 @@
       ],
       "pillar": "Collect",
       "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-      "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): #4770 builds the reread this row asks for. The reader's --new-only (new_only=1 in the trigger) asks only for the wanted courses no complete filed read holds SLOs for; measured on main's files it asks for 92 of 861 at Shasta, 67 of 935 at Allan Hancock, 4 of 681 at Cuesta and 3 of 1,422 at City College of San Francisco. #4770 touches the read workflow, so it waits on COBIx. The wanted list still comes from the loaded program records; the state's Active-program courses no record names (City College of San Francisco's 44) stay unasked until the wanted list takes them, which keeps this row open."
+      "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): #4770 builds the reread this row asks for. The reader's --new-only (new_only=1 in the trigger) asks only for the wanted courses no complete filed read holds SLOs for; measured on main's files it asks for 92 of 861 at Shasta, 67 of 935 at Allan Hancock, 4 of 681 at Cuesta and 3 of 1,422 at City College of San Francisco. #4770 touches the read workflow, so it waits on COBIx. The wanted list still comes from the loaded program records; the state's Active-program courses no record names (City College of San Francisco's 44) stay unasked until the wanted list takes them, which keeps this row open. | S821n, 2026-12-16 (the 07:12Z firing): the queue offered City College of San Francisco, then Cuesta and Long Beach City (all reread on Dec 14) and Diablo Valley (Dec 15) before Foothill; each was passed over with --skip and Foothill's new-only reread ran (#4907: 106 rows on 53 courses). The queue still ranks a college whose new-only reread found nothing new ahead of one never reread."
     },
     {
       "area": "programs",
@@ -2526,6 +2534,35 @@
           "recheck_on": "2026-12-06"
         }
       ]
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-capture-waves-unlanded-s821n",
+      "key": "hunt-programs-capture-waves-unlanded-s821n",
+      "kind": "capture_not_landed",
+      "college": "Statewide",
+      "source": "kb/program_requirements_wave/s812a.md, s812b.md, s812c.md and s813a.md, each on its own branch (claude/harvest-wave-s812a, -s812b, -s812c, -s813a; runs 49482856651, 49505324059, 49523398771, 49549293914; extract 0, $0 spent); python3 scripts/programs_ready_to_read.py on main, 2026-12-16",
+      "reason": "The four curriQunet capture-only waves of Dec 15 list 129 entries that would extract (s812a 48, s812b 11, s812c 4, s813a 66), priced at $12.90, and none is on main: no PR names a wave branch. The census on main counts only captures main holds, so it reads 3 programs ready to read against a floor of 25 and tail mode sends no paid read. Santa Ana College alone lists 62. Whether the 129 are programs with no record, or programs the 446 records landed on Dec 16 (#4899) already cover, is not recorded. It leaves when the captures land on main and the next census counts them, or a read of the wave files shows they add nothing.",
+      "examples": [
+        "Santa Ana College: 62 would extract ($6.20), 374 of 374 pages answered (s813a)",
+        "Berkeley City College: 24 would extract ($2.40) (s812a)",
+        "Allan Hancock College 11 and Cuesta College 9 (s812a); Fresno City College 5 and Gavilan College 4 (s812b)"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-17",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 129,
+        "what": "captured program pages no extraction has read"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))"
     },
     {
       "kind": "outline_reread",
@@ -2850,9 +2887,9 @@
     {
       "kind": "outline_read_fault",
       "college": "Foothill College",
-      "source": "Course outlines, read run 20261205122401",
-      "reason": "its newest read (run 20261205122401) shows a read fault, no pages read: look at the read; it is not ranked lower",
-      "found_on": "2026-12-05",
+      "source": "Course outlines, read run 49742113829",
+      "reason": "its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+      "found_on": "2026-12-16",
       "frees": {
         "n": 94,
         "what": "courses"
@@ -2863,9 +2900,7 @@
         "APSM 132 (HTTP 404)",
         "APSM 154C (HTTP 404)"
       ],
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-12-06",
-      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-05, and the reader fix that read needs is COBI's",
+      "recheck_on": "2026-12-17",
       "owner": "COBI (reader fix)",
       "pillar": "Build",
       "actions": [
@@ -2881,7 +2916,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532); first seen in course outcomes reread 47078468453 (#4111)",
           "reason": "Wave 1 of the COR collection (2026-12-05) still finds 20 of its 31 Foothill remainder outlines answering 404; the first reread (47078468453, 2026-12-03) found 20 of 1,253. Several are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when its page is found.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-06"
+          "recheck_on": "2026-12-23"
         }
       ]
     },
@@ -4694,7 +4729,7 @@
       ],
       "found_on": "2026-12-12",
       "owner": "The CPL queue (nightly)",
-      "recheck_on": "2026-12-16",
+      "recheck_on": "2026-12-17",
       "frees": {
         "n": 19,
         "what": "issuers watched (2 read Dec 13, 3 read Dec 12 with no change, 7 not readable from the session, 7 not read since Nov 14 to 15)"
@@ -4706,7 +4741,8 @@
       ],
       "pillar": "Collect",
       "from": "S796n night run, the 07:12Z firing of 2026-12-12",
-      "leaves_when": "step 10 runs nightly again and each of the four unreadable issuers has a read or a recorded reason"
+      "leaves_when": "step 10 runs nightly again and each of the four unreadable issuers has a read or a recorded reason",
+      "recheck_note": "S821n, 2026-12-16 (the 07:12Z firing): step 10 did not run. The slice was EC-Council, GIAC, IAPP, Anthropic, OpenAI, Amazon Web Services and IBM. The session's permission check stopped the command that fetched their catalog pages, and the denial was not routed around, so no issuer was read and no date moved. The same slice is next."
     },
     {
       "area": "programs",
@@ -9662,6 +9698,35 @@
       ],
       "key": "outline_by_hand|Southwestern College",
       "examples_note": "one item"
+    },
+    {
+      "area": "exhibits",
+      "id": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
+      "key": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
+      "kind": "artifact_not_reached",
+      "college": "Statewide",
+      "source": "typesafe-smoke.yml run 49744211263 on main (reanalysis=kb/exhibits_reanalysis/2026-12-16.json), artifact jev-exhibit-reanalysis (id 16974151610, 1,630 bytes); scheduled_sessions step 9",
+      "reason": "Jev's two questions ran on the findings file for Sam's Dec 15 re-analysis request and the run succeeded. Its artifact is not in the findings file: the download address (productionresultssa10.blob.core.windows.net) is outside the session's allowed hosts and answered HTTP 403, and it was not routed around. kb/exhibits_reanalysis/2026-12-16.json and latest.json carry jev.run null until the artifact is copied in. The pairs Jev read include ASE A5: Brakes with Brakes (ASE A5 Standards), and the two issuers it was asked about are California Community Colleges and the National Institute for Automotive Service Excellence (ASE). It leaves when the artifact's answers are in both files under jev, or the runner commits them itself.",
+      "examples": [
+        "ASE A5: Brakes | Brakes (ASE A5 Standards), AUTO M1073",
+        "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair | Automotive Technology Maintenance and Light Repair (MLR), AUTO M9040",
+        "site? National Institute for Automotive Service Excellence (ASE), 22 credentials"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-17",
+      "owner": "The CPL queue (nightly)",
+      "frees": {
+        "n": 1,
+        "what": "re-analysis findings file"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))"
     },
     {
       "area": "skyview",
