@@ -1,0 +1,217 @@
+{
+ "college": "Southwestern College",
+ "control_number": "08159",
+ "shape": "degree",
+ "title": "Business Administration",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf catalog program page, staged 2026-12-15; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "ACCT101",
+    "ACCT102",
+    "BUS120",
+    "BUS140",
+    "BUS212",
+    "CIS101",
+    "ECONC2001",
+    "ECONC2002",
+    "MATH120",
+    "STATC1000"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    35.0,
+    35.0
+   ],
+   "stated": [
+    35.0,
+    35.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Business Administration",
+   "measure": "units",
+   "total_units": {
+    "min": 35,
+    "max": 35
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ACCT 101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ACCT 102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 120",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": null,
+ "catalog_year": "2026-2027",
+ "staging": {
+  "confidence": 85,
+  "machine_bar": 0,
+  "match_confidence": 95,
+  "match_why": "the Southwestern Business Administration A.A. page, same title and award as COCI (the page is currently cited by main record 08156, titled Accounting)",
+  "source_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+  "retrieved": "2026-12-15 16:43 PT",
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "for": "Sky: load via kb/_program_requirements_load.py as a hand-filed read; not loaded, not on any branch",
+  "parser_notes": [],
+  "found_in_catalog_after_all": true,
+  "was_in_inventory_only_list": "one of the 392 programs active in COCI but thought missing from the current catalog; the Dec 15 check found it in the catalog"
+ }
+}

@@ -1,0 +1,611 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Learning in New Media Classrooms &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Learning in New Media Classrooms</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Learning in New Media Classrooms</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Learning in New Media Classrooms</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Program Prerequisites</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Artificial Intelligence Empowered Instruction</a></li><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Education Technology Specialist</a></li><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Educational Immersive Media</a></li><li><a href="#text" nav-id="10" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Emerging Educational Technology Leadership</a></li><li><a href="#text" nav-id="11" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Makerspace Coordinator</a></li><li><a href="#text" nav-id="12" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Online and Blended Instruction</a></li><li><a href="#text" nav-id="13" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Research, Design and Development for Global Good</a></li><li><a href="#text" nav-id="14" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in STEAM Instructional Leadership</a></li></ul></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>The Learning in New Media Classrooms (LINC) program offers eight Certificates of Achievement.</p>
+<p><strong>The Certificate of Achievement in Artificial Intelligence Empowered Instruction</strong> equips educators with the knowledge and skills needed to integrate artificial intelligence (AI) into teaching and learning. Building on foundational expertise in instructional technology and educational innovation, the program covers AI literacy, ethical considerations, and practical applications of AI in education, including adaptive learning technologies, AI-driven assessment tools, and responsible AI integration strategies. Students will explore current AI tools, develop AI-enhanced curricula, and critically evaluate AI's impact on equity, accessibility, and student learning outcomes.</p>
+<p>Through hands-on projects and real-world case studies, educators will learn to implement AI technologies effectively while addressing ethical concerns such as bias and data privacy. Graduates will be prepared to lead AI-powered innovations in educational settings, support student engagement through AI-driven personalization, and advocate for responsible AI adoption in schools and institutions.</p>
+<p>Designed as a next step for graduates of related educational technology programs, this certificate provides a pathway to deepening expertise in AI-powered teaching and learning. It is ideal for K-12 educators, instructional designers, and education professionals looking to leverage AI to enhance instructional practices.</p>
+<p><strong>The Certificate of Achievement in Education Technology Specialist</strong> is designed for students working in or planning for a career in K-12 education, extracurricular programs, or technology training in for-profit and nonprofit organizations. The program provides 12 units of Instructional Design and Technology coursework to support the integration of technology throughout a specified educational program in a culturally responsive manner. Students will learn to apply educational best practices to developing instructional materials, creating multimedia resources, and facilitating projects and activities with current technology tools and applications. Upon completion of the program, students will be prepared to use technology to increase student achievement at all levels, as well as support technology initiatives within their organizations.</p>
+<p><strong>The Certificate of Achievement in Educational Immersive Media</strong> is designed to provide educators and instructional designers with the knowledge and skills needed to design, develop, and implement immersive media experiences—such as augmented and virtual reality—for learning. The program covers the principles and history of immersive media in education, software and hardware tools for creating immersive media, and how to integrate immersive media into curriculum and instruction. Students will learn how to evaluate and use existing immersive media resources, as well as how to use data and analytics to evaluate the impact of immersive media on student learning and engagement. Upon completion of the program, students will have gained a comprehensive understanding of immersive media in education and will have the skills to create and implement immersive media experiences that enhance student engagement and learning outcomes.</p>
+<p><strong>The Certificate of Achievement in Emerging Educational Technology Leadership</strong> is designed for students working in or planning for a leadership-focused career in K-12 education, extracurricular programs, or edtech development in for-profit and nonprofit organizations. Prerequisite skills in instructional design and use of common educational technologies are highly encouraged, but not required. Notably, this program is intended to assist educators and trainers in becoming leaders in their fields. Students will complete 18 units of coursework in Instructional Design and Technology, with coursework specifically focusing on emerging technology trends, integration of edtech into curricular activities, evaluation of instructional programs, and data analysis tools. Upon completion of the program, students will be prepared to develop and support new education technology initiatives in schools, districts, counties, and communities, as well as lead other educators in the implementation of these initiatives.</p>
+<p><strong>The Certificate of Achievement in Makerspace Coordinator</strong> is designed for people who are seeking employment in fabrication laboratories and makerspaces within community centers, libraries, and educational institutions. The program provides 16 units of instruction and support for building models and prototypes, strategies to spark innovation and invention, and creative problem-solving and collaboration. The program includes application and strategies with the foundational concepts and processes for fabrication and design, including the familiarization and use of makerspace and fabrication laboratory tools.</p>
+<p><strong>The Certificate of Achievement in Online and Blended Instruction</strong> is designed for students working in or planning for a career in online human resource training and development or education; in-service and pre-service teachers; educators at any level; and those working as trainers for any market sector. The program provides 15 units of instruction and support for developing online courses in learning management systems, designing and assessing meaningful learning objectives, monitoring student progress and engagement, building virtual communities that embrace diversity, developing learning materials that are accessible to diverse audiences, developing activities to promote engagement, and creating interactive multimedia to support learning. Upon completion of the program, students will be prepared to develop and successfully facilitate courses, workshops, and trainings in an online or blended environment.</p>
+<p><strong>The Certificate of Achievement in Research, Design and Development for Global Good</strong> is designed primarily for dual-enrollment high school students in research, design, and development cohorts. The program guides students through a yearlong inquiry process, culminating in a means-tested project related to improving their local or global community. Students will conduct extensive research as they identify and define a specific problem and develop potential solutions. They will engage in an iterative design thinking process to ideate, prototype, and test ideas in authentic settings. The program culminates in a public exhibition where students present their projects and share their findings using multimedia.</p>
+<p><strong>The Certificate of Achievement in STEAM Instructional Leadership</strong> is designed for students working in or planning for a career in K-12 education, extracurricular programs, or STEAM outreach in for-profit and non-profit organizations. The program provides 12 units of instruction and support for the integration of STEAM throughout curriculum in a culturally responsive manner. Courses will focus on technology integration into STEAM lessons, evaluating instructional programs, and data analysis tools. Upon completion of the program, students will be prepared to develop and support STEAM initiatives in their districts, schools, counties, and communities, as well as provide relevant workshops and courses in STEAM instruction.</p>
+<p><span>Learn more about the program on the <a href="https://krauseinnovationcenter.org/" target="_blank">Krause Center for Innovation website</a>.</span></p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<p><strong>Certificate of Achievement in Artificial Intelligence Empowered Instruction:</strong></p>
+<ul>
+	<li>Students will be able to demonstrate a foundational understanding of artificial intelligence, including its capabilities, limitations, and applications in education.</li>
+	<li>Students will be able to identify, evaluate, and implement AI-driven tools to support teaching, learning, and student engagement.</li>
+	<li>Students will be able to analyze and address ethical concerns related to AI, such as bias, data privacy, and accessibility, ensuring responsible integration in classrooms.</li>
+	<li>Students will be able to design AI-enhanced curricula and learning experiences that support differentiated instruction and student success.</li>
+	<li>Students will be able to serve as advocates and leaders in AI adoption, guiding schools and institutions in the responsible and effective use of AI in education.</li>
+</ul>
+<p><strong>Certificate of Achievement in Education Technology Specialist:</strong></p>
+<ul>
+	<li>Students will be able to identify effective education technology for schools and districts.</li>
+	<li>Students will be able to develop instructional materials that incorporate education technology.</li>
+	<li>Students will be able to apply education technology to project-based learning.</li>
+	<li>Students will be able to create multimedia projects that integrate cloud-based publishing tools.</li>
+	<li>Students will be able to use online collaboration tools to enhance instruction and communication.</li>
+	<li>Students will be able to integrate technology into a standards-based curriculum.</li>
+	<li>Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.</li>
+	<li>Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals.</li>
+	<li>Students will be able to use culturally responsive practices when integrating education technology into their lessons.</li>
+</ul>
+<p><strong>Certificate of Achievement in Educational Immersive Media:</strong></p>
+<ul>
+	<li>Students will be able to understand the principles and history of immersive media in education, including its role in fostering engagement and learning.</li>
+	<li>Students will be able to design and create immersive media experiences for various learning contexts and audiences.</li>
+	<li>Students will be able to use various software and hardware tools for creating immersive media.</li>
+	<li>Students will be able to understand how to integrate immersive media into curriculum and instruction, and evaluate the effectiveness of these experiences in enhancing learning outcomes.</li>
+	<li>Students will be able to evaluate and use existing immersive media resources in education, including VR/AR apps, games, and simulations.</li>
+	<li>Students will be able to understand the ethical and legal considerations in creating and using immersive media in education, including issues related to privacy, accessibility, and intellectual property.</li>
+	<li>Students will be able to collaborate and communicate effectively with other educators and experts in the field of immersive media in education.</li>
+	<li>Students will be able to design and implement assessment and evaluation strategies for immersive media experiences.</li>
+	<li>Students will be able to understand the current trends and future directions of immersive media in education, and identify opportunities for innovation and research in the field.</li>
+</ul>
+<p><strong>Certificate of Achievement in Emerging Educational Technology Leadership:</strong></p>
+<ul>
+	<li>Students will be able to gain advanced proficiency in comprehensive digital productivity tools, with a special focus on leveraging data management and spreadsheet software for educational management and decision-making.</li>
+	<li>Students will be able to develop expertise in collecting, analyzing, and reporting educational data to drive strategic decision-making and improve student outcomes and equity.</li>
+	<li>Students will be able to craft and enhance a personal brand, build a professional network, and effectively communicate one's vision and achievements to employers, investors, and stakeholders through various platforms including social media and professional networking events.</li>
+	<li>Students will be able to apply skills in digital and information design to create compelling, informative, and visually appealing communication materials that are accessible and relevant to a diverse audience.</li>
+	<li>Students will be able to deliver compelling presentations and workshops that are responsive to adult learning needs and cater to a diverse range of professional backgrounds, emphasizing best practices in education technology.</li>
+	<li>Students will be able to cultivate leadership and team management skills that foster an inclusive environment, promoting collaboration and respect for diverse viewpoints and approaches.</li>
+	<li>Students will be able to understand and apply new and emerging technologies in educational settings, preparing leaders to drive innovation and adapt to future technological advancements, and ensuring that the integration of these technologies is strategically aligned with research-based pedagogies.</li>
+	<li>Students will be able to embrace a forward-thinking approach to educational leadership, analyzing trends and predictions in educational technology to strategically position initiatives at the forefront of innovation and effectiveness, while championing adaptive and visionary strategies that promote diversity, inclusivity, and equitable learning opportunities.</li>
+</ul>
+<p><strong>Certificate of Achievement in Makerspace Coordinator:</strong></p>
+<ul>
+	<li>Students will be able to demonstrate appropriate critical thinking and problem-solving skills, creative skills, and collaborative and teamwork skills to provide assistance in a maker or fabrication environment.</li>
+	<li>Students will be able to teach, model, and encourage maker mindsets and skills.</li>
+	<li>Students will be able to apply a design thinking process to develop innovative solutions to problems.</li>
+	<li>Students will be able to use both high and low tech tools in an iterative process to develop prototypes.</li>
+	<li>Students will be able to design and produce products using industry standard maker software and equipment.</li>
+	<li>Students will be able to organize and manage a makerspace/maker projects with attention to safe and responsible practices.</li>
+	<li>Students will be able to curate and create instructional materials, tools, strategies, and resources that promote maker mindsets and skills.</li>
+</ul>
+<p><strong>Certificate of Achievement in Online and Blended Instruction:</strong></p>
+<ul>
+	<li>Students will be able to demonstrate professional responsibilities in keeping with the best practices of online instruction.</li>
+	<li>Students will be able to support learning and presence (teacher, social, and learner) with digital pedagogy.</li>
+	<li>Students will be able to build a supportive online community that fosters active learning.</li>
+	<li>Students will be able to promote learner success by facilitating meaningful learner engagement in learning activities.</li>
+	<li>Students will be able to model, guide, and encourage legal, ethical, and safe behavior related to technology use.</li>
+	<li>Students will be able to personalize instruction based on the learner's diverse academic, social, and emotional needs.</li>
+	<li>Students will be able to create and/or implement authentic assessments in online learning environments.</li>
+	<li>Students will be able to curate and create instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of learning goals.</li>
+</ul>
+<p><strong>Certificate of Achievement in Research, Design and Development for Global Good:</strong></p>
+<ul>
+	<li>Students will be able to know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts, or solving authentic problems.</li>
+	<li>Students will be able to build knowledge by actively exploring real-world issues and problems, developing ideas and theories, and pursuing answers and solutions.</li>
+	<li>Students will be able to explore local and global issues and use collaborative technologies to work with others to investigate solutions.</li>
+	<li>Students will be able to plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits.</li>
+	<li>Students will be able to curate information using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.</li>
+	<li>Students will be able to use remote and asynchronous collaborative technologies to work with others, including peers, experts, or community members, to examine issues and problems from multiple viewpoints.</li>
+	<li>Students will be able to evaluate the accuracy, perspective, credibility, and relevance of information, media, data, or other resources.</li>
+	<li>Students will be able to break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.</li>
+	<li>Students will be able to select and use digital tools to plan and manage a design process that considers design constraints and calculated risks.</li>
+	<li>Students will be able to develop, test, and refine prototypes as part of a cyclical design process.</li>
+	<li>Students will be able to exhibit a tolerance for ambiguity, perseverance, and the capacity to work with open-ended problems.</li>
+	<li>Students will be able to communicate complex ideas clearly and effectively by creating or using a variety of digital objects such as visualizations, models, or simulations.</li>
+</ul>
+<p><strong>Certificate of Achievement in STEAM Instructional Leadership:</strong></p>
+<ul>
+	<li>Students will be able to integrate multiple STEAM disciplines into their curriculum.</li>
+	<li>Students will be able to teach STEAM using culturally responsive practices that will support a diverse body of teachers and students.</li>
+	<li>Students will be able to identify emerging STEAM fields that will influence instruction and workforce development.</li>
+	<li>Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.</li>
+	<li>Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.</li>
+	<li>Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.</li>
+	<li>Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.</li>
+	<li>Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals.</li>
+</ul>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p><strong>Certificate of Achievement in Makerspace Coordinator:</strong> Current libraries, community centers, and schools are in dire need of trained, qualified adults to supervise, maintain, and create makerspaces or fabrication laboratories to build 21st century skills of critical thinking, problem-solving, creativity and imagination, and collaboration and teamwork. This innovative program will allow schools to hire individuals as classified personnel to assist faculty with student learning and exploration in makerspaces. It also allows further training for teachers and non-traditional educators to build their skillset for giving students 21st century, future-ready skills.</p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Certificate(s): 12-18</li>
+</ul>
+<h2 headerid="5" name="text">Program Prerequisites</h2>
+<p>Basic skills using standard computer systems and internet-based technologies. Prerequisite skills in instructional design and use of common educational technologies are highly encouraged, but not required.</p>
+<h2 headerid="6" name="text">Certificate Requirements</h2>
+<h3 headerid="7" name="text">Certificate of Achievement in Artificial Intelligence Empowered Instruction</h3>
+<ul>
+	<li>Units: 12</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2051C" title="LINC 51C" class="bubblelink code" onclick="return showCourse(this, 'LINC 51C');">LINC 51C</a></td><td>ARTIFICIAL INTELLIGENCE LITERACY &amp; ETHICS IN EDUCATION</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2051D" title="LINC 51D" class="bubblelink code" onclick="return showCourse(this, 'LINC 51D');">LINC 51D</a></td><td>ARTIFICIAL INTELLIGENCE INTEGRATION IN EDUCATIONAL PRACTICES</td><td class="hourscol">3</td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">And six units from the following:</span></td><td class="hourscol">6</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051E" title="LINC 51E" class="bubblelink code" onclick="return showCourse(this, 'LINC 51E');">LINC 51E</a></div></td><td>STUDENT-CENTERED ARTIFICIAL INTELLIGENCE PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051F" title="LINC 51F" class="bubblelink code" onclick="return showCourse(this, 'LINC 51F');">LINC 51F</a></div></td><td>ARTIFICIAL INTELLIGENCE LEADERSHIP &amp; EMERGING EDUCATIONAL TRENDS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051I" title="LINC 51I" class="bubblelink code" onclick="return showCourse(this, 'LINC 51I');">LINC 51I</a></div></td><td>ARTIFICIAL INTELLIGENCE FOUNDATIONS FOR EDUCATORS: UNDERSTANDING LARGE LANGUAGE MODELS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051J" title="LINC 51J" class="bubblelink code" onclick="return showCourse(this, 'LINC 51J');">LINC 51J</a></div></td><td>ARTIFICIAL INTELLIGENCE FOUNDATIONS FOR EDUCATORS: ETHICS &amp; RESPONSIBLE USE</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051K" title="LINC 51K" class="bubblelink code" onclick="return showCourse(this, 'LINC 51K');">LINC 51K</a></div></td><td>ARTIFICIAL INTELLIGENCE FOUNDATIONS FOR EDUCATORS: DIFFERENTIATION &amp; CREATIVITY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2075A" title="LINC 75A" class="bubblelink code" onclick="return showCourse(this, 'LINC 75A');">LINC 75A</a></div></td><td>INTRODUCTION TO TECHNOLOGY-ENHANCED INSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2075C" title="LINC 75C" class="bubblelink code" onclick="return showCourse(this, 'LINC 75C');">LINC 75C</a></div></td><td>DESIGNING DIGITAL CURRICULA</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2077A" title="LINC 77A" class="bubblelink code" onclick="return showCourse(this, 'LINC 77A');">LINC 77A</a></div></td><td>DESIGN THINKING PROCESS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2077C" title="LINC 77C" class="bubblelink code" onclick="return showCourse(this, 'LINC 77C');">LINC 77C</a></div></td><td>DESIGN THINKING FOR TEACHERS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078A" title="LINC 78A" class="bubblelink code" onclick="return showCourse(this, 'LINC 78A');">LINC 78A</a></div></td><td>COMPUTATIONAL THINKING FOR EDUCATORS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078C" title="LINC 78C" class="bubblelink code" onclick="return showCourse(this, 'LINC 78C');">LINC 78C</a></div></td><td>PROJECT-BASED TECHNOLOGY PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078D" title="LINC 78D" class="bubblelink code" onclick="return showCourse(this, 'LINC 78D');">LINC 78D</a></div></td><td>PHYSICAL COMPUTING FUNDAMENTALS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2082B" title="LINC 82B" class="bubblelink code" onclick="return showCourse(this, 'LINC 82B');">LINC 82B</a></div></td><td>DEVELOPING INSTRUCTIONAL MATERIALS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2082C" title="LINC 82C" class="bubblelink code" onclick="return showCourse(this, 'LINC 82C');">LINC 82C</a></div></td><td>CREATING INTERACTIVE MEDIA FOR INSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2084" title="LINC 84" class="bubblelink code" onclick="return showCourse(this, 'LINC 84');">LINC 84</a></div></td><td>FUNDAMENTALS OF MAKERSPACE DESIGN &amp; INSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2091A" title="LINC 91A" class="bubblelink code" onclick="return showCourse(this, 'LINC 91A');">LINC 91A</a></div></td><td>INTRODUCTION TO ASSESSING INSTRUCTIONAL TECHNOLOGY</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2091C" title="LINC 91C" class="bubblelink code" onclick="return showCourse(this, 'LINC 91C');">LINC 91C</a></div></td><td>EVALUATING INSTRUCTIONAL PROGRAMS</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">12</td></tr></tbody>
+</table>
+
+<h3 headerid="8" name="text">Certificate of Achievement in Education Technology Specialist</h3>
+<ul>
+	<li>Units: 12</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2050" title="LINC 50" class="bubblelink code" onclick="return showCourse(this, 'LINC 50');">LINC 50</a></td><td>TECHNOLOGY IN THE K-12 CLASSROOM I</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2082B" title="LINC 82B" class="bubblelink code" onclick="return showCourse(this, 'LINC 82B');">LINC 82B</a></td><td>DEVELOPING INSTRUCTIONAL MATERIALS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2082C" title="LINC 82C" class="bubblelink code" onclick="return showCourse(this, 'LINC 82C');">LINC 82C</a></td><td>CREATING INTERACTIVE MEDIA FOR INSTRUCTION</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">And five units from the following:</span></td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2050F" title="LINC 50F" class="bubblelink code" onclick="return showCourse(this, 'LINC 50F');">LINC 50F</a></div></td><td>INTEGRATING TECHNOLOGY &amp; REFLECTIVE PRACTICES IN 21ST CENTURY EDUCATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051C" title="LINC 51C" class="bubblelink code" onclick="return showCourse(this, 'LINC 51C');">LINC 51C</a></div></td><td>ARTIFICIAL INTELLIGENCE LITERACY &amp; ETHICS IN EDUCATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051D" title="LINC 51D" class="bubblelink code" onclick="return showCourse(this, 'LINC 51D');">LINC 51D</a></div></td><td>ARTIFICIAL INTELLIGENCE INTEGRATION IN EDUCATIONAL PRACTICES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2057" title="LINC 57" class="bubblelink code" onclick="return showCourse(this, 'LINC 57');">LINC 57</a></div></td><td>DESIGNING LEARNER-CENTERED INSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2058" title="LINC 58" class="bubblelink code" onclick="return showCourse(this, 'LINC 58');">LINC 58</a></div></td><td>GLOBAL PROJECT-BASED LEARNING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2060C" title="LINC 60C" class="bubblelink code" onclick="return showCourse(this, 'LINC 60C');">LINC 60C</a></div></td><td>EDUCATIONAL GAME DESIGN</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2062" title="LINC 62" class="bubblelink code" onclick="return showCourse(this, 'LINC 62');">LINC 62</a></div></td><td>CLOUD-BASED WORD PROCESSING TOOLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2066E" title="LINC 66E" class="bubblelink code" onclick="return showCourse(this, 'LINC 66E');">LINC 66E</a></div></td><td>CLOUD-BASED PUBLISHING TOOLS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2068G" title="LINC 68G" class="bubblelink code" onclick="return showCourse(this, 'LINC 68G');">LINC 68G</a></div></td><td>TEACHING &amp; LEARNING WITH GOOGLE APPS FOR EDUCATORS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2075B" title="LINC 75B" class="bubblelink code" onclick="return showCourse(this, 'LINC 75B');">LINC 75B</a></div></td><td>INSTRUCTIONAL TECHNOLOGY STRATEGIES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2080A" title="LINC 80A" class="bubblelink code" onclick="return showCourse(this, 'LINC 80A');">LINC 80A</a></div></td><td>MULTIMEDIA IN THE CLASSROOM I</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2080B" title="LINC 80B" class="bubblelink code" onclick="return showCourse(this, 'LINC 80B');">LINC 80B</a></div></td><td>MULTIMEDIA IN THE CLASSROOM II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2081" title="LINC 81" class="bubblelink code" onclick="return showCourse(this, 'LINC 81');">LINC 81</a></div></td><td>USING DIGITAL IMAGES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2086A" title="LINC 86A" class="bubblelink code" onclick="return showCourse(this, 'LINC 86A');">LINC 86A</a></div></td><td>VIDEO PODCASTING I</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2090B" title="LINC 90B" class="bubblelink code" onclick="return showCourse(this, 'LINC 90B');">LINC 90B</a></div></td><td>OPEN EDUCATION RESOURCES</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">12</td></tr></tbody>
+</table>
+
+<h3 headerid="9" name="text">Certificate of Achievement in Educational Immersive Media</h3>
+<ul>
+	<li>Units: 18</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2075A" title="LINC 75A" class="bubblelink code" onclick="return showCourse(this, 'LINC 75A');">LINC 75A</a></td><td>INTRODUCTION TO TECHNOLOGY-ENHANCED INSTRUCTION</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2075C" title="LINC 75C" class="bubblelink code" onclick="return showCourse(this, 'LINC 75C');">LINC 75C</a></td><td>DESIGNING DIGITAL CURRICULA</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2079A" title="LINC 79A" class="bubblelink code" onclick="return showCourse(this, 'LINC 79A');">LINC 79A</a></td><td>INTRODUCTION TO IMMERSIVE MEDIA IN EDUCATION</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2079B" title="LINC 79B" class="bubblelink code" onclick="return showCourse(this, 'LINC 79B');">LINC 79B</a></td><td>SOCIO-EMOTIONAL LEARNING THROUGH IMMERSIVE MEDIA</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2079C" title="LINC 79C" class="bubblelink code" onclick="return showCourse(this, 'LINC 79C');">LINC 79C</a></td><td>EDUCATIONAL EXPLORATION THROUGH IMMERSIVE MEDIA</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2079D" title="LINC 79D" class="bubblelink code" onclick="return showCourse(this, 'LINC 79D');">LINC 79D</a></td><td>COLLABORATION IN VIRTUAL EDUCATIONAL ENVIRONMENTS</td><td class="hourscol">2</td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">And four units from the following:</span></td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2057A" title="LINC 57A" class="bubblelink code" onclick="return showCourse(this, 'LINC 57A');">LINC 57A</a></div></td><td>WELCOMING &amp; ENGAGING STUDENTS IN THE ONLINE ENVIRONMENT</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2057B" title="LINC 57B" class="bubblelink code" onclick="return showCourse(this, 'LINC 57B');">LINC 57B</a></div></td><td>CREATING COMMUNITY IN THE ONLINE ENVIRONMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2058" title="LINC 58" class="bubblelink code" onclick="return showCourse(this, 'LINC 58');">LINC 58</a></div></td><td>GLOBAL PROJECT-BASED LEARNING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2067" title="LINC 67" class="bubblelink code" onclick="return showCourse(this, 'LINC 67');">LINC 67</a></div></td><td>DESIGNING WEB-BASED LEARNING PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2090C" title="LINC 90C" class="bubblelink code" onclick="return showCourse(this, 'LINC 90C');">LINC 90C</a></div></td><td>ONLINE COLLABORATION TOOLS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2093B" title="LINC 93B" class="bubblelink code" onclick="return showCourse(this, 'LINC 93B');">LINC 93B</a></div></td><td>DESIGNING ACCESSIBLE EDUCATIONAL RESOURCES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2095B" title="LINC 95B" class="bubblelink code" onclick="return showCourse(this, 'LINC 95B');">LINC 95B</a></div></td><td>TECHNOLOGY ETHICS &amp; EDUCATIONAL LAW</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2098" title="LINC 98" class="bubblelink code" onclick="return showCourse(this, 'LINC 98');">LINC 98</a></div></td><td>TEACHING &amp; LEARNING IN THE DIGITAL AGE</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">18</td></tr></tbody>
+</table>
+
+<h3 headerid="10" name="text">Certificate of Achievement in Emerging Educational Technology Leadership</h3>
+<ul>
+	<li>Units: 18</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2082C" title="LINC 82C" class="bubblelink code" onclick="return showCourse(this, 'LINC 82C');">LINC 82C</a></td><td>CREATING INTERACTIVE MEDIA FOR INSTRUCTION</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2086C" title="LINC 86C" class="bubblelink code" onclick="return showCourse(this, 'LINC 86C');">LINC 86C</a></td><td>DIGITAL STORYTELLING IN EDUCATION</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2087" title="LINC 87" class="bubblelink code" onclick="return showCourse(this, 'LINC 87');">LINC 87</a></td><td>SEMINAR IN TEACHING WITH EDUCATIONAL TECHNOLOGY</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2087A" title="LINC 87A" class="bubblelink code" onclick="return showCourse(this, 'LINC 87A');">LINC 87A</a></td><td>EDUCATION TECHNOLOGY LEADERSHIP</td><td class="hourscol">3</td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">And four units from the following:</span></td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2050" title="LINC 50" class="bubblelink code" onclick="return showCourse(this, 'LINC 50');">LINC 50</a></div></td><td>TECHNOLOGY IN THE K-12 CLASSROOM I</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2050F" title="LINC 50F" class="bubblelink code" onclick="return showCourse(this, 'LINC 50F');">LINC 50F</a></div></td><td>INTEGRATING TECHNOLOGY &amp; REFLECTIVE PRACTICES IN 21ST CENTURY EDUCATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051C" title="LINC 51C" class="bubblelink code" onclick="return showCourse(this, 'LINC 51C');">LINC 51C</a></div></td><td>ARTIFICIAL INTELLIGENCE LITERACY &amp; ETHICS IN EDUCATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051D" title="LINC 51D" class="bubblelink code" onclick="return showCourse(this, 'LINC 51D');">LINC 51D</a></div></td><td>ARTIFICIAL INTELLIGENCE INTEGRATION IN EDUCATIONAL PRACTICES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051E" title="LINC 51E" class="bubblelink code" onclick="return showCourse(this, 'LINC 51E');">LINC 51E</a></div></td><td>STUDENT-CENTERED ARTIFICIAL INTELLIGENCE PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2051F" title="LINC 51F" class="bubblelink code" onclick="return showCourse(this, 'LINC 51F');">LINC 51F</a></div></td><td>ARTIFICIAL INTELLIGENCE LEADERSHIP &amp; EMERGING EDUCATIONAL TRENDS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2057" title="LINC 57" class="bubblelink code" onclick="return showCourse(this, 'LINC 57');">LINC 57</a></div></td><td>DESIGNING LEARNER-CENTERED INSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2058" title="LINC 58" class="bubblelink code" onclick="return showCourse(this, 'LINC 58');">LINC 58</a></div></td><td>GLOBAL PROJECT-BASED LEARNING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2060E" title="LINC 60E" class="bubblelink code" onclick="return showCourse(this, 'LINC 60E');">LINC 60E</a></div></td><td>EDUCATIONAL APPLICATIONS FOR EMERGING TECHNOLOGIES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2062" title="LINC 62" class="bubblelink code" onclick="return showCourse(this, 'LINC 62');">LINC 62</a></div></td><td>CLOUD-BASED WORD PROCESSING TOOLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2066E" title="LINC 66E" class="bubblelink code" onclick="return showCourse(this, 'LINC 66E');">LINC 66E</a></div></td><td>CLOUD-BASED PUBLISHING TOOLS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2068G" title="LINC 68G" class="bubblelink code" onclick="return showCourse(this, 'LINC 68G');">LINC 68G</a></div></td><td>TEACHING &amp; LEARNING WITH GOOGLE APPS FOR EDUCATORS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2075B" title="LINC 75B" class="bubblelink code" onclick="return showCourse(this, 'LINC 75B');">LINC 75B</a></div></td><td>INSTRUCTIONAL TECHNOLOGY STRATEGIES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2080A" title="LINC 80A" class="bubblelink code" onclick="return showCourse(this, 'LINC 80A');">LINC 80A</a></div></td><td>MULTIMEDIA IN THE CLASSROOM I</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2080B" title="LINC 80B" class="bubblelink code" onclick="return showCourse(this, 'LINC 80B');">LINC 80B</a></div></td><td>MULTIMEDIA IN THE CLASSROOM II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2081" title="LINC 81" class="bubblelink code" onclick="return showCourse(this, 'LINC 81');">LINC 81</a></div></td><td>USING DIGITAL IMAGES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2082A" title="LINC 82A" class="bubblelink code" onclick="return showCourse(this, 'LINC 82A');">LINC 82A</a></div></td><td>INTRODUCTION TO DESIGNING INSTRUCTIONAL TECHNOLOGY PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2082B" title="LINC 82B" class="bubblelink code" onclick="return showCourse(this, 'LINC 82B');">LINC 82B</a></div></td><td>DEVELOPING INSTRUCTIONAL MATERIALS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2083F" title="LINC 83F" class="bubblelink code" onclick="return showCourse(this, 'LINC 83F');">LINC 83F</a></div></td><td>INTRODUCTION TO DIGITAL VIDEO EDITING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2086A" title="LINC 86A" class="bubblelink code" onclick="return showCourse(this, 'LINC 86A');">LINC 86A</a></div></td><td>VIDEO PODCASTING I</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2090B" title="LINC 90B" class="bubblelink code" onclick="return showCourse(this, 'LINC 90B');">LINC 90B</a></div></td><td>OPEN EDUCATION RESOURCES</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">18</td></tr></tbody>
+</table>
+
+<h3 headerid="11" name="text">Certificate of Achievement in Makerspace Coordinator</h3>
+<ul>
+	<li>Units: 16</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2077B" title="LINC 77B" class="bubblelink code" onclick="return showCourse(this, 'LINC 77B');">LINC 77B</a></td><td>DESIGN THINKING &amp; TINKERING</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2077D" title="LINC 77D" class="bubblelink code" onclick="return showCourse(this, 'LINC 77D');">LINC 77D</a></td><td>DESIGN THINKING CHALLENGES</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2084" title="LINC 84" class="bubblelink code" onclick="return showCourse(this, 'LINC 84');">LINC 84</a></td><td>FUNDAMENTALS OF MAKERSPACE DESIGN &amp; INSTRUCTION</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2084A" title="LINC 84A" class="bubblelink code" onclick="return showCourse(this, 'LINC 84A');">LINC 84A</a></td><td>3-D DESIGN CONCEPTS</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2084D" title="LINC 84D" class="bubblelink code" onclick="return showCourse(this, 'LINC 84D');">LINC 84D</a></td><td>VECTOR-BASED GRAPHIC DESIGN FOR MAKERSPACES</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">And six units from the following:</span></td><td class="hourscol">6</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2059" title="LINC 59" class="bubblelink code" onclick="return showCourse(this, 'LINC 59');">LINC 59</a></div></td><td>INTEGRATING 21ST CENTURY SKILLS INTO INSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2060C" title="LINC 60C" class="bubblelink code" onclick="return showCourse(this, 'LINC 60C');">LINC 60C</a></div></td><td>EDUCATIONAL GAME DESIGN</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2060K" title="LINC 60K" class="bubblelink code" onclick="return showCourse(this, 'LINC 60K');">LINC 60K</a></div></td><td>GAME-BASED LEARNING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2073H" title="LINC 73H" class="bubblelink code" onclick="return showCourse(this, 'LINC 73H');">LINC 73H</a></div></td><td>ADOBE ILLUSTRATOR OVERVIEW</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2077A" title="LINC 77A" class="bubblelink code" onclick="return showCourse(this, 'LINC 77A');">LINC 77A</a></div></td><td>DESIGN THINKING PROCESS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2077C" title="LINC 77C" class="bubblelink code" onclick="return showCourse(this, 'LINC 77C');">LINC 77C</a></div></td><td>DESIGN THINKING FOR TEACHERS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078A" title="LINC 78A" class="bubblelink code" onclick="return showCourse(this, 'LINC 78A');">LINC 78A</a></div></td><td>COMPUTATIONAL THINKING FOR EDUCATORS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078B" title="LINC 78B" class="bubblelink code" onclick="return showCourse(this, 'LINC 78B');">LINC 78B</a></div></td><td>BLOCK BASED CODING CONCEPTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078C" title="LINC 78C" class="bubblelink code" onclick="return showCourse(this, 'LINC 78C');">LINC 78C</a></div></td><td>PROJECT-BASED TECHNOLOGY PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078D" title="LINC 78D" class="bubblelink code" onclick="return showCourse(this, 'LINC 78D');">LINC 78D</a></div></td><td>PHYSICAL COMPUTING FUNDAMENTALS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2084B" title="LINC 84B" class="bubblelink code" onclick="return showCourse(this, 'LINC 84B');">LINC 84B</a></div></td><td>3-D DESIGN &amp; FABRICATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2084E" title="LINC 84E" class="bubblelink code" onclick="return showCourse(this, 'LINC 84E');">LINC 84E</a></div></td><td>LASER CUTTER FUNDAMENTALS</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2084F" title="LINC 84F" class="bubblelink code" onclick="return showCourse(this, 'LINC 84F');">LINC 84F</a></div></td><td>VINYL CUTTER FUNDAMENTALS</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+
+<h3 headerid="12" name="text">Certificate of Achievement in Online and Blended Instruction</h3>
+<ul>
+	<li>Units: 15</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2057A" title="LINC 57A" class="bubblelink code" onclick="return showCourse(this, 'LINC 57A');">LINC 57A</a></td><td>WELCOMING &amp; ENGAGING STUDENTS IN THE ONLINE ENVIRONMENT</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2075A" title="LINC 75A" class="bubblelink code" onclick="return showCourse(this, 'LINC 75A');">LINC 75A</a></td><td>INTRODUCTION TO TECHNOLOGY-ENHANCED INSTRUCTION</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2075C" title="LINC 75C" class="bubblelink code" onclick="return showCourse(this, 'LINC 75C');">LINC 75C</a></td><td>DESIGNING DIGITAL CURRICULA</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2093B" title="LINC 93B" class="bubblelink code" onclick="return showCourse(this, 'LINC 93B');">LINC 93B</a></td><td>DESIGNING ACCESSIBLE EDUCATIONAL RESOURCES</td><td class="hourscol">1</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2095C" title="LINC 95C" class="bubblelink code" onclick="return showCourse(this, 'LINC 95C');">LINC 95C</a></td><td>TECHNOLOGY-INTEGRATED AUTHENTIC ASSESSMENTS</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">And four units from the following:</span></td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2057B" title="LINC 57B" class="bubblelink code" onclick="return showCourse(this, 'LINC 57B');">LINC 57B</a></div></td><td>CREATING COMMUNITY IN THE ONLINE ENVIRONMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2058A" title="LINC 58A" class="bubblelink code" onclick="return showCourse(this, 'LINC 58A');">LINC 58A</a></div></td><td>E-PORTFOLIOS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2066C" title="LINC 66C" class="bubblelink code" onclick="return showCourse(this, 'LINC 66C');">LINC 66C</a></div></td><td>SEARCHING &amp; RESEARCHING THE INTERNET</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2067" title="LINC 67" class="bubblelink code" onclick="return showCourse(this, 'LINC 67');">LINC 67</a></div></td><td>DESIGNING WEB-BASED LEARNING PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2070" title="LINC 70" class="bubblelink code" onclick="return showCourse(this, 'LINC 70');">LINC 70</a></div></td><td>WEB PAGE DESIGN OVERVIEW</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2080" title="LINC 80" class="bubblelink code" onclick="return showCourse(this, 'LINC 80');">LINC 80</a></div></td><td>MULTIMEDIA OVERVIEW</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2090C" title="LINC 90C" class="bubblelink code" onclick="return showCourse(this, 'LINC 90C');">LINC 90C</a></div></td><td>ONLINE COLLABORATION TOOLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2095B" title="LINC 95B" class="bubblelink code" onclick="return showCourse(this, 'LINC 95B');">LINC 95B</a></div></td><td>TECHNOLOGY ETHICS &amp; EDUCATIONAL LAW</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2098" title="LINC 98" class="bubblelink code" onclick="return showCourse(this, 'LINC 98');">LINC 98</a></div></td><td>TEACHING &amp; LEARNING IN THE DIGITAL AGE</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">15</td></tr></tbody>
+</table>
+
+<h3 headerid="13" name="text">Certificate of Achievement in Research, Design and Development for Global Good</h3>
+<ul>
+	<li>Units: 12</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2058" title="LINC 58" class="bubblelink code" onclick="return showCourse(this, 'LINC 58');">LINC 58</a></td><td>GLOBAL PROJECT-BASED LEARNING</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2066C" title="LINC 66C" class="bubblelink code" onclick="return showCourse(this, 'LINC 66C');">LINC 66C</a></td><td>SEARCHING &amp; RESEARCHING THE INTERNET</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2077" title="LINC 77" class="bubblelink code" onclick="return showCourse(this, 'LINC 77');">LINC 77</a></td><td>DESIGN THINKING OVERVIEW</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">And six units from the following:</span></td><td class="hourscol">6</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2063" title="LINC 63" class="bubblelink code" onclick="return showCourse(this, 'LINC 63');">LINC 63</a></div></td><td>CLOUD-BASED DATA ANALYSIS TOOLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2064" title="LINC 64" class="bubblelink code" onclick="return showCourse(this, 'LINC 64');">LINC 64</a></div></td><td>SLIDE PRESENTATION DESIGN</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2066E" title="LINC 66E" class="bubblelink code" onclick="return showCourse(this, 'LINC 66E');">LINC 66E</a></div></td><td>CLOUD-BASED PUBLISHING TOOLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2067" title="LINC 67" class="bubblelink code" onclick="return showCourse(this, 'LINC 67');">LINC 67</a></div></td><td>DESIGNING WEB-BASED LEARNING PROJECTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2070" title="LINC 70" class="bubblelink code" onclick="return showCourse(this, 'LINC 70');">LINC 70</a></div></td><td>WEB PAGE DESIGN OVERVIEW</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2077B" title="LINC 77B" class="bubblelink code" onclick="return showCourse(this, 'LINC 77B');">LINC 77B</a></div></td><td>DESIGN THINKING &amp; TINKERING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2079" title="LINC 79" class="bubblelink code" onclick="return showCourse(this, 'LINC 79');">LINC 79</a></div></td><td>MULTIMEDIA PROJECT PRODUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2090C" title="LINC 90C" class="bubblelink code" onclick="return showCourse(this, 'LINC 90C');">LINC 90C</a></div></td><td>ONLINE COLLABORATION TOOLS</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">12</td></tr></tbody>
+</table>
+
+<h3 headerid="14" name="text">Certificate of Achievement in STEAM Instructional Leadership</h3>
+<ul>
+	<li>Units: 12</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=LINC%2053" title="LINC 53" class="bubblelink code" onclick="return showCourse(this, 'LINC 53');">LINC 53</a></td><td>INTEGRATING TECHNOLOGY INTO MATHEMATICS</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2063" title="LINC 63" class="bubblelink code" onclick="return showCourse(this, 'LINC 63');">LINC 63</a></td><td>CLOUD-BASED DATA ANALYSIS TOOLS</td><td class="hourscol">1</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=LINC%2091A" title="LINC 91A" class="bubblelink code" onclick="return showCourse(this, 'LINC 91A');">LINC 91A</a></td><td>INTRODUCTION TO ASSESSING INSTRUCTIONAL TECHNOLOGY</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=LINC%2091C" title="LINC 91C" class="bubblelink code" onclick="return showCourse(this, 'LINC 91C');">LINC 91C</a></td><td>EVALUATING INSTRUCTIONAL PROGRAMS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">And four units from the following:</span></td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2050A" title="LINC 50A" class="bubblelink code" onclick="return showCourse(this, 'LINC 50A');">LINC 50A</a></div></td><td>TECHNOLOGY IN THE K-12 CLASSROOM II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2053B" title="LINC 53B" class="bubblelink code" onclick="return showCourse(this, 'LINC 53B');">LINC 53B</a></div></td><td>INTEGRATING TECHNOLOGY INTO MATHEMATICS GRADES 6-8</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2078A" title="LINC 78A" class="bubblelink code" onclick="return showCourse(this, 'LINC 78A');">LINC 78A</a></div></td><td>COMPUTATIONAL THINKING FOR EDUCATORS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2079" title="LINC 79" class="bubblelink code" onclick="return showCourse(this, 'LINC 79');">LINC 79</a></div></td><td>MULTIMEDIA PROJECT PRODUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2088" title="LINC 88" class="bubblelink code" onclick="return showCourse(this, 'LINC 88');">LINC 88</a></div></td><td>INTRODUCTION TO COMPUTER OPERATING SYSTEMS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2091B" title="LINC 91B" class="bubblelink code" onclick="return showCourse(this, 'LINC 91B');">LINC 91B</a></div></td><td>EVALUATING TECHNOLOGY-BASED LEARNING OUTCOMES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2096B" title="LINC 96B" class="bubblelink code" onclick="return showCourse(this, 'LINC 96B');">LINC 96B</a></div></td><td>HANDHELD DIGITAL MEDIA DEVICES I</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=LINC%2098A" title="LINC 98A" class="bubblelink code" onclick="return showCourse(this, 'LINC 98A');">LINC 98A</a></div></td><td>TEACHING &amp; LEARNING IN THE DIGITAL AGE I</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">12</td></tr></tbody>
+</table>
+</div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/learning-in-new-media-classrooms/learning-in-new-media-classrooms.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

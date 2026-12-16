@@ -1,0 +1,332 @@
+
+
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<title>Social Work and Human Services | Southwestern College Catalog</title>
+<meta property="og:site_name" content="Southwestern College Catalog" />
+<meta property="og:type" content="website" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/images/favicon.ico" rel="icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+	href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css?v=1785800891000" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=1785800891000" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css?v=1785800891000" media="print" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css?v=1785800900000" />
+<script type="text/javascript" src="/js/courseleaf.js?v=1785800900000"></script>
+<script type="text/javascript" src="/js/custom.js?v=1785800900000"></script>
+<script type="text/javascript">var gakey = "G-9K5H08455C";</script><script type="text/javascript" src="/js/analytics.js"></script>
+
+<script>
+	(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-NKHJMN7');
+</script>
+
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+		<div class="accessible-menu">
+			<ul>
+				<li><a href="#contentarea" rel="section">Skip to Content</a></li>
+				<li><a href="/azindex/">AZ Index</a></li>
+				<li><a href="/">Catalog Home</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<header id="header">
+		<div class="tertStrip">
+			<div class="wrap">
+				<nav class="tertNav">
+					<ul>
+						<li><a href="/academic-calendar/"><span><span>Academic </span>Calendar</span></a></li>
+						<li><a href="/addendum/"><span>Addendum</span></a></li>
+						<li><a href="https://www.swccd.edu/classes-and-registration/catalog/"><span>Archives</span></a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<div class="wrap">
+			<div id="logo">
+				<a href="https://www.swccd.edu/"><img src="/images/swccd-logo.png" alt="SouthWestern College" /></a>
+			</div>
+		</div>
+	</header>
+
+
+
+<section id="local-header" aria-labelledby="aria__section-title">
+		<div class="wrap">
+			<div id="site-title">
+				<h1 id="aria__section-title">
+					<a href="/">
+						<span class="st-coll">Southwestern College</span><br>
+						<span class="st-edition">2026-2027 </span><br class="st-br">
+						<span class="st-cat">Catalog</span>
+					</a>
+				</h1>
+			</div>
+			<button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+				<span class="sr-only">Toggle menu</span>
+				<span class="fa fa-bars" aria-hidden="true"></span>
+			</button>
+		</div>
+		<div class="qlContain">
+			<div class="wrap">
+				<nav id="navigation" aria-label="Secondary" aria-hidden="false">
+					<ul id="main-nav" class="clearfix">
+
+						<li><a href="https://www.swccd.edu/classes-and-registration/class-schedule/"><span>Class
+									Schedule</span></a></li>
+						<li><a href="/programs/"><span>Degrees &amp; Certificates</span></a></li>
+						<li><a href="/course-descriptions/"><span>Courses A-Z</span></a></li>
+						<li><button aria-controls="print-dialog" onclick="showPrintDialog(); return false;">
+								<span><span class="fa fa-print" aria-hidden="true"></span> Print Options</span>
+							</button></li>
+
+					</ul>
+				</nav>
+			</div>
+		</div>
+
+
+	</section>
+
+	<div id="content-container">
+		<div class="wrap">
+			<aside id="col-nav">
+			
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search Catalog" />
+							<button class="search-button" type="submit">
+								<span class="fa fa-search" aria-hidden="true"></span>
+								<span class="sr-only">Submit search</span>
+							</button>
+<!-- <input type="hidden" name="caturl" value="/associate-degree-certificate-programs" /> -->
+         </form>
+      </div>
+	  
+				<button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+					<span class="fa fa-bars" aria-hidden="true"></span>
+					<span>Catalog Navigation</span>
+				</button>
+
+				<div id="sidebar">
+
+					<div class="sidebar-item">
+						<!-- Begin Regular Nav -->
+						<nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li><a href="/programs/">  </a></li>
+	<li><a href="/superintendent-presidents-message/">Superintendent/&#8203;President’s Message</a></li>
+	<li class="isparent"><a href="/getting-to-know-southwestern-college/">Getting to Know Southwestern College</a></li>
+	<li class="isparent"><a href="/programs-az/">Programs A-&#8203;Z</a></li>
+	<li><a href="/ccn/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/certificates-certifications-degrees-csuuc-requirements/">Graduation, Certificates, and Degrees Requirements</a></li>
+	<li class="isparent"><a href="/student-success-support-program/">Student Support Programs</a></li>
+	<li class="isparent"><a href="/academic-regulations/">Academic Regulations</a></li>
+	<li class="active isparent"><a href="/associate-degree-certificate-programs/">Associate Degree &amp;&#8203; Certificate Programs</a>
+	<ul class="nav levelone" id="/associate-degree-certificate-programs/">
+		<li class="isparent"><a href="/associate-degree-certificate-programs/academicexploration/">Academic and Career Exploration</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/accounting/">Accounting</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/african-american-studies/">African American Studies</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/american-sign-language/">American Sign Language</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/anthropology/">Anthropology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/architecture/">Architecture</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/art/">Art</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/asian-american-studies/">Asian American Studies</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/astronomy/">Astronomy</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/automotive-technology/">Automotive Technology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/biology/">Biology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/business-administration/">Business Administration</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/business-management/">Business Management</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/chemistry/">Chemistry</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/communication/">Communication</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/community-economic-urban-development/">Community, Economic and Urban Development</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/computer-aided-design-drafting/">Computer Aided Design and Drafting</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/computer-information-systems/">Computer Information Systems </a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/computer-science/">Computer Science</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/construction-inspection/">Construction Inspection</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/administration-justice/">Criminal Justice</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/culinary-arts/">Culinary Arts</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/dance/">Dance</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/dental-hygiene/">Dental Hygiene</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/drone-technology-applications/">Drone Technology and Applications</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/economics/">Economics</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/emergency-medical-technology/">Emergency Medical Technology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/emergency-medical-technology-paramedic/">Emergency Medical Technology and Paramedic</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/engineering/">Engineering</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/english/">English</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/english-second-language/">English as a Second Language</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/exercise-science/">Exercise Science</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/family-studies/">Child, Family and Education Studies</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/film-television-media-arts/">Film, Television, and Media Arts</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/fire-science-technology/">Fire Science Technology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/french/">French</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/geography/">Geography</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/geology/">Geology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/healthandwellness/">Health and Wellness</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/history/">History</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/hospitality-tourism-management/">Hospitality and Tourism Management</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/humanities/">Humanities</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/ingles-como-segunda-idioma-esl/">Inglés como segunda idioma (ESL)</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/international-business/">International Business</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/italian/">Italian</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/japanese/">Japanese</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/journalism/">Journalism</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/landscape-architecture-landscape-nursery-technology/">Landscape Architecture/&#8203;Landscape and Nursery Technology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/law-enforcement-training-academy/">Law Enforcement Training Academy</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/leadership-supervision/">Leadership and Supervision</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/legal-interpretation-translation/">Legal Interpretation and Translation</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/liberal-arts-areas-emphasis/">Liberal Arts Areas of Emphasis</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/logistics-transportation/">Logistics and Transportation</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/mathematics/">Mathematics</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/medical-laboratory-technology/">Medical Laboratory Technology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/medical-office-professions/">Medical Office Professions</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/mexican-american-studies/">Mexican American Studies</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/music/">Music</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/nursing-health-occupations/">Nursing and Health Occupations</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/office-information-systems-professional/">Office Information Systems Professional</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/office-information-systems-professional-bilingual/">Office Information Systems Professional: Bilingual</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/office-intensive-training-bilingual-payroll-clerk/">Office Intensive Training -&#8203; Bilingual </a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/paralegal-studies/">Paralegal Studies</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/paralegal-studies-bilingual/">Paralegal Studies: Bilingual</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/philosophy/">Philosophy</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/physics/">Physics</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/political-science/">Political Science</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/psychology/">Psychology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/real-estate/">Real Estate</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/recording-arts-technology/">Recording Arts and Technology</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/sociology/">Sociology</a></li>
+		<li class="active isparent"><a href="/associate-degree-certificate-programs/swhs/">Social Work and Human Services</a>
+		<ul class="nav leveltwo" id="/associate-degree-certificate-programs/swhs/">
+			<li><a href="/associate-degree-certificate-programs/swhs/alcohol-drug-studies-cert/">Alcohol and Other Drug Studies</a></li>
+			<li><a href="/associate-degree-certificate-programs/swhs/certified-wellness-coach-cert/">Certified Wellness Coach</a></li>
+			<li><a href="/associate-degree-certificate-programs/swhs/socialworkhumanservices-cert/">Social Work and Human Services</a></li>
+			<li><a href="/associate-degree-certificate-programs/swhs/swhs-aa/">Social Work and Human Services</a></li>
+			<li class="active self"><a href="#" onclick="return false;">Social Work and Human Services</a></li>
+		</ul>
+		</li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/spanish/">Spanish</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/sustainable-energy-studies/">Sustainable Energy Studies</a></li>
+		<li class="isparent"><a href="/associate-degree-certificate-programs/theatre-arts/">Theatre Arts</a></li>
+	</ul>
+	</li>
+	<li class="isparent"><a href="/noncredit-certificates-courses/">Noncredit Certificates and Courses</a></li>
+	<li class="isparent"><a href="/faculty-staff-administrators/">Faculty, Classified Professionals, and Administrators</a></li>
+	<li><a href="/maps/">Maps</a></li>
+</ul>
+               </nav>
+</div>
+
+
+				</div>
+			</aside> <!-- end col-nav -->
+			<div id="col-content">
+<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">»</span></li><li><a href="/associate-degree-certificate-programs/">Associate&nbsp;Degree&nbsp;&amp;&nbsp;Certificate&nbsp;Programs</a><span class="crumbsep">»</span></li><li><a href="/associate-degree-certificate-programs/swhs/">Social&nbsp;Work&nbsp;and&nbsp;Human&nbsp;Services</a><span class="crumbsep">»</span></li><li><span class="active">Social Work and Human Services</span></li></ul>
+</nav>
+				<main id="contentarea">
+
+					<header>
+						<h1 class="page-title">Social Work and Human Services</h1>
+					</header>
+
+      <div class="search" id="cat-search2">
+         <form action="/search/">
+            <label for="cat-search-term2" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term2" placeholder="Search Catalog" />
+							<button class="search-button" type="submit">
+								<span class="fa fa-search" aria-hidden="true"></span>
+								<span class="sr-only">Submit search</span>
+							</button>
+<!-- <input type="hidden" name="caturl" value="/associate-degree-certificate-programs" /> -->
+         </form>
+      </div>
+
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<p class="Subhead-1"><img class="Subhead-1" p="" src="/gallery/adt.jpg" style="border:0px;line-height:inherit;vertical-align:baseline;height:50px;width:200px;float:right;"/></p>
+<p class="Subhead-1"><strong>Student Transfer Achievement Reform (STAR) Act (SB1440)</strong></p>
+<p class="Subhead-1"><strong>Associate in Arts<br/>
+Transfer Preparation * (Major Code: 01891)</strong></p>
+<p>Prepares student for transfer and for work in the social work and human services field.  Social work and human services is an applied behavioral science that emphasizes the application of behavioral science principles in a variety of cultural contexts. Social work and human services students are expected to think critically and scientifically about behavior, to apply the principles of the behavioral sciences, and to understand the role of values in diverse cultural settings. As a profession, social work and human services focuses on methods for helping people from many different social groups to improve the quality of their lives.  </p> <p>Students planning to attend SDSU should consult with an academic counselor to verify if this program meets university requirements. </p>
+<h2>Program Student Learning Outcomes </h2>
+<ul> <li>Discuss the values, ethical standards and principles of social work and human services to describe how they may guide fieldwork experience and future employment.</li> <li>Analyze, formulate, and influence social policies within the fields of social work and human services.</li> <li>Employ ethical principles of the field of social work and human services to guide fieldwork experience and future professional practice.</li> </ul>
+ <p><strong>The following is required for all AA-T or AS-T degrees:</strong></p> <ul> 	<li>Completion of minimum 60 semester or 90 quarter units of transferable degree applicable courses.</li> 	<li>Minimum overall grade point average (GPA) of at least 2.0 in all transferable coursework, including a minimum &quot;C&quot; grade (or &quot;Pass&quot;) required in each course for Cal-GETC.</li> 	<li>Minimum 18 semester or 27 quarter units in major or area of emphasis with a minimum grade of “C” (or “Pass”) for each course in the major.</li> 	<li>Completion of the <a href="/certificates-certifications-degrees-csuuc-requirements/intersegmental-general-education-transfer-curriculum-igetc/"><em><u>California General Education Transfer Curriculum</u></em><u> (Cal-GETC</u></a><a href="/certificates-certifications-degrees-csuuc-requirements/intersegmental-general-education-transfer-curriculum-igetc/">)</a> pattern.  </li> </ul>
+<p><span id="docs-internal-guid-178cd18f-7fff-b580-654b-98450ce4738a">SDSU Note:  San Diego State University (SDSU) does </span>not accept this ADT for the Social Work BA major.  Check <a href="https://admissions.sdsu.edu/transfers/transfer-pathways">SDSU Transfer Pathways</a> and consult with an academic counselor. </p>
+<table class="sc_courselist"> <caption class="hidden noscript">Course List</caption> <colgroup> <col class="codecol"/> <col class="titlecol"/> <col align="char" char="." class="hourscol"/> </colgroup> <thead> <tr class="hidden noscript"> <th scope="col">Code</th> <th scope="col">Title</th> <th scope="col" class="hourscol">Units</th> </tr> </thead> <tbody> <tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Required Core:</span></td><td class="hourscol"></td></tr> <tr class="odd"><td class="codecol"><a href="/search/?P=SWHS%20110" title="SWHS 110" class="bubblelink code" onclick="return showCourse(this, 'SWHS 110');">SWHS 110</a></td><td>INTRODUCTION TO SOCIAL WORK AND HUMAN SERVICES</td><td class="hourscol">3</td></tr> <tr class="even"><td class="codecol"><a href="/search/?P=SWHS%20120A" title="SWHS 120A" class="bubblelink code" onclick="return showCourse(this, 'SWHS 120A');">SWHS 120A</a></td><td>SOCIAL WORK FIELDS OF SERVICE</td><td class="hourscol">1</td></tr> <tr class="odd"><td class="codecol"><a href="/search/?P=SWHS%20120B" title="SWHS 120B" class="bubblelink code" onclick="return showCourse(this, 'SWHS 120B');">SWHS 120B</a></td><td>SOCIAL WORK AND HUMAN SERVICES FIELDWORK </td><td class="hourscol">2</td></tr> <tr class="even"><td class="codecol"><a href="/search/?P=BIOL%20100" title="BIOL 100" class="bubblelink code" onclick="return showCourse(this, 'BIOL 100');">BIOL 100</a><br/><span style="margin-left:20px;" class="blockindent">&amp; <a href="/search/?P=BIOL%20101" title="BIOL 101" class="bubblelink code" onclick="return showCourse(this, 'BIOL 101');">BIOL 101</a></span></td><td>INTRODUCTION TO BIOLOGY<br/><span style="margin-left:20px;" class="blockindent">and INTRODUCTION TO BIOLOGY LAB</span></td><td class="hourscol">4</td></tr> <tr class="odd"><td class="codecol"><a href="/search/?P=ECON%20C2001%20" title="ECON C2001 " class="bubblelink code" onclick="return showCourse(this, 'ECON C2001 ');">ECON C2001 </a></td><td>PRINCIPLES OF MICROECONOMICS</td><td class="hourscol">3</td></tr> <tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=ECON%20C2002" title="ECON C2002" class="bubblelink code" onclick="return showCourse(this, 'ECON C2002');">ECON C2002</a></td><td colspan="2"> PRINCIPLES OF MACROECONOMICS</td></tr> <tr class="even"><td class="codecol"><a href="/search/?P=PSYC%20C1000" title="PSYC C1000" class="bubblelink code" onclick="return showCourse(this, 'PSYC C1000');">PSYC C1000</a></td><td>INTRODUCTION TO PSYCHOLOGY</td><td class="hourscol">3</td></tr> <tr class="odd"><td class="codecol"><a href="/search/?P=SOC%20101" title="SOC 101" class="bubblelink code" onclick="return showCourse(this, 'SOC 101');">SOC 101</a></td><td>INTRODUCTION TO SOCIOLOGY</td><td class="hourscol">3</td></tr> <tr class="even"><td class="codecol"><a href="/search/?P=SOC%20270" title="SOC/PSYC 270" class="bubblelink code" onclick="return showCourse(this, 'SOC 270');">SOC/PSYC 270</a></td><td>STATISTICS FOR THE BEHAVIORAL SCIENCES</td><td class="hourscol">3-4</td></tr> <tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=STAT%20C1000" title="STAT C1000" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000');">STAT C1000</a></td><td colspan="2"> INTRODUCTION TO STATISTICS</td></tr> <tr class="odd areaheader "><td colspan="2"><span class="courselistcomment areaheader ">List A</span></td><td class="hourscol"></td></tr> <tr class="even"><td colspan="2"><span class="courselistcomment">Select 2 courses </span></td><td class="hourscol">6-7</td></tr> <tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=AJ%20111" title="AJ 111" class="bubblelink code" onclick="return showCourse(this, 'AJ 111');">AJ 111</a></div></td><td>INTRODUCTION TO ADMINISTRATION OF JUSTICE</td><td class="hourscol"></td></tr> <tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ANTH%20102" title="ANTH 102" class="bubblelink code" onclick="return showCourse(this, 'ANTH 102');">ANTH 102</a></div></td><td>CULTURAL ANTHROPOLOGY</td><td class="hourscol"></td></tr> <tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CD%20170" title="CD 170" class="bubblelink code" onclick="return showCourse(this, 'CD 170');">CD 170</a></div></td><td>CHILD GROWTH AND DEVELOPMENT</td><td class="hourscol"></td></tr> <tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=COMM%20176" title="COMM 176" class="bubblelink code" onclick="return showCourse(this, 'COMM 176');">COMM 176</a></div></td><td>INTERCULTURAL COMMUNICATION</td><td class="hourscol"></td></tr> <tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGL%20C1001" title="ENGL C1001" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1001');">ENGL C1001</a></div></td><td>CRITICAL THINKING AND WRITING</td><td class="hourscol"></td></tr> <tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HIST%20C1001" title="HIST C1001" class="bubblelink code" onclick="return showCourse(this, 'HIST C1001');">HIST C1001</a></div></td><td>UNITED STATES HISTORY TO 1877</td><td class="hourscol"></td></tr> <tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HIST%20C1002" title="HIST C1002" class="bubblelink code" onclick="return showCourse(this, 'HIST C1002');">HIST C1002</a></div></td><td>UNITED STATES HISTORY SINCE 1865</td><td class="hourscol"></td></tr> <tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PSYC%20230" title="PSYC 230" class="bubblelink code" onclick="return showCourse(this, 'PSYC 230');">PSYC 230</a></div></td><td>DEVELOPMENTAL PSYCHOLOGY</td><td class="hourscol"></td></tr> <tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PSYC%20250" title="PSYC 250" class="bubblelink code" onclick="return showCourse(this, 'PSYC 250');">PSYC 250</a></div></td><td>ABNORMAL PSYCHOLOGY</td><td class="hourscol"></td></tr> <tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%20106" title="SOC 106" class="bubblelink code" onclick="return showCourse(this, 'SOC 106');">SOC 106</a></div></td><td>RACE AND ETHNICITY</td><td class="hourscol"></td></tr> <tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%20110" title="SOC 110" class="bubblelink code" onclick="return showCourse(this, 'SOC 110');">SOC 110</a></div></td><td>CONTEMPORARY SOCIAL PROBLEMS</td><td class="hourscol"></td></tr> <tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">28-30</td></tr></tbody> </table>
+ <dl class="sc_footnotes" aria-label="Footnotes"><dt>*</dt><dd start-indent="3%"><p class="noindent">Students planning to transfer to a four-year college or university should complete courses specific to the transfer institution of choice. University requirements vary from institution to institution and are subject to change. Therefore, it is important to verify transfer major preparation and general education requirements through consultation with a counselor in either the Counseling Center or Career and Transfer Connections. See catalog <a href="/student-success-support-program/student-services-and-college-services/other-services/transfer-courses/" target="_blank">Transfer Courses Information</a> section for further information.</p></dd></dl>
+<p>Some courses within this program may require additional coursework that must be completed prior to enrollment in these courses. Please consult the individual course listings for prerequisites and any other limitations on enrollment.</p>
+<p><strong>For more information on this program, please contact:</strong></p>
+<p>Dr. Yessica Diaz Roman<br/>
+Assistant Professor of Social Work and Human Services<br/>
+<a href="mailto:yroman@swccd.edu" target="_blank">yroman@swccd.edu</a><br/>
+(619) 421-6700, ext. 5440</p></div><!--end #textcontainer -->
+
+				</main>
+			</div> <!-- end content-col -->
+		</div>
+	</div> <!-- end content-container -->
+
+	<footer id="footer">
+   <div class="wrap">
+		<a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+	</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="#print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/associate-degree-certificate-programs/swhs/swhs-adt/swhs-adt.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Theatre Technology &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Theatre Technology</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Theatre Technology</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Theatre Technology</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Associate Degree for Transfer</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Additional Information</a></li><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="10" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Theatre Technology</a></li><li><a href="#text" nav-id="11" otp-id="1" onClick="showSection('text', this);">Theatre Production Organization Career Certificate</a></li><li><a href="#text" nav-id="12" otp-id="1" onClick="showSection('text', this);">Theatre Technology Career Certificate</a></li><li><a href="#text" nav-id="13" otp-id="1" onClick="showSection('text', this);">Theatre Costume and Makeup Career Certificate</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>The Foothill College Theatre Technology program prepares theatre students for entry-level positions in professional and community theatre and for transfer to a four-year institution. A comprehensive two-year program, Theatre Technology offers the student an opportunity to explore the fundamentals of a variety of practical career opportunities.</p>
+<p>Students interested in stage management, theatre design, or the creations of sets, props, costumes, lights, sound, or makeup are able to participate in both lecture and laboratory classes and hands-on production experiences. The Theatre Arts department stages three productions each academic year and Theatre Technology students participate in the creation of technical elements for each of these productions.</p>
+<p>Foothill College maintains direct contact with many Bay Area theatre companies and will assist advanced students in obtaining internships or employment.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/theatre/" target="_blank">Theatre Arts website</a>.</p>
+<h2 headerid="1" name="text">Associate Degree for Transfer</h2>
+<p>This program also offers an Associate Degree for Transfer. Learn more and review the degree requirements on the <a href="/degrees-certificates/theatre-arts-aat/">Theatre Arts AA-T listing</a>.</p>
+<h2 headerid="2" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will be able to explore further educational or workforce experiences in technical theatre with a minimal fundamental adjustment period.</li>
+	<li>Students will be able to function effectively in a variety of roles within a collaborative technical theatre environment.</li>
+	<li>Students will develop skills for evaluating their own and others' contributions to successful outcomes in technical theatre.</li>
+</ul>
+<h2 headerid="3" name="text">Career Opportunities</h2>
+<p>The technical theatre program promotes skills in six basic fields of study and areas of employment: scene shop technician, costume shop technician, theatre electrician, properties artisan, stage management, and makeup artist. Theatre technicians can expand their opportunities by pursuing entry-level technical positions in other areas of the entertainment industry, including film, video, music, or event production.</p>
+<h2 headerid="4" name="text">Award Type(s)</h2>
+<ul>
+	<li>AA = Associate in Arts Degree</li>
+	<li>CA = Certificate of Achievement</li>
+	<li>CCC = Career Certificate [Non-Transcriptable]</li>
+</ul>
+<h2 headerid="5" name="text">Units Required</h2>
+<ul>
+	<li>Major: 36</li>
+	<li>Certificate(s): 20-36</li>
+</ul>
+<h2 headerid="6" name="text">Additional Information</h2>
+<p><strong>Note:</strong> Students are encouraged to create and maintain a technical portfolio during their classes.</p>
+<h2 headerid="7" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (36 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificates. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW57808274 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW57808274">Refer to the </span></span><a class="Hyperlink SCXW57808274 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW57808274"><span class="BCX4 SCXW57808274 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW57808274">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW57808274 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW57808274" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW57808274 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW57808274"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="8" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%201" title="THTR 1" class="bubblelink code" onclick="return showCourse(this, 'THTR 1');">THTR 1</a></td><td>INTRODUCTION TO THEATRE</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=THTR%208" title="THTR 8" class="bubblelink code" onclick="return showCourse(this, 'THTR 8');">THTR 8</a></td><td colspan="2"> MULTICULTURAL THEATRE ARTS IN MODERN AMERICA</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=THTR%2020A" title="THTR 20A" class="bubblelink code" onclick="return showCourse(this, 'THTR 20A');">THTR 20A</a></td><td>ACTING I</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2021A" title="THTR 21A" class="bubblelink code" onclick="return showCourse(this, 'THTR 21A');">THTR 21A</a></td><td>SCENERY &amp; PROPERTY CONSTRUCTION</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=THTR%2025" title="THTR 25" class="bubblelink code" onclick="return showCourse(this, 'THTR 25');">THTR 25</a></td><td>INTRODUCTION TO FASHION &amp; COSTUME CONSTRUCTION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2042" title="THTR 42" class="bubblelink code" onclick="return showCourse(this, 'THTR 42');">THTR 42</a></td><td>INTRODUCTION TO THEATRE DESIGN</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=THTR%2045A" title="THTR 45A" class="bubblelink code" onclick="return showCourse(this, 'THTR 45A');">THTR 45A</a></td><td>TECHNICAL THEATRE IN PRODUCTION I</td><td class="hourscol">4</td></tr>
+<tr class="odd areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select 12 units from the following:</span></td><td class="hourscol">12</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2021B" title="THTR 21B" class="bubblelink code" onclick="return showCourse(this, 'THTR 21B');">THTR 21B</a></div></td><td>INTERMEDIATE SCENERY &amp; PROPERTY CONSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2021C" title="THTR 21C" class="bubblelink code" onclick="return showCourse(this, 'THTR 21C');">THTR 21C</a></div></td><td>ADVANCED SCENERY &amp; PROPERTIES CONSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2025B" title="THTR 25B" class="bubblelink code" onclick="return showCourse(this, 'THTR 25B');">THTR 25B</a></div></td><td>FASHION &amp; COSTUME CONSTRUCTION II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2027" title="THTR 27" class="bubblelink code" onclick="return showCourse(this, 'THTR 27');">THTR 27</a></div></td><td>LIGHTING DESIGN &amp; TECHNOLOGY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2031" title="THTR 31" class="bubblelink code" onclick="return showCourse(this, 'THTR 31');">THTR 31</a></div></td><td>MANAGEMENT FOR THE THEATRE &amp; STAGE</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2040A" title="THTR 40A" class="bubblelink code" onclick="return showCourse(this, 'THTR 40A');">THTR 40A</a></div></td><td>BASIC THEATRICAL MAKEUP</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2040B" title="THTR 40B" class="bubblelink code" onclick="return showCourse(this, 'THTR 40B');">THTR 40B</a></div></td><td>THEATRICAL MAKEUP FOR PRODUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2043A" title="THTR 43A" class="bubblelink code" onclick="return showCourse(this, 'THTR 43A');">THTR 43A</a></div></td><td>SCRIPT ANALYSIS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2045B" title="THTR 45B" class="bubblelink code" onclick="return showCourse(this, 'THTR 45B');">THTR 45B</a></div></td><td>TECHNICAL THEATRE IN PRODUCTION II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2045E" title="THTR 45E" class="bubblelink code" onclick="return showCourse(this, 'THTR 45E');">THTR 45E</a></div></td><td>TECHNICAL THEATRE MANAGEMENT IN PRODUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2051A" title="MTEC 51A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 51A');">MTEC 51A</a></div></td><td>STUDIO RECORDING I</td><td class="hourscol"></td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=MTEC%2057A" title="MTEC 57A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57A');">MTEC 57A</a></div></td><td colspan="2"> SOUND DESIGN FOR FILM &amp; VIDEO</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">36</td></tr></tbody>
+</table>
+
+<h2 headerid="9" name="text">Certificate Requirements</h2>
+<h3 headerid="10" name="text">Certificate of Achievement in Theatre Technology</h3>
+<ul>
+	<li>Units: 36</li>
+</ul>
+<p>The certificate of achievement is awarded upon completion of the core and support courses. General education courses are not required.</p>
+<h3 headerid="11" name="text">Theatre Production Organization Career Certificate</h3>
+<ul>
+	<li>Units: 22 [Non-Transcriptable]</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=THTR%2021A" title="THTR 21A" class="bubblelink code" onclick="return showCourse(this, 'THTR 21A');">THTR 21A</a></td><td>SCENERY &amp; PROPERTY CONSTRUCTION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2031" title="THTR 31" class="bubblelink code" onclick="return showCourse(this, 'THTR 31');">THTR 31</a></td><td>MANAGEMENT FOR THE THEATRE &amp; STAGE</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=THTR%2042" title="THTR 42" class="bubblelink code" onclick="return showCourse(this, 'THTR 42');">THTR 42</a></td><td>INTRODUCTION TO THEATRE DESIGN</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2045A" title="THTR 45A" class="bubblelink code" onclick="return showCourse(this, 'THTR 45A');">THTR 45A</a></td><td>TECHNICAL THEATRE IN PRODUCTION I</td><td class="hourscol">4</td></tr>
+<tr class="even lastrow"><td class="codecol"><a href="/search/?P=THTR%2045E" title="THTR 45E" class="bubblelink code" onclick="return showCourse(this, 'THTR 45E');">THTR 45E</a></td><td>TECHNICAL THEATRE MANAGEMENT IN PRODUCTION</td><td class="hourscol">6</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">22</td></tr></tbody>
+</table>
+
+<h3 headerid="12" name="text">Theatre Technology Career Certificate</h3>
+<ul>
+	<li>Units: 20-22 [Non-Transcriptable]</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=THTR%2021A" title="THTR 21A" class="bubblelink code" onclick="return showCourse(this, 'THTR 21A');">THTR 21A</a></td><td>SCENERY &amp; PROPERTY CONSTRUCTION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2042" title="THTR 42" class="bubblelink code" onclick="return showCourse(this, 'THTR 42');">THTR 42</a></td><td>INTRODUCTION TO THEATRE DESIGN</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=THTR%2045A" title="THTR 45A" class="bubblelink code" onclick="return showCourse(this, 'THTR 45A');">THTR 45A</a></td><td>TECHNICAL THEATRE IN PRODUCTION I</td><td class="hourscol">4-6</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=THTR%2045E" title="THTR 45E" class="bubblelink code" onclick="return showCourse(this, 'THTR 45E');">THTR 45E</a></td><td colspan="2"> TECHNICAL THEATRE MANAGEMENT IN PRODUCTION</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">And eight units from the following:</span></td><td class="hourscol">8</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2051A" title="MTEC 51A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 51A');">MTEC 51A</a></div></td><td>STUDIO RECORDING I</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=MTEC%2057A" title="MTEC 57A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57A');">MTEC 57A</a></div></td><td colspan="2"> SOUND DESIGN FOR FILM &amp; VIDEO</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2025" title="THTR 25" class="bubblelink code" onclick="return showCourse(this, 'THTR 25');">THTR 25</a></div></td><td>INTRODUCTION TO FASHION &amp; COSTUME CONSTRUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2027" title="THTR 27" class="bubblelink code" onclick="return showCourse(this, 'THTR 27');">THTR 27</a></div></td><td>LIGHTING DESIGN &amp; TECHNOLOGY</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=THTR%2040A" title="THTR 40A" class="bubblelink code" onclick="return showCourse(this, 'THTR 40A');">THTR 40A</a></div></td><td>BASIC THEATRICAL MAKEUP</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">20-22</td></tr></tbody>
+</table>
+
+<h3 headerid="13" name="text">Theatre Costume and Makeup Career Certificate</h3>
+<ul>
+	<li>
+	<p>Units: 20-22 [Non-Transcriptable]</p>
+	</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=THTR%2021A" title="THTR 21A" class="bubblelink code" onclick="return showCourse(this, 'THTR 21A');">THTR 21A</a></td><td>SCENERY &amp; PROPERTY CONSTRUCTION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2025" title="THTR 25" class="bubblelink code" onclick="return showCourse(this, 'THTR 25');">THTR 25</a></td><td>INTRODUCTION TO FASHION &amp; COSTUME CONSTRUCTION</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=THTR%2025B" title="THTR 25B" class="bubblelink code" onclick="return showCourse(this, 'THTR 25B');">THTR 25B</a></td><td>FASHION &amp; COSTUME CONSTRUCTION II</td><td class="hourscol">4</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=THTR%2040B" title="THTR 40B" class="bubblelink code" onclick="return showCourse(this, 'THTR 40B');">THTR 40B</a></td><td colspan="2"> THEATRICAL MAKEUP FOR PRODUCTION</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=THTR%2040A" title="THTR 40A" class="bubblelink code" onclick="return showCourse(this, 'THTR 40A');">THTR 40A</a></td><td>BASIC THEATRICAL MAKEUP</td><td class="hourscol">4</td></tr>
+<tr class="even lastrow"><td class="codecol"><a href="/search/?P=THTR%2045A" title="THTR 45A" class="bubblelink code" onclick="return showCourse(this, 'THTR 45A');">THTR 45A</a></td><td>TECHNICAL THEATRE IN PRODUCTION I</td><td class="hourscol">4-6</td></tr>
+<tr class="orclass even lastrow"><td class="codecol orclass">or <a href="/search/?P=THTR%2045E" title="THTR 45E" class="bubblelink code" onclick="return showCourse(this, 'THTR 45E');">THTR 45E</a></td><td colspan="2"> TECHNICAL THEATRE MANAGEMENT IN PRODUCTION</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">20-22</td></tr></tbody>
+</table>
+</div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/theatre-technology/theatre-technology.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Environmental Horticulture and Design &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Environmental Horticulture and Design</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Environmental Horticulture and Design</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Environmental Horticulture and Design</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Additional Information</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Environmental Horticulture and Design</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>Environmental Horticulture and Design is a broad field encompassing the functional, aesthetic, and environmentally sound creation and care of our landscapes. Students learn to combine principles of environmental design, construction, and maintenance practices for urban, rural, and natural landscapes. The green industry is one of the largest employers in the United States.</p>
+<p>The Environmental Horticulture and Design department offers an Associate in Science degree and a Certificate of Achievement. Students may also take courses in preparation for transfer to four-year institutions where they may continue their studies in horticulture, landscape architecture, and other related disciplines. We also encourage people currently working in the field to attend classes to supplement or update their knowledge and to work toward certification in the field. Short courses from two to four weeks are available for the homeowner or the landscape professional.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/horticulture/" target="_blank">Environmental Horticulture and Design website</a>.</p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will be able to demonstrate skills necessary to design residential landscapes.</li>
+	<li>Students will be able to identify plant material.</li>
+</ul>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p>Examples of career opportunities include: arboriculture, environmental management, historic garden and estate management, horticultural consulting and fine gardening, horticultural therapy, interiorscaping, landscape construction, landscape design, and park and golf course management.</p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>AS = Associate in Science Degree</li>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Major: 64</li>
+	<li>Certificate(s): 64</li>
+</ul>
+<h2 headerid="5" name="text">Additional Information</h2>
+<p><strong>Note:</strong> Partial or full general education waivers may be possible for people possessing an existing degree from an accredited institution or having existing college credits.</p>
+<h2 headerid="6" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (64 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificate. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW57808274 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW57808274">Refer to the </span></span><a class="Hyperlink SCXW57808274 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW57808274"><span class="BCX4 SCXW57808274 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW57808274">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW57808274 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW57808274" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW57808274 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW57808274"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="7" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=HORT%2010" title="HORT 10" class="bubblelink code" onclick="return showCourse(this, 'HORT 10');">HORT 10</a></td><td>ENVIRONMENTAL HORTICULTURE &amp; THE URBAN LANDSCAPE</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=HORT%2015" title="HORT 15" class="bubblelink code" onclick="return showCourse(this, 'HORT 15');">HORT 15</a></td><td>ORIENTATION TO ENVIRONMENTAL HORTICULTURE</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=HORT%2021" title="HORT 21" class="bubblelink code" onclick="return showCourse(this, 'HORT 21');">HORT 21</a></td><td>PLANT MATERIALS I</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=HORT%2022" title="HORT 22" class="bubblelink code" onclick="return showCourse(this, 'HORT 22');">HORT 22</a></td><td>PLANT MATERIALS II</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=HORT%2030" title="HORT 30" class="bubblelink code" onclick="return showCourse(this, 'HORT 30');">HORT 30</a></td><td>HORTICULTURAL PRACTICES: SOILS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=HORT%2040" title="HORT 40" class="bubblelink code" onclick="return showCourse(this, 'HORT 40');">HORT 40</a></td><td>LANDSCAPE DESIGN: GRAPHIC COMMUNICATION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=HORT%2052C" title="HORT 52C" class="bubblelink code" onclick="return showCourse(this, 'HORT 52C');">HORT 52C</a></td><td>HORTICULTURE PRACTICES: PLANT INSTALLATION &amp; MAINTENANCE</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=HORT%2054A" title="HORT 54A" class="bubblelink code" onclick="return showCourse(this, 'HORT 54A');">HORT 54A</a></td><td>LANDSCAPE CONSTRUCTION: GENERAL PRACTICES</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=HORT%2054B" title="HORT 54B" class="bubblelink code" onclick="return showCourse(this, 'HORT 54B');">HORT 54B</a></td><td>LANDSCAPE CONSTRUCTION: TECHNICAL PRACTICES</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=HORT%2054C" title="HORT 54C" class="bubblelink code" onclick="return showCourse(this, 'HORT 54C');">HORT 54C</a></td><td>LANDSCAPE CONSTRUCTION: IRRIGATION PRACTICES</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=HORT%2060B" title="HORT 60B" class="bubblelink code" onclick="return showCourse(this, 'HORT 60B');">HORT 60B</a></td><td>LANDSCAPE DESIGN: THEORY</td><td class="hourscol">3</td></tr>
+<tr class="even areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Plant Material Specialization</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select at least two units from the following:</span></td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2023" title="HORT 23" class="bubblelink code" onclick="return showCourse(this, 'HORT 23');">HORT 23</a></div></td><td>PLANT MATERIALS: CALIFORNIA NATIVE PLANTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2024" title="HORT 24" class="bubblelink code" onclick="return showCourse(this, 'HORT 24');">HORT 24</a></div></td><td>PLANT MATERIALS: GROUND COVERS &amp; VINES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2026" title="HORT 26" class="bubblelink code" onclick="return showCourse(this, 'HORT 26');">HORT 26</a></div></td><td>PLANT MATERIALS: PERENNIALS &amp; ANNUALS</td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Plant Production Specialization</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select at least eight units from the following:</span></td><td class="hourscol">8</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2031" title="HORT 31" class="bubblelink code" onclick="return showCourse(this, 'HORT 31');">HORT 31</a></div></td><td>HORTICULTURAL PRACTICES: PLANT PROPAGATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2080A" title="HORT 80A" class="bubblelink code" onclick="return showCourse(this, 'HORT 80A');">HORT 80A</a></div></td><td>ENVIRONMENTAL HORTICULTURE FALL SKILLS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2080B" title="HORT 80B" class="bubblelink code" onclick="return showCourse(this, 'HORT 80B');">HORT 80B</a></div></td><td>ENVIRONMENTAL HORTICULTURE WINTER SKILLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2080C" title="HORT 80C" class="bubblelink code" onclick="return showCourse(this, 'HORT 80C');">HORT 80C</a></div></td><td>ENVIRONMENTAL HORTICULTURE SPRING SKILLS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2080D" title="HORT 80D" class="bubblelink code" onclick="return showCourse(this, 'HORT 80D');">HORT 80D</a></div></td><td>ENVIRONMENTAL HORTICULTURE SUMMER SKILLS</td><td class="hourscol"></td></tr>
+<tr class="odd areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Horticultural Electives</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select at least 14 units from the following:</span></td><td class="hourscol">14</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2045" title="HORT 45" class="bubblelink code" onclick="return showCourse(this, 'HORT 45');">HORT 45</a></div></td><td>LANDSCAPE DESIGN: 2-D COMPUTER APPLICATIONS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2052E" title="HORT 52E" class="bubblelink code" onclick="return showCourse(this, 'HORT 52E');">HORT 52E</a></div></td><td>HORTICULTURAL PRACTICES: GREENHOUSE &amp; NURSERY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2052G" title="HORT 52G" class="bubblelink code" onclick="return showCourse(this, 'HORT 52G');">HORT 52G</a></div></td><td>HORTICULTURAL PRACTICES: TURFGRASS MANAGEMENT</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2052H" title="HORT 52H" class="bubblelink code" onclick="return showCourse(this, 'HORT 52H');">HORT 52H</a></div></td><td>HORTICULTURE PRACTICES: INTEGRATED PEST MANAGEMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2052L" title="HORT 52L" class="bubblelink code" onclick="return showCourse(this, 'HORT 52L');">HORT 52L</a></div></td><td>HORTICULTURAL PRACTICES: DISEASE IDENTIFICATION &amp; PATHOLOGY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2055A" title="HORT 55A" class="bubblelink code" onclick="return showCourse(this, 'HORT 55A');">HORT 55A</a></div></td><td>GREEN INDUSTRY MANAGEMENT: BUSINESS PRACTICES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2060C" title="HORT 60C" class="bubblelink code" onclick="return showCourse(this, 'HORT 60C');">HORT 60C</a></div></td><td>LANDSCAPE DESIGN: IRRIGATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2060D" title="HORT 60D" class="bubblelink code" onclick="return showCourse(this, 'HORT 60D');">HORT 60D</a></div></td><td>LANDSCAPE DESIGN: PLANTING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2060F" title="HORT 60F" class="bubblelink code" onclick="return showCourse(this, 'HORT 60F');">HORT 60F</a></div></td><td>LANDSCAPE DESIGN: PROCESS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2060G" title="HORT 60G" class="bubblelink code" onclick="return showCourse(this, 'HORT 60G');">HORT 60G</a></div></td><td>LANDSCAPE DESIGN: 3-D COMPUTER APPLICATIONS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2060J" title="HORT 60J" class="bubblelink code" onclick="return showCourse(this, 'HORT 60J');">HORT 60J</a></div></td><td>SKETCHUP FOR LANDSCAPE DESIGNERS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SPAN%20110" title="SPAN 110" class="bubblelink code" onclick="return showCourse(this, 'SPAN 110');">SPAN 110</a></div></td><td>ELEMENTARY SPANISH CONVERSATION I</td><td class="hourscol"></td></tr>
+<tr class="odd areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Short Course Specialization</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select at least three units from the following:</span></td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090D" title="HORT 90D" class="bubblelink code" onclick="return showCourse(this, 'HORT 90D');">HORT 90D</a></div></td><td>HERBS: IDENTIFICATION, USE &amp; FOLKLORE</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090E" title="HORT 90E" class="bubblelink code" onclick="return showCourse(this, 'HORT 90E');">HORT 90E</a></div></td><td>HORTICULTURAL &amp; LANDSCAPE PHOTOGRAPHY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090F" title="HORT 90F" class="bubblelink code" onclick="return showCourse(this, 'HORT 90F');">HORT 90F</a></div></td><td>LANDSCAPE DESIGN: BASIC PRINCIPLES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090G" title="HORT 90G" class="bubblelink code" onclick="return showCourse(this, 'HORT 90G');">HORT 90G</a></div></td><td>LANDSCAPE DESIGN FORUM</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090H" title="HORT 90H" class="bubblelink code" onclick="return showCourse(this, 'HORT 90H');">HORT 90H</a></div></td><td>LANDSCAPE LIGHTING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090K" title="HORT 90K" class="bubblelink code" onclick="return showCourse(this, 'HORT 90K');">HORT 90K</a></div></td><td>LANDSCAPING WITH EDIBLES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090L" title="HORT 90L" class="bubblelink code" onclick="return showCourse(this, 'HORT 90L');">HORT 90L</a></div></td><td>PLANT PROPAGATION: BASIC SKILLS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090P" title="HORT 90P" class="bubblelink code" onclick="return showCourse(this, 'HORT 90P');">HORT 90P</a></div></td><td>PRUNING: BASIC SKILLS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090Q" title="HORT 90Q" class="bubblelink code" onclick="return showCourse(this, 'HORT 90Q');">HORT 90Q</a></div></td><td>RESIDENTIAL IRRIGATION SYSTEMS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090U" title="HORT 90U" class="bubblelink code" onclick="return showCourse(this, 'HORT 90U');">HORT 90U</a></div></td><td>LANDSCAPE DESIGN: PERSPECTIVE SKETCHING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090V" title="HORT 90V" class="bubblelink code" onclick="return showCourse(this, 'HORT 90V');">HORT 90V</a></div></td><td>SUSTAINABLE ORGANIC GARDENING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090X" title="HORT 90X" class="bubblelink code" onclick="return showCourse(this, 'HORT 90X');">HORT 90X</a></div></td><td>WATER CONSERVATION IN LANDSCAPE DESIGN</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2090Y" title="HORT 90Y" class="bubblelink code" onclick="return showCourse(this, 'HORT 90Y');">HORT 90Y</a></div></td><td>CACTI &amp; SUCCULENTS</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HORT%2091A" title="HORT 91A" class="bubblelink code" onclick="return showCourse(this, 'HORT 91A');">HORT 91A</a></div></td><td>COMPOSTING THEORY &amp; TECHNIQUES</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">64</td></tr></tbody>
+</table>
+
+<h2 headerid="8" name="text">Certificate Requirements</h2>
+<h3 headerid="9" name="text">Certificate of Achievement in Environmental Horticulture and Design</h3>
+<ul>
+	<li>Units: 64</li>
+</ul>
+<p>The certificate of achievement is awarded upon completion of the core and support courses. General education courses are not required.</p></div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/environmental-horticulture-design/environmental-horticulture-design.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

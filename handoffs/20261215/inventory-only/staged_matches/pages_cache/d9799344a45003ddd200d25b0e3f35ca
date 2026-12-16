@@ -1,0 +1,1128 @@
+<!DOCTYPE HTML><html lang="en">
+   <head><!-- <ouc:editor wysiwyg="no"/> -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
+<!--<link href="/current/_resources/css/skyline-bootstrap.css" rel="stylesheet" />
+<link href="/current/_resources/css/skyline-theme.css" rel="stylesheet" />-->
+
+<link rel="stylesheet" href="/current/_resources/css/oustyles.css" />
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+<link href="/current/_resources/css/catalog.css" rel="stylesheet" />
+<!--<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">-->
+<link href="https://virtual.skylinecollege.edu/dist/css/skyline-2017.css" rel="stylesheet">      <title>Interdisciplinary Studies: Social and Behavioral Sciences AA Degree Program</title>
+   </head>
+   <body class="page "><a href="#MainContent" class="sr-only sr-only-focusable">Skip to Program Overview</a><a href="#MainCatalogNavigation" class="sr-only sr-only-focusable">Skip to Catalog navigation</a>
+      <!-- 5.3.22 VisionPoint Marketing, Skyline Campaign Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ2QJBK"
+																									   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+<!-- Google tag (gtag.js) tested 8/22 HF -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-P6D6F18Z2H"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'G-P6D6F18Z2H');
+</script>
+<!-- end gtag setup HF  -->
+
+
+<link href="https://skylinecollege.edu/dist/css/header2024.css" rel="stylesheet">
+
+<style>
+
+	.nav-link.sky-link.dropdown-toggle.mainSiteNav::after {
+		display: none;
+	}
+
+	.nav-item {
+		align-content:center;
+	}
+
+	#toolsDropdown {
+		font-weight: bold;
+	}
+
+	.navbar-light .navbar-nav .nav-link {
+		color: rgba(0,0,0,.55);
+	}
+
+	.nav-item a span.nav-subtitle {
+		font-size: 14px;
+		margin-right: 1.5em;
+	}
+
+	.nav-title {
+		display: block;
+		color: black;
+		font-size: 1.5em;
+		font-weight: bold;
+		line-height: 1em;
+		margin-bottom: 5px;
+	}
+
+	.dropdown-menu.red a {
+		padding: 10px;
+		background: #fdfdfd;
+	}
+
+	.red {
+		border: #f8f9fa;
+	}
+
+	@media (min-width: 992px) {
+
+		button.search-submit {
+			height: 1.7em;
+		}
+
+		.red {
+			padding: 1em;
+			background-color: #fdfdfd;
+			border-left: solid 10px #f03d3a !important;
+			font-size: 1.3em;
+		}
+	}
+
+
+</style>
+
+<div class="container-fluid">
+	<nav id="main-nav" class="navbar navbar-expand-lg navbar-light bg-light navbar-right" role="navigation" aria-labelledby="main-nav-title" >
+		<div class="container-fluid" style="width:100vw;">
+			<a class="navbar-brand" href="https://skylinecollege.edu">
+				<img class="d-inline-block align-top mt-0 mb-1 ml-2"
+					 src="https://skylinecollege.edu/images/skyline-logo-1.svg" width="150"
+					 alt="Skyline College Logo">
+				<span id="main-nav-title" class="sr-only">Skyline College</span>
+			</a>
+			<button class="navbar-toggler collapsed" type="button" data-toggle="collapse"
+					data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+					aria-label="Toggle navigation">
+				<span class="icon-bar top-bar"></span>
+				<span class="icon-bar middle-bar"></span>
+				<span class="icon-bar bottom-bar"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarSupportedContent">
+				<ul class="navbar-nav sky-nav">
+					<li class="nav-item dropdown">
+						<a class="nav-link sky-link dropdown-toggle mainSiteNav" href="#" data-toggle="dropdown" aria-haspopup="true"
+						   aria-expanded="false"><span class="nav-title">PLAN&nbsp;→
+							</span> <span class="nav-subtitle">Classes &amp;
+							Programs</span></a>
+						<div class="dropdown-menu red" >
+							<a class="dropdown-item"
+							   href="https://smccd.my.salesforce-sites.com/SMCCDRFI/apex/ERx_Forms__PageMaker?pageid=RFI_Skyline_College&amp;Brand=Skyline&amp;LeadID=&amp;smccdCampaign=">Request
+								Information </a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/aboutskyline">About
+								Skyline College</a>
+							<a class="dropdown-item"
+							   href="https://skylinecollege.edu/academics/academiccalendar.php">Academic
+								Calendar</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/catalogschedule/">Course
+								Catalog &amp; Schedule</a>
+							<a class="dropdown-item"
+							   href="https://skylinecollege.edu/academics/degreescertificates.php">Degrees &amp; Certificates</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/outreach/highschoolstudents.php">High School
+								Students</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/international/">International Students</a><a class="dropdown-item" href="https://skylinecollege.edu/maps">Map of Campus |
+							Transit &amp; Parking</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/outreach">Outreach:
+								Discover Skyline College</a>
+						</div>
+					</li>
+					<li class="nav-item dropdown">
+						<a class="nav-link sky-link dropdown-toggle mainSiteNav" href="#" data-toggle="dropdown" aria-haspopup="true"
+						   aria-expanded="false">
+							<span class="nav-title">START&nbsp;→</span> <span class="nav-subtitle">Admissions &amp;
+							Aid</span></a>
+						<div class="dropdown-menu red" >
+							<a class="dropdown-item" href="https://skylinecollege.edu/apply">Apply and
+								Enroll</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/counseling/">Academic
+								Counseling</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/admissions">Admissions
+								&amp; Records</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/placement">Assessment</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/financialaid">Financial
+								Aid &amp; Scholarships</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/onlineeducation">Online Education</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/fees">Payment &amp;
+								Fees</a>
+							<a class="dropdown-item"
+							   href="http://smccd.edu/transcript/request.php">Transcripts</a>
+						</div>
+					</li>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link sky-link dropdown-toggle mainSiteNav" href="#" data-toggle="dropdown" aria-haspopup="true"
+						   aria-expanded="false"><span class="nav-title">SUCCEED&nbsp;→</span> <span class="nav-subtitle">Community &amp;
+							Support</span></a>
+						<div class="dropdown-menu red" >
+							<a class="dropdown-item"
+							   href="https://www.skylinecollegeathletics.com">Athletics</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/studentresources/basicneeds.php">Basic Needs</a>
+							<a class="dropdown-item" href="https://events.skylinecollege.edu/">Campus Events
+								&amp; Workshops</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/careerservices">Career
+								Services</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/centerforstudentlife">Clubs, Groups
+								&amp; Programs</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/healthandwellness">Health &amp; Wellness</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/studentresources">Student
+								Resources &amp; Support</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/learningcenter">Learning
+								Center &amp; Tutoring</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/library">Library</a>
+							<a class="dropdown-item" href="https://skylinecollege.edu/transfercenter">Transfer
+								Center</a>
+						</div>
+					</li>
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle btn-light mainSiteNav" id="StudentTools" href="#" role="button" data-toggle="dropdown"
+						   aria-haspopup="true" aria-expanded="false">
+							<span class="d-lg-none"><i class="fa fa-users fa-lg"></i>&nbsp;&nbsp;</span>
+							Login
+							<span class="sr-only">to SMCCD Accounts</span>
+						</a>
+						<div class="dropdown-menu" >
+							<a class="dropdown-item" href="https://smccd.onelogin.com/portal">OneLogin</a>
+							<a class="dropdown-item" href="https://smccd.instructure.com">Canvas</a>
+							<a class="dropdown-item" href="http://mail.my.smccd.edu/">Student Email</a>
+							<a class="dropdown-item" href="https://jobs.skylinecollege.edu">Student Job	Board</a>
+							<a class="dropdown-item" href="https://websmart.smccd.edu/">WebSMART</a>
+							<a class="dropdown-item" href="https://webschedule.smccd.edu/">WebSchedule</a>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link btn-light" href="https://smccd.my.salesforce-sites.com/SMCCDRFI/apex/ERx_Forms__PageMaker?pageid=RFI_Skyline_College&Brand=Skyline&LeadID=&smccdCampaign=">
+							<i class="fa fa-info-circle fa-lg"></i><span>&nbsp;&nbsp;Request Info</span><span class="sr-only"> Request Information</span>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link btn-light mainSiteNav" href="http://skylinecollege.edu/search/azindex">
+							<i class="fas fa-sort-alpha-down fa-lg"></i><span class="sr-only"> A to Z Site Index</span><span class="d-lg-none">&nbsp;&nbsp;A to Z Site Index</span>
+						</a>
+					</li>
+					<li class="nav-item" id="nav-search">
+						<button id="search-icon" class="nav-link mainSiteNav" style="background:none; border:none;"  onclick="focusSearch()" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-lg fa-search" aria-hidden="true" style="transform: rotate(95deg);"></i><span class="d-lg-none">&nbsp;&nbsp;Search Website</span></button>
+						<ul class="dropdown-menu red" style="left:80%; right:0%;">
+							<li style="white-space:nowrap;">
+							<form class="dropdown-item searchbar" method="get" action="//search.skylinecollege.edu/s/search.html">
+								<label for="home-search" class="sr-only">Search Skyline College</label>
+								<div class="input-group" style="width:100%;">
+									<input type="hidden" name="collection" value="smccd~sp-skyline-search"  id="home_search" />
+									<input type="hidden" name="profile" value="_default" />
+									<input type="search" name="query" id="home-search" class="form-control" autocomplete="off" required />
+									<button type="submit" class="search-submit"><i class="fa fa-lg fa-search" aria-hidden="true" style="transform: rotate(95deg); color:rgba(0, 0, 0, 0.6);"></i><span class="sr-only">Search Website</span></button>
+								</div>
+							</form>
+</li>
+</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+</div>
+
+
+<script async="" src="https://tag.simpli.fi/sifitag/dd2e19d0-ac74-0135-c6f7-06a9ed4ca31b"></script>
+<div id="emergency" style="background-color: #fff; padding-top: 0px;" data-smccd-emergency="" data-site-location="skyline" data-url="https://emergency.smccd.info/wp-json/wp/v2/" data-style="alert" data-post-type="[&quot;notifications&quot;]"></div>
+<div id="announcements" style="background-color: #fff; padding-top: 0px;" data-smccd-notifications="" data-site-location="skyline" data-url="https://smccd.college.technology/wp-json/wp/v2/" data-style="alert" data-post-type="[&quot;notifications&quot;]"></div>
+
+
+<!-- begin catalog navigation -->
+<!-- temporary CSS while figuring out template: HF 5.8.23 -->
+<style>
+	nav#MainCatalogNavigation ul {
+		flex-flow: row wrap; 
+		gap: 0.8em;
+	}
+
+	#submenu-enrollment, #submenu-regulations, #submenu-students {
+		position:absolute;
+		z-index:1500;
+	}
+
+
+	@media (max-width:770px) {
+		nav#MainCatalogNavigation ul {
+			flex-flow: column wrap; 
+			gap: 0.1em;
+		}
+		#submenu-enrollment, #submenu-regulations, #submenu-students {
+			position:initial;
+		}
+
+	}
+</style>
+<header class="nav-catalog-main nav-catalog-main-theme-info">
+	<div class="container">
+		<div class="navbar-header">
+			<button aria-controls="MainCatalogNavigation" aria-expanded="false" class="collapsed navbar-toggle" data-target="#MainCatalogNavigation" data-toggle="collapse" type="button"> <span class="sr-only">Toggle navigation</span> <span class="fa fa-bars" aria-hidden="true"></span></button>
+		</div>
+		<nav class="collapse navbar-collapse" id="MainCatalogNavigation">
+			<ul class="nav navbar-nav navbar-horizontal-lg" style="display: flex; flex-flow: row wrap; gap: 0.8em;">
+
+				<li class="dropdown">
+					<a href="/current/" class=""><span class="smc-college-name">Catalog</span> <span class="smc-catalog-year-full"><i class="fa fa-home" aria-hidden="true"></i></span></a>
+				</li>
+
+				<li class="dropdown"> <a href="#" rel="nofollow" class="dropdown-toggle" data-toggle="dropdown" aria-controls="submenu-enrollment">Overview <i class="fa fa-chevron-down accordion_fa" aria-hidden="true"></i></a>
+					<ul class="dropdown-menu" id="submenu-enrollment">
+						<li class="smc-navbar-item">General Information</li>
+						<li><a href="/current/about/">About Skyline College</a></li>
+						<li><a href="/current/about/importantdates.php">Academic Calendar</a></li>
+						<li class="smc-navbar-item">Enrollment</li>
+						<li><a href="/current/enrollment">Steps to Enrollment</a></li>
+						<li><a href="/current/enrollment/registration.php">Class Registration</a></li>
+						<li><a href="/current/feesandrefunds">Fees/Refund Policy</a></li>
+						<li class="smc-navbar-item">Student Rights &amp; Resources</li>
+						<li><a href="/current/rights-responsibilities/">Rights &amp; Responsibilities</a></li>
+						<li><a href="/current/studentresources/">Student Resources</a></li>
+						<li class="smc-navbar-item">College Personnel</li>
+						<li><a href="/current/faculty">Administration</a></li>
+						<li><a href="/current/faculty/facultylist.php">Faculty</a></li>
+					</ul>
+				</li>
+				<li class="dropdown"> <a href="#" rel="nofollow" class="dropdown-toggle" data-toggle="dropdown" aria-controls="submenu-regulations">Transfer Planning <i class="fa fa-chevron-down accordion_fa" aria-hidden="true"></i></a>
+					<ul class="dropdown-menu" id="submenu-regulations">
+						<li><a href="/current/transferplanning">Path to Transfer</a></li>
+						<li><a href="/current/transferplanning">Course ID Numbers (C-ID)</a></li>
+						<li><a href="/current/cal-getc">Cal-GETC</a></li>
+						<li><a href="/current/uc-csu-transfer">UC Transfer Courses</a></li>
+						<li><a href="/current/uc-csu-transfer/csu_transfer_list.php">CSU Transfer Courses</a></li>
+					</ul>
+				</li>
+				<li class="dropdown"> <a href="#" rel="nofollow" class="dropdown-toggle" data-toggle="dropdown" aria-controls="submenu-courses">Course Information <i class="fa fa-chevron-down accordion_fa" aria-hidden="true"></i></a>
+					<ul class="dropdown-menu" id="submenu-courses">
+				<li class="dropdown"><a href="/current/courses/" class="menu-item nav-page-courses">Course Descriptions</a></li>
+						<li><a href="/current/credit-for-prior-learning">Credit for Prior Learning: AP/IB/CLEP</a></li>
+						<li><a href="/current/enrollment/placement.php">Assessment &amp; Placement</a></li>
+					</ul>
+				</li>
+				<li class="dropdown"> <a href="#" rel="nofollow" class="dropdown-toggle" data-toggle="dropdown" aria-controls="submenu-degrees">Degrees &amp; Certificates <i class="fa fa-chevron-down accordion_fa" aria-hidden="true"></i></a>
+					<ul class="dropdown-menu" id="submenu-degrees">
+				<li class="dropdown"><a href="/current/programs/" class="menu-item nav-page-programs">Degrees &amp; Certificates</a></li>
+						<li><a href="/current/programs-overview/">Programs of Study Overview</a></li>
+						<li><a href="/current/programs-overview/associatestable.php">Associate Degree Requirements</a></li>
+						<li><a href="/current/programs-overview/certificates.php">Certificate Requirements</a></li>
+					</ul>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</header>
+<!-- /end catalog navigation --><!-- Breadcrumbs --><div class="section-breadcrumbs smc-catalog-section-breadcrumbs" role="navigation">
+         <div class="container smc-breadcrumb-container">
+            <div class="breadcrumb-wrapper smc-catalog-breadcrumb-wrapper">
+               <nav>
+                  <p id="breadcrumblabel" class="smc-label-breadcrumb smc-catalog-label-breadcrumb sr-only">You are here:</p>
+                  <ol class="breadcrumb smc-breadcrumb" aria-labelledby="breadcrumblabel">
+                     <li class="breadcrumb-item"><a href="//www.skylinecollege.edu/">Skyline College</a></li>
+                     <li class="breadcrumb-item"><a href="/current/">Catalog 2026 - 2027</a></li>
+                     <li class="breadcrumb-item"><a href="/current/programs/">Programs of Study</a></li>
+                     <li>Interdisciplinary Studies: Social and Behavioral Sciences: AA Degree Program</li>
+                  </ol>
+               </nav>
+            </div>
+         </div>
+      </div>
+      <!-- /Breadcrumbs -->
+      <section class="smc-main smc-catalog-main">
+         <div class="container">
+            <h1 class="smc-catalog-page-title"><span class="fa fa-lg fa-graduation-cap" aria-hidden="true"></span> <span class="smc-catalog-program-page-title">Interdisciplinary Studies: Social and Behavioral Sciences</span> <span class="smc-catalog-program-page-title-award">Associate in Arts Degree Program</span></h1>
+            <div class="smc-catalog-page">
+               <div class="row">
+                  <div class="col-aside" role="complementary">
+                     <div class="smc-catalog-pdf"><a class="btn btn-default btn-sm smc-catalog-btn-pdf" href="/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.pdf"><span class="fa fa-print fa-lg" aria-hidden="true"></span> Download PDF / Print Interdisciplinary Studies: Social and Behavioral Sciences AA
+                           Page</a></div>
+                     <div class="panel-accordion">
+                        <div class="panel smc-panel-catalog related-degrees">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Related Degrees &amp; Certificates</h2>
+                           </div>
+                           <div class="panel-body">
+                              <div class="table-responsive">
+                                 <table class="table table-condensed table-striped smc-catalog-award-type-table">
+                                    <colgroup>
+                                       <col class="col-program">
+                                       <col class="col-units">
+                                    </colgroup>
+                                    <thead class="sr-only">
+                                       <tr>
+                                          <th>Program</th>
+                                          <th>Units</th>
+                                       </tr>
+                                    </thead>
+                                    <tbody>
+                                       <tr class="smc-catalog-award-type">
+                                          <th colspan="2" class="smc-catalog-award-type-header">
+                                             <div class="smc-catalog-award-type-label smc-catalog-award-type-cert"><span aria-label="Associate in Arts Degree Program" class="smc-accessible">AA</span></div><span class="smc-catalog-award-type-title"> Associate in Arts Degree Program</span></th>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="interdisciplinary-studies-arts-and-humanities-aa.php">Interdisciplinary Studies: Arts and Humanities</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="interdisciplinary-studies-health-and-physical-education-aa.php">Interdisciplinary Studies: Health and Physical Education</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="interdisciplinary-studies-letters-and-science-aa.php">Interdisciplinary Studies: Letters and Science</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="interdisciplinary-studies-social-and-natural-sciences-aa.php">Interdisciplinary Studies: Social and Natural Sciences</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                    </tbody>
+                                 </table>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="program-info panel smc-panel-catalog smc-program-learning-outcomes">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Career Opportunities</h2>
+                           </div>
+                           <div class="panel-body">Exploratory program for students exploring majors in the Social &amp; Behavioral Sciences.</div>
+                        </div>
+                        <div class="program-info panel smc-panel-catalog smc-program-learning-outcomes">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Program Learning Outcomes</h2>
+                           </div>
+                           <div class="panel-body"><span class="smc-plos-title">Students completing this program will be able to:</span><ul class="smc-plos-list">
+                                 <li>Contrast the human systems and institutions used by different cultures to organize
+                                    people in individual and group settings.</li>
+                                 <li>Analyze contemporary ethical or social problems from the perspective of the social
+                                    or behavioral sciences.</li>
+                              </ul>
+                           </div>
+                        </div>
+                        
+                        
+                        </div>
+                  </div>
+                  <div class="col-main" role="main">
+                     <div id="MainContent" class="smc-main-content smc-catalog-main-content catalog-content">
+                        <div class="smc-catalog-content-block smc-catalog-program-overview">                           
+                           
+                           
+                           <h2 class="smc-catalog-content-block-title">Program Overview</h2>
+                           <div class="smc-catalog-content">
+                              <programdescription>
+                                 <p>The Interdisciplinary Studies degree is designed for students who wish to pursue broad
+                                    areas of knowledge in arts and sciences plus additional knowledge in an "Areas of
+                                    Emphasis." This degree is designed for students who wish to explore different disciplines
+                                    (subject areas) before deciding on a definite major program prior to transferring
+                                    to a four-year university, or for students who may not be planning to transfer but
+                                    wish to earn a degree in a particular area of study that interests them.</p>
+                                 
+                                 <p><strong>Note:</strong> A minimum grade of C is required in all courses applied to any area of emphasis in
+                                    this major.</p>
+                                 
+                                 <p>Students planning to transfer to a four-year university are cautioned that this degree
+                                    is not intended to meet all of the lower division requirements for transfer into a
+                                    particular major; however, through careful educational planning with a counselor,
+                                    this degree would offer a solid foundation in the transfer process. Students should
+                                    consult with a counselor for specific information regarding their intended major at
+                                    their target transfer institution.</p>
+                                 
+                                 <p><strong>Degree Requirements:</strong></p>
+                                 
+                                 <ol>
+                                    
+                                    <li>Complete Residency, Scholarship, General Education, and Graduation requirements for
+                                       the Skyline College Associate Degree;</li>
+                                    
+                                    <li>Successfully complete 18 units from an area of emphasis.</li>
+                                    </ol>
+                                 
+                                 <p>This area of emphasis studies the systems and institutions human beings in various
+                                    cultures develop to organize their lives in both individual and group settings.</p>
+                              </programdescription>
+                           </div>
+                           <div class="smc-catalog-content-block smc-catalog-core-requirements">
+                              <h2 class="smc-catalog-content-block-title">Program Requirements</h2>
+                              <div class="smc-catalog-content">
+                                 <div class="smc-program-block">
+                                    <div class="table-responsive">
+                                       <table class="table table-hover smc-table-core-requirements">
+                                          <colgroup>
+                                             <col class="smc-table-course-number">
+                                             <col class="smc-table-course-title">
+                                             <col class="smc-table-course-units">
+                                          </colgroup>
+                                          <thead>
+                                             <tr>
+                                                <th colspan="2">Select a minimum of 18 units from the following:</th>
+                                                <th class="smc-table-course-units">Units</th>
+                                             </tr>
+                                          </thead>
+                                          <tbody>
+                                             <tr class="">
+                                                <td><a href="../courses/anthropology/anth-110.php">ANTH 110</a></td>
+                                                <td>Cultural Anthropology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/anthropology/anth-150.php">ANTH 150</a></td>
+                                                <td>Introduction to Archaeology:  Bones, Beads and the Basics of Material Culture</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/anthropology/anth-155.php">ANTH 155</a></td>
+                                                <td>Human Prehistory: Discovering Ancient Civilizations</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/anthropology/anth-165.php">ANTH 165</a></td>
+                                                <td>Sex and Gender:  Cross-Cultural Perspectives</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/anthropology/anth-170.php">ANTH 170</a></td>
+                                                <td>Anthropology of Death: Cross-Cultural Perspectives</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/anthropology/anth-180.php">ANTH 180</a></td>
+                                                <td>Magic, Witchcraft and Religion</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/anthropology/anth-360.php">ANTH 360</a></td>
+                                                <td>American Indians of North America</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/anthropology/anth-c1001.php">ANTH C1001</a></td>
+                                                <td>Introduction to Biological Anthropology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/anthropology/anth-c1001l.php">ANTH C1001L</a></td>
+                                                <td>Biological Anthropology Lab</td>
+                                                <td class="smc-table-course-units">1 unit</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/business/bus-100.php">BUS. 100</a></td>
+                                                <td>Introduction to Business</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/business/bus-101.php">BUS. 101</a></td>
+                                                <td>Human Relations at Work</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/communication-studies/comm-150.php">COMM 150</a></td>
+                                                <td>Intercultural Communication</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/communication-studies/comm-160.php">COMM 160</a></td>
+                                                <td>Gender and Communication</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/administration-of-justice/admj-100.php">ADMJ 100</a></td>
+                                                <td>Introduction to Criminal Justice</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="" aria-label="or" data-condition-following="or">
+                                                <td><a href="../courses/child-development/cdev-c1000.php">CDEV C1000</a> <a href="#exceptions" title="View Exception of CDEV C1000">*</a></td>
+                                                <td>Child Growth and Development</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="smc-catalog-condition smc-catalog-condition-or ">
+                                                <td></td>
+                                                <td colspan="2" class="condition condition-or"><span>OR</span></td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/child-development/cdev-901.php">CDEV 901</a> <a href="#exceptions" title="View Exception of CDEV 901">*</a></td>
+                                                <td>Child Growth and Development (Apprenticeship)</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt" aria-label="or" data-condition-following="or">
+                                                <td><a href="../courses/education-child-development/ece-212.php">ECE. 212</a> <a href="#exceptions" title="View Exception of ECE. 212">*</a></td>
+                                                <td>Child, Family and Community</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="smc-catalog-condition smc-catalog-condition-or bg-alt">
+                                                <td></td>
+                                                <td colspan="2" class="condition condition-or"><span>OR</span></td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/education-child-development/ece-912.php">ECE. 912</a> <a href="#exceptions" title="View Exception of ECE. 912">*</a></td>
+                                                <td>Child, Family and Community (Apprenticeship)</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/economics/econ-c2001.php">ECON C2001</a></td>
+                                                <td>Principles of Microeconomics</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/economics/econ-c2002.php">ECON C2002</a></td>
+                                                <td>Principles of Macroeconomics</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/education/educ-200.php">EDUC 200</a></td>
+                                                <td>Introduction to Classroom Teaching</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/environmental-science-and-technology/envs-100.php">ENVS 100</a></td>
+                                                <td>Introduction to Environmental Science</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/ethnic-studies/ethn-103.php">ETHN 103</a></td>
+                                                <td>Asian Americans and US Institutions</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/ethnic-studies/ethn-107.php">ETHN 107</a></td>
+                                                <td>Introduction to Native American Studies</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/ethnic-studies/ethn-108.php">ETHN 108</a></td>
+                                                <td>Race, Gender, and Power in America	</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/ethnic-studies/ethn-109.php">ETHN 109</a></td>
+                                                <td>Borders and Crossings</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/ethnic-studies/ethn-120.php">ETHN 120</a></td>
+                                                <td>Introduction to Black Studies</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/ethnic-studies/ethn-130.php">ETHN 130</a></td>
+                                                <td>Introduction to Latina/o/x Studies</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/ethnic-studies/ethn-140.php">ETHN 140</a></td>
+                                                <td>Introduction to Asian and Pacific Islander American Studies</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/ethnic-studies/ethn-142.php">ETHN 142</a></td>
+                                                <td>Filipina/o/x Community Issues</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/ethnic-studies/ethn-265.php">ETHN 265</a></td>
+                                                <td>Evolution of Hip Hop Culture: A Socio-Economic and Political Perspective </td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/ethnic-studies/ethn-288.php">ETHN 288</a></td>
+                                                <td>Black Cinema</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/geography/geog-100.php">GEOG 100</a></td>
+                                                <td>Physical Geography</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/geography/geog-101.php">GEOG 101</a></td>
+                                                <td>Physical Geography Lab</td>
+                                                <td class="smc-table-course-units">1 unit</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/geography/geog-110.php">GEOG 110</a></td>
+                                                <td>Cultural Geography</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/geography/geog-150.php">GEOG 150</a></td>
+                                                <td>World Regional Geography</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-104.php">HIST 104</a></td>
+                                                <td>World Civilizations I</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-106.php">HIST 106</a></td>
+                                                <td>World Civilizations II</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-203.php">HIST 203</a></td>
+                                                <td>The United States Since 1945</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-235.php">HIST 235</a></td>
+                                                <td>History of Ethnic Groups in the United States</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-240.php">HIST 240</a></td>
+                                                <td>History of Ethnic Groups in CALIFORNIA</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-244.php">HIST 244</a></td>
+                                                <td>African American History</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-248.php">HIST 248</a></td>
+                                                <td>Women and The American Experience</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-310.php">HIST 310</a></td>
+                                                <td>California History</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-335.php">HIST 335</a></td>
+                                                <td>History and Politics of the Middle East</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-420.php">HIST 420</a></td>
+                                                <td>Survey of Latin American History</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-435.php">HIST 435</a></td>
+                                                <td>History of the Philippines</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-429.php">HIST 429</a></td>
+                                                <td>History of Latin@s/x in the United States</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-436.php">HIST 436</a></td>
+                                                <td>Filipinos in America</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/history/hist-c1001.php">HIST C1001</a></td>
+                                                <td>United States History to 1877</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/history/hist-c1002.php">HIST C1002</a></td>
+                                                <td>United States History since 1865</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/journalism/jour-110.php">JOUR 110</a></td>
+                                                <td>Mass Media and Society</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/philosophy/phil-240.php">PHIL 240</a></td>
+                                                <td>Introduction to Ethics</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/philosophy/phil-280.php">PHIL 280</a> <a href="#exceptions" title="View Exception of PHIL 280">*</a></td>
+                                                <td>Introduction to Political Philosophy</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/political-science/pols-115.php">POLS 115</a></td>
+                                                <td>Introduction to Comparative Government and Politics</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/political-science/pols-130.php">POLS 130</a></td>
+                                                <td>Introduction to International Relations</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/political-science/pols-210.php">POLS 210</a></td>
+                                                <td>American Politics</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/political-science/pols-280.php">POLS 280</a> <a href="#exceptions" title="View Exception of POLS 280">*</a></td>
+                                                <td>Introduction to Political Philosophy</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/political-science/pols-310.php">POLS 310</a></td>
+                                                <td>California State and Local Government</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/political-science/pols-c1000.php">POLS C1000</a></td>
+                                                <td>American Government and Politics</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/psychology/psyc-110.php">PSYC 110</a> <a href="#exceptions" title="View Exception of PSYC 110">*</a></td>
+                                                <td>Courtship, Marriage and Family</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/psychology/psyc-410.php">PSYC 410</a></td>
+                                                <td>Abnormal Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/psychology/psyc-200.php">PSYC 200</a></td>
+                                                <td>Developmental Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/psychology/psyc-201.php">PSYC 201</a> <a href="#exceptions" title="View Exception of PSYC 201">*</a></td>
+                                                <td>Child Growth and Development</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/psychology/psyc-220.php">PSYC 220</a></td>
+                                                <td>Introduction to Psychobiology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/psychology/psyc-230.php">PSYC 230</a></td>
+                                                <td>Introduction to Cross-Cultural Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/psychology/psyc-268.php">PSYC 268</a></td>
+                                                <td>Black Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/psychology/psyc-300.php">PSYC 300</a></td>
+                                                <td>Social Psychology</td>
+                                                <td class="smc-table-course-units">   </td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/psychology/psyc-310.php">PSYC 310</a></td>
+                                                <td>Positive Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/psychology/psyc-330.php">PSYC 330</a></td>
+                                                <td>Introduction to Sports Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/psychology/psyc-c1000.php">PSYC C1000</a></td>
+                                                <td>Introduction to Psychology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/social-justice-studies/sjs-110.php">SJS 110</a></td>
+                                                <td>Introduction to Social Justice Studies</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/social-justice-studies/sjs-130.php">SJS 130</a></td>
+                                                <td>Introduction to LGBTQ Studies</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/sociology/soci-105.php">SOCI 105</a></td>
+                                                <td>Social Problems</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/sociology/soci-110.php">SOCI 110</a> <a href="#exceptions" title="View Exception of SOCI 110">*</a></td>
+                                                <td>Courtship, Marriage and Family</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/sociology/soci-141.php">SOCI 141</a></td>
+                                                <td>Race and Ethnicity</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/sociology/soci-160.php">SOCI 160</a></td>
+                                                <td>Sociology of Sex, Gender and Sexuality</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/sociology/soci-c1000.php">SOCI C1000</a></td>
+                                                <td>Introduction to Sociology</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                          </tbody>
+                                       </table>
+                                    </div><span class="smc-program-block-footer">
+                                       <footer>Note: The following pairs are the same course:
+                                          
+                                          CDEV C1000 and CDEV 901 and PSYC 201
+                                          PHIL 280 and POLS 280
+                                          PSYC 110 and SOCI 110</footer></span></div>
+                                 <div id="exceptions"></div><span class="total-units-required">Total Required Major Units:  18</span><div>
+                                    <additionaldegreeinformation>
+                                       <p><strong>And required General Education coursework and electives as needed to meet the minimum
+                                             60 units required for the Associate degree.</strong><strong><br> <br> <em>Please refer to the AA/AS Degree Requirements for more information.</em></strong></p>
+                                       
+                                       <hr>
+                                       
+                                       <p><strong>TRANSFER NOTES</strong></p>
+                                       
+                                       <ol>
+                                          
+                                          <li>All courses listed in the six areas of emphasis options included within the Interdisciplinary
+                                             Studies degrees are transferable to either the University of California (UC), the
+                                             California State University (CSU), or both UC and CSU. </li>
+                                          
+                                          <li>Some courses may be applied to the appropriate areas of the California Intersegmental
+                                             General Education Transfer Curriculum (Cal-GETC).  See the Transfer Planning section
+                                             of this catalog for additional information. </li>
+                                          </ol>
+                                    </additionaldegreeinformation>
+                                 </div>
+                                 <div class="footer"></div>
+                              </div>
+                           </div>
+                           
+                           
+                           </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      <!-- <ouc:editor wysiwyg="no"/> -->
+<!-- footer include -->
+<!-- FOOTER --> 
+<link href="https://skylinecollege.edu/dist/css/footer2022.css" rel="stylesheet">
+<footer class="skyfooter">
+	<div class="container">
+		<div class="row">
+			<div class="col-xs-12 followsocial">
+				<div class="d-none d-sm-none d-md-inline-block d-lg-inline-block d-xl-inline-block text-uppercase">
+					follow us on 
+				</div>
+				<ul>
+					<li class="social-icon">
+						<a href="https://www.facebook.com/skylinecollege" target="_blank">
+							<i class="fab fa-facebook-square"></i><span class="sr-only">Facebook</span>
+						</a>
+					</li>
+					<li class="social-icon">
+						<a href="https://www.linkedin.com/edu/school?id=21020"> <i class="fab fa-linkedin"></i><span
+								class="sr-only">LinkedIn</span></a>
+					</li>
+					<li class="social-icon">
+						<a href="http://instagram.com/skyline_college"> <i class="fab fa-instagram"></i><span
+								class="sr-only">Instagram</span></a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="row py-3">
+			<div class="col-xs-12 col-md-3 contactus">
+				<div class="location">
+					<h2>Skyline College</h2>
+					<address>3300 College Drive <br />San Bruno, CA 94066</address>
+					<a href="https://skylinecollege.edu/contactskyline/" class="btn btn-outline-n-50 btn-sm">Contact
+						Us</a>
+					<div class="accessibility">
+												<a href=https://smccd-czqfp.formstack.com/forms/skyline_accessibility?Page_url=https://skylinecollege.edu/_includes/footeromni.php>Report an accessibility issue</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-xs-12 col-md-9 quicklinks">
+				<div class="row">
+					<div class="col-xs-12 col-md-4">
+						<h3>Student Resources</h3>
+						<ul class="linkslist">
+							<li><a href="https://skylinecollege.edu/academics/academiccalendar.php">Academic
+									Calendar</a></li>
+							<li><a href="https://events.skylinecollege.edu">Campus Event Calendar</a></li>
+							<li><a href="https://skylinecollege.edu/catalogschedule/">Catalog / Schedule</a></li>
+							<li><a href="https://skylinecollege.edu/library/">Library</a> | <a
+									href="http://bookstore.skylinecollege.edu/">Bookstore</a></li>
+									<li><a href="https://smccd.edu/student-tutorials/">Tech Support &amp; Troubleshooting</a></li>
+							<li><a href="https://xe-ssb8.smccd.edu/">WebSMART</a> | <a
+									href="https://my.smccd.edu/canvas/">Canvas</a></li>
+						</ul>
+					</div>
+					<div class="col-xs-12 col-md-4">
+						<h3>Security &amp; Safety</h3>
+						<ul class="linkslist">
+							<li><a href="https://skylinecollege.edu/publicsafety">Public Safety</a></li>
+							<li><a href="https://skylinecollege.edu/publicsafety/emergencyinfo.php">Emergency Info</a> | <a href="https://skylinecollege.edu/healthandwellness/aeds.php" >AED List</a>
+							</li>
+							<li><a href="https://skylinecollege.edu/generalinformation/privacypolicy.php">Privacy
+									Policy</a></li>
+							<li><a href="https://skylinecollege.edu/cares/">Report Concerning Behavior (CARES
+									Report)</a></li>
+							<li><a href="https://skylinecollege.edu/titleix/">Sexual Misconduct (Title IX)</a></li>
+							<li><a href="https://skylinecollege.edu/officevpss/studentgrievanceprocess.php">Student
+									Grievance Process</a></li>
+							<li><a href="https://www.smccd.edu/accessibility/">Web Accessibility</a></li>
+						</ul>
+					</div>
+					<div class="col-xs-12 col-md-4">
+						<h3>Campus Information</h3>
+						<ul class="linkslist">
+							<li><a href="https://skylinecollege.edu/accreditation/">Accreditation</a> | <a href="https://skylinecollege.edu/prie/tableau.php">Student Outcomes</a></li>
+							<li><a href="https://skylinecollege.edu/map">Campus Map</a> | <a href="https://skylinecollege.edu/campushours">Services</a> | <a href="https://smccd.edu/facilities/skyline/buildingschedule.php">Building&nbsp;Hours</a></li>
+							<li><a href="https://foundation.smccd.edu/">Donate</a></li>
+							<li><a href="https://skylinecollege.edu/eventsconferences/">Event Planning</a></li>
+							<li><a href="https://directory.smccd.edu/allemp.php?college=Skyline">Faculty &amp; Staff</a> | <a href="https://skylinecollege.edu/aboutskyline/administration.php">Administration</a></li>
+							<li><a href="https://jobs.smccd.edu/">Work at Skyline College</a></li>
+							<li><a href="https://smccd.edu/">SMCCCD Website</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="subfooter">
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-6 col-xs-12 text-md-left text-center">
+					<span>Copyright <span id="omni"><a
+								href="http://a.cms.omniupdate.com/11/#smcccd/Skyline/SkylineProduction/browse/staging">&copy;</a>
+							<a href="//skylinecollege.edu">Skyline College</a> — All rights
+							reserved.</span>
+					</span>
+				</div>
+				<div class="col-sm-6 col-xs-12 text-md-right text-center">
+					<a title="Back to top" href="#top">Back To Top</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>
+
+
+
+
+
+<script>
+    document.getElementById('search-toggle').addEventListener('shown.bs.dropdown', function () {
+        document.getElementById('home-search').focus();
+    });
+</script>
+
+
+
+<!--google analytics tracking code so can track individual pages-->
+<script type="text/javascript">// <![CDATA[
+	var _gaq = _gaq || [];
+	_gaq.push(['_setAccount', 'UA-4990223-1']);
+	_gaq.push(['_setDomainName', 'skylinecollege.edu']);
+	_gaq.push(['_trackPageview']);
+
+	(function() {
+		var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+		ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+	})();
+	// ]]></script>
+<!--above is google analytics tracking code so can track individual pages--> 
+
+<!-- <ouc:editor wysiwyg="no"/> -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/json2/20130526/json2.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="//skylinecollege.edu/dist/theme-smcccd/plugins/jQuery.mmenu/src/js/jquery.mmenu.min.all.js"></script>
+<script src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+<script src="//code.jquery.com/ui/1.10.4/jquery-ui.min.js"></script>
+<script src="//skylinecollege.edu/dist/theme-smcccd/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
+
+<script src="//skylinecollege.edu/dist/theme-smcccd/plugins/jRespond/js/jRespond.js"></script>
+
+<script type="text/javascript">
+
+  var menuTrigger = $('[data-toggle=jpanel-menu]');
+
+  var slideMenu = menuTrigger.data('target');
+
+    //jRespond settings
+    var jRes = jRespond([
+      {
+        label: 'large',
+        enter: 0,
+        exit: 992
+      }
+    ]);
+    
+    //turn jPanel Menu on/off as needed
+    jRes.addFunc({
+        breakpoint: 'large',
+        enter: function() {
+          
+          $(slideMenu).clone().attr('id', 'MMenu' ).addClass("mm-ismenu").insertBefore(slideMenu);
+
+          $('#MMenu ul.nav-pills').addClass('nav-stacked');
+
+          var $MMenu = $('#MMenu').mmenu({
+            clone : true,
+            dragOpen: true
+          }, {
+             // configuration:
+             selectedClass  : "Selected",
+             labelClass     : "Label",
+             panelClass     : "Panel"
+          });
+
+          $(this).trigger( "open.mm" );
+        },
+        exit: function() {
+          $('#MMenu').trigger("close.mm").remove();
+        }
+    });
+
+</script>
+
+<script type="text/javascript">
+    jQuery(function ($) {
+    var para = getQueryParams(document.location.search);
+        $("#coursesdiv").attr('data-defaultToRefinement', para.defaultToRefinement);
+        console.log(para.defaultToRefinement);
+
+
+    function getQueryParams(qs) {
+        qs = qs.split('+').join(' ');
+        var params = {},
+            tokens,
+            re = /[?&]?([^=]+)=([^&]*)/g;
+        while (tokens = re.exec(qs)) {
+            params[decodeURIComponent(tokens[1])] = decodeURIComponent(tokens[2]);
+        }
+        return params;
+    }
+    });
+</script>
+<!-- end footer include -->    
+<script src="/current/_resources/js/bundle.js"></script>
+<!-- <script src="/current/_resources/js/direct-edit.js"></script> -->
+
+<!-- Insert google analytics here -->
+<script>
+  (function() {
+    var cx = '005031722181363602692:fos6e6wvqaw';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script>
+      <div id="hidden" style="display:none;"></div>
+   </body>
+</html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Child Development &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Child Development</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Child Development</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Child Development</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Associate Degree for Transfer</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Child Development Teacher</a></li><li><a href="#text" nav-id="10" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Program Supervision and Mentoring</a></li><li><a href="#text" nav-id="11" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Infant and Toddler Development and Care</a></li><li><a href="#text" nav-id="12" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Elementary After Care Education</a></li><li><a href="#text" nav-id="13" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Early Childhood Special Education</a></li><li><a href="#text" nav-id="14" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Nanny, Child, and Family Studies</a></li><li><a href="#text" nav-id="15" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Early Childhood Education Fundamentals</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>The Child Development Program is an academic and vocational training program that prepares students for future work as early childhood educators in diverse early childhood settings. Courses and certificates are designed to meet entry-level requirements for the level of work chosen and/or meet the requirements needed to obtain a California Child Development Permit to become an Assistant Teacher, Associate Teacher, Teacher, Master Teacher, and/or Site Supervisor in state-licensed, publicly funded, center-based child care and development programs. Students planning to transfer to a four-year university as a child development or related major may be able to apply some child development units toward the lower division major preparation requirements or qualify for the AS-T in Early Childhood Education. Please see a Foothill counselor for more information.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/child-development/" target="_blank">Child Development and Education website</a>.</p>
+<h2 headerid="1" name="text">Associate Degree for Transfer</h2>
+<p>This program also offers Associate Degrees for Transfer. Learn more and review the degree requirements on the following listings: <a href="/degrees-certificates/child-adolescent-development-aat/">Child and Adolescent Development AA-T</a><span>,</span> <a href="/degrees-certificates/early-childhood-education-ast/">Early Childhood Education AS-T</a><span>, and </span><a href="/degrees-certificates/elementary-teacher-education-integrated-programs-aat/">Elementary Teacher Education: Integrated Programs AA-T</a><span>.</span></p>
+<h2 headerid="2" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will be able to demonstrate an understanding of the needs and characteristics of children from birth through middle childhood, and the multiple influences on their development as related to the high-quality care and education of young children.</li>
+	<li>Students will be able to demonstrate an understanding of ethical standards and professional behaviors that deepen knowledge and commitment to the field of early care and education as related to National Association for the Education of Young Children Code of Ethical Conduct.</li>
+</ul>
+<h2 headerid="3" name="text">Career Opportunities</h2>
+<p>The Child Development program is an academic and vocational training program which prepares students for future work as early childhood educators in diverse early childhood settings. Coursework and certificates meet professional requirements for work in early childhood programs. Students wishing to pursue careers in related fields such as human development, child psychology, social work, and primary education should see a counselor to determine the transfer requirements of specific four-year universities.</p>
+<h2 headerid="4" name="text">Award Type(s)</h2>
+<ul>
+	<li>AA = Associate in Arts Degree</li>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="5" name="text">Units Required</h2>
+<ul>
+	<li>Major: 49</li>
+	<li>Certificate(s): 18-85</li>
+</ul>
+<h2 headerid="6" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (49 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificates. In addition, the student must obtain a minimum GPA of 2.0. Coursework that applies to permits or licenses must be completed with a grade of &quot;C&quot; or better.</p>
+<p><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Refer to the </span></span><a class="Hyperlink SCXW159538148 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW159538148"><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW159538148 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW159538148" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="7" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%201" title="CHLD 1" class="bubblelink code" onclick="return showCourse(this, 'CHLD 1');">CHLD 1</a></td><td>CHILD GROWTH &amp; DEVELOPMENT: PRENATAL THROUGH EARLY CHILDHOOD</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%202" title="CHLD 2" class="bubblelink code" onclick="return showCourse(this, 'CHLD 2');">CHLD 2</a></td><td>CHILD GROWTH &amp; DEVELOPMENT II: MIDDLE CHILDHOOD THROUGH ADOLESCENCE</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%208" title="CHLD 8" class="bubblelink code" onclick="return showCourse(this, 'CHLD 8');">CHLD 8</a></td><td>CHILD, FAMILY &amp; COMMUNITY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2051A" title="CHLD 51A" class="bubblelink code" onclick="return showCourse(this, 'CHLD 51A');">CHLD 51A</a></td><td>AFFIRMING DIVERSITY IN EDUCATION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2056" title="CHLD 56" class="bubblelink code" onclick="return showCourse(this, 'CHLD 56');">CHLD 56</a></td><td>OBSERVATION &amp; ASSESSMENT</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2056N" title="CHLD 56N" class="bubblelink code" onclick="return showCourse(this, 'CHLD 56N');">CHLD 56N</a></td><td>PRINCIPLES &amp; PRACTICES OF TEACHING YOUNG CHILDREN</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2086A" title="CHLD 86A" class="bubblelink code" onclick="return showCourse(this, 'CHLD 86A');">CHLD 86A</a></td><td>MENTORING THE EARLY CARE &amp; EDUCATION PROFESSIONAL</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2086B" title="CHLD 86B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 86B');">CHLD 86B</a></td><td>PRACTICUM STUDENT TEACHING IN AN EARLY CHILDHOOD PROGRAM</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2088B" title="CHLD 88B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 88B');">CHLD 88B</a></td><td>POSITIVE BEHAVIOR MANAGEMENT</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2089" title="CHLD 89" class="bubblelink code" onclick="return showCourse(this, 'CHLD 89');">CHLD 89</a></td><td>CURRICULUM FOR EARLY CARE &amp; EDUCATION PROGRAMS</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2095" title="CHLD 95" class="bubblelink code" onclick="return showCourse(this, 'CHLD 95');">CHLD 95</a></td><td>HEALTH, SAFETY &amp; NUTRITION IN CHILDREN'S PROGRAMS</td><td class="hourscol">4</td></tr>
+<tr class="even areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select at least six units from the following:</span></td><td class="hourscol">6</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2050D" title="CHLD 50D" class="bubblelink code" onclick="return showCourse(this, 'CHLD 50D');">CHLD 50D</a></div></td><td>INFANT &amp; TODDLER DEVELOPMENT &amp; CARE</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2053NC" title="CHLD 53NC" class="bubblelink code" onclick="return showCourse(this, 'CHLD 53NC');">CHLD 53NC</a></div></td><td>SUPPORTING CHILDREN WITH SPECIAL NEEDS IN CHILDREN'S PROGRAMS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2053NP" title="CHLD 53NP" class="bubblelink code" onclick="return showCourse(this, 'CHLD 53NP');">CHLD 53NP</a></div></td><td>DEVELOPMENT OF CHILDREN WITH SPECIAL NEEDS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2059" title="CHLD 59" class="bubblelink code" onclick="return showCourse(this, 'CHLD 59');">CHLD 59</a></div></td><td>WORKING WITH SCHOOL-AGE CHILDREN</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2063N" title="CHLD 63N" class="bubblelink code" onclick="return showCourse(this, 'CHLD 63N');">CHLD 63N</a></div></td><td>ARTISTIC &amp; CREATIVE DEVELOPMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2071" title="CHLD 71" class="bubblelink code" onclick="return showCourse(this, 'CHLD 71');">CHLD 71</a></div></td><td>PLANNING CREATIVE ART ACTIVITIES FOR CHILDREN</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2072" title="CHLD 72" class="bubblelink code" onclick="return showCourse(this, 'CHLD 72');">CHLD 72</a></div></td><td>LANGUAGE, LITERACY &amp; THE DEVELOPING CHILD</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2073" title="CHLD 73" class="bubblelink code" onclick="return showCourse(this, 'CHLD 73');">CHLD 73</a></div></td><td>MUSIC &amp; MOVEMENT IN THE EARLY YEARS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2074" title="CHLD 74" class="bubblelink code" onclick="return showCourse(this, 'CHLD 74');">CHLD 74</a></div></td><td>SCIENCE &amp; NATURE</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2080A" title="CHLD 80A" class="bubblelink code" onclick="return showCourse(this, 'CHLD 80A');">CHLD 80A</a></div></td><td>COMMUNICATION &amp; SELF-REFLECTION PRACTICES FOR NANNIES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2080B" title="CHLD 80B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 80B');">CHLD 80B</a></div></td><td>CURRICULUM IN THE HOME</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2080C" title="CHLD 80C" class="bubblelink code" onclick="return showCourse(this, 'CHLD 80C');">CHLD 80C</a></div></td><td>SAFETY &amp; NUTRITION OF YOUNG CHILDREN IN THE HOME</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2082" title="CHLD 82" class="bubblelink code" onclick="return showCourse(this, 'CHLD 82');">CHLD 82</a></div></td><td>PLANNING CREATIVE DRAMATICS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2090B" title="CHLD 90B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 90B');">CHLD 90B</a></div></td><td>ADMINISTRATION &amp; SUPERVISION OF CHILDREN'S PROGRAMS PART I</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHLD%2090C" title="CHLD 90C" class="bubblelink code" onclick="return showCourse(this, 'CHLD 90C');">CHLD 90C</a></div></td><td>ADMINISTRATION &amp; SUPERVISION OF CHILDREN'S PROGRAMS PART II</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ANTH%202A" title="ANTH 2A" class="bubblelink code" onclick="return showCourse(this, 'ANTH 2A');">ANTH 2A</a></div></td><td>CULTURAL ANTHROPOLOGY</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ANTH%202AH" title="ANTH 2AH" class="bubblelink code" onclick="return showCourse(this, 'ANTH 2AH');">ANTH 2AH</a></div></td><td colspan="2"> HONORS CULTURAL ANTHROPOLOGY</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGL%208" title="ENGL 8" class="bubblelink code" onclick="return showCourse(this, 'ENGL 8');">ENGL 8</a></div></td><td>CHILDREN'S LITERATURE</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PSYC%2014" title="PSYC 14" class="bubblelink code" onclick="return showCourse(this, 'PSYC 14');">PSYC 14</a></div></td><td>CHILD &amp; ADOLESCENT DEVELOPMENT</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%2040" title="SOC 40" class="bubblelink code" onclick="return showCourse(this, 'SOC 40');">SOC 40</a></div></td><td>ASPECTS OF MARRIAGE &amp; FAMILY</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">49</td></tr></tbody>
+</table>
+
+<h2 headerid="8" name="text">Certificate Requirements</h2>
+<h3 headerid="9" name="text">Certificate of Achievement in Child Development Teacher</h3>
+<ul>
+	<li>Units: 73</li>
+</ul>
+<p>This certificate prepares future early childhood educators to work with diverse children in early childhood settings. The program includes academic instruction, job skills training, and field experiences. Students develop skills in integrating developmentally appropriate practices in teaching young children and acquire abilities in building relationships with children and their families.</p>
+<p>This certificate fulfills course requirements to qualify as a teacher in an early childhood development program licensed by the Department of Social Services. It also meets the course requirements for the California Commission on Teacher Credentialing <strong>Child Development Teacher Permit</strong> and <strong>Child Development Associate Teacher Permit</strong>.</p>
+<p>This certificate is awarded upon completion of the core and support courses <strong>and 24 units</strong> of general education courses (<strong>at least one</strong> course from <strong>each</strong> of the following categories):</p>
+<ol>
+	<li>Humanities and/or Fine Arts</li>
+	<li>Social Sciences</li>
+	<li>English/Language Arts</li>
+	<li>Mathematics or Science</li>
+</ol>
+<h3 headerid="10" name="text">Certificate of Achievement in Program Supervision and Mentoring</h3>
+<ul>
+	<li>Units: 85</li>
+</ul>
+<p>This certificate prepares future early childhood educators to direct and supervise an early childhood development program; provide care, education, and instruction of children in an early childhood development program; and serve as coordinator of curriculum, instruction, and staff development.</p>
+<p>This certificate fulfills course requirements to qualify as a director in an early childhood development program licensed by the Department of Social Services. It also meets the course requirements for the California Commission on Teacher Credentialing <strong>Site Supervisor Permit</strong>.</p>
+<p>This certificate is awarded upon the completion of the <strong>Certificate of Achievement in Child Development Teache</strong>r <strong>(73 units) and</strong> the following:</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=CHLD%2090B" title="CHLD 90B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 90B');">CHLD 90B</a></td><td>ADMINISTRATION &amp; SUPERVISION OF CHILDREN'S PROGRAMS PART I</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2090C" title="CHLD 90C" class="bubblelink code" onclick="return showCourse(this, 'CHLD 90C');">CHLD 90C</a></td><td>ADMINISTRATION &amp; SUPERVISION OF CHILDREN'S PROGRAMS PART II</td><td class="hourscol">4</td></tr>
+<tr class="even lastrow"><td class="codecol"><a href="/search/?P=CHLD%2086A" title="CHLD 86A" class="bubblelink code" onclick="return showCourse(this, 'CHLD 86A');">CHLD 86A</a></td><td>MENTORING THE EARLY CARE &amp; EDUCATION PROFESSIONAL</td><td class="hourscol">4</td></tr>
+</tbody>
+</table>
+
+<h3 headerid="11" name="text">Certificate of Achievement in Infant and Toddler Development and Care</h3>
+<ul>
+	<li>Units: 22</li>
+</ul>
+<p>This certificate meets the requirements for the California Commission on Teacher Credentialing <strong>Child Development Associate Teacher Permit</strong>. There are no English or mathematics proficiency requirements for this certificate.</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=CHLD%201" title="CHLD 1" class="bubblelink code" onclick="return showCourse(this, 'CHLD 1');">CHLD 1</a></td><td>CHILD GROWTH &amp; DEVELOPMENT: PRENATAL THROUGH EARLY CHILDHOOD</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%208" title="CHLD 8" class="bubblelink code" onclick="return showCourse(this, 'CHLD 8');">CHLD 8</a></td><td>CHILD, FAMILY &amp; COMMUNITY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2050D" title="CHLD 50D" class="bubblelink code" onclick="return showCourse(this, 'CHLD 50D');">CHLD 50D</a></td><td>INFANT &amp; TODDLER DEVELOPMENT &amp; CARE</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2053NC" title="CHLD 53NC" class="bubblelink code" onclick="return showCourse(this, 'CHLD 53NC');">CHLD 53NC</a></td><td>SUPPORTING CHILDREN WITH SPECIAL NEEDS IN CHILDREN'S PROGRAMS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2056N" title="CHLD 56N" class="bubblelink code" onclick="return showCourse(this, 'CHLD 56N');">CHLD 56N</a></td><td>PRINCIPLES &amp; PRACTICES OF TEACHING YOUNG CHILDREN</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=CHLD%2088B" title="CHLD 88B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 88B');">CHLD 88B</a></td><td>POSITIVE BEHAVIOR MANAGEMENT</td><td class="hourscol">2</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">22</td></tr></tbody>
+</table>
+
+<h3 headerid="12" name="text">Certificate of Achievement in Elementary After Care Education</h3>
+<ul>
+	<li>Units: 21</li>
+</ul>
+<p>There are no English or mathematics proficiency requirements for this certificate.</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=CHLD%202" title="CHLD 2" class="bubblelink code" onclick="return showCourse(this, 'CHLD 2');">CHLD 2</a></td><td>CHILD GROWTH &amp; DEVELOPMENT II: MIDDLE CHILDHOOD THROUGH ADOLESCENCE</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%208" title="CHLD 8" class="bubblelink code" onclick="return showCourse(this, 'CHLD 8');">CHLD 8</a></td><td>CHILD, FAMILY &amp; COMMUNITY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2053NC" title="CHLD 53NC" class="bubblelink code" onclick="return showCourse(this, 'CHLD 53NC');">CHLD 53NC</a></td><td>SUPPORTING CHILDREN WITH SPECIAL NEEDS IN CHILDREN'S PROGRAMS</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2056N" title="CHLD 56N" class="bubblelink code" onclick="return showCourse(this, 'CHLD 56N');">CHLD 56N</a></td><td>PRINCIPLES &amp; PRACTICES OF TEACHING YOUNG CHILDREN</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2059" title="CHLD 59" class="bubblelink code" onclick="return showCourse(this, 'CHLD 59');">CHLD 59</a></td><td>WORKING WITH SCHOOL-AGE CHILDREN</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=CHLD%2088B" title="CHLD 88B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 88B');">CHLD 88B</a></td><td>POSITIVE BEHAVIOR MANAGEMENT</td><td class="hourscol">2</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">21</td></tr></tbody>
+</table>
+
+<h3 headerid="13" name="text">Certificate of Achievement in Early Childhood Special Education</h3>
+<ul>
+	<li>Units: 20</li>
+</ul>
+<p>This certificate meets the requirements for the California Commission on Teacher Credentialing <strong>Child Development Associate Teacher Permit</strong>. There are no English or mathematics proficiency requirements for this certificate.</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=CHLD%201" title="CHLD 1" class="bubblelink code" onclick="return showCourse(this, 'CHLD 1');">CHLD 1</a></td><td>CHILD GROWTH &amp; DEVELOPMENT: PRENATAL THROUGH EARLY CHILDHOOD</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%208" title="CHLD 8" class="bubblelink code" onclick="return showCourse(this, 'CHLD 8');">CHLD 8</a></td><td>CHILD, FAMILY &amp; COMMUNITY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2053NC" title="CHLD 53NC" class="bubblelink code" onclick="return showCourse(this, 'CHLD 53NC');">CHLD 53NC</a></td><td>SUPPORTING CHILDREN WITH SPECIAL NEEDS IN CHILDREN'S PROGRAMS</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2053NP" title="CHLD 53NP" class="bubblelink code" onclick="return showCourse(this, 'CHLD 53NP');">CHLD 53NP</a></td><td>DEVELOPMENT OF CHILDREN WITH SPECIAL NEEDS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2056N" title="CHLD 56N" class="bubblelink code" onclick="return showCourse(this, 'CHLD 56N');">CHLD 56N</a></td><td>PRINCIPLES &amp; PRACTICES OF TEACHING YOUNG CHILDREN</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=CHLD%2088B" title="CHLD 88B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 88B');">CHLD 88B</a></td><td>POSITIVE BEHAVIOR MANAGEMENT</td><td class="hourscol">2</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">20</td></tr></tbody>
+</table>
+
+<h3 headerid="14" name="text">Certificate of Achievement in Nanny, Child, and Family Studies</h3>
+<ul>
+	<li>Units: 20</li>
+</ul>
+<p>There are no English or mathematics proficiency requirements for this certificate.</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=CHLD%201" title="CHLD 1" class="bubblelink code" onclick="return showCourse(this, 'CHLD 1');">CHLD 1</a></td><td>CHILD GROWTH &amp; DEVELOPMENT: PRENATAL THROUGH EARLY CHILDHOOD</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%208" title="CHLD 8" class="bubblelink code" onclick="return showCourse(this, 'CHLD 8');">CHLD 8</a></td><td>CHILD, FAMILY &amp; COMMUNITY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2050D" title="CHLD 50D" class="bubblelink code" onclick="return showCourse(this, 'CHLD 50D');">CHLD 50D</a></td><td>INFANT &amp; TODDLER DEVELOPMENT &amp; CARE</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2080A" title="CHLD 80A" class="bubblelink code" onclick="return showCourse(this, 'CHLD 80A');">CHLD 80A</a></td><td>COMMUNICATION &amp; SELF-REFLECTION PRACTICES FOR NANNIES</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2080B" title="CHLD 80B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 80B');">CHLD 80B</a></td><td>CURRICULUM IN THE HOME</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2080C" title="CHLD 80C" class="bubblelink code" onclick="return showCourse(this, 'CHLD 80C');">CHLD 80C</a></td><td>SAFETY &amp; NUTRITION OF YOUNG CHILDREN IN THE HOME</td><td class="hourscol">1</td></tr>
+<tr class="even lastrow"><td class="codecol"><a href="/search/?P=CHLD%2088B" title="CHLD 88B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 88B');">CHLD 88B</a></td><td>POSITIVE BEHAVIOR MANAGEMENT</td><td class="hourscol">2</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">20</td></tr></tbody>
+</table>
+
+<h3 headerid="15" name="text">Certificate of Achievement in Early Childhood Education Fundamentals</h3>
+<ul>
+	<li>Units: 18</li>
+</ul>
+<p>This certificate meets the requirements for the California Commission on Teacher Credentialing <strong>Child Development Associate Teacher Permit</strong>. There are no English or mathematics proficiency requirements for this certificate.</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=CHLD%201" title="CHLD 1" class="bubblelink code" onclick="return showCourse(this, 'CHLD 1');">CHLD 1</a></td><td>CHILD GROWTH &amp; DEVELOPMENT: PRENATAL THROUGH EARLY CHILDHOOD</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%208" title="CHLD 8" class="bubblelink code" onclick="return showCourse(this, 'CHLD 8');">CHLD 8</a></td><td>CHILD, FAMILY &amp; COMMUNITY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHLD%2056N" title="CHLD 56N" class="bubblelink code" onclick="return showCourse(this, 'CHLD 56N');">CHLD 56N</a></td><td>PRINCIPLES &amp; PRACTICES OF TEACHING YOUNG CHILDREN</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHLD%2088B" title="CHLD 88B" class="bubblelink code" onclick="return showCourse(this, 'CHLD 88B');">CHLD 88B</a></td><td>POSITIVE BEHAVIOR MANAGEMENT</td><td class="hourscol">2</td></tr>
+<tr class="even lastrow"><td class="codecol"><a href="/search/?P=CHLD%2089" title="CHLD 89" class="bubblelink code" onclick="return showCourse(this, 'CHLD 89');">CHLD 89</a></td><td>CURRICULUM FOR EARLY CARE &amp; EDUCATION PROGRAMS</td><td class="hourscol">4</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">18</td></tr></tbody>
+</table>
+</div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/child-development/child-development.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

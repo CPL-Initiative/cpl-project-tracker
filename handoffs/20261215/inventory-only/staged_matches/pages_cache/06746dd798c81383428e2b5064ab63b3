@@ -1,0 +1,783 @@
+<!DOCTYPE HTML><html lang="en">
+   <head><!-- <ouc:editor wysiwyg="no"/> -->
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
+<link href="//fonts.googleapis.com/css?family=Noto+Sans:400,700,400italic,700italic" rel="stylesheet">
+
+<link href="/current/_resources/css/csm-bootstrap.css" rel="stylesheet" />
+<link href="/current/_resources/css/csm-theme.css" rel="stylesheet" />
+<link href="/current/_resources/css/catalog.css" rel="stylesheet" />
+
+<link rel="shortcut icon" href="//catalog.collegeofsanmateo.edu/favicon.ico" type="image/x-icon">
+
+<script>
+  (function() {
+    var cx = '005914509943865960727:tb_gsbpyh1m';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script>
+      <title>Computer Science Applications and Development Certificate of Achievement</title>
+   </head>
+   <body class="page "><a href="#MainContent" class="sr-only sr-only-focusable">Skip to Program Overview</a><a href="#MainCatalogNavigation" class="sr-only sr-only-focusable">Skip to Catalog navigation</a>
+      <!-- <ouc:editor wysiwyg="no"/> -->
+<header id="Header">
+    
+<div class="navbar-wrapper">
+<div class="csm-nav">
+<nav style="margin-bottom:0px; background: #23366F;">
+<!-- <nav class="navbar navbar-inverse navbar-static-top" style="margin-bottom:0px;"> -->
+<div class="container">
+<div class="navbar-header">
+<div style="float:left; margin-left:0px;">
+
+<div style="background: #23366F;">
+<a class="logo-link ml-3" href="https://collegeofsanmateo.edu"><img class="img-responsive" style="width: 400px; padding:20px;" src="//virtual.collegeofsanmateo.edu/_resources/images/csm_signature_white.svg" alt="College of San Mateo"></a> 
+</div>
+
+
+<!-- <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar" style="float:left; margin-right:0px; margin-left:15px;">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+</div>
+<div class="visible-xs-inline" style="float:right; margin-top:10px; margin-right:0px; margin-left:0px;">
+<div style="float:left;">
+<ul class="search-tools navbar-left">
+<li>
+<div class="search-form navbar-right topsearch">
+<form action="//collegeofsanmateo.edu/search/index.asp" role="form" style="margin:0;padding:0">
+<input type="hidden" name="cx" value="007205924032677725779:hujsh-djvqa">
+<input type="hidden" name="cof" value="FORID:11">
+<input type="hidden" name="ie" value="UTF-8">
+<div class="input-group topsearch">
+<div>
+<label class="sr-only" style="color:#fffff;" for="as_q">Search CSM</label>
+<input type="text" class="form-control input-sm" id="as_q" name="q" placeholder="Search CSM" aria-label="Search">
+</div>
+<div class="input-group-btn topsearchbutton">
+<button class="btn btn-primary btn-sm" style="margin-right:20px;">
+<span class="sr-only">Search</span>
+<i class="fa fa-search"></i>
+</button>
+</div>
+</div>
+</form>
+</li>
+<li><a href="//directory.smccd.edu"><span class="sr-only">Employee Directory</span><i class="fa fa-lg fa-user"></i></a></li>
+<li><a href="//collegeofsanmateo.edu/siteindex/"><span class="sr-only">A-Z Index</span><i class="fa fa-lg fa-sort-alpha-asc"></i></a></li> 
+</ul> -->
+</div>
+</div>
+</div>
+
+<!-- TOP NAV
+================================================== -->
+<!-- <div id="navbar" class="navbar-collapse collapse">
+  <div id="topnavleft;">
+
+
+    <ul class="nav navbar-nav">     
+      <li class="dropdown">
+        <a href="https://www.collegeofsanmateo.edu/admissions/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Admissions <span class="caret"></span></a>
+		  <ul class="dropdown-menu">
+			  <li><a href="//collegeofsanmateo.edu/apply">How to Apply &amp; Enroll</a></li>
+			  <li><a href="//collegeofsanmateo.edu/schedule">Schedule &amp; Catalog</a></li>\
+		  </ul>
+        </li>
+      
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" 
+        role="button" aria-haspopup="true" aria-expanded="false">Academics <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="https://www.collegeofsanmateo.edu/divisionoffices/">Academic Divisions</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/canvas/">Canvas</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/degrees/">Degrees & Certificates</a></li>
+        <li><a href="https://www.collegeofsanmateo.edu/importantdates/">Important Dates</a></li>
+          <li><a href="//collegeofsanmateo.edu/webaccess">WebAccess</a></li>
+          <li><a href="*** Broken d:3192573 https://www.collegeofsanmateo.edu/websmart/ ***">WebSMART</a></li>
+          </ul>
+        </li>
+      
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Student Services <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="https://www.collegeofsanmateo.edu/admissions/">Admissions & Records</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/assessment/">Assessment Services</a></li>
+         <li><a href="https://www.collegeofsanmateo.edu/career_2526/">Career Services</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/counseling/">Counseling Services</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/drc/">Disability Resource Center</a></li>
+        <li><a href="https://www.collegeofsanmateo.edu/archive/dreamcenter/">DREAM Center</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/eops/">Extended Opportunity Programs & Services</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/finaid/">Financial Aid Services</a></li>
+          <li><a href="//collegeofsanmateo.edu/healthcenter">Health Services Center</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/highschool/">High School Enrollment Programs</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/international/">International Education Program</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/personalcounseling/">Personal Counseling & Wellness Services</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/promise/">Promise Scholarship</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/scholarships/">Scholarships</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/studentlife/">Student Life</a></li>    
+          <li><a href="https://www.collegeofsanmateo.edu/transfer/">Transfer Services</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/veterans/">Veterans Services</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/yearone/">Year One</a></li>
+          </ul>
+        </li>    
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Explore CSM <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="https://www.collegeofsanmateo.edu/bookstore/">Bookstore</a></li>
+          <li><a href="//collegeofsanmateo.edu/library">Library</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/labs/">Learning Support Centers</a></li>
+          <li role="separator" class="divider"></li>
+          <li><a href="https://www.collegeofsanmateo.edu/map/">Maps, Directions & Parking</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/interactivemap/">Interactive Map</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/virtualtour/">Virtual Tour</a></li>
+          <li><a href="//collegeofsanmateo.edu/videogallery">Video Gallery</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/archive/tours/">Campus Tours</a></li>
+
+          </ul>
+        </li>
+        
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Athletics <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="https://www.collegeofsanmateo.edu/athletics/">Athletics</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/baseball/">Baseball</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/basketball/">Basketball</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/crosscountry/">Cross Country</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/football/">Football</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/softball/">Softball</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/swimming/">Swimming</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/track/">Track & Field</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/volleyball/">Volleyball</a></li>
+          <li><a href="https://www.collegeofsanmateo.edu/swimming/">Water Polo</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div> -->
+  
+
+<!-- <div id="topnavright">
+<div style="float:right; margin-top:10px;">
+<div class="hidden-xs" style="float:right;">
+<ul class="search-tools navbar-left" style="padding-top:4px;">
+<li>
+<div class="search-form navbar-right topsearch" style="width:150px;">
+<form action="//collegeofsanmateo.edu/search/index.asp" role="form" style="margin:0;padding:0">
+<input type="hidden" name="cx" value="007205924032677725779:hujsh-djvqa">
+<input type="hidden" name="cof" value="FORID:11">
+<input type="hidden" name="ie" value="UTF-8">
+<div class="input-group topsearch">
+<div>
+<label class="sr-only" style="color:#fffff;" for="as_q">Search CSM</label>
+<input type="text" class="form-control input-sm" id="as_q" name="q" placeholder="Search CSM" aria-label="Search CSM">
+</div>
+<div class="input-group-btn topsearchbutton">
+<button class="btn btn-primary btn-sm" style="margin-right:20px;">
+<span class="sr-only">Search</span>
+<i class="fa fa-search"></i>
+</button>
+</div>
+</div>
+</form>   
+</li>
+<li><a href="//directory.smccd.edu"><span class="sr-only">Employee Directory</span><i class="fa fa-lg fa-user"></i></a></li>
+<li><a href="//collegeofsanmateo.edu/siteindex/"><span class="sr-only">A-Z Index</span><i class="fa fa-lg fa-sort-alpha-asc"></i></a></li> 
+</ul>
+</div>
+</div>
+</div> -->
+</div>
+</div>
+</nav>
+        
+<!-- <div id="logo-container"><img src="//collegeofsanmateo.edu/bootstrap-3.3.5/docs/examples/carouselcsm/images/csmsignature.gif" alt="College of San Mateo" class="img-responsive" style="padding:20px;"></a>
+</div> -->
+
+<!-- A-Z INDEX
+================================================== -->
+
+<!--     <div id="index-container" class="hidden-xs">
+      <div>
+      <div id="index">
+        <ul>
+          <li><a href="//collegeofsanmateo.edu/siteindex">A-Z Index:</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=A">A</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=B">B</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=C">C</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=D">D</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=E">E</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=F">F</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=G">G</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=H">H</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=I">I</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=J">J</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=K">K</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=L">L</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=M">M</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=N">N</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=O">O</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=P">P</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=Q">Q</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=R">R</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=S">S</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=T">T</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=U">U</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=V">V</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=W">W</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=X">X</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=Y">Y</a></li>
+          <li><a href="//collegeofsanmateo.edu/siteindex/index.php?keyword=Z">Z</a></li>
+        </ul>
+      </div>
+    </div>
+    </div>    -->
+
+<!-- end index -->
+
+</div>  
+
+</header>
+<!-- end header include --><!-- ouc:editor wysiwyg="no" -->
+<!-- begin catalog navigation -->
+<header class="nav-catalog-main nav-catalog-main-theme-info">
+    <div class="container">
+        <div class="navbar-header">
+            <button aria-controls="MainCatalogNavigation" aria-expanded="false" class="collapsed navbar-toggle" data-target="#MainCatalogNavigation" data-toggle="collapse" type="button"> <span class="sr-only">Toggle navigation</span> <span class="fa fa-bars" aria-hidden="true"></span></button> <a href="#" class="navbar-brand smc-brand-primary"><span class="smc-college-name">CSM Catalog</span> <span class="smc-catalog-year-full">2026-2027</span></a>
+        </div>
+        <nav class="collapse navbar-collapse" id="MainCatalogNavigation">
+<!--
+            <ul class="nav navbar-nav navbar-horizontal-lg" role="menu">
+                <li role="menuitem" class="dropdown"> <a href="submenu-enrollment" class="dropdown-toggle" data-toggle="dropdown" aria-controls="submenu-enrollment">Enrollment<span class="caret"></span></a>
+                    <ul class="dropdown-menu" role="menu" id="submenu-enrollment">
+                        <li role="menuitem" class="smc-navbar-item">Group of Items</li>
+                        <li role="menuitem"><a href="/catalog/about/">Important Dates</a></li>
+                        <li role="menuitem"><a href="/catalog/enrollment/">College Administration</a></li>
+                        <li role="menuitem"><a href="/catalog/registration/">Mission-Vission-Values</a></li>
+                        <li role="menuitem"><a href="/catalog/studentfees/">Student Learning Outcomes</a></li>
+                        <li role="menuitem" class="smc-navbar-item">Another Group of Items</li>
+                        <li role="menuitem"><a href="#">General Information</a></li>
+                        <li role="menuitem"><a href="#">Fees</a></li>
+                        <li role="menuitem"><a href="#">Academic Policies</a></li>
+                        <li role="menuitem"><a href="#">College Policies</a></li>
+                        <li role="menuitem"><a href="#">Admission</a></li>
+                        <li role="menuitem" class="smc-navbar-item">Third Group of Items</li>
+                        <li role="menuitem"><a href="#">Advanced Placement Exam (AP)</a></li>
+                        <li role="menuitem"><a href="#">International Baccalaureate Exam (IB)</a></li>
+                        <li role="menuitem"><a href="#">College Level Examination Program (CLEP)</a></li>
+                        <li role="menuitem"><a href="#">Placement Tests</a></li>
+                        <li role="menuitem"><a href="#">Transfer Planning</a></li>
+                    </ul>
+                </li>
+                <li role="menuitem" class="dropdown"> <a href="submenu-regulations" class="dropdown-toggle" data-toggle="dropdown" aria-controls="submenu-enrollment">Regulations <span class="caret"></span></a>
+                    <ul class="dropdown-menu" role="menu" id="submenu-regulations">
+                        <li role="menuitem"><a href="/catalog/grades/">Grades</a></li>
+                        <li role="menuitem"><a href="/catalog/academicstandards/">Academic Standards</a></li>
+                        <li role="menuitem"><a href="/catalog/generaldegreerequirements/">General Degree Requirements</a></li>
+                        <li role="menuitem"><a href="/catalog/rightsresponsibilities/">Rights and Responsibilities</a></li>
+                    </ul>
+                </li>
+                <li role="menuitem"><a href="/catalog/studentresources/" class="menu-item">Student Resources</a></li>
+            </ul>
+-->
+            <ul class="nav navbar-nav navbar-right" role="menu">
+                <li role="menuitem"><a href="//catalog.collegeofsanmateo.edu/current/courses" class="menu-item nav-page-courses">Course Descriptions</a></li>
+                <li role="menuitem"><a href="//catalog.collegeofsanmateo.edu/current/programs" class="menu-item nav-page-programs">Degrees & Certificates</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<!-- /end catalog navigation --><!-- Breadcrumbs --><div class="section-breadcrumbs smc-catalog-section-breadcrumbs" role="navigation">
+         <div class="container smc-breadcrumb-container">
+            <div class="breadcrumb-wrapper smc-catalog-breadcrumb-wrapper">
+               <nav>
+                  <p id="breadcrumblabel" class="smc-label-breadcrumb smc-catalog-label-breadcrumb sr-only">You are here:</p>
+                  <ol class="breadcrumb smc-breadcrumb" aria-labelledby="breadcrumblabel" role="menu">
+                     <li role="menuitem" class="breadcrumb-item"><a href="//www.collegeofsanmateo.edu/">College of San Mateo</a></li>
+                     <li role="menuitem" class="breadcrumb-item"><a href="/current/">Catalog 2026-2027</a></li>
+                     <li role="menuitem" class="breadcrumb-item"><a href="/current/programs/">Degrees &amp; Certificates</a></li>
+                     <li>Computer Science Applications and Development: Certificate of Achievement</li>
+                  </ol>
+               </nav>
+            </div>
+         </div>
+      </div>
+      <!-- /Breadcrumbs -->
+      <section class="smc-main smc-catalog-main">
+         <div class="container">
+            <h1 class="smc-catalog-page-title"><span class="fa fa-lg fa-graduation-cap" aria-hidden="true"></span> <span class="smc-catalog-program-page-title">Computer Science Applications and Development</span> <span class="smc-catalog-program-page-title-award">Certificate of Achievement</span></h1>
+            <div class="smc-catalog-page">
+               <div class="row">
+                  <div class="col-aside" role="complementary">
+                     <div class="smc-catalog-pdf"><a class="btn btn-default btn-sm smc-catalog-btn-pdf" href="/current/programs/computer-science-applications-and-development-ca.pdf"><span class="fa fa-print fa-lg" aria-hidden="true"></span> Download PDF / Print Computer Science Applications and Development CA Page</a></div>
+                     <div class="panel-accordion">
+                        <div class="panel smc-panel-catalog related-degrees">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Related Degrees &amp; Certificates</h2>
+                           </div>
+                           <div class="panel-body">
+                              <div class="table-responsive">
+                                 <table class="table table-condensed table-striped smc-catalog-award-type-table">
+                                    <colgroup>
+                                       <col class="col-program">
+                                       <col class="col-units">
+                                    </colgroup>
+                                    <thead class="sr-only">
+                                       <tr>
+                                          <th>Program</th>
+                                          <th>Units</th>
+                                       </tr>
+                                    </thead>
+                                    <tbody>
+                                       <tr class="smc-catalog-award-type">
+                                          <th colspan="2" class="smc-catalog-award-type-header">
+                                             <div class="smc-catalog-award-type-label smc-catalog-award-type-cert"><span aria-label="Associate in Science Degree Program" class="smc-accessible">AS</span></div><span class="smc-catalog-award-type-title"> Associate in Science Degree Program</span></th>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="computer-science-applications-and-development-as.php">Computer Science Applications and Development</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="computer-and-information-science-as.php">Computer and Information Science</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="web-and-mobile-application-development-as.php">Web and Mobile Application Development</a></td>
+                                          <td class="col-units">60 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type">
+                                          <th colspan="2" class="smc-catalog-award-type-header">
+                                             <div class="smc-catalog-award-type-label smc-catalog-award-type-cert"><span aria-label="Certificate of Achievement" class="smc-accessible">CA</span></div><span class="smc-catalog-award-type-title"> Certificate of Achievement</span></th>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="web-and-mobile-application-development-ca.php">Web and Mobile Application Development</a></td>
+                                          <td class="col-units">34 - 36 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type">
+                                          <th colspan="2" class="smc-catalog-award-type-header">
+                                             <div class="smc-catalog-award-type-label smc-catalog-award-type-cert"><span aria-label="Certificate of Specialization" class="smc-accessible">CS</span></div><span class="smc-catalog-award-type-title"> Certificate of Specialization</span></th>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="applied-python-programming-cs.php">Applied Python Programming</a></td>
+                                          <td class="col-units">12 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="artificial-intelligence-and-machine-learning-cs.php">Artificial Intelligence and Machine Learning</a></td>
+                                          <td class="col-units">12 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="c-programming-cs.php">C++ Programming</a></td>
+                                          <td class="col-units">8 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="data-science-and-big-data-cs.php">Data Science and Big Data</a></td>
+                                          <td class="col-units">15 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="database-programming-cs.php">Database Programming</a></td>
+                                          <td class="col-units">14 - 15 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="enterprise-cybersecurity-cs.php">Enterprise Cybersecurity</a></td>
+                                          <td class="col-units">15 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="internet-of-things-iot-programming-cs.php">Internet of Things (IoT) Programming</a></td>
+                                          <td class="col-units">15 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="java-programming-cs.php">Java Programming</a></td>
+                                          <td class="col-units">8 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="web-programming-cs.php">Web Programming</a></td>
+                                          <td class="col-units">13 units</td>
+                                       </tr>
+                                       <tr class="smc-catalog-award-type-program">
+                                          <td><a href="web-mobile-app-development-cs.php">Web/Mobile App Development</a></td>
+                                          <td class="col-units">15 units</td>
+                                       </tr>
+                                    </tbody>
+                                 </table>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="program-info panel smc-panel-catalog smc-program-learning-outcomes">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Career Opportunities</h2>
+                           </div>
+                           <div class="panel-body">Career opportunities exist in numerous businesses and industries.
+                              Typical entry-level positions include programmer, quality assurance and systems testing,
+                              and frequently involve working on project teams.</div>
+                        </div>
+                        <div class="program-info panel smc-panel-catalog smc-program-learning-outcomes">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Program Learning Outcomes</h2>
+                           </div>
+                           <div class="panel-body"><span class="smc-plos-title">Students completing this program will be able to:</span><ul class="fa-ul smc-plos-list">
+                                 <li><span class="fa-li fa fa-check-square-o" aria-hidden="true"></span>Create and debug code for given specifications and write appropriate documentation.</li>
+                                 <li><span class="fa-li fa fa-check-square-o" aria-hidden="true"></span>Demonstrate a comprehensive understanding of one or more computer programming languages.</li>
+                                 <li><span class="fa-li fa fa-check-square-o" aria-hidden="true"></span>Demonstrate proficiency in using data analysis and data management tools.</li>
+                                 <li><span class="fa-li fa fa-check-square-o" aria-hidden="true"></span>Demonstrate proficiency in using one or more internet programming languages to design
+                                    and implement a web based program.</li>
+                                 <li><span class="fa-li fa fa-check-square-o" aria-hidden="true"></span>Communicate effectively orally, in writing and in media.</li>
+                                 <li><span class="fa-li fa fa-check-square-o" aria-hidden="true"></span>Work collaboratively and ethically in teams on projects.</li>
+                              </ul>
+                           </div>
+                        </div>
+                        
+                        <div class="panel smc-panel-catalog">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">Recommended high school preparation</h2>
+                           </div>
+                           <div class="panel-body">
+                              
+                              <p xmlns:ouc="http://omniupdate.com/XSL/Variables">Coursework in Mathematics, Computer Programming, English, Business, Electronics.</p>
+                              </div>
+                        </div>
+                        <div class="panel smc-panel-catalog">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">University Transfer Program</h2>
+                           </div>
+                           <div class="panel-body">
+                              
+                              <p xmlns:ouc="http://omniupdate.com/XSL/Variables">Use <a class="smc-catalog-pdf-alt" href="http://assist.org" target="_blank">Assist</a>&nbsp;to identify lower division major preparation&nbsp;for Computer and Information Science
+                                 for the California State&nbsp;University and the University of California systems. For
+                                 independent&nbsp;or out-of-state colleges and universities use their catalogs to locate&nbsp;this
+                                 information. Transfer Services can assist you to gather this information.</p>
+                              </div>
+                        </div>
+                        <div class="panel smc-panel-catalog">
+                           <div class="panel-heading">
+                              <h2 class="panel-title">About the Program</h2>
+                           </div>
+                           <div class="panel-body">
+                              
+                              <p xmlns:ouc="http://omniupdate.com/XSL/Variables">Computer and Information Science offers extraordinary career opportunities&nbsp;to individuals
+                                 who possess fluency in the English language,&nbsp;solid keyboarding skills, and a desire
+                                 to work with computers&nbsp;on a daily basis. Students in the Computer and Information
+                                 Science program at CSM are training primarily on PC microcomputers and&nbsp;receive the
+                                 finest training and experience available in areas such&nbsp;as programming, data communications,
+                                 applications development,&nbsp;network support, end-user support, and hardware/systems
+                                 support.&nbsp;This training is intended to lead to employment in the computing&nbsp;industry
+                                 or transfer to a baccalaureate institution for continued&nbsp;study in the field and to
+                                 provide advanced study for computing professionals.</p>
+                              
+                              <p xmlns:ouc="http://omniupdate.com/XSL/Variables">Career opportunities include applied scientist, communications technician,&nbsp;computer
+                                 maintenance technician, computer operator, data&nbsp;base specialist, documentation specialist,
+                                 information specialist,&nbsp;Local Area Network (LAN) administrator, PC specialist, programmer,&nbsp;software
+                                 engineer, software technician, systems analyst, systems&nbsp;test engineer, technician
+                                 support representative, and as sales personnel&nbsp;skilled in marketing methods for computer
+                                 systems. While&nbsp;some students secure employment following completion of the A.S.&nbsp;degree
+                                 or Certificate program, many transfer to four-year universities&nbsp;to complete a Bachelor’s
+                                 degree in a computer-related field.</p>
+                              </div>
+                        </div>
+                        
+                        
+                        
+                        <!-- <p>Global Content for the right sidebar.</p> --></div>
+                  </div>
+                  <div class="col-main" role="main">
+                     <div id="MainContent" class="smc-main-content smc-catalog-main-content catalog-content">
+                        <div class="smc-catalog-content-block smc-catalog-program-overview"><!--<p><em>Meet with a CSM counselor to discuss how to achieve academic goals and to develop a comprehensive student educational plan (SEP).</em></p>
+<p><strong>University Transfer Program</strong><br /><strong>60-70 transferable units</strong></p>
+<p>California State University<br />University of California<br />Independent Colleges and Universities</p>-->                           <p xmlns:ouc="http://omniupdate.com/XSL/Variables"><em>Meet with a CSM counselor to discuss how to achieve academic goals&nbsp;and to develop
+                                 a comprehensive student educational plan (SEP).</em></p>
+                           
+                           <p xmlns:ouc="http://omniupdate.com/XSL/Variables"><strong>University Transfer Program</strong><br><strong>60–70 transferable units</strong></p>
+                           
+                           <p xmlns:ouc="http://omniupdate.com/XSL/Variables">California State University<br>University of California<br>Independent Colleges and Universities</p>
+                           
+                           
+                           
+                           <h2 class="smc-catalog-content-block-title">Program Overview</h2>
+                           <div class="smc-catalog-content">
+                              <programdescription>
+                                 <p>The Computer Science Applications and Development program prepares CSM graduates for
+                                    entry-level programming positions with companies of all sizes. Program emphasis is
+                                    on cultivating computer professionals who are technically competent and work well
+                                    with others.</p>
+                              </programdescription>
+                           </div>
+                           <div class="smc-catalog-content-block smc-catalog-core-requirements">
+                              <h2 class="smc-catalog-content-block-title">Program Requirements</h2>
+                              <div class="smc-catalog-content">
+                                 <div class="smc-program-block"><span class="smc-program-block-header"><strong>
+                                          <header>Requirements</header></strong></span><div class="table-responsive">
+                                       <table class="table table-hover smc-table-core-requirements">
+                                          <colgroup>
+                                             <col class="smc-table-course-number">
+                                             <col class="smc-table-course-title">
+                                             <col class="smc-table-course-units">
+                                          </colgroup>
+                                          <thead>
+                                             <tr>
+                                                <th colspan="2">Required Core Courses: 18 units</th>
+                                                <th class="smc-table-course-units">Units</th>
+                                             </tr>
+                                          </thead>
+                                          <tbody>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-110.php">CIS 110</a></td>
+                                                <td>Introduction to Computer and Information Science</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-151.php">CIS 151</a></td>
+                                                <td>Computer Networking</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-254.php">CIS 254</a></td>
+                                                <td>Introduction to Object-Oriented Program Design</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="bg-alt" aria-label="or" data-condition-following="or">
+                                                <td><a href="../courses/computer-and-information-science/cis-255.php">CIS 255</a></td>
+                                                <td>(CS1) Programming Methods: Java</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="smc-catalog-condition smc-catalog-condition-or bg-alt">
+                                                <td></td>
+                                                <td colspan="2" class="condition condition-or"><span>OR</span></td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-278.php">CIS 278</a></td>
+                                                <td>(CS1) Programming Methods: C++</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="" aria-label="or" data-condition-following="or">
+                                                <td><a href="../courses/computer-and-information-science/cis-256.php">CIS 256</a></td>
+                                                <td>(CS2) Data Structures: Java</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="smc-catalog-condition smc-catalog-condition-or ">
+                                                <td></td>
+                                                <td colspan="2" class="condition condition-or"><span>OR</span></td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-279.php">CIS 279</a></td>
+                                                <td>(CS2) Data Structures: C++</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                          </tbody>
+                                       </table>
+                                    </div>
+                                 </div>
+                                 <div class="smc-program-block">
+                                    <div class="table-responsive">
+                                       <table class="table table-hover smc-table-core-requirements">
+                                          <colgroup>
+                                             <col class="smc-table-course-number">
+                                             <col class="smc-table-course-title">
+                                             <col class="smc-table-course-units">
+                                          </colgroup>
+                                          <thead>
+                                             <tr>
+                                                <th colspan="2">Required Selective Courses: Select 6–8 units from the following courses:</th>
+                                                <th class="smc-table-course-units">Units</th>
+                                             </tr>
+                                          </thead>
+                                          <tbody>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-255.php">CIS 255</a> <a href="#exceptions" title="View Exception of CIS 255">*</a></td>
+                                                <td>(CS1) Programming Methods: Java</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-256.php">CIS 256</a> <a href="#exceptions" title="View Exception of CIS 256">*</a></td>
+                                                <td>(CS2) Data Structures: Java</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-278.php">CIS 278</a> <a href="#exceptions" title="View Exception of CIS 278">*</a></td>
+                                                <td>(CS1) Programming Methods: C++</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-279.php">CIS 279</a> <a href="#exceptions" title="View Exception of CIS 279">*</a></td>
+                                                <td>(CS2) Data Structures: C++</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-121.php">CIS 121</a></td>
+                                                <td>UNIX/Linux</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-132.php">CIS 132</a></td>
+                                                <td>Introduction to Databases</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-262.php">CIS 262</a></td>
+                                                <td>Discrete Mathematics for Computer Science</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-264.php">CIS 264</a></td>
+                                                <td>Computer Organization and Systems Programming</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-363.php">CIS 363</a></td>
+                                                <td>Enterprise Database Management</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-364.php">CIS 364</a></td>
+                                                <td>From Data Warehousing to Big Data</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                          </tbody>
+                                       </table>
+                                    </div>
+                                 </div>
+                                 <div class="smc-program-block">
+                                    <div class="table-responsive">
+                                       <table class="table table-hover smc-table-core-requirements">
+                                          <colgroup>
+                                             <col class="smc-table-course-number">
+                                             <col class="smc-table-course-title">
+                                             <col class="smc-table-course-units">
+                                          </colgroup>
+                                          <thead>
+                                             <tr>
+                                                <th colspan="2">Required Selective Courses: Select 6-8 units from the following courses:</th>
+                                                <th class="smc-table-course-units">Units</th>
+                                             </tr>
+                                          </thead>
+                                          <tbody>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-114.php">CIS 114</a></td>
+                                                <td>JavaScript/Ajax Programming</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-117.php">CIS 117</a></td>
+                                                <td>Python Programming</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-127.php">CIS 127</a></td>
+                                                <td>HTML5 and CSS</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-128.php">CIS 128</a></td>
+                                                <td>Mobile Web App Development</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-129.php">CIS 129</a></td>
+                                                <td>Frameworks/Server-Side JavaScript</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-135.php">CIS 135</a></td>
+                                                <td>Android Programming</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-137.php">CIS 137</a></td>
+                                                <td>iOS/Swift Programming</td>
+                                                <td class="smc-table-course-units">4 units</td>
+                                             </tr>
+                                             <tr class="bg-alt">
+                                                <td><a href="../courses/computer-and-information-science/cis-138.php">CIS 138</a></td>
+                                                <td>Internet of Things </td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                             <tr class="">
+                                                <td><a href="../courses/computer-and-information-science/cis-380.php">CIS 380</a></td>
+                                                <td>PHP Programming</td>
+                                                <td class="smc-table-course-units">3 units</td>
+                                             </tr>
+                                          </tbody>
+                                       </table>
+                                    </div>
+                                 </div>
+                                 <div id="exceptions">
+                                    <div>* if not used above</div>
+                                 </div><span class="total-units-required">Total Required Units:  30 - 34</span><div>
+                                    <additionaldegreeinformation></additionaldegreeinformation>
+                                 </div>
+                                 <div class="footer"></div>
+                              </div>
+                           </div>
+                           
+                           
+                           <!-- <p>Global footer for every program page.</p> --></div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      
+<!-- QUICKLINKS/CONTACT/SOCIALMEDIA -->
+
+    
+
+      <!-- /END THE FEATURETTES -->
+
+
+      <!-- FOOTER -->
+      <footer style="padding-bottom: 15px;background: #efefef;">    
+		  <hr class="featurette-divider" style="margin-top:15px;border-color:#bfbfbf ">
+
+		  <div class="container">
+			  
+		  
+      <div style="margin-left:20px; color:#000000; text-align:center">
+		  <a href="//collegeofsanmateo.edu" target="_blank">CSM Home</a> | 	  
+		  <a href="//smccd.edu/accessibility" target="_blank">Accessibility</a> |       
+		  <a href="https://www.collegeofsanmateo.edu/collegepolicies/nondiscrimination.asp" target="_blank">Nondiscrimination Policy</a> |       
+		  <a href="https://collegeofsanmateo.edu/generalinformation/privacypolicy.asp">Privacy Policy</a>  | 
+		  <a href="https://smccd-czqfp.formstack.com/forms/csm_website_feedback" target="_blank">Website Feedback</a>
+ </div>     </div>
+      </footer>
+ <!-- <ouc:editor wysiwyg="no"/> -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/json2/20130526/json2.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+<script src="//code.jquery.com/ui/1.10.4/jquery-ui.min.js"></script>
+<script src="//skylinecollege.edu/dist/theme-smcccd/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
+<!-- end footer include -->    
+<script src="/current/_resources/js/bundle.js?v2"></script>
+<script src="/current/_resources/js/direct-edit.js?v1"></script>
+<script type="text/javascript">
+    $(function ($) {
+    var para = getQueryParams(document.location.search);
+        $("#coursesdiv").attr('data-defaultToRefinement', para.defaultToRefinement);
+        console.log(para.defaultToRefinement);
+
+
+    function getQueryParams(qs) {
+        qs = qs.split('+').join(' ');
+        var params = {},
+            tokens,
+            re = /[?&]?([^=]+)=([^&]*)/g;
+        while (tokens = re.exec(qs)) {
+            params[decodeURIComponent(tokens[1])] = decodeURIComponent(tokens[2]);
+        }
+        return params;
+    }
+    });
+</script> <!-- Insert google analytics here -->
+      <div id="hidden" style="display:none;"><!-- com.omniupdate.ob --><a href="https://a.cms.omniupdate.com/11/?skin=smcccd&amp;account=CSM&amp;site=Catalog-Prod&amp;action=de&amp;path=/current/programs/computer-science-applications-and-development-ca.pcf" target="_top"><img src="https://a.cms.omniupdate.com/servlet/OX/smcccd/ob.gif?user=CSM&amp;site=Catalog-Prod&amp;date=1786936499090" alt="Modern Campus CMS" style="border:0" /></a><!-- /com.omniupdate.ob --></div>
+   </body>
+</html>

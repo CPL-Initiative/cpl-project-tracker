@@ -49,3 +49,37 @@ The Crafton rule applies statewide. A program that is active in COCI but missing
 
 ## Where the files are
 /workspace/programs/inventory_only_setaside_20261215/ (staged/, the four CSVs, final2.json, scripts).
+
+## Ask 6 (added Dec 15, about 4:45 PM PT): the 49 "found in the catalog after all" matches, staged as full program records
+
+Folder: /workspace/programs/inventory_only_setaside_20261215/staged_matches/<college-slug>/records/<cn>.json. Same format and receipts as the round 1 and round 2 staged records (college, control_number, shape, title, award, source_url, record_shape 6, model, score, record with program and blocks, catalog_year, staging with confidence, machine_bar, match_confidence, match_why, flags, closed_list). The staging block also carries parser_notes and found_in_catalog_after_all. Summary list: staged_matches/staged_matches_20261215.csv.
+
+- Staged: 46 of 49. At confidence 80 or better: 36 (32 at 85, 4 at 80). Below 80: 10 (2 at 60, 8 at 50).
+- By college: Sierra 10, Cañada 9, Foothill 7, Pasadena 5, Skyline 4, Southwestern 4, San Mateo 3, and 1 each for Marin, ELAC, El Camino, MiraCosta.
+- 16 of the 46 print program outcomes, and those are recorded. The Cañada, San Mateo, Skyline, Sierra and El Camino pages print none, as in rounds 1 and 2.
+- Confidence uses the same rules as rounds 1 and 2: it starts from the match confidence, is capped at 85 when the state course list has no courses for the program, at 60 when the units do not add up, and at 50 when the state list exists and the record does not cover it or names courses outside it.
+
+Could not stage (3), left open, needs a person:
+- San Mateo 21963 Computer Aided Drafting certificate: the rename is not confirmed. The only drafting certificate printed is "CAD/Drafting Technology" Certificate of Achievement at 18 units, while COCI lists 21 units, and the catalog has no "formerly" note.
+- El Camino 02529 Physics A.S. and 02540 Geography A.S.: the catalog prints the heading and a description, but no course list, units or outcomes under it, so there is no full record to stage.
+
+Why some are below 80:
+- 60: ELAC 08267 LVN to RN A.S. The page prints "TOTAL UNITS REQUIRED FOR MAJOR: 29", but the listed prerequisites and core add to more; and Pasadena 19245 Music A.A., where the units check is incomplete because repeat and elective rows print no units.
+- 50: the state course list exists and the catalog names courses outside it or misses some (Cañada 05711, Foothill 19484, MiraCosta 34012, Pasadena 03123 and 43088, Southwestern 33655 and 38018). Sierra 21575 places none of the state list, because the renamed program uses new course codes (ADVM, AAD) where the state list has DES codes.
+
+Parser notes worth knowing:
+- The SMCCD parser (Cañada, San Mateo, Skyline) now keeps OR alternatives, treats starred rows as courses, drops "recommended" blocks, merges Cañada Kinesiology's movement-area tables into one "select 3 units" block, and marks the two Spanish core tables as alternatives. All 17 of those records add up.
+- Foothill Art History (degree and certificate): the three support lists print no units per course, so they are one choose-units block of 12.5-14.5. The certificate uses the same course list as the degree.
+- Sierra Chemistry: the second table is "Recommended Electives" and is left out.
+- Pasadena pages that print the A.S. together with the certificate: the degree is the certificate requirements plus general education.
+- Southwestern 19319: the emphasis list prints no units per course; the block asks for at least 18 units.
+- ELAC 08267 was read by hand from the owner-uploaded PDF, pages 302-303.
+
+Load: same as the other staged records, through kb/_program_requirements_load.py as a hand-filed read. These are ordinary program records, not set-asides. Nothing is loaded, pushed or posted.
+
+Updated counts, with the 446 staged records and the 303 set-asides landed (colleges at 100% / programs still to pass):
+- Before these matches: 14 / 1,188
+- Plus the 46 staged matches: 18 / 1,142 (adds Marin, ELAC, Foothill, Skyline)
+- Plus only the 36 matches at 80 or better: 16 / 1,152 (adds Marin, Skyline)
+- Plus the 46 matches and the 18 listed-twice rows set aside (Sam to decide on those 18): 19 / 1,124
+- The 3 matches that could not be staged stay in the still-to-pass count.

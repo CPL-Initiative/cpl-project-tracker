@@ -1,0 +1,319 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Political Science &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Political Science</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Political Science</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Political Science</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Associate Degree for Transfer</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Additional Information</a></li><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="10" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Pre-Law Studies</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>Political Science as a social science discipline is the systematic analysis of political power. Informed by theory and the scientific method, political scientists examine a variety of social and political phenomena including but not limited to social and political behavior, public policy, and institutions. Major areas of specialization in the discipline include American politics, comparative politics, international relations, political theory, public policy, and political economy.</p>
+<p>The value of a political science degree is recognized in both the public and private sectors as it demonstrates development of critical, analytical, and research skills demanded by higher education institutions and the labor market.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/political-science/" target="_blank">Political Science website</a>.</p>
+<h2 headerid="1" name="text">Associate Degree for Transfer</h2>
+<p>This program also offers an Associate Degree for Transfer. Learn more and review the degree requirements on the <a href="/degrees-certificates/political-science-aat/">Political Science AA-T listing</a><span>.</span></p>
+<h2 headerid="2" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will be able to demonstrate critical, analytical, research, and writing skills in political science and its sub-fields using basic scientific tools underlying modern social science.</li>
+	<li>Students will be able to analyze the major theoretical formulations and concepts of political science and its sub-fields and the philosophical basis of those formulations.</li>
+</ul>
+<h2 headerid="3" name="text">Career Opportunities</h2>
+<p>A major in political science is excellent preparation for students who plan to enter the legal profession, government service, public office, business, the armed forces, and/or teaching. Graduate degrees are necessary for teaching at the college or university level and can prepare students for a variety of career options including but not limited to the foreign service.</p>
+<h2 headerid="4" name="text">Award Type(s)</h2>
+<ul>
+	<li>AA = Associate in Arts Degree</li>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="5" name="text">Units Required</h2>
+<ul>
+	<li>Major: 35</li>
+	<li>Certificate(s): 33</li>
+</ul>
+<h2 headerid="6" name="text">Additional Information</h2>
+<p><strong>Note:</strong> Students having difficulty attaining an associate degree because of timing or availability of classes should consult with a counselor to submit a petition for course substitution.</p>
+<h2 headerid="7" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (35 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificate. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Refer to the </span></span><a class="Hyperlink SCXW159538148 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW159538148"><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW159538148 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW159538148" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="8" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=POLS%20C1000" title="POLS C1000" class="bubblelink code" onclick="return showCourse(this, 'POLS C1000');">POLS C1000</a></td><td>AMERICAN GOVERNMENT AND POLITICS</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=POLI%202" title="POLI 2" class="bubblelink code" onclick="return showCourse(this, 'POLI 2');">POLI 2</a></td><td>COMPARATIVE GOVERNMENT &amp; POLITICS</td><td class="hourscol">4</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=POLI%202H" title="POLI 2H" class="bubblelink code" onclick="return showCourse(this, 'POLI 2H');">POLI 2H</a></td><td colspan="2"> HONORS COMPARATIVE GOVERNMENT &amp; POLITICS</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=POLI%203" title="POLI 3" class="bubblelink code" onclick="return showCourse(this, 'POLI 3');">POLI 3</a></td><td>INTRODUCTION TO POLITICAL PHILOSOPHY/POLITICAL THEORY</td><td class="hourscol">5</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=POLI%203H" title="POLI 3H" class="bubblelink code" onclick="return showCourse(this, 'POLI 3H');">POLI 3H</a></td><td colspan="2"> HONORS INTRODUCTION TO POLITICAL PHILOSOPHY/POLITICAL THEORY</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=POLI%2015" title="POLI 15" class="bubblelink code" onclick="return showCourse(this, 'POLI 15');">POLI 15</a></td><td>INTERNATIONAL RELATIONS/WORLD POLITICS</td><td class="hourscol">4</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=POLI%2015H" title="POLI 15H" class="bubblelink code" onclick="return showCourse(this, 'POLI 15H');">POLI 15H</a></td><td colspan="2"> HONORS INTERNATIONAL RELATIONS/WORLD POLITICS</td></tr>
+<tr class="odd areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select nine units from the following:</span></td><td class="hourscol">9</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=POLI%204" title="POLI 4" class="bubblelink code" onclick="return showCourse(this, 'POLI 4');">POLI 4</a></div></td><td>CALIFORNIA POLITICS &amp; GOVERNMENT</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=POLI%209" title="POLI 9" class="bubblelink code" onclick="return showCourse(this, 'POLI 9');">POLI 9</a></div></td><td>INTERNATIONAL POLITICAL ECONOMY</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=POLI%209H" title="POLI 9H" class="bubblelink code" onclick="return showCourse(this, 'POLI 9H');">POLI 9H</a></div></td><td colspan="2"> HONORS INTERNATIONAL POLITICAL ECONOMY</td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ECON%209" title="ECON 9" class="bubblelink code" onclick="return showCourse(this, 'ECON 9');">ECON 9</a></div></td><td colspan="2"> INTERNATIONAL POLITICAL ECONOMY</td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ECON%209H" title="ECON 9H" class="bubblelink code" onclick="return showCourse(this, 'ECON 9H');">ECON 9H</a></div></td><td colspan="2"> HONORS INTERNATIONAL POLITICAL ECONOMY</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=STAT%20C1000" title="STAT C1000" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000');">STAT C1000</a></div></td><td>INTRODUCTION TO STATISTICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">And eight units from the following:</span> <sup>1</sup></td><td class="hourscol">8</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2018" title="BUSI 18" class="bubblelink code" onclick="return showCourse(this, 'BUSI 18');">BUSI 18</a></div></td><td>BUSINESS LAW I</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2019" title="BUSI 19" class="bubblelink code" onclick="return showCourse(this, 'BUSI 19');">BUSI 19</a></div></td><td>BUSINESS LAW II</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ECON%20C2002" title="ECON C2002" class="bubblelink code" onclick="return showCourse(this, 'ECON C2002');">ECON C2002</a></div></td><td>PRINCIPLES OF MACROECONOMICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ECON%2025" title="ECON 25" class="bubblelink code" onclick="return showCourse(this, 'ECON 25');">ECON 25</a></div></td><td>THE GLOBAL ECONOMY</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ECON%2025H" title="ECON 25H" class="bubblelink code" onclick="return showCourse(this, 'ECON 25H');">ECON 25H</a></div></td><td colspan="2"> HONORS THE GLOBAL ECONOMY</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=GIST%2011" title="GIST 11" class="bubblelink code" onclick="return showCourse(this, 'GIST 11');">GIST 11</a></div></td><td>INTRODUCTION TO MAPPING &amp; SPATIAL REASONING</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=GEOG%2011" title="GEOG 11" class="bubblelink code" onclick="return showCourse(this, 'GEOG 11');">GEOG 11</a></div></td><td colspan="2"> INTRODUCTION TO MAPPING &amp; SPATIAL REASONING</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=GLST%201" title="GLST 1" class="bubblelink code" onclick="return showCourse(this, 'GLST 1');">GLST 1</a></div></td><td>INTRODUCTION TO GLOBAL STUDIES</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=GLST%201H" title="GLST 1H" class="bubblelink code" onclick="return showCourse(this, 'GLST 1H');">GLST 1H</a></div></td><td colspan="2"> HONORS INTRODUCTION TO GLOBAL STUDIES</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=GLST%202" title="GLST 2" class="bubblelink code" onclick="return showCourse(this, 'GLST 2');">GLST 2</a></div></td><td>GLOBAL ISSUES</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=GLST%202H" title="GLST 2H" class="bubblelink code" onclick="return showCourse(this, 'GLST 2H');">GLST 2H</a></div></td><td colspan="2"> HONORS GLOBAL ISSUES</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HIST%208" title="HIST 8" class="bubblelink code" onclick="return showCourse(this, 'HIST 8');">HIST 8</a></div></td><td>HISTORY OF LATIN AMERICA</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HIST%2017A" title="HIST 17A" class="bubblelink code" onclick="return showCourse(this, 'HIST 17A');">HIST 17A</a></div></td><td>HISTORY OF THE UNITED STATES TO 1815</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=HIST%2017B" title="HIST 17B" class="bubblelink code" onclick="return showCourse(this, 'HIST 17B');">HIST 17B</a></div></td><td colspan="2"> HISTORY OF THE UNITED STATES FROM 1812 TO 1914</td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=HIST%2017C" title="HIST 17C" class="bubblelink code" onclick="return showCourse(this, 'HIST 17C');">HIST 17C</a></div></td><td colspan="2"> HISTORY OF THE UNITED STATES FROM 1914 TO THE PRESENT</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=HIST%2018" title="HIST 18" class="bubblelink code" onclick="return showCourse(this, 'HIST 18');">HIST 18</a></div></td><td>INTRODUCTION TO MIDDLE EASTERN CIVILIZATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHIL%202" title="PHIL 2" class="bubblelink code" onclick="return showCourse(this, 'PHIL 2');">PHIL 2</a></div></td><td>INTRODUCTION TO SOCIAL &amp; POLITICAL PHILOSOPHY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%2015" title="SOC 15" class="bubblelink code" onclick="return showCourse(this, 'SOC 15');">SOC 15</a></div></td><td>LAW &amp; SOCIETY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%2023" title="SOC 23" class="bubblelink code" onclick="return showCourse(this, 'SOC 23');">SOC 23</a></div></td><td>RACE &amp; ETHNIC RELATIONS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%2028" title="SOC 28" class="bubblelink code" onclick="return showCourse(this, 'SOC 28');">SOC 28</a></div></td><td>SOCIOLOGY OF GENDER</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOC%2045" title="SOC 45" class="bubblelink code" onclick="return showCourse(this, 'SOC 45');">SOC 45</a></div></td><td>SOCIOLOGY OF SEXUALITY</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=SOSC%2020" title="SOSC 20" class="bubblelink code" onclick="return showCourse(this, 'SOSC 20');">SOSC 20</a></div></td><td>CROSS-CULTURAL PERSPECTIVES FOR A MULTICULTURAL SOCIETY</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">35</td></tr></tbody>
+</table>
+
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Students may also use courses listed in the first section of support courses to fulfill the requirement for the second section of support courses.</p></dd></dl>
+<h2 headerid="9" name="text">Certificate Requirements</h2>
+<h3 headerid="10" name="text">Certificate of Achievement in Pre-Law Studies</h3>
+<ul>
+	<li>Units: 33</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=COMM%201B" title="COMM 1B" class="bubblelink code" onclick="return showCourse(this, 'COMM 1B');">COMM 1B</a></td><td>ARGUMENTATION &amp; PERSUASION</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ENGL%20C1000" title="ENGL C1000" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1000');">ENGL C1000</a></td><td>ACADEMIC READING AND WRITING</td><td class="hourscol">5</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=ENGL%20C1000H" title="ENGL C1000H" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1000H');">ENGL C1000H</a></td><td colspan="2"> ACADEMIC READING AND WRITING - HONORS</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=HIST%2017A" title="HIST 17A" class="bubblelink code" onclick="return showCourse(this, 'HIST 17A');">HIST 17A</a></td><td>HISTORY OF THE UNITED STATES TO 1815</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=PHIL%201" title="PHIL 1" class="bubblelink code" onclick="return showCourse(this, 'PHIL 1');">PHIL 1</a></td><td>CRITICAL THINKING &amp; WRITING</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=POLS%20C1000" title="POLS C1000" class="bubblelink code" onclick="return showCourse(this, 'POLS C1000');">POLS C1000</a></td><td>AMERICAN GOVERNMENT AND POLITICS</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=SOC%2015" title="SOC 15" class="bubblelink code" onclick="return showCourse(this, 'SOC 15');">SOC 15</a></td><td>LAW &amp; SOCIETY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=STAT%20C1000" title="STAT C1000" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000');">STAT C1000</a></td><td>INTRODUCTION TO STATISTICS</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">And optional courses from the following:</span> <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2018" title="BUSI 18" class="bubblelink code" onclick="return showCourse(this, 'BUSI 18');">BUSI 18</a></div></td><td>BUSINESS LAW I</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2019" title="BUSI 19" class="bubblelink code" onclick="return showCourse(this, 'BUSI 19');">BUSI 19</a></div></td><td>BUSINESS LAW II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=COMM%2054B" title="COMM 54B" class="bubblelink code" onclick="return showCourse(this, 'COMM 54B');">COMM 54B</a></div></td><td>FORENSIC DEBATE</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ITRN%2050" title="ITRN 50" class="bubblelink code" onclick="return showCourse(this, 'ITRN 50');">ITRN 50</a></div></td><td>INTERNSHIP</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ITRN%2051" title="ITRN 51" class="bubblelink code" onclick="return showCourse(this, 'ITRN 51');">ITRN 51</a></div></td><td>INTERNSHIP</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ITRN%2052" title="ITRN 52" class="bubblelink code" onclick="return showCourse(this, 'ITRN 52');">ITRN 52</a></div></td><td>INTERNSHIP</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ITRN%2053" title="ITRN 53" class="bubblelink code" onclick="return showCourse(this, 'ITRN 53');">ITRN 53</a></div></td><td>INTERNSHIP</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ITRN%2054" title="ITRN 54" class="bubblelink code" onclick="return showCourse(this, 'ITRN 54');">ITRN 54</a></div></td><td>INTERNSHIP</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHIL%207" title="PHIL 7" class="bubblelink code" onclick="return showCourse(this, 'PHIL 7');">PHIL 7</a></div></td><td>INTRODUCTION TO SYMBOLIC LOGIC</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">33</td></tr></tbody>
+</table>
+
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">As noted, these support courses are optional, and are not required to satisfy the certificate requirements.</p></dd></dl></div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/political-science/political-science.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

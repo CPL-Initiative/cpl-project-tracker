@@ -1,0 +1,380 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Business Administration &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Business Administration</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Business Administration</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Business Administration</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Associate Degree for Transfer</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Additional Information</a></li><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="10" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Business and Marketing</a></li><li><a href="#text" nav-id="11" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Data Analytics</a></li><li><a href="#text" nav-id="12" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Digital Marketing</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>The Business Administration program has a dual mission (transfer and workforce) in providing students with the theoretical knowledge and practical skills to prepare for transfer to four-year institutions and to pursue a career or to develop their own businesses.</p>
+<p>Students are provided the courses necessary to pursue studies in specialized business fields such as accounting, finance, advertising, marketing, management, banking, and business information systems. All students expecting to work in private or profit organizations or government are strongly urged to include business principles and other business specialized courses as electives.</p>
+<p>Additionally, the department offers coursework and activities for increased professional proficiency, career changes, or new employment challenges, as well as for small business development. The Business department's small business entrepreneurship program is currently in redesign mode and will be refocused on the development of curriculum, activities, and community partnerships with the objective to address the &quot;skills gap.&quot; Our initial emphasis will be on skill areas in leadership, communication, collaboration, project management, and innovation.</p>
+<p>The department also offers three Certificates of Achievement:</p>
+<ul>
+	<li>The Certificate of Achievement in Business and Marketing is designed for students who are seeking to learn the latest marketing tools to promote a business or an organization. The certificate provides 18 units of instruction in key elements: business and product life cycle, marketing and advertising strategy, ad campaign strategy, and key performance metrics. Courses can be taken in person and/or online.</li>
+	<li>The Certificate of Achievement in Data Analytics, created in collaboration with Silicon Valley Bank and Tableau, is designed for people who are seeking to gain real-world experience in data analytics in pursuit of a career as a data professional. The program provides 23 units of instruction and hands-on practice in understanding data needs of a business; acquiring, cleaning, storing, sorting, visualizing, analyzing, and presenting data; and positively impacting business outcomes through data analytics.</li>
+	<li>The Certificate of Achievement in Digital Marketing, created in collaboration with Facebook Inc., is designed for people who are seeking to learn the latest marketing tools to promote a business or an organization online. The program provides 25 units of online instruction and hands-on practice in creating marketing content, understanding basic elements of building a website, employing search engine optimization, developing online ad campaigns, and analyzing key performance metrics.</li>
+</ul>
+<p>Learn more about the program on the <a href="https://foothill.edu/business/" target="_blank">Business Administration website</a>.</p>
+<h2 headerid="1" name="text">Associate Degree for Transfer</h2>
+<p>This program also offers an Associate Degree for Transfer. Learn more and review the degree requirements on the <a href="/degrees-certificates/business-administration-2-ast/">Business Administration 2.0<span> AS-T listing</span></a><span><span>.</span></span></p>
+<h2 headerid="2" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&amp;D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).</li>
+	<li>Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.</li>
+</ul>
+<h2 headerid="3" name="text">Career Opportunities</h2>
+<p>Generally, entry level or advancement to levels of middle-management and upper-management in business requires at least a bachelor degree in Business. There are numerous opportunities in the domestic and international arenas. Careers in marketing, sales, advertising, personnel management, accounting, finance, market research, business advisory, and risk management. Additionally, opportunities in the development of new small businesses are also available through our program.</p>
+<h2 headerid="4" name="text">Award Type(s)</h2>
+<ul>
+	<li>AA = Associate in Arts Degree</li>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="5" name="text">Units Required</h2>
+<ul>
+	<li>Major: 45</li>
+	<li>Certificate(s): 18-25</li>
+</ul>
+<h2 headerid="6" name="text">Additional Information</h2>
+<p><strong>Note: </strong>Consult your counselor for the most recent math requirements for CSU and UC requirements for business administration. Students having difficulty in attaining a degree because of timing or availability of classes should consult with a counselor to submit a petition for course substitution.</p>
+<h2 headerid="7" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (45 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificates. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Refer to the </span></span><a class="Hyperlink SCXW159538148 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW159538148"><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW159538148 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW159538148" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="8" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ACTG%201A" title="ACTG 1A" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1A');">ACTG 1A</a></td><td>FINANCIAL ACCOUNTING I</td><td class="hourscol">5</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=ACTG%201AH" title="ACTG 1AH" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1AH');">ACTG 1AH</a></td><td colspan="2"> HONORS FINANCIAL ACCOUNTING I</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BUSI%2011" title="BUSI 11" class="bubblelink code" onclick="return showCourse(this, 'BUSI 11');">BUSI 11</a></td><td>INTRODUCTION TO INFORMATION SYSTEMS</td><td class="hourscol">5</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=BUSI%2011H" title="BUSI 11H" class="bubblelink code" onclick="return showCourse(this, 'BUSI 11H');">BUSI 11H</a></td><td colspan="2"> HONORS INTRODUCTION TO INFORMATION SYSTEMS</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2018" title="BUSI 18" class="bubblelink code" onclick="return showCourse(this, 'BUSI 18');">BUSI 18</a></td><td>BUSINESS LAW I</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BUSI%2022" title="BUSI 22" class="bubblelink code" onclick="return showCourse(this, 'BUSI 22');">BUSI 22</a></td><td>PRINCIPLES OF BUSINESS</td><td class="hourscol">5</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=BUSI%2022H" title="BUSI 22H" class="bubblelink code" onclick="return showCourse(this, 'BUSI 22H');">BUSI 22H</a></td><td colspan="2"> HONORS PRINCIPLES OF BUSINESS</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2059" title="BUSI 59" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59');">BUSI 59</a></td><td>PRINCIPLES OF MARKETING</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BUSI%2060" title="BUSI 60" class="bubblelink code" onclick="return showCourse(this, 'BUSI 60');">BUSI 60</a></td><td>FUNDAMENTALS OF FINANCE</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2090A" title="BUSI 90A" class="bubblelink code" onclick="return showCourse(this, 'BUSI 90A');">BUSI 90A</a></td><td>PRINCIPLES OF MANAGEMENT</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=BUSI%2095" title="BUSI 95" class="bubblelink code" onclick="return showCourse(this, 'BUSI 95');">BUSI 95</a></td><td colspan="2"> ENTREPRENEURSHIP-THE BUSINESS PLAN</td></tr>
+<tr class="even areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select 12 units from the following:</span></td><td class="hourscol">12</td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Accounting &amp; Finance Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ACTG%201B" title="ACTG 1B" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1B');">ACTG 1B</a></div></td><td>FINANCIAL ACCOUNTING II</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ACTG%201BH" title="ACTG 1BH" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1BH');">ACTG 1BH</a></div></td><td colspan="2"> HONORS FINANCIAL ACCOUNTING II</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ACTG%201C" title="ACTG 1C" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1C');">ACTG 1C</a></div></td><td>MANAGERIAL ACCOUNTING</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ACTG%201CH" title="ACTG 1CH" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1CH');">ACTG 1CH</a></div></td><td colspan="2"> HONORS MANAGERIAL ACCOUNTING</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2045" title="BUSI 45" class="bubblelink code" onclick="return showCourse(this, 'BUSI 45');">BUSI 45</a></div></td><td>FUNDAMENTALS OF PERSONAL FINANCE</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2061" title="BUSI 61" class="bubblelink code" onclick="return showCourse(this, 'BUSI 61');">BUSI 61</a></div></td><td>INVESTMENT FUNDAMENTALS</td><td class="hourscol"></td></tr>
+<tr class="odd areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Marketing &amp; Technology Courses</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2012" title="BUSI 12" class="bubblelink code" onclick="return showCourse(this, 'BUSI 12');">BUSI 12</a></div></td><td>INTRODUCTION TO DATA ANALYTICS &amp; BUSINESS DECISIONS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2030" title="BUSI 30" class="bubblelink code" onclick="return showCourse(this, 'BUSI 30');">BUSI 30</a></div></td><td>EMERGING TECHNOLOGIES &amp; BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2057" title="BUSI 57" class="bubblelink code" onclick="return showCourse(this, 'BUSI 57');">BUSI 57</a></div></td><td>PRINCIPLES OF ADVERTISING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2059A" title="BUSI 59A" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59A');">BUSI 59A</a></div></td><td>ONLINE MARKETING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2059B" title="BUSI 59B" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59B');">BUSI 59B</a></div></td><td>E-BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2059C" title="BUSI 59C" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59C');">BUSI 59C</a></div></td><td>MARKETING CONTENT STRATEGY &amp; BRANDING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2059D" title="BUSI 59D" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59D');">BUSI 59D</a></div></td><td>MARKET ANALYTICS &amp; PERFORMANCE OPTIMIZATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2059E" title="BUSI 59E" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59E');">BUSI 59E</a></div></td><td>EMAIL MARKETING</td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Business Law &amp; Ethics Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ACTG%2076" title="ACTG 76" class="bubblelink code" onclick="return showCourse(this, 'ACTG 76');">ACTG 76</a></div></td><td>ETHICS IN ACCOUNTING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2019" title="BUSI 19" class="bubblelink code" onclick="return showCourse(this, 'BUSI 19');">BUSI 19</a></div></td><td>BUSINESS LAW II</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2070" title="BUSI 70" class="bubblelink code" onclick="return showCourse(this, 'BUSI 70');">BUSI 70</a></div></td><td>BUSINESS &amp; PROFESSIONAL ETHICS</td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Management Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ACTG%201C" title="ACTG 1C" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1C');">ACTG 1C</a></div></td><td>MANAGERIAL ACCOUNTING</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ACTG%201CH" title="ACTG 1CH" class="bubblelink code" onclick="return showCourse(this, 'ACTG 1CH');">ACTG 1CH</a></div></td><td colspan="2"> HONORS MANAGERIAL ACCOUNTING</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2030" title="BUSI 30" class="bubblelink code" onclick="return showCourse(this, 'BUSI 30');">BUSI 30</a></div></td><td>EMERGING TECHNOLOGIES &amp; BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2087" title="BUSI 87" class="bubblelink code" onclick="return showCourse(this, 'BUSI 87');">BUSI 87</a></div></td><td>HUMAN RESOURCES MANAGEMENT</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2088A" title="BUSI 88A" class="bubblelink code" onclick="return showCourse(this, 'BUSI 88A');">BUSI 88A</a></div></td><td>FOUNDATIONS OF LEADERSHIP</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2090A" title="BUSI 90A" class="bubblelink code" onclick="return showCourse(this, 'BUSI 90A');">BUSI 90A</a></div></td><td>PRINCIPLES OF MANAGEMENT <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2095" title="BUSI 95" class="bubblelink code" onclick="return showCourse(this, 'BUSI 95');">BUSI 95</a></div></td><td>ENTREPRENEURSHIP-THE BUSINESS PLAN <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ECON%20C2002" title="ECON C2002" class="bubblelink code" onclick="return showCourse(this, 'ECON C2002');">ECON C2002</a></div></td><td>PRINCIPLES OF MACROECONOMICS</td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Other Applicable Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2070R" title="BUSI 70R" class="bubblelink code" onclick="return showCourse(this, 'BUSI 70R');">BUSI 70R</a></div></td><td>INDEPENDENT STUDY IN BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2071R" title="BUSI 71R" class="bubblelink code" onclick="return showCourse(this, 'BUSI 71R');">BUSI 71R</a></div></td><td>INDEPENDENT STUDY IN BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2072R" title="BUSI 72R" class="bubblelink code" onclick="return showCourse(this, 'BUSI 72R');">BUSI 72R</a></div></td><td>INDEPENDENT STUDY IN BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BUSI%2073R" title="BUSI 73R" class="bubblelink code" onclick="return showCourse(this, 'BUSI 73R');">BUSI 73R</a></div></td><td>INDEPENDENT STUDY IN BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ECON%20C2001" title="ECON C2001" class="bubblelink code" onclick="return showCourse(this, 'ECON C2001');">ECON C2001</a></div></td><td>PRINCIPLES OF MICROECONOMICS</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=GIST%2011" title="GIST 11" class="bubblelink code" onclick="return showCourse(this, 'GIST 11');">GIST 11</a></div></td><td>INTRODUCTION TO MAPPING &amp; SPATIAL REASONING</td><td class="hourscol"></td></tr>
+<tr class="orclass even lastrow"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=GEOG%2011" title="GEOG 11" class="bubblelink code" onclick="return showCourse(this, 'GEOG 11');">GEOG 11</a></div></td><td colspan="2"> INTRODUCTION TO MAPPING &amp; SPATIAL REASONING</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">45</td></tr></tbody>
+</table>
+
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">May be completed only once for credit to satisfy either the core or support course requirement.</p></dd></dl>
+<h2 headerid="9" name="text">Certificate Requirements</h2>
+<h3 headerid="10" name="text">Certificate of Achievement in Business and Marketing</h3>
+<ul>
+	<li>Units: 18</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=BUSI%2022" title="BUSI 22" class="bubblelink code" onclick="return showCourse(this, 'BUSI 22');">BUSI 22</a></td><td>PRINCIPLES OF BUSINESS</td><td class="hourscol">5</td></tr>
+<tr class="orclass even firstrow"><td class="codecol orclass">or <a href="/search/?P=BUSI%2022H" title="BUSI 22H" class="bubblelink code" onclick="return showCourse(this, 'BUSI 22H');">BUSI 22H</a></td><td colspan="2"> HONORS PRINCIPLES OF BUSINESS</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2057" title="BUSI 57" class="bubblelink code" onclick="return showCourse(this, 'BUSI 57');">BUSI 57</a></td><td>PRINCIPLES OF ADVERTISING</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BUSI%2059" title="BUSI 59" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59');">BUSI 59</a></td><td>PRINCIPLES OF MARKETING</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=BUSI%2059A" title="BUSI 59A" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59A');">BUSI 59A</a></td><td>ONLINE MARKETING</td><td class="hourscol">5</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">18</td></tr></tbody>
+</table>
+
+<h3 headerid="11" name="text">Certificate of Achievement in Data Analytics</h3>
+<ul>
+	<li>Units: 23</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=BUSI%2011" title="BUSI 11" class="bubblelink code" onclick="return showCourse(this, 'BUSI 11');">BUSI 11</a></td><td>INTRODUCTION TO INFORMATION SYSTEMS</td><td class="hourscol">5</td></tr>
+<tr class="orclass even firstrow"><td class="codecol orclass">or <a href="/search/?P=BUSI%2011H" title="BUSI 11H" class="bubblelink code" onclick="return showCourse(this, 'BUSI 11H');">BUSI 11H</a></td><td colspan="2"> HONORS INTRODUCTION TO INFORMATION SYSTEMS</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2012" title="BUSI 12" class="bubblelink code" onclick="return showCourse(this, 'BUSI 12');">BUSI 12</a></td><td>INTRODUCTION TO DATA ANALYTICS &amp; BUSINESS DECISIONS</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=C%20S%2031A" title="C S 31A" class="bubblelink code" onclick="return showCourse(this, 'C S 31A');">C S 31A</a></td><td>INTRODUCTION TO DATABASE MANAGEMENT SYSTEMS</td><td class="hourscol">4.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=C%20S%2048A" title="C S 48A" class="bubblelink code" onclick="return showCourse(this, 'C S 48A');">C S 48A</a></td><td>DATA VISUALIZATION</td><td class="hourscol">4.5</td></tr>
+<tr class="even lastrow"><td class="codecol"><a href="/search/?P=STAT%20C1000" title="STAT C1000" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000');">STAT C1000</a></td><td>INTRODUCTION TO STATISTICS</td><td class="hourscol">5</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">23</td></tr></tbody>
+</table>
+
+<h3 headerid="12" name="text">Certificate of Achievement in Digital Marketing</h3>
+<ul>
+	<li>Units: 25</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=BUSI%2057" title="BUSI 57" class="bubblelink code" onclick="return showCourse(this, 'BUSI 57');">BUSI 57</a></td><td>PRINCIPLES OF ADVERTISING</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2059" title="BUSI 59" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59');">BUSI 59</a></td><td>PRINCIPLES OF MARKETING</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BUSI%2059A" title="BUSI 59A" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59A');">BUSI 59A</a></td><td>ONLINE MARKETING</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUSI%2059C" title="BUSI 59C" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59C');">BUSI 59C</a></td><td>MARKETING CONTENT STRATEGY &amp; BRANDING</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BUSI%2059D" title="BUSI 59D" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59D');">BUSI 59D</a></td><td>MARKET ANALYTICS &amp; PERFORMANCE OPTIMIZATION</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=BUSI%2059E" title="BUSI 59E" class="bubblelink code" onclick="return showCourse(this, 'BUSI 59E');">BUSI 59E</a></td><td>EMAIL MARKETING</td><td class="hourscol">4</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">25</td></tr></tbody>
+</table>
+</div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/business-administration/business-administration.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

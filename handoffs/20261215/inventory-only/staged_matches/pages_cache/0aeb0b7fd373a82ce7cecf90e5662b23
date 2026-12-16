@@ -1,0 +1,370 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>General Studies: Science &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">General Studies: Science</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">General Studies: Science</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">General Studies: Science</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Additional Information</a></li><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>Because of the increasingly technological nature of our society, science majors will find an impressive array of options and exciting opportunities. A science major can provide preparation for a career in fields related to biology, chemistry, mathematics, physics, astronomy, or engineering.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/stem/" target="_blank">Science, Technology, Engineering and Math website</a>.</p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will be able to integrate the various fields of science in order to critically evaluate and interpret scientific information.</li>
+	<li>Students will be able to assess how relevant scientific information could be used to inform their own personal economic, political, and social decisions.</li>
+</ul>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p>There is a need for scientifically trained people in non-traditional areas such as marketing and sales, scientific information, patent law, and health and safety.</p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>AS = Associate in Science Degree</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Major: 39.5</li>
+</ul>
+<h2 headerid="5" name="text">Additional Information</h2>
+<p><strong>Note:</strong> Courses used to meet the major requirements may be used to satisfy any graduation general education requirement.</p>
+<h2 headerid="6" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core courses for the major (39.5 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core courses used for the degree. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Refer to the </span></span><a class="Hyperlink SCXW159538148 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW159538148"><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW159538148 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW159538148" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="7" name="text">Core and Support Courses</h3>
+<p><strong>Select a minimum of 20 units from Category I and a minimum of 19.5 units from Category II, as described below.</strong></p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Category I: Biology</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select at least one course each from Area A and Area B. At least one course in this category must include a laboratory:</span></td><td class="hourscol">20</td></tr>
+<tr class="odd areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Area A</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%209" title="BIOL 9" class="bubblelink code" onclick="return showCourse(this, 'BIOL 9');">BIOL 9</a></div></td><td>ENVIRONMENTAL BIOLOGY <sup>2</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%209L" title="BIOL 9L" class="bubblelink code" onclick="return showCourse(this, 'BIOL 9L');">BIOL 9L</a></div></td><td>ENVIRONMENTAL BIOLOGY LABORATORY <sup>1, 3</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2010" title="BIOL 10" class="bubblelink code" onclick="return showCourse(this, 'BIOL 10');">BIOL 10</a></div></td><td>GENERAL BIOLOGY: BASIC PRINCIPLES <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2014" title="BIOL 14" class="bubblelink code" onclick="return showCourse(this, 'BIOL 14');">BIOL 14</a></div></td><td>HUMAN BIOLOGY <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Area B</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%201A" title="BIOL 1A" class="bubblelink code" onclick="return showCourse(this, 'BIOL 1A');">BIOL 1A</a></div></td><td>PRINCIPLES OF CELL BIOLOGY <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%201B" title="BIOL 1B" class="bubblelink code" onclick="return showCourse(this, 'BIOL 1B');">BIOL 1B</a></div></td><td>FORM &amp; FUNCTION IN PLANTS &amp; ANIMALS <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=BIOL%201BH" title="BIOL 1BH" class="bubblelink code" onclick="return showCourse(this, 'BIOL 1BH');">BIOL 1BH</a></div></td><td colspan="2"> HONORS FORM &amp; FUNCTION IN PLANTS &amp; ANIMALS</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%201C" title="BIOL 1C" class="bubblelink code" onclick="return showCourse(this, 'BIOL 1C');">BIOL 1C</a></div></td><td>EVOLUTION, SYSTEMATICS &amp; ECOLOGY <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%208" title="BIOL 8" class="bubblelink code" onclick="return showCourse(this, 'BIOL 8');">BIOL 8</a></div></td><td>BASIC NUTRITION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2012" title="BIOL 12" class="bubblelink code" onclick="return showCourse(this, 'BIOL 12');">BIOL 12</a></div></td><td>HUMAN GENETICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2013" title="BIOL 13" class="bubblelink code" onclick="return showCourse(this, 'BIOL 13');">BIOL 13</a></div></td><td>MARINE BIOLOGY <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2036AH" title="BIOL 36AH" class="bubblelink code" onclick="return showCourse(this, 'BIOL 36AH');">BIOL 36AH</a></div></td><td>HONORS EXPERIMENTAL RESEARCH IN BIOLOGY I <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2036BH" title="BIOL 36BH" class="bubblelink code" onclick="return showCourse(this, 'BIOL 36BH');">BIOL 36BH</a></div></td><td>HONORS EXPERIMENTAL RESEARCH IN BIOLOGY II <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2036CH" title="BIOL 36CH" class="bubblelink code" onclick="return showCourse(this, 'BIOL 36CH');">BIOL 36CH</a></div></td><td>HONORS EXPERIMENTAL RESEARCH IN BIOLOGY III <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2040A" title="BIOL 40A" class="bubblelink code" onclick="return showCourse(this, 'BIOL 40A');">BIOL 40A</a></div></td><td>HUMAN ANATOMY &amp; PHYSIOLOGY I <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2040B" title="BIOL 40B" class="bubblelink code" onclick="return showCourse(this, 'BIOL 40B');">BIOL 40B</a></div></td><td>HUMAN ANATOMY &amp; PHYSIOLOGY II <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2040C" title="BIOL 40C" class="bubblelink code" onclick="return showCourse(this, 'BIOL 40C');">BIOL 40C</a></div></td><td>HUMAN ANATOMY &amp; PHYSIOLOGY III <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2041" title="BIOL 41" class="bubblelink code" onclick="return showCourse(this, 'BIOL 41');">BIOL 41</a></div></td><td>MICROBIOLOGY <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2045" title="BIOL 45" class="bubblelink code" onclick="return showCourse(this, 'BIOL 45');">BIOL 45</a></div></td><td>INTRODUCTION TO HUMAN NUTRITION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=BIOL%2081" title="BIOL 81" class="bubblelink code" onclick="return showCourse(this, 'BIOL 81');">BIOL 81</a></div></td><td>LEARNERS ENGAGED IN ADVOCATING FOR DIVERSITY IN STEM</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=CHEM%2081" title="CHEM 81" class="bubblelink code" onclick="return showCourse(this, 'CHEM 81');">CHEM 81</a></div></td><td colspan="2"> LEARNERS ENGAGED IN ADVOCATING FOR DIVERSITY IN STEM</td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=C%20S%2081" title="C S 81" class="bubblelink code" onclick="return showCourse(this, 'C S 81');">C S 81</a></div></td><td colspan="2"> LEARNERS ENGAGED IN ADVOCATING FOR DIVERSITY IN STEM</td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=MATH%2083" title="MATH 83" class="bubblelink code" onclick="return showCourse(this, 'MATH 83');">MATH 83</a></div></td><td colspan="2"> LEARNERS ENGAGED IN ADVOCATING FOR DIVERSITY IN STEM</td></tr>
+<tr class="even areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Category II: Physical Sciences, Computer Science, Mathematics &amp; Engineering</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select at least five units from Area A, at least 4.5 units from Area B, at least five units from Area C, and at least five units from Area D:</span></td><td class="hourscol">19.5</td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Area A: Chemistry</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%201A" title="CHEM 1A" class="bubblelink code" onclick="return showCourse(this, 'CHEM 1A');">CHEM 1A</a></div></td><td>GENERAL CHEMISTRY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%201B" title="CHEM 1B" class="bubblelink code" onclick="return showCourse(this, 'CHEM 1B');">CHEM 1B</a></div></td><td>GENERAL CHEMISTRY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%201C" title="CHEM 1C" class="bubblelink code" onclick="return showCourse(this, 'CHEM 1C');">CHEM 1C</a></div></td><td>GENERAL CHEMISTRY &amp; QUALITATIVE ANALYSIS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%2012A" title="CHEM 12A" class="bubblelink code" onclick="return showCourse(this, 'CHEM 12A');">CHEM 12A</a><br/><span style="margin-left:20px;" class="blockindent">&amp; <a href="/search/?P=CHEM%2012AL" title="CHEM 12AL" class="bubblelink code" onclick="return showCourse(this, 'CHEM 12AL');">CHEM 12AL</a></span></div></td><td>ORGANIC CHEMISTRY<br/><span style="margin-left:20px;" class="blockindent">and ORGANIC CHEMISTRY LABORATORY</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%2012B" title="CHEM 12B" class="bubblelink code" onclick="return showCourse(this, 'CHEM 12B');">CHEM 12B</a><br/><span style="margin-left:20px;" class="blockindent">&amp; <a href="/search/?P=CHEM%2012BL" title="CHEM 12BL" class="bubblelink code" onclick="return showCourse(this, 'CHEM 12BL');">CHEM 12BL</a></span></div></td><td>ORGANIC CHEMISTRY<br/><span style="margin-left:20px;" class="blockindent">and ORGANIC CHEMISTRY LABORATORY</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%2012C" title="CHEM 12C" class="bubblelink code" onclick="return showCourse(this, 'CHEM 12C');">CHEM 12C</a><br/><span style="margin-left:20px;" class="blockindent">&amp; <a href="/search/?P=CHEM%2012CL" title="CHEM 12CL" class="bubblelink code" onclick="return showCourse(this, 'CHEM 12CL');">CHEM 12CL</a></span></div></td><td>ORGANIC CHEMISTRY<br/><span style="margin-left:20px;" class="blockindent">and ORGANIC CHEMISTRY LABORATORY</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%2025" title="CHEM 25" class="bubblelink code" onclick="return showCourse(this, 'CHEM 25');">CHEM 25</a></div></td><td>FUNDAMENTALS OF CHEMISTRY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%2030A" title="CHEM 30A" class="bubblelink code" onclick="return showCourse(this, 'CHEM 30A');">CHEM 30A</a></div></td><td>SURVEY OF INORGANIC &amp; ORGANIC CHEMISTRY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=CHEM%2030B" title="CHEM 30B" class="bubblelink code" onclick="return showCourse(this, 'CHEM 30B');">CHEM 30B</a></div></td><td>SURVEY OF ORGANIC &amp; BIOCHEMISTRY</td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Area B: Engineering/Computer Science/Astronomy/PSE</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ASTR%2010A" title="ASTR 10A" class="bubblelink code" onclick="return showCourse(this, 'ASTR 10A');">ASTR 10A</a></div></td><td>GENERAL ASTRONOMY: SOLAR SYSTEM</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ASTR%2010B" title="ASTR 10B" class="bubblelink code" onclick="return showCourse(this, 'ASTR 10B');">ASTR 10B</a></div></td><td>GENERAL ASTRONOMY: STARS, GALAXIES, COSMOLOGY</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=ASTR%2010BH" title="ASTR 10BH" class="bubblelink code" onclick="return showCourse(this, 'ASTR 10BH');">ASTR 10BH</a></div></td><td colspan="2"> HONORS GENERAL ASTRONOMY: STARS, GALAXIES, COSMOLOGY</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ASTR%2010L" title="ASTR 10L" class="bubblelink code" onclick="return showCourse(this, 'ASTR 10L');">ASTR 10L</a></div></td><td>ASTRONOMY LABORATORY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%201A" title="C S 1A" class="bubblelink code" onclick="return showCourse(this, 'C S 1A');">C S 1A</a></div></td><td>OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN JAVA</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%201B" title="C S 1B" class="bubblelink code" onclick="return showCourse(this, 'C S 1B');">C S 1B</a></div></td><td>INTERMEDIATE SOFTWARE DESIGN IN JAVA</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%201C" title="C S 1C" class="bubblelink code" onclick="return showCourse(this, 'C S 1C');">C S 1C</a></div></td><td>ADVANCED DATA STRUCTURES &amp; ALGORITHMS IN JAVA</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%202A" title="C S 2A" class="bubblelink code" onclick="return showCourse(this, 'C S 2A');">C S 2A</a></div></td><td>OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN C++</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%202B" title="C S 2B" class="bubblelink code" onclick="return showCourse(this, 'C S 2B');">C S 2B</a></div></td><td>INTERMEDIATE SOFTWARE DESIGN IN C++</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%202C" title="C S 2C" class="bubblelink code" onclick="return showCourse(this, 'C S 2C');">C S 2C</a></div></td><td>ADVANCED DATA STRUCTURES &amp; ALGORITHMS IN C++</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%203A" title="C S 3A" class="bubblelink code" onclick="return showCourse(this, 'C S 3A');">C S 3A</a></div></td><td>OBJECT-ORIENTED PROGRAMMING METHODOLOGIES IN PYTHON</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%203B" title="C S 3B" class="bubblelink code" onclick="return showCourse(this, 'C S 3B');">C S 3B</a></div></td><td>INTERMEDIATE SOFTWARE DESIGN IN PYTHON</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%203C" title="C S 3C" class="bubblelink code" onclick="return showCourse(this, 'C S 3C');">C S 3C</a></div></td><td>ADVANCED DATA STRUCTURES &amp; ALGORITHMS IN PYTHON</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%208A" title="C S 8A" class="bubblelink code" onclick="return showCourse(this, 'C S 8A');">C S 8A</a></div></td><td>INTRODUCTION TO DATA SCIENCE</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2010" title="C S 10" class="bubblelink code" onclick="return showCourse(this, 'C S 10');">C S 10</a></div></td><td>COMPUTER ARCHITECTURE &amp; ORGANIZATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2011A" title="C S 11A" class="bubblelink code" onclick="return showCourse(this, 'C S 11A');">C S 11A</a></div></td><td>INTRODUCTION TO ARTIFICIAL INTELLIGENCE</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2011B" title="C S 11B" class="bubblelink code" onclick="return showCourse(this, 'C S 11B');">C S 11B</a></div></td><td>NATURAL LANGUAGE PROCESSING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2012A" title="C S 12A" class="bubblelink code" onclick="return showCourse(this, 'C S 12A');">C S 12A</a></div></td><td>INTRODUCTION TO MACHINE LEARNING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2012B" title="C S 12B" class="bubblelink code" onclick="return showCourse(this, 'C S 12B');">C S 12B</a></div></td><td>DEEP LEARNING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2020A" title="C S 20A" class="bubblelink code" onclick="return showCourse(this, 'C S 20A');">C S 20A</a></div></td><td>PROGRAMMING IN C#</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2022A" title="C S 22A" class="bubblelink code" onclick="return showCourse(this, 'C S 22A');">C S 22A</a></div></td><td>JAVASCRIPT FOR PROGRAMMERS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2030A" title="C S 30A" class="bubblelink code" onclick="return showCourse(this, 'C S 30A');">C S 30A</a></div></td><td>INTRODUCTION TO LINUX</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2030B" title="C S 30B" class="bubblelink code" onclick="return showCourse(this, 'C S 30B');">C S 30B</a></div></td><td>LINUX SHELL PROGRAMMING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2030C" title="C S 30C" class="bubblelink code" onclick="return showCourse(this, 'C S 30C');">C S 30C</a></div></td><td>LINUX SYSTEM ADMINISTRATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2030D" title="C S 30D" class="bubblelink code" onclick="return showCourse(this, 'C S 30D');">C S 30D</a></div></td><td>ADVANCED LINUX SYSTEM ADMINISTRATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2030E" title="C S 30E" class="bubblelink code" onclick="return showCourse(this, 'C S 30E');">C S 30E</a></div></td><td>LINUX SYSTEM ADMINISTRATION: NETWORK SERVICES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2031A" title="C S 31A" class="bubblelink code" onclick="return showCourse(this, 'C S 31A');">C S 31A</a></div></td><td>INTRODUCTION TO DATABASE MANAGEMENT SYSTEMS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2031B" title="C S 31B" class="bubblelink code" onclick="return showCourse(this, 'C S 31B');">C S 31B</a></div></td><td>INTRODUCTION TO DATA ENGINEERING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2040A" title="C S 40A" class="bubblelink code" onclick="return showCourse(this, 'C S 40A');">C S 40A</a></div></td><td>SOFTWARE ENGINEERING METHODOLOGIES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2047A" title="C S 47A" class="bubblelink code" onclick="return showCourse(this, 'C S 47A');">C S 47A</a></div></td><td>ARTIFICIAL INTELLIGENCE FOR ALL</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2048A" title="C S 48A" class="bubblelink code" onclick="return showCourse(this, 'C S 48A');">C S 48A</a></div></td><td>DATA VISUALIZATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2049" title="C S 49" class="bubblelink code" onclick="return showCourse(this, 'C S 49');">C S 49</a></div></td><td>FOUNDATIONS OF COMPUTER PROGRAMMING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2050A" title="C S 50A" class="bubblelink code" onclick="return showCourse(this, 'C S 50A');">C S 50A</a></div></td><td>INTRODUCTION TO NETWORKS (CCNA)</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2050B" title="C S 50B" class="bubblelink code" onclick="return showCourse(this, 'C S 50B');">C S 50B</a></div></td><td>SWITCHING, ROUTING &amp; WIRELESS ESSENTIALS (CCNA)</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2050C" title="C S 50C" class="bubblelink code" onclick="return showCourse(this, 'C S 50C');">C S 50C</a></div></td><td>ENTERPRISE NETWORKING, SECURITY &amp; AUTOMATION (CCNA)</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2053A" title="C S 53A" class="bubblelink code" onclick="return showCourse(this, 'C S 53A');">C S 53A</a></div></td><td>CYBERSECURITY FUNDAMENTALS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2053B" title="C S 53B" class="bubblelink code" onclick="return showCourse(this, 'C S 53B');">C S 53B</a></div></td><td>FIREWALLS &amp; THREAT MANAGEMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2053C" title="C S 53C" class="bubblelink code" onclick="return showCourse(this, 'C S 53C');">C S 53C</a></div></td><td>ETHICAL HACKING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2053D" title="C S 53D" class="bubblelink code" onclick="return showCourse(this, 'C S 53D');">C S 53D</a></div></td><td>INTRODUCTION TO COMPUTER FORENSICS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2055A" title="C S 55A" class="bubblelink code" onclick="return showCourse(this, 'C S 55A');">C S 55A</a></div></td><td>INTRODUCTION TO CLOUD COMPUTING IN AMAZON WEB SERVICES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2055B" title="C S 55B" class="bubblelink code" onclick="return showCourse(this, 'C S 55B');">C S 55B</a></div></td><td>DATABASE ESSENTIALS IN AMAZON WEB SERVICES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2055C" title="C S 55C" class="bubblelink code" onclick="return showCourse(this, 'C S 55C');">C S 55C</a></div></td><td>COMPUTE ENGINES IN AMAZON WEB SERVICES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2055D" title="C S 55D" class="bubblelink code" onclick="return showCourse(this, 'C S 55D');">C S 55D</a></div></td><td>SECURITY IN AMAZON WEB SERVICES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2055G" title="C S 55G" class="bubblelink code" onclick="return showCourse(this, 'C S 55G');">C S 55G</a></div></td><td>AWS CLOUD PRACTITIONER CERTIFICATION PREPARATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2055J" title="C S 55J" class="bubblelink code" onclick="return showCourse(this, 'C S 55J');">C S 55J</a></div></td><td>AWS CERTIFIED SOLUTIONS ARCHITECT ASSOCIATE PREPARATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2056B" title="C S 56B" class="bubblelink code" onclick="return showCourse(this, 'C S 56B');">C S 56B</a></div></td><td>IT ESSENTIALS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2063A" title="C S 63A" class="bubblelink code" onclick="return showCourse(this, 'C S 63A');">C S 63A</a></div></td><td>DEVELOPING APPLICATIONS FOR IOS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2064A" title="C S 64A" class="bubblelink code" onclick="return showCourse(this, 'C S 64A');">C S 64A</a></div></td><td>WRITING APPS FOR THE ANDROID</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2077A" title="C S 77A" class="bubblelink code" onclick="return showCourse(this, 'C S 77A');">C S 77A</a></div></td><td>ADVANCED WEB APPLICATION DEVELOPMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2077B" title="C S 77B" class="bubblelink code" onclick="return showCourse(this, 'C S 77B');">C S 77B</a></div></td><td>PROJECTS IN WEB APPLICATION DEVELOPMENT</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=C%20S%2080A" title="C S 80A" class="bubblelink code" onclick="return showCourse(this, 'C S 80A');">C S 80A</a></div></td><td>OPEN SOURCE CONTRIBUTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%206" title="ENGR 6" class="bubblelink code" onclick="return showCourse(this, 'ENGR 6');">ENGR 6</a></div></td><td>ENGINEERING GRAPHICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2010" title="ENGR 10" class="bubblelink code" onclick="return showCourse(this, 'ENGR 10');">ENGR 10</a></div></td><td>INTRODUCTION TO ENGINEERING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2011" title="ENGR 11" class="bubblelink code" onclick="return showCourse(this, 'ENGR 11');">ENGR 11</a></div></td><td>PROGRAMMING &amp; PROBLEM-SOLVING IN MATLAB</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2028" title="ENGR 28" class="bubblelink code" onclick="return showCourse(this, 'ENGR 28');">ENGR 28</a></div></td><td>INTRODUCTION TO BIOENGINEERING</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=BIOL%2028" title="BIOL 28" class="bubblelink code" onclick="return showCourse(this, 'BIOL 28');">BIOL 28</a></div></td><td colspan="2"> INTRODUCTION TO BIOENGINEERING</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2035" title="ENGR 35" class="bubblelink code" onclick="return showCourse(this, 'ENGR 35');">ENGR 35</a></div></td><td>STATICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2037" title="ENGR 37" class="bubblelink code" onclick="return showCourse(this, 'ENGR 37');">ENGR 37</a></div></td><td>INTRODUCTION TO CIRCUIT ANALYSIS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2037L" title="ENGR 37L" class="bubblelink code" onclick="return showCourse(this, 'ENGR 37L');">ENGR 37L</a></div></td><td>CIRCUIT ANALYSIS LABORATORY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2045" title="ENGR 45" class="bubblelink code" onclick="return showCourse(this, 'ENGR 45');">ENGR 45</a></div></td><td>PROPERTIES OF MATERIALS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=ENGR%2047" title="ENGR 47" class="bubblelink code" onclick="return showCourse(this, 'ENGR 47');">ENGR 47</a></div></td><td>DYNAMICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PSE%2020" title="PSE 20" class="bubblelink code" onclick="return showCourse(this, 'PSE 20');">PSE 20</a></div></td><td>INTRODUCTION TO PHYSICAL SCIENCE</td><td class="hourscol"></td></tr>
+<tr class="odd areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Area C: Mathematics</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%201A" title="MATH 1A" class="bubblelink code" onclick="return showCourse(this, 'MATH 1A');">MATH 1A</a></div></td><td>CALCULUS</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=MATH%201AH" title="MATH 1AH" class="bubblelink code" onclick="return showCourse(this, 'MATH 1AH');">MATH 1AH</a><br/><span style="margin-left:20px;" class="blockindent">&amp; <a href="/search/?P=MATH%201AHP" title="MATH 1AHP" class="bubblelink code" onclick="return showCourse(this, 'MATH 1AHP');">MATH 1AHP</a></span></div></td><td colspan="2"> HONORS CALCULUS I<br/><span style="margin-left:20px;" class="blockindent">and HONORS CALCULUS I SEMINAR</span></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%201B" title="MATH 1B" class="bubblelink code" onclick="return showCourse(this, 'MATH 1B');">MATH 1B</a></div></td><td>CALCULUS</td><td class="hourscol"></td></tr>
+<tr class="orclass odd"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=MATH%201BH" title="MATH 1BH" class="bubblelink code" onclick="return showCourse(this, 'MATH 1BH');">MATH 1BH</a><br/><span style="margin-left:20px;" class="blockindent">&amp; <a href="/search/?P=MATH%201BHP" title="MATH 1BHP" class="bubblelink code" onclick="return showCourse(this, 'MATH 1BHP');">MATH 1BHP</a></span></div></td><td colspan="2"> HONORS CALCULUS II<br/><span style="margin-left:20px;" class="blockindent">and HONORS CALCULUS II SEMINAR</span></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%201C" title="MATH 1C" class="bubblelink code" onclick="return showCourse(this, 'MATH 1C');">MATH 1C</a></div></td><td>CALCULUS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%201D" title="MATH 1D" class="bubblelink code" onclick="return showCourse(this, 'MATH 1D');">MATH 1D</a></div></td><td>CALCULUS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%202A" title="MATH 2A" class="bubblelink code" onclick="return showCourse(this, 'MATH 2A');">MATH 2A</a></div></td><td>DIFFERENTIAL EQUATIONS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%202B" title="MATH 2B" class="bubblelink code" onclick="return showCourse(this, 'MATH 2B');">MATH 2B</a></div></td><td>LINEAR ALGEBRA</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2012" title="MATH 12" class="bubblelink code" onclick="return showCourse(this, 'MATH 12');">MATH 12</a></div></td><td>CALCULUS FOR BUSINESS &amp; ECONOMICS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2017" title="MATH 17" class="bubblelink code" onclick="return showCourse(this, 'MATH 17');">MATH 17</a></div></td><td>INTEGRATED STATISTICS II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2022" title="MATH 22" class="bubblelink code" onclick="return showCourse(this, 'MATH 22');">MATH 22</a></div></td><td>DISCRETE MATHEMATICS</td><td class="hourscol"></td></tr>
+<tr class="orclass even"><td class="codecol orclass"><div style="margin-left:20px;" class="blockindent">or <a href="/search/?P=C%20S%2018" title="C S 18" class="bubblelink code" onclick="return showCourse(this, 'C S 18');">C S 18</a></div></td><td colspan="2"> DISCRETE MATHEMATICS</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2040A" title="MATH 40A" class="bubblelink code" onclick="return showCourse(this, 'MATH 40A');">MATH 40A</a></div></td><td>QUANTITATIVE REASONING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2042" title="MATH 42" class="bubblelink code" onclick="return showCourse(this, 'MATH 42');">MATH 42</a></div></td><td>MATH FOR ELEMENTARY SCHOOL TEACHERS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2047" title="MATH 47" class="bubblelink code" onclick="return showCourse(this, 'MATH 47');">MATH 47</a></div></td><td>PATH TO CALCULUS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2048A" title="MATH 48A" class="bubblelink code" onclick="return showCourse(this, 'MATH 48A');">MATH 48A</a></div></td><td>PRECALCULUS I</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2048B" title="MATH 48B" class="bubblelink code" onclick="return showCourse(this, 'MATH 48B');">MATH 48B</a></div></td><td>PRECALCULUS II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MATH%2048C" title="MATH 48C" class="bubblelink code" onclick="return showCourse(this, 'MATH 48C');">MATH 48C</a></div></td><td>PRECALCULUS III</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=STAT%20C1000" title="STAT C1000" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000');">STAT C1000</a></div></td><td>INTRODUCTION TO STATISTICS</td><td class="hourscol"></td></tr>
+<tr class="even areasubheader undefined"><td colspan="2"><span class="courselistcomment areasubheader undefined">Area D: Physics</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%202A" title="PHYS 2A" class="bubblelink code" onclick="return showCourse(this, 'PHYS 2A');">PHYS 2A</a></div></td><td>GENERAL PHYSICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%202AM" title="PHYS 2AM" class="bubblelink code" onclick="return showCourse(this, 'PHYS 2AM');">PHYS 2AM</a></div></td><td>GENERAL PHYSICS: CALCULUS SUPPLEMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%202B" title="PHYS 2B" class="bubblelink code" onclick="return showCourse(this, 'PHYS 2B');">PHYS 2B</a></div></td><td>GENERAL PHYSICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%202BM" title="PHYS 2BM" class="bubblelink code" onclick="return showCourse(this, 'PHYS 2BM');">PHYS 2BM</a></div></td><td>GENERAL PHYSICS: CALCULUS SUPPLEMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%202C" title="PHYS 2C" class="bubblelink code" onclick="return showCourse(this, 'PHYS 2C');">PHYS 2C</a></div></td><td>GENERAL PHYSICS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%202CM" title="PHYS 2CM" class="bubblelink code" onclick="return showCourse(this, 'PHYS 2CM');">PHYS 2CM</a></div></td><td>GENERAL PHYSICS: CALCULUS SUPPLEMENT</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%204A" title="PHYS 4A" class="bubblelink code" onclick="return showCourse(this, 'PHYS 4A');">PHYS 4A</a></div></td><td>GENERAL PHYSICS (CALCULUS)</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%204B" title="PHYS 4B" class="bubblelink code" onclick="return showCourse(this, 'PHYS 4B');">PHYS 4B</a></div></td><td>GENERAL PHYSICS (CALCULUS)</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%204C" title="PHYS 4C" class="bubblelink code" onclick="return showCourse(this, 'PHYS 4C');">PHYS 4C</a></div></td><td>GENERAL PHYSICS (CALCULUS)</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%204D" title="PHYS 4D" class="bubblelink code" onclick="return showCourse(this, 'PHYS 4D');">PHYS 4D</a></div></td><td>GENERAL PHYSICS (CALCULUS)</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%206" title="PHYS 6" class="bubblelink code" onclick="return showCourse(this, 'PHYS 6');">PHYS 6</a></div></td><td>INTRODUCTORY PHYSICS</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=PHYS%2012" title="PHYS 12" class="bubblelink code" onclick="return showCourse(this, 'PHYS 12');">PHYS 12</a></div></td><td>INTRODUCTION TO MODERN PHYSICS</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">39.5</td></tr></tbody>
+</table>
+
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Course includes a laboratory component.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">May be taken with <span class="sc_courseinline"><a href="/search/?P=BIOL%209L" title="BIOL 9L" class="bubblelink code" onclick="return showCourse(this, 'BIOL 9L');">BIOL 9L</a></span> to satisfy laboratory requirement.</p></dd><dt> <sup> 3 </sup> </dt><dd><p class="noindent">Only if taken with <span class="sc_courseinline"><a href="/search/?P=BIOL%209" title="BIOL 9" class="bubblelink code" onclick="return showCourse(this, 'BIOL 9');">BIOL 9</a></span>.</p></dd></dl></div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/general-studies-science/general-studies-science.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

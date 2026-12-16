@@ -1,0 +1,516 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Music Technology &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Music Technology</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Music Technology</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Music Technology</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Music Technology</a></li><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Game Audio I</a></li><li><a href="#text" nav-id="10" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Game Audio II</a></li><li><a href="#text" nav-id="11" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Pro Tools </a></li><li><a href="#text" nav-id="12" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Audio Post Production</a></li><li><a href="#text" nav-id="13" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Electronic Music</a></li><li><a href="#text" nav-id="14" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Songwriting</a></li><li><a href="#text" nav-id="15" otp-id="1" onClick="showSection('text', this);">Music Business Certificate of Proficiency </a></li><li><a href="#text" nav-id="16" otp-id="1" onClick="showSection('text', this);">Pro Tools Certificate of Proficiency </a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>Foothill College's Music Technology Program (MTEC) offers cutting-edge curriculum, instruction, and hands-on training in the areas of digital media content creation based on real-world industry standards. MTEC is an innovative educational program that integrates art and music with science and technology using a vocational strategy that enables students to realize a competitive advantage in an ever-evolving, digital-centric socioeconomic era. In addition to preparing students to pursue baccalaureate degrees at four-year institutions, the Foothill College MTEC program prepares students for diverse, productive careers in digital media content creation for music, technology, liberal and audio-visual arts, and communications.</p>
+<p>At a more granular level, MTEC prepares students for careers in recording arts, music production, electronic music, game audio, audio post for film and video, marketing, concert promotion, online delivery, technical support, entrepreneurship, business administrative positions, and many other digital media based career options. By participating in the MTEC program, students can obtain an Associate in Arts degree and Certificates of Achievement in Music Technology, Pro Tools, Game Audio, Audio Post Production, Electronic Music, and Songwriting. A certificate in Music Business is also offered. Our degree and certificates can conveniently be completed on campus, online, or in any combination.</p>
+<p>The Foothill College Music Technology Program is one of the largest in the state of California and provides an entrance to a career in the entertainment and media industry. As an Avid Learning Partner (considering Avid is the standard platform used in the media industry), we offer the highest level of Avid Pro Tools Certification. We also offer training on Wwise and FMOD, the industry standard middleware applications for game audio.</p>
+<p>The MTEC curriculum offers students the option to design their course of study to meet their needs. To augment their core courses, students may choose elective courses from music or related fields like media studies, photography, graphic design, and computer science. Because all these fields are very closely related, students can focus on areas that reflect their individual interests and goals. All musical styles and genres are supported and welcomed. Our goal is to give students the opportunity to succeed based on their talent, interest, and hard work. All MTEC courses are transferable to California State Universities and many transfer to the University of California system as well.</p>
+<p>MTEC courses are available on campus during the day and evening, as well as online, to fit each student's scheduling needs. MTEC students have access to Foothill's spacious, fully equipped, state-of-the-art recording studio facility, which includes a Dolby Atmos surround sound mixing stage. Students also have the option to complete all coursework online and at home.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/music-technology/" target="_blank">Music Technology website</a>.</p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<p>Students who complete the MTEC program will be able to:</p>
+<ul>
+	<li>Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.</li>
+	<li>Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.</li>
+	<li>Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.</li>
+	<li>Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.</li>
+	<li>Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.</li>
+</ul>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p>Career opportunities in the music and media industry have never been more diverse or plentiful as they are today. Students have the opportunity to enter the industry in a variety of positions. Positions are available to qualified artists and professionals in Music Production, Audio Post-Production, Game Audio, Video Production, Podcasting, and a host of other areas. Due to the phenomenal growth of new technology and the communication available via the internet, opportunities exist literally anywhere the student chooses.</p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>AA = Associate in Arts Degree</li>
+	<li>CA = Certificate of Achievement</li>
+	<li>CP = Certificate of Proficiency [Non-Transcriptable]</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Major: 40</li>
+	<li>Certificate(s): 16-40</li>
+</ul>
+<h2 headerid="5" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (40 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note:</strong> A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificates. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Refer to the </span></span><a class="Hyperlink SCXW159538148 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW159538148"><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW159538148 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW159538148" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="6" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2050A" title="MTEC 50A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 50A');">MTEC 50A</a></td><td>INTRODUCTION TO MUSIC TECHNOLOGY</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2051A" title="MTEC 51A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 51A');">MTEC 51A</a></td><td>STUDIO RECORDING I</td><td class="hourscol">4</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=MTEC%2060A" title="MTEC 60A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 60A');">MTEC 60A</a></td><td colspan="2"> PRODUCING IN THE HOME STUDIO I</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2052A" title="MTEC 52A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 52A');">MTEC 52A</a></td><td>MIXING &amp; MASTERING I</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2055A" title="MTEC 55A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55A');">MTEC 55A</a></td><td>INTRODUCTION TO GAME AUDIO</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2057A" title="MTEC 57A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57A');">MTEC 57A</a></td><td>SOUND DESIGN FOR FILM &amp; VIDEO</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2062A" title="MTEC 62A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 62A');">MTEC 62A</a></td><td>COMPOSING &amp; PRODUCING ELECTRONIC MUSIC I</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2070A" title="MTEC 70A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70A');">MTEC 70A</a></td><td>PRO TOOLS 101-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=MTEC%2072B" title="MTEC 72B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72B');">MTEC 72B</a></td><td colspan="2"> PRODUCING MUSIC WITH ABLETON LIVE</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=MTEC%2072C" title="MTEC 72C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72C');">MTEC 72C</a></td><td colspan="2"> PRODUCING MUSIC WITH LOGIC PRO</td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">And one course from the following:</span></td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2049" title="MTEC 49" class="bubblelink code" onclick="return showCourse(this, 'MTEC 49');">MTEC 49</a></div></td><td>HISTORY OF MUSIC TECHNOLOGY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MUS%209B" title="MUS 9B" class="bubblelink code" onclick="return showCourse(this, 'MUS 9B');">MUS 9B</a></div></td><td>MUSIC &amp; MEDIA: HENDRIX TO HIP-HOP</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MUS%2011D" title="MUS 11D" class="bubblelink code" onclick="return showCourse(this, 'MUS 11D');">MUS 11D</a></div></td><td>HISTORY OF ELECTRONIC MUSIC: ORIGINS-1970</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MUS%2011E" title="MUS 11E" class="bubblelink code" onclick="return showCourse(this, 'MUS 11E');">MUS 11E</a></div></td><td>HISTORY OF ELECTRONIC MUSIC: 1970-PRESENT</td><td class="hourscol"></td></tr>
+<tr class="odd areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select eight units from the following:</span></td><td class="hourscol">8</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%201A" title="MTEC 1A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 1A');">MTEC 1A</a></div></td><td>MUSIC BUSINESS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2049" title="MTEC 49" class="bubblelink code" onclick="return showCourse(this, 'MTEC 49');">MTEC 49</a></div></td><td>HISTORY OF MUSIC TECHNOLOGY <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2051B" title="MTEC 51B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 51B');">MTEC 51B</a></div></td><td>STUDIO RECORDING II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2051C" title="MTEC 51C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 51C');">MTEC 51C</a></div></td><td>STUDIO RECORDING III</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2052B" title="MTEC 52B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 52B');">MTEC 52B</a></div></td><td>MIXING &amp; MASTERING II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2053A" title="MTEC 53A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 53A');">MTEC 53A</a></div></td><td>AUDIO PLUG-INS &amp; SIGNAL PROCESSING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2054A" title="MTEC 54A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 54A');">MTEC 54A</a></div></td><td>MUSIC THEORY FOR AUDIO PRODUCERS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2055B" title="MTEC 55B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55B');">MTEC 55B</a></div></td><td>ADVANCED SOUND DESIGN FOR GAMES</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2055C" title="MTEC 55C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55C');">MTEC 55C</a></div></td><td>MUSIC COMPOSITION FOR GAMES</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2057B" title="MTEC 57B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57B');">MTEC 57B</a></div></td><td>SURROUND SOUND PRODUCTION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2057C" title="MTEC 57C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57C');">MTEC 57C</a></div></td><td>MUSIC COMPOSITION FOR FILM &amp; TV</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2060A" title="MTEC 60A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 60A');">MTEC 60A</a></div></td><td>PRODUCING IN THE HOME STUDIO I <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2062B" title="MTEC 62B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 62B');">MTEC 62B</a></div></td><td>COMPOSING &amp; PRODUCING ELECTRONIC MUSIC II</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2062C" title="MTEC 62C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 62C');">MTEC 62C</a></div></td><td>COMPOSING &amp; PRODUCING ELECTRONIC MUSIC III</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2070A" title="MTEC 70A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70A');">MTEC 70A</a></div></td><td>PRO TOOLS 101-AVID CERTIFICATION <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2070B" title="MTEC 70B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70B');">MTEC 70B</a></div></td><td>PRO TOOLS 110-AVID CERTIFICATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2070C" title="MTEC 70C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70C');">MTEC 70C</a></div></td><td>PRO TOOLS 201-AVID CERTIFICATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2070D" title="MTEC 70D" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70D');">MTEC 70D</a></div></td><td>PRO TOOLS 210M-AVID CERTIFICATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2070E" title="MTEC 70E" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70E');">MTEC 70E</a></div></td><td>PRO TOOLS 210P-AVID CERTIFICATION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2070F" title="MTEC 70F" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70F');">MTEC 70F</a></div></td><td>PRO TOOLS 310M-AVID CERTIFICATION</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2072B" title="MTEC 72B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72B');">MTEC 72B</a></div></td><td>PRODUCING MUSIC WITH ABLETON LIVE <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2072C" title="MTEC 72C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72C');">MTEC 72C</a></div></td><td>PRODUCING MUSIC WITH LOGIC PRO <sup>1</sup></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2082A" title="MTEC 82A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 82A');">MTEC 82A</a></div></td><td>CAREERS IN MUSIC TECHNOLOGY</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2086A" title="MTEC 86A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 86A');">MTEC 86A</a></div></td><td>SOUND REINFORCEMENT &amp; EVENT STREAMING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2088A" title="MTEC 88A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 88A');">MTEC 88A</a></div></td><td>SONGWRITING I</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2088B" title="MTEC 88B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 88B');">MTEC 88B</a></div></td><td>SONGWRITING II</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2088C" title="MTEC 88C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 88C');">MTEC 88C</a></div></td><td>SONGWRITING III</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=MTEC%2090A" title="MTEC 90A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 90A');">MTEC 90A</a></div></td><td>MUSIC TECHNOLOGY ENSEMBLE</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">40</td></tr></tbody>
+</table>
+
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">May be completed only once for credit to satisfy either the core or support course requirements.</p></dd></dl>
+<h2 headerid="7" name="text">Certificate Requirements</h2>
+<h3 headerid="8" name="text">Certificate of Achievement in Music Technology</h3>
+<ul>
+	<li>Units: 40</li>
+</ul>
+<p>The certificate of achievement is awarded after completion of the core and support courses. General education courses are not required.</p>
+<h3 headerid="9" name="text">Certificate of Achievement in Game Audio I</h3>
+<ul>
+	<li>Units: 16</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2055A" title="MTEC 55A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55A');">MTEC 55A</a></td><td>INTRODUCTION TO GAME AUDIO</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2055B" title="MTEC 55B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55B');">MTEC 55B</a></td><td>ADVANCED SOUND DESIGN FOR GAMES</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2055C" title="MTEC 55C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55C');">MTEC 55C</a></td><td>MUSIC COMPOSITION FOR GAMES</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MDIA%2013" title="MDIA 13" class="bubblelink code" onclick="return showCourse(this, 'MDIA 13');">MDIA 13</a></td><td>VIDEO GAMES &amp; POPULAR CULTURE</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=HUMN%2013" title="HUMN 13" class="bubblelink code" onclick="return showCourse(this, 'HUMN 13');">HUMN 13</a></td><td colspan="2"> VIDEO GAMES &amp; POPULAR CULTURE</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+
+<h3 headerid="10" name="text">Certificate of Achievement in Game Audio II</h3>
+<ul>
+	<li>Units: 24</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2055A" title="MTEC 55A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55A');">MTEC 55A</a></td><td>INTRODUCTION TO GAME AUDIO</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2055B" title="MTEC 55B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55B');">MTEC 55B</a></td><td>ADVANCED SOUND DESIGN FOR GAMES</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2055C" title="MTEC 55C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 55C');">MTEC 55C</a></td><td>MUSIC COMPOSITION FOR GAMES</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2057A" title="MTEC 57A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57A');">MTEC 57A</a></td><td>SOUND DESIGN FOR FILM &amp; VIDEO</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2070A" title="MTEC 70A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70A');">MTEC 70A</a></td><td>PRO TOOLS 101-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=MTEC%2072B" title="MTEC 72B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72B');">MTEC 72B</a></td><td colspan="2"> PRODUCING MUSIC WITH ABLETON LIVE</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=MTEC%2072C" title="MTEC 72C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72C');">MTEC 72C</a></td><td colspan="2"> PRODUCING MUSIC WITH LOGIC PRO</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MDIA%2013" title="MDIA 13" class="bubblelink code" onclick="return showCourse(this, 'MDIA 13');">MDIA 13</a></td><td>VIDEO GAMES &amp; POPULAR CULTURE</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=HUMN%2013" title="HUMN 13" class="bubblelink code" onclick="return showCourse(this, 'HUMN 13');">HUMN 13</a></td><td colspan="2"> VIDEO GAMES &amp; POPULAR CULTURE</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">24</td></tr></tbody>
+</table>
+
+<h3 headerid="11" name="text">Certificate of Achievement in Pro Tools </h3>
+<ul>
+	<li>Units: 24</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2050A" title="MTEC 50A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 50A');">MTEC 50A</a></td><td>INTRODUCTION TO MUSIC TECHNOLOGY</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2052A" title="MTEC 52A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 52A');">MTEC 52A</a></td><td>MIXING &amp; MASTERING I</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=MTEC%2053A" title="MTEC 53A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 53A');">MTEC 53A</a></td><td colspan="2"> AUDIO PLUG-INS &amp; SIGNAL PROCESSING</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2070A" title="MTEC 70A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70A');">MTEC 70A</a></td><td>PRO TOOLS 101-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2070B" title="MTEC 70B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70B');">MTEC 70B</a></td><td>PRO TOOLS 110-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2070C" title="MTEC 70C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70C');">MTEC 70C</a></td><td>PRO TOOLS 201-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MTEC%2070D" title="MTEC 70D" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70D');">MTEC 70D</a></td><td>PRO TOOLS 210M-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=MTEC%2070E" title="MTEC 70E" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70E');">MTEC 70E</a></td><td colspan="2"> PRO TOOLS 210P-AVID CERTIFICATION</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">24</td></tr></tbody>
+</table>
+
+<h3 headerid="12" name="text">Certificate of Achievement in Audio Post Production</h3>
+<ul>
+	<li>Units: 16</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2057A" title="MTEC 57A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57A');">MTEC 57A</a></td><td>SOUND DESIGN FOR FILM &amp; VIDEO</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2057B" title="MTEC 57B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57B');">MTEC 57B</a></td><td>SURROUND SOUND PRODUCTION</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2057C" title="MTEC 57C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 57C');">MTEC 57C</a></td><td>MUSIC COMPOSITION FOR FILM &amp; TV</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MDIA%2030" title="MDIA 30" class="bubblelink code" onclick="return showCourse(this, 'MDIA 30');">MDIA 30</a></td><td>DIGITAL VIDEO EDITING I</td><td class="hourscol">4</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+
+<h3 headerid="13" name="text">Certificate of Achievement in Electronic Music</h3>
+<ul>
+	<li>Units: 16</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2062A" title="MTEC 62A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 62A');">MTEC 62A</a></td><td>COMPOSING &amp; PRODUCING ELECTRONIC MUSIC I</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2062B" title="MTEC 62B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 62B');">MTEC 62B</a></td><td>COMPOSING &amp; PRODUCING ELECTRONIC MUSIC II</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2062C" title="MTEC 62C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 62C');">MTEC 62C</a></td><td>COMPOSING &amp; PRODUCING ELECTRONIC MUSIC III</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MTEC%2070A" title="MTEC 70A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70A');">MTEC 70A</a></td><td>PRO TOOLS 101-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=MTEC%2072B" title="MTEC 72B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72B');">MTEC 72B</a></td><td colspan="2"> PRODUCING MUSIC WITH ABLETON LIVE</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=MTEC%2072C" title="MTEC 72C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 72C');">MTEC 72C</a></td><td colspan="2"> PRODUCING MUSIC WITH LOGIC PRO</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+
+<h3 headerid="14" name="text">Certificate of Achievement in Songwriting</h3>
+<ul>
+	<li>Units: 16</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2088A" title="MTEC 88A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 88A');">MTEC 88A</a></td><td>SONGWRITING I</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2088B" title="MTEC 88B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 88B');">MTEC 88B</a></td><td>SONGWRITING II</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MUS%209B" title="MUS 9B" class="bubblelink code" onclick="return showCourse(this, 'MUS 9B');">MUS 9B</a></td><td>MUSIC &amp; MEDIA: HENDRIX TO HIP-HOP</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MUS%2010" title="MUS 10" class="bubblelink code" onclick="return showCourse(this, 'MUS 10');">MUS 10</a></td><td>MUSIC FUNDAMENTALS</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=MTEC%2054A" title="MTEC 54A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 54A');">MTEC 54A</a></td><td colspan="2"> MUSIC THEORY FOR AUDIO PRODUCERS</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+
+<h3 headerid="15" name="text">Music Business Certificate of Proficiency </h3>
+<ul>
+	<li>Units: 16 [Non-Transcriptable]</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%201A" title="MTEC 1A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 1A');">MTEC 1A</a></td><td>MUSIC BUSINESS</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2054A" title="MTEC 54A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 54A');">MTEC 54A</a></td><td>MUSIC THEORY FOR AUDIO PRODUCERS</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2082A" title="MTEC 82A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 82A');">MTEC 82A</a></td><td>CAREERS IN MUSIC TECHNOLOGY</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MTEC%2088A" title="MTEC 88A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 88A');">MTEC 88A</a></td><td>SONGWRITING I</td><td class="hourscol">4</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+
+<h3 headerid="16" name="text">Pro Tools Certificate of Proficiency </h3>
+<ul>
+	<li>Units: 16 [Non-Transcriptable]</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=MTEC%2070A" title="MTEC 70A" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70A');">MTEC 70A</a></td><td>PRO TOOLS 101-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=MTEC%2070B" title="MTEC 70B" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70B');">MTEC 70B</a></td><td>PRO TOOLS 110-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=MTEC%2070C" title="MTEC 70C" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70C');">MTEC 70C</a></td><td>PRO TOOLS 201-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=MTEC%2070D" title="MTEC 70D" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70D');">MTEC 70D</a></td><td>PRO TOOLS 210M-AVID CERTIFICATION</td><td class="hourscol">4</td></tr>
+<tr class="orclass odd lastrow"><td class="codecol orclass">or <a href="/search/?P=MTEC%2070E" title="MTEC 70E" class="bubblelink code" onclick="return showCourse(this, 'MTEC 70E');">MTEC 70E</a></td><td colspan="2"> PRO TOOLS 210P-AVID CERTIFICATION</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">16</td></tr></tbody>
+</table>
+</div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/music-technology/music-technology.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1542 @@
+
+
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<title>Biotechnology | MiraCosta College Catalog</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta property="og:site_name" content="MiraCosta College Catalog" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/images/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css?v=1781819404000" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=1781819404000" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css?v=1781819404000" media="print" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css?v=1781819726000" />
+<script type="text/javascript" src="/js/courseleaf.js?v=1781819726000"></script>
+<script type="text/javascript" src="/js/custom.js?v=1781819726000"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+  <nav aria-label="Skip content menu" class="skipLinks">
+
+    <ul class="navList">
+      <li><a href="#contentarea" rel="section">Skip to Content</a></li>
+      <li><a href="/azindex/">AZ Index</a></li>
+      <li><a href="/">Catalog Home</a></li>
+      <li><a href="https://www.miracosta.edu/">MiraCosta College Home</a></li>
+    </ul>
+
+  </nav>
+  <div class="siteWrap">
+ 
+    <!-- siteSearch Modal-->
+    <div id="searchContainer" class="searchContainer screen" role="dialog">
+      <!--.screen-->
+      <!--<span class="scrn"></span>-->
+
+      <div class="searchInner">
+        <div class="searchTop">
+          <div id="searchLabel" class="searchLabel">
+            <img src="/images/miracosta-logo.svg" alt="MiraCosta College" /><span class="sr-only">Search
+              MiraCosta</span>
+          </div>
+          <button class="closeSearch" onclick="hideSearchDialog(); return false;">
+            <span class="fa fa-times" aria-hidden="true"><span class="sr-only">Close Search</span></span>
+          </button>
+        </div>
+        <div class="searchBottom">
+          <div class="siteSearch" style="display: block">
+            <form id="cse-search-box" class="siteSearch" action="https://www.miracosta.edu/search">
+              <input title="cx" type="hidden" value="016179650616019228333:yghmjcffnsa" name="cx" />
+              <input title="cof" type="hidden" value="FORID:10" name="cof" />
+              <input title="ie" type="hidden" value="UTF-8" name="ie" />
+              <label for="search-box-google"><span class="sr-only">Search</span></label>
+              <button class="button postfix form-submit">
+                <span class="sr-only">Search</span>
+              </button>
+              <input id="search-box-google" class="search-box form-text" title="What are you looking for?"
+                onblur="if(this.value == '') { this.value = 'Search for everything and anything'; }"
+                onfocus="this.value='';" type="text" value="What are you looking for?" name="q" />
+              <input class="form-submit" title="Submit" type="submit" value="Submit" name="submit" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END - siteSearch Modal-->
+ 
+    <header class="mainHeader">
+      <div class="mobileHeader">
+        <div class="logo">
+          <a href="https://www.miracosta.edu/"><img src="/images/miracosta-logo.svg" alt="MiraCosta Logo" /></a>
+        </div>
+        <div class="mobileTrigsContain">
+          <button class="searchTrigger" aria-controls="searchContainer" onclick="showSearchDialog(); return false;">
+            <span class="sr-only">Toggle Search Access</span><span class="fa-search"> </span>
+          </button>
+          <button class="mobileTrigger" data-toggle="#navsContain">
+            <span class="sr-only">Toggle Menu Access</span><span class="fa-bars"> </span>
+          </button>
+        </div>
+      </div>
+      <!-- Main Navigation -->
+      <div id="navsContain" class="mainNavsContain" aria-hidden="true">
+        <!--  aria-hidden="true" -->
+
+        <button class="mobileClose">Close Menu</button>
+        <div class="navsTop">
+          <div class="headerContain">
+            <div class="logo">
+              <a href="https://www.miracosta.edu/" target="_blank"><img src="/images/miracosta-logo.svg"
+                  alt="MiraCosta College Home" /></a>
+            </div>
+            <div class="tertNavs">
+              <ul class="audience navList">
+                <li>
+                  <a href="https://www.miracosta.edu/current-students/index.html" title="Current MiraCosta Student Resources" target="_blank">Current
+                    Students</a>
+                </li>
+                <li>
+                  <a href="https://www.miracosta.edu/faculty-staff/index.html" title="Faculty &amp; Staff Resources" target="_blank">Faculty &amp; Staff</a>
+                </li>
+                <li>
+                  <a href="https://www.miracosta.edu/community/index.html" title="MiraCosta Alumni &amp; Community Resources" target="_blank">Alumni &amp;
+                    Community</a>
+                </li>
+              </ul>
+              <ul class="aux navList">
+                <li><a href="https://www.miracosta.edu/admissions-and-aid/index.html" target="_blank">Apply</a></li>
+                <li>
+                  <a href="https://surf.miracosta.edu" target="_blank">SURF</a>
+                </li>
+                <li>
+                  <a href="https://miracosta.instructure.com" target="_blank">Canvas</a>
+                </li>
+                <li>
+                  <a href="https://library.miracosta.edu" target="_blank">Library</a>
+                </li>
+                <li><a href="https://www.miracosta.edu/azindex/index.html" target="_blank">A-Z Index</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- END -- headerTop-->
+        <div class="headerBottom">
+          <div class="headerContain">
+            <nav class="mainNav" id="navigation" aria-label="Primary Site Navigation">
+              <ul class="navList">
+                <li class="hasPop">
+                  <!--.popped-->
+                  <button aria-controls="poppy1" aria-expanded="false">
+                    Future Students
+                  </button>
+                  <div class="thePop" id="poppy1">
+                    <ul>
+                      <li>
+                        <a href="https://www.miracosta.edu/future-students/index.html" target="_blank">
+                          FUTURE STUDENTS</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/admissions-and-aid/index.html" target="_blank">Apply Now</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/academics/class-schedules-catalog/index.html" target="_blank">Class Schedules</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/financial-aid/index.html" target="_blank">Financial Aid &amp; Scholarships</a>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="hasPop">
+                  <!--.popped-->
+                  <button aria-controls="poppy2" aria-expanded="false">
+                    Academics
+                  </button>
+                  <div class="thePop" id="poppy2">
+                    <ul>
+                      <li><a href="https://www.miracosta.edu/academics/index.html" target="_blank"> ACADEMICS</a></li>
+                      <li>
+                        <a href="https://www.miracosta.edu/admissions-and-aid/index.html" target="_blank">Apply Now</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/academics/class-schedules-catalog/index.html" target="_blank">Class Schedules</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/financial-aid/index.html" target="_blank">Financial Aid &amp; Scholarships</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/counseling/index.html" target="_blank">Academic Counseling</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/tutoring/index.html" target="_blank">Academic Support &amp; Tutoring</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/transfer-center/index.html" target="_blank">Transfer Center</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/career-center/index.html" target="_blank">Career Services</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/academics/online-education/index.html" target="_blank">Online Education</a>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="hasPop">
+                  <!--.popped-->
+                  <button aria-controls="poppy3" aria-expanded="false">
+                    Admissions &amp; Aid
+                  </button>
+                  <div class="thePop" id="poppy3">
+                    <ul>
+                      <li>
+                        <a href="https://www.miracosta.edu/admissions-and-aid/index.html" target="_blank">
+                          ADMISSIONS &amp; AID</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/admissions/index.html" target="_blank">Admissions Office</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/financial-aid/index.html" target="_blank">Financial Aid &amp; Scholarships</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/admissions/important-dates.html" target="_blank">Important Dates</a>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="hasPop">
+                  <!--.popped-->
+                  <button aria-controls="poppy4" aria-expanded="false">
+                    Student Resources
+                  </button>
+                  <div class="thePop" id="poppy4">
+                    <ul>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/index.html" target="_blank">STUDENT RESOURCES</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/admissions-and-aid/index.html" target="_blank">Apply Now</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/care/index.html" target="_blank">CARE</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/student-life/index.html" target="_blank">Get Involved</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/counseling/index.html" target="_blank">Academic Counseling</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/career-center/index.html" target="_blank">Career Counseling</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/student-equity/social-justice-equity-center/index.html" target="_blank">Social
+                          Justice &amp; Equity Center</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/health-services/index.html" target="_blank">Student Health</a>
+                      </li>
+                      <li>
+                        <a href="https://www.miracosta.edu/student-services/student-help-desk/index.html" target="_blank">Student Help Desk</a>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+            </nav>
+            <!-- <button class="dtSearchTrigger" data-toggle="#searchContainer" aria-expanded="false"><span
+								class="sr-only">Search Access
+								Toggle</span><span class="fas fa-search">
+							</span></button> -->
+            <button class="dtSearchTrigger" aria-controls="searchContainer" onclick="showSearchDialog(); return false;">
+              <span class="sr-only">Access Site Search</span><span class="fas fa-search"> </span>
+            </button>
+          </div>
+          <!-- END - headerContain-->
+        </div>
+        <!-- END -- headerBottom-->
+      </div>
+      <!-- END -- navContain-->
+    </header>
+
+    <div class="mcHero">
+      <div class="heroTitleContain">
+        <h1>Biotechnology</h1>
+		    <nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/disciplines/">Areas&nbsp;of&nbsp;Study&nbsp;&amp;&nbsp;Courses</a><span class="crumbsep">›</span></li><li><span class="active">Biotechnology</span></li></ul>
+			</nav>
+      </div>
+    </div>
+
+<section id="content-container" class="contentContain">
+
+      <div class="wrap">
+        <aside id="col-nav">
+          <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+          </button>
+          <div id="sidebar">
+		  
+	      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/disciplines" /> -->
+         </form>
+      </div>	  
+		  
+		  
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" class="togglenav" aria-label="Primary">
+
+<ul class="nav levelzero" id="/">
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/aboutmiracosta/">About MiraCosta College</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle About MiraCosta College</span></button></div>
+	<ul class="nav levelone" id="/aboutmiracosta/">
+	<li><a href="/aboutmiracosta/presidentswelcome/">President's Welcome</a></li>
+	<li><a href="/aboutmiracosta/accreditation/">Accreditation</a></li>
+	<li><a href="/aboutmiracosta/mission/">Mission, Vision, Commitment, Institutional Values &amp;&#8203; Institutional Goals</a></li>
+	<li><a href="/aboutmiracosta/equalaccess/">Equal Access</a></li>
+	<li><a href="/aboutmiracosta/diversity/">Inclusion, Diversity, Equity, &amp;&#8203; Accessibility</a></li>
+	<li><a href="/aboutmiracosta/districtandcampusinfo/">District &amp;&#8203; Campus Information</a></li>
+	<li><a href="/aboutmiracosta/learningoutcomes/">Student Learning Outcomes &amp;&#8203; Core Competencies</a></li>
+	<li><a href="/aboutmiracosta/collegeleadership/">College Leadership</a></li>
+	<li><a href="/aboutmiracosta/faculty/">Full-&#8203;Time Faculty &amp;&#8203; Administrators</a></li>
+	<li><a href="/aboutmiracosta/collegefoundation/">College Foundation</a></li>
+	</ul>
+</li>
+<li><a href="/academiccalendar/">Academic Calendar</a></li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/admissionsenrollment/">Admissions &amp;&#8203; Registration</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Admissions &amp;&#8203; Registration</span></button></div>
+	<ul class="nav levelone" id="/admissionsenrollment/">
+	<li><a href="/admissionsenrollment/admissionsinformation/">Admissions Information</a></li>
+	<li><a href="/admissionsenrollment/matriculation/">Student Onboarding: Orientation &amp;&#8203; Advisement</a></li>
+	<li><a href="/admissionsenrollment/enrollingincourses/">Registering for Courses</a></li>
+	<li><a href="/admissionsenrollment/instructionalmaterials/">Instructional Materials</a></li>
+	<li><a href="/admissionsenrollment/fees/">Fees</a></li>
+	<li><a href="/admissionsenrollment/refunds/">Refunds</a></li>
+	<li><a href="/admissionsenrollment/c-id/">C-&#8203;ID Courses</a></li>
+	<li><a href="/admissionsenrollment/creditfromothercolleges/">Credit from Other Colleges &amp;&#8203; Articulated High School Courses</a></li>
+	<li><a href="/admissionsenrollment/alternativecredit/">Credit for Prior Learning</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/studentsupportservices/">Student Support Programs &amp;&#8203; Services</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Student Support Programs &amp;&#8203; Services</span></button></div>
+	<ul class="nav levelone" id="/studentsupportservices/">
+	<li><a href="/studentsupportservices/admissionsrecordsoffice/">Admissions &amp;&#8203; Records Office</a></li>
+	<li><a href="/studentsupportservices/athletics/">Athletics &amp;&#8203; Intramural Sports</a></li>
+	<li><a href="/studentsupportservices/bookstores/">Bookstores</a></li>
+	<li><a href="/studentsupportservices/care/">Campus Assessment, Resources, &amp;&#8203; Education (CARE)</a></li>
+	<li><a href="/studentsupportservices/careercenter/">Career Studies &amp;&#8203; Services</a></li>
+	<li><a href="/studentsupportservices/childdevelopmentcenter/">Child Development Center</a></li>
+	<li><a href="/studentsupportservices/campuspolice/">College Police &amp;&#8203; Lost and Found</a></li>
+	<li><a href="/studentsupportservices/counselingservices/">Counseling Services</a></li>
+	<li><a href="/studentsupportservices/eops/">Extended Opportunity Programs &amp;&#8203; Services (EOPS)</a></li>
+	<li><a href="/studentsupportservices/financialaid/">Financial Aid Office</a></li>
+	<li><a href="/studentsupportservices/foodpantry/">Food Pantry &amp;&#8203; Food Distributions</a></li>
+	<li><a href="/studentsupportservices/foodservices/">Food Services</a></li>
+	<li><a href="/studentsupportservices/healthservices/">Health Services</a></li>
+	<li><a href="/studentsupportservices/scholarships/">Scholarships</a></li>
+	<li><a href="/studentsupportservices/schoolrelations/">School Relations/&#8203;Diversity Outreach</a></li>
+	<li><a href="/studentsupportservices/dsps/">Student Accessibility Services</a></li>
+	<li><a href="/studentsupportservices/studentaccounts/">Student Accounts Office/&#8203;Cashier</a></li>
+	<li><a href="/studentsupportservices/studentactivitiesoffice/">Student Life and Leadership Office</a></li>
+	<li><a href="/studentsupportservices/testingservices/">Testing Services</a></li>
+	<li><a href="/studentsupportservices/tutoring/">The Learning Centers (TLC)</a></li>
+	<li><a href="/studentsupportservices/transfercenter/">Transfer Center</a></li>
+	<li><a href="/studentsupportservices/veteransoffice/">Veterans Services</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/academicprogramservices/">Academic Programs &amp;&#8203; Services</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Academic Programs &amp;&#8203; Services</span></button></div>
+	<ul class="nav levelone" id="/academicprogramservices/">
+	<li><a href="/academicprogramservices/academicawards/">Academic Awards</a></li>
+	<li><a href="/academicprogramservices/honorsscholarprogram/">Honors Program</a></li>
+	<li><a href="/academicprogramservices/internationalstudents/">International Students &amp;&#8203; Study Abroad</a></li>
+	<li><a href="/academicprogramservices/internshipstudiesprogram/">Internship Studies Program</a></li>
+	<li><a href="/academicprogramservices/library/">Library</a></li>
+	<li><a href="/academicprogramservices/mana/">Mana</a></li>
+	<li><a href="/academicprogramservices/mesa/">MESA Program</a></li>
+	<li><a href="/academicprogramservices/distance/">Online Education</a></li>
+	<li><a href="/academicprogramservices/ptkhonorsociety/">Phi Theta Kappa Honor Society</a></li>
+	<li><a href="/academicprogramservices/puenteproject/">Puente Program</a></li>
+	<li><a href="/academicprogramservices/raffy/">RAFFY: Resources and Assistance for Former Foster Youth</a></li>
+	<li><a href="/academicprogramservices/servicelearning/">Service Learning &amp;&#8203; Volunteer Programs</a></li>
+	<li><a href="/academicprogramservices/transitions/">Transitions</a></li>
+	<li><a href="/academicprogramservices/umoja/">Umoja Community</a></li>
+	<li><a href="/academicprogramservices/uprise/">UPRISE</a></li>
+	<li><a href="/academicprogramservices/coopworkexperience/">Work Experience Education</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/degreecertificatetransferinfo/">Degrees &amp;&#8203; Certificates</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Degrees &amp;&#8203; Certificates</span></button></div>
+	<ul class="nav levelone" id="/degreecertificatetransferinfo/">
+	<li><a href="/degreecertificatetransferinfo/instructionalservices/">Instructional Services</a></li>
+	<li><a href="/degreecertificatetransferinfo/degreesandcertificates/">Degree &amp;&#8203; Certificate Programs</a></li>
+	<li><a href="/degreecertificatetransferinfo/requirements/">Associate Degree Requirements</a></li>
+	<li><a href="/degreecertificatetransferinfo/associatedegreefortransfer/">Associate Degree for Transfer Requirements</a></li>
+	<li><a href="/degreecertificatetransferinfo/bachelorofsciencereq/">Bachelor's Degree Requirements</a></li>
+	<li class="isparent"><div class="toggle-wrap clearfix"><a href="/degreecertificatetransferinfo/generaleducationplans/">General Education Patterns</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle General Education Patterns</span></button></div>
+		<ul class="nav leveltwo" id="/degreecertificatetransferinfo/generaleducationplans/">
+		<li><a href="/degreecertificatetransferinfo/generaleducationplans/plana/">MCGE</a></li>
+		<li><a href="/degreecertificatetransferinfo/generaleducationplans/planc/">Cal-&#8203;GETC</a></li>
+		</ul>
+</li>
+	<li><a href="/degreecertificatetransferinfo/certs/">Certificate Requirements</a></li>
+	<li><a href="/degreecertificatetransferinfo/commencement/">Graduation &amp;&#8203; Commencement</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/transferinfo/">Transferring Coursework</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Transferring Coursework</span></button></div>
+	<ul class="nav levelone" id="/transferinfo/">
+	<li><a href="/transferinfo/transfercenter/">Transfer Center Services</a></li>
+	<li><a href="/transferinfo/generalinfo/">Transfer Options</a></li>
+	<li><a href="/transferinfo/csu/">CSU Transfer</a></li>
+	<li><a href="/transferinfo/uc/">UC Transfer</a></li>
+	<li><a href="/transferinfo/privatecollege/">Private College/&#8203;University Transfer</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/pathways/">Academic &amp;&#8203; Career Pathways</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Academic &amp;&#8203; Career Pathways</span></button></div>
+	<ul class="nav levelone" id="/pathways/">
+	<li><a href="/pathways/businesstechnology/">Business &amp;&#8203; Technology</a></li>
+	<li><a href="/pathways/arts/">Creative &amp;&#8203; Applied Arts</a></li>
+	<li><a href="/pathways/healthsciences/">Health Sciences</a></li>
+	<li><a href="/pathways/languagescommhumn/">Languages, Communication, &amp;&#8203; Humanities</a></li>
+	<li><a href="/pathways/mathsciences/">Math &amp;&#8203; Sciences</a></li>
+	<li><a href="/pathways/socialbehavioralsciences/">Social &amp;&#8203; Behavioral Sciences</a></li>
+	</ul>
+</li>
+<li class="active isparent"><div class="toggle-wrap clearfix"><a href="/disciplines/">Areas of Study &amp;&#8203; Courses</a><button onclick="toggleNav(this); return false;" class="arrow-wrap open" aria-expanded="true"><span class="arrow open">Toggle Areas of Study &amp;&#8203; Courses</span></button></div>
+	<ul class="nav levelone" id="/disciplines/">
+	<li><a href="/disciplines/accounting/">Accounting</a></li>
+	<li><a href="/disciplines/administration/">Administration of Justice</a></li>
+	<li><a href="/disciplines/anthropology/">Anthropology</a></li>
+	<li><a href="/disciplines/art/">Art</a></li>
+	<li><a href="/disciplines/astronomy/">Astronomy</a></li>
+	<li><a href="/disciplines/athletics/">Athletics</a></li>
+	<li><a href="/disciplines/automotivetechnology/">Automotive Technology</a></li>
+	<li><a href="/disciplines/biology/">Biology</a></li>
+	<li class="active self"><a href="/disciplines/biotechnology/">Biotechnology</a></li>
+	<li><a href="/disciplines/blst/">Black Studies</a></li>
+	<li><a href="/disciplines/businessadministration/">Business Administration</a></li>
+	<li><a href="/disciplines/careerandlifeplanning/">Career &amp;&#8203; Life Planning</a></li>
+	<li><a href="/disciplines/chemistry/">Chemistry</a></li>
+	<li><a href="/disciplines/ccs/">Chicano/&#8203;Chicana Studies</a></li>
+	<li><a href="/disciplines/childdevelopment/">Child Development</a></li>
+	<li><a href="/disciplines/communication/">Communication Studies</a></li>
+	<li><a href="/disciplines/computerscience/">Computer Science</a></li>
+	<li><a href="/disciplines/computerstudiesandinformationtechnology/">Computer Studies &amp;&#8203; Information Technology</a></li>
+	<li><a href="/disciplines/counseling/">Counseling</a></li>
+	<li><a href="/disciplines/dance/">Dance</a></li>
+	<li><a href="/disciplines/design/">Design</a></li>
+	<li><a href="/disciplines/dramaticarts/">Dramatic Arts</a></li>
+	<li><a href="/disciplines/earthsciences/">Earth Sciences</a></li>
+	<li><a href="/disciplines/economics/">Economics</a></li>
+	<li><a href="/disciplines/education/">Education</a></li>
+	<li><a href="/disciplines/electricalengineering/">Electrical Engineering</a></li>
+	<li><a href="/disciplines/engineering/">Engineering</a></li>
+	<li><a href="/disciplines/english/">English</a></li>
+	<li><a href="/disciplines/englishasa/">English as a Second Language</a></li>
+	<li><a href="/disciplines/ethn/">Ethnic Studies</a></li>
+	<li><a href="/disciplines/film/">Film</a></li>
+	<li><a href="/disciplines/french/">French</a></li>
+	<li><a href="/disciplines/geography/">Geography</a></li>
+	<li><a href="/disciplines/geology/">Geology</a></li>
+	<li><a href="/disciplines/german/">German</a></li>
+	<li><a href="/disciplines/gerontology/">Gerontology</a></li>
+	<li><a href="/disciplines/healtheducation/">Health Education</a></li>
+	<li><a href="/disciplines/history/">History</a></li>
+	<li><a href="/disciplines/horticulture/">Horticulture</a></li>
+	<li><a href="/disciplines/hospitality/">Hospitality</a></li>
+	<li><a href="/disciplines/humanities/">Humanities</a></li>
+	<li><a href="/disciplines/interdisciplinarystudies/">Interdisciplinary Studies</a></li>
+	<li><a href="/disciplines/italian/">Italian</a></li>
+	<li><a href="/disciplines/japanese/">Japanese</a></li>
+	<li><a href="/disciplines/kinesiology/">Kinesiology</a></li>
+	<li><a href="/disciplines/specialeducation/">Learning Skills</a></li>
+	<li><a href="/disciplines/liberalarts/">Liberal Arts</a></li>
+	<li><a href="/disciplines/library/">Library Science</a></li>
+	<li><a href="/disciplines/linguistics/">Linguistics</a></li>
+	<li><a href="/disciplines/literature/">Literature</a></li>
+	<li><a href="/disciplines/mathematics/">Mathematics</a></li>
+	<li><a href="/disciplines/mediaarts/">Media Arts &amp;&#8203; Technologies</a></li>
+	<li><a href="/disciplines/medicaladministrativeprofessional/">Medical Administrative Professional</a></li>
+	<li><a href="/disciplines/music/">Music</a></li>
+	<li><a href="/disciplines/musictechnology/">Music Technology</a></li>
+	<li><a href="/disciplines/nativeamericanindigenousstudies/">Native American and Indigenous Studies</a></li>
+	<li><a href="/disciplines/nursing/">Nursing</a></li>
+	<li><a href="/disciplines/nutrition/">Nutrition</a></li>
+	<li><a href="/disciplines/oceanography/">Oceanography</a></li>
+	<li><a href="/disciplines/philosophy/">Philosophy</a></li>
+	<li><a href="/disciplines/physicalscience/">Physical Science</a></li>
+	<li><a href="/disciplines/physics/">Physics</a></li>
+	<li><a href="/disciplines/politicalscience/">Political Science</a></li>
+	<li><a href="/disciplines/psychology/">Psychology</a></li>
+	<li><a href="/disciplines/reading/">Reading</a></li>
+	<li><a href="/disciplines/religiousstudies/">Religious Studies</a></li>
+	<li><a href="/disciplines/swhs/">Social Work and Human Services</a></li>
+	<li><a href="/disciplines/sociology/">Sociology</a></li>
+	<li><a href="/disciplines/spanish/">Spanish</a></li>
+	<li><a href="/disciplines/workexperienceeducation/">Work Experience Education</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/continuingeducation/">Continuing Education</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Continuing Education</span></button></div>
+	<ul class="nav levelone" id="/continuingeducation/">
+	<li><a href="/continuingeducation/noncreditprograms/">Noncredit Programs</a></li>
+	<li><a href="/continuingeducation/adulthighschooldiploma/">Adult High School</a></li>
+	<li><a href="/continuingeducation/noncreditesl/">Noncredit English as a Second Language (NCESL)</a></li>
+	<li><a href="/continuingeducation/noncreditcourses/">Lifelong Learning (General NC)</a></li>
+	<li><a href="/continuingeducation/shorttermvoc/">Short-&#8203;Term Vocational</a></li>
+	<li><a href="/continuingeducation/communityserviceandbusinessdevelopment/">Community Education &amp;&#8203; Workforce Development</a></li>
+	</ul>
+</li>
+<li class="isparent"><div class="toggle-wrap clearfix"><a href="/academicpolicies/">Academic Standards &amp;&#8203; Policies</a><button onclick="toggleNav(this); return false;" class="arrow-wrap" aria-expanded="false"><span class="arrow">Toggle Academic Standards &amp;&#8203; Policies</span></button></div>
+	<ul class="nav levelone" id="/academicpolicies/">
+	<li><a href="/academicpolicies/academicfreedom/">Academic Freedom</a></li>
+	<li><a href="/academicpolicies/academicintegrity/">Academic Integrity &amp;&#8203; Appeal Process</a></li>
+	<li><a href="/academicpolicies/academicprogress/">Academic Progress, Probation &amp;&#8203; Probation Appeal Process</a></li>
+	<li><a href="/academicpolicies/academicrenewal/">Academic Renewal</a></li>
+	<li><a href="/academicpolicies/drugs/">Alcohol, Drugs &amp;&#8203; Smoking on Campus</a></li>
+	<li><a href="/academicpolicies/attendance/">Attendance</a></li>
+	<li><a href="/academicpolicies/catalogrights/">Catalog Rights</a></li>
+	<li><a href="/academicpolicies/complaints/">Complaints</a></li>
+	<li><a href="/academicpolicies/courserepetition/">Course Repetition</a></li>
+	<li><a href="/academicpolicies/equalopportunity/">Equal Opportunity/&#8203;Nondiscrimination</a></li>
+	<li><a href="/academicpolicies/freedomofspeech/">Freedom of Speech</a></li>
+	<li><a href="/academicpolicies/grades/">Grades &amp;&#8203; Grading Policies</a></li>
+	<li><a href="/academicpolicies/harassment/">Harassment &amp;&#8203; Unlawful Discrimination</a></li>
+	<li><a href="/academicpolicies/codeofethics/">Institutional Code of Ethics</a></li>
+	<li><a href="/academicpolicies/non-degreeapplicablecourses/">Non-&#8203;Degree Applicable Courses</a></li>
+	<li><a href="/academicpolicies/openenrollment/">Open Enrollment</a></li>
+	<li><a href="/academicpolicies/standardsofstudentconduct/">Standards of Student Conduct</a></li>
+	<li><a href="/academicpolicies/studentrecordsrights/">Student Records &amp;&#8203; Privacy Rights</a></li>
+	<li><a href="/academicpolicies/studentrights/">Student Rights &amp;&#8203; Grievances</a></li>
+	</ul>
+</li>
+<li><a href="/glossary/">Glossary</a></li>
+<li><a href="/addendum/">Addendum</a></li>
+<li><a href="/previous/">Previous Catalogs</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </div>
+      </aside> <!-- end col-nav -->
+      <div id="col-content">
+
+
+			<main id="contentarea" class="contentArea">
+		<h1>Biotechnology</h1>
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+	var defshow = "text";
+	var bodycontainer = "#body";
+	var validhashes = ",text,bachelorsdegreetext,associatestext,certificatestext,faculty,courseinventory,";
+
+if(window.location.hash.length) {
+	var hash = cleanHash(window.location.hash);
+	if(validhashes.indexOf("," + hash + ",") != -1)
+		defshow = hash;	
+}
+var ss = document.styleSheets;
+var workss = null;
+for(var i=0; i < ss.length; i++) {
+	var currmedia = "";
+	if (typeof ss[i].media == "string") 
+		currmedia = ss[i].media
+	else if (typeof ss[i].media == "object" && ss[i].media.mediaText) 
+		currmedia = ss[i].media.mediaText;
+	
+	if((currmedia == "screen" || currmedia == "all") && (ss[i].href.indexOf("/") == 0 || ss[i].href.indexOf(document.location.host) >= 0)) {
+		workss = ss[i];
+		break;	
+	}
+}
+if(workss && workss.insertRule) {
+	workss.insertRule(".tab_content { display: none; }", workss.cssRules.length)
+	workss.insertRule(".sectionheader { display: none; }", workss.cssRules.length)
+	workss.insertRule("#" + defshow + "container { display: block; }", workss.cssRules.length)
+} else if(workss && workss.addRule) {
+	workss.addRule(".tab_content", "display: none");
+	workss.addRule(".sectionheader", "display: none");
+	workss.addRule("#" + defshow + "container", "display: block");
+}
+else {
+	if (window.console)
+		window.console.log('screen.css <link> needs attribute media="screen"');
+}
+//]]>
+</script>
+	<nav id="tabs" aria-label="Page content tabs">
+		<ul class="clearfix" role="tablist">
+			<li id="texttab" role="presentation">
+<a href="#textcontainer" role="tab" aria-controls="textcontainer" onclick="return showSection('text');">Overview</a></li>
+			<li id="bachelorsdegreetexttab" role="presentation">
+<a href="#bachelorsdegreetextcontainer" role="tab" aria-controls="bachelorsdegreetextcontainer" onclick="return showSection('bachelorsdegreetext');" >Bachelor's Degree</a></li>
+			<li id="associatestexttab" role="presentation">
+<a href="#associatestextcontainer" role="tab" aria-controls="associatestextcontainer" onclick="return showSection('associatestext');" >Associate Degrees</a></li>
+			<li id="certificatestexttab" role="presentation">
+<a href="#certificatestextcontainer" role="tab" aria-controls="certificatestextcontainer" onclick="return showSection('certificatestext');" >Certificates</a></li>
+			<li id="courseinventorytab" role="presentation">
+<a href="#courseinventory" role="tab" aria-controls="courseinventorycontainer" onclick="return showSection('courseinventory');">Courses</a></li>
+		</ul>
+	</nav>
+
+<div id="textcontainer" class="page_content tab_content" role="tabpanel" aria-labelledby="texttab" aria-hidden="true">
+
+<p>The expanding field of biotechnology devotes itself to improving human health and well-being through the research, development, testing, manufacturing, and marketing of products related to the biomedical, food and beverage, cosmetics, and agricultural industries. The Biotechnology program provides both the theoretical background and practical experience necessary to gain employment in the biotechnology industry. Career paths include research, development, quality control and assurance, manufacturing, analytical testing, and lab technician work.</p>
+<h2>Bachelor's Degree Program</h2>
+<p>The bachelor's degree program in biomanufacturing builds upon lower-division coursework in biotechnology and general education, allowing students to enter as juniors and earn a baccalaureate. Information about the program, including eligibility requirements, the application process, and upper-division tuition, is available under Bachelor's Degree. For inquiries about the bachelor’s program, please contact Wally Perez at <a href="mailto:waperez@miracosta.edu" target="_blank">waperez@miracosta.edu</a>.</p>
+<h2><strong>Academic and Career Pathway</strong></h2>
+<p><a href="https://www.miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/" target="_blank">Math and Sciences</a> </p>
+
+<h2>Contact Information</h2>
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr>
+<td valign="top" width="50%">
+		<p><strong>Chair: </strong>
+		<a href="mailto:waperez@miracosta.edu">Wally Perez Medina</a>
+</p>
+		<p><strong>Dean: </strong>
+		<a href="mailto:mfino@miracosta.edu">Michael Fino</a>
+</p>
+<p><a href="https://www.miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/biotechnology/index.html" target="_blank" rel="noopener">https://www.miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/biotechnology/index.html</a></p></td><td valign="top" width="50%">
+<p><strong>Department:</strong> Biotechnology</p>
+<p><strong>Office:</strong> Building OC4800, 760.757.2121 x6924</p>
+</td>
+</tr>
+</tbody></table>
+
+<h2>Full-Time Faculty</h2>
+<table id="facultytable" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td>
+Dominique Ingato<br />
+Wally Perez Medina<br />
+</td></tr></tbody></table>
+
+</div><!--end #textcontainer -->
+
+			<div id="bachelorsdegreetextcontainer" class="page_content tab_content" role="tabpanel" aria-labelledby="bachelorsdegreetexttab" >
+				<a name="bachelorsdegreetext"></a><h2>Bachelor's Degree</h2>
+<h3>Bachelor of Science Degree</h3>
+<h4 class="notinpdf"><span>Biomanufacturing</span></h4>
+<div class="gmail_default">
+<p>The biomanufacturing bachelor’s degree program develops the skills, abilities, and knowledge students need to work in the unique environment of biological production. It emphasizes the applied, quantitative analysis of biomanufacturing process design and performance to prepare students for employment in technical or quality positions in the manufacturing sector of the biotechnology industry, which includes biotherapeutics, diagnostics, supplies and services, and industrial products.</p>
+<p>The biomanufacturing bachelor’s degree program requires the completion of 120 semester units, including 45 units of upper-division coursework with a minimum of 12 units in residence at MiraCosta College. All upper-division coursework must be completed with a minimum grade of &quot;C&quot; (or &quot;P&quot;).</p>
+<p>The program builds upon the college's associate degree program in biomanufacturing, allowing students who complete the associate degree or equivalent coursework from other colleges to enter as juniors and earn a baccalaureate. Students earning the college's associate degree in biomanufacturing must complete the Cal-GETC general education pattern, or have been awarded a bachelor's degree from an institution accredited by an agency recognized by the U.S. Secretary of Education, to graduate with a bachelor’s degree in biomanufacturing.</p>
+<h5><strong>Lower-Division Major Preparation</strong></h5>
+<ul>
+	<li>Overall GPA of 2.0 for all coursework</li>
+	<li>Completion of the following lower-division course requirements with no grade less than &quot;C&quot; or &quot;P&quot;:
+	<ul>
+		<li>General biology (<span class="sc_courseinline"><a href="/search/?P=BIO%20105" title="BIO 105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO 105</a></span> or equivalent)</li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=CHEM%20150" title="CHEM 150" class="bubblelink code" onclick="return showCourse(this, 'CHEM 150');">CHEM 150</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=CHEM%20151" title="CHEM 151" class="bubblelink code" onclick="return showCourse(this, 'CHEM 151');">CHEM 151</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20107" title="BTEC 107" class="bubblelink code" onclick="return showCourse(this, 'BTEC 107');">BTEC 107</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20110" title="BTEC 110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC 110</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20120" title="BTEC 120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC 120</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20210" title="BTEC 210" class="bubblelink code" onclick="return showCourse(this, 'BTEC 210');">BTEC 210</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20211" title="BTEC 211" class="bubblelink code" onclick="return showCourse(this, 'BTEC 211');">BTEC 211</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20221" title="BTEC 221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC 221</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=BTEC%20222" title="BTEC 222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC 222</a></span></li>
+
+		<li><span class="sc_courseinline"><a href="/search/?P=ENGL%20C1000" title="ENGL C1000" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1000');">ENGL C1000</a></span></li>
+
+		<li>Statistics (<span class="sc_courseinline"><a href="/search/?P=BTEC%20180" title="BTEC 180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC 180</a></span> or equivalent).</li>
+
+	</ul>
+
+	</li>
+
+</ul>
+
+<h5><strong>Application for Admission</strong></h5>
+<p>Students complete the standard online application to the college as well as the Application for the Bachelor of Science in Biomanufacturing, which is available in SURF (see <a href="https://www.miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/biotechnology/biomanufacturing-bachelors-degree/index.html" target="_blank">miracosta.edu/bachelors</a>). Applications for the fall 2026 cohort become available on August 1. Applications are due in mid-November for priority consideration and are accepted on a rolling basis after this priority deadline until the cohort is full. </p>
+<p>Certain lower-division courses must be completed or in progress in order to submit an application for admission to the program. Please see the Biomanufacturing Bachelor’s Degree Program webpage for details.</p>
+<h5><strong>Admission/Selection Criteria</strong></h5>
+<p>Qualified applicants are selected for admission based on a comprehensive review process that gives additional weight to the following:</p>
+<ul>
+	<li>Percentage of lower-division major preparation completed at the time of applying.</li>
+	<li>Completion of an associate degree in biomanufacturing, research and development, or equivalent.</li>
+	<li>Completion before entry date of <span class="sc_courseinline"><a href="/search/?P=BTEC%20221" title="BTEC 221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC 221</a></span> and <span class="sc_courseinline"><a href="/search/?P=BTEC%20222" title="BTEC 222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC 222</a></span> (or equivalent).</li>
+
+	<li>Completion of additional 200-level biotechnology, biology, or chemistry courses or 100-level physics courses not listed in the program requirements. </li>
+	<li>Completion, before entry date, of lower-division general education requirements.</li>
+	<li>GPA in lower-division major preparation courses.</li>
+	<li>Employment in the biotechnology/biomedical industry, including internships.</li>
+	<li>Relevant life experiences or special circumstances, such as disabilities, low family income, first generation college student, DACA, former foster youth, veteran status, and other criteria.</li>
+</ul>
+
+<p>For more specific information about the comprehensive review process, please see <a href="https://www.miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/biotechnology/biomanufacturing-bachelors-degree/index.html" target="_blank">miracosta.edu/bachelors</a>.</p>
+<h5>​<strong>Upper-Division Tuition</strong></h5>
+<p>Upper-division coursework costs $130 per unit, which is an additional $84 per unit currently charged for lower-division coursework.</p>
+</div>
+
+<div class="keeptogether">
+<h5><strong>Program Student Learning Outcomes</strong></h5>
+<p>Upon completion of this program, students will be able to do the following:</p>
+<ul>
+	<li>Design and execute a project that identifies possible options of new biomanufacturing technologies that serve as process improvements, including technical and financial benefits, and write a report evaluating those options with a final recommendation.​</li>
+	<li>Perform an investigation that requires them to analyze an Out of Specification (OOS) occurrence during a production step in the manufacture of a biological substance, perform the analysis to justify the batch disposition, and incorporate this into a CAPA (Corrective Action Preventative Action) report.</li>
+</ul>
+<h5>Course Requirements</h5>
+</div>
+<table class="sc_courselist" width="100%"><colgroup><col class="codecol"/><col class="titlecol"/><col class="hourscol"/></colgroup><tbody><tr class="even firstrow"><td colspan="2"><span class="courselistcomment">Required lower-division courses:</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BIO%20105" title="BIO 105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO 105</a></td><td>Introductory Biology: Biotechnology in Society <sup>*</sup></td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20107" title="BTEC 107" class="bubblelink code" onclick="return showCourse(this, 'BTEC 107');">BTEC 107</a></td><td>Exploring Biotechnology: Emerging Trends, Careers, and the Local Industry</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20110" title="BTEC 110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC 110</a></td><td>Basic Techniques in Biotechnology</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20120" title="BTEC 120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC 120</a></td><td>Business and Regulatory Practices in Biotechnology</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20180" title="BTEC 180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC 180</a></td><td>Biostatistics <sup>*</sup></td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20210" title="BTEC 210" class="bubblelink code" onclick="return showCourse(this, 'BTEC 210');">BTEC 210</a></td><td>Data Analysis with Excel</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20211" title="BTEC 211" class="bubblelink code" onclick="return showCourse(this, 'BTEC 211');">BTEC 211</a></td><td>Technical Writing for Regulated Environments</td><td class="hourscol">1</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20221" title="BTEC 221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC 221</a></td><td>Bioprocessing: Cell Culture and Scale-up</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20222" title="BTEC 222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC 222</a></td><td>Bioprocessing: Large Scale Purification</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHEM%20150" title="CHEM 150" class="bubblelink code" onclick="return showCourse(this, 'CHEM 150');">CHEM 150</a></td><td>General Chemistry I: For Science Majors <sup>*</sup></td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHEM%20151" title="CHEM 151" class="bubblelink code" onclick="return showCourse(this, 'CHEM 151');">CHEM 151</a></td><td>General Chemistry II: For Science Majors <sup>*</sup></td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ENGL%20C1000" title="ENGL C1000" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1000');">ENGL C1000</a></td><td>Academic Reading and Writing <sup>*</sup></td><td class="hourscol">4</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Required upper-division courses:</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20300" title="BTEC 300" class="bubblelink code" onclick="return showCourse(this, 'BTEC 300');">BTEC 300</a></td><td>Supply Chain and Enterprise Resource Planning in Biomanufacturing</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20310" title="BTEC 310" class="bubblelink code" onclick="return showCourse(this, 'BTEC 310');">BTEC 310</a></td><td>Biomanufacturing Process Sciences</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20320" title="BTEC 320" class="bubblelink code" onclick="return showCourse(this, 'BTEC 320');">BTEC 320</a></td><td>Design of Experiments for Biomanufacturing</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20330" title="BTEC 330" class="bubblelink code" onclick="return showCourse(this, 'BTEC 330');">BTEC 330</a></td><td>Advanced Topics in Quality Assurance and Regulatory Affairs</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20340" title="BTEC 340" class="bubblelink code" onclick="return showCourse(this, 'BTEC 340');">BTEC 340</a></td><td>Six Sigma and Lean Manufacturing</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20360" title="BTEC 360" class="bubblelink code" onclick="return showCourse(this, 'BTEC 360');">BTEC 360</a></td><td>Design of Biomanufacturing Facilities, Critical Utilities, Processes, and Equipment</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20400" title="BTEC 400" class="bubblelink code" onclick="return showCourse(this, 'BTEC 400');">BTEC 400</a></td><td>Bioprocess Monitoring and Control</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20410" title="BTEC 410" class="bubblelink code" onclick="return showCourse(this, 'BTEC 410');">BTEC 410</a></td><td>Methods in Quality, Improvements, Investigations, and Audits</td><td class="hourscol">4</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20460" title="BTEC 460" class="bubblelink code" onclick="return showCourse(this, 'BTEC 460');">BTEC 460</a></td><td>Capstone Seminar in Biomanufacturing Technologies</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20470" title="BTEC 470" class="bubblelink code" onclick="return showCourse(this, 'BTEC 470');">BTEC 470</a></td><td>Capstone Seminar in Biomanufacturing Quality</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BIO%20340" title="BIO 340" class="bubblelink code" onclick="return showCourse(this, 'BIO 340');">BIO 340</a></td><td>Molecular Mechanisms of Disease</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BUS%20302" title="BUS 302" class="bubblelink code" onclick="return showCourse(this, 'BUS 302');">BUS 302</a></td><td>Leadership and Personal Development</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=PHIL%20302" title="PHIL 302" class="bubblelink code" onclick="return showCourse(this, 'PHIL 302');">PHIL 302</a></td><td>Bioethics</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Remaining required lower-division general education and elective coursework:</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">General education requirements remaining</span></td><td class="hourscol">24</td></tr>
+<tr class="odd lastrow"><td colspan="2"><span class="courselistcomment">Electives</span></td><td class="hourscol">14</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">120</td></tr></tbody></table>
+
+<p><span>* </span>Course satisfies a general education requirement on the Cal-GETC general education pattern.</p>
+			</div>
+			<div id="associatestextcontainer" class="page_content tab_content" role="tabpanel" aria-labelledby="associatestexttab" >
+				<a name="associatestext"></a><h2>Associate Degrees</h2>
+<h3>Associate in Science Degree</h3>
+<h4>Biomanufacturing</h4>
+<p>Students may earn the associate degree by completing the Certificate of Achievement in Biomanufacturing as well as a general education (GE) pattern of courses. To be eligible for admission to the bachelor's degree program (see <a href="https://www.miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/biotechnology/biomanufacturing-bachelors-degree/index.html" target="_blank">miracosta.edu/bachelors</a>), students must complete the Cal-GETC pattern or a bachelor's degree from an institution accredited by an agency recognized by the U.S. Secretary of Education. Students should meet with a MiraCosta counselor to develop a written educational plan for the specific degree they wish to earn.</p>
+<div class="keeptogether">
+<h4>Research and Development</h4>
+<p>Students may earn the associate degree by completing the Certificate of Achievement in Research and Development as well as the general education courses required for MiraCosta College's Associate in Science degree (see <a href="/degreecertificatetransferinfo/requirements/">Associate Degrees</a>). Students should meet with a MiraCosta counselor to identify required courses and to develop a written educational plan for the specific degree or certificate they wish to earn.</p>
+<div class="keeptogether"> </div>
+</div>
+			</div>
+			<div id="certificatestextcontainer" class="page_content tab_content" role="tabpanel" aria-labelledby="certificatestexttab" >
+				<a name="certificatestext"></a><h2>Certificates</h2>
+<h3>Certificate of Achievement</h3>
+<h4>Biomanufacturing</h4>
+<p>The biomanufacturing certificate expands on the skills and theoretical foundation presented in the bioprocess technology certificate to further prepare entry-level technicians for employment in the regulated environment of biomanufacturing. Technicians in this field must learn and implement laboratory procedures and use specialized laboratory equipment in the production of a cell-based product. Competency in organizational, computational, and communication skills is required. This program is designed to give students the theoretical background and practical experience necessary to work effectively in biomanufacturing at the entry level as well as to prepare them for advancement to the baccalaureate degree in biomanufacturing at MiraCosta College. Graduates of this program can expect to be employed in various capacities, including quality control, quality assurance, production, process development, and analytical testing.</p>
+<div class="keeptogether">
+<h5><strong>Program Student Learning Outcome</strong></h5>
+<p>Upon completion of this program, students will be able to successfully perform a technical laboratory task common to the biomanufacturing environment by employing the appropriate equipment and tools, safely and effectively. </p>
+<h5>Course Requirements</h5>
+</div>
+<table class="sc_courselist" width="100%"><colgroup><col class="codecol"/><col class="titlecol"/><col class="hourscol"/></colgroup><tbody><tr class="odd"><td colspan="2"><span class="courselistcomment">Required courses:</span></td><td> </td></tr><tr class="even firstrow"><td class="codecol"><a href="/search/?P=BIO%20105" title="BIO 105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO 105</a></td><td>Introductory Biology: Biotechnology in Society</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20107" title="BTEC 107" class="bubblelink code" onclick="return showCourse(this, 'BTEC 107');">BTEC 107</a></td><td>Exploring Biotechnology: Emerging Trends, Careers, and the Local Industry</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20110" title="BTEC 110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC 110</a></td><td>Basic Techniques in Biotechnology</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20120" title="BTEC 120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC 120</a></td><td>Business and Regulatory Practices in Biotechnology</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20180" title="BTEC 180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC 180</a></td><td>Biostatistics</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20210" title="BTEC 210" class="bubblelink code" onclick="return showCourse(this, 'BTEC 210');">BTEC 210</a></td><td>Data Analysis with Excel</td><td class="hourscol">1</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20211" title="BTEC 211" class="bubblelink code" onclick="return showCourse(this, 'BTEC 211');">BTEC 211</a></td><td>Technical Writing for Regulated Environments</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20221" title="BTEC 221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC 221</a></td><td>Bioprocessing: Cell Culture and Scale-up</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20222" title="BTEC 222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC 222</a></td><td>Bioprocessing: Large Scale Purification</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHEM%20150" title="CHEM 150" class="bubblelink code" onclick="return showCourse(this, 'CHEM 150');">CHEM 150</a></td><td>General Chemistry I: For Science Majors</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHEM%20151" title="CHEM 151" class="bubblelink code" onclick="return showCourse(this, 'CHEM 151');">CHEM 151</a></td><td>General Chemistry II: For Science Majors</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ENGL%20C1000" title="ENGL C1000" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1000');">ENGL C1000</a></td><td>Academic Reading and Writing</td><td class="hourscol">4</td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select two courses from the following:</span></td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20201" title="BTEC 201" class="bubblelink code" onclick="return showCourse(this, 'BTEC 201');">BTEC 201</a></div></td><td>Advanced Cell Culture</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20203" title="BTEC 203" class="bubblelink code" onclick="return showCourse(this, 'BTEC 203');">BTEC 203</a></div></td><td>Techniques in DNA Amplification</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20204" title="BTEC 204" class="bubblelink code" onclick="return showCourse(this, 'BTEC 204');">BTEC 204</a></div></td><td>Recombinant DNA</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20206" title="BTEC 206" class="bubblelink code" onclick="return showCourse(this, 'BTEC 206');">BTEC 206</a></div></td><td>Principles of Separation and HPLC</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20207" title="BTEC 207" class="bubblelink code" onclick="return showCourse(this, 'BTEC 207');">BTEC 207</a></div></td><td>Techniques in Immunochemistry and ELISA</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20231" title="BTEC 231" class="bubblelink code" onclick="return showCourse(this, 'BTEC 231');">BTEC 231</a></div></td><td>Gene Editing Techniques: CRISPR-Cas9</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20232" title="BTEC 232" class="bubblelink code" onclick="return showCourse(this, 'BTEC 232');">BTEC 232</a></div></td><td>Principles of Flow Cytometry</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20292" title="BTEC 292" class="bubblelink code" onclick="return showCourse(this, 'BTEC 292');">BTEC 292</a></div></td><td>Internship Studies</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20299" title="BTEC 299" class="bubblelink code" onclick="return showCourse(this, 'BTEC 299');">BTEC 299</a></div></td><td>Occupational Work Experience Education</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">39</td></tr></tbody></table>
+
+<h3>Certificate of Achievement</h3>
+<h4>Bioprocess Technology</h4>
+<p>This certificate provides a foundation in, and practical application of, the technologies employed by biotechnology companies engaged in the production of cell-derived products from small to large scales. Through a combination of applied lecture and hands-on laboratory instruction, students acquire the confidence, competence, and compliance for technical work in a regulated environment.</p>
+<p>Bioprocess technologies encompass the operation of specialized equipment and instrumentation used to produce biopharmaceuticals or reagents utilized by biotechnology, pharmaceutical, and academic research labs. Students learn to grow a variety of cells, express a biomolecule of interest, and recover the desired biomolecule through a series of purification steps. They learn to follow good manufacturing practices by maintaining records in order to comply with quality system requirements and government regulations. This certificate is designed for bioprocess-technician skill development as well as professional development for those already employed in the industry.</p>
+<div class="keeptogether">
+<h5><strong>Program Student Learning Outcome</strong></h5>
+<p>Upon completion of the program, students will be able to successfully perform a technical laboratory task by employing the appropriate equipment and tools, safely and effectively.</p>
+<h5>Course Requirements</h5>
+</div>
+<table class="sc_courselist" width="100%"><colgroup><col class="codecol"/><col class="titlecol"/><col class="hourscol"/></colgroup><tbody><tr class="odd"><td colspan="2"><span class="courselistcomment">Required courses:</span></td><td> </td></tr><tr class="even firstrow"><td class="codecol"><a href="/search/?P=BTEC%20110" title="BTEC 110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC 110</a></td><td>Basic Techniques in Biotechnology</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20120" title="BTEC 120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC 120</a></td><td>Business and Regulatory Practices in Biotechnology</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20211" title="BTEC 211" class="bubblelink code" onclick="return showCourse(this, 'BTEC 211');">BTEC 211</a></td><td>Technical Writing for Regulated Environments</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20221" title="BTEC 221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC 221</a></td><td>Bioprocessing: Cell Culture and Scale-up</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20222" title="BTEC 222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC 222</a></td><td>Bioprocessing: Large Scale Purification</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select at least one course from the following:</span></td><td class="hourscol">1-3</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20107" title="BTEC 107" class="bubblelink code" onclick="return showCourse(this, 'BTEC 107');">BTEC 107</a></div></td><td>Exploring Biotechnology: Emerging Trends, Careers, and the Local Industry</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20210" title="BTEC 210" class="bubblelink code" onclick="return showCourse(this, 'BTEC 210');">BTEC 210</a></div></td><td>Data Analysis with Excel</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20232" title="BTEC 232" class="bubblelink code" onclick="return showCourse(this, 'BTEC 232');">BTEC 232</a></div></td><td>Principles of Flow Cytometry</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20292" title="BTEC 292" class="bubblelink code" onclick="return showCourse(this, 'BTEC 292');">BTEC 292</a></div></td><td>Internship Studies</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20299" title="BTEC 299" class="bubblelink code" onclick="return showCourse(this, 'BTEC 299');">BTEC 299</a></div></td><td>Occupational Work Experience Education</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">13-15</td></tr></tbody></table>
+
+<h3>Certificate of Achievement</h3>
+<h4>Laboratory Skills</h4>
+<p>This certificate is designed to meet the increasing need for trained and competent associates in laboratory environments. The required courses provide students with fundamental laboratory skills to start or enhance a career in the biosciences.</p>
+<p>Students completing this certificate can expect employment utilizing their technical skills in the performance of tests and routine tasks inherent to a wide range of laboratory environments. This certificate is intended for the development of general laboratory skills as well as professional growth for those already employed in the industry.</p>
+<div class="keeptogether">
+<h5><strong>Program Student Learning Outcome</strong></h5>
+<p>Upon completion of the program, students will be able to successfully perform a technical laboratory task by employing the appropriate equipment and tools, safely and effectively.​</p>
+<h5>Course Requirements</h5>
+</div>
+<table class="sc_courselist" width="100%"><colgroup><col class="codecol"/><col class="titlecol"/><col class="hourscol"/></colgroup><tbody><tr class="odd"><td colspan="2"><span class="courselistcomment">Required courses:</span></td><td> </td></tr><tr class="even firstrow"><td class="codecol"><a href="/search/?P=BTEC%20107" title="BTEC 107" class="bubblelink code" onclick="return showCourse(this, 'BTEC 107');">BTEC 107</a></td><td>Exploring Biotechnology: Emerging Trends, Careers, and the Local Industry</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BIO%20105" title="BIO 105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO 105</a></td><td>Introductory Biology: Biotechnology in Society</td><td class="hourscol">3</td></tr>
+<tr class="orclass odd"><td class="codecol orclass">or <a href="/search/?P=BIO%20204" title="BIO 204" class="bubblelink code" onclick="return showCourse(this, 'BIO 204');">BIO 204</a></td><td colspan="2"> Foundations of Biology: Biochemistry, Cell Biology, Genetics, and Molecular Biology</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20110" title="BTEC 110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC 110</a></td><td>Basic Techniques in Biotechnology</td><td class="hourscol">5</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=BTEC%20120" title="BTEC 120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC 120</a></td><td>Business and Regulatory Practices in Biotechnology</td><td class="hourscol">3</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">14</td></tr></tbody></table>
+
+<h3>Certificate of Achievement</h3>
+<h4>Research and Development</h4>
+<p>This certificate is designed to meet the increasing need for entry-level laboratory technicians, especially in the field of research and development. Technicians in this field must be proficient in the application of scientific methodology to solve problems. They must learn and implement laboratory procedures and use specialized laboratory equipment. Competency in organizational, computational, and communication skills is required.</p>
+<p>This program is designed to give students the theoretical background and practical experience necessary to be a bench-level scientist in both academic and industrial settings. Completion of this program prepares students to gain entry-level employment, or with additional coursework students can transfer to four-year institutions in the biosciences. Graduates of this biotechnology program can expect to be employed in various capacities, including quality control, applied research, product development, analytical testing, and academic (basic) research.</p>
+<div class="keeptogether">
+<h5><strong>Program Student Learning Outcome</strong></h5>
+<p>Upon completion of the program, students will report that they were sufficiently developed to meet employer expectations for entry-level performance in a technical laboratory.</p>
+<h5>Course Requirements</h5>
+</div>
+<table class="sc_courselist" width="100%"><colgroup><col class="codecol"/><col class="titlecol"/><col class="hourscol"/></colgroup><tbody><tr class="odd"><td colspan="2"><span class="courselistcomment">Required courses:</span></td><td> </td></tr><tr class="even firstrow"><td class="codecol"><a href="/search/?P=BIO%20105" title="BIO 105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO 105</a></td><td>Introductory Biology: Biotechnology in Society</td><td class="hourscol">3-4</td></tr>
+<tr class="orclass even firstrow"><td class="codecol orclass">or <a href="/search/?P=BIO%20204" title="BIO 204" class="bubblelink code" onclick="return showCourse(this, 'BIO 204');">BIO 204</a></td><td colspan="2"> Foundations of Biology: Biochemistry, Cell Biology, Genetics, and Molecular Biology</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20107" title="BTEC 107" class="bubblelink code" onclick="return showCourse(this, 'BTEC 107');">BTEC 107</a></td><td>Exploring Biotechnology: Emerging Trends, Careers, and the Local Industry</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20110" title="BTEC 110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC 110</a></td><td>Basic Techniques in Biotechnology</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20120" title="BTEC 120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC 120</a></td><td>Business and Regulatory Practices in Biotechnology</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=BTEC%20180" title="BTEC 180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC 180</a></td><td>Biostatistics</td><td class="hourscol">4-7</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=MATH%20C2210" title="MATH C2210" class="bubblelink code" onclick="return showCourse(this, 'MATH C2210');">MATH C2210</a></td><td colspan="2"> Calculus I: Early Transcendentals</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=MATH%20C2210E" title="MATH C2210E" class="bubblelink code" onclick="return showCourse(this, 'MATH C2210E');">MATH C2210E</a></td><td colspan="2"> Calculus I: Early Transcendentals - Embedded Support</td></tr>
+<tr class="orclass even"><td class="codecol orclass">or <a href="/search/?P=MATH%20C2210H" title="MATH C2210H" class="bubblelink code" onclick="return showCourse(this, 'MATH C2210H');">MATH C2210H</a></td><td colspan="2"> Calculus I: Early Transcendentals - Honors</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=BTEC%20210" title="BTEC 210" class="bubblelink code" onclick="return showCourse(this, 'BTEC 210');">BTEC 210</a></td><td>Data Analysis with Excel</td><td class="hourscol">1</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=CHEM%20150" title="CHEM 150" class="bubblelink code" onclick="return showCourse(this, 'CHEM 150');">CHEM 150</a></td><td>General Chemistry I: For Science Majors</td><td class="hourscol">5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=CHEM%20151" title="CHEM 151" class="bubblelink code" onclick="return showCourse(this, 'CHEM 151');">CHEM 151</a></td><td>General Chemistry II: For Science Majors</td><td class="hourscol">5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ENGL%20C1000" title="ENGL C1000" class="bubblelink code" onclick="return showCourse(this, 'ENGL C1000');">ENGL C1000</a></td><td>Academic Reading and Writing</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select at least two electives from the following:</span></td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20201" title="BTEC 201" class="bubblelink code" onclick="return showCourse(this, 'BTEC 201');">BTEC 201</a></div></td><td>Advanced Cell Culture</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20203" title="BTEC 203" class="bubblelink code" onclick="return showCourse(this, 'BTEC 203');">BTEC 203</a></div></td><td>Techniques in DNA Amplification</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20204" title="BTEC 204" class="bubblelink code" onclick="return showCourse(this, 'BTEC 204');">BTEC 204</a></div></td><td>Recombinant DNA</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20206" title="BTEC 206" class="bubblelink code" onclick="return showCourse(this, 'BTEC 206');">BTEC 206</a></div></td><td>Principles of Separation and HPLC</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20207" title="BTEC 207" class="bubblelink code" onclick="return showCourse(this, 'BTEC 207');">BTEC 207</a></div></td><td>Techniques in Immunochemistry and ELISA</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20231" title="BTEC 231" class="bubblelink code" onclick="return showCourse(this, 'BTEC 231');">BTEC 231</a></div></td><td>Gene Editing Techniques: CRISPR-Cas9</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20232" title="BTEC 232" class="bubblelink code" onclick="return showCourse(this, 'BTEC 232');">BTEC 232</a></div></td><td>Principles of Flow Cytometry</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20292" title="BTEC 292" class="bubblelink code" onclick="return showCourse(this, 'BTEC 292');">BTEC 292</a></div></td><td>Internship Studies</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left: 20px;"><a href="/search/?P=BTEC%20299" title="BTEC 299" class="bubblelink code" onclick="return showCourse(this, 'BTEC 299');">BTEC 299</a></div></td><td>Occupational Work Experience Education</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">35-39</td></tr></tbody></table>
+
+			</div>
+<div id="courseinventorycontainer" class="page_content tab_content" role="tabpanel" aria-labelledby="courseinventorytab" ><p align="right"><a href="/howtoread/index.html">How to Read Course Descriptions</a></p><p>For more detailed information about a course, such as its content, objectives, and fulfillment of a degree, certificate, or general education requirement, please see the official course outline of record, available on the <a href="https://www.miracosta.edu/governance/courses-and-programs-committee/index.html">Courses and Programs</a> webpage.</p>
+<div class="courses">
+<a name="bteccourses"></a>
+<h2>Courses</h2>
+<div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;107:</span>  Exploring Biotechnology: Emerging Trends, Careers, and the Local Industry</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: None<br />
+Acceptable for Credit: CSU<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall, Spring, and Summer</p>
+<p class="courseblockdesc">
+This course introduces students to the emerging role of biotechnology in modern society. It examines the origins and impact of the biotechnology industry from physiological and socio-cultural aspects, including how biotechnology advances have transformed individual lives and communities. Topics include new technologies in development and the role of biotechnology in addressing societal challenges, such as the COVID-19 pandemic and climate change. Students are oriented to biotechnology careers, employment trends, and the required high-tech, high-touch workforce skills necessary for success in a globally and locally robust professional environment.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;110:</span>  Basic Techniques in Biotechnology</strong></p>
+<p class="courseblockreq">
+Units:  5<br />
+Prerequisites: <a href="/search/?P=BIO%20105" title="BIO&#160;105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO&#160;105</a> or <a href="/search/?P=BIO%20204" title="BIO&#160;204" class="bubblelink code" onclick="return showCourse(this, 'BIO 204');">BIO&#160;204</a>.<br />
+Enrollment Limitation: Concurrent enrollment in <a href="/search/?P=BIO%20105" title="BIO&#160;105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO&#160;105</a> or <a href="/search/?P=BIO%20204" title="BIO&#160;204" class="bubblelink code" onclick="return showCourse(this, 'BIO 204');">BIO&#160;204</a> if prerequisite not met and not open to students with prior credit in BTEC 110H.<br />
+Acceptable for Credit: CSU, UC<br />
+Lecture 3 hours, laboratory 6 hours. (0430.00) 
+<br />Course Typically Offered: Fall, Spring</p>
+<p class="courseblockdesc">
+This course focuses on the basic laboratory skills needed for employment in the biotechnology/biomanufacturing industry. Students learn laboratory safety and documentation while acquiring skills in the maintenance and calibration of basic lab equipment, calculation and preparation of lab solutions and media, and routine handling of cell cultures. Students also develop fundamental skills in spectroscopy, centrifugation, performance of assays, gel electrophoresis, and the purification and handling of biological molecules, such as proteins. (Materials Fee: $30.00)<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;120:</span>  Business and Regulatory Practices in Biotechnology</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: None<br />
+Acceptable for Credit: CSU<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall, Spring, and Summer</p>
+<p class="courseblockdesc">
+This course examines basic business principles and practices utilized in the discovery, development, and production phases of new product development. It explores the role of governmental oversight and regulation in assuring the safety, efficacy, and quality of a biotechnology product.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;180:</span>  Biostatistics</strong></p>
+<p class="courseblockreq">
+Units:  4<br />
+Prerequisites: Prealgebra or eligibility determined by the math placement process.<br />
+Advisory: <a href="/search/?P=BIO%20105" title="BIO&#160;105" class="bubblelink code" onclick="return showCourse(this, 'BIO 105');">BIO&#160;105</a>, <a href="/search/?P=BIO%20110" title="BIO&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BIO 110');">BIO&#160;110</a>, <a href="/search/?P=BIO%20111" title="BIO&#160;111" class="bubblelink code" onclick="return showCourse(this, 'BIO 111');">BIO&#160;111</a>, <a href="/search/?P=BIO%20202" title="BIO&#160;202" class="bubblelink code" onclick="return showCourse(this, 'BIO 202');">BIO&#160;202</a>, or <a href="/search/?P=BIO%20204" title="BIO&#160;204" class="bubblelink code" onclick="return showCourse(this, 'BIO 204');">BIO&#160;204</a>.<br />
+Enrollment Limitation: Not open to students with prior credit in BTEC 180H.<br />
+Acceptable for Credit: CSU, UC<br />
+Lecture 3 hours, laboratory 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall, Spring</p>
+<p class="courseblockdesc">
+This introductory statistics course covers the principles and practice of statistical design and analysis for scientific experimentation. Topics include hypothesis formation, experimental design and execution, data analysis, and communication with application to scientific fields, such as the biological and health sciences. The course includes laboratory application with extensive use of computer software for statistical analysis and simulation. UC CREDIT LIMITATION: Credit for <a href="/search/?P=BTEC%20180" title="BTEC&#160;180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC&#160;180</a>, <a href="/search/?P=BUS%20204" title="BUS&#160;204" class="bubblelink code" onclick="return showCourse(this, 'BUS 204');">BUS&#160;204</a>, <a href="/search/?P=PSYC%20104" title="PSYC&#160;104" class="bubblelink code" onclick="return showCourse(this, 'PSYC 104');">PSYC&#160;104</a>/<a href="/search/?P=PSYC%20104H" title="PSYC&#160;104H" class="bubblelink code" onclick="return showCourse(this, 'PSYC 104H');">PSYC&#160;104H</a>, SOC 125, or <a href="/search/?P=STAT%20C1000" title="STAT&#160;C1000" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000');">STAT&#160;C1000</a>/<a href="/search/?P=STAT%20C1000E" title="STAT&#160;C1000E" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000E');">STAT&#160;C1000E</a>/<a href="/search/?P=STAT%20C1000H" title="STAT&#160;C1000H" class="bubblelink code" onclick="return showCourse(this, 'STAT C1000H');">STAT&#160;C1000H</a>. Some CSU campuses may also impose this credit limitation.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;201:</span>  Advanced Cell Culture</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU, UC<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Spring</p>
+<p class="courseblockdesc">
+This advanced course teaches skills in the proper handling of cells from higher organisms, such as plants, mammals, and insects, that are routinely maintained in culture in the biotechnology laboratory. Instruction focuses on growth and manipulation techniques and long-term maintenance of various laboratory cell cultures that may include anchorage-dependent and suspension cell lines as well as stem cell cultures.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;203:</span>  Techniques in DNA Amplification</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall or Spring every 3rd sem</p>
+<p class="courseblockdesc">
+This advanced course provides skills in the performance of the polymerase chain reaction (PCR), a technique commonly used to amplify DNA in forensics and the biotechnology laboratory. Instruction focuses on understanding the process; potential applications of DNA amplification; and the skills related to the setup, performance, and evaluation of the technique's outcome. The course assumes some prior knowledge of solution preparation and gel electrophoresis.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;204:</span>  Recombinant DNA</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall or Spring every 3rd sem</p>
+<p class="courseblockdesc">
+This advanced course provides skills in recombinant DNA technology used to analyze and manipulate DNA in the biotechnology laboratory. Students learn about the process of cloning and analyzing DNA and acquire the skills necessary to cut, piece together, and introduce new DNA molecules into prepared host bacterial cells.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;206:</span>  Principles of Separation and HPLC</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall or Spring every 3rd sem</p>
+<p class="courseblockdesc">
+This advanced course provides skills in the separation of biomolecules from complex mixtures using high performance liquid chromatography (HPLC). Instruction focuses on understanding the principles of separation, acquiring skills in the separation of various biomolecules, and analyzing the outcome for the purpose of determining system performance and biomolecular purification. The course assumes some prior knowledge of solution preparation, assays, and spectroscopy.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;207:</span>  Techniques in Immunochemistry and ELISA</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall or Spring every 3rd sem</p>
+<p class="courseblockdesc">
+This advanced course provides skills in the use of antibody reagents as a tool in the biotechnology laboratory. It focuses on the nature and specificity of antibody reagents for the identification and quantification of biological molecules. Students learn how to set up, perform, and analyze techniques utilizing antibodies, such as Westerns and ELISAs.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;210:</span>  Data Analysis with Excel</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: None<br />
+Advisory: <a href="/search/?P=CSIT%20101" title="CSIT&#160;101" class="bubblelink code" onclick="return showCourse(this, 'CSIT 101');">CSIT&#160;101</a><br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall, Spring</p>
+<p class="courseblockdesc">
+This course teaches students how modern spreadsheet programs can be used to collect and organize data for subsequent tabulation, summarization, and graphical display. It utilizes various forms of scientific data to teach the techniques and skill that facilitate the capture, analysis, and management of data. Topics include importing and organizing data, filtering and sorting, graphing, and statistical analysis functions.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;211:</span>  Technical Writing for Regulated Environments</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: None<br />
+Advisory: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a> and <a href="/search/?P=ESL%20150" title="ESL&#160;150" class="bubblelink code" onclick="return showCourse(this, 'ESL 150');">ESL&#160;150</a> or eligibility determined by the English placement process.<br />
+Acceptable for Credit: CSU<br />
+Lecture 1 hour. (0430.00) 
+<br />Course Typically Offered: Fall, Spring</p>
+<p class="courseblockdesc">
+This course provides the requisite tools to understand why technical writing exists and how that writing works in conjunction with the many types of documents found in regulated environments. It also develops the techniques needed to deliver clear and complete passages with precise language. Students apply best practices for technical writing to a variety of documents, including reports, standard operating procedures (SOP), and investigations.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;221:</span>  Bioprocessing: Cell Culture and Scale-up</strong></p>
+<p class="courseblockreq">
+Units:  1.5<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Advisory: <a href="/search/?P=BTEC%20120" title="BTEC&#160;120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC&#160;120</a><br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 3 hours.  
+<br />Course Typically Offered: Fall, Spring</p>
+<p class="courseblockdesc">
+This laboratory course develops the skills and knowledge related to the culture of cells in increasingly larger scales for the production of biological molecules. Students grow and monitor a variety of cells (bacterial, yeast, and/or mammalian) on a laboratory scale that emulates the large-scale production used in industry. They become familiar with the cleaning, sterilization, aseptic inoculation, operation, and monitoring of fermenters and bioreactors. The course emphasizes the use of current Good Manufacturing Practices (cGMPs) and process control strategies, and students gain experience following Standard Operating Procedures (SOPs).<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;222:</span>  Bioprocessing: Large Scale Purification</strong></p>
+<p class="courseblockreq">
+Units:  1.5<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Advisory: <a href="/search/?P=BTEC%20120" title="BTEC&#160;120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC&#160;120</a><br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 3 hours.  
+<br />Course Typically Offered: Fall, Spring</p>
+<p class="courseblockdesc">
+This laboratory course develops the skills and knowledge related to purification of biological molecules produced on a large scale. Students utilize the most common types of separation equipment, including tangential flow filtration, centrifugation, and column chromatography. They become familiar with the cleaning, sanitization, calibration, operation, and monitoring of large-scale purification equipment. The course emphasizes the use of current Good Manufacturing Practices (cGMPs) and process control strategies, and students gain experience following Standard Operating Procedures (SOPs).<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;231:</span>  Gene Editing Techniques: CRISPR-Cas9</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall or Spring every 3rd sem</p>
+<p class="courseblockdesc">
+This advanced course provides skills in the performance of the revolutionary genome editing technique CRISPR-Cas9. Instruction focuses on a deep understanding of this powerful and popular gene-editing technique to better appreciate the promise, risks, and ethics behind its many applications. Laboratory activities develop skills related to the setup, performance, and evaluation of the technique's outcome. The course assumes some prior knowledge of solution preparation and aseptic streak-plating of bacterial cultures.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;232:</span>  Principles of Flow Cytometry</strong></p>
+<p class="courseblockreq">
+Units:  1<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a>.<br />
+Acceptable for Credit: CSU<br />
+Lecture 0.50 hour, laboratory 1.50 hours. (0430.00) 
+<br />Course Typically Offered: Fall or Spring every 3rd sem</p>
+<p class="courseblockdesc">
+This advanced course addresses the basic theory and practice of flow cytometry. Instruction focuses on understanding the principles of flow cytometry, acquiring skills in the detection and measurement of physical and chemical characteristics of a population of cells, and analyzing the outcome for the purpose of determining system performance and cell characteristics. The course assumes some prior knowledge of solution preparation, assays, and cell culture.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;292:</span>  Internship Studies</strong></p>
+<p class="courseblockreq">
+Units:  0.5-14<br />
+Prerequisites: None<br />
+Corequisite: Complete 54 hours of work per unit, paid or unpaid.<br />
+Enrollment Limitation: Instructor, dept chair, and Career Center approval. Fourteen unit maximum in any combination of work experience education and/or internship studies per semester.<br />
+Acceptable for Credit: CSU<br />
+Course Typically Offered: To be arranged</p>
+<p class="courseblockdesc">
+This course provides students the opportunity to apply the theories and techniques of their discipline in an internship position in a professional setting under the instruction of a faculty-mentor and site supervisor. It introduces students to aspects of the roles and responsibilities of professionals employed in the field of study. Topics include goal-setting, employability skills development, and examination of the world of work as it relates to the student's career plans. Students must develop new learning objectives and/or work/intern at a new site upon each enrollment.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;299:</span>  Occupational Work Experience Education</strong></p>
+<p class="courseblockreq">
+Units:  0.5-14<br />
+Prerequisites: None<br />
+Corequisite: Complete 54 hours of work per unit, paid or unpaid.<br />
+Enrollment Limitation: Career Center approval. Fourteen unit maximum in any combination of work experience education and/or internship studies per semester.<br />
+Acceptable for Credit: CSU<br />
+Course Typically Offered: Fall, Spring, and Summer</p>
+<p class="courseblockdesc">
+This course is intended for students who are employed in a job directly related to their major or career area of interest. It allows such students the opportunity to apply the theories and skills of their discipline to their position and to undertake new responsibilities and learn new skills at work. Topics include goal-setting, employability skills development, and examination of the world of work as it relates to the student's career plans. Students must develop new learning objectives and/or work/intern at a new site upon each enrollment.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;300:</span>  Supply Chain and Enterprise Resource Planning in Biomanufacturing</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: <a href="/search/?P=BTEC%20120" title="BTEC&#160;120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC&#160;120</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall</p>
+<p class="courseblockdesc">
+Students gain knowledge of how companies manage the complete flow of materials in a supply chain from suppliers to customers. This course covers the design, planning, execution, monitoring, and control of raw materials, personnel resources, inventory management, and distribution. At the end students will have the knowledge required to take the CPIM (Certified in Production and Inventory Management) certification test administered by APICS (the American Production and Inventory Control Society). This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;310:</span>  Biomanufacturing Process Sciences</strong></p>
+<p class="courseblockreq">
+Units:  5<br />
+Prerequisites: <a href="/search/?P=BTEC%20221" title="BTEC&#160;221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC&#160;221</a> and <a href="/search/?P=BTEC%20222" title="BTEC&#160;222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC&#160;222</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours, laboratory 6 hours. (0430.00) 
+<br />Course Typically Offered: Fall</p>
+<p class="courseblockdesc">
+This lecture/laboratory course examines the biological, physical, and chemical scientific principles that support the design, development, and optimization of key parameters in a biomanufacturing process.  Process sciences covers the essential theories that underpin the biomanufacturing operations from product formation through product purification and how those operations scale up and scale down. The topics include fermenter and bioreactor design and the design of downstream processes that maximize the yield, safety, and efficacy of a protein pharmaceutical. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;320:</span>  Design of Experiments for Biomanufacturing</strong></p>
+<p class="courseblockreq">
+Units:  4<br />
+Prerequisites: <a href="/search/?P=BTEC%20110" title="BTEC&#160;110" class="bubblelink code" onclick="return showCourse(this, 'BTEC 110');">BTEC&#160;110</a> and <a href="/search/?P=BTEC%20180" title="BTEC&#160;180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC&#160;180</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours, laboratory 3 hours. (0430.00) 
+<br />Course Typically Offered: Spring</p>
+<p class="courseblockdesc">
+This course teaches formalized design of experiments (DOE), a system that optimizes a process through the methodical varying of key parameters and a formalized approach to analyzing, interpreting, and applying the results. DOE is designed to make any process more robust and minimize variability from external sources. The course builds upon the statistical concepts required for DOE, including hypothesis testing, confidence intervals, statistical models, and analysis of variance (ANOVA). The DOE approach systematically varies the parameters of a biomanufacturing process to improve its operation. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;330:</span>  Advanced Topics in Quality Assurance and Regulatory Affairs</strong></p>
+<p class="courseblockreq">
+Units:  4<br />
+Prerequisites: <a href="/search/?P=BTEC%20120" title="BTEC&#160;120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC&#160;120</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 4 hours. (0430.00) 
+<br />Course Typically Offered: Spring</p>
+<p class="courseblockdesc">
+This course builds upon previous knowledge of quality assurance and regulatory affairs to study the harmonized quality system approaches of the International Council for Harmonisation Q8 through Q11. The course pays special attention to the topics of quality risk management, qualification, and validation. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;340:</span>  Six Sigma and Lean Manufacturing</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: <a href="/search/?P=BTEC%20120" title="BTEC&#160;120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC&#160;120</a> and <a href="/search/?P=BTEC%20180" title="BTEC&#160;180" class="bubblelink code" onclick="return showCourse(this, 'BTEC 180');">BTEC&#160;180</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall</p>
+<p class="courseblockdesc">
+This course covers the Six Sigma approach to the maintenance and improvement of biomanufacturing processes. It incorporates the DMAIC phases: define, measure, analyze, improve, and control. The course covers the use and implementation of lean manufacturing tools that biomanufacturing companies use to reduce waste. At the end of the course, students will be prepared to take the certification test for qualification with a yellow belt in Six Sigma. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;360:</span>  Design of Biomanufacturing Facilities, Critical Utilities, Processes, and Equipment</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: <a href="/search/?P=BTEC%20120" title="BTEC&#160;120" class="bubblelink code" onclick="return showCourse(this, 'BTEC 120');">BTEC&#160;120</a>, <a href="/search/?P=BTEC%20221" title="BTEC&#160;221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC&#160;221</a>, and <a href="/search/?P=BTEC%20222" title="BTEC&#160;222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC&#160;222</a>.<br />
+Enrollment Limitation: Concurrent enrollment in <a href="/search/?P=BTEC%20221" title="BTEC&#160;221" class="bubblelink code" onclick="return showCourse(this, 'BTEC 221');">BTEC&#160;221</a> and <a href="/search/?P=BTEC%20222" title="BTEC&#160;222" class="bubblelink code" onclick="return showCourse(this, 'BTEC 222');">BTEC&#160;222</a> if prerequisites not met. Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall</p>
+<p class="courseblockdesc">
+Students evaluate how the design of a biomanufacturing facility maintains appropriate levels of cleanliness and sterility and promotes the production of safe and effective products. Students analyze the design of the processes, equipment, and instrumentation used in biological production to generate critical utilities, aseptic systems, environmental control and monitoring, upstream production, and downstream (recovery and purification) production within a regulated environment. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;400:</span>  Bioprocess Monitoring and Control</strong></p>
+<p class="courseblockreq">
+Units:  4<br />
+Prerequisites: <a href="/search/?P=BTEC%20310" title="BTEC&#160;310" class="bubblelink code" onclick="return showCourse(this, 'BTEC 310');">BTEC&#160;310</a>.<br />
+Enrollment Limitation: Open only to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours, laboratory 3 hours. (0430.00) 
+<br />Course Typically Offered: Spring</p>
+<p class="courseblockdesc">
+This course covers the measurement, monitoring, modeling, and control of biomanufacturing processes and the statistical methodology used for measuring, analyzing, and controlling quality during the manufacturing process, including control charts and the analysis of process capabilities. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;410:</span>  Methods in Quality, Improvements, Investigations, and Audits</strong></p>
+<p class="courseblockreq">
+Units:  4<br />
+Prerequisites: <a href="/search/?P=BTEC%20330" title="BTEC&#160;330" class="bubblelink code" onclick="return showCourse(this, 'BTEC 330');">BTEC&#160;330</a> and <a href="/search/?P=BTEC%20340" title="BTEC&#160;340" class="bubblelink code" onclick="return showCourse(this, 'BTEC 340');">BTEC&#160;340</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 4 hours. (0430.00) 
+<br />Course Typically Offered: Spring</p>
+<p class="courseblockdesc">
+This course examines investigational methods used by quality assurance departments to analyze process deviations and make decisions about severity of deviation. Students learn to write industry-standard corrective and preventive action (CAPA) reports to conclude what corrective and preventive actions result from the investigation. The course also covers how a company would perform an audit in anticipation of an inspection by the Food and Drug Administration or for the supplier of a key raw material. Course content is aligned with the American Society for Quality's Body of Knowledge for a Certified Quality Technician examination. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;460:</span>  Capstone Seminar in Biomanufacturing Technologies</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: <a href="/search/?P=BTEC%20310" title="BTEC&#160;310" class="bubblelink code" onclick="return showCourse(this, 'BTEC 310');">BTEC&#160;310</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Spring</p>
+<p class="courseblockdesc">
+This course examines the breadth of products that are produced through biological processes. The course will focus on the advances and emerging technologies in biological production and purification operations. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div><div class="courseblock">
+<p class="courseblocktitle"><strong><span class="courseblockcode">BTEC&#160;470:</span>  Capstone Seminar in Biomanufacturing Quality</strong></p>
+<p class="courseblockreq">
+Units:  3<br />
+Prerequisites: <a href="/search/?P=BTEC%20330" title="BTEC&#160;330" class="bubblelink code" onclick="return showCourse(this, 'BTEC 330');">BTEC&#160;330</a>.<br />
+Enrollment Limitation: Only open to students enrolled in the bachelor's degree program in biomanufacturing at MiraCosta College.<br />
+Lecture 3 hours. (0430.00) 
+<br />Course Typically Offered: Fall</p>
+<p class="courseblockdesc">
+This course examines the process by which the quality systems of biomanufacturing evolve by examining a selected current trend in the laws and regulations governing biopharmaceutical manufacturing. Students evaluate the effectiveness of the laws and regulations governing biopharmaceutical manufacturing. This course serves as a capstone experience for students in biomanufacturing quality. This course is open only to students enrolled in the biomanufacturing bachelor's degree program.<br />
+</p>
+</div>
+</div>
+</div>
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+    <section class="locations">
+      <div class="contentContain">
+        <h2>Campus Locations</h2>
+      </div>
+
+      <div class="contentContain">
+        <div class="locItem">
+          <div class="inner">
+            <img src="/images/locations-clc.jpg" alt="MiraCosta Community Learning Center" /><button
+              aria-label="Toggle Community Learning Center Information" aria-controls="locInfo1" aria-expanded="false"
+              data-toggle="#locInfo1">
+              Community Learning Center
+            </button>
+            <div class="locInfo" id="locInfo1">
+              <div class="locAddress">
+                <p>
+                  1831 Mission Avenue<br />
+                  Oceanside, CA 92058<br />
+                  760.795.8710<br />
+                  888.201.8480<br />
+                  <a class="mapLink"
+                    href="https://www.miracosta.edu/office-of-the-president/public-information-office/_docs/maps/map_clc.pdf"
+                    target="_blank">View Map</a>
+                </p>
+              </div>
+
+              <a class="locLink" href="https://www.miracosta.edu/office-of-the-president/public-information-office/miracosta-college-locations-maps.html">View Campus Map</a>
+            </div>
+          </div>
+        </div>
+        <div class="locItem">
+          <div class="inner">
+            <img src="/images/locations-oc.jpg" alt="MiraCosta Oceanside Campus Building" /><button
+              aria-label="Toggle Oceanside Information" aria-controls="locInfo2" aria-expanded="false"
+              data-toggle="#locInfo2">
+              Oceanside
+            </button>
+            <div class="locInfo" id="locInfo2">
+              <div class="locAddress">
+                <p>
+                  1 Barnard Drive<br />
+                  Oceanside, CA 92056<br />
+                  760.757.2121<br />
+                  888.201.8480<br />
+                  <a class="mapLink" href="https://www.miracosta.edu/office-of-the-president/public-information-office/_docs/maps/map_oc.pdf"
+                    target="_blank">View Map</a>
+                </p>
+              </div>
+
+              <a class="locLink" href=" https://www.miracosta.edu/office-of-the-president/public-information-office/miracosta-college-locations-maps.html" target="_blank">View Campus Map</a>
+            </div>
+          </div>
+        </div>
+        <div class="locItem">
+          <div class="inner">
+            <img src="/images/locations-san.jpg" alt="MiraCosta San Elijo Campus" /><button
+              aria-label="Toggle San Elijo Information" aria-controls="locInfo3" aria-expanded="false"
+              data-toggle="#locInfo3">
+              San Elijo
+            </button>
+            <div class="locInfo" id="locInfo3">
+              <div class="locAddress">
+                <p>
+                  3333 Manchester Avenue<br />
+                  Cardiff, CA 92007<br />
+                  760.944.4449<br />
+                  888.201.8480<br />
+                  <a class="mapLink" href="https://www.miracosta.edu/office-of-the-president/public-information-office/_docs/maps/map_san.pdf"
+                    target="_blank">View Map</a>
+                </p>
+              </div>
+
+              <a class="locLink" href="https://www.miracosta.edu/office-of-the-president/public-information-office/miracosta-college-locations-maps.html" target="_blank">View Campus Map</a>
+            </div>
+          </div>
+        </div>
+        <div class="locItem">
+          <div class="inner">
+            <img src="/images/locations-off.jpg" alt="MiraCosta Technology Career Institute Building" /><button
+              aria-label="Toggle Technology Career Institute Information" aria-controls="locInfo4" aria-expanded="false"
+              data-toggle="#locInfo4">
+              Technology Career Institute
+            </button>
+            <div class="locInfo" id="locInfo4">
+              <div class="locAddress">
+                <p>
+                  2075 Las Palmas Drive<br />
+                  Carlsbad, CA 92011<br />
+                  760.795.6820<br />
+                  888.201.8480<br />
+                  <a class="mapLink" href="https://www.miracosta.edu/office-of-the-president/public-information-office/_docs/maps/map_tci.pdf"
+                    target="_blank">View Map</a>
+                </p>
+              </div>
+
+              <a class="locLink" href="https://commed.miracosta.edu/public/category/programArea.do?method=load&selectedProgramAreaId=1016641" target="_blank">Visit Career Institute</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ <footer id="footer">
+      <div class="contentContain">
+        <div class="footCol">
+          <img src="/images/miracosta-logo-w.svg" alt="MiraCosta College" width="150" height="88" />
+          <ul>
+            <li><a href="tel:1-760-757-2121">760.757.2121</a></li>
+            <li><a href="tel:1-888-201-8480">888.201.8480</a></li>
+            <li>
+              <a href="https://hub.miracosta.edu/feedback/index.aspx">Contact MiraCosta College</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footCol">
+          <h3>Popular Resources</h3>
+          <ul>
+            <li>
+              <a href="https://www.miracosta.edu/academics/academic-calendars.html"
+                title="Download MiraCosta College academic calendars">Academic Calendars</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/admissions-and-aid/index.html" title="Apply to MiraCosta College now">Apply Now</a>
+            </li>
+            <li>
+              <a href="https://www.bkstr.com/miracostastore" target="_blank"
+                title="The MiraCosta College Bookstore">Bookstore <span class="sr-only">opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/administrative/college-police/safetytips.html"
+                title="The MiraCosta College Police department">College Police</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/dei/index.html"
+                title="Diversity, equity &amp; inclusion at MiraCosta College">Diversity, Equity &amp; Inclusion</a>
+            </li>
+            <li>
+              <a href="https://hub.miracosta.edu/directory/" target="_blank"
+                title="MiraCosta College employee directory">Employee Directory
+                <span class="sr-only">opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/public-information-office/miracosta-college-locations-maps.html"
+                title="MiraCosta College maps and parking information">Maps and Parking</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/admissions-and-aid/index.html" title="Register for MiraCosta College classes">Register for
+                Classes</a>
+            </li>
+            <li>
+              <a href="https://surf.miracosta.edu" target="_blank">SURF: Student Portal
+                <span class="sr-only">opens in new window</span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="footCol">
+          <h3>Explore</h3>
+          <ul>
+            <li>
+              <a href="https://mccspartans.com/" target="_blank"
+                title="MiraCosta College athletics department">Athletics <span class="sr-only">opens in new
+                  window</span></a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/academics/class-schedules-catalog/index.html" title="MiraCosta College class schedules">Class
+                Schedule</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/academics/degree-and-certificate-programs/index.html"
+                title="Degrees and certificates offered at MiraCosta College">Degrees and Certificates</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/events.html" title="Current events at MiraCosta College">Events</a>
+            </li>
+            <li>
+              <a href="https://jobs.miracosta.edu/" target="_blank"
+                title="MiraCosta College employment opportunities">Employment
+                <span class="sr-only">opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/student-services/financial-aid/index.html"
+                title="MiraCosta College financial aid and scholarships">Financial Aid and Scholarships</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/student-services/student-equity/lgbtqia/index.html"
+                title="LGBTQIA+ support at MiraCosta College">LGBTQIA+</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/measure-mm/index.html" title="Measure MM and MiraCosta College">Measure
+                MM</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/student-services/student-help-desk/index.html"
+                title="MiraCosta College Student Help Desk">Student Help Desk</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footCol">
+          <h3>Compliance</h3>
+          <ul>
+            <li>
+              <a href="https://www.miracosta.edu/accessibility.html" title="DSPS and accessibility at MiraCosta College">Accessibility</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/accreditation/index.html"
+                title="MiraCosta College accreditation">Accreditation</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/student-services/bias-education-support-team/index.html" target="_blank"
+                title="MiraCosta College Bias Incident Report form">Bias Incident Report</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/board-of-trustees/board-policies-and-administrative-procedures.html"
+                title="Board &amp; administrative policies at MiraCosta College">Board &amp; Administrative Policies</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/board-of-trustees/index.html"
+                title="MiraCosta College Board of Trustees">Board of Trustees</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/office-of-the-president/board-of-trustees/_docs/3420BP-EqualEmploymentOpportunity_000.pdf"
+                title="MiraCosta College is an equal opportunity employer">Equal Opportunity</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/student-services/ferpa/index.html" title="FERPA policies at MiraCosta College">FERPA</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/hr/title-ix-and-discrimination/index.html"
+                title="Title IX &amp; Discrimination policies at MiraCosta College">Title IX &amp; Discrimination</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footCol">
+          <h3>Administrative</h3>
+          <ul>
+            <li>
+              <a href="https://www.miracosta.edu/administrative/student-accounts-office/cashiering-services.html"
+                title="MiraCosta College cashiering services">Cashiering</a>
+            </li>
+            <li>
+              <a href="https://foundation.miracosta.edu/" target="_blank"
+                title="Donors to the MiraCosta College Foundation">Donors <span class="sr-only">opens in new
+                  window</span></a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/administrative/facilities/index.html"
+                title="MiraCosta College Facilities Department">Facilities</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/administrative/fiscal-services/index.html"
+                title="MiraCosta College Department of Fiscal Services">Fiscal Services</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/hr/index.html" title="MiraCosta College Human Resources Department">Human Resources</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/administrative/purchasing/index.html"
+                title="MiraCosta College Purchasing and Material Management Department">Purchasing and Material
+                Management</a>
+            </li>
+            <li>
+              <a href="https://www.miracosta.edu/administrative/purchasing/procurement-and-contracting/information-for-vendors-and-contractors.html"
+                title="Vendors and contractors seeking MiraCosta College opportunities">Vendors and Contractors</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footCol footSoc">
+          <h3>Follow Us</h3>
+          <ul class="footer-social-icons">
+            <li>
+              <a href="https://www.youtube.com/channel/UCMweUGFm7I5jtl3kOddHBeQ" target="_blank"><svg aria-hidden="true"
+                  focusable="false" data-prefix="fab" data-icon="youtube" xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18 fa-7x">
+                  <path fill="currentColor"
+                    d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
+                    class=""></path>
+                </svg><span class="sr-only">Follow us on YouTube - opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/MiraCostaCC" target="_blank"><svg aria-hidden="true" focusable="false"
+                  data-prefix="fab" data-icon="facebook-square" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                  class="svg-inline--fa fa-facebook-square fa-w-14 fa-7x">
+                  <path fill="currentColor"
+                    d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h137.25V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.27c-30.81 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V480H400a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48z"
+                    class=""></path>
+                </svg><span class="sr-only">Follow us on Facebook - opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/miracostacollege" target="_blank"><svg aria-hidden="true"
+                  focusable="false" data-prefix="fab" data-icon="instagram" xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 448 512" class="svg-inline--fa fa-instagram fa-w-14 fa-5x">
+                  <path fill="currentColor"
+                    d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                    class=""></path>
+                </svg><span class="sr-only">Follow us on Instagram - opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/company/miracosta-college" target="_blank"><svg aria-hidden="true"
+                  focusable="false" data-prefix="fab" data-icon="linkedin" xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 448 512" class="svg-inline--fa fa-linkedin fa-w-14 fa-5x">
+                  <path fill="currentColor"
+                    d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
+                    class=""></path>
+                </svg><span class="sr-only">Follow us on LinkedIn - opens in new window</span></a>
+            </li>
+            <li>
+              <a href="https://miracostacollege.smugmug.com/" target="_blank"><img src="/images/smugmug-iconwhite.png"
+                  alt="MiraCosta College on LinkedIn" /><span class="sr-only">Follow us on SmugMug - opens in new
+                  window</span></a>
+            </li>
+            <li>
+              <a href="https://twitter.com/miracosta" target="_blank"><svg aria-hidden="true" focusable="false"
+                  data-prefix="fab" data-icon="twitter-square" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                  class="svg-inline--fa fa-twitter-square fa-w-14 fa-5x">
+                  <path fill="currentColor"
+                    d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-48.9 158.8c.2 2.8.2 5.7.2 8.5 0 86.7-66 186.6-186.6 186.6-37.2 0-71.7-10.8-100.7-29.4 5.3.6 10.4.8 15.8.8 30.7 0 58.9-10.4 81.4-28-28.8-.6-53-19.5-61.3-45.5 10.1 1.5 19.2 1.5 29.6-1.2-30-6.1-52.5-32.5-52.5-64.4v-.8c8.7 4.9 18.9 7.9 29.6 8.3a65.447 65.447 0 0 1-29.2-54.6c0-12.2 3.2-23.4 8.9-33.1 32.3 39.8 80.8 65.8 135.2 68.6-9.3-44.5 24-80.6 64-80.6 18.9 0 35.9 7.9 47.9 20.7 14.8-2.8 29-8.3 41.6-15.8-4.9 15.2-15.2 28-28.8 36.1 13.2-1.4 26-5.1 37.8-10.2-8.9 13.1-20.1 24.7-32.9 34z"
+                    class=""></path>
+                </svg><span class="sr-only">Follow us on Twitter - opens in new window</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyRight">
+        <div class="contentContain">
+          <p>&copy; 2026-2027 MiraCosta College. All Rights Reserved.</p>
+        </div>
+      </div>
+
+      <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+    </footer>
+  </div>
+  <!-- siteWrap -->
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="#print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/disciplines/biotechnology/biotechnology.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/MiraCosta College 2026-2027 Catalog.pdf" target="_blank">MiraCosta 2026-2027 Catalog</a></p><p class="option-desc">A PDF of the entire catalog.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+== catalog.canadacollege.edu
+User-agent: *
+Disallow: /_*
+Disallow: /*pdf$
+Disallow: /
+Allow: /current/
+Sitemap: http://catalog.canadacollege.edu/sitemap.xml [HTTP 200]
+
+== catalog.collegeofsanmateo.edu
+User-agent: *
+Disallow: /_*
+Disallow: /*pdf$
+Disallow: /1718
+Disallow: /1819
+Disallow: /1920
+Disallow: /1920-1
+Disallow: /2021
+Disallow: /2021x
+Disallow: /2122
+Disallow: /2223
+Disallow: /222draft
+Disallow: /2324
+Disallow: /2324_2023-07-17
+
+== catalog.skylinecollege.edu
+User-agent: *
+Disallow: /_*
+Disallow: /*pdf$
+Disallow: /1718*
+Disallow: /1819*
+Disallow: /1920*
+Disallow: /2021*
+Disallow: /2122*
+Disallow: /2223*
+Disallow: /2324*
+Disallow: /2425*
+Sitemap: http://catalog.skylinecollege.edu/current/sitemap.xml [HTTP 200]
+
+== marin.elumenapp.com
+ [HTTP 410]
+
+== www.elac.edu
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>403 - Access Forbidden</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+
+== catalog.elcamino.edu
+curl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+ [HTTP 000]
+
+== catalog.foothill.edu
+Sitemap: https://catalog.foothill.edu/sitemap.xml
+User-agent: *
+Disallow: /archive/
+Disallow: /admin/
+Disallow: /catalogcontents/
+Disallow: /cim/
+Disallow: /courseadmin/
+Disallow: /courseleaf/
+Disallow: /course-search/build/
+Disallow: /course-search/api/
+Disallow: /course-search/dashboard
+Disallow: /css/
+Disallow: /dbleaf/
+Disallow: /depts/
+
+== catalog.miracosta.edu
+Sitemap: https://catalog.miracosta.edu/sitemap.xml
+User-agent: *
+Disallow: /previous/
+Disallow: /pagewiz/
+Disallow: /courseleaf/
+Disallow: /courseadmin/
+Disallow: /wiztest/
+Disallow: /navbar/
+Disallow: /gallery/
+Disallow: /clmail/
+Disallow: /admin/
+Disallow: /dbleaf/
+Disallow: /depts/
+Disallow: /responseform/
+
+== curriculum.pasadena.edu
+Sitemap: https://curriculum.pasadena.edu/sitemap.xml
+User-agent: *
+Disallow: /archive/
+Disallow: /admin/
+Disallow: /azindex/
+Disallow: /catalogcontents/
+Disallow: /cim/
+Disallow: /courseadmin/
+Disallow: /courseleaf/
+Disallow: /course-search/build
+Disallow: /course-search/dashboard
+Disallow: /course-search/api
+Disallow: /css/
+Disallow: /dbleaf/
+
+== catalog.sierracollege.edu
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+</body></html>
+ [HTTP 404]
+
+== catalog.swccd.edu
+Sitemap: https://catalog.swccd.edu/sitemap.xml
+User-agent: *
+Disallow: /archives/
+Disallow: /admin/
+Disallow: /azindex/
+Disallow: /catalogcontents/
+Disallow: /cim/
+Disallow: /clmail/
+Disallow: /courseadmin/
+Disallow: /courseleaf/
+Disallow: /css/
+Disallow: /dbleaf/
+Disallow: /depts/
+Disallow: /fonts/
+

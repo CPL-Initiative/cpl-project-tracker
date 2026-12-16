@@ -1,0 +1,242 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Independence and Career Readiness &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Independence and Career Readiness</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Independence and Career Readiness</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Independence and Career Readiness</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Independence and Career Readiness</a></li></ul></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>The Tools for Transition &amp; Work (TTW) program is an intensive, cohort-based, year-long program providing over 40 units of instruction for neurodivergent students. The courses included in the Certificate of Achievement in Independence and Career Readiness focus on academic and career skills, digital literacy and technology, personal development and independence, community engagement, and physical health and wellness. Students build executive functioning, self-advocacy, and workplace readiness to prepare for independent career or academic paths and competitive employment. This comprehensive program equips students with the tools needed for long-term success in professional and personal life.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/ttw/" target="_blank">Tools for Transition &amp; Work website</a>.</p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Upon completion of the program, the student will have developed the executive functioning and technical skills necessary to secure and maintain competitive employment.</li>
+	<li>Upon completion of the program, the student will be able to apply critical thinking, problem-solving, and communication skills to navigate workplace environments and foster professional growth.</li>
+</ul>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p><span data-olk-copy-source="MessageBody">The TTW program prepares students for employment, further education, and greater independence in adult life. Some students will move directly into entry-level employment, while others will use the skills gained in the program as a foundation for further training, college coursework, or more advanced career pathways. Career opportunities vary based on each student's goals and strengths, but those not seeking further training will be prepared for entry-level roles in customer service, office and clerical support, retail, food service, campus and community-based employment, and other positions that value communication, digital literacy, self-advocacy, reliability, and workplace readiness.</span></p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Certificate(s): 42.5</li>
+</ul>
+<h2 headerid="5" name="text">Certificate Requirements</h2>
+<h3 headerid="6" name="text">Certificate of Achievement in Independence and Career Readiness</h3>
+<ul>
+	<li>Units: 42.5</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20105" title="ALTW 105" class="bubblelink code" onclick="return showCourse(this, 'ALTW 105');">ALTW 105</a></td><td>ENGLISH THAT WORKS: WRITING FOR CAREER &amp; COLLEGE</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20108" title="ALTW 108" class="bubblelink code" onclick="return showCourse(this, 'ALTW 108');">ALTW 108</a></td><td>COMMUNICATION FOR COLLEGE &amp; CAREER</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20112" title="ALTW 112" class="bubblelink code" onclick="return showCourse(this, 'ALTW 112');">ALTW 112</a></td><td>INTRODUCTION TO WORD PROCESSING</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20113" title="ALTW 113" class="bubblelink code" onclick="return showCourse(this, 'ALTW 113');">ALTW 113</a></td><td>CAMPUS WORK EXPERIENCE FOR NEURODIVERGENT STUDENTS</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20122" title="ALTW 122" class="bubblelink code" onclick="return showCourse(this, 'ALTW 122');">ALTW 122</a></td><td>WORK ATTITUDES &amp; BEHAVIORS ON THE JOB</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20123" title="ALTW 123" class="bubblelink code" onclick="return showCourse(this, 'ALTW 123');">ALTW 123</a></td><td>JOB SEARCH SKILLS</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20126" title="ALTW 126" class="bubblelink code" onclick="return showCourse(this, 'ALTW 126');">ALTW 126</a></td><td>INTRODUCTION TO SPREADSHEETS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20137" title="ALTW 137" class="bubblelink code" onclick="return showCourse(this, 'ALTW 137');">ALTW 137</a></td><td>DISABILITY &amp; THE LAW</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20138" title="ALTW 138" class="bubblelink code" onclick="return showCourse(this, 'ALTW 138');">ALTW 138</a></td><td>APPLIED COMPUTER APPLICATIONS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20143" title="ALTW 143" class="bubblelink code" onclick="return showCourse(this, 'ALTW 143');">ALTW 143</a></td><td>PRACTICAL FINANCIAL SKILLS FOR INDEPENDENT LIVING</td><td class="hourscol">4</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20146" title="ALTW 146" class="bubblelink code" onclick="return showCourse(this, 'ALTW 146');">ALTW 146</a></td><td>RESPONSIBLE CITIZENSHIP IN A DIGITAL WORLD</td><td class="hourscol">2</td></tr>
+<tr class="even areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20203" title="ALTW 203" class="bubblelink code" onclick="return showCourse(this, 'ALTW 203');">ALTW 203</a></td><td>LEARNING STYLES &amp; STRATEGIES</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20209" title="ALTW 209" class="bubblelink code" onclick="return showCourse(this, 'ALTW 209');">ALTW 209</a></td><td>SOCIAL SKILLS</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20218A" title="ALTW 218A" class="bubblelink code" onclick="return showCourse(this, 'ALTW 218A');">ALTW 218A</a></td><td>CURRENT EVENTS</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=ALTW%20218B" title="ALTW 218B" class="bubblelink code" onclick="return showCourse(this, 'ALTW 218B');">ALTW 218B</a></td><td>INTERMEDIATE CURRENT EVENTS</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=ALTW%20229" title="ALTW 229" class="bubblelink code" onclick="return showCourse(this, 'ALTW 229');">ALTW 229</a></td><td>HEALTHY RELATIONSHIPS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=PHDA%2015A" title="PHDA 15A" class="bubblelink code" onclick="return showCourse(this, 'PHDA 15A');">PHDA 15A</a></td><td>MODIFIED TOTAL FITNESS</td><td class="hourscol">1</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=PHDA%2016" title="PHDA 16" class="bubblelink code" onclick="return showCourse(this, 'PHDA 16');">PHDA 16</a></td><td>MODIFIED GENERAL CONDITIONING</td><td class="hourscol">1</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=PHDA%2017" title="PHDA 17" class="bubblelink code" onclick="return showCourse(this, 'PHDA 17');">PHDA 17</a></td><td>MODIFIED RESISTIVE EXERCISE</td><td class="hourscol">1</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=PHDA%2018" title="PHDA 18" class="bubblelink code" onclick="return showCourse(this, 'PHDA 18');">PHDA 18</a></td><td>INDIVIDUALIZED EXERCISE FOR SPECIAL POPULATIONS</td><td class="hourscol">1</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">42.5</td></tr></tbody>
+</table>
+</div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/independence-and-career-readiness/independence-and-career-readiness.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

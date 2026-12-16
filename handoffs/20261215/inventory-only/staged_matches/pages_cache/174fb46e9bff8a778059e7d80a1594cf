@@ -1,0 +1,282 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Apprenticeship - Test, Adjust and Balancing (TAB) Technician &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Apprenticeship -&#8203; Test, Adjust and Balancing (TAB) Technician</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Apprenticeship - Test, Adjust and Balancing (TAB) Technician</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Apprenticeship - Test, Adjust and Balancing (TAB) Technician</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Test, Adjust and Balancing (TAB) Technician</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>Test, Adjust and Balancing (TAB) Technician is a registered apprenticeship program offered in partnership with Sheet Metal Local 104 and Bay Area Training Fund. This 5-year apprenticeship program provides students with 216 hours per year of day or evening class instruction and paid on-the-job training with a sheet metal contractor. This is a &quot;green&quot; construction field that is growing due to the need for indoor air quality and energy efficiency compliance. The type of work performed can range from pressure testing, adjusting, and balancing of duct systems for energy efficiency to commissioning and completing documentation of HVAC systems in residential and commercial buildings. The work condition ranges from light physical activity to maneuvering into limited access areas with tools and equipment. Good communication skills are needed to interact with clients. Technicians are held to a code of conduct to assure quality measurements. The program offers a solid career opportunity with livable wages along with retirement and health benefits and provides highly trained and skilled workforce for students/apprentices in the HVAC industry. Per California Code of Regulations, this program is limited to students admitted to the Sheet Metal Local 104 &amp; Bay Area Industry Training Fund’s Test, Adjust, and Balancing (TAB) Technician program.</p>
+<p>Students who complete the core and support courses for the program will satisfy Foothill's local general education (GE) requirements for <span class="courselistcomment">Area 1B, </span>Oral Communication and Critical Thinking<span class="courselistcomment">; Area 2, </span>Mathematical Concepts and Quantitative Reasoning<span class="courselistcomment">; Area 4, </span>Social and Behavioral Sciences<span class="courselistcomment">; Area 5, </span>Natural Sciences (with Laboratory)<span class="courselistcomment">; and Area 7, </span>Lifelong Learning. To meet the requirements for the Associate in Science in Test, Adjust and Balancing (TAB) Technician, you will only need to complete three additional GE courses—to satisfy Area 1A, Area 3, and Area 6—and 21 units of Cooperative Work Experience (CWE).</p>
+<p>Upon completion of the program, students will be eligible to receive an Apprenticeship Completion Certificate from the California Division of Apprenticeship Standards (DAS), a Certificate of Achievement from Foothill College, and a Test and Balance Certification from the International Certification Board (ICB). Career opportunities include, but are not limited to, the following: Test, Adjust, and Air Balancing Technician; TABB-Certified Supervisor; Service Technician; Leadership in Energy and Environmental Design (LEED) Inspector; Sheet Metal Fabricator; Compliance Tester; Entrepreneur; HVAC Educator; Business Agent; Training Coordinator; and in other related fields.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/apprenticeships/" target="_blank">Apprenticeship website</a>.</p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<ul>
+	<li>Students will be able to read plans and equipment performance data to determine the system design.</li>
+	<li>Students will be able to measure airflow in HVAC systems using various instruments.</li>
+	<li>Students will be able to adjust airflow values to achieve specified pressure differentials.</li>
+	<li>Students will be able to make adjustment to system component for optimum efficient performance.</li>
+	<li>Students will be able to prepare an IAQ report.</li>
+	<li>Students will be able to perform room pressure differential readings.</li>
+	<li>Students will be able to perform HEPA filter changes to industry standards.</li>
+</ul>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p>Upon completion of the Test, Adjust and Balancing (TAB) Technician program, students will be eligible to receive a Certificate of Achievement in Test, Adjust and Balancing (TAB) Technician from Foothill College, an Apprenticeship Completion Certificate from the California Division of Apprenticeship Standards (DAS), and a Test and Balance Certification from the International Certification Board (ICB). Career opportunities include, but are not limited to, the following: Test, Adjust, and Air Balancing Technician; TABB-Certified Supervisor; Service Technician; Leadership in Energy and Environmental Design (LEED) Inspector; Sheet Metal Fabricator; Compliance Tester; Entrepreneur; HVAC Educator; Business Agent; Training Coordinator; and in other related fields.</p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>AS = Associate in Science Degree</li>
+	<li>CA = Certificate of Achievement</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Major: 65.5-67</li>
+	<li>Certificate(s): 52.5-55</li>
+</ul>
+<h2 headerid="5" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (65.5-67 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note: </strong>A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificate. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW265208343 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW265208343">Refer to the </span></span><a class="Hyperlink SCXW265208343 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW265208343"><span class="BCX4 SCXW265208343 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW265208343">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW265208343 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW265208343" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW265208343 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW265208343"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="6" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20171A" title="APSM 171A" class="bubblelink code" onclick="return showCourse(this, 'APSM 171A');">APSM 171A</a></td><td>HVAC TRADE HISTORY &amp; INTRODUCTION TO TESTING, ADJUSTING &amp; BALANCING</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20171B" title="APSM 171B" class="bubblelink code" onclick="return showCourse(this, 'APSM 171B');">APSM 171B</a></td><td>BASICS OF AIRFLOW, HEAT ENERGY &amp; HEAT TRANSFER</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20171C" title="APSM 171C" class="bubblelink code" onclick="return showCourse(this, 'APSM 171C');">APSM 171C</a></td><td>SAFETY TRAINING FOR TAB APPRENTICESHIP</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20172A" title="APSM 172A" class="bubblelink code" onclick="return showCourse(this, 'APSM 172A');">APSM 172A</a></td><td>BASIC HVAC SYSTEMS, PSYCHROMETRICS, AIR PRESSURES &amp; MEASUREMENTS OF AIR</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20172C" title="APSM 172C" class="bubblelink code" onclick="return showCourse(this, 'APSM 172C');">APSM 172C</a></td><td>DUCT LEAKAGE TESTING</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20173A" title="APSM 173A" class="bubblelink code" onclick="return showCourse(this, 'APSM 173A');">APSM 173A</a></td><td>ELECTRICAL FUNDAMENTALS, ELECTRIC MOTORS &amp; ROTATIONAL MEASUREMENTS</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20173B" title="APSM 173B" class="bubblelink code" onclick="return showCourse(this, 'APSM 173B');">APSM 173B</a></td><td>TEMPERATURE MEASUREMENTS, DUCT SYSTEMS &amp; BASIC CONTROLS</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20173C" title="APSM 173C" class="bubblelink code" onclick="return showCourse(this, 'APSM 173C');">APSM 173C</a></td><td>HVAC FANS, FAN LAWS &amp; V-BELT DRIVES</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20174A" title="APSM 174A" class="bubblelink code" onclick="return showCourse(this, 'APSM 174A');">APSM 174A</a></td><td>HYDRONIC SYSTEMS, PUMPS &amp; HYDRONIC BALANCING</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20174B" title="APSM 174B" class="bubblelink code" onclick="return showCourse(this, 'APSM 174B');">APSM 174B</a></td><td>BALANCING DOCUMENTATION, COOLING TOWERS &amp; TAB RELATED SKILLS</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20174C" title="APSM 174C" class="bubblelink code" onclick="return showCourse(this, 'APSM 174C');">APSM 174C</a></td><td>FIRE LIFE SAFETY LEVEL 1</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20175A" title="APSM 175A" class="bubblelink code" onclick="return showCourse(this, 'APSM 175A');">APSM 175A</a></td><td>TABB TECHNICIAN CERTIFICATION</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20175B" title="APSM 175B" class="bubblelink code" onclick="return showCourse(this, 'APSM 175B');">APSM 175B</a></td><td>DDC CONTROLS &amp; PROGRAMS</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20176A" title="APSM 176A" class="bubblelink code" onclick="return showCourse(this, 'APSM 176A');">APSM 176A</a></td><td>PLANS &amp; SPECIFICATIONS, CODES &amp; STANDARDS</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20176B" title="APSM 176B" class="bubblelink code" onclick="return showCourse(this, 'APSM 176B');">APSM 176B</a></td><td>BASIC REFRIGERATION &amp; BRAZING/SOLDERING</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20176C" title="APSM 176C" class="bubblelink code" onclick="return showCourse(this, 'APSM 176C');">APSM 176C</a></td><td>CLEAN ROOMS &amp; HEPA FILTER TESTING</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20177A" title="APSM 177A" class="bubblelink code" onclick="return showCourse(this, 'APSM 177A');">APSM 177A</a></td><td>TITLE 24 MECHANICAL ACCEPTANCE TESTING</td><td class="hourscol">2.5</td></tr>
+<tr class="even areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td colspan="2"><span class="courselistcomment">Select 12 courses from the following:</span></td><td class="hourscol">25-26.5</td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20172B" title="APSM 172B" class="bubblelink code" onclick="return showCourse(this, 'APSM 172B');">APSM 172B</a></div></td><td>PROPORTIONAL BALANCING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20175C" title="APSM 175C" class="bubblelink code" onclick="return showCourse(this, 'APSM 175C');">APSM 175C</a></div></td><td>FIRE LIFE SAFETY LEVEL 2</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20177B" title="APSM 177B" class="bubblelink code" onclick="return showCourse(this, 'APSM 177B');">APSM 177B</a></div></td><td>ADVANCED DDC CONTROLS/COMMISSIONING OF HVAC SYSTEMS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20177C" title="APSM 177C" class="bubblelink code" onclick="return showCourse(this, 'APSM 177C');">APSM 177C</a></div></td><td>ENERGY AUDITING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20178A" title="APSM 178A" class="bubblelink code" onclick="return showCourse(this, 'APSM 178A');">APSM 178A</a></div></td><td>INDOOR AIR QUALITY</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20178B" title="APSM 178B" class="bubblelink code" onclick="return showCourse(this, 'APSM 178B');">APSM 178B</a></div></td><td>GREEN CONSTRUCTION &amp; LEED CERTIFICATION FOR HVAC</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20178C" title="APSM 178C" class="bubblelink code" onclick="return showCourse(this, 'APSM 178C');">APSM 178C</a></div></td><td>FOREMAN TRAINING/PROJECT MANAGEMENT FOR HVAC</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20179B" title="APSM 179B" class="bubblelink code" onclick="return showCourse(this, 'APSM 179B');">APSM 179B</a></div></td><td>SOUND &amp; VIBRATION IN HVAC SYSTEMS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20179C" title="APSM 179C" class="bubblelink code" onclick="return showCourse(this, 'APSM 179C');">APSM 179C</a></div></td><td>BIOLOGICAL SAFETY CABINETS/LABORATORY FUME HOODS</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20180A" title="APSM 180A" class="bubblelink code" onclick="return showCourse(this, 'APSM 180A');">APSM 180A</a></div></td><td>BUILDING AUTOMATION &amp; CONTROLS 1</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20180B" title="APSM 180B" class="bubblelink code" onclick="return showCourse(this, 'APSM 180B');">APSM 180B</a></div></td><td>BUILDING AUTOMATION &amp; CONTROLS 2</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20180C" title="APSM 180C" class="bubblelink code" onclick="return showCourse(this, 'APSM 180C');">APSM 180C</a></div></td><td>BUILDING AUTOMATION &amp; CONTROLS 3</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20181A" title="APSM 181A" class="bubblelink code" onclick="return showCourse(this, 'APSM 181A');">APSM 181A</a></div></td><td>BUILDING AUTOMATION &amp; CONTROLS 4</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20181B" title="APSM 181B" class="bubblelink code" onclick="return showCourse(this, 'APSM 181B');">APSM 181B</a></div></td><td>BUILDING AUTOMATION &amp; CONTROLS 5</td><td class="hourscol"></td></tr>
+<tr class="even lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20181C" title="APSM 181C" class="bubblelink code" onclick="return showCourse(this, 'APSM 181C');">APSM 181C</a></div></td><td>BUILDING AUTOMATION &amp; CONTROLS 6</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">65.5-67</td></tr></tbody>
+</table>
+
+<p><strong>Note:</strong> Additionally, students who complete the core and support courses will satisfy Foothill GE <span class="courselistcomment">Area 1B, </span>Oral Communication and Critical Thinking<span class="courselistcomment">; Area 2, </span>Mathematical Concepts and Quantitative Reasoning<span class="courselistcomment">; Area 4, </span>Social and Behavioral Sciences<span class="courselistcomment">; Area 5, </span>Natural Sciences (with Laboratory)<span class="courselistcomment">; and Area 7, </span>Lifelong Learning<span class="courselistcomment">.</span></p>
+<h2 headerid="7" name="text">Certificate Requirements</h2>
+<h3 headerid="8" name="text">Certificate of Achievement in Test, Adjust and Balancing (TAB) Technician</h3>
+<ul>
+	<li>Units: 52.5-55</li>
+</ul>
+<p>The certificate of achievement is awarded upon completion of the core courses, plus six courses from the support course list. General education courses are not required.</p>
+<p>Currently offered at: Bay Area Sheet Metal JAC.</p></div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/apprenticeship-test-adjust-balancing-technician/apprenticeship-test-adjust-balancing-technician.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>

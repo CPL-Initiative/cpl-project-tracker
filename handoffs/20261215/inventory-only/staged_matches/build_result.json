@@ -1,0 +1,1684 @@
+{
+ "staged": [
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05707",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php",
+   "heading": "Kinesiology Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 139,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [
+    "movement-based courses: 5 area tables merged into one \"select 3 units\" block"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05711",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php",
+   "heading": "Theatre Arts Associate in Arts Degree Program",
+   "conf": 50,
+   "bar": 50,
+   "arith": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "cov": [
+    1,
+    1,
+    true
+   ],
+   "plo": 0,
+   "courses": 9,
+   "flags": [
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [],
+   "closed": 1
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05715",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/spanish-aa.php",
+   "heading": "Spanish Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    20.0,
+    21.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 17,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [
+    "Selective Courses, choose a mi: \"SPAN 112\" is joined by AND to the row before it",
+    "Selective Courses, choose a mi: \"SPAN 122\" is joined by AND to the row before it",
+    "Selective Courses, choose a minimum of 1: non-course row \"Any language other than ENGL or SPAN\" (3 - 10 units)",
+    "2 starred core tables are alternatives (one is completed); marked as one option group"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05719",
+   "title": "English",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/english-aa.php",
+   "heading": "English Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 19,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [
+    "List B, choose 3 units from the followin: non-course row \"Any courses from List A not used above.\" (3 units)",
+    "List C, choose 3 units from the followin: non-course row \"Any course from lists A or B not used above\" (3 units)"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05725",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/physics-as.php",
+   "heading": "Physics Associates in Science Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    43.0,
+    43.0
+   ],
+   "stated": [
+    43.0,
+    43.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 10,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05729",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/psychology-aa.php",
+   "heading": "Psychology Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 11,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [
+    "List B, complete a minimum of 3 units fr: non-course row \"Any List A course not already used\" (3 - 4 units)",
+    "List C, complete a minimum of 3 units fr: non-course row \"Any course from List A or B not already used\" (3 - 4 units)"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05733",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/economics-aa.php",
+   "heading": "Economics Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 13,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05734",
+   "title": "History",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/history-aa.php",
+   "heading": "History Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 9,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [
+    "List B, complete 6 units from the follow: non-course row \"Select any courses from List A not already used\" (3 - 6 units)"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Ca\u00f1ada College",
+   "slug": "ca_ada",
+   "cn": "05737",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "url": "https://catalog.canadacollege.edu/current/programs/sociology-aa.php",
+   "heading": "Sociology Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 18,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints this local A.A./A.S. degree on its own page, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "College of Marin",
+   "slug": "college_of_marin",
+   "cn": "03396",
+   "title": "Nursing: Registered",
+   "award": "A.S. Degree",
+   "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-nursing-registered-occupational-or-transfer-fall-2026-credit-noncredit",
+   "heading": "A.S. in Nursing, Registered, Occupational or Transfer",
+   "conf": 80,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    44.5,
+    44.5
+   ],
+   "stated": [
+    44.5,
+    44.5
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 6,
+   "courses": 24,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 80,
+   "why": "renamed: COCI \"Nursing: Registered\" A.S.; the catalog prints \"A.S. in Nursing, Registered, Occupational or Transfer\"",
+   "notes": [
+    "the \"Choose one: PSY112 or PSY114\" pair is recorded as one course with the other as its alternative"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05789",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php",
+   "heading": "Physics Associate in Science Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 15,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints the local Physics A.S. on its own page, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "09103",
+   "title": "Electronic Music",
+   "award": "A.A. Degree",
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+   "heading": "Electronic Music Associate in Arts Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 18,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 catalog prints the local Electronic Music A.A. on its own page, same title and award as COCI",
+   "notes": [
+    "Required Selective Courses: 4 : \"MUS 131\" is joined by AND to the row before it",
+    "Required Selective Courses: 4 : \"MUS 132\" is joined by AND to the row before it",
+    "Required Selective Courses: 4 : \"MUS 133\" is joined by AND to the row before it",
+    "Required Selective Courses: 4 : \"MUS 134\" is joined by AND to the row before it",
+    "block \"Additional Recommended Courses:\" is recommended only; left out of the requirements"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "21925",
+   "title": "CIS: Applications and Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/computer-science-applications-and-development-ca.php",
+   "heading": "Computer Science Applications and Development Certificate of Achievement",
+   "conf": 80,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    30.0,
+    34.0
+   ],
+   "stated": [
+    30.0,
+    34.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 24,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 80,
+   "why": "renamed: COCI \"CIS: Applications and Development\" certificate; the catalog prints \"Computer Science Applications and Development\" Certificate of Achievement (COCI units 31-34, catalog 30-34)",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "08267",
+   "title": "Licensed Vocational Nurse to Registered Nurse",
+   "award": "A.S. Degree",
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=302",
+   "heading": "Licensed Vocational Nurse to Registered Nurse, Associate in Science Degree (E008267C)",
+   "conf": 60,
+   "bar": 0,
+   "arith": "unequal",
+   "computed": [
+    59.0,
+    64.0
+   ],
+   "stated": [
+    29.0,
+    29.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 2,
+   "courses": 16,
+   "flags": [
+    "units_dont_add_up",
+    "no_state_course_list",
+    "course_added",
+    "hand_filed_catalog_owner_upload"
+   ],
+   "match_conf": 90,
+   "why": "the catalog prints \"Licensed Vocational Nurse to Registered Nurse, Associate in Science Degree (E008267C)\", the same control number",
+   "notes": [
+    "read by hand from the owner-uploaded 2026-27 catalog PDF, pages 302-303 (two columns read separately); the page prints \"TOTAL UNITS REQUIRED FOR MAJOR: 29\" and a degree total of 65-67 including prerequisites and general education",
+    "the Anatomy 001 + Physiology 001 pair (or Biology 020) is recorded as Anatomy 001 with Biology 020 as its alternative; Physiology 001 is listed as required alongside Anatomy 001"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02533",
+   "title": "Administration of Justice",
+   "award": "A.A. Degree",
+   "url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=74",
+   "heading": "Administration of Justice, AA",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    27.0,
+    32.0
+   ],
+   "stated": [
+    27.0,
+    32.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 18,
+   "flags": [
+    "no_state_course_list",
+    "course_added",
+    "hand_filed_catalog_owner_upload"
+   ],
+   "match_conf": 95,
+   "why": "the catalog prints \"Administration of Justice, AA\" with its own requirements, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06044",
+   "title": "Art History",
+   "award": "A.A. Degree",
+   "url": "https://catalog.foothill.edu/degrees-certificates/art-history/",
+   "heading": "Art History (Associate Degree)",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    39.5,
+    41.5
+   ],
+   "stated": [
+    39.5,
+    41.5
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 2,
+   "courses": 24,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 Foothill page prints the local A.A./A.S. degree requirements, same title and award as COCI",
+   "notes": [
+    "the three support lists ask for one course each, 12.5-14.5 units in all; the list rows print no units, so they are one choose-units block of 12.5-14.5 with the list name kept on each course"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06057",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "url": "https://catalog.foothill.edu/degrees-certificates/spanish/",
+   "heading": "Spanish (Associate Degree)",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 2,
+   "courses": 13,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 Foothill page prints the local A.A./A.S. degree requirements, same title and award as COCI",
+   "notes": [
+    "support courses apply only to students waived out of SPAN 1-3, so they add no required units"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06086",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "url": "https://catalog.foothill.edu/degrees-certificates/physics/",
+   "heading": "Physics (Associate Degree)",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    64.0,
+    64.0
+   ],
+   "stated": [
+    64.0,
+    64.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 3,
+   "courses": 12,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 Foothill page prints the local A.A./A.S. degree requirements, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06097",
+   "title": "History",
+   "award": "A.A. Degree",
+   "url": "https://catalog.foothill.edu/degrees-certificates/history/",
+   "heading": "History (Associate Degree)",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 2,
+   "courses": 22,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 Foothill page prints the local A.A./A.S. degree requirements, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06099",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "url": "https://catalog.foothill.edu/degrees-certificates/political-science/",
+   "heading": "Political Science (Associate Degree)",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    35.0,
+    35.0
+   ],
+   "stated": [
+    35.0,
+    35.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 2,
+   "courses": 23,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 Foothill page prints the local A.A./A.S. degree requirements, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06100",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "url": "https://catalog.foothill.edu/degrees-certificates/sociology/",
+   "heading": "Sociology (Associate Degree)",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 2,
+   "courses": 40,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the 2026-27 Foothill page prints the local A.A./A.S. degree requirements, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "19484",
+   "title": "Art History",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "url": "https://catalog.foothill.edu/degrees-certificates/art-history/",
+   "heading": "Certificate of Achievement in Art History",
+   "conf": 50,
+   "bar": 60,
+   "arith": "equal",
+   "computed": [
+    39.5,
+    41.5
+   ],
+   "stated": [
+    39.5,
+    41.5
+   ],
+   "cov": [
+    27,
+    31,
+    false
+   ],
+   "plo": 2,
+   "courses": 24,
+   "flags": [
+    "list_incomplete",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "the Foothill Art History page prints \"Certificate of Achievement in Art History\", same title and award as COCI",
+   "notes": [
+    "the three support lists ask for one course each, 12.5-14.5 units in all; the list rows print no units, so they are one choose-units block of 12.5-14.5 with the list name kept on each course",
+    "the certificate page says it is awarded on completion of the core and support courses, the same list as the A.A.; general education is not required"
+   ],
+   "closed": 31
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "34012",
+   "title": "Biomanufacturing",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "url": "https://catalog.miracosta.edu/disciplines/biotechnology/",
+   "heading": "Biomanufacturing - Bachelor of Science Degree",
+   "conf": 50,
+   "bar": 60,
+   "arith": "equal",
+   "computed": [
+    120.0,
+    120.0
+   ],
+   "stated": [
+    120.0,
+    120.0
+   ],
+   "cov": [
+    18,
+    18,
+    true
+   ],
+   "plo": 2,
+   "courses": 25,
+   "flags": [
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "the MiraCosta Biotechnology page prints \"Bachelor of Science Degree, Biomanufacturing\", same title and award as COCI",
+   "notes": [
+    "the table ends with \"General education requirements remaining 24\" and \"Electives 14\"; recorded as open elective units so the 120-unit total can be checked"
+   ],
+   "closed": 18
+  },
+  {
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "cn": "03123",
+   "title": "CAD DESIGNER - MECHANICAL DESIGN & FABRICATION - LEVEL 2",
+   "award": "A.S. Degree",
+   "url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/",
+   "heading": "CAD Designer \u2013 Mechanical Design and Fabrication \u2013 Level 2 \u2013 Associate in Science, Certificate of Achievement",
+   "conf": 50,
+   "bar": 60,
+   "arith": "equal",
+   "computed": [
+    19.0,
+    24.0
+   ],
+   "stated": [
+    19.0,
+    24.0
+   ],
+   "cov": [
+    14,
+    14,
+    true
+   ],
+   "plo": 4,
+   "courses": 17,
+   "flags": [
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "the Pasadena page prints this program as an Associate in Science degree together with the certificate; the A.S. is the same title and award as COCI",
+   "notes": [
+    "Pasadena prints the certificate requirements and then the general education for the associate degree; the degree is the certificate requirements plus general education"
+   ],
+   "closed": 14
+  },
+  {
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "cn": "14689",
+   "title": "AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHNICIAN",
+   "award": "A.S. Degree",
+   "url": "https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-powertrain-technician-as-cert-achievement/",
+   "heading": "Automotive Technology \u2013 Powertrain Technician \u2013 Associate in Science Degree, Certificate of Achievement",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 3,
+   "courses": 4,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "the Pasadena page prints this program as an Associate in Science degree together with the certificate; the A.S. is the same title and award as COCI",
+   "notes": [
+    "Pasadena prints the certificate requirements and then the general education for the associate degree; the degree is the certificate requirements plus general education"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "cn": "19245",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "url": "https://curriculum.pasadena.edu/academic-programs/music/music-aa/",
+   "heading": "Music \u2013 Associate in Arts Degree",
+   "conf": 60,
+   "bar": 0,
+   "arith": "incomplete",
+   "computed": [
+    36.0,
+    42.0
+   ],
+   "stated": [
+    36.0,
+    42.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 5,
+   "courses": 35,
+   "flags": [
+    "units_dont_add_up",
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the Pasadena Music A.A. page, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "cn": "22595",
+   "title": "VIDEO PRODUCTION",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/video-production-as-cert-achievement/",
+   "heading": "Video Production \u2013 Associate in Science Degree, Certificate of Achievement",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    35.5,
+    36.5
+   ],
+   "stated": [
+    35.5,
+    36.5
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 4,
+   "courses": 12,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "the Pasadena Video Production page prints the certificate of achievement requirements, same title and award as COCI",
+   "notes": [
+    "Pasadena prints the certificate requirements and then the general education for the associate degree; the degree is the certificate requirements plus general education"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "cn": "43088",
+   "title": "CAD/BIM DESIGNER - BUILDING DESIGN & ENVIRONMENT - LEVEL 2",
+   "award": "A.S. Degree",
+   "url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/",
+   "heading": "CAD/BIM Designer \u2013 Building Design and Environment \u2013 Level 2 \u2013 Associate in Science Degree, Certificate of Achievement",
+   "conf": 50,
+   "bar": 60,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    11,
+    11,
+    true
+   ],
+   "plo": 4,
+   "courses": 11,
+   "flags": [
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "the Pasadena page prints this program as an Associate in Science degree together with the certificate; the A.S. is the same title and award as COCI",
+   "notes": [
+    "Pasadena prints the certificate requirements and then the general education for the associate degree; the degree is the certificate requirements plus general education"
+   ],
+   "closed": 11
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "04292",
+   "title": "Music",
+   "award": "A.S. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/music/",
+   "heading": "Music - AA or AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 21,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "Sierra prints this program under the heading \"AA or AS Degree\", so both the A.A. and the A.S. are printed; same title as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "04302",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/chemistry/",
+   "heading": "Chemistry - AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    24.0,
+    25.0
+   ],
+   "stated": [
+    24.0,
+    25.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 5,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "Sierra prints this local A.S. degree, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "04303",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/earth-science/",
+   "heading": "Geology - AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    19.0,
+    24.0
+   ],
+   "stated": [
+    19.0,
+    24.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 47,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "Sierra prints this local A.S. degree, same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "04308",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/human-development-family/",
+   "heading": "Early Childhood Education - AA or AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    24.0,
+    25.5
+   ],
+   "stated": [
+    24.0,
+    25.5
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 9,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "Sierra prints this program under the heading \"AA or AS Degree\", so both the A.A. and the A.S. are printed; same title as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10509",
+   "title": "Drafting and Engineering Support: Mechanical/Civil",
+   "award": "A.S. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "heading": "Mechanical Computer Aided Design and Drafting - AA or AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    29.0,
+    31.0
+   ],
+   "stated": [
+    29.0,
+    31.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 17,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 85,
+   "why": "renamed: the catalog prints \"Mechanical Computer Aided Design and Drafting\" (AA or AS Degree), formerly \"Drafting and Engineering Support - Mechanical/Civil\"",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10836",
+   "title": "Drafting and Engineering Support: Mechanical/Civil",
+   "award": "A.A. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "heading": "Mechanical Computer Aided Design and Drafting - AA or AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    29.0,
+    31.0
+   ],
+   "stated": [
+    29.0,
+    31.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 17,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 85,
+   "why": "renamed: the catalog prints \"Mechanical Computer Aided Design and Drafting\" (AA or AS Degree), formerly \"Drafting and Engineering Support - Mechanical/Civil\"",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10839",
+   "title": "Early Childhood Education",
+   "award": "A.A. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/human-development-family/",
+   "heading": "Early Childhood Education - AA or AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    24.0,
+    25.5
+   ],
+   "stated": [
+    24.0,
+    25.5
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 9,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "Sierra prints this program under the heading \"AA or AS Degree\", so both the A.A. and the A.S. are printed; same title as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "10861",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/music/",
+   "heading": "Music - AA or AS Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 21,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 90,
+   "why": "Sierra prints this program under the heading \"AA or AS Degree\", so both the A.A. and the A.S. are printed; same title as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "13871",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "url": "https://catalog.sierracollege.edu/departments/philosophy/",
+   "heading": "Philosophy - AA Degree",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 12,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "Sierra prints the Philosophy A.A., same title and award as COCI",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "21575",
+   "title": "Drafting and Engineering Support: Mechanical/Civil",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "url": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "heading": "Mechanical Computer Aided Design and Drafting - Certificate of Achievement",
+   "conf": 50,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    25.0,
+    25.0
+   ],
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "cov": [
+    0,
+    9,
+    false
+   ],
+   "plo": 0,
+   "courses": 9,
+   "flags": [
+    "places_none_of_list",
+    "label_not_title_award",
+    "course_added"
+   ],
+   "match_conf": 85,
+   "why": "renamed: the catalog prints \"Mechanical Computer Aided Design and Drafting\" Certificate of Achievement, formerly \"Drafting and Engineering Support - Mechanical/Civil\"; COCI units 24.5-28, catalog 25",
+   "notes": [],
+   "closed": 9
+  },
+  {
+   "college": "Skyline College",
+   "slug": "skyline",
+   "cn": "18615",
+   "title": "Interdisc Studies (Opt II,III,IV): Social & Natural Sciences",
+   "award": "A.A. Degree",
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+   "heading": "Interdisciplinary Studies: Social and Natural Sciences AA Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 113,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 85,
+   "why": "renamed: COCI \"Interdisc Studies (Opt II,III,IV): Social & Natural Sciences\"; the catalog prints \"Interdisciplinary Studies: Social and Natural Sciences\" A.A.",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Skyline College",
+   "slug": "skyline",
+   "cn": "18682",
+   "title": "Interdisc. Studies (Opt I): Social & Behavioral Sciences",
+   "award": "A.A. Degree",
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+   "heading": "Interdisciplinary Studies: Social and Behavioral Sciences AA Degree Program",
+   "conf": 80,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 76,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 80,
+   "why": "renamed: COCI option of Interdisciplinary Studies, Social & Behavioral Sciences; the catalog prints \"Interdisciplinary Studies: Social and Behavioral Sciences\" A.A. (two COCI listings, 18682 and 18683, point to this one page)",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Skyline College",
+   "slug": "skyline",
+   "cn": "18683",
+   "title": "Inter. Studies (Opt II,III,IV): Social & Behavioral Sciences",
+   "award": "A.A. Degree",
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+   "heading": "Interdisciplinary Studies: Social and Behavioral Sciences AA Degree Program",
+   "conf": 80,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 76,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 80,
+   "why": "renamed: COCI option of Interdisciplinary Studies, Social & Behavioral Sciences; the catalog prints \"Interdisciplinary Studies: Social and Behavioral Sciences\" A.A. (two COCI listings, 18682 and 18683, point to this one page)",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Skyline College",
+   "slug": "skyline",
+   "cn": "18827",
+   "title": "Interdisciplinary Studies (Opt 1): Health & Physical Educ",
+   "award": "A.A. Degree",
+   "url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-health-and-physical-education-aa.php",
+   "heading": "Interdisciplinary Studies: Health and Physical Education AA Degree Program",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 146,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 85,
+   "why": "renamed: COCI \"Interdisciplinary Studies (Opt 1): Health & Physical Education\"; the catalog prints \"Interdisciplinary Studies: Health and Physical Education\" A.A.",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "cn": "08159",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+   "heading": "Business Administration",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    35.0,
+    35.0
+   ],
+   "stated": [
+    35.0,
+    35.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 10,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the Southwestern Business Administration A.A. page, same title and award as COCI (the page is currently cited by main record 08156, titled Accounting)",
+   "notes": [],
+   "closed": 0
+  },
+  {
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "cn": "19319",
+   "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/",
+   "heading": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+   "conf": 85,
+   "bar": 0,
+   "arith": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "cov": [
+    0,
+    0,
+    false
+   ],
+   "plo": 0,
+   "courses": 66,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the Southwestern \"Liberal Arts: Emphasis in Social and Behavioral Sciences\" A.A. page, same title and award as COCI",
+   "notes": [
+    "the emphasis list prints no units per course; the block asks for a minimum of 18 units",
+    "the page also prints Option 1 (local GE, 21 units plus 3) and Option 2 (Cal-GETC, 34 units); these are general education options, not major courses"
+   ],
+   "closed": 0
+  },
+  {
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "cn": "33655",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/journalism/journalism-transfer-aa/",
+   "heading": "Journalism",
+   "conf": 50,
+   "bar": 60,
+   "arith": "equal",
+   "computed": [
+    20.0,
+    22.0
+   ],
+   "stated": [
+    20.0,
+    22.0
+   ],
+   "cov": [
+    15,
+    16,
+    false
+   ],
+   "plo": 0,
+   "courses": 14,
+   "flags": [
+    "list_incomplete",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the Southwestern Journalism transfer (A.A.-T) page, same title and award as COCI",
+   "notes": [],
+   "closed": 16
+  },
+  {
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "cn": "38018",
+   "title": "Social Work and Human Services",
+   "award": "A.A- T Degree",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-adt/",
+   "heading": "Social Work and Human Services",
+   "conf": 50,
+   "bar": 60,
+   "arith": "equal",
+   "computed": [
+    28.0,
+    30.0
+   ],
+   "stated": [
+    28.0,
+    30.0
+   ],
+   "cov": [
+    20,
+    21,
+    false
+   ],
+   "plo": 7,
+   "courses": 19,
+   "flags": [
+    "list_incomplete",
+    "course_added"
+   ],
+   "match_conf": 95,
+   "why": "the Southwestern Social Work and Human Services transfer (A.A.-T) page, same title and award as COCI",
+   "notes": [],
+   "closed": 21
+  }
+ ],
+ "cannot": [
+  {
+   "college": "College of San Mateo",
+   "cn": "21963",
+   "title": "Computer Aided Drafting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "why": "not staged: the rename is not confirmed. The only drafting certificate printed is \"CAD/Drafting Technology\" Certificate of Achievement, 18 units, while COCI lists \"Computer Aided Drafting\" at 21 units, and the catalog prints no \"formerly\" note. Needs a person."
+  },
+  {
+   "college": "El Camino College",
+   "cn": "02529",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "why": "not staged: the El Camino catalog prints the heading \"Physics, AS\" and a description, but no course list, units or outcomes under it. There is no full record to stage. Needs a person."
+  },
+  {
+   "college": "El Camino College",
+   "cn": "02540",
+   "title": "Geography",
+   "award": "A.S. Degree",
+   "why": "not staged: the El Camino catalog prints the heading \"Geography, AS\" and a description, but no course list, units or outcomes under it. There is no full record to stage. Needs a person."
+  }
+ ]
+}

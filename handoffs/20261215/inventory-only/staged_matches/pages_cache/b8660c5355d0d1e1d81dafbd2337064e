@@ -1,0 +1,322 @@
+<!doctype html>
+<html class="no-js" xml:lang="en" lang="en" dir="ltr">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+<title>Apprenticeship - Sheet Metal &lt; Foothill College</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="search" type="application/opensearchdescription+xml"
+			href="/search/opensearch.xml" title="Catalog" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<link href="/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" type="text/css" href="/css/reset.css" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/fonts/font-awesome/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/courseleaf.css" />
+<link rel="stylesheet" type="text/css" href="/css/screen.css?v=071023" media="screen" />
+<link rel="stylesheet" type="text/css" href="/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="/css/custom.css?v=071023" media="screen" />
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/lfjs.js"></script>
+<script type="text/javascript" src="/js/lfjs_any.js"></script>
+<link rel="stylesheet" type="text/css" href="/js/lfjs.css" />
+<script type="text/javascript" src="/js/courseleaf.js"></script>
+<script type="text/javascript" src="/js/custom.js"></script>
+
+
+
+</head>
+
+
+
+<body class="">
+
+
+
+
+<nav aria-label="Skip content menu" class="accessible">
+	<div class="accessible-menu">
+		<ul>
+			<li><a href="#content" rel="section">Skip to Content</a></li>
+			<li><a href="/azindex/">AZ Index</a></li>
+			<li><a href="/">Catalog Home</a></li>
+			<li><a href="https://foothill.edu/">Foothill College Home</a></li>
+		</ul>
+	</div>
+</nav>
+
+<header id="header">
+   <div class="wrap">
+      <div id="logo">
+         <a href="https://foothill.edu/"><img src="/images/logo.png" alt="Foothill College" /></a>
+      </div>
+      <div class="search" id="cat-search">
+         <form action="/search/">
+            <label for="cat-search-term" class="sr-only">Search catalog</label>
+            <input class="search-field" type="text" name="search" id="cat-search-term" placeholder="Search..." id="cat-search-term" />
+            <button class="search-button" type="submit">
+               <i class="fa fa-search" aria-hidden="true"></i>
+               <span class="sr-only">Submit search</span>
+            </button>
+<!-- <input type="hidden" name="caturl" value="/degrees-certificates" /> -->
+         </form>
+      </div>
+   </div>
+</header>
+
+<section id="local-header">
+   <div class="wrap">
+      <div id="site-title">
+         <h1><a href="/">Academic Catalog</a></h1>
+         <button id="hamburger" aria-controls="navigation" data-toggle="#navigation" aria-expanded="false">
+            <span class="sr-only">Toggle menu</span>
+            <i class="fa fa-bars" aria-hidden="true"></i>
+         </button>
+      </div>
+      <nav id="navigation" aria-label="Secondary" aria-hidden="false">
+         <ul id="main-nav" class="clearfix">
+            <li><a href="/">Home</a></li>
+            <li><a href="/courses-az/">Courses</a></li>
+            <li><a href="/azindex/">Index</a></li>
+         </ul>
+      </nav>
+   </div>
+</section>
+
+<section id="content-container">
+   <div class="wrap">
+      <div id="col-nav">
+         <button id="sidebar-toggle" aria-expanded="false" data-toggle="#sidebar">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+            <span>2026-2027 Edition</span>
+         </button>
+         <aside id="sidebar">
+            <div class="sidebar-item">
+               <h2 id="edition" class="sidebar-header"><a href="/">2026-2027 Edition</a></h2>
+               <nav id="cl-menu" aria-label="Primary">
+<ul class="nav levelzero" id="/">
+	<li class="isparent"><a href="/course-search/">Search Courses</a></li>
+	<li class="active isparent"><a href="/degrees-certificates/">Degrees &amp;&#8203; Certificates</a>
+	<ul class="nav levelone" id="/degrees-certificates/">
+		<li class="active self"><a href="#" onclick="return false;">Apprenticeship -&#8203; Sheet Metal</a></li>
+	</ul>
+	</li>
+	<li><a href="/about-us/">About Us</a></li>
+	<li><a href="/academic-calendar/">Academic Calendar</a></li>
+	<li><a href="/academic-policies/">Academic Policies</a></li>
+	<li><a href="/campus-information/">Campus Information</a></li>
+	<li><a href="/career/">Career Education &amp;&#8203; Apprenticeship Programs</a></li>
+	<li><a href="/common-course-numbering/">Common Course Numbering</a></li>
+	<li class="isparent"><a href="/degree-certificate-requirements/">Degree &amp;&#8203; Certificate Requirements</a></li>
+	<li><a href="/faculty-staff/">Faculty &amp;&#8203; Staff</a></li>
+	<li><a href="/financial-planning-college-costs/">Financial Planning &amp;&#8203; College Costs</a></li>
+	<li><a href="/online-education/">Online Education</a></li>
+	<li><a href="/programs-study/">Programs of Study</a></li>
+	<li><a href="/student-life/">Student Life</a></li>
+	<li class="isparent"><a href="/student-services/">Student Services</a></li>
+	<li class="isparent"><a href="/courses-az/">Courses A-&#8203;Z</a></li>
+	<li class="isparent"><a href="/course-outlines/">Course Outlines of Record</a></li>
+	<li><a href="/addendum/">Addendum</a></li>
+	<li><a href="/catalog-archives/">Catalog Archives</a></li>
+	<li><a href="/azindex/">Index</a></li>
+</ul>
+               </nav>
+            </div>
+
+            <button id="print-btn" href="#print-dialog" onclick="showPrintDialog(); return false;">
+               <i class="fa fa-print" aria-hidden="true"></i> Print Options
+            </button>
+         </aside>
+      </div> <!-- end col-nav -->
+      <div id="col-content">
+			<nav id="breadcrumb" aria-label="Breadcrumbs">
+<ul><li><a href="/">Home</a><span class="crumbsep">›</span></li><li><a href="/degrees-certificates/">Degrees&nbsp;&amp;&nbsp;Certificates</a><span class="crumbsep">›</span></li><li><span class="active">Apprenticeship - Sheet Metal</span></li></ul>
+			</nav>
+
+			<main id="content">
+				<h1 class="page-title">Apprenticeship - Sheet Metal</h1>
+
+
+
+
+<div id="textcontainer" class="page_content">
+
+<div class="notinpdf onthispage" name="otp1"><div class="otp-title">On This Page</div><ul><li><a href="#text" nav-id="0" otp-id="1" onClick="showSection('text', this);">Program Description</a></li><li><a href="#text" nav-id="1" otp-id="1" onClick="showSection('text', this);">Program Learning Outcomes</a></li><li><a href="#text" nav-id="2" otp-id="1" onClick="showSection('text', this);">Career Opportunities</a></li><li><a href="#text" nav-id="3" otp-id="1" onClick="showSection('text', this);">Award Type(s)</a></li><li><a href="#text" nav-id="4" otp-id="1" onClick="showSection('text', this);">Units Required</a></li><li><a href="#text" nav-id="5" otp-id="1" onClick="showSection('text', this);">Associate Degree Requirements</a><ul><li><a href="#text" nav-id="6" otp-id="1" onClick="showSection('text', this);">Core and Support Courses</a></li></ul><li><a href="#text" nav-id="7" otp-id="1" onClick="showSection('text', this);">Certificate Requirements</a><ul><li><a href="#text" nav-id="8" otp-id="1" onClick="showSection('text', this);">Certificate of Achievement in Sheet Metal Building Trades</a></li><li><a href="#text" nav-id="9" otp-id="1" onClick="showSection('text', this);">Sheet Metal Air Conditioning Specialist Career Certificate</a></li></ul></li></li></ul></div>
+<h2 headerid="0" name="text">Program Description</h2>
+<p>The Sheet Metal trade is unique as it is one of the few crafts that starts with raw material, creates a component, and installs and maintains the product. Using a combination of mathematics, layout tools, hammers, drills, plasma and laser beam cutting systems, computers, cutting, forming, seaming or welding machines, workers manipulate the material into the product desired. The maintenance sector includes preventive maintenance, repair, testing, balancing, and sometimes certification of the installed systems. Items commonly fabricated and installed include HVAC systems, metal roofs, kitchen hoods, various flashings, gutters, decorative architectural features, and many other items made of a variety of metals. It is an interesting and evolving field with exciting growth potential. The apprenticeship is an earn-while-you-learn program involving paid &quot;full time&quot; work and related classes.</p>
+<p>Students who complete the core and support courses for the program will satisfy Foothill's local general education (GE) requirements for <span class="courselistcomment">Area 1B, </span>Oral Communication and Critical Thinking<span class="courselistcomment">; Area 2, </span>Mathematical Concepts and Quantitative Reasoning<span class="courselistcomment">; Area 4, </span>Social and Behavioral Sciences<span class="courselistcomment">; Area 5, </span>Natural Sciences (with Laboratory)<span class="courselistcomment">; and Area 7, </span>Lifelong Learning. To meet the requirements for the Associate in Science in Sheet Metal Building Trades, you will only need to complete three additional GE courses—to satisfy Area 1A, Area 3, and Area 6—and 21 units of Cooperative Work Experience (CWE).</p>
+<p>Upon completion of the program, students will be eligible to receive an Apprenticeship Completion Certificate from the California Division of Apprenticeship Standards (DAS) and a Certificate of Achievement from Foothill College. Depending on the student's career interest and courses taken, graduates may find employment as a: sheet metal worker, site foreperson, superintendent, sheet metal shop fabricator, residential sheet metal journeyperson, sheet metal building inspector, welding inspector, sheet metal apprenticeship instructor, sheet metal detailer, sheet metal contractor, HVAC service technician, sheet metal ship yard worker, air conditioning specialist, or in decking and siding.</p>
+<p>Learn more about the program on the <a href="https://foothill.edu/apprenticeships/" target="_blank">Apprenticeship website</a>.</p>
+<h2 headerid="1" name="text">Program Learning Outcomes</h2>
+<p>Students will be prepared with the skills and expertise to detail, fabricate, and install a variety of sheet metal products in compliance with applicable standards and codes, aiming for optimum environmental and energy efficiency. These highly demanded skills are acquired through on-the-job training and lead to employment in the construction industry. After five years of classroom and work experience students are recognized as journeypersons within the sheet metal industry.</p>
+<h2 headerid="2" name="text">Career Opportunities</h2>
+<p>Upon completion of all course requirements and 6500 hours of related work experience, graduates will be recognized as specialist in the Sheet Metal Building Trades field. Graduates will be employable as sheet metal worker, site foreperson, superintendent, sheet metal shop fabricator, residential sheet metal journeyperson, sheet metal building inspector, welding inspector, sheet metal apprenticeship instructor, sheet metal detailer, sheet metal contractor, and sheet metal ship yard worker.</p>
+<h2 headerid="3" name="text">Award Type(s)</h2>
+<ul>
+	<li>AS = Associate in Science Degree</li>
+	<li>CA = Certificate of Achievement</li>
+	<li>CCC = Career Certificate [Non-Transcriptable]</li>
+</ul>
+<h2 headerid="4" name="text">Units Required</h2>
+<ul>
+	<li>Major: 61-63</li>
+	<li>Certificate(s): 6-63</li>
+</ul>
+<h2 headerid="5" name="text">Associate Degree Requirements</h2>
+<p>A minimum of 90 units is required<sup>1</sup> to complete the associate degree, including:</p>
+<ul>
+	<li>Core and support courses for the major (61-63 units total)</li>
+	<li>Completion of one of the following general education patterns:
+	<ul>
+		<li>Foothill College General Education</li>
+		<li>California General Education Transfer Curriculum (Cal-GETC)<sup>2</sup></li>
+	</ul>
+	</li>
+</ul>
+<dl class="sc_footnotes" aria-label="Footnotes"><dt> <sup> 1 </sup> </dt><dd><p class="noindent">Additional elective course work may be necessary to meet the 90-unit minimum requirement for the associate degree.</p></dd><dt> <sup> 2 </sup> </dt><dd><p class="noindent">Cal-GETC began in Fall Quarter 2025. Students with catalog rights for Summer Session 2025 and previous catalog years may be able to use IGETC or CSU GE Breadth. Please see a counselor for more information.</p></dd></dl>
+<p><strong>Note: </strong>A grade of &quot;C&quot; (or &quot;P&quot;) or better is required for all core and support courses used for the degree or certificate. In addition, the student must obtain a minimum GPA of 2.0.</p>
+<p><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Refer to the </span></span><a class="Hyperlink SCXW159538148 BCX4" href="/degree-certificate-requirements/aa-as-requirements/"><span class="BCX4 FieldRange SCXW159538148"><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148">Associate in Arts &amp; Associate in Science Degree</span></span><span class="BCX4 SCXW159538148 TextRun Underlined" data-contrast="none"><span class="BCX4 NormalTextRun SCXW159538148" data-ccp-charstyle="Hyperlink"> Requirements page</span></span></span></a><span class="BCX4 SCXW159538148 TextRun" data-contrast="auto"><span class="BCX4 NormalTextRun SCXW159538148"> for complete information about graduation requirements and catalog rights.</span></span></p>
+<h3 headerid="6" name="text">Core and Support Courses</h3>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even areaheader  firstrow"><td colspan="2"><span class="courselistcomment areaheader ">Core Courses</span></td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20101" title="APSM 101" class="bubblelink code" onclick="return showCourse(this, 'APSM 101');">APSM 101</a></td><td>SMQ-1 TRADE INTRODUCTION</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20102" title="APSM 102" class="bubblelink code" onclick="return showCourse(this, 'APSM 102');">APSM 102</a></td><td>SMQ-2 CERTIFIED SAFETY &amp; BEGINNING TRADE MATH</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20103" title="APSM 103" class="bubblelink code" onclick="return showCourse(this, 'APSM 103');">APSM 103</a></td><td>SMQ-3 SHEET METAL TOOLS &amp; SHOP</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20104" title="APSM 104" class="bubblelink code" onclick="return showCourse(this, 'APSM 104');">APSM 104</a></td><td>SMQ-4 SOLDERING &amp; COMMON SEAMS</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20105" title="APSM 105" class="bubblelink code" onclick="return showCourse(this, 'APSM 105');">APSM 105</a></td><td>SMQ-5 DRAFTING INTRODUCTION &amp; VIEWS</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20106" title="APSM 106" class="bubblelink code" onclick="return showCourse(this, 'APSM 106');">APSM 106</a></td><td>SMQ-6 BEGINNING DUCT FITTINGS</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20107" title="APSM 107" class="bubblelink code" onclick="return showCourse(this, 'APSM 107');">APSM 107</a></td><td>SMQ-7 PARALLEL LINE FITTINGS</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20108" title="APSM 108" class="bubblelink code" onclick="return showCourse(this, 'APSM 108');">APSM 108</a></td><td>SMQ-8 TRIANGULATION FITTINGS</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20109" title="APSM 109" class="bubblelink code" onclick="return showCourse(this, 'APSM 109');">APSM 109</a></td><td>SMQ-9 RADIAL LINE LAY OUT &amp; OGEE OFFSETS</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20110" title="APSM 110" class="bubblelink code" onclick="return showCourse(this, 'APSM 110');">APSM 110</a></td><td>SMQ-10 BASICS OF ARCHITECTURAL SHEET METAL</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20111" title="APSM 111" class="bubblelink code" onclick="return showCourse(this, 'APSM 111');">APSM 111</a></td><td>SMQ-11 ARCHITECTURAL SHEET METAL</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20112" title="APSM 112" class="bubblelink code" onclick="return showCourse(this, 'APSM 112');">APSM 112</a></td><td>SMQ-12 FIELD INSTALLATION</td><td class="hourscol">2</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20113" title="APSM 113" class="bubblelink code" onclick="return showCourse(this, 'APSM 113');">APSM 113</a></td><td>SMQ-13 WELDING 1: PROCESS &amp; SAFETY OVERVIEW</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20114" title="APSM 114" class="bubblelink code" onclick="return showCourse(this, 'APSM 114');">APSM 114</a></td><td>SMQ-14 WELDING 2: GMAW</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20116" title="APSM 116" class="bubblelink code" onclick="return showCourse(this, 'APSM 116');">APSM 116</a></td><td>SMQ-16 PLANS &amp; SPECIFICATIONS</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20117" title="APSM 117" class="bubblelink code" onclick="return showCourse(this, 'APSM 117');">APSM 117</a></td><td>SMQ-17 SUBMITTALS &amp; SHOP DRAWINGS</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20119" title="APSM 119" class="bubblelink code" onclick="return showCourse(this, 'APSM 119');">APSM 119</a></td><td>SMQ-19 HVAC AIR SYSTEMS &amp; DUCT DESIGN</td><td class="hourscol">3</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20122" title="APSM 122" class="bubblelink code" onclick="return showCourse(this, 'APSM 122');">APSM 122</a></td><td>SMQ-22 CODES &amp; STANDARDS</td><td class="hourscol">3</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20128" title="APSM 128" class="bubblelink code" onclick="return showCourse(this, 'APSM 128');">APSM 128</a></td><td>SMQ-28 HVAC ENERGY CONSERVATION &amp; ENVIRONMENTAL TECHNOLOGY</td><td class="hourscol">2.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20133" title="APSM 133" class="bubblelink code" onclick="return showCourse(this, 'APSM 133');">APSM 133</a></td><td>SMQ-33 ADVANCED ARCHITECTURAL</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20136" title="APSM 136" class="bubblelink code" onclick="return showCourse(this, 'APSM 136');">APSM 136</a></td><td>SMQ-36 SERVICE BASICS</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20159A" title="APSM 159A" class="bubblelink code" onclick="return showCourse(this, 'APSM 159A');">APSM 159A</a></td><td>INTRODUCTION TO TESTING ADJUSTING &amp; BALANCING HVAC SYSTEMS</td><td class="hourscol">2.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APSM%20175A" title="APSM 175A" class="bubblelink code" onclick="return showCourse(this, 'APSM 175A');">APSM 175A</a></td><td>TABB TECHNICIAN CERTIFICATION</td><td class="hourscol">2</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APSM%20177A" title="APSM 177A" class="bubblelink code" onclick="return showCourse(this, 'APSM 177A');">APSM 177A</a></td><td>TITLE 24 MECHANICAL ACCEPTANCE TESTING</td><td class="hourscol">2.5</td></tr>
+<tr class="odd areaheader "><td colspan="2"><span class="courselistcomment areaheader ">Support Courses</span></td><td class="hourscol"></td></tr>
+<tr class="even"><td colspan="2"><span class="courselistcomment">Select six courses from the following:</span></td><td class="hourscol">10-12</td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20118" title="APSM 118" class="bubblelink code" onclick="return showCourse(this, 'APSM 118');">APSM 118</a></div></td><td>SMQ-18 INDUSTRIAL &amp; STAINLESS STEEL INTRODUCTION</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20120" title="APSM 120" class="bubblelink code" onclick="return showCourse(this, 'APSM 120');">APSM 120</a></div></td><td>SMQ-20 MEASURING &amp; SKETCHING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20121" title="APSM 121" class="bubblelink code" onclick="return showCourse(this, 'APSM 121');">APSM 121</a></div></td><td>SMQ-21 FABRICATION &amp; SHORTCUTS</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20124" title="APSM 124" class="bubblelink code" onclick="return showCourse(this, 'APSM 124');">APSM 124</a></div></td><td>SMQ-24 METAL ROOFING</td><td class="hourscol"></td></tr>
+<tr class="odd"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20125" title="APSM 125" class="bubblelink code" onclick="return showCourse(this, 'APSM 125');">APSM 125</a></div></td><td>SMQ-25 DETAILING</td><td class="hourscol"></td></tr>
+<tr class="even"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20126" title="APSM 126" class="bubblelink code" onclick="return showCourse(this, 'APSM 126');">APSM 126</a></div></td><td>SMQ-26 FOREMAN TRAINING</td><td class="hourscol"></td></tr>
+<tr class="odd lastrow"><td class="codecol"><div style="margin-left:20px;" class="blockindent"><a href="/search/?P=APSM%20127" title="APSM 127" class="bubblelink code" onclick="return showCourse(this, 'APSM 127');">APSM 127</a></div></td><td>SMQ-27 BASIC AUTOCAD</td><td class="hourscol"></td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">61-63</td></tr></tbody>
+</table>
+
+<h4>Elective Course</h4>
+<p>This course is recommended to fulfill the additional elective requirements to reach 90 units for the degree as it augments the major:</p>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even lastrow firstrow"><td class="codecol"><a href="/search/?P=CWE%2060A" title="CWE 60A" class="bubblelink code" onclick="return showCourse(this, 'CWE 60A');">CWE 60A</a></td><td>OCCUPATIONAL WORK EXPERIENCE: APPRENTICE</td><td class="hourscol">10.5</td></tr>
+</tbody>
+</table>
+
+<p><strong>Note:</strong> Additionally, students who complete the core and support courses will satisfy Foothill GE <span class="courselistcomment">Area 1B, </span>Oral Communication and Critical Thinking<span class="courselistcomment">; Area 2, </span>Mathematical Concepts and Quantitative Reasoning<span class="courselistcomment">; Area 4, </span>Social and Behavioral Sciences<span class="courselistcomment">; Area 5, </span>Natural Sciences (with Laboratory)<span class="courselistcomment">; and Area 7, </span>Lifelong Learning<span class="courselistcomment">.</span></p>
+<h2 headerid="7" name="text">Certificate Requirements</h2>
+<h3 headerid="8" name="text">Certificate of Achievement in Sheet Metal Building Trades</h3>
+<ul>
+	<li>Units: 61-63</li>
+</ul>
+<p>The certificate of achievement is awarded upon completion of the core and support courses. General education courses are not required.</p>
+<p>Currently offered at: Bay Area Sheet Metal JAC.</p>
+<h3 headerid="9" name="text">Sheet Metal Air Conditioning Specialist Career Certificate</h3>
+<ul>
+	<li>Units: 6 [Non-Transcriptable]</li>
+</ul>
+<table class="sc_courselist">
+<caption class="hidden noscript">Course List</caption>
+<colgroup>
+<col class="codecol"/>
+<col class="titlecol"/>
+<col align="char" char="." class="hourscol"/>
+</colgroup>
+<thead>
+<tr class="hidden noscript">
+<th scope="col">Code</th>
+<th scope="col">Title</th>
+<th scope="col" class="hourscol">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="even firstrow"><td class="codecol"><a href="/search/?P=APPR%20188A" title="APPR 188A" class="bubblelink code" onclick="return showCourse(this, 'APPR 188A');">APPR 188A</a></td><td>ORIENTATION; SAFETY &amp; BEGINNING RESIDENTIAL SHEET METAL INSTALLATION (SPECIALIST 1A)</td><td class="hourscol">1.5</td></tr>
+<tr class="odd"><td class="codecol"><a href="/search/?P=APPR%20188B" title="APPR 188B" class="bubblelink code" onclick="return showCourse(this, 'APPR 188B');">APPR 188B</a></td><td>RESIDENTIAL COMPONENTS IDENTIFICATION &amp; INSTALLATION (SPECIALIST 1B)</td><td class="hourscol">1.5</td></tr>
+<tr class="even"><td class="codecol"><a href="/search/?P=APPR%20189A" title="APPR 189A" class="bubblelink code" onclick="return showCourse(this, 'APPR 189A');">APPR 189A</a></td><td>RESIDENTIAL SYSTEMS; DUCT &amp; HVAC SYSTEMS (SPECIALIST 2A)</td><td class="hourscol">1.5</td></tr>
+<tr class="odd lastrow"><td class="codecol"><a href="/search/?P=APPR%20189B" title="APPR 189B" class="bubblelink code" onclick="return showCourse(this, 'APPR 189B');">APPR 189B</a></td><td>PLANS &amp; ARCHITECTURAL APPLICATIONS FOR RESIDENTIAL SHEET METAL (SPECIALIST 2B)</td><td class="hourscol">1.5</td></tr>
+<tr class="listsum"><td colspan="2">Total Units</td><td class="hourscol">6</td></tr></tbody>
+</table>
+
+<p>Currently offered at: Bay Area Sheet Metal JAC.</p></div><!--end #textcontainer -->
+
+
+         </main>
+      </div> <!-- end col-content -->
+   </div>
+</section>
+
+<footer id="footer">
+   <div class="wrap">
+      <p>&copy; 2026-2027</p>
+   </div>
+
+   <a href="#header" id="totop"><span class="sr-only">Back to top</span></a>
+</footer>
+
+<div id="print-dialog" aria-labelledby="dialog-title" class="screen" role="dialog" aria-modal="true">
+   <div class="print-header">
+      <button onclick="hidePrintDialog(); return false;" aria-controls="print-dialog">
+         <span class="sr-only">Close this window</span>
+      </button>
+      <h2 id="dialog-title">Print Options</h2>
+   </div>
+   <div class="print-body">
+      <ul>
+         <li>
+            <p><a class="option-name" href="#"  role="button" onclick="hidePrintDialog();window.print();return false">Send Page to Printer</a></p>
+            <p class="option-desc">Print this page.</p>
+         </li>
+<li><p><a class="option-name" href="/degrees-certificates/apprenticeship-sheet-metal/apprenticeship-sheet-metal.pdf" role="button">Download Page (PDF)</a></p><p class="option-desc">The PDF will include all information unique to this page.</p></li><li><p><a class="option-name" href="/pdf/Foothill College Catalog 2026-2027.pdf" target="_blank">Foothill College Catalog 2026-2027</a></p><p class="option-desc">A PDF of the entire 2026-2027 catalog, effective Fall 2026.</p></li>      </ul>
+   </div>
+</div>
+
+</body>
+</html>
