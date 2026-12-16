@@ -2,6 +2,8 @@
 title: "Session 813 handoff (from SkyDunlin, S812, Dec 15, 2026)"
 date: 2026-12-15
 tags: [handoff, session-813]
+superseded: true
+superseded_by: session_821_handoff.md
 ---
 
 # Session 813 handoff (from SkyDunlin, S812, Dec 15, 2026)

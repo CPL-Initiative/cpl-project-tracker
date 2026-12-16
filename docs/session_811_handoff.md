@@ -2,6 +2,8 @@
 title: "Session 811 handoff (from SkyGodwit, S810, Dec 15, 2026)"
 date: 2026-12-15
 tags: [handoff, session-811]
+superseded: true
+superseded_by: session_821_handoff.md
 ---
 
 # Session 811 handoff (from SkyGodwit, S810, Dec 15, 2026)

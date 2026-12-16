@@ -2,6 +2,8 @@
 title: "Session 819 handoff (from SkyLapwing, S818, Dec 15, 2026)"
 date: 2026-12-15
 tags: [handoff, session-819]
+superseded: true
+superseded_by: session_821_handoff.md
 ---
 
 # Session 819 handoff (from SkyLapwing, S818, Dec 15, 2026)
