@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T21:46:19Z",
+ "written_at": "2026-12-16T22:14:15Z",
  "rows": [
   {
    "key": "requirements",
@@ -1798,7 +1798,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-16T05:05:48Z",
+    "at": "2026-12-16T05:22:11Z",
     "every_hours": null
    },
    "facts": {
@@ -1974,7 +1974,8 @@
     "issuers": 1505,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 223,
+    "with_issuer_skills": 221,
+    "in_map_with_issuer_skills": 36,
     "tech_giant": 567,
     "with_ctid": 51
    },
@@ -2117,7 +2118,7 @@
    "links": [],
    "pair": [
     {
-     "n": 223,
+     "n": 221,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -2127,7 +2128,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 223
+    "with_issuer_skills": 221
    },
    "machine": {
     "what": "the credential watch's catalog",
