@@ -931,3 +931,21 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   and short ranges, never a whole read (`p-worker-whole-read-of-giant-file-s813`).
 - Noticed, not fixed: a body row shows around the sticky Total row on the Discipline card; `kb/_test_light_theme.py`
   fails 3 checks on main.
+
+## S821 SkyPhalarope (2026-12-16): hunt rows are added or folded, the Priority List takes Sam's order of operations
+
+- **Hunt rows (Sam, 2026-12-16).** COBIx's post-merge reviews found night runs rewriting existing rows in
+  `kb/reference/area_hunt_seeds.json` (#4593, #4645, #4704, #4707, #4709, #4714): most changed `leaves_when`, some
+  `frees`, and #4707 replaced the merritt-columbia rotation row outright, so the record of what each row waited for
+  was lost. #4935 adds `kb/hunt_rows.py` as the one writer (add, add with `--replaces`, fold, correct, recheck, check)
+  and `tests/hunt_rows_no_rewrite_test.py`, which compares the file with `main` and fails on a change to an existing
+  row's `leaves_when`, `frees` or `owner` without a `_row_edits` entry carrying a reason and main's value before.
+  Replaying #4707's and #4593's merges fails it, which is the test of the test. Recheck dates and notes stay free; a
+  removed row is not held (removal is the normal way a row leaves).
+- **Sierra's lab rows (#4930).** A live read showed all ten Sierra records public with their lab subjects, so four
+  hunt rows left; what remains is a wording gap (the "&" pairing reads "or"), kept as its own row rather than fixed
+  blind.
+- **Priority List (in flight).** Sam's rule is that a card ranks below the cards it depends on while their gates are
+  unmet, and hopper items rank last; the gates are data in `kb/reference/commons_card_goals.json`, so the order is
+  computed and a test can check it. A worker builds it on `claude/priority-list-order-actions-s821`; it is not
+  reviewed yet.

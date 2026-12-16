@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-16T03:59:37Z",
-  "session": 820,
-  "moniker": "SkyAvocet",
+  "written_at": "2026-12-16T19:43:45Z",
+  "session": 821,
+  "moniker": "SkyPhalarope",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_821_handoff.md",
+  "handoff": "docs/session_822_handoff.md",
   "next_step": {
-    "title": "Read the last two capture waves",
-    "text": "Read the reports of waves s812c and s813a on their branches, then start a paid program read only when 25 or more programs are ready to read or a hunt row frees a batch."
+    "title": "Fix Sierra's lab pairing word",
+    "text": "All ten Sierra records with a lab are public with their lab subjects. Next, after the hunt list change merges, the reader writes and where the page says and, then the ten are rechecked on December 23; the Thursday rotation reads the next five colleges."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-16T19:40Z",
+      "text": "Session 821 read all ten Sierra records with a lab: each is public with its lab subjects and its units check equal, so four hunt rows leave the list and one row keeps the wording gap, where the pairing reads or and the page says and (pull request 4930)."
+    },
     {
       "at": "2026-12-16T05:27Z",
       "text": "Session 820 recorded two live checks reported by session 819: the Taft hand-over reads 236 program outcomes on 56 programs, and the 46 programs found in their catalogs are filed at 11 colleges, 33 of them public. The Programs card now names the 18 second listings in the state inventory beside the 461 not in catalog (pull request 4904, waiting on its tests)."

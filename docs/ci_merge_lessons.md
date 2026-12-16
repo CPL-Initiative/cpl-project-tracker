@@ -374,3 +374,18 @@ cannot read, so its floor of 7 (recorded with #4866) read as a lost count; it no
 reproduced by running the pin script in a scratch worktree. A test passes locally and fails in CI when it reads data a
 job writes: give it its own fixture, and print the ledger's `N/N checks passed` shape. Rows:
 `status-pin-removes-bot-added-files-tests-need-fixtures`, `check-ledger-reads-only-n-of-n-shapes`.
+
+## S821 SkyPhalarope (2026-12-16): main green on the pin, every PR red on the tree, and a run that started too early
+
+- **What happened.** #4923 (merged) put a third job under *COBI is working on* (the subject rulings). `main`'s full
+  suite reads the Commons data pinned at `ci-pin-status-green` and stayed green; each PR's `fast` job reads its merge
+  tree and failed `tests/commons_cor_source_rulings.test.js` D7, which expected one or two jobs. #4930's `fast` job and
+  #4933's `test` went red on a check neither PR touched.
+- **The fix.** #4932 (test-only, label `live-data`) computes the expected count from the data.
+- **The trap after the fix.** #4933's run started seconds before #4932 merged, so it tested a merge commit without the
+  fix. One re-run of failed jobs reused that same merge ref and failed the same way. A cleared PR is never pushed to,
+  so it waits on the merge workflow's freshen step (a cleared PR whose `test` failed behind `main`; Sam, 2026-12-11).
+- **Lesson.** When every PR fails one check and `main` does not, compare the pinned data with the tree before touching
+  the PRs. After a fix merges, spend no re-run on a run that started before it. The note:
+  [`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md), *Main can
+  be green while every PR is red*.
