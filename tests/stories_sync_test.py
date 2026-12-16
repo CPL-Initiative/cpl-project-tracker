@@ -242,72 +242,79 @@ bp = open(os.path.join(ROOT, "scripts", "innovation_showcase", "build.py"), enco
 check("the page build keeps an entry's frame (SHOWN)", '"frame")' in bp.split("SHOWN = ")[1].split("\n")[0])
 
 # ── logos sized to their mark (S822): "many of the college logos come in too small" ─────────────────────────────────
-from PIL import Image, ImageDraw  # noqa: E402
+try:
+    from PIL import Image, ImageDraw  # noqa: E402
+    HAVE_PIL = True
+except ImportError:
+    HAVE_PIL = False
+    print("skip trim_logo: Pillow not installed here")
+
+if HAVE_PIL:
 
 
-def png(im):
-    b = io.BytesIO()
-    im.save(b, "PNG")
-    return b.getvalue()
+    def png(im):
+        b = io.BytesIO()
+        im.save(b, "PNG")
+        return b.getvalue()
 
 
-def size_of(data):
-    return Image.open(io.BytesIO(data)).size
+    def size_of(data):
+        return Image.open(io.BytesIO(data)).size
 
 
-# A mark in the middle of a clear canvas, as Santa Rosa's file held it (168 by 283, the mark 103 by 164 inside).
-clear = Image.new("RGBA", (168, 283), (0, 0, 0, 0))
-ImageDraw.Draw(clear).rectangle((33, 67, 135, 230), fill=(0, 60, 120, 255))
-check("a logo padded with clear margins comes out tight: the mark plus a small pad", size_of(S.to_png(png(clear))) == (109, 170), size_of(S.to_png(png(clear))))
-white = Image.new("RGB", (170, 100), (255, 255, 255))
-ImageDraw.Draw(white).rectangle((10, 22, 158, 77), fill=(120, 20, 30))
-check("a logo padded with white margins comes out tight too", size_of(S.to_png(png(white))) == (155, 62), size_of(S.to_png(png(white))))
-tight = Image.new("RGBA", (120, 40), (0, 60, 120, 255))
-check("a logo with no margin is unchanged", size_of(S.to_png(png(tight))) == (120, 40), size_of(S.to_png(png(tight))))
-once = S.to_png(png(clear))
-check("a trimmed logo trimmed again is unchanged (the files on disk were re-trimmed once)", size_of(S.to_png(once)) == size_of(once))
-small = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
-ImageDraw.Draw(small).rectangle((20, 20, 39, 39), fill=(0, 60, 120, 255))
-check("nothing is scaled up: a small mark keeps its own pixels", size_of(S.to_png(png(small))) == (24, 24), size_of(S.to_png(png(small))))
-ghost = Image.new("RGBA", (100, 60), (0, 0, 0, 0))
-ImageDraw.Draw(ghost).rectangle((20, 15, 79, 44), fill=(255, 255, 255, 255))
-check("a white mark on a clear background is kept, never trimmed away", size_of(S.to_png(png(ghost))) == (64, 34), size_of(S.to_png(png(ghost))))
-half = Image.new("RGBA", (100, 60), (0, 0, 0, 0))
-ImageDraw.Draw(half).rectangle((20, 15, 49, 44), fill=(255, 255, 255, 255))
-ImageDraw.Draw(half).rectangle((50, 15, 79, 44), fill=(0, 60, 120, 255))
-check("a mark with a white part on a clear background keeps its white part", size_of(S.to_png(png(half))) == (64, 34), size_of(S.to_png(png(half))))
-emblem = Image.new("RGB", (100, 100), (255, 255, 255))
-ImageDraw.Draw(emblem).ellipse((0, 0, 99, 99), fill=(0, 46, 103))
-check("a mark that reaches the edge of a white picture is unchanged", size_of(S.to_png(png(emblem))) == (100, 100), size_of(S.to_png(png(emblem))))
-big = Image.new("RGBA", (1200, 600), (0, 0, 0, 0))
-ImageDraw.Draw(big).rectangle((300, 200, 899, 399), fill=(0, 60, 120, 255))
-check("the trim comes before the size cap, so a big padded logo keeps the most detail", size_of(S.to_png(png(big))) == (400, 144), size_of(S.to_png(png(big))))
-logo_dir = os.path.join(ROOT, "library", "my-cpl-story", "logos")
-loose = []
-for f in sorted(os.listdir(logo_dir)):
-    im = Image.open(os.path.join(logo_dir, f))
-    im.load()
-    if S.trim_logo(im).size != im.size:
-        loose.append(f)
-check("every logo on the page is already trimmed (one on disk is not fetched again)", not loose, loose)
+    # A mark in the middle of a clear canvas, as Santa Rosa's file held it (168 by 283, the mark 103 by 164 inside).
+    clear = Image.new("RGBA", (168, 283), (0, 0, 0, 0))
+    ImageDraw.Draw(clear).rectangle((33, 67, 135, 230), fill=(0, 60, 120, 255))
+    check("a logo padded with clear margins comes out tight: the mark plus a small pad", size_of(S.to_png(png(clear))) == (109, 170), size_of(S.to_png(png(clear))))
+    white = Image.new("RGB", (170, 100), (255, 255, 255))
+    ImageDraw.Draw(white).rectangle((10, 22, 158, 77), fill=(120, 20, 30))
+    check("a logo padded with white margins comes out tight too", size_of(S.to_png(png(white))) == (155, 62), size_of(S.to_png(png(white))))
+    tight = Image.new("RGBA", (120, 40), (0, 60, 120, 255))
+    check("a logo with no margin is unchanged", size_of(S.to_png(png(tight))) == (120, 40), size_of(S.to_png(png(tight))))
+    once = S.to_png(png(clear))
+    check("a trimmed logo trimmed again is unchanged (the files on disk were re-trimmed once)", size_of(S.to_png(once)) == size_of(once))
+    small = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+    ImageDraw.Draw(small).rectangle((20, 20, 39, 39), fill=(0, 60, 120, 255))
+    check("nothing is scaled up: a small mark keeps its own pixels", size_of(S.to_png(png(small))) == (24, 24), size_of(S.to_png(png(small))))
+    ghost = Image.new("RGBA", (100, 60), (0, 0, 0, 0))
+    ImageDraw.Draw(ghost).rectangle((20, 15, 79, 44), fill=(255, 255, 255, 255))
+    check("a white mark on a clear background is kept, never trimmed away", size_of(S.to_png(png(ghost))) == (64, 34), size_of(S.to_png(png(ghost))))
+    half = Image.new("RGBA", (100, 60), (0, 0, 0, 0))
+    ImageDraw.Draw(half).rectangle((20, 15, 49, 44), fill=(255, 255, 255, 255))
+    ImageDraw.Draw(half).rectangle((50, 15, 79, 44), fill=(0, 60, 120, 255))
+    check("a mark with a white part on a clear background keeps its white part", size_of(S.to_png(png(half))) == (64, 34), size_of(S.to_png(png(half))))
+    emblem = Image.new("RGB", (100, 100), (255, 255, 255))
+    ImageDraw.Draw(emblem).ellipse((0, 0, 99, 99), fill=(0, 46, 103))
+    check("a mark that reaches the edge of a white picture is unchanged", size_of(S.to_png(png(emblem))) == (100, 100), size_of(S.to_png(png(emblem))))
+    big = Image.new("RGBA", (1200, 600), (0, 0, 0, 0))
+    ImageDraw.Draw(big).rectangle((300, 200, 899, 399), fill=(0, 60, 120, 255))
+    check("the trim comes before the size cap, so a big padded logo keeps the most detail", size_of(S.to_png(png(big))) == (400, 144), size_of(S.to_png(png(big))))
+    logo_dir = os.path.join(ROOT, "library", "my-cpl-story", "logos")
+    loose = []
+    for f in sorted(os.listdir(logo_dir)):
+        im = Image.open(os.path.join(logo_dir, f))
+        im.load()
+        if S.trim_logo(im).size != im.size:
+            loose.append(f)
+    check("every logo on the page is already trimmed (one on disk is not fetched again)", not loose, loose)
 
-tab = open(os.path.join(ROOT, "cpl_stories.js"), encoding="utf-8").read()
-check("the manager's hero caption says what the sync does (S814): saved changes after the next sync, new once Published",
-      "A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off." in tab
-      and "A story set to Published reaches them" not in tab)
+    tab = open(os.path.join(ROOT, "cpl_stories.js"), encoding="utf-8").read()
+    check("the manager's hero caption says what the sync does (S814): saved changes after the next sync, new once Published",
+          "A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off." in tab
+          and "A story set to Published reaches them" not in tab)
 
-wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
-# A hand run writes by default (S815): the form's default was preview, so a run Sam started by hand to carry a saved
-# change wrote nothing. Preview stays a choice.
-check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch writes by default and preview is a choice",
-      "workflow_dispatch" in wf and "cron: '23 * * * *'" in wf and "refs/heads/main" in wf
-      and "environment: live-counts" in wf and 'default: "on"' in wf and "default: preview" not in wf
-      and 'options: ["on", preview]' in wf)
-check("the workflow writes only on mode=on or the hourly run",
-      "--write" in wf and wf.count("github.event_name == 'schedule' || inputs.mode == 'on'") == 2
-      and "github.event_name != 'schedule' && inputs.mode != 'on'" in wf)
-check("a run that pushed deploys Pages (a GITHUB_TOKEN push starts no workflow)",
-      "gh workflow run pages.yml --ref main" in wf and "steps.push.outputs.pushed == '1'" in wf and "actions: write" in wf)
+    wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
+    # A hand run writes by default (S815): the form's default was preview, so a run Sam started by hand to carry a saved
+    # change wrote nothing. Preview stays a choice.
+    check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch writes by default and preview is a choice",
+          "workflow_dispatch" in wf and "cron: '23 * * * *'" in wf and "refs/heads/main" in wf
+          and "environment: live-counts" in wf and 'default: "on"' in wf and "default: preview" not in wf
+          and 'options: ["on", preview]' in wf)
+    check("the workflow writes only on mode=on or the hourly run",
+          "--write" in wf and wf.count("github.event_name == 'schedule' || inputs.mode == 'on'") == 2
+          and "github.event_name != 'schedule' && inputs.mode != 'on'" in wf)
+    check("a run that pushed deploys Pages (a GITHUB_TOKEN push starts no workflow)",
+          "gh workflow run pages.yml --ref main" in wf and "steps.push.outputs.pushed == '1'" in wf and "actions: write" in wf)
 
 print("\n%d/%d checks passed" % (count[0] - len(fails), count[0]))
 sys.exit(1 if fails else 0)
