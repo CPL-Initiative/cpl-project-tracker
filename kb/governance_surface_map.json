@@ -81,6 +81,7 @@
     "tab:skyview-outline-skills": "DR-24",
     "field:kb_curation.anchor_discipline_proposal": "DR-25",
     "field:kb_curation.discipline": "DR-25",
+    "field:kb_curation.discipline_bulk_confirm": "DR-25",
     "field:kb_curation.cross_listed_disciplines": "DR-25",
     "field:kb_curation.ccr_procedure_request": "DR-25",
     "field:kb_curation.mid_member_confirm": "DR-25",

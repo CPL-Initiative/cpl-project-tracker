@@ -383,6 +383,14 @@ def row_course(root):
     # (kb/_ccr_seed_recheck_dryrun.py --doubt). A ruled card is curated, so the next run leaves it out.
     doubt = figure(lambda: load_json(root, "kb/ccr_doubt.json"))
     dn = doubt["n"] or {}
+    # Disciplines to confirm (Sam, 2026-12-16: "no priority item asks Sam for it, because the 'Discipline in doubt' job
+    # only fires off kb/ccr_doubt.json, which is empty"): the cards carrying the auditor's seed-untouched tag, by the
+    # common subject each carries, batch 1 first, with the subject rulings whose statewide filing is owed (kb/_disciplines_to_confirm.py).
+    # The Priority List's Disciplines to confirm and statewide filing owed jobs read it; null when it cannot be built.
+    def to_confirm():
+        import _disciplines_to_confirm
+        return _disciplines_to_confirm.build(root)
+    confirm = figure(to_confirm)
     procedures = [
         {"n": counts.get("identities"), "words": "identities and %s stand-alone courses on the canvas (the %s layout)%s"
          % (fmt(counts.get("stand_alone")), str(cv.get("_generated_from", ""))[:10],
@@ -443,12 +451,14 @@ def row_course(root):
                   "confirmed": conf["n"]["confirmed"] if conf["n"] else None,
                   "confirmed_ready": conf["n"]["ready"] if conf["n"] else None,
                   "confirmed_kept": conf["n"]["kept"] if conf["n"] else None,
+                  "to_confirm": confirm["n"], "to_confirm_error": confirm["error"],
                   # One count a tag, each a card carrying it (the auditor counts a card once): COCI Lookup's Progress
                   # view reads these for its three questions, so the page and this card share one read (S559).
                   "tags": {k: tags.get(k) for k in ("blank_description", "discipline_title_mismatch", "blank_discipline",
                            "seed_untouched_discipline", "top_discipline_disagreement", "unit_anomaly")}},
         "sources": ["kb/row_audit/latest.json", "kb/coci_curation.json", "prototype/ccr_universe.json",
-                    "unified_courses_standalone.js", "kb/ccr_doubt.json"],
+                    "unified_courses_standalone.js", "kb/ccr_doubt.json"]
+                   + [x for x in (confirm["n"] or {}).get("sources") or [] if x != "kb/row_audit/latest.json"],
     }
 
 
