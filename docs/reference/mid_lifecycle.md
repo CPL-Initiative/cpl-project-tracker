@@ -682,6 +682,13 @@ a fresh read, under the playbook above. **MUSC applied (S793, 2026-12-11):** `--
 registered `kb/subject_unfold_out/2026-12-11/musc/alias_map.json` in ALIAS_MAPS, and drops the 3 bot pointers through
 `kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql`, which applies BEFORE `supabase-rekey.yml`.
 
+**The content re-mint, batch 1: a dry run only (#4893, S819, a draft at `e9802905`; no apply, no id changes).** The
+Dec 16 split rule measured 0 automatic and 306 for review, against Sam's expected 46 and 216. Two questions are
+owed to Sam before any apply: what the 85 line should read, and what *backed only by program outcomes* means. Before
+an apply, COBIx's notes on it stand: the apply guard (`kb/_alignment_remint_apply.py`, `person_n`) counts a person's
+confirm under both field names, `discipline` and `discipline_bulk_confirm` (#4923), and the PR drops its copied id
+list; `kb/reference/remint_batch1_mids.json` leaves the tree when it lands. The branch has not merged `main`.
+
 
 ## Moved from CLAUDE.md (S760, 2026-12-01)
 

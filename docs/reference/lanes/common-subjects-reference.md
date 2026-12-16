@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-11
+updated: 2026-12-16
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -35,7 +35,9 @@ umbrella has several
 
 ## Status
 
-**IN REVIEW (#4923, S819): three subject rulings made, statewide filing owed.** Sam ruled yes on local subject KIN to common subject KINE Kinesiology and local subject ART to common subject ARTS Art (2026-12-16, 7:19 AM PT, relayed by COBIx on #4923), and local subject CHICANO to common subject ETHN Ethnic Studies (2026-12-15, 4:46 PM PT, [`sam_rulings`](../sam_rulings.md)). `kb/reference/subject_filings_owed.json` records each with the filing owed by COBI and recheck 2026-12-18; `kb/_disciplines_to_confirm.py` counts the cards and held remint groups under each (29, 63 and 2 of the 94 on #4893's plan), and the statewide filing for the local code in `kb/status/subject_decisions.json` settles a row. Until then its cards are held out of the bulk discipline confirm, and the Priority List shows the three under *COBI is working on*. **NEXT:** file the three statewide decisions. State: [`commons`](commons.md).
+**MERGED (#4923, S819, Dec 16): three subject rulings made, statewide filing owed.** Sam ruled yes on local subject KIN to common subject KINE Kinesiology and local subject ART to common subject ARTS Art (2026-12-16, 7:19 AM PT, relayed by COBIx on #4923), and local subject CHICANO to common subject ETHN Ethnic Studies (2026-12-15, 4:46 PM PT, [`sam_rulings`](../sam_rulings.md)). `kb/reference/subject_filings_owed.json` records each with the filing owed by COBI and recheck 2026-12-18; `kb/_disciplines_to_confirm.py` counts the cards and held remint groups under each (29, 63 and 2 of the 94 on #4893's plan), and the statewide filing for the local code in `kb/status/subject_decisions.json` settles a row. Until then its cards are held out of the bulk discipline confirm, and the Priority List shows the three under *COBI is working on*. **NEXT:** COBI files the three statewide decisions (recheck 2026-12-18). State: [`commons`](commons.md).
+
+**APPLIED (#4922, S819, Dec 16): the KINE M1152 Keep backfill** through `kb/migrations/.apply` (supabase-migrate run 49848811979); a live check at 16:46Z reads discipline Kinesiology under `keep-backfill-s819@bot`. `.apply` is free.
 
 **LIVE (#3726, S717; merged 2026-11-23): a Common SUBJ for every MQ discipline.** The reference was seeded from the
 M-IDs' disciplines, so 95 of the handbook's disciplines had no code and the statewide calls could pick only an
@@ -86,19 +88,7 @@ checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `
 **#4202 and S776's audit (TRVL hold `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S778 checkpoint)*.
 
 **LIVE (#4296, S777): Sam's Citrus common-subject batch:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S779 checkpoint), #4296*; its HELD shells and the 601-row note for Sam's sheet stand there.
-**MERGED (#4298, `4cd909d5`):** WEXP cleanup B and C (20 codes, 178 courses off WEXP; 9 codes, 32 courses on); the
-hidden exhibit-pick subject count is 58. **NEXT:** the Hancock WEEX hold's hunt row.
-**Moved (S785):** A1 (#4320) applied and verified: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S785 checkpoint)*. **LIVE (#4345, S781): A2 applied** (supabase-migrate 48009079867, receipt `2afcf132`); a live SELECT finds 0
-`merge_into` rows left, HORT M10KU kept, Feather River's 2 held. **LIVE (#4404, `f93fb852`, S784): CRIM M10HY re-minted to WEXP M10HY,** kept number (dry run #4401, receipt
-`kb/wexp_remint_out/2026-12-08/`, scope `wexp-cleanup-a2`); fresh read 0 rows, every gate passed; map last in `ALIAS_MAPS`;
-`supabase-rekey` 48163732068 succeeded and a live SELECT finds 0 `kb_curation` rows on either id. #4406 retires
-`hunt-subjects-wexp-crim-m10hy-after-a2`. **DONE (S785):** the daily build `be62e424` dropped WEXP M10HY from
-`kb/coci_inactive_cards.json`. **NEXT:** A3 (49+1 course moves in `kb_curation`, then the pile mint;
-`hunt-subjects-wexp-a3-mint`, recheck 2026-12-14). **BLOCKED (S785):** the ruled list (`wexp_cleanup.csv`, A3_no_today_mid)
-is not in the repo, GitHub or `cpl_memory`; a rebuild from the state list misses the counts (El Camino 26 vs 24,
-Grossmont 42 vs 2), so no move is written until the Subjects bot commits it under `kb/reference/` (#4416).
-**DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
-WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
+**WEXP cleanup, #4298 to #4416 (S777 to S785):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S819 checkpoint)*. **NEXT** stands there: the Hancock WEEX hold's hunt row; A3 is BLOCKED until the ruled list (`wexp_cleanup.csv`) is committed under `kb/reference/` (#4416); then route (a), `d-wexp-a3-route-a-s777`.
 
 **OPEN (S793): Sam's statewide MUSC, VNRS and ACCT moves, one PR per subject in that order** (Sam in session, 2026-12-11, confirming the Dec 10 list, `APPROVED_MOVES.md`, and, directly for the first time, the unfold rule that had only been relayed; `kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv`). Scope: every CLEAR row except Citrus MUS, plus only the 16 MIXED rows named; never file by local code alone; the plain-"Music" MUSC colleges stay out; unfold and await the re-mint, exempting the top 500, the pinned-ready and C-ID/CCN members; net out the Nov 28 re-mint; check WEXP members against the WEXP holds; never change a local subject code; COBIx reviews each PR.
 - **MUSC:** the 16 college decisions are live (#4578). **The unfold is live (S795):** #4581 merged, #4607 filed its `.apply`, `supabase-migrate` run 48852834554 applied it (receipt `ad588215`; read-back 0 `merge_into` pointers left on MUSI M10QL, M11MU, M12GY); `supabase-rekey.yml` run 48854123845 moved 9 pairs (4 self-keys and 3 pointers moved to the new ids; 0 person rows touched). `daily-dashboard` run 48855776356 followed. #4594 merged; its dry run reads 29 to unfold, 8 held, 5 of them new since #4581.

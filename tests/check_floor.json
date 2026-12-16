@@ -460,6 +460,7 @@
     "library_pubtop.test.js": 17,
     "library_revise_draft.test.js": 56,
     "library_publish_now.test.js": 43,
+    "stories_from_map_website.test.js": 15,
     "stories_sync_now.test.js": 38,
     "library_publishing_model.test.js": 75,
     "library_check_footer.test.js": 19,
