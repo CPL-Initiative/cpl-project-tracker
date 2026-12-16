@@ -144,3 +144,68 @@ Next moniker: **SkyPhalarope**.
 
 > *Greetings, you are SkyPhalarope (Session 821), see SkyAvocet's handoff — docs/session_821_handoff.md — let's keep
 > rolling with our queue.*
+
+## Night run (S821n), 2026-12-16
+
+**The 07:12Z firing (11:12 PM PT, Dec 15).** One session, no worker agents. Queue lock `S821n 2026-12-16T07:12Z`. No
+session was live: S820's checkpoint merged at 06:20Z, the 06:12Z firing released its lock at 06:13Z, and the merge of
+#4899 at 06:52Z with its 18 load receipts was the merge workflow's. No session has started as S821, so this run claims
+no moniker and writes no next handoff. `main` was green (JS tests 49734054329). The dashboard had four good runs on
+Dec 16 UTC (the newest 49730893640), so none was dispatched. COBIx's newest note on issue #3358 is Dec 11's (#4560).
+No to-do was marked done since Dec 15 (live read).
+
+**Open PRs at the start.** #4895 (COBIx's 15 rulings rows, docs only, low-risk): the merge workflow merged `main` into
+it five times between 05:21Z and 06:56Z and its `test` had not finished on any head; left to the workflow, named on
+#3358. #4893 (the content re-mint dry run, S819's, a parked draft with questions for Sam and COBIx): no apply, stays.
+#4726 (the sibling-page split, a draft by decision): its pointer stays `hunt-programs-job4-item4-shared-pages`.
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+06:57Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent ($0). Tuesday night in
+Pacific time, so no rotation capture; the next is Thursday Dec 17. The lane's NEXT is done: `s812c.md` lists 4 entries
+that would extract and `s813a.md` 66 (Santa Ana 62). With s812a and s812b the four waves list 129 ($12.90), none on
+`main`, which is why the census reads 3 (`hunt-programs-capture-waves-unlanded-s821n`).
+
+**Outlines (step 11), tonight's one full read.** The queue offered City College of San Francisco, Cuesta and Long
+Beach City (each reread Dec 14) and Diablo Valley (Dec 15); the next offer was taken: Foothill College's first
+new-only reread (#4907).
+- Read 49742113829: 84 of 1,317 wanted courses asked. 64 answered HTTP 200 and every one prints Student Learning
+  Outcomes (316 items) and objectives. 20 answered HTTP 404, the same 20 as read 47078468453.
+- The standing test passed 28 of 28 on the branch; the dry run named 128 rows (64 SLO, 64 objective).
+- Load 49744134756: 106 inserted, 22 kept, 20 courses skipped with their reason. The 22 kept are 11 HUMN courses
+  the table held from read 20261205122401 (Dec 5). Live SELECT at 07:33Z, on the receipt
+  (`kb/receipts/course_outcomes_foothill_49744134756.json`): 106 rows on 53 courses, ids 148048 to 148175; the college
+  holds 1,297 SLO rows and 1,297 objective rows (1,244 each before); 135,493 rows in `course_outcomes` (135,387
+  before). Undo: the receipt's rollback line.
+- No preparation run: the queue offers no trial or index.
+
+**Steps 6 to 10.** The Library's requested and revise rows each hold a draft (`ready_at` set), so none waits on the
+queue. The one Exhibits-tab rule is built and has no switch row. **Step 9, done (#4908, merged):** Sam pressed
+re-analysis on Dec 15 at 14:45Z with no comments. Code checks over his 90 saves since the last done row (57
+credentials, 86 of them the ASE title saves of Nov 11): no rename collision, no issuer spelled two ways, no sibling
+issuer difference; 34 are keyed by titles those saves merged away, 14 share a course with another ASE credential, 3
+carry no CPL type. Nothing needs his word. The done row is live (cohort `exhibit-reanalysis-s821n@bot`, receipt
+`kb/receipts/exhibit_reanalysis_done_2026-12-16_s821n.json`). Jev's run 49744211263 succeeded on `main`; its artifact
+could not be downloaded from the session (the artifact host answered 403), so the findings file's `jev` block waits.
+**Step 10, not run:** the permission check stopped the command that fetched the seven issuers' catalog pages
+(EC-Council, GIAC, IAPP, Anthropic, OpenAI, Amazon Web Services, IBM). It was not routed around; no issuer was read.
+
+**Hunt rows** (`kb/reference/area_hunt_seeds.json`, 226 rows after this firing):
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-capture-waves-unlanded-s821n` (new) | 129 captured entries on four wave branches, none on `main`; the census cannot count them | Sky (Programs) | Dec 17 |
+| `hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n` (new) | Jev's answers for the Dec 15 re-analysis are in an artifact the session cannot download | The CPL queue | Dec 17 |
+| `hunt-courses-foothill-404-pages` (updated) | the same 20 answered 404 again (APPT 190, APSM 132, DANC 002A) | The CPL queue | Dec 23 |
+| `hunt-courses-reread-repeats-loaded-read` (updated) | four colleges passed over by hand before Foothill | Sky (Courses) | Dec 22 |
+| `hunt-credentials-watch-not-run-since-nov-15` (updated) | step 10 stopped by the permission check; same slice next | The CPL queue | Dec 17 |
+
+**Not worked, and where it sits.** 170 hunt rows carried a recheck date of Dec 16 or earlier at the start (42 in
+courses); this firing worked the five above. The handoff's priorities 2, 3 and 5 keep their lane NEXT lines.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end, each low-risk and
+ready, for the merge workflow: #4907 (Foothill's load, live) and this section's PR. Branches:
+`claude/slo-foothill-s821n`, `claude/exhibit-reanalysis-2026-12-16-s821n` (merged), `claude/relaxed-pasteur-ufi4cr`.
+Memory rows: `m-foothill-new-only-outline-load-s821n`, `m-exhibit-reanalysis-dec15-request-done-s821n`. The queue lock
+is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; one outline reread due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 07:12-07:45 UTC. Collected: 106/0 rows; outline rows 106. Substantive PRs merged: 1 (#4908; #4907 ready, low-risk). Waiting on COBIx: none. Hunt rows added: 2 (3 updated).
