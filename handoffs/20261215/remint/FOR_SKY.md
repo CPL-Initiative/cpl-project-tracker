@@ -1,0 +1,65 @@
+# FOR_SKY: content remint, batch 1 dry run (COBIx, Dec 15, 2026)
+
+Sam asked (Dec 15, 4:17-4:22 PM PT) for a remint of every M-ID with enough description, SLO and objective samples, strongest batch first, built together with Sky, and every determination must carry its evidence per source as part of its confidence. Full plan and numbers: PLAN.md beside this file. This spec starts the **dry run only** (no apply, no id change, no live write). One PR, draft until green.
+
+## Build on, don't fork
+- kb/_mid_mapped_readiness.py: load_eligibility, eligible_rows (credit, no C-ID/CCN carrier, pattern folds via cmp.load_members), voice/districts, Sims.
+- kb/_mid_outcomes_compare.py: outcome_rows_from_files, build_courses, Space, LINK, MIN_LEX, MIN_LINES, district guard, title/description second signals.
+- kb/_mapped_remint.py: Allocator use, V-gate pattern, rehearsal, report shape; kb/_card_descriptions.carry(); kb/_build_remint_blast_radius.py.
+- Courses rescore patch (handoffs/20261215/remint/rescore_patch/): _load_receipts / _apply_receipts and the ai-checked state. Reuse its receipt readers (kb/coci_curation.json, kb/ccr_seed_confirm_out/*/*.json, kb/status/subject_decisions.json, kb/ccr_procedures.json, kb/mapped_remint_out/*/plan.json).
+
+## New: kb/_content_remint.py (stdlib only)
+python3 kb/_content_remint.py --batch 1 --dry-run   (default; --apply does not exist in this PR)
+python3 kb/_content_remint.py --check               (CI: committed outputs current)
+
+Inputs: the files above plus kb/reference/top_categories.json, cip_crosswalk_data.js / kb/reference/topcip_2021_crosswalk.xlsx, kb/reference/mapped_mids.json, kb/status/mapped_remint_readiness.json, newest kb/status/mid_outcomes_compare_*.json(.gz), program records under kb/program_requirements_college/<slug>/records/ (PLOs) with kb/_build_program_course_graph.py for course-in-program.
+
+Batch 1 = the 443 ids in handoffs/20261215/remint/analysis/batch1.json, re-derived by the script from the rule (not read from the list): Strong tier (5+ colleges by eligible members; outline text = compare "enough text" from 5+ districts and 50%+ of eligible members; descriptions of 60+ chars, not the legacy marker, on 80%+), minus DANC / TOP 1001.00 / 1008.00, minus groups with any member whose local subject is KIN, ART or CHICANO (pending rulings). A test pins the count at 443 on the inputs at 50263e0154's data, and the script prints the diff if inputs moved.
+
+### Evidence block (Sam, Dec 15, 4:22 PM PT): required on every row
+For each M-ID and, for a proposed split, each part:
+evidence = {
+  counts: {members, eligible, colleges, districts, with_description, with_slo, with_objectives, with_all_three, with_outline_text, in_programs, with_plo},
+  sources: {
+    description:  {score, pairs, independent_pairs, receipt},     # cosine of TF-IDF stems on member descriptions (same Space as the compare), mean over independent (cross-district) pairs
+    slo:          {score, pairs, independent_pairs, receipt},     # SLO statements only (split build_courses by kind; today it blends kinds)
+    objective:    {score, pairs, independent_pairs, receipt},     # objectives only
+    title_code:   {score, receipt},                               # title stem overlap and course-number pattern/level agreement (the compare's level reader)
+    top_cip:      {score, modal_top, modal_cip, share, receipt},  # share of members on the modal TOP; CIP via the crosswalk
+    units_hours:  {score, range, share_within_1_unit, receipt},
+    program_outcomes: {score|null, programs, receipt},            # PLO similarity where members sit in programs; null with its count when none
+    human_ruling: {state: "human"|"none", rulings: [{by_role, at, file, line_or_id}]}
+  },
+  confidence: {value, composed_from: [...], credit_weight_ai: 0.75, rule: "human=1.0; ai-checked with receipt and passed check=credit_weight_ai; neither=0"}
+}
+- A receipt is {file, line or record id, commit}; every score must point to one. A source with no members is null with its count, never 0.
+- Each source sub-score also carries its own state: human / ai_checked (receipt and a passed check: the source cleared its own check, e.g. 2+ independent pairs and the district guard) / unchecked.
+- Composition (Sam's Courses rule, Dec 15, 3:52 PM PT): confidence = 100 x sum(w_s x credit_s x score_s) / sum(w_s over sources with data); credit_s = 1.0 for human, credit_weight_ai for ai_checked, 0 for unchecked. A human ruling on the grouping itself sets confidence 100 for that determination. Starting weights (parameters, in the output): slo 0.25, objective 0.20, description 0.20, title_code 0.10, top_cip 0.10, units_hours 0.05, program_outcomes 0.10. credit_weight_ai stays a CLI parameter until Sam rules (default 0.75, the Courses recommendation).
+- Public pages: role words only in by_role (Sam's names rule); no person's name in evidence.
+
+### Determination per group (dry run only)
+A confirm+pin (ready, compare Confirmed) | B ready, compare reads split -> evidence, hold | C split proposal strong/partial -> rehearse the split with the Allocator (ids allocated in the rehearsal only), each member in exactly one part | D limited split -> evidence, review queue | E held, outcomes confirm -> evidence, re-read. Pinned ids are never unpinned in this run; drift (ready not pinned / pinned not ready) is listed per group.
+Proposed apply rule shown as a column, not applied: a C split applies only when each part holds outline text from 2+ districts AND description or title_code separates the same way at partial+ AND confidence >= 85 (Sam's Decision 2, pending).
+
+### Outputs
+- kb/content_remint_out/<date>/plan.json (per group: action, parts, evidence, confidence, apply_rule_pass, pin drift), report.md (counts by action, the 20 largest, every C with its parts), split_rehearsal.json, review_queue.json (B, D, E in groups of 6 by student reach, the compare's exhibit reach).
+- kb/status/remint_evidence.json: the evidence block per M-ID, read by the course card.
+- No alias map, no forwarding, no catalog write in this PR.
+
+### Course card
+The Courses card detail (commons_front.js / Courses page) shows an "Evidence" panel per M-ID read from kb/status/remint_evidence.json: one line per source with its score, state (human / AI-checked / unchecked), member count and a link to the receipt, then the composed confidence. Plain words; Commons Clarity reviews the wording.
+
+### Tests
+- tests/content_remint_test.py: (1) every plan row and every split part has an evidence block with all eight source keys and counts, and every non-null score has a receipt; (2) confidence recomputes exactly from sources, weights and credit_weight_ai; (3) a human ruling sets 100 and an unchecked source adds 0; (4) no C-ID/CCN carrier, noncredit (N/E) or pattern-folded course is counted; crnc_mirrors untouched; (5) split conservation: each eligible member in exactly one part; (6) district guard: one district never makes a split strong; (7) D rows never carry apply_rule_pass true; (8) batch rule reproduces 443 on the pinned inputs; (9) --check fails on stale outputs; (10) carve-outs: no DANC/1001.00/1008.00 and no KIN/ART/CHICANO member groups.
+- tests/course_card_evidence.test.js: the card renders the Evidence panel for a remint row, and fails if any row in remint_evidence.json lacks its evidence block or a source line (Sam, 4:22 PM: no remint row ships without its evidence).
+
+### Receipts and undo (for the later apply PR, designed now)
+Apply = re-keys only (ids stable for confirms; splits via Allocator, alias map + forwarding in kb/mid_forwarding.csv as the mapped remint did); receipt kb/receipts/content_remint_<date>.json with before-values; undo = one flag (content_remint_b1) reverses pins, alias rows and forwarding; card descriptions follow kb/_card_descriptions.carry(). Apply is high-risk: COBIx verdict required.
+
+### Before the scored run
+Refresh committed outline reads so the 1,672 outlines not in pairs (mapped_remint_readiness.json) have vectors, or take the compare's links; report how many batch-1 members still lack a committed read.
+
+### Wiring
+Add the evidence rebuild to Refresh everything and to the workflow chain after MID outcomes compare (workflow_run), check-only; no apply from a workflow. Not a nightly-queue job.
+
+Ready line: take the PR out of draft when green; COBIx reviews the dry run's numbers.
