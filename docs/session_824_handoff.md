@@ -12,6 +12,17 @@ Connect rulings 1 and 4 on the Interconnectivity card, rebuilt College Activity 
 merged credentials a school was labeling, and filed Sam's five-star ruling. This is a **FULL** Rule 9 checkpoint, run
 at the context WARN line (71,000 tokens).
 
+## After this handoff was written (read first)
+
+- **Memory rows are saved.** 11 rows live in `cpl_memory` (the 10 drafted plus `r-stars-cut-scores-team-only-sam-2026-12-16`), each with its create log row, verified by a live SELECT at 2026-12-16 23:30Z.
+- **Merged since:** #4955 (issuer receipts), #4957 (goal stars on College Activity).
+- **Open and not named below:** #4958 (Credentials card rulings; it commits `kb/status/commons.json`, so a conflict with main is possible), #4959 (table headers, head cd22b912: first click high to low, one-line cells with the full text on hover, 2px gentle-gray right border as the resize cue; the worker's report is a comment on the PR; not yet checked in a browser, `npm run a11y` not run).
+- **Runner-only test failures:** shards 3 and 5 fail on #4950 and #4956 (`priority_order_of_operations`, `innovation_showcase_pages`, `library_team_library`, `public_library`) and pass locally; COBIx was asked on #4956. #4950 needs one re-run of failed jobs on run 49925786883.
+- **Sam's star rulings (Dec 16), the next build:** cut scores approved, with floors ("yes, add floors"). Star three: 25% or more of eligible units transcribed. Star four: credit offered through any four of five doors (CLEP 20+ exams; journeyworker card or license 3+; noncredit, adult school or high school 5+; industry certifications 25+; apprenticeship 10+), AP and IB left out. Star five: star four plus credit transcribed through two or more doors, at least 100 units. **Team only:** the five stars show only on the team College Activity table; hold the My College "N stars: one of M colleges" line and the public top-ten. **He also asked for** "a separate table to the cobi dash that explains the current star calcs and the college stars": one table of the five stars (what each takes, its cut score, how many colleges earn it today) and each college's stars. Rerun the door counts first (the S823 counts used easier door bars and a title word match for journeyworker credit, which needs a curated flag).
+- **Table headers, still to convert** to the approved format: College Activity and the tables in `commons_data.js`, `commons_gather.js`, `commons_list.js`, `commons_subjects.js`, `cpl_funding.js`, `cpl_stories.js`, `raci.js`, `fact-sheet/factsheet_dash.js`.
+- **Vault:** samueltlee/CPLBrain#1041 merged (session note and braindump); the wiki touch for the star system is owed.
+- **No watches held:** every PR subscription was dropped. Worktrees left: `/home/user/ca-wt`, `cc-wt`, `ch-wt`, `th-wt`, `g2-wt`.
+
 Spend: not available; 2026-12-16T22:00Z to 2026-12-16T23:45Z. (The start time is approximate.)
 
 **Refreshed:** the lint (0, and `--apply`), the lanes (1: `map-custom-reports`, `commons` and `cer-procedures`, the last
