@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T14:39:20Z",
+ "written_at": "2026-12-16T16:10:00Z",
  "rows": [
   {
    "key": "requirements",
@@ -270,6 +270,8 @@
     "needs_repair": 516,
     "not_ready": 0,
     "cap": 0.79,
+    "at_90": null,
+    "receipt_credit": null,
     "kept_not_counted": {
      "merged": 2816,
      "inactive": 1123,
@@ -352,7 +354,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-15T23:44:51Z",
+    "at": "2026-12-16T00:11:03Z",
     "every_hours": null
    },
    "facts": {
