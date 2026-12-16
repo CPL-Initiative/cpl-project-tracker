@@ -17,6 +17,7 @@ Run: python3 tests/credential_catalog_issuer_key_test.py
 """
 import json
 import os
+import re
 import sys
 import unittest
 
@@ -216,11 +217,20 @@ class RetiredKeys(unittest.TestCase):
 
     def test_retired_file(self):
         ret = load("kb/credentials_retired.json")
-        self.assertEqual(len(ret), 37)
         by_day = {}
         for v in ret.values():
             by_day[v["retired_on"]] = by_day.get(v["retired_on"], 0) + 1
-        self.assertEqual(by_day, {"2026-12-02": 23, "2026-12-11": 9, "2026-12-16": 5})
+        hand = {"2026-12-02": 23, "2026-12-11": 9, "2026-12-16": 5}
+        self.assertEqual({d: n for d, n in by_day.items() if d in hand}, hand)
+        # A later day is a pair re-point's own retire (S821: the apply retires each canonical it empties,
+        # kb/exhibit_repoint.py retire_emptied): its reason names the receipt folder, and the folder's undo holds it.
+        for t, v in ret.items():
+            if v["retired_on"] in hand:
+                continue
+            m = re.search(r"receipt (kb/cred_rename_out/[\w-]+)", v["reason"])
+            self.assertTrue(m, "%r was retired on %s by no pair re-point receipt" % (t, v["retired_on"]))
+            undo = load(m.group(1) + "/pair_undo.json")
+            self.assertIn(t, undo.get("credentials_retired") or {}, t)
         creds = load("kb/credentials.json")
         # A retired key stays out of the reference unless a ruled rename since made it a title again (S776 moved
         # "Automotive Maintenance & Light Repair" onto "Automotive Maintenance and Light Repair"): then some earlier
@@ -231,7 +241,6 @@ class RetiredKeys(unittest.TestCase):
         for t, v in ret.items():
             if t in creds:
                 self.assertIn(t, renamed_onto, "%r is live again and no rename names it" % t)
-            self.assertIn(v["retired_on"], ("2026-12-02", "2026-12-11", "2026-12-16"))
             self.assertTrue(v["records"])
         reviewed = sum(1 for v in ret.values() if v["retired_on"] == "2026-12-02" and "map@rccd.edu" in json.dumps(v["records"]))
         self.assertEqual(reviewed, 16)

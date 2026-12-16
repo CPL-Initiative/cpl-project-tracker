@@ -247,6 +247,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add kb/credentials.json \
+                  kb/credentials_retired.json \
+                  kb/unclassified_fold/retires.json \
                   kb/unified_titles.json \
                   kb/coci_articulations.json \
                   kb/cred_rename_out/ \
