@@ -257,7 +257,8 @@ try:
           and rs["not_in_catalog_round"]["set_aside"] == {"D": 1},
           "letter B stays in the gap with its flag; the round counts each apart")
     check(sa["ruling"] == B.SET_ASIDE_RULING == "r-set-aside-not-in-catalog-ad-sam-2026-12-09" and sa["amends"] == B.NOT_IN_CATALOG_RULING
-          and sa["words"] == "set aside, college to confirm" and tuple(sa["letters"]) == B.SET_ASIDE_LETTERS == ("A", "D"),
+          and sa["words"] == "set aside, college to confirm" and tuple(sa["letters"]) == B.SET_ASIDE_LETTERS == ("A", "D", "E")
+          and sa["duplicate_in_coci"] == 0 and sa["not_in_catalog"] == sa["programs"],
           "the block names Sam's ruling, the one it amends, its words and its letters")
     check(rs["universe"] == rs["passing"] + rs["gap"] + rs["collected_with_gaps"]["programs"] + rs["discontinued"]["programs"]
           + sa["programs"], "universe = passing + gap + collected with gaps + discontinued + set aside")

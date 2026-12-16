@@ -1,7 +1,7 @@
 // The Commons ETAs as a burndown (COBIx's audit of Dec 15, 2026, handoffs/20261215/sidebar-eta-audit.md; S812).
 //
 // WHAT THIS GUARDS (each a way a date would mislead):
-//   (E1) ⭐ the tail switch is on in commons_program_records.js, the same as kb/_catalog_coverage.py, and it matches the
+//   (E1) ⭐ the tail switch is off (the owner, 2026-12-15: progress counts against offered programs) in commons_program_records.js, the same as kb/_catalog_coverage.py, and it matches the
 //        committed headline: the last day's tail is the census's gap (active, less set aside, less collected), so the
 //        Collect figure reads 0 left and its date is that day. #4804 changed only the comment, and nothing caught it;
 //   (E2) ⭐ replaying the committed headline, commons_history.json outcomes and the Curate pairs day by day, no date moves
@@ -28,15 +28,16 @@ const dstr = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
 
 /* ── (E1) the switch ── */
 const py = fs.readFileSync("kb/_catalog_coverage.py", "utf8").match(/^TAIL_SET_ASIDE\s*=\s*(True|False)\s*$/m);
-check("(E1) ⭐ the switch is on in commons_program_records.js", PRG.TAIL_SET_ASIDE === true, PRG.TAIL_SET_ASIDE);
+/* Off since the owner's ruling of 2026-12-15 (progress counts against offered programs): the tail stays in the target. */
+check("(E1) ⭐ the switch is off in commons_program_records.js", PRG.TAIL_SET_ASIDE === false, PRG.TAIL_SET_ASIDE);
 check("(E1) ⭐ kb/_catalog_coverage.py carries the same switch", py && (py[1] === "True") === PRG.TAIL_SET_ASIDE, py && py[1]);
 const PR = J("kb/status/program-requirements.json"), H = PR.headline, last = H[H.length - 1];
 const R = PRG.compute(PR);
 if (typeof last.tail === "number" && last.tail > 0) {
   const gap = last.active - (last.set_aside || 0) - (last.complete + (last.gaps_noted || 0));
-  check("(E1) ⭐ the committed last day's tail is the census gap the switch sets aside", last.tail === Math.max(0, gap), last.tail + " vs " + gap);
-  check("(E1) ⭐ with the switch on, the Collect figure reads 0 left on that day, and the date is that day",
-    R.tail === last.tail && R.left === 0 && R.doneN === dnum(last.day), JSON.stringify({ tail: R.tail, left: R.left, doneN: R.doneN && dstr(R.doneN) }));
+  check("(E1) ⭐ the committed last day's tail is the census gap", last.tail === Math.max(0, gap), last.tail + " vs " + gap);
+  check("(E1) ⭐ with the switch off, the tail is what is left to collect: the offered programs less those collected",
+    R.tail === 0 && R.left === last.tail && R.target === last.active - (last.set_aside || 0), JSON.stringify({ tail: R.tail, left: R.left, target: R.target, doneN: R.doneN && dstr(R.doneN) }));
 } else {
   check("(E1) the committed last day carries no tail, and the switch then changes nothing", R.tail === 0, R.tail);
 }

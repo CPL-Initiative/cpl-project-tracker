@@ -116,9 +116,9 @@
     lines.push(["Where", ppm ? ppm.host : state === "held" ? "Not recorded: the database count holds whether a source is on record, never its address" : state === "none" ? "None found" : "Not known"]);
     lines.push(["Platform", ppm ? "Program Pathways Mapper" : state === "held" ? NOT : state === "none" ? "None found" : "Not known"]);
     lines.push(["Maps we hold", held ? H.fmt(held) + (held === 1 ? " term-by-term map" : " term-by-term maps") + ", committed" : "None"]);
-    lines.push(["Against Active programs", held
-      ? H.fmt(onr) + " of the " + H.fmt(held) + " name a program in the college's committed program records" + (act != null ? ", of " + H.fmt(act) + " Active programs (" + H.liveWords(M) + ")" : "")
-      : "None held, so none to line up" + (act != null ? " with its " + H.fmt(act) + " Active programs (" + H.liveWords(M) + ")" : "")]);
+    lines.push(["Against programs active in COCI", held
+      ? H.fmt(onr) + " of the " + H.fmt(held) + " name a program in the college's committed program records" + (act != null ? ", of " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")
+      : "None held, so none to line up" + (act != null ? " with its " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")]);
     var note = ppm && reg === "none" ? "The member list and the registry's check disagree: the list names a mapper, and the registry's reader found none." : null;
     return { state: state, lines: lines, note: note,
       src: "The program source registry (database count); the Program Pathways Mapper member list copied from programmapper.org/ppm-schools on Oct 21, 2026 ("
@@ -144,7 +144,7 @@
     var act = activeOf(H, M, c), cx = top.coci || {};
     R.push({ key: "coci", label: "COCI (the Chancellor's Office Curriculum Inventory)", system: "COCI",
       read: "Read through an export: the committed COCI course and program extracts" + (cx.workflow ? ", loaded by the " + cx.workflow + " workflow" : "")
-        + (act != null ? "; the " + H.fmt(act) + " Active programs here come from it (" + H.liveWords(M) + ")" : "") });
+        + (act != null ? "; the " + H.fmt(act) + " programs active in COCI here come from it (" + H.liveWords(M) + ")" : "") });
     return R;
   }
   var INTEGRATION_WORDS = { none_known: "None known", ask: "Ask the MAP team's curriculum system lead to confirm", live: "Connected", planned: "Planned" };

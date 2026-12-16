@@ -158,7 +158,7 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
     LM.left > 0 && lp.job && of(txt(lp.job)) === of(lp.sub) && of(lp.sub) === LM.left.toLocaleString("en-US") + "/" + LM.target.toLocaleString("en-US") && lp.target === LM.target.toLocaleString("en-US"),
     txt(lp.job) + " | " + lp.sub + " | target " + lp.target);
   /* The target is the Active programs less the census's set-aside (#4478); with none on the headline yet it is all 20,282. */
-  check("(G6) the job never counts against all Active programs once programs are set aside", !(lastDay.set_aside > 0) || (!!lp.job && !/20,282/.test(txt(lp.job))), txt(lp.job));
+  check("(G6) the job never counts against all programs active in COCI once programs are set aside", !(lastDay.set_aside > 0) || (!!lp.job && !/20,282/.test(txt(lp.job))), txt(lp.job));
   /* Sam, 2026-12-07, 11:13 AM PT (relayed by COBIx on #4313): a job under "COBI is working on" keeps its Prompt Bot so he
      can nudge the owning area bot, and the numbering still covers only his own jobs. */
   const progCobi = x.d.querySelector('#cmf-cobi-list > li[data-job="programs"]');
@@ -167,7 +167,7 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
     progCobi.querySelector(".cmf-cobi-pick").click(); await settle();
     const note = x.d.getElementById("cmf-note");
     check("(G6) ⭐ under COBI is working on, the Programs job keeps a Prompt Bot that nudges its area bot",
-      !!note && progCobi.contains(note) && /sweep: Active programs not collected yet/.test(txt(note)) && (!bot || txt(note).indexOf("COBI " + bot.area + " bot") === 0),
+      !!note && progCobi.contains(note) && /sweep: Offered programs not collected yet/.test(txt(note)) && (!bot || txt(note).indexOf("COBI " + bot.area + " bot") === 0),
       txt(note).slice(0, 120));
     check("(G6) the Prompt Bot numbering still covers only Sam's own jobs", x.d.querySelectorAll("#cmf-jobs-rail button").length === DLX.JOBS.items.length
       && DLX.JOBS.items.every((it) => it.key !== "programs"));

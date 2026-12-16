@@ -128,7 +128,7 @@ const tick = (w) => new Promise((r) => w.setTimeout(r, 0));
   // "2,530" is the retired fixed estimate (EST_DAILY.soonest). It is matched as a whole figure: on 2026-12-07 the live SLO
   // count read 42,530, the bare pattern matched inside it, and main went red (S776n).
   check("(5) ⭐ the fixed SLO estimate is gone once both weeks are measured", B.outMeasured.soonest && B.outMeasured.latest && !/fixed estimate|(?:^|[^0-9,])2,530(?![0-9])|courses a night, from reading/.test(txt(root)), txt(root).match(/.{60}fixed estimate.{60}/));
-  check("(5) no page text says the date comes from complete alone", !/(daily count of|baseline from the daily count of) Active programs complete|7-day complete ÷ 7/.test(txt(root)));
+  check("(5) no page text says the date comes from complete alone", !/(daily count of|baseline from the daily count of) programs active in COCI complete|7-day complete ÷ 7/.test(txt(root)));
 
   let fail = 0;
   results.forEach(([n, ok, info]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || info === undefined ? "" : "\n       " + JSON.stringify(info))); if (!ok) fail++; });

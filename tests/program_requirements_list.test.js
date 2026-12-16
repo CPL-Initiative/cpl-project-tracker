@@ -101,9 +101,9 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
     && sel && sel.id === "prh-tab-list" && t.S.view === "list", sel && sel.id);
   check("(1) the engine and COCI's list load through CPL_TABS.loadScript", t.calls.indexOf("commons_list.js") >= 0
     && t.calls.indexOf("coci_programs_data.js") >= 0 && !!t.w.CPL_COMMONS_LIST);
-  check("(1) the List word counts the active programs from the live read", /List\s*5$/.test(txt(sel)), txt(sel));
+  check("(1) the List word counts the programs active in COCI from the live read", /List\s*5$/.test(txt(sel)), txt(sel));
   let got = rows(t.d).map((r) => txt(cell(t.d, r, "Program")));
-  check("(2) ⭐ one row per active program, A to Z, the inactive one left out", got.join("|") === "Accounting|Art History|English as a Second Language|Nursing|Welding Technology",
+  check("(2) ⭐ one row per program active in COCI, A to Z, the inactive one left out", got.join("|") === "Accounting|Art History|English as a Second Language|Nursing|Welding Technology",
     got.join(" | "));
   const root = t.d.getElementById("program-requirements-root");
   check("(2) the lede counts as the headline does, and names the record on an inactive program",
@@ -187,15 +187,15 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
   const u = tab({ noLive: true });
   await settle();
   check("(8) the live read failing shows COCI's short name and says so", txt(cell(u.d, rowOf(u.d, "Welding Technology"), "College")) === "L.A. VALLEY"
-    && /live read of COCI's active programs did not arrive \(coci_college_programs answered 503\)/.test(txt(u.d.getElementById("program-requirements-root"))));
+    && /live read of the programs active in COCI did not arrive \(coci_college_programs answered 503\)/.test(txt(u.d.getElementById("program-requirements-root"))));
   const v = tab({ noCoci: true });
   await settle();
   const vr = v.d.getElementById("program-requirements-root");
   check("(9) ⭐ COCI's list failing says so, and draws no table and no zero", !!vr.querySelector('[role="alert"]') && /coci_programs_data\.js did not arrive/.test(txt(vr))
-    && !vr.querySelector(".prl-table") && !/0 active programs/.test(txt(vr)), txt(vr.querySelector(".prh-list")));
+    && !vr.querySelector(".prl-table") && !/0 programs active in COCI/.test(txt(vr)), txt(vr.querySelector(".prh-list")));
   const drift = tab({ active: 6 });
   await settle();
-  check("(8) a live count that differs from the export's says so", /live table lists 6 active programs and the export 5/.test(txt(drift.d.getElementById("program-requirements-root"))));
+  check("(8) a live count that differs from the export's says so", /live table lists 6 programs active in COCI and the export 5/.test(txt(drift.d.getElementById("program-requirements-root"))));
 
   // (10) The real export: 20,282 Active control numbers on 2026-11-01, one row each.
   const real = (function () { const w0 = {}; new Function("window", COCI_REAL)(w0); return w0.CPL_COCI_PROGRAMS; })();
@@ -209,7 +209,7 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
   await settle();
   const all = x.M._listRows();
   check("(10) ⭐ the real export: one row per Active control number (the headline's universe), control numbers unique",
-    all.length === actRows.length && ctls.size === actRows.length && new RegExp(actRows.length.toLocaleString("en-US") + " active programs").test(txt(x.d.querySelector(".prl-count"))),
+    all.length === actRows.length && ctls.size === actRows.length && new RegExp(actRows.length.toLocaleString("en-US") + " programs active in COCI").test(txt(x.d.querySelector(".prl-count"))),
     all.length + " rows, " + ctls.size + " control numbers, " + actRows.length + " active");
   check("(10) the rows are built once and reused while the index stands", x.M._listRows() === all);
   const api = x.M._listApi(), L = api.state();

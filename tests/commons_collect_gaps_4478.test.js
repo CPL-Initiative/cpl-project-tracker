@@ -64,7 +64,7 @@ if (X.outlineState) {
 } else check("(A3) commons_data.js exports outlineState", false);
 
 const goals = fs.readFileSync("kb/reference/commons_card_goals.json", "utf8"), data = fs.readFileSync("commons_data.js", "utf8"), front = fs.readFileSync("commons_front.js", "utf8");
-check("(A4) the goal reads Colleges with every Active program collected", /Colleges with every Active program collected/.test(goals) && !/Catalogs read in full/.test(goals));
+check("(A4) the goal reads Colleges with every offered program collected", /Colleges with every offered program collected/.test(goals) && !/Catalogs read in full/.test(goals));
 check("(A4) Catalog websites pre-checked, never Scouted for a wave", /Catalog websites pre-checked/.test(data) && !/Scouted for a wave/.test(data + front));
 check("(A4) no typed 713 and no COCI_ONLY constant", !/\b713\b/.test(front + data) && !/COCI_ONLY/.test(fs.readFileSync("commons_program_records.js", "utf8") + front));
 const zero = D.colleges.filter((c) => c.census_gap === 0).map((c) => c.name);

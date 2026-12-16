@@ -900,8 +900,8 @@
   }
   /* The Progress view's own reads. Each fails on its own and says so in the part it
      feeds; none of them fails the tab, and none resolves to a zero.
-     COCI's active programs are read by key (S415), not counted: the headline's second number
-     is the active programs whose record passes the machine checks (Sam, 2026-10-08: "the ones
+     the programs active in COCI are read by key (S415), not counted: the headline's second number
+     is the programs active in COCI whose record passes the machine checks (Sam, 2026-10-08: "the ones
      with complete harvested ROEP data"), and 1,331 of the 15,946 records read on 2026-10-18 are
      on programs COCI does not list as active, so a count of records is not a count of them. */
   var ACTIVE_SELECT = "college,control_number";
@@ -2605,12 +2605,12 @@
       fact: function (x) { return x.procedures + " of " + x.R.length + " written"; },
       left: function (x) { return [[x.R.length - x.procedures, "college without a reading procedure", "colleges without a reading procedure", TO.noProcedure]]; } },
     /* Reads as the headline's pair (Sam, 2026-10-08): COCI's active programs and the complete
-       ones. Left: the active programs no read has reached, and every record failing a machine
+       ones. Left: the programs active in COCI no read has reached, and every record failing a machine
        check, whose fix is its college's reading procedure. */
     { id: "every", title: "Every program", needs: ["active"],
       fact: function (x) { return fmt(x.complete) + " of " + fmt(x.active) + " complete"; },
       left: function (x) {
-        return [[x.activeUnread, "active program not read yet", "active programs not read yet"],
+        return [[x.activeUnread, "program active in COCI not read yet", "programs active in COCI not read yet"],
           [x.failing, "record failing a machine check", "records failing a machine check", TO.fail]];
       } }
   ];
@@ -2692,11 +2692,11 @@
        reads the checks column). A person's confirm no longer gates her. */
     { id: "sierra", title: "Sierra and CPL Pathways", needs: ["active"],
       status: function () { return "live"; },
-      what: function (x) { return "Sierra quotes the " + fmt(x.complete) + " complete records (an active program whose record passes the machine checks); CPL Pathways draws every record, each marked."; },
+      what: function (x) { return "Sierra quotes the " + fmt(x.complete) + " complete records (a program active in COCI whose record passes the machine checks); CPL Pathways draws every record, each marked."; },
       foot: function () { return ""; },
       open: function () { return ["Open CPL Pathways", TO.pathways]; } }
   ];
-  var SOURCE = { A: "The addenda table", active: "COCI's list of active programs", B: "The display build read",
+  var SOURCE = { A: "The addenda table", active: "COCI's list of programs active in COCI", B: "The display build read",
     Q: "The queue's status file (" + QUEUE_URL + ")" };
   /* The view itself is drawn by commons_progress.js, the Commons' shared Progress module (S419;
      Sam, Open Asks Sheet 95 card 1, 2026-10-18: "Yes, and include Common Subjects in the mix").
@@ -2734,7 +2734,7 @@
     var procs = R.filter(function (r) { return r.procedure; });
     var liveA = A ? A.filter(function (a) { return LIVE_ADDENDA.indexOf(a.status) >= 0; }) : null;
     /* Every record in the index, counted once: read, passing or failing (and on which check),
-       and, where COCI's active list was read, complete (an active program, passing). */
+       and, where COCI's active list was read, complete (a program active in COCI, passing). */
     var colleges = {}, doneCols = {}, n = { pass: 0, fail: 0, units: 0, courses: 0, added: 0, onActive: 0, complete: 0, activeFail: 0, checkedComplete: 0 };
     P.forEach(function (p) {
       colleges[p.college] = 1;
@@ -2806,24 +2806,24 @@
   /* The band's definition, drawn by the shared module: the universe, the complete ones, the bar's
      words, and the counts under it that lead to their lists. */
   var HEADLINE = {
-    label: "Every active program in the state, and how many the harvest holds complete",
+    label: "Every program active in COCI, statewide, and how many the harvest holds complete",
     needs: ["active"],
     all: { n: function (x) { return x.active; },
-      words: function (x) { return "active programs at " + x.R.length + " colleges"; },
+      words: function (x) { return "programs active in COCI at " + x.R.length + " colleges"; },
       small: "The state's program inventory (COCI), one control number each" },
     mine: { n: function (x) { return x.complete; },
-      words: "active programs harvested complete",
+      words: "programs active in COCI harvested complete",
       small: function (x) {
         return "Read from the college's catalog and passing the machine checks: every listed course placed, none added, the units add up. At " +
           x.completeColleges + (x.completeColleges === 1 ? " college." : " colleges.");
       },
       open: function (x) { return x.complete > 0 ? ["Open the " + fmt(x.complete) + " complete", TO.complete] : null; } },
-    barLabel: function (x) { return fmt(x.complete) + " of " + fmt(x.active) + " active programs complete"; },
+    barLabel: function (x) { return fmt(x.complete) + " of " + fmt(x.active) + " programs active in COCI complete"; },
     within: function (x) {
       if (!(x.read > 0)) return null;
       return [{ n: x.read, words: " records read at " + x.readColleges + (x.readColleges === 1 ? " college" : " colleges") },
         x.failing > 0 ? { go: [fmt(x.failing) + (x.failing === 1 ? " fails" : " fail") + " a machine check", TO.fail] } : null,
-        x.activeUnread != null ? { n: x.activeUnread, words: " active " + (x.activeUnread === 1 ? "program" : "programs") + " not read yet" } : null];
+        x.activeUnread != null ? { n: x.activeUnread, words: " " + (x.activeUnread === 1 ? "program" : "programs") + " active in COCI not read yet" } : null];
     }
   };
 
@@ -2844,11 +2844,11 @@
   var WHOLE = [
     { id: "links", title: "Links", note: "Each college's catalog, course outline system and program map, found or settled",
       halves: [["catalog", "catalogs"], ["cms", "outline systems"], ["ppm", "program maps"]], open: ["Open the colleges", TO.colleges] },
-    { id: "roep", title: "Program data", note: "Active programs with their requirements read, or a gap the read filed", open: ["Open the records", TO.records] },
-    { id: "coci", title: "COCI comparison", note: "Active programs whose catalog list was compared with COCI's", open: ["Open the records", TO.records] },
-    { id: "outcomes", title: "SLOs and PLOs", note: "Course SLOs read, of the courses on active programs; programs read for their PLOs",
+    { id: "roep", title: "Program data", note: "Programs active in COCI with their requirements read, or a gap the read filed", open: ["Open the records", TO.records] },
+    { id: "coci", title: "COCI comparison", note: "Programs active in COCI whose catalog list was compared with COCI's", open: ["Open the records", TO.records] },
+    { id: "outcomes", title: "SLOs and PLOs", note: "Course SLOs read, of the courses on programs active in COCI; programs read for their PLOs",
       halves: [["slo", "course SLOs"], ["plo", "program PLOs"]], open: ["Open the records", TO.records] },
-    { id: "careers", title: "Career data", note: "Active programs read for the careers their catalog names", open: ["Open the records", TO.records] }
+    { id: "careers", title: "Career data", note: "Programs active in COCI read for the careers their catalog names", open: ["Open the records", TO.records] }
   ];
   function wholeFacts(x) { return CP.wholeFacts(WHOLE, x.Q && x.Q.harvest); }
 
@@ -2867,10 +2867,10 @@
   /* ── the opened page (S558): the CPL Commons mock's shape, drawn by commons_page.js ──
      Sam locked the mock on 2026-11-02 (S552); its opened page is the pattern for every reference: the progress line
      over one denominator, Needs attention with an action each, three questions with every count over that same
-     denominator. Here the denominator is COCI's active program, the headline's own unit (complete: an active program
+     denominator. Here the denominator is COCI's program active in COCI, the headline's own unit (complete: a program active in COCI
      whose record passes the three machine checks, Sheet 95 card 2). A program carries requirements, not a name or a
      credit, so the questions fit a program: where it is read from, what it requires, whether it matches the state's
-     record. Every figure is counted over the active programs from the reads the dash already holds (progressContext
+     record. Every figure is counted over the programs active in COCI from the reads the dash already holds (progressContext
      and COCI's active keys), so the two cannot disagree; the dash stays one word away, under Details. */
   function activeCounts(x) {
     var K = state.progress && state.progress.activeKeys;
@@ -2905,11 +2905,11 @@
     var items = [
       /* Over the page's denominator, as the Commons card counts it (S560): an active program whose record fails. */
       x.failingActive != null
-        ? { n: x.failingActive, words: plural(x.failingActive, "active program whose record fails a machine check; the fix goes to its college's reading procedure.",
-          "active programs whose record fails a machine check; the fix goes to each college's reading procedure."), action: { words: "Open them", go: go(TO.fail) } }
+        ? { n: x.failingActive, words: plural(x.failingActive, "program active in COCI whose record fails a machine check; the fix goes to its college's reading procedure.",
+          "programs active in COCI whose record fails a machine check; the fix goes to each college's reading procedure."), action: { words: "Open them", go: go(TO.fail) } }
         : { n: x.failing, words: plural(x.failing, "record fails a machine check; the fix goes to its college's reading procedure.",
           "records fail a machine check; the fix goes to each college's reading procedure."), action: { words: "Open them", go: go(TO.fail) } },
-      { n: x.activeUnread, words: plural(x.activeUnread, "active program no read has reached yet.", "active programs no read has reached yet.") },
+      { n: x.activeUnread, words: plural(x.activeUnread, "program active in COCI no read has reached yet.", "programs active in COCI no read has reached yet.") },
       { n: R.length - x.withUrl, words: plural(R.length - x.withUrl, "college needs a catalog address.", "colleges need a catalog address."),
         action: { words: "Open them", go: go(TO.noAddress) } },
       { n: R.length - x.procedures, words: plural(R.length - x.procedures, "college has no reading procedure yet.", "colleges have no reading procedure yet."),
@@ -2929,12 +2929,12 @@
     return {
       label: "Common Programs", prefix: "pr-pg-", reading: false,
       status: open.length ? "Needs you" : "In progress",
-      lede: "CPL Pathways: each active program's requirements, read from its college's own catalog, so a learner can see which courses CPL clears.",
+      lede: "CPL Pathways: the requirements of each program active in COCI, read from its college's own catalog, so a learner can see which courses CPL clears.",
       read: state.progress && state.progress.readAt ? "Figures read " + dayOf(state.progress.readAt) + "." : "",
       links: [x.procedures ? { words: "How it is kept: " + fmt(x.procedures) + " reading procedures", go: go(TO.procedures) } : null,
         { words: "Open CPL Pathways", href: TO.pathways.href },
         sheet ? { words: "Decision record", href: sheet.link } : null].filter(Boolean),
-      progress: { n: x.complete, of: x.active, short: "complete", words: "active programs harvested complete",
+      progress: { n: x.complete, of: x.active, short: "complete", words: "programs active in COCI harvested complete",
         recently: [recently, within].filter(Boolean).join(" "),
         calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on a ruling." : fmt(open.length) + " decisions wait on a ruling.")
           : "No decisions wait on a ruling.") : "",
@@ -2949,7 +2949,7 @@
         { q: "Does it match the state's record?", rows: [r("Every course COCI lists placed", "listed"),
           { label: "Complete: passes all three checks, so Sierra quotes it", n: x.complete, go: go(TO.complete) }] }
       ],
-      of: a ? x.active : null, ofWords: "active programs in COCI",
+      of: a ? x.active : null, ofWords: "programs active in COCI",
       foot: "The records are staging: read by machine, checked by the reading procedures. This page reads the harvest live; the CPL Commons card counts the records committed at the last checkpoint, so between checkpoints this page runs ahead of it."
     };
   }
@@ -3480,7 +3480,7 @@
       out.push(row);
     });
     /* A record on a program COCI does not list as active is a row of its own, shown only by its filter (S574: Program
-       records listed them; the List's universe stays COCI's active programs). Its words are the catalog's. */
+       records listed them; the List's universe stays the programs active in COCI). Its words are the catalog's. */
     var off = 0;
     P.forEach(function (p) {
       var ctl = String(p.control_number || "");
@@ -3535,13 +3535,13 @@
     }
     var c = m.counts, G = state.progress || {}, D = window.CPL_COCI_PROGRAMS;
     var asOf = (/(\d{4}-\d\d-\d\d)\)?\s*$/.exec(String(D._source || "")) || [])[1] || D._built_at || "";
-    wrap.appendChild(el("p", { cls: "prh-lede", text: "Every active program in COCI, one row each: " + fmt(c[""]) + " at " + m.colleges +
+    wrap.appendChild(el("p", { cls: "prh-lede", text: "Every program active in COCI, one row each: " + fmt(c[""]) + " at " + m.colleges +
       " colleges. The harvest holds a record of " + fmt(c.read) + ", read from the college's catalog, and " + fmt(c.pass) +
       " of those pass the machine checks: every listed course placed, none added, the units add up. A program's title opens its panel: the record, its courses block by block, and Confirm and Needs a fix for a signed-in reviewer." }));
     var notes = ["Each program's title, award, CIP and TOP codes and units are COCI's" + (asOf ? ", from its " + asOf + " export" : "") + "; the records are read live."];
     if (m.off) notes.push(fmt(m.off) + (m.off === 1 ? " record is on a program" : " records are on programs") + " COCI does not list as active; the filter On a program COCI does not list as active shows them.");
-    if (!m.live) notes.push("The live read of COCI's active programs did not arrive" + (G.errors && G.errors.active ? " (" + G.errors.active + ")" : "") + ", so each college shows COCI's short name.");
-    else if (G.active != null && G.active !== c[""]) notes.push("COCI's live table lists " + fmt(G.active) + " active programs and the export " + fmt(c[""]) + "; they agree again once kb/_build_coci_programs.py rebuilds the export.");
+    if (!m.live) notes.push("The live read of the programs active in COCI did not arrive" + (G.errors && G.errors.active ? " (" + G.errors.active + ")" : "") + ", so each college shows COCI's short name.");
+    else if (G.active != null && G.active !== c[""]) notes.push("COCI's live table lists " + fmt(G.active) + " programs active in COCI and the export " + fmt(c[""]) + "; they agree again once kb/_build_coci_programs.py rebuilds the export.");
     wrap.appendChild(el("p", { cls: "prh-meta", text: notes.join(" ") }));
     if (!Rv0()) wrap.appendChild(signInBox());
     else if (state.review.error) wrap.appendChild(el("p", { cls: "prh-small prh-caution", role: "status",
@@ -3663,7 +3663,7 @@
   function listSpec() {
     var spec = {
       prefix: "prl-", frPrefix: "prl-fr-",
-      noun: { many: "active programs", region: "Every active program in COCI, A to Z", keyHeader: "COCI control number",
+      noun: { many: "programs active in COCI", region: "Every program active in COCI, A to Z", keyHeader: "COCI control number",
         file: "program-requirements-list", placeholder: "Program, college, control number, award, CIP or TOP code",
         findLabel: "Find in the list" },
       state: listState, rows: function () { var m = listBuild(); return m ? m.rows : []; }, cols: listCols,
