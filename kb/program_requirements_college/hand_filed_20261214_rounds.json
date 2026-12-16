@@ -13,17 +13,57 @@
  "main_checked": "e7af276c6193dab5cd59f49bbde604c906c09feb",
  "listed": 446,
  "staged": 446,
- "records": 445,
+ "records": 441,
  "at_or_over_public_line": 253,
- "below_public_line": 192,
+ "below_public_line": 188,
  "public": 246,
- "not_public": 199,
+ "not_public": 195,
  "held_from_public_by_flag": 7,
- "added": 444,
+ "added": 440,
  "replaced_failed_reads": 1,
- "with_outcomes": 289,
+ "with_outcomes": 285,
  "refused": [],
  "left_out": [
+  {
+   "slug": "city_of_san_francisco",
+   "college": "City College of San Francisco",
+   "control_number": "09178",
+   "title": "Data Journalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "confidence": 50,
+   "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=86",
+   "why": "an earlier verdict holds it: held with no record by the hand reading of S713 (its list matches a third of the state's list; kb/_program_piles_s720_ccsf.py HAND)"
+  },
+  {
+   "slug": "city_of_san_francisco",
+   "college": "City College of San Francisco",
+   "control_number": "17952",
+   "title": "Liberal Arts and Sciences Emphasis in Arts and Humanities",
+   "award": "A.A. Degree",
+   "confidence": 50,
+   "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=106",
+   "why": "an earlier verdict holds it: held with no record by the hand reading of S713 (the pages from its heading name none of the state's listed courses; kb/_program_piles_s720_ccsf.py HAND)"
+  },
+  {
+   "slug": "city_of_san_francisco",
+   "college": "City College of San Francisco",
+   "control_number": "30907",
+   "title": "High Intermediate ESL for Health Professionals",
+   "award": "Noncredit program",
+   "confidence": 50,
+   "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=165",
+   "why": "an earlier verdict holds it: named a gap in the college's own file (no_record_s713.json, noncredit_not_in_catalog: the 2026-27 catalog prints it under no heading)"
+  },
+  {
+   "slug": "city_of_san_francisco",
+   "college": "City College of San Francisco",
+   "control_number": "36386",
+   "title": "ESL Beginning Low Conversation",
+   "award": "Noncredit program",
+   "confidence": 50,
+   "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
+   "why": "an earlier verdict holds it: named a gap in the college's own file (no_record_s713.json, noncredit_not_in_catalog: the 2026-27 catalog prints it under no heading)"
+  },
   {
    "slug": "glendale_community",
    "college": "Glendale Community College",
@@ -55,23 +95,6 @@
    "college": "City College of San Francisco",
    "records": [
     {
-     "control_number": "09178",
-     "title": "Data Journalism",
-     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "confidence": 50,
-     "public": false,
-     "flags": [
-      "units_dont_add_up",
-      "list_incomplete",
-      "course_added"
-     ],
-     "why_below_80": "units check is unequal; the record does not cover every course on the state course list",
-     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=86",
-     "outcomes": 4,
-     "replaces_failed_read": false,
-     "sha256": "42489a65191459820f9334a44c30fbe9fcf20f556eb9be45cb60ebad68465ac4"
-    },
-    {
      "control_number": "16989",
      "title": "Chinese",
      "award": "A.A. Degree",
@@ -87,24 +110,6 @@
      "outcomes": 3,
      "replaces_failed_read": false,
      "sha256": "f9efc514f2ffd8acc950987f7567c3f59ba857cbf2394f6d32a75a7d11848ee9"
-    },
-    {
-     "control_number": "17952",
-     "title": "Liberal Arts and Sciences Emphasis in Arts and Humanities",
-     "award": "A.A. Degree",
-     "confidence": 50,
-     "public": false,
-     "flags": [
-      "units_dont_add_up",
-      "places_none_of_list",
-      "label_not_title_award",
-      "course_added"
-     ],
-     "why_below_80": "units check is unequal; the record places none of the courses on the state course list; the catalog label does not match the COCI title and award",
-     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=106",
-     "outcomes": 1,
-     "replaces_failed_read": false,
-     "sha256": "e46370e04b9d07d0c667a30104da8cf055a1622581b6863bd6628fbec7403d2f"
     },
     {
      "control_number": "17955",
@@ -157,41 +162,6 @@
      "sha256": "882fd8ddba661685b9fd1fe073bbb3a0dc8c05e2753280730f33cc10d5791ef8"
     },
     {
-     "control_number": "30907",
-     "title": "High Intermediate ESL for Health Professionals",
-     "award": "Noncredit program",
-     "confidence": 50,
-     "public": false,
-     "flags": [
-      "places_none_of_list",
-      "label_not_title_award",
-      "course_added"
-     ],
-     "why_below_80": "the record places none of the courses on the state course list; the catalog label does not match the COCI title and award; catalog match confidence 70 (one title contains the other (High Intermediate ESL for Health Professionals vs ESL Intermediate High))",
-     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=165",
-     "outcomes": 4,
-     "replaces_failed_read": false,
-     "sha256": "5b1e337b78d09cd3316f0be7185889473a612361018732fcb5b9bb39035b7f8f"
-    },
-    {
-     "control_number": "36386",
-     "title": "ESL Beginning Low Conversation",
-     "award": "Noncredit program",
-     "confidence": 50,
-     "public": false,
-     "flags": [
-      "units_dont_add_up",
-      "places_none_of_list",
-      "label_not_title_award",
-      "course_added"
-     ],
-     "why_below_80": "units check is unequal; the record places none of the courses on the state course list; the catalog label does not match the COCI title and award",
-     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
-     "outcomes": 4,
-     "replaces_failed_read": false,
-     "sha256": "340a843f7e01d99d0772627517962784354d1d3748a4ecb86a30adeb357ad489"
-    },
-    {
      "control_number": "36399",
      "title": "ESL Intermediate Low 5",
      "award": "Noncredit program",
@@ -225,7 +195,7 @@
      "sha256": "0902a6f9b67135cb105ca4b00708472f9f271259a219dc1c359d5e0cd589d6a3"
     }
    ],
-   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"City College of San Francisco\" -f only=09178,16989,17952,17955,22728,22731,30907,36386,36399,36979"
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"City College of San Francisco\" -f only=16989,17955,22728,22731,36399,36979"
   },
   "college_of_marin": {
    "college": "College of Marin",
@@ -3819,7 +3789,7 @@
      "source_url": "https://www.lattc.edu/academics/aos/visual-communications",
      "outcomes": 2,
      "replaces_failed_read": false,
-     "sha256": "4b4d79f2048eecc59acfc6f7e4d875985cbaf8b514eb0e45cb2f0b228874f035"
+     "sha256": "25889e0233025e3927e1e8163c7e9dfc6eae623cbaece7cd4b35dd97252e2eff"
     },
     {
      "control_number": "08498",

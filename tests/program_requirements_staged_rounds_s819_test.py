@@ -4,7 +4,7 @@
 Each section pins one failure mode of kb/_program_requirements_staged_rounds.py, on the committed batch and on
 fixtures in a scratch directory:
   1. the counts are the handoff's (446 listed, 253 at 80 or more, 193 below) and every difference is named: one
-     record the load leaves out, seven at 80 or more held by a flag;
+     record the load leaves out, four an earlier verdict holds, seven at 80 or more held by a flag;
   2. load_rows posts every filed record with its batch, confidence and public flag in checks, and skips none, so a
      load that names the keys is never refused and one filter on the batch finds or removes it;
   3. the display build shows a record only when it is public;
@@ -47,15 +47,19 @@ man = json.load(open(R.MANIFEST, encoding="utf-8"))
 recs = [(slug, r) for slug, col in man["colleges"].items() for r in col["records"]]
 check(man["listed"] == 446 and man["staged"] == 446, "the handoff lists 446 records and stages 446")
 check(man["at_or_over_public_line"] + man["below_public_line"] + len(man["left_out"]) == 446
-      and man["at_or_over_public_line"] == 253 and man["below_public_line"] == 192
-      and [(e["slug"], e["control_number"], e["confidence"]) for e in man["left_out"]]
-      == [("glendale_community", "11180", 60)],
-      "253 at 80 or more and 193 below, of which one (Glendale 11180, at 60) the load leaves out: %r"
+      and man["at_or_over_public_line"] == 253 and man["below_public_line"] == 188
+      and sorted((e["slug"], e["control_number"], e["confidence"]) for e in man["left_out"])
+      == [("city_of_san_francisco", k, 50) for k in ("09178", "17952", "30907", "36386")]
+      + [("glendale_community", "11180", 60)],
+      "253 at 80 or more and 193 below, of which five are left out (Glendale 11180 by the load's tab rule, four at "
+      "City College of San Francisco by an earlier verdict): %r"
       % {k: man[k] for k in ("at_or_over_public_line", "below_public_line")})
-check(man["records"] == 445 == len(recs) and man["added"] == 444 and man["replaced_failed_reads"] == 1
-      and not man["refused"], "445 filed: 444 added and one replacing a failed read, none refused")
-check(man["public"] == 246 and man["not_public"] == 199 and man["held_from_public_by_flag"] == 7,
-      "246 public; 199 not public, 7 of them at 80 or more and held by a flag")
+check(man["records"] == 441 == len(recs) and man["added"] == 440 and man["replaced_failed_reads"] == 1
+      and not man["refused"], "441 filed: 440 added and one replacing a failed read, none refused")
+check(man["public"] == 246 and man["not_public"] == 195 and man["held_from_public_by_flag"] == 7,
+      "246 public; 195 not public, 7 of them at 80 or more and held by a flag")
+check(all(not os.path.exists(os.path.join(R.COLLEGE_DIR, s, "records", k + ".json")) for s, k in R.HELD_EARLIER)
+      and len(R.HELD_EARLIER) == 4, "the four an earlier verdict holds are not filed")
 check(all(r["public"] == (r["confidence"] >= R.PUBLIC_AT and R.NO_SUBJECT not in r["flags"]) for _, r in recs),
       "public is confidence 80 or more with no code that lacks a subject")
 held = sorted((s, r["control_number"]) for s, r in recs if r["confidence"] >= R.PUBLIC_AT and not r["public"])
@@ -68,7 +72,10 @@ check(all(bool(r["why_below_80"]) == (r["confidence"] < R.PUBLIC_AT) for _, r in
 check(re.fullmatch(r"[a-z][a-z0-9_]*", R.BATCH) and R.BATCH != HF.BATCH and man["batch"] == R.BATCH,
       "the batch flag is bare snake_case and its own")
 check(not R.check(), "every committed record matches the manifest: %r" % R.check()[:3])
-check(len(man["colleges"]) == 18 and len({(s, r["control_number"]) for s, r in recs}) == 445,
+import _program_requirements_rescore as RS  # noqa: E402
+check(not [r for r in RS.run(write=False) if r["extracted_run"] == R.HAND_RUN],
+      "every filed record's degree arithmetic is scored by the current rule")
+check(len(man["colleges"]) == 18 and len({(s, r["control_number"]) for s, r in recs}) == 441,
       "18 colleges, no key twice")
 check(R.HAND_RUN.isdigit() and len(R.HAND_RUN) >= 6 and int(R.HAND_RUN) < 10 ** 9,
       "the hand run is numeric and sorts below every Actions run id, so a reread never picks it")
@@ -94,7 +101,7 @@ for slug, col in man["colleges"].items():
     keys = col["load"].split("only=")[-1].split(",")
     check(keys == [r["control_number"] for r in col["records"]] and ('college="%s"' % col["college"]) in col["load"]
           and "step=load" in col["load"], "%s: the load line names the college and exactly its keys" % slug)
-check(posted == 445, "load_rows posts all 445 and skips none (%d)" % posted)
+check(posted == 441, "load_rows posts all 441 and skips none (%d)" % posted)
 check(R.ROLLBACK_SQL in man["rollback"] and R.ROLLBACK_SQL in man["undo"] and R.BATCH in R.ROLLBACK_SQL
       and "checked = false" in R.ROLLBACK_SQL, "one statement on the batch flag removes the rows, unchecked rows only")
 
@@ -230,9 +237,9 @@ try:
         shutil.copy(os.path.join(R.COLLEGE_DIR, p), os.path.join(dest3, p))
     out3 = R.undo(R.MANIFEST, dest3, log=lambda s: None)
     left = [f for _, _, fs in os.walk(dest3) for f in fs]
-    check(out3 == {"deleted": 444, "restored": 1, "left": []} and left == ["35588.json"]
+    check(out3 == {"deleted": 440, "restored": 1, "left": []} and left == ["35588.json"]
           and open(os.path.join(dest3, "west_valley", "records", "35588.json"), encoding="utf-8").read()
-          == rep[0]["before_text"], "undo of the committed batch: 444 deleted, West Valley 35588 restored: %r" % out3)
+          == rep[0]["before_text"], "undo of the committed batch: 440 deleted, West Valley 35588 restored: %r" % out3)
 finally:
     shutil.rmtree(tmp)
 

@@ -34,8 +34,13 @@ PUBLIC. Confidence PUBLIC_AT (80) or more is public: the display build shows it 
 record. Below it the record loads with public false: in the table, counted as collected with its gap named, and left
 out of the display (kb/_build_roep_display.py college_records) until a person confirms it.
 
-TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed. Both
-are the rules #4892 set for its batch, so the two batches read alike:
+AN EARLIER VERDICT. HELD_EARLIER names four City College of San Francisco programs an earlier reading holds with no
+record; they are left out the same way, for a person to rule.
+
+THREE THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed. The
+first two are the rules #4892 set for its batch, so the two batches read alike:
+  rescore             a degree total the standing rescore reads differently (kb/_program_requirements_rescore.py)
+                      takes that reading, as the rescore's own run would write it.
   bare alternatives   an alternative staged as a bare code ("MATH 1AH") is written as the record shape's object
                       ({"code", "units": null, "units_max": null}), the scorer's own reading of a bare code. The
                       display build reads objects only.
@@ -75,6 +80,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _program_requirements_hand_filed as H   # noqa: E402  (the first batch: the public line and the record digest)
+import _program_requirements_rescore as RS     # noqa: E402  (the standing rescore of a degree total)
 
 COLLEGE_DIR = H.COLLEGE_DIR
 PUBLIC_AT = H.PUBLIC_AT
@@ -92,6 +98,19 @@ EXTRA = ("closed_list", "confidence_note")
 NO_SUBJECT = "course_code_without_subject"
 # The one record that is not a plain add (FOR_SKY.md, "Main checked"): main's file is a failed read.
 REPLACES = {("west_valley", "35588")}
+# Four staged reads meet an earlier recorded verdict that the program has no record, each pinned by a test. All four
+# were staged at confidence 50 on a catalog label that is not the program's title and award, or a third of its listed
+# courses. They are left out, printed and kept in left_out, with a hunt row, until a person rules between the two.
+HELD_EARLIER = {
+    ("city_of_san_francisco", "09178"): "held with no record by the hand reading of S713 (its list matches a third of "
+                                        "the state's list; kb/_program_piles_s720_ccsf.py HAND)",
+    ("city_of_san_francisco", "17952"): "held with no record by the hand reading of S713 (the pages from its heading "
+                                        "name none of the state's listed courses; kb/_program_piles_s720_ccsf.py HAND)",
+    ("city_of_san_francisco", "30907"): "named a gap in the college's own file (no_record_s713.json, "
+                                        "noncredit_not_in_catalog: the 2026-27 catalog prints it under no heading)",
+    ("city_of_san_francisco", "36386"): "named a gap in the college's own file (no_record_s713.json, "
+                                        "noncredit_not_in_catalog: the 2026-27 catalog prints it under no heading)",
+}
 ROLLBACK_SQL = ("delete from public.program_requirement_records where checked = false "
                 "and checks->'hand_filed'->>'batch' = '%s';" % BATCH)
 
@@ -146,6 +165,16 @@ def filed_record(staged: dict, staged_sha: str, why_below: str = "") -> dict:
     if why_below:
         out["hand_filed"]["why_below_80"] = why_below
     changes = []
+    arith = RS.rescore(out) if isinstance(out.get("score"), dict) else None
+    if arith is not None:
+        # The repo's standing rescore of a degree total (kb/_program_requirements_rescore.py), as its run writes it.
+        if arith.get("rescored") == RS.RULING_LOCAL_OVERLAP:
+            rec, notes = RS.R.local_degree_ge_overlap(out["record"], out.get("award"), out["score"]["arithmetic"])
+            out["record"] = rec
+            out["reconciled"] = (out.get("reconciled") or []) + notes
+        out["score"]["arithmetic"] = arith
+        out["score"]["pass"] = RS.passes(out["score"])
+        changes.append("degree arithmetic rescored by the current rule (%s)" % RS.how(arith))
     if rewritten:
         changes.append("%d bare alternative codes written as objects" % rewritten)
     if no_subject:
@@ -172,7 +201,7 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, earlier: di
     loader(college, folder) names the records the load would leave out, {control number: why} (load_skips)."""
     listed = summary_rows(src_dir)
     kept_before = {(e["slug"], e["control_number"]): e for e in (earlier or {}).get("replaced") or []}
-    plan, refused, replaced, staged_keys = {}, [], [], set()
+    plan, refused, replaced, staged_keys, left_out = {}, [], [], set(), []
     for path in sorted(glob.glob(os.path.join(src_dir, "*", "records", "*.json"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(path)))
         with open(path, encoding="utf-8") as fh:
@@ -212,6 +241,14 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, earlier: di
             refused.append({"slug": slug, "control_number": cn, "why": why})
             log("skip %s %s: %s" % (slug, cn, why))
             continue
+        if (slug, cn) in HELD_EARLIER and not os.path.exists(dst):
+            st = staged.get("staging") or {}
+            left_out.append({"slug": slug, "college": staged.get("college"), "control_number": cn,
+                             "title": staged.get("title"), "award": staged.get("award"),
+                             "confidence": st.get("confidence"), "source_url": st.get("source_url"),
+                             "why": "an earlier verdict holds it: %s" % HELD_EARLIER[(slug, cn)]})
+            log("skip %s %s: an earlier verdict holds it: %s" % (slug, cn, HELD_EARLIER[(slug, cn)]))
+            continue
         rec = filed_record(staged, H.sha(staged), (row.get("why_below_80") or "").strip())
         if int(row["confidence"]) != rec["hand_filed"]["confidence"]:
             raise ValueError("%s %s: manifest.csv says confidence %s, the staged record %s"
@@ -235,7 +272,6 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, earlier: di
                                "outcomes": len(((rec.get("record") or {}).get("program") or {}).get("outcomes") or []),
                                "replaces_failed_read": bool(before),
                                "sha256": H.sha(rec)})
-    left_out = []
     if loader is not None:
         # A record the load itself leaves out (load_rows: a hard stop such as a page the tab rule gives to another
         # listed program) is not filed: only= naming it would refuse the college's whole load. It is taken back out,

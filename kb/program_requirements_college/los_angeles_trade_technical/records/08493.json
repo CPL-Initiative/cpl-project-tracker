@@ -38,8 +38,8 @@
    "pass": false
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
     69.0,
     69.0
@@ -53,9 +53,7 @@
     21.0,
     21.0
    ],
-   "why": [
-    "the blocks and general education sum to 69.0-69.0; the catalog prints 60.0-60.0 for the degree"
-   ],
+   "why": [],
    "major": {
     "pass": true,
     "status": "equal",
@@ -69,7 +67,9 @@
     ],
     "against": "program",
     "why": []
-   }
+   },
+   "overlap": true,
+   "rescored": "Sam's ruling of 2026-11-17, local degree overlap"
   },
   "repeated": {
    "codes": [],
@@ -122,7 +122,8 @@
     "Students will be able to design original layouts utilizing creative marketing concepts that reflect Graphic Design and related industry standards.",
     "Students will be able to use advanced traditional and digital artist tools with technical proficiency, aesthetic sensitivity, and refinement."
    ],
-   "careers": []
+   "careers": [],
+   "ge_overlap": true
   },
   "blocks": [
    {
@@ -393,6 +394,18 @@
   },
   "staged_sha256": "2463c7a4ca1fbd5a339e4f0ce1c5b29348fac6eecd3d6aea712835188db632d7",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
-  "confidence_note": "raised to 80 on Sam's instruction (2026-12-14, 5:57 PM PT): two older list sources agree with each other and with the current 2026-27 page totals (46 required / 48 major units) and its 2 outcomes: the 2018-20 program sheet (2022-10 PDF, owner screenshots lattc_viscom_2018-20_p1/p2.png) and the certificate Program Map for catalog year 2022-23 (owner-saved lattc_viscom_cert_programmap.mhtml/.txt: 23 required VISCOM courses plus VISCOM 204, 48.0 units). The 2026-27 catalog and page print only the totals, not the course list. Automatic checks alone would give 50 (state course file lists VISCOM 185/285/385 and DIGLMD 101, which neither source shows; the degree arithmetic reads 48 major + 21 GE = 69 against a 60-unit degree because GE overlap is not stated)."
- }
+  "confidence_note": "raised to 80 on Sam's instruction (2026-12-14, 5:57 PM PT): two older list sources agree with each other and with the current 2026-27 page totals (46 required / 48 major units) and its 2 outcomes: the 2018-20 program sheet (2022-10 PDF, owner screenshots lattc_viscom_2018-20_p1/p2.png) and the certificate Program Map for catalog year 2022-23 (owner-saved lattc_viscom_cert_programmap.mhtml/.txt: 23 required VISCOM courses plus VISCOM 204, 48.0 units). The 2026-27 catalog and page print only the totals, not the course list. Automatic checks alone would give 50 (state course file lists VISCOM 185/285/385 and DIGLMD 101, which neither source shows; the degree arithmetic reads 48 major + 21 GE = 69 against a 60-unit degree because GE overlap is not stated).",
+  "filed_changes": [
+   "degree arithmetic rescored by the current rule (overlap)"
+  ]
+ },
+ "reconciled": [
+  {
+   "field": "ge_overlap",
+   "was": null,
+   "now": true,
+   "words": "the major sums to 48, the major total the catalog prints; the major and general education sum to 69 against the degree's 60 (Sam, 2026-11-17, \"Let major courses count toward general education for local degrees too\" (#3461, ruling 1))",
+   "statewide": "local_degree_ge_overlap"
+  }
+ ]
 }
