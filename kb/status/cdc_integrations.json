@@ -3,12 +3,13 @@
  "source": "kb/cdc_integrations.json",
  "builder": "kb/_build_cdc_sharing.py",
  "doc": "docs/reference/cdc_data_dictionary.md",
- "updated": "2026-12-02",
+ "updated": "2026-12-16",
  "statuses": {
   "live": "In use today, by the path named in its evidence.",
   "in progress": "Being built or connected now.",
   "proposed": "Asked for or planned, and not built.",
-  "not started": "Would help; nothing is asked for or built yet."
+  "not started": "Would help; nothing is asked for or built yet.",
+  "not needed": "Ruled not needed; its note names the ruling."
  },
  "roles": {
   "map": "MAP (RCCD / InfoTech)",
@@ -97,7 +98,7 @@
     ".github/workflows/program-course-fetch.yml",
     "kb/_fetch_program_course_files.py"
    ],
-   "note": "The public Program Course File in the repo was loaded by hand (PR #3239). The workflow that would fetch it on the runner has not yet succeeded: its three runs (2026-07-16) failed, and its weekly schedule is commented out until a dispatch succeeds.",
+   "note": "The public Program Course File in the repo was loaded by hand (PR #3239). The workflow that would fetch it on the runner has not yet fetched: its three runs of 2026-07-16 and its four fetch runs of 2026-12-13 failed at the fetch step. The run that succeeded on 2026-12-13 (49140859548) compared an earlier run's partial files with the July file and asked the Data Mart for nothing. The weekly schedule stays commented out until a fetch succeeds.",
    "owner_role": "Chancellor's Office MIS unit",
    "agreement_name": "",
    "agreement_status": ""
@@ -258,13 +259,17 @@
    "id": "cvc",
    "name": "CVC Exchange course links",
    "scope": "statewide",
-   "status": "proposed",
-   "cadence": "",
+   "status": "live",
+   "cadence": "On each visit",
    "replaces": "Course cards with no link to the same course offered online at another college.",
    "owner": "cvc",
    "agreement": "",
-   "evidence": [],
-   "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The students page allows framing; the course search asks automated readers to stay out, so the address for one course waits on CVC.",
+   "evidence": [
+    "cpl_pathways.js",
+    "kb/reference/cvc_college_ids.json",
+    "tests/cpl_pathways_cvc.test.js"
+   ],
+   "note": "Live since PR #4867 (2026-12-15): CPL Pathways course cards and the course sidebar say Listed on CVC. The visitor's browser asks CVC's course search for the one course; nothing is harvested or stored (ruled 2026-12-15). As of 2026-12-15, CVC's college filter names 115 colleges, each with its CVC id in kb/reference/cvc_college_ids.json; 3 colleges are not in the filter, and no lookup runs for them. Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx).",
    "owner_role": "California Virtual Campus (CVC)",
    "agreement_name": "",
    "agreement_status": ""
@@ -316,9 +321,11 @@
   "colleges": {}
  },
  "counts": {
-  "live": 5,
+  "live": 6,
   "in progress": 1,
-  "proposed": 8,
-  "not started": 2
- }
+  "proposed": 7,
+  "not started": 2,
+  "not needed": 0
+ },
+ "blocked": 0
 }

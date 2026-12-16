@@ -1,7 +1,7 @@
 // commons_data_integrations.js — College Data Collection's statewide integration view (#3310 item 5).
 //
 // One view the Chancellor's Office research and data staff, MAP and Chancellor's Office institutional research can
-// all read: each integration CDC uses or would use, where it stands (live, in progress, proposed, not started), what
+// all read: each integration CDC uses or would use, where it stands (live, in progress, proposed, not started, not needed), what
 // it would replace, its owner by role and the agreement it needs, which opens the agreements on Data elements and
 // sharing (#collect/sharing). People appear by role only; an agreement shows its status, never its text.
 //
@@ -16,7 +16,7 @@
   var FILE = "kb/status/cdc_integrations.json";
   var VIEW_KEY = "integrations";
   var TITLE = "Integrations";
-  var ORDER = ["live", "in progress", "proposed", "not started"];
+  var ORDER = ["live", "in progress", "proposed", "not started", "not needed"];
   var ST = { data: null, error: "" };
 
   function el(tag, attrs, kids) {

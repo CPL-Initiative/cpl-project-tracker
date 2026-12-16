@@ -102,8 +102,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-slides { position: absolute; inset: 0; }
 .hero-slide { position: absolute; inset: 0; overflow: hidden; clip-path: ellipse(67% 60% at 75% 50%); opacity: 0; transition: opacity 1.2s ease; }
 .hero-slide.is-on { opacity: 1; }
-.hero-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% var(--dy, 30%); transform: scale(var(--ds, 1)); transform-origin: var(--do, 50% 50%); }
+.hero-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--dx, 50%) var(--dy, 30%); transform: scale(var(--ds, 1)); transform-origin: var(--do, 50% 50%); }
 .hero-slide.contain img { object-fit: contain; object-position: 100% 0%; }
+/* A story framed in the manager with Show the whole photo: the photo whole, over a soft blurred copy of itself. */
+.hero-slide.fit img { position: relative; object-fit: contain; }
+.hero-slide.fit img.sh-back { position: absolute; inset: 0; object-fit: cover; object-position: 50% 50%; transform: scale(1.15); transform-origin: 50% 50%; filter: blur(18px) brightness(.8); }
 .hero-slide.bg-black { background: var(--photo-black); }
 .hero-slide.bg-kevin { background: var(--photo-kevin); }
 .hero.has-stories .hero-visual::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-0) 38%); clip-path: ellipse(67% 60% at 75% 50%); }
@@ -111,7 +114,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-sig .nm { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-weight: 700; line-height: 1.05; color: var(--title); }
 .hero-sig .cap { font-size: 1rem; color: var(--heading); }
 .hero-sig .hd { font-size: 1.1rem; font-style: italic; color: var(--heading); }
-.hero-sig .sh-logo { display: block; justify-self: end; height: clamp(28px, 1.5rem + .4vw, 32px); width: auto; max-width: min(16rem, 100%); object-fit: contain; margin-top: 4px; padding: var(--logo-pad); border-radius: 4px; background: var(--logo-plate); }
+.hero-sig .sh-logo { display: block; justify-self: end; height: auto; width: auto; max-height: clamp(40px, 2rem + 1.4vw, 56px); max-width: min(16rem, 100%); object-fit: contain; margin-top: 4px; padding: var(--logo-pad); border-radius: 4px; background: var(--logo-plate); }
 .hero-markwrap { position: absolute; z-index: 3; left: 20%; bottom: -22px; pointer-events: none; filter: drop-shadow(0 0 2px var(--sig-glow)) drop-shadow(0 0 7px var(--sig-glow)) drop-shadow(0 0 14px var(--sig-glow)); }
 .hero-mark { display: block; width: clamp(200px, 19vw, 280px); aspect-ratio: 1600 / 484; background: var(--sig-mark); -webkit-mask: var(--sigmask) no-repeat center / contain; mask: var(--sigmask) no-repeat center / contain; transform: rotate(-2deg); }
 /* The caption's 34rem is its text: the left gutter grows on a window wider than the 1320px page, so the cap adds it (a bare
@@ -160,7 +163,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'photo' 'sig'; grid-template-rows: auto auto auto; }
   .hero-content { padding-right: var(--gutter-r); }
   .hero-visual { min-height: 240px; }
-  .hero-slide img { object-position: 50% var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); }
+  .hero-slide img { object-position: var(--dx, 50%) var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); transform-origin: var(--po, var(--do, 50% 50%)); }
   .hero-sig { justify-self: stretch; text-align: left; margin: 0; max-width: none; padding: 26px var(--gutter-r) 24px var(--gutter-l); }
   .hero-sig .sh-logo { justify-self: start; }
   .hero-markwrap { left: var(--gutter-l); bottom: -18px; }

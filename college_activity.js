@@ -39,7 +39,37 @@
       // carries the CSV and JSON buttons until the next dashboard run redraws the card: they are hidden.
       ['exportCSVBtn', 'exportJSONBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.hidden = true; });
       if (exportExcelBtn) exportExcelBtn.textContent = 'Export Excel';
+      // The card's controls are underlined words like the other dash tables' (Sam, 2026-12-16). A page built
+      // before today still carries the gold Custom Report button until the next dashboard run redraws the card
+      // from the template, so the look is set here too.
+      const ctlWord = b => {
+        if (!b) return;
+        b.classList.add('analytics-export-btn');
+        b.style.cssText = 'min-height:24px;padding:2px 0;font-size:0.75rem;font-weight:600;background:none;border:0;border-radius:0;'
+          + 'color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;';
+      };
+      ctlWord(exportExcelBtn);
       const customReportBtn = document.getElementById('caCustomReportBtn');
+      ctlWord(customReportBtn);
+      // The card's own rules, injected once so both HTMLs get them with no mirror: the calculation panel reads
+      // seal blue as it does in the other dash tables' cards, and each underlined word thickens on hover and
+      // shows a focus ring. A page built before today has no ca-card class on the card, so it is set here.
+      (function cardCss() {
+        const table = document.getElementById('collegeActivityTable');
+        let card = table && table.closest ? table.closest('.ca-card') : null;
+        for (let n = table; !card && n; n = n.parentElement) { if (n.style && n.style.gridColumn) card = n; }
+        if (card) card.classList.add('ca-card');
+        if (document.getElementById('ca-card-css')) return;
+        const st = document.createElement('style');
+        st.id = 'ca-card-css';
+        st.textContent = '.ca-card .algo-details summary::before,.ca-card .algo-details[open] summary,'
+          + '.ca-card .algo-details .algo-label{color:var(--seal-blue-text);}'
+          + '.ca-card .ca-standing-filter:hover,.ca-card #caNoDefaultClear:hover,.ca-card #caCustomReportBtn:hover,'
+          + '.ca-card #exportExcelBtn:hover{text-decoration-thickness:2px !important;}'
+          + '.ca-card .ca-standing-filter:focus-visible,.ca-card #caNoDefaultClear:focus-visible,'
+          + '.ca-card #caCustomReportBtn:focus-visible,.ca-card #exportExcelBtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}';
+        document.head.appendChild(st);
+      })();
 
       // ── Helpers ────────────────────────────────────────────────
       function fmtD(val) {
@@ -124,15 +154,18 @@
         const vetsJstTotal = hasJst
           ? `<td style="${s}" title="${sums.vstars} Veteran Star colleges · ${fmtN(sums.jst)} JSTs / ${fmtN(sums.vets)} reported veterans statewide">${fmtN(sums.vets)} / ${fmtN(sums.jst)}${totPct}</td>`
           : '';
-        totalsRow.innerHTML = `<tr style="background:rgba(201,168,76,0.08);">
+        // Blue for gold, like the other dash tables' total rows (Sam, 2026-12-16).
+        const sc = standingCounts(filteredData);
+        const standingTotal = STANDINGS.map(k => sc[k.key] + ' ' + k.short).join('<br>');
+        totalsRow.innerHTML = `<tr style="background:var(--lib-head-bg);">
           <td style="${s}text-align:center;" colspan="2">
-            <span style="font-size:0.63rem;color:${GOLD};font-weight:700;">${filteredData.length}</span>
+            <span style="font-size:0.63rem;color:var(--seal-blue-text);font-weight:700;">${filteredData.length}</span>
           </td>
-          <td style="${s}text-align:left;color:${GOLD};">Totals</td>
+          <td style="${s}text-align:left;color:var(--seal-blue-text);">Totals</td>
           <td style="${s}text-align:left;font-size:0.6rem;color:${MUTED};">${filteredData.length} colleges</td>
           <td style="${s}">${fmtN(sums.students)}</td>
           ${vetsJstTotal}
-          <td style="${s}text-align:center;color:${MUTED};font-weight:400;">${filteredData.filter(r => defaultCreditState(r) === 'not').length}</td>
+          <td class="ca-default-credit-total" style="${s}text-align:center;font-weight:400;font-size:0.6rem;white-space:normal;line-height:1.35;" title="${escAttr(STANDINGS.map(k => k.label + ': ' + sc[k.key]).join('. '))}">${standingTotal}</td>
           <td style="${s}">${fmtN(sums.working_adults)}</td>
           <td style="${s}">${fmtN(sums.apprentices)}</td>
           <td style="${s}">${fmtU(sums.eligible_units)}</td>
@@ -206,6 +239,37 @@
         return 'Set up';
       }
       function escAttr(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+      // Where a college stands on default credit for basic training (Sam, 2026-12-16: "clearly reflect each
+      // college's standing on the row (and in the Excel export / filter) ... so outreach staff can see where each
+      // college stands and how to help"). One function for the row, the filter, the totals row and the export:
+      //   course         a default that gives units for a course: Veteran Sprint Goal 2 met
+      //   area_elective  area or elective units and no course: the traditional way
+      //   not            no default set up yet (the existing flag, with its stale-row guard)
+      //   unknown        no reading, a stale row, or a default MAP shows with no units by kind
+      // The units by kind come from default_spec_course, _area and _elective, or from the kinds on
+      // default_credit_detail where the record carries only those.
+      const STANDINGS = [
+        { key: 'course', label: 'Course credit', short: 'course credit', help: 'Course credit: the default gives units for a course. Veteran Sprint Goal 2 is met.' },
+        { key: 'area_elective', label: 'Area or elective only', short: 'area or elective only', help: 'Area or elective only: the default gives area or elective units and no course, the traditional way.' },
+        { key: 'not', label: 'Not set up yet', short: 'not set up yet', help: 'Not set up yet: the college has JST students and no default credit in MAP.' }
+      ];
+      const STANDING_LABEL = { course: 'Course credit', area_elective: 'Area or elective only', not: 'Not set up yet', unknown: 'Not known' };
+      function defaultCreditStanding(row) {
+        const st = defaultCreditState(row);
+        if (st === 'not') return 'not';
+        if (st !== 'set') return 'unknown';
+        const pos = v => typeof v === 'number' && v > 0;
+        const detail = Array.isArray(row.default_credit_detail) ? row.default_credit_detail.filter(d => d && pos(d.units)) : [];
+        const has = kind => pos(row['default_spec_' + kind]) || detail.some(d => d.kind === kind);
+        if (has('course')) return 'course';
+        if (has('area') || has('elective')) return 'area_elective';
+        return 'unknown';
+      }
+      function standingCounts(rows) {
+        const n = { course: 0, area_elective: 0, not: 0, unknown: 0 };
+        rows.forEach(r => { n[defaultCreditStanding(r)] += 1; });
+        return n;
+      }
       // Words for the export and the hover: the same text the cell draws, in full.
       function defaultCreditWords(row) {
         const st = defaultCreditState(row);
@@ -213,37 +277,76 @@
       }
       function defaultCreditCell(row) {
         const st = defaultCreditState(row);
+        const standing = defaultCreditStanding(row);
         const base = 'padding:0.2rem 0.3rem;font-size:0.67rem;text-align:center;white-space:nowrap;';
         if (st === 'not') {
-          return '<td class="ca-default-credit-cell" data-dc="not" style="' + base + 'color:var(--text-muted);">Not set up yet</td>';
+          return '<td class="ca-default-credit-cell" data-dc="not" data-standing="not" style="' + base + 'color:var(--text-muted);">'
+            + '<span class="ca-dc-standing">Not set up yet</span></td>';
         }
         if (st === 'set') {
-          // A long default is cut with an ellipsis inside the cell; the hover and the screen reader get it whole.
+          // The standing in words above the default itself. A long default is cut with an ellipsis inside the
+          // cell; the hover and the screen reader get it whole. Weight, never color, sets the standing apart.
           const words = escAttr(defaultCreditText(row));
-          return '<td class="ca-default-credit-cell" data-dc="set" title="' + words + '" style="' + base
-            + 'color:var(--text-body);max-width:190px;overflow:hidden;text-overflow:ellipsis;">' + words + '</td>';
+          const line = 'display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;';
+          const known = standing !== 'unknown';
+          const title = known ? escAttr(STANDINGS.find(k => k.key === standing).help) + ' Default: ' + words : words;
+          return '<td class="ca-default-credit-cell" data-dc="set" data-standing="' + standing + '" title="' + title + '" style="' + base
+            + 'color:var(--text-body);max-width:190px;overflow:hidden;text-overflow:ellipsis;">'
+            + (known ? '<span class="ca-dc-standing" style="' + line + 'font-weight:600;color:var(--text-strong);">' + STANDING_LABEL[standing] + '</span>' : '')
+            + '<span class="ca-dc-default" style="' + line + (known ? 'font-size:0.62rem;' : '') + '">' + words + '</span></td>';
         }
         // The dash is hidden from a screen reader, which hears "Not known". The
         // words stay in flow (1px, clipped, never position:absolute): an absolute
         // span here escapes the table's scroll box and widened the phone page by
         // the table's width (measured at 390px).
-        return '<td class="ca-default-credit-cell" data-dc="unknown" style="' + base + 'color:var(--text-muted);" title="Default military credit status is not known">'
+        return '<td class="ca-default-credit-cell" data-dc="unknown" data-standing="unknown" style="' + base + 'color:var(--text-muted);" title="Default military credit status is not known">'
           + '<span aria-hidden="true">—</span><span class="ca-dc-sr" style="display:inline-block;width:1px;height:1px;margin:-1px;'
           + 'overflow:hidden;clip-path:inset(50%);white-space:nowrap;vertical-align:top;">Not known</span></td>';
       }
-      const noDefaultCount = allData.filter(r => defaultCreditState(r) === 'not').length;
-      let noDefaultOnly = false;
+      // The standing filter (Sam, 2026-12-16): one underlined word per standing, each with its count, like the
+      // controls on the other dash tables. One standing at a time; a second click on it, or "Clear filter",
+      // shows every college again. Nothing is stored, so a visit starts with no filter. The chip the template
+      // has carried since 2026-12-10 is the "Not set up yet" word; the others are drawn here where a page built
+      // before today lacks them.
+      const allStandingCounts = standingCounts(allData);
+      let standingFilter = null;
       const noDefaultChip = document.getElementById('caNoDefaultChip');
+      const CHIP_IDS = { course: 'caStandingCourseChip', area_elective: 'caStandingAreaChip', not: 'caNoDefaultChip' };
+      const WORD_CSS = 'min-height:24px;padding:2px 0;margin:0 0.5rem 0 0;font-size:0.75rem;line-height:1.35;background:none;border:0;'
+        + 'border-radius:0;box-shadow:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;';
+      const standingChips = {};
+      if (noDefaultChip) {
+        STANDINGS.forEach(k => {
+          let chip = document.getElementById(CHIP_IDS[k.key]);
+          if (!chip) {
+            chip = document.createElement('button');
+            chip.type = 'button';
+            chip.id = CHIP_IDS[k.key];
+            noDefaultChip.insertAdjacentElement('beforebegin', chip);
+          }
+          chip.className = 'ca-standing-filter';
+          chip.setAttribute('data-standing', k.key);
+          chip.title = k.help;
+          standingChips[k.key] = chip;
+        });
+        if (!document.getElementById('caStandingLabel')) {
+          const lab = document.createElement('span');
+          lab.id = 'caStandingLabel';
+          lab.textContent = 'Default credit standing:';
+          lab.style.cssText = 'font-size:0.75rem;color:var(--text-muted);margin-right:0.2rem;';
+          standingChips.course.insertAdjacentElement('beforebegin', lab);
+        }
+      }
       function syncNoDefaultChip() {
         if (!noDefaultChip) return;
-        noDefaultChip.setAttribute('aria-pressed', noDefaultOnly ? 'true' : 'false');
-        noDefaultChip.textContent = 'No default credit set up: ' + noDefaultCount + (noDefaultCount === 1 ? ' college' : ' colleges');
-        noDefaultChip.style.background = noDefaultOnly ? 'var(--surface-muted)' : 'transparent';
-        noDefaultChip.style.borderColor = 'var(--seal-blue-text)';
-        noDefaultChip.style.color = 'var(--seal-blue-text)';
-        noDefaultChip.style.boxShadow = noDefaultOnly ? 'inset 0 0 0 1px var(--seal-blue-text)' : 'none';
-        noDefaultChip.style.fontWeight = noDefaultOnly ? '700' : '600';
-        // A filter that is on says so beside the chip and can be cleared there (Sam, 2026-12-16: "any filter chip
+        STANDINGS.forEach(k => {
+          const chip = standingChips[k.key], on = standingFilter === k.key, n = allStandingCounts[k.key];
+          chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+          chip.textContent = k.label + ': ' + n + (n === 1 ? ' college' : ' colleges');
+          chip.style.cssText = WORD_CSS + 'color:' + (on ? 'var(--text-strong)' : 'var(--cobalt)') + ';font-weight:' + (on ? '700' : '600')
+            + ';text-decoration-thickness:' + (on ? '2px' : '1px') + ';';
+        });
+        // A filter that is on says so beside the words and can be cleared there (Sam, 2026-12-16: "any filter chip
         // needs a visible way to clear it"). The control is drawn here, so a page built before that day has it too.
         let clear = document.getElementById('caNoDefaultClear');
         if (!clear) {
@@ -251,12 +354,14 @@
           clear.type = 'button';
           clear.id = 'caNoDefaultClear';
           clear.textContent = 'Clear filter';
-          clear.style.cssText = 'min-height:24px;padding:0 0.2rem;font-size:0.75rem;font-weight:600;background:none;border:0;'
-            + 'color:var(--seal-blue-text);text-decoration:underline;cursor:pointer;';
-          clear.addEventListener('click', () => { noDefaultOnly = false; syncNoDefaultChip(); applyFilters(); noDefaultChip.focus(); });
+          clear.style.cssText = WORD_CSS + 'font-weight:600;color:var(--cobalt);text-decoration-thickness:1px;';
+          clear.addEventListener('click', () => {
+            const was = standingFilter; standingFilter = null; syncNoDefaultChip(); applyFilters();
+            (standingChips[was] || noDefaultChip).focus();
+          });
           noDefaultChip.insertAdjacentElement('afterend', clear);
         }
-        clear.hidden = !noDefaultOnly;
+        clear.hidden = !standingFilter;
       }
 
       // ── Render data rows ───────────────────────────────────────
@@ -339,7 +444,7 @@
             const cd = collegeDisciplineDetail[row.college];
             if (!cd || !cd[disc]) return false;
           }
-          if (noDefaultOnly && defaultCreditState(row) !== 'not') return false;
+          if (standingFilter && defaultCreditStanding(row) !== standingFilter) return false;
           return true;
         });
 
@@ -384,6 +489,7 @@
         if (tier) parts.push(tier);
         if (disc) parts.push(disc.replace(/[^a-zA-Z0-9]+/g, '_'));
         if (search) parts.push(search.replace(/[^a-zA-Z0-9]+/g, '_'));
+        if (standingFilter) parts.push(STANDING_LABEL[standingFilter].replace(/[^a-zA-Z0-9]+/g, '_'));
         if (parts.length === 1) parts.push('All_Colleges');
         return parts.join('_') + '.' + ext;
       }
@@ -416,6 +522,7 @@
             Students: r.students,
             ...(hasJst ? { Vets: r.vets, JST: r.jst, 'JST %': r.jst_rate, 'Veteran Star': r.vstar ? 'Yes' : '' } : {}),
             'Default military credit': defaultCreditWords(r),
+            'Default credit standing': STANDING_LABEL[defaultCreditStanding(r)],
             'Working Adults': r.working_adults,
             Apprentices: r.apprentices, 'Applied Units': Math.round(r.eligible_units),
             'Transcribed Units': Math.round(r.transcribed_units),
@@ -533,12 +640,12 @@
 
       // Initial render (sorted by students desc)
       if (noDefaultChip) {
-        noDefaultChip.addEventListener('click', (e) => {
+        STANDINGS.forEach(k => standingChips[k.key].addEventListener('click', (e) => {
           e.preventDefault();
-          noDefaultOnly = !noDefaultOnly;
+          standingFilter = standingFilter === k.key ? null : k.key;
           syncNoDefaultChip();
           applyFilters();
-        });
+        }));
       }
       syncNoDefaultChip();
 
