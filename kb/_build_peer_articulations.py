@@ -178,6 +178,31 @@ def build():
     return out, dict(stats)
 
 
+PROBE_TITLE = "ASME BPVC Section IX — FCAW Welder Qualification"
+
+
+def current_title(title, maps_dir=None):
+    """The title a credential carries today: each rename map applied once, oldest first.
+
+    A map's "renames" and "merges" are {old title: new title}. A map is a simultaneous
+    change, so it is one lookup per map and never a loop inside one map.
+    """
+    import glob
+    maps_dir = maps_dir or os.path.join(ROOT, "kb", "cred_rename_out")
+    for path in sorted(glob.glob(os.path.join(maps_dir, "*", "alias_map.json"))):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                m = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        for key in ("renames", "merges"):
+            d = m.get(key)
+            if isinstance(d, dict) and isinstance(d.get(title), str):
+                title = d[title]
+                break
+    return title
+
+
 def main():
     rows, stats = build()
     payload = {"_generated_by": "kb/_build_peer_articulations.py",
@@ -189,9 +214,14 @@ def main():
         print(f"  {k:34} {stats[k]:,}")
 
     # Acceptance probe — Sam's own case. If this prints nothing, the join broke.
-    TITLE = "ASME BPVC Section IX — FCAW Welder Qualification"
-    hits = [r for r in rows if r["unified_title"] == TITLE]
-    print(f"\nACCEPTANCE — {TITLE}: {len(hits)} row(s)")
+    # The probe follows the credential rename maps (kb/cred_rename_out/*/alias_map.json),
+    # so a curated rename of the title does not read as a broken join: the rename of
+    # 2026-12-05 stopped the nightly sync for twelve nights (issue #4232).
+    title = current_title(PROBE_TITLE)
+    hits = [r for r in rows if r["unified_title"] == title]
+    if title != PROBE_TITLE:
+        print(f"\nACCEPTANCE — {PROBE_TITLE} is now named {title}")
+    print(f"\nACCEPTANCE — {title}: {len(hits)} row(s)")
     for r in hits:
         print(f"  {r['college']:<28} {r['subject']} {r['course_number']:<6} "
               f"{r['course_title'][:44]:<44} [{r['attribution']}]")
