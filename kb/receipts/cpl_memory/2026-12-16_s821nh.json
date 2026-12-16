@@ -1,0 +1,15 @@
+{
+ "what": "cpl_memory row for the S821n night run (the 14:12Z firing, 2026-12-16), written in one execute_sql call (insert on conflict (slug) do nothing, cpl_memory_log append, verify).",
+ "written_at": "2026-12-16",
+ "row_count": 1,
+ "slugs": [
+  "f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n"
+ ],
+ "ids": [
+  "e99e2646-dbb8-4d0f-ac8a-14aedc3a1a1d"
+ ],
+ "note": "One fact, proposed. No row supersedes another. No person's email. A first attempt failed the summary length check and wrote nothing.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n')); delete from public.cpl_memory where slug in ('f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n');",
+ "verify": "select m.slug, m.status, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates from public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id where m.slug in ('f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n') group by 1,2,3;",
+ "ran": "2026-12-16 14:18Z, one execute_sql call; the statement's own return read 1 row, kind fact, status proposed, creates = 1, summary_len 339."
+}

@@ -458,3 +458,48 @@ Steps 9 and 10 stand as the 07:12Z and 11:12Z firings read them.
 (receipt `kb/receipts/cpl_memory/2026-12-16_s821ng.json`). The queue lock is released at the end.
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 13:12-13:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (1 updated, 1 folded and removed).
+
+**The 14:12Z firing (6:12 AM PT, Dec 16), the night's last.** One session, no worker agents. Queue lock
+`S821n 2026-12-16T14:12Z`. No session was live: the 13:12Z firing's section merged at 13:44Z and its lock was
+released, no run was in flight, and no open PR was updated after 02:11Z. `main`'s newest commit was green. The
+dashboard had good runs on Dec 16 UTC, so none was dispatched. COBIx's newest note on issue #3358 is still Dec 11's;
+its newest comment anywhere is the 12:20Z *No blockers* on #4913 (merged). No to-do was marked done since Dec 15
+(live read). Open PRs at the start: #4893 and #4726, parked drafts, as the earlier firings left them.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+08:20Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z and the queue offers no trial or index, so none ran. Step 6, read live at 14:15Z: the Library
+holds 5 requested rows (the newest of Dec 14), none new.
+
+**Reedley's 26 courses without SLOs, split (the firing's one finding).** `hunt-courses-reedley-index-run` was due on
+Dec 13 with no recorded outcome. Live read at 14:17Z (663 of 689 Active-program courses hold SLOs), each of the 26
+checked by title against index 47301412578:
+- 18 hold SLO and objective rows under the code the catalog prints now, while the state's program course list prints
+  the old one: ANTHRO 2 is ANTH 2, MATH 5A is MATH C2210, HLTH 314 is HCI 314, ENGL 1B is ENGL C1002. Nine titles
+  agree apart from letter case and nine changed with the number. Nothing is left to read for them; the count credits
+  them when `hunt-courses-active-programs-name-renumbered-codes` lands its rule (its 40 was a floor, by exact title).
+- 7 noncredit courses have an Active outline in the index that no read asked for: COMM 301, 303 and 305, ETHNST 302,
+  INTDS 304, 305 and 306. The read asks only for the courses a loaded program record names, and no Reedley record
+  names them (the kind `hunt-courses-rccd-renamed-subject-codes` counts 43 of at Riverside City).
+- 1 has no outline: MATH 5B is MATH C2220, with no Active outline in the Dec 4 index.
+The index's own list of 26 missing codes is another list: 19 of its codes come from the records' `missing_explained`
+notes (codes a record says its catalog does not print), which `record_codes` in `kb/_course_outline_index.py` reads
+as wanted courses. Bakersfield's 11 left read the same way by code (ANTH B1, MATH B6A, SOCI B1); not checked by title.
+**NEXT (a build item, Sky (Courses)):** the read's wanted list takes an Active-program course the index holds and no
+record names, tested on Reedley's 7 and Riverside City's 43, and `record_codes` stops reading `missing_explained`
+codes as wanted; then one new-only reread of `reedley.curriqunet.com`. The Dec 17 UTC full read stays Clovis's.
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-reedley-index-run` (updated) | recorded outcome: 18 loaded under the current code (ANTH 2, MATH C2210, HCI 314), 7 indexed and never asked for (COMM 301, ETHNST 302, INTDS 304), 1 with no outline (MATH C2220); frees 8 | Sky (Courses) | Dec 19 |
+
+**Not worked, and where it sits.** 164 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 228 rows); this firing worked the one above and moved its
+date. Steps 9 and 10 stand as the 07:12Z and 11:12Z firings read them.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Open at the end: this section's PR
+(low-risk). Branch: `claude/relaxed-pasteur-wd6w2r`. Memory row:
+`f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n` (receipt
+`kb/receipts/cpl_memory/2026-12-16_s821nh.json`). The queue lock is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 14:12-14:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (1 updated).
