@@ -359,6 +359,12 @@ def _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no
             art_issuer = (sorted(recs, key=lambda x: (-(x.get("confidence_issuer") or 0.0),
                                                       x.get("issuing_agency") or ""))[0].get("issuing_agency")
                           if recs else r.get("target_issuer"))
+            # A row marked keep_listing_issuer (the cert-based twin rule, kb/exhibit_blocker_rules.py) moves an
+            # exhibit to a typed twin of the same title: a listing that already names its issuing agency keeps it,
+            # and the target's or the row's issuer fills only a listing that names none (Sam, 2026-12-15, after the
+            # first apply moved two ACE listings and one State Fire Training listing to California Community
+            # Colleges). A graded split, unmarked, still takes the row's issuer for its new key.
+            keep_own = bool(r.get("keep_listing_issuer"))
             if to not in creds:
                 cred_created[to] = None
                 creds[to] = [{"issuing_agency": r.get("target_issuer"), "training_agency": None,
@@ -372,7 +378,7 @@ def _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no
                     continue
                 before = {"unified_title": a.get("unified_title"), "issuing_agency": a.get("issuing_agency")}
                 a["unified_title"] = to
-                if art_issuer:
+                if art_issuer and not (keep_own and a.get("issuing_agency")):
                     a["issuing_agency"] = art_issuer
                 art_changed.append({"course_id": a.get("course_id"), "exhibit_id": e,
                                     "exhibit_title": a.get("exhibit_title"), "before": before,

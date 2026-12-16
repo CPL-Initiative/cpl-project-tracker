@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T02:05:54Z",
+ "written_at": "2026-12-16T03:40:07Z",
  "rows": [
   {
    "key": "requirements",
@@ -92,7 +92,7 @@
     {
      "n": 3420,
      "of": 6280,
-     "words": "titles carry a review stamp, counting 25 titles MAP carries with no entry yet; 3,196 credentials, 2,799 of 3,619 records stamped",
+     "words": "titles carry a review stamp, counting 25 titles MAP carries with no entry yet; 3,191 credentials, 2,793 of 3,613 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -102,16 +102,16 @@
    ],
    "issues": [
     {
-     "n": 4,
+     "n": 6,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 3, the classifier's title has a course code left in 1)",
+     "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 1)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 16,
-     "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 19,
+     "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -143,7 +143,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-16T01:56:33Z",
+    "at": "2026-12-16T03:16:30Z",
     "every_hours": 24
    },
    "facts": {
@@ -152,12 +152,12 @@
     "stamped": 3420,
     "person": 1569,
     "cohort": 1851,
-    "credentials": 3196,
+    "credentials": 3191,
     "confirmed": 1569,
-    "records": 3619,
-    "records_stamped": 2799,
-    "saved_at": "2026-12-15T04:08:16Z",
-    "fold_at": "2026-12-16T01:56:33Z",
+    "records": 3613,
+    "records_stamped": 2793,
+    "saved_at": "2026-12-16T03:16:30Z",
+    "fold_at": "2026-12-16T03:00:31Z",
     "map_titles": 5903,
     "unclassified": 25,
     "left_map": 0,
@@ -167,7 +167,7 @@
     "left_map_open_still_used": 0,
     "below_80": 1071,
     "below_60": 217,
-    "no_subject": 16,
+    "no_subject": 19,
     "review_list": 20,
     "returned_unacknowledged": 0
    },
@@ -260,7 +260,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-16T02:02:36+00:00",
+    "at": "2026-12-16T03:07:59+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -352,7 +352,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T06:33:26Z",
+    "at": "2026-12-15T14:04:16Z",
     "every_hours": null
    },
    "facts": {
@@ -478,7 +478,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-16T01:56:29Z",
+    "at": "2026-12-16T03:00:25Z",
     "every_hours": 24
    },
    "facts": {
@@ -730,9 +730,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 4,
+      "n": 6,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 3, the classifier's title has a course code left in 1)",
+      "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 1)",
       "open": "#exhibits/held"
      },
      {
@@ -808,8 +808,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 16,
-    "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 19,
+    "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -839,10 +839,10 @@
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
     "kind": "not_shrinking",
-    "n": 16,
+    "n": 19,
     "was": 3,
     "since": "2026-12-09",
-    "words": "credentials with no Common SUBJ (18 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -856,24 +856,24 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1226,
+     "placed": 1229,
      "untouched": 1053,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 103,
+     "left": 106,
      "looked": 51
     },
     {
      "name": "brand-family",
-     "placed": 306,
+     "placed": 322,
      "untouched": 299,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 0,
+     "left": 16,
      "looked": 2
     },
     {
@@ -944,13 +944,13 @@
     }
    ],
    "total": {
-    "placed": 1841,
+    "placed": 1860,
     "untouched": 1600,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 125,
     "looked": 111
    }
   },
@@ -1104,7 +1104,7 @@
      ]
     }
    ],
-   "at": "2026-12-16T00:08:34Z"
+   "at": "2026-12-16T03:08:46Z"
   }
  ],
  "next_batch": {
@@ -1162,7 +1162,7 @@
     ]
    }
   ],
-  "at": "2026-12-16T00:08:34Z"
+  "at": "2026-12-16T03:08:46Z"
  },
  "credential_list": {
   "of": 3191,
@@ -1173,7 +1173,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-16T01:58:51+00:00",
+  "at": "2026-12-16T03:03:18+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

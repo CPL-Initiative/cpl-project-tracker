@@ -122,7 +122,15 @@ if RECEIPT:
     for rp in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*-pairs*", "pair_report.json"))):
         for r in load(rp).get("applied") or []:
             repointed[r["from"]] += 1
-    short = sorted(f for f in set(moved.values()) if ca[today[f]] + repointed[today[f]] < want[today[f]])
+    # An exhibit a college removed from MAP since the plan (2026-12-16: the 02:06Z daily read dropped 30 exhibit ids,
+    # four of them on this plan's final titles) is no longer on its title, and the file still counts it. Each is
+    # read from kb/unified_titles.json: a local title that still names the canonical and that no live exhibit
+    # carries is a leftover title, counted back once (S820).
+    carried = {v["l"] for v in now.values()}
+    left_map = collections.Counter(v["unified_title"] for raw, v in ut.items()
+                                   if isinstance(v, dict) and v.get("unified_title") and raw not in carried)
+    short = sorted(f for f in set(moved.values())
+                   if ca[today[f]] + repointed[today[f]] + left_map[today[f]] < want[today[f]])
     check(not short, "live: each final title holds at least the file's count of the titles moved onto it: %s" % short[:5])
     for olds, fin in ((("2D Design", "2D Design Beginning"), "2D Design 1"), (("Adobe Photoshop Basics",), "Adobe Photoshop 1")):
         check(not any(ca[o] for o in olds) and ca[fin] >= 1, "live: %s collapse into %r" % (" and ".join(map(repr, olds)), fin))
