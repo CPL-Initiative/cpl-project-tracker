@@ -1,0 +1,117 @@
+{
+ "what": "cpl_memory rows for S819 (SkyYellowlegs, Sam driving, 2026-12-16), drafted by the checkpoint-docs worker for the conductor to run in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "written_at": "2026-12-16",
+ "row_count": 5,
+ "note": "2 decisions verified by Sam (his rulings as relayed in session; his exact words were not in the brief), 1 fact verified by a merged PR, 1 pitfall proposed, 1 milestone verified by a live SELECT. Already filed, not repeated: r-staged-446-ccsf-four-glendale-hunt-sierra-seven-hidden-until-subject-sam-2026-12-16. No row supersedes another. No person's email.",
+ "slugs": [
+  "r-discipline-confirm-credit-by-scope-sam-2026-12-16",
+  "r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16",
+  "f-library-hero-wide-window-gutter-inside-cap-s819",
+  "p-ci-fast-job-time-limit-holds-cleared-pr-s819",
+  "m-kine-m1152-keep-backfill-applied-s819"
+ ],
+ "ids": [
+  "0a30958d-b64c-4ca9-8eec-ed41e54bf1e8",
+  "5b58207a-9801-4b39-b213-55c61a5a4f83",
+  "4d25b6b7-7f91-4d8d-be8c-bb9aa5151562",
+  "226e4373-f4e9-4265-9f6f-05dd355efd02",
+  "1da91880-788e-4ed1-85bb-6f358e36f98b"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-discipline-confirm-credit-by-scope-sam-2026-12-16','r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16','f-library-hero-wide-window-gutter-inside-cap-s819','p-ci-fast-job-time-limit-holds-cleared-pr-s819','m-kine-m1152-keep-backfill-applied-s819')); delete from public.cpl_memory where slug in ('r-discipline-confirm-credit-by-scope-sam-2026-12-16','r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16','f-library-hero-wide-window-gutter-inside-cap-s819','p-ci-fast-job-time-limit-holds-cleared-pr-s819','m-kine-m1152-keep-backfill-applied-s819');",
+ "sql": "insert into public.cpl_memory (id,slug,kind,org,title,summary,detail,plain,tags,source,status,verified_by,verified_at,author,event_date) values\n('0a30958d-b64c-4ca9-8eec-ed41e54bf1e8'::uuid,'r-discipline-confirm-credit-by-scope-sam-2026-12-16','decision','cpl','Disciplines to confirm: credit by scope (Sam, Dec 16, 8:59 AM PT)','Sam, 2026-12-16, 8:59 AM PT: a confirm of batch 1 writes kb_curation field discipline, a full human confirm; a confirm of all cards under a common subject writes field discipline_bulk_confirm, scored at the partial-credit setting in kb/status/confidence_settings.json, as the Nov 24 bulk confirm. Built in #4923.','Relayed to S819 in session; his exact words were not carried into the checkpoint brief, so this row states the ruling, not a quotation. The scope marker is the row''s own field (no schema change; DR-04 unchanged). Readers that count a person''s confirm must read both names: COBIx''s note for #4893''s apply guard, kb/_alignment_remint_apply.py person_n.','When someone confirms the discipline for the first batch of courses, it counts fully; when they confirm every course under a subject at once, it counts partly.',array['commons','common-subjects-reference','disciplines-to-confirm','confidence'],'#4923; docs/reference/lanes/commons.md','verified','Sam',now(),'SkyYellowlegsS819','2026-12-16'),\n('5b58207a-9801-4b39-b213-55c61a5a4f83'::uuid,'r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16','decision','cpl','Funding rows match MAP by institution id first; NOCE go (Sam, Dec 16)','Sam''s go, 2026-12-16, on #4924: funding rows match MAP by institution id first and the name second; North Orange Continuing Ed. and San Diego Continuing Ed. become landing links; the NC only chip goes. NOCE''s minimum conditions read as met. COBIx No blockers carried to 8fcc58af; open at the checkpoint, held only by the fast job''s time limit.','Status at 17:57Z Dec 16: #4924 open, head 8fcc58af. After it merges, confirm NOCE''s lead and landing link on live data. Older gap: Sierra''s funding note looks up conditions by shown name, so nine display-alias colleges get no lines. Sam''s exact words were not carried into the brief.','The funding page now finds each college in MAP by its MAP id before trying its name, so the two noncredit institutions link to their pages.',array['implementation-funding','funding','noce','map-identity'],'#4924; docs/reference/lanes/implementation-funding.md','verified','Sam',now(),'SkyYellowlegsS819','2026-12-16'),\n('4d25b6b7-7f91-4d8d-be8c-bb9aa5151562'::uuid,'f-library-hero-wide-window-gutter-inside-cap-s819','fact','cpl','Public Library hero broke on wide windows: the gutter sat inside the caption cap','Past the 1320px page the left gutter grows. .hero-sig was capped at 34rem with the gutter inside it, so at 2,170px the caption had about 130px of text; Pause photos slid under the My CPL Story mark; the photo column cropped a face. #4926: cap calc(34rem + var(--gutter-l)), photo min-height clamp(260px, 30vw, 640px). Live on Pages at 1011, 1517, 2170.','Measured in Chromium on a local copy before the merge (901, 1011, 1517, 2170 px); no sideways scroll at any width. Not changed: with the Ask Sierra sidebar open the hero still sizes from the window. npm run a11y was not run (the sandbox''s browser closes).','The photo stories at the top of the public Library looked wrong on very wide screens; the spacing rule is fixed.',array['library','public-pages','story-hero','layout'],'#4926','verified','merged PR #4926 and a live check on Pages',now(),'SkyYellowlegsS819','2026-12-16'),\n('226e4373-f4e9-4265-9f6f-05dd355efd02'::uuid,'p-ci-fast-job-time-limit-holds-cleared-pr-s819','pitfall','cpl','The fast job''s 30-minute limit held a cleared PR with no failing test','#4924 carried COBIx''s No blockers but its test never went green: the js-tests.yml fast job hit timeout-minutes 30 (its jsdom tests take about 23 minutes) with no failing test. #4927 raises the limit to 45 (COBIx No blockers on b0f08ac3). Read the job log before calling a red test a failure. Lasting fix: scripts/ci_fast_select.py picks full mode for a large selection.','Found by S819 on 2026-12-16. #4927 was open at 17:57Z, cleared, for the merge workflow.','An automatic test run was cut off by its time limit, which made a finished change look broken.',array['ci','js-tests','branch-policy','implementation-funding'],'#4927; #4924','proposed',null,null,'SkyYellowlegsS819','2026-12-16'),\n('1da91880-788e-4ed1-85bb-6f358e36f98b'::uuid,'m-kine-m1152-keep-backfill-applied-s819','milestone','cpl','KINE M1152 Keep backfill applied (Dec 16)','#4922 filed kb/migrations/.apply for the KINE M1152 Keep backfill; supabase-migrate run 49848811979 applied it. A live check at 16:46Z read discipline Kinesiology under keep-backfill-s819@bot. kb/migrations/.apply is free again. Rollback by the cohort reviewer_email.','S819, 2026-12-16. Lane: common-subjects-reference.','The saved Keep decision for one Kinesiology common course is now in the live table.',array['common-subjects-reference','kinesiology','kb-curation','apply'],'#4922; supabase-migrate run 49848811979','verified','live SELECT (S819, 16:46Z)',now(),'SkyYellowlegsS819','2026-12-16')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyYellowlegs (S819)', 'create', 'checkpoint auto-write for S819 (2026-12-16)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-discipline-confirm-credit-by-scope-sam-2026-12-16','r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16','f-library-hero-wide-window-gutter-inside-cap-s819','p-ci-fast-job-time-limit-holds-cleared-pr-s819','m-kine-m1152-keep-backfill-applied-s819')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-discipline-confirm-credit-by-scope-sam-2026-12-16','r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16','f-library-hero-wide-window-gutter-inside-cap-s819','p-ci-fast-job-time-limit-holds-cleared-pr-s819','m-kine-m1152-keep-backfill-applied-s819')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+ "verify": "select m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-discipline-confirm-credit-by-scope-sam-2026-12-16','r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16','f-library-hero-wide-window-gutter-inside-cap-s819','p-ci-fast-job-time-limit-holds-cleared-pr-s819','m-kine-m1152-keep-backfill-applied-s819')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+ "expect": "5 rows, each summary_len <= 400 and creates = 1.",
+ "rows": [
+  {
+   "slug": "r-discipline-confirm-credit-by-scope-sam-2026-12-16",
+   "kind": "decision",
+   "title": "Disciplines to confirm: credit by scope (Sam, Dec 16, 8:59 AM PT)",
+   "summary": "Sam, 2026-12-16, 8:59 AM PT: a confirm of batch 1 writes kb_curation field discipline, a full human confirm; a confirm of all cards under a common subject writes field discipline_bulk_confirm, scored at the partial-credit setting in kb/status/confidence_settings.json, as the Nov 24 bulk confirm. Built in #4923.",
+   "detail": "Relayed to S819 in session; his exact words were not carried into the checkpoint brief, so this row states the ruling, not a quotation. The scope marker is the row's own field (no schema change; DR-04 unchanged). Readers that count a person's confirm must read both names: COBIx's note for #4893's apply guard, kb/_alignment_remint_apply.py person_n.",
+   "plain": "When someone confirms the discipline for the first batch of courses, it counts fully; when they confirm every course under a subject at once, it counts partly.",
+   "tags": [
+    "commons",
+    "common-subjects-reference",
+    "disciplines-to-confirm",
+    "confidence"
+   ],
+   "source": "#4923; docs/reference/lanes/commons.md",
+   "status": "verified",
+   "verified_by": "Sam",
+   "id": "0a30958d-b64c-4ca9-8eec-ed41e54bf1e8"
+  },
+  {
+   "slug": "r-funding-rows-match-map-by-institution-id-noce-go-sam-2026-12-16",
+   "kind": "decision",
+   "title": "Funding rows match MAP by institution id first; NOCE go (Sam, Dec 16)",
+   "summary": "Sam's go, 2026-12-16, on #4924: funding rows match MAP by institution id first and the name second; North Orange Continuing Ed. and San Diego Continuing Ed. become landing links; the NC only chip goes. NOCE's minimum conditions read as met. COBIx No blockers carried to 8fcc58af; open at the checkpoint, held only by the fast job's time limit.",
+   "detail": "Status at 17:57Z Dec 16: #4924 open, head 8fcc58af. After it merges, confirm NOCE's lead and landing link on live data. Older gap: Sierra's funding note looks up conditions by shown name, so nine display-alias colleges get no lines. Sam's exact words were not carried into the brief.",
+   "plain": "The funding page now finds each college in MAP by its MAP id before trying its name, so the two noncredit institutions link to their pages.",
+   "tags": [
+    "implementation-funding",
+    "funding",
+    "noce",
+    "map-identity"
+   ],
+   "source": "#4924; docs/reference/lanes/implementation-funding.md",
+   "status": "verified",
+   "verified_by": "Sam",
+   "id": "5b58207a-9801-4b39-b213-55c61a5a4f83"
+  },
+  {
+   "slug": "f-library-hero-wide-window-gutter-inside-cap-s819",
+   "kind": "fact",
+   "title": "Public Library hero broke on wide windows: the gutter sat inside the caption cap",
+   "summary": "Past the 1320px page the left gutter grows. .hero-sig was capped at 34rem with the gutter inside it, so at 2,170px the caption had about 130px of text; Pause photos slid under the My CPL Story mark; the photo column cropped a face. #4926: cap calc(34rem + var(--gutter-l)), photo min-height clamp(260px, 30vw, 640px). Live on Pages at 1011, 1517, 2170.",
+   "detail": "Measured in Chromium on a local copy before the merge (901, 1011, 1517, 2170 px); no sideways scroll at any width. Not changed: with the Ask Sierra sidebar open the hero still sizes from the window. npm run a11y was not run (the sandbox's browser closes).",
+   "plain": "The photo stories at the top of the public Library looked wrong on very wide screens; the spacing rule is fixed.",
+   "tags": [
+    "library",
+    "public-pages",
+    "story-hero",
+    "layout"
+   ],
+   "source": "#4926",
+   "status": "verified",
+   "verified_by": "merged PR #4926 and a live check on Pages",
+   "id": "4d25b6b7-7f91-4d8d-be8c-bb9aa5151562"
+  },
+  {
+   "slug": "p-ci-fast-job-time-limit-holds-cleared-pr-s819",
+   "kind": "pitfall",
+   "title": "The fast job's 30-minute limit held a cleared PR with no failing test",
+   "summary": "#4924 carried COBIx's No blockers but its test never went green: the js-tests.yml fast job hit timeout-minutes 30 (its jsdom tests take about 23 minutes) with no failing test. #4927 raises the limit to 45 (COBIx No blockers on b0f08ac3). Read the job log before calling a red test a failure. Lasting fix: scripts/ci_fast_select.py picks full mode for a large selection.",
+   "detail": "Found by S819 on 2026-12-16. #4927 was open at 17:57Z, cleared, for the merge workflow.",
+   "plain": "An automatic test run was cut off by its time limit, which made a finished change look broken.",
+   "tags": [
+    "ci",
+    "js-tests",
+    "branch-policy",
+    "implementation-funding"
+   ],
+   "source": "#4927; #4924",
+   "status": "proposed",
+   "verified_by": null,
+   "id": "226e4373-f4e9-4265-9f6f-05dd355efd02"
+  },
+  {
+   "slug": "m-kine-m1152-keep-backfill-applied-s819",
+   "kind": "milestone",
+   "title": "KINE M1152 Keep backfill applied (Dec 16)",
+   "summary": "#4922 filed kb/migrations/.apply for the KINE M1152 Keep backfill; supabase-migrate run 49848811979 applied it. A live check at 16:46Z read discipline Kinesiology under keep-backfill-s819@bot. kb/migrations/.apply is free again. Rollback by the cohort reviewer_email.",
+   "detail": "S819, 2026-12-16. Lane: common-subjects-reference.",
+   "plain": "The saved Keep decision for one Kinesiology common course is now in the live table.",
+   "tags": [
+    "common-subjects-reference",
+    "kinesiology",
+    "kb-curation",
+    "apply"
+   ],
+   "source": "#4922; supabase-migrate run 49848811979",
+   "status": "verified",
+   "verified_by": "live SELECT (S819, 16:46Z)",
+   "id": "1da91880-788e-4ed1-85bb-6f358e36f98b"
+  }
+ ],
+ "ran": "not yet: the conductor runs it"
+}

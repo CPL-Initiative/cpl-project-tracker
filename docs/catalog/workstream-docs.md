@@ -15,7 +15,7 @@ related:
 
 Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` that is not a lessons doc or a session handoff.
 
-121 document(s).
+122 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -107,6 +107,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [SB 135 sweep — all 16 CPL revisions against Ed. Code §78093–78093.2](../gr_sb135_row_sweep.md) | `gr_sb135_row_sweep.md` | 2026-08-25 | 2026-08-25 |
 | [Scope — MAP performance vs the three funding-priority metrics (funding tab v2)](../funding_priority_metrics_scope.md) | `funding_priority_metrics_scope.md` | 2026-06-11 | 2026-06-11 |
 | [Session 457b (the side session beside S457) handoff: the communications register shipped; the Library team-phrase listing is next](../session_457b_handoff.md) | `session_457b_handoff.md` | 2026-10-23 |  |
+| [Session 821 handoff, S819's part (from SkyYellowlegs, S819, Dec 16, 2026)](../session_821n_2026-12-16.md) | `session_821n_2026-12-16.md` | 2026-12-16 | 2026-12-16 |
 | [Side session S803n, 2026-12-13 daytime: Sam's Collect re-plan carried out (tail mode, the outline restart, two bounded builds, the tail set aside)](../session_803n_2026-12-13.md) | `session_803n_2026-12-13.md` | 2026-12-13 | 2026-12-13 |
 | [Sierra iframe embed — day-one implementation guide (vendor-facing)](../sierra_iframe_implementation_guide.md) | `sierra_iframe_implementation_guide.md` | 2026-07-03 | 2026-07-03 |
 | [Sierra integration guide — suggested implementation plan for vendor developers](../sierra_integration_guide.md) | `sierra_integration_guide.md` | 2026-07-02 | 2026-07-02 |
