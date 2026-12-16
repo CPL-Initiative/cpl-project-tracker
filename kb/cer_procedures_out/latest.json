@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-15T04:08:06Z",
+ "_generated_at": "2026-12-16T03:16:28Z",
  "procedures_hash": "9e81e13014ba",
- "queue": 64,
+ "queue": 25,
  "saved_not_folded": 0,
- "waiting": 64,
- "proposed": 63,
- "needs_you_count": 4,
+ "waiting": 25,
+ "proposed": 24,
+ "needs_you_count": 6,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,9 +21,30 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 53,
+   "settled": 17,
    "held": 1,
-   "sample": []
+   "sample": [
+    [
+     "AP English Language & Composition, ENGL C1000",
+     "AP English Language and Composition"
+    ],
+    [
+     "AP English Language & Composition, ESL 122",
+     "AP English Language and Composition"
+    ],
+    [
+     "AP English Literature & Composition, ENGL C1000",
+     "AP English Literature and Composition"
+    ],
+    [
+     "AP English Literature & Composition, ESL 122 and ENGL C1002",
+     "AP English Literature and Composition"
+    ],
+    [
+     "AP European History, HIST 105",
+     "AP European History"
+    ]
+   ]
   },
   {
    "id": "statewide-catalog",
@@ -111,8 +132,8 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 56,
-   "held": 3,
+   "settled": 1,
+   "held": 4,
    "sample": []
   },
   {
@@ -126,22 +147,9 @@
     "words": "Make it a rule (Open Asks Sheet 147 card 2: 'High school and ROP titles: settle the 96 under one rule, with the AP exams keeping their names?'); 2026-10-30: 'if there's a M-ID title aligned show it and let it determine the proposed classifyer'",
     "skill": "Rule 5c, Rule 5f"
    },
-   "settled": 3,
+   "settled": 0,
    "held": 0,
-   "sample": [
-    [
-     "HS Credit by Exam - Sustainable Operations for Hospitality Industry",
-     "Foundations for Sustainability in Hospitality, Tourism and Leisure Services"
-    ],
-    [
-     "HS Credit by Exam - User Experience, Interface, and Multimedia Design",
-     "User Experience Design (UX)"
-    ],
-    [
-     "HS Credit by Exam - Web Design and Development 1",
-     "GDS045 : Web Design and Development 1"
-    ]
-   ]
+   "sample": []
   },
   {
    "id": "course-exam-title",
@@ -154,7 +162,7 @@
     "words": "Sam's 103 held-title rulings, relayed by COBIx on issue #4791: the Credit by Exam titles he kept take the course's own name, tidied",
     "skill": "Rule 5c, Rule 5g"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 1,
    "sample": []
   },
@@ -200,7 +208,7 @@
     "words": "level words move to the end of the title",
     "skill": "Rule 5g"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -230,7 +238,7 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 27,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -260,7 +268,7 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 45,
+   "settled": 1,
    "held": 0,
    "sample": []
   },
@@ -275,8 +283,8 @@
     "words": "it is better to over merge and give faculty the chance to pull them out rather than the other way around. It's easier to respond to a decision than to make one.",
     "skill": null
    },
-   "settled": 3,
-   "held": 3,
+   "settled": 0,
+   "held": 4,
    "sample": []
   },
   {
@@ -289,60 +297,65 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 57,
-   "held": 4,
+   "settled": 3,
+   "held": 6,
    "sample": [
     [
-     "NAUI National Association of Underwater Instructors Diver (Scuba Diver)",
-     "NAUI Scuba Diver"
+     "American Heart Association Basic Life Support (BLS)",
+     "Basic Life Support (BLS) Certification"
     ],
     [
-     "Portfolio - Advanced Residential Construction",
-     "Residential Construction Advanced"
+     "American Heart Association Heartsaver Pediatric First Aid CPR AED",
+     "Heartsaver Pediatric First Aid CPR AED"
     ],
     [
-     "Portfolio - Advanced Residential Estimating",
-     "Residential Estimating Advanced"
-    ],
-    [
-     "Portfolio - Air Conditioning And Refrigeration Mechanics",
-     "Air Conditioning and Refrigeration Mechanics"
-    ],
-    [
-     "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester",
-     "Air Conditioning and Refrigeration Principles and Practices 1"
+     "Design Fundamentals-VMD 101",
+     "Design Fundamentals"
     ]
    ]
   }
  ],
  "classifier_run": {
   "ran": true,
-  "reason": "ran: 5 calls answered",
-  "at": "2026-12-15T04:08:06Z",
-  "offered": 64,
-  "asked": 64,
-  "calls": 5,
-  "answered": 5,
-  "titles_answered": 64,
+  "reason": "ran: 1 calls answered",
+  "at": "2026-12-16T03:16:28Z",
+  "offered": 5,
+  "asked": 5,
+  "calls": 1,
+  "answered": 1,
+  "titles_answered": 5,
   "error_count": 0,
   "first_error": null,
   "errors": [],
-  "cost_usd": 1.9,
+  "cost_usd": 0.44,
   "spend": {
-   "estimate_usd": 29.85,
+   "estimate_usd": 5.99,
    "limit_usd": 40.0,
-   "calls_priced": 5,
-   "asked": 64,
+   "calls_priced": 1,
+   "asked": 5,
    "remaining": 0,
    "ceiling_usd": 40.0,
-   "charge_usd": 1.9009,
-   "in_flight_usd": -0.0,
+   "charge_usd": 0.439,
+   "in_flight_usd": 0.0,
    "stopped": false,
-   "sent": 5,
+   "sent": 1,
    "posts_held": 0
   }
  },
  "needs_you": [
+  {
+   "raw_title": "Incident Commander- Cal OES",
+   "why": "the classifier is unsure (0.55)",
+   "proposal": {
+    "title": "Incident Commander HAZMAT",
+    "issuer": "California Governor's Office of Emergency Services (Cal OES)",
+    "confidence": 0.55,
+    "note": "Cal OES (through CSTI) issues an Incident Commander certificate mainly as Hazardous Materials Incident Commander, so this joins the existing HAZMAT Incident Commander family with Cal OES as the discriminating issuer. That is an educated guess because the raw title does not say hazmat; it could also be an all-hazards ICS incident commander."
+   },
+   "colleges": [
+    "Palo Verde College"
+   ]
+  },
   {
    "raw_title": "Industry Training Evidence for CNT 8001",
    "why": "the classifier's title has a course code left in",
@@ -380,6 +393,19 @@
    },
    "colleges": [
     "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Visual Media Design Skills",
+   "why": "the classifier is unsure (0.65)",
+   "proposal": {
+    "title": "Visual Media Design Skills",
+    "issuer": "California Community Colleges",
+    "confidence": 0.65,
+    "note": "This CCSF portfolio exhibit names no specific course and may be a batch exhibit across VMD courses. The program-area umbrella is kept verbatim from the hint and needs review against the member courses."
+   },
+   "colleges": [
+    "City College of San Francisco"
    ]
   },
   {

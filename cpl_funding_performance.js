@@ -15,13 +15,13 @@ window.CPL_FUNDING_PERF = {
   "p3": 20844,
   "pp": 5,
   "ppe": 136,
-  "pac": 9204,
+  "pac": 9215,
   "ptc": 8470,
   "pe_u": 1754731.75,
   "pa_u": 279309.7,
   "ppa_u": 765.5,
   "ppe_u": 7461.5,
-  "pac_u": 71297.7,
+  "pac_u": 71330.7,
   "ptc_u": 64572.95,
   "p3_u": 118645.15,
   "pp_u": 64.0,
@@ -2293,8 +2293,8 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": 12,
    "ppe_u": 64.0,
-   "pac": 65,
-   "pac_u": 533.2,
+   "pac": 76,
+   "pac_u": 566.2,
    "ptc": 40,
    "ptc_u": 440.2,
    "nc_exh": 29,
@@ -5043,8 +5043,8 @@ window.CPL_FUNDING_PERF = {
   "Imperial": false,
   "Marin": false,
   "Folsom Lake": false,
-  "Cosumnes River": false,
   "Palomar": false,
+  "Cosumnes River": false,
   "Lake Tahoe": false
  },
  "vet_star_as_of": "2026-12-16",
@@ -5610,13 +5610,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Cosumnes River": {
-   "vets": 138,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Cosumnes River": {
+   "vets": 138,
    "jst": 0,
    "pct": 0.0
   },

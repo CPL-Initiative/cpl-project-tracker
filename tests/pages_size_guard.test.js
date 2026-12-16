@@ -28,7 +28,13 @@ function lineFor(file) {
   return null;
 }
 const isPublished = (f) => { const p = lineFor(f); return !!p && kindOf.get(p) === "publish"; };
-const tracked = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", maxBuffer: 64 << 20 }).split("\0").filter(Boolean);
+// Only files in the working tree: CI sets aside a bot-added file newer than the live-green data pin
+// (scripts/pin_status_data.sh), and git still lists it. A Library page published after the pin failed every read here
+// with ENOENT (S820, main run 49681224430).
+const listed = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", maxBuffer: 64 << 20 }).split("\0").filter(Boolean);
+const tracked = listed.filter((f) => fs.existsSync(f));
+check("a listed file the tree lacks is skipped, never read (the data pin sets bot-added files aside)",
+  tracked.length > 0 && tracked.every((f) => fs.existsSync(f)));
 const published = tracked.filter(isPublished);
 check("the deploy publishes from the allowlist", /\.github\/pages_allowlist\.txt/.test(assemble) && /specs\+=\(":\(literal\)\$p"\)/.test(assemble) && /archive --format=tar HEAD -- "\$\{specs\[@\]\}"/.test(assemble));
 check("kb/receipts is withheld from the site", kindOf.get("kb/receipts") === "withhold" && !published.some((f) => f.startsWith("kb/receipts/")));

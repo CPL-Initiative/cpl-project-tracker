@@ -110,8 +110,17 @@ adoption_sw = {t for t, r in idx.items() if r["statewide"]}
 cref_sw = {t for t, r in idx.items() if r["cref_statewide"]}
 check_true("adoption file flags statewide titles", len(adoption_sw) > 0)
 check_true("credential reference flags statewide titles", len(cref_sw) > 0)
-check("credential-reference statewide is a SUBSET of the adoption file",
-      cref_sw - adoption_sw, set())
+# A statewide exhibit whose spelling was corrected in MAP (2026-12-16: "D1.8  FCAW-S" lost its second space) reaches
+# the adoption file under its new MAP spelling until the nightly classify gives that spelling its canonical title,
+# while the credential reference still lists the canonical from the old spelling. Such a title is in the adoption
+# file all the same: one of its local spellings, spaces collapsed, is a statewide adoption title (S820).
+_sp = lambda x: " ".join((x or "").split())  # noqa: E731
+_adoption_spellings = {_sp(t) for t in adoption_sw}
+respelled = {t for t in cref_sw - adoption_sw
+             if any(_sp(v) in _adoption_spellings for v in idx[t]["raw_variants"])}
+print("        statewide titles waiting on the classify of a corrected MAP spelling: %s" % sorted(respelled))
+check("credential-reference statewide is a SUBSET of the adoption file (a corrected MAP spelling counts)",
+      cref_sw - adoption_sw - respelled, set())
 check_true("the adoption file is the LARGER set (why the tool uses it)",
            len(adoption_sw) > len(cref_sw))
 
