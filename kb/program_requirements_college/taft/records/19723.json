@@ -166,7 +166,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Synthesize business and personal growth skills into strategies useful in public and private sectors.",
+    "Utilize specific business concepts to work effectively in personal and business environments.",
+    "Exhibit a high standard of professional practice by demonstrating ethical and social responsibility in a multi-cultural team oriented rapidly changing environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -326,5 +330,57 @@
   ]
  },
  "extracted_run": "46253466705",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 92,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Management",
+   "award_heading_in_catalog": "Management:  Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 36,
+   "docx_paragraph_index": 8673,
+   "text_file_line": 3977,
+   "block_lead_in": "After completing the Management major, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Synthesize business and personal growth skills into strategies useful in public and private sectors.",
+    "text_file_lines": [
+     3979
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize specific business concepts to work effectively in personal and business environments.",
+    "text_file_lines": [
+     3980
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Exhibit a high standard of professional practice by demonstrating ethical and social responsibility in a multi-cultural team oriented rapidly changing environment.",
+    "text_file_lines": [
+     3981
+    ]
+   }
+  ]
+ }
 }

@@ -3287,6 +3287,12 @@ jobs:
       - name: Calbright catalog hand-over (records, migration, round)
         if: matrix.shard == 3
         run: python3 tests/calbright_catalog_s793_test.py
+      # Taft's program outcomes from the handed-over 2026-27 catalog (S819): the records, the outcomes-only files, the
+      # migration, its rollback and the receipt match the hand-over; outcomes verbatim and add-only (31290 keeps its 2),
+      # the own-block rule apart from the Dec 15 section ruling's 11 certificates, and the skips. No network.
+      - name: Taft program-outcomes hand-over (records, migration, rules, skips)
+        if: matrix.shard == 3
+        run: python3 tests/taft_plo_handover_s819_test.py
       # De Anza's eLumen tenant prints a campus letter before the number (ACCT D001A for the records' ACCT 1A); the
       # join drops it for that college only and flags the row (S781n). Replays the filed read 46312672023 by code.
       - name: eLumen campus letter (De Anza's printed code joins the records' code)

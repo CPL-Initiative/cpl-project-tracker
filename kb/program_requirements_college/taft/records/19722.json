@@ -130,7 +130,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proper safety practices when working in a welding environment.",
+    "Demonstrate technical welding skills and knowledge sufficient to meet industry standards and perform various welding projects.",
+    "Apply various hand, measuring, and layout tools to weld projects.",
+    "Apply skills in reading and applied mathematics as related to welding.",
+    "Demonstrate work attributes that contribute to personal success and contribute to the goals of an organization for which one is or will be employed.",
+    "Pass industry code testing certifications required for employment based upon area of interest."
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +212,78 @@
    "No program learning outcomes or program-specific careers are printed; the career links (Career Coach, Indeed, etc.) are generic site resources and were not recorded as careers."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 92,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Welding Technology",
+   "award_heading_in_catalog": "Welding Technology: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 51,
+   "docx_paragraph_index": 10447,
+   "text_file_line": 4606,
+   "block_lead_in": "After completing the Welding Technology degree, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proper safety practices when working in a welding environment.",
+    "text_file_lines": [
+     4608
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate technical welding skills and knowledge sufficient to meet industry standards and perform various welding projects.",
+    "text_file_lines": [
+     4609
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply various hand, measuring, and layout tools to weld projects.",
+    "text_file_lines": [
+     4610
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply skills in reading and applied mathematics as related to welding.",
+    "text_file_lines": [
+     4611
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate work attributes that contribute to personal success and contribute to the goals of an organization for which one is or will be employed.",
+    "text_file_lines": [
+     4612
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Pass industry code testing certifications required for employment based upon area of interest.",
+    "text_file_lines": [
+     4613
+    ]
+   }
+  ]
+ }
 }

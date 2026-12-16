@@ -140,7 +140,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Law, Public Policy, and Society AA-T Program #1 - Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a legal or public policy/service career.",
+    "Law, Public Policy, and Society AA-T Program #2 - Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal and civil law, police power, policy development, and the roles, responsibilities, and limitations of the legal or public policy/service professional.",
+    "Law, Public Policy, and Society AA-T Program #3 - Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+    "Law, Public Policy, and Society AA-T Program #4 - Civic Engagement - Cooperate with professionals in the criminal justice, federal, state, and local government systems, recognize the adapting roles and responsibilities of members of the public policy/service system, and apply an understanding of industry best practices and the personal commitment required for public service."
+   ],
    "careers": []
   },
   "blocks": [
@@ -359,5 +364,64 @@
    "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
   }
  ],
- "read_run": "39100858309"
+ "read_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Law, Public Policy, and Society for Transfer",
+   "award_heading_in_catalog": "Law, Public Policy, and Society for Transfer: Associate in Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 31,
+   "docx_paragraph_index": 7631,
+   "text_file_line": 3730,
+   "block_lead_in": "After completing the Associate in Arts in Law, Public Policy, and Society for Transfer degree, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Law, Public Policy, and Society AA-T Program #1 - Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a legal or public policy/service career.",
+    "text_file_lines": [
+     3732
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Law, Public Policy, and Society AA-T Program #2 - Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal and civil law, police power, policy development, and the roles, responsibilities, and limitations of the legal or public policy/service professional.",
+    "text_file_lines": [
+     3733
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Law, Public Policy, and Society AA-T Program #3 - Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+    "text_file_lines": [
+     3734
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Law, Public Policy, and Society AA-T Program #4 - Civic Engagement - Cooperate with professionals in the criminal justice, federal, state, and local government systems, recognize the adapting roles and responsibilities of members of the public policy/service system, and apply an understanding of industry best practices and the personal commitment required for public service.",
+    "text_file_lines": [
+     3735
+    ]
+   }
+  ]
+ }
 }

@@ -148,7 +148,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and take immediate action to communicate with competent authority any major problems or safety-related issues in an energy-related operation or facility through a variety of methods and communication venues.",
+    "Solve problems as an individual or as part of a team, and take corrective action in an energy-related operation or facility, using their skills in data analysis, reading gauges, and/or observing various other plant performance indicators.",
+    "Take part in and/or manage teams that can analyze plant performance, externalities that can affect plant performance, and environmental issues, in order to implement proper procedures that will improve upon the capability of an energy-related operation or facility.",
+    "Clearly demonstrate understanding of regulations and laws governing an energy-related operation or facility, and also apply ethical and other industry-wide acceptable standards that will accentuate professional behaviors.",
+    "Show through a variety of methods their understanding of scientific, technological, engineering, and mathematical competencies required to safely and efficiently perform assigned requirements in an energy-related operation or facility."
+   ],
    "careers": []
   },
   "blocks": [
@@ -361,5 +367,71 @@
    "General education pattern is named only as 'General Education Graduation Requirements' with no units printed."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Energy Technology: Associate of Science",
+   "award_heading_in_catalog": "Energy Technology: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 21,
+   "docx_paragraph_index": 6374,
+   "text_file_line": 3332,
+   "block_lead_in": "After completing the Energy Technology program students will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and take immediate action to communicate with competent authority any major problems or safety-related issues in an energy-related operation or facility through a variety of methods and communication venues.",
+    "text_file_lines": [
+     3334
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Solve problems as an individual or as part of a team, and take corrective action in an energy-related operation or facility, using their skills in data analysis, reading gauges, and/or observing various other plant performance indicators.",
+    "text_file_lines": [
+     3335
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Take part in and/or manage teams that can analyze plant performance, externalities that can affect plant performance, and environmental issues, in order to implement proper procedures that will improve upon the capability of an energy-related operation or facility.",
+    "text_file_lines": [
+     3336
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Clearly demonstrate understanding of regulations and laws governing an energy-related operation or facility, and also apply ethical and other industry-wide acceptable standards that will accentuate professional behaviors.",
+    "text_file_lines": [
+     3337
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Show through a variety of methods their understanding of scientific, technological, engineering, and mathematical competencies required to safely and efficiently perform assigned requirements in an energy-related operation or facility.",
+    "text_file_lines": [
+     3338
+    ]
+   }
+  ]
+ }
 }

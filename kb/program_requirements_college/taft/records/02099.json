@@ -146,7 +146,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the skills necessary to participate, perform, and progress in a variety of sport and/or exercise classes.",
+    "Identify and explain the rules, concepts and vocabulary used in the Physical Education curriculum.",
+    "Apply the cognitive and/or movement experiences from the Physical Education curriculum in order to participate in lifelong fitness."
+   ],
    "careers": []
   },
   "blocks": [
@@ -522,5 +526,57 @@
    "The text is cut off at the end, in the Transfer Information links."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 88,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Physical Education",
+   "award_heading_in_catalog": "Physical Education: Associate of Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 44,
+   "docx_paragraph_index": 9365,
+   "text_file_line": 4256,
+   "block_lead_in": "After completing the Physical Education major, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the skills necessary to participate, perform, and progress in a variety of sport and/or exercise classes.",
+    "text_file_lines": [
+     4258
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and explain the rules, concepts and vocabulary used in the Physical Education curriculum.",
+    "text_file_lines": [
+     4259
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply the cognitive and/or movement experiences from the Physical Education curriculum in order to participate in lifelong fitness.",
+    "text_file_lines": [
+     4260
+    ]
+   }
+  ]
+ }
 }
