@@ -1,0 +1,42 @@
+{
+ "_about": "Subject rulings a person has made whose statewide filing is still owed: a local subject code many colleges print, the common subject the person ruled it is filed under statewide, who ruled and when, who owes the filing, and the date to recheck. Hand-kept; a session adds a row when a person rules, with who and when. kb/_disciplines_to_confirm.py reads it for the Commons (kb/status/commons.json, course facts to_confirm.filings_owed): a row stays owed until kb/status/subject_decisions.json carries the statewide filing for its local code (_SUBJ_DISC::<CODE>, saved on #commons/subjects/statewide), then it reads settled and leaves the Priority List. While a filing is owed, a common course holding a local course under its local code is left out of the confirm-by-common-subject action on the Courses List (coci_lookup.js), and the page names the owner and the recheck date.",
+ "_rule": "A row never files anything: the filing is the save on the Subjects page. A settled row stays as the record. Move recheck_on forward with the reason when it passes with the filing still owed.",
+ "rulings": [
+  {
+   "local_code": "KIN",
+   "common_code": "KINE",
+   "common_subject": "Kinesiology",
+   "ruled_by": "Sam",
+   "ruled_on": "2026-12-16",
+   "ruled_at": "7:19 AM PT",
+   "answer": "yes",
+   "filing_owed_by": "COBI",
+   "recheck_on": "2026-12-18",
+   "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15)."
+  },
+  {
+   "local_code": "ART",
+   "common_code": "ARTS",
+   "common_subject": "Art",
+   "ruled_by": "Sam",
+   "ruled_on": "2026-12-16",
+   "ruled_at": "7:19 AM PT",
+   "answer": "yes",
+   "filing_owed_by": "COBI",
+   "recheck_on": "2026-12-18",
+   "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15)."
+  },
+  {
+   "local_code": "CHICANO",
+   "common_code": "ETHN",
+   "common_subject": "Ethnic Studies",
+   "ruled_by": "Sam",
+   "ruled_on": "2026-12-15",
+   "ruled_at": "4:46 PM PT",
+   "answer": "Yes, ETHN",
+   "filing_owed_by": "COBI",
+   "recheck_on": "2026-12-18",
+   "source": "Sam, 2026-12-15, 4:46 PM PT, decision card \"Subject refiles from the outcomes check\": \"Yes, ETHN\" (docs/reference/sam_rulings.md: CHICANO at 9 colleges, 101 courses, is filed under ETHN; common-subject filings only). Added here on his word of 2026-12-16: \"add CHICANO→ETHN to the filings owed, since it was ruled in the Dec 15 subject refiles, so all 94 held groups free up, not 92.\""
+  }
+ ]
+}

@@ -671,6 +671,112 @@ check("the waiting count leaves out the shell titles no decision releases",
 check("the unit's third place stays empty: no person-confirmed count rides on it",
       all(v.get("subject_work") is None or v["subject_work"][2] is None for v in _h0["pairs"].values()))
 
+# ── Disciplines to confirm (Sam, 2026-12-16): the Courses row's facts.to_confirm, kb/_disciplines_to_confirm.py ──
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _disciplines_to_confirm as DC  # noqa: E402
+
+_crow = [r for r in data["rows"] if r["key"] == "course"][0]
+_cf = _crow["facts"]
+_tc = _cf.get("to_confirm") or {}
+_audit = json.load(open(os.path.join(ROOT, "kb", "row_audit", "latest.json"), encoding="utf-8"))
+check("to confirm: the Courses row carries the block, read without an error", isinstance(_cf.get("to_confirm"), dict) and _cf.get("to_confirm_error") is None,
+      _cf.get("to_confirm_error"))
+check("to confirm: its cards are the auditor's own count of the seed-untouched tag, never a typed figure",
+      _tc.get("cards") == _audit["stats"]["tag_counts"].get("seed_untouched_discipline", 0) == _cf["tags"]["seed_untouched_discipline"],
+      (_tc.get("cards"), _audit["stats"]["tag_counts"].get("seed_untouched_discipline")))
+check("to confirm: every card sits under one common subject, and the list opens the seedless filter",
+      sum(r["cards"] for r in _tc.get("by_discipline") or []) == _tc.get("cards") and _tc.get("disciplines") == len(_tc.get("by_discipline") or [])
+      and _tc.get("open") == "#coci-lookup/list/seedless" and all(0 <= r["pending"] <= r["cards"] and 0 <= r["batch1"] <= r["cards"] for r in _tc["by_discipline"]))
+check("to confirm: common subjects rank by their batch-1 cards, then by their cards",
+      [(-r["batch1"], -r["cards"]) for r in _tc["by_discipline"]] == sorted((-r["batch1"], -r["cards"]) for r in _tc["by_discipline"]))
+_bl = json.load(open(os.path.join(ROOT, DC.BATCH_LIST), encoding="utf-8"))
+check("to confirm: the batch 1 list names the commit and file it was copied from, and its count is its own",
+      _bl["count"] == len(_bl["mids"]) == len(set(_bl["mids"])) and re.match(r"[0-9a-f]{40}$", _bl["source"]["commit"]) and _bl["source"]["file"] == DC.BATCH
+      and _bl["source"]["key"] == "mids", _bl.get("source"))
+check("to confirm: batch 1 is read from the remint's own file when it is in the tree, else from the committed list, and the block says which",
+      _tc.get("batch_source") == (DC.BATCH if os.path.exists(os.path.join(ROOT, DC.BATCH)) else DC.BATCH_LIST)
+      and _tc.get("batch1") == len(_tc.get("batch1_ids") or []), _tc.get("batch_source"))
+check("to confirm: ⭐ batch 1 only is not empty on main's data: the builder reports its cards to confirm (132 of 443 when measured, 2026-12-16)",
+      (_tc.get("batch1") or 0) > 0 and 0 < _tc["batch1"] <= _tc["batch1_of"] <= _bl["count"], (_tc.get("batch1"), _tc.get("batch1_of"), _bl["count"]))
+check("to confirm: KIN to KINE, ART to ARTS and CHICANO to ETHN are rulings made with the statewide filing owed, each with its owner, its recheck date and its cards counted from the data",
+      [(r["local_code"], r["common_code"], r["common_subject"]) for r in _tc.get("filings_owed") or []][:3] == [("KIN", "KINE", "Kinesiology"), ("ART", "ARTS", "Art"), ("CHICANO", "ETHN", "Ethnic Studies")]
+      and all(isinstance(r["cards"], int) and r["cards"] >= r["to_confirm"] >= 0 for r in _tc["filings_owed"])
+      and all(r["ruled_by"] == "Sam" and r["ruled_on"] in ("2026-12-15", "2026-12-16") and r["filing_owed_by"] == "COBI" and re.match(r"\d{4}-\d\d-\d\d$", r["recheck_on"] or "")
+              for r in _tc["filings_owed"][:3]), _tc.get("filings_owed"))
+check("to confirm: its sources are named on the row", all(x in _crow["sources"] for x in (DC.COURSES, DC.OWED, DC.DECISIONS)))
+check("to confirm: TOP never decides a common subject: the module reads no TOP field",
+      not re.search(r"top_code|top_discipline|\[\"p\"\]|\.get\(\"top", open(os.path.join(ROOT, "kb", "_disciplines_to_confirm.py"), encoding="utf-8").read()))
+check("to confirm: a local subject code is its leading letters", DC.local_subject("kin 101a") == "KIN" and DC.local_subject("ART") == "ART" and DC.local_subject(None) == "")
+
+
+def _confirm_fixture(batch=True, filed=None, plan=True):
+    """A small tree: six tagged cards under three common subjects, one flagged out, one untagged."""
+    tmp = tempfile.mkdtemp()
+
+    def w(rel, doc, js=None):
+        p = os.path.join(tmp, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write((js or "") + json.dumps(doc) + (";" if js else ""))
+    tag = ["seed_untouched_discipline"]
+    w("kb/row_audit/latest.json", {"_faculty_weights": {"discipline": 0.3}, "_field_state_score": {"seed-untouched": 0.3}, "rows": [
+        {"id": "ARTS M1", "fts": 0.79, "tags": tag}, {"id": "ARTS M2", "fts": 0.60, "tags": tag}, {"id": "ARTS M3", "fts": 0.70, "tags": tag},
+        {"id": "BUSI M1", "fts": 0.72, "tags": tag}, {"id": "BUSI M2", "fts": 0.90, "tags": tag}, {"id": "KINE M1", "fts": 0.74, "tags": tag},
+        {"id": "KINE M9", "fts": 0.74, "tags": tag, "nc": 1}, {"id": "ENGL M1", "fts": 0.95, "tags": []}]})
+    w("kb/coci_minted_courses.json", {"courses": {"ARTS M1": {"discipline": "Art"}, "ARTS M2": {"discipline": "Art"}, "ARTS M3": {"discipline": "Art"},
+                                                   "BUSI M1": {"discipline": "Business"}, "BUSI M2": {"discipline": "Business"},
+                                                   "KINE M1": {"discipline": "Kinesiology"}, "KINE M9": {"discipline": "Kinesiology"}, "ENGL M1": {"discipline": "English"}}})
+    w("kb/coci_minted_memberships.json", {"memberships": {"ARTS M1": [{"subject": "ART"}], "ARTS M2": [{"subject": "ARTS"}], "KINE M1": [{"subject": "KINE"}],
+                                                           "ENGL M1": [{"subject": "KIN"}]}})
+    w("unified_courses_members.js", {"members": {"KINE M1": [{"n": "KIN 12"}], "ARTS M3": [{"n": "ARTH 1"}]}}, js="window.CPL_UC_MEMBERS = ")
+    w("kb/discipline_canonical_subj4.json", {"disciplines": {"Art": {"canonical_subj4": "ARTS"}, "Business": {"canonical_subj4": "BUSI"}, "Kinesiology": {"canonical_subj4": "KINE"}}})
+    _owed = {"ruled_by": "Sam", "ruled_on": "2026-12-16", "filing_owed_by": "COBI", "recheck_on": "2026-12-18"}
+    w("kb/reference/subject_filings_owed.json", {"rulings": [dict(_owed, local_code="KIN", common_code="KINE", common_subject="Kinesiology"),
+                                                             dict(_owed, local_code="ART", common_code="ARTS", common_subject="Art")]})
+    w("kb/status/subject_decisions.json", {"statewide": filed or []})
+    if batch == "list" or batch == "both":
+        w("kb/reference/remint_batch1_mids.json", {"count": 1, "mids": ["KINE M1"]})
+    if batch is True or batch == "both":
+        w("kb/status/remint_evidence.json", {"mids": {"BUSI M1": {}, "ENGL M1": {}, "KINE M9": {}}})
+    if plan:
+        w("kb/content_remint_out/2026-12-15/plan.json", {"batch_rule": {"pending_subject_ids": ["ZZZZ M1"]}})
+        w("kb/content_remint_out/2026-12-16/plan.json", {"batch_rule": {"pending_subject_ids": ["ARTS M1", "KINE M1", "ENGL M1", "CHIC M1"]}})
+    return tmp
+
+
+_fx = DC.build(_confirm_fixture())
+check("to confirm (fixture): the counted, tagged cards alone: 6 under 3 common subjects; a flagged card and an untagged one stay out",
+      _fx["cards"] == 6 and _fx["disciplines"] == 3, (_fx["cards"], _fx["disciplines"]))
+check("to confirm (fixture): batch 1 ranks first: Business (1 in batch 1) leads Art (3 cards, none), then Kinesiology",
+      [r["discipline"] for r in _fx["by_discipline"]] == ["Business", "Art", "Kinesiology"] and _fx["by_discipline"][0]["first"] == "BUSI M1"
+      and _fx["batch1"] == 1 and _fx["batch1_ids"] == ["BUSI M1"] and _fx["batch1_of"] == 2 and _fx["batch_source"] == DC.BATCH, _fx["by_discipline"])
+check("to confirm (fixture): each row carries its common subject code", [r["code"] for r in _fx["by_discipline"]] == ["BUSI", "ARTS", "KINE"])
+check("to confirm (fixture): a card holding a course under a local subject code whose statewide filing is owed waits: ART by its membership, KIN by today's List; ARTH and ARTS are other codes",
+      {r["discipline"]: r["pending"] for r in _fx["by_discipline"]} == {"Business": 0, "Art": 1, "Kinesiology": 1} and _fx["pending"] == 2)
+check("to confirm (fixture): a confirm lifts a card by the auditor's own weight, counted only where it crosses ready",
+      _fx["lift"] == 0.21 and _fx["lifts_to_ready"] == 4, (_fx["lift"], _fx["lifts_to_ready"]))
+check("to confirm (fixture): each ruling counts its cards and, from the newest remint plan, the held groups it holds",
+      [(r["local_code"], r["cards"], r["to_confirm"], r["remint_held"]) for r in _fx["filings_owed"]] == [("KIN", 2, 1, 2), ("ART", 1, 1, 1)]
+      and all(r["filing_owed_by"] == "COBI" and r["recheck_on"] == "2026-12-18" and r["ruled_on"] == "2026-12-16" for r in _fx["filings_owed"])
+      and _fx["remint_held"] == 4 and _fx["remint_held_source"] == "kb/content_remint_out/2026-12-16/plan.json", _fx["filings_owed"])
+_nb = DC.build(_confirm_fixture(batch=False, plan=False))
+check("to confirm (fixture): without the batch file or a plan nothing is ranked as batch 1 and no held group is claimed",
+      _nb["batch1"] is None and _nb["batch1_ids"] is None and _nb["batch_source"] is None and _nb["remint_held"] is None
+      and all(r["remint_held"] is None for r in _nb["filings_owed"]) and [r["discipline"] for r in _nb["by_discipline"]] == ["Art", "Business", "Kinesiology"])
+_ls = DC.build(_confirm_fixture(batch="list", plan=False))
+check("to confirm (fixture): with the committed list alone, batch 1 is the list's cards and the block names the list",
+      _ls["batch_source"] == DC.BATCH_LIST and _ls["batch1_ids"] == ["KINE M1"] and _ls["batch1"] == 1 and _ls["by_discipline"][0]["discipline"] == "Kinesiology", (_ls["batch_source"], _ls["batch1_ids"]))
+_bo = DC.build(_confirm_fixture(batch="both", plan=False))
+check("to confirm (fixture): the remint's own file wins over the committed list, so it takes over when it lands",
+      _bo["batch_source"] == DC.BATCH and _bo["batch1_ids"] == ["BUSI M1"], (_bo["batch_source"], _bo["batch1_ids"]))
+check("to confirm: a stored batch id that is no longer a card resolves through kb/alias_chain.py, never a copy of the chain",
+      "alias_chain.resolve_id" in open(os.path.join(ROOT, "kb", "_disciplines_to_confirm.py"), encoding="utf-8").read()
+      and DC._current({"KINE M1"}, {"KINE M1": {}}) == {"KINE M1"})
+_st = DC.build(_confirm_fixture(filed=[{"code": "KIN", "discipline": "Kinesiology", "at": "2026-12-17T10:00:00"}]))
+check("to confirm (fixture): the statewide filing settles its row, and its cards stop waiting",
+      [(r["local_code"], bool(r["settled"])) for r in _st["filings_owed"]] == [("KIN", True), ("ART", False)]
+      and {r["discipline"]: r["pending"] for r in _st["by_discipline"]}["Kinesiology"] == 0 and _st["pending"] == 1)
+
 failed = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed), len(results)))
 sys.exit(1 if failed else 0)

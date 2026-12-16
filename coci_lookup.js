@@ -118,6 +118,30 @@
       " border:1px solid var(--border-strong); border-radius:4px; background: var(--surface-opaque); color: var(--text-body); }",
     // Discipline in doubt: the ruling's reason runs the panel's width; the checkbox meets the 24px target.
     ".ccl-rule-words { flex:1 1 100%; min-height:64px; resize:vertical; }",
+    // Disciplines to confirm (Sam, 2026-12-16): the bar under the List, its two tables and the one filled button.
+    ".ccl-confirm-bar { margin:14px 0 0; padding:10px 12px 12px; border:1px solid var(--border-strong); border-radius:8px; background: var(--surface-opaque); color: var(--text-body); }",
+    ".ccl-confirm-top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; position:sticky; top:0; background: var(--surface-opaque); }",
+    ".ccl-confirm-h { margin:0 0 4px; font-size:1rem; color: var(--text-strong); }",
+    ".ccl-confirm-h:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
+    ".ccl-confirm-scroll { max-height:min(46vh,420px); overflow:auto; border:1px solid var(--border); border-radius:6px; margin:6px 0 10px; }",
+    ".ccl-confirm-scroll:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
+    ".ccl-confirm-table { width:100%; border-collapse:collapse; font-size:.84rem; }",
+    ".ccl-confirm-table th, .ccl-confirm-table td { text-align:left; padding:5px 9px; border-bottom:1px solid var(--border); vertical-align:top; font-weight:400; overflow-wrap:anywhere; }",
+    ".ccl-confirm-table thead th { position:sticky; top:0; background: var(--surface-opaque); color: var(--text-strong); font-weight:600; }",
+    ".ccl-confirm-table tbody th { font-weight:600; color: var(--text-strong); }",
+    ".ccl-confirm-table .num { text-align:right; font-variant-numeric:tabular-nums; }",
+    ".ccl-confirm-table tr.on th, .ccl-confirm-table tr.on td { border-bottom-color: var(--cobalt); }",
+    ".ccl-confirm-pick[aria-pressed=\"true\"] { font-weight:700; text-decoration-thickness:2px; }",
+    ".ccl-confirm-act { margin:8px 0 2px; }",
+    // The one next step is a filled button (Sam, 2026-12-13); every other control here is an underlined word.
+    ".ccl-confirm-go { font:inherit; font-weight:600; min-height:36px; padding:6px 14px; border:1px solid var(--cobalt); border-radius:6px; background: var(--cobalt); color: var(--on-accent); cursor:pointer; max-width:100%; white-space:normal; text-align:left; }",
+    ".ccl-confirm-scope { border:0; margin:8px 0 0; padding:0; min-width:0; }",
+    ".ccl-confirm-scope legend { padding:0; font-weight:600; color: var(--text-strong); }",
+    ".ccl-confirm-choice { display:flex; align-items:center; gap:8px; min-height:24px; margin:4px 0; color: var(--text-strong); cursor:pointer; }",
+    ".ccl-confirm-choice input { width:18px; height:18px; margin:0; flex:none; accent-color: var(--cobalt); }",
+    ".ccl-confirm-go:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
+    ".ccl-confirm-go[aria-disabled=\"true\"] { opacity:.7; cursor:progress; }",
+    "@media (max-width:560px) { .ccl-confirm-bar { padding:8px; } .ccl-confirm-table { font-size:.78rem; } }",
     // Accept on a band in Common subject in doubt (S723): an underlined word, 24px tall, like the band's links.
     ".ccl-band-accept { font:inherit; background:none; border:0; padding:0; cursor:pointer; color:var(--accent-link); text-decoration:underline; text-underline-offset:3px; min-height:24px; }",
     ".ccl-band-accept:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
@@ -721,10 +745,12 @@
     if (JOBS.loading) return JOBS.loading;
     JOBS.loading = Promise.all([
       readJson("kb/row_audit/latest.json").then(function (A) {
-        var by = {};
+        var by = {}, fts = {};
         JOB_FILTERS.forEach(function (j) { if (j[2]) by[j[0]] = new Set(); });
+        JOBS.fts = fts;   // each counted card's best score, for the confirm bar's 0-100 bar
         (A.rows || []).forEach(function (row) {
           if (row.nc) return;   // a course flag keeps the card on record and out of every to-do (kb/_flags.py)
+          if (typeof row.fts === "number" && !(fts[row.id] >= row.fts)) fts[row.id] = row.fts;
           (row.tags || []).forEach(function (t) { JOB_FILTERS.forEach(function (j) { if (j[2] === t) by[j[0]].add(row.id); }); });
         });
         JOBS.by = by;
@@ -810,6 +836,336 @@
     var set = JOBS.by && JOBS.by[f];
     return !!set && r.mids.some(function (id) { return set.has(id); });
   }
+  /* ── Disciplines to confirm: confirm by common subject (Sam, 2026-12-16) ───────────────────────────────────────
+     "add a confirm-by-discipline action there, like the Nov 9-10 seed confirms, writing a human receipt per card so the
+     rescore credits it in full." On #coci-lookup/list/seedless the job's note carries one control, Confirm by common
+     subject, which opens a bar under the List (#coci-lookup/list/seedless/confirm, and /<common subject> once one is
+     picked): every common subject the tagged cards carry, batch 1 of the content remint first, then the picked one's
+     cards, each with its score, so the person sees which cards and how many before one filled button confirms them.
+
+     THE WRITE is the List's own discipline save (ccSave, kb_curation field `discipline`, the reviewer's sign-in; the
+     governance map files that field under DR-25), one row a card: { course_id: <M-ID>, field: "discipline", value: the
+     common subject the card already carries, reviewer_email: the person, reviewed_at: one stamp for the whole press }.
+     The daily sync folds each row into kb/coci_curation.json and the automatic check then reads the card's common
+     subject as confirmed by a person (kb/_row_audit.py _apply_curation_overlay), which is full credit. The value never
+     changes; TOP is never read (Rule 7). No student or staff data is involved: the rows name common courses only.
+
+     WHAT IT NEVER DOES. It never replaces a row: a fresh read at the press (the reviewer's token) drops every card
+     that holds a discipline row, the insert is resolution=ignore-duplicates on (course_id, field), and the answer says
+     how many rows landed. A card a person ruled on in Common subject in doubt is left out. A card holding a local
+     course under a local subject code whose statewide filing is owed (kb/status/commons.json, to_confirm.filings_owed:
+     a person ruled, the filing has an owner and a recheck date, both named on the page) is left out, and while that
+     list or the saved rows cannot be read the button is not offered.
+
+     WHICH CARDS, AND THE CREDIT EACH EARNS (Sam, 2026-12-16, 8:59 AM PT: "a confirm with 'batch 1 only' counts as a
+     full human confirm, but a confirm with 'all cards' gets partial credit at 0.75 weight, like the Nov 24 bulk
+     confirm"). Batch 1 of the content remint only, the default, writes the List's own `discipline` row: full credit.
+     All cards under the common subject writes the same row under the field `discipline_bulk_confirm`, so the row
+     itself says it was an all-cards confirm: the daily sync folds it beside the entries (kb/_apply_curation.py
+     _bulk_confirms) and the automatic check gives it the partial-credit setting (kb/_row_audit.py, the weight in
+     kb/status/confidence_settings.json). It never reads as a person's save of that card, so a later single save or
+     a batch 1 confirm of the same card still lands and wins. Each choice shows its count and its credit first.
+
+     UNDO. Take this confirm back, offered for the visit, deletes exactly the rows the press added (the reviewer's own,
+     by card, value and each row's exact stamp, so a later save of one card is never taken back). Later, the stamp on the page names the same rows for a session's delete. */
+  var CONF = { open: false, pick: "", scope: "batch", busy: false, said: "", status: null, statusError: null, statusAsked: false,
+    saved: null, bulk: null, savedError: null, savedAsked: false, mine: {}, last: null, opener: null };
+  var CONF_FULL = "discipline", CONF_PART = "discipline_bulk_confirm";
+  var CONF_ID = "cplcoci-confirm-bar", CONF_STATUS = "kb/status/commons.json";
+  // A member course's local subject code, as kb/_disciplines_to_confirm.py reads it: its leading letters.
+  function confLocal(code) { var m = /^[A-Z&\/]+/.exec(String(code || "").toUpperCase().replace(/\s+/g, "")); return m ? m[0] : ""; }
+  function confSubj(d) { return "common subject " + (ccName(d) || "none on the card"); }
+  function confRuleWords(r) { return "local subject " + r.local_code + " to common subject " + [r.common_code, r.common_subject].filter(Boolean).join(" "); }
+  // Who owes the statewide filing and when it is rechecked; the owner is a role or COBI, never a person's name.
+  function confOwedWords(r) { return "ruled" + (r.ruled_on ? " " + r.ruled_on : "") + "; the statewide filing is owed by " + (r.filing_owed_by || "COBI") + (r.recheck_on ? ", recheck " + r.recheck_on : ""); }
+  /* The statewide filings owed and the batch-1 cards, from the Commons status file; one read a visit. */
+  function confStatus() {
+    if (CONF.statusAsked) return;
+    CONF.statusAsked = true;
+    readJson(CONF_STATUS).then(function (S) {
+      var row = ((S && S.rows) || []).filter(function (r) { return r && r.key === "course"; })[0];
+      var T = row && row.facts && row.facts.to_confirm;
+      if (!T || !Array.isArray(T.filings_owed)) throw new Error(CONF_STATUS + " names no statewide subject filings yet");
+      CONF.status = { rulings: T.filings_owed.filter(function (r) { return r && r.local_code && !r.settled; }),
+        batch: Array.isArray(T.batch1_ids) ? new Set(T.batch1_ids) : null };
+      CONF.statusError = null;
+    }).catch(function (e) { CONF.statusError = String(e && e.message || e); }).then(confDraw);
+  }
+  /* Every card that holds a discipline row (CONF.saved) or an all-cards confirm row (CONF.bulk), read live and
+     Range-paged; no email is asked for. */
+  function confSavedRead() {
+    if (CONF.savedAsked) return;
+    CONF.savedAsked = true;
+    var PAGE_N = 1000, got = new Set(), part = new Set();
+    function page(from) {
+      return fetch(REST + "/kb_curation?select=course_id,field&field=in.(" + CONF_FULL + "," + CONF_PART + ")&order=course_id.asc,field.asc", { headers: { apikey: SUPABASE_ANON,
+        Authorization: "Bearer " + SUPABASE_ANON, "Range-Unit": "items", Range: from + "-" + (from + PAGE_N - 1) } })
+        .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
+        .then(function (rows) {
+          if (!Array.isArray(rows)) throw new Error("the service sent no list");
+          rows.forEach(function (x) { if (x && x.course_id) (x.field === CONF_PART ? part : got).add(x.course_id); });
+          return rows.length < PAGE_N ? got : page(from + PAGE_N);
+        });
+    }
+    page(0).then(function (set) { CONF.saved = set; CONF.bulk = part; CONF.savedError = null; }, function (e) { CONF.savedError = String(e && e.message || e); }).then(confDraw);
+  }
+  /* The tagged cards by the common subject each carries. A card: { id, title, n (local courses), colleges, fts, batch,
+     state: "confirm" | "saved" | "pending" | "bulk" (confirmed with all cards, partial credit), code (the local subject code whose statewide filing is owed) }.
+     A group counts confirm (every card ready) and confirmBatch (the batch 1 cards a full confirm can still take:
+     ready, or confirmed with all cards). */
+  function confGroups() {
+    var set = JOBS.by && JOBS.by.seedless;
+    if (!set || !CC.byId) return null;
+    var by = listByMid(listBuild()), R = CONF.status ? CONF.status.rulings : [], open = {}, groups = {}, missing = 0;
+    R.forEach(function (r) { open[r.local_code] = r; });
+    set.forEach(function (id) {
+      var c = CC.byId.get(id);
+      if (!c) { missing++; return; }
+      var mem = by.get(id) || [], col = {}, code = "";
+      mem.forEach(function (m) { col[m.college] = 1; var k = confLocal(m.subj); if (!code && open[k]) code = k; });
+      var ruled = !!(JOBS.rulings && JOBS.rulings[id]);
+      var saved = !!(CONF.mine[id] || (CONF.saved && CONF.saved.has(id)) || ruled);
+      var d = c.disc || "", g = groups[d] || (groups[d] = { disc: d, cards: [], batch: 0, pending: 0, saved: 0, confirm: 0, bulk: 0, confirmBatch: 0 });
+      var card = { id: id, title: c.title || "", n: mem.length, colleges: Object.keys(col).length, fts: JOBS.fts ? JOBS.fts[id] : null,
+        batch: !!(CONF.status && CONF.status.batch && CONF.status.batch.has(id)), state: saved ? "saved" : code ? "pending" : CONF.bulk && CONF.bulk.has(id) ? "bulk" : "confirm", code: code };
+      g.cards.push(card); g[card.state]++; if (card.batch) { g.batch++; if (card.state === "confirm" || card.state === "bulk") g.confirmBatch++; }
+    });
+    var list = Object.keys(groups).map(function (k) { return groups[k]; });
+    list.forEach(function (g) { g.cards.sort(function (a, b) { return (b.batch ? 1 : 0) - (a.batch ? 1 : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }); });
+    // Batch 1 first, then the larger common subject.
+    list.sort(function (a, b) { return b.batch - a.batch || b.cards.length - a.cards.length || (a.disc < b.disc ? -1 : a.disc > b.disc ? 1 : 0); });
+    return { list: list, missing: missing, cards: set.size };
+  }
+  // Why the filled button is not offered, or "" when it can be.
+  function confBlocked(sess) {
+    if (!sess) return "Sign in as a reviewer to confirm.";
+    if (CONF.statusError) return "The statewide subject filings owed could not be read (" + CONF.statusError + "), so no confirm is offered: a card waiting on a filing could not be told apart. Reload the tab to try again.";
+    if (!CONF.status) return "Reading the statewide subject filings owed…";
+    if (CONF.savedError) return "The saved rows could not be read (" + CONF.savedError + "), so no confirm is offered: a card a person already saved could not be told apart. Reload the tab to try again.";
+    if (!CONF.saved) return "Reading the rows already saved…";
+    return "";
+  }
+  function confAddress(push) {
+    var h = "#" + TAB + "/list/seedless" + (CONF.open ? "/confirm" + (CONF.pick ? "/" + encodeURIComponent(CONF.pick) : "") : "");
+    if (location.hash === h || !window.history || !history.pushState) return;
+    try { history[push ? "pushState" : "replaceState"](null, "", h); } catch (e) { /* a file: page keeps its address */ }
+  }
+  function confOpen(pick, opener) {
+    CONF.open = true; CONF.pick = pick || ""; CONF.scope = "batch"; CONF.said = ""; CONF.opener = opener || null;
+    confAddress(true); confDraw(true);
+  }
+  function confClose() {
+    CONF.open = false; CONF.pick = ""; CONF.scope = "batch"; CONF.said = "";
+    confAddress(true); confDraw();
+    var back = document.querySelector(".ccl-confirm-open");
+    if (back && back.focus) back.focus();
+  }
+  function confWord(text, fn, cls) {
+    var b = el("button", { type: "button", "class": cls || "cplcoci-btn" }, [text]);
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function confScore(v, about) {
+    if (v == null) return "";
+    var C = window.CPL_COMMONS;
+    if (C && typeof C.confBar === "function") { if (C.ensureCss) C.ensureCss(); var bar = C.confBar(v, about); if (bar) return bar; }
+    return String(Math.round(v * 100)) + " of 100";
+  }
+  /* The note's line and its one control, under the job's count. */
+  function confNote() {
+    var G = confGroups(), kids = [];
+    confStatus();
+    if (!CC.byId && !CC.failed) ccLoad();
+    if (!G) return el("p", { "class": "cplcoci-meta ccl-confirm-note", role: "status" }, [CC.failed ? "The reference could not be read, so the cards cannot be grouped by common subject. Reload the tab to try again." : "Reading the reference to group these cards by common subject…"]);
+    var batch = G.list.reduce(function (s, g) { return s + g.batch; }, 0), pend = G.list.reduce(function (s, g) { return s + g.pending; }, 0);
+    kids.push("Disciplines to confirm: these " + fmt(G.cards) + (G.cards === 1 ? " common course carries" : " common courses carry") + " a common subject no seed, check or person has confirmed, under " +
+      fmt(G.list.length) + (G.list.length === 1 ? " common subject" : " common subjects") + "." +
+      (CONF.status && CONF.status.batch ? " " + fmt(batch) + (batch === 1 ? " is" : " are") + " in batch 1 of the content remint, listed first." : "") +
+      (pend ? " " + fmt(pend) + (pend === 1 ? " waits" : " wait") + " on a statewide subject filing (" + CONF.status.rulings.map(function (r) { return confRuleWords(r) + ", " + confOwedWords(r); }).join("; ") + ")." : "") +
+      (G.missing ? " " + fmt(G.missing) + " more " + (G.missing === 1 ? "is" : "are") + " not in today's reference (folded into another common course since the check ran) and " + (G.missing === 1 ? "is" : "are") + " not listed." : "") + " ");
+    kids.push(confWord(CONF.open ? "Confirm by common subject (open below)" : "Confirm by common subject", function (e) { if (CONF.open) { var h = document.getElementById("ccl-confirm-h"); if (h) h.focus(); } else confOpen("", e.currentTarget); }, "cplcoci-btn ccl-confirm-open"));
+    return el("p", { "class": "cplcoci-meta ccl-confirm-note", "data-confirm-cards": String(G.cards), "data-confirm-subjects": String(G.list.length) }, kids);
+  }
+  /* The bar under the List: drawn when the address opens it, removed when the job or the view leaves. */
+  function confDraw(focus) {
+    var old = document.getElementById(CONF_ID), mount = document.getElementById("cplcoci-list-mount");
+    var on = CONF.open && mount && state.view === "courses" && state.grain !== "common" && (state.ls || {}).f === "seedless";
+    var note = document.querySelector(".ccl-confirm-note");
+    if (note && note.parentNode && (state.ls || {}).f === "seedless") note.parentNode.replaceChild(confNote(), note);
+    if (!on) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    confStatus(); confSavedRead();
+    var had = old && old.contains(document.activeElement) ? document.activeElement.getAttribute("data-confirm-key") : null;   // a redraw keeps the focus where it was
+    var bar = confBarEl();
+    if (old) old.parentNode.replaceChild(bar, old); else mount.parentNode.insertBefore(bar, mount.nextSibling);
+    var to = focus ? document.getElementById("ccl-confirm-h") : had ? bar.querySelector('[data-confirm-key="' + had.replace(/"/g, "") + '"]') : null;
+    if (to && to.focus) to.focus();
+    if (focus && bar.scrollIntoView) bar.scrollIntoView({ block: "nearest" });
+  }
+  function confBarEl() {
+    var G = confGroups(), sess = ccSession(), close = confWord("Close", confClose, "cplcoci-btn ccl-confirm-close");
+    close.setAttribute("data-confirm-key", "close");
+    var body = el("div", { "class": "ccl-confirm-body" }, []);
+    var bar = el("section", { id: CONF_ID, "class": "ccl-confirm-bar", "aria-labelledby": "ccl-confirm-h" }, [
+      el("div", { "class": "ccl-confirm-top" }, [el("h3", { id: "ccl-confirm-h", "class": "ccl-confirm-h", tabindex: "-1", "data-confirm-key": "h" }, ["Confirm by common subject"]), close]), body]);
+    bar.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); confClose(); } });
+    if (!G) { body.appendChild(el("p", { "class": "cplcoci-meta", role: "status" }, [JOBS.error && !JOBS.by ? JOBS.error + ", so there is nothing to confirm. Reload the tab to try again." : "Reading the cards and the reference…"])); return bar; }
+    var why = confBlocked(sess), hasBatch = !!(CONF.status && CONF.status.batch);
+    body.appendChild(el("p", { "class": "cplcoci-meta" }, ["Pick a common subject to see its cards. A confirm saves one row a card under your sign-in and keeps the common subject each card already carries. A batch 1 confirm is credited in full by the next automatic check; an all cards confirm earns partial credit. " +
+      "A card a person already saved is left as it is, and a card waiting on a statewide subject filing is left out."]));
+    if (CONF.said) body.appendChild(el("p", { "class": "ccl-cc-said ccl-confirm-said", role: "status" }, [CONF.said].concat(CONF.last && !CONF.busy ? [" ", confWord("Take this confirm back", confUndo, "cplcoci-btn ccl-confirm-undo")] : [])));
+    var head = ["Common subject", "Cards", "To confirm now"].concat(hasBatch ? ["In batch 1"] : [], ["Waiting on a statewide filing", "Already saved by a person"]);
+    var tb = el("tbody", {}, G.list.map(function (g) {
+      var name = el("button", { type: "button", "class": "cplcoci-btn ccl-confirm-pick", "data-confirm-key": "pick:" + g.disc, "aria-pressed": CONF.pick === g.disc ? "true" : "false" }, [ccName(g.disc) || "No common subject on the card"]);
+      name.addEventListener("click", function () { CONF.pick = g.disc; CONF.scope = "batch"; CONF.said = ""; confAddress(false); confDraw(); var h = document.getElementById("ccl-confirm-sub"); if (h) h.focus(); });
+      return el("tr", CONF.pick === g.disc ? { "class": "on", "data-subject": g.disc } : { "data-subject": g.disc }, [el("th", { scope: "row" }, [name]), el("td", { "class": "num" }, [fmt(g.cards.length)]),
+        el("td", { "class": "num" }, [fmt(g.confirm)])].concat(hasBatch ? [el("td", { "class": "num" }, [fmt(g.batch)])] : [],
+        [el("td", { "class": "num" }, [fmt(g.pending)]), el("td", { "class": "num" }, [fmt(g.saved)])]));
+    }));
+    body.appendChild(el("div", { "class": "ccl-confirm-scroll", role: "region", "aria-label": "Common subjects with cards to confirm", tabindex: "0" }, [
+      el("table", { "class": "ccl-confirm-table" }, [el("thead", {}, [el("tr", {}, head.map(function (h, i) { return el("th", i ? { scope: "col", "class": "num" } : { scope: "col" }, [h]); }))]), tb])]));
+    var g = G.list.filter(function (x) { return x.disc === CONF.pick; })[0];
+    if (CONF.pick && !g) body.appendChild(el("p", { "class": "cplcoci-meta", role: "status" }, ["No card to confirm carries " + confSubj(CONF.pick) + " now."]));
+    if (!g) return bar;
+    var sub = el("div", { "class": "ccl-confirm-sub" }, [el("h4", { id: "ccl-confirm-sub", "class": "ccl-confirm-h", tabindex: "-1", "data-confirm-key": "sub" }, [(ccName(g.disc) || "No common subject on the card") + ": " + fmt(g.cards.length) + (g.cards.length === 1 ? " card" : " cards")])]);
+    var codes = {};
+    g.cards.forEach(function (c) { if (c.state === "pending") codes[c.code] = (codes[c.code] || 0) + 1; });
+    sub.appendChild(el("p", { "class": "cplcoci-meta", "data-confirm-now": String(g.confirm), "data-confirm-pending": String(g.pending), "data-confirm-saved": String(g.saved) }, [
+      fmt(g.confirm) + (g.confirm === 1 ? " card is" : " cards are") + " ready to confirm as " + confSubj(g.disc) + "." +
+      (g.pending ? " " + fmt(g.pending) + (g.pending === 1 ? " waits" : " wait") + " on a statewide subject filing and " + (g.pending === 1 ? "is" : "are") + " left out (" +
+        Object.keys(codes).sort().map(function (k) { var r = (CONF.status.rulings || []).filter(function (x) { return x.local_code === k; })[0];
+          return fmt(codes[k]) + " under local subject " + k + (r ? ", " + confOwedWords(r) : ""); }).join("; ") + ")." : "") +
+      (g.bulk ? " " + fmt(g.bulk) + (g.bulk === 1 ? " was" : " were") + " confirmed with all cards, for partial credit." : "") +
+      (g.saved ? " " + fmt(g.saved) + (g.saved === 1 ? " already holds" : " already hold") + " a person's save or ruling and " + (g.saved === 1 ? "stays" : "stay") + " as saved." : "")]));
+    var STATE = { confirm: "To confirm", saved: "Already saved by a person", bulk: "Confirmed with all cards, partial credit" };
+    var rows = g.cards.map(function (c) {
+      return el("tr", { "data-card": c.id, "data-state": c.state }, [el("th", { scope: "row" }, [c.id]), el("td", {}, [c.title]), el("td", { "class": "num" }, [fmt(c.n)]), el("td", { "class": "num" }, [fmt(c.colleges)]),
+        el("td", {}, [confScore(c.fts, c.id)])].concat(hasBatch ? [el("td", {}, [c.batch ? "Yes" : "No"])] : [],
+        [el("td", {}, [c.state === "pending" ? "Waits on the statewide filing for local subject " + c.code : STATE[c.state]])]));
+    });
+    sub.appendChild(el("div", { "class": "ccl-confirm-scroll ccl-confirm-cards", role: "region", "aria-label": "Cards under " + (ccName(g.disc) || "no common subject"), tabindex: "0" }, [
+      el("table", { "class": "ccl-confirm-table" }, [el("thead", {}, [el("tr", {}, ["M-ID", "Common course", "Local courses", "Colleges", "Score"].concat(hasBatch ? ["In batch 1"] : [], ["State"]).map(function (h, i) {
+        return el("th", i === 2 || i === 3 ? { scope: "col", "class": "num" } : { scope: "col" }, [h]); }))]), el("tbody", {}, rows)])]));
+    if (!g.disc) sub.appendChild(el("p", { "class": "cplcoci-meta" }, ["These cards carry no common subject, so there is nothing to confirm; set one from a course's panel."]));
+    else if (why) sub.appendChild(el("p", { "class": "cplcoci-meta ccl-confirm-why", role: "status" }, [why]));
+    else if (!g.confirm && !g.confirmBatch) sub.appendChild(el("p", { "class": "cplcoci-meta" }, ["No card here is ready to confirm."]));
+    else {
+      /* Which cards: batch 1 only (the default), or all under this common subject; each with its count. */
+      var nBatch = hasBatch ? g.confirmBatch : 0, n = CONF.scope === "all" ? g.confirm : nBatch;
+      var set = el("fieldset", { "class": "ccl-confirm-scope" }, [el("legend", {}, ["Which cards to confirm"])]);
+      [["batch", "Batch 1 of the content remint only: " + fmt(nBatch) + (nBatch === 1 ? " card" : " cards") + (hasBatch ? "" : " (the batch 1 list is not on file yet)") + ". Full credit, as a person's confirm of each card."],
+        ["all", "All cards under this common subject: " + fmt(g.confirm) + (g.confirm === 1 ? " card" : " cards") + ". Partial credit, as a confirm of many cards at once."]].forEach(function (o) {
+        var inp = el("input", { type: "radio", name: "ccl-confirm-scope", value: o[0], id: "ccl-confirm-scope-" + o[0], "data-confirm-key": "scope:" + o[0] }, []);
+        inp.checked = CONF.scope === o[0];
+        inp.addEventListener("change", function () { CONF.scope = o[0]; CONF.said = ""; confDraw(); });
+        set.appendChild(el("label", { "class": "ccl-confirm-choice", "for": "ccl-confirm-scope-" + o[0] }, [inp, " " + o[1]]));
+      });
+      sub.appendChild(set);
+      if (!n) sub.appendChild(el("p", { "class": "cplcoci-meta ccl-confirm-none", role: "status" }, [CONF.scope === "all" ? "No card here is left to confirm under this choice." : hasBatch ? "No batch 1 card here is ready to confirm." : "Batch 1 cannot be told apart until its list is on file, so nothing is confirmed under this choice."]));
+      else {
+        var go = el("button", { type: "button", "class": "ccl-confirm-go", "data-confirm-key": "go", "data-confirm-scope": CONF.scope }, [CONF.busy ? "Saving…" : "Confirm " + ccName(g.disc) + " for " + (n === 1 ? "this 1 " : "these " + fmt(n) + " ") + (CONF.scope === "all" ? "" : "batch 1 ") + (n === 1 ? "card" : "cards")]);
+        if (CONF.busy) go.setAttribute("aria-disabled", "true");
+        go.addEventListener("click", function () { confSave(g.disc, CONF.scope); });
+        sub.appendChild(el("p", { "class": "ccl-confirm-act" }, [go]));
+      }
+    }
+    body.appendChild(sub);
+    return bar;
+  }
+  function confIn(ids) { return "in.(" + ids.map(function (id) { return encodeURIComponent('"' + String(id).replace(/"/g, "") + '"'); }).join(",") + ")"; }
+  function confChunks(list, n) { var out = []; for (var i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; }
+  /* Which of these cards hold a discipline row now: read at the press, with the reviewer's token, 40 keys a request. */
+  function confStanding(ids, sess) {
+    var auth = { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token }, got = { full: {}, part: {} };
+    return confChunks(ids, 40).reduce(function (p, part) {
+      return p.then(function () {
+        return fetch(REST + "/kb_curation?select=course_id,field&field=in.(" + CONF_FULL + "," + CONF_PART + ")&course_id=" + confIn(part), { headers: auth })
+          .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
+          .then(function (rows) { if (!Array.isArray(rows)) throw new Error("the service sent no list"); rows.forEach(function (x) { got[x.field === CONF_PART ? "part" : "full"][x.course_id] = 1; }); });
+      });
+    }, Promise.resolve()).then(function () { return got; });
+  }
+  function confSave(disc, scope) {
+    if (CONF.busy) return;
+    var G = confGroups(), g = G && G.list.filter(function (x) { return x.disc === disc; })[0];
+    if (!g || !disc || confBlocked(ccSession())) return;
+    var all = scope === "all", field = all ? CONF_PART : CONF_FULL;
+    var ids = g.cards.filter(function (c) { return all ? c.state === "confirm" : c.batch && (c.state === "confirm" || c.state === "bulk"); }).map(function (c) { return c.id; });
+    if (!ids.length) return;
+    CONF.busy = true; CONF.said = "Saving…"; CONF.last = null; confDraw();
+    function done(words) { CONF.busy = false; CONF.said = words; JOBS.saves = (JOBS.saves || 0) + 1; confDraw(); }
+    ccFresh().then(function (sess) {
+      if (!sess) { done("Your sign-in has ended. Sign in again, then confirm. Nothing was saved."); return null; }
+      return confStanding(ids, sess).then(function (st) {
+        /* A card a person saved is skipped under either choice; an all-cards confirm also skips a card already confirmed that way. */
+        function stands(id) { return st.full[id] || (all && st.part[id]); }
+        var skip = ids.filter(stands), write = ids.filter(function (id) { return !stands(id); });
+        skip.forEach(function (id) { if (st.full[id]) { if (CONF.saved) CONF.saved.add(id); } else if (CONF.bulk) CONF.bulk.add(id); });
+        if (!write.length) { done("Nothing was saved: " + (skip.length === 1 ? "the card already holds" : "all " + fmt(skip.length) + " cards already hold") + " a saved common subject, left as saved."); return null; }
+        var stamp = new Date().toISOString(), landed = [];
+        var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=representation" };
+        return confChunks(write, 200).reduce(function (p, part) {
+          return p.then(function () {
+            return fetch(REST + "/kb_curation?on_conflict=course_id,field", { method: "POST", headers: headers,
+              body: JSON.stringify(part.map(function (id) { return { course_id: id, field: field, value: disc, reviewer_email: sess.email, reviewed_at: stamp }; })) })
+              .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status + "; only a reviewer on the list may edit the reference"); return res.json(); })
+              .then(function (rows) { (Array.isArray(rows) ? rows : []).forEach(function (x) { if (x && x.course_id) landed.push(x); }); });
+          });
+        }, Promise.resolve()).then(null, function (e) { return e; }).then(function (err) {
+          var when = stamp.slice(0, 10);
+          landed.forEach(function (x) {
+            if (all) { if (CONF.bulk) CONF.bulk.add(x.course_id); return; }   // partial credit: the card does not read as a person's save
+            CONF.mine[x.course_id] = 1; if (CONF.saved) CONF.saved.add(x.course_id);
+            var c = CC.byId && CC.byId.get(x.course_id);
+            if (c) { c._saved = true; c.reviewed_by = sess.email; c.reviewed_at = when; (CC.live[c.id] = CC.live[c.id] || {}).discipline = { value: disc, reviewer_email: sess.email, reviewed_at: when }; }
+          });
+          var left = write.length - landed.length;
+          /* Each landed row's own stamp, as the service returned it: Take this confirm back matches it exactly. */
+          var stamps = {};
+          landed.forEach(function (x) { stamps[x.course_id] = String(x.reviewed_at || stamp); });
+          if (landed.length) CONF.last = { disc: disc, field: field, stamp: stamp, who: sess.email, ids: landed.map(function (x) { return x.course_id; }), stamps: stamps };
+          done((landed.length ? "Confirmed " + confSubj(disc) + " on " + fmt(landed.length) + (landed.length === 1 ? " card" : " cards") + ", one saved row each, under your sign-in (stamp " + stamp + "). The daily sync folds them into the reference, and the next automatic check " + (all ? "gives each partial credit, as a confirm of many cards at once." : "credits each in full.")
+            : "Nothing was saved.")
+            + (skip.length ? " " + fmt(skip.length) + (skip.length === 1 ? " card" : " cards") + " already held a saved common subject and stayed as saved." : "")
+            + (err instanceof Error ? " The save stopped part way (" + err.message + "): " + fmt(left) + (left === 1 ? " card was" : " cards were") + " not saved. Press again to save the rest."
+              : left ? " " + fmt(left) + (left === 1 ? " card was" : " cards were") + " saved by someone else in the same moment and stayed as saved." : ""));
+        });
+      });
+    }).catch(function (e) { done("The confirm did not land (" + String(e && e.message || "no answer from the service") + "). Nothing changed."); });
+  }
+  /* Take this confirm back: the rows this press added and no other (the reviewer's own, the same value, and each row's
+     exact stamp: reviewed_at=eq., never a range, so a card the same person saved again later keeps that save). */
+  function confUndo() {
+    var L = CONF.last;
+    if (CONF.busy || !L) return;
+    CONF.busy = true; CONF.said = "Taking it back…"; confDraw();
+    function done(words) { CONF.busy = false; CONF.said = words; JOBS.saves = (JOBS.saves || 0) + 1; confDraw(); }
+    ccFresh().then(function (sess) {
+      if (!sess || sess.email !== L.who) { done("Your sign-in has ended or changed. Sign in again as " + L.who + ", then take it back. The confirm stands."); return null; }
+      var gone = [], byStamp = {}, parts = [];
+      L.ids.forEach(function (id) { var k = L.stamps[id]; (byStamp[k] = byStamp[k] || []).push(id); });
+      Object.keys(byStamp).forEach(function (k) { confChunks(byStamp[k], 40).forEach(function (ids) { parts.push({ at: k, ids: ids }); }); });
+      return parts.reduce(function (p, part) {
+        return p.then(function () {
+          return fetch(REST + "/kb_curation?field=eq." + L.field + "&value=eq." + encodeURIComponent(L.disc) + "&reviewer_email=eq." + encodeURIComponent(L.who) +
+            "&reviewed_at=eq." + encodeURIComponent(part.at) + "&course_id=" + confIn(part.ids),
+            { method: "DELETE", headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token, Prefer: "return=representation" } })
+            .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
+            .then(function (rows) { (Array.isArray(rows) ? rows : []).forEach(function (x) { if (x && x.course_id) gone.push(x.course_id); }); });
+        });
+      }, Promise.resolve()).then(null, function (e) { return e; }).then(function (err) {
+        gone.forEach(function (id) {
+          if (L.field === CONF_PART) { if (CONF.bulk) CONF.bulk.delete(id); return; }
+          delete CONF.mine[id]; if (CONF.saved) CONF.saved.delete(id);
+          var c = CC.byId && CC.byId.get(id);
+          if (c) { c._saved = false; c.reviewed_by = null; c.reviewed_at = ""; if (CC.live[id]) delete CC.live[id].discipline; }
+        });
+        var kept = L.ids.filter(function (id) { return gone.indexOf(id) < 0; });
+        CONF.last = kept.length ? { disc: L.disc, field: L.field, stamp: L.stamp, who: L.who, ids: kept, stamps: L.stamps } : null;
+        done("Taken back: " + fmt(gone.length) + (gone.length === 1 ? " saved row" : " saved rows") + " for " + confSubj(L.disc) + " removed." +
+          (kept.length ? " " + fmt(kept.length) + (kept.length === 1 ? " row was" : " rows were") + " not removed" + (err instanceof Error ? " (" + err.message + ")" : " (changed since this page saved them)") + " and still " + (kept.length === 1 ? "stands." : "stand.") : ""));
+      });
+    }).catch(function () { done("It was not taken back (no answer from the service). The confirm stands."); });
+  }
   /* What a job filter holds, in words: its common courses and their local courses, or the read it waits on. */
   function jobNote(f) {
     var j = JOB_FILTERS.filter(function (x) { return x[0] === f; })[0];
@@ -820,8 +1176,13 @@
     var m = listBuild(), ids = {}, n = 0;
     m.rows.forEach(function (r) { if (jobPass(r, f)) { n++; r.mids.forEach(function (id) { if (f === "stray" ? JOBS.strays.has(id.split(" ")[0]) : JOBS.by[f].has(id)) ids[id] = 1; }); } });
     var cards = f === "stray" ? Object.keys(ids).length : JOBS.by[f].size;
-    return el("p", { "class": "cplcoci-meta" }, [j[1] + ": " + fmt(cards) + (cards === 1 ? " common course" : " common courses") +
-      (f === "stray" ? " on " + fmt(JOBS.strays.size) + " stray codes" : " the auditor marks") + "; their " + fmt(n) + " local courses are below, banded by M-ID. Its work is done in SkyView, one word from each band."]);
+    var line = el("p", { "class": "cplcoci-meta" }, [j[1] + ": " + fmt(cards) + (cards === 1 ? " common course" : " common courses") +
+      (f === "stray" ? " on " + fmt(JOBS.strays.size) + " stray codes" : " the auditor marks") + "; their " + fmt(n) + " local courses are below, banded by M-ID. " +
+      (f === "seedless" ? "Confirm them a common subject at a time here, or one card at a time from a course's panel." : "Its work is done in SkyView, one word from each band.")]);
+    if (f !== "seedless") return line;
+    /* Disciplines to confirm: the note's second line carries the one control; the bar follows the List once drawn. */
+    setTimeout(confDraw, 0);
+    return el("div", { "class": "ccl-confirm-wrap" }, [line, confNote()]);
   }
   /* The job's note: what it holds, where the ruling goes, and how many are ruled. */
   function doubtNote() {
@@ -2792,6 +3153,9 @@
     if (parts[0] !== TAB || parts[1] !== "list" || !parts[2] || !LIST_FILTERS.some(function (f) { return f[0] === parts[2]; })) return false;
     state.view = "courses"; state.grain = "local";
     var L0 = listState(); L0.f = parts[2]; L0.q = ""; L0.limit = null; L0.panel = null;
+    // #coci-lookup/list/seedless/confirm[/<common subject>] opens the confirm bar, on that common subject when one is named.
+    CONF.open = parts[2] === "seedless" && parts[3] === "confirm";
+    try { CONF.pick = CONF.open && parts[4] ? decodeURIComponent(parts.slice(4).join("/")) : ""; } catch (e) { CONF.pick = ""; }
     if (isJob(parts[2])) loadJobs();
     return true;
   }
@@ -2807,6 +3171,7 @@
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress(TAB, function () {
     var f = state.ls && state.ls.f;
     if (state.view === "courses" && state.grain === "common") return TAB + "/courses/common";
+    if (state.view === "courses" && f === "seedless" && CONF.open) return TAB + "/list/seedless/confirm" + (CONF.pick ? "/" + encodeURIComponent(CONF.pick) : "");
     if (state.view === "courses" && f && LIST_FILTERS.some(function (x) { return x[0] === f; })) return TAB + "/list/" + f;
     if (state.view === "gather" && GATHER.api) return GATHER.api.address();
     return TAB + "/" + state.view;
@@ -2818,7 +3183,7 @@
     var t = e && e.detail && e.detail.tab;
     if (t !== TAB) { awayFromTab = true; return; }
     if (!awayFromTab || !_booted) return;
-    awayFromTab = false; state.ls = null; state.cls = null; state.grain = "local";
+    awayFromTab = false; state.ls = null; state.cls = null; state.grain = "local"; CONF.open = false; CONF.pick = ""; CONF.scope = "batch"; CONF.said = "";
     if (state.data && routeList()) { renderShell(); return; }
     if (state.data && state.view === "courses") mountList();
   });
@@ -2839,5 +3204,6 @@
     _list: function () { return LIST.engine; },
     _common: function () { return CLIST.engine; },
     _commonRows: function () { return commonRows(); },
+    _confirm: CONF, _confirmGroups: function () { return confGroups(); },
   };
 })();

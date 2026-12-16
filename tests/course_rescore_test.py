@@ -86,7 +86,7 @@ check("an unreadable settings file falls back to 0.75", weight_with(file_body="{
 check("the bulk confirm is pinned to its minute, never 'the busiest minute'", RA.BULK_CONFIRM_MINUTE == "2026-11-24T12:46")
 
 
-def receipts_for(statewide, courses, memberships, curation=None, requests=None):
+def receipts_for(statewide, courses, memberships, curation=None, requests=None, bulk=None):
     """_load_receipts over a scratch kb folder that holds these statewide filings and these keep rulings alone."""
     held = RA.HERE
     with tempfile.TemporaryDirectory() as tmp:
@@ -97,7 +97,7 @@ def receipts_for(statewide, courses, memberships, curation=None, requests=None):
             json.dump({"requests": requests or []}, f)
         RA.HERE = tmp
         try:
-            return RA._load_receipts(courses, {}, curation or {}, memberships, None)
+            return RA._load_receipts(courses, {}, curation or {}, memberships, None, bulk)
         finally:
             RA.HERE = held
 
@@ -142,6 +142,62 @@ check("a curated field is left as it is", applied("ZOOL M1", "curated") == {"sta
 better = next(s for s, v in RA.STATE_SCORE.items() if RA.STATE_SCORE["ai-checked"] < v < 1.0)
 check("partial credit never lowers a field that already scores higher (%s)" % better, applied("ZOOL M1", better)["state"] == better)
 check("a card with no receipt is untouched", applied("ZOOL M9", "seed-untouched") == {"state": "seed-untouched", "value": "Zoology Fixture"})
+
+# ── 6. credit by the confirm's choice (Sam, 2026-12-16, 8:59 AM PT; #4923) ──
+# A batch 1 only confirm is a plain `discipline` row: the overlay reads it curated, in full. An all cards confirm is a
+# `discipline_bulk_confirm` row: the sync folds it beside the entries and the auditor gives it the partial-credit
+# setting, as it does the Nov 24 bulk confirm. The two are told apart by the row's own field, nothing else.
+import _apply_curation as AC  # noqa: E402
+
+PERSON, STAMP = "curator@example.org", "2026-12-17T18:00:00+00:00"
+ROWS = [{"course_id": "ZOOL M6", "field": RA.BULK_CONFIRM_FIELD, "value": "Zoology Fixture", "reviewer_email": PERSON, "reviewed_at": STAMP},
+        {"course_id": "ZOOL M7", "field": "discipline", "value": "Zoology Fixture", "reviewer_email": PERSON, "reviewed_at": STAMP},
+        {"course_id": "ZOOL M4", "field": RA.BULK_CONFIRM_FIELD, "value": "Zoology Fixture", "reviewer_email": PERSON, "reviewed_at": STAMP},
+        {"course_id": "ZOOL M8", "field": RA.BULK_CONFIRM_FIELD, "value": "Botany Fixture", "reviewer_email": PERSON, "reviewed_at": STAMP},
+        {"course_id": "ZOOL M9", "field": RA.BULK_CONFIRM_FIELD, "value": "Zoology Fixture", "reviewer_email": "cohort-s1@bot", "reviewed_at": STAMP}]
+cur6, _skipped6, honors6 = AC.fold_rows(ROWS, live=set())
+bulk6 = AC.fold_bulk_confirms(ROWS)
+doc6 = AC.overlay_doc(cur6, honors6, "2026-12-17T19:00:00Z", bulk6)
+check("the sync and the auditor name the same field and the same overlay key",
+      AC.BULK_CONFIRM_FIELD == RA.BULK_CONFIRM_FIELD == "discipline_bulk_confirm" and RA.BULK_CONFIRMS_KEY in doc6)
+check("⭐ an all cards row never becomes a card's entry: only the batch 1 row is folded as a person's save",
+      sorted(cur6) == ["ZOOL M7"] and cur6["ZOOL M7"]["discipline"] == "Zoology Fixture", sorted(cur6))
+check("the all cards rows land beside the entries, a person's only, each with its value and stamp",
+      sorted(bulk6) == ["ZOOL M4", "ZOOL M6", "ZOOL M8"] and bulk6["ZOOL M6"] == {"discipline": "Zoology Fixture", "at": STAMP}, bulk6)
+check("with no all cards row the overlay is byte-identical to the fold before the field existed",
+      AC.serialize(AC.overlay_doc(cur6, honors6, "x", AC.fold_bulk_confirms(ROWS[1:2]))) == AC.serialize(AC.overlay_doc(cur6, honors6, "x")))
+C6 = {k: {"discipline": "Zoology Fixture"} for k in ("ZOOL M4", "ZOOL M6", "ZOOL M7", "ZOOL M8")}
+R6 = receipts_for([], C6, {}, curation=cur6, requests=[{"mid": "ZOOL M4", "ruling": "keep", "ruled_on": "2026-11-09"}], bulk=doc6[RA.BULK_CONFIRMS_KEY])
+check("an all cards confirm is a bulk receipt; a person's own receipt on the card still wins; another value confirms nothing",
+      (R6.get("ZOOL M6") or {}).get("class") == "bulk" and (R6.get("ZOOL M4") or {}).get("class") == "human" and "ZOOL M8" not in R6 and "ZOOL M7" not in R6, R6)
+
+
+def scored6(weight):
+    """(all cards card, batch 1 card): each discipline field's score at this setting."""
+    held = RA.STATE_SCORE["ai-checked"]
+    RA.STATE_SCORE["ai-checked"] = weight
+    try:
+        a = {"discipline": {"state": "seed-untouched", "value": "Zoology Fixture"}}
+        RA._apply_curation_overlay(None, a, cur6.get("ZOOL M6"))
+        RA._apply_receipts("ZOOL M6", a, R6)
+        b = {"discipline": {"state": "seed-untouched", "value": "Zoology Fixture"}}
+        RA._apply_curation_overlay(None, b, cur6.get("ZOOL M7"))
+        RA._apply_receipts("ZOOL M7", b, R6)
+        return (a["discipline"]["state"], RA.STATE_SCORE[a["discipline"]["state"]]), (b["discipline"]["state"], RA.STATE_SCORE[b["discipline"]["state"]])
+    finally:
+        RA.STATE_SCORE["ai-checked"] = held
+
+
+a75, b75 = scored6(RA._ai_checked_weight())
+a60, b60 = scored6(0.6)
+check("⭐ an all cards confirm scores at the partial-credit setting, never a typed 0.75",
+      a75 == ("ai-checked", RA._ai_checked_weight()) and RA._ai_checked_weight() == RA.STATE_SCORE["ai-checked"], a75)
+check("⭐ a batch 1 only confirm scores as a full human receipt", b75 == ("curated", 1.0), b75)
+check("⭐ changing the setting moves only the all cards confirm", a60 == ("ai-checked", 0.6) and b60 == b75 == ("curated", 1.0), (a60, b60))
+check("an all cards confirm never lowers a field that already scores higher, and never touches a curated one",
+      applied("ZOOL M6", better, receipts=R6)["state"] == better and applied("ZOOL M6", "curated", receipts=R6)["state"] == "curated")
+check("today's overlay holds no all cards confirm, so no card's score moves on today's data (the tree checks below then cover every card)",
+      RA.BULK_CONFIRMS_KEY not in json.load(open(os.path.join(KB, "coci_curation.json"), encoding="utf-8")))
 
 # ── 1, 2, 4, 5. the committed tree, scored with and without the receipts ────
 cards, flags, before = RA.audit()

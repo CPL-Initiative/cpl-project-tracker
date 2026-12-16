@@ -607,6 +607,7 @@
            receipts moved, both from the auditor's own two scorings (kb/_row_audit.py receipt_credit). */
         at90: typeof course.at_90 === "number" ? course.at_90 : null, credit: rescoreOf(course.receipt_credit),
         blankDescription: (course.tags || {}).blank_description, unitAnomaly: (course.tags || {}).unit_anomaly },
+      toConfirm: confirmOf(course),
       exhibits: { stamped: ex.stamped, titles: (ex.titles || 0) + (ex.backlog || 0), person: ex.person, cohort: ex.cohort, backlog: ex.backlog,
         names: ex.credentials, noSubject: ex.no_subject, left: ex.left_map, renamed: ex.review_list, foldAt: ex.fold_at || "" },
       held: { n: held.n, unsure: heldParts ? heldParts[1] : null, issuers: heldParts ? heldParts[2] : null, code: heldParts ? heldParts[3] : null },
@@ -1491,6 +1492,7 @@
     "#collect/outlines_stuck": "Colleges whose course outlines are stuck",
     "#commons/subjects/disagree": "Subject titles to check",
     "#coci-lookup/list/doubt": "Common subject in doubt",
+    "#coci-lookup/list/seedless": "Disciplines to confirm",
     "#exhibits/held": "Held exhibit titles",
     "#exhibits/list/nosubj": "Credentials with no common subject code",
     "#collect/hunts": "Sources COBI cannot read"
@@ -1636,7 +1638,7 @@
   }
   /* The person's part of a job names the role, never a person (2026-12-14): the same words for every viewer. */
   var CURATOR = "CPL curator";
-  var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator",
+  var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator", confirm: "CPL curator", subjrule: "COBI",
     exhibit: "CPL curator", nosubj: "CPL curator", terms: "CPL curator (hands over each term report)",
     signin: "CPL curator (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
     programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI", foldretire: "CPL curator", foldlook: "CPL curator",
@@ -1755,6 +1757,32 @@
     (items || []).forEach(function (it) { (it.cobi ? out.cobi : out.sam).push(it); });
     return out;
   }
+  /* Disciplines to confirm (Sam, 2026-12-16: "Commons sidebar is missing the biggest score blocker before remint ... no
+     priority item asks Sam for it, because the 'Discipline in doubt' job only fires off kb/ccr_doubt.json, which is
+     empty"). The cards carrying the auditor's seed-untouched tag, by the common subject each carries, batch 1 of the
+     content remint first: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py). A status file
+     built before that block reads the tag's count alone, so the job never waits on a rebuild; null when neither is read.
+     rulings: the subject rulings made whose statewide filing COBI owes (KIN to KINE and ART to ARTS, ruled 2026-12-16; CHICANO to
+     ETHN, ruled 2026-12-15), each with its recheck date and the cards and held remint groups under it. */
+  var CONFIRM_TO = "#coci-lookup/list/seedless";
+  function confirmOf(course) {
+    var T = course && course.to_confirm, tag = ((course && course.tags) || {}).seed_untouched_discipline;
+    var n = T && typeof T.cards === "number" ? T.cards : typeof tag === "number" ? tag : null;
+    if (n == null) return null;
+    var by = T && Array.isArray(T.by_discipline) ? T.by_discipline.filter(function (r) { return r && r.cards > 0; }) : [];
+    /* Batch 1 first, then the larger common subject: the builder's order, kept here so a hand-edited file cannot unrank it. */
+    by = by.slice().sort(function (a, b) { return (b.batch1 || 0) - (a.batch1 || 0) || b.cards - a.cards || String(a.discipline || "").localeCompare(String(b.discipline || "")); });
+    return { n: n, by: by, subjects: T && typeof T.disciplines === "number" ? T.disciplines : by.length || null,
+      batch1: T && typeof T.batch1 === "number" ? T.batch1 : null, lifts: T && typeof T.lifts_to_ready === "number" ? T.lifts_to_ready : null,
+      pending: T && typeof T.pending === "number" ? T.pending : null, batchSource: T && T.batch_source || null, cap: course.cap == null ? null : course.cap,
+      rulings: T && Array.isArray(T.filings_owed) ? T.filings_owed.filter(function (r) { return r && r.local_code && !r.settled; }) : [],
+      held: T && typeof T.remint_held === "number" ? T.remint_held : null };
+  }
+  /* A common subject, labeled, its code and title together (Sam, 2026-11-24); a local subject code, labeled. */
+  function commonSubj(code, title) { return "common subject " + [code, title].filter(Boolean).join(" "); }
+  /* The soonest recheck date among the filings owed, or null. */
+  function owedCheck(rulings) { return (rulings || []).map(function (r) { return r.recheck_on; }).filter(Boolean).sort()[0] || null; }
+  function rulingWords(r) { return "local subject " + r.local_code + " to " + commonSubj(r.common_code, r.common_subject); }
   function jobItems(M, N, opts) {
     var items = [], JOB_RECHECK = jobRecheck(M);
     function add(o) { if (o) items.push(o); }
@@ -1887,6 +1915,42 @@
       first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
       rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code.",
       x: M.doubtN || 0, cobiLine: "every card ruled; the doubt list's next build takes them off" });
+    /* Disciplines to confirm, and the subject rulings that hold some of them (Sam, 2026-12-16). */
+    var TC = M.toConfirm;
+    if (TC && TC.n > 0) {
+      var t0 = TC.by[0];
+      add({ key: "confirm", pillar: "Curate", n: TC.n, to: CONFIRM_TO,
+        metric: plural(TC.n, "card", "cards") + " to confirm" + (TC.subjects ? " under " + plural(TC.subjects, "common subject", "common subjects") : "")
+          + (TC.batch1 != null ? "; " + fmt(TC.batch1) + " in batch 1 of the content remint, listed first" : "")
+          + (TC.lifts != null ? "; a confirm brings " + fmt(TC.lifts) + " to ready" : "")
+          + (TC.pending ? "; " + fmt(TC.pending) + " wait on a statewide subject filing COBI owes" + (owedCheck(TC.rulings) ? ", recheck " + owedCheck(TC.rulings) : "") : ""),
+        sub: "One confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.",
+        counted: "kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json"
+          + (TC.batch1 != null ? ", batch 1 from " + (TC.batchSource || "the content remint's batch list") : "; batch 1 is ranked first once the content remint's batch list is on file"),
+        first: t0 ? cap(commonSubj(t0.code, t0.discipline)) + ": " + plural(t0.cards, "card", "cards") + (t0.batch1 ? ", " + fmt(t0.batch1) + " in batch 1" : "") + (t0.first ? "; first card " + t0.first : "") + "."
+          : "The first common subject on the view.",
+        rule: "Per common subject: confirm it for its cards, or open a card and set another.",
+        holds: "A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject." });
+    }
+    if (TC && TC.rulings.length) {
+      /* Ruled, statewide filing owed (COBIx's review of #4923): Sam ruled yes on both codes on 2026-12-16, so nothing
+         here awaits a person. The job is COBI's (x: 0 draws it under "COBI is working on"), with the soonest recheck. */
+      var RL = TC.rulings, heldBy = RL.every(function (r) { return typeof r.remint_held === "number"; }) && TC.held != null
+        ? RL.reduce(function (s, r) { return s + r.remint_held; }, 0) : null;
+      add({ key: "subjrule", pillar: "Curate", n: RL.length, to: "#commons/subjects/statewide", x: 0, owner: "COBI", recheck: owedCheck(RL) || JOB_RECHECK,
+        name: "Subject rulings made, statewide filing owed: " + RL.map(function (r) { return r.local_code + " to " + r.common_code; }).join(", "),
+        /* What the filings free, for the rank: the cards holding a course under each code. */
+        frees: RL.reduce(function (s, r) { return s + (r.cards || 0); }, 0),
+        metric: plural(RL.length, "ruling", "rulings") + " made, statewide filing owed by COBI: " + RL.map(function (r) {
+          return rulingWords(r) + " (ruled" + (r.ruled_on ? " " + r.ruled_on : "") + "; " + (typeof r.remint_held === "number" ? plural(r.remint_held, "held remint group", "held remint groups") + ", " : "")
+            + plural(r.cards || 0, "card holds", "cards hold") + " a course under it)"; }).join("; ")
+          + (heldBy != null ? "; together " + fmt(heldBy) + " of the " + fmt(TC.held) + " remint groups held for a subject filing" : ""),
+        counted: "kb/reference/subject_filings_owed.json, less each local subject code with a statewide filing in kb/status/subject_decisions.json; the cards from today's Courses List"
+          + (heldBy != null ? ", the held remint groups from the content remint's plan" : ""),
+        first: cap(rulingWords(RL[0])) + ".",
+        rule: "Per local subject code: file the common subject the ruling names, statewide.",
+        holds: "A filing never changes a college's local subject code. Until a filing is saved, its cards stay out of the confirm by common subject action and its remint groups stay held." });
+    }
     var L = M.heldLive, open = L ? L.open : (M.held && M.held.n) || 0;
     if (open > 0) add({ key: "exhibit", pillar: "Curate", n: open, to: "#exhibits/held",
       metric: plural(open, "title", "titles") + " to name",
@@ -1993,7 +2057,8 @@
      unit with no measured size counts 1. Readiness: a ruling a curator can make now 1 (the job is on the ruling list),
      COBI is on it 0.5, a college or another outside hand 0.2. */
   var RANK_UNIT = { held: "course", hunt: "course", hunts: "course", foldlook: "course", catalogs: "college", cor: "college", stuck: "college",
-    topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", owed: "M-ID", remint: "M-ID" };
+    topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", owed: "M-ID", remint: "M-ID",
+    confirm: "M-ID", subjrule: "M-ID" };
   var RANK_OUTSIDE = { terms: true, signin: true };
   function rankWeights(M) {
     var act = (M.courses || {}).active, cols = M.allColleges || (M.colleges || {}).total, progs = (M.programs || {}).active,
@@ -2003,7 +2068,7 @@
       code: LT && LT.courses > 0 && LT.codes > 0 ? LT.courses / LT.codes : 1, "M-ID": act > 0 && cards > 0 ? act / cards : 1 };
   }
   function rankOf(it, W) {
-    var unit = RANK_UNIT[it.key] || null, n = it.key === "hunts" && it.frees > 0 ? it.frees : it.n || 0, w = unit && W[unit] || 1;
+    var unit = RANK_UNIT[it.key] || null, n = (it.key === "hunts" || it.key === "subjrule") && it.frees > 0 ? it.frees : it.n || 0, w = unit && W[unit] || 1;
     var ready = it.cobi ? 0.5 : it.external || RANK_OUTSIDE[it.key] ? 0.2 : 1;
     return { unit: unit, n: n, weight: Math.round(w * 100) / 100, courses: Math.round(n * w), ready: ready, score: Math.round(n * w * ready), pin: !!it.pin };
   }
@@ -2456,6 +2521,17 @@
     if (it.key === "stuck" && C) return C.outlines.stuckList.map(college);
     if (it.key === "terms") return N.term.wanted.map(function (t) { return { key: t, label: t, sub: "Hand over this term's course file on the Courses data card.", href: null }; });
     if (it.key === "doubt" && M.doubtFile) return M.doubtFile.filter(function (id) { return !M.doubtIds || M.doubtIds[id]; }).map(function (id) { return { key: id, label: id, sub: "", href: "#coci-lookup/list/doubt" }; });
+    /* Each common subject opens the Courses List's confirm bar on it; each ruling opens the statewide list on its code. */
+    if (it.key === "confirm" && M.toConfirm && M.toConfirm.by.length) return M.toConfirm.by.map(function (r) {
+      return { key: r.code || r.discipline || "none", label: cap(commonSubj(r.code, r.discipline || "none on the card")),
+        sub: plural(r.cards, "card", "cards") + (r.batch1 ? ", " + fmt(r.batch1) + " in batch 1" : "") + (r.pending ? ", " + fmt(r.pending) + " waiting on a statewide subject filing" : ""),
+        href: r.discipline ? CONFIRM_TO + "/confirm/" + encodeURIComponent(r.discipline) : CONFIRM_TO };
+    });
+    if (it.key === "subjrule" && M.toConfirm) return M.toConfirm.rulings.map(function (r) {
+      return { key: r.local_code, label: cap(rulingWords(r)), sub: plural(r.cards || 0, "card holds", "cards hold") + " a course under it"
+        + (typeof r.remint_held === "number" ? "; " + plural(r.remint_held, "held remint group", "held remint groups") : ""),
+        href: r.common_code ? "#commons/subjects/statewide/code/" + encodeURIComponent(r.common_code) : "#commons/subjects/statewide" };
+    });
     return [{ key: it.key, label: it.first, sub: "What you can rule on: " + it.rule, href: it.to && it.to.charAt(0) === "#" ? it.to : null }];
   }
   function barHost() {
@@ -3882,7 +3958,7 @@
   }
   /* The card each Priority List job belongs to (PR C2). A mark on a card is an open job with that pillar, so a mark and
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
-  var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
+  var JOB_CARD = { held: "subjects", titles: "subjects", subjrule: "subjects", doubt: "courses", confirm: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
     stuck: "colleges", catalogdata: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
     foldretire: "courses", foldlook: "courses", foldstale: "courses", remint: "courses" };
@@ -4194,7 +4270,16 @@
     /* kb/status/commons.json course facts */
     cards_ready: function (M) { var C = M.cards || {}; return C.ready == null ? null : { n: C.ready, of: C.total, words: "cards", href: "#coci-lookup/courses" }; },
     /* kb/ccr_doubt.json, less each card ruled on since (read live) */
-    cards_in_doubt: function (M) { return M.doubtN == null ? null : { n: M.doubtN, words: M.doubtN === 1 ? "card" : "cards", href: "#coci-lookup/list/doubt" }; },
+    /* Two counts on one line (Sam, 2026-12-16: a bare "In-doubt cards to rule on: 0" read as nothing waiting while the
+       disciplines wait): the cards in doubt and the cards whose common subject waits for a confirm, each opening its
+       list. n is their sum, so the line is met only when both read zero; TBA when either source did not answer. */
+    cards_in_doubt: function (M) {
+      var T = M.toConfirm;
+      if (M.doubtN == null || !T) return null;
+      return { n: M.doubtN + T.n, words: M.doubtN + T.n === 1 ? "card" : "cards",
+        parts: [{ n: M.doubtN, words: "in doubt to rule on", href: "#coci-lookup/list/doubt" },
+          { n: T.n, words: "with a discipline to confirm", href: CONFIRM_TO }] };
+    },
     /* kb/status/commons.json membership.missing */
     cards_missing_membership: function (M) { return M.missingMembership == null ? null : { n: M.missingMembership, words: M.missingMembership === 1 ? "card" : "cards", href: "#coci-lookup/list/nomid" }; },
     cards_blank_description: function (M) { var C = M.cards || {}; return C.blankDescription == null ? null : { n: C.blankDescription, words: "cards with a blank catalog description", href: "#coci-lookup/list/nodesc" }; },
@@ -4230,6 +4315,12 @@
     if (line.not_measured || !GOAL_METRICS[line.metric])
       return el("li", { cls: "cmf-goal-sub cmf-goal-nm", "data-metric": line.metric || null }, [label, el("span", { cls: "cmf-goal-v", text: NOT_MEASURED })]);
     if (!f) return el("li", { cls: "cmf-goal-sub", "data-metric": line.metric }, [label, el("span", { cls: "cmf-goal-v", text: "TBA" })]);
+    /* A measure in parts: each part its own figure and link, joined by "and". */
+    if (f.parts) {
+      var kids = [];
+      f.parts.forEach(function (x, i) { if (i) kids.push(i === f.parts.length - 1 ? " and " : ", "); kids.push(x.href ? a(x.href, fmt(x.n) + " " + x.words) : fmt(x.n) + " " + x.words); });
+      return el("li", { cls: "cmf-goal-sub", "data-metric": line.metric }, [label, el("span", { cls: "cmf-goal-v" }, kids)]);
+    }
     var fig = f.text != null ? f.text : fmt(f.n) + (f.of != null ? " of " + fmt(f.of) : "") + (f.words ? " " + f.words : "");
     return el("li", { cls: "cmf-goal-sub", "data-metric": line.metric }, [label, el("span", { cls: "cmf-goal-v" }, [f.href ? a(f.href, fig) : fig, f.tail || ""])]);
   }
@@ -5994,7 +6085,7 @@
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, confirmOf: confirmOf, jobItems: jobItems, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
