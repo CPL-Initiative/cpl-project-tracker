@@ -1,0 +1,13 @@
+{
+  "what": "The exhibit re-analysis done row for Sam's request of 2026-12-15 14:45Z (scheduled_sessions.md step 9)",
+  "table": "kb_curation",
+  "mode": "INSERT-only, where no done row exists for the request, ON CONFLICT DO NOTHING",
+  "cohort": "exhibit-reanalysis-s821n@bot",
+  "rows": [
+    {"course_id": "_EXHIBIT_REANALYSIS::2026-12-15T14:45:47.130Z-ed4i", "field": "exhibit_reanalysis_done",
+     "reviewed_at": "2026-12-16T07:20:42.987973Z",
+     "value": {"findings": "kb/exhibits_reanalysis/2026-12-16.json", "method": "code checks only", "credentials": 57, "for_sam": 0, "by": "S821n (night run)"}}
+  ],
+  "live_select": "The insert's RETURNING read the one row back at 2026-12-16T07:20:42Z: course_id, field, reviewer_email and value as above.",
+  "rollback": "delete from kb_curation where reviewer_email = 'exhibit-reanalysis-s821n@bot' and field = 'exhibit_reanalysis_done';"
+}
