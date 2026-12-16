@@ -1,0 +1,119 @@
+college,slug,group,courses,slo,obj,path,auto,method,ruling,parked,cor_ruled,missing_slo,missing_obj,hunt_rows,hunt_owners
+City College of San Francisco,city_of_san_francisco,on_file_no_link,1563,1316,0,loaded_and_repeatable,semi,html_reader,,,,247,1563,outline_by_hand(2),The CPL curator's lightning round
+American River College,american_river,on_file_no_link,1549,1447,0,read_not_loaded,manual,html_reader,,,,102,1549,outline_reread(102); outline_by_hand(4),COBI (the source hunt); The CPL curator's lightning round
+Santa Ana College,santa_ana,on_file_gap,1545,1327,1323,loaded_and_repeatable,semi,html_reader,,,,218,222,outline_reread(218),COBI (the source hunt)
+Santa Rosa Junior College,santa_rosa_junior,on_file_no_link,1540,1069,1069,route_found_not_built,none,html_reader,keep_hunting,,,471,471,outline_reread(471),COBI (the source hunt)
+Orange Coast College,orange_coast,on_file_no_link,1489,1437,1440,loaded_and_repeatable,semi,html_reader,,,,52,49,outline_read_fault(52),COBI (reader fix)
+Mt. San Antonio College,mt_san_antonio,on_file_no_link,1458,917,1349,partial,semi,html_reader,,,,541,109,outline_reread(541),Courses (COBI)
+Fullerton College,fullerton,sam,1409,0,0,sam_hunting,none,none,,yours / outside / You are already on these with the college,,1409,1409,outline_source(1457); outline_blocked_site(10),"COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round); CPL curator (hunting a source)"
+Santa Barbara City College,santa_barbara_city,on_file_no_link,1397,1269,1270,route_found_not_built,none,html_reader,keep_hunting,,,128,127,outline_reread(128); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Cerritos College,cerritos,on_file_no_link,1345,772,27,loaded_and_repeatable,semi,syllabus,,,,573,1318,outline_reread(573); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Santa Monica College,santa_monica,none_found,1343,0,0,none_found,none,none,keep_hunting,"hunt / cobi / COBI keeps hunting, by your ruling",,1343,1343,outline_source(1352),COBI (the source hunt: nothing public found yet)
+Pasadena City College,pasadena_city,blocked,1318,0,0,blocked,none,sign_in,,export / outside / Your export request went out; waiting on the college,"2026-12-09 / sent Pasadena City College a request for an export of its course outlines himself, after his Dec 7 request for access to its curriculum system",1318,1318,outline_source(1444),COBI (the source hunt: the site blocks our reader)
+Long Beach City College,long_beach_city,on_file_no_link,1188,1158,1064,loaded_and_repeatable,semi,html_reader,,,,30,124,outline_read_fault(30),COBI (reader fix)
+College of the Canyons,college_of_the_canyons,none_found,1188,0,0,none_found,none,none,keep_hunting,"hunt / cobi / COBI keeps hunting, by your ruling",,1188,1188,outline_source(1256),COBI (the source hunt: nothing public found yet)
+Sacramento City College,sacramento_city,on_file_no_link,1143,1048,0,read_not_loaded,manual,html_reader,,,,95,1143,outline_reread(95),COBI (the source hunt)
+San Diego Mesa College,san_diego_mesa,on_file_no_link,1139,985,1110,loaded_and_repeatable,semi,html_reader,,,,154,29,outline_reread(154),COBI (the source hunt)
+Cabrillo College,cabrillo,on_file_gap,1127,1082,0,loaded_and_repeatable,semi,html_reader,,,,45,1127,outline_by_hand(2),The CPL curator's lightning round
+Fresno City College,fresno_city,on_file_gap,1122,889,888,loaded_and_repeatable,semi,syllabus,,,,233,234,outline_reread(233); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Riverside City College,riverside_city,on_file_gap,1098,1021,991,loaded_and_repeatable,semi,html_reader,,,,77,107,,
+Palomar College,palomar,on_file_gap,1093,791,790,loaded_and_repeatable,semi,html_reader,,,,302,303,outline_reread(302),COBI (the source hunt)
+Foothill College,foothill,on_file_no_link,1080,986,986,loaded_and_repeatable,semi,html_reader,,,,94,94,outline_read_fault(94); outline_by_hand(1),COBI (reader fix); The CPL curator's lightning round
+Norco College,norco,on_file_gap,1080,1056,976,loaded_and_repeatable,semi,html_reader,,,,24,104,,
+Cypress College,cypress,sam,1070,0,0,sam_hunting,none,none,,yours / outside / You are already on these with the college,,1070,1070,outline_source(1142),CPL curator (hunting a source)
+Los Angeles Trade Technical College,los_angeles_trade_technical,on_file_no_link,1037,948,887,loaded_and_repeatable,semi,api,,,,89,150,outline_reread(89),COBI (the source hunt)
+Saddleback College,saddleback,on_file_gap,1015,927,943,loaded_and_repeatable,semi,html_reader,,,,88,72,outline_reread(88),COBI (the source hunt)
+Rio Hondo College,rio_hondo,on_file_gap,1012,907,902,loaded_and_repeatable,semi,html_reader,,,,105,110,outline_reread(105); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Citrus College,citrus,on_file,1007,0,982,on_hold_by_ruling,none,none,,,,1007,25,outline_reread_404(22); outline_no_objectives(6); outline_waits_on_api(0),COBI (Courses); COBI (the nightly SLO read)
+Glendale Community College,glendale_community,elumen_trial,1004,0,0,unknown,none,unknown,,load / cobi / A read is on file; queued on COBI to load,,1004,1004,outline_source(1101),COBI (the source hunt)
+Southwestern College,southwestern,on_file_no_link,999,713,0,route_found_not_built,none,html_reader,keep_hunting,,,286,999,outline_reread(286); outline_by_hand(1); outline_blocked_site(34),"COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round); COBI (the source hunt); The CPL curator's lightning round"
+Moreno Valley College,moreno_valley,on_file_gap,992,956,924,loaded_and_repeatable,semi,html_reader,,,,36,68,,
+Diablo Valley College,diablo_valley,on_file_gap,987,885,0,loaded_and_repeatable,semi,html_reader,,,,102,987,outline_page_no_outcomes(39),COBI (Courses)
+Grossmont College,grossmont,on_file_no_link,973,651,658,route_found_not_built,none,html_reader,keep_hunting,,,322,315,outline_reread(322); outline_by_hand(2); outline_blocked_site(42),"COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round); COBI (the source hunt); The CPL curator's lightning round"
+San Joaquin Delta College,san_joaquin_delta,on_file_no_link,969,874,0,handover_not_loaded,manual,handover_manual,keep_hunting,,,95,969,outline_reread(95),COBI (the source hunt)
+San Bernardino Valley College,san_bernardino_valley,on_file_no_link,968,809,0,route_found_not_built,none,pdf_parse,keep_hunting,,,159,968,outline_reread(159); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Monterey Peninsula College,monterey_peninsula,on_file_no_link,962,928,929,handover_not_loaded,manual,handover_manual,keep_hunting,,,34,33,outline_reread(34),COBI (the source hunt)
+El Camino College,el_camino,on_file_no_link,961,518,570,route_found_not_built,none,pdf_parse,keep_hunting,,,443,391,outline_reread(443); outline_by_hand(3); outline_blocked_site(20),"COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round); COBI (the source hunt); The CPL curator's lightning round"
+Cosumnes River College,cosumnes_river,on_file_no_link,956,847,0,read_not_loaded,manual,html_reader,,,,109,956,outline_reread(109),COBI (the source hunt)
+Los Angeles City College,los_angeles_city,on_file_no_link,955,854,868,loaded_and_repeatable,semi,api,,,,101,87,outline_reread(101),COBI (the source hunt)
+Bakersfield College,bakersfield,on_file_gap,945,934,933,loaded_and_repeatable,semi,sign_in,,,,11,12,,
+Santiago Canyon College,santiago_canyon,on_file_no_link,943,900,900,loaded_and_repeatable,semi,sign_in,,,,43,43,outline_read_remainder(2),The CPL queue (nightly)
+Los Angeles Pierce College,los_angeles_pierce,on_file_no_link,935,883,889,loaded_and_repeatable,semi,api,,,,52,46,outline_reread(52),COBI (the source hunt)
+West Valley College,west_valley,on_file_gap,904,841,841,loaded_and_repeatable,semi,sign_in,,,,63,63,outline_reread(63),COBI (the source hunt)
+College of the Desert,college_of_the_desert,on_file_no_link,898,768,768,loaded_and_repeatable,semi,pdf_parse,,,,130,130,outline_reread(130),COBI (the source hunt)
+Chaffey College,chaffey,on_file_gap,887,727,735,route_found_not_built,semi,html_reader,,,,160,152,outline_reread(160),COBI (the source hunt)
+Chabot College,chabot,on_file_gap,878,855,855,loaded_and_repeatable,semi,html_reader,,,,23,23,outline_reread(23); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Allan Hancock College,allan_hancock,on_file_gap,875,804,805,loaded_and_repeatable,semi,html_reader,,,,71,70,outline_by_hand(8),The CPL curator's lightning round
+Modesto Junior College,modesto_junior,on_file_gap,872,842,0,loaded_and_repeatable,semi,html_reader,,,,30,872,,
+Shasta College,shasta,on_file_gap,872,856,855,loaded_and_repeatable,semi,html_reader,,,,16,17,,
+San Diego City College,san_diego_city,on_file_gap,870,536,646,loaded_and_repeatable,semi,html_reader,,,,334,224,outline_reread(334); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Ventura College,ventura,source_found,867,0,0,route_found_not_built,none,api,keep_hunting,"hunt / cobi / COBI keeps hunting, by your ruling",,867,867,outline_source_found(889); outline_by_hand(1),COBI (load PR); The CPL curator's lightning round
+Moorpark College,moorpark,source_found,845,0,0,route_found_not_built,none,api,keep_hunting,"hunt / cobi / COBI keeps hunting, by your ruling",,845,845,outline_source_found(870); outline_by_hand(1),COBI (load PR); The CPL curator's lightning round
+Victor Valley College,victor_valley,blocked,842,0,0,unknown,none,unknown,,,,842,842,outline_source(922),COBI (the source hunt)
+East Los Angeles College,east_los_angeles,on_file_no_link,816,765,773,loaded_and_repeatable,semi,api,,,,51,43,outline_reread(51),COBI (the source hunt)
+Irvine Valley College,irvine_valley,on_file_gap,814,708,710,loaded_and_repeatable,semi,html_reader,,,,106,104,outline_reread(106),COBI (the source hunt)
+Mt. San Jacinto College,mt_san_jacinto,on_file_no_link,806,514,710,loaded_and_repeatable,semi,pdf_parse,,,,292,96,outline_reread(292),COBI (the source hunt)
+De Anza College,de_anza,on_file_no_link,803,743,744,loaded_and_repeatable,semi,sign_in,,,,60,59,,
+Cuesta College,cuesta,on_file_no_link,765,665,667,loaded_and_repeatable,semi,html_reader,,,,100,98,outline_by_hand(1),The CPL curator's lightning round
+Laney College,laney,on_file_gap,763,653,653,loaded_and_repeatable,semi,html_reader,,,,110,110,outline_reread(110); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Ohlone College,ohlone,blocked,739,0,0,blocked,none,none,,export / outside / Your export request went out; waiting on the college,2026-12-09 / sent Ohlone College a request for an export of its course outlines himself,739,739,outline_source(677); outline_blocked_site(32),"COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round); COBI (the source hunt: the site blocks our reader)"
+Cuyamaca College,cuyamaca,on_file_no_link,717,711,709,route_found_not_built,none,pdf_parse,keep_hunting,,,6,8,outline_reread(6),COBI (the source hunt)
+College of the Sequoias,college_of_the_sequoias,on_file_no_link,695,648,669,none_found,none,none,keep_hunting,,,47,26,outline_reread(47),COBI (the source hunt)
+Reedley College,reedley,on_file_gap,689,663,663,loaded_and_repeatable,semi,html_reader,,,,26,26,outline_reader_not_run(26),The CPL queue (nightly)
+College of Marin,college_of_marin,on_file_gap,676,669,593,loaded_and_repeatable,semi,sign_in,,,,7,83,outline_by_hand(2),The CPL curator's lightning round
+Solano Community College,solano_community,on_file_gap,673,640,640,loaded_and_repeatable,semi,sign_in,,,,33,33,outline_reread(33),COBI (the source hunt)
+West Los Angeles College,west_los_angeles,on_file_no_link,667,631,631,loaded_and_repeatable,semi,api,,,,36,36,outline_reread(36),COBI (the source hunt)
+Los Angeles Valley College,los_angeles_valley,on_file_no_link,665,651,653,loaded_and_repeatable,semi,api,,,,14,12,outline_reread(14),COBI (the source hunt)
+College of San Mateo,college_of_san_mateo,on_file_no_link,632,373,368,route_found_not_built,none,pdf_parse,keep_hunting,,,259,264,outline_reread(259),COBI (the source hunt)
+Los Angeles Harbor College,los_angeles_harbor,on_file_no_link,626,574,584,loaded_and_repeatable,semi,api,,,,52,42,outline_reread(52),COBI (the source hunt)
+Butte College,butte,on_file_gap,623,600,600,none_found,none,none,keep_hunting,,,23,23,outline_reread(23),COBI (the source hunt)
+Golden West College,golden_west,on_file_no_link,620,535,545,loaded_and_repeatable,semi,html_reader,,,,85,75,outline_read_fault(85); outline_by_hand(1),COBI (reader fix); The CPL curator's lightning round
+Antelope Valley College,antelope_valley,on_file_gap,620,612,613,loaded_and_repeatable,semi,sign_in,,,,8,7,,
+Merced College,merced,elumen_trial,618,0,0,unknown,none,unknown,,load / cobi / A read is on file; queued on COBI to load,,618,618,outline_source(819),COBI (the source hunt)
+Las Positas College,las_positas,on_file_gap,613,384,591,loaded_and_repeatable,semi,html_reader,,,,229,22,outline_reread(229); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Folsom Lake College,folsom_lake,on_file_no_link,601,592,0,read_not_loaded,manual,html_reader,,,,9,601,outline_reread(9); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Sierra College,sierra,on_file_no_link,597,560,509,route_found_not_built,none,html_reader,keep_hunting,,,37,88,outline_reread(37),COBI (the source hunt)
+Imperial Valley College,imperial_valley,source_found,560,0,0,route_known_never_run,semi,syllabus,,,,560,560,outline_source_found(558),COBI (load PR)
+Gavilan College,gavilan,on_file_gap,552,499,438,loaded_and_repeatable,semi,pdf_parse,,,,53,114,outline_reread(53); outline_by_hand(6),COBI (the source hunt); The CPL curator's lightning round
+Los Angeles Mission College,los_angeles_mission,on_file_no_link,543,531,532,loaded_and_repeatable,semi,api,,,,12,11,outline_reread(12),COBI (the source hunt)
+Mission College,mission,on_file_gap,541,519,0,loaded_and_repeatable,semi,html_reader,,,,22,541,,
+Mendocino College,mendocino,elumen_possible,537,0,0,unknown,none,unknown,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,537,537,outline_source(540),COBI (the source hunt)
+Crafton Hills College,crafton_hills,on_file_gap,534,492,499,loaded_and_repeatable,semi,html_reader,,,,42,35,outline_by_hand(1),The CPL curator's lightning round
+Hartnell College,hartnell,no_slos_link,533,0,0,none_found,none,none,,export / outside / Your export request went out; waiting on the college,2026-12-09 / sent Hartnell College a request for an export of its course outlines himself,533,533,outline_source(581),COBI (the source hunt: nothing public found yet)
+MiraCosta College,miracosta,none_found,528,0,0,none_found,none,sign_in,keep_hunting,export / outside / Your export request went out; waiting on the college,2026-12-09 / sent MiraCosta College a request for an export of its course outlines himself,528,528,outline_source(716),COBI (the source hunt: nothing public found yet)
+San Diego Miramar College,san_diego_miramar,on_file_gap,513,457,496,loaded_and_repeatable,semi,html_reader,,,,56,17,outline_reread(56),COBI (the source hunt)
+Oxnard College,oxnard,source_found,510,0,0,route_found_not_built,none,api,keep_hunting,"hunt / cobi / COBI keeps hunting, by your ruling",,510,510,outline_source_found(655),COBI (load PR)
+Coastline Community College,coastline_community,on_file_no_link,502,477,476,loaded_and_repeatable,semi,html_reader,,,,25,26,outline_read_fault(25),COBI (reader fix)
+Compton College,compton,elumen_trial,491,0,0,route_known_never_run,semi,sign_in,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,491,491,outline_source_found(542),COBI (load PR)
+Los Medanos College,los_medanos,on_file_gap,491,454,0,loaded_and_repeatable,semi,html_reader,,,,37,491,,
+Merritt College,merritt,on_file_gap,474,454,456,loaded_and_repeatable,semi,html_reader,,,,20,18,outline_reread(20); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Madera College,madera,no_slos_link,471,0,0,unknown,none,unknown,,,,471,471,outline_source(478),COBI (the source hunt)
+Lake Tahoe Community College,lake_tahoe_community,on_file_gap,449,425,0,loaded_and_repeatable,semi,html_reader,,,,24,449,,
+Napa Valley College,napa_valley,blocked,445,0,0,blocked,none,none,,,,445,445,outline_reread(445),COBI (the source hunt)
+Yuba College,yuba,elumen_possible,443,0,0,unknown,none,unknown,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,443,443,outline_source(466),COBI (the source hunt)
+Clovis Community College,clovis_community,none_found,437,0,0,none_found,none,sign_in,keep_hunting,load / cobi / A read is on file; queued on COBI to load,,437,437,outline_source(456),COBI (the source hunt: nothing public found yet)
+Cañada College,ca_ada,none_found,425,0,0,none_found,none,none,keep_hunting,export / outside / Your export request went out; waiting on the college,"2026-12-09 / sent Cañada College a request for an export of its course outlines himself, through the San Mateo district",425,425,outline_source(475),COBI (the source hunt: nothing public found yet)
+Contra Costa College,contra_costa,on_file_gap,424,401,8,loaded_and_repeatable,semi,html_reader,,,,23,416,,
+Evergreen Valley College,evergreen_valley,on_file_no_link,403,390,148,loaded_and_repeatable,semi,html_reader,,,,13,255,outline_reread(13),COBI (the source hunt)
+College of Alameda,college_of_alameda,on_file_gap,402,350,353,loaded_and_repeatable,semi,html_reader,,,,52,49,outline_reread(52),COBI (the source hunt)
+Columbia College,columbia,on_file,398,398,0,loaded_and_repeatable,semi,html_reader,,,,0,398,,
+College of the Redwoods,college_of_the_redwoods,on_file_gap,397,363,49,loaded_and_repeatable,semi,html_reader,,,,34,348,outline_by_hand(1),The CPL curator's lightning round
+Porterville College,porterville,on_file_gap,357,355,354,loaded_and_repeatable,semi,sign_in,,,,2,3,outline_reread(2),COBI (the source hunt)
+Taft College,taft,none_found,356,0,0,none_found,none,none,keep_hunting,"hunt / cobi / COBI keeps hunting, by your ruling",,356,356,outline_source(453),COBI (the source hunt: nothing public found yet)
+San Jose City College,san_jose_city,on_file_no_link,355,28,0,blocked,none,none,,,,327,355,outline_reread(327),COBI (the source hunt)
+Berkeley City College,berkeley_city,on_file_gap,346,320,320,loaded_and_repeatable,semi,html_reader,,,,26,26,outline_reread(26),COBI (the source hunt)
+Palo Verde College,palo_verde,elumen_palo_verde,342,0,0,route_found_not_built,none,html_reader,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,342,342,outline_verdict(351),COBI (the source hunt)
+Cerro Coso Community College,cerro_coso_community,on_file_no_link,340,252,118,loaded_and_repeatable,semi,html_reader,,,,88,222,outline_reread(88); outline_by_hand(1),COBI (the source hunt); The CPL curator's lightning round
+Feather River College,feather_river,on_file_gap,317,274,0,loaded_and_repeatable,semi,html_reader,,,,43,317,,
+Los Angeles Southwest College,los_angeles_southwest,on_file_no_link,314,225,289,loaded_and_repeatable,semi,api,,,,89,25,outline_reread(89),COBI (the source hunt)
+North Orange Continuing Education,north_orange_continuing_education,sam,309,0,0,sam_hunting,none,none,,yours / outside / You are already on these with the college,,309,309,outline_source(271); outline_blocked_site(207),"COBI (a public route first; if none answers, a hand fetch in the CPL curator's Collect lightning round); CPL curator (hunting a source)"
+Barstow Community College,barstow_community,elumen_possible,302,0,0,unknown,none,unknown,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,302,302,outline_source(361),COBI (the source hunt)
+Lemoore College,lemoore,on_file_gap,288,274,282,loaded_and_repeatable,semi,sign_in,,,,14,6,,
+College of the Siskiyous,college_of_the_siskiyous,on_file_gap,282,225,106,loaded_and_repeatable,semi,html_reader,,,,57,176,outline_by_hand(1),The CPL curator's lightning round
+Coalinga College,coalinga,elumen_trial,271,0,0,route_known_never_run,semi,sign_in,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,271,271,outline_source_found(291),COBI (load PR)
+San Diego College of Continuing Education,san_diego_of_continuing_education,on_file,267,0,191,loaded_and_repeatable,semi,html_reader,,,,267,76,,
+Skyline College,skyline,none_found,266,0,0,none_found,none,none,keep_hunting,export / outside / Your export request went out; waiting on the college,"2026-12-09 / sent Skyline College a request for an export of its course outlines himself, through the San Mateo district",266,266,outline_source(563),COBI (the source hunt: nothing public found yet)
+Woodland Community College,woodland_community,elumen_possible,242,0,0,unknown,none,unknown,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,242,242,outline_source(259),COBI (the source hunt)
+Lassen College,lassen,on_file_no_link,205,164,161,loaded_and_repeatable,semi,pdf_parse,,,,41,44,outline_reread(41),COBI (the source hunt)
+Copper Mountain College,copper_mountain,blocked,192,0,0,blocked,none,none,,export / outside / Your export request went out; waiting on the college,2026-12-12 / will ask Copper Mountain College for an export of its course outlines himself (192 active-program courses; cmccd.curriqunet.com refused),192,192,outline_source(283),COBI (the source hunt: the site blocks our reader)
+Calbright College,calbright_credit,elumen_trial,30,0,0,route_known_never_run,semi,sign_in,,elumen / ruled / Covered by your eLumen delegate ruling; COBI reads as your delegate,,30,30,outline_elumen_guest(30),"COBI, as the CPL curator's eLumen delegate"

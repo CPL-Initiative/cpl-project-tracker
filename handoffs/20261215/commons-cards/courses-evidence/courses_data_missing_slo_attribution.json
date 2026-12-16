@@ -1,0 +1,595 @@
+{
+ "attribution": {
+  "Sam: by-hand outlines": 50,
+  "COBI": 25655,
+  "Sam: college-level row owned by the curator": 2788,
+  "no hunt row": 692
+ },
+ "colleges": [
+  [
+   "City College of San Francisco",
+   247,
+   "COBI + 2 by-hand Sam"
+  ],
+  [
+   "American River College",
+   102,
+   "COBI + 4 by-hand Sam"
+  ],
+  [
+   "Santa Ana College",
+   218,
+   "COBI"
+  ],
+  [
+   "Santa Rosa Junior College",
+   471,
+   "COBI"
+  ],
+  [
+   "Orange Coast College",
+   52,
+   "COBI"
+  ],
+  [
+   "Mt. San Antonio College",
+   541,
+   "COBI"
+  ],
+  [
+   "Fullerton College",
+   1409,
+   "Sam college"
+  ],
+  [
+   "Santa Barbara City College",
+   128,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Cerritos College",
+   573,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Santa Monica College",
+   1343,
+   "COBI"
+  ],
+  [
+   "Pasadena City College",
+   1318,
+   "COBI"
+  ],
+  [
+   "Long Beach City College",
+   30,
+   "COBI"
+  ],
+  [
+   "College of the Canyons",
+   1188,
+   "COBI"
+  ],
+  [
+   "Sacramento City College",
+   95,
+   "COBI"
+  ],
+  [
+   "San Diego Mesa College",
+   154,
+   "COBI"
+  ],
+  [
+   "Cabrillo College",
+   45,
+   "COBI + 2 by-hand Sam"
+  ],
+  [
+   "Fresno City College",
+   233,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Riverside City College",
+   77,
+   "no hunt row"
+  ],
+  [
+   "Palomar College",
+   302,
+   "COBI"
+  ],
+  [
+   "Foothill College",
+   94,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Norco College",
+   24,
+   "no hunt row"
+  ],
+  [
+   "Cypress College",
+   1070,
+   "Sam college"
+  ],
+  [
+   "Los Angeles Trade Technical College",
+   89,
+   "COBI"
+  ],
+  [
+   "Saddleback College",
+   88,
+   "COBI"
+  ],
+  [
+   "Rio Hondo College",
+   105,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Citrus College",
+   1007,
+   "COBI"
+  ],
+  [
+   "Glendale Community College",
+   1004,
+   "COBI"
+  ],
+  [
+   "Southwestern College",
+   286,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Moreno Valley College",
+   36,
+   "no hunt row"
+  ],
+  [
+   "Diablo Valley College",
+   102,
+   "COBI"
+  ],
+  [
+   "Grossmont College",
+   322,
+   "COBI + 2 by-hand Sam"
+  ],
+  [
+   "San Joaquin Delta College",
+   95,
+   "COBI"
+  ],
+  [
+   "San Bernardino Valley College",
+   159,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Monterey Peninsula College",
+   34,
+   "COBI"
+  ],
+  [
+   "El Camino College",
+   443,
+   "COBI + 3 by-hand Sam"
+  ],
+  [
+   "Cosumnes River College",
+   109,
+   "COBI"
+  ],
+  [
+   "Los Angeles City College",
+   101,
+   "COBI"
+  ],
+  [
+   "Bakersfield College",
+   11,
+   "no hunt row"
+  ],
+  [
+   "Santiago Canyon College",
+   43,
+   "COBI"
+  ],
+  [
+   "Los Angeles Pierce College",
+   52,
+   "COBI"
+  ],
+  [
+   "West Valley College",
+   63,
+   "COBI"
+  ],
+  [
+   "College of the Desert",
+   130,
+   "COBI"
+  ],
+  [
+   "Chaffey College",
+   160,
+   "COBI"
+  ],
+  [
+   "Chabot College",
+   23,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Allan Hancock College",
+   71,
+   "COBI + 8 by-hand Sam"
+  ],
+  [
+   "Modesto Junior College",
+   30,
+   "no hunt row"
+  ],
+  [
+   "Shasta College",
+   16,
+   "no hunt row"
+  ],
+  [
+   "San Diego City College",
+   334,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Ventura College",
+   867,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Moorpark College",
+   845,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Victor Valley College",
+   842,
+   "COBI"
+  ],
+  [
+   "East Los Angeles College",
+   51,
+   "COBI"
+  ],
+  [
+   "Irvine Valley College",
+   106,
+   "COBI"
+  ],
+  [
+   "Mt. San Jacinto College",
+   292,
+   "COBI"
+  ],
+  [
+   "De Anza College",
+   60,
+   "no hunt row"
+  ],
+  [
+   "Cuesta College",
+   100,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Laney College",
+   110,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Ohlone College",
+   739,
+   "COBI"
+  ],
+  [
+   "Cuyamaca College",
+   6,
+   "COBI"
+  ],
+  [
+   "College of the Sequoias",
+   47,
+   "COBI"
+  ],
+  [
+   "Reedley College",
+   26,
+   "COBI"
+  ],
+  [
+   "College of Marin",
+   7,
+   "COBI + 2 by-hand Sam"
+  ],
+  [
+   "Solano Community College",
+   33,
+   "COBI"
+  ],
+  [
+   "West Los Angeles College",
+   36,
+   "COBI"
+  ],
+  [
+   "Los Angeles Valley College",
+   14,
+   "COBI"
+  ],
+  [
+   "College of San Mateo",
+   259,
+   "COBI"
+  ],
+  [
+   "Los Angeles Harbor College",
+   52,
+   "COBI"
+  ],
+  [
+   "Butte College",
+   23,
+   "COBI"
+  ],
+  [
+   "Golden West College",
+   85,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Antelope Valley College",
+   8,
+   "no hunt row"
+  ],
+  [
+   "Merced College",
+   618,
+   "COBI"
+  ],
+  [
+   "Las Positas College",
+   229,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Folsom Lake College",
+   9,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Sierra College",
+   37,
+   "COBI"
+  ],
+  [
+   "Imperial Valley College",
+   560,
+   "COBI"
+  ],
+  [
+   "Gavilan College",
+   53,
+   "COBI + 6 by-hand Sam"
+  ],
+  [
+   "Los Angeles Mission College",
+   12,
+   "COBI"
+  ],
+  [
+   "Mission College",
+   22,
+   "no hunt row"
+  ],
+  [
+   "Mendocino College",
+   537,
+   "COBI"
+  ],
+  [
+   "Crafton Hills College",
+   42,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Hartnell College",
+   533,
+   "COBI"
+  ],
+  [
+   "MiraCosta College",
+   528,
+   "COBI"
+  ],
+  [
+   "San Diego Miramar College",
+   56,
+   "COBI"
+  ],
+  [
+   "Oxnard College",
+   510,
+   "COBI"
+  ],
+  [
+   "Coastline Community College",
+   25,
+   "COBI"
+  ],
+  [
+   "Compton College",
+   491,
+   "COBI"
+  ],
+  [
+   "Los Medanos College",
+   37,
+   "no hunt row"
+  ],
+  [
+   "Merritt College",
+   20,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Madera College",
+   471,
+   "COBI"
+  ],
+  [
+   "Lake Tahoe Community College",
+   24,
+   "no hunt row"
+  ],
+  [
+   "Napa Valley College",
+   445,
+   "COBI"
+  ],
+  [
+   "Yuba College",
+   443,
+   "COBI"
+  ],
+  [
+   "Clovis Community College",
+   437,
+   "COBI"
+  ],
+  [
+   "Cañada College",
+   425,
+   "COBI"
+  ],
+  [
+   "Contra Costa College",
+   23,
+   "no hunt row"
+  ],
+  [
+   "Evergreen Valley College",
+   13,
+   "COBI"
+  ],
+  [
+   "College of Alameda",
+   52,
+   "COBI"
+  ],
+  [
+   "College of the Redwoods",
+   34,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Porterville College",
+   2,
+   "COBI"
+  ],
+  [
+   "Taft College",
+   356,
+   "COBI"
+  ],
+  [
+   "San Jose City College",
+   327,
+   "COBI"
+  ],
+  [
+   "Berkeley City College",
+   26,
+   "COBI"
+  ],
+  [
+   "Palo Verde College",
+   342,
+   "COBI"
+  ],
+  [
+   "Cerro Coso Community College",
+   88,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Feather River College",
+   43,
+   "no hunt row"
+  ],
+  [
+   "Los Angeles Southwest College",
+   89,
+   "COBI"
+  ],
+  [
+   "North Orange Continuing Education",
+   309,
+   "Sam college"
+  ],
+  [
+   "Barstow Community College",
+   302,
+   "COBI"
+  ],
+  [
+   "Lemoore College",
+   14,
+   "no hunt row"
+  ],
+  [
+   "College of the Siskiyous",
+   57,
+   "COBI + 1 by-hand Sam"
+  ],
+  [
+   "Coalinga College",
+   271,
+   "COBI"
+  ],
+  [
+   "San Diego College of Continuing Education",
+   267,
+   "no hunt row"
+  ],
+  [
+   "Skyline College",
+   266,
+   "COBI"
+  ],
+  [
+   "Woodland Community College",
+   242,
+   "COBI"
+  ],
+  [
+   "Lassen College",
+   41,
+   "COBI"
+  ],
+  [
+   "Copper Mountain College",
+   192,
+   "COBI"
+  ],
+  [
+   "Calbright College",
+   30,
+   "COBI"
+  ]
+ ]
+}

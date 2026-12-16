@@ -1,0 +1,233 @@
+{
+ "buckets": {
+  "1 readable: loaded": [
+   87,
+   69803,
+   59551,
+   47074,
+   10252
+  ],
+  "5 curator is on these": [
+   3,
+   2788,
+   0,
+   0,
+   2788
+  ],
+  "7 no source found": [
+   4,
+   3358,
+   0,
+   0,
+   3358
+  ],
+  "4 needs an export or outside reply": [
+   7,
+   4001,
+   0,
+   0,
+   4001
+  ],
+  "2 readable: source found, not loaded": [
+   7,
+   4841,
+   0,
+   0,
+   4841
+  ],
+  "6 blocked, no ruling yet": [
+   2,
+   1287,
+   0,
+   0,
+   1287
+  ],
+  "3 eLumen route, delegate reads (sign-in by guest)": [
+   8,
+   2658,
+   0,
+   0,
+   2658
+  ]
+ },
+ "detail": {
+  "1 readable: loaded": [
+   "City College of San Francisco",
+   "American River College",
+   "Santa Ana College",
+   "Santa Rosa Junior College",
+   "Orange Coast College",
+   "Mt. San Antonio College",
+   "Santa Barbara City College",
+   "Cerritos College",
+   "Long Beach City College",
+   "Sacramento City College",
+   "San Diego Mesa College",
+   "Cabrillo College",
+   "Fresno City College",
+   "Riverside City College",
+   "Palomar College",
+   "Foothill College",
+   "Norco College",
+   "Los Angeles Trade Technical College",
+   "Saddleback College",
+   "Rio Hondo College",
+   "Citrus College",
+   "Southwestern College",
+   "Moreno Valley College",
+   "Diablo Valley College",
+   "Grossmont College",
+   "San Joaquin Delta College",
+   "San Bernardino Valley College",
+   "Monterey Peninsula College",
+   "El Camino College",
+   "Cosumnes River College",
+   "Los Angeles City College",
+   "Bakersfield College",
+   "Santiago Canyon College",
+   "Los Angeles Pierce College",
+   "West Valley College",
+   "College of the Desert",
+   "Chaffey College",
+   "Chabot College",
+   "Allan Hancock College",
+   "Modesto Junior College",
+   "Shasta College",
+   "San Diego City College",
+   "East Los Angeles College",
+   "Irvine Valley College",
+   "Mt. San Jacinto College",
+   "De Anza College",
+   "Cuesta College",
+   "Laney College",
+   "Cuyamaca College",
+   "College of the Sequoias",
+   "Reedley College",
+   "College of Marin",
+   "Solano Community College",
+   "West Los Angeles College",
+   "Los Angeles Valley College",
+   "College of San Mateo",
+   "Los Angeles Harbor College",
+   "Butte College",
+   "Golden West College",
+   "Antelope Valley College",
+   "Las Positas College",
+   "Folsom Lake College",
+   "Sierra College",
+   "Gavilan College",
+   "Los Angeles Mission College",
+   "Mission College",
+   "Crafton Hills College",
+   "San Diego Miramar College",
+   "Coastline Community College",
+   "Los Medanos College",
+   "Merritt College",
+   "Lake Tahoe Community College",
+   "Contra Costa College",
+   "Evergreen Valley College",
+   "College of Alameda",
+   "Columbia College",
+   "College of the Redwoods",
+   "Porterville College",
+   "San Jose City College",
+   "Berkeley City College",
+   "Cerro Coso Community College",
+   "Feather River College",
+   "Los Angeles Southwest College",
+   "Lemoore College",
+   "College of the Siskiyous",
+   "San Diego College of Continuing Education",
+   "Lassen College"
+  ],
+  "5 curator is on these": [
+   "Fullerton College",
+   "Cypress College",
+   "North Orange Continuing Education"
+  ],
+  "7 no source found": [
+   "Santa Monica College",
+   "College of the Canyons",
+   "Madera College",
+   "Taft College"
+  ],
+  "4 needs an export or outside reply": [
+   "Pasadena City College",
+   "Ohlone College",
+   "Hartnell College",
+   "MiraCosta College",
+   "Cañada College",
+   "Skyline College",
+   "Copper Mountain College"
+  ],
+  "2 readable: source found, not loaded": [
+   "Glendale Community College",
+   "Ventura College",
+   "Moorpark College",
+   "Merced College",
+   "Imperial Valley College",
+   "Oxnard College",
+   "Clovis Community College"
+  ],
+  "6 blocked, no ruling yet": [
+   "Victor Valley College",
+   "Napa Valley College"
+  ],
+  "3 eLumen route, delegate reads (sign-in by guest)": [
+   "Mendocino College",
+   "Compton College",
+   "Yuba College",
+   "Palo Verde College",
+   "Barstow Community College",
+   "Coalinga College",
+   "Woodland Community College",
+   "Calbright College"
+  ]
+ },
+ "path_state": {
+  "loaded_and_repeatable": [
+   49814,
+   44222
+  ],
+  "read_not_loaded": [
+   4249,
+   3934
+  ],
+  "route_found_not_built": [
+   12235,
+   7400
+  ],
+  "partial": [
+   1458,
+   917
+  ],
+  "sam_hunting": [
+   2788,
+   0
+  ],
+  "none_found": [
+   6394,
+   1248
+  ],
+  "blocked": [
+   3049,
+   28
+  ],
+  "on_hold_by_ruling": [
+   1007,
+   0
+  ],
+  "unknown": [
+   4459,
+   0
+  ],
+  "handover_not_loaded": [
+   1931,
+   1802
+  ],
+  "route_known_never_run": [
+   1352,
+   0
+  ]
+ }
+}

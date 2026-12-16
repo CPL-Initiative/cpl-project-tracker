@@ -1,0 +1,84 @@
+{
+ "audit_generated_at": "2026-12-15T15:57:38+00:00",
+ "stats_total_cards": 15885,
+ "stats_faculty_readiness": {
+  "needs_review": 11047,
+  "ready": 4322,
+  "needs_repair": 516
+ },
+ "reproduced_counted_unflagged": 15880,
+ "reproduced_tiers": {
+  "needs_review": 11042,
+  "ready": 4322,
+  "needs_repair": 516
+ },
+ "note": "the audit counts 5 more cards (a person kept them in the counts); all 5 are needs_review, so ready counts match exactly",
+ "ready_at": {
+  "0.8": 7708,
+  "0.85": 4322,
+  "0.9": 2352,
+  "0.95": 481
+ },
+ "ready_85_to_below_90": 1970,
+ "needs_review": {
+  "n": 11042,
+  "first_cause": {
+   "seed_untouched_discipline": 9043,
+   "unit_anomaly": 683,
+   "no tag (fields score 0.65 to 0.84 on their own states)": 334,
+   "member_top_divergence": 300,
+   "blank_description": 203,
+   "top_discipline_disagreement": 144,
+   "discipline_title_mismatch": 135,
+   "cluster_blanks_when_aggregatable": 71,
+   "no_member_courses": 52,
+   "blank_discipline": 43,
+   "subject_discipline_outlier": 25,
+   "description_discipline_disagreement": 8,
+   "generic_title_concrete_discipline": 1
+  },
+  "any_tag": {
+   "seed_untouched_discipline": 9043,
+   "cluster_blanks_when_aggregatable": 5536,
+   "unit_anomaly": 2290,
+   "discipline_title_mismatch": 828,
+   "top_discipline_disagreement": 827,
+   "member_top_divergence": 799,
+   "blank_description": 294,
+   "no_member_courses": 146
+  },
+  "seed_untouched_any": 9043
+ },
+ "needs_repair": {
+  "n": 516,
+  "first_cause": {
+   "seed_untouched_discipline": 340,
+   "subject_discipline_outlier": 154,
+   "blank_discipline": 17,
+   "blank_description": 5
+  },
+  "any_tag": {
+   "seed_untouched_discipline": 340,
+   "blank_description": 219,
+   "subject_discipline_outlier": 166,
+   "unit_anomaly": 115,
+   "top_discipline_disagreement": 108,
+   "member_top_divergence": 79,
+   "discipline_title_mismatch": 70,
+   "cluster_blanks_when_aggregatable": 51
+  },
+  "seed_untouched_any": 340
+ },
+ "seed_untouched_cards_counted": 9719,
+ "seed_untouched_by_tier": {
+  "ready": 336,
+  "needs_review": 9043,
+  "needs_repair": 340
+ },
+ "ready_cards_with_any_tag": 2062,
+ "score_bands": {
+  "0.85-0.89": 1970,
+  "0.90-0.94": 1871,
+  "0.95+": 481
+ }
+}

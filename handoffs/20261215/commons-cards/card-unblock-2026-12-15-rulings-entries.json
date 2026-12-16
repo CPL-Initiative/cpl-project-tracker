@@ -1,0 +1,71 @@
+{
+ "_what": "Draft entries for kb/reference/rulings_waiting.json (shape of the existing nosubj job_ruling entry). Draft only: nothing written to the repo. The Dec 14 3:12 PM load time and the 8:35 AM PT time are from the merged PRs and receipts; the Dec 13 ruling time and the Dec 15 ruling time were not recorded in a file I could read.",
+ "rulings": [
+  {
+   "job": "exhibit",
+   "item_key": "JOB:exhibit|kept-374-old-titles-2026-12-15",
+   "field": "job_ruling",
+   "date": "2026-12-15",
+   "who": "Sam",
+   "words": null,
+   "what": "kept all 374 old titles under their canonical credential titles",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4848",
+   "applies_in": "#4848",
+   "done_at": "2026-12-15T16:52:46Z",
+   "done_in": [
+    "#4848"
+   ],
+   "replaces": null
+  },
+  {
+   "job": "exhibit",
+   "item_key": "JOB:exhibit|held-103-2026-12-14",
+   "field": "job_ruling",
+   "date": "2026-12-14",
+   "time": "8:35 AM PT",
+   "who": "Sam",
+   "words": null,
+   "what": "ruled on all 103 held titles: 97 kept in one batch and 6 decided one at a time",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4794",
+   "applies_in": "#4794",
+   "done_at": "2026-12-14T18:21:58Z",
+   "done_in": [
+    "#4794"
+   ],
+   "replaces": null
+  },
+  {
+   "job": "nosubj",
+   "item_key": "JOB:nosubj|st-main-2026-12-14",
+   "field": "job_ruling",
+   "date": "2026-12-14",
+   "time": "2:18 PM PT",
+   "who": "Sam",
+   "words": null,
+   "what": "assigned CNST to the 8 Street Maintenance credentials from Los Angeles Trade-Technical College",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4807",
+   "applies_in": "#4807",
+   "done_at": "2026-12-14T23:12:19Z",
+   "done_in": [
+    "#4807"
+   ],
+   "replaces": null
+  },
+  {
+   "job": "nosubj",
+   "item_key": "JOB:nosubj|dec13-2026-12-13",
+   "field": "job_ruling",
+   "date": "2026-12-13",
+   "who": "Sam",
+   "words": null,
+   "what": "assigned a subject to 29 credentials (CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1)",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4718",
+   "applies_in": "#4718",
+   "done_at": "2026-12-13T17:39:19Z",
+   "done_in": [
+    "#4718"
+   ],
+   "replaces": null
+  }
+ ]
+}

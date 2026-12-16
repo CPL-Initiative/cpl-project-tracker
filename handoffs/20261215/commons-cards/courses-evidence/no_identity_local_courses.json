@@ -1,0 +1,12 @@
+{
+ "coci_local_courses": 141688,
+ "with_identity": 133524,
+ "no_identity_upper_bound": 8164,
+ "by_credit_code": {
+  "C": 7793,
+  "N": 285,
+  "E": 86
+ },
+ "members_file_generated": "2026-12-15 15:53",
+ "coci_lookup_built": "2026-11-28"
+}

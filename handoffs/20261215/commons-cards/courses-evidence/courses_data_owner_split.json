@@ -1,0 +1,84 @@
+{
+ "attribution": {
+  "Sam: by-hand outlines at colleges COBI otherwise owns": 50,
+  "COBI": 25040,
+  "Sam: college row owned by the curator": 2788,
+  "no hunt row": 722
+ },
+ "rows_by_owner": {
+  "Sam (the curator)": [
+   32,
+   2920
+  ],
+  "COBI": [
+   102,
+   27072
+  ]
+ },
+ "rows_by_owner_kind": {
+  "('Sam (the curator)', 'outline_source')": [
+   3,
+   2870
+  ],
+  "('COBI', 'outline_source')": [
+   19,
+   13202
+  ],
+  "('COBI', 'outline_source_found')": [
+   6,
+   3805
+  ],
+  "('COBI', 'outline_reader_not_run')": [
+   2,
+   725
+  ],
+  "('COBI', 'outline_reread')": [
+   55,
+   7938
+  ],
+  "('COBI', 'outline_verdict')": [
+   1,
+   351
+  ],
+  "('COBI', 'outline_read_remainder')": [
+   2,
+   186
+  ],
+  "('COBI', 'outline_code_not_matched')": [
+   1,
+   137
+  ],
+  "('COBI', 'outline_read_fault')": [
+   5,
+   286
+  ],
+  "('COBI', 'outline_page_no_outcomes')": [
+   1,
+   39
+  ],
+  "('COBI', 'outline_elumen_guest')": [
+   1,
+   30
+  ],
+  "('COBI', 'outline_reread_404')": [
+   1,
+   22
+  ],
+  "('Sam (the curator)', 'outline_by_hand')": [
+   29,
+   50
+  ],
+  "('COBI', 'outline_no_objectives')": [
+   1,
+   6
+  ],
+  "('COBI', 'outline_waits_on_api')": [
+   1,
+   0
+  ],
+  "('COBI', 'outline_blocked_site')": [
+   6,
+   345
+  ]
+ }
+}
