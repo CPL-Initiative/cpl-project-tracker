@@ -97,6 +97,20 @@
   "logo": "logos/san-bernardino-valley-college.png"
  },
  {
+  "k": "john-s",
+  "name": "John",
+  "college": "San Bernardino Valley College",
+  "path": "Wastewater Professional -> College Graduate",
+  "units": "15",
+  "head": "CPL helped him get a promotion",
+  "story": "",
+  "quote": "Receiving CPL helped me achieve my degree faster. This will help me make more money over my career and attain the ability to be promoted sooner.",
+  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-16",
+  "fullName": "John S.",
+  "logo": "logos/san-bernardino-valley-college.png",
+  "photoFrom": "stories/john-s-1797442156805.jpg"
+ },
+ {
   "k": "sierra",
   "name": "Sierra",
   "college": "Cabrillo College",
@@ -402,7 +416,9 @@
   "story": "Josias came to Cabrillo with serious skills in biodynamic farming and permaculture. He documented that work, and Cabrillo faculty matched it to courses in soil science, permaculture design and work experience.",
   "quote": "",
   "src": "web + deck s52",
-  "fullName": "Josias H."
+  "fullName": "Josias H.",
+  "logo": "logos/cabrillo-college.png",
+  "photoFrom": "stories/josias-1797435233814.jpg"
  },
  {
   "k": "mauricio",
