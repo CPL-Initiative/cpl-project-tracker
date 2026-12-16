@@ -1,4 +1,4 @@
-{"schema":1,"college":"Fresno City College","slug":"fresno_city","basis":"live","census_at":"2026-12-16 07:12Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Fresno City College","slug":"fresno_city","basis":"live","census_at":"2026-12-16 07:37Z","correction_rules":false,"programs":[
 {"cn":"30995","title":"Automotive Collision Repair","award":"Noncredit program","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"30993","title":"Automotive Mechanics","award":null,"cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"44252","title":"Dental Hygiene","award":"Baccalaureate of Science (B.S.) Degree.","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
