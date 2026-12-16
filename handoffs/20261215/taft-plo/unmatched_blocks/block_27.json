@@ -1,0 +1,33 @@
+{
+ "block": 27,
+ "section": "Advanced Information Technology and Management",
+ "catalog_award_heading": "Advanced Information Technology and Management: Certificate (Locally Approved Certificate)",
+ "lead_in": [
+  "Students will be able to:"
+ ],
+ "outcomes": [
+  "Manage business information using a variety of technological tools.",
+  "Identify, design, and create information systems using current information processing tools.",
+  "Act in a global environment using a variety of technology to manage information needs of an organization."
+ ],
+ "why_unmatched": "\"Advanced Information Technology and Management: Certificate (Locally Approved Certificate)\". COCI lists \"Information Management and Technology\" (20604) as Inactive; no Active COCI program matches.",
+ "receipt": {
+  "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+  "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+  "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+  "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+  "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+  "source_url": null,
+  "source_url_note": "handed over as a file; no public address recorded",
+  "road": "handover",
+  "catalog_year": "2026-2027",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "section": "Degrees and Certificates > Advanced Information Technology and Management",
+  "heading": "Program Learning Outcomes",
+  "award_heading_in_catalog": "Advanced Information Technology and Management: Certificate (Locally Approved Certificate)",
+  "docx_paragraph_index": 6990,
+  "text_file_line": 3578,
+  "block_number": 27,
+  "parsed_by": "Programs bot, parse_blocks.py, 2026-12-15"
+ }
+}

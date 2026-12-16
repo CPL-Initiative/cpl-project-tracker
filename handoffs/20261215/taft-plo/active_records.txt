@@ -1,0 +1,77 @@
+36763 | AA-T Spanish | A.A- T Degree | heading: Spanish for Transfer: Associate in Arts | degrees-and-certificates/spanish-for-transfer/spanish-associate-in-arts-degree-for-transfer
+35547 | AS-T in Biology | A.S. T Degree | heading: Biology for Transfer: Associate in Science | degrees-and-certificates/biology-for-transfer/biology-associate-in-science-degree-for-transfer
+32456 | Administration of Justice | A.S. T Degree | heading: Administration of Justice: Associate in Science Degree for Transfer | degrees-and-certificates/administration-of-justice-for-transfer/administration-of-justice-associate-in-science-degree-for-transfer
+44615 | Administrative Medical Assisting | Certificate of Achievemen | heading: Administrative Medical Assisting: Certificate of Achievement | degrees-and-certificates/medical-assisting-administrative/certificate
+20602 | Administrative Services | Certificate of Achievemen | heading: Administrative Services: Certificate of Achievement | degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement
+10426 | Administrative Services | A.S. Degree | heading: Administrative Services: Associate of Science | degrees-and-certificates/administrative-services/administrative-services-associate-of-science
+30284 | Administrative Services II | Certificate of Achievemen | heading: Administrative Services II: Certificate of Achievement | degrees-and-certificates/administrative-services/administrative-services-ii-certificate-of-achievement
+46023 | Advanced Academic Preparation for Multilingual Stu | Noncredit program | heading: English as a Second Language - Advanced Academic Preparation for Multilingual Students: Certificate of Competency | degrees-and-certificates/english-as-a-second-language/copy-of-certificate-of-competency-advanced-academic-preparation
+02107 | Art | A.A. Degree | heading: Art: Associate of Arts | degrees-and-certificates/art/art-associate-of-arts
+31290 | Art History | A.A- T Degree | heading: Art History for Transfer: : Associate in Arts | degrees-and-certificates/art-history-for-transfer
+30282 | Associate Teacher in Early Care, Education, and Family Studies | Certificate of Achievemen | NO RECORD
+44343 | Associate in Arts in Kinesiology | A.A. Degree | heading: Kinesiology: Associate of Arts | degrees-and-certificates/kinesiology-associate-in-arts/kinesiology-associate-in-arts
+44006 | Associate in Arts in Kinesiology: Sport Management | A.A. Degree | heading: Kinesiology Sport Management: Associate of Arts | degrees-and-certificates/kinesiology-sport-management-associate-in-arts/kinesiology-sport-management-associate-in-arts
+46515 | Associate of Science in Modern Policing | A.S. Degree | heading: Criminal Justice Administration: Associate in Science | degrees-and-certificates/criminal-justice-administration/criminal-justice-administration-associate-in-science
+02091 | Biology | A.S. Degree | heading: Biology: Associate of Science | degrees-and-certificates/biology/biology-associate-of-science
+02094 | Business Administration | A.A. Degree | heading: Business Administration: Associate of Arts | degrees-and-certificates/business-administration/business-administration-associate-of-arts
+41771 | Business Administration 2.0 | A.S. T Degree | heading: Business Administration for Transfer 2.0: Associate in Science | degrees-and-certificates/business-administration-for-transfer/business-administration-for-transfer-associate-in-science
+38661 | CSU GE-Breadth | Certificate of Achievemen | NO RECORD
+45358 | California General Education Transfer Curriculum ( | Certificate of Achievemen | heading: Taft College Cal-GETC | transfer-planning-guide/general-education-certification-process/taft-college-cal-getc
+44621 | Clinical Medical Assisting | Certificate of Achievemen | heading: Clinical Medical Assisting: Certificate of Achievement | degrees-and-certificates/medical-assisting-clinical/certificate
+44611 | Communication Studies 2.0 | A.A- T Degree | heading: Communication Studies for Transfer 2.0: Associate in Arts | degrees-and-certificates/communication-studies/business-administration-associate-in-science-degree-for-transfer
+44656 | Computer Science | A.S. T Degree | heading: Computer Science for Transfer: Associate in Science | degrees-and-certificates/computer-science-for-transfer/associate-in-science
+36178 | Court Reporting | Certificate of Achievemen | heading: Court Reporting: Certificate of Achievement | degrees-and-certificates/court-reporting/court-reporting-certificate-of-achievement
+44521 | Court Reporting | A.S. Degree | heading: Court Reporting: Associate of Science | degrees-and-certificates/court-reporting/court-reporting-associate-in-science
+40806 | Dental Hygiene | A.S. Degree | heading: Program Requirements | degrees-and-certificates/dental-hygiene/dental-hygiene-associate-in-science
+43601 | Dental Hygiene Administration: Bachelor’s of Scien | Baccalaureate of Science  | heading: Dental Hygiene Administration: Bachelor of Science | degrees-and-certificates/dental-hygiene-bachelor-of-science/bachelor-of-science-dental-hygiene-administration
+20605 | Direct Support Education | Certificate of Achievemen | heading: Direct Support Education: Certificate of Achievement | degrees-and-certificates/direct-support-education/direct-support-education-certificate-of-achievement
+17861 | Direct Support Education | A.S. Degree | NO RECORD
+40076 | Disability Services | A.S. Degree | heading: Disability Services: Associate of Science | degrees-and-certificates/disability-services/direct-support-education-associate-in-science
+02115 | Early Care, Education & Family Studies | A.S. Degree | heading: Early Care, Education, and Family Studies: Associate of Science | degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-associate-in-science
+19514 | Early Care, Education & Family Studies | Certificate of Achievemen | heading: Early Care, Education, and Family Studies: Certificate of Achievement | degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement
+31443 | Early Childhood Education | A.S. T Degree | heading: Early Childhood Education for Transfer: Associate in Science | degrees-and-certificates/early-childhood-education-for-transfer/early-childhood-education-associate-in-science-degree-for-transfer
+15509 | Early Intervention Assistant I | Certificate of Achievemen | heading: Early Intervention Assistant I: Certificate of Achievement | degrees-and-certificates/early-care-education-and-family-studies/early-intervention-assistant-i-certificate-of-achievement
+15508 | Early Intervention Assistant II | Certificate of Achievemen | heading: Early Intervention Assistant II: Certificate of Achievement | degrees-and-certificates/early-care-education-and-family-studies/early-intervention-assistant-ii-certificate-of-achievement
+37366 | Economics | A.A- T Degree | heading: Economics for Transfer: Associate in Arts | degrees-and-certificates/economics-for-transfer/economics-degree-for-transfer
+40272 | Elementary Teacher Education | A.A- T Degree | heading: Elementary Teacher Education for Transfer: Associate in Arts | degrees-and-certificates/elementary-teacher-education-for-transfer/economics-degree-for-transfer
+36928 | Energy Technology | A.S. Degree | heading: Energy Technology: Associate of Science | degrees-and-certificates/energy-technology/energy-technology-associate-in-science
+43511 | Engineering | A.S. Degree | heading: Engineering: Associate of Science | degrees-and-certificates/engineering/engineering-associate-in-science
+32259 | English | A.A- T Degree | heading: English for Transfer: Associate in Arts | degrees-and-certificates/english-for-transfer/english-associate-in-arts-degree-for-transfer
+46197 | Environmental Health and Safety | A.S. Degree | NO RECORD
+02092 | General Business | A.S. Degree | heading: General Business: Associate of Science | degrees-and-certificates/general-business/general-business-associate-in-science
+14669 | Graphic Design | Certificate of Achievemen | heading: Certificate of Achievement: Graphic Design | degrees-and-certificates/graphic-arts/certificate
+44612 | History | A.A- T Degree | heading: History for Transfer: Associate in Arts | degrees-and-certificates/history-for-transfer/history-associate-in-arts-degree-for-transfer
+41722 | Industrial Electronics | A.S. Degree | heading: Industrial Electronics: Associate of Science | degrees-and-certificates/industrial-electronics/industrial-electronics-associate-in-science
+46024 | Intermediate Academic Preparation for Multilingual | Noncredit program | heading: English as a Second Language - Intermediate Academic Preparation for Multilingual Students: Certificate of Competency | degrees-and-certificates/english-as-a-second-language/certificate-of-competency-intermediate-academic-preparation
+38662 | Intersegmental GE Transfer Curriculum | Certificate of Achievemen | heading: General Education Requirements for the Associate’s Degree (Option Two: Cal-GETC) | requirements-for-degrees-and-certificates/associate-degree-and-general-education-philosophy
+45145 | Kinesiology | A.A- T Degree | heading: Kinesiology for Transfer: Associate in Arts | degrees-and-certificates/kinesiology-for-transfer/kinesiology-associate-in-arts-degree-for-transfer
+43025 | Law, Public Policy and Society | A.A- T Degree | heading: Law, Public Policy, and Society for Transfer: Associate in Arts | degrees-and-certificates/associate-in-arts-in-law-public-policy-and-society-for-transfer-for-transfer/law-public-policy-and-society-associate-in-arts-degree-for-transfer
+30009 | Liberal Arts Allied Health | A.A. Degree | heading: Liberal Arts Area of Emphasis: Allied Health: Associate of Arts | degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-allied-health-associate-in-arts
+30010 | Liberal Arts Arts and Humanities | A.A. Degree | NO RECORD
+30013 | Liberal Arts Health and Physical Education | A.A. Degree | NO RECORD
+30014 | Liberal Arts Math and Science | A.A. Degree | heading: Liberal Arts Area of Emphasis: Math and Science: Associate of Arts | degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-math-and-science-associate-in-arts
+30015 | Liberal Arts Natural Science Life Science | A.A. Degree | heading: Liberal Arts Area of Emphasis: Natural Science-Life Science: Associate of Arts | degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-natural-science-life-science-associate-in-arts
+30016 | Liberal Arts Natural Science Physical Science | A.A. Degree | heading: Liberal Arts Area of Emphasis: Natural Science-Physical Science: Associate of Arts | degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-natural-science-physical-science-associate-in-arts
+46319 | Liberal Arts Pre-Nursing / Pre-Dental Hygiene | A.A. Degree | NO RECORD
+30011 | Liberal Arts: Business and Technology | A.A. Degree | NO RECORD
+30012 | Liberal Arts: Communication | A.A. Degree | NO RECORD
+46021 | Listening and Speaking for Multilingual Students | Noncredit program | heading: English as a Second Language - Listening and Speaking for Multilingual Students: Certificate of Competency | degrees-and-certificates/english-as-a-second-language/copy-of-copy-of-certificate-of-competency-advanced-academic-preparation
+18009 | Management | Certificate of Achievemen | heading: Management: Certificate of Achievement | degrees-and-certificates/management/management-certificate-of-achievement
+19723 | Management | A.S. Degree | heading: Management: Associate of Science | degrees-and-certificates/management/management-associate-in-science
+30281 | Master Teacher in Early Care Education & Family Studies | Certificate of Achievemen | NO RECORD
+02112 | Mathematics | A.S. Degree | heading: Mathematics: Associate of Science | degrees-and-certificates/mathematics/mathematics-associate-in-arts
+45767 | Mathematics 2.0 | A.S. T Degree | heading: Mathematics for Transfer 2.0: Associate in Science | degrees-and-certificates/mathematics-for-transfer-2/mathematics-associate-in-science-degree-for-transfer
+16725 | Occupational Safety and Health | A.S. Degree | heading: Occupational Safety and Health: Associate of Science | degrees-and-certificates/occupational-safety-and-health/occupational-safety-and-health-associate-in-science
+44582 | Paramedic | Certificate of Achievemen | heading: COA Requirements | degrees-and-certificates/paramedic/paramedic-certificate-of-achievement
+02099 | Physical Education | A.A. Degree | heading: Liberal Arts Area of Emphasis: Health and Physical Education: Associate of Arts | degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts
+02113 | Physical Science | A.S. Degree | heading: Physical Science: Associate of Science | degrees-and-certificates/physical-science/physical-science-associate-in-science
+36460 | Pipe Code Welding | Certificate of Achievemen | heading: Pipe Code Welding: Certificate of Achievement | degrees-and-certificates/welding-technology/pipe-code-welding-certificate-of-achievement
+45469 | Political Science | A.A- T Degree | heading: Political Science for Transfer: Associate in Arts | degrees-and-certificates/political-science-for-transfer/associate-in-arts-degree-for-transfer
+45903 | Psychology | A.A- T Degree | heading: Psychology for Transfer: Associate in Arts | degrees-and-certificates/psychology-for-transfer/copy-of-psychology-associate-in-arts-degree-for-transfer
+46028 | Self Determination Program: Independent Facilitato | Noncredit program | heading: Self Determination Program - Independent Facilitator (IF): Certificate of Completion | degrees-and-certificates/self-determination-program/independent-facilitator
+46031 | Self-Determination Program: Person-Centered Planni | Noncredit program | heading: Self Determination Program - Person-Centered Planning (PCP): Certificate of Completion | degrees-and-certificates/self-determination-program/person-centered-planning
+44749 | Sociology | A.A- T Degree | heading: Sociology for Transfer: Associate in Arts | degrees-and-certificates/sociology-for-transfer/sociology-associate-in-arts-degree-for-transfer
+36461 | Structural Code Welding | Certificate of Achievemen | heading: Structural Code Welding: Certificate of Achievement | degrees-and-certificates/welding-technology/structural-code-welding-certificate-of-achievement
+31460 | Studio Arts | A.A- T Degree | heading: Studio Arts for Transfer: Associate in Arts | degrees-and-certificates/studio-arts-for-transfer/studio-arts-associate-in-arts-degree-for-transfer
+30283 | Teacher in Early Care, Education, and Family Studies | Certificate of Achievemen | NO RECORD
+19722 | Welding Technology | A.S. Degree | heading: Welding Technology: Associate of Science | degrees-and-certificates/welding-technology/welding-technology-associate-in-science

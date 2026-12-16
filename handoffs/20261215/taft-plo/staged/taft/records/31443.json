@@ -1,0 +1,300 @@
+{
+ "college": "Taft College",
+ "control_number": "31443",
+ "shape": "adt",
+ "title": "Early Childhood Education",
+ "award": "A.S. T Degree",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-childhood-education-for-transfer/early-childhood-education-associate-in-science-degree-for-transfer",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7580,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7580,
+    "output_tokens": 1159,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1159,
+  "output_tokens_details": {
+   "thinking_tokens": 213
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.0535,
+ "ms": 9880,
+ "seconds": 10.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "ECEF1521",
+    "PSYC2003"
+   ],
+   "flagged": [
+    "ECEF1521",
+    "PSYC2003"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     58.0,
+     58.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "fill": [
+     2.0,
+     2.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Education for Transfer: Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+    "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+    "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "PSYC 2003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1531",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1500",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1571",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1521",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1590",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1601",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Major total 'Total Credit Hours: 24' recorded as total_units; second 'Total Credit Hours: 60' recorded as degree_total.",
+   "General education: 'Option 1: CSU/UC - Completion of Cal-GETC is required'; only one option is printed and no GE unit figure is given, so ge_units is null.",
+   "Electives: 'Additional transferable elective units may be used to reach the required 60 units' with no units printed; electives_fill_degree set true.",
+   "ECEF 1571 is titled 'Child Study and Assessment' in the catalog but 'Observation and Assessment' in the closed list; same code, treated as the same course.",
+   "PSYC 2003 and ECEF 1521 (Practicum Field Experience) are not in the closed list and are marked catalog additions.",
+   "The site navigation lists 'Early Childhood Education for Transfer: Associate in Science' twice; reviewer may confirm this page is the intended version.",
+   "Page states 'unit requirements below may vary' pending TMC finalization.",
+   "No program learning outcomes or careers are printed in the section; 'Explore Majors & Careers' / 'Career Coach' are site links, not named careers."
+  ]
+ },
+ "extracted_run": 39126711681,
+ "reconciled": [
+  {
+   "field": "ge_units",
+   "was": {
+    "min": null,
+    "max": null
+   },
+   "now": {
+    "min": 34,
+    "max": 34
+   },
+   "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
+  }
+ ],
+ "read_run": "39100858309",
+ "staged_plo_handover": {
+  "action": "add_outcomes_to_existing_record",
+  "comparison_with_committed_record": "no_outcomes_in_record",
+  "committed_record": "kb/program_requirements_college/taft/records/31443.json",
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 5,
+  "confidence": 95,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Early Childhood Education for Transfer: Associate in Science",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Early Childhood Education for Transfer: Associate in Science",
+   "docx_paragraph_index": 5609,
+   "text_file_line": 3086,
+   "block_number": 17,
+   "parsed_by": "Programs bot, parse_blocks.py, 2026-12-15",
+   "match_method": "title and award",
+   "match_confidence": 95,
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "catalog_outcomes": [
+   "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+   "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+   "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+   "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+   "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch"
+ }
+}

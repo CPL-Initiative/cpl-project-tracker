@@ -1,0 +1,407 @@
+{
+ "college": "Taft College",
+ "control_number": "43025",
+ "shape": "adt",
+ "title": "Law, Public Policy and Society",
+ "award": "A.A- T Degree",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/associate-in-arts-in-law-public-policy-and-society-for-transfer-for-transfer/law-public-policy-and-society-associate-in-arts-degree-for-transfer",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8651,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8651,
+    "output_tokens": 2592,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2592,
+  "output_tokens_details": {
+   "thinking_tokens": 947
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08644,
+ "ms": 19925,
+ "seconds": 20.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 23,
+   "listed": 23,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    32.0
+   ],
+   "stated": [
+    32.0,
+    32.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     66.0,
+     66.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "overlap": true
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Law, Public Policy, and Society for Transfer: Associate in Arts",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Law, Public Policy, and Society AA-T Program #1 - Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a legal or public policy/service career.",
+    "Law, Public Policy, and Society AA-T Program #2 - Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal and civil law, police power, policy development, and the roles, responsibilities, and limitations of the legal or public policy/service professional.",
+    "Law, Public Policy, and Society AA-T Program #3 - Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+    "Law, Public Policy, and Society AA-T Program #4 - Civic Engagement - Cooperate with professionals in the criminal justice, federal, state, and local government systems, recognize the adapting roles and responsibilities of members of the public policy/service system, and apply an understanding of industry best practices and the personal commitment required for public service."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 26,
+     "max": 26
+    },
+    "courses": [
+     {
+      "code": "ADMJ 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUSN 2275",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ADMJ 1510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 2200",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST C1002",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "List A: Select two (6 units) from two of the areas listed below",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ADMJ 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ADMJ 1502",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ADMJ 1503",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ADMJ 1504",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ADMJ 1505",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ADMJ 1507",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ADMJ 1508",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ADMJ 1509",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUSN 2275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ECON C2002",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 2120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 2038",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOC 2110",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "STSU 1500",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Catalog prints codes without a space (e.g. 'ADMJ1501'); recorded with a space to match the closed list.",
+   "List A requires two courses from two different areas; each area is recorded as one entry with its 'OR' courses as alternatives (Area 1 Administration of Justice: ADMJ 1501-1509; Area 2 Business: BUSN 2275; Area 3 Economics: ECON C2001/C2002; Area 4 Political Science: POLS C1000; Area 5 Public Policy: SOC 2120; Area 6 Diversity: SOC 2038/SOC 2110; Area 7 College Success: STSU 1500), so choosing 2 entries means two areas.",
+   "List A note: courses must not have been used in the Required Core (ADMJ 1501, BUSN 2275 and POLS C1000 appear in both).",
+   "Major total printed as 'Total Credit Hours: 32'; degree total printed as 'Total Credit Hours: 60'. Cal-GETC required; no GE units printed. Additional transferable electives may be used to reach 60 units.",
+   "Page states TMC unit requirements may vary. No program learning outcomes or careers printed; text is cut off at the 'Explore Majors & Careers' / Career Coach link."
+  ]
+ },
+ "extracted_run": 39126711681,
+ "reconciled": [
+  {
+   "field": "ge_units",
+   "was": {
+    "min": null,
+    "max": null
+   },
+   "now": {
+    "min": 34,
+    "max": 34
+   },
+   "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
+  }
+ ],
+ "read_run": "39100858309",
+ "staged_plo_handover": {
+  "action": "add_outcomes_to_existing_record",
+  "comparison_with_committed_record": "no_outcomes_in_record",
+  "committed_record": "kb/program_requirements_college/taft/records/43025.json",
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 4,
+  "confidence": 95,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Law, Public Policy, and Society for Transfer",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Law, Public Policy, and Society for Transfer: Associate in Arts",
+   "docx_paragraph_index": 7631,
+   "text_file_line": 3730,
+   "block_number": 31,
+   "parsed_by": "Programs bot, parse_blocks.py, 2026-12-15",
+   "match_method": "title and award",
+   "match_confidence": 95,
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "catalog_outcomes": [
+   "Law, Public Policy, and Society AA-T Program #1 - Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a legal or public policy/service career.",
+   "Law, Public Policy, and Society AA-T Program #2 - Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal and civil law, police power, policy development, and the roles, responsibilities, and limitations of the legal or public policy/service professional.",
+   "Law, Public Policy, and Society AA-T Program #3 - Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+   "Law, Public Policy, and Society AA-T Program #4 - Civic Engagement - Cooperate with professionals in the criminal justice, federal, state, and local government systems, recognize the adapting roles and responsibilities of members of the public policy/service system, and apply an understanding of industry best practices and the personal commitment required for public service."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch"
+ }
+}

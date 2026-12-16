@@ -1,0 +1,234 @@
+4156 | Heading1 | Degrees and Certificates
+4157 | Heading2 | Administration of Justice for Transfer: Associate in Science
+4167 | sc-SubHeading2 | Program Learning Outcomes
+4173 | sc-AwardHeading | Administration of Justice: Associate in Science Degree for Transfer
+4231 | Heading2 | General Education Requirements:
+4235 | Heading2 | Electives:
+4255 | Heading2 | Administrative Services: : Associate of Science
+4258 | sc-SubHeading | Program Learning Outcomes
+4263 | sc-AwardHeading | Administrative Services: Associate of Science
+4313 | sc-AwardHeading | Administrative Services I: Certificate (Locally Approved Certificate)
+4322 | sc-AwardHeading | Administrative Services: Certificate of Achievement
+4377 | sc-AwardHeading | Administrative Services II: Certificate of Achievement
+4400 | sc-AwardHeading | Microsoft Office Applications: Certificate (Locally Approved)
+4422 | Heading2 | Art: : Associate of Arts
+4425 | sc-SubHeading | Program Learning Outcomes
+4432 | sc-AwardHeading | Art: Associate of Arts
+4484 | Heading2 | Art History for Transfer: : Associate in Arts
+4493 | sc-SubHeading | Program Learning Outcomes
+4500 | sc-AwardHeading | Art History: Associate in Arts Degree for Transfer
+4537 | Heading2 | General Education Requirements:
+4540 | Heading2 | Electives:
+4560 | Heading2 | Biology: Associate of Science
+4563 | Heading3 | Program Learning Outcomes
+4565 | sc-AwardHeading | Biology: Associate of Science
+4594 | Heading2 | Biology for Transfer: Associate in Science
+4601 | Heading3 | Program Learning Outcomes
+4610 | sc-AwardHeading | Biology for Transfer: Associate in Science
+4641 | Heading2 | General Education Requirements:
+4644 | Heading2 | Electives:
+4663 | Heading2 | Business Administration: Associate of Arts
+4666 | sc-SubHeading | Program Learning Outcomes
+4671 | sc-AwardHeading | Business Administration: Associate of Arts
+4727 | Heading2 | Business Administration for Transfer 2.0: Associate in Science
+4736 | Heading3 | Program Learning Outcomes:
+4738 | sc-AwardHeading | Business Administration for Transfer 2.0: Associate in Science
+4785 | Heading2 | General Education Requirements:
+4788 | Heading2 | Electives:
+4808 | Heading2 | Communication Studies for Transfer 2.0: Associate in Arts
+4817 | Heading3 | Program Learning Outcomes
+4822 | sc-AwardHeading | Communication Studies for Transfer 2.0: Associate in Arts
+4865 | Heading2 | General Education Requirements:
+4868 | Heading2 | Electives:
+4888 | Heading2 | Computer Science for Transfer: Associate in Science
+4889 | Heading2 | Program Description
+4897 | Heading2 | Program Learning Outcomes
+4902 | sc-AwardHeading | Computer Science for Transfer: Associate in Science
+4943 | Heading2 | General Education Requirements:
+4946 | Heading2 | Electives:
+4965 | Heading2 | Court Reporting: Associate of Science
+4969 | sc-SubHeading | Program Learning Outcomes
+4998 | sc-AwardHeading | Court Reporting: Associate of Science
+5111 | sc-AwardHeading | Court Reporting: Certificate of Achievement
+5115 | sc-SubHeading | Program Learning Outcomes
+5251 | Heading2 | Dental Hygiene: Associate of Science
+5254 | sc-SubHeading | Program Learning Outcomes
+5262 | sc-AwardHeading | Dental Hygiene:  Associate of Science
+5403 | Heading2 | Dental Hygiene Administration: Bachelor of Science
+5404 | Heading2 | Program Description
+5406 | Heading2 | Program Learning Outcomes
+5409 | sc-AwardHeading | Dental Hygiene Administration: Bachelor of Science
+5479 | Heading2 | Direct Support Education: Associate of Science
+5482 | sc-SubHeading | Program Learning Outcomes
+5490 | sc-AwardHeading | Direct Support Education:  Associate of Science
+5527 | sc-AwardHeading | Direct Support Education: Certificate of Achievement
+5550 | Heading2 | Disability Services: Associate of Science
+5553 | sc-SubHeading | Program Learning Outcomes
+5558 | sc-AwardHeading | Disability Services: Associate of Science
+5601 | Heading2 | Early Childhood Education for Transfer: Associate in Science
+5609 | sc-SubHeading | Program Learning Outcomes
+5616 | sc-AwardHeading | Early Childhood Education for Transfer: Associate in Science
+5645 | Heading2 | General Education Requirements:
+5648 | Heading2 | Electives:
+5668 | Heading2 | Early Care, Education, and Family Studies: Associate of Science
+5671 | sc-SubHeading | Program Learning Outcomes
+5678 | sc-AwardHeading | Early Care, Education, and Family Studies: Associate of Science
+5722 | sc-AwardHeading | Early Care, Education, and Family Studies: Certificate of Achievement
+5756 | sc-AwardHeading | Certification/Licenses
+5767 | sc-AwardHeading | Early Intervention Assistant I: Certificate of Achievement
+5800 | sc-AwardHeading | Early Intervention Assistant II: Certificate of Achievement
+5859 | sc-AwardHeading | Child Development Permit Matrix-with Alternative Qualification Options Indicated
+5903 | sc-AwardHeading | Child Development Assistant Teacher: Certificate (Locally Approved Certificate)
+5914 | sc-AwardHeading | Child Development Associate Teacher: Certificate of Achievement
+5932 | sc-AwardHeading | Teacher: Certificate of Achievement
+5962 | sc-AwardHeading | Master Teacher: Certificate of Achievement
+6033 | sc-AwardHeading | Specific Course Numbers at CAP Aligned Colleges
+6170 | Heading2 | Economics for Transfer: Associate in Arts
+6177 | Heading3 | Program Learning Outcomes
+6179 | sc-AwardHeading | Economics for Transfer: Associate in Arts
+6228 | Heading2 | General Education Requirements:
+6231 | Heading2 | Electives:
+6254 | Heading2 | Elementary Teacher Education for Transfer: Associate in Arts
+6255 | Heading2 | Program Description
+6265 | Heading2 | Program Learning Outcomes
+6274 | sc-AwardHeading | Elementary Teacher Education for Transfer: Associate in Arts
+6344 | Heading2 | General Education Requirements:
+6347 | Heading2 |  
+6348 | Heading2 | Electives:
+6370 | Heading2 | Energy Technology: Associate of Science
+6374 | sc-SubHeading | Program Learning Outcomes
+6381 | sc-AwardHeading | Energy Technology: Associate of Science
+6481 | sc-AwardHeading | Certification/Licenses
+6483 | sc-AwardHeading | Energy Technology Instrumentation Certificate (Local)
+6501 | Heading2 | Engineering: Associate of Science
+6502 | Heading2 | Program Description
+6508 | Heading2 | Program Learning Outcomes
+6512 | sc-AwardHeading | Engineering: Associate of Science
+6589 | Heading2 | English for Transfer
+6599 | sc-SubHeading | Program Learning Outcomes:
+6606 | sc-AwardHeading | English for Transfer: Associate in Arts
+6675 | Heading2 | General Education Requirements:
+6678 | Heading2 | Electives:
+6698 | Heading2 | General Business
+6701 | sc-SubHeading | Program Learning Outcomes
+6705 | sc-AwardHeading | General Business: Associate of Science
+6795 | Heading2 | Graphic Arts
+6796 | sc-AwardHeading | Certificate of Achievement: Graphic Design
+6820 | Heading2 | History for Transfer
+6828 | sc-SubHeading | Program Learning Outcomes
+6832 | sc-AwardHeading | History for Transfer: Associate in Arts
+6910 | Heading2 | General Education Requirements:
+6913 | Heading2 | Electives:
+6933 | Heading2 | Industrial Electronics
+6936 | Heading3 | Program Learning Outcomes:
+6943 | sc-AwardHeading | Industrial Electronics: Associate of Science
+6987 | Heading2 | Advanced Information Technology and Management
+6990 | sc-SubHeading | Program Learning Outcomes
+6995 | sc-AwardHeading | Advanced Information Technology and Management: Certificate (Locally Approved Certificate)
+7043 | sc-AwardHeading | Certification/Licenses
+7045 | Heading2 | Kinesiology: Associate of Arts
+7048 | sc-BodyText | Program Learning Outcomes 
+7054 | sc-AwardHeading | Kinesiology: Associate of Arts
+7239 | Heading2 | Kinesiology Sport Management: Associate of Arts
+7242 | Heading2 | Program Learning Outcomes
+7248 | sc-AwardHeading | Kinesiology Sport Management: Associate of Arts
+7452 | Heading2 | Kinesiology for Transfer
+7461 | sc-SubHeading | Program Learning Outcomes
+7468 | sc-AwardHeading | Kinesiology for Transfer: Associate in Arts
+7599 | Heading2 | General Education Requirements:
+7602 | Heading2 | Electives:
+7622 | Heading2 | Law, Public Policy, and Society for Transfer
+7631 | sc-SubHeading | Program Learning Outcomes
+7637 | sc-AwardHeading | Law, Public Policy, and Society for Transfer: Associate in Arts
+7760 | Heading2 | General Education Requirements:
+7763 | Heading2 | Electives:
+7783 | Heading2 | Liberal Arts with an Area of Emphasis
+7786 | sc-AwardHeading | Liberal Arts Area of Emphasis: Allied Health: Associate of Arts
+7855 | sc-AwardHeading | Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts
+7858 | sc-BodyText | Program Learning Outcomes
+7991 | sc-AwardHeading | Liberal Arts Area of Emphasis: Business and Technology: Associate of Arts
+8139 | sc-AwardHeading | Liberal Arts Area of Emphasis: Communication: Associate of Arts
+8142 | sc-BodyText | Program Learning Outcomes
+8235 | sc-AwardHeading | Liberal Arts Area of Emphasis: Health and Physical Education: Associate of Arts
+8404 | sc-AwardHeading | Liberal Arts Area of Emphasis: Math and Science: Associate of Arts
+8407 | sc-SubHeading | Program Learning Outcomes
+8529 | sc-AwardHeading | Liberal Arts Area of Emphasis: Natural Science-Life Science: Associate of Arts
+8607 | sc-AwardHeading | Liberal Arts Area of Emphasis: Natural Science-Physical Science: Associate of Arts
+8610 | sc-BodyText | Program Learning Outcomes
+8670 | Heading2 | Management
+8673 | sc-SubHeading | Program Learning Outcomes
+8678 | sc-AwardHeading | Management:  Associate of Science
+8765 | sc-AwardHeading | Management: Certificate of Achievement
+8831 | sc-AwardHeading | Management - Customer Service: Certificate (Locally Approved Certificate)
+8834 | sc-SubHeading | Program Learning Outcomes
+8872 | sc-AwardHeading | Certification/Licenses
+8874 | Heading2 | Mathematics
+8877 | sc-SubHeading | Program Learning Outcomes
+8882 | sc-AwardHeading | Mathematics: Associate of Science
+8916 | Heading2 | Mathematics for Transfer 2.0
+8925 | sc-SubHeading | Program Learning Outcomes
+8931 | sc-AwardHeading | Mathematics for Transfer 2.0: Associate in Science
+8958 | Heading2 | General Education Requirements:
+8961 | Heading2 | Electives:
+8981 | Heading2 | Medical Assisting: Administrative
+8984 | sc-SubHeading2 | Program Learning Outcomes:
+8990 | sc-AwardHeading | Administrative Medical Assisting: Certificate of Achievement
+9031 | Heading2 | Clinical Medical: Assisting
+9034 | sc-SubHeading | Program Learning Outcomes:
+9040 | sc-AwardHeading | Clinical Medical Assisting: Certificate of Achievement
+9083 | Heading2 | Occupational Safety and Health
+9088 | sc-SubHeading | Program Learning Outcomes
+9092 | sc-AwardHeading | Occupational Safety and Health: Associate of Science
+9192 | sc-AwardHeading | Occupational Safety and Health Basic Employee Safety in General Industry (Local Approved Certificate)
+9207 | sc-AwardHeading | Occupational Safety and Health Midlevel Certificate of Achievement (Local Approved Certificate)
+9230 | Heading2 | Paramedic: Certification of Achievement
+9231 | sc-AwardHeading | Paramedic: Certificate of Achievement
+9234 | sc-SubHeading | Program Learning Outcomes
+9283 | Heading2 | Petroleum Technology Well Control and Drilling Certificates I - IV
+9286 | sc-AwardHeading | Petroleum Technology Well Control and Drilling Certificate I: Certificate (Locally approved)
+9297 | sc-AwardHeading | Petroleum Technology Well Control and Drilling Certificate II: Certificate (Locally approved)
+9308 | sc-AwardHeading | Petroleum Technology Well Control and Drilling Certificate III: Certificate (Locally approved)
+9319 | sc-AwardHeading | Petroleum Technology Well Control and Drilling Certificate IV: Certificate (Locally approved)
+9330 | sc-AwardHeading | Petroleum Technology Well Control and Drilling Certificate V: Certificate (Locally approved)
+9362 | Heading2 | Physical Education
+9365 | sc-SubHeading | Program Learning Outcomes
+9370 | sc-AwardHeading | Physical Education: Associate of Arts
+9559 | Heading2 | Physical Science
+9562 | sc-SubHeading | Program Learning Outcomes
+9568 | sc-AwardHeading | Physical Science: Associate of Science
+9613 | Heading2 | Political Science for Transfer
+9614 | sc-AwardHeading | Political Science for Transfer: Associate in Arts
+9716 | Heading2 | Psychology for Transfer
+9726 | sc-SubHeading | Program Learning Outcomes
+9732 | sc-AwardHeading | Psychology for Transfer: Associate in Arts
+9784 | Heading2 | General Education Requirements:
+9787 | Heading2 | Electives:
+9812 | Heading2 | Sociology for Transfer
+9820 | sc-SubHeading | Program Learning Outcomes
+9828 | sc-AwardHeading | Sociology for Transfer: Associate in Arts
+9866 | Heading2 | General Education Requirements:
+9869 | Heading2 | Electives:
+9892 | Heading2 | Spanish for Transfer
+9900 | sc-SubHeading | Program Learning Outcomes
+9907 | sc-AwardHeading | Spanish for Transfer: Associate in Arts
+9937 | Heading2 | General Education Requirements:
+9940 | Heading2 | Electives:
+9960 | Heading2 | Studio Arts for Transfer
+9969 | sc-SubHeading | Program Learning Outcomes
+9977 | sc-AwardHeading | Studio Arts for Transfer: Associate in Arts
+10027 | Heading2 | General Education Requirements:
+10030 | Heading2 | Electives:
+10050 | Heading2 | California General Education Transfer Curriculum (Cal-GETC)
+10055 | sc-SubHeading | Program Learning Outcomes
+10063 | sc-AwardHeading | Cal-GETC: Certificate of Achievement
+10444 | Heading2 | Welding Technology
+10447 | sc-SubHeading | Program Learning Outcomes
+10457 | sc-AwardHeading | Welding Technology: Associate of Science
+10498 | sc-AwardHeading | Structural Code Welding: Certificate of Achievement
+10514 | sc-AwardHeading | Pipe Code Welding: Certificate of Achievement
+10530 | sc-AwardHeading | Gas Tungsten Arc Welding: Certificate (Locally Approved Certificate)
+10543 | sc-AwardHeading | Gas Metal Arc and Flux Core Arc Welding: Certificate (Locally Approved Certificate)
+10556 | sc-AwardHeading | Welding Assistant/Helper: Certificate (Locally Approved Certificate)
+10566 | sc-AwardHeading | Certification/Licenses
+10569 | Heading1 | Course Descriptions
+10572 | Heading2 | Course Numbering - Effective Summer 2026

@@ -1,0 +1,1967 @@
+[
+ {
+  "block": 1,
+  "docx_para": 4167,
+  "txt_line": 2427,
+  "section": "Administration of Justice for Transfer: Associate in Science",
+  "catalog_award_heading": "Administration of Justice: Associate in Science Degree for Transfer",
+  "lead_in": [
+   "After completing the Administration of Justice AS-T Degree program a student will be able to:"
+  ],
+  "outcomes": [
+   "Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a criminal justice career.",
+   "Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal law, policing, corrections, investigations, and the roles, responsibilities, and limitations of the criminal justice system.",
+   "Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+   "Civic Engagement - Cooperate with professionals in the criminal justice system, recognize the roles and responsibilities of members of the criminal justice system, and apply an understanding of industry best practices and the personal commitment required for public service."
+  ],
+  "outcome_paras": [
+   [
+    4169
+   ],
+   [
+    4170
+   ],
+   [
+    4171
+   ],
+   [
+    4172
+   ]
+  ],
+  "cn": "32456",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "Section \"Administration of Justice for Transfer: Associate in Science\"; award heading \"Administration of Justice: Associate in Science Degree for Transfer\".",
+  "coci_status": "Active",
+  "coci_title": "Administration of Justice",
+  "coci_award": "A.S. T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 2,
+  "docx_para": 4258,
+  "txt_line": 2469,
+  "section": "Administrative Services: : Associate of Science",
+  "catalog_award_heading": "Administrative Services: Associate of Science",
+  "lead_in": [
+   "After completing the Administrative Services major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+   "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+   "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations."
+  ],
+  "outcome_paras": [
+   [
+    4260
+   ],
+   [
+    4261
+   ],
+   [
+    4262
+   ]
+  ],
+  "cn": "10426",
+  "confidence": 92,
+  "method": "title and award",
+  "note": "Lead-in says \"Administrative Services major\"; the block sits directly before the A.S. award heading. The two Administrative Services certificates in the same section print no outcomes block of their own.",
+  "coci_status": "Active",
+  "coci_title": "Administrative Services",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 3,
+  "docx_para": 4425,
+  "txt_line": 2525,
+  "section": "Art: : Associate of Arts",
+  "catalog_award_heading": "Art: Associate of Arts",
+  "lead_in": [
+   "After completing the Art major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Create art in various media using the resources of production.",
+   "Understand, evaluate, and utilize the elements of art and principles of design.",
+   "Demonstrate an understanding of the history of the development of styles and media.",
+   "Demonstrate the practices of safety procedures.",
+   "Critique and objectively evaluate their work and the work of their peers."
+  ],
+  "outcome_paras": [
+   [
+    4427
+   ],
+   [
+    4428
+   ],
+   [
+    4429
+   ],
+   [
+    4430
+   ],
+   [
+    4431
+   ]
+  ],
+  "cn": "02107",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Art",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 4,
+  "docx_para": 4493,
+  "txt_line": 2563,
+  "section": "Art History for Transfer: : Associate in Arts",
+  "catalog_award_heading": "Art History: Associate in Arts Degree for Transfer",
+  "lead_in": [
+   "After completing the Art History for transfer major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Apply art history terminology in the analysis and evaluation of works of art and architecture through written tests, presentations, and oral discussions, the intersection of form, content, and patronage in the formation of visual culture.",
+   "Develop critical interdisciplinary thinking, both in oral and written form, through comparative analysis and development of visual acuity.",
+   "Discern and appreciate the wide range of ethnically, culturally, and socially diverse art forms, representations, and practices.",
+   "Identify the interrelationship of form and content in the artworks and architectural monuments of Europe, Asia, Africa, and the Americas.",
+   "Locate works of art and architecture within diverse historical, political, religious and philosophical contexts."
+  ],
+  "outcome_paras": [
+   [
+    4495
+   ],
+   [
+    4496
+   ],
+   [
+    4497
+   ],
+   [
+    4498
+   ],
+   [
+    4499
+   ]
+  ],
+  "cn": "31290",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "The committed record holds 2 of these 5 outcomes; its notes say the read text was cut off inside the outcomes.",
+  "coci_status": "Active",
+  "coci_title": "Art History",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 2
+ },
+ {
+  "block": 5,
+  "docx_para": 4563,
+  "txt_line": 2615,
+  "section": "Biology: Associate of Science",
+  "catalog_award_heading": "Biology: Associate of Science",
+  "lead_in": [],
+  "outcomes": [
+   "Employ evidence-based reasoning when analyzing information in the completion of non-computational life science problems."
+  ],
+  "outcome_paras": [
+   [
+    4564
+   ]
+  ],
+  "cn": "02091",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Biology",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 6,
+  "docx_para": 4601,
+  "txt_line": 2638,
+  "section": "Biology for Transfer: Associate in Science",
+  "catalog_award_heading": "Biology for Transfer: Associate in Science",
+  "lead_in": [
+   "The Associate in Science in Biology degree for Transfer (AS-T) provides a clear and  direct route for students to seamlessly transfer as a junior to a Biology program at a  CSU.",
+   "Students who complete this program and transfer to a CSU are able to:"
+  ],
+  "outcomes": [
+   "Identify and explain the definitive characteristics of living organisms in a clear and concise manner.",
+   "Demonstrate an understanding of evolution and its relationship to the unity and diversity of living organisms.",
+   "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critical analyzing experimental data, and formulating conclusions based on the experimental data.",
+   "Find, select, and evaluate various types of scientific information including research articles, mass media sources, and web information,",
+   "Demonstrate the safe and correct operating procedures in the use and treatment of common lab equipment and materials."
+  ],
+  "outcome_paras": [
+   [
+    4604
+   ],
+   [
+    4605
+   ],
+   [
+    4606,
+    4607
+   ],
+   [
+    4608
+   ],
+   [
+    4609
+   ]
+  ],
+  "cn": "35547",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "COCI title \"AS-T in Biology\". One outcome was split across two bullets in the file (the second starts in lower case) and is joined.",
+  "coci_status": "Active",
+  "coci_title": "AS-T in Biology",
+  "coci_award": "A.S. T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 7,
+  "docx_para": 4666,
+  "txt_line": 2680,
+  "section": "Business Administration: Associate of Arts",
+  "catalog_award_heading": "Business Administration: Associate of Arts",
+  "lead_in": [
+   "After completing the Business Administration major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Students completing their course of study will be able to demonstrate a fundamental understanding of sociocultural, legal, and ethical situations to recommend practical alternatives.",
+   "Students completing their course of study will be able to utilize current technology to analyze, prepare, and present information both orally and in writing.",
+   "Students completing their course of study will be able to use theory and applied methods to problem-solve in diverse business situations and as a foundation for advanced study."
+  ],
+  "outcome_paras": [
+   [
+    4668
+   ],
+   [
+    4669
+   ],
+   [
+    4670
+   ]
+  ],
+  "cn": "02094",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Business Administration",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 8,
+  "docx_para": 4736,
+  "txt_line": 2714,
+  "section": "Business Administration for Transfer 2.0: Associate in Science",
+  "catalog_award_heading": "Business Administration for Transfer 2.0: Associate in Science",
+  "lead_in": [
+   "Students are awarded an Associate in Science in Business Administration for Transfer degree after demonstrating a level of mastery at the Associates of Science level in each of the following program goal areas and successfully completing general education requirements at Taft College."
+  ],
+  "outcomes": [
+   "Students completing their course of study will be able to use theory and applied methods to problem-solve in diverse business situations and as a foundation for advanced study.",
+   "Students completing their course of study will be able to utilize current technology to analyze, prepare, and present information both orally and in writing.",
+   "Students completing their course of study will be able to demonstrate a fundamental understanding of socio-cultural, legal, and ethical situations to recommend practical alternatives."
+  ],
+  "outcome_paras": [
+   [
+    4737
+   ],
+   [
+    4737
+   ],
+   [
+    4737
+   ]
+  ],
+  "cn": "41771",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "COCI title \"Business Administration 2.0\", A.S.-T.",
+  "coci_status": "Active",
+  "coci_title": "Business Administration 2.0",
+  "coci_award": "A.S. T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 9,
+  "docx_para": 4817,
+  "txt_line": 2759,
+  "section": "Communication Studies for Transfer 2.0: Associate in Arts",
+  "catalog_award_heading": "Communication Studies for Transfer 2.0: Associate in Arts",
+  "lead_in": [],
+  "outcomes": [
+   "Prepare and present clear presentations.",
+   "Evaluate, organize and present information.",
+   "Use cultural contexts to create appropriate presentations.",
+   "Create evidence-based arguments."
+  ],
+  "outcome_paras": [
+   [
+    4818
+   ],
+   [
+    4819
+   ],
+   [
+    4820
+   ],
+   [
+    4821
+   ]
+  ],
+  "cn": "44611",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "COCI title \"Communication Studies 2.0\", A.A.-T.",
+  "coci_status": "Active",
+  "coci_title": "Communication Studies 2.0",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 10,
+  "docx_para": 4897,
+  "txt_line": 2803,
+  "section": "Computer Science for Transfer: Associate in Science",
+  "catalog_award_heading": "Computer Science for Transfer: Associate in Science",
+  "lead_in": [
+   "Upon successful completion of the Associate in Science in Computer Science for Transfer Degree, each student will be able to:"
+  ],
+  "outcomes": [
+   "Demonstrate critical thinking, creativity and problem-solving skills as individuals and as teams.",
+   "Apply foundational computer programming, math and science skills while solving current industry problems.",
+   "Make effective career choices in the computer programming field."
+  ],
+  "outcome_paras": [
+   [
+    4899
+   ],
+   [
+    4900
+   ],
+   [
+    4901
+   ]
+  ],
+  "cn": "44656",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Computer Science",
+  "coci_award": "A.S. T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 11,
+  "docx_para": 4969,
+  "txt_line": 2839,
+  "section": "Court Reporting: Associate of Science",
+  "catalog_award_heading": "Court Reporting: Associate of Science",
+  "lead_in": [
+   "Students will be able to:"
+  ],
+  "outcomes": [
+   "Effectively perform routine court reporting duties",
+   "Pass the California Court Reporters Board Examination for Licensure",
+   "Apply appropriate ethical behavior in the profession",
+   "Exhibit professional qualities and attitude"
+  ],
+  "outcome_paras": [
+   [
+    4971
+   ],
+   [
+    4972
+   ],
+   [
+    4973
+   ],
+   [
+    4974
+   ]
+  ],
+  "cn": "44521",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "Court Reporting A.S.",
+  "coci_status": "Active",
+  "coci_title": "Court Reporting",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 12,
+  "docx_para": 5115,
+  "txt_line": 2875,
+  "section": "Court Reporting: Associate of Science",
+  "catalog_award_heading": "Court Reporting: Certificate of Achievement",
+  "lead_in": [
+   "Students will be able to:"
+  ],
+  "outcomes": [
+   "Effectively perform routine court reporting duties",
+   "Pass the California Court Reporters Board Examination for Licensure",
+   "Apply appropriate ethical behavior in the profession",
+   "Exhibit professional qualities and attitude"
+  ],
+  "outcome_paras": [
+   [
+    5117
+   ],
+   [
+    5118
+   ],
+   [
+    5119
+   ],
+   [
+    5120
+   ]
+  ],
+  "cn": "36178",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "Court Reporting certificate; the block sits under the certificate award heading, after its description.",
+  "coci_status": "Active",
+  "coci_title": "Court Reporting",
+  "coci_award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "has_record": true,
+  "record_outcomes": 4
+ },
+ {
+  "block": 13,
+  "docx_para": 5254,
+  "txt_line": 2911,
+  "section": "Dental Hygiene: Associate of Science",
+  "catalog_award_heading": "Dental Hygiene:  Associate of Science",
+  "lead_in": [
+   "Upon successful completing of the dental hygiene program, a graduate will be competent in:"
+  ],
+  "outcomes": [
+   "Legal and Ethical Principles. Graduates will be competent in the ethical and legal aspects of the dental hygiene profession.",
+   "Dental Hygiene Process of Care. Graduates will be competent in providing preventive and therapeutic dental hygiene services to patients of all ages, ethnicity, and socioeconomic levels.",
+   "Community Awareness. Graduates will participate in various community health programs that will focus on improving the oral health of individuals, families, and community groups.",
+   "Life Long Learning. Graduates will have the ability to apply experience, skills, and knowledge to develop and implement a plan for professional growth.",
+   "Infection Control. Graduates will be competent in all aspects of infection control procedures and hazardous waste management.",
+   "Critical Thinking. Graduates will be competent in problem solving strategies related to comprehensive patient care and management of patients."
+  ],
+  "outcome_paras": [
+   [
+    5256
+   ],
+   [
+    5257
+   ],
+   [
+    5258
+   ],
+   [
+    5259
+   ],
+   [
+    5260
+   ],
+   [
+    5261
+   ]
+  ],
+  "cn": "40806",
+  "confidence": 90,
+  "method": "title and award",
+  "note": "The same award is printed again later in the section under \"PROGRAM LEARNING OUTCOMES\" with slightly different wording (\"The graduates will...\"), and the committed record matches that second printing.",
+  "coci_status": "Active",
+  "coci_title": "Dental Hygiene",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 6
+ },
+ {
+  "block": 14,
+  "docx_para": 5406,
+  "txt_line": 2974,
+  "section": "Dental Hygiene Administration: Bachelor of Science",
+  "catalog_award_heading": "Dental Hygiene Administration: Bachelor of Science",
+  "lead_in": [
+   "Upon successful completing of the Bachelor of Science degree program, student will be able to apply:"
+  ],
+  "outcomes": [
+   "Legal and Ethical Principles. Graduates will integrate personal and professional ethics with legal aspects governing the research and practice of the dental hygiene profession.",
+   "Community Awareness. Graduates will evaluate local public oral health needs and design services to address identified needs.",
+   "Life Long Learning. Graduates will value life-long learning of experience, skills, and knowledge of current trends in and emerging techniques and approaches within the dental field by creating a professional growth plan.",
+   "Critical Thinking. Graduates will construct, analyze and select problem-solving strategies related to research methods, adult learning, business, and administration of patient care through various career options."
+  ],
+  "outcome_paras": [
+   [
+    5408
+   ],
+   [
+    5408
+   ],
+   [
+    5408
+   ],
+   [
+    5408
+   ]
+  ],
+  "cn": "43601",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Dental Hygiene Administration: Bachelor’s of Science",
+  "coci_award": "Baccalaureate of Science (B.S.) Degree.",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 15,
+  "docx_para": 5482,
+  "txt_line": 3019,
+  "section": "Direct Support Education: Associate of Science",
+  "catalog_award_heading": "Direct Support Education:  Associate of Science",
+  "lead_in": [
+   "After completing the Direct Support Education major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+   "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+   "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+   "Understand how to support people effectively and safely when managing their medications.",
+   "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+   "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively."
+  ],
+  "outcome_paras": [
+   [
+    5484
+   ],
+   [
+    5485
+   ],
+   [
+    5486
+   ],
+   [
+    5487
+   ],
+   [
+    5488
+   ],
+   [
+    5489
+   ]
+  ],
+  "cn": "17861",
+  "confidence": 92,
+  "method": "title and award",
+  "note": "Direct Support Education A.S.; no committed record.",
+  "coci_status": "Active",
+  "coci_title": "Direct Support Education",
+  "coci_award": "A.S. Degree",
+  "has_record": false,
+  "record_outcomes": null
+ },
+ {
+  "block": 16,
+  "docx_para": 5553,
+  "txt_line": 3054,
+  "section": "Disability Services: Associate of Science",
+  "catalog_award_heading": "Disability Services: Associate of Science",
+  "lead_in": [
+   "After completing the Direct Support Education major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Students will be able to use critical thinking and analysis to solve problems when working with individuals with disabilities (K- Knowledge)",
+   "Students will be able to demonstrate cultural competencies and safe practices.  (S- Skills)",
+   "Students will be able to apply and reflect on their ethics and professional practices in various settings when working with individuals with disabilities. (A-Affective)"
+  ],
+  "outcome_paras": [
+   [
+    5555
+   ],
+   [
+    5556
+   ],
+   [
+    5557
+   ]
+  ],
+  "cn": "40076",
+  "confidence": 85,
+  "method": "section and award heading",
+  "note": "The lead-in reads \"After completing the Direct Support Education major\", but the section heading and the award heading right after the block both read \"Disability Services: Associate of Science\", and the outcomes differ from the Direct Support Education block.",
+  "coci_status": "Active",
+  "coci_title": "Disability Services",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 17,
+  "docx_para": 5609,
+  "txt_line": 3086,
+  "section": "Early Childhood Education for Transfer: Associate in Science",
+  "catalog_award_heading": "Early Childhood Education for Transfer: Associate in Science",
+  "lead_in": [
+   "After completing the Early Childhood Education for Transfer major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+   "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+   "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+   "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+   "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+  ],
+  "outcome_paras": [
+   [
+    5611
+   ],
+   [
+    5612
+   ],
+   [
+    5613
+   ],
+   [
+    5614
+   ],
+   [
+    5615
+   ]
+  ],
+  "cn": "31443",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Early Childhood Education",
+  "coci_award": "A.S. T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 18,
+  "docx_para": 5671,
+  "txt_line": 3125,
+  "section": "Early Care, Education, and Family Studies: Associate of Science",
+  "catalog_award_heading": "Early Care, Education, and Family Studies: Associate of Science",
+  "lead_in": [
+   "After completing the Early Care, Education, and Family Studies major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+   "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+   "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+   "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+   "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+  ],
+  "outcome_paras": [
+   [
+    5673
+   ],
+   [
+    5674
+   ],
+   [
+    5675
+   ],
+   [
+    5676
+   ],
+   [
+    5677
+   ]
+  ],
+  "cn": "02115",
+  "confidence": 90,
+  "method": "title and award",
+  "note": "Lead-in says \"Early Care, Education, and Family Studies major\"; the block sits directly before the A.S. award heading. The certificates in the same section print no outcomes block of their own.",
+  "coci_status": "Active",
+  "coci_title": "Early Care, Education & Family Studies",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 19,
+  "docx_para": 6177,
+  "txt_line": 3229,
+  "section": "Economics for Transfer: Associate in Arts",
+  "catalog_award_heading": "Economics for Transfer: Associate in Arts",
+  "lead_in": [],
+  "outcomes": [
+   "Explain the nature and function of the labor market system.",
+   "Assess the efficiency in the provision of goods and services",
+   "Assess the operation of economic institutions",
+   "Apply quantitative methods of analysis",
+   "Apply economic therapy to real life situations"
+  ],
+  "outcome_paras": [
+   [
+    6178
+   ],
+   [
+    6178
+   ],
+   [
+    6178
+   ],
+   [
+    6178
+   ],
+   [
+    6178
+   ]
+  ],
+  "cn": "37366",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Economics",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 20,
+  "docx_para": 6265,
+  "txt_line": 3283,
+  "section": "Elementary Teacher Education for Transfer: Associate in Arts",
+  "catalog_award_heading": "Elementary Teacher Education for Transfer: Associate in Arts",
+  "lead_in": [
+   "Students are awarded an Associate in Arts in Elementary Teacher Education transfer pattern after demonstrating a level of mastery appropriate to the associate in art level in each of the defined goal areas and successful completion of general education requirements."
+  ],
+  "outcomes": [
+   "PLO 1 – Create meaningful learning experiences based subject matter.",
+   "PLO 2 –Demonstrate effective verbal, nonverbal, written, technological, and media communication skills through the exchange of ideas and information with instructors, peers, and others.",
+   "PLO 3 - Engage in self-reflection and use this knowledge to analyze past experiences and develop plans for improvement.",
+   "PLO 4 – Demonstrate skills required in the field of education including: maintaining accurate records (such as attendance, lesson completion, and progress), use of questioning and discussion techniques to support learning, observation and performance of common educational practices in classroom settings (such as lecture, grading, class management, instructional demonstration).",
+   "PLO 5 – Model cordial and cooperative relationships with others that contribute positively to supporting a diversity of learning styles and activities."
+  ],
+  "outcome_paras": [
+   [
+    6268
+   ],
+   [
+    6269
+   ],
+   [
+    6270
+   ],
+   [
+    6271
+   ],
+   [
+    6272
+   ]
+  ],
+  "cn": "40272",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Elementary Teacher Education",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 21,
+  "docx_para": 6374,
+  "txt_line": 3332,
+  "section": "Energy Technology: Associate of Science",
+  "catalog_award_heading": "Energy Technology: Associate of Science",
+  "lead_in": [
+   "After completing the Energy Technology program students will be able to:"
+  ],
+  "outcomes": [
+   "Analyze and take immediate action to communicate with competent authority any major problems or safety-related issues in an energy-related operation or facility through a variety of methods and communication venues.",
+   "Solve problems as an individual or as part of a team, and take corrective action in an energy-related operation or facility, using their skills in data analysis, reading gauges, and/or observing various other plant performance indicators.",
+   "Take part in and/or manage teams that can analyze plant performance, externalities that can affect plant performance, and environmental issues, in order to implement proper procedures that will improve upon the capability of an energy-related operation or facility.",
+   "Clearly demonstrate understanding of regulations and laws governing an energy-related operation or facility, and also apply ethical and other industry-wide acceptable standards that will accentuate professional behaviors.",
+   "Show through a variety of methods their understanding of scientific, technological, engineering, and mathematical competencies required to safely and efficiently perform assigned requirements in an energy-related operation or facility."
+  ],
+  "outcome_paras": [
+   [
+    6376
+   ],
+   [
+    6377
+   ],
+   [
+    6378
+   ],
+   [
+    6379
+   ],
+   [
+    6380
+   ]
+  ],
+  "cn": "36928",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Energy Technology",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 22,
+  "docx_para": 6508,
+  "txt_line": 3379,
+  "section": "Engineering: Associate of Science",
+  "catalog_award_heading": "Engineering: Associate of Science",
+  "lead_in": [],
+  "outcomes": [
+   "Student demonstration of critical thinking, creativity, and problem-solving skills as individuals and as teams.",
+   "Demonstrate proper application of foundational engineering, math and science skills while solving current industry problems.",
+   "Make effective career choices in the engineering field."
+  ],
+  "outcome_paras": [
+   [
+    6509
+   ],
+   [
+    6510
+   ],
+   [
+    6511
+   ]
+  ],
+  "cn": "43511",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Engineering",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 23,
+  "docx_para": 6599,
+  "txt_line": 3413,
+  "section": "English for Transfer",
+  "catalog_award_heading": "English for Transfer: Associate in Arts",
+  "lead_in": [],
+  "outcomes": [
+   "Write clear and coherent compositions",
+   "Create evidence-based arguments",
+   "Evaluate expository and literary texts",
+   "Support original interpretation of literary texts",
+   "Analyze forms of literary texts",
+   "Use cultural contexts to comprehend texts"
+  ],
+  "outcome_paras": [
+   [
+    6600
+   ],
+   [
+    6601
+   ],
+   [
+    6602
+   ],
+   [
+    6603
+   ],
+   [
+    6604
+   ],
+   [
+    6605
+   ]
+  ],
+  "cn": "32259",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "English",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 24,
+  "docx_para": 6701,
+  "txt_line": 3463,
+  "section": "General Business",
+  "catalog_award_heading": "General Business: Associate of Science",
+  "lead_in": [
+   "After completing the General Business Program major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Apply legal and ethical constraints of management to specific business situations.",
+   "Integrate contemporary business practices and technologies to make effective decisions across many business scenarios."
+  ],
+  "outcome_paras": [
+   [
+    6703
+   ],
+   [
+    6704
+   ]
+  ],
+  "cn": "02092",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "General Business",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 25,
+  "docx_para": 6828,
+  "txt_line": 3506,
+  "section": "History for Transfer",
+  "catalog_award_heading": "History for Transfer: Associate in Arts",
+  "lead_in": [
+   "After completing the History for Transfer major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Graduates of the history program should demonstrate critical thought regarding the nature of historical interpretation, the variety of historical sources, and the structure of historical argument and be able to apply that understanding to answering historical questions.",
+   "Graduates of the history programs should be able to interpret primary and secondary sources and compose an argument which explains their historical significance in western, non-western, and ancient societies regarding the following: race, class, gender, and ethnicity; technological and scientific developments; political trends; attitudes, conflicts, and events; and social and cultural developments."
+  ],
+  "outcome_paras": [
+   [
+    6830
+   ],
+   [
+    6831
+   ]
+  ],
+  "cn": "44612",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "History",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 26,
+  "docx_para": 6936,
+  "txt_line": 3548,
+  "section": "Industrial Electronics",
+  "catalog_award_heading": "Industrial Electronics: Associate of Science",
+  "lead_in": [
+   "After completing the Industrial Electronics Program students will be able to:"
+  ],
+  "outcomes": [
+   "First and foremost, have a comprehensive understanding of electrical hazards when working on energized systems.",
+   "Understand the working relationship between electrical and control systems and their interactions. This will result in problem solving ability for errors in electrical systems.",
+   "Learn to work with others on project teams that plan and execute the development and operation of electronic control systems.",
+   "Demonstrate a basic understanding of regulations and laws governing an electronic work conducted and apply ethical and other industry-wide acceptable standards that will accentuate professional behaviors.",
+   "Understand the potential application of electronic and automation to improve and enhance processes used throughout civilization."
+  ],
+  "outcome_paras": [
+   [
+    6938
+   ],
+   [
+    6939
+   ],
+   [
+    6940
+   ],
+   [
+    6941
+   ],
+   [
+    6942
+   ]
+  ],
+  "cn": "41722",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Industrial Electronics",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 27,
+  "docx_para": 6990,
+  "txt_line": 3578,
+  "section": "Advanced Information Technology and Management",
+  "catalog_award_heading": "Advanced Information Technology and Management: Certificate (Locally Approved Certificate)",
+  "lead_in": [
+   "Students will be able to:"
+  ],
+  "outcomes": [
+   "Manage business information using a variety of technological tools.",
+   "Identify, design, and create information systems using current information processing tools.",
+   "Act in a global environment using a variety of technology to manage information needs of an organization."
+  ],
+  "outcome_paras": [
+   [
+    6992
+   ],
+   [
+    6993
+   ],
+   [
+    6994
+   ]
+  ],
+  "cn": null,
+  "confidence": 0,
+  "method": "no active COCI program",
+  "note": "\"Advanced Information Technology and Management: Certificate (Locally Approved Certificate)\". COCI lists \"Information Management and Technology\" (20604) as Inactive; no Active COCI program matches.",
+  "coci_status": null,
+  "coci_title": null,
+  "coci_award": null,
+  "has_record": false,
+  "record_outcomes": null
+ },
+ {
+  "block": 28,
+  "docx_para": 7048,
+  "txt_line": 3609,
+  "section": "Kinesiology: Associate of Arts",
+  "catalog_award_heading": "Kinesiology: Associate of Arts",
+  "lead_in": [],
+  "outcomes": [
+   "Demonstrate a solid knowledge base of the concepts of Kinesiology, which is the study of function and performance of the human body.",
+   "Explore various academic and career opportunities available with a degree in Kinesiology.",
+   "Respect and use critical and creative thinking, in the analysis and approach of Health and Kinesiology.",
+   "Understand and apply the fundamental concepts of basic movement of Kinesiology and are able to utilize those concepts in everyday life, both personally and professionally.",
+   "Act and think ethically and reflect other values that are the underpinnings of Health and Kinesiology as a discipline."
+  ],
+  "outcome_paras": [
+   [
+    7049
+   ],
+   [
+    7050
+   ],
+   [
+    7051
+   ],
+   [
+    7052
+   ],
+   [
+    7053
+   ]
+  ],
+  "cn": "44343",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "COCI title \"Associate in Arts in Kinesiology\".",
+  "coci_status": "Active",
+  "coci_title": "Associate in Arts in Kinesiology",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 29,
+  "docx_para": 7242,
+  "txt_line": 3641,
+  "section": "Kinesiology Sport Management: Associate of Arts",
+  "catalog_award_heading": "Kinesiology Sport Management: Associate of Arts",
+  "lead_in": [],
+  "outcomes": [
+   "Develop adequate knowledge, competencies, and communication skills needed to be successful sport management professionals in a variety of settings.",
+   "Evaluate the appropriate motivational skills, leadership skills, and fundamental business principles for producing a sporting event including skills in management, finance, economics, and marketing.",
+   "Assess the role of sports in society within sociological, economic, and political contexts.",
+   "Evaluate the social and ethical responsibilities within the sport industry."
+  ],
+  "outcome_paras": [
+   [
+    7243
+   ],
+   [
+    7244
+   ],
+   [
+    7245
+   ],
+   [
+    7246
+   ]
+  ],
+  "cn": "44006",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Associate in Arts in Kinesiology: Sport Management",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 30,
+  "docx_para": 7461,
+  "txt_line": 3677,
+  "section": "Kinesiology for Transfer",
+  "catalog_award_heading": "Kinesiology for Transfer: Associate in Arts",
+  "lead_in": [
+   "After completing the Kinesiology for transfer degree major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Construct a solid knowledge base of the concepts of Kinesiology, which is the study of physical activity through performance, scholarly analysis, and professional practice.",
+   "Compare and contrast the historical, ethical and philosophical concepts as related to the Health and Kinesiology fields.",
+   "Using critical and creative thinking, formulate an analysis in the application of Health and Kinesiology.",
+   "Evaluate the fundamental concepts of basic movement of Kinesiology and are able to utilize those concepts in everyday life, both personally and professionally.",
+   "Graduates act and think ethically and reflect other values that are the underpinnings of Health and Kinesiology as a discipline."
+  ],
+  "outcome_paras": [
+   [
+    7463
+   ],
+   [
+    7464
+   ],
+   [
+    7465
+   ],
+   [
+    7466
+   ],
+   [
+    7467
+   ]
+  ],
+  "cn": "45145",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Kinesiology",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 31,
+  "docx_para": 7631,
+  "txt_line": 3730,
+  "section": "Law, Public Policy, and Society for Transfer",
+  "catalog_award_heading": "Law, Public Policy, and Society for Transfer: Associate in Arts",
+  "lead_in": [
+   "After completing the Associate in Arts in Law, Public Policy, and Society for Transfer degree, a student will be able to:"
+  ],
+  "outcomes": [
+   "Law, Public Policy, and Society AA-T Program #1 - Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a legal or public policy/service career.",
+   "Law, Public Policy, and Society AA-T Program #2 - Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal and civil law, police power, policy development, and the roles, responsibilities, and limitations of the legal or public policy/service professional.",
+   "Law, Public Policy, and Society AA-T Program #3 - Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+   "Law, Public Policy, and Society AA-T Program #4 - Civic Engagement - Cooperate with professionals in the criminal justice, federal, state, and local government systems, recognize the adapting roles and responsibilities of members of the public policy/service system, and apply an understanding of industry best practices and the personal commitment required for public service."
+  ],
+  "outcome_paras": [
+   [
+    7633
+   ],
+   [
+    7634
+   ],
+   [
+    7635
+   ],
+   [
+    7636
+   ]
+  ],
+  "cn": "43025",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Law, Public Policy and Society",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 32,
+  "docx_para": 7858,
+  "txt_line": 3798,
+  "section": "Liberal Arts with an Area of Emphasis",
+  "catalog_award_heading": "Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts",
+  "lead_in": [
+   "After completing the Liberal Arts Area of Emphasis: Arts and Humanities major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Cross-correlate cultural, historical, or biographical motifs, ideas, objects, or issues for similarity or distinction.",
+   "Analyze subject-specific ideas, objects issues, or motifs."
+  ],
+  "outcome_paras": [
+   [
+    7860
+   ],
+   [
+    7861
+   ]
+  ],
+  "cn": "30010",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "The block sits under the award heading \"Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts\". No committed record.",
+  "coci_status": "Active",
+  "coci_title": "Liberal Arts Arts and Humanities",
+  "coci_award": "A.A. Degree",
+  "has_record": false,
+  "record_outcomes": null
+ },
+ {
+  "block": 33,
+  "docx_para": 8142,
+  "txt_line": 3854,
+  "section": "Liberal Arts with an Area of Emphasis",
+  "catalog_award_heading": "Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+  "lead_in": [
+   "After completing the Area of Emphasis: Communication courses, students will be able to:"
+  ],
+  "outcomes": [
+   "Prepare and present clear presentations.",
+   "Evaluate, organize, and present information",
+   "Use cultural contexts to create appropriate presentations",
+   "Create evidence-based arguments"
+  ],
+  "outcome_paras": [
+   [
+    8144
+   ],
+   [
+    8145
+   ],
+   [
+    8146
+   ],
+   [
+    8147
+   ]
+  ],
+  "cn": "30012",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "The block sits under the award heading \"Liberal Arts Area of Emphasis: Communication: Associate of Arts\". No committed record.",
+  "coci_status": "Active",
+  "coci_title": "Liberal Arts: Communication",
+  "coci_award": "A.A. Degree",
+  "has_record": false,
+  "record_outcomes": null
+ },
+ {
+  "block": 34,
+  "docx_para": 8407,
+  "txt_line": 3906,
+  "section": "Liberal Arts with an Area of Emphasis",
+  "catalog_award_heading": "Liberal Arts Area of Emphasis: Math and Science: Associate of Arts",
+  "lead_in": [],
+  "outcomes": [
+   "Students will demonstrate confidence in their math skills and be able to reason both abstractly and quantitatively."
+  ],
+  "outcome_paras": [
+   [
+    8408
+   ]
+  ],
+  "cn": "30014",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Liberal Arts Math and Science",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 1
+ },
+ {
+  "block": 35,
+  "docx_para": 8610,
+  "txt_line": 3953,
+  "section": "Liberal Arts with an Area of Emphasis",
+  "catalog_award_heading": "Liberal Arts Area of Emphasis: Natural Science-Physical Science: Associate of Arts",
+  "lead_in": [
+   "After completing the Liberal Arts Area of Emphasis: Natural Science-Physical Science major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Employ evidence based reasoning when analyzing information in the completion of non-computational physical science problems."
+  ],
+  "outcome_paras": [
+   [
+    8612
+   ]
+  ],
+  "cn": "30016",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Liberal Arts Natural Science Physical Science",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 1
+ },
+ {
+  "block": 36,
+  "docx_para": 8673,
+  "txt_line": 3977,
+  "section": "Management",
+  "catalog_award_heading": "Management:  Associate of Science",
+  "lead_in": [
+   "After completing the Management major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Synthesize business and personal growth skills into strategies useful in public and private sectors.",
+   "Utilize specific business concepts to work effectively in personal and business environments.",
+   "Exhibit a high standard of professional practice by demonstrating ethical and social responsibility in a multi-cultural team oriented rapidly changing environment."
+  ],
+  "outcome_paras": [
+   [
+    8675
+   ],
+   [
+    8676
+   ],
+   [
+    8677
+   ]
+  ],
+  "cn": "19723",
+  "confidence": 92,
+  "method": "title and award",
+  "note": "Lead-in says \"Management major\"; the block sits directly before the A.S. award heading. The Management certificate prints no outcomes block of its own.",
+  "coci_status": "Active",
+  "coci_title": "Management",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 37,
+  "docx_para": 8834,
+  "txt_line": 4018,
+  "section": "Management",
+  "catalog_award_heading": "Management - Customer Service: Certificate (Locally Approved Certificate)",
+  "lead_in": [
+   "After completing the Customer Service certificate, a student will be able to:"
+  ],
+  "outcomes": [
+   "Make effective business decisions using systematic evaluative information based approaches.",
+   "Exhibit a high standard of professional practice by demonstrating ethical and social responsibility in a multicultural team orientated rapidly changing environment.",
+   "Use business terms and concepts to effectively communicate them in business language."
+  ],
+  "outcome_paras": [
+   [
+    8836
+   ],
+   [
+    8837
+   ],
+   [
+    8838
+   ]
+  ],
+  "cn": null,
+  "confidence": 0,
+  "method": "no COCI program",
+  "note": "\"Management - Customer Service: Certificate (Locally Approved Certificate)\"; no COCI program of this name at Taft.",
+  "coci_status": null,
+  "coci_title": null,
+  "coci_award": null,
+  "has_record": false,
+  "record_outcomes": null
+ },
+ {
+  "block": 38,
+  "docx_para": 8877,
+  "txt_line": 4031,
+  "section": "Mathematics",
+  "catalog_award_heading": "Mathematics: Associate of Science",
+  "lead_in": [
+   "After completing a degree in mathematics, a student should be able to:"
+  ],
+  "outcomes": [
+   "Compare and contrast various mathematical models and then apply the appropriate model to real world problems",
+   "Describe, compare and contrast various mathematical functions used in everyday language.",
+   "Identify and utilize appropriate mathematical operations in the simplification of expressions and solutions of equations."
+  ],
+  "outcome_paras": [
+   [
+    8879
+   ],
+   [
+    8880
+   ],
+   [
+    8881
+   ]
+  ],
+  "cn": "02112",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Mathematics",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 39,
+  "docx_para": 8925,
+  "txt_line": 4067,
+  "section": "Mathematics for Transfer 2.0",
+  "catalog_award_heading": "Mathematics for Transfer 2.0: Associate in Science",
+  "lead_in": [
+   "The Associate in Science in Mathematics for Transfer 2.0 (AS-T) provides a clear and direct route for students to seamlessly transfer as a junior to a Mathematics program at a CSU. Students who complete this program and transfer to a CSU are able to:"
+  ],
+  "outcomes": [
+   "Compare and contrast various mathematical models and then apply the appropriate model to real world problems",
+   "Describe, compare and contrast various mathematical functions used in everyday language",
+   "Identify and utilize appropriate mathematical operations in the simplification of expressions and solutions of equations",
+   "Enter a Mathematics baccalaureate degree program at a CSU with possible concentrations in Applied Mathematics, Economics, Statistics, Teaching Mathematics, and Theoretical Mathematics."
+  ],
+  "outcome_paras": [
+   [
+    8927
+   ],
+   [
+    8928
+   ],
+   [
+    8929
+   ],
+   [
+    8930
+   ]
+  ],
+  "cn": "45767",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Mathematics 2.0",
+  "coci_award": "A.S. T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 40,
+  "docx_para": 8984,
+  "txt_line": 4105,
+  "section": "Medical Assisting: Administrative",
+  "catalog_award_heading": "Administrative Medical Assisting: Certificate of Achievement",
+  "lead_in": [],
+  "outcomes": [
+   "Research online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant.",
+   "Perform Administrative Medical Assisting procedures competently, such as OSHA standards, electronic technologies, and medical records.",
+   "Achieve entry level Medical Assisting competencies, such as verbal communication, clerical skills, patient contact, basic banking procedures, and medical insurance to satisfy industry needs.",
+   "Identify Apply State of California regulations that govern the healthcare industry for Medical Assistants.",
+   "Exhibit depth and breadth of knowledge of concepts and principles of medical assisting."
+  ],
+  "outcome_paras": [
+   [
+    8985
+   ],
+   [
+    8986
+   ],
+   [
+    8987
+   ],
+   [
+    8988
+   ],
+   [
+    8989
+   ]
+  ],
+  "cn": "44615",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Administrative Medical Assisting",
+  "coci_award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 41,
+  "docx_para": 9034,
+  "txt_line": 4122,
+  "section": "Clinical Medical: Assisting",
+  "catalog_award_heading": "Clinical Medical Assisting: Certificate of Achievement",
+  "lead_in": [],
+  "outcomes": [
+   "Research online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant.",
+   "Perform Medical Assisting procedures competently, such as OSHA standards, electronic technologies, and medical records.",
+   "Achieve entry level Medical Assisting competencies, such as verbal communication, medical and surgical aseptic, and physical assessments which satisfy industry needs.",
+   "Apply State of California regulations that govern the healthcare industry for Medical Assistants.",
+   "Exhibit depth and breadth of knowledge of concepts and principles of clinical medical assisting."
+  ],
+  "outcome_paras": [
+   [
+    9035
+   ],
+   [
+    9036
+   ],
+   [
+    9037
+   ],
+   [
+    9038
+   ],
+   [
+    9039
+   ]
+  ],
+  "cn": "44621",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Clinical Medical Assisting",
+  "coci_award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 42,
+  "docx_para": 9088,
+  "txt_line": 4144,
+  "section": "Occupational Safety and Health",
+  "catalog_award_heading": "Occupational Safety and Health: Associate of Science",
+  "lead_in": [
+   "Upon successful completion of the requirements for the major in Occupational Safety and Health, a student will be able to:"
+  ],
+  "outcomes": [
+   "Demonstrate knowledge of federal and state standards Occupational Safety and Health Administration (OSHA) in general industries.",
+   "Apply integrated technical knowledge resulting in functional application of health and safety processed."
+  ],
+  "outcome_paras": [
+   [
+    9090
+   ],
+   [
+    9091
+   ]
+  ],
+  "cn": "16725",
+  "confidence": 90,
+  "method": "title and award",
+  "note": "Occupational Safety and Health A.S. Not applied to 46197 Environmental Health and Safety, which the catalog does not print.",
+  "coci_status": "Active",
+  "coci_title": "Occupational Safety and Health",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 43,
+  "docx_para": 9234,
+  "txt_line": 4185,
+  "section": "Paramedic: Certification of Achievement",
+  "catalog_award_heading": "Paramedic: Certificate of Achievement",
+  "lead_in": [],
+  "outcomes": [
+   "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to the role of an entry level paramedic. Assessment: Written exams, verbal reports",
+   "Demonstrate technical proficiency in all skills necessary to fulfill the role of the entry level paramedic. Assessment: Skill competency demonstrations, successful completion of field internship",
+   "Demonstrate personal behaviors consistent with professional and employer expectations for the entry level paramedic. Assessment: Effective assessment tool, successful completion of field internship"
+  ],
+  "outcome_paras": [
+   [
+    9235
+   ],
+   [
+    9236
+   ],
+   [
+    9237
+   ]
+  ],
+  "cn": "44582",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "The block sits under the award heading, after its description. Each outcome carries its printed \"Assessment: ...\" text.",
+  "coci_status": "Active",
+  "coci_title": "Paramedic",
+  "coci_award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 44,
+  "docx_para": 9365,
+  "txt_line": 4256,
+  "section": "Physical Education",
+  "catalog_award_heading": "Physical Education: Associate of Arts",
+  "lead_in": [
+   "After completing the Physical Education major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Demonstrate the skills necessary to participate, perform, and progress in a variety of sport and/or exercise classes.",
+   "Identify and explain the rules, concepts and vocabulary used in the Physical Education curriculum.",
+   "Apply the cognitive and/or movement experiences from the Physical Education curriculum in order to participate in lifelong fitness."
+  ],
+  "outcome_paras": [
+   [
+    9367
+   ],
+   [
+    9368
+   ],
+   [
+    9369
+   ]
+  ],
+  "cn": "02099",
+  "confidence": 88,
+  "method": "title and award",
+  "note": "Section \"Physical Education\" and award heading \"Physical Education: Associate of Arts\". The committed record for 02099 was read from the \"Liberal Arts Area of Emphasis: Health and Physical Education\" section instead; that section prints no outcomes.",
+  "coci_status": "Active",
+  "coci_title": "Physical Education",
+  "coci_award": "A.A. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 45,
+  "docx_para": 9562,
+  "txt_line": 4291,
+  "section": "Physical Science",
+  "catalog_award_heading": "Physical Science: Associate of Science",
+  "lead_in": [
+   "Upon successful completion of the Physical Science major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Demonstrate the safe and correct operating procedures in the use and treatment of common laboratory equipment and materials.",
+   "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critically analyzing experimental data, and formulating conclusions based on the experimental data.",
+   "Demonstrate proficiency in physical science computations.",
+   "Employ evidence based reasoning when analyzing information in the completion of non-computational physical science problems."
+  ],
+  "outcome_paras": [
+   [
+    9564
+   ],
+   [
+    9565
+   ],
+   [
+    9566
+   ],
+   [
+    9567
+   ]
+  ],
+  "cn": "02113",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Physical Science",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 46,
+  "docx_para": 9726,
+  "txt_line": 4371,
+  "section": "Psychology for Transfer",
+  "catalog_award_heading": "Psychology for Transfer: Associate in Arts",
+  "lead_in": [
+   "Upon successful completion of the Psychology for Transfer major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Knowledge base in Psychology",
+   "Scientific Inquiry and Critical Thinking",
+   "Ethical and Social Responsibility in a Diverse World.",
+   "Communication"
+  ],
+  "outcome_paras": [
+   [
+    9728
+   ],
+   [
+    9729
+   ],
+   [
+    9730
+   ],
+   [
+    9731
+   ]
+  ],
+  "cn": "45903",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Psychology",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 47,
+  "docx_para": 9820,
+  "txt_line": 4427,
+  "section": "Sociology for Transfer",
+  "catalog_award_heading": "Sociology for Transfer: Associate in Arts",
+  "lead_in": [
+   "After completing the Sociology for Transfer major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Accessing, reviewing, and analyzing current sociological literature.",
+   "Diversity of research methodologies.",
+   "Diversity of social life, inequality, social conflict, and relations of power.",
+   "Integrating life goals and professional and career interests with a sociological perspective.",
+   "Theoretical perspectives that inform sociological analysis.",
+   "Major substantive areas of sociological analysis."
+  ],
+  "outcome_paras": [
+   [
+    9822
+   ],
+   [
+    9823
+   ],
+   [
+    9824
+   ],
+   [
+    9825
+   ],
+   [
+    9826
+   ],
+   [
+    9827
+   ]
+  ],
+  "cn": "44749",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Sociology",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 48,
+  "docx_para": 9900,
+  "txt_line": 4481,
+  "section": "Spanish for Transfer",
+  "catalog_award_heading": "Spanish for Transfer: Associate in Arts",
+  "lead_in": [
+   "After completing the Spanish for Transfer major, a student will be able to:"
+  ],
+  "outcomes": [
+   "PLO 1 - Create and give a clear presentation in Spanish.",
+   "PLO 2 - Speak with others in Spanish at the ACTFL Intermediate Level.",
+   "PLO 3 - Create compositions in Spanish at the ACTFL Intermediate Level.",
+   "PLO 4 - Create and give a presentation about the different music types and foods from Spanish speaking countries.",
+   "PSLO 5 Be able to summarize the main historical events that shaped Latin American culture and civilization from the precolonial period to the present time."
+  ],
+  "outcome_paras": [
+   [
+    9902
+   ],
+   [
+    9903
+   ],
+   [
+    9904
+   ],
+   [
+    9905
+   ],
+   [
+    9906
+   ]
+  ],
+  "cn": "36763",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "AA-T Spanish",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 49,
+  "docx_para": 9969,
+  "txt_line": 4530,
+  "section": "Studio Arts for Transfer",
+  "catalog_award_heading": "Studio Arts for Transfer: Associate in Arts",
+  "lead_in": [
+   "After completing the Studio Arts for transfer degree major, a student will be able to:"
+  ],
+  "outcomes": [
+   "Create art that engages and builds on historical and contemporary practices, theories, and materials.",
+   "Critically analyze and assess diverse historical and contemporary works of art, architecture, and design.",
+   "Evaluate and critique their own artwork and receive criticism from others.",
+   "Express artistic concepts and intents in written and oral formats.",
+   "Present finished artwork for peer and academic review.",
+   "Translate concepts and visual experience into images or tactile forms."
+  ],
+  "outcome_paras": [
+   [
+    9971
+   ],
+   [
+    9972
+   ],
+   [
+    9973
+   ],
+   [
+    9974
+   ],
+   [
+    9975
+   ],
+   [
+    9976
+   ]
+  ],
+  "cn": "31460",
+  "confidence": 95,
+  "method": "title and award",
+  "note": "",
+  "coci_status": "Active",
+  "coci_title": "Studio Arts",
+  "coci_award": "A.A- T Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 50,
+  "docx_para": 10055,
+  "txt_line": 4574,
+  "section": "California General Education Transfer Curriculum (Cal-GETC)",
+  "catalog_award_heading": "Cal-GETC: Certificate of Achievement",
+  "lead_in": [
+   "Upon successful completion, the student will:"
+  ],
+  "outcomes": [
+   "Demonstrate an ability to think logically and critically in solving problems; explain conclusions; and evaluate, support, or critique the thinking of others through effective oral and written communication skills.",
+   "Demonstrate the abilities to reason quantitatively, practice computational skills, and explain and apply mathematical or quantitative reasoning concepts to solve problems.",
+   "Demonstrate a better understanding of the interrelationship between the self and the creative arts and of the humanities in a variety of cultures.",
+   "Solve problems and issues from respective disciplinary perspectives and will examine issues in their contemporary as well as historical settings and in a variety of cultural contexts; and explore the principles, methodologies, value systems and ethics employed in social scientific inquiry.",
+   "Analyze of scientific theories, concepts, and data about both living and non-living systems; to achieve an understanding and appreciation of scientific principles and the scientific method, as well as the potential limits of scientific endeavors and the value systems and ethics associated with human inquiry.",
+   "Articulate concepts and theory regarding the intersection of race and racism as they relate to class, gender, sexuality, religion, national origin, immigration, ability, language from marginalized communities to include the cultures, traditions and contributions of these groups in a multicultural environment."
+  ],
+  "outcome_paras": [
+   [
+    10057
+   ],
+   [
+    10058
+   ],
+   [
+    10059
+   ],
+   [
+    10060
+   ],
+   [
+    10061
+   ],
+   [
+    10062
+   ]
+  ],
+  "cn": "45358",
+  "confidence": 92,
+  "method": "title and award",
+  "note": "Section \"California General Education Transfer Curriculum (Cal-GETC)\", award \"Cal-GETC: Certificate of Achievement\".",
+  "coci_status": "Active",
+  "coci_title": "California General Education Transfer Curriculum (Cal-GETC)",
+  "coci_award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "has_record": true,
+  "record_outcomes": 0
+ },
+ {
+  "block": 51,
+  "docx_para": 10447,
+  "txt_line": 4606,
+  "section": "Welding Technology",
+  "catalog_award_heading": "Welding Technology: Associate of Science",
+  "lead_in": [
+   "After completing the Welding Technology degree, a student will be able to:"
+  ],
+  "outcomes": [
+   "Demonstrate proper safety practices when working in a welding environment.",
+   "Demonstrate technical welding skills and knowledge sufficient to meet industry standards and perform various welding projects.",
+   "Apply various hand, measuring, and layout tools to weld projects.",
+   "Apply skills in reading and applied mathematics as related to welding.",
+   "Demonstrate work attributes that contribute to personal success and contribute to the goals of an organization for which one is or will be employed.",
+   "Pass industry code testing certifications required for employment based upon area of interest."
+  ],
+  "outcome_paras": [
+   [
+    10449
+   ],
+   [
+    10450
+   ],
+   [
+    10451
+   ],
+   [
+    10452
+   ],
+   [
+    10453
+   ],
+   [
+    10454
+   ]
+  ],
+  "cn": "19722",
+  "confidence": 92,
+  "method": "title and award",
+  "note": "Lead-in says \"Welding Technology degree\"; the block sits before the A.S. award heading. The welding certificates print no outcomes block of their own.",
+  "coci_status": "Active",
+  "coci_title": "Welding Technology",
+  "coci_award": "A.S. Degree",
+  "has_record": true,
+  "record_outcomes": 0
+ }
+]

@@ -1,0 +1,302 @@
+{
+ "college": "Taft College",
+ "control_number": "31290",
+ "shape": "adt",
+ "title": "Art History",
+ "award": "A.A- T Degree",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/art-history-for-transfer",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7336,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7336,
+    "output_tokens": 1465,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1465,
+  "output_tokens_details": {
+   "thinking_tokens": 448
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05864,
+ "ms": 11973,
+ "seconds": 12.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "ARTH1510",
+    "ARTH1520",
+    "HIST2204"
+   ],
+   "flagged": [
+    "ARTH1510",
+    "ARTH1520",
+    "HIST2204"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    6.0,
+    6.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "a required course in 'required courses' has no units",
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false,
+  "gaps": [
+   {
+    "gap": "no_units_read",
+    "label": "A required course carries no units as read, so the program's units cannot be added.",
+    "words": "the record carries no units for ARTH 1510, ARTH 1520, ARTH 2030, ARTH 2040 and 2 more, so the program's units cannot be added"
+   }
+  ],
+  "confidence": {
+   "unit_arithmetic": 20,
+   "course_list_match": 50,
+   "ge_pattern": null,
+   "catalog_year": 100,
+   "source": 100
+  }
+ },
+ "record": {
+  "program": {
+   "section_heading": "Art History for Transfer: : Associate in Arts",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply art history terminology in the analysis and evaluation of works of art and architecture through written tests, presentations, and oral discussions, the intersection of form, content, and patronage in the formation of visual culture.",
+    "Develop critical interdisciplinary thinking, both in oral and written form, through comparative analysis and development of visual acuity.",
+    "Discern and appreciate the wide range of ethnically, culturally, and socially diverse art forms, representations, and practices.",
+    "Identify the interrelationship of form and content in the artworks and architectural monuments of Europe, Asia, Africa, and the Americas.",
+    "Locate works of art and architecture within diverse historical, political, religious and philosophical contexts."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ARTH 1510",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH 1520",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH 2030",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH 2040",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 1600",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 1620",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "two of the following",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HIST 2210",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST 2204",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 2010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The text contains no requirements table; blocks were read from the prose in the Program Description ('the following required courses: ... and two of the following: ...'). No units are printed beside any course, so all units are null.",
+   "The text is cut off partway through the Program Learning Outcomes ('Discern and a'); the third outcome is incomplete and was not recorded, and any further outcomes and a requirements table may follow in the full page. A reviewer should check the full page.",
+   "No major total is printed. The 60-unit and 18-unit minimums are general statements for all AD-T degrees, not this award's totals, so total_units and degree_total are null.",
+   "The prose names courses with titles that differ from the closed list (e.g., ART 1600 'Basic Design', HIST 2210 'World History to 1600'); the codes match.",
+   "ARTH 1510, ARTH 1520 and HIST 2204 are not in the closed list and are marked as catalog additions."
+  ]
+ },
+ "extracted_run": "39100858309",
+ "staged_plo_handover": {
+  "action": "complete_partial_outcomes",
+  "comparison_with_committed_record": "record_partial_cut_off",
+  "committed_record": "kb/program_requirements_college/taft/records/31290.json",
+  "committed_outcome_count": 2,
+  "catalog_outcome_count": 5,
+  "confidence": 95,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Art History for Transfer: : Associate in Arts",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Art History: Associate in Arts Degree for Transfer",
+   "docx_paragraph_index": 4493,
+   "text_file_line": 2563,
+   "block_number": 4,
+   "parsed_by": "Programs bot, parse_blocks.py, 2026-12-15",
+   "match_method": "title and award",
+   "match_confidence": 95,
+   "match_note": "The committed record holds 2 of these 5 outcomes; its notes say the read text was cut off inside the outcomes.",
+   "coci_status": "Active"
+  },
+  "catalog_outcomes": [
+   "Apply art history terminology in the analysis and evaluation of works of art and architecture through written tests, presentations, and oral discussions, the intersection of form, content, and patronage in the formation of visual culture.",
+   "Develop critical interdisciplinary thinking, both in oral and written form, through comparative analysis and development of visual acuity.",
+   "Discern and appreciate the wide range of ethnically, culturally, and socially diverse art forms, representations, and practices.",
+   "Identify the interrelationship of form and content in the artworks and architectural monuments of Europe, Asia, Africa, and the Americas.",
+   "Locate works of art and architecture within diverse historical, political, religious and philosophical contexts."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch",
+  "committed_outcomes": [
+   "Apply art history terminology in the analysis and evaluation of works of art and architecture through written tests, presentations, and oral discussions, the intersection of form, content, and patronage in the formation of visual culture.",
+   "Develop critical interdisciplinary thinking, both in oral and written form, through comparative analysis and development of visual acuity."
+  ]
+ }
+}

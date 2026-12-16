@@ -1,0 +1,63 @@
+{
+ "college": "Taft College",
+ "control_number": "17861",
+ "title": "Direct Support Education",
+ "award": "A.S. Degree",
+ "source_url": null,
+ "record_shape": 5,
+ "record": {
+  "program": {
+   "section_heading": "Direct Support Education:  Associate of Science",
+   "outcomes": [
+    "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+    "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+    "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+    "Understand how to support people effectively and safely when managing their medications.",
+    "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+    "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively."
+   ]
+  }
+ },
+ "staged_plo_handover": {
+  "action": "outcomes_only_no_record_yet",
+  "comparison_with_committed_record": "no_record",
+  "committed_record": null,
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 6,
+  "confidence": 92,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Direct Support Education: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Direct Support Education:  Associate of Science",
+   "docx_paragraph_index": 5482,
+   "text_file_line": 3019,
+   "block_number": 15,
+   "parsed_by": "Programs bot, parse_blocks.py, 2026-12-15",
+   "match_method": "title and award",
+   "match_confidence": 92,
+   "match_note": "Direct Support Education A.S.; no committed record.",
+   "coci_status": "Active"
+  },
+  "catalog_outcomes": [
+   "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+   "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+   "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+   "Understand how to support people effectively and safely when managing their medications.",
+   "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+   "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch",
+  "note": "Outcomes only. This program has no committed requirements record, so there is no record to copy. Sky decides how an outcomes-only program is filed; do not load this as a full requirements record."
+ }
+}

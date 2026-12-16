@@ -1,0 +1,59 @@
+{
+ "college": "Taft College",
+ "control_number": "30012",
+ "title": "Liberal Arts: Communication",
+ "award": "A.A. Degree",
+ "source_url": null,
+ "record_shape": 5,
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+   "outcomes": [
+    "Prepare and present clear presentations.",
+    "Evaluate, organize, and present information",
+    "Use cultural contexts to create appropriate presentations",
+    "Create evidence-based arguments"
+   ]
+  }
+ },
+ "staged_plo_handover": {
+  "action": "outcomes_only_no_record_yet",
+  "comparison_with_committed_record": "no_record",
+  "committed_record": null,
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 4,
+  "confidence": 95,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Liberal Arts with an Area of Emphasis",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+   "docx_paragraph_index": 8142,
+   "text_file_line": 3854,
+   "block_number": 33,
+   "parsed_by": "Programs bot, parse_blocks.py, 2026-12-15",
+   "match_method": "title and award",
+   "match_confidence": 95,
+   "match_note": "The block sits under the award heading \"Liberal Arts Area of Emphasis: Communication: Associate of Arts\". No committed record.",
+   "coci_status": "Active"
+  },
+  "catalog_outcomes": [
+   "Prepare and present clear presentations.",
+   "Evaluate, organize, and present information",
+   "Use cultural contexts to create appropriate presentations",
+   "Create evidence-based arguments"
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch",
+  "note": "Outcomes only. This program has no committed requirements record, so there is no record to copy. Sky decides how an outcomes-only program is filed; do not load this as a full requirements record."
+ }
+}

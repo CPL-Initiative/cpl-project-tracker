@@ -1,0 +1,254 @@
+[
+ {
+  "control_number": "20602",
+  "title": "Administrative Services",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Administrative Services certificate: the section prints one block, before the A.S. award, with lead-in \"Administrative Services major\".",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "30284",
+  "title": "Administrative Services II",
+  "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
+  "group": "printed_no_block",
+  "why": "Administrative Services II certificate: same section; no block of its own.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "46023",
+  "title": "Advanced Academic Preparation for Multilingual Students",
+  "award": "Noncredit program",
+  "group": "not_in_handed_file",
+  "why": "Noncredit; the online 2026-27 catalog has its page, which already supplied its outcomes.",
+  "committed_outcomes": 1,
+  "has_record": true
+ },
+ {
+  "control_number": "30282",
+  "title": "Associate Teacher in Early Care, Education, and Family Studies",
+  "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
+  "group": "printed_no_block",
+  "why": "Printed as \"Child Development Associate Teacher: Certificate of Achievement\"; no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "46515",
+  "title": "Associate of Science in Modern Policing",
+  "award": "A.S. Degree",
+  "group": "printed_under_old_title",
+  "why": "The online 2026-27 catalog still lists \"Criminal Justice Administration: Associate in Science\"; its section page prints 4 outcomes under the lead-in \"After completing the Criminal Justice Administration major\". Not staged: the source is the web page, not the handed file, and the title differs.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "38661",
+  "title": "CSU GE-Breadth",
+  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "group": "coci_cleanup",
+  "why": "active on the Chancellor's Office curriculum inventory but not in the current college catalog (optional COCI cleanup; not a gap). The catalog says Cal-GETC replaced CSU GE-Breadth from Fall 2025.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "20605",
+  "title": "Direct Support Education",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Direct Support Education certificate: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "19514",
+  "title": "Early Care, Education & Family Studies",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Early Care, Education, and Family Studies certificate: the section block sits before the A.S. award, lead-in \"... major\".",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "15509",
+  "title": "Early Intervention Assistant I",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Early Intervention Assistant I: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "15508",
+  "title": "Early Intervention Assistant II",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Early Intervention Assistant II: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "46197",
+  "title": "Environmental Health and Safety",
+  "award": "A.S. Degree",
+  "group": "coci_cleanup",
+  "why": "active on the Chancellor's Office curriculum inventory but not in the current college catalog (optional COCI cleanup; not a gap). Not printed in the handed file; the online index has no such section.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "14669",
+  "title": "Graphic Design",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "group": "printed_no_block",
+  "why": "Graphic Design certificate: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "46024",
+  "title": "Intermediate Academic Preparation for Multilingual Students",
+  "award": "Noncredit program",
+  "group": "not_in_handed_file",
+  "why": "Noncredit; the online 2026-27 catalog has its page, which already supplied its outcomes.",
+  "committed_outcomes": 2,
+  "has_record": true
+ },
+ {
+  "control_number": "38662",
+  "title": "Intersegmental GE Transfer Curriculum",
+  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "group": "coci_cleanup",
+  "why": "active on the Chancellor's Office curriculum inventory but not in the current college catalog (optional COCI cleanup; not a gap). The catalog says Cal-GETC replaced IGETC from Fall 2025.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "30009",
+  "title": "Liberal Arts Allied Health",
+  "award": "A.A. Degree",
+  "group": "printed_no_block",
+  "why": "Liberal Arts Area of Emphasis: Allied Health: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "30013",
+  "title": "Liberal Arts Health and Physical Education",
+  "award": "A.A. Degree",
+  "group": "printed_no_block",
+  "why": "Liberal Arts Area of Emphasis: Health and Physical Education: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "30015",
+  "title": "Liberal Arts Natural Science Life Science",
+  "award": "A.A. Degree",
+  "group": "printed_no_block",
+  "why": "Liberal Arts Area of Emphasis: Natural Science-Life Science: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "46319",
+  "title": "Liberal Arts Pre-Nursing / Pre-Dental Hygiene",
+  "award": "A.A. Degree",
+  "group": "coci_cleanup",
+  "why": "active on the Chancellor's Office curriculum inventory but not in the current college catalog (optional COCI cleanup; not a gap). Not printed in the handed file; the online index has no such section.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "30011",
+  "title": "Liberal Arts: Business and Technology",
+  "award": "A.A. Degree",
+  "group": "printed_no_block",
+  "why": "Liberal Arts Area of Emphasis: Business and Technology: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "46021",
+  "title": "Listening and Speaking for Multilingual Students",
+  "award": "Noncredit program",
+  "group": "not_in_handed_file",
+  "why": "Noncredit; the online 2026-27 catalog has its page, which already supplied its outcomes.",
+  "committed_outcomes": 2,
+  "has_record": true
+ },
+ {
+  "control_number": "18009",
+  "title": "Management",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Management certificate: the section block sits before the A.S. award, lead-in \"Management major\".",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "30281",
+  "title": "Master Teacher in Early Care Education & Family Studies",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Printed as \"Master Teacher: Certificate of Achievement\"; no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": false
+ },
+ {
+  "control_number": "36460",
+  "title": "Pipe Code Welding",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "group": "printed_no_block",
+  "why": "Pipe Code Welding certificate: the Welding block lead-in says \"Welding Technology degree\".",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "45469",
+  "title": "Political Science",
+  "award": "A.A- T Degree",
+  "group": "printed_no_block",
+  "why": "Political Science for Transfer: printed with no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "46028",
+  "title": "Self Determination Program: Independent Facilitator",
+  "award": "Noncredit program",
+  "group": "not_in_handed_file",
+  "why": "Noncredit; the online 2026-27 catalog has its page, which already supplied its outcomes.",
+  "committed_outcomes": 2,
+  "has_record": true
+ },
+ {
+  "control_number": "46031",
+  "title": "Self-Determination Program: Person-Centered Planning",
+  "award": "Noncredit program",
+  "group": "not_in_handed_file",
+  "why": "Noncredit; the online 2026-27 catalog has its page, which already supplied its outcomes.",
+  "committed_outcomes": 2,
+  "has_record": true
+ },
+ {
+  "control_number": "36461",
+  "title": "Structural Code Welding",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "group": "printed_no_block",
+  "why": "Structural Code Welding certificate: the Welding block lead-in says \"Welding Technology degree\".",
+  "committed_outcomes": 0,
+  "has_record": true
+ },
+ {
+  "control_number": "30283",
+  "title": "Teacher in Early Care, Education, and Family Studies",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+  "group": "printed_no_block",
+  "why": "Printed as \"Teacher: Certificate of Achievement\"; no outcomes block.",
+  "committed_outcomes": 0,
+  "has_record": false
+ }
+]
