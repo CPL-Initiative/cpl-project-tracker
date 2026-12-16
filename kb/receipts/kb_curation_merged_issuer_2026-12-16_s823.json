@@ -1,0 +1,22 @@
+{
+  "what": "Three more credential titles showed one school as issuing agency after the merges of 2026-12-05 folded wider titles into them. Each school came from a save of 2026-07-08. Ruling of 2026-12-16 in session: fix the three as recommended.",
+  "table": "kb_curation",
+  "kind": "guarded UPDATE, three rows",
+  "cohort": "cred-merged-issuer-s823@bot",
+  "applied_at": "2026-12-16T23:00:38Z",
+  "field": "issuing_agency_override",
+  "rows": [
+    {"course_id": "_CREDENTIAL_REVIEW::Emergency Medical Responder", "before": {"value": "Fontana High School", "reviewer_email": "map@rccd.edu", "reviewed_at": "2026-07-08 22:49:09.292782+00"}, "after": "National Registry of Emergency Medical Technicians"},
+    {"course_id": "_CREDENTIAL_REVIEW::Engine Diagnosis and Repair", "before": {"value": "Local High School", "reviewer_email": "map@rccd.edu", "reviewed_at": "2026-07-08 22:51:03.026138+00"}, "after": "National Institute for Automotive Service Excellence (ASE)"},
+    {"course_id": "_CREDENTIAL_REVIEW::Culinary Arts 1", "before": {"value": "Garden Grove High School", "reviewer_email": "map@rccd.edu", "reviewed_at": "2026-07-08 22:31:29.518262+00"}, "after": "California Community Colleges"}
+  ],
+  "guard": "value = the before value and reviewer_email='map@rccd.edu'",
+  "rows_changed": 3,
+  "undo": [
+    "update kb_curation set value='Fontana High School', reviewer_email='map@rccd.edu', reviewed_at='2026-07-08 22:49:09.292782+00' where course_id='_CREDENTIAL_REVIEW::Emergency Medical Responder' and field='issuing_agency_override' and reviewer_email='cred-merged-issuer-s823@bot';",
+    "update kb_curation set value='Local High School', reviewer_email='map@rccd.edu', reviewed_at='2026-07-08 22:51:03.026138+00' where course_id='_CREDENTIAL_REVIEW::Engine Diagnosis and Repair' and field='issuing_agency_override' and reviewer_email='cred-merged-issuer-s823@bot';",
+    "update kb_curation set value='Garden Grove High School', reviewer_email='map@rccd.edu', reviewed_at='2026-07-08 22:31:29.518262+00' where course_id='_CREDENTIAL_REVIEW::Culinary Arts 1' and field='issuing_agency_override' and reviewer_email='cred-merged-issuer-s823@bot';"
+  ],
+  "kept": "Each school stays in its credential's list of issuing agencies (kb/credentials.json).",
+  "live_check": "The UPDATE's RETURNING showed the three new values on 2026-12-16T23:00:38Z."
+}
