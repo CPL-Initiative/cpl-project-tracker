@@ -68,6 +68,7 @@ withhold kb/reference/college_collection_paths
 withhold kb/program_requirements_handover
 withhold kb/reference/cor_source_found.json
 withhold kb/reference/mapped_mids.json
+withhold kb/reference/pending_subject_rulings.json
 withhold kb/cdc_data_dictionary.json
 withhold kb/cdc_integrations.json
 withhold kb/cid_articulation_joins.json
