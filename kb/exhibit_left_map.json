@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-16T03:08:10+00:00",
-  "unified_titles": 6255
+  "audit": "2026-12-16T21:15:44+00:00",
+  "unified_titles": 6274
  },
  "rule": {
   "graded": [
@@ -8672,6 +8672,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Design Fundamentals": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Design Process and Concepts": {
    "type": "CPL type not recorded",
    "group": ""
@@ -10845,6 +10849,10 @@
    "group": "cert"
   },
   "Health Science": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Heartsaver Pediatric First Aid CPR AED": {
    "type": "CPL type not recorded",
    "group": ""
   },

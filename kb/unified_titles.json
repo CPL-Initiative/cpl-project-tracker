@@ -66455,5 +66455,157 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
     "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "AP English Language & Composition, ENGL C1000": {
+    "unified_title": "AP English Language and Composition",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP English Language & Composition, ESL 122": {
+    "unified_title": "AP English Language and Composition",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP English Literature & Composition, ENGL C1000": {
+    "unified_title": "AP English Literature and Composition",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP English Literature & Composition, ESL 122 and ENGL C1002": {
+    "unified_title": "AP English Literature and Composition",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP European History, HIST 105": {
+    "unified_title": "AP European History",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP European History, HIST 106": {
+    "unified_title": "AP European History",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP Music Theory, MUS 105": {
+    "unified_title": "AP Music Theory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP Music Theory, MUS 106": {
+    "unified_title": "AP Music Theory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP Physics C: Electricity & Magnetism": {
+    "unified_title": "AP Physics C: Electricity and Magnetism",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP PreCalculus, MATH 170 and MATH 175": {
+    "unified_title": "AP Precalculus",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP PreCalculus, MATH 176": {
+    "unified_title": "AP Precalculus",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP US Government & Politics": {
+    "unified_title": "AP United States Government and Politics",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP US History, HIST C1001": {
+    "unified_title": "AP United States History",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP US History, HIST C1002": {
+    "unified_title": "AP United States History",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP World History Modern, HIST 100": {
+    "unified_title": "AP World History: Modern",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "AP World History Modern, HIST 101": {
+    "unified_title": "AP World History: Modern",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "American Heart Association Basic Life Support (BLS)": {
+    "unified_title": "Basic Life Support (BLS) Certification",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "American Heart Association Heartsaver Pediatric First Aid CPR AED": {
+    "unified_title": "Heartsaver Pediatric First Aid CPR AED",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Design Fundamentals-VMD 101": {
+    "unified_title": "Design Fundamentals",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-16",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
   }
 }

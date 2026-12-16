@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T20:03:36Z",
+ "written_at": "2026-12-16T21:35:41Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3420,
+     "n": 3439,
      "of": 6280,
-     "words": "titles carry a review stamp, counting 25 titles MAP carries with no entry yet; 3,191 credentials, 2,793 of 3,613 records stamped",
+     "words": "titles carry a review stamp, counting 6 titles MAP carries with no entry yet; 3,193 credentials, 2,795 of 3,615 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -143,23 +143,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-16T03:16:30Z",
+    "at": "2026-12-16T21:08:53Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6255,
-    "backlog": 25,
-    "stamped": 3420,
+    "titles": 6274,
+    "backlog": 6,
+    "stamped": 3439,
     "person": 1569,
-    "cohort": 1851,
-    "credentials": 3191,
+    "cohort": 1870,
+    "credentials": 3193,
     "confirmed": 1569,
-    "records": 3613,
-    "records_stamped": 2793,
+    "records": 3615,
+    "records_stamped": 2795,
     "saved_at": "2026-12-16T03:16:30Z",
-    "fold_at": "2026-12-16T03:00:31Z",
+    "fold_at": "2026-12-16T21:08:53Z",
     "map_titles": 5903,
-    "unclassified": 25,
+    "unclassified": 6,
     "left_map": 0,
     "left_map_titles": 374,
     "left_map_decided": 374,
@@ -207,9 +207,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 9204,
+     "n": 9202,
      "of": 15885,
-     "words": "cards the auditor scores 0.85 or better; 6,284 at needs review, 397 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 6,287 at needs review, 396 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -218,7 +218,7 @@
    ],
    "issues": [
     {
-     "n": 4131,
+     "n": 4132,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -260,35 +260,35 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-16T16:17:06+00:00",
+    "at": "2026-12-16T21:34:03+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15885,
-    "ready": 9204,
-    "needs_review": 6284,
-    "needs_repair": 397,
+    "ready": 9202,
+    "needs_review": 6287,
+    "needs_repair": 396,
     "not_ready": 0,
     "cap": 0.79,
-    "at_90": 4954,
+    "at_90": 4953,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 9204,
-      "at_90": 4954,
-      "needs_repair": 397
+      "at_85": 9202,
+      "at_90": 4953,
+      "needs_repair": 396
      },
      "without": {
-      "at_85": 4322,
-      "at_90": 2352,
+      "at_85": 4323,
+      "at_90": 2353,
       "needs_repair": 516
      },
-     "cards_up": 7980,
+     "cards_up": 7978,
      "cards_down": 0,
      "credited": {
-      "person": 1833,
-      "ai_checked": 921,
+      "person": 1832,
+      "ai_checked": 920,
       "bulk_confirm": 5526
      }
     },
@@ -304,7 +304,7 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 4131,
+     "cards": 4132,
      "disciplines": 135,
      "batch1": 132,
      "batch1_ids": [
@@ -445,7 +445,7 @@
      "batch1_below_ready": 145,
      "batch_source": "kb/reference/remint_batch1_mids.json",
      "lift": 0.21,
-     "lifts_to_ready": 3901,
+     "lifts_to_ready": 3902,
      "pending": 729,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
@@ -659,10 +659,10 @@
       {
        "discipline": "Kinesiology",
        "code": "KINE",
-       "cards": 191,
+       "cards": 192,
        "batch1": 1,
        "pending": 136,
-       "lifts_to_ready": 183,
+       "lifts_to_ready": 184,
        "first": "KINE M1764"
       },
       {
@@ -1724,7 +1724,7 @@
      "blank_description": 537,
      "discipline_title_mismatch": 944,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 4131,
+     "seed_untouched_discipline": 4132,
      "top_discipline_disagreement": 1040,
      "unit_anomaly": 3195
     }
@@ -1798,7 +1798,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-16T04:43:17Z",
+    "at": "2026-12-16T05:03:34Z",
     "every_hours": null
    },
    "facts": {
@@ -1924,7 +1924,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-16T03:00:25Z",
+    "at": "2026-12-16T21:08:51Z",
     "every_hours": 24
    },
    "facts": {
@@ -2147,7 +2147,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 4131,
+      "n": 4132,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -2303,23 +2303,23 @@
     {
      "name": "classifier",
      "placed": 1229,
-     "untouched": 1053,
+     "untouched": 1056,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 106,
+     "left": 103,
      "looked": 51
     },
     {
      "name": "brand-family",
      "placed": 322,
-     "untouched": 299,
+     "untouched": 315,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 16,
+     "left": 0,
      "looked": 2
     },
     {
@@ -2391,12 +2391,12 @@
    ],
    "total": {
     "placed": 1860,
-    "untouched": 1600,
+    "untouched": 1619,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 125,
+    "left": 106,
     "looked": 111
    }
   },
@@ -2611,7 +2611,7 @@
   "at": "2026-12-16T03:08:46Z"
  },
  "credential_list": {
-  "of": 3191,
+  "of": 3193,
   "credit": 1637,
   "one": 1288,
   "two5": 253,
@@ -2619,7 +2619,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-16T03:03:18+00:00",
+  "at": "2026-12-16T21:11:10+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

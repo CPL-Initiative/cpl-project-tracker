@@ -1,11 +1,160 @@
 {
-  "folded": [],
+  "folded": [
+    {
+      "raw": "AP English Language & Composition, ENGL C1000",
+      "assigned": "AP English Language and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP English Language & Composition, ESL 122",
+      "assigned": "AP English Language and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP English Literature & Composition, ENGL C1000",
+      "assigned": "AP English Literature and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP English Literature & Composition, ESL 122 and ENGL C1002",
+      "assigned": "AP English Literature and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP European History, HIST 105",
+      "assigned": "AP European History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP European History, HIST 106",
+      "assigned": "AP European History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP Music Theory, MUS 105",
+      "assigned": "AP Music Theory",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP Music Theory, MUS 106",
+      "assigned": "AP Music Theory",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP Physics C: Electricity & Magnetism",
+      "assigned": "AP Physics C: Electricity and Magnetism",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP PreCalculus, MATH 170 and MATH 175",
+      "assigned": "AP Precalculus",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP PreCalculus, MATH 176",
+      "assigned": "AP Precalculus",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP US Government & Politics",
+      "assigned": "AP United States Government and Politics",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP US History, HIST C1001",
+      "assigned": "AP United States History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP US History, HIST C1002",
+      "assigned": "AP United States History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP World History Modern, HIST 100",
+      "assigned": "AP World History: Modern",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "AP World History Modern, HIST 101",
+      "assigned": "AP World History: Modern",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "American Heart Association Basic Life Support (BLS)",
+      "assigned": "Basic Life Support (BLS) Certification",
+      "issuer": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "American Heart Association Heartsaver Pediatric First Aid CPR AED",
+      "assigned": "Heartsaver Pediatric First Aid CPR AED",
+      "issuer": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "Design Fundamentals-VMD 101",
+      "assigned": "Design Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    }
+  ],
   "superseded": [],
   "revised": [],
   "credential_moved": [],
   "credential_retired": [],
   "held": [],
-  "credential_added": [],
+  "credential_added": [
+    {
+      "raw": "American Heart Association Heartsaver Pediatric First Aid CPR AED",
+      "assigned": "Heartsaver Pediatric First Aid CPR AED",
+      "issuer": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    },
+    {
+      "raw": "Design Fundamentals-VMD 101",
+      "assigned": "Design Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00"
+    }
+  ],
   "credential_issuer_fills": [],
   "credential_issuer_adds": [
     {
@@ -40,6 +189,6 @@
   "credential_pruned": [],
   "articulations_repointed": 0,
   "title_anchors_stamped": 0,
-  "audit_pruned": 0,
-  "unified_titles_count": 6255
+  "audit_pruned": 19,
+  "unified_titles_count": 6274
 }

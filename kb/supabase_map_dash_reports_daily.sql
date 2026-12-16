@@ -282,6 +282,7 @@ create table if not exists public.map_dash_student_totals_daily (
   default_spec_area               numeric,
   default_spec_course             numeric,
   default_spec_elective           numeric,
+  default_credit_detail           jsonb,   -- [{name, units, kind}]: the default by MAP's titles (S821 migration)
   default_credit_students_applied int,
   default_credit_applied_units    numeric,
   default_credit_units            numeric,

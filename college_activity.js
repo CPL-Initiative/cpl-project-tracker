@@ -35,10 +35,11 @@
       const districtFilter = document.getElementById('caDistrictFilter');
       const disciplineFilter = document.getElementById('caDisciplineFilter');
       const exportExcelBtn = document.getElementById('exportExcelBtn');
-      const exportCSVBtn = document.getElementById('exportCSVBtn');
-      const exportJSONBtn = document.getElementById('exportJSONBtn');
+      // One export, Excel, like the other dash tables (Sam, 2026-12-16). A page built before that day still
+      // carries the CSV and JSON buttons until the next dashboard run redraws the card: they are hidden.
+      ['exportCSVBtn', 'exportJSONBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.hidden = true; });
+      if (exportExcelBtn) exportExcelBtn.textContent = 'Export Excel';
       const customReportBtn = document.getElementById('caCustomReportBtn');
-      const headers = document.querySelectorAll('#collegeActivityTable th[data-sort]');
 
       // ── Helpers ────────────────────────────────────────────────
       function fmtD(val) {
@@ -162,10 +163,53 @@
         return 'unknown';
       }
       // A header sorts descending on its first click, so "Not set up yet" ranks
-      // highest and leads the list there; a dash ranks lowest.
+      // highest and leads the list there; a dash ranks lowest. Colleges with a
+      // default follow by its units, largest first.
       function defaultCreditRank(row) {
         const st = defaultCreditState(row);
-        return st === 'not' ? 2 : (st === 'set' ? 1 : 0);
+        if (st === 'not') return 1e6;
+        if (st !== 'set') return -1;
+        return typeof row.default_spec_units === 'number' ? row.default_spec_units : 0;
+      }
+      // The default itself, as MAP holds it (Sam, 2026-12-16: "show MAP's own default credit as course and units,
+      // like HEAL 100 3u and PE 100 2u, or 6u elective when there's no course. When MAP has no title for a college,
+      // fall back to the unit text"). default_credit_detail is the set of default rows most of the college's
+      // students carry, each with MAP's own title or none ([{name, units, kind}], map_dash_student_totals_daily).
+      // With no title on any row, or no detail, the cell shows the units by kind (default_spec_area, _course,
+      // _elective). "Set up" is left only where MAP shows the default and no units for it.
+      function fmtUnits(u) { return (Math.round(u * 100) / 100) + 'u'; }
+      function joinAnd(parts) {
+        return parts.length < 3 ? parts.join(' and ') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+      }
+      function defaultCreditText(row) {
+        const detail = Array.isArray(row.default_credit_detail)
+          ? row.default_credit_detail.filter(d => d && typeof d.units === 'number' && d.units > 0) : [];
+        if (detail.some(d => d.name && String(d.name).trim())) {
+          // The same title and units twice is one phrase: "Fitness & Wellness 2 × 1u".
+          const seen = new Map();
+          detail.forEach(d => {
+            const name = d.name ? String(d.name).trim() : '';
+            const key = name + '|' + d.units + '|' + (name ? '' : d.kind || '');
+            if (!seen.has(key)) seen.set(key, { name, units: d.units, kind: d.kind, n: 0 });
+            seen.get(key).n += 1;
+          });
+          return joinAnd(Array.from(seen.values()).map(d => {
+            const units = (d.n > 1 ? d.n + ' × ' : '') + fmtUnits(d.units);
+            return d.name ? d.name + ' ' + units : units + (d.kind ? ' ' + d.kind : '');
+          }));
+        }
+        const kinds = [['default_spec_area', 'area'], ['default_spec_course', 'course'], ['default_spec_elective', 'elective']]
+          .filter(k => typeof row[k[0]] === 'number' && row[k[0]] > 0)
+          .map(k => fmtUnits(row[k[0]]) + ' ' + k[1]);
+        if (kinds.length) return kinds.join(', ');
+        if (typeof row.default_spec_units === 'number' && row.default_spec_units > 0) return fmtUnits(row.default_spec_units);
+        return 'Set up';
+      }
+      function escAttr(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+      // Words for the export and the hover: the same text the cell draws, in full.
+      function defaultCreditWords(row) {
+        const st = defaultCreditState(row);
+        return st === 'not' ? 'Not set up yet' : (st === 'set' ? defaultCreditText(row) : '—');
       }
       function defaultCreditCell(row) {
         const st = defaultCreditState(row);
@@ -174,7 +218,10 @@
           return '<td class="ca-default-credit-cell" data-dc="not" style="' + base + 'color:var(--text-muted);">Not set up yet</td>';
         }
         if (st === 'set') {
-          return '<td class="ca-default-credit-cell" data-dc="set" style="' + base + 'color:var(--text-body);">Set up</td>';
+          // A long default is cut with an ellipsis inside the cell; the hover and the screen reader get it whole.
+          const words = escAttr(defaultCreditText(row));
+          return '<td class="ca-default-credit-cell" data-dc="set" title="' + words + '" style="' + base
+            + 'color:var(--text-body);max-width:190px;overflow:hidden;text-overflow:ellipsis;">' + words + '</td>';
         }
         // The dash is hidden from a screen reader, which hears "Not known". The
         // words stay in flow (1px, clipped, never position:absolute): an absolute
@@ -196,6 +243,20 @@
         noDefaultChip.style.color = 'var(--seal-blue-text)';
         noDefaultChip.style.boxShadow = noDefaultOnly ? 'inset 0 0 0 1px var(--seal-blue-text)' : 'none';
         noDefaultChip.style.fontWeight = noDefaultOnly ? '700' : '600';
+        // A filter that is on says so beside the chip and can be cleared there (Sam, 2026-12-16: "any filter chip
+        // needs a visible way to clear it"). The control is drawn here, so a page built before that day has it too.
+        let clear = document.getElementById('caNoDefaultClear');
+        if (!clear) {
+          clear = document.createElement('button');
+          clear.type = 'button';
+          clear.id = 'caNoDefaultClear';
+          clear.textContent = 'Clear filter';
+          clear.style.cssText = 'min-height:24px;padding:0 0.2rem;font-size:0.75rem;font-weight:600;background:none;border:0;'
+            + 'color:var(--seal-blue-text);text-decoration:underline;cursor:pointer;';
+          clear.addEventListener('click', () => { noDefaultOnly = false; syncNoDefaultChip(); applyFilters(); noDefaultChip.focus(); });
+          noDefaultChip.insertAdjacentElement('afterend', clear);
+        }
+        clear.hidden = !noDefaultOnly;
       }
 
       // ── Render data rows ───────────────────────────────────────
@@ -288,6 +349,9 @@
             if (sortKey === 'default_credit') {
               va = defaultCreditRank(a);
               vb = defaultCreditRank(b);
+            } else if (sortKey === 'vstar') {
+              va = isStar(a) ? 1 : 0;
+              vb = isStar(b) ? 1 : 0;
             } else if (disc && (sortKey === 'exhibits' || sortKey === 'credit_recs' || sortKey === 'disciplines')) {
               const aev = getExhibitVals(a), bev = getExhibitVals(b);
               va = sortKey === 'disciplines' ? aev.disciplines : aev[sortKey];
@@ -351,7 +415,7 @@
             Tier: r.tier, College: r.college, District: r.district,
             Students: r.students,
             ...(hasJst ? { Vets: r.vets, JST: r.jst, 'JST %': r.jst_rate, 'Veteran Star': r.vstar ? 'Yes' : '' } : {}),
-            'Default military credit': defaultCreditState(r) === 'not' ? 'Not set up yet' : (defaultCreditState(r) === 'set' ? 'Set up' : '—'),
+            'Default military credit': defaultCreditWords(r),
             'Working Adults': r.working_adults,
             Apprentices: r.apprentices, 'Applied Units': Math.round(r.eligible_units),
             'Transcribed Units': Math.round(r.transcribed_units),
@@ -366,7 +430,7 @@
         const hdr = Object.keys(rows[0]);
         function toCSV() {
           return [hdr.join(','), ...rows.map(r =>
-            hdr.map(h => { const v = r[h]; return typeof v === 'string' && v.includes(',') ? '"'+v+'"' : (v==null?'':v); }).join(',')
+            hdr.map(h => { const v = r[h]; return typeof v === 'string' && /[",\n]/.test(v) ? '"'+v.replace(/"/g, '""')+'"' : (v==null?'':v); }).join(',')
           )].join('\n');
         }
         function dl(blob, name) {
@@ -374,14 +438,9 @@
           a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
         }
 
+        // One export: Excel. Where the Excel library did not load, the same rows go out as CSV, which Excel opens.
         let fname;
-        if (format === 'json') {
-          fname = buildExportFilename('json');
-          dl(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}), fname);
-        } else if (format === 'csv') {
-          fname = buildExportFilename('csv');
-          dl(new Blob([toCSV()],{type:'text/csv'}), fname);
-        } else if (format === 'excel' && typeof XLSX !== 'undefined') {
+        if (typeof XLSX !== 'undefined') {
           fname = buildExportFilename('xlsx');
           const ws = XLSX.utils.json_to_sheet(rows);
           const wb = XLSX.utils.book_new();
@@ -418,17 +477,47 @@
       districtFilter.addEventListener('change', applyFilters);
       disciplineFilter.addEventListener('change', applyFilters);
       exportExcelBtn.addEventListener('click', () => exportData('excel'));
-      exportCSVBtn.addEventListener('click', () => exportData('csv'));
-      exportJSONBtn.addEventListener('click', () => exportData('json'));
 
+      // Every column sorts (Sam, 2026-12-16), and a sort only sorts: it sets sortKey and sortAsc and redraws, and
+      // never touches a filter (tests/college_activity_sort_filters.test.js). A header whose column a page built
+      // before that day left unsortable gets its key here.
+      Array.from(document.querySelectorAll('#collegeActivityTable thead th')).forEach(th => {
+        if (th.getAttribute('data-sort')) return;
+        const word = th.textContent.trim().toLowerCase();
+        const key = word.indexOf('trans. rate') === 0 ? 'trans_rate' : (word.indexOf('criteria') === 0 ? 'criteria_met' : null);
+        if (!key) return;
+        th.setAttribute('data-sort', key);
+        th.style.cursor = 'pointer';
+        if (!th.querySelector('.sort-indicator')) {
+          const ind = document.createElement('span');
+          ind.className = 'sort-indicator';
+          th.appendChild(document.createTextNode(' '));
+          th.appendChild(ind);
+        }
+      });
+      const headers = document.querySelectorAll('#collegeActivityTable th[data-sort]');
+      function sortBy(header) {
+        const newKey = header.getAttribute('data-sort');
+        if (sortKey === newKey) sortAsc = !sortAsc;
+        else { sortKey = newKey; sortAsc = (newKey === 'college' || newKey === 'district' || newKey === 'tier'); }
+        headers.forEach(h => {
+          const ind = h.querySelector('.sort-indicator');
+          if (ind) ind.textContent = '';
+          h.setAttribute('aria-sort', 'none');
+        });
+        const ind = header.querySelector('.sort-indicator');
+        if (ind) ind.textContent = sortAsc ? ' ▲' : ' ▼';
+        header.setAttribute('aria-sort', sortAsc ? 'ascending' : 'descending');
+        applyFilters();
+      }
       headers.forEach(header => {
-        header.addEventListener('click', () => {
-          const newKey = header.getAttribute('data-sort');
-          if (sortKey === newKey) sortAsc = !sortAsc;
-          else { sortKey = newKey; sortAsc = (newKey === 'college' || newKey === 'district' || newKey === 'tier'); }
-          headers.forEach(h => h.querySelector('.sort-indicator').textContent = '');
-          header.querySelector('.sort-indicator').textContent = sortAsc ? ' ▲' : ' ▼';
-          applyFilters();
+        header.setAttribute('tabindex', '0');
+        header.setAttribute('aria-sort', header.getAttribute('data-sort') === sortKey ? 'descending' : 'none');
+        header.addEventListener('click', () => sortBy(header));
+        header.addEventListener('keydown', (e) => {
+          if (e.target !== header || (e.key !== 'Enter' && e.key !== ' ')) return;
+          e.preventDefault();
+          sortBy(header);
         });
       });
 
