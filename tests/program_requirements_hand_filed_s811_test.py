@@ -180,6 +180,9 @@ filed2 = {r["control_number"] for r in recs2}
 check(not [x for x in m2["left_out"] if x["control_number"] in filed2], "a program left for a person is not filed")
 check(HF.MATCHES in m2["rollback"] and "checked = false" in m2["rollback"], "the undo names this batch alone")
 first = {(s, r["control_number"]) for s, c in man["colleges"].items() for r in c["records"]}
+import _program_requirements_lab_subject as LS  # noqa: E402
+settled2 = {(LS.SLUG, x["control_number"]) for x in (json.load(open(LS.MANIFEST))["records"]
+                                                     if os.path.isfile(LS.MANIFEST) else []) if x["batch"] == HF.MATCHES}
 for slug, col in m2["colleges"].items():
     rows, skipped = C.load_rows(col["college"])
     keys = {r["control_number"] for r in col["records"]}
@@ -198,8 +201,11 @@ for slug, col in m2["colleges"].items():
                    for e in [c] + list(c.get("alternatives") or [])]
         check(all(isinstance(e, dict) and e.get("code") for e in entries),
               "%s %s: every course and alternative is an object with a code" % (slug, p["control_number"]))
-    check(all(p["extracted_run"] == HF.BATCHES[HF.MATCHES]["extracted_run"] for p in posted.values())
-          and int(HF.BATCHES[HF.MATCHES]["extracted_run"]) < 10 ** 9, "%s: the second batch's hand run" % slug)
+    # A Sierra record whose lab codes took their subject since (kb/_program_requirements_lab_subject.py) posts under
+    # that fix's run, so the re-read replaces its row; every other record posts under the batch's hand run.
+    check(all(p["extracted_run"] == (LS.RUN if (slug, k) in settled2 else HF.BATCHES[HF.MATCHES]["extracted_run"])
+              for k, p in posted.items())
+          and int(HF.BATCHES[HF.MATCHES]["extracted_run"]) < int(LS.RUN) < 10 ** 9, "%s: the second batch's hand run" % slug)
     check("only=" in col["load"] and col["college"] in col["load"], "%s: the manifest names its load line" % slug)
 # The filer on a fixture: a listed program with no staged record is left out and printed; a stray record stops it.
 tmp = tempfile.mkdtemp()

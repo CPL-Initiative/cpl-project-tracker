@@ -11,8 +11,8 @@
   "filed_by": "S819 (SkyYellowlegs's worker)"
  },
  "records": 46,
- "public": 33,
- "not_public": 13,
+ "public": 36,
+ "not_public": 10,
  "refused": [],
  "with_outcomes": 16,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261215_matches';",
@@ -493,30 +493,28 @@
      "title": "Geology",
      "award": "A.S. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "source_url": "https://catalog.sierracollege.edu/departments/earth-science/",
      "outcomes": 0,
-     "sha256": "4b3cb49fc0331aeb2343c33e16d73cbd151fa0d93b99fb473a30dd92ca2ee501"
+     "sha256": "385e323ada040b5f3886aa0d0f83486c494da038bfe69fb3df41218a3a8a80ee"
     },
     {
      "control_number": "04308",
      "title": "Early Childhood Education",
      "award": "A.S. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "source_url": "https://catalog.sierracollege.edu/departments/human-development-family/",
      "outcomes": 0,
-     "sha256": "d76d78e6cefbe4b6b3e09287555c2788860a0453cb607c999e8577694a55ed64"
+     "sha256": "a31d06a3b6989d1bbd9fb68e88e0a14d265bb3fbcffa696f1dce83fcfb2cc719"
     },
     {
      "control_number": "10509",
@@ -551,15 +549,14 @@
      "title": "Early Childhood Education",
      "award": "A.A. Degree",
      "confidence": 85,
-     "public": false,
+     "public": true,
      "flags": [
       "no_state_course_list",
-      "course_added",
-      "course_code_without_subject"
+      "course_added"
      ],
      "source_url": "https://catalog.sierracollege.edu/departments/human-development-family/",
      "outcomes": 0,
-     "sha256": "5c934c7dbc0bf5545c97e70a616e944ecbcfc80408bc35ec1c6eddcde54d05ff"
+     "sha256": "caff4c369187045eaa95bcbc1d2fa1f71a3d4b81da1932e436d915252b7493fb"
     },
     {
      "control_number": "10861",
@@ -757,5 +754,5 @@
   }
  ],
  "at_or_over_public_line": 36,
- "held_from_public_by_flag": 3
+ "held_from_public_by_flag": 0
 }

@@ -4,7 +4,8 @@
 Each section pins one failure mode of kb/_program_requirements_staged_rounds.py, on the committed batch and on
 fixtures in a scratch directory:
   1. the counts are the handoff's (446 listed, 253 at 80 or more, 193 below) and every difference is named: one
-     record the load leaves out, four an earlier verdict holds, seven at 80 or more held by a flag;
+     record the load leaves out, four an earlier verdict holds, seven at 80 or more held by a flag (less each one
+     the subject fix has settled since, kb/_program_requirements_lab_subject.py);
   2. load_rows posts every filed record with its batch, confidence and public flag in checks, and skips none, so a
      load that names the keys is never refused and one filter on the batch finds or removes it;
   3. the display build shows a record only when it is public;
@@ -56,15 +57,23 @@ check(man["at_or_over_public_line"] + man["below_public_line"] + len(man["left_o
       % {k: man[k] for k in ("at_or_over_public_line", "below_public_line")})
 check(man["records"] == 441 == len(recs) and man["added"] == 440 and man["replaced_failed_reads"] == 1
       and not man["refused"], "441 filed: 440 added and one replacing a failed read, none refused")
-check(man["public"] == 246 and man["not_public"] == 195 and man["held_from_public_by_flag"] == 7,
-      "246 public; 195 not public, 7 of them at 80 or more and held by a flag")
+# Sierra's seven at 85 were filed held by the flag; each one whose lab codes have since taken their subject from the
+# page's own line (kb/_program_requirements_lab_subject.py, its receipt) is public by the same 80+ line.
+import _program_requirements_lab_subject as LS  # noqa: E402
+SEVEN = ("09789", "10859", "10862", "15562", "17909", "19207", "19208")
+settled = {x["control_number"]: x for x in (json.load(open(LS.MANIFEST))["records"] if os.path.isfile(LS.MANIFEST)
+                                            else []) if x["batch"] == R.BATCH}
+check(set(settled) <= set(SEVEN), "the subject fix touches no record of this batch but Sierra's seven")
+check(man["public"] == 246 + len(settled) and man["not_public"] == 195 - len(settled)
+      and man["held_from_public_by_flag"] == 7 - len(settled),
+      "246 public and 195 not public as filed, 7 of them at 80 or more and held by a flag; less each one settled since")
 check(all(not os.path.exists(os.path.join(R.COLLEGE_DIR, s, "records", k + ".json")) for s, k in R.HELD_EARLIER)
       and len(R.HELD_EARLIER) == 4, "the four an earlier verdict holds are not filed")
 check(all(r["public"] == (r["confidence"] >= R.PUBLIC_AT and R.NO_SUBJECT not in r["flags"]) for _, r in recs),
       "public is confidence 80 or more with no code that lacks a subject")
 held = sorted((s, r["control_number"]) for s, r in recs if r["confidence"] >= R.PUBLIC_AT and not r["public"])
-check(held == [("sierra", k) for k in ("09789", "10859", "10862", "15562", "17909", "19207", "19208")],
-      "the seven held at 80 or more are Sierra's lab-as-alternative records: %r" % held)
+check(held == [("sierra", k) for k in SEVEN if k not in settled],
+      "the only records held at 80 or more are Sierra's lab-as-alternative records not yet settled: %r" % held)
 check(all(isinstance(r["confidence"], int) and 0 <= r["confidence"] <= 100 for _, r in recs),
       "every record carries a 0-100 confidence")
 check(all(bool(r["why_below_80"]) == (r["confidence"] < R.PUBLIC_AT) for _, r in recs),
@@ -96,8 +105,9 @@ for slug, col in man["colleges"].items():
         if not ok:
             check(False, "%s %s posts with its batch, confidence and public flag (%r; skipped: %r)"
                   % (slug, cn, hf, why.get(cn)))
-        if have.get(cn) and have[cn]["extracted_run"] != R.HAND_RUN:
-            check(False, "%s %s posts under the hand run" % (slug, cn))
+        run = LS.RUN if slug == LS.SLUG and cn in settled else R.HAND_RUN
+        if have.get(cn) and have[cn]["extracted_run"] != run:
+            check(False, "%s %s posts under the hand run (a settled Sierra record under the subject fix's)" % (slug, cn))
     keys = col["load"].split("only=")[-1].split(",")
     check(keys == [r["control_number"] for r in col["records"]] and ('college="%s"' % col["college"]) in col["load"]
           and "step=load" in col["load"], "%s: the load line names the college and exactly its keys" % slug)

@@ -55,6 +55,9 @@ name: Commons data on main
 #   the Commons data and the hunt rows (as before), then kb/_build_commons_status.py --if-changed
 #     (kb/status/commons.json, after the Commons data it reads; --out keeps kb/status/commons_history.json as
 #     committed, which the census and the daily stamp), and the Priority List last.
+#   the course card scores (S819): kb/_ccr_seed_recheck_dryrun.py --verdicts, then kb/_row_audit.py --latest-only
+#     --if-changed, before the Commons status that reads kb/row_audit/latest.json. The Daily CPL Dashboard writes the
+#     same two files; this job stands down while it runs (census_busy) and runs again when it completes.
 # kb/reference/cid_pattern_folds.json stays off: its builder needs Sam's 2 MB ranked CSV (--csv, required), which is
 # not committed. The MAP dashboard scrape is never run or dispatched here.
 #
@@ -283,6 +286,19 @@ jobs:
             else
               echo "::warning title=Branch reads not refreshed::kb/_outline_read_state.py --branches failed; the copy main holds stands."
               git checkout -- kb/reference/outline_reads_on_branches.json 2>/dev/null || true
+            fi
+            # The Courses and M-IDs card's scores (S819; Sam, 2026-12-16: rescore the course cards and "wire it into Refresh
+            # everything"). The seed re-check writes its per-card verdicts, then the auditor scores every card from them
+            # and the other curation receipts, before the Commons status reads kb/row_audit/latest.json. --latest-only
+            # writes no dated report (the daily build keeps those); --if-changed leaves a file alone when only its time
+            # stamp would move, so a quiet tree commits nothing. Both read committed files only. A failure warns and
+            # puts both files back as main holds them, so the card never reads new scores beside old verdicts.
+            if python3 kb/_ccr_seed_recheck_dryrun.py --verdicts >/dev/null \
+                && python3 kb/_row_audit.py --latest-only --if-changed >/dev/null; then
+              git add kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json
+            else
+              echo "::warning title=Course card scores not rebuilt::the seed re-check verdicts or the auditor failed; both files stay as main holds them."
+              git checkout -- kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json 2>/dev/null || true
             fi
             if ! python3 kb/_build_commons_data_status.py --check --quiet; then
               python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }
