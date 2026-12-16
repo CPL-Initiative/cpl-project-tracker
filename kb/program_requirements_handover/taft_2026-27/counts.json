@@ -1,0 +1,50 @@
+{
+ "blocks_parsed": 51,
+ "outcomes_in_blocks": 203,
+ "blocks_matched_to_active": 49,
+ "matched_at_80_plus": 49,
+ "blocks_no_active_match": 2,
+ "actions": {
+  "add_outcomes_to_existing_record": 41,
+  "complete_partial_outcomes": 1,
+  "keep_existing_same": 3,
+  "keep_existing_wording_differs": 1,
+  "outcomes_only_no_record_yet": 3,
+  "block_no_active_coci_program": 2
+ },
+ "active_coci": 77,
+ "with_outcomes_before": 10,
+ "gap_before": 67,
+ "newly_with_outcomes_if_loaded": 55,
+ "with_outcomes_after": 65,
+ "gap_after": 12,
+ "active_without_block": 28,
+ "first_batch": {
+  "programs_staged_for_loading": 45,
+  "outcomes_staged_for_loading": 185,
+  "newly_with_outcomes_if_loaded": 44,
+  "with_outcomes_after": 54,
+  "gap_after": 23
+ },
+ "section_certificates_ruling_dec15": {
+  "certificates_staged": 11,
+  "outcomes_staged": 51,
+  "with_existing_record": 8,
+  "outcomes_only_no_record": 3,
+  "confidence_80_plus": 11,
+  "not_staged_in_those_sections": {
+   "locally_approved_not_in_coci": [
+    "Administrative Services I: Certificate (Locally Approved Certificate)",
+    "Microsoft Office Applications: Certificate (Locally Approved)",
+    "Child Development Assistant Teacher: Certificate (Locally Approved Certificate)",
+    "Gas Tungsten Arc Welding: Certificate (Locally Approved Certificate)",
+    "Gas Metal Arc and Flux Core Arc Welding: Certificate (Locally Approved Certificate)",
+    "Welding Assistant/Helper: Certificate (Locally Approved Certificate)"
+   ],
+   "locally_approved_with_own_block": [
+    "Management - Customer Service: Certificate (Locally Approved Certificate) (block 37)"
+   ]
+  }
+ },
+ "active_without_block_not_staged": 17
+}

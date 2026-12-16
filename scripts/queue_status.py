@@ -420,6 +420,17 @@ def census_set_aside(path=CENSUS):
     return n if isinstance(n, int) and not isinstance(n, bool) else None
 
 
+def census_duplicates(path=CENSUS):
+    """Of the census's set aside, the programs flagged Duplicate in COCI (a second COCI listing of a loaded program;
+    kb/reference/count_labels.json), or None when the census names no such count."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            n = (json.load(f).get("set_aside") or {}).get("duplicate_in_coci")
+    except (OSError, ValueError):
+        return None
+    return n if isinstance(n, int) and not isinstance(n, bool) else None
+
+
 def census_tail(path=CENSUS):
     """The census's gap: the Active programs it still lists with a cause (no course list in the state's file, no page
     found), which Sam's Dec 13, 2026 re-plan sets aside from the Collect target as the tail
@@ -434,7 +445,7 @@ def census_tail(path=CENSUS):
     return n if c.get("basis") == "live" and isinstance(n, int) and not isinstance(n, bool) else None
 
 
-def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_aside=None, tail=None):
+def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_aside=None, tail=None, duplicates=None):
     """hist with day's entry set to the pair: replaced when the day is already there. gaps_noted is the census's
     collected-with-gaps count, which the Collections ETA counts as collected (Sam, 2026-11-28,
     r-eta-gaps-noted-count-collected-sam-2026-11-28)."""
@@ -446,6 +457,9 @@ def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_asi
     # The programs set aside, college to confirm, leave the Programs card's target (commons_program_records.js).
     if set_aside is not None:
         row["set_aside"] = set_aside
+    # Of set_aside, the second COCI listings: flagged Duplicate in COCI beside the bar (count_labels.json).
+    if duplicates is not None:
+        row["duplicate_in_coci"] = duplicates
     # The tail, set aside from the target and counted beside it (Sam, 2026-12-13; commons_program_records.js).
     if tail is not None:
         row["tail"] = tail
@@ -475,7 +489,7 @@ def census_headline(hist, path=CENSUS):
     if not isinstance(colleges, int):
         return None
     return add_headline(hist, at, uni, ok, colleges, gaps_noted=census_gaps_noted(path), set_aside=census_set_aside(path),
-                        tail=census_tail(path))
+                        tail=census_tail(path), duplicates=census_duplicates(path))
 
 
 def now_iso():
@@ -518,7 +532,8 @@ def main(argv=None):
         if a.headline:
             g = a.gaps_noted if a.gaps_noted is not None else census_gaps_noted()
             q["headline"] = add_headline(q.get("headline"), q["written_at"][:10], *a.headline, gaps_noted=g,
-                                         set_aside=census_set_aside(), tail=census_tail())
+                                         set_aside=census_set_aside(), tail=census_tail(),
+                                         duplicates=census_duplicates())
     if a.headline_from_census:
         h = census_headline(q.get("headline"))
         if h is None:

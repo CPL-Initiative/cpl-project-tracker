@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to use critical thinking and analysis to solve problems when working with individuals with disabilities (K- Knowledge)",
+    "Students will be able to demonstrate cultural competencies and safe practices.  (S- Skills)",
+    "Students will be able to apply and reflect on their ethics and professional practices in various settings when working with individuals with disabilities. (A-Affective)"
+   ],
    "careers": []
   },
   "blocks": [
@@ -198,5 +202,57 @@
    "The page prints no program learning outcomes. The career resources section, with links to Career Coach, Career One Stop and similar sites, is generic and names no careers for this program."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 85,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Disability Services: Associate of Science",
+   "award_heading_in_catalog": "Disability Services: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 16,
+   "docx_paragraph_index": 5553,
+   "text_file_line": 3054,
+   "block_lead_in": "After completing the Direct Support Education major, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to use critical thinking and analysis to solve problems when working with individuals with disabilities (K- Knowledge)",
+    "text_file_lines": [
+     3056
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to demonstrate cultural competencies and safe practices.  (S- Skills)",
+    "text_file_lines": [
+     3057
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to apply and reflect on their ethics and professional practices in various settings when working with individuals with disabilities. (A-Affective)",
+    "text_file_lines": [
+     3058
+    ]
+   }
+  ]
+ }
 }

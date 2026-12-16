@@ -131,7 +131,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Research online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant.",
+    "Perform Medical Assisting procedures competently, such as OSHA standards, electronic technologies, and medical records.",
+    "Achieve entry level Medical Assisting competencies, such as verbal communication, medical and surgical aseptic, and physical assessments which satisfy industry needs.",
+    "Apply State of California regulations that govern the healthcare industry for Medical Assistants.",
+    "Exhibit depth and breadth of knowledge of concepts and principles of clinical medical assisting."
+   ],
    "careers": [
     "clinical medical assistant"
    ]
@@ -261,5 +267,71 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Clinical Medical: Assisting",
+   "award_heading_in_catalog": "Clinical Medical Assisting: Certificate of Achievement",
+   "heading": "Program Learning Outcomes",
+   "block_number": 41,
+   "docx_paragraph_index": 9034,
+   "text_file_line": 4122,
+   "block_lead_in": "•\tResearch online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Research online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant.",
+    "text_file_lines": [
+     4123
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform Medical Assisting procedures competently, such as OSHA standards, electronic technologies, and medical records.",
+    "text_file_lines": [
+     4124
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Achieve entry level Medical Assisting competencies, such as verbal communication, medical and surgical aseptic, and physical assessments which satisfy industry needs.",
+    "text_file_lines": [
+     4125
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply State of California regulations that govern the healthcare industry for Medical Assistants.",
+    "text_file_lines": [
+     4126
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Exhibit depth and breadth of knowledge of concepts and principles of clinical medical assisting.",
+    "text_file_lines": [
+     4127
+    ]
+   }
+  ]
+ }
 }

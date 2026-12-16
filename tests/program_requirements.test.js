@@ -673,7 +673,7 @@ block("(8)", function () {
     /Every record carries a display build; the newest is 8292780f6cd5\./.test(byTitle["CPL figures"].textContent) &&
     /Built Oct 6/.test(byTitle["CPL figures"].textContent), byTitle["CPL figures"].textContent);
   check("(8) Sierra's card says she quotes the complete records (Sheet 95 card 2), never only the confirmed",
-    /Sierra quotes the \d[\d,]* complete records \(an active program whose record passes the machine checks\); CPL Pathways draws every record, each marked\./.test(byTitle["Sierra and CPL Pathways"].textContent)
+    /Sierra quotes the \d[\d,]* complete records \(a program active in COCI whose record passes the machine checks\); CPL Pathways draws every record, each marked\./.test(byTitle["Sierra and CPL Pathways"].textContent)
     && !/a person confirmed/.test(byTitle["Sierra and CPL Pathways"].textContent), byTitle["Sierra and CPL Pathways"].textContent);
   const partsSum = root.querySelector('details[data-sec="progress:parts"] > summary');
   check("(8) the parts section's summary counts the done ones, so it reads shut", !!partsSum && /3 of 8 done/.test(partsSum.textContent),
@@ -770,7 +770,7 @@ block("(8c)", function () {
     const big = root.querySelector(".prh-pg-hl .prh-pg-n b");
     check("(8c) the count lands, in the headline and the Every program milestone",
       !!big && big.textContent === "20,282" && /of 20,282 complete/.test(txt), txt.slice(0, 500));
-    check("(8c) COCI's active programs are read by key, every page, so complete counts only active programs",
+    check("(8c) the programs active in COCI are read by key, every page, so complete counts only programs active in COCI",
       Object.keys(M._state.progress.activeKeys || {}).length === 20282 &&
       asked.filter(function (a) { return /coci_college_programs\?select=college,control_number&status=eq\.Active/.test(a[0]); }).length === 21);
     check("(8c) a failed addenda read fails only its part", /You are here/.test(txt) &&
@@ -873,19 +873,19 @@ block("(10)", function () {
   const band = head && head.querySelector('section.prh-pg-hl[aria-label]');
   check("(10) the band sits in the view's head", !!band);
   const nums = band ? band.querySelectorAll(".prh-pg-n b") : [];
-  check("(10) the first number is COCI's active programs, at the registry's colleges",
-    nums.length === 2 && nums[0].textContent === "20,282" && /active programs at 4 colleges/.test(band.textContent) &&
+  check("(10) the first number is the programs active in COCI, at the registry's colleges",
+    nums.length === 2 && nums[0].textContent === "20,282" && /programs active in COCI at 4 colleges/.test(band.textContent) &&
     /The state's program inventory \(COCI\), one control number each/.test(band.textContent), band && band.textContent);
-  check("(10) the second counts the active programs whose record passes, at their own colleges; the unchecked active record counts too",
-    nums[1] && nums[1].textContent === "20" && /active programs harvested complete/.test(band.textContent) &&
+  check("(10) the second counts the programs active in COCI whose record passes, at their own colleges; the unchecked active record counts too",
+    nums[1] && nums[1].textContent === "20" && /programs active in COCI harvested complete/.test(band.textContent) &&
     /Read from the college's catalog and passing the machine checks: every listed course placed, none added, the units add up\. At 2 colleges\./.test(band.textContent),
     band && band.textContent);
   const bar = band && band.querySelector('.prh-pg-bar[role="img"]');
-  check("(10) the bar says its numbers in words", !!bar && bar.getAttribute("aria-label") === "20 of 20,282 active programs complete" &&
+  check("(10) the bar says its numbers in words", !!bar && bar.getAttribute("aria-label") === "20 of 20,282 programs active in COCI complete" &&
     /width:0\.1%/.test(bar.querySelector("i").getAttribute("style")), bar && bar.outerHTML);
   const within = band && band.querySelector(".prh-pg-within");
-  check("(10) beneath: every record read, and the active programs no read has reached",
-    !!within && /21 records read at 3 colleges/.test(within.textContent) && /20,262 active programs not read yet/.test(within.textContent) &&
+  check("(10) beneath: every record read, and the programs active in COCI no read has reached",
+    !!within && /21 records read at 3 colleges/.test(within.textContent) && /20,262 programs active in COCI not read yet/.test(within.textContent) &&
     !within.querySelector(".prh-pg-hlgo") && !/Up from/.test(within.textContent), within && within.textContent);
   check("(10) the facts are exported for the checkpoint's own read",
     JSON.stringify(Object.assign({}, p.M.headlineFacts(p.M.progressContext(new Date())), { since: null })) ===
@@ -924,9 +924,9 @@ block("(10)", function () {
   const hl = bad.root.querySelector(".prh-pg-hl");
   check("(10) a failed COCI read names itself in the band, with no bar and no zero",
     !!hl && /Could not be read/.test(hl.querySelector(".prh-pg-n b").textContent) &&
-    /COCI's list of active programs could not be read \(coci_college_programs gave no count\)/.test(hl.textContent) &&
+    /COCI's list of programs active in COCI could not be read \(coci_college_programs gave no count\)/.test(hl.textContent) &&
     !hl.querySelector(".prh-pg-bar") && hl.querySelectorAll(".prh-pg-n b")[1].textContent === "Could not be read" &&
-    !/\b0 active programs/.test(hl.textContent), hl && hl.textContent);
+    !/\b0 programs active in COCI/.test(hl.textContent), hl && hl.textContent);
 });
 
 // Sam, 2026-10-07: "make sure every section is collapsible and the tab has a
@@ -1966,7 +1966,7 @@ block("(23)", function () {
   const hl = p.root.querySelector(".prh-pg-hlgo");
   check("(23) the headline's complete count opens the complete records", !!hl && hl.textContent === "Open the 20 complete");
   hl.click();
-  check("(23) and lands on the List's Pass the machine checks: its rows are COCI's active programs (S574)",
+  check("(23) and lands on the List's Pass the machine checks: its rows are the programs active in COCI (S574)",
     p.M._state.view === "list" && p.M._state.ls.f === "pass");
   // A passing record on a program COCI does not list as active stays out of Pass: program_requirements_list_record_port (10).
 

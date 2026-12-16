@@ -147,10 +147,10 @@
     },
     {
       "id": "active_programs",
-      "name": "Active programs",
+      "name": "Programs active in COCI",
       "labels": [
-        "Active programs",
-        "Active programs (gap census database count)"
+        "Programs active in COCI",
+        "Programs active in COCI (gap census database count)"
       ],
       "definition": "Programs COCI lists as Active for the college, counted by control number.",
       "system": "coci",
@@ -189,7 +189,7 @@
         "Program requirements passing",
         "Passing now (gap census database count)",
         "Passing now (committed captures)",
-        "Active programs with a passing record"
+        "Programs active in COCI with a passing record"
       ],
       "definition": "Programs whose collected requirements pass the Program Requirements tab's machine checks (coverage, no invented course, units that add up).",
       "system": "cobi",
@@ -290,11 +290,11 @@
     },
     {
       "id": "courses_on_active",
-      "name": "Courses on Active programs",
+      "name": "Courses on programs active in COCI",
       "labels": [
-        "Courses on Active programs"
+        "Courses on programs active in COCI"
       ],
-      "definition": "Distinct courses COCI places on the college's Active programs.",
+      "definition": "Distinct courses COCI places on the college's programs active in COCI.",
       "system": "coci",
       "comis_element": "",
       "class": "public",
@@ -308,7 +308,7 @@
         "Student learning outcomes (SLOs) and objectives",
         "Course SLOs and objectives"
       ],
-      "definition": "Courses on Active programs whose outline of record states student learning outcomes (the list column shows SLOs and objectives together).",
+      "definition": "Courses on programs active in COCI whose outline of record states student learning outcomes (the list column shows SLOs and objectives together).",
       "system": "outlines",
       "comis_element": "",
       "class": "public",
@@ -320,7 +320,7 @@
       "labels": [
         "Course objectives"
       ],
-      "definition": "Courses on Active programs whose outline of record states objectives.",
+      "definition": "Courses on programs active in COCI whose outline of record states objectives.",
       "system": "outlines",
       "comis_element": "",
       "class": "public",
@@ -333,7 +333,7 @@
         "Program PLOs",
         "Program learning outcomes (PLOs)"
       ],
-      "definition": "Active programs whose record carries program learning outcomes from the catalog.",
+      "definition": "Programs active in COCI whose record carries program learning outcomes from the catalog.",
       "system": "catalog",
       "comis_element": "",
       "class": "public",
@@ -487,11 +487,11 @@
     },
     {
       "id": "maps_against_active",
-      "name": "Maps against Active programs",
+      "name": "Maps against programs active in COCI",
       "labels": [
-        "Against Active programs"
+        "Against programs active in COCI"
       ],
-      "definition": "How many committed maps name a program in the college's program records, beside its Active programs.",
+      "definition": "How many committed maps name a program in the college's program records, beside its programs active in COCI.",
       "system": "cobi",
       "comis_element": "",
       "class": "public",

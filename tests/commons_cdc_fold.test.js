@@ -83,7 +83,7 @@ async function open(hash, o) { const x = load(hash, o); if (o && o.breakTiles) x
     });
   });
   check("(F1) ⭐ each folded figure is commons_data.js's own tile value, on its card", !off.length, off.slice(0, 4).join("; "));
-  check("(F1) Active programs complete is drawn once, as the Programs card's own headline", !d.querySelector('[data-cdc-tile="Active programs complete"]'));
+  check("(F1) programs active in COCI complete is drawn once, as the Programs card's own headline", !d.querySelector('[data-cdc-tile="Programs active in COCI complete"]'));
   const kept = T.filter((t) => F.cdcBarTile(t)).map((t) => t.l);
   check("(F1) ⭐ the figures no card's mission fits stay in the bar", ["Confidence", "Overall completeness", "Read cost per passing program"].every((l) => kept.indexOf(l) >= 0), kept.join(" | "));
 

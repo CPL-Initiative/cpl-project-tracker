@@ -7,7 +7,7 @@
       "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
       "lines": [
         { "label": "Catalogs collected", "metric": "catalogs_collected" },
-        { "label": "Colleges with every Active program collected", "metric": "catalogs_read_in_full" },
+        { "label": "Colleges with every offered program collected", "metric": "catalogs_read_in_full" },
         { "label": "Catalogs blocked", "metric": "catalogs_blocked" },
         { "label": "Course outline source known", "metric": "outline_sources" },
         { "label": "Addendums collected", "not_measured": true },
@@ -16,7 +16,7 @@
       ]
     },
     "programs": {
-      "goal": "Every Active program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
+      "goal": "Every offered program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
       "lines": [
         { "label": "Complete or collected with a named gap", "metric": "programs_collected" },
         { "label": "Neither yet", "metric": "programs_neither" },
@@ -25,7 +25,7 @@
       ]
     },
     "courses-data": {
-      "goal": "Every course in an Active program has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
+      "goal": "Every course on a program active in COCI has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
       "lines": [
         { "label": "SLOs loaded", "metric": "slo_courses" },
         { "label": "Objectives loaded", "metric": "objective_courses" },

@@ -83,7 +83,7 @@ function restFor(byCollege, asked, hold) {
   // ── (a) ──
   const w0 = boot();
   const S = w0.CPL_PATHWAYS_TAB._collegeStatus(FIX);
-  check("(a) active programs counted from COCI", S.active === 4, S.active);
+  check("(a) programs active in COCI counted from COCI", S.active === 4, S.active);
   check("(a) complete: active and passing, never a record off the active list", S.complete === 1 && S.pct === 25, S.complete + " " + S.pct);
   check("(a) a disagreement fails courses or off-list, never units alone", S.conflicts === 2, S.conflicts);
   check("(a) the date is the newest record's load", S.updated === "2026-10-21T08:00:00Z", S.updated);
@@ -126,14 +126,14 @@ function restFor(byCollege, asked, hold) {
   await flush(); await flush(); await flush();
   const txt = line().textContent;
   check("(c) one line of three figures", (txt.match(/ · /g) || []).length === 2, txt);
-  check("(c) complete, with its count and the newest load", /^25% complete: 1 of 4 active programs, records updated 10\/21\/2026/.test(txt), txt);
+  check("(c) complete, with its count and the newest load", /^25% complete: 1 of 4 programs active in COCI, records updated 10\/21\/2026/.test(txt), txt);
   check("(c) SLOs, their source and their coverage", /4 SLOs from course outlines, for 50% of the 4 courses its programs list/.test(txt), txt);
   check("(c) the disagreements", /2 records disagree with the state's course list$/.test(txt), txt);
   const btns = [...line().querySelectorAll("button.go")];
   check("(c) each figure is a button", btns.length === 3 && btns.every((b) => b.type === "button"), btns.length);
   check("(c) the line is a polite status region", line().getAttribute("role") === "status" && line().getAttribute("aria-live") === "polite");
   check("(c) every read names the college", asked.length === 4 && asked.every((u) => /college=eq\.College%20of%20Alameda/.test(u)), asked.join("\n"));
-  check("(c) the active programs are COCI's active ones", asked.some((u) => /coci_college_programs\?.*status=eq\.Active/.test(u)));
+  check("(c) the programs active in COCI are COCI's active ones", asked.some((u) => /coci_college_programs\?.*status=eq\.Active/.test(u)));
 
   // ── (d) ──
   const nav = [], went = [];
