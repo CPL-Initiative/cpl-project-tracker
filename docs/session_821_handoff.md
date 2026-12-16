@@ -209,3 +209,38 @@ Memory rows: `m-foothill-new-only-outline-load-s821n`, `m-exhibit-reanalysis-dec
 is released at the end.
 
 Mode: single (3 programs ready to read, floor 25; no lane at 25; one outline reread due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 07:12-07:45 UTC. Collected: 106/0 rows; outline rows 106. Substantive PRs merged: 1 (#4908; #4907 ready, low-risk). Waiting on COBIx: none. Hunt rows added: 2 (3 updated).
+
+**The 08:12Z firing (12:12 AM PT, Dec 16).** One session, no worker agents. Queue lock `S821n 2026-12-16T08:12Z`. No
+session was live: the 07:12Z firing released its lock at 07:42Z and its two PRs (#4907, #4909) merged by the workflow
+at 07:53Z and 07:50Z; the 08:08Z update on #4895 was the merge workflow's own merge of `main`. The dashboard had good
+runs on Dec 16 UTC (the newest 49730893640), so none was dispatched. COBIx's newest note on issue #3358 is still
+Dec 11's.
+
+**#4895, ported and closed (the firing's one finding).** COBIx's 15 rulings rows failed `test` on every head at
+`fast`, *docs index + catalogs STALE* (`docs/catalog/reference.md`, `docs/catalog/index.json`): the file's `updated:`
+date moved and the index was not rebuilt. The merge workflow read the failed `test` as *behind main* and merged `main`
+into the branch 17 times between 05:21Z and 08:08Z, one CI run each (job 153252694918 on `6f530fce` is one). #4910
+carries the 15 rows unchanged, COBIx as the commit's author, with the two rebuilt index lines; #4895 is closed with a
+pointer and its branch `cobix/rulings-20261215` is left as it is. The workflow's cost on a failure that is the PR's
+own is a hunt row (below); `d-gate-fixes-fail-open-no-more-machinery-s794` stands, so no gate change was made.
+#4893 and #4726 stay parked drafts, as the 07:12Z firing left them.
+
+**Collection.** Programs: `python3 scripts/programs_ready_to_read.py` printed 3 ready to read (census of 2026-12-16
+07:37Z; floor 25), 30 waiting on a reader change; no capture, no paid read ($0). Outlines: the night's one full read
+was Foothill's at 07:12Z, and the queue offers no trial or index, so none ran. Steps 6 to 10 are as the 07:12Z firing
+recorded them.
+
+| Row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n` (new) | 17 freshen merges and CI runs on #4895 in three hours, each failing the same check | Sky | Dec 18 |
+| `hunt-courses-santiago-canyon-outline-host` (updated) | not rechecked, the night's read was Foothill's; the Dec 15 recheck has no recorded outcome | The CPL queue | Dec 17 |
+
+**Not worked, and where it sits.** 168 hunt rows carried a recheck date of Dec 16 or earlier at the start of this
+firing (`recheck_on` in `kb/reference/area_hunt_seeds.json`, 227 rows after it); this firing added one and moved one date.
+
+**Held and let go.** No PR subscription, check-in or artifact watch was taken. Branch:
+`claude/relaxed-pasteur-pw303o` (#4910, merged; then this section's PR). Memory row:
+`f-freshen-repeats-on-a-real-failure-4895-s821n` (receipt `kb/receipts/cpl_memory/2026-12-16_s821nb.json`). The queue
+lock is released at the end.
+
+Mode: single (3 programs ready to read, floor 25; no lane at 25; no outline read left tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 08:12-08:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#4910, the port of #4895, merged 08:33Z by the workflow). Waiting on COBIx: none. Hunt rows added: 1 (1 updated).
