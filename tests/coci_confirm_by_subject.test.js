@@ -11,8 +11,11 @@
 //       reviewer's sign-in and one stamp, inserted with resolution=ignore-duplicates on (course_id, field).
 //   (5) ⭐ a person-settled card is skipped: one the page read as saved, one a person ruled on, and one saved between
 //       the page's read and the press (the fresh read at the press).
-//   (6) ⭐ a card under a pending subject ruling is skipped, and with the rulings unread no confirm is offered.
-//   (7) Take this confirm back removes exactly the rows the press added.
+//   (6) ⭐ a card waiting on a statewide subject filing (ruled, the filing owed by COBI with a recheck date) is skipped,
+//       and with the filings owed unread no confirm is offered.
+//   (7) ⭐ Take this confirm back removes exactly the rows the press added, matched on the exact stamp: a later save of
+//       one card by the same person is never taken back.
+//  (10) ⭐ batch 1 only is the default choice; all cards under the common subject is the second; each shows its count.
 //   (8) every view has an address: the bar and its picked common subject open from the address and report it.
 //   (9) signed out, no confirm is offered; plain words, tokens only, American spelling, no internal names.
 // Run from repo root: `npm test` (or `node tests/coci_confirm_by_subject.test.js`).
@@ -44,9 +47,9 @@ const AUDIT = { rows: ["KINE M1001", "KINE M1002", "KINE M1003", "KINE M1004", "
   .map((id, i) => ({ id: id, k: "C", fts: 0.7 + i / 100, tags: TAG })).concat([{ id: "KINE M1900", k: "C", fts: 0.5, tags: TAG, nc: 1 }, { id: "WELD M1900", k: "C", fts: 0.9, tags: [] }]) };
 const UC = { generated_at: "2026-12-16", mq_disciplines: ["Kinesiology", "Welding"], rows: Object.keys(MEMBERS.members).map((id) => ({ kind: "Course", id: id, title: "Card " + id,
   disc: /^KINE/.test(id) ? "Kinesiology" : "Welding", id_system: "M-ID", locked: false, flags: {}, reviewed_by: null, reviewed_at: "" })) };
-const PENDING = [{ local_code: "KIN", common_code: "KINE", common_subject: "Kinesiology", asked_on: "2026-12-16", settled: null, cards: 1, to_confirm: 1, remint_held: null },
-  { local_code: "WELD", common_code: "WELD", common_subject: "Welding", asked_on: "2026-12-01", settled: { discipline: "Welding", at: "2026-12-02" }, cards: 5, to_confirm: 5, remint_held: null }];
-const STATUS = { rows: [{ key: "course", facts: { to_confirm: { cards: 11, pending_rulings: PENDING, batch1_ids: ["KINE M1004"] } } }] };
+const PENDING = [{ local_code: "KIN", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 1, to_confirm: 1, remint_held: null },
+  { local_code: "WELD", common_code: "WELD", common_subject: "Welding", ruled_by: "Sam", ruled_on: "2026-12-01", filing_owed_by: "COBI", recheck_on: "2026-12-03", settled: { discipline: "Welding", at: "2026-12-02" }, cards: 5, to_confirm: 5, remint_held: null }];
+const STATUS = { rows: [{ key: "course", facts: { to_confirm: { cards: 11, filings_owed: PENDING, batch1_ids: ["KINE M1004"] } } }] };
 const SESS = { email: "curator@example.org", access_token: "tok-1", refresh_token: "r" };
 
 function tab(opts) {
@@ -94,7 +97,7 @@ function tab(opts) {
       for (let i = db.length - 1; i >= 0; i--) {
         const r = db[i];
         if (r.field === fieldEq && inIds.indexOf(r.course_id) >= 0 && "eq." + r.value === q.get("value") && "eq." + r.reviewer_email === q.get("reviewer_email")
-          && r.reviewed_at >= (q.get("reviewed_at") || "").replace(/^gte\./, "")) { gone.push(r); db.splice(i, 1); }
+          && /^eq\./.test(q.get("reviewed_at") || "") && r.reviewed_at === q.get("reviewed_at").slice(3)) { gone.push(r); db.splice(i, 1); }
       }
       return ok(gone);
     }
@@ -115,23 +118,31 @@ function tab(opts) {
 }
 const bar = (t) => t.d.getElementById("cplcoci-confirm-bar");
 const subjects = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-table")[0].querySelectorAll("tbody tr")).map((tr) => tr.getAttribute("data-subject"));
-const pick = async (t, d) => { Array.from(bar(t).querySelectorAll(".ccl-confirm-pick")).find((b) => b.closest("tr").getAttribute("data-subject") === d).click(); await sleep(20); };
+/* Wait on the condition, never a fixed time (COBIx's review of #4923: a fixed sleep after a hash change failed 5 runs of 6). */
+const until = async (fn, ms) => { const end = Date.now() + (ms || 4000); for (;;) { let v = false; try { v = fn(); } catch (e) { v = false; } if (v || Date.now() > end) return !!v; await sleep(10); } };
+const said = (t) => (bar(t) && bar(t).querySelector(".ccl-confirm-said") ? txt(bar(t).querySelector(".ccl-confirm-said")) : "");
+const choose = async (t, v) => { const i = bar(t).querySelector("#ccl-confirm-scope-" + v); i.checked = true; i.dispatchEvent(new t.w.Event("change", { bubbles: true }));
+  await until(() => { const x = bar(t).querySelector("#ccl-confirm-scope-" + v); return x && x.checked && x !== i; }); };
+const choices = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-choice")).map((l) => (l.querySelector("input").checked ? "[x] " : "[ ] ") + txt(l).trim());
+const pick = async (t, d) => { Array.from(bar(t).querySelectorAll(".ccl-confirm-pick")).find((b) => b.closest("tr").getAttribute("data-subject") === d).click(); await until(() => bar(t).querySelector("tr.on") && bar(t).querySelector("tr.on").getAttribute("data-subject") === d && bar(t).querySelector(".ccl-confirm-cards")
+  && !(bar(t).querySelector(".ccl-confirm-why") && /^Reading/.test(txt(bar(t).querySelector(".ccl-confirm-why"))))); };
 const go = (t) => bar(t) && bar(t).querySelector(".ccl-confirm-go");
 const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbody tr")).map((tr) => tr.getAttribute("data-card") + ":" + tr.getAttribute("data-state"));
 
 (async () => {
   const t = tab();
-  await sleep(80);
+  await until(() => { const n = t.d.querySelector(".ccl-confirm-note"); return n && /batch 1/.test(txt(n)) && /not in today's reference/.test(txt(n)); });
   const note = t.d.querySelector(".ccl-confirm-note");
   check("(1) ⭐ the job says how many cards wait under how many common subjects", note && note.getAttribute("data-confirm-cards") === "11" && note.getAttribute("data-confirm-subjects") === "2"
     && /Disciplines to confirm: these 11 common courses carry a common subject no seed, check or person has confirmed, under 2 common subjects\./.test(txt(note)), txt(note));
-  check("(1) batch 1 and the pending ruling are named, the ruling labeled local subject to common subject", /1 is in batch 1 of the content remint, listed first\./.test(txt(note))
-    && /1 waits on a pending subject ruling \(local subject KIN to common subject KINE Kinesiology\)/.test(txt(note)), txt(note));
+  check("(1) ⭐ batch 1 and the filing owed are named: the ruling is made, the statewide filing has an owner and a recheck date", /1 is in batch 1 of the content remint, listed first\./.test(txt(note))
+    && /1 waits on a statewide subject filing \(local subject KIN to common subject KINE Kinesiology, ruled 2026-12-16; the statewide filing is owed by COBI, recheck 2026-12-18\)/.test(txt(note))
+    && !/pending subject ruling/.test(txt(note)), txt(note));
   check("(1) nothing drops silently: the card the reference no longer holds is counted and said", /1 more is not in today's reference/.test(txt(note)), txt(note));
   check("(1) the bar is closed until its control is pressed", !bar(t) && !!t.d.querySelector(".ccl-confirm-open") && t.address() === "coci-lookup/list/seedless", t.address());
   check("a card a flag keeps out of the counts is not counted", !/12 common courses/.test(txt(note)));
 
-  t.d.querySelector(".ccl-confirm-open").click(); await sleep(40);
+  t.d.querySelector(".ccl-confirm-open").click(); await until(() => bar(t) && bar(t).querySelector(".ccl-confirm-table tbody tr"));
   check("(8) ⭐ the control opens the bar under the List, at its own address", !!bar(t) && t.w.location.hash === "#coci-lookup/list/seedless/confirm" && t.address() === "coci-lookup/list/seedless/confirm"
     && bar(t).previousElementSibling && bar(t).previousElementSibling.id === "cplcoci-list-mount" && t.d.activeElement === t.d.getElementById("ccl-confirm-h"), t.w.location.hash);
   check("(2) ⭐ batch 1 ranks first: Kinesiology (5 cards, 1 in batch 1) leads Welding (5 cards, none), and the card in batch 1 leads its list", subjects(t).join("|") === "Kinesiology|Welding", subjects(t).join("|"));
@@ -141,14 +152,18 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
   await pick(t, "Kinesiology");
   check("(8) the picked common subject is in the address", t.w.location.hash === "#coci-lookup/list/seedless/confirm/Kinesiology" && t.address() === "coci-lookup/list/seedless/confirm/Kinesiology", t.w.location.hash);
   check("(3) ⭐ every card is listed with its state before the confirm", cards(t).join("|") === "KINE M1004:confirm|KINE M1001:confirm|KINE M1002:pending|KINE M1003:saved|KINE M1005:saved", cards(t).join("|"));
-  check("(3) ⭐ the filled button names the common subject and the count", go(t) && txt(go(t)) === "Confirm KINE Kinesiology for these 2 cards", txt(go(t)));
+  await until(() => go(t));
+  check("(10) ⭐ batch 1 only is the default choice, and each choice shows its count before the press", choices(t).join("|") === "[x] Batch 1 of the content remint only: 1 card|[ ] All cards under this common subject: 2 cards"
+    && txt(go(t)) === "Confirm KINE Kinesiology for this 1 batch 1 card" && go(t).getAttribute("data-confirm-scope") === "batch", choices(t).join("|") + " / " + (go(t) && txt(go(t))));
+  await choose(t, "all");
+  check("(3) ⭐ the filled button names the common subject and the count", go(t) && txt(go(t)) === "Confirm KINE Kinesiology for these 2 cards" && go(t).getAttribute("data-confirm-scope") === "all", txt(go(t)));
   const sum = bar(t).querySelector("[data-confirm-now]");
   check("(3) the summary counts each state and says why a card waits", sum.getAttribute("data-confirm-now") === "2" && sum.getAttribute("data-confirm-pending") === "1" && sum.getAttribute("data-confirm-saved") === "2"
-    && /1 waits on a pending subject ruling and is left out \(1 under local subject KIN\)/.test(txt(sum)) && /2 already hold a person's save or ruling and stay as saved/.test(txt(sum)), txt(sum));
+    && /1 waits on a statewide subject filing and is left out \(1 under local subject KIN, ruled 2026-12-16; the statewide filing is owed by COBI, recheck 2026-12-18\)/.test(txt(sum)) && /2 already hold a person's save or ruling and stay as saved/.test(txt(sum)), txt(sum));
   check("each card carries its score as a number of 100", /7[0-9] of 100|confidence 7[0-9] of 100/.test(bar(t).querySelector('.ccl-confirm-cards tr[data-card="KINE M1001"]').innerHTML + txt(bar(t).querySelector('.ccl-confirm-cards tr[data-card="KINE M1001"]'))));
   check("nothing is written before the press", t.writes.length === 0);
 
-  go(t).click(); await sleep(60);
+  go(t).click(); await until(() => /Confirmed|Nothing|did not land/.test(said(t)));
   const post = t.writes.filter((x) => x.method === "POST");
   const rows = post.length ? post[0].body : [];
   check("(4) ⭐ one press, one insert, one receipt a card", post.length === 1 && rows.length === 2 && rows.map((r) => r.course_id).sort().join("|") === "KINE M1001|KINE M1004", JSON.stringify(rows));
@@ -159,57 +174,79 @@ const cards = (t) => Array.from(bar(t).querySelectorAll(".ccl-confirm-cards tbod
     && /resolution=ignore-duplicates/.test(post[0].headers.Prefer) && /return=representation/.test(post[0].headers.Prefer) && post[0].headers.Authorization === "Bearer tok-1");
   check("(5) ⭐ a person-settled card is skipped: the earlier save and the ruled card are in no write", !rows.some((r) => r.course_id === "KINE M1003" || r.course_id === "KINE M1005")
     && t.db.find((r) => r.course_id === "KINE M1003").reviewer_email === "other@example.org");
-  check("(6) ⭐ the card under a pending subject ruling is skipped", !rows.some((r) => r.course_id === "KINE M1002") && !t.db.some((r) => r.course_id === "KINE M1002"));
+  check("(6) ⭐ the card waiting on a statewide subject filing is skipped", !rows.some((r) => r.course_id === "KINE M1002") && !t.db.some((r) => r.course_id === "KINE M1002"));
   check("(5) the press reads the cards' rows first, with the reviewer's token", t.reads.some((r) => /course_id=in\./.test(r.url) && /field=eq\.discipline/.test(r.url) && r.auth === "Bearer tok-1"));
-  const said = txt(bar(t).querySelector(".ccl-confirm-said"));
-  check("the page says what landed, with the stamp that names the rows", /Confirmed common subject KINE Kinesiology on 2 cards, one saved row each, under your sign-in \(stamp \d{4}-\d\d-\d\dT[^)]+\)/.test(said) && /credits each in full/.test(said), said);
+  const told = said(t);
+  check("the page says what landed, with the stamp that names the rows", /Confirmed common subject KINE Kinesiology on 2 cards, one saved row each, under your sign-in \(stamp \d{4}-\d\d-\d\dT[^)]+\)/.test(told) && /credits each in full/.test(told), told);
   check("the confirmed cards now read as saved, and no confirm is left to offer", cards(t).filter((c) => /:confirm$/.test(c)).length === 0 && !go(t), cards(t).join("|"));
 
-  /* (7) Take this confirm back. */
-  bar(t).querySelector(".ccl-confirm-undo").click(); await sleep(60);
+  /* (7) Take this confirm back. The same person saved KINE M1001 again, alone, after the press: that later save has its
+     own stamp and is never taken back (COBIx's review of #4923: the delete matched reviewed_at=gte., a range). */
+  const pressed = rows[0].reviewed_at;
+  t.db.find((r) => r.course_id === "KINE M1001").reviewed_at = "2099-01-01T00:00:00.000Z";
+  bar(t).querySelector(".ccl-confirm-undo").click(); await until(() => /Taken back|not taken back|stands/.test(said(t)));
   const del = t.writes.filter((x) => x.method === "DELETE");
-  check("(7) ⭐ Take this confirm back removes exactly the rows the press added", del.length === 1 && /reviewer_email=eq\.curator%40example\.org/.test(del[0].url) && /value=eq\.Kinesiology/.test(del[0].url)
-    && /reviewed_at=gte\./.test(del[0].url) && !t.db.some((r) => r.reviewer_email === SESS.email) && t.db.length === 2, del.map((x) => x.url).join(" "));
-  check("(7) and the cards wait again", cards(t).filter((c) => /:confirm$/.test(c)).length === 2 && /Taken back: 2 saved rows/.test(txt(bar(t).querySelector(".ccl-confirm-said"))), txt(bar(t).querySelector(".ccl-confirm-said")));
+  check("(7) ⭐ Take this confirm back matches the press's exact stamp, the reviewer's own rows and the value", del.length === 1 && /reviewer_email=eq\.curator%40example\.org/.test(del[0].url) && /value=eq\.Kinesiology/.test(del[0].url)
+    && del[0].url.indexOf("reviewed_at=eq." + encodeURIComponent(pressed)) > 0 && !/reviewed_at=(gte|gt|lte|lt)\./.test(del[0].url), del.map((x) => x.url).join(" "));
+  check("(7) ⭐ a later save of one card by the same person is never taken back", !t.db.some((r) => r.course_id === "KINE M1004") && !!t.db.find((r) => r.course_id === "KINE M1001" && r.reviewer_email === SESS.email) && t.db.length === 3,
+    JSON.stringify(t.db.map((r) => r.course_id)));
+  check("(7) the page says what was removed and what still stands, and the card taken back waits again", /Taken back: 1 saved row/.test(said(t)) && /1 row was not removed \(changed since this page saved them\) and still stands/.test(said(t))
+    && cards(t).filter((c) => /:confirm$/.test(c)).join("|") === "KINE M1004:confirm", said(t) + " / " + cards(t).join("|"));
+
+  /* (10) A fresh pick goes back to batch 1 only, and its press writes the batch 1 cards alone. */
+  await pick(t, "Welding");
+  await until(() => bar(t).querySelector(".ccl-confirm-scope"));
+  check("(10) ⭐ with no batch 1 card under the common subject, the default offers nothing to press; all cards is the second choice", choices(t).join("|") === "[x] Batch 1 of the content remint only: 0 cards|[ ] All cards under this common subject: 5 cards"
+    && !go(t) && /No batch 1 card here is ready to confirm/.test(txt(bar(t).querySelector(".ccl-confirm-none"))), choices(t).join("|"));
+  await pick(t, "Kinesiology");
+  await until(() => go(t));
+  check("(10) a fresh pick is batch 1 only again", choices(t)[0] === "[x] Batch 1 of the content remint only: 1 card" && txt(go(t)) === "Confirm KINE Kinesiology for this 1 batch 1 card", choices(t).join("|"));
+  const before = t.writes.filter((x) => x.method === "POST").length;
+  go(t).click(); await until(() => /Confirmed|Nothing|did not land/.test(said(t)));
+  const postB = t.writes.filter((x) => x.method === "POST")[before];
+  check("(10) ⭐ the default press writes the batch 1 card alone", postB && postB.body.length === 1 && postB.body[0].course_id === "KINE M1004" && /on 1 card,/.test(said(t)), postB && JSON.stringify(postB.body));
 
   /* (5) A card saved between the page's read and the press. */
   await pick(t, "Welding");
-  check("Welding offers its five cards", txt(go(t)) === "Confirm WELD Welding for these 5 cards", txt(go(t)));
+  await until(() => bar(t).querySelector(".ccl-confirm-scope")); await choose(t, "all");
+  check("Welding offers its five cards under the second choice", txt(go(t)) === "Confirm WELD Welding for these 5 cards", txt(go(t)));
   t.db.push({ course_id: "WELD M1110", field: "discipline", value: "Manufacturing Technology", reviewer_email: "other@example.org", reviewed_at: "2026-12-16T18:00:00+00:00" });
-  go(t).click(); await sleep(60);
-  const post2 = t.writes.filter((x) => x.method === "POST")[1];
+  const n2 = t.writes.filter((x) => x.method === "POST").length;
+  go(t).click(); await until(() => /Confirmed common subject WELD/.test(said(t)));
+  const post2 = t.writes.filter((x) => x.method === "POST")[n2];
   check("(5) ⭐ a card a person saved since the page read it is skipped at the press, and its save stands", post2 && post2.body.length === 4 && !post2.body.some((r) => r.course_id === "WELD M1110")
     && t.db.find((r) => r.course_id === "WELD M1110").value === "Manufacturing Technology", post2 && JSON.stringify(post2.body.map((r) => r.course_id)));
   check("(5) and the page says so", /on 4 cards/.test(txt(bar(t).querySelector(".ccl-confirm-said"))) && /1 card already held a saved common subject and stayed as saved/.test(txt(bar(t).querySelector(".ccl-confirm-said"))), txt(bar(t).querySelector(".ccl-confirm-said")));
 
   /* Close: the address goes back, focus returns to the control. */
-  bar(t).querySelector(".ccl-confirm-close").click(); await sleep(20);
+  bar(t).querySelector(".ccl-confirm-close").click(); await until(() => !bar(t));
   check("(8) Close removes the bar and puts the address back", !bar(t) && t.w.location.hash === "#coci-lookup/list/seedless" && t.d.activeElement === t.d.querySelector(".ccl-confirm-open"));
 
   /* (8) An arrival at the bar's address. */
   const a = tab({ hash: "#coci-lookup/list/seedless/confirm/Welding" });
-  await sleep(100);
-  check("(8) ⭐ #coci-lookup/list/seedless/confirm/Welding opens the bar on Welding", !!bar(a) && bar(a).querySelector("tr.on").getAttribute("data-subject") === "Welding" && txt(go(a)) === "Confirm WELD Welding for these 5 cards"
+  await until(() => bar(a) && bar(a).querySelector(".ccl-confirm-scope"));
+  check("(8) ⭐ #coci-lookup/list/seedless/confirm/Welding opens the bar on Welding", !!bar(a) && bar(a).querySelector("tr.on").getAttribute("data-subject") === "Welding" && choices(a)[1] === "[ ] All cards under this common subject: 5 cards"
     && a.address() === "coci-lookup/list/seedless/confirm/Welding", bar(a) ? txt(bar(a)).slice(0, 200) : "no bar");
   a.w.dispatchEvent(new a.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   a.w.location.hash = "#coci-lookup";
-  a.w.dispatchEvent(new a.w.CustomEvent("cpl-tab-activated", { detail: { tab: "coci-lookup" } })); await sleep(60);
-  check("(8) a new visit remembers neither the bar nor the pick", !bar(a) && a.w.CPL_COCI_LOOKUP_TAB._confirm.open === false && a.w.CPL_COCI_LOOKUP_TAB._confirm.pick === "");
+  a.w.dispatchEvent(new a.w.CustomEvent("cpl-tab-activated", { detail: { tab: "coci-lookup" } }));
+  await until(() => !bar(a) && a.w.CPL_COCI_LOOKUP_TAB._confirm.open === false && a.w.CPL_COCI_LOOKUP_TAB._confirm.pick === "");
+  check("(8) a new visit remembers neither the bar, the pick nor the choice of cards", !bar(a) && a.w.CPL_COCI_LOOKUP_TAB._confirm.open === false && a.w.CPL_COCI_LOOKUP_TAB._confirm.pick === "" && a.w.CPL_COCI_LOOKUP_TAB._confirm.scope === "batch");
 
   /* (9) Signed out: the lists read, no confirm. */
   const out = tab({ hash: "#coci-lookup/list/seedless/confirm/Welding", signedOut: true });
-  await sleep(100);
+  await until(() => bar(out) && cards(out).length === 5 && bar(out).querySelector(".ccl-confirm-why"));
   check("(9) ⭐ signed out, the cards are listed and no confirm is offered", !!bar(out) && cards(out).length === 5 && !go(out) && /Sign in as a reviewer to confirm/.test(txt(bar(out).querySelector(".ccl-confirm-why"))) && out.writes.length === 0);
 
-  /* (6) The status file without the pending rulings: fail closed. */
+  /* (6) The status file without the filings owed: fail closed. */
   const ns = tab({ hash: "#coci-lookup/list/seedless/confirm/Kinesiology", noStatus: true });
-  await sleep(100);
-  check("(6) ⭐ with the pending subject rulings unread, no confirm is offered", !!bar(ns) && !go(ns) && /pending subject rulings could not be read/.test(txt(bar(ns).querySelector(".ccl-confirm-why"))), bar(ns) ? txt(bar(ns)).slice(-300) : "no bar");
+  await until(() => bar(ns) && bar(ns).querySelector(".ccl-confirm-why") && /could not be read/.test(txt(bar(ns).querySelector(".ccl-confirm-why"))));
+  check("(6) ⭐ with the statewide subject filings owed unread, no confirm is offered", !!bar(ns) && !go(ns) && /statewide subject filings owed could not be read/.test(txt(bar(ns).querySelector(".ccl-confirm-why"))), bar(ns) ? txt(bar(ns)).slice(-300) : "no bar");
 
   /* A refused write says so and changes nothing on the page. */
   const deny = tab({ hash: "#coci-lookup/list/seedless/confirm/Welding", denyWrite: true });
-  await sleep(100);
-  go(deny).click(); await sleep(60);
+  await until(() => bar(deny) && bar(deny).querySelector(".ccl-confirm-scope")); await choose(deny, "all");
+  go(deny).click(); await until(() => /Nothing was saved|Confirmed/.test(said(deny)));
   check("a refused save says nothing was saved, and the cards still wait", /Nothing was saved\./.test(txt(bar(deny).querySelector(".ccl-confirm-said"))) && /The save stopped part way \(the service answered 403/.test(txt(bar(deny).querySelector(".ccl-confirm-said")))
     && cards(deny).filter((c) => /:confirm$/.test(c)).length === 5 && !bar(deny).querySelector(".ccl-confirm-undo"), txt(bar(deny).querySelector(".ccl-confirm-said")));
 

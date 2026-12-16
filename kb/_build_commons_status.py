@@ -385,8 +385,8 @@ def row_course(root):
     dn = doubt["n"] or {}
     # Disciplines to confirm (Sam, 2026-12-16: "no priority item asks Sam for it, because the 'Discipline in doubt' job
     # only fires off kb/ccr_doubt.json, which is empty"): the cards carrying the auditor's seed-untouched tag, by the
-    # common subject each carries, batch 1 first, with the pending subject rulings (kb/_disciplines_to_confirm.py).
-    # The Priority List's Disciplines to confirm and Pending subject rulings jobs read it; null when it cannot be built.
+    # common subject each carries, batch 1 first, with the subject rulings whose statewide filing is owed (kb/_disciplines_to_confirm.py).
+    # The Priority List's Disciplines to confirm and statewide filing owed jobs read it; null when it cannot be built.
     def to_confirm():
         import _disciplines_to_confirm
         return _disciplines_to_confirm.build(root)

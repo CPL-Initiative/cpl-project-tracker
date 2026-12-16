@@ -15,11 +15,12 @@ BATCH 1 FIRST. The content remint's first batch is kb/status/remint_evidence.jso
 not in the tree, no card is marked batch 1 and `batch_source` is null; the ranking turns on by itself once the file
 lands. Common subjects sort by their batch-1 cards, then by their cards; a card's batch never comes from a typed list.
 
-PENDING SUBJECT RULINGS. kb/reference/pending_subject_rulings.json names the local subject codes a person has been
-asked to rule on (KIN to KINE, ART to ARTS). A ruling is settled once kb/status/subject_decisions.json carries a
-person's statewide filing for the local code. While it is pending, each card holding a local course under that code
-is counted as `pending` in its common subject, and the confirm action on the Courses List leaves it out. The held
-remint groups a ruling holds are counted from the newest kb/content_remint_out/<date>/plan.json when one is in the tree.
+STATEWIDE FILINGS OWED. kb/reference/subject_filings_owed.json names the local subject codes a person has ruled on
+whose statewide filing is still owed (KIN to KINE, ART to ARTS: Sam, 2026-12-16), with who owes the filing and the
+date to recheck. A row is settled once kb/status/subject_decisions.json carries the statewide filing for the local
+code. Until then each card holding a local course under that code is counted as `pending` in its common subject, and
+the confirm action on the Courses List leaves it out, naming the owner and the recheck date. The remint groups a
+filing holds are counted from the newest kb/content_remint_out/<date>/plan.json when one is in the tree.
 
 Read by kb/_build_commons_status.py (the Courses row's facts.to_confirm), which main builds; this module writes no file.
 
@@ -43,7 +44,7 @@ MEMBERS = "kb/coci_minted_memberships.json"
 LISTED = "unified_courses_members.js"
 CODES = "kb/discipline_canonical_subj4.json"
 BATCH = "kb/status/remint_evidence.json"
-PENDING = "kb/reference/pending_subject_rulings.json"
+OWED = "kb/reference/subject_filings_owed.json"
 DECISIONS = "kb/status/subject_decisions.json"
 REMINT_PLANS = "kb/content_remint_out/*/plan.json"
 LIST = "#coci-lookup/list/seedless"
@@ -85,9 +86,10 @@ def batch_ids(root):
     return set(mids), BATCH
 
 
-def pending_rulings(root):
-    """The rulings asked for and not yet made: [{local_code, common_code, common_subject, asked_on}], settled left out."""
-    doc = _maybe(root, PENDING) or {}
+def filings_owed(root):
+    """The rulings a person made whose statewide filing is owed: [{local_code, common_code, common_subject, ruled_by,
+    ruled_on, filing_owed_by, recheck_on, settled}]; settled once the statewide filing for the local code is on file."""
+    doc = _maybe(root, OWED) or {}
     dec = _maybe(root, DECISIONS) or {}
     filed = {local_subject(x.get("code")): x for x in dec.get("statewide") or [] if x.get("discipline")}
     out = []
@@ -97,7 +99,8 @@ def pending_rulings(root):
             continue
         f = filed.get(code)
         out.append({"local_code": code, "common_code": r.get("common_code"), "common_subject": r.get("common_subject"),
-                    "asked_on": r.get("asked_on"),
+                    "ruled_by": r.get("ruled_by"), "ruled_on": r.get("ruled_on"),
+                    "filing_owed_by": r.get("filing_owed_by"), "recheck_on": r.get("recheck_on"),
                     "settled": {"discipline": f.get("discipline"), "at": str(f.get("at") or "")[:10]} if f else None})
     return out
 
@@ -141,7 +144,7 @@ def build(root=ROOT):
         if TAG in (r.get("tags") or []):
             tagged.add(i)
     batch, batch_source = batch_ids(root)
-    rulings = pending_rulings(root)
+    rulings = filings_owed(root)
     open_codes = {r["local_code"] for r in rulings if not r["settled"]}
 
     def codes_of(i):
@@ -189,10 +192,10 @@ def build(root=ROOT):
         "pending": sum(r["pending"] for r in rows),
         "open": LIST,
         "by_discipline": rows,
-        "pending_rulings": pend,
+        "filings_owed": pend,
         "remint_held": len(held_ids) if held_ids is not None else None,
         "remint_held_source": held_source,
-        "sources": [AUDIT, COURSES, MEMBERS, LISTED, CODES, PENDING, DECISIONS] + ([batch_source] if batch_source else [])
+        "sources": [AUDIT, COURSES, MEMBERS, LISTED, CODES, OWED, DECISIONS] + ([batch_source] if batch_source else [])
                    + ([held_source] if held_source else []),
     }
 
@@ -204,12 +207,12 @@ def main():
         sys.stdout.write("\n")
         return 0
     print("%d cards to confirm under %d common subjects; batch 1: %s of %s (%s); %d would reach ready on a confirm; "
-          "%d wait on a pending subject ruling" % (doc["cards"], doc["disciplines"], doc["batch1"], doc["batch1_of"],
+          "%d wait on a statewide subject filing" % (doc["cards"], doc["disciplines"], doc["batch1"], doc["batch1_of"],
                                                      doc["batch_source"] or "no batch file in the tree",
                                                      doc["lifts_to_ready"], doc["pending"]))
-    for r in doc["pending_rulings"]:
+    for r in doc["filings_owed"]:
         print("  %s to %s %s: %s; %d cards hold a course under it, %d of them to confirm; held remint groups: %s of %s"
-              % (r["local_code"], r["common_code"], r["common_subject"], "settled" if r["settled"] else "pending",
+              % (r["local_code"], r["common_code"], r["common_subject"], "settled" if r["settled"] else "ruled by %s %s, filing owed by %s, recheck %s" % (r["ruled_by"], r["ruled_on"], r["filing_owed_by"], r["recheck_on"]),
                  r["cards"], r["to_confirm"], r["remint_held"], doc["remint_held"]))
     for r in doc["by_discipline"][:10]:
         print("  %-6s %-36s %5d cards, %3d in batch 1, %3d pending" % (r["code"] or "", r["discipline"], r["cards"], r["batch1"], r["pending"]))

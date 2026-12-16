@@ -35,7 +35,7 @@ umbrella has several
 
 ## Status
 
-**IN REVIEW (S819; Sam, 2026-12-16): two pending subject rulings on the Priority List.** `kb/reference/pending_subject_rulings.json` lists local subject KIN to common subject KINE Kinesiology and local subject ART to common subject ARTS Art; `kb/_disciplines_to_confirm.py` counts the cards and held remint groups under each, and a statewide filing for the local code in `kb/status/subject_decisions.json` settles one. While a ruling is pending its cards are held out of the bulk discipline confirm. State: [`commons`](commons.md).
+**IN REVIEW (#4923, S819): two subject rulings made, statewide filing owed.** Sam ruled yes on local subject KIN to common subject KINE Kinesiology and local subject ART to common subject ARTS Art (2026-12-16, 7:19 AM PT, relayed by COBIx on #4923). `kb/reference/subject_filings_owed.json` records both with the filing owed by COBI and recheck 2026-12-18; `kb/_disciplines_to_confirm.py` counts the cards and held remint groups under each, and the statewide filing for the local code in `kb/status/subject_decisions.json` settles a row. Until then its cards are held out of the bulk discipline confirm, and the Priority List shows the pair under *COBI is working on*. **NEXT:** file the two statewide decisions. State: [`commons`](commons.md).
 
 **LIVE (#3726, S717; merged 2026-11-23): a Common SUBJ for every MQ discipline.** The reference was seeded from the
 M-IDs' disciplines, so 95 of the handbook's disciplines had no code and the statewide calls could pick only an

@@ -692,10 +692,12 @@ check("to confirm: common subjects rank by their batch-1 cards, then by their ca
 check("to confirm: with no batch file in the tree no card is called batch 1, and with one the count is its own",
       (_tc.get("batch_source") is None and _tc.get("batch1") is None and _tc.get("batch1_ids") is None) if not os.path.exists(os.path.join(ROOT, DC.BATCH))
       else (_tc.get("batch_source") == DC.BATCH and _tc.get("batch1") == len(_tc.get("batch1_ids") or [])))
-check("to confirm: KIN to KINE and ART to ARTS are the pending subject rulings, each with its cards counted from the data",
-      [(r["local_code"], r["common_code"], r["common_subject"]) for r in _tc.get("pending_rulings") or []][:2] == [("KIN", "KINE", "Kinesiology"), ("ART", "ARTS", "Art")]
-      and all(isinstance(r["cards"], int) and r["cards"] >= r["to_confirm"] >= 0 for r in _tc["pending_rulings"]), _tc.get("pending_rulings"))
-check("to confirm: its sources are named on the row", all(x in _crow["sources"] for x in (DC.COURSES, DC.PENDING, DC.DECISIONS)))
+check("to confirm: KIN to KINE and ART to ARTS are rulings made with the statewide filing owed, each with its owner, its recheck date and its cards counted from the data",
+      [(r["local_code"], r["common_code"], r["common_subject"]) for r in _tc.get("filings_owed") or []][:2] == [("KIN", "KINE", "Kinesiology"), ("ART", "ARTS", "Art")]
+      and all(isinstance(r["cards"], int) and r["cards"] >= r["to_confirm"] >= 0 for r in _tc["filings_owed"])
+      and all(r["ruled_by"] == "Sam" and r["ruled_on"] == "2026-12-16" and r["filing_owed_by"] == "COBI" and re.match(r"\d{4}-\d\d-\d\d$", r["recheck_on"] or "")
+              for r in _tc["filings_owed"][:2]), _tc.get("filings_owed"))
+check("to confirm: its sources are named on the row", all(x in _crow["sources"] for x in (DC.COURSES, DC.OWED, DC.DECISIONS)))
 check("to confirm: TOP never decides a common subject: the module reads no TOP field",
       not re.search(r"top_code|top_discipline|\[\"p\"\]|\.get\(\"top", open(os.path.join(ROOT, "kb", "_disciplines_to_confirm.py"), encoding="utf-8").read()))
 check("to confirm: a local subject code is its leading letters", DC.local_subject("kin 101a") == "KIN" and DC.local_subject("ART") == "ART" and DC.local_subject(None) == "")
@@ -722,8 +724,9 @@ def _confirm_fixture(batch=True, filed=None, plan=True):
                                                            "ENGL M1": [{"subject": "KIN"}]}})
     w("unified_courses_members.js", {"members": {"KINE M1": [{"n": "KIN 12"}], "ARTS M3": [{"n": "ARTH 1"}]}}, js="window.CPL_UC_MEMBERS = ")
     w("kb/discipline_canonical_subj4.json", {"disciplines": {"Art": {"canonical_subj4": "ARTS"}, "Business": {"canonical_subj4": "BUSI"}, "Kinesiology": {"canonical_subj4": "KINE"}}})
-    w("kb/reference/pending_subject_rulings.json", {"rulings": [{"local_code": "KIN", "common_code": "KINE", "common_subject": "Kinesiology", "asked_on": "2026-12-16"},
-                                                               {"local_code": "ART", "common_code": "ARTS", "common_subject": "Art", "asked_on": "2026-12-16"}]})
+    _owed = {"ruled_by": "Sam", "ruled_on": "2026-12-16", "filing_owed_by": "COBI", "recheck_on": "2026-12-18"}
+    w("kb/reference/subject_filings_owed.json", {"rulings": [dict(_owed, local_code="KIN", common_code="KINE", common_subject="Kinesiology"),
+                                                             dict(_owed, local_code="ART", common_code="ARTS", common_subject="Art")]})
     w("kb/status/subject_decisions.json", {"statewide": filed or []})
     if batch:
         w("kb/status/remint_evidence.json", {"mids": {"BUSI M1": {}, "ENGL M1": {}, "KINE M9": {}}})
@@ -740,20 +743,21 @@ check("to confirm (fixture): batch 1 ranks first: Business (1 in batch 1) leads 
       [r["discipline"] for r in _fx["by_discipline"]] == ["Business", "Art", "Kinesiology"] and _fx["by_discipline"][0]["first"] == "BUSI M1"
       and _fx["batch1"] == 1 and _fx["batch1_ids"] == ["BUSI M1"] and _fx["batch1_of"] == 2 and _fx["batch_source"] == DC.BATCH, _fx["by_discipline"])
 check("to confirm (fixture): each row carries its common subject code", [r["code"] for r in _fx["by_discipline"]] == ["BUSI", "ARTS", "KINE"])
-check("to confirm (fixture): a card holding a course under a pending local subject code waits: ART by its membership, KIN by today's List; ARTH and ARTS are other codes",
+check("to confirm (fixture): a card holding a course under a local subject code whose statewide filing is owed waits: ART by its membership, KIN by today's List; ARTH and ARTS are other codes",
       {r["discipline"]: r["pending"] for r in _fx["by_discipline"]} == {"Business": 0, "Art": 1, "Kinesiology": 1} and _fx["pending"] == 2)
 check("to confirm (fixture): a confirm lifts a card by the auditor's own weight, counted only where it crosses ready",
       _fx["lift"] == 0.21 and _fx["lifts_to_ready"] == 4, (_fx["lift"], _fx["lifts_to_ready"]))
 check("to confirm (fixture): each ruling counts its cards and, from the newest remint plan, the held groups it holds",
-      [(r["local_code"], r["cards"], r["to_confirm"], r["remint_held"]) for r in _fx["pending_rulings"]] == [("KIN", 2, 1, 2), ("ART", 1, 1, 1)]
-      and _fx["remint_held"] == 4 and _fx["remint_held_source"] == "kb/content_remint_out/2026-12-16/plan.json", _fx["pending_rulings"])
+      [(r["local_code"], r["cards"], r["to_confirm"], r["remint_held"]) for r in _fx["filings_owed"]] == [("KIN", 2, 1, 2), ("ART", 1, 1, 1)]
+      and all(r["filing_owed_by"] == "COBI" and r["recheck_on"] == "2026-12-18" and r["ruled_on"] == "2026-12-16" for r in _fx["filings_owed"])
+      and _fx["remint_held"] == 4 and _fx["remint_held_source"] == "kb/content_remint_out/2026-12-16/plan.json", _fx["filings_owed"])
 _nb = DC.build(_confirm_fixture(batch=False, plan=False))
 check("to confirm (fixture): without the batch file or a plan nothing is ranked as batch 1 and no held group is claimed",
       _nb["batch1"] is None and _nb["batch1_ids"] is None and _nb["batch_source"] is None and _nb["remint_held"] is None
-      and all(r["remint_held"] is None for r in _nb["pending_rulings"]) and [r["discipline"] for r in _nb["by_discipline"]] == ["Art", "Business", "Kinesiology"])
+      and all(r["remint_held"] is None for r in _nb["filings_owed"]) and [r["discipline"] for r in _nb["by_discipline"]] == ["Art", "Business", "Kinesiology"])
 _st = DC.build(_confirm_fixture(filed=[{"code": "KIN", "discipline": "Kinesiology", "at": "2026-12-17T10:00:00"}]))
-check("to confirm (fixture): a person's statewide filing settles its ruling, and its cards stop waiting",
-      [(r["local_code"], bool(r["settled"])) for r in _st["pending_rulings"]] == [("KIN", True), ("ART", False)]
+check("to confirm (fixture): the statewide filing settles its row, and its cards stop waiting",
+      [(r["local_code"], bool(r["settled"])) for r in _st["filings_owed"]] == [("KIN", True), ("ART", False)]
       and {r["discipline"]: r["pending"] for r in _st["by_discipline"]}["Kinesiology"] == 0 and _st["pending"] == 1)
 
 failed = [n for n, ok in results if not ok]

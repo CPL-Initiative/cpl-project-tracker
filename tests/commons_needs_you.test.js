@@ -265,7 +265,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     "commons/subjects/disagree": /var DISAGREE = "disagree";/.test(fs.readFileSync("commons_subjects.js", "utf8")),
     "exhibits/list/nosubj": /\["nosubj", "No Common SUBJ"\]/.test(fs.readFileSync("exhibits.js", "utf8")),
     "program-requirements/list": /\{ id: "list", label: "List" \}/.test(fs.readFileSync("program_requirements.js", "utf8")),
-    /* Disciplines to confirm and the pending subject rulings (Sam, 2026-12-16): the Courses List's seedless filter and
+    /* Disciplines to confirm and the statewide subject filings owed (Sam, 2026-12-16): the Courses List's seedless filter and
        the Subjects list's statewide view. */
     "coci-lookup/list/seedless": /\["seedless", "Discipline no seed has touched", "seed_untouched_discipline"\]/.test(fs.readFileSync("coci_lookup.js", "utf8")),
     "commons/subjects/statewide": /var SW = "statewide"/.test(fs.readFileSync("commons_subjects.js", "utf8"))
@@ -442,7 +442,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const t2 = txt(orow(2));
   check("(7) with nothing loaded the queue's own words stand (SLO read paused)", /SLO read paused/.test(t2), t2.slice(0, 200));
 
-  // ── (D) Disciplines to confirm and the pending subject rulings (Sam, 2026-12-16) ──
+  // ── (D) Disciplines to confirm and the statewide subject filings owed (Sam, 2026-12-16) ──
   /* His words: "Commons sidebar is missing the biggest score blocker before remint ... no priority item asks Sam for it,
      because the 'Discipline in doubt' job only fires off kb/ccr_doubt.json, which is empty." THE GUARD reads the status
      file as this tree has it (CI rebuilds kb/status/commons.json first): while any counted card carries the automatic
@@ -469,21 +469,21 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   await tg.M.boot(); await settle();
   check("(D) ⭐ the job is named Disciplines to confirm and opens #coci-lookup/list/seedless", jobLi(tg, "confirm") && /Disciplines to confirm/.test(txt(jobLi(tg, "confirm"))) && viewOf(jobLi(tg, "confirm")) === SEEDLESS
     && /^9,720 cards to confirm$/.test(txt(jobLi(tg, "confirm").querySelector(".cmf-job-m"))), jobLi(tg, "confirm") && txt(jobLi(tg, "confirm")).slice(0, 200));
-  check("(D) with no ruling on file there is no pending subject rulings job", !jobLi(tg, "subjrule"));
-  /* The block as kb/_disciplines_to_confirm.py writes it: batch 1 first, the pending rulings with their held groups. */
+  check("(D) with no ruling on file there is no statewide filing owed job", !jobLi(tg, "subjrule"));
+  /* The block as kb/_disciplines_to_confirm.py writes it: batch 1 first, the rulings made whose statewide filing is owed, with their held groups. */
   const BLOCK = { cards: 4131, disciplines: 3, batch1: 132, batch1_of: 443, lifts_to_ready: 3901, pending: 712, remint_held: 94,
     by_discipline: [{ discipline: "Art", code: "ARTS", cards: 510, batch1: 0, pending: 497, first: "ARTS M1336" },
       { discipline: "Biological Sciences", code: "BIOL", cards: 96, batch1: 7, pending: 0, first: "BIOL M1010" },
       { discipline: "Business", code: "BUSI", cards: 213, batch1: 28, pending: 0, first: "BUSI M1450" }],
-    pending_rulings: [{ local_code: "KIN", common_code: "KINE", common_subject: "Kinesiology", asked_on: "2026-12-16", settled: null, cards: 695, to_confirm: 173, remint_held: 29 },
-      { local_code: "ART", common_code: "ARTS", common_subject: "Art", asked_on: "2026-12-16", settled: null, cards: 634, to_confirm: 539, remint_held: 63 },
-      { local_code: "PE", common_code: "KINE", common_subject: "Kinesiology", asked_on: "2026-12-01", settled: { discipline: "Kinesiology", at: "2026-12-15" }, cards: 40, to_confirm: 3, remint_held: 0 }] };
+    filings_owed: [{ local_code: "KIN", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 695, to_confirm: 173, remint_held: 29 },
+      { local_code: "ART", common_code: "ARTS", common_subject: "Art", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 634, to_confirm: 539, remint_held: 63 },
+      { local_code: "PE", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-01", filing_owed_by: "COBI", recheck_on: "2026-12-03", settled: { discipline: "Kinesiology", at: "2026-12-15" }, cards: 40, to_confirm: 3, remint_held: 0 }] };
   const bk = load("#commons", { files: { "kb/status/commons.json": withFacts({ to_confirm: BLOCK }), "kb/reference/commons_card_goals.json": J("kb/reference/commons_card_goals.json"),
     "kb/ccr_doubt.json": { cards: [], settled: [], counts: { description: 0 }, discipline: "Kinesiology", generated_at: "2026-12-16T03:11:24Z" } } });
   await bk.M.boot(); await settle();
   const cj = jobLi(bk, "confirm"), cm = cj ? txt(cj.querySelector(".cmf-job-m")) : "";
-  check("(D) ⭐ the metric is computed from the file: the cards, the common subjects, batch 1, what a confirm brings to ready, what waits on a ruling",
-    cm === "4,131 cards to confirm under 3 common subjects; 132 in batch 1 of the content remint, listed first; a confirm brings 3,901 to ready; 712 wait on a pending subject ruling", cm);
+  check("(D) ⭐ the metric is computed from the file: the cards, the common subjects, batch 1, what a confirm brings to ready, what waits on a statewide filing with its owner and recheck date",
+    cm === "4,131 cards to confirm under 3 common subjects; 132 in batch 1 of the content remint, listed first; a confirm brings 3,901 to ready; 712 wait on a statewide subject filing COBI owes, recheck 2026-12-18", cm);
   check("(D) the job is a curator's, on the Courses and M-IDs card", cj && cj.getAttribute("data-pillar") === "Curate" && bk.F.JOB_CARD.confirm === "courses");
   cj.querySelector(".cmf-job-dv").dispatchEvent(new bk.w.MouseEvent("click", { bubbles: true, cancelable: true }));
   await settle();
@@ -491,21 +491,19 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(D) ⭐ batch 1 ranks first in the Detailed View: Business (28), Biological Sciences (7), then Art (none, though it holds the most cards)",
     barLis.map((li) => li.getAttribute("data-item")).join("|") === "BUSI|BIOL|ARTS", barLis.map((li) => li.getAttribute("data-item")).join("|"));
   check("(D) each common subject is labeled, its code and title together, with its counts", /^Common subject BUSI Business 213 cards, 28 in batch 1 Open$/.test(txt(barLis[0]))
-    && /^Common subject ARTS Art 510 cards, 497 waiting on a subject ruling Open$/.test(txt(barLis[2])), txt(barLis[0]) + " / " + txt(barLis[2]));
+    && /^Common subject ARTS Art 510 cards, 497 waiting on a statewide subject filing Open$/.test(txt(barLis[2])), txt(barLis[0]) + " / " + txt(barLis[2]));
   check("(D) ⭐ each opens the Courses List's confirm bar on that common subject, and the full view is the seedless list", barLis[0].querySelector("a").getAttribute("href") === SEEDLESS + "/confirm/Business"
     && barLis[1].querySelector("a").getAttribute("href") === SEEDLESS + "/confirm/Biological%20Sciences" && !!bk.d.querySelector('#cmf-bar a[href="' + SEEDLESS + '"]'));
-  /* (3) The Subjects rows: the pending subject rulings. */
-  const sj = jobLi(bk, "subjrule"), sm = sj ? txt(sj.querySelector(".cmf-job-m")) : "";
-  check("(D) ⭐ the pending subject rulings are a Subjects job: KIN to KINE and ART to ARTS, opening the statewide list", sj && /Pending subject rulings: KIN to KINE, ART to ARTS/.test(txt(sj))
-    && viewOf(sj) === "#commons/subjects/statewide" && bk.F.JOB_CARD.subjrule === "subjects" && sj.getAttribute("data-pillar") === "Curate", sj && txt(sj).slice(0, 160));
+  /* (3) The Subjects rows: ruled, statewide filing owed. Sam ruled yes on both (2026-12-16), so the job is COBI's and
+     never on the curator's numbered list (COBIx's review of #4923). */
+  const sj = bk.d.querySelector('#cmf-cobi-list li[data-job="subjrule"]'), sm = sj ? txt(sj) : "";
+  check("(D) ⭐ KIN to KINE and ART to ARTS read as ruled, statewide filing owed, under COBI's name with a recheck date", sj && /Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS/.test(sm)
+    && sj.getAttribute("data-owner") === "COBI" && sj.getAttribute("data-recheck") === "2026-12-18" && bk.F.JOB_CARD.subjrule === "subjects" && sj.getAttribute("data-pillar") === "Curate", sm.slice(0, 200));
+  check("(D) ⭐ a ruling already made is never a needs-you item: it is not on the numbered list", !jobLi(bk, "subjrule") && !/Pending subject rulings/.test(txt(bk.d.querySelector(".cmf"))));
   check("(D) ⭐ each ruling is labeled local subject and common subject, with the held remint groups it holds, computed",
-    sm === "2 rulings: local subject KIN to common subject KINE Kinesiology (29 held remint groups, 695 cards hold a course under it); local subject ART to common subject ARTS Art (63 held remint groups, 634 cards hold a course under it); together 92 of the 94 remint groups held for a subject ruling", sm);
+    sm.indexOf("2 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 29 held remint groups, 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 63 held remint groups, 634 cards hold a course under it); together 92 of the 94 remint groups held for a subject filing") >= 0, sm);
   check("(D) a settled ruling has left the job", !/\bPE\b/.test(sm));
-  sj.querySelector(".cmf-job-dv").dispatchEvent(new bk.w.MouseEvent("click", { bubbles: true, cancelable: true }));
-  await settle();
-  const ruleLis = Array.from(bk.d.querySelectorAll("#cmf-bar-list > li"));
-  check("(D) its Detailed View lists the two rulings, each opening the statewide list on its common code", ruleLis.map((li) => li.getAttribute("data-item")).join("|") === "KIN|ART"
-    && ruleLis[0].querySelector("a").getAttribute("href") === "#commons/subjects/statewide/code/KINE" && ruleLis[1].querySelector("a").getAttribute("href") === "#commons/subjects/statewide/code/ARTS");
+  check("(D) its row sits under COBI is working on and opens the Subjects card", sj && sj.querySelector("a.cmf-cobi-name").getAttribute("href") === "#commons/card/subjects", sj && sj.innerHTML.slice(0, 300));
   /* (4) The Courses card's line: a zero in doubt never reads as nothing waiting. */
   const gl = bk.d.querySelector('[data-goal="courses"] li[data-metric="cards_in_doubt"]');
   const glLinks = gl ? Array.from(gl.querySelectorAll("a")).map((l) => l.getAttribute("href") + "=" + txt(l)) : [];
@@ -515,10 +513,10 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(D) the line is met only when both counts are zero", bk.F.GOAL_METRICS.cards_in_doubt({ doubtN: 0, toConfirm: { n: 0 } }).n === 0 && bk.F.GOAL_METRICS.cards_in_doubt({ doubtN: 0, toConfirm: { n: 5 } }).n === 5
     && bk.F.GOAL_METRICS.cards_in_doubt({ doubtN: 0, toConfirm: null }) === null);
   /* Nothing tagged: no job, and the guard still holds. */
-  const ZERO = withFacts({ to_confirm: Object.assign({}, BLOCK, { cards: 0, by_discipline: [], pending_rulings: [] }) });
+  const ZERO = withFacts({ to_confirm: Object.assign({}, BLOCK, { cards: 0, by_discipline: [], filings_owed: [] }) });
   const z = load("#commons", { files: { "kb/status/commons.json": ZERO } });
   await z.M.boot(); await settle();
-  check("(D) with no seed-untouched card there is no job, and the guard holds", !jobLi(z, "confirm") && !jobLi(z, "subjrule") && guard(z, ZERO) && !z.d.querySelector('#cmf-cobi-list li[data-job="confirm"]'));
+  check("(D) with no seed-untouched card there is no job, and the guard holds", !jobLi(z, "confirm") && !jobLi(z, "subjrule") && !z.d.querySelector('#cmf-cobi-list li[data-job="subjrule"]') && guard(z, ZERO) && !z.d.querySelector('#cmf-cobi-list li[data-job="confirm"]'));
   check("(D) no glyph and no internal name in the new jobs", !/[\u2190-\u21FF\u2600-\u27BF\u{1F300}-\u{1FAFF}]/u.test(txt(cj) + txt(sj)) && !/\b(Sky|COBIx)\b/.test(txt(cj) + txt(sj)));
 
   // ── the plain words ──
