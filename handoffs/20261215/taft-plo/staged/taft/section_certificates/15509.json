@@ -1,0 +1,289 @@
+{
+ "college": "Taft College",
+ "control_number": "15509",
+ "shape": "certificate",
+ "title": "Early Intervention Assistant I",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-intervention-assistant-i-certificate-of-achievement",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7639,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7639,
+    "output_tokens": 1055,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1055,
+  "output_tokens_details": {
+   "thinking_tokens": 252
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05166,
+ "ms": 8885,
+ "seconds": 9.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "ECEF1500",
+    "ECEF1521",
+    "PSYC2003"
+   ],
+   "flagged": [
+    "ECEF1500",
+    "ECEF1521",
+    "PSYC2003"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Intervention Assistant I: Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+    "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+    "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+   ],
+   "careers": [
+    "Early Intervention Assistant I"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ECEF 1500",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1521",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1531",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1581",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1590",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 2003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Specialization Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ECEF 1601",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECEF 1611",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Total printed as 'Total Credit Hours: 27'; these are semester credits, recorded as units.",
+   "Career entry 'Early Intervention Assistant I' is taken from the program description naming the role; 'Early Interventionist' is named only as the supervisor and was not recorded as a career.",
+   "No program learning outcomes printed in the text.",
+   "ECEF 1500, ECEF 1521 and PSYC 2003 appear in the catalog but not in the closed list; recorded as catalog additions."
+  ]
+ },
+ "extracted_run": "39100858309",
+ "staged_plo_handover": {
+  "action": "add_outcomes_to_existing_record",
+  "comparison_with_committed_record": "no_outcomes_in_record",
+  "committed_record": "kb/program_requirements_college/taft/records/15509.json",
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 5,
+  "confidence": 85,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Early Care, Education, and Family Studies: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Early Intervention Assistant I: Certificate of Achievement",
+   "certificate_award_docx_paragraph_index": 5767,
+   "certificate_award_text_file_line": 3167,
+   "docx_paragraph_index": 5671,
+   "text_file_line": 3125,
+   "block_number": 18,
+   "block_lead_in": [
+    "After completing the Early Care, Education, and Family Studies major, a student will be able to:"
+   ],
+   "parsed_by": "Programs bot, parse_blocks.py and stage_section_certs.py, 2026-12-15",
+   "match_method": "section-level application under the owner ruling of Dec 15, 2026",
+   "match_confidence": 85,
+   "match_note": "Early Intervention Assistant I certificate, printed in the Early Care, Education, and Family Studies section.",
+   "coci_status": "Active",
+   "ruling_note": "Block applied at the section level under the owner's ruling of Dec 15, 2026: in Taft's Administrative Services, Early Care, Management and Welding sections, the outcomes block placed before the degree also counts for the certificates in that same section.",
+   "section_block_degree_control_number": "02115"
+  },
+  "catalog_outcomes": [
+   "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+   "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+   "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+   "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+   "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch"
+ }
+}

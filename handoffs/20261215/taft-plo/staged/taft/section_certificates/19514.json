@@ -1,0 +1,300 @@
+{
+ "college": "Taft College",
+ "control_number": "19514",
+ "shape": "certificate",
+ "title": "Early Care, Education & Family Studies",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8280,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8280,
+    "output_tokens": 724,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 724,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.0476,
+ "ms": 5933,
+ "seconds": 7.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "ECEF1500",
+    "ECEF1501",
+    "ECEF1521",
+    "ECEF1531",
+    "ECEF1571",
+    "ECEF1581",
+    "ECEF1590",
+    "ECEF1601",
+    "ECEF1611",
+    "PSYC2003"
+   ],
+   "flagged": [
+    "ECEF1500",
+    "ECEF1501",
+    "ECEF1521",
+    "ECEF1531",
+    "ECEF1571",
+    "ECEF1581",
+    "ECEF1590",
+    "ECEF1601",
+    "ECEF1611",
+    "PSYC2003"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Care, Education, and Family Studies: Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+    "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+    "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PSYC 2003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1500",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1521",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1531",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1571",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1581",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1590",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1601",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECEF 1611",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course is recorded as a catalog addition.",
+   "The catalog prints 'Total Credit Hours: 30'. This was recorded as 30 units, because the courses are listed in credits (3.00 Credits each).",
+   "No program learning outcomes or careers are printed in this section."
+  ]
+ },
+ "extracted_run": "46253466705",
+ "catalog_year": "2026-2027",
+ "staged_plo_handover": {
+  "action": "add_outcomes_to_existing_record",
+  "comparison_with_committed_record": "no_outcomes_in_record",
+  "committed_record": "kb/program_requirements_college/taft/records/19514.json",
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 5,
+  "confidence": 85,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Early Care, Education, and Family Studies: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Early Care, Education, and Family Studies: Certificate of Achievement",
+   "certificate_award_docx_paragraph_index": 5722,
+   "certificate_award_text_file_line": 3152,
+   "docx_paragraph_index": 5671,
+   "text_file_line": 3125,
+   "block_number": 18,
+   "block_lead_in": [
+    "After completing the Early Care, Education, and Family Studies major, a student will be able to:"
+   ],
+   "parsed_by": "Programs bot, parse_blocks.py and stage_section_certs.py, 2026-12-15",
+   "match_method": "section-level application under the owner ruling of Dec 15, 2026",
+   "match_confidence": 85,
+   "match_note": "Early Care, Education, and Family Studies certificate, printed in the Early Care, Education, and Family Studies section.",
+   "coci_status": "Active",
+   "ruling_note": "Block applied at the section level under the owner's ruling of Dec 15, 2026: in Taft's Administrative Services, Early Care, Management and Welding sections, the outcomes block placed before the degree also counts for the certificates in that same section.",
+   "section_block_degree_control_number": "02115"
+  },
+  "catalog_outcomes": [
+   "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+   "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+   "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+   "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+   "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch"
+ }
+}

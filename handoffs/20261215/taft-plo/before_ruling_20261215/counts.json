@@ -1,0 +1,22 @@
+{
+ "blocks_parsed": 51,
+ "outcomes_in_blocks": 203,
+ "blocks_matched_to_active": 49,
+ "matched_at_80_plus": 49,
+ "blocks_no_active_match": 2,
+ "actions": {
+  "add_outcomes_to_existing_record": 41,
+  "complete_partial_outcomes": 1,
+  "keep_existing_same": 3,
+  "keep_existing_wording_differs": 1,
+  "outcomes_only_no_record_yet": 3,
+  "block_no_active_coci_program": 2
+ },
+ "active_coci": 77,
+ "with_outcomes_before": 10,
+ "gap_before": 67,
+ "newly_with_outcomes_if_loaded": 44,
+ "with_outcomes_after": 54,
+ "gap_after": 23,
+ "active_without_block": 28
+}

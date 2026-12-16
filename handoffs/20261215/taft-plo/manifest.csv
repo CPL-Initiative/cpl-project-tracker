@@ -1,52 +1,63 @@
-block,control_number,coci_status,coci_title,catalog_award_heading,outcomes,confidence,action,file
-1,32456,Active,Administration of Justice,Administration of Justice: Associate in Science Degree for Transfer,4,95,add_outcomes_to_existing_record,staged/taft/records/32456.json
-2,10426,Active,Administrative Services,Administrative Services: Associate of Science,3,92,add_outcomes_to_existing_record,staged/taft/records/10426.json
-3,02107,Active,Art,Art: Associate of Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/02107.json
-4,31290,Active,Art History,Art History: Associate in Arts Degree for Transfer,5,95,complete_partial_outcomes,staged/taft/records/31290.json
-5,02091,Active,Biology,Biology: Associate of Science,1,95,add_outcomes_to_existing_record,staged/taft/records/02091.json
-6,35547,Active,AS-T in Biology,Biology for Transfer: Associate in Science,5,95,add_outcomes_to_existing_record,staged/taft/records/35547.json
-7,02094,Active,Business Administration,Business Administration: Associate of Arts,3,95,add_outcomes_to_existing_record,staged/taft/records/02094.json
-8,41771,Active,Business Administration 2.0,Business Administration for Transfer 2.0: Associate in Science,3,95,add_outcomes_to_existing_record,staged/taft/records/41771.json
-9,44611,Active,Communication Studies 2.0,Communication Studies for Transfer 2.0: Associate in Arts,4,95,add_outcomes_to_existing_record,staged/taft/records/44611.json
-10,44656,Active,Computer Science,Computer Science for Transfer: Associate in Science,3,95,add_outcomes_to_existing_record,staged/taft/records/44656.json
-11,44521,Active,Court Reporting,Court Reporting: Associate of Science,4,95,add_outcomes_to_existing_record,staged/taft/records/44521.json
-12,36178,Active,Court Reporting,Court Reporting: Certificate of Achievement,4,95,keep_existing_same,staged/taft/keep_existing/36178.json
-13,40806,Active,Dental Hygiene,Dental Hygiene:  Associate of Science,6,90,keep_existing_wording_differs,staged/taft/keep_existing/40806.json
-14,43601,Active,Dental Hygiene Administration: Bachelor’s of Science,Dental Hygiene Administration: Bachelor of Science,4,95,add_outcomes_to_existing_record,staged/taft/records/43601.json
-15,17861,Active,Direct Support Education,Direct Support Education:  Associate of Science,6,92,outcomes_only_no_record_yet,staged/taft/outcomes_only/17861.json
-16,40076,Active,Disability Services,Disability Services: Associate of Science,3,85,add_outcomes_to_existing_record,staged/taft/records/40076.json
-17,31443,Active,Early Childhood Education,Early Childhood Education for Transfer: Associate in Science,5,95,add_outcomes_to_existing_record,staged/taft/records/31443.json
-18,02115,Active,"Early Care, Education & Family Studies","Early Care, Education, and Family Studies: Associate of Science",5,90,add_outcomes_to_existing_record,staged/taft/records/02115.json
-19,37366,Active,Economics,Economics for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/37366.json
-20,40272,Active,Elementary Teacher Education,Elementary Teacher Education for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/40272.json
-21,36928,Active,Energy Technology,Energy Technology: Associate of Science,5,95,add_outcomes_to_existing_record,staged/taft/records/36928.json
-22,43511,Active,Engineering,Engineering: Associate of Science,3,95,add_outcomes_to_existing_record,staged/taft/records/43511.json
-23,32259,Active,English,English for Transfer: Associate in Arts,6,95,add_outcomes_to_existing_record,staged/taft/records/32259.json
-24,02092,Active,General Business,General Business: Associate of Science,2,95,add_outcomes_to_existing_record,staged/taft/records/02092.json
-25,44612,Active,History,History for Transfer: Associate in Arts,2,95,add_outcomes_to_existing_record,staged/taft/records/44612.json
-26,41722,Active,Industrial Electronics,Industrial Electronics: Associate of Science,5,95,add_outcomes_to_existing_record,staged/taft/records/41722.json
-27,,,,Advanced Information Technology and Management: Certificate (Locally Approved Certificate),3,0,block_no_active_coci_program,
-28,44343,Active,Associate in Arts in Kinesiology,Kinesiology: Associate of Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/44343.json
-29,44006,Active,Associate in Arts in Kinesiology: Sport Management,Kinesiology Sport Management: Associate of Arts,4,95,add_outcomes_to_existing_record,staged/taft/records/44006.json
-30,45145,Active,Kinesiology,Kinesiology for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/45145.json
-31,43025,Active,"Law, Public Policy and Society","Law, Public Policy, and Society for Transfer: Associate in Arts",4,95,add_outcomes_to_existing_record,staged/taft/records/43025.json
-32,30010,Active,Liberal Arts Arts and Humanities,Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts,2,95,outcomes_only_no_record_yet,staged/taft/outcomes_only/30010.json
-33,30012,Active,Liberal Arts: Communication,Liberal Arts Area of Emphasis: Communication: Associate of Arts,4,95,outcomes_only_no_record_yet,staged/taft/outcomes_only/30012.json
-34,30014,Active,Liberal Arts Math and Science,Liberal Arts Area of Emphasis: Math and Science: Associate of Arts,1,95,keep_existing_same,staged/taft/keep_existing/30014.json
-35,30016,Active,Liberal Arts Natural Science Physical Science,Liberal Arts Area of Emphasis: Natural Science-Physical Science: Associate of Arts,1,95,keep_existing_same,staged/taft/keep_existing/30016.json
-36,19723,Active,Management,Management:  Associate of Science,3,92,add_outcomes_to_existing_record,staged/taft/records/19723.json
-37,,,,Management - Customer Service: Certificate (Locally Approved Certificate),3,0,block_no_active_coci_program,
-38,02112,Active,Mathematics,Mathematics: Associate of Science,3,95,add_outcomes_to_existing_record,staged/taft/records/02112.json
-39,45767,Active,Mathematics 2.0,Mathematics for Transfer 2.0: Associate in Science,4,95,add_outcomes_to_existing_record,staged/taft/records/45767.json
-40,44615,Active,Administrative Medical Assisting,Administrative Medical Assisting: Certificate of Achievement,5,95,add_outcomes_to_existing_record,staged/taft/records/44615.json
-41,44621,Active,Clinical Medical Assisting,Clinical Medical Assisting: Certificate of Achievement,5,95,add_outcomes_to_existing_record,staged/taft/records/44621.json
-42,16725,Active,Occupational Safety and Health,Occupational Safety and Health: Associate of Science,2,90,add_outcomes_to_existing_record,staged/taft/records/16725.json
-43,44582,Active,Paramedic,Paramedic: Certificate of Achievement,3,95,add_outcomes_to_existing_record,staged/taft/records/44582.json
-44,02099,Active,Physical Education,Physical Education: Associate of Arts,3,88,add_outcomes_to_existing_record,staged/taft/records/02099.json
-45,02113,Active,Physical Science,Physical Science: Associate of Science,4,95,add_outcomes_to_existing_record,staged/taft/records/02113.json
-46,45903,Active,Psychology,Psychology for Transfer: Associate in Arts,4,95,add_outcomes_to_existing_record,staged/taft/records/45903.json
-47,44749,Active,Sociology,Sociology for Transfer: Associate in Arts,6,95,add_outcomes_to_existing_record,staged/taft/records/44749.json
-48,36763,Active,AA-T Spanish,Spanish for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/36763.json
-49,31460,Active,Studio Arts,Studio Arts for Transfer: Associate in Arts,6,95,add_outcomes_to_existing_record,staged/taft/records/31460.json
-50,45358,Active,California General Education Transfer Curriculum (Cal-GETC),Cal-GETC: Certificate of Achievement,6,92,add_outcomes_to_existing_record,staged/taft/records/45358.json
-51,19722,Active,Welding Technology,Welding Technology: Associate of Science,6,92,add_outcomes_to_existing_record,staged/taft/records/19722.json
+block,control_number,coci_status,coci_title,catalog_award_heading,outcomes,confidence,action,file,application
+1,32456,Active,Administration of Justice,Administration of Justice: Associate in Science Degree for Transfer,4,95,add_outcomes_to_existing_record,staged/taft/records/32456.json,own block
+2,10426,Active,Administrative Services,Administrative Services: Associate of Science,3,92,add_outcomes_to_existing_record,staged/taft/records/10426.json,own block
+3,02107,Active,Art,Art: Associate of Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/02107.json,own block
+4,31290,Active,Art History,Art History: Associate in Arts Degree for Transfer,5,95,complete_partial_outcomes,staged/taft/records/31290.json,own block
+5,02091,Active,Biology,Biology: Associate of Science,1,95,add_outcomes_to_existing_record,staged/taft/records/02091.json,own block
+6,35547,Active,AS-T in Biology,Biology for Transfer: Associate in Science,5,95,add_outcomes_to_existing_record,staged/taft/records/35547.json,own block
+7,02094,Active,Business Administration,Business Administration: Associate of Arts,3,95,add_outcomes_to_existing_record,staged/taft/records/02094.json,own block
+8,41771,Active,Business Administration 2.0,Business Administration for Transfer 2.0: Associate in Science,3,95,add_outcomes_to_existing_record,staged/taft/records/41771.json,own block
+9,44611,Active,Communication Studies 2.0,Communication Studies for Transfer 2.0: Associate in Arts,4,95,add_outcomes_to_existing_record,staged/taft/records/44611.json,own block
+10,44656,Active,Computer Science,Computer Science for Transfer: Associate in Science,3,95,add_outcomes_to_existing_record,staged/taft/records/44656.json,own block
+11,44521,Active,Court Reporting,Court Reporting: Associate of Science,4,95,add_outcomes_to_existing_record,staged/taft/records/44521.json,own block
+12,36178,Active,Court Reporting,Court Reporting: Certificate of Achievement,4,95,keep_existing_same,staged/taft/keep_existing/36178.json,own block
+13,40806,Active,Dental Hygiene,Dental Hygiene:  Associate of Science,6,90,keep_existing_wording_differs,staged/taft/keep_existing/40806.json,own block
+14,43601,Active,Dental Hygiene Administration: Bachelor’s of Science,Dental Hygiene Administration: Bachelor of Science,4,95,add_outcomes_to_existing_record,staged/taft/records/43601.json,own block
+15,17861,Active,Direct Support Education,Direct Support Education:  Associate of Science,6,92,outcomes_only_no_record_yet,staged/taft/outcomes_only/17861.json,own block
+16,40076,Active,Disability Services,Disability Services: Associate of Science,3,85,add_outcomes_to_existing_record,staged/taft/records/40076.json,own block
+17,31443,Active,Early Childhood Education,Early Childhood Education for Transfer: Associate in Science,5,95,add_outcomes_to_existing_record,staged/taft/records/31443.json,own block
+18,02115,Active,"Early Care, Education & Family Studies","Early Care, Education, and Family Studies: Associate of Science",5,90,add_outcomes_to_existing_record,staged/taft/records/02115.json,own block
+19,37366,Active,Economics,Economics for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/37366.json,own block
+20,40272,Active,Elementary Teacher Education,Elementary Teacher Education for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/40272.json,own block
+21,36928,Active,Energy Technology,Energy Technology: Associate of Science,5,95,add_outcomes_to_existing_record,staged/taft/records/36928.json,own block
+22,43511,Active,Engineering,Engineering: Associate of Science,3,95,add_outcomes_to_existing_record,staged/taft/records/43511.json,own block
+23,32259,Active,English,English for Transfer: Associate in Arts,6,95,add_outcomes_to_existing_record,staged/taft/records/32259.json,own block
+24,02092,Active,General Business,General Business: Associate of Science,2,95,add_outcomes_to_existing_record,staged/taft/records/02092.json,own block
+25,44612,Active,History,History for Transfer: Associate in Arts,2,95,add_outcomes_to_existing_record,staged/taft/records/44612.json,own block
+26,41722,Active,Industrial Electronics,Industrial Electronics: Associate of Science,5,95,add_outcomes_to_existing_record,staged/taft/records/41722.json,own block
+27,,,,Advanced Information Technology and Management: Certificate (Locally Approved Certificate),3,0,block_no_active_coci_program,,
+28,44343,Active,Associate in Arts in Kinesiology,Kinesiology: Associate of Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/44343.json,own block
+29,44006,Active,Associate in Arts in Kinesiology: Sport Management,Kinesiology Sport Management: Associate of Arts,4,95,add_outcomes_to_existing_record,staged/taft/records/44006.json,own block
+30,45145,Active,Kinesiology,Kinesiology for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/45145.json,own block
+31,43025,Active,"Law, Public Policy and Society","Law, Public Policy, and Society for Transfer: Associate in Arts",4,95,add_outcomes_to_existing_record,staged/taft/records/43025.json,own block
+32,30010,Active,Liberal Arts Arts and Humanities,Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts,2,95,outcomes_only_no_record_yet,staged/taft/outcomes_only/30010.json,own block
+33,30012,Active,Liberal Arts: Communication,Liberal Arts Area of Emphasis: Communication: Associate of Arts,4,95,outcomes_only_no_record_yet,staged/taft/outcomes_only/30012.json,own block
+34,30014,Active,Liberal Arts Math and Science,Liberal Arts Area of Emphasis: Math and Science: Associate of Arts,1,95,keep_existing_same,staged/taft/keep_existing/30014.json,own block
+35,30016,Active,Liberal Arts Natural Science Physical Science,Liberal Arts Area of Emphasis: Natural Science-Physical Science: Associate of Arts,1,95,keep_existing_same,staged/taft/keep_existing/30016.json,own block
+36,19723,Active,Management,Management:  Associate of Science,3,92,add_outcomes_to_existing_record,staged/taft/records/19723.json,own block
+37,,,,Management - Customer Service: Certificate (Locally Approved Certificate),3,0,block_no_active_coci_program,,
+38,02112,Active,Mathematics,Mathematics: Associate of Science,3,95,add_outcomes_to_existing_record,staged/taft/records/02112.json,own block
+39,45767,Active,Mathematics 2.0,Mathematics for Transfer 2.0: Associate in Science,4,95,add_outcomes_to_existing_record,staged/taft/records/45767.json,own block
+40,44615,Active,Administrative Medical Assisting,Administrative Medical Assisting: Certificate of Achievement,5,95,add_outcomes_to_existing_record,staged/taft/records/44615.json,own block
+41,44621,Active,Clinical Medical Assisting,Clinical Medical Assisting: Certificate of Achievement,5,95,add_outcomes_to_existing_record,staged/taft/records/44621.json,own block
+42,16725,Active,Occupational Safety and Health,Occupational Safety and Health: Associate of Science,2,90,add_outcomes_to_existing_record,staged/taft/records/16725.json,own block
+43,44582,Active,Paramedic,Paramedic: Certificate of Achievement,3,95,add_outcomes_to_existing_record,staged/taft/records/44582.json,own block
+44,02099,Active,Physical Education,Physical Education: Associate of Arts,3,88,add_outcomes_to_existing_record,staged/taft/records/02099.json,own block
+45,02113,Active,Physical Science,Physical Science: Associate of Science,4,95,add_outcomes_to_existing_record,staged/taft/records/02113.json,own block
+46,45903,Active,Psychology,Psychology for Transfer: Associate in Arts,4,95,add_outcomes_to_existing_record,staged/taft/records/45903.json,own block
+47,44749,Active,Sociology,Sociology for Transfer: Associate in Arts,6,95,add_outcomes_to_existing_record,staged/taft/records/44749.json,own block
+48,36763,Active,AA-T Spanish,Spanish for Transfer: Associate in Arts,5,95,add_outcomes_to_existing_record,staged/taft/records/36763.json,own block
+49,31460,Active,Studio Arts,Studio Arts for Transfer: Associate in Arts,6,95,add_outcomes_to_existing_record,staged/taft/records/31460.json,own block
+50,45358,Active,California General Education Transfer Curriculum (Cal-GETC),Cal-GETC: Certificate of Achievement,6,92,add_outcomes_to_existing_record,staged/taft/records/45358.json,own block
+51,19722,Active,Welding Technology,Welding Technology: Associate of Science,6,92,add_outcomes_to_existing_record,staged/taft/records/19722.json,own block
+2,20602,Active,Administrative Services,Administrative Services: Certificate of Achievement,3,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/20602.json,"section level, owner ruling Dec 15"
+2,30284,Active,Administrative Services II,Administrative Services II: Certificate of Achievement,3,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/30284.json,"section level, owner ruling Dec 15"
+18,19514,Active,"Early Care, Education & Family Studies","Early Care, Education, and Family Studies: Certificate of Achievement",5,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/19514.json,"section level, owner ruling Dec 15"
+18,15509,Active,Early Intervention Assistant I,Early Intervention Assistant I: Certificate of Achievement,5,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/15509.json,"section level, owner ruling Dec 15"
+18,15508,Active,Early Intervention Assistant II,Early Intervention Assistant II: Certificate of Achievement,5,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/15508.json,"section level, owner ruling Dec 15"
+18,30282,Active,"Associate Teacher in Early Care, Education, and Family Studies",Child Development Associate Teacher: Certificate of Achievement,5,80,section_level_outcomes_only_no_record_yet,staged/taft/section_certificates/30282.json,"section level, owner ruling Dec 15"
+18,30283,Active,"Teacher in Early Care, Education, and Family Studies",Teacher: Certificate of Achievement,5,80,section_level_outcomes_only_no_record_yet,staged/taft/section_certificates/30283.json,"section level, owner ruling Dec 15"
+18,30281,Active,Master Teacher in Early Care Education & Family Studies,Master Teacher: Certificate of Achievement,5,80,section_level_outcomes_only_no_record_yet,staged/taft/section_certificates/30281.json,"section level, owner ruling Dec 15"
+36,18009,Active,Management,Management: Certificate of Achievement,3,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/18009.json,"section level, owner ruling Dec 15"
+51,36461,Active,Structural Code Welding,Structural Code Welding: Certificate of Achievement,6,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/36461.json,"section level, owner ruling Dec 15"
+51,36460,Active,Pipe Code Welding,Pipe Code Welding: Certificate of Achievement,6,85,section_level_add_outcomes_to_existing_record,staged/taft/section_certificates/36460.json,"section level, owner ruling Dec 15"

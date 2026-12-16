@@ -1,0 +1,281 @@
+{
+ "college": "Taft College",
+ "control_number": "30284",
+ "shape": "certificate",
+ "title": "Administrative Services II",
+ "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-ii-certificate-of-achievement",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7402,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7402,
+    "output_tokens": 1388,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1388,
+  "output_tokens_details": {
+   "thinking_tokens": 526
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05737,
+ "ms": 13796,
+ "seconds": 14.8,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 4,
+   "share": 0.75,
+   "missing": [
+    "CIS1532"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "ANYDEGREEAPPLICABLEMATH",
+    "COSC1603",
+    "COSC1703"
+   ],
+   "flagged": [
+    "ANYDEGREEAPPLICABLEMATH",
+    "COSC1603",
+    "COSC1703"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    16.0,
+    16.0
+   ],
+   "against": "program",
+   "why": [
+    "a required course in 'Required courses' has no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false,
+  "gaps": [
+   {
+    "gap": "no_units_read",
+    "label": "A required course carries no units as read, so the program's units cannot be added.",
+    "words": "the record carries no units for COSC 1603, COSC 1703, so the program's units cannot be added"
+   }
+  ],
+  "confidence": {
+   "unit_arithmetic": 20,
+   "course_list_match": 75,
+   "ge_pattern": null,
+   "catalog_year": 100,
+   "source": 100
+  }
+ },
+ "record": {
+  "program": {
+   "section_heading": "Administrative Services II: Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 16,
+    "max": 16
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+    "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+    "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUSN 1050",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "any degree applicable Math",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COSC 1603",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COSC 1703",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "BUSN 550",
+    "why": "not in the text; catalog prints BUSN 1050 Business Mathematics, apparently a renumbering"
+   },
+   {
+    "code": "BUSN 555",
+    "why": "not in the text; catalog prints BUSN 1055 Office Procedures, apparently a renumbering"
+   },
+   {
+    "code": "CIS 1532",
+    "why": "not in the text"
+   }
+  ],
+  "notes": [
+   "COSC 1603 and COSC 1703 appear only in the line 'COSC 1603, COSC 1703: Note: Previous versions of required computer courses taken within four (4) years of certificate completion will be accepted.' No units are printed beside them; they are recorded as required computer courses because the printed courses (9-10 units) fall short of the stated 16 total. Reviewer should verify.",
+   "The alternative to BUSN 1050 is printed as 'any degree applicable Math' (4 units), not a specific course code; recorded as an alternative with catalog_addition true.",
+   "Catalog uses 'Credits(s)'/'Credit Hours' for semester units; measure recorded as units.",
+   "BUSN 1050 and BUSN 1055 share titles with closed-list BUSN 550 and BUSN 555; codes appear renumbered in the 2026-2027 catalog.",
+   "No program learning outcomes or careers printed in this section."
+  ]
+ },
+ "extracted_run": "39259699774",
+ "staged_plo_handover": {
+  "action": "add_outcomes_to_existing_record",
+  "comparison_with_committed_record": "no_outcomes_in_record",
+  "committed_record": "kb/program_requirements_college/taft/records/30284.json",
+  "committed_outcome_count": 0,
+  "catalog_outcome_count": 3,
+  "confidence": 85,
+  "provenance": {
+   "source_document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "source_file": "/workspace/programs/handovers/taft-2026-27-catalog.docx",
+   "source_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_file": "/workspace/programs/handovers/taft-2026-27-catalog.txt",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_taft_catalog_2026_27",
+   "section": "Degrees and Certificates > Administrative Services: : Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "award_heading_in_catalog": "Administrative Services II: Certificate of Achievement",
+   "certificate_award_docx_paragraph_index": 4377,
+   "certificate_award_text_file_line": 2495,
+   "docx_paragraph_index": 4258,
+   "text_file_line": 2469,
+   "block_number": 2,
+   "block_lead_in": [
+    "After completing the Administrative Services major, a student will be able to:"
+   ],
+   "parsed_by": "Programs bot, parse_blocks.py and stage_section_certs.py, 2026-12-15",
+   "match_method": "section-level application under the owner ruling of Dec 15, 2026",
+   "match_confidence": 85,
+   "match_note": "Administrative Services II certificate of achievement, printed in the Administrative Services section.",
+   "coci_status": "Active",
+   "ruling_note": "Block applied at the section level under the owner's ruling of Dec 15, 2026: in Taft's Administrative Services, Early Care, Management and Welding sections, the outcomes block placed before the degree also counts for the certificates in that same section.",
+   "section_block_degree_control_number": "10426"
+  },
+  "catalog_outcomes": [
+   "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+   "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+   "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations."
+  ],
+  "loaded": false,
+  "for": "Sky: load as a hand-over read; nothing loaded, nothing on any branch"
+ }
+}

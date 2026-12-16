@@ -1,6 +1,6 @@
 # Taft College: program outcomes from the handed-over 2026-27 catalog, staged
 
-Prepared by the Programs bot, Dec 15, 2026 (PT), against repo main dcfc7d193 (Dec 15, 3:52 PM PT). Nothing loaded, pushed, posted or sent.
+Updated Dec 15, 2026, after 4:19 PM PT, for the section-certificate ruling. Prepared by the Programs bot, Dec 15, 2026 (PT), against repo main dcfc7d193 (Dec 15, 3:52 PM PT). Nothing loaded, pushed, posted or sent.
 
 Source: `/workspace/programs/handovers/taft-2026-27-catalog.docx` (sha256 `5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e`), plain text beside it (sha256 `05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e`). Every outcome segment in the Word file is also in the plain text.
 
@@ -16,14 +16,17 @@ Source: `/workspace/programs/handovers/taft-2026-27-catalog.docx` (sha256 `5895b
 | Active COCI programs at Taft | 77 |
 | Active programs with program outcomes before (Commons: plos 10 of 77) | 10 |
 | Program-outcome gap before | 67 |
-| Active programs that gain outcomes if loaded | 44 |
-| Active programs with program outcomes after | 54 |
-| Program-outcome gap after | 23 |
+| Active programs that gain outcomes from the first batch if loaded | 44 |
+| Active programs with program outcomes after the first batch | 54 |
+| Program-outcome gap after the first batch | 23 |
+| Section certificates staged under the Dec 15 ruling | 11 (51 outcomes) |
+| Active programs with program outcomes after both batches | 65 |
+| Program-outcome gap after both batches | 12 |
 | Active programs with no outcomes block in the file | 28 |
 
 Staged for loading: 45 programs, 185 outcomes. 41 records get outcomes added (168 outcomes); Art History (31290) is completed from 2 to 5 outcomes; 3 programs with no committed record are staged as outcomes-only (12 outcomes). 4 more matched programs already had the same outcomes and are kept as they are.
 
-Check: 49 matched + 28 without a block = 77 Active. 10 before + 44 new = 54 after.
+Check: 49 matched + 28 without a block = 77 Active. 10 before + 44 new = 54 after the first batch. 54 + 11 section certificates = 65 after both batches; gap 77 - 65 = 12.
 
 ## Blocks and matches
 
@@ -108,28 +111,52 @@ Match notes:
 
 Parsing notes: list numbers and bullets are dropped; the printed "PLO n" / "PSLO 5" labels and the Paramedic "Assessment: ..." text are kept as printed. In block 6 one outcome is split across two bullets (the second starts "experimental data,") and is joined with a space. Blocks 8, 14 and 19 hold several outcomes in one paragraph separated by line breaks; they are split there. Block 34 is one unmarked sentence, taken as its single outcome. Typos are kept as printed.
 
+## Section certificates staged under the owner's ruling of Dec 15, 2026 (11)
+
+Ruling, as relayed: in Taft's Administrative Services, Early Care, Management and Welding sections, the outcomes block placed before the degree also counts for the certificates in that same section. Each certificate below takes its section's block, copied as printed, with a receipt that names the file, both sha256 values, the section, the "Program Learning Outcomes" heading, the block's Word paragraph and text line, and the certificate's own award heading with its paragraph and line. Each receipt carries the note: "Block applied at the section level under the owner's ruling of Dec 15, 2026".
+
+| COCI | COCI title | Award heading in catalog | Section block | Outcomes | Confidence | Staged as |
+|---|---|---|---|---|---|---|
+| 20602 | Administrative Services | Administrative Services: Certificate of Achievement | 2 | 3 | 85 | record copy, outcomes added |
+| 30284 | Administrative Services II | Administrative Services II: Certificate of Achievement | 2 | 3 | 85 | record copy, outcomes added |
+| 19514 | Early Care, Education & Family Studies | Early Care, Education, and Family Studies: Certificate of Achievement | 18 | 5 | 85 | record copy, outcomes added |
+| 15509 | Early Intervention Assistant I | Early Intervention Assistant I: Certificate of Achievement | 18 | 5 | 85 | record copy, outcomes added |
+| 15508 | Early Intervention Assistant II | Early Intervention Assistant II: Certificate of Achievement | 18 | 5 | 85 | record copy, outcomes added |
+| 30282 | Associate Teacher in Early Care, Education, and Family Studies | Child Development Associate Teacher: Certificate of Achievement | 18 | 5 | 80 | outcomes only, no committed record |
+| 30283 | Teacher in Early Care, Education, and Family Studies | Teacher: Certificate of Achievement | 18 | 5 | 80 | outcomes only, no committed record |
+| 30281 | Master Teacher in Early Care Education & Family Studies | Master Teacher: Certificate of Achievement | 18 | 5 | 80 | outcomes only, no committed record |
+| 18009 | Management | Management: Certificate of Achievement | 36 | 3 | 85 | record copy, outcomes added |
+| 36461 | Structural Code Welding | Structural Code Welding: Certificate of Achievement | 51 | 6 | 85 | record copy, outcomes added |
+| 36460 | Pipe Code Welding | Pipe Code Welding: Certificate of Achievement | 51 | 6 | 85 | record copy, outcomes added |
+
+Total: 11 certificates, 51 outcomes. 8 are copies of committed records with outcomes added; 3 (30282, 30281, 30283) have no committed record and are outcomes only. Files: `staged/taft/section_certificates/<cn>.json`.
+
+Other certificates printed in those four sections, not staged (7), because none is an active COCI program:
+- Locally approved, not in COCI (6): Administrative Services I; Microsoft Office Applications; Child Development Assistant Teacher; Gas Tungsten Arc Welding; Gas Metal Arc and Flux Core Arc Welding; Welding Assistant/Helper.
+- Locally approved, not in COCI, and it prints its own outcomes block (1): Management - Customer Service (block 37).
+
 ## Active programs with no outcomes block in the handed file (28)
 
-**Printed in the catalog, but no outcomes block of their own (18). These stay in the program-outcome gap.**
+**Printed in the catalog, but no outcomes block of their own (18): 11 now staged at the section level under the Dec 15 ruling; 7 still in the program-outcome gap.**
 
-- 20602 Administrative Services (Certificate of Achievement): Administrative Services certificate: the section prints one block, before the A.S. award, with lead-in "Administrative Services major".
-- 30284 Administrative Services II (Certificate of Achievement): Administrative Services II certificate: same section; no block of its own.
-- 30282 Associate Teacher in Early Care, Education, and Family Studies (Certificate of Achievement): Printed as "Child Development Associate Teacher: Certificate of Achievement"; no outcomes block.
+- 20602 Administrative Services (Certificate of Achievement): Administrative Services certificate: the section prints one block, before the A.S. award, with lead-in "Administrative Services major". **Staged at the section level (Dec 15 ruling).**
+- 30284 Administrative Services II (Certificate of Achievement): Administrative Services II certificate: same section; no block of its own. **Staged at the section level (Dec 15 ruling).**
+- 30282 Associate Teacher in Early Care, Education, and Family Studies (Certificate of Achievement): Printed as "Child Development Associate Teacher: Certificate of Achievement"; no outcomes block. **Staged at the section level (Dec 15 ruling).**
 - 20605 Direct Support Education (Certificate of Achievement): Direct Support Education certificate: printed with no outcomes block.
-- 19514 Early Care, Education & Family Studies (Certificate of Achievement): Early Care, Education, and Family Studies certificate: the section block sits before the A.S. award, lead-in "... major".
-- 15509 Early Intervention Assistant I (Certificate of Achievement): Early Intervention Assistant I: printed with no outcomes block.
-- 15508 Early Intervention Assistant II (Certificate of Achievement): Early Intervention Assistant II: printed with no outcomes block.
+- 19514 Early Care, Education & Family Studies (Certificate of Achievement): Early Care, Education, and Family Studies certificate: the section block sits before the A.S. award, lead-in "... major". **Staged at the section level (Dec 15 ruling).**
+- 15509 Early Intervention Assistant I (Certificate of Achievement): Early Intervention Assistant I: printed with no outcomes block. **Staged at the section level (Dec 15 ruling).**
+- 15508 Early Intervention Assistant II (Certificate of Achievement): Early Intervention Assistant II: printed with no outcomes block. **Staged at the section level (Dec 15 ruling).**
 - 14669 Graphic Design (Certificate of Achievement): Graphic Design certificate: printed with no outcomes block.
 - 30009 Liberal Arts Allied Health (A.A. Degree): Liberal Arts Area of Emphasis: Allied Health: printed with no outcomes block.
 - 30013 Liberal Arts Health and Physical Education (A.A. Degree): Liberal Arts Area of Emphasis: Health and Physical Education: printed with no outcomes block.
 - 30015 Liberal Arts Natural Science Life Science (A.A. Degree): Liberal Arts Area of Emphasis: Natural Science-Life Science: printed with no outcomes block.
 - 30011 Liberal Arts: Business and Technology (A.A. Degree): Liberal Arts Area of Emphasis: Business and Technology: printed with no outcomes block.
-- 18009 Management (Certificate of Achievement): Management certificate: the section block sits before the A.S. award, lead-in "Management major".
-- 30281 Master Teacher in Early Care Education & Family Studies (Certificate of Achievement): Printed as "Master Teacher: Certificate of Achievement"; no outcomes block.
-- 36460 Pipe Code Welding (Certificate of Achievement): Pipe Code Welding certificate: the Welding block lead-in says "Welding Technology degree".
+- 18009 Management (Certificate of Achievement): Management certificate: the section block sits before the A.S. award, lead-in "Management major". **Staged at the section level (Dec 15 ruling).**
+- 30281 Master Teacher in Early Care Education & Family Studies (Certificate of Achievement): Printed as "Master Teacher: Certificate of Achievement"; no outcomes block. **Staged at the section level (Dec 15 ruling).**
+- 36460 Pipe Code Welding (Certificate of Achievement): Pipe Code Welding certificate: the Welding block lead-in says "Welding Technology degree". **Staged at the section level (Dec 15 ruling).**
 - 45469 Political Science (A.A- T Degree): Political Science for Transfer: printed with no outcomes block.
-- 36461 Structural Code Welding (Certificate of Achievement): Structural Code Welding certificate: the Welding block lead-in says "Welding Technology degree".
-- 30283 Teacher in Early Care, Education, and Family Studies (Certificate of Achievement): Printed as "Teacher: Certificate of Achievement"; no outcomes block.
+- 36461 Structural Code Welding (Certificate of Achievement): Structural Code Welding certificate: the Welding block lead-in says "Welding Technology degree". **Staged at the section level (Dec 15 ruling).**
+- 30283 Teacher in Early Care, Education, and Family Studies (Certificate of Achievement): Printed as "Teacher: Certificate of Achievement"; no outcomes block. **Staged at the section level (Dec 15 ruling).**
 
 **Noncredit programs not in the handed file (5). All 5 already have outcomes from their online catalog pages, so they are not part of the gap.**
 
@@ -150,10 +177,12 @@ Parsing notes: list numbers and bullets are dropped; the printed "PLO n" / "PSLO
 - 38662 Intersegmental GE Transfer Curriculum (Certificate of Achievement): active on the Chancellor's Office curriculum inventory but not in the current college catalog (optional COCI cleanup; not a gap). The catalog says Cal-GETC replaced IGETC from Fall 2025.
 - 46319 Liberal Arts Pre-Nursing / Pre-Dental Hygiene (A.A. Degree): active on the Chancellor's Office curriculum inventory but not in the current college catalog (optional COCI cleanup; not a gap). Not printed in the handed file; the online index has no such section.
 
-Sibling certificates: for Administrative Services, Early Care, Education, and Family Studies, Management and Welding, the one block in the section sits before the degree award and its lead-in names the major or degree. I did not copy it to the certificates printed in the same section: Administrative Services and Administrative Services II (20602, 30284); Early Care, Education, and Family Studies certificate, Early Intervention Assistant I and II, Associate Teacher, Teacher and Master Teacher (19514, 15509, 15508, 30282, 30283, 30281); Management (18009); Structural Code Welding and Pipe Code Welding (36461, 36460). That is 11 certificates. Whether a section block covers them is a call for Sam.
+Sibling certificates: settled by the owner's ruling of Dec 15, 2026. The 11 active certificates in those four sections are staged at the section level (see above).
 
 ## Files
 
+- staged/taft/section_certificates/<cn>.json: 11 certificates staged at the section level under the Dec 15 ruling (8 record copies, 3 outcomes only)
+- before_ruling_20261215/: copies of summary.md, counts.json, manifest.csv, plo_rows.csv, active_without_block.json and the Sky companion as they stood before the ruling
 - staged/taft/records/<cn>.json: 42 copies of committed records with record.program.outcomes filled from the catalog (41 added, Art History completed)
 - staged/taft/outcomes_only/<cn>.json: 3 programs with no committed record (17861, 30010, 30012)
 - staged/taft/keep_existing/<cn>.json: 4 programs whose record already has the outcomes (36178, 30014, 30016 same; 40806 wording differs, committed kept)

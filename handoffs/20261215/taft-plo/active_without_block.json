@@ -3,19 +3,21 @@
   "control_number": "20602",
   "title": "Administrative Services",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Administrative Services certificate: the section prints one block, before the A.S. award, with lead-in \"Administrative Services major\".",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Administrative Services certificate: the section prints one block, before the A.S. award, with lead-in \"Administrative Services major\".",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/20602.json"
  },
  {
   "control_number": "30284",
   "title": "Administrative Services II",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
-  "group": "printed_no_block",
-  "why": "Administrative Services II certificate: same section; no block of its own.",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Administrative Services II certificate: same section; no block of its own.",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/30284.json"
  },
  {
   "control_number": "46023",
@@ -30,10 +32,11 @@
   "control_number": "30282",
   "title": "Associate Teacher in Early Care, Education, and Family Studies",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
-  "group": "printed_no_block",
-  "why": "Printed as \"Child Development Associate Teacher: Certificate of Achievement\"; no outcomes block.",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Printed as \"Child Development Associate Teacher: Certificate of Achievement\"; no outcomes block.",
   "committed_outcomes": 0,
-  "has_record": false
+  "has_record": false,
+  "staged_file": "staged/taft/section_certificates/30282.json"
  },
  {
   "control_number": "46515",
@@ -66,28 +69,31 @@
   "control_number": "19514",
   "title": "Early Care, Education & Family Studies",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Early Care, Education, and Family Studies certificate: the section block sits before the A.S. award, lead-in \"... major\".",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Early Care, Education, and Family Studies certificate: the section block sits before the A.S. award, lead-in \"... major\".",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/19514.json"
  },
  {
   "control_number": "15509",
   "title": "Early Intervention Assistant I",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Early Intervention Assistant I: printed with no outcomes block.",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Early Intervention Assistant I: printed with no outcomes block.",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/15509.json"
  },
  {
   "control_number": "15508",
   "title": "Early Intervention Assistant II",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Early Intervention Assistant II: printed with no outcomes block.",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Early Intervention Assistant II: printed with no outcomes block.",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/15508.json"
  },
  {
   "control_number": "46197",
@@ -183,28 +189,31 @@
   "control_number": "18009",
   "title": "Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Management certificate: the section block sits before the A.S. award, lead-in \"Management major\".",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Management certificate: the section block sits before the A.S. award, lead-in \"Management major\".",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/18009.json"
  },
  {
   "control_number": "30281",
   "title": "Master Teacher in Early Care Education & Family Studies",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Printed as \"Master Teacher: Certificate of Achievement\"; no outcomes block.",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Printed as \"Master Teacher: Certificate of Achievement\"; no outcomes block.",
   "committed_outcomes": 0,
-  "has_record": false
+  "has_record": false,
+  "staged_file": "staged/taft/section_certificates/30281.json"
  },
  {
   "control_number": "36460",
   "title": "Pipe Code Welding",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-  "group": "printed_no_block",
-  "why": "Pipe Code Welding certificate: the Welding block lead-in says \"Welding Technology degree\".",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Pipe Code Welding certificate: the Welding block lead-in says \"Welding Technology degree\".",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/36460.json"
  },
  {
   "control_number": "45469",
@@ -237,18 +246,20 @@
   "control_number": "36461",
   "title": "Structural Code Welding",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-  "group": "printed_no_block",
-  "why": "Structural Code Welding certificate: the Welding block lead-in says \"Welding Technology degree\".",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Structural Code Welding certificate: the Welding block lead-in says \"Welding Technology degree\".",
   "committed_outcomes": 0,
-  "has_record": true
+  "has_record": true,
+  "staged_file": "staged/taft/section_certificates/36461.json"
  },
  {
   "control_number": "30283",
   "title": "Teacher in Early Care, Education, and Family Studies",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
-  "group": "printed_no_block",
-  "why": "Printed as \"Teacher: Certificate of Achievement\"; no outcomes block.",
+  "group": "section_level_staged",
+  "why": "Outcomes staged at the section level from the section's block placed before the degree, under the owner's ruling of Dec 15, 2026. Printed as \"Teacher: Certificate of Achievement\"; no outcomes block.",
   "committed_outcomes": 0,
-  "has_record": false
+  "has_record": false,
+  "staged_file": "staged/taft/section_certificates/30283.json"
  }
 ]
