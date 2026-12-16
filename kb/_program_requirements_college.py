@@ -9729,6 +9729,22 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
     return rows, skipped
 
 
+def before_plo_handover(college: str, row: dict) -> dict:
+    """A load row as it stood before a hand-over added program outcomes to its record (S819): checks less
+    plo_handover, and the outcomes the record file says it held before (plo_handover.before). A receipt written
+    before the hand-over compares against this, the way one written before the bar uses without_bar. A row with no
+    hand-over comes back as it is."""
+    if "plo_handover" not in (row.get("checks") or {}):
+        return row
+    path = os.path.join(COLLEGE_DIR, slug_of(college), "records", "%s.json" % row["control_number"])
+    with open(path, encoding="utf-8") as fh:
+        before = (json.load(fh)["plo_handover"].get("before") or {}).get("outcomes") or []
+    out = json.loads(json.dumps(row))
+    out["checks"].pop("plo_handover")
+    out["record"]["program"]["outcomes"] = before
+    return out
+
+
 def receipt_path(college: str, run_id: str) -> str:
     return os.path.join(RECEIPTS, "program_requirement_records_college_%s_%s.json" % (slug_of(college), run_id))
 
