@@ -2,12 +2,11 @@
 """The peer-articulations acceptance probe follows a curated rename (issue #4232).
 
 The nightly credential catalog sync stopped for twelve nights because the probe pinned a title
-that a rename of 2026-12-05 changed. The probe now reads the rename maps.
+that a rename of 2026-12-05 changed. The probe now asks the one title resolver.
 """
 import json
 import os
 import sys
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -23,22 +22,15 @@ def check(name, cond, detail=""):
     print(("  ok   " if cond else "  FAIL ") + name + ("" if cond else "  " + str(detail)))
 
 
-with tempfile.TemporaryDirectory() as d:
-    def put(day, renames=None, merges=None):
-        os.makedirs(os.path.join(d, day))
-        with open(os.path.join(d, day, "alias_map.json"), "w", encoding="utf-8") as fh:
-            json.dump({"renames": renames or {}, "merges": merges or {}}, fh)
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import credential_aliases  # noqa: E402
 
-    put("2026-01-01", renames={"A": "B", "B": "C"})
-    put("2026-01-02", merges={"B": "D"})
-    put("2026-01-03", renames={"X": "Y"})
-    os.makedirs(os.path.join(d, "2026-01-04"))
-    with open(os.path.join(d, "2026-01-04", "alias_map.json"), "w") as fh:
-        fh.write("{not json")
-    check("a title no map names is kept", B.current_title("Q", d) == "Q")
-    check("one lookup per map: A becomes B in the first map, never C", B.current_title("A", d) == "D", B.current_title("A", d))
-    check("a merge in a later map is followed like a rename", B.current_title("B", d) == "C" and B.current_title("A", d) == "D")
-    check("a map that cannot be read is skipped", B.current_title("X", d) == "Y")
+check("the probe reads the one resolver, never its own copy",
+      "alias_map.json" not in open(os.path.join(ROOT, "kb", "_build_peer_articulations.py"), encoding="utf-8").read())
+check("a title no rename names is kept", B.current_title("No such credential title") == "No such credential title")
+check("the probe agrees with the one resolver",
+      B.current_title(B.PROBE_TITLE) == credential_aliases.current_title(B.PROBE_TITLE, ROOT))
+check("the pinned title was renamed, and the probe follows it", B.current_title(B.PROBE_TITLE) != B.PROBE_TITLE)
 
 now = B.current_title(B.PROBE_TITLE)
 rows, _ = B.build()

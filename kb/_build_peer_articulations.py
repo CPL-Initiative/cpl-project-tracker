@@ -181,26 +181,10 @@ def build():
 PROBE_TITLE = "ASME BPVC Section IX — FCAW Welder Qualification"
 
 
-def current_title(title, maps_dir=None):
-    """The title a credential carries today: each rename map applied once, oldest first.
-
-    A map's "renames" and "merges" are {old title: new title}. A map is a simultaneous
-    change, so it is one lookup per map and never a loop inside one map.
-    """
-    import glob
-    maps_dir = maps_dir or os.path.join(ROOT, "kb", "cred_rename_out")
-    for path in sorted(glob.glob(os.path.join(maps_dir, "*", "alias_map.json"))):
-        try:
-            with open(path, encoding="utf-8") as fh:
-                m = json.load(fh)
-        except (OSError, ValueError):
-            continue
-        for key in ("renames", "merges"):
-            d = m.get(key)
-            if isinstance(d, dict) and isinstance(d.get(title), str):
-                title = d[title]
-                break
-    return title
+def current_title(title):
+    """The title a credential carries today, from the one resolver (kb/credential_aliases.py)."""
+    import credential_aliases
+    return credential_aliases.current_title(title, ROOT)
 
 
 def main():
@@ -214,7 +198,7 @@ def main():
         print(f"  {k:34} {stats[k]:,}")
 
     # Acceptance probe — Sam's own case. If this prints nothing, the join broke.
-    # The probe follows the credential rename maps (kb/cred_rename_out/*/alias_map.json),
+    # The probe follows curated renames through the one title resolver,
     # so a curated rename of the title does not read as a broken join: the rename of
     # 2026-12-05 stopped the nightly sync for twelve nights (issue #4232).
     title = current_title(PROBE_TITLE)
