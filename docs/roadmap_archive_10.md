@@ -258,3 +258,24 @@ Bakersfield 09247's pin waits on a person's confirm; Hancock 45970 Barbering sta
 
 - 2026-12-15 (S813 SkyKnot, Sam's session, full checkpoint at the warning line): #4837 and #4838 merged (the dash's cards blue; *General Education Areas* on the Discipline card); #4839 (#4834's follow-ups) open; Library sort, focus and Close in build, sidebar mock 2 waits on Sam; Revise on a drafted piece fell to a session (lane NEXT 0); step 12's stamps not run; no KB note; handoff `session_814_handoff.md` (SkyTurnstone).
 - 2026-12-15 (S812 SkyDunlin, Sam's session, second full checkpoint at WARN): #4832 (the dash's student columns on Top 50, Discipline and Collaborative from `map_student_credit`, k=10) and #4833 (the Library sidebar: one *Status:* line, Kind and Group, Revise for a draft) merged; #4834 open as a draft (COBIx's Dec 15 audit: the tail switch on, one `burndown()` with a ratchet, the ranked Priority List, the remint pin); KB note `methodology-an-eta-needs-a-burndown-and-a-ratchet`; lanes `commons` and `library` compacted (text to `roadmap_archive_10` and `library_lessons_archive_3`); handoff `session_813_handoff.md` rewritten.
+
+## Moved from lanes/commons.md (S822 checkpoint)
+
+**MERGED (#4920, S819, 16:03Z Dec 16): the course-card rescore.** `AI_CHECKED_WEIGHT_DEFAULT` 0.75 in `kb/status/confidence_settings.json`. On main: 85 or higher 9,204 (from 4,322), 90 or higher 4,954, repairs 397, no card down. Not reproduced: Sam's 121 of 145 and 5,107 (a worker read 120 and 5,226; outcome not recorded). NOT VERIFIED: the rendered Commons card (behind sign-in) and `npm run a11y`.
+
+**RULED (Sam, 2026-12-10) `r-dash-path-to-2030-goal-rows-by-activity-sam-2026-12-10`: the dash's Path to 2030 chart picks its `workplan_goals` rows by `activity_id`** (3.1.1 to 3.1.3), never a name substring; it shipped with #4569. The paragraph as it stood: [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/commons.md (S812 second checkpoint)*.
+
+**RULED (Sam, 2026-12-09, #4478) `r-split-catalog-headline-sam-2026-12-09`, merged S791 (#4545, #4544):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S802 checkpoint)*. The `stuck` job is now five active colleges; settled and parked ones moved out (S802, below).
+
+## Moved from docs/INDEX.md update history (S822 full checkpoint)
+
+- 2026-12-15 (S815 SkyRedshank, Sam's session, full checkpoint at WARN): #4850, #4851, #4852, #4853 (`stories-sync-now` deployed, run 49591128665), #4855 (the shared story hero on the public pages), #4857 (the logo box keeps a story Published), #4848 (merged, not applied: `reviewer_label` is generated; #4858 reapplies) and #4854 (the spacing flag) merged; lanes my-cpl-stories, library, cer-procedures, implementation-funding refreshed (cer-procedures and implementation-funding compacted under 20,000 bytes); the data source *MAP's Custom Report with CR IDs*; no KB note; handoff `session_816_handoff.md` (SkyDunlin).
+- 2026-12-15 (S814 SkyTurnstone, Sam's session, full checkpoint at WARN; replaces the emergency one, #4844): #4842, #4843, #4845 merged; `library-revise-draft` deployed at Sam's go; #4846 (P2 attestation counts when submitted, card *Noncredit course attestation*), #4847 and #4848 (keep all 374 left-MAP titles) open; Sam's rulings on the 374 and on local versus canonical titles; the spacing flag queued; library and cer-procedures lanes compacted; KB note `methodology-a-count-built-from-files-moves-only-when-a-file-does`; handoff `session_815_handoff.md` (SkyRedshank).
+
+## Moved from lanes/commons.md (S822 checkpoint), pointer lines
+
+**LIVE (#3981, S755): COR still needed** (`#collect/outlines-blocked`, every college in one group A to M by `kb/_cor_still_needed.py`; the proposed registry values in `cor_needed.proposed_registry` are **not applied**): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S756 checkpoint)*. **RULED** `r-cor-wording-and-cor-still-needed-sam-2026-11-29`, `r-elumen-guest-access-as-delegate-sam-2026-11-29` (COBI may use eLumen's guest sign-in as Sam's delegate; no other bot may).
+
+**DECIDED (S761)** `d-course-key-folded-s761` supersedes `d-course-key-normalized-s648`: [`course_key_collisions`](../../../kb/reports/course_key_collisions.md).
+
+**The restricted tables (S660), the College Collections ETA (S661) and the data dashboard NEXT (MIS course matches, COE regional demand, Copper Mountain's `catalog_url`, the College view on Sam's word):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S763 checkpoint)*.

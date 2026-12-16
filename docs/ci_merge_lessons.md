@@ -1,7 +1,7 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-updated: 2026-12-15
+updated: 2026-12-16
 prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
@@ -389,3 +389,16 @@ job writes: give it its own fixture, and print the ledger's `N/N checks passed` 
   the PRs. After a fix merges, spend no re-run on a run that started before it. The note:
   [`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md), *Main can
   be green while every PR is red*.
+
+## S822 SkyDunlin (2026-12-16): the same red-PR pattern twice, and a library the quick job lacks
+
+- **The card-format test (#4942).** `tests/commons_card_format.test.js` F6 failed on every PR while `main` stayed green:
+  main's suite reads the pinned Commons data and a PR's quick job reads the PR tree, where the Subjects card had newer
+  jobs the fixture did not clear. The fix made the fixture clear them. S821 met the same shape with a different test;
+  the lesson stands: compare the pin with the tree first.
+- **Pillow in the quick job (#4940).** A test that imported Pillow bare failed the quick CI job, which does not install
+  it. Guard the import and print the skip, so the job says what it did not check
+  (`p-ci-fast-job-has-no-pillow-s822`).
+- **The Supabase write guard refuses `replace()`.** The repo's guard on data statements refused one that called
+  `replace()`; write the literal values instead.
+- **The vault's merge-read guard** wants the PR's comments and reviews read in a separate call before the merge call.

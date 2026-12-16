@@ -12779,7 +12779,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-07-14",
@@ -13940,7 +13940,7 @@
      ],
      "title": "My CPL Stories \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-05",
@@ -17321,7 +17321,7 @@
      ],
      "title": "Discipline cross-listing \u2014 nest, alias or carry two homes \u2014 lane state",
      "type": null,
-     "updated": "2026-11-10"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -18176,7 +18176,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-10-04",
@@ -18307,8 +18307,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 771,
+   "count": 772,
    "docs": [
+    {
+     "created": "2026-12-16",
+     "governs": [],
+     "n": 823,
+     "path": "docs/session_823_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-823"
+     ],
+     "title": "Session 823 handoff (from SkyDunlin, S822, Dec 16, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-16",
      "governs": [],
@@ -30824,5 +30838,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1706
+ "total": 1707
 }

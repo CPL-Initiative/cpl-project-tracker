@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-771 document(s).
+772 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 823 | [Session 823 handoff (from SkyDunlin, S822, Dec 16, 2026)](../session_823_handoff.md) | 2026-12-16 |
 | 822 | [Session 822 handoff (from SkyPhalarope, S821, Dec 16, 2026)](../session_822_handoff.md) | 2026-12-16 |
 | 821 | [Session 821 handoff (from SkyAvocet, S820, Dec 16, 2026)](../session_821_handoff.md) | 2026-12-16 |
 | 820 | [Session 820 handoff (from SkyYellowlegs, S819, Dec 15, 2026)](../session_820_handoff.md) | 2026-12-15 |

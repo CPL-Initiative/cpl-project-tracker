@@ -971,3 +971,19 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   unmet, and hopper items rank last; the gates are data in `kb/reference/commons_card_goals.json`, so the order is
   computed and a test can check it. A worker builds it on `claude/priority-list-order-actions-s821`; it is not
   reviewed yet.
+
+## S822 SkyDunlin (2026-12-16): Sam's batch-1 discipline rulings, and counting cards through the overlay
+
+- **Count live cards through the curation overlay.** An id-keyed read of `kb/coci_minted_courses.json` alone misreads
+  which cards are live, because `kb/coci_curation.json` merges and re-homes cards on top of it. The conductor first
+  counted 19 religion cards under Philosophy; the audited count (`kb/row_audit/latest.json`) is 11 (12 with PHIL M1095), since nine religion
+  titles are merged into other cards. Sam's own estimate was about 22. Read the auditor's view, or the overlay, before a
+  count reaches Sam.
+- **A second subject needs no schema.** Sam asked for a light secondary tag; the existing `cross_listed_disciplines`
+  field already carries it into the daily fold (`xdisc`), and a cross-list never re-mints. 41 INSERT-only rows under
+  one cohort, so their undo is one delete (receipt PR #4945).
+- **A held card stays held.** PHIL M1095 already carries a July bot row setting Religious Studies as its common
+  subject, so making Philosophy primary took a guarded UPDATE with its before-value on the receipt, not an insert; the
+  class ruling did not cover rewriting an earlier row, so Sam named the card himself and the conductor ran it.
+- **Priority List (#4937, merged).** Reviewed and marked ready: the gates are computed from `commons_card_goals.json`, and
+  both collection gates count hand grabs (the Programs gate's reading decided by the session).

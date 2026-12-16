@@ -21,6 +21,8 @@ it: which courses a learner qualifies for through CPL, and the units saved.
 
 ## Status
 
+**NOT STARTED (Sam's Connect rulings, 2026-12-16, cleared to ship; full text in [`session_823_handoff`](../../session_823_handoff.md)):** item 2, re-point the CurrIQunet census reader at the public report URL (Victor Valley, Berkeley City stop reading as sign-in), load public outlines for Victor Valley (842), Napa Valley (445) and Copper Mountain (192) matched to COCI by subject and number, under Rule 10 with receipts, drop Copper Mountain from the export-wait list, and a browser capture of Ohlone's outlines for SLOs; item 3, uncomment the Sunday cron `23 8 * * 0` in `program-course-fetch.yml` and refresh `comis_datamart`'s July failure note (run 49140859548 succeeded Dec 13).
+
 🔨 **Phase 0 (the census) built (S320, #1836; reader corrections S321-S322),
 and the registry filled by apply on `main`.** Sam's three
 statements that opened the lane are verbatim in the vault:

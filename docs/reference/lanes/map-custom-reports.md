@@ -43,28 +43,28 @@ the first promotion still reads the old totals); (2) COBIx's two notes (S781, `c
 (3) done: `map-custom-report-load.yml` run 47843732366 succeeded at 14:53Z Dec 7, and COBIx read its load in #4308
 (S781 found it; no hunt row owed).
 
-**IN REVIEW (S821, Sam's asks of 2026-12-16): the COBI dash's College Activity table and the default by MAP's titles.**
-(1) [#4933](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4933) (`college_activity.js`; COBIx No blockers
-on `0bd47ced`; high-risk only because the file is on `daily-dashboard.yml`'s path list): the gold top bar removed, one
-*Export Excel* word beside *Custom Report* (CSV and JSON gone), every column sorts (Trans. Rate and Criteria were the
-two without; Enter and Space, `aria-sort`), a sort only sorts and the *No default credit set up* chip has a visible
-*Clear filter*, and the *Default military credit* column shows the default as units by kind (*3u area, 1u course*,
-*6u elective*) from `default_spec_*`, which the generator bakes; the full text on hover. Item 4's finding: no header
-click pressed the chip; the first click sorted *Not set up yet* to the top, which read as the filter. Guard
-`tests/college_activity_sort_filters.test.js` (121 assertions). The bar's removal and the unit text arrive with the next
-dashboard run, since the card's HTML is the generator's. (2) [#4934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4934)
-(migration, COBIx No blockers on `0e64d244`): one nullable jsonb column `default_credit_detail` on
-`map_dash_student_totals_daily`, its rollback and the `.apply` trigger; #4925 also re-points `kb/migrations/.apply`, so
-the second to merge merges `main` once. (3) The titles change, local branch `claude/default-credit-titles-s821`
-(`36e35a6c`, on #4933's branch, not pushed): `_default_detail` in `kb/_sync_map_dash_reports.py` fills the column with
-the set of default rows most of a college's students carry (`[{name, units, kind}]`, a tie goes to the set that sorts
-first); the generator selects and bakes it; `college_activity.js` reads *HEAL 100 3u and PE 100 2u*, collapses a
-repeated title (*Fitness & Wellness 2 × 1u*), and falls back to the unit text where no row has a title. Guards
-`tests/college_activity_default_credit.test.js` (50 of 50) and `tests/map_dash_reports_test.py`. Live read, Dec 16: 87
-colleges have default rows; the most common set covers 97% of a college's students on average and never under half; 9
-colleges' top set holds a row with no title; MAP holds titles (*Fitness & Wellness*, *CSU-GE Area E*), rarely course
-codes. **DECIDED (S821, yours to revise):** the detail is the modal per-student set, and the titles PR stays a draft
-until the migration is live. **NEXT:** #4933 merges through the merge workflow's freshen step (its `test` failed only
-on the stale-merge D7 check; never push to it); #4934 merges and `supabase-migrate.yml` applies it, then one live
-SELECT shows the column; then `git rebase --onto origin/main 0bd47ced claude/default-credit-titles-s821`, push, open as
-a draft, and mark it ready once the column is live.
+**LIVE (S821 and S822, Sam's asks of 2026-12-16): the COBI dash's College Activity table and the default by MAP's
+titles.** (1) [#4933](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4933), merged (`college_activity.js`):
+the gold top bar removed, one *Export Excel* word beside *Custom Report* (CSV and JSON gone), every column sorts (Enter
+and Space, `aria-sort`), a sort only sorts and the *No default credit set up* chip has a visible *Clear filter*. Guard
+`tests/college_activity_sort_filters.test.js`. (2) [#4934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4934),
+merged and applied (supabase-migrate run 49895689511): one nullable jsonb column `default_credit_detail` on
+`map_dash_student_totals_daily`. (3) [#4943](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4943), merged:
+`_default_detail` in `kb/_sync_map_dash_reports.py` fills the column with the set of default rows most of a college's
+students carry (`[{name, units, kind}]`); `college_activity.js` reads *HEAL 100 3u and PE 100 2u*, collapses a repeated
+title, and falls back to units by kind (*3u area, 1u course*, *6u elective*) where MAP holds no title. Guards
+`tests/college_activity_default_credit.test.js`, `tests/map_dash_reports_test.py`. **DECIDED (S821):** the detail is
+the modal per-student set. **State, live read 2026-12-16 21:30Z (load_date 2026-12-16, 118 rows):**
+`default_credit_detail` is null on all 118; the MAP Custom Report load fills it at 04:57 UTC nightly. Default mix:
+course only 15, course plus area or elective 17, area only 45, area plus elective 10, none 31 (27 flagged no default).
+**NEXT:** after the 04:57 UTC load, confirm the cells read as a local course and units (COBIx's follow-up on #4943);
+never dispatch that load at midday (a midday promotion stalled Sierra on 2026-10-29).
+
+**IN FLIGHT (S822, Sam's follow-up of 2026-12-16): Veteran Sprint Goal 2 and each college's standing.** His three
+items: (1) the Veteran Sprint card's *Basic training credit* becomes the real Goal 2 count, colleges granting course
+credit for military basic training (`default_spec_course` > 0), noncredit and apprenticeship rows out of the
+denominator, the full breakdown in the calculation note; (2) each college's standing on the row, a filter and the Excel
+export: *Course credit (Goal 2 met)*, *Area or elective only (traditional)*, *Not set up yet*; (3) the card's styling
+matches the newer dash tables, the mustard accent bar removed. A worker builds two draft PRs on
+`claude/veteran-sprint-goal2-card-s822` and `claude/college-activity-standing-s822`. **NEXT:** review both drafts and
+mark them ready.

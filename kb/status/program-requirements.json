@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-16T19:43:45Z",
-  "session": 821,
-  "moniker": "SkyPhalarope",
+  "written_at": "2026-12-16T21:49:08Z",
+  "session": 822,
+  "moniker": "SkyDunlin",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_822_handoff.md",
+  "handoff": "docs/session_823_handoff.md",
   "next_step": {
     "title": "Fix Sierra's lab pairing word",
-    "text": "All ten Sierra records with a lab are public with their lab subjects. Next, after the hunt list change merges, the reader writes and where the page says and, then the ten are rechecked on December 23; the Thursday rotation reads the next five colleges."
+    "text": "The hunt list change has merged. Next, the reader writes and where the page says and, then the ten Sierra records are rechecked on December 23; the Thursday December 17 rotation reads the next five colleges, and the capture waves are rechecked on December 18."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -1664,7 +1664,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-16T06:12:00Z"
+    "at": "2026-12-17T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-16",
@@ -1689,21 +1689,21 @@
         20282
       ],
       "coci": [
-        17938,
+        18431,
         20282
       ],
       "outcomes": {
         "slo": [
-          59551,
+          59554,
           88736
         ],
         "plo": [
-          17938,
+          18431,
           20282
         ]
       },
       "careers": [
-        16970,
+        17457,
         20282
       ]
     }
