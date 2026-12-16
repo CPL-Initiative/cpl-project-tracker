@@ -202,3 +202,6 @@ The Exhibits bot also proposes subject calls for the 16 credentials with no subj
 - The six-digit CIP/TOP v4 rows (1,699) are loaded, or proposed in a dataset PR with a dry run, and have a hunt row.
 - The (d) wording is live, with no person's names.
 - Nothing in (e) has been applied.
+
+## Addendum (Programs, 4:02 PM)
+See programs-colleges-card.md. Treat as decided: its section (3) wording (headline, both 100% means lines, bar captions, the "Catalog needs a hand: 4" badge plus "Catalog read missing: 0", stale rule = catalog file newer than our read or the read URL names an older year, addendums 8 of 79, refresh line, drop connection improvements and link the catalog-reader fix item, Copper Mountain line). Land the 446 staged records (COBIx verdict on the load). Hold the setting-aside of the 392 inventory-only programs until the owner rules.
