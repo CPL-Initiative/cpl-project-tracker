@@ -4,8 +4,9 @@
 // each card's Applied / Transcribed / Articulations columns server-side, with
 // k=10 suppression already applied: this file never sees a small count. Here we
 // only add what needs a browser:
-//   - every header sorts its column (a real <button>, aria-sort on the <th>);
-//     the extra rows ("More than one type", "Not recorded") and the total row
+//   - every header sorts its column (a real <button>, aria-sort on the <th>):
+//     three clicks, low to high, high to low, then the built order again; the
+//     extra rows ("More than one type", "Not recorded") and the total row
 //     stay pinned at the bottom;
 //   - every column resizes from a grip on its right edge (drag, or the arrow
 //     keys on the focused grip), with table-layout:fixed and a <colgroup>;
@@ -14,31 +15,41 @@
 (function () {
   'use strict';
   var CSS_ID = 'cpl-t7-tables-css';
+  // The table format (Sam, 2026-12-16): every column header centered, plain
+  // dark blue words at normal weight on the light blue strip, with no
+  // underline; a double header's top row sits on the darker blue; thin gray
+  // lines between columns and rows; numbers centered under their headers. The
+  // generator's .exhibit-table rules say the same for a table this file never
+  // touches; these win on a sortable one (T), whichever card CSS the page holds.
+  var T = 'table.exhibit-table.t7-on';
   var CSS = [
     '.exhibit-card-t7 { grid-column: 1 / -1; }',
     '.exhibit-card-t7 .exhibit-card-header { background: linear-gradient(180deg, var(--lib-wash-top), var(--lib-page-end)); }',
     '.exhibit-card-t7 .exhibit-card-title { color: var(--seal-blue-text); }',
     '.exhibit-card-t7 .exhibit-card-body { overflow-x: auto; }',
-    '.exhibit-card-t7 td, .exhibit-card-t7 th { overflow: hidden; text-overflow: ellipsis; }',
-    '.exhibit-card-t7 table.exhibit-table { width: 100%; }',
-    '.exhibit-card-t7 th { text-align: center; position: relative; }',
-    '.exhibit-card-t7 tr.t7-cols th:first-child, .exhibit-card-t7 td:first-child { text-align: left; }',
-    '.exhibit-card-t7 td.exhibit-cell-num, .exhibit-card-t7 td.exhibit-cell-pct { text-align: center; }',
-    '.exhibit-card-t7 th.t7-grp { background: var(--lib-head-bg); color: var(--seal-blue-text); font-size: 0.72rem; letter-spacing: .02em; border-left: 1px solid var(--border); }',
-    '.exhibit-card-t7 td.t7-gs { border-left: 1px solid var(--border); }',
-    '.exhibit-card-t7 td.t7-nof { color: var(--text-muted); font-style: italic; text-align: center; border-left: 1px solid var(--border); background: var(--surface-subtle); }',
-    '.exhibit-card-t7 tr.t7-extra-row td { color: var(--text-muted); }',
+    T + ' td, ' + T + ' th { overflow: hidden; text-overflow: ellipsis; }',
+    T + ' { width: 100%; }',
+    T + ' th { position: relative; text-align: center; background: var(--lib-head-bg); color: var(--seal-blue-text); font-size: 0.72rem; font-weight: 400; text-transform: none; letter-spacing: 0; border: 1px solid var(--border); border-top: 0; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--border); }',
+    T + ' th:first-child { border-left: 0; }',
+    T + ' th:last-child { border-right: 0; }',
+    T + ' tr.t7-groups th { background: var(--table-head-top, var(--lib-head-bg)); font-size: 0.68rem; text-transform: uppercase; letter-spacing: .04em; }',
+    T + ' td { border-bottom: 1px solid var(--border); }',
+    T + ' td:first-child { text-align: left; }',
+    T + ' td.exhibit-cell-num, ' + T + ' td.exhibit-cell-pct { text-align: center; }',
+    T + ' td.t7-gs { border-left: 1px solid var(--border); }',
+    T + ' td.t7-nof { color: var(--text-muted); font-style: italic; text-align: center; border-left: 1px solid var(--border); background: var(--surface-subtle); }',
+    T + ' tr.t7-extra-row td { color: var(--text-muted); }',
     // The total row sticks to the bottom of the scroller: opaque, so rows never show through it.
-    '.exhibit-card-t7 tr.exhibit-total-row td { background: var(--lib-head-bg); color: var(--seal-blue-text); border-top: 2px solid var(--border-strong); }',
+    T + ' tr.exhibit-total-row td { background: var(--lib-head-bg); color: var(--seal-blue-text); border-top: 1px solid var(--border); }',
     '.exhibit-card-t7 .t7-notes { padding: 0.5rem 1rem 0.3rem; font-size: 0.72rem; color: var(--text-muted); }',
     '.exhibit-card-t7 .t7-notes p { margin: 0.15rem 0; max-width: var(--cpl-measure, none); }',
     '.exhibit-card-t7 .t7-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
-    '.exhibit-card-t7 button.t7-sort { background: none; border: 0; padding: 0; margin: 0; min-height: 24px; min-width: 24px; text-align: inherit; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }',
-    '.exhibit-card-t7 button.t7-sort:focus-visible, .exhibit-card-t7 .t7-grip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }',
-    '.exhibit-card-t7 th[aria-sort="ascending"] button.t7-sort::after { content: " (low to high)"; font-weight: 400; }',
-    '.exhibit-card-t7 th[aria-sort="descending"] button.t7-sort::after { content: " (high to low)"; font-weight: 400; }',
-    '.exhibit-card-t7 .t7-grip { position: absolute; top: 0; right: 0; bottom: 0; width: 8px; cursor: col-resize; touch-action: none; }',
-    '.exhibit-card-t7 .t7-grip::after { content: ""; position: absolute; right: 3px; top: 25%; bottom: 25%; border-right: 1px solid var(--border-strong); }',
+    // The header is a real button that reads as a plain word: the sort shows as
+    // one small arrow on the sorted column and as aria-sort on its <th>.
+    T + ' button.t7-sort { background: none; border: 0; padding: 0; margin: 0; min-height: 24px; min-width: 24px; text-align: inherit; font: inherit; font-weight: 400; color: inherit; cursor: pointer; text-decoration: none; }',
+    T + ' button.t7-sort:focus-visible, ' + T + ' .t7-grip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }',
+    T + ' .t7-dir { font-size: 0.6rem; margin-left: 5px; }',
+    T + ' .t7-grip { position: absolute; top: 0; right: 0; bottom: 0; width: 8px; cursor: col-resize; touch-action: none; }',
     '@media (max-width: 560px) { .exhibit-card-t7 .t7-notes { padding: 0.5rem 0.7rem; } }'
   ].join('\n');
 
@@ -84,32 +95,73 @@
     return tr.classList.contains('exhibit-total-row') || tr.classList.contains('t7-extra-row');
   }
 
+  // Three clicks a column (Sam, 2026-12-16): low to high, high to low, then no
+  // sort, where the rows return to the order the page was built in. Nothing is
+  // stored: a reload starts unsorted.
+  function nextDir(cur) {
+    return cur === 'ascending' ? 'descending' : cur === 'descending' ? null : 'ascending';
+  }
+
   function sortBy(table, idx, th) {
     var tbody = table.tBodies[0];
     if (!tbody) return;
-    var dir = th.getAttribute('aria-sort') === 'descending' ? 'ascending' : 'descending';
-    var heads = table.querySelectorAll('tr.t7-cols th');
-    for (var h = 0; h < heads.length; h++) heads[h].removeAttribute('aria-sort');
-    th.setAttribute('aria-sort', dir);
+    var dir = nextDir(th.getAttribute('aria-sort'));
+    var heads = headCells(table);
+    for (var h = 0; h < heads.length; h++) {
+      heads[h].removeAttribute('aria-sort');
+      var old = heads[h].querySelector('.t7-dir');
+      if (old) old.parentNode.removeChild(old);
+    }
+    var btn = th.querySelector('button.t7-sort');
+    var label = btn ? btn.getAttribute('data-label') : '';
+    if (dir) {
+      th.setAttribute('aria-sort', dir);
+      if (btn) {
+        var mark = document.createElement('span');
+        mark.className = 't7-dir';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = dir === 'ascending' ? '\u25B2' : '\u25BC';
+        btn.appendChild(mark);
+      }
+    }
+    if (btn) {
+      var then = nextDir(dir);
+      btn.setAttribute('aria-label', then === 'ascending' ? 'Sort by ' + label + ', low to high'
+        : then === 'descending' ? 'Sort by ' + label + ', high to low'
+        : 'Clear the sort on ' + label);
+    }
     var rows = Array.prototype.slice.call(tbody.rows);
     var free = rows.filter(function (r) { return !isPinned(r); });
     var pinned = rows.filter(isPinned);
-    free.forEach(function (r, i) { r._t7i = i; });
     free.sort(function (a, b) {
+      if (!dir) return a._t7o - b._t7o;
       var ca = cellAt(a, idx), cb = cellAt(b, idx);
       var d = compare(sortKey(ca ? ca.textContent : ''), sortKey(cb ? cb.textContent : ''));
-      if (d === 0) return a._t7i - b._t7i;
+      if (d === 0) return a._t7o - b._t7o;
       return dir === 'ascending' ? d : -d;
     });
+    pinned.sort(function (a, b) { return a._t7o - b._t7o; });
     free.concat(pinned).forEach(function (r) { tbody.appendChild(r); });
+  }
+
+  // The column header row: the lower row of a double header, else the only row.
+  function headCells(table) {
+    var heads = table.querySelectorAll('tr.t7-cols th');
+    if (heads.length || !table.tHead || !table.tHead.rows.length) return heads;
+    return table.tHead.rows[table.tHead.rows.length - 1].cells;
   }
 
   function init(card) {
     var table = card.querySelector('table.exhibit-table');
     if (!table || table.getAttribute('data-t7') === '1') return;
     table.setAttribute('data-t7', '1');
-    var heads = table.querySelectorAll('tr.t7-cols th');
+    var heads = headCells(table);
     if (!heads.length) return;
+    table.classList.add('t7-on');
+    // The built order, kept on each row so the third click can return to it.
+    if (table.tBodies[0]) {
+      for (var o = 0; o < table.tBodies[0].rows.length; o++) table.tBodies[0].rows[o]._t7o = o;
+    }
     var cg = document.createElement('colgroup');
     var cols = [];
     var total = 0;
@@ -129,7 +181,8 @@
       btn.type = 'button';
       btn.className = 't7-sort';
       btn.textContent = label;
-      btn.setAttribute('aria-label', 'Sort by ' + label);
+      btn.setAttribute('data-label', label);
+      btn.setAttribute('aria-label', 'Sort by ' + label + ', low to high');
       th.textContent = '';
       th.appendChild(btn);
       (function (idx, cell) { btn.addEventListener('click', function () { sortBy(table, idx, cell); }); })(i, th);
@@ -221,7 +274,8 @@
   }
 
   function initAll() {
-    var cards = document.querySelectorAll('.exhibit-card-t7');
+    // Every CPL Analytics card, with student columns or without them.
+    var cards = document.querySelectorAll('.exhibit-card-t7, #exhibitAnalysisSection .exhibit-card');
     if (!cards.length) return;
     ensureCss();
     for (var i = 0; i < cards.length; i++) init(cards[i]);

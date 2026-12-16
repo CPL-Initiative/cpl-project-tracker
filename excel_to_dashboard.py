@@ -12120,8 +12120,8 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         def _th(h):
             if isinstance(h, tuple):
                 text, kind = h
-                return f'<th class="exhibit-th-{kind}">{text}</th>'
-            return f'<th>{h}</th>'
+                return f'<th scope="col" class="exhibit-th-{kind}">{text}</th>'
+            return f'<th scope="col">{h}</th>'
         header_cells = "".join(_th(h) for h in headers)
         thead_html = f'<tr>{header_cells}</tr>'
         if student:
@@ -12518,7 +12518,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                        f'<td class="exhibit-cell-num">{fmt(r["colleges_earned"])}</td>'
                        f'<td>{r["credit_rec"] or "—"}</td>'
                        f'<td>{_abc_cred(r)}</td>'
-                       f'<td>{_abc_lev(r)}</td></tr>\n'),
+                       f'<td class="exhibit-cell-num">{_abc_lev(r)}</td></tr>\n'),
             student=(s_nof("course identity is not on the student record",
                            "the unified course identity each unit was applied to",
                            ["There is no total row, because a count of students across the top "
@@ -12765,7 +12765,7 @@ body::before {
     background: var(--lib-head-bg);
     color: var(--seal-blue-text);
     font-weight: 700;
-    border-top: 2px solid var(--border-strong);
+    border-top: 1px solid var(--border);
     position: sticky;
     bottom: 0;
 }
@@ -12802,30 +12802,39 @@ body::before {
     z-index: 2;
 }
 .exhibit-table th {
-    /* The label keeps --surface-subtle under it (S352 UI pass) and reads
-       --seal-blue-text in place of --mustard-text (Sam, 2026-12-15). */
-    background: var(--surface-subtle);
+    /* The table format (Sam, 2026-12-16): every column header centered, plain
+       dark blue words at normal weight on the light blue strip, thin gray
+       lines between columns and rows. cpl_analytics_tables.js makes each
+       header a sort button and says the same for a sortable table. */
+    background: var(--lib-head-bg);
     color: var(--seal-blue-text);
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-size: 0.72rem;
+    font-weight: 400;
     padding: 0.45rem 0.5rem;
-    text-align: left;
-    border-bottom: 1px solid var(--border-strong);
+    text-align: center;
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--border);
     white-space: nowrap;
 }
-/* CSC-G phase 2 — per-column header alignment so numeric / percent headers
-   anchor with their data cells in the ranking + breakdown tables. Mirrors
-   the .exhibit-cell-num / .exhibit-cell-pct conventions used on <td>. */
-.exhibit-table th.exhibit-th-num { text-align: right; }
-.exhibit-table th.exhibit-th-pct { text-align: right; }
-.exhibit-table th.exhibit-th-name { text-align: left; }
+.exhibit-table th:first-child { border-left: 0; }
+.exhibit-table th:last-child { border-right: 0; }
+/* A double header: the top row sits on the darker blue. */
+.exhibit-table tr.t7-groups th {
+    background: var(--table-head-top);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
 .exhibit-table td {
     padding: 0.35rem 0.5rem;
-    border-bottom: 1px solid rgba(28,28,26,0.06);
+    border-bottom: 1px solid var(--border);
     vertical-align: top;
 }
+/* Numbers sit centered under their headers; the name column stays left. */
+.exhibit-table td.exhibit-cell-num,
+.exhibit-table td.exhibit-cell-pct { text-align: center; }
 .exhibit-table tbody tr:hover {
     background: var(--lib-head-bg);
 }
@@ -12896,7 +12905,7 @@ body::before {
     transform: rotate(90deg);
 }
 .sw-also-entered > summary:hover {
-    color: var(--mustard-text);
+    color: var(--seal-blue-text);
 }
 .sw-raw-titles {
     list-style: none;
@@ -12982,7 +12991,7 @@ body::before {
 .sw-badge-ccc { background:rgba(44,96,26,0.16); color:var(--hunter); border:1px solid rgba(44,96,26,0.35); }
 .sw-badge-local { background:rgba(0,71,171,0.10); color:var(--cobalt); border:1px solid rgba(0,71,171,0.25); }
 /* Credit recs toggle */
-.sw-recs-toggle { cursor:pointer; color:var(--mustard-text); font-weight:600; }
+.sw-recs-toggle { cursor:pointer; color:var(--seal-blue-text); font-weight:600; }
 .sw-recs-toggle:hover { text-decoration:underline; }
 /* Credit recs panel */
 .sw-recs-panel { background:var(--surface-subtle); border:1px solid var(--border); border-radius:6px; padding:0.4rem 0.6rem; max-height:200px; overflow-y:auto; }
@@ -12994,12 +13003,12 @@ body::before {
 .sw-page-btn.active { background:rgba(227,179,65,0.25); border-color:var(--mustard-text); color:var(--mustard-text); font-weight:700; }
 .sw-page-btn[disabled] { opacity:0.3; cursor:default; }
 /* Show more link */
-.sw-show-more { cursor:pointer; color:var(--mustard-text); font-size:0.62rem; font-weight:600; }
+.sw-show-more { cursor:pointer; color:var(--seal-blue-text); font-size:0.62rem; font-weight:600; }
 .sw-show-more:hover { text-decoration:underline; }
 /* Inline credit recs */
 .sw-credit-recs { margin-top:0.25rem; padding-top:0.2rem; border-top:1px solid var(--border); }
 .sw-rec-line { font-size:0.64rem; color:var(--text-muted); line-height:1.5; padding:1px 0; }
-.sw-rec-course { font-size:0.58rem; color:var(--mustard-text); }
+.sw-rec-course { font-size:0.58rem; color:var(--seal-blue-text); }
 /* ═══ Projects inline editor (Phase 2 PR-5 — projects_editor.js) ═══ */
 .proj-auth-widget { margin:0 0 1rem 0; padding:0.75rem 1rem; background:var(--surface-subtle); border-radius:8px; font-size:0.85rem; color:var(--navy-primary); display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
 .proj-auth-widget input[type=email] { padding:0.35rem 0.5rem; border:1px solid #ccc; border-radius:5px; font-size:0.8rem; min-width:180px; }
