@@ -4,9 +4,9 @@
   "supabase_tables": 521,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1728,
+  "file_datasets": 1738,
   "external_services": 214,
-  "consumers": 850,
+  "consumers": 852,
   "workflows": 87,
   "data_js_files": 71,
   "tabs": 42
@@ -1106,7 +1106,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2078,
+     "line": 2439,
      "tabs": [
       "coci-lookup"
      ]
@@ -1116,7 +1116,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3951
+     "line": 4058
     },
     {
      "id": "module:commons_subjects.js",
@@ -1417,7 +1417,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1482
+     "line": 1486
     },
     {
      "id": "module:comms.js",
@@ -2192,7 +2192,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 130
+     "line": 132
     }
    ],
    "main_committers": []
@@ -5022,7 +5022,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 925
+     "line": 929
     },
     {
      "id": "module:cpl_pathways.js",
@@ -7055,7 +7055,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 227,
+     "line": 251,
      "tabs": [
       "coci-lookup"
      ]
@@ -7190,7 +7190,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2598,
+     "line": 2959,
      "tabs": [
       "coci-lookup"
      ]
@@ -7691,7 +7691,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2405,
+     "line": 2766,
      "tabs": [
       "coci-lookup"
      ]
@@ -7733,7 +7733,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2139,
+     "line": 2500,
      "tabs": [
       "coci-lookup"
      ]
@@ -7836,7 +7836,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2476,
+     "line": 2837,
      "tabs": [
       "coci-lookup"
      ]
@@ -7935,7 +7935,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2469
+     "line": 2548
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -9012,7 +9012,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 776
+     "line": 791
     },
     {
      "id": "script:kb/_build_exhibit_cert_links.py",
@@ -12005,6 +12005,13 @@
   "file:kb/_ccr_seed_recheck_dryrun.py": {
    "consumers": [
     {
+     "id": "workflow:commons-data-main.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:daily-dashboard.yml",
      "kind": "workflow",
      "direction": "run",
@@ -13063,6 +13070,13 @@
   "file:kb/_row_audit.py": {
    "consumers": [
     {
+     "id": "workflow:commons-data-main.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:daily-dashboard.yml",
      "kind": "workflow",
      "direction": "run",
@@ -13714,14 +13728,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 325
+     "line": 379
     },
     {
      "id": "script:kb/_ccr_seed_recheck_dryrun.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 230
+     "line": 277
     }
    ],
    "producers": [
@@ -13742,11 +13756,51 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 244
+     "line": 293
+    },
+    {
+     "id": "script:kb/_row_audit.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 462
     }
    ],
    "served": true,
    "main_committers": []
+  },
+  "file:kb/ccr_seed_recheck_dryrun/verdicts.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_ccr_seed_recheck_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 155
+    },
+    {
+     "id": "script:kb/_row_audit.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 464
+    }
+   ],
+   "producers": [
+    {
+     "by": "workflow:commons-data-main.yml",
+     "how": "commit-to-main"
+    },
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:commons-data-main.yml",
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:kb/cdc_data_dictionary.json": {
    "consumers": [
@@ -14486,7 +14540,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 381,
+     "line": 405,
      "tabs": [
       "coci-lookup"
      ]
@@ -14650,7 +14704,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 445
+     "line": 459
     },
     {
      "id": "script:kb/_build_esl_fold_preview.py",
@@ -14720,7 +14774,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 257
+     "line": 306
     },
     {
      "id": "script:kb/_closest_mid.py",
@@ -14937,7 +14991,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1423
+     "line": 1599
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -15255,7 +15309,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 807
+     "line": 822
     },
     {
      "id": "script:kb/_build_cpl_pathway_ccr.py",
@@ -15339,7 +15393,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 250
+     "line": 299
     },
     {
      "id": "script:kb/_ccr_trail.py",
@@ -15382,6 +15436,13 @@
      "direction": "read",
      "how": "literal",
      "line": 123
+    },
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 43
     },
     {
      "id": "script:kb/_esl_package_dryrun.py",
@@ -15612,7 +15673,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1402
+     "line": 1578
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -15860,7 +15921,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 808
+     "line": 823
     },
     {
      "id": "script:kb/_build_cpl_pathway_ccr.py",
@@ -15951,7 +16012,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 251
+     "line": 300
     },
     {
      "id": "script:kb/_ccr_trail.py",
@@ -15980,6 +16041,13 @@
      "direction": "read",
      "how": "literal",
      "line": 147
+    },
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 44
     },
     {
      "id": "script:kb/_esl_ladder_relevel_dryrun.py",
@@ -16133,7 +16201,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1458
+     "line": 1634
     },
     {
      "id": "script:kb/_scope_remint_dryrun.py",
@@ -16404,7 +16472,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 260
+     "line": 309
     },
     {
      "id": "script:kb/_ccr_trail.py",
@@ -16663,7 +16731,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1403
+     "line": 1579
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -16801,7 +16869,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 363,
+     "line": 387,
      "tabs": [
       "coci-lookup"
      ]
@@ -17305,7 +17373,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1409
+     "line": 1585
     },
     {
      "id": "script:kb/_seed_coci_minted_mids.py",
@@ -17371,6 +17439,19 @@
      "direction": "read",
      "how": "literal",
      "line": 57
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/content_remint_out/*/plan.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 51
     }
    ],
    "served": false,
@@ -17543,7 +17624,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 819
+     "line": 834
     }
    ],
    "served": false,
@@ -17741,7 +17822,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3013
+     "line": 3058
     }
    ],
    "served": false,
@@ -17870,7 +17951,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 526
+     "line": 541
     },
     {
      "id": "script:kb/_build_cr_reference.py",
@@ -18732,7 +18813,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1338
+     "line": 1353
     }
    ],
    "served": false,
@@ -18755,7 +18836,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 657
+     "line": 672
     },
     {
      "id": "script:kb/_stray_code_remint.py",
@@ -18819,7 +18900,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 658
+     "line": 673
     }
    ],
    "served": true,
@@ -19055,7 +19136,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1454,
+     "line": 1815,
      "tabs": [
       "coci-lookup"
      ]
@@ -19180,7 +19261,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 631
+     "line": 646
     },
     {
      "id": "script:kb/_build_local_subject_recommendations.py",
@@ -19230,6 +19311,13 @@
      "direction": "read",
      "how": "literal",
      "line": 282
+    },
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 46
     },
     {
      "id": "script:kb/_exhibit_common_subjects_load.py",
@@ -19536,7 +19624,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1428
+     "line": 1604
     }
    ],
    "served": false,
@@ -19549,7 +19637,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1489
+     "line": 1504
     },
     {
      "id": "script:kb/_docket_rulings.py",
@@ -20726,7 +20814,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1430
+     "line": 1445
     },
     {
      "id": "script:kb/_build_exhibits_related.py",
@@ -21200,7 +21288,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 758
+     "line": 773
     },
     {
      "id": "script:kb/_build_exhibit_cert_links.py",
@@ -22070,6 +22158,26 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/program_requirements_college/sierra_lab_subject_s819.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_program_requirements_lab_subject.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 87
+    },
+    {
+     "id": "script:kb/_program_requirements_lab_subject.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 87
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/program_requirements_handover/calbright_credit_2026-27/coci_not_in_catalog.json": {
    "consumers": [
     {
@@ -22761,7 +22869,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 529
+     "line": 544
     }
    ],
    "served": false,
@@ -24140,7 +24248,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1419
+     "line": 1595
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -24370,7 +24478,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1413
+     "line": 1589
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -25822,6 +25930,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/reference/remint_batch1_mids.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 48
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/restricted_table_access.json": {
    "consumers": [
     {
@@ -26034,6 +26155,19 @@
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:kb/reference/subject_filings_owed.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 49
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:kb/reference/subject_rule_families.json": {
@@ -26443,6 +26577,13 @@
      "line": 368
     },
     {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 42
+    },
+    {
      "id": "script:kb/_mapped_remint.py",
      "kind": "script",
      "direction": "read",
@@ -26466,6 +26607,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:commons-data-main.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:daily-dashboard.yml",
      "how": "commit-to-main"
     },
@@ -26480,6 +26625,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:commons-data-main.yml",
     "workflow:daily-dashboard.yml",
     "workflow:overmerge-apply.yml",
     "workflow:phase-1e-apply.yml"
@@ -26492,7 +26638,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1721,
+     "line": 2082,
      "tabs": [
       "coci-lookup"
      ]
@@ -26803,7 +26949,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1141
+     "line": 1156
     },
     {
      "id": "script:kb/_cor_still_needed.py",
@@ -26879,7 +27025,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 953
+     "line": 968
     },
     {
      "id": "script:kb/_collected_first_listed.py",
@@ -26904,6 +27050,19 @@
     "workflow:daily-dashboard.yml"
    ]
   },
+  "file:kb/status/confidence_settings.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_row_audit.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 472
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/status/course.json": {
    "consumers": [
     {
@@ -26911,7 +27070,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 408
+     "line": 416
     }
    ],
    "served": true,
@@ -26924,7 +27083,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 576
+     "line": 591
     }
    ],
    "served": true,
@@ -27134,7 +27293,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1059
+     "line": 1074
     },
     {
      "id": "script:kb/_held_subject_codes.py",
@@ -27428,7 +27587,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1048,
+     "line": 1409,
      "tabs": [
       "coci-lookup"
      ]
@@ -27875,7 +28034,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1058
+     "line": 1073
+    },
+    {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 50
     },
     {
      "id": "script:kb/_file_subjects_job6_saves.py",
@@ -27897,6 +28063,13 @@
      "direction": "read",
      "how": "literal",
      "line": 630
+    },
+    {
+     "id": "script:kb/_row_audit.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 461
     },
     {
      "id": "script:kb/_statewide_subject_codes.py",
@@ -27976,7 +28149,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 715
+     "line": 730
     }
    ],
    "served": true,
@@ -28419,7 +28592,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 249
+     "line": 298
     },
     {
      "id": "script:kb/_infer_disciplines_from_top.py",
@@ -28440,7 +28613,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1442
+     "line": 1618
     }
    ],
    "served": true,
@@ -29774,7 +29947,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 301
+     "line": 310
     }
    ],
    "served": true,
@@ -29801,7 +29974,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 300
+     "line": 309
     }
    ],
    "served": true,
@@ -31650,7 +31823,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 817
+     "line": 832
     },
     {
      "id": "script:kb/_prefix_alias_census.py",
@@ -32474,7 +32647,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 173
+     "line": 175
     }
    ],
    "served": false,
@@ -33009,7 +33182,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 303
+     "line": 312
     },
     {
      "id": "page:library/jst-how-to-obtain-and-upload-to-map-mwdq6m67/index.html",
@@ -34994,6 +35167,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/course_rescore_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/course_title_cleanup_apply_test.py": {
    "consumers": [
     {
@@ -36622,6 +36808,19 @@
     },
     {
      "id": "workflow:k10-disclosure-check.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/kine_m1152_keep_backfill_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -39486,6 +39685,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_requirements_lab_subject_s819_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_requirements_lever_pins_s720_test.py": {
    "consumers": [
     {
@@ -40308,6 +40520,19 @@
    "main_committers": []
   },
   "file:tests/second_reader_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/seed_recheck_verdicts_kept_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -41670,7 +41895,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1478,
+     "line": 1839,
      "tabs": [
       "coci-lookup"
      ]
@@ -41880,7 +42105,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1072,
+     "line": 1433,
      "tabs": [
       "coci-lookup"
      ]
@@ -42127,7 +42352,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1489
+     "line": 1666
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -42159,7 +42384,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2140,
+     "line": 2501,
      "tabs": [
       "coci-lookup"
      ]
@@ -42308,6 +42533,13 @@
      "line": 222
     },
     {
+     "id": "script:kb/_disciplines_to_confirm.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 45
+    },
+    {
      "id": "script:kb/_esl_ladder_relevel_dryrun.py",
      "kind": "script",
      "direction": "read",
@@ -42389,7 +42621,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1482
+     "line": 1657
     },
     {
      "id": "script:kb/_statewide_subject_codes.py",
@@ -53723,7 +53955,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 283,
+     "line": 307,
      "tabs": [
       "coci-lookup"
      ]
@@ -55064,7 +55296,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3601
+     "line": 3680
     },
     {
      "id": "module:cr_reference.js",
@@ -68188,7 +68420,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 444,
+     "line": 468,
      "tabs": [
       "coci-lookup"
      ]
@@ -68198,7 +68430,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 489,
+     "line": 513,
      "tabs": [
       "coci-lookup"
      ]
@@ -68228,7 +68460,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1602
+     "line": 1607
     },
     {
      "id": "module:commons_subjects.js",
@@ -92988,6 +93220,8 @@
     "kb/_build_local_subject_titles.py",
     "kb/_held_subject_codes.py",
     "kb/_outline_read_state.py",
+    "kb/_ccr_seed_recheck_dryrun.py",
+    "kb/_row_audit.py",
     "kb/_build_commons_data_status.py",
     "kb/_collect_hunts.py",
     "kb/_build_commons_status.py",
@@ -93011,6 +93245,8 @@
     "kb/exhibit_side_by_side.json",
     "kb/side_by_side.json",
     "kb/reference/outline_reads_on_branches.json",
+    "kb/ccr_seed_recheck_dryrun/verdicts.json",
+    "kb/row_audit/latest.json",
     "kb/status/commons_data.json",
     "kb/status/commons_data_programs",
     "kb/status/collect_hunts.json",
@@ -93459,6 +93695,7 @@
     "kb/_subject_sources.py",
     "kb/_mq_view.py",
     "kb/_csr_propose_codes.py",
+    "kb/_ccr_seed_recheck_dryrun.py",
     "kb/_row_audit.py",
     "kb/_row_audit_prune.py",
     "kb/_audit_exhibits.py",
@@ -93490,7 +93727,6 @@
     "kb/_build_program_certs.py",
     "kb/_build_adopt_align.py",
     "kb/_sync_program_checked.py",
-    "kb/_ccr_seed_recheck_dryrun.py",
     "kb/_build_commons_status.py",
     "scripts/innovation_showcase/build.py"
    ],
@@ -93522,6 +93758,7 @@
     "kb/coci_inactive_cards.json",
     "kb/coci_not_applicable.json",
     "exports/unified_courses.xlsx",
+    "kb/ccr_seed_recheck_dryrun/verdicts.json",
     "kb/coci_closest_mid.json",
     "kb/status/local_subject_titles.json",
     "kb/status/held_subject_codes.json",
@@ -93960,6 +94197,7 @@
     "tests/harvest_gap_census_test.py",
     "tests/program_requirements_hand_filed_s811_test.py",
     "tests/program_requirements_staged_rounds_s819_test.py",
+    "tests/program_requirements_lab_subject_s819_test.py",
     "tests/program_named_gaps_test.py",
     "tests/program_ge_units_not_read_s703_test.py",
     "tests/program_requirements_units_rules_test.py",
@@ -94383,6 +94621,9 @@
     "tests/row_audit_subject_outlier_test.py",
     "tests/row_audit_top_source_score_test.py",
     "tests/row_audit_zero_members_test.py",
+    "tests/course_rescore_test.py",
+    "tests/seed_recheck_verdicts_kept_test.py",
+    "tests/kine_m1152_keep_backfill_test.py",
     "tests/card_descriptions_carry_test.py",
     "tests/coci_flags_test.py",
     "tests/coci_topics_not_applicable_test.py",
@@ -95450,9 +95691,11 @@
   "kb/reference/outline_partial.json",
   "kb/reference/outline_reads_on_branches.json",
   "kb/reference/programs",
+  "kb/reference/remint_batch1_mids.json",
   "kb/reference/restricted_table_access.json",
   "kb/reference/subject_code_decisions_cerritos_2026-11-21.json",
   "kb/reference/subject_code_history",
+  "kb/reference/subject_filings_owed.json",
   "kb/reference/subject_rule_families.json",
   "kb/reference/subject_source_attempts.json",
   "kb/reference/subject_web_searches.json",
@@ -95469,6 +95712,7 @@
   "kb/row_audit/*.md",
   "kb/stale_title_retires",
   "kb/status/collected_first_listed.json",
+  "kb/status/confidence_settings.json",
   "kb/status/csr_proposed_codes.json",
   "kb/status/harvest_heading_agreement.json",
   "kb/status/harvest_heading_agreement.md",
@@ -95500,6 +95744,7 @@
  ],
  "stale_risk": [
   "cpl_pathways_ccr_data.js rebuilt by kb/_build_cpl_pathway_ccr.py under daily-dashboard.yml but not in its commit list",
+  "kb/ccr_doubt.json rebuilt by kb/_ccr_seed_recheck_dryrun.py under commons-data-main.yml but not in its commit list",
   "kb/credentials.json rebuilt by kb/_match_cos_authority.py under cos-authority-sync.yml but not in its commit list",
   "kb/exhibit_blocker_rules_list.json rebuilt by kb/exhibit_blocker_rules.py under cred-pairs-apply.yml but not in its commit list",
   "kb/reference/issuer_key_merges.json rebuilt by kb/_build_it_ai_credential_catalog.py under commons-data-main.yml but not in its commit list"
