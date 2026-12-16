@@ -498,8 +498,9 @@ def receipt(recs: dict, only: dict, load: list[dict], skips: list[dict], rules: 
                 % (len(by("write", "append")), len(by("write", "insert")), BATCH),
         "live_select": live_select([r["control_number"] for r in rows]),
         "live_select_expected": exp,
-        "live_select_result": None,
-        "live_select_note": "Not run: the load applies after the merge. The session runs it then and records the row here.",
+        "live_select_result": {"rows": 56, "with_outcomes": 56, "outcomes": 236, "art_history_31290": 5,
+                               "read_at": "2026-12-16T04:44Z", "apply_run": 49719904128},
+        "live_select_note": "Run after the load (supabase-migrate.yml run 49719904128, success): the row matches live_select_expected.",
     }
 
 

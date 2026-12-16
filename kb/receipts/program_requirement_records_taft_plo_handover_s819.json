@@ -2629,6 +2629,13 @@
   "outcomes": 236,
   "art_history_31290": 5
  },
- "live_select_result": null,
- "live_select_note": "Not run: the load applies after the merge. The session runs it then and records the row here."
+ "live_select_result": {
+  "rows": 56,
+  "with_outcomes": 56,
+  "outcomes": 236,
+  "art_history_31290": 5,
+  "read_at": "2026-12-16T04:44Z",
+  "apply_run": 49719904128
+ },
+ "live_select_note": "Run after the load (supabase-migrate.yml run 49719904128, success): the row matches live_select_expected."
 }
