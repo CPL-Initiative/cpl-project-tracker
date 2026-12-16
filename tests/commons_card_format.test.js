@@ -103,7 +103,13 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
   const R = J("kb/reference/rulings_waiting.json");
   R.rulings.push({ job: "held", item_key: "SUBJ:city_college_of_san_francisco|HLTH|credit", field: "subject_decision", slug: "city_college_of_san_francisco", college: "City College of San Francisco", code: "HLTH", date: "2026-12-01", who: "Sam", words: "t", value: { common_code: "HLTH" }, source: "#commons/subjects/held", replaces: null });
   R.rulings.push({ job: "held", item_key: "SUBJ:berkeley_city|MMDI|credit", field: "subject_decision", slug: "berkeley_city", college: "Berkeley City College", code: "MMDI", date: "2026-12-01", who: "Sam", words: "t", value: { common_code: "MULT" }, source: "#commons/subjects/held", replaces: null });
-  const y = load({ files: { "kb/reference/rulings_waiting.json": R, "kb/status/local_subject_titles.json": Object.assign({}, J("kb/status/local_subject_titles.json"), { colleges: [] }) } });
+  /* The premise is a Subjects card with no job left. Since #4923 the card also holds Disciplines to confirm and the
+     statewide filings owed, so the fixture clears those too; without that the card reads COBI is working on it on any
+     day a discipline waits (S822: the check failed on main's tree, and on every PR that ran it). */
+  const C0 = J("kb/status/commons.json");
+  (C0.rows || []).concat(C0.building || []).forEach((r) => { if (r && r.facts && r.facts.to_confirm) { Object.keys(r.facts.to_confirm).forEach((k) => { if (typeof r.facts.to_confirm[k] === "number") r.facts.to_confirm[k] = 0; }); r.facts.to_confirm.filings_owed = []; r.facts.to_confirm.batch1_ids = []; r.facts.to_confirm.by_discipline = []; } });
+  const y = load({ files: { "kb/reference/rulings_waiting.json": R, "kb/status/commons.json": C0, "kb/reference/subject_filings_owed.json": Object.assign({}, J("kb/reference/subject_filings_owed.json"), { rulings: [] }),
+    "kb/status/local_subject_titles.json": Object.assign({}, J("kb/status/local_subject_titles.json"), { colleges: [] }) } });
   await y.M.boot(); await settle();
   const ys = y.d.querySelector('.cmf-card[data-key="subjects"]');
   check("(F6) ⭐ with every held code ruled and no title to check, the Subjects card reads Nothing waits on you",
