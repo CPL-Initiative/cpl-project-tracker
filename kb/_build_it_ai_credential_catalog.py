@@ -610,13 +610,14 @@ def load_js_object(path):
 
 # One issuer under a CareerOneStop string and a Credential Engine string
 # ("Pet Sitters International" and "Pet Sitters International (PSI)"; "Autodesk"
-# and "Autodesk, Inc."). issuer_key applies R1 to R5, in order, and nothing else:
+# and "Autodesk, Inc."; "BMC Software, Inc" and "BMC Software, Inc.", R2 with or
+# without its period since 2026-12-16). issuer_key applies R1 to R5, in order, and nothing else:
 # no initials, no substrings, so it never guesses (issuer_agrees() is fuzzy and
 # stays out of this key). A pair the key would merge merges only when
 # kb/reference/issuer_key_merges.json lists it; any other pair stays two rows and
 # lands on kb/reference/issuer_review_groups.json for a person.
 _R1 = re.compile(r"\s*\((?=[^)]*[A-Z])[A-Z0-9&/.\\-]+\)\s*$")
-_R2 = re.compile(r",?\s+Inc\.$")
+_R2 = re.compile(r",?\s+Inc\.?$")
 _R3 = re.compile(r"^The\s+")
 _MARKS = re.compile(r"[\u00ae\u2122\u00a9]")
 _CATALOG_ISSUERS = {name for _p, name, _s in ISSUERS}
@@ -718,6 +719,11 @@ def _add(rows, index, issuer, name, fields, source, merge=None):
                     hit["issuer"] = issuer
                 if ce and fields.get("url"):
                     hit["url"] = fields["url"]
+                # Two strings that differ only by the period after Inc: the one with
+                # the period is shown ("BMC Software, Inc." over "BMC Software, Inc").
+                both = (prior["_issuer0"], issuer)
+                if both[0].rstrip(".") == both[1].rstrip("."):
+                    hit["issuer"] = max(both, key=len)
             else:
                 merge["unlisted"].append(rec)
     if hit is None:
