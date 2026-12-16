@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-16_s821_dash_default_credit_detail.sql
-name=s821_dash_default_credit_detail
+file=kb/migrations/2026-12-16_cpl_funding_nc_counts_student_exhibits.sql
+name=cpl_funding_nc_counts_student_exhibits
