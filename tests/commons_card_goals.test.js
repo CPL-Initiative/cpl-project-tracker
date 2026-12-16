@@ -129,6 +129,19 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
       && iz.querySelectorAll("#cmf-integ-list li").length === all + 1
       && txt(goalLine(z, "interconnect", "integrations_live") && goalLine(z, "interconnect", "integrations_live").querySelector(".cmf-goal-v")) === (live + 1) + " of " + (all + 1) + " datasets on the integrations list",
     txt(iz.querySelector(".cmf-big")) + " | " + txt(goalLine(z, "interconnect", "integrations_live")));
+  /* Sam, 2026-12-16: a dataset ruled not needed leaves the count; a row with a blocked line is counted as blocked. */
+  const ruled = clone(INTEG);
+  ruled.integrations.push({ id: "fx_ruled", name: "A dataset ruled not needed", status: "not needed", scope: "statewide", note: "Ruled in the test." });
+  ruled.integrations.push({ id: "fx_held", name: "A dataset something holds up", status: "proposed", scope: "statewide", blocked: "Waits on a key." });
+  const rz = load({ "kb/status/cdc_integrations.json": ruled });
+  await rz.M.boot(); await settle();
+  const gv = (w, m) => txt(goalLine(w, "interconnect", m) && goalLine(w, "interconnect", m).querySelector(".cmf-goal-v"));
+  check("(G5) ⭐ a dataset ruled not needed leaves the headline's count, and the goal measures Ruled not needed and Blocked",
+    txt(cardOf(rz, "interconnect").querySelector(".cmf-big")) === live + " of " + (all + 1)
+      && /^1 dataset/.test(gv(rz, "integrations_not_needed")) && /^1 dataset/.test(gv(rz, "integrations_blocked"))
+      && /^0 datasets/.test(gv(z, "integrations_not_needed")),
+    txt(cardOf(rz, "interconnect").querySelector(".cmf-big")) + " | " + gv(rz, "integrations_not_needed") + " | " + gv(rz, "integrations_blocked") + " | " + gv(z, "integrations_not_needed"));
+  check("(G5) no person is named on the Interconnectivity card", !/Malone/.test(txt(ic)), "");
   check("(G5) the pill counts what is not live yet", txt(ic.querySelector(".cmf-pill")) === (all - live) + " not live" && txt(iz.querySelector(".cmf-pill")) === (all - live) + " not live");
 
   /* ── (G6) one denominator for Programs ── */
