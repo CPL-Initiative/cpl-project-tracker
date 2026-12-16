@@ -285,6 +285,23 @@ def _default_bucket(r):
     return None
 
 
+def _default_detail(students):
+    """The default itself, by MAP's titles (Sam, 2026-12-16: "show MAP's own default credit as course and units"):
+    the set of default rows most of a college's students carry, as [{name, units, kind}], or None. name is the row's
+    Credit Recommendation as MAP holds it, None where MAP holds none. Ties go to the set that sorts first, so the
+    same rows give the same answer every night. A college's setup, never a student's: no key and no count."""
+    sets = Counter()
+    for s in students:
+        rows = tuple(sorted((n, round(u, 2), k) for n, u, k in s["rows"] if u and u > 0))
+        if rows:
+            sets[rows] += 1
+    if not sets:
+        return None
+    top = max(sets.values())
+    best = min(rows for rows, n in sets.items() if n == top)
+    return [{"name": n or None, "units": u, "kind": k} for n, u, k in best]
+
+
 def default_credit_by_college(details_rows: list) -> dict:
     """Per college, from the Details view's rows: status, observed spec, and what is
     already applied on Default Credit / BMS rows. Colleges absent from the rows are
@@ -292,7 +309,7 @@ def default_credit_by_college(details_rows: list) -> dict:
     seen = set()
     per = defaultdict(lambda: defaultdict(lambda: {"applied": 0.0, "potential": 0.0,
                                                    "area": [0.0, 0.0], "course": [0.0, 0.0],
-                                                   "elective": [0.0, 0.0]}))
+                                                   "elective": [0.0, 0.0], "rows": []}))
     for r in details_rows or []:
         cid = r.get("college_id")
         if cid is None:
@@ -307,12 +324,13 @@ def default_credit_by_college(details_rows: list) -> dict:
         s["potential"] += p
         s[b][0] += a
         s[b][1] += p
+        s["rows"].append((" ".join(str(r.get("credit_rec") or "").split()), a if a > 0 else p, b))
     out = {}
     for cid in seen:
         studs = per.get(cid)
         if not studs:
             out[cid] = {"status": "not_set_up", "spec": None, "spec_area": None, "spec_course": None,
-                        "spec_elective": None, "students_applied": 0, "applied_units": 0.0}
+                        "spec_elective": None, "detail": None, "students_applied": 0, "applied_units": 0.0}
             continue
 
         def unit(s, k=None):
@@ -325,6 +343,7 @@ def default_credit_by_college(details_rows: list) -> dict:
             "spec_area": _mode(unit(s, "area") for s in vals),
             "spec_course": _mode(unit(s, "course") for s in vals),
             "spec_elective": _mode(unit(s, "elective") for s in vals),
+            "detail": _default_detail(vals),
             "students_applied": sum(1 for s in vals if s["applied"] > 0),
             "applied_units": round(sum(s["applied"] for s in vals), 4),
         }
@@ -410,6 +429,7 @@ def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_dat
             "default_spec_area": d["spec_area"] if d else None,
             "default_spec_course": d["spec_course"] if d else None,
             "default_spec_elective": d["spec_elective"] if d else None,
+            "default_credit_detail": d["detail"] if d else None,
             "default_credit_students_applied": d["students_applied"] if d else 0,
             "default_credit_applied_units": applied_dc,
             "default_credit_units": dcu,
@@ -438,7 +458,8 @@ def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_dat
     stats["other_entity_students"] = sum(r["students"] for r in other)
     stats["other_entities"] = [(r["college_id"], r["college"], r["students"]) for r in other]
     sw.update({"default_credit_status": None, "default_spec_units": None, "default_spec_area": None,
-               "default_spec_course": None, "default_spec_elective": None, "no_default_credit": None})
+               "default_spec_course": None, "default_spec_elective": None, "default_credit_detail": None,
+               "no_default_credit": None})
     return [sw] + out
 
 

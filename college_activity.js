@@ -171,17 +171,32 @@
         if (st !== 'set') return -1;
         return typeof row.default_spec_units === 'number' ? row.default_spec_units : 0;
       }
-      // The default itself, as MAP holds it (Sam, 2026-12-16: "replace Set up with the actual default from MAP,
-      // e.g. 6u elective"). default_credit_detail, when the record carries it, is each default row's own words and
-      // units ([{name, units, kind}]); otherwise the units by kind (default_spec_area, _course, _elective: the most
-      // common default-credit units per student already carrying it, map_dash_student_totals_daily). "Set up" is
-      // left only where MAP shows the default and no units for it.
+      // The default itself, as MAP holds it (Sam, 2026-12-16: "show MAP's own default credit as course and units,
+      // like HEAL 100 3u and PE 100 2u, or 6u elective when there's no course. When MAP has no title for a college,
+      // fall back to the unit text"). default_credit_detail is the set of default rows most of the college's
+      // students carry, each with MAP's own title or none ([{name, units, kind}], map_dash_student_totals_daily).
+      // With no title on any row, or no detail, the cell shows the units by kind (default_spec_area, _course,
+      // _elective). "Set up" is left only where MAP shows the default and no units for it.
       function fmtUnits(u) { return (Math.round(u * 100) / 100) + 'u'; }
+      function joinAnd(parts) {
+        return parts.length < 3 ? parts.join(' and ') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+      }
       function defaultCreditText(row) {
-        const detail = Array.isArray(row.default_credit_detail) ? row.default_credit_detail.filter(d => d && d.units > 0) : [];
-        if (detail.length) {
-          return detail.map(d => (d.name ? String(d.name).trim() + ' ' : '') + fmtUnits(d.units)
-            + (!d.name && d.kind ? ' ' + d.kind : '')).join(', ');
+        const detail = Array.isArray(row.default_credit_detail)
+          ? row.default_credit_detail.filter(d => d && typeof d.units === 'number' && d.units > 0) : [];
+        if (detail.some(d => d.name && String(d.name).trim())) {
+          // The same title and units twice is one phrase: "Fitness & Wellness 2 × 1u".
+          const seen = new Map();
+          detail.forEach(d => {
+            const name = d.name ? String(d.name).trim() : '';
+            const key = name + '|' + d.units + '|' + (name ? '' : d.kind || '');
+            if (!seen.has(key)) seen.set(key, { name, units: d.units, kind: d.kind, n: 0 });
+            seen.get(key).n += 1;
+          });
+          return joinAnd(Array.from(seen.values()).map(d => {
+            const units = (d.n > 1 ? d.n + ' × ' : '') + fmtUnits(d.units);
+            return d.name ? d.name + ' ' + units : units + (d.kind ? ' ' + d.kind : '');
+          }));
         }
         const kinds = [['default_spec_area', 'area'], ['default_spec_course', 'course'], ['default_spec_elective', 'elective']]
           .filter(k => typeof row[k[0]] === 'number' && row[k[0]] > 0)
