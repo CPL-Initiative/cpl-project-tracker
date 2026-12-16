@@ -173,6 +173,42 @@ def test_created_title_needs_a_credited_course():
     check(app.created_without_a_course(undo) == [], "an applied plan still creates a title with no credited course")
 
 
+def test_cert_twin_keeps_a_listings_issuer():
+    """Sam, 2026-12-15: a listing re-issued onto its cert-based twin keeps its issuing agency (WELD M10DB keeps ACE,
+    FIRE M1274 keeps State Fire Training). A marked row fills a listing that names none, and an unmarked row (a
+    graded split) still takes the target's issuer."""
+    ut = {"Has issuer": {"unified_title": "Old A", "confidence_title": 0.7, "source_exhibit_ids": ["MAPICN-K-1-001"]},
+          "No issuer": {"unified_title": "Old B", "confidence_title": 0.7, "source_exhibit_ids": ["MAPICN-L-1-001"]},
+          "To existing": {"unified_title": "Old C", "confidence_title": 0.7, "source_exhibit_ids": ["MAPICN-M-1-001"]}}
+    creds = {"Old A": [{"issuing_agency": "X"}], "Old B": [{"issuing_agency": "X"}], "Old C": [{"issuing_agency": "X"}],
+             "Existing": [{"issuing_agency": "Its own", "confidence_issuer": 1.0}]}
+    arts = [{"course_id": "c1", "exhibit_id": "MAPICN-K-1-001", "exhibit_title": "Has issuer", "unified_title": "Old A",
+             "issuing_agency": "American Council on Education (ACE)"},
+            {"course_id": "c2", "exhibit_id": "MAPICN-K-1-001", "exhibit_title": "Has issuer", "unified_title": "Old A",
+             "issuing_agency": "American Council on Education (ACE)"},
+            {"course_id": "c3", "exhibit_id": "MAPICN-L-1-001", "exhibit_title": "No issuer", "unified_title": "Old B",
+             "issuing_agency": None},
+            {"course_id": "c4", "exhibit_id": "MAPICN-M-1-001", "exhibit_title": "To existing", "unified_title": "Old C",
+             "issuing_agency": "American Council on Education (ACE)"}]
+    rs = [{"exhibit_id": "MAPICN-K-1-001", "local_title": "Has issuer", "action": "repoint", "batch": "cert_twin",
+           "from": "Old A", "to": "Old A (Industry Certification)", "target_issuer": "Row issuer",
+           "keep_listing_issuer": True},
+          {"exhibit_id": "MAPICN-L-1-001", "local_title": "No issuer", "action": "repoint", "batch": "cert_twin",
+           "from": "Old B", "to": "Old B (Industry Certification)", "target_issuer": "Row issuer",
+           "keep_listing_issuer": True},
+          {"exhibit_id": "MAPICN-M-1-001", "local_title": "To existing", "action": "repoint", "batch": "cert_twin",
+           "from": "Old C", "to": "Existing", "target_issuer": "Row issuer"}]
+    _, creds1, arts1, undo, rep = xr.apply_rows(rs, ut, creds, arts, slash_plan={})
+    got = {a["course_id"]: (a["unified_title"], a["issuing_agency"]) for a in arts1}
+    check(rep["counts"]["applied"] == 3, "the three rows did not all apply: %r" % rep["counts"])
+    check(got["c1"] == got["c2"] == ("Old A (Industry Certification)", "American Council on Education (ACE)"),
+          "a marked row's listing lost its issuing agency: %r" % (got,))
+    check(got["c3"] == ("Old B (Industry Certification)", "Row issuer"), "a listing with no issuer did not take the row's: %r" % (got,))
+    check(got["c4"] == ("Existing", "Its own"), "an unmarked row did not take the target's issuer: %r" % (got,))
+    check(all(c["after"]["issuing_agency"] == got[c["course_id"]][1] for c in undo["articulations"]),
+          "the undo's after-values differ from the listings written")
+
+
 def _shared(n):
     """One local title carried by n exhibits, all under "Old"; "New" exists."""
     ids = ["MAPICA-SH%d-1-001" % i for i in range(n)]
@@ -636,6 +672,7 @@ if __name__ == "__main__":
     test_held_sibling_never_moves()
     test_created_title_needs_a_credited_course()
     test_force_undo_skips_whole()
+    test_cert_twin_keeps_a_listings_issuer()
     test_cli_end_to_end()
     test_cli_force_undo()
     test_naming()

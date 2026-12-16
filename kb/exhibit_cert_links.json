@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "_what": "Which certifications each canonical exhibit title holds (or is aligned to), by the industry credential catalog's ids. Built by kb/_build_exhibit_cert_links.py; its docstring states the rules. Families: ASE, AP, CLEP, IB, CompTIA, Cisco, Microsoft, FAA, Autodesk, NCCER, ASME, PMI, ICC, CDPH, EMSA, AWS-Welding, Amazon.",
- "_reference_generated_at": "2026-12-16T00:03:43+00:00",
+ "_reference_generated_at": "2026-12-16T03:03:18+00:00",
  "counts": {
   "certs_linked": 234,
   "titles_linked": 272,
@@ -14,8 +14,8 @@
  },
  "catalog_duplicates": {
   "S5": [
-   "ITC4127",
-   "ITC4129"
+   "ITC4128",
+   "ITC4130"
   ]
  },
  "certs": {
@@ -579,189 +579,189 @@
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC4087": {
+  "ITC4088": {
    "code": "MIL3",
    "name": "Military Tactical Wheeled Vehicle – Drive Train",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL3 Drive Train",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4088": {
+  "ITC4089": {
    "code": "MIL4",
    "name": "Military Tactical Wheeled Vehicle – Chassis",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL4 Chassis",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4090": {
+  "ITC4091": {
    "code": "MIL6",
    "name": "Military Tactical Wheeled Vehicle – Electrical/Electronic Systems",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL6 Electrical/ Electronic Systems",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4091": {
+  "ITC4092": {
    "code": "MIL7",
    "name": "Military Tactical Wheeled Vehicle – Heating, Ventilation and Air Conditioning",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL7 Heating, Ventilation & Air Conditioning (HVAC)",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4093": {
+  "ITC4094": {
    "code": "L4",
    "name": "Advanced Driver Assistance Systems Specialist",
    "catalog_name": "Advanced Driver Assistance Systems (ADAS) Specialist Certification - L4",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4094": {
+  "ITC4095": {
    "code": "L1",
    "name": "Advanced Engine Performance Specialist",
    "catalog_name": "Advanced Engine Performance Specialist Certification - L1",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4095": {
+  "ITC4096": {
    "code": "F1",
    "name": "Alternate Fuels",
    "catalog_name": "Alternate Fuels Certification - F1 Compressed Natural Gas Vehicle",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4097": {
+  "ITC4098": {
    "code": "A1",
    "name": "Engine Repair",
    "catalog_name": "Automobile & Light Truck Certification - A1 Engine Repair",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4098": {
+  "ITC4099": {
    "code": "A2",
    "name": "Automatic Transmission/Transaxle",
    "catalog_name": "Automobile & Light Truck Certification - A2 Automatic Transmission/Transaxle",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4099": {
+  "ITC4100": {
    "code": "A3",
    "name": "Manual Drive Train and Axles",
    "catalog_name": "Automobile & Light Truck Certification - A3 Manual Drive Train & Axles",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4100": {
+  "ITC4101": {
    "code": "A5",
    "name": "Brakes",
    "catalog_name": "Automobile & Light Truck Certification - A5 Brakes",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4101": {
+  "ITC4102": {
    "code": "A6",
    "name": "Electrical/Electronic Systems",
    "catalog_name": "Automobile & Light Truck Certification - A6 Electrical/Electronic Systems",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4102": {
+  "ITC4103": {
    "code": "A7",
    "name": "Heating and Air Conditioning",
    "catalog_name": "Automobile & Light Truck Certification - A7 Heating & Air Conditioning",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4103": {
+  "ITC4104": {
    "code": "A8",
    "name": "Engine Performance",
    "catalog_name": "Automobile & Light Truck Certification - A8 Engine Performance",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4104": {
+  "ITC4105": {
    "code": "A9",
    "name": "Light Vehicle Diesel Engines",
    "catalog_name": "Automobile & Light Truck Certification - A9 Light Vehicle Diesel Engines",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4105": {
+  "ITC4106": {
    "code": "C1",
    "name": "Automobile Service Consultant",
    "catalog_name": "Automobile Service Consultant Certification - C1",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4110": {
+  "ITC4111": {
    "code": "L2",
    "name": "Electronic Diesel Engine Diagnosis Specialist",
    "catalog_name": "Electronic Diesel Engine Diagnosis Specialist Certification - L2",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4111": {
+  "ITC4112": {
    "code": "L3",
    "name": "Light Duty Hybrid/Electric Vehicle Specialist",
    "catalog_name": "Light Duty Hybrid/Electric Vehicle Specialist Certification - L3",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4112": {
+  "ITC4113": {
    "code": "T1",
    "name": "Gasoline Engines",
    "catalog_name": "Medium-Heavy Truck Certification - T1 Gasoline Engines",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4113": {
+  "ITC4114": {
    "code": "T2",
    "name": "Diesel Engines",
    "catalog_name": "Medium-Heavy Truck Certification - T2 Diesel Engines",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4114": {
+  "ITC4115": {
    "code": "T3",
    "name": "Drive Train",
    "catalog_name": "Medium-Heavy Truck Certification - T3 Drive Train",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4115": {
+  "ITC4116": {
    "code": "T4",
    "name": "Brakes",
    "catalog_name": "Medium-Heavy Truck Certification - T4 Brakes",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4116": {
+  "ITC4117": {
    "code": "T5",
    "name": "Suspension and Steering",
    "catalog_name": "Medium-Heavy Truck Certification - T5 Suspension & Steering",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4117": {
+  "ITC4118": {
    "code": "T6",
    "name": "Electrical/Electronic Systems",
    "catalog_name": "Medium-Heavy Truck Certification - T6 Electrical/Electronic Systems",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4118": {
+  "ITC4119": {
    "code": "T7",
    "name": "Heating, Ventilation and Air Conditioning",
    "catalog_name": "Medium-Heavy Truck Certification - T7 Heating, Ventilation & Air Conditioning (HVAC)",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4119": {
+  "ITC4120": {
    "code": "T8",
    "name": "Preventive Maintenance Inspection",
    "catalog_name": "Medium-Heavy Truck Certification - T8 Preventive Maintenance Inspection",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4142": {
+  "ITC4143": {
    "code": "A4",
    "name": "Suspension and Steering",
    "catalog_name": "Automobile & Light Truck Certification - A4 Suspension & Steering",
@@ -1989,79 +1989,79 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4097"
+    "ITC4098"
    ]
   },
   "ASE A2: Automatic Transmission/Transaxle": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4098"
+    "ITC4099"
    ]
   },
   "ASE A3: Manual Drive Train and Axles": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4099"
+    "ITC4100"
    ]
   },
   "ASE A4: Suspension and Steering": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4142"
+    "ITC4143"
    ]
   },
   "ASE A5: Brakes": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4100"
+    "ITC4101"
    ]
   },
   "ASE A6: Electrical/Electronic Systems": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4101"
+    "ITC4102"
    ]
   },
   "ASE A7: Heating and Air Conditioning": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4102"
+    "ITC4103"
    ]
   },
   "ASE A8: Engine Performance": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4103"
+    "ITC4104"
    ]
   },
   "ASE A9: Light Vehicle Diesel Engines": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4104"
+    "ITC4105"
    ]
   },
   "ASE Bundle: A6 or T6 + L3": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4101",
-    "ITC4117",
-    "ITC4111"
+    "ITC4102",
+    "ITC4118",
+    "ITC4112"
    ]
   },
   "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4105"
+    "ITC4106"
    ],
    "unresolved": [
     "G1 (an ASE test the catalog does not list)",
@@ -2072,76 +2072,76 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4105"
+    "ITC4106"
    ]
   },
   "ASE Certificate Bundles: A1 + A6 + A8 + L1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4097",
-    "ITC4101",
-    "ITC4103",
-    "ITC4094"
+    "ITC4098",
+    "ITC4102",
+    "ITC4104",
+    "ITC4095"
    ]
   },
   "ASE Certificate Bundles: A2 + A3": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4098",
-    "ITC4099"
+    "ITC4099",
+    "ITC4100"
    ]
   },
   "ASE Certificate Bundles: A2 + A3 + A6": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4098",
     "ITC4099",
-    "ITC4101"
+    "ITC4100",
+    "ITC4102"
    ]
   },
   "ASE Certificate Bundles: A4 + A5": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4142",
-    "ITC4100"
+    "ITC4143",
+    "ITC4101"
    ]
   },
   "ASE Certificate Bundles: A4 + A5 + A6": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4142",
-    "ITC4100",
-    "ITC4101"
+    "ITC4143",
+    "ITC4101",
+    "ITC4102"
    ]
   },
   "ASE Certificate Bundles: A6 + A8 + L1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4101",
-    "ITC4103",
-    "ITC4094"
+    "ITC4102",
+    "ITC4104",
+    "ITC4095"
    ]
   },
   "ASE Certificate Bundles: A8 + L1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4103",
-    "ITC4094"
+    "ITC4104",
+    "ITC4095"
    ]
   },
   "ASE Certificate Bundles: A9 + L2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4104",
-    "ITC4110"
+    "ITC4105",
+    "ITC4111"
    ]
   },
   "ASE Certificate Bundles: G1 with ALI Lift It Right": {
@@ -2156,16 +2156,16 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4094",
-    "ITC4110"
+    "ITC4095",
+    "ITC4111"
    ]
   },
   "ASE Certificate Bundles: L2 + T6 with Cummins ISX + SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4110",
-    "ITC4117"
+    "ITC4111",
+    "ITC4118"
    ],
    "unresolved": [
     "SP/2 HD"
@@ -2175,114 +2175,114 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4110",
-    "ITC4119"
+    "ITC4111",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T2 + T5 + T7 + T8 with MACS/609": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4113",
-    "ITC4116",
-    "ITC4118",
-    "ITC4119"
+    "ITC4114",
+    "ITC4117",
+    "ITC4119",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T2 + T6 + T8 with Snap-on 604": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4113",
-    "ITC4117",
-    "ITC4119"
+    "ITC4114",
+    "ITC4118",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T2 + T8": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4113",
-    "ITC4119"
+    "ITC4114",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T3 + T4 + T5 + T8": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4114",
     "ITC4115",
     "ITC4116",
-    "ITC4119"
+    "ITC4117",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T3 + T8 with SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4114",
-    "ITC4119"
+    "ITC4115",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T4 + T8 with SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4115",
-    "ITC4119"
+    "ITC4116",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T5 + T8": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4116",
-    "ITC4119"
+    "ITC4117",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T5 + T8 with SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4116",
-    "ITC4119"
+    "ITC4117",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T6 + T8 with Snap-on 604": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4117",
-    "ITC4119"
+    "ITC4118",
+    "ITC4120"
    ]
   },
   "ASE Certificate Bundles: T7 + T8 with MACS/609": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4118",
-    "ITC4119"
+    "ITC4119",
+    "ITC4120"
    ]
   },
   "ASE Certification (any A1–A8)": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4097",
     "ITC4098",
     "ITC4099",
-    "ITC4142",
     "ITC4100",
+    "ITC4143",
     "ITC4101",
     "ITC4102",
-    "ITC4103"
+    "ITC4103",
+    "ITC4104"
    ]
   },
   "ASE F1: Alternate Fuels (CNG Light Vehicles)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4095"
+    "ITC4096"
    ],
    "unresolved": [
     "CNG Light Vehicles"
@@ -2300,21 +2300,21 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4094"
+    "ITC4095"
    ]
   },
   "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4111"
+    "ITC4112"
    ]
   },
   "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4093"
+    "ITC4094"
    ],
    "unresolved": [
     "ADAS",
@@ -2333,15 +2333,15 @@
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4097",
     "ITC4098",
     "ITC4099",
-    "ITC4142",
     "ITC4100",
+    "ITC4143",
     "ITC4101",
     "ITC4102",
     "ITC4103",
-    "ITC4111"
+    "ITC4104",
+    "ITC4112"
    ],
    "unresolved": [
     "Master Automobile Technician"
@@ -2351,14 +2351,14 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4112",
     "ITC4113",
     "ITC4114",
     "ITC4115",
     "ITC4116",
     "ITC4117",
     "ITC4118",
-    "ITC4119"
+    "ITC4119",
+    "ITC4120"
    ],
    "unresolved": [
     "Master Medium/Heavy Truck Technician"
@@ -2368,7 +2368,7 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4119"
+    "ITC4120"
    ]
   },
   "ASE xEV: Electrified Vehicle Safety": {
@@ -2462,7 +2462,7 @@
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4094"
+    "ITC4095"
    ]
   },
   "Autodesk Certified User": {
@@ -2494,21 +2494,21 @@
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4098"
+    "ITC4099"
    ]
   },
   "Automotive Electrical/Electronic Systems (ASE A6 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4101"
+    "ITC4102"
    ]
   },
   "Brakes (ASE A5 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4100"
+    "ITC4101"
    ]
   },
   "Building Plans Examiner": {
@@ -2979,21 +2979,21 @@
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4101"
+    "ITC4102"
    ]
   },
   "Engine Performance (ASE A8 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4103"
+    "ITC4104"
    ]
   },
   "Engine Repair (ASE A1 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4097"
+    "ITC4098"
    ]
   },
   "FAA Certified Flight Instructor: Instrument (CFII)": {
@@ -3079,7 +3079,7 @@
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4102"
+    "ITC4103"
    ]
   },
   "IB Biology HL": {
@@ -3268,21 +3268,21 @@
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4111"
+    "ITC4112"
    ]
   },
   "Light Vehicle Diesel Engines (ASE A9 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4104"
+    "ITC4105"
    ]
   },
   "Manual Drive Train and Axles (ASE A3 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4099"
+    "ITC4100"
    ]
   },
   "Mechanical Plans Examiner": {
@@ -3455,28 +3455,28 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4088"
+    "ITC4089"
    ]
   },
   "Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4087"
+    "ITC4088"
    ]
   },
   "Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4090"
+    "ITC4091"
    ]
   },
   "Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4091"
+    "ITC4092"
    ]
   },
   "NCCER CORE Curriculum - Introduction to Basic Construction Skills": {
@@ -3603,7 +3603,7 @@
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4142"
+    "ITC4143"
    ]
   },
   "Wastewater Treatment 1": {

@@ -321,9 +321,20 @@ check("the kb files that carry local subject codes are byte-identical after a pr
 # against the live Catalog less those four, as it stood before that run; the live Catalog must now hold every target.
 FOUR = ["Adult Nursing", "Adult Nursing Laboratory", "Agricultural Practices for Food Safety",
         "Environment Effects on Food Borne Pathogens"]
-LIVE_CAT = L.catalog_titles()
-check("the live Catalog holds the four since the 2026-12-14 daily run, so no target is missing from it",
-      all(t in LIVE_CAT for t in FOUR) and L.not_in_catalog(T, LIVE_CAT) == [], L.not_in_catalog(T, LIVE_CAT))
+# S820 (2026-12-16): the pair re-point of Dec 15 moved the only exhibit of a filed target ("Field Studies and Seminar
+# 1", Sam's IDST) to its Industry Certification canonical, and the old title was retired. A target that left the
+# Catalog that way is known through the retire ledger (kb/unclassified_fold/retires.json): the ledger must send it to
+# a title the Catalog holds. Any other missing target still fails here.
+import credential_aliases as _CA  # noqa: E402
+_LEDGER = _CA.ledger(ROOT)
+_RAW_CAT = L.catalog_titles()
+MOVED = sorted(x["title"] for x in L.not_in_catalog(T, _RAW_CAT)
+               if any(tgt in _RAW_CAT for tgt in _LEDGER.get(x["title"], [])))
+LIVE_CAT = _RAW_CAT | set(MOVED)
+check("the live Catalog holds the four since the 2026-12-14 daily run, and a target missing from it is one the retire "
+      "ledger sends to a title the Catalog holds (%d: %s)" % (len(MOVED), ", ".join(MOVED)),
+      all(t in _RAW_CAT for t in FOUR) and L.not_in_catalog(T, LIVE_CAT) == []
+      and all(m not in _RAW_CAT for m in MOVED), L.not_in_catalog(T, LIVE_CAT))
 NIC = L.not_in_catalog(T, LIVE_CAT - set(FOUR))
 check("the preview lists the four targets the Catalog does not hold yet",
       [(x["title"], x["group_ids"]) for x in NIC] == [

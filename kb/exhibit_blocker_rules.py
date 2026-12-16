@@ -262,7 +262,7 @@ def rule_cert_twin(idx, scope, claimed=None, incoming=None):
             mk("skip", None, SHADOWED % shadowed(idx, key))
             continue
         mk("repoint", twin, "a college course typed cert-based with no issuer and cert named: the cert-based twin of "
-           "the course title", cpl_type=typ, target_issuer=iss or COLLEGE_ISSUER)
+           "the course title", cpl_type=typ, target_issuer=iss or COLLEGE_ISSUER, keep_listing_issuer=True)
     return rows
 
 

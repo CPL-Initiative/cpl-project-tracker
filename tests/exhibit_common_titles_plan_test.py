@@ -114,7 +114,23 @@ if RECEIPT:
     for r in rows:
         if r["title_today"] in moved and r["final_title"] in today:
             want[today[r["final_title"]]] += int(r["exhibit_count"])
-    short = sorted(f for f in set(moved.values()) if ca[today[f]] < want[today[f]])
+    # A later pair re-point moves one exhibit off a final title onto another canonical (2026-12-15, Sam's go on
+    # #4885: a cert-based exhibit to its Industry Certification title), and wins over this plan as a later ruling
+    # does. Each applied pair row is read from its receipt and counted back to the title it left (S820).
+    import glob  # noqa: E402
+    repointed = collections.Counter()
+    for rp in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*-pairs*", "pair_report.json"))):
+        for r in load(rp).get("applied") or []:
+            repointed[r["from"]] += 1
+    # An exhibit a college removed from MAP since the plan (2026-12-16: the 02:06Z daily read dropped 30 exhibit ids,
+    # four of them on this plan's final titles) is no longer on its title, and the file still counts it. Each is
+    # read from kb/unified_titles.json: a local title that still names the canonical and that no live exhibit
+    # carries is a leftover title, counted back once (S820).
+    carried = {v["l"] for v in now.values()}
+    left_map = collections.Counter(v["unified_title"] for raw, v in ut.items()
+                                   if isinstance(v, dict) and v.get("unified_title") and raw not in carried)
+    short = sorted(f for f in set(moved.values())
+                   if ca[today[f]] + repointed[today[f]] + left_map[today[f]] < want[today[f]])
     check(not short, "live: each final title holds at least the file's count of the titles moved onto it: %s" % short[:5])
     for olds, fin in ((("2D Design", "2D Design Beginning"), "2D Design 1"), (("Adobe Photoshop Basics",), "Adobe Photoshop 1")):
         check(not any(ca[o] for o in olds) and ca[fin] >= 1, "live: %s collapse into %r" % (" and ".join(map(repr, olds)), fin))
@@ -142,6 +158,8 @@ if RECEIPT:
                                                                     ("credentials.json", "unified_titles.json", "coci_articulations.json"))
         UNDO.KEY = None
         rename_rewind.put_back_retired(ROOT, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS)  # the Dec 10 retires (#4519)
+        # The Dec 15 pair re-point came after this apply: undo it over the copies first, newest first (S820).
+        rename_rewind.undo_pairs_since(ROOT, UNDO.CREDENTIALS, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS)
         rc = os.path.join(tmp_u, "receipt")
         shutil.copytree(RECEIPT, rc)
         buf = io.StringIO()

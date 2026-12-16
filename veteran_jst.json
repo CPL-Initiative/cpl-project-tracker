@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-15T23:59:39.646315+00:00",
+  "scraped_at": "2026-12-16T02:59:21.073034+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34324,
+    "jst": 34364,
     "star_colleges": 85
   },
   "computed_star_colleges": 85,
@@ -27,12 +27,12 @@
     },
     "San Diego Mesa College": {
       "vets": 1151,
-      "jst": 1675,
+      "jst": 1686,
       "star": true
     },
     "San Diego City College": {
       "vets": 810,
-      "jst": 1596,
+      "jst": 1605,
       "star": true
     },
     "Moreno Valley College": {
@@ -42,7 +42,7 @@
     },
     "San Diego Miramar College": {
       "vets": 1172,
-      "jst": 1725,
+      "jst": 1744,
       "star": true
     },
     "Bakersfield College": {
@@ -177,7 +177,7 @@
     },
     "College of the Canyons": {
       "vets": 413,
-      "jst": 538,
+      "jst": 539,
       "star": true
     },
     "East Los Angeles College": {
@@ -570,23 +570,23 @@
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
-      "jst": 0,
-      "star": false
-    },
     "Palomar College": {
       "vets": 1091,
       "jst": 0,
       "star": false
     },
-    "California State University Los Angeles": {
-      "vets": 0,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     },
     "Lake Tahoe Community College": {
       "vets": 57,
+      "jst": 0,
+      "star": false
+    },
+    "California State University Los Angeles": {
+      "vets": 0,
       "jst": 0,
       "star": false
     }
