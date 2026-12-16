@@ -168,8 +168,8 @@
       "lines": [
         { "label": "Live", "metric": "integrations_live" },
         { "label": "Not live yet", "metric": "integrations_not_live" },
-        { "label": "Ruled not needed", "not_measured": true },
-        { "label": "Blocked", "not_measured": true }
+        { "label": "Ruled not needed", "metric": "integrations_not_needed" },
+        { "label": "Blocked", "metric": "integrations_blocked" }
       ]
     },
     "plan": {

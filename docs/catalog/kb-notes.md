@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-629 document(s).
+630 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -616,6 +616,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Hand it over in place: the hand-over box, where it writes, and the reader's pickup](../kb-notes/reference-commons-hand-over.md) | reference | internal | 2026-11-20 | 2026-11-23 |
 | [Issuing-agency authority sources for CER exhibit canonicalization](../kb-notes/reference-issuing-agency-authority-sources.md) | reference | published | 2026-07-07 |  |
 | [MAP's landing page takes an exhibit code in its address](../kb-notes/reference-map-landing-page-exhibit-parameter.md) | reference | published | 2026-11-27 | 2026-11-27 |
+| [Our exhibit table keeps one exhibit ID per college and title, and reads the Articulation College column](../kb-notes/reference-exhibit-table-keeps-one-id-per-title.md) | reference | internal | 2026-12-16 | 2026-12-16 |
 | [Postgres full-text search pitfalls on freehand credential titles](../kb-notes/reference-postgres-fts-pitfalls-for-credential-titles.md) | reference | published | 2026-08-06 | 2026-08-06 |
 | [Public-domain art sourcing for the dashboard (Adams, plein air, and the traps)](../kb-notes/reference-public-domain-art-sourcing.md) | reference | published | 2026-06-12 | 2026-06-12 |
 | [Recovering screen/computer-use reach on Claude Code (web) — what this environment can and can't do](../kb-notes/reference-claude-code-web-environment-reach.md) | reference | published | 2026-06-04 | 2026-06-04 |

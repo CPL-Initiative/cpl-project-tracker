@@ -61,14 +61,30 @@
   // One slide per story: a frame holding a decorative photo (alt=""), its framing carried as CSS variables the page's
   // own rules read (--dy and --py the vertical position on desktop and phone, --ds and --ps a scale, --do its origin),
   // "contain" to show the whole photo on its own edge color ("bg-black", "bg-kevin").
+  // A story whose framing a person set in the My CPL Stories manager carries it on its entry (frame: x, y, py, z, fit;
+  // S822, 2026-12-16, Sam: "they come in zoomed with no room to crop (or zoom out)"). That frame wins over FRAME: --dx
+  // the horizontal position, --do and --po the scale's origin on desktop and phone, and "fit" to show the whole photo
+  // over a soft blurred copy of itself (sh-back, decorative). An entry without one is framed exactly as before.
+  function num(v, d, lo, hi) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
+  function framing(p) {
+    var e = p && p.frame;
+    if (e && typeof e === "object") {
+      var x = num(e.x, 50, 0, 100), y = num(e.y, 35, 0, 100), py = num(e.py, y, 0, 100), z = num(e.z, 100, 100, 300) / 100;
+      return { cls: e.fit ? " fit" : "", back: !!e.fit,
+        vars: ["--dx:" + x + "%", "--dy:" + y + "%", "--py:" + py + "%", "--ds:" + z, "--ps:" + z, "--do:" + x + "% " + y + "%", "--po:" + x + "% " + py + "%"] };
+    }
+    var f = FRAME[p.k] || {}, v = [];
+    if (f.dy) v.push("--dy:" + f.dy); if (f.py) v.push("--py:" + f.py); if (f.ds) v.push("--ds:" + f.ds);
+    if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0);
+    return { cls: (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : ""), back: false, vars: v };
+  }
   function slides(stories, o) {
     return stories.map(function (p, n) {
-      var f = FRAME[p.k] || {}, v = [];
-      if (f.dy) v.push("--dy:" + f.dy); if (f.py) v.push("--py:" + f.py); if (f.ds) v.push("--ds:" + f.ds);
-      if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0);
+      var fr = framing(p), v = fr.vars, src = esc(o.dir + p.photo);
       if (o.vars) v = v.concat(o.vars(p) || []);
-      return '<div class="' + o.slide + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + (n ? "" : " " + o.on) + '" data-story="' + esc(p.k) + '"' +
-        (v.length ? ' style="' + v.join(";") + '"' : "") + '><img src="' + esc(o.dir + p.photo) + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
+      return '<div class="' + o.slide + fr.cls + (n ? "" : " " + o.on) + '" data-story="' + esc(p.k) + '"' +
+        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy">' : "") +
+        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
     }).join("");
   }
   // mount(o) fills one hero. o.dir is the story view's folder (ending in /); o.photo the frame the slides go in (an
@@ -133,5 +149,5 @@
       .then(function (h) { return build(parse(h)); }, function () { return fail(); });
     return api;
   }
-  window.CPL_STORY_HERO = { frame: FRAME, parse: parse, caption: caption, logo: logo, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { frame: FRAME, framing: framing, slides: slides, parse: parse, caption: caption, logo: logo, mount: mount, MS: MS };
 })();

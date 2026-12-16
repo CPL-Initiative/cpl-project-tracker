@@ -142,8 +142,8 @@ check("B8: a measure the feed does not carry at all reads undelivered and $0 for
 win.CPL_FUNDING_PERF = saved;
 const outs = T._ncOutcomes("1");
 const after = T._publicProgress();
-check("B9: the statewide target is the institutions' targets summed (10 + 2 + 10 + 6 = 28), and the course target is one per institution with a noncredit share",
-  outs[0].statewideTarget === 28 && after.ncPrios[0].target === 28 && after.ncPrios[0].unitWord === "exhibits" &&
+check("B9: the statewide target is the institutions' targets summed (10 + 2 + 10 + 6, and Calbright's own 10, = 38), and the course target is one per institution with a noncredit share",
+  outs[0].statewideTarget === 38 && after.ncPrios[0].target === 38 && after.ncPrios[0].unitWord === "exhibits" &&
   outs[1].statewideTarget === after.ncPrios[1].target && outs[1].statewideTarget > 100);
 check("B9b: the course target counts exactly the institutions whose award carries a noncredit share",
   (function () {
@@ -229,28 +229,29 @@ const instNc = Array.from(doc.querySelectorAll("#cplFundTable tr.cplfund-row")).
 }, 0);
 // Since #4510 PR 1 (Sam, 2026-12-10) the statewide actual counts only the institutions that make up the target, each
 // up to its own target (Mt SAC 5 of 10, Alameda 0 of 2, Santa Barbara 7 of 10, NOCE 3 of 6), never the feed's 12.
-check("D8: the Statewide expand sums the institutions: the target 28 exhibits, the actual counted toward targets, the funds what each institution's row shows",
-  !!s1 && s1.nc_award.line === "Target 28 exhibits" &&
-  s1.nc_current.line === "Counted toward targets: 15 of 28 \u00b7 0 of 4 institutions at target" &&
+check("D8: the Statewide expand sums the institutions: the target 38 exhibits, the actual counted toward targets, the funds what each institution's row shows",
+  !!s1 && s1.nc_award.line === "Target 38 exhibits" &&
+  s1.nc_current.line === "Counted toward targets: 15 of 38 \u00b7 0 of 5 institutions at target" &&
   dollars(s1.nc_current.fig) >= dollars(c1.nc_current.fig) + dollars(c2.nc_current.fig) &&
   Math.abs(sysOut.reduce((t, r) => t + dollars(readCells(keys, r).nc_current.fig), 0) - instNc) <= 2 &&
   !s1.nc_current.gated);
 check("D8b: the statewide count's hover carries the raw count at the institutions with a target and the feed's figure",
-  !!s1 && /Raw count: 15 exhibits at the 4 institutions with a target \(12 exhibits counting the institutions with no target\)/.test(s1.nc_current.tip) &&
-  /13 exhibits to the target/.test(s1.nc_current.tip));
+  !!s1 && /Raw count: 15 exhibits at the 5 institutions with a target \(12 exhibits counting the institutions with no target\)/.test(s1.nc_current.tip) &&
+  /23 exhibits to the target/.test(s1.nc_current.tip));
 const card0 = doc.querySelector('[data-nccard="0"]');
 const card0Line = card0 ? Array.from(card0.querySelectorAll("p.nums.dk")).find((el) => /Counted toward targets/.test(el.textContent)) : null;
 check("D8c: NC-1's card reads the same statewide label, its raw count in the hover, and no longer the feed's raw actual",
-  !!card0Line && card0Line.textContent === "Counted toward targets: 15 of 28 \u00b7 0 of 4 institutions at target." &&
-  /^Raw count: 15 exhibits at the 4 institutions with a target/.test(card0Line.getAttribute("title") || "") &&
+  !!card0Line && card0Line.textContent === "Counted toward targets: 15 of 38 \u00b7 0 of 5 institutions at target." &&
+  /^Raw count: 15 exhibits at the 5 institutions with a target/.test(card0Line.getAttribute("title") || "") &&
   !/Actual 12 exhibits/.test(flat(card0)));
 // An institution past its target counts up to it: Alameda 3 against a target of 2 adds 2 toward the target and 3 to
-// the raw count, and it is at target. A standalone with no denominator (no nc_cdcp) never enters the sum.
+// the raw count, and it is at target. An institution with no denominator (no nc_cdcp) never enters the sum. Calbright
+// is no longer that institution: it carries its own target of 10 (Malone, 2026-12-16), so a credit college stands in.
 (function () {
   const d3 = freshDom(), w3 = d3.window;
   const pf3 = JSON.parse(JSON.stringify(PERF));
   pf3.colleges.Alameda.nc_exh = 3;
-  pf3.origination.in_scope.Calbright = { nc_exh: 99, nc_transition: 0 };
+  pf3.colleges["Allan Hancock"] = { nc_exh: 99, nc_transition: 0 };
   w3.CPL_FUNDING_PERF = pf3;
   const doc3 = boot(w3), T3 = w3.CPL_FUNDING_TAB;
   const sh3 = T3._getShared();
@@ -259,9 +260,9 @@ check("D8c: NC-1's card reads the same statewide label, its raw count in the hov
   const ds3 = openDrill(w3, doc3, "sys");
   const r3 = ds3.rows.filter((r) => r.classList.contains("cplfund-ncoutrow"));
   const c3 = r3.length ? readCells(keys, r3[0]) : null;
-  check("D8d: an institution past its target counts up to it, and one with no target never counts (17 of 28, 1 of 4, raw 18)",
-    !!c3 && c3.nc_current.line === "Counted toward targets: 17 of 28 \u00b7 1 of 4 institutions at target" &&
-    /Raw count: 18 exhibits at the 4 institutions with a target/.test(c3.nc_current.tip));
+  check("D8d: an institution past its target counts up to it, and one with no target never counts (17 of 38, 1 of 5, raw 18)",
+    !!c3 && c3.nc_current.line === "Counted toward targets: 17 of 38 \u00b7 1 of 5 institutions at target" &&
+    /Raw count: 18 exhibits at the 5 institutions with a target/.test(c3.nc_current.tip));
 })();
 const feet = Array.from(doc.querySelectorAll(".cplfund-dtl-foot")).map(flat);
 // Gone under the outcomes lane since 2026-10-28 (Sam struck it on a screenshot): the rows name their outcomes.
@@ -275,7 +276,7 @@ check("D10: the outcome cards stand in their own section under the priority card
   /Reported, not funded: Former noncredit students awarded CPL credit/.test(flat(section)));
 check("D11: NC-1's card names its target as the institutions' sum and its share of the noncredit share; NC-2 counts courses",
   // The label is a field for a curator since 2026-10-25 (S480), so it reads from its value.
-  (cards[0].querySelector('input[data-edit="nc-label"]') || {}).value === "NC-1" && /28 exhibits/.test(flat(cards[0])) && /% of each institution's noncredit share/.test(flat(cards[0])) &&
+  (cards[0].querySelector('input[data-edit="nc-label"]') || {}).value === "NC-1" && /38 exhibits/.test(flat(cards[0])) && /% of each institution's noncredit share/.test(flat(cards[0])) &&
   (cards[0].querySelector('input[data-edit="nc-share"]') || {}).value === "50" &&
   (cards[1].querySelector('input[data-edit="nc-label"]') || {}).value === "NC-2" && /courses/.test(flat(cards[1])));
 check("D12: the credit cards are untouched in number", doc.querySelectorAll("[data-priocard]").length === before.prios.length);
@@ -418,13 +419,13 @@ check("F2: the committed Scenario 3 is origination: twins pinned to the nc_* uni
   paint();
   const D2 = w2.CPL_FUNDING_EXPLAINER.buildPayload(T2, w2.CPL_FUNDING);
   check("G2: the payload carries the lane: the mode, the outcomes with their statewide targets, the rule, the reported figure, the conditions in words",
-    D2.ncMode === "outcomes" && D2.ncOutcomes.length === 2 && D2.ncOutcomes[0].statewideTarget === 28 &&
+    D2.ncMode === "outcomes" && D2.ncOutcomes.length === 2 && D2.ncOutcomes[0].statewideTarget === 38 &&
     /releases on the noncredit outcomes/.test(D2.ncRule) && D2.ncReported.length === 1 && /Noncredit CPL Lead/.test(D2.ncCondWords) &&
     D2.progress.ncPrios.length === 2);
   const blocks = doc2.querySelectorAll("#nc-outcomes .prio");
   check("G3: the page paints one block an outcome under the priority cards, with the target, the rule and the progress",
     blocks.length === 2 && /NC-1 · Exhibits built or adopted/.test(flat(blocks[0])) && /50% of the noncredit share/.test(flat(blocks[0])) &&
-    /Target: 28 exhibits statewide\. The institutions' targets added up; each is the greater of 2 and 5% of its CDCP noncredit courses, capped at 10\./.test(flat(blocks[0])) &&
+    /Target: 38 exhibits statewide\. The institutions' targets added up; each is the greater of 2 and 5% of its CDCP noncredit courses, capped at 10\./.test(flat(blocks[0])) &&
     /Progress: MAP records demonstrate/.test(flat(blocks[0])) && /Target: 1[0-9][0-9] courses statewide/.test(flat(blocks[1])));
   check("G4: the noncredit passage follows the mode — the outcomes rule and the conditions, no origination sentence, the reported line in its list",
     /releases on the noncredit outcomes/.test(flat(doc2.getElementById("nc-body"))) &&

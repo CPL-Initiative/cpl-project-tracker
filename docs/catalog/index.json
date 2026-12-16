@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 629,
+   "count": 630,
    "docs": [
     {
      "created": "2026-08-14",
@@ -11836,6 +11836,29 @@
      "title": "MAP's landing page takes an exhibit code in its address",
      "type": "reference",
      "updated": "2026-11-27"
+    },
+    {
+     "created": "2026-12-16",
+     "governs": [
+      "chatbox/sync_chatbox_exhibits.py",
+      "chatbox_exhibits",
+      "map_colleges"
+     ],
+     "path": "docs/kb-notes/reference-exhibit-table-keeps-one-id-per-title.md",
+     "status": "internal",
+     "tags": [
+      "reference",
+      "exhibits",
+      "map",
+      "chatbox-exhibits",
+      "counts",
+      "discrepancy",
+      "funding",
+      "sierra"
+     ],
+     "title": "Our exhibit table keeps one exhibit ID per college and title, and reads the Articulation College column",
+     "type": "reference",
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-06",
@@ -30810,5 +30833,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1705
+ "total": 1706
 }

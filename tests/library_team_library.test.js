@@ -82,8 +82,14 @@ function load() {
   const slides = doc.querySelectorAll("#lib-teamhero .lib-slide img");
   check("⭐ the hero holds one slide per story, each photo from the story view's folder",
     slides.length === parsed.length && Array.prototype.every.call(slides, function (i) { return /^library\/my-cpl-story\/photos\//.test(i.getAttribute("src")); }), slides.length);
-  check("every story has its framing (a photo with none falls to the default and may crop a face)",
-    parsed.every(function (p) { return !!m.M._hero.frame[p.k]; }), parsed.filter(function (p) { return !m.M._hero.frame[p.k]; }).map(function (p) { return p.k; }).join());
+  // The 37 seeded stories were framed by hand in code. A story a person adds in the manager (john-s, 2026-12-16) has no
+  // entry here and never will: its framing is its own `frame` from the manager, else the default. So the guard is on
+  // the seeded keys (read from the seed, never typed), and a person's new story cannot fail it.
+  const SEEDED = (require("fs").readFileSync(require("path").join(__dirname, "..", "kb/migrations/2026-12-12_s801_cpl_stories_seed.sql"), "utf8").match(/^\s*\('[a-z0-9-]+',/gm) || [])
+    .map(function (x) { return x.replace(/[^a-z0-9-]/g, ""); });
+  const unframed = parsed.filter(function (p) { return SEEDED.indexOf(p.k) >= 0 && !m.M._hero.frame[p.k] && !p.frame; }).map(function (p) { return p.k; });
+  check("every seeded story has its framing (a photo with none falls to the default and may crop a face)", SEEDED.length === 37 && unframed.length === 0, unframed.join());
+  check("a story a person added in the manager needs no framing in code", parsed.filter(function (p) { return SEEDED.indexOf(p.k) < 0; }).every(function (p) { return !m.M._hero.frame[p.k]; }));
   check("the caption follows the story view's rule: units and note at the college, else the college",
     m.M._hero.caption({ units: 12, unitsNote: "and counting", college: "X College" }) === "12 units of CPL and counting at X College" &&
     m.M._hero.caption({ college: "Y College", unitsLabel: "Units TBD" }) === "Y College");

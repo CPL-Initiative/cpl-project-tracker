@@ -22,7 +22,11 @@ The rules (S804, decided and recorded; the manager's own preview, previewStory()
   - A row with show_logo carries its college's logo (stories/logos/<slug>.<png|jpg|webp> in the bucket, the slug of
     story_logos_file.logo_slug) to library/my-cpl-story/logos/<slug>.png, and the entry's logo names it; a row without
     show_logo drops the entry's logo. A logo already on disk is not fetched again; a logo the bucket does not hold
-    leaves the entry without one (S807, the lane's "a real view that draws the college logo").
+    leaves the entry without one (S807, the lane's "a real view that draws the college logo"). A fetched logo loses
+    its empty margins (trim_logo, S822), so its mark fills the box a page gives it.
+  - The framing a person set in the manager (the row's frame with v: 2: a drag, a slider or Show the whole photo)
+    rides on the entry as frame {x, y, py, z, fit}; the heroes and the slide show read it there. Any other frame
+    leaves the page's own framing alone, and a stale entry frame comes off (S822, Sam, 2026-12-16).
   - The order (Sam, 2026-12-14: "add a place i can set the order the stories appear in the various views"): a row's
     display_order, set in the manager's Order view, places its story; the placed stories come first, lowest number
     first, and a story with no place keeps its page order after them. Every view that reads the story view (the Team
@@ -59,7 +63,7 @@ RECEIPTS = ROOT / "kb" / "receipts" / "stories_sync"
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 BUCKET = "cpl-library"
 COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,headline,story,quote,status,consent,"
-           "photo_path,photo_url,show_logo,web,updated_at")
+           "photo_path,photo_url,show_logo,web,frame,updated_at")
 # The S809 column, read when the table has it: the sync keeps working in the window between the merge and the
 # migration's apply (supabase-migrate.yml applies only from main, after the merge).
 ORDER_COL = "display_order"
@@ -107,12 +111,43 @@ def from_row(row, old=None):
     web = row.get("web") or {}
     if (web.get("closing") if "closing" in web else old.get("cta")):
         new["cta"] = True
+    # The framing a person set in the manager (frame.v == 2) rides on the entry; any other frame leaves the page's own
+    # framing alone, and an entry's stale frame comes off (new is built fresh, so it is simply not carried).
+    fr = pub_frame(row.get("frame"))
+    if fr:
+        new["frame"] = fr
     slug = logo_slug(row.get("college")) if row.get("show_logo") else ""
     if slug:
         new["logo"] = "logos/%s.png" % slug
     # Keep the page's key order for a story already there; a new key goes at the end.
     order = [k for k in old if k in new] + [k for k in new if k not in old]
     return {k: new[k] for k in order}
+
+
+FRAME_V = 2
+ZOOM_MAX = 300
+
+
+def pub_frame(frame):
+    """The page's frame for a row's `frame` json, or None. Only a version 2 frame (set by a person with the manager's
+    framing controls: drag, a slider, Show the whole photo) is carried: {"x","y","py","z","fit"}, the photo's position
+    left to right and top to bottom (desktop, then the phone band), the zoom in percent and whether the whole photo
+    shows. The heroes (library/story_hero.js) and the slide show read it from the story view's S array."""
+    if not isinstance(frame, dict) or frame.get("v") != FRAME_V:
+        return None
+
+    def num(key, default, lo, hi):
+        try:
+            v = float(str(frame.get(key)).strip().rstrip("%"))
+        except (TypeError, ValueError):
+            v = default
+        if v != v:  # NaN
+            v = default
+        v = round(max(lo, min(hi, v)), 1)
+        return int(v) if v == int(v) else v
+    y = num("dy", 35, 0, 100)
+    return {"x": num("dx", 50, 0, 100), "y": y, "py": num("py", y, 0, 100), "z": num("zoom", 100, 100, ZOOM_MAX),
+            "fit": frame.get("fit") is True}
 
 
 def logo_need(entry, logo_on_disk):
@@ -228,12 +263,42 @@ def upright(im):
     return ImageOps.exif_transpose(im)
 
 
+def trim_logo(im):
+    """A logo less its empty margins, so the mark fills the box a page gives it (Sam, 2026-12-16: "many of the college
+    logos come in too small"; Santa Rosa's mark sat in the middle 103 by 164 of a 168 by 283 file). Transparent
+    margins come off first; then near-white ones, only when the picture's whole edge is opaque near-white (a white
+    part of a mark on a clear background is never trimmed away). A small pad stays (2% of the longer side, at least
+    2px), the crop never reaches past the picture and nothing is scaled, so a tight logo comes back unchanged."""
+    from PIL import Image, ImageChops
+    im = im.convert("RGBA")
+
+    def crop(im, box):
+        if not box:
+            return im
+        pad = max(2, round(max(box[2] - box[0], box[3] - box[1]) * 0.02))
+        box = (max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad))
+        return im if box == (0, 0, im.width, im.height) else im.crop(box)
+    im = crop(im, im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    # Near-white: every channel at 243 or more. The edge decides whether the picture sits on white at all.
+    flat = Image.new("RGB", im.size, (255, 255, 255))
+    flat.paste(im, mask=im.getchannel("A"))
+    ink = None
+    for ch in flat.split():
+        m = ch.point(lambda v: 0 if v >= 243 else 255)
+        ink = m if ink is None else ImageChops.lighter(ink, m)
+    w, h = im.size
+    alpha = im.getchannel("A")
+    edge = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    on_white = all(alpha.getpixel(p) >= 250 and ink.getpixel(p) == 0 for p in edge)
+    return crop(im, ink.getbbox()) if on_white else im
+
+
 def to_png(data, side=400):
     from PIL import Image
     im = Image.open(io.BytesIO(data))
     im.load()
     im = upright(im)
-    im = im.convert("RGBA")
+    im = trim_logo(im)
     im.thumbnail((side, side))
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)

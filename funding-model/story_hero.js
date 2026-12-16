@@ -46,8 +46,11 @@
       ".fh-photo{grid-area:photo;position:relative;min-height:100%}",
       ".fh-slide{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease}",
       ".fh-slide.on{opacity:1}",
-      ".fh-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%)}",
+      ".fh-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%)}",
       ".fh-slide.contain img{object-fit:contain;object-position:100% 0%}",
+      // A story framed in the manager with Show the whole photo (S822): the photo whole, over a soft blurred copy of itself.
+      ".fh-slide.fit img{position:relative;object-fit:contain}",
+      ".fh-slide.fit img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8)}",
       ".fh-slide.bg-black,.fh-slide.bg-kevin{background:var(--fh-black)}",
       ".fh-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--fh-chip);" +
         "color:var(--fh-head);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}",
@@ -59,7 +62,7 @@
       ".fh-sig .cap{font-size:16px;color:var(--fh-cap)}",
       ".fh-sig .hd{font-size:18px;font-style:italic;color:var(--fh-head)}",
       // A story's college logo (2026-12-15), below the headline: no plate on the light wash, a light plate in Dark.
-      ".fh-sig .sh-logo{display:block;justify-self:end;height:clamp(28px,1.5rem + .4vw,32px);width:auto;max-width:min(16rem,100%);object-fit:contain;" +
+      ".fh-sig .sh-logo{display:block;justify-self:end;height:auto;width:auto;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);object-fit:contain;" +
         "margin-top:4px;padding:var(--fh-plpad);border-radius:4px;background:var(--fh-plate)}",
       ".fh-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
         "filter:drop-shadow(0 0 2px var(--fh-sigglow)) drop-shadow(0 0 7px var(--fh-sigglow)) drop-shadow(0 0 14px var(--fh-sigglow))}",
@@ -68,7 +71,7 @@
       "@media (max-width:760px){.fh-hero .head{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0}" +
         ".fh-hero .mh-text{padding:24px clamp(16px,4vw,40px) 18px}.fh-photo{min-height:200px}.fh-slide{clip-path:none}.fh-markwrap{left:16px;bottom:-18px}.fh-mark{width:190px}" +
         ".fh-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px)}" +
-        ".fh-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)))}" +
+        ".fh-slide img{object-position:var(--dx,50%) var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));transform-origin:var(--po,var(--do,50% 50%))}" +
         // On a phone the story sits beside a smaller photo on black (Sam, 2026-12-12: "put it all in white font on
         // the black background of the photo to save space"; then "try putting the fade vertically on the left,
         // shrink the photos 40%"; then "how about on the right"). The band is 180px, 40% under the 300px it
@@ -87,14 +90,16 @@
         ".fh-photo{min-height:180px;background:var(--fh-wash)}" +
         ".fh-slide{right:42%;clip-path:none}" +
         ".fh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--fh-wash),transparent)}" +
-        ".fh-slide img{object-position:30% var(--by,var(--dy,30%));transform:scale(var(--ds,1));transform-origin:30% var(--by,var(--dy,30%))}.fh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%}" +
+        ".fh-slide img{object-position:var(--dx,30%) var(--by,var(--dy,30%));transform:scale(var(--ds,1));transform-origin:var(--dx,30%) var(--by,var(--dy,30%))}.fh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%}" +
         ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;box-sizing:border-box;align-content:start;text-align:left;" +
         "padding:12px 12px 12px 4px;gap:1px;background:none}" +
         ".fh-sig .nm{font-size:clamp(1.6rem,8.4vw,2.2rem);line-height:1;margin-bottom:4px;overflow-wrap:anywhere}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
-        ".fh-sig .hd{font-size:13px;line-height:1.3}.fh-sig .sh-logo{justify-self:start;height:28px}" +
+        ".fh-sig .hd{font-size:13px;line-height:1.3}.fh-sig .sh-logo{justify-self:start;max-height:40px}" +
         ".fh-markwrap{z-index:4;top:auto;bottom:-14px;left:auto;right:10px;filter:none}.fh-mark{width:clamp(110px,32vw,140px)}" +
-        // With college logos (2026-12-15) the words need room above the mark: the band is 216px, the same for every story.
-        ".fh-hero.fh-logos .head{grid-template-rows:auto 216px}.fh-logos .fh-photo{min-height:216px}" +
+        // With college logos (2026-12-15) the words need room above the mark: the band was 216px, the same for every story.
+        // S822 (2026-12-16): the logo is sized by a box, up to 40px high here in place of 28px, so the band is 228px;
+        // measured at 390px, the tightest story (Valencia, Santiago Jr.) ends 7px above the mark, as it did before.
+        ".fh-hero.fh-logos .head{grid-template-rows:auto 228px}.fh-logos .fh-photo{min-height:228px}" +
         ".fh-pause{top:8px;bottom:auto;right:auto;left:8px}" +
         "}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",

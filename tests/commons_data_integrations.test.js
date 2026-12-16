@@ -41,8 +41,8 @@ catch (e) { built = "FAILED: " + (e.stderr || e.message); }
 check("(1) ⭐ kb/status/cdc_integrations.json is current, and every agreement and piece of evidence the registry names exists (" + built.trim().slice(-120) + ")",
   /(\d+) integrations/.test(built) && /\(current\)/.test(built));
 
-const STATUSES = ["live", "in progress", "proposed", "not started"];
-check("(2) exactly four statuses, in order: live, in progress, proposed, not started", JSON.stringify(Object.keys(REG.statuses)) === JSON.stringify(STATUSES));
+const STATUSES = ["live", "in progress", "proposed", "not started", "not needed"];
+check("(2) exactly five statuses, in order: live, in progress, proposed, not started, not needed", JSON.stringify(Object.keys(REG.statuses)) === JSON.stringify(STATUSES));
 check("(2) every integration carries one of the four statuses", REG.integrations.every((x) => STATUSES.indexOf(x.status) >= 0));
 check("(2) ⭐ an integration that is live or in progress names its evidence in the repo",
   REG.integrations.filter((x) => x.status === "live" || x.status === "in progress").every((x) => (x.evidence || []).length));
