@@ -4945,6 +4945,7 @@ def fetch_dash_student_totals():
             return None
         return get("select=load_date,college_id,college,jst_students,default_credit_status,"
                    "default_credit_units,default_credit_applied_units,no_default_credit,"
+                   "eligible_units,applied_units,transcribed_units,"
                    "default_spec_units,default_spec_area,default_spec_course,default_spec_elective,"
                    "default_credit_detail"
                    f"&load_date=eq.{head[0]['load_date']}&limit=1000")
@@ -4972,6 +4973,32 @@ def default_credit_by_name(rows, today):
             continue
         out[_college_key(r["college"])] = r
     print(f"  default credit: {len(out)} colleges from {DASH_TOTALS_TABLE}")
+    return out
+
+
+def _applied_rate_fields(r):
+    """MAP's eligible and applied units for the Applied rate column (Sam, 2026-12-16).
+
+    Both come from the same nightly row (map_dash_student_totals_daily): eligible_units is
+    the sum of MAP's Eligible Credits over the college's students, applied_units the sum of
+    their Applied Credits. Neither is written when the row is held back or eligible is not
+    a positive number, so the page shows a dash and never a rate over nothing.
+
+    map_transcribed_units (the same row's transcribed_units, the sum of the students'
+    Transcribed Credits) rides with the pair for the goal stars' credit delivered (Sam,
+    2026-12-16): written only when the pair is written and it is a number of 0 or more."""
+    if not r:
+        return {}
+    e, a = r.get("eligible_units"), r.get("applied_units")
+
+    def ok(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not ok(e) or e <= 0 or not ok(a) or a < 0:
+        return {}
+    out = {"map_eligible_units": round(e, 2), "map_applied_units": round(a, 2)}
+    t = r.get("transcribed_units")
+    if ok(t) and t >= 0:
+        out["map_transcribed_units"] = round(t, 2)
     return out
 
 
@@ -5262,6 +5289,7 @@ def render_college_activity_card(live_data, last_activity=None, military_student
             "vstar":              vstar,
             "jst_rate":           jst_rate,
             **_default_credit_fields(dc.get(_college_key(name))),
+            **_applied_rate_fields(dc.get(_college_key(name))),
         }
 
     all_data = (

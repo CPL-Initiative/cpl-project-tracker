@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-16T22:14:18Z",
- "head": "1ff475fdeb550fc6be83021f06fbb9958466aa4c",
+ "generated_at": "2026-12-16T22:50:38Z",
+ "head": "8c35339cecd75566ba15f9cbc7d94d894b7492ee",
  "items": [
   {
    "id": "confirm",
@@ -3524,29 +3524,33 @@
     {
      "label": "Live",
      "metric": "integrations_live",
-     "n": 5,
+     "n": 6,
      "of": 16,
-     "value": "5 of 16 datasets on the integrations list",
+     "value": "6 of 16 datasets on the integrations list",
      "met": false
     },
     {
      "label": "Not live yet",
      "metric": "integrations_not_live",
-     "n": 11,
+     "n": 10,
      "of": null,
-     "value": "11 datasets",
+     "value": "10 datasets",
      "met": false
     },
     {
      "label": "Ruled not needed",
-     "metric": null,
-     "value": "not measured yet",
+     "metric": "integrations_not_needed",
+     "n": 0,
+     "of": null,
+     "value": "0 datasets",
      "met": false
     },
     {
      "label": "Blocked",
-     "metric": null,
-     "value": "not measured yet",
+     "metric": "integrations_blocked",
+     "n": 0,
+     "of": null,
+     "value": "0 datasets",
      "met": false
     }
    ],
@@ -3591,7 +3595,7 @@
     {
      "label": "Phase 2, due May 28, 2027",
      "metric": "phase_2",
-     "value": "under way (0 of 5 connections live); 163 days to its date",
+     "value": "under way (1 of 5 connections live); 163 days to its date",
      "met": false
     },
     {

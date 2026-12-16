@@ -1,21 +1,25 @@
-// college_activity.js — every column of the College Activity table sorts, and a sort
-// only sorts (Sam, 2026-12-16: "Make every column sortable, including Trans. Rate,
-// Criteria and Last Activity"; "A sort should only sort, and any filter chip needs a
-// visible way to clear it").
+// college_activity.js — every column of the College Activity table sorts, a header
+// cycles in three clicks, and a sort only sorts (Sam, 2026-12-16: "Make every column
+// sortable, including Trans. Rate, Criteria and Last Activity"; "A sort should only
+// sort"; "column should sort up, down, and no sort--so 3 clicks").
 //
 // The page is the template the generator reads (college_activity_template.html), so a
 // header added there without a sort fails here.
 //
 // Guards:
-// - every header in the template carries a sort key and a place for its direction;
+// - every header in the template carries a sort key and a place for its direction,
+//   and none is District;
 // - a click on each header reorders the rows by that column, a second click gives the
 //   other order, and the header says which way (aria-sort and the mark);
+// - the third click is no sort: the rows fall back to the data's own order, every
+//   mark is cleared and every header reads aria-sort "none"; a fourth click starts
+//   the cycle again, and a click on another header starts that header's cycle at its
+//   first direction;
 // - Enter on a header sorts, the same as a click;
-// - no header click changes a filter: the search box, the three selects and the
-//   "No default credit set up" chip read the same before and after, with the chip off
-//   and with it on, and the same colleges stay in the table;
-// - the chip's filter has a visible "Clear filter" beside it while it is on, which
-//   turns it off, and nothing shows there while it is off;
+// - no header click changes a filter, on any of the three clicks: the search box and
+//   the four selects (district, tier, discipline, default credit) read the same
+//   before and after, with the default credit filter on All and with it on a choice,
+//   and the same colleges stay in the table;
 // - a page built before that day (Trans. Rate and Criteria without a sort key, the CSV
 //   and JSON buttons) gets the two sorts when the script starts.
 // jsdom has no layout: contrast and target size are for `npm run a11y`.
@@ -43,7 +47,8 @@ const DATA = [0, 1, 2, 3, 4].map((i) => {
     vets: 50 + m, jst: 10 + k, vstar: i % 2 === 0, jst_rate: 5 + k * 3,
     default_credit_status: i < 2 ? "not_set_up" : "set_up", default_credit_units: i < 2 ? 0 : 100,
     no_default_credit: i < 2, default_spec_units: i < 2 ? undefined : 1 + k,
-    default_spec_course: i < 2 ? undefined : 1 + k,
+    default_spec_course: i < 2 ? undefined : 1 + k, default_spec_area: i === 3 ? 3 : undefined,
+    map_eligible_units: 1000, map_applied_units: 100 + k * 150,   // the Applied Rate column (Sam, 2026-12-16)
   };
 });
 
@@ -64,7 +69,8 @@ check("init does not throw on the template", !threw);
 
 const ths = Array.from(doc.querySelectorAll("#collegeActivityTable thead th"));
 const label = (th) => th.textContent.replace(/[▲▼]/g, "").replace(/\s+/g, " ").trim();
-check("the template has the table's headers", ths.length >= 19);
+check("the template has the table's headers, and none is District", ths.length === 19
+  && ths.every((th) => th.getAttribute("data-sort") !== "district" && !/District/.test(th.textContent)));
 const unsortable = ths.filter((th) => !th.getAttribute("data-sort") || !th.querySelector(".sort-indicator"));
 check("every header carries a sort key and a place for its direction" +
   (unsortable.length ? " (missing: " + unsortable.map(label).join(", ") + ")" : ""), unsortable.length === 0);
@@ -75,43 +81,88 @@ check("no two headers share a sort key", new Set(ths.map((th) => th.getAttribute
 check("every header can be reached by keyboard", ths.every((th) => th.getAttribute("tabindex") === "0"));
 
 const names = () => Array.from(doc.querySelectorAll("#collegeTableBody tr")).map((tr) => tr.children[2].textContent.trim());
-const chip = doc.getElementById("caNoDefaultChip");
+const dcSel = doc.getElementById("caDefaultCreditFilter");
 const filters = () => JSON.stringify({
   search: doc.getElementById("collegeSearchBox").value,
   tier: doc.getElementById("tierFilter").value,
   district: doc.getElementById("caDistrictFilter").value,
   discipline: doc.getElementById("caDisciplineFilter").value,
-  chip: chip.getAttribute("aria-pressed"),
-  chipWords: chip.textContent.trim(),
-  clearShown: !!doc.getElementById("caNoDefaultClear") && !doc.getElementById("caNoDefaultClear").hidden,
+  defaultCredit: dcSel.value,
+  defaultCreditOptions: Array.from(dcSel.options).map((o) => o.textContent).join("|"),
 });
 const sameSet = (a, b) => JSON.stringify(a.slice().sort()) === JSON.stringify(b.slice().sort());
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const allQuiet = () => ths.every((o) => o.getAttribute("aria-sort") === "none" && o.querySelector(".sort-indicator").textContent.trim() === "");
+const othersQuiet = (th) => ths.filter((o) => o !== th).every((o) => o.getAttribute("aria-sort") === "none"
+  && o.querySelector(".sort-indicator").textContent.trim() === "");
 
-// Each header: a click orders the rows, a second click reverses them, and no filter moves.
+// Each header: a click orders the rows, a second click reverses them, a third takes the sort off, and no filter
+// moves on any of the three. `unsorted` is the data's own order for the colleges the filters leave.
 function sweep(tag, orderToo) {
   const before = filters();
-  const shown = names();
+  const unsorted = DATA.map((d) => d.college).filter((n) => names().includes(n));
   for (const th of ths) {
     const key = th.getAttribute("data-sort");
     th.click();
     const first = names();
     const mark1 = th.querySelector(".sort-indicator").textContent.trim();
     const aria1 = th.getAttribute("aria-sort");
+    const quiet1 = othersQuiet(th), f1 = filters();
     th.click();
     const second = names();
+    const mark2 = th.querySelector(".sort-indicator").textContent.trim();
     const aria2 = th.getAttribute("aria-sort");
+    const quiet2 = othersQuiet(th), f2 = filters();
+    th.click();
+    const third = names();
     // Colleges that tie on a column keep their places, so the second order is not always the first reversed.
     if (orderToo) check(tag + key + ": two clicks give two different orders of the same colleges",
-      JSON.stringify(first) !== JSON.stringify(second) && sameSet(first, shown) && sameSet(second, shown));
-    check(tag + key + ": the header says which way",
-      mark1 !== "" && ["ascending", "descending"].includes(aria1) && ["ascending", "descending"].includes(aria2) && aria1 !== aria2
-      && ths.filter((o) => o !== th).every((o) => o.getAttribute("aria-sort") === "none"
-        && o.querySelector(".sort-indicator").textContent.trim() === ""));
-    check(tag + key + ": sorting leaves every filter as it was", filters() === before && sameSet(names(), shown));
+      !same(first, second) && sameSet(first, unsorted) && sameSet(second, unsorted));
+    check(tag + key + ": the header says which way on the first two clicks",
+      mark1 !== "" && mark2 !== "" && mark1 !== mark2 && ["ascending", "descending"].includes(aria1)
+      && ["ascending", "descending"].includes(aria2) && aria1 !== aria2 && quiet1 && quiet2);
+    check(tag + key + ": the third click is no sort, the rows in the data's own order, every mark cleared",
+      same(third, unsorted) && allQuiet());
+    check(tag + key + ": no click of the three changes a filter", f1 === before && f2 === before && filters() === before);
   }
 }
-check("all five colleges show at the start, the chip off", names().length === 5 && chip.getAttribute("aria-pressed") === "false");
+check("all five colleges show at the start, the default credit filter on All", names().length === 5 && dcSel.value === "");
+check("the page opens sorted by Students, most first, and its header says so",
+  same(names(), DATA.slice().sort((a, b) => b.students - a.students).map((d) => d.college))
+  && ths.find((th) => th.getAttribute("data-sort") === "students").getAttribute("aria-sort") === "descending");
+// Students is on its first direction at the start, so its cycle has two clicks left: the other way, then no sort.
+{
+  const th = ths.find((o) => o.getAttribute("data-sort") === "students");
+  th.click();
+  const up = th.getAttribute("aria-sort") === "ascending"
+    && same(names(), DATA.slice().sort((a, b) => a.students - b.students).map((d) => d.college));
+  th.click();
+  check("Students at the start: the next click is the other way, the one after is no sort",
+    up && allQuiet() && same(names(), DATA.map((d) => d.college)));
+}
 sweep("", true);
+
+// The cycle, click by click, on one header that starts downward and one that starts upward.
+{
+  const st = ths.find((o) => o.getAttribute("data-sort") === "savings");
+  const co = ths.find((o) => o.getAttribute("data-sort") === "college");
+  const dataOrder = DATA.map((d) => d.college);
+  st.click(); const a1 = st.getAttribute("aria-sort");
+  st.click(); const a2 = st.getAttribute("aria-sort");
+  st.click(); const a3 = st.getAttribute("aria-sort"); const n3 = names();
+  st.click(); const a4 = st.getAttribute("aria-sort");
+  check("Savings: down, up, no sort, and the fourth click starts over at down",
+    [a1, a2, a3, a4].join(",") === "descending,ascending,none,descending" && same(n3, dataOrder));
+  co.click(); const c1 = co.getAttribute("aria-sort"); const cn1 = names();
+  check("a click on another header starts that header's cycle at its first direction, and quiets the first",
+    c1 === "ascending" && st.getAttribute("aria-sort") === "none" && same(cn1, dataOrder.slice().sort()));
+  co.click(); const c2 = co.getAttribute("aria-sort");
+  st.click();
+  check("leaving a header mid-cycle and coming back starts it at its first direction again",
+    c2 === "descending" && st.getAttribute("aria-sort") === "descending" && co.getAttribute("aria-sort") === "none");
+  co.click(); co.click(); co.click();
+  check("College: up, down, no sort", co.getAttribute("aria-sort") === "none" && allQuiet() && same(names(), dataOrder));
+}
 
 // The orders are the columns' own: spot checks on the three Sam named.
 const byKey = (key) => ths.find((th) => th.getAttribute("data-sort") === key);
@@ -135,32 +186,30 @@ check("Criteria: first click, most criteria met first", crit.every((v, i) => i =
     && JSON.stringify(names()) === JSON.stringify(order((d) => d.students, true)));
 }
 
-// The chip's filter: visible to clear while on, and untouched by a sort.
-check("chip off: nothing to clear is shown", !doc.getElementById("caNoDefaultClear") || doc.getElementById("caNoDefaultClear").hidden);
+// The default credit filter: untouched by a sort, on All and on a choice.
 byKey("default_credit").click();
-check("sorting on Default military credit does not turn the chip's filter on",
-  chip.getAttribute("aria-pressed") === "false" && names().length === 5);
-chip.click();
-const clear = doc.getElementById("caNoDefaultClear");
-check("chip on: the table narrows to the two colleges", names().length === 2 && chip.getAttribute("aria-pressed") === "true");
-check("chip on: a Clear filter button sits right after the chip, shown, in words",
-  clear && clear.tagName === "BUTTON" && !clear.hidden && clear.textContent.trim() === "Clear filter"
-  && chip.nextElementSibling === clear);
-check("Clear filter uses tokens, not a raw hex", clear && !/#[0-9a-fA-F]{3,6}\b/.test(clear.getAttribute("style") || ""));
-// The two colleges left tie on some columns, so here only the filters are checked.
-sweep("chip on, ", false);
-check("chip on, after every sort: still the same two colleges", names().length === 2 && chip.getAttribute("aria-pressed") === "true");
-clear.click();
-check("Clear filter shows all five colleges again", names().length === 5);
-check("Clear filter turns the chip off and hides itself", chip.getAttribute("aria-pressed") === "false" && clear.hidden);
+check("sorting on Default military credit does not turn the default credit filter on",
+  dcSel.value === "" && names().length === 5);
+check("the default credit options come from the data, course only first",
+  Array.from(dcSel.options).map((o) => o.textContent).join("|")
+    === "All default credit|Course only: Goal 2 met (2)|Course and area (1)|Not set up yet (2)");
+check("the page has no chip and no Clear filter button",
+  ["caNoDefaultChip", "caStandingCourseChip", "caStandingAreaChip", "caStandingLabel", "caNoDefaultClear"].every((id) => !doc.getElementById(id)));
+dcSel.value = "not"; dcSel.dispatchEvent(new w.Event("change"));
+check("Not set up yet: the table narrows to the two colleges", names().length === 2 && sameSet(names(), ["College C", "College A"]));
+// The two colleges left tie on some columns, so here the two sorted orders are not compared.
+sweep("filter on, ", false);
+check("filter on, after every sort: still the same two colleges", names().length === 2 && dcSel.value === "not");
+dcSel.value = ""; dcSel.dispatchEvent(new w.Event("change"));
+check("All default credit shows all five colleges again", names().length === 5 && dcSel.value === "");
 
 // A search filter survives every sort too.
 {
   const box = doc.getElementById("collegeSearchBox");
   box.value = "college"; box.dispatchEvent(new w.Event("input"));
   const before = filters();
-  ths.forEach((th) => th.click());
-  check("a search stays as typed through a sort on every header", filters() === before && names().length === 5);
+  ths.forEach((th) => { th.click(); th.click(); th.click(); });
+  check("a search stays as typed through three clicks on every header", filters() === before && names().length === 5);
 }
 
 // A page built before 2026-12-16: the two headers have no key until the script gives them one.
