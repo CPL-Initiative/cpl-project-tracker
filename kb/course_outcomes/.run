@@ -1,4 +1,4 @@
-catalog=diablo_valley
+catalog=foothill
 parts=1
 new_only=1
-run=2026-12-15T07:30Z S812n night run, Diablo Valley College new-only reread (d-outline-reread-new-only-s808n; hunt-courses-reread-repeats-loaded-read): only the wanted courses no complete filed read holds SLOs for (61 of 1,007 measured on main; the November read 44252382792 filed most of them with no SLO heading). No load from this push
+run=2026-12-16T07:30Z S821n night run, Foothill College new-only reread (d-outline-reread-new-only-s808n): only the wanted courses no complete filed read holds SLOs for (84 of 1,317 measured on main: 64 never asked, 20 that answered 404 in read 47078468453, hunt-courses-foothill-404-pages). No load from this push
