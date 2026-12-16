@@ -502,6 +502,9 @@ def undo_pairs(undo, ut, creds, arts, force=False):
             skipped.append(("credentials", k, "retired by the apply and a key again since"))
         elif k in named:
             creds[k] = copy.deepcopy(v["records"])
+        else:
+            # Its local title was left whole (changed since), so nothing names it: it stays retired, and is listed.
+            skipped.append(("credentials", k, "retired by the apply; no restored title names it"))
     for k, after in (undo.get("credentials_created") or {}).items():
         if creds.get(k) != after:
             skipped.append(("credentials", k, "changed since the apply"))

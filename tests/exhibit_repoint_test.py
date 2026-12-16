@@ -334,6 +334,13 @@ def test_emptied_title_is_retired():
     _, creds3, _, skipped3 = xr.undo_pairs(undo, ut1, creds1b, arts1, force=True)
     check(creds3["Lone"] == creds1b["Lone"] and ("credentials", "Lone") in {x[:2] for x in skipped3},
           "the undo overwrote a key that came back since")
+    # --force with the retired title's own local title changed since: the title is left whole, nothing names the
+    # retired canonical, so it stays retired and the skipped list says so (COBIx on #4931).
+    ut1c = copy.deepcopy(ut1)
+    ut1c["Lone title - Industry Certificate"]["reviewed_by"] = "a person"
+    _, creds4, _, skipped4 = xr.undo_pairs(undo, ut1c, creds1, arts1, force=True)
+    check("Lone" not in creds4 and ("credentials", "Lone", "retired by the apply; no restored title names it") in skipped4,
+          "a retired canonical that stayed retired under --force is not listed: %r" % skipped4)
     # The command line: three files together, and the undo takes the retired file's entry back out.
     tmp = tempfile.mkdtemp()
     names = ["UNIFIED_TITLES", "CREDENTIALS", "ARTICULATIONS", "CREDENTIALS_RETIRED", "RETIRE_ROOT", "OUT_ROOT", "TODAY"]
