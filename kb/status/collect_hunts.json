@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 348,
-    "frees": 30667,
+    "rows": 349,
+    "frees": 30758,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 11,
-      "courses": 30667,
+      "courses": 30758,
       "credentials": 881,
       "other": 6322,
       "programs": 2511
@@ -122,6 +122,10 @@
         "rows": 5,
         "frees": 283
       },
+      "outline_reread_404": {
+        "rows": 2,
+        "frees": 113
+      },
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
@@ -165,10 +169,6 @@
       "source_field": {
         "rows": 1,
         "frees": 25
-      },
-      "outline_reread_404": {
-        "rows": 1,
-        "frees": 22
       },
       "programs_held_for_person": {
         "rows": 25,
@@ -2890,6 +2890,36 @@
           "recheck_on": "2026-12-23"
         }
       ]
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-coast-district-outline-404s-s821n",
+      "key": "hunt-courses-coast-district-outline-404s-s821n",
+      "kind": "outline_reread_404",
+      "college": "Golden West College, Coastline Community College",
+      "source": "Full reads 44251936045 (Golden West, 2026-11-18) and 43984094171 (Coastline, 2026-11-17) at catalog.cccd.edu (CourseLeaf; kb/course_outcomes/cccd/read_44251936045_p1of2.json and p2of2.json, read_43984094171_p1of2.json and p2of2.json); the outline queue's lines for the two colleges (python3 scripts/next_slo_colleges.py --all)",
+      "reason": "63 of the 643 Golden West outline pages and 28 of the 555 Coastline outline pages the November full reads asked for answered HTTP 404 at catalog.cccd.edu/courses/{code}/, and no later read asked again; the queue has printed 'look at the read' for both with no hunt row. Live read 2026-12-16T12:14Z: none of the 91 codes holds a row in course_outcomes under its college. Golden West: 15 common course numbers, 2 records spellings (ENGLG 127, ESLG 087), 46 local codes. Coastline: 12 common course numbers, 1 records spelling (PEC 115), 15 local codes. Across the three Coast district reads (Orange Coast's is hunt-courses-orange-coast-outline-404s-s821n) no common-numbered course page answered HTTP 200: 56 asks, 31 distinct codes, 56 answers of 404, and 11 codes answered 404 at all three colleges (ARTH C1100, ARTH C1200, COMM C1000, ECON C2001, ECON C2002, ENGL C1000, HIST C1001, HIST C1002, POLS C1000, PSYC C1000, STAT C1000). So the district catalog prints its common-numbered courses at an address the reader does not ask for; what that address is is not known, since the session's network settings refuse catalog.cccd.edu and no page was opened. All three reads predate #4389 (a second address after a 404). It leaves when a new-only reread from an Actions runner loads the pages that answer and names the ones that still do not, and, if the common numbers answer 404 again, a reader item names their address.",
+      "examples": [
+        "ENGL C1000 (common course number; answered 404 in all three Coast reads; no row live at Golden West or Coastline)",
+        "ETHS G101 (Golden West local code; https://catalog.cccd.edu/courses/eths-g101/ answered 404 on 2026-11-18; no row live)",
+        "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
+      ],
+      "found_on": "2026-12-16",
+      "recheck_on": "2026-12-18",
+      "owner": "The CPL queue (nightly)",
+      "frees": {
+        "n": 91,
+        "what": "course outlines"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
+      "recheck_note": "S821n, 2026-12-16 (12:12Z): one read a night on the host. Orange Coast's new-only reread is the first outline read of Dec 18 UTC; read how its 11 shared common-numbered codes answer before Golden West's (Dec 19) and Coastline's (Dec 20)."
     },
     {
       "kind": "outline_reread",
