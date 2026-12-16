@@ -177,6 +177,35 @@ old = gen.render_exhibit_analysis_html(tables_for(None), xlsx_export_dir=None)
 check("no student view: the cards render as before", "t7-" not in old.replace("cpl_analytics_tables", "")
       .replace('<script src="path_chart.js"></script>', "") and old.count("<summary>How this is calculated</summary>") == 7)
 
+# ── the table format (Sam, 2026-12-16): header markup and the card CSS ──
+for label, page in (("student-first", html), ("no student view", old)):
+    col_rows = re.findall(r'<thead>(?:<tr class="t7-groups">.*?</tr>)?<tr(?: class="t7-cols")?>(.*?)</tr></thead>', page, re.S)
+    ths = [t for r in col_rows for t in re.findall(r"<th\b[^>]*>", r)]
+    check(f"{label}: every column header is scope col ({len(ths)} in {len(col_rows)} cards)",
+          len(col_rows) == 7 and len(ths) >= 7 * 5 and all('scope="col"' in t for t in ths))
+check("the group row's headers are scope colgroup", html.count('scope="colgroup"') == 7 * 3)
+check("the page's own header markup carries no link, underline or bold",
+      not re.search(r"<th\b[^>]*>\s*<(a|u|b|strong)\b", html) and not re.search(r"<th\b[^>]*style=", html))
+check("unified course: the leverage cell is a number cell, centered with the rest",
+      re.search(r'<td class="exhibit-cell-num"><span class="exhibit-cell-num"', html))
+_css = gen.EXHIBIT_ANALYSIS_CSS
+_a, _b = _css.index("\n.exhibit-total-row td {"), _css.index("\n.exhibit-cell-name {")
+_fam = re.sub(r"/\*.*?\*/", "", _css[_a:_b], flags=re.S)
+_th = re.search(r"\n\.exhibit-table th \{([^}]*)\}", _fam).group(1)
+check("card CSS: headers centered, normal weight, on the light blue strip, thin gray lines",
+      "text-align: center;" in _th and "font-weight: 400;" in _th and "background: var(--lib-head-bg);" in _th
+      and "color: var(--seal-blue-text);" in _th and "border: 1px solid var(--border);" in _th
+      and "underline" not in _th and "border-strong" not in _th and "uppercase" not in _th)
+check("card CSS: a double header's top row sits on its own darker token",
+      re.search(r"\.exhibit-table tr\.t7-groups th \{\s*background: var\(--table-head-top\);", _fam))
+check("card CSS: the per-column header alignment classes no longer pull a header off center",
+      not re.search(r"th\.exhibit-th-(num|pct|name) \{", _css))
+check("card CSS: the table rules hold no gold and no raw color",
+      not re.search(r"mustard|gold|#[0-9a-fA-F]{3,8}\b|rgba?\(", _fam))
+check("the CSS block keeps its start and end markers, once each (Rule 2)",
+      _css.count("/* ═══ MAP Articulation Analysis Cards ═══ */") == 1
+      and _css.count("/* ═══ End MAP Articulation Analysis Cards ═══ */") == 1)
+
 # Excel rows line up with the page's columns (header, rows, extras, total).
 import tempfile  # noqa: E402
 with tempfile.TemporaryDirectory() as d:
