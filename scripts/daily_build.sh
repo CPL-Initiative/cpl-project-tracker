@@ -418,7 +418,12 @@ STEP
 # <date>.md} that the UCL "⚠ hinky" badge consumes. See CLAUDE.md §11.
 # Failure is non-fatal (auditor output is a UI enhancement, not load-
 # bearing for the dashboard itself).
+# The seed re-check's per-card verdicts first (S819; the Dec 15 and Dec 16, 2026 rulings on the card scores): the
+# auditor reads kb/ccr_seed_recheck_dryrun/verdicts.json as the receipt of an AI-checked discipline, so the file is
+# written from this build's cards before the auditor scores them. A failure warns and the auditor reads the file
+# as committed.
 step "Run row Trust-Card auditor" <<'STEP'
+python3 kb/_ccr_seed_recheck_dryrun.py --verdicts || echo "::warning title=Seed re-check verdicts not rebuilt::kb/_ccr_seed_recheck_dryrun.py --verdicts failed; the auditor reads kb/ccr_seed_recheck_dryrun/verdicts.json as committed. Check the step log."
 python3 kb/_row_audit.py || echo "Auditor failed — UCL hinky chips will use prior latest.json"
 STEP
 
@@ -730,10 +735,13 @@ STEP
 # from the committed files the steps above rebuilt. kb/status/commons.json; commons.js.
 # The Courses List's Discipline in doubt job (Sam, 2026-11-09): the active discipline's cards the
 # two-signal re-check could not settle, from the curation synced above, so a ruled card leaves.
-# The run's dry-run plan and report stay as committed; only kb/ccr_doubt.json is kept.
+# The run's dry-run plan and report stay as committed; kb/ccr_doubt.json is kept, and so is
+# kb/ccr_seed_recheck_dryrun/verdicts.json, the receipts the auditor scores from (S819): the reset names the plan and
+# the report alone, never the folder, or the daily build would discard the receipts
+# (tests/seed_recheck_verdicts_kept_test.py).
 step "Discipline in doubt (the Courses List's job)" <<'STEP'
 python3 kb/_ccr_seed_recheck_dryrun.py --doubt || echo "::warning title=Discipline in doubt not rebuilt::kb/_ccr_seed_recheck_dryrun.py --doubt failed; the Courses List reads the previous kb/ccr_doubt.json. Check the step log."
-git checkout -- kb/ccr_seed_recheck_dryrun/ 2>/dev/null || true
+git checkout -- kb/ccr_seed_recheck_dryrun/plan.json kb/ccr_seed_recheck_dryrun/report.md 2>/dev/null || true
 STEP
 
 step "Build the Commons status" <<'STEP'
