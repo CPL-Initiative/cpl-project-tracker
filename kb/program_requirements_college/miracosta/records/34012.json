@@ -1,0 +1,338 @@
+{
+ "college": "MiraCosta College",
+ "control_number": "34012",
+ "shape": "degree",
+ "title": "Biomanufacturing",
+ "award": "Baccalaureate of Science (B.S.) Degree.",
+ "source_url": "https://catalog.miracosta.edu/disciplines/biotechnology/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf discipline page, one award section; staged 2026-12-15; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 18,
+   "listed": 18,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "BIO340",
+    "BTEC210",
+    "BTEC221",
+    "BTEC222",
+    "BTEC360",
+    "BTEC460",
+    "BUS302"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    120.0,
+    120.0
+   ],
+   "stated": [
+    120.0,
+    120.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Biomanufacturing - Bachelor of Science Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 120,
+    "max": 120
+   },
+   "open_elective_units": 38,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Design and execute a project that identifies possible options of new biomanufacturing technologies that serve as process improvements, including technical and financial benefits, and write a report evaluating those options with a final recommendation.",
+    "Perform an investigation that requires them to analyze an Out of Specification (OOS) occurrence during a production step in the manufacture of a biological substance, perform the analysis to justify the batch disposition, and incorporate this into a CAPA (Corrective Action Preventative Action) report."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required lower-division courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIO 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 110",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 180",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 210",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 211",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 221",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 222",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 150",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 151",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required upper-division courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BTEC 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 310",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 320",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 330",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 340",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 360",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 400",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 410",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 460",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BTEC 470",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIO 340",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261215",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261215_matches",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://catalog.miracosta.edu/disciplines/biotechnology/",
+  "retrieved": "2026-12-15 16:43 PT",
+  "match_confidence": 90,
+  "match_why": "the MiraCosta Biotechnology page prints \"Bachelor of Science Degree, Biomanufacturing\", same title and award as COCI",
+  "machine_bar": 60,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "6ce18e2",
+   "folder": "handoffs/20261215/inventory-only/staged_matches",
+   "ask": "FOR_SKY.md, Ask 6",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)"
+  },
+  "staged_sha256": "ae8642f940034467a92538784ace1018045546fc257612b50ba8fca7e25f45b8",
+  "parser_notes": [
+   "the table ends with \"General education requirements remaining 24\" and \"Electives 14\"; recorded as open elective units so the 120-unit total can be checked"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)"
+ }
+}

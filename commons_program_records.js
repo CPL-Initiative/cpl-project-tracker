@@ -1,4 +1,4 @@
-// commons_program_records.js — the one computation of the program-records figure: Active programs complete, the
+// commons_program_records.js — the one computation of the program-records figure: programs complete, the Offered
 // target, what is left, the 7-day pace and the projected date. The CPL Commons front page (commons_front.js) and the
 // College Data Collection page's ETA clock and Active programs tile (#collect: commons_eta_clock.js, commons_data.js)
 // all read it, so the two pages show one date and one count (#3566, design decision 6: "Compute it once and have both
@@ -44,8 +44,36 @@
      either way (S809, hunt-commons-tail-rule-off-six-checks-s803n closed).
      On (S812, COBIx's audit of Dec 15: #4804 changed only this comment and left the switch off, so the re-base never went
      live). kb/_catalog_coverage.py carries the same switch; tests/commons_eta_burndown.test.js fails when the two
-     disagree, or when the switch disagrees with the committed headline's tail. */
-  var TAIL_SET_ASIDE = true;
+     disagree.
+     OFF again (S819; the owner's ruling of 2026-12-15, 4:03 PM PT, relayed in cobix/handoff-20261215-commons-cards,
+     FOR_SKY.md section (f): progress uses Offered). The denominator is the Offered programs: Active in COCI less those
+     flagged Not in catalog or Duplicate in COCI (the set aside). The tail is offered programs still to collect, so it stays in the
+     denominator and reads as what is left; a headline day's `tail` is kept in the file and no longer leaves the target.
+     tests/count_labels.test.js recounts it: target + not in catalog + duplicate in COCI = Active in COCI. */
+  var TAIL_SET_ASIDE = false;
+
+  /* The one vocabulary for a program or course count (kb/reference/count_labels.json; the owner's ask of 2026-12-15).
+     A page never prints a bare "Active" beside a program or course count: it reads a label here. This object is the
+     file's own content, and tests/count_labels.test.js fails when the two differ.
+       label(k)     the label as written: "Active in COCI", "Offered", "Not in catalog", "Catalog not checked"
+       lower(k)     the label inside a sentence: "active in COCI", "offered", "not in catalog"
+       of(k, noun)  the label on a noun: "offered programs", "programs active in COCI", "programs not in catalog"
+       coursesOn    "courses on programs active in COCI": the course base while catalog course lists cover few colleges */
+  var COUNT_LABELS = {
+    labels: { coci_active: "Active in COCI", offered: "Offered", not_in_catalog: "Not in catalog",
+      catalog_only: "Catalog only", catalog_unchecked: "Catalog not checked", duplicate_in_coci: "Duplicate in COCI" },
+    definitions: { coci_active: "on the state inventory (COCI) with status Active",
+      offered: "Active in COCI, not flagged Not in catalog or Duplicate in COCI",
+      not_in_catalog: "Active in COCI but not found in the current catalog; flagged, probably inactive at the college",
+      catalog_only: "in the current catalog but not Active in COCI; flagged",
+      catalog_unchecked: "Active in COCI; no catalog check on file yet",
+      duplicate_in_coci: "a second COCI listing of a program already collected; flagged, and out of the Offered count" },
+    progress_denominator: "offered"
+  };
+  COUNT_LABELS.label = function (k) { return COUNT_LABELS.labels[k]; };
+  COUNT_LABELS.lower = function (k) { var w = COUNT_LABELS.labels[k]; return w.charAt(0).toLowerCase() + w.slice(1); };
+  COUNT_LABELS.of = function (k, noun) { return k === "offered" ? COUNT_LABELS.lower(k) + " " + noun : noun + " " + COUNT_LABELS.lower(k); };
+  COUNT_LABELS.coursesOn = "courses on " + COUNT_LABELS.of("coci_active", "programs");
 
   function dnum(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
 
@@ -55,6 +83,8 @@
       .map(function (r) { var g = typeof r.gaps_noted === "number" ? r.gaps_noted : 0;
         return { n: dnum(r.day), day: String(r.day).slice(0, 10), active: r.active, complete: r.complete,
           gapsNoted: g, collected: r.complete + g, setAside: typeof r.set_aside === "number" && r.set_aside > 0 ? r.set_aside : 0,
+          /* Of setAside, the second COCI listings of a loaded program (the census's set_aside.duplicate_in_coci). */
+          duplicates: typeof r.duplicate_in_coci === "number" && r.duplicate_in_coci > 0 ? Math.min(r.duplicate_in_coci, typeof r.set_aside === "number" ? r.set_aside : 0) : 0,
           tail: typeof r.tail === "number" && r.tail > 0 ? r.tail : 0, countingChange: typeof r.counting_change === "string" && r.counting_change ? r.counting_change : "" }; })
       .sort(function (a, b) { return a.n - b.n; });
   }
@@ -193,7 +223,13 @@
     return {
       lastN: lastN, day: last.day, written: (PR && PR.written_at) || "",
       complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, setAside: setAside, tail: tail,
-      share: active > 0 ? collected / active : null, target: target, left: left,
+      /* The denominator's bucket and what is flagged beside it (count_labels.json): target is the Offered programs,
+         Active in COCI less the programs set aside, which are flagged Not in catalog or Duplicate in COCI; share is
+         collected over Offered. */
+      share: target > 0 ? collected / target : null, target: target, left: left,
+      offered: target, notInCatalog: setAside - last.duplicates, duplicateInCoci: last.duplicates,
+      denominatorBucket: COUNT_LABELS.progress_denominator,
+      flagged: { not_in_catalog: setAside - last.duplicates, duplicate_in_coci: last.duplicates },
       unit: "collected", days: D,
       countingChanges: D.filter(function (d) { return d.countingChange && d7 != null && d.n > d7 && d.n <= lastN; }).length,
       gain: gain, span: span, pace: pace, fromN: d7,
@@ -235,5 +271,7 @@
   }
 
   window.CPL_PROGRAM_RECORDS = { URL: URL, compute: compute, series: series, daily: daily, windows: windows, outcomes: outcomes,
-    burndown: burndown, programBurn: programBurn, outcomeBurns: outcomeBurns, TAIL_SET_ASIDE: TAIL_SET_ASIDE, BURN_DAYS: BURN_DAYS };
+    burndown: burndown, programBurn: programBurn, outcomeBurns: outcomeBurns, TAIL_SET_ASIDE: TAIL_SET_ASIDE, BURN_DAYS: BURN_DAYS,
+    COUNT_LABELS: COUNT_LABELS };
+  window.CPL_COUNT_LABELS = COUNT_LABELS;
 })();

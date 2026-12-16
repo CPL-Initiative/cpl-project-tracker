@@ -143,7 +143,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a criminal justice career.",
+    "Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal law, policing, corrections, investigations, and the roles, responsibilities, and limitations of the criminal justice system.",
+    "Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+    "Civic Engagement - Cooperate with professionals in the criminal justice system, recognize the roles and responsibilities of members of the criminal justice system, and apply an understanding of industry best practices and the personal commitment required for public service."
+   ],
    "careers": []
   },
   "blocks": [
@@ -312,5 +317,64 @@
    },
    "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Administration of Justice for Transfer: Associate in Science",
+   "award_heading_in_catalog": "Administration of Justice: Associate in Science Degree for Transfer",
+   "heading": "Program Learning Outcomes",
+   "block_number": 1,
+   "docx_paragraph_index": 4167,
+   "text_file_line": 2427,
+   "block_lead_in": "After completing the Administration of Justice AS-T Degree program a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a criminal justice career.",
+    "text_file_lines": [
+     2429
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal law, policing, corrections, investigations, and the roles, responsibilities, and limitations of the criminal justice system.",
+    "text_file_lines": [
+     2430
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+    "text_file_lines": [
+     2431
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Civic Engagement - Cooperate with professionals in the criminal justice system, recognize the roles and responsibilities of members of the criminal justice system, and apply an understanding of industry best practices and the personal commitment required for public service.",
+    "text_file_lines": [
+     2432
+    ]
+   }
+  ]
+ }
 }

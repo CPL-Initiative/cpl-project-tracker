@@ -498,12 +498,12 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const P1 = s1.d.getElementById("cdd-panel"), psec = (k) => txt(P1.querySelector('[data-ds="' + k + '"]'));
   check("overall 7 ⭐: the panel's overall section shows the bar and parts, no TBA", /Overall\s*60%/.test(txt(P1)) && /Course student learning outcomes \(SLOs\)\s*75%/.test(txt(P1)) && !/Overall\s*TBA/.test(txt(P1)));
   check("live 1 ⭐: Active, Teachout and Approved are shown apart, from the database count",
-    /Active programs\s*100/.test(psec("pr")) && /Teachout programs \(apart from Active\)\s*3/.test(psec("pr")) && /Approved programs \(apart from Active\)\s*4/.test(psec("pr"))
-    && /Program records on file\s*96/.test(psec("pr")) && /Active programs with a passing record\s*80/.test(psec("pr")) && /From the database count, Nov 13, 2026/.test(psec("pr")) && !/Teachout and Approved programs: TBA/.test(psec("pr")));
+    /Programs active in COCI\s*100/.test(psec("pr")) && /Teachout programs \(apart from Active\)\s*3/.test(psec("pr")) && /Approved programs \(apart from Active\)\s*4/.test(psec("pr"))
+    && /Program records on file\s*96/.test(psec("pr")) && /Programs active in COCI with a passing record\s*80/.test(psec("pr")) && /From the database count, Nov 13, 2026/.test(psec("pr")) && !/Teachout and Approved programs: TBA/.test(psec("pr")));
   check("live 2: the committed figure keeps its own label beside the live lines", /80 of 100 listed programs, committed captures, pass the machine checks/.test(psec("pr")));
   check("live 3 ⭐: SLOs and PLOs read from the live counts with their basis; the TBA lines are gone",
-    /300 of 400 courses on Active programs have SLOs/.test(psec("slo")) && /75%/.test(psec("slo")) && /Database count, Nov 13, 2026/.test(psec("slo")) && !/SLO reason/.test(psec("slo"))
-    && /50 of 100 Active programs carry PLOs/.test(psec("plo")) && !/PLO reason/.test(psec("plo")) && /0 of 400 courses on Active programs have objectives/.test(psec("obj")));
+    /300 of 400 courses on programs active in COCI have SLOs/.test(psec("slo")) && /75%/.test(psec("slo")) && /Database count, Nov 13, 2026/.test(psec("slo")) && !/SLO reason/.test(psec("slo"))
+    && /50 of 100 programs active in COCI carry PLOs/.test(psec("plo")) && !/PLO reason/.test(psec("plo")) && /0 of 400 courses on programs active in COCI have objectives/.test(psec("obj")));
   const reg = P1.querySelector('[data-ds="cat"] [data-part="registry"]');
   check("live 4 ⭐: the registry checks are words, held or not, never 'checked'",
     reg && /Catalog link\s*held/.test(txt(reg)) && /Curriculum view\s*not held/.test(txt(reg)) && !/Pathway source/.test(txt(reg)) && !/checked/i.test(txt(reg)) && !/Registry reason/.test(psec("cat")));
@@ -697,15 +697,15 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
     Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile")).every((t) => txt(t.querySelector(".cdd-d")).length > 20));
   const pos = (l) => labels.indexOf(l);
   check("3229 order ⭐: Collected, then Confidence and the completeness figures, before what is in the way and the team's figures",
-    pos("Collected") === 0 && pos("Confidence") > 0 && pos("Confidence") < pos("Program requirements passing") && pos("Program requirements passing") < pos("Active programs complete")
-    && pos("Active programs complete") < pos("Overall completeness") && pos("Overall completeness") < pos("Programs still to pass") && pos("Programs still to pass") < pos("Student learning outcome (SLO) read waiting")
+    pos("Collected") === 0 && pos("Confidence") > 0 && pos("Confidence") < pos("Program requirements passing") && pos("Program requirements passing") < pos("Programs active in COCI complete")
+    && pos("Programs active in COCI complete") < pos("Overall completeness") && pos("Overall completeness") < pos("Programs still to pass") && pos("Programs still to pass") < pos("Student learning outcome (SLO) read waiting")
     && pos("Student learning outcome (SLO) read waiting") < pos("Catalog websites pre-checked") && pos("Catalog websites pre-checked") < pos("Read cost per passing program"), labels);
   check("3229 confidence card ⭐ (point 4): one card, three level words, each opening its colleges",
     labels.filter((l) => /^Confidence/.test(l)).length === 1 && JSON.stringify(Array.from(w1.d.querySelectorAll('.cdd-tile[data-tile="Confidence"] button.cdd-partw')).map(txt)) === '["1 strong","1 partial","1 limited"]');
   const confOf = (l) => txt(Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile")).filter((t) => txt(t.querySelector(".cdd-l")) === l)[0].querySelector(".cdd-conf"));
   check("3229 completeness carries confidence ⭐ (point 4): each completeness figure has its confidence beside it, in words",
-    ["Program requirements passing", "Active programs complete", "Overall completeness"].every((l) => /^Confidence: limited at 1 college, partial at 1, strong at 1$/.test(confOf(l))));
-  const act = Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile")).filter((t) => txt(t.querySelector(".cdd-l")) === "Active programs complete")[0];
+    ["Program requirements passing", "Programs active in COCI complete", "Overall completeness"].every((l) => /^Confidence: limited at 1 college, partial at 1, strong at 1$/.test(confOf(l))));
+  const act = Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile")).filter((t) => txt(t.querySelector(".cdd-l")) === "Programs active in COCI complete")[0];
   check("3229 active ⭐: the live completeness count reads N of N with its basis and date, and stays plain (summed over every college)",
     act.tagName === "DIV" && txt(act.querySelector(".cdd-v")) === "90 of 140" && /database count, Nov 13, 2026/.test(txt(act)));
   check("3229 no person headline ⭐ (point 5): no card names a person's confirmation or a review", !labels.some((l) => /confirm|review/i.test(l))
@@ -719,8 +719,8 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const prCard = plain(w1, "Program requirements passing");
   check("3229 bases ⭐ (conductor): each completeness card's definition starts with its base, and the first says why the two differ",
     /^Of the 190 programs listed in the committed captures, 140 pass/.test(txt(prCard.querySelector(".cdd-d")))
-    && /The captures list Active, Teachout and Approved programs; the Active programs card counts Active programs only\./.test(txt(prCard.querySelector(".cdd-d")))
-    && /^Of the 140 Active programs in COCI, database count, Nov 13, 2026,/.test(txt(plain(w1, "Active programs complete").querySelector(".cdd-d"))));
+    && /The captures list Active, Teachout and Approved programs; the Programs active in COCI card counts programs active in COCI only\./.test(txt(prCard.querySelector(".cdd-d")))
+    && /^Of the 140 programs active in COCI, database count, Nov 13, 2026,/.test(txt(plain(w1, "Programs active in COCI complete").querySelector(".cdd-d"))));
   w1.d.querySelector("#cdd-all").click();
   check("3229 focus (review): Show all colleges leaves the focus on the list's heading, never lost", w1.d.activeElement === w1.d.getElementById("cdd-list-h"));
   const fr = Array.from(w1.d.querySelectorAll('.cdd-tile[data-tile="Collection freshness"] button.cdd-partw'));
@@ -749,7 +749,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
     !/confirm/i.test(JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8")).tba.loaded) && !/person's confirmation/.test(fs.readFileSync("kb/_build_commons_data_status.py", "utf8")));
   check("3229 next: the authenticated Sierra idea is a Coming next line naming what it waits on, not a build",
     /Waits on Sierra's sign-in and access controls/.test(txt(w1.d.querySelector('#cdd-next [data-next="A signed-in Sierra where college staff may direct changes"]'))));
-  check("3229 static: no unreconciled figure quoted (courses on Active programs, courses with SLOs)", !/88,?736|89,?192|13,?293|12,?815/.test(SRC));
+  check("3229 static: no unreconciled figure quoted (courses on programs active in COCI, courses with SLOs)", !/88,?736|89,?192|13,?293|12,?815/.test(SRC));
 
   // ── (13) the review of #3243 ──
   // Guards: a missing age rule, a zero count inside a card, and the two TBA cards' reasons.

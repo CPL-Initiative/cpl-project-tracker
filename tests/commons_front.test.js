@@ -147,18 +147,18 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   /* PR C2 (Sam, 2026-12-01): the Programs headline is collected (complete plus gaps noted) of the target, the same
      unit the date's "left" counts, so the two agree by construction: target - collected = left. */
   const pair = fmt(collected) + " of " + fmt(target);
-  const metWords = "Programs are at their target: " + fmt(collected) + " of " + fmt(last.active) + " Active programs collected";
+  const metWords = "Programs are at their target: " + fmt(collected) + " of " + fmt(last.active) + " programs active in COCI collected";
   check("⭐ S490: the widget and the Programs card agree on what is left", !!statLine("Programs") && txt(statLine("Programs")).indexOf(fmt(left)) >= 0
-    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf(met && PM.tail ? metWords : "about " + fmt(left) + " Active programs left") >= 0
+    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf(met && PM.tail ? metWords : "about " + fmt(left) + " offered programs left") >= 0
     && (!met || !PM.tail || txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("the tail of " + fmt(PM.tail) + " is set aside.") >= 0)
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair, txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) + " | " + pair);
   const collegesBody = txt(d.querySelector('.cmf-card[data-key="colleges"] .cmf-body')), moreBody = txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-more-body'));
   check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses",
     (met ? collegesBody.indexOf("Programs are at their target: none left to finish" + (PM.tail ? ", the tail of " + fmt(PM.tail) + " set aside" : "") + ".") >= 0 && !/every college still has some/.test(collegesBody)
-      : collegesBody.indexOf("about " + fmt(left) + " Active programs in current catalogs left") >= 0)
+      : collegesBody.indexOf("about " + fmt(left) + " offered programs left") >= 0)
     && moreBody.indexOf("about " + fmt(left) + " remain") >= 0
-    && moreBody.indexOf(fmt(last.active) + " minus the " + fmt(last.set_aside || 0) + " set aside for the college to confirm" + (PM.tail ? " and the tail of " + fmt(PM.tail) : "")) >= 0
-    && moreBody.indexOf(", " + fmt(target) + ". ") >= 0, (collegesBody.match(/Catalog blocked[^]*?\. [^.]*\./) || [""])[0]);
+    && moreBody.indexOf(fmt(last.active) + " active in COCI minus the " + fmt(last.set_aside || 0) + " flagged not in catalog") >= 0
+    && moreBody.indexOf(", " + fmt(target) + " (ruling, December 15, 2026") >= 0, (collegesBody.match(/Catalog blocked[^]*?\. [^.]*\./) || [""])[0]);
   check("no link opens #credentials, which is no route", !d.querySelector('a[href="#credentials"]') && d.querySelector('.cmf-card[data-key="credentials"] .cmf-links a[href="#exhibits/list"]'));
   check("the Collect title's words say program records set its date (or that programs are at their target), and the visible title is the name alone",
     (met && PM.tail ? /Programs are at their target:/ : /Set by program records:/).test(txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")))

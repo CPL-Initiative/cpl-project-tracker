@@ -175,7 +175,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop adequate knowledge, competencies, and communication skills needed to be successful sport management professionals in a variety of settings.",
+    "Evaluate the appropriate motivational skills, leadership skills, and fundamental business principles for producing a sporting event including skills in management, finance, economics, and marketing.",
+    "Assess the role of sports in society within sociological, economic, and political contexts.",
+    "Evaluate the social and ethical responsibilities within the sport industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -512,5 +517,64 @@
    "Page header reads '2013 Catalog' and the navigation lists 'Kinesiology Sport Management: Associate of Arts' twice; the URL indicates the 2026-2027 catalog—reviewer may verify the year."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Kinesiology Sport Management: Associate of Arts",
+   "award_heading_in_catalog": "Kinesiology Sport Management: Associate of Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 29,
+   "docx_paragraph_index": 7242,
+   "text_file_line": 3641,
+   "block_lead_in": "•\tDevelop adequate knowledge, competencies, and communication skills needed to be successful sport management professionals in a variety of settings."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop adequate knowledge, competencies, and communication skills needed to be successful sport management professionals in a variety of settings.",
+    "text_file_lines": [
+     3642
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate the appropriate motivational skills, leadership skills, and fundamental business principles for producing a sporting event including skills in management, finance, economics, and marketing.",
+    "text_file_lines": [
+     3643
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Assess the role of sports in society within sociological, economic, and political contexts.",
+    "text_file_lines": [
+     3644
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate the social and ethical responsibilities within the sport industry.",
+    "text_file_lines": [
+     3645
+    ]
+   }
+  ]
+ }
 }

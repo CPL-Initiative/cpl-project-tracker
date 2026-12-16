@@ -80,7 +80,13 @@ check("the undo deletes exactly the cohort and declares its count",
       "and field = 'left_map_decision' and course_id like '\\_LEFT\\_MAP::%';" and SM.count_lint(rb) == []
       and SM.declarations(rb)[0] == {("public", "kb_curation"): 374}, code)
 apply_trigger = open(os.path.join(ROOT, "kb", "migrations", ".apply"), encoding="utf-8").read()
-check("the trigger names the load (it applies from main after the merge)", "file=" + K.MIGRATION in apply_trigger)
+# The apply ran on 2026-12-15 (run 49623192403, 374 loaded), so the trigger moves on with the next migration (S819):
+# the check holds while .apply names the load, or once the load's own apply receipt is filed with its rows loaded.
+import glob  # noqa: E402
+applied = any(json.load(open(f, encoding="utf-8")).get("status") == 201 and '"loaded"' in open(f, encoding="utf-8").read()
+              for f in glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s814_left_map_keep_374_*.json")))
+check("the trigger names the load (it applies from main after the merge), or its apply receipt is filed",
+      "file=" + K.MIGRATION in apply_trigger or applied)
 
 # ── 2. A cohort row is a decision; a keep changes no link ───────────────────────────────────────────────────────────
 rows = [{"course_id": "_LEFT_MAP::" + r, "value": "keep", "reviewer_email": "left-map-keep-s814@bot",

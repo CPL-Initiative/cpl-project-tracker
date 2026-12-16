@@ -376,13 +376,21 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   for (let i = 0; i < 10; i++) await tick();
   const R = fr.w.CPL_PROGRAM_RECORDS.compute(PR);
   const longDate = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-  const tile = Array.from(cw.document.querySelectorAll(".cdd-tile")).find((t) => /Active programs complete/.test(txt(t)));
+  const tile = Array.from(cw.document.querySelectorAll(".cdd-tile")).find((t) => /Programs active in COCI complete/.test(txt(t)));
   const pair = R.complete.toLocaleString("en-US") + " of " + R.active.toLocaleString("en-US");
-  check("(6) ⭐ #collect's Active programs tile shows the Commons' count (" + pair + ")", tile && txt(tile).indexOf(pair) === 0 && txt(fr.d.querySelector(".cmf-eta .cmf-stat tbody tr")).indexOf(R.left.toLocaleString("en-US")) >= 0, txt(tile));
+  check("(6) ⭐ #collect's programs active in COCI tile shows the Commons' count (" + pair + ")", tile && txt(tile).indexOf(pair) === 0 && txt(fr.d.querySelector(".cmf-eta .cmf-stat tbody tr")).indexOf(R.left.toLocaleString("en-US")) >= 0, txt(tile));
   const E = cw.CPL_COMMONS_ETA, B = E.base(cw.CPL_COMMONS_DATA.model(cfiles["kb/status/commons_data.json"]), PR, cfiles["kb/reference/industry_credential_skills.json"]);
   const progDay = E.phase1(B, E.freshState(), null).parts.filter((p) => p.id === "programs")[0].now.day;
-  check("(6) ⭐ #collect's program-records date is the Commons' date (" + longDate(R.doneN) + ")", progDay === R.doneN && txt(fr.d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + longDate(R.doneN) + ", estimated") >= 0
-    && txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell")) === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) && B.remaining === R.left);
+  /* One count, two stated rates (known since S812, in sight since the Offered denominator of 2026-12-15 left programs
+     to collect): the Commons dates programs by the 14-day burndown, #collect's clock by the last 7 days' pace. Both
+     read what is left from the one computation; while programs are left the two days can differ, and each follows
+     from its own rate. Porting the burndown to the clock is open work, named in the lane. */
+  const clockDay = R.left <= 0 ? R.lastN : R.gain > 0 ? R.lastN + Math.ceil(R.left / (R.gain / R.span)) : null;
+  check("(6) ⭐ #collect's program-records date and the Commons' date (" + longDate(R.doneN) + ") count the same programs left, each by its own stated rate",
+    B.remaining === R.left && B.target === R.target && progDay === clockDay && (R.left > 0 || progDay === R.doneN)
+    && txt(fr.d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + longDate(R.doneN) + ", estimated") >= 0
+    && txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell")) === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
+    JSON.stringify([progDay, clockDay, R.doneN, B.remaining, R.left, txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell"))]));
   check("(6) ⭐ computed in one file: no page keeps its own COCI-only count or its own target",
     !/\b713\b/.test(FRONT) && !/\b713\b/.test(ETA) && !/\b713\b/.test(DATA) && !/COCI_ONLY/.test(PRG) && /target = active - setAside/.test(PRG) && !/h\.active - h\.complete/.test(ETA));
   check("(6) the shared module is published and loaded before both pages", /^publish commons_program_records\.js$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8"))

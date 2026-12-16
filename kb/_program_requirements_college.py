@@ -9717,10 +9717,32 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
                        # 0-100 confidence and whether the display shows it, so one filter finds the batch.
                        **({"hand_filed": {k: rec["hand_filed"].get(k) for k in ("batch", "confidence", "public")}}
                           if isinstance(rec.get("hand_filed"), dict) else {}),
+                       # Program outcomes added from a handed-over catalog (kb/_taft_plo_handover_s819.py, S819): the
+                       # batch, its bare flag, the 0-100 confidence and which rule attached the block, so one filter
+                       # on checks->'plo_handover'->>'batch' finds the batch after any later load or reread.
+                       **({"plo_handover": {k: rec["plo_handover"].get(k)
+                                            for k in ("batch", "flag", "confidence", "application")}}
+                          if isinstance(rec.get("plo_handover"), dict) else {}),
                        # One 0-100 bar and its public flags (kb/_program_confidence_bar.py names both fields).
                        **B.checks_fields(bar)},
             "extracted_run": run})
     return rows, skipped
+
+
+def before_plo_handover(college: str, row: dict) -> dict:
+    """A load row as it stood before a hand-over added program outcomes to its record (S819): checks less
+    plo_handover, and the outcomes the record file says it held before (plo_handover.before). A receipt written
+    before the hand-over compares against this, the way one written before the bar uses without_bar. A row with no
+    hand-over comes back as it is."""
+    if "plo_handover" not in (row.get("checks") or {}):
+        return row
+    path = os.path.join(COLLEGE_DIR, slug_of(college), "records", "%s.json" % row["control_number"])
+    with open(path, encoding="utf-8") as fh:
+        before = (json.load(fh)["plo_handover"].get("before") or {}).get("outcomes") or []
+    out = json.loads(json.dumps(row))
+    out["checks"].pop("plo_handover")
+    out["record"]["program"]["outcomes"] = before
+    return out
 
 
 def receipt_path(college: str, run_id: str) -> str:

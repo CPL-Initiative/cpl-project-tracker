@@ -136,7 +136,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Student demonstration of critical thinking, creativity, and problem-solving skills as individuals and as teams.",
+    "Demonstrate proper application of foundational engineering, math and science skills while solving current industry problems.",
+    "Make effective career choices in the engineering field."
+   ],
    "careers": []
   },
   "blocks": [
@@ -313,5 +317,57 @@
    "Codes are recorded as printed, mostly without a space between subject and number (e.g., ENGR1500)."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Engineering: Associate of Science",
+   "award_heading_in_catalog": "Engineering: Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 22,
+   "docx_paragraph_index": 6508,
+   "text_file_line": 3379,
+   "block_lead_in": "•\tStudent demonstration of critical thinking, creativity, and problem-solving skills as individuals and as teams."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Student demonstration of critical thinking, creativity, and problem-solving skills as individuals and as teams.",
+    "text_file_lines": [
+     3380
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proper application of foundational engineering, math and science skills while solving current industry problems.",
+    "text_file_lines": [
+     3381
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Make effective career choices in the engineering field.",
+    "text_file_lines": [
+     3382
+    ]
+   }
+  ]
+ }
 }

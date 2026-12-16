@@ -143,7 +143,7 @@ check("the existing course is confirmed and not an opportunity",
 
 // 5. the .xlsx
 const sheets = W.sheets(b);
-check("six sheets, Ashley's five plus About & Sources", sheets.length === 6 && sheets[0].name === "1 Active Programs (COCI)" && sheets[5].name === "About & Sources");
+check("six sheets, Ashley's five plus About & Sources", sheets.length === 6 && sheets[0].name === "1 Programs Active in COCI" && sheets[5].name === "About & Sources");
 const z = Buffer.from(W.toXlsx(sheets));
 check("the file is a zip", z.readUInt32LE(0) === 0x04034b50);
 const eocd = z.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
@@ -323,7 +323,7 @@ check("a mangled percent sequence in a shared link is skipped, and the rest of t
   (function () { try { const s = W.pageState("?college=Cerritos%20College&q=%E0%A4%A&course=AJ%2&priority=high");
     return s.q === "" && s.course === "" && s.prio === "high" && /class="cpo-cards"/.test(W.pageHtml(b, s)); } catch (e) { return false; } })());
 check("an address naming an unknown status or priority falls back to the defaults", W.pageState("?status=bogus&priority=urgent").status === "could-adopt" && W.pageState("?priority=urgent").prio === "");
-check("the Programs view lists active programs with their catalog links", /id="cpo-h-prog"/.test(W.pageHtml(b, { view: "programs" })) && !/id="cpo-h-list"/.test(W.pageHtml(b, { view: "programs" })));
+check("the Programs view lists programs active in COCI with their catalog links", /id="cpo-h-prog"/.test(W.pageHtml(b, { view: "programs" })) && !/id="cpo-h-list"/.test(W.pageHtml(b, { view: "programs" })));
 check("the page is in the library's look: its tokens, no First Light fonts in its own styles",
   /--page: #F5FAFF;/.test(page) && /--title: #072C66;/.test(page) && !/Playfair/.test(page.slice(0, page.indexOf("cpl-public-header:start"))));
 check("print leaves out the side panel and the controls", /@media print \{ \.cpo-panel, \.cpo-pick, \.cpo-acts, \.cpo-tools/.test(page));

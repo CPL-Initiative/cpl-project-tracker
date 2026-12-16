@@ -78,7 +78,7 @@
   /* The SLO read queue's state in words (COBIx on #3510, A5): "held" is an insider word, said as paused. */
   function sloState(st) { return st === "held" ? "paused" : st === "none" ? "has nothing to read" : String(st || ""); }
   /* Loaded outranks a note (S761; Sam, 2026-12-01: "Load, don't hold"; kb/loaded_outranks_notes.py): the live counts of
-     SLO and objective courses on the college's Active programs, misfiled rows already left out by the live read. A queue
+     SLO and objective courses on the college's programs active in COCI, misfiled rows already left out by the live read. A queue
      row speaks for a college only while nothing is loaded; beside loaded courses it is an old verdict to review. */
   function outlineCounts(M, c) {
     var lv = liveOf(M, c), pc = (lv && lv.program_courses) || {}, oc = (lv && lv.outcomes) || {};
@@ -145,7 +145,7 @@
     maps_unknown: { word: "Program maps: not looked for yet", test: function (c, M) { return mapState(M || VIEW.M, c) === "unknown"; } },
     /* The CPL Commons front page's College Data Collection card (Sam, 2026-11-21, item 8): each count opens this list
        filtered to the colleges it counts, through these words. One predicate a word, so the card and the list agree. */
-    catalogs_done: { word: "Catalogs: every Active program collected", test: function (c, M) { return catalogState(M || VIEW.M, c) === "done"; } },
+    catalogs_done: { word: "Catalogs: every program active in COCI collected", test: function (c, M) { return catalogState(M || VIEW.M, c) === "done"; } },
     catalogs_progress: { word: "Catalogs: programs still to pass", test: function (c, M) { return catalogState(M || VIEW.M, c) === "progress"; } },
     catalogs_stuck: { word: "Catalogs: waiting on a person or a fix", test: function (c, M) { return catalogState(M || VIEW.M, c) === "stuck"; } },
     outlines_done: { word: "Course outlines: SLOs and objectives on every course", test: function (c, M) { return outlineState(M || VIEW.M, c) === "done"; } },
@@ -161,7 +161,7 @@
     return P.gap === 0 ? "done" : "progress";
   }
   /* A college's course outline state, from the database count, loaded counts first (S761; the same rule as
-     kb/loaded_outranks_notes.py state()): done when SLOs and objectives sit on every course in its Active programs;
+     kb/loaded_outranks_notes.py state()): done when SLOs and objectives sit on every course in its programs active in COCI;
      progress when any are loaded; stuck when nothing is loaded and no read can run: its SLO read has nothing to read
      or is paused (the file's own reason is the fix), or the nightly scheduler has no read to run there (#4478: the
      builder's slo_next, from scripts/next_slo_colleges.py, runnable when it names a trigger file). */
@@ -302,10 +302,10 @@
           d: (M.rule || {}).confidence_card || (M.rule || {}).confidence || "The level the builder writes for each college from its spot-check receipts." },
       /* Two bases sit side by side, so each definition starts with its own: the captures list every program the
          collection reads (Active, Active - Teachout Only and Approved: STATUS_FILTER in kb/_program_requirements_college.py),
-         and the live card beside it counts Active programs only. */
+         and the live card beside it counts programs active in COCI only. */
       p == null ? { v: "TBA", l: "Program requirements passing", d: "No committed capture lists a program yet.", tba: true }
         : { v: Math.round(p * 100) + "%", l: "Program requirements passing", conf: conf,
-          d: "Of the " + fmt(S.programs) + " programs listed in the committed captures, " + fmt(S.passing) + " pass the machine checks: coverage, nothing invented, units equal or unstated. The captures list Active, Teachout and Approved programs; the Active programs card counts Active programs only." },
+          d: "Of the " + fmt(S.programs) + " programs listed in the committed captures, " + fmt(S.passing) + " pass the machine checks: coverage, nothing invented, units equal or unstated. The captures list Active, Teachout and Approved programs; the Programs active in COCI card counts programs active in COCI only." },
       activeTile(M, conf),
       overallTile(M, conf),
       /* It counts programs, so the card stays plain; the word inside it opens the colleges that hold them. */
@@ -315,7 +315,7 @@
         : { v: "TBA", l: "Collection freshness", d: "The file gives no freshness thresholds (rule.age_days), so no capture's age is read.", tba: true },
       ny && n("reread") ? { f: "reread", v: fmt(n("reread")), l: "Needs a " + yearWords(ny) + " re-read", d: "Collected, but the committed capture read an earlier catalog year." } : null,
       slosTile(M),
-      { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges with no SLOs or objectives loaded on their Active programs whose SLO read has a queue verdict: the pages print none, the read is paused, or it waits on a reader." },
+      { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges with no SLOs or objectives loaded on their programs active in COCI whose SLO read has a queue verdict: the pages print none, the read is paused, or it waits on a reader." },
       /* #4478 (Sam, 2026-12-09): plain words, the share of every college, and the day of the last check. */
       (function () { var last = M.colleges.reduce(function (m, c) { var t = c.scout && c.scout.checked_at; return t && t > m ? t : m; }, "");
         return { f: "scouted", v: fmt(n("scouted")) + " of " + fmt(M.colleges.length), l: "Catalog websites pre-checked",
@@ -345,7 +345,7 @@
     var open = n("gaps") ? { f: "gaps", word: "Their " + plural(n("gaps"), "college", "colleges") + ", most first" } : null;
     if (CL.basis === "live" && CL.colleges)
       return { v: fmt(CL.gap), l: "Programs still to pass", open: open,
-        d: "Of the " + fmt(CL.programs) + " Active programs in the gap census's database count (" + (when(CL.at) || "on a date the file does not give") + "), those without a passing record; each college's causes sum to its figure." +
+        d: "Of the " + fmt(CL.programs) + " programs active in COCI in the gap census's database count (" + (when(CL.at) || "on a date the file does not give") + "), those without a passing record; each college's causes sum to its figure." +
           (CL.colleges < S0.harvested ? " " + plural(S0.harvested - CL.colleges, "college reads", "colleges read") + " from the committed captures." : "") };
     return { v: fmt(S0.gap), l: "Programs still to pass", open: open,
       d: "Of the " + fmt(S0.programs) + " programs listed in the committed captures, those that do not yet pass the machine checks." };
@@ -359,13 +359,13 @@
   }
   function activeTile(M, conf) {
     var R = programRecords();
-    if (R) return { v: fmt(R.complete) + " of " + fmt(R.active), l: "Active programs complete", conf: conf,
-      d: "Of the " + fmt(R.active) + " Active programs in COCI, those with a complete program record on " + when(R.day) + ", the daily count the CPL Commons page and the ETA clock read." };
+    if (R) return { v: fmt(R.complete) + " of " + fmt(R.active), l: "Programs active in COCI complete", conf: conf,
+      d: "Of the " + fmt(R.active) + " programs active in COCI, those with a complete program record on " + when(R.day) + ", the daily count the CPL Commons page and the ETA clock read." };
     var st = (M.live || {}).statewide || {}, pr = st.programs || {}, rc = st.records || {};
-    if (!liveRead(M)) return { v: "TBA", l: "Active programs complete", d: liveReason(M), tba: true };
-    if (pr.active == null || rc.active_passing == null) return { v: "TBA", l: "Active programs complete", d: "The database count holds no statewide count of Active programs.", tba: true };
-    return { v: fmt(rc.active_passing) + " of " + fmt(pr.active), l: "Active programs complete", conf: conf, basis: liveWords(M),
-      d: "Of the " + fmt(pr.active) + " Active programs in COCI, " + liveWords(M) + ", those with a passing record in the live program requirements table." + (keptWords(M) ? " " + keptWords(M) : "") };
+    if (!liveRead(M)) return { v: "TBA", l: "Programs active in COCI complete", d: liveReason(M), tba: true };
+    if (pr.active == null || rc.active_passing == null) return { v: "TBA", l: "Programs active in COCI complete", d: "The database count holds no statewide count of programs active in COCI.", tba: true };
+    return { v: fmt(rc.active_passing) + " of " + fmt(pr.active), l: "Programs active in COCI complete", conf: conf, basis: liveWords(M),
+      d: "Of the " + fmt(pr.active) + " programs active in COCI, " + liveWords(M) + ", those with a passing record in the live program requirements table." + (keptWords(M) ? " " + keptWords(M) : "") };
   }
   /* Collection freshness's line, from the builder's thresholds; without them it names no day count. */
   function freshWords(M) {
@@ -638,7 +638,7 @@
      holds the college, else the committed files, as census_basis says), so a cause's list equals its count (review of
      #3261). A row without them (an older file) falls back to the committed causes. */
   /* The program requirements figures on one base (review of #3261, round 2; d-data-collection-two-bases-s648): where
-     the gap census's live read holds the college, Active programs, passing now and still to pass all come from it, so
+     the gap census's live read holds the college, programs active in COCI, passing now and still to pass all come from it, so
      the causes sum to the figure above them; elsewhere the capture's own figures, each labeled with its base. */
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function prOf(c) {
@@ -646,7 +646,7 @@
       return { programs: c.census_programs, passing: c.census_passing, gap: c.census_gap, live: true, at: (c.census_basis || {}).at || "" };
     return { programs: c ? c.programs : null, passing: c ? c.passing : null, gap: c ? c.gap : null, live: false, at: "" };
   }
-  function prWords(P) { return P.live ? "Active programs, gap census database count" + (P.at ? " of " + when(P.at.slice(0, 10)) : "") : "listed programs, committed captures"; }
+  function prWords(P) { return P.live ? "Programs active in COCI, gap census database count" + (P.at ? " of " + when(P.at.slice(0, 10)) : "") : "listed programs, committed captures"; }
   function causesOf(c) { return (c && (c.census_causes || c.causes)) || {}; }
   function leversOf(c) { return (c && (c.census_levers || c.levers)) || {}; }
   function censusWords(c) {
@@ -718,12 +718,12 @@
       src: "" };
     if (c.harvested) {
       var P = prOf(c), v = pct(P.passing, P.programs);
-      pr.src = P.live ? "the gap census's database count (kb/status/harvest_gap_census.json, " + P.at + ") for Active programs, passing now, still to pass and each cause; kb/program_requirements_college/" + c.slug + "/ for the capture's own figures"
+      pr.src = P.live ? "the gap census's database count (kb/status/harvest_gap_census.json, " + P.at + ") for programs active in COCI, passing now, still to pass and each cause; kb/program_requirements_college/" + c.slug + "/ for the capture's own figures"
         : "kb/program_requirements_college/" + (c.slug || "<slug>") + "/ (capture and summary) for every figure; causes through the gap census's committed-files functions";
       pr.num = P.passing; pr.den = P.programs; pr.value = v == null ? "None listed" : Math.round(v * 100) + "%";
       pr.note = fmt(P.passing) + " of " + fmt(P.programs) + " " + prWords(P) + ", pass the machine checks";
       /* The figures above the causes share the causes' base; the capture's own counts follow under their own label. */
-      pr.lines = (P.live ? [["Active programs (gap census database count)", fmt(P.programs)], ["Passing now (gap census database count)", fmt(P.passing)], ["Still to pass (gap census database count)", fmt(P.gap)]]
+      pr.lines = (P.live ? [["Programs active in COCI (gap census database count)", fmt(P.programs)], ["Passing now (gap census database count)", fmt(P.passing)], ["Still to pass (gap census database count)", fmt(P.gap)]]
         : [["Passing now (committed captures)", fmt(P.passing)], ["Still to pass (committed captures)", fmt(P.gap)]])
         .concat([["Listed by the capture (Active, Teachout and Approved)", fmt(c.programs)], c.listed_closed != null ? ["With a closed course list (the capture)", fmt(c.listed_closed)] : null,
         c.found != null ? ["Programs whose page the capture found", fmt(c.found)] : null, c.extracted != null ? ["Records extracted (the capture; a reread can add some)", fmt(c.extracted)] : null].filter(Boolean));
@@ -746,9 +746,9 @@
     var gone = !lv && liveRead(M) ? MISSING : "";
     var liveAt = lv ? { at: M.live.read_at, kind: "database count" } : null;
     if (lv) {
-      pr.live = { title: "From the " + liveWords(M), lines: [["Active programs", fmt(lp.active)], ["Teachout programs (apart from Active)", fmt(lp.teachout)],
-        ["Approved programs (apart from Active)", fmt(lp.approved)], ["Program records on file", fmt(lr.total)], ["Active programs with a passing record", fmt(lr.active_passing)],
-        ["Courses on Active programs", fmt(lc.active_courses)]] };
+      pr.live = { title: "From the " + liveWords(M), lines: [["Programs active in COCI", fmt(lp.active)], ["Teachout programs (apart from Active)", fmt(lp.teachout)],
+        ["Approved programs (apart from Active)", fmt(lp.approved)], ["Program records on file", fmt(lr.total)], ["Programs active in COCI with a passing record", fmt(lr.active_passing)],
+        ["Courses on programs active in COCI", fmt(lc.active_courses)]] };
       /* Records a person confirmed is left out: Sam's direction (Nov 13, #3229) allows a quiet team date at most, never
          a count of person review. */
       pr.held = true; pr.src += "; live: " + liveSrc(M, "programs") + "; " + liveSrc(M, "records");
@@ -775,7 +775,7 @@
       else {
         d.num = n; d.den = lc.active_courses;
         d.value = d.den ? pc(pct(d.num, d.den)) : "None listed";
-        d.liveNote = fmt(n) + " of " + fmt(lc.active_courses) + " courses on Active programs have " + what + (all == null ? "" : "; " + fmt(all) + " courses in all");
+        d.liveNote = fmt(n) + " of " + fmt(lc.active_courses) + " courses on programs active in COCI have " + what + (all == null ? "" : "; " + fmt(all) + " courses in all");
       }
       d.src = (d.src ? d.src + "; " : "") + "live: " + liveSrc(M, "outcomes") + "; " + liveSrc(M, "program_courses");
     }
@@ -790,7 +790,7 @@
       else {
         plo.num = lr.active_with_plos; plo.den = lp.active;
         plo.value = plo.den ? pc(pct(plo.num, plo.den)) : "None listed";
-        plo.liveNote = fmt(lr.active_with_plos) + " of " + fmt(lp.active) + " Active programs carry PLOs in their record";
+        plo.liveNote = fmt(lr.active_with_plos) + " of " + fmt(lp.active) + " programs active in COCI carry PLOs in their record";
       }
     }
     if (plo.held) plo.word = ["The program PLOs collected for " + c.name, { k: "plos" }];
@@ -1390,8 +1390,8 @@
       : O.state === "error" ? el("p", { cls: "cdd-state", text: "The outcomes file could not be read (" + c.outcomes_file + "). The live counts above stand." }) : null;
     if (k === "slos") {
       kids.push(el("h3", { text: "From the " + liveWords(M) }));
-      kids.push(lv ? dl([["Courses with SLOs on Active programs", fmt(lo.slo_courses_on_active) + " of " + fmt(lc.active_courses)], ["Courses with SLOs, in all", fmt(lo.slo_courses)],
-        ["SLOs loaded", lo.slo_loaded_at ? when(lo.slo_loaded_at) : "Not yet"], ["Courses with objectives on Active programs", fmt(lo.objective_courses_on_active) + " of " + fmt(lc.active_courses)],
+      kids.push(lv ? dl([["Courses with SLOs on programs active in COCI", fmt(lo.slo_courses_on_active) + " of " + fmt(lc.active_courses)], ["Courses with SLOs, in all", fmt(lo.slo_courses)],
+        ["SLOs loaded", lo.slo_loaded_at ? when(lo.slo_loaded_at) : "Not yet"], ["Courses with objectives on programs active in COCI", fmt(lo.objective_courses_on_active) + " of " + fmt(lc.active_courses)],
         ["Courses with objectives, in all", fmt(lo.objective_courses)], ["Objectives loaded", lo.objective_loaded_at ? when(lo.objective_loaded_at) : "Not yet"]])
         : tba(liveRead(M) ? "The database count holds no counts for this college." : liveReason(M)));
       if (c.objectives_printed === false && !lo.objective_courses) kids.push(el("p", { cls: "cdd-of", "data-noobj": "true", text: NO_OBJ }));
@@ -1402,7 +1402,7 @@
       else if (!cs || !(cs.by_subject || []).length) kids.push(el("p", { cls: "cdd-of", text: "No committed course outline read names this college yet." }));
       else {
         kids.push(el("p", { cls: "cdd-of", text: fmt(cs.slo_courses) + " courses with SLOs and " + fmt(cs.objective_courses) + " with objectives, read " + (cs.read_at ? when(cs.read_at) : "on a date the file does not give") + ". A subject opens to its courses, read from the live table, and a course's name shows its SLOs and objectives." }));
-        kids.push(el("p", { cls: "cdd-of", "data-subject-note": "true", text: "A district-wide outline counts once for each college that names it, and a course counts here whether or not it sits on an Active program, so this total can differ from the live figure above." }));
+        kids.push(el("p", { cls: "cdd-of", "data-subject-note": "true", text: "A district-wide outline counts once for each college that names it, and a course counts here whether or not it sits on a program active in COCI, so this total can differ from the live figure above." }));
         kids.push(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "SLO and objective courses by subject", tabindex: "0" }, [el("table", { cls: "cdd-causes cdd-subj" }, [
           el("caption", { text: "Courses by subject" }),
           el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Subject" }), el("th", { scope: "col", cls: "cdd-num", text: "With student learning outcomes (SLOs)" }), el("th", { scope: "col", cls: "cdd-num", text: "With objectives" })])]),
@@ -1416,7 +1416,7 @@
       return { title: "Course SLOs and objectives", basis: "A view in COBI, from the database count and the committed course outline reads.", kids: kids };
     }
     kids.push(el("h3", { text: "From the " + liveWords(M) }));
-    kids.push(lv ? dl([["Active programs whose record carries PLOs", fmt(lr.active_with_plos) + " of " + fmt(lp.active)]])
+    kids.push(lv ? dl([["Programs active in COCI whose record carries PLOs", fmt(lr.active_with_plos) + " of " + fmt(lp.active)]])
       : tba(liveRead(M) ? "The database count holds no counts for this college." : liveReason(M)));
     kids.push(el("h3", { text: "Each program's PLOs, from the committed records" }));
     ploBody(M, c, O, lv, lr).forEach(function (n) { kids.push(n); });
@@ -1433,7 +1433,7 @@
     if (!pl.length) return [el("p", { cls: "cdd-of", text: "No committed record carries PLOs for this college." })];
     out.push(el("p", { cls: "cdd-of", text: plural(pl.length, "program carries", "programs carry") + " PLOs in its filed record, in the record's own words. A program's name shows them." }));
     if (lv && lr.active_with_plos != null && lr.active_with_plos !== pl.length)
-      out.push(el("p", { cls: "cdd-of", "data-plo-gap": "true", text: fmt(lr.active_with_plos) + " Active programs carry PLOs in the live table; the committed records hold the words for " + fmt(pl.length) + " programs. The rest were loaded from reads whose records are not committed here, or are not Active." }));
+      out.push(el("p", { cls: "cdd-of", "data-plo-gap": "true", text: fmt(lr.active_with_plos) + " programs active in COCI carry PLOs in the live table; the committed records hold the words for " + fmt(pl.length) + " programs. The rest were loaded from reads whose records are not committed here, or are not Active." }));
     out.push(el("div", { cls: "cdd-plos" }, pl.map(function (r) {
       return el("details", { cls: "cdd-plo", "data-cn": r.cn }, [el("summary", { text: (r.title || "Program " + r.cn) + (r.award ? ", " + r.award : "") + " (" + plural(r.outcomes.length, "PLO", "PLOs") + ")" }),
         el("ol", null, r.outcomes.map(function (o) { return el("li", { text: o }); }))]);
@@ -1466,15 +1466,15 @@
       w.addEventListener("click", function () { openPane(r.c.id, { k: "slos" }, w); });
       return el("tr", { "data-slos-row": r.c.name }, [el("th", { scope: "row", "data-label": "College" }, [w, el("span", { cls: "cdd-dist", text: r.c.district || "" })]),
         el("td", { "data-label": "Courses with student learning outcomes (SLOs)", cls: "cdd-num", text: fmt(r.slo) }),
-        el("td", { "data-label": "On Active programs" }, [el("span", { cls: "cdd-pr" }, [meter(r.den ? Math.min(1, r.sloA / r.den) : 0), el("span", { cls: "cdd-n", text: r.den ? pc(Math.min(1, r.sloA / r.den)) : "" }), el("span", { cls: "cdd-of", text: fmt(r.sloA) + " of " + fmt(r.den) + " courses" })])]),
+        el("td", { "data-label": "On programs active in COCI" }, [el("span", { cls: "cdd-pr" }, [meter(r.den ? Math.min(1, r.sloA / r.den) : 0), el("span", { cls: "cdd-n", text: r.den ? pc(Math.min(1, r.sloA / r.den)) : "" }), el("span", { cls: "cdd-of", text: fmt(r.sloA) + " of " + fmt(r.den) + " courses" })])]),
         r.c.objectives_printed === false && !r.obj ? el("td", { "data-label": "Courses with objectives", cls: "cdd-of", "data-noobj": "true", text: "Outlines print none" })
           : el("td", { "data-label": "Courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
         el("td", { "data-label": "Loaded" }, [r.at ? day(r.at) : el("span", { cls: "cdd-quiet", text: "Not yet" }), r.objAt && r.objAt !== r.at ? el("span", { cls: "cdd-of", text: "Objectives " + day(r.objAt) }) : null])]);
     }));
     var table = el("table", { cls: "cdd-table", id: "cdd-slos-table" }, [
-      el("caption", { cls: "cdd-sr", text: "Each college with collected SLOs or objectives: its courses with SLOs, the share on Active programs, its courses with objectives, and when they were loaded" }),
+      el("caption", { cls: "cdd-sr", text: "Each college with collected SLOs or objectives: its courses with SLOs, the share on programs active in COCI, its courses with objectives, and when they were loaded" }),
       el("colgroup", null, [el("col", { cls: "cdd-c-sname" }), el("col", { cls: "cdd-c-sn" }), el("col", { cls: "cdd-c-sact" }), el("col", { cls: "cdd-c-sn" }), el("col", { cls: "cdd-c-sat" })]),
-      el("thead", null, [el("tr", null, ["College", "Courses with student learning outcomes (SLOs)", "On Active programs", "Courses with objectives", "Loaded"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+      el("thead", null, [el("tr", null, ["College", "Courses with student learning outcomes (SLOs)", "On programs active in COCI", "Courses with objectives", "Loaded"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": VIEWS.slos, tabindex: "0" }, [table]));
     /* Closed (Sam, 2026-11-29, S755): the COR routes at #collect/outlines-blocked replace the hand-hunt. Collapsed and
        still reachable; an address naming one of its courses opens it. */
@@ -1746,9 +1746,9 @@
     var C = M.cor, sec = el("section", { cls: "cdd-view cdd-cor", id: "cdd-cor", "aria-labelledby": "cdd-h" });
     if (!C) { sec.appendChild(tba("The COR groups are not in the committed file yet.")); return sec; }
     var H = C.headline || {};
-    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-cor-sum", text: "SLOs are on file for " + fmt(H.slo_on_active) + " and objectives for " + fmt(H.obj_on_active) + " of the " + fmt(H.active) + " courses in Active programs, "
+    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-cor-sum", text: "SLOs are on file for " + fmt(H.slo_on_active) + " and objectives for " + fmt(H.obj_on_active) + " of the " + fmt(H.active) + " courses on programs active in COCI, "
       + liveWords(M) + ". Course SLOs are on file at " + fmt(H.slo_colleges) + " of " + fmt(H.colleges) + " colleges, and objectives at " + fmt(H.obj_colleges) + ". "
-      + "Each row counts the courses on the college's Active programs, from the same database count. Hand over a COR file or link on a college's row." }));
+      + "Each row counts the courses on the college's programs active in COCI, from the same database count. Hand over a COR file or link on a college's row." }));
     var nav = el("ul", { cls: "cdd-cor-nav", "aria-label": "The groups" });
     C.groups.forEach(function (g) {
       if (!g.count) return;
@@ -1765,7 +1765,7 @@
       if (!g.count) return;
       var gs = el("section", { cls: "cdd-psec cdd-cor-g", id: "cdd-cor-" + g.id, "data-cor-group": g.id, "aria-labelledby": "cdd-cor-h-" + g.id });
       gs.appendChild(el("h3", { id: "cdd-cor-h-" + g.id, cls: "cdd-h3", tabindex: "-1", text: g.title }));
-      gs.appendChild(el("p", { cls: "cdd-src", "data-cor-figures": g.id, text: plural(g.count, "college", "colleges") + ", " + plural(g.courses, "course", "courses") + " in Active programs." }));
+      gs.appendChild(el("p", { cls: "cdd-src", "data-cor-figures": g.id, text: plural(g.count, "college", "colleges") + ", " + plural(g.courses, "course", "courses") + " in programs active in COCI." }));
       gs.appendChild(el("p", { cls: "cdd-src", "data-cor-next": g.id }, [el("strong", { text: "Next step: " }), g.next || "TBA"]));
       var body = el("tbody", null, g.colleges.map(function (r) {
         var c = byId(M, r.id), w = c ? el("button", { type: "button", cls: "cmn-word cdd-name", "data-cor-college": r.slug || String(r.id), text: r.college }) : el("span", { text: r.college });
@@ -1774,16 +1774,16 @@
         var hw = c ? handoverWord(M, r.college, "Hand over a COR") : null;
         return el("tr", { "data-cor-row": r.college }, [
           el("th", { scope: "row", "data-label": "College" }, [w, r.system ? el("span", { cls: "cdd-dist", text: r.system }) : null]),
-          el("td", { "data-label": "Courses in Active programs", cls: "cdd-num", text: r.courses == null ? "TBA" : fmt(r.courses) }),
-          el("td", { "data-label": "Active courses with SLOs", cls: "cdd-num", text: fmt(r.slo) }),
-          el("td", { "data-label": "Active courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
+          el("td", { "data-label": "Courses on programs active in COCI", cls: "cdd-num", text: r.courses == null ? "TBA" : fmt(r.courses) }),
+          el("td", { "data-label": "Courses with SLOs", cls: "cdd-num", text: fmt(r.slo) }),
+          el("td", { "data-label": "Courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
           el("td", { "data-label": "What is known", cls: "cdd-of" }, [what, r.url && isHttp(r.url) ? el("span", { cls: "cdd-dist", text: r.url }) : null,
             hw ? el("span", { cls: "cdd-dsword" }, [hw]) : null])]);
       }));
       var table = el("table", { cls: "cdd-table cdd-cor-table" }, [
-        el("caption", { cls: "cdd-sr", text: g.title + ": each college, its courses in Active programs, its courses with SLOs and with objectives, and what is known" }),
+        el("caption", { cls: "cdd-sr", text: g.title + ": each college, its courses on programs active in COCI, its courses with SLOs and with objectives, and what is known" }),
         el("colgroup", null, [el("col", { cls: "cdd-c-cc" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cw" })]),
-        el("thead", null, [el("tr", null, ["College", "Courses in Active programs", "Active courses with SLOs", "Active courses with objectives", "What is known"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+        el("thead", null, [el("tr", null, ["College", "Courses on programs active in COCI", "Courses with SLOs", "Courses with objectives", "What is known"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
       gs.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": g.title, tabindex: "0" }, [table]));
       sec.appendChild(gs);
     });
@@ -2060,10 +2060,10 @@
       el("h2", { cls: "cmn-title", id: "cdd-h", text: S.view ? VIEWS[S.view] : TITLE }),
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       el("p", { cls: "cmn-lede", text: S.view === "districts" ? "Each district's colleges together: how many are collected, how complete their collection is and how confident we are in it, from the same figures as the college list."
-        : S.view === "slos" ? "The colleges whose course SLOs or objectives the database count holds: how many courses, how many sit on Active programs, and when each was loaded."
+        : S.view === "slos" ? "The colleges whose course SLOs or objectives the database count holds: how many courses, how many sit on programs active in COCI, and when each was loaded."
         : S.view === "dictionary" ? "Every dataset College Data Collection tracks: who holds it, how we get it today, what would improve it, how far it has come, and the evidence for each claim."
         : S.view === "apis" ? "Each API the datasets would connect through: who holds it, whether a connection is needed, its status and the evidence for that status."
-        : S.view === "outlines-blocked" ? "Every college by what its course outline of record (COR) still needs. A COR is a college's approved outline for a course, and it carries the course's student learning outcomes (SLOs) and objectives. Each group names its colleges, their courses in Active programs and the next step."
+        : S.view === "outlines-blocked" ? "Every college by what its course outline of record (COR) still needs. A COR is a college's approved outline for a course, and it carries the course's student learning outcomes (SLOs) and objectives. Each group names its colleges, their courses on programs active in COCI and the next step."
         : S.view ? exts().map(function (x) { return (x.ledes || {})[S.view]; }).filter(Boolean)[0] || ""
         : "Every college and continuing-education campus: what we have collected for it, how complete it is, how confident we are in it, and what is in the way." })
     ]));
@@ -2097,7 +2097,7 @@
     /* A module's band at the top of the list (the College Collections ETA, #3360). */
     extCall("top", [M, extHost()]).forEach(function (n) { wrap.appendChild(n); });
     wrap.appendChild(el("p", { cls: "cdd-stamp", id: "cdd-stamp" }, [el("strong", { text: "From the committed files. " }),
-      "These figures were gathered " + (day(M.written) || "on a date the file does not give") + "; the Dashboard last updated date in the page header is when the whole site was last published. A program count here is the programs each college's capture listed; the Program Requirements tab counts the live Active programs. Dates are Pacific time.",
+      "These figures were gathered " + (day(M.written) || "on a date the file does not give") + "; the Dashboard last updated date in the page header is when the whole site was last published. A program count here is the programs each college's capture listed; the Program Requirements tab counts the programs active in COCI. Dates are Pacific time.",
       el("span", { cls: "cdd-stamp-live", id: "cdd-stamp-live" }, [el("strong", { text: "From the database count. " }), "COBI counts the program and course tables in its database each night. ",
         liveRead(M) ? "The overall bar and every figure marked live come from the " + liveWords(M) + ", kept apart from the committed files' figures." + (keptWords(M) ? " " + keptWords(M) : "")
           : "The overall bar and the live counts read TBA. " + liveReason(M)])]));

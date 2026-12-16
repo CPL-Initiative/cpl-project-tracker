@@ -150,7 +150,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a solid knowledge base of the concepts of Kinesiology, which is the study of function and performance of the human body.",
+    "Explore various academic and career opportunities available with a degree in Kinesiology.",
+    "Respect and use critical and creative thinking, in the analysis and approach of Health and Kinesiology.",
+    "Understand and apply the fundamental concepts of basic movement of Kinesiology and are able to utilize those concepts in everyday life, both personally and professionally.",
+    "Act and think ethically and reflect other values that are the underpinnings of Health and Kinesiology as a discipline."
+   ],
    "careers": []
   },
   "blocks": [
@@ -583,5 +589,71 @@
    "Total printed as 'Total Credit Hours: 18-24'; recorded as units (credits). No general education pattern, degree total, outcomes or careers are printed in this section; the career links at the bottom are generic resources, not program careers."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Kinesiology: Associate of Arts",
+   "award_heading_in_catalog": "Kinesiology: Associate of Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 28,
+   "docx_paragraph_index": 7048,
+   "text_file_line": 3609,
+   "block_lead_in": "1.\tDemonstrate a solid knowledge base of the concepts of Kinesiology, which is the study of function and performance of the human body. "
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a solid knowledge base of the concepts of Kinesiology, which is the study of function and performance of the human body.",
+    "text_file_lines": [
+     3610
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explore various academic and career opportunities available with a degree in Kinesiology.",
+    "text_file_lines": [
+     3611
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Respect and use critical and creative thinking, in the analysis and approach of Health and Kinesiology.",
+    "text_file_lines": [
+     3612
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand and apply the fundamental concepts of basic movement of Kinesiology and are able to utilize those concepts in everyday life, both personally and professionally.",
+    "text_file_lines": [
+     3613
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Act and think ethically and reflect other values that are the underpinnings of Health and Kinesiology as a discipline.",
+    "text_file_lines": [
+     3614
+    ]
+   }
+  ]
+ }
 }

@@ -143,7 +143,14 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Accessing, reviewing, and analyzing current sociological literature.",
+    "Diversity of research methodologies.",
+    "Diversity of social life, inequality, social conflict, and relations of power.",
+    "Integrating life goals and professional and career interests with a sociological perspective.",
+    "Theoretical perspectives that inform sociological analysis.",
+    "Major substantive areas of sociological analysis."
+   ],
    "careers": []
   },
   "blocks": [
@@ -272,5 +279,78 @@
    "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
   }
  ],
- "read_run": "39100858309"
+ "read_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Sociology for Transfer",
+   "award_heading_in_catalog": "Sociology for Transfer: Associate in Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 47,
+   "docx_paragraph_index": 9820,
+   "text_file_line": 4427,
+   "block_lead_in": "After completing the Sociology for Transfer major, a student will be able to:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Accessing, reviewing, and analyzing current sociological literature.",
+    "text_file_lines": [
+     4429
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Diversity of research methodologies.",
+    "text_file_lines": [
+     4430
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Diversity of social life, inequality, social conflict, and relations of power.",
+    "text_file_lines": [
+     4431
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Integrating life goals and professional and career interests with a sociological perspective.",
+    "text_file_lines": [
+     4432
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Theoretical perspectives that inform sociological analysis.",
+    "text_file_lines": [
+     4433
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Major substantive areas of sociological analysis.",
+    "text_file_lines": [
+     4434
+    ]
+   }
+  ]
+ }
 }
