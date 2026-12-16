@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 347,
+    "rows": 348,
     "frees": 30667,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 30667,
       "credentials": 881,
-      "other": 6434,
+      "other": 6451,
       "programs": 2502
     },
     "kinds": {
@@ -31,8 +31,8 @@
         "frees": 1290
       },
       "programs_tool_gap": {
-        "rows": 10,
-        "frees": 1307
+        "rows": 11,
+        "frees": 1324
       },
       "outline_source_found": {
         "rows": 6,
@@ -4865,6 +4865,33 @@
     },
     {
       "area": "programs",
+      "id": "hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n",
+      "key": "hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n",
+      "kind": "programs_tool_gap",
+      "college": "Statewide",
+      "source": "scripts/cobix_merge.py freshen(); PR #4895 (cobix/rulings-20261215), closed with a pointer to #4910",
+      "reason": "A low-risk PR whose `test` fails for its own reason is merged with main again after every commit main takes, and each new head fails the same check. #4895 changed the `updated:` date of docs/reference/sam_rulings.md and did not rebuild the docs index, so `fast` failed at 'docs index + catalogs STALE' on every head; the workflow merged main into it 17 times between 05:21Z and 08:08Z on Dec 16, one CI run each, while main took a bot commit about every ten minutes. freshen()'s docstring names the cost ('a real failure costs one CI run per main commit'). The S821n firing of 08:12Z ported the 15 rows with the two rebuilt index lines (#4910) and closed #4895. d-gate-fixes-fail-open-no-more-machinery-s794 stands, so the row asks for the smallest change: no second freshen when the head's failed `test` ran on a head that was itself a freshen merge and the failing check is the same.",
+      "examples": [
+        "#4895 head 6f530fce: job 153252694918, fast, docs index + catalogs STALE (docs/catalog/reference.md, docs/catalog/index.json)",
+        "#4895 heads c13a1fff (07:33Z), 3018f479 (07:44Z), 6f530fce (07:53Z), 04f09c42 (08:08Z): each a merge of main, each `test` failure",
+        "17 commits on the PR at 08:13Z, 16 of them merges of main"
+      ],
+      "found_on": "2026-12-16",
+      "owner": "COBI",
+      "recheck_on": "2026-12-18",
+      "frees": {
+        "n": 17,
+        "what": "CI runs spent on one failing PR in three hours"
+      },
+      "actions": [
+        "No source"
+      ],
+      "pillar": "Build",
+      "from": "S821n night run, the 08:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
+      "leaves_when": "the workflow stops freshening a PR whose failed check repeated on a freshened head, with a test; or COBIx rules the cost stands"
+    },
+    {
+      "area": "programs",
       "id": "hunt-programs-item1-los-angeles-trade-technical",
       "key": "programs_item1_page_not_found|los_angeles_trade_technical",
       "kind": "programs_item1_page_not_found",
@@ -8141,7 +8168,7 @@
         "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
       ],
       "found_on": "2026-12-05",
-      "recheck_on": "2026-12-15",
+      "recheck_on": "2026-12-17",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 2,
@@ -8155,7 +8182,7 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-      "recheck_note": "S808n, 2026-12-14 (the 13:12Z firing): not rechecked: the night's one full read was Shasta's. Outcome not recorded."
+      "recheck_note": "S821n, 2026-12-16 (the 08:12Z firing): not rechecked: the night's one full read was Foothill's (07:12Z firing). The Dec 15 recheck has no recorded outcome."
     },
     {
       "area": "programs",
