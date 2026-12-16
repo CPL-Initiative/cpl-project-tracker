@@ -769,6 +769,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                       # Of the set aside, the second COCI listings (Duplicate in COCI) and the rest (Not in catalog):
                       # kb/reference/count_labels.json names both, and both leave the Offered denominator.
                       "duplicate_in_coci": sum(1 for x in aside if x["not_in_catalog"] in B.DUPLICATE_LETTERS),
+                      "duplicate_ruling": B.DUPLICATE_RULING,
                       "not_in_catalog": sum(1 for x in aside if x["not_in_catalog"] not in B.DUPLICATE_LETTERS),
                       "by_letter": dict(sorted(collections.Counter(a["not_in_catalog"] for a in aside).items())),
                       "by_college": dict(sorted(collections.Counter(a["college"] for a in aside).items())),

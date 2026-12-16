@@ -44,8 +44,8 @@ LABELS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         encoding="utf-8"))
 L = LABELS["labels"]
 PROGRESS_BUCKET = LABELS["progress_denominator"]
-# Letter E of the rounds (kb/_program_confidence_bar.py DUPLICATE_LETTERS): a second COCI listing, flagged apart.
-DUPLICATE_LETTERS = ("E",)
+# Letter E of the rounds: a second COCI listing, flagged apart. The one constant, never a copy.
+from _program_confidence_bar import DUPLICATE_LETTERS  # noqa: E402
 BUCKET = {"programs": PROGRESS_BUCKET, "plos": PROGRESS_BUCKET, "slos": "catalog_unchecked", "objectives": "catalog_unchecked"}
 FIELDS = ("programs", "plos", "slos", "objectives")
 WORDS = {"programs": "programs (complete, or with a gap noted)", "plos": "program outcomes",

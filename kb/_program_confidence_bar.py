@@ -186,6 +186,8 @@ SET_ASIDE_LETTERS = ("A", "D", "E")
 # Of the set aside, the letters that are a second COCI listing of a loaded program, never a missing catalog page: they
 # leave the Offered denominator under their own label, Duplicate in COCI (kb/reference/count_labels.json).
 DUPLICATE_LETTERS = ("E",)
+# Letter E is set aside under the owner's ruling of 2026-12-16 on the inventory-only programs, not the A/D ruling above.
+DUPLICATE_RULING = "the owner's ruling of 2026-12-16 on the inventory-only programs (INVENTORY_ONLY_ROUND)"
 SET_ASIDE_WORDS = "set aside, college to confirm"
 # THE CATALOG CHECK (Sam's calls of 2026-11-28 about 4:50 PM PT on COBIx's blocked-120 check, kb/_catalog_check_round.py):
 # EXACT adds no factor, so the record's own scores set a high bar; CLOSE is a catalog_check factor (40, and the four

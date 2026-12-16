@@ -63,7 +63,7 @@
     labels: { coci_active: "Active in COCI", offered: "Offered", not_in_catalog: "Not in catalog",
       catalog_only: "Catalog only", catalog_unchecked: "Catalog not checked", duplicate_in_coci: "Duplicate in COCI" },
     definitions: { coci_active: "on the state inventory (COCI) with status Active",
-      offered: "Active in COCI and found in the college's current catalog",
+      offered: "Active in COCI, not flagged Not in catalog or Duplicate in COCI",
       not_in_catalog: "Active in COCI but not found in the current catalog; flagged, probably inactive at the college",
       catalog_only: "in the current catalog but not Active in COCI; flagged",
       catalog_unchecked: "Active in COCI; no catalog check on file yet",
