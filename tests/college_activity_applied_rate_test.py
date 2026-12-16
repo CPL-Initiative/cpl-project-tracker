@@ -24,6 +24,15 @@ def check(name, cond, detail=""):
 f = E._applied_rate_fields
 check("eligible and applied units are carried, rounded", f({"eligible_units": 53163.004, "applied_units": 34366.5})
       == {"map_eligible_units": 53163.0, "map_applied_units": 34366.5})
+# The goal stars' credit delivered reads transcribed units from the same row (2026-12-16).
+check("transcribed units ride with the pair, rounded", f({"eligible_units": 1000, "applied_units": 400, "transcribed_units": 70.126})
+      == {"map_eligible_units": 1000, "map_applied_units": 400, "map_transcribed_units": 70.13})
+check("transcribed 0 is a real reading", f({"eligible_units": 1000, "applied_units": 0, "transcribed_units": 0}).get("map_transcribed_units") == 0)
+check("transcribed units missing, negative or not a number are left off, and the pair stays",
+      all(f({"eligible_units": 10, "applied_units": 5, "transcribed_units": v}) == {"map_eligible_units": 10, "map_applied_units": 5}
+          for v in (None, -1, "3", True)))
+check("transcribed units are never written without the pair",
+      f({"eligible_units": 0, "applied_units": 5, "transcribed_units": 3}) == {} and f({"transcribed_units": 3}) == {})
 check("applied 0 is a real reading", f({"eligible_units": 1049, "applied_units": 0}) == {"map_eligible_units": 1049, "map_applied_units": 0})
 check("no row writes nothing", f(None) == {} and f({}) == {})
 check("eligible 0 or missing writes nothing: never a rate over nothing",

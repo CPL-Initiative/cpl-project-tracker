@@ -152,6 +152,11 @@
                       border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
           <option value="">All next steps</option>
         </select>
+        <select id="caGoalsFilter" aria-label="Filter by Veteran Sprint goals met" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">Goals met: all colleges</option>
+        </select>
         <div style="margin-left:auto;display:flex;gap:0.9rem;align-items:center;">
           <button id="exportExcelBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Export Excel</button>
           <button id="caCustomReportBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Custom Report</button>
@@ -171,8 +176,8 @@
                 Tier <span class="sort-indicator"></span>
               </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
-                        text-align:center;cursor:pointer;" data-sort="vstar"
-                  title="Veteran Star — a college that has uploaded JSTs for at least 75% of its reported veterans (Vets)">★ <span class="sort-indicator"></span></th>
+                        text-align:center;cursor:pointer;" data-sort="vstar" scope="col"
+                  title="Veteran Sprint goals met, one star for each.">★ <span class="sort-indicator"></span></th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:left;cursor:pointer;" data-sort="college">
                 College <span class="sort-indicator"></span>
@@ -260,7 +265,7 @@
           <span style="font-size:0.61rem;color:var(--text-muted);">1. Students≥500</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">2. Units≥3k</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">3. Avg≥5</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">4. Trans≥25%</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">5. AvgTrans≥3</span>
         </span>
         <span style="font-size:0.61rem;">&#11088;</span>
-        <span id="caStarLegend" style="font-size:0.61rem;color:var(--text-muted);margin-left:4px;">Veteran Star — JSTs uploaded for ≥75% of reported veterans (Vets)</span>
+        <span id="caStarLegend" style="font-size:0.61rem;color:var(--text-muted);margin-left:4px;">One star for each Veteran Sprint goal a college has met: JSTs uploaded, course credit only as the default for basic training, and credit delivered.</span>
         <span style="font-size:0.61rem;color:var(--text-muted);margin-left:1rem;">Last Activity: </span>
         <span style="font-size:0.61rem;color:var(--hunter);">● ≤30d</span>
         <span style="font-size:0.61rem;color:var(--mustard-text);margin-left:0.3rem;">● 31–90d</span>
