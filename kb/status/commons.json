@@ -1977,7 +1977,13 @@
     "with_issuer_skills": 221,
     "in_map_with_issuer_skills": 36,
     "tech_giant": 567,
-    "with_ctid": 51
+    "with_ctid": 51,
+    "with_issuer": 7495,
+    "with_cip": 4949,
+    "with_soc": 20,
+    "in_map_with_ctid": 22,
+    "exhibit_not_articulated": 49,
+    "not_in_map": 7275
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -2614,6 +2620,12 @@
  "credential_list": {
   "of": 3193,
   "credit": 1637,
+  "with_issuer": 3072,
+  "rec_only": 0,
+  "potential": 1556,
+  "with_ctid": 0,
+  "with_cip": 0,
+  "with_soc": 0,
   "one": 1288,
   "two5": 253,
   "six10": 56,

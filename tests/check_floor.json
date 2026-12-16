@@ -512,6 +512,7 @@
     "commons_subjects_generated.test.js": 10,
     "commons_catalog_coverage.test.js": 17,
     "commons_card_goals.test.js": 30,
+    "commons_credentials_card.test.js": 32,
     "commons_collect_view.test.js": 28,
     "commons_bar_program_base.test.js": 7,
     "commons_cdc_fold.test.js": 29,
