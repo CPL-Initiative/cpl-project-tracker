@@ -198,10 +198,11 @@ check("the savings calculation names the per-unit factor and the multiple", "imp
 check("Veteran Sprint reads 78 star colleges, quarterly increase +23, +41.8%, no '55 to 78'", 'kpi-label">Veteran Sprint' in card_html and "55 to 78" not in card_html and "+23 \u00b7 +41.8%" in card_html)
 check("Veteran Sprint JSTs quarterly increase +24.7% and veterans +1.3%, no 'since Aug 8'", "+24.7%" in card_html and "+1.3%" in card_html and "since Aug 8" not in card_html)
 check("Veteran Sprint with no default credit reading holds the row: no old stand-in, no count",
-      "93 Colleges" not in card_html and "Basic training credit" not in card_html and "Course credit for basic training is held today" in card_html
-      and 'kpi-bd-label">Course credit for basic training' not in card_html)
+      "93 Colleges" not in card_html and "Basic training credit" not in card_html and "Course credit only for basic training is held today" in card_html
+      and 'kpi-bd-label">Course credit' not in card_html)
 
-# ── Goal 2 (Sam, 2026-12-16): course credit for basic training, over the credit colleges only ──
+# ── Goal 2 (Sam, 2026-12-16): course credit only for basic training, over the credit colleges only.
+# A course combined with area or elective units is the old style and never reaches the headline. ──
 import datetime as _dtm
 _TODAY = _dtm.date(2026, 12, 16)
 _KINDS = {"as_of": "2026-11-10",
@@ -229,7 +230,7 @@ _ROWS = [
     _dc(0, "ALL COLLEGES", course=99),
 ]
 g2 = gen.basic_training_course_credit(_ROWS, _TODAY, kinds=_KINDS)
-check("Goal 2 counts the credit colleges with course units: 4 of 8, and a noncredit entity with a course never counts",
+check("Goal 2 is met by a course-only default: 2 of 8; the 2 course-plus colleges are counted apart, and a noncredit entity with a course never counts",
       g2["course"] == 4 and g2["credit_colleges"] == 8 and g2["course_only"] == 2 and g2["course_plus"] == 2)
 check("area or elective only is the traditional way and stays out of the count", g2["area_elective"] == 2)
 check("not set up and not known are counted apart", g2["not_set_up"] == 1 and g2["unknown"] == 1)
@@ -239,11 +240,23 @@ check("every credit college lands in exactly one standing",
       g2["course"] + g2["area_elective"] + g2["not_set_up"] + g2["unknown"] == g2["credit_colleges"])
 note = gen.basic_training_calc_note(g2)
 check("the note states the full breakdown, who is left out and the date of the data",
-      "4 of 8 credit colleges" in note and "2 a course only, 2 a course plus area or elective units" in note
+      "Course credit only for basic training, 2 of 8 credit colleges" in note and "meets Veteran Sprint Goal 2" in note
+      and "2 colleges combine a course with area or elective units, the old style, and do not count" in note
+      and "4 of 8" not in note
       and "2 colleges give area or elective units only, the traditional way" in note and "1 college has no default set up yet" in note
       and "1 college is not known" in note and "3 continuing education (noncredit) entities" in note
       and "1 partner program such as an apprenticeship" in note and "1 entity MAP lists under no known college identity" in note
       and "Dec 16, 2026" in note and "2026-11-10" in note)
+_PLUS_ONLY = [r for r in _ROWS if r["college_id"] != 1 and r["college"] != "By Name College"]
+g2p = gen.basic_training_course_credit(_PLUS_ONLY, _TODAY, kinds=_KINDS)
+notep = gen.basic_training_calc_note(g2p)
+check("a college with a course plus area default is not in the headline count and is named as the old style",
+      g2p["course_only"] == 0 and g2p["course_plus"] == 2 and "0 of 6 credit colleges" in notep
+      and "2 colleges combine a course with area or elective units, the old style" in notep)
+g2s = gen.basic_training_course_credit([_ROWS[1]], _TODAY, kinds=_KINDS)
+check("one course-plus college reads in the singular and still does not count",
+      g2s["course_only"] == 0 and "0 of 1 credit colleges" in gen.basic_training_calc_note(g2s)
+      and "1 college combines a course with area or elective units, the old style, and does not count" in gen.basic_training_calc_note(g2s))
 check("KPI hold: rows older than two days give no count", gen.basic_training_course_credit(
       [dict(r, load_date="2026-12-13") for r in _ROWS], _TODAY, kinds=_KINDS) is None)
 check("KPI hold: no rows, or no college identity, give no count",
@@ -267,11 +280,12 @@ gen.apply_headline_units(kp2, LIVE3, HIST3)
 gen.apply_headline_cards(kp2, LIVE3, HIST3, veteran_jst=VJ, pathways=PW, basic_training=g2)
 vs_html = gen.render_kpi_section_html(kp2, ["veteran_sprint"])
 check("the card row reads the Goal 2 count with its denominator, before Military applied units",
-      'kpi-bd-label">Course credit for basic training' in vs_html and "4 colleges" in vs_html and "of 8 credit colleges" in vs_html
-      and vs_html.index("Course credit for basic training") < vs_html.index("Military applied units"))
+      'kpi-bd-label">Course credit only for basic training' in vs_html and "2 colleges" in vs_html and "of 8 credit colleges" in vs_html
+      and "4 colleges" not in vs_html
+      and vs_html.index("Course credit only for basic training") < vs_html.index("Military applied units"))
 check("the old stand-in is gone from the card: no 93 Colleges, no JST-on-file note",
       "93 Colleges" not in vs_html and "student JST on file" not in vs_html and "JST carries military credit" not in vs_html)
-check("the card's calculation note carries the breakdown", "4 of 8 credit colleges" in vs_html and "the traditional way" in vs_html)
+check("the card's calculation note carries the breakdown", "2 of 8 credit colleges" in vs_html and "the old style" in vs_html and "the traditional way" in vs_html)
 check("the card's method text describes the new count, not the old stand-in",
       "Having a JST on file is the qualifying signal" not in open(gen.__file__, encoding="utf-8").read())
 check("Veteran Sprint draws a line-icon star, no emoji", "<svg class=\"kpi-star\"" in card_html and "\u2b50" not in card_html and "&#11088;" not in card_html)
