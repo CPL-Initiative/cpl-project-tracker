@@ -434,6 +434,11 @@ def row_course(root):
         "machine": {"what": "the auditor", "at": A.get("_generated_at"), "every_hours": 24},
         "facts": {"total": st["total_cards"], "ready": fr.get("ready", 0), "needs_review": fr.get("needs_review", 0),
                   "needs_repair": fr.get("needs_repair", 0), "not_ready": fr.get("not_ready", 0), "cap": cap["n"],
+                  # The cards at 90 or better, and what the curation receipts moved (S819; the rulings of Dec 15 and
+                  # Dec 16, 2026): the auditor's own two scorings, with and without the receipts. Absent from an
+                  # audit written before the rescore, and the card then says nothing about it.
+                  "at_90": (st.get("score_counts") or {}).get("at_90"),
+                  "receipt_credit": st.get("receipt_credit"),
                   "kept_not_counted": dict(kept),
                   "confirmed": conf["n"]["confirmed"] if conf["n"] else None,
                   "confirmed_ready": conf["n"]["ready"] if conf["n"] else None,

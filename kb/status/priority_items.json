@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-16T14:39:22Z",
- "head": "951e936179acf1334e3da89ce6535e7fffd5f3d5",
+ "generated_at": "2026-12-16T16:18:34Z",
+ "head": "23b9e944256328a73c11fcd3fa62fc2c78ebbdeb",
  "items": [
   {
    "id": "remint",
@@ -2741,9 +2741,9 @@
     {
      "label": "Cards that score ready",
      "metric": "cards_ready",
-     "n": 4322,
+     "n": 9204,
      "of": 15885,
-     "value": "4322 of 15885 cards",
+     "value": "9204 of 15885 cards",
      "met": false
     },
     {

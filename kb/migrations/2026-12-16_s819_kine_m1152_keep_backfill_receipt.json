@@ -1,0 +1,40 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-16_s819_kine_m1152_keep_backfill.sql (S819): the KINE M1152 Keep backfill, the issue #3447 pattern. A Keep ruling of 2026-11-09 never saved its discipline row; this writes the one missing row. Not applied: kb/migrations/.apply does not point at it.",
+ "migration": "kb/migrations/2026-12-16_s819_kine_m1152_keep_backfill.sql",
+ "rollback": "kb/migrations/2026-12-16_s819_kine_m1152_keep_backfill_rollback.sql",
+ "source": "COBIx's hand-over, branch cobix/handoff-20261216-rescore at 1ccd14cf24, handoffs/20261216/rescore/m1152_backfill/kine_m1152_keep_backfill.sql",
+ "test": "tests/kine_m1152_keep_backfill_test.py",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 1 max",
+ "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; one row: course_id KINE M1152, field discipline, value Kinesiology, reviewer_email keep-backfill-s819@bot (a session cohort), reviewed_at 2026-11-09T14:57:00Z (the ruling's own time, as the hand-over gives it; the committed request carries the day, 2026-11-09)",
+ "a_person_wins": "The key is (course_id, field). A discipline row already on KINE M1152, a person's or any other, makes the insert a no-op. No other field is named.",
+ "rows": 1,
+ "ruling": {
+  "mid": "KINE M1152",
+  "ruling": "keep",
+  "ruled_on": "2026-11-09",
+  "state": "to_write",
+  "from": "kb/ccr_procedures.json requests"
+ },
+ "before_in_committed_overlay": {
+  "file": "kb/coci_curation.json",
+  "KINE M1152": {
+   "unified_title": "Anatomy and Physiology for Yoga Teachers",
+   "reviewed_by": "automerge-v1@bot",
+   "discipline": null
+  },
+  "card_discipline": "Kinesiology (kb/coci_minted_courses.json, no discipline_source)"
+ },
+ "dry_run": {
+  "status": "not run by the session that wrote this file (it holds no database tool)",
+  "select": "select course_id, field, value, reviewer_email, reviewed_at from public.kb_curation where course_id = 'KINE M1152';",
+  "expected": "no row with field discipline (one unified_title row by automerge-v1@bot); if a discipline row is there, the load writes nothing"
+ },
+ "after": {
+  "select": "select course_id, field, value, reviewer_email, reviewed_at from public.kb_curation where course_id = 'KINE M1152' and field = 'discipline';",
+  "expected": "one row: Kinesiology, keep-backfill-s819@bot, 2026-11-09 14:57:00+00"
+ },
+ "undo": "delete from public.kb_curation where course_id = 'KINE M1152' and field = 'discipline' and reviewer_email = 'keep-backfill-s819@bot'; (the rollback file)",
+ "counts_effect": "none: kb/_row_audit.py already scores the card at 0.96 through the keep ruling (0.80 before the receipts counted)",
+ "applied": null
+}

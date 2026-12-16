@@ -1,0 +1,4 @@
+{
+ "_about": "The Courses and M-IDs score settings (kb/_row_audit.py). ai_checked_weight is the partial credit, from 0 to 1, for a value an automatic check confirmed with a receipt on file, and for a filing match that rests on the Nov 24 bulk confirm by subject code (rulings of Dec 15 and Dec 16, 2026). A person's ruling or confirm counts 1. The env value COBI_AI_CHECKED_WEIGHT wins over this file; with neither, or a value outside 0 to 1, the auditor uses 0.75.",
+ "ai_checked_weight": 0.75
+}

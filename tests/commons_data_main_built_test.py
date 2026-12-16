@@ -178,7 +178,9 @@ check("stages the Commons files the cards read, and nothing else",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
                               "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json", "git add $staged",
                               "git add kb/reference/rulings_waiting.json", "git add kb/coci_minted_courses.json",
-                              "git add kb/reference/outline_reads_on_branches.json"]), adds)
+                              "git add kb/reference/outline_reads_on_branches.json",
+                              # S819: the course card scores, the seed re-check's verdicts and the audit they feed.
+                              "git add kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json"]), adds)
 # COBIx on #4816 (S811): the card-description fill runs inside rebuild(), so a push retry that resets to main fills
 # the cards again rather than dropping a fill staged once before the loop.
 rb = script.find("rebuild() {")
@@ -193,7 +195,11 @@ check("the names scrub runs on the rebuilt status files after the last builder a
       script.find("node scripts/build_priority_items.js") < script.find("python3 tests/public_pages_no_names_test.py --scrub $staged")
       < script.find("git diff --cached --quiet") and "exit 1" not in seg and "git add $staged" in seg and "git diff --cached --name-only -- 'kb/status/*.json'" in script, seg)
 order = ["python3 scripts/close_job_rulings.py", "python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
-         "if exhibits; then", "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
+         "if exhibits; then",
+         # S819 (the rulings of Dec 15 and 16, 2026): a Refresh rescoring the course cards. The verdicts, then the
+         # audit, before the Commons status that reads it; tests/seed_recheck_verdicts_kept_test.py runs the step.
+         "python3 kb/_ccr_seed_recheck_dryrun.py --verdicts", "python3 kb/_row_audit.py --latest-only --if-changed",
+         "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
          "python3 kb/_build_commons_status.py --out kb/status/commons.json --if-changed --quiet",
          "node scripts/build_priority_items.js"]
 rb = script[script.find("rebuild() {"):]
