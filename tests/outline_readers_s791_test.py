@@ -367,17 +367,31 @@ check("NURS 211: the SLO (one paragraph) is as before", nurs["outcomes"] == [
 # Sierra record codes that match the catalog only zero-padded (index 48624630623 missed 32, 11 of them courses no
 # padded spelling in the records named): the reader and the index match them on Sierra's host alone.
 SI_URL = "https://catalog.sierracollege.edu/course-outlines/"
-fake = {"AAD 0028": [{"reports": [SI_URL + "aad-0028/"]}], "KIN 0004": [{"reports": [SI_URL + "kin-0004/"]}],
-        "DES 0012": [{"reports": [SI_URL + "des-0012/"]}]}
+si_codes = IDX.record_codes(["sierra"])["sierra"]
+
+
+def _padded(code):
+    subj, num = code.split(" ", 1)
+    return "%s %s" % (subj, num.zfill(4))
+
+
+# Two codes the records name unpadded and in no padded spelling, computed from the records (S819: a load of Sierra
+# records named KIN 0004 and DES 0012 padded, so two hard-coded codes stopped being "named no other way").
+only_unpadded = sorted(c for c in si_codes if re.fullmatch(r"[A-Z]+ \d{1,3}", c) and _padded(c) not in si_codes
+                       and not c.startswith("AAD "))[:2]
+fake = {"AAD 0028": [{"reports": [SI_URL + "aad-0028/"]}]}
+for _c in only_unpadded:
+    fake[_padded(_c)] = [{"reports": [SI_URL + _padded(_c).lower().replace(" ", "-") + "/"]}]
 check("index_key: AAD 28 reads AAD 0028 on Sierra's host, and stays AAD 28 on another",
       IDX.index_key("AAD 28", fake, SI_URL) == "AAD 0028" and IDX.index_key("AAD 28", fake, "https://x.edu/") == "AAD 28"
       and IDX.index_key("AAD 0028", fake, SI_URL) == "AAD 0028" and IDX.index_key("ZZZ 9", fake, SI_URL) == "ZZZ 9")
-si_codes = IDX.record_codes(["sierra"])["sierra"]
-want_unpadded = [c for c in ("KIN 4", "DES 12") if c in si_codes and IDX.index_key(c, fake, SI_URL) not in si_codes]
+want_unpadded = [c for c in only_unpadded if c in si_codes and IDX.index_key(c, fake, SI_URL) not in si_codes]
 wanted = R.wanted_courses({"url": SI_URL, "index": fake}, ["sierra"])
 got_codes = sorted(c["code"] for c in wanted)
-check("Sierra: the records' KIN 4 and DES 12 (named no other way) are read as KIN 0004 and DES 0012, AAD 28 and AAD 0028 "
-      "once", want_unpadded == ["KIN 4", "DES 12"] and got_codes == ["AAD 0028", "DES 0012", "KIN 0004"], got_codes)
+check("Sierra: two codes the records name unpadded and no other way (%s) are read zero-padded, AAD 28 and AAD 0028 "
+      "once" % ", ".join(only_unpadded),
+      len(only_unpadded) == 2 and want_unpadded == only_unpadded
+      and got_codes == sorted(["AAD 0028"] + [_padded(c) for c in only_unpadded]), (only_unpadded, got_codes))
 
 # San Mateo link texts with a no-break space or a dotted subject (index 48625416286 listed 39 with no code).
 with open(os.path.join(FIX, "san_mateo_link_texts.json"), encoding="utf-8") as f:

@@ -1,0 +1,397 @@
+{
+ "college": "City College of San Francisco",
+ "control_number": "16989",
+ "shape": "degree",
+ "title": "Chinese",
+ "award": "A.A. Degree",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=152",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 23,
+   "codes": [
+    "CHIN1",
+    "CHIN12B",
+    "CHIN12C",
+    "CHIN14A",
+    "CHIN14B",
+    "CHIN14C",
+    "CHIN1B",
+    "CHIN2",
+    "CHIN2A",
+    "CHIN2B",
+    "CHIN3",
+    "CHIN30A",
+    "CHIN30B",
+    "CHIN31A",
+    "CHIN31B",
+    "CHIN32",
+    "CHIN33",
+    "CHIN38",
+    "CHIN3A",
+    "CHIN3B",
+    "CHIN4",
+    "CHIN4A",
+    "CHIN4B"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    9.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 9.0-18.0; the catalog states 18.0-18.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Chinese (Mandarin) – AA Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Interpret authentic input and communicate in spoken Chinese using a range of vocabulary, language functions, and sentence structures at an intermediate level.",
+    "Respond to authentic materials and current media at an intermediate level of proficiency in reading and writing in Chinese to perform successfully in upper division work.",
+    "Analyze and synthesize aspects of geography and cultural differences in various parts of the Chinese-"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Choose a second-level option                                                                             5.0-6.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": "OPTION 1: Chinese Language Learners",
+    "stated": {
+     "min": 5,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CHIN 2",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHIN 2A",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 2B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose a third-level option                                                                              5.0-6.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": "OPTION 1: Chinese Language Learners",
+    "stated": {
+     "min": 5,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CHIN 3",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHIN 3A",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 3B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose a fourth-level option                                                                             5.0-6.0",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": "OPTION 1: Chinese Language Learners",
+    "stated": {
+     "min": 5,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CHIN 4",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHIN 4A",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 4B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 1",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 1B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose 3 units from the following courses or any course not used from the list above:",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": "OPTION 1: Chinese Language Learners",
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CHIN 12B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 12C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 30A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 30B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "OPTION 2: Native Speakers",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHIN 31A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 31B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose 12 units from the following",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "OPTION 2: Native Speakers",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "CHIN 14A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 14B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 14C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 32",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 33",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHIN 38",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=152",
+  "retrieved": "2026-12-14 17:20 PT",
+  "match_confidence": 70,
+  "match_why": "one title contains the other (Chinese vs Chinese (Mandarin))",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "916c9646aefd95150f7b3d4f604e17bd4d7d09ead51175da1101fbaca1ee412f",
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "why_below_80": "units check is unequal; catalog match confidence 70 (one title contains the other (Chinese vs Chinese (Mandarin)))",
+  "filed_changes": [
+   "3 bare alternative codes written as objects"
+  ]
+ }
+}

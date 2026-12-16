@@ -1,0 +1,168 @@
+{
+ "college": "West Los Angeles College",
+ "control_number": "45276",
+ "shape": "certificate",
+ "title": "Certified Residential License Appraiser Practicum II",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=148",
+ "record_shape": 6,
+ "model": "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 3,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    9.5,
+    9.5
+   ],
+   "stated": [
+    9.5,
+    9.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 10,
+   "courses": 0,
+   "count": 10,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "CERTIFIED RESIDENTIAL LICENSE APPRAISER PRACTICUM II (CA)",
+   "measure": "units",
+   "total_units": {
+    "min": 9.5,
+    "max": 9.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Through lecture and lab students will create appraisals that fit the criteria for the Certified Residential License (AR) for appraisers including one-to-four-unit residential property without limitation based on transaction amounts, or assignment complexity, certain land and farms. Through mentorship and work experience they will learn how to apply appraisal standards and ethics in keeping USPAP appraisal practices.",
+    "Demonstrate practical appraisal experience by completing the 500 required hours of Certified Residential License appraisal practicum, as mandated by the California Bureau of Real Estate Appraisers (BREA), and applying skills through real- world projects to qualify for the Certified Residential License Appraiser license.",
+    "Master valuation methods by applying the Cost, Income, and Sales Comparison approaches in compliance with California real estate appraisal standards to accurately define and analyze complex residential appraisal problems.",
+    "Ensure ethical appraisal practices and USPAP compliance by adhering to the Uniform Standards of Professional Appraisal Practice (USPAP) and California state regulations to maintain ethical standards and meet licensure requirements for the Certified Residential License Appraiser license.",
+    "Produce professional appraisal reports by developing comprehensive, well-supported reports that meet the requirements of the California BREA, regulatory standards, and client expectations, utilizing practical skills gained through coursework and field experience.",
+    "Understand California real estate markets by analyzing local and statewide real estate markets, considering property types, economic factors, and market influences specific to California when conducting appraisals.",
+    "Solve complex valuation problems by employing critical thinking to resolve advanced residential appraisal issues in California's dynamic real estate market and adapt to changing market conditions.",
+    "Utilize technology and appraisal tools by employing industry-standard software and data resources commonly used in California to conduct research, compile data, and generate accurate and professional property valuations.",
+    "Communicate effectively and manage stakeholders by presenting appraisal findings clearly to clients, lenders, and stakeholders, while managing professional relationships with adherence to TIFICATES deadlines and California-specific regulatory requirements.",
+    "Manage risk and ensure regulatory compliance by identifying and mitigating risks in California real estate transactions through thorough analysis and adherence to legal, regulatory, and industry standards required for certified appraisers."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9.5,
+     "max": 9.5
+    },
+    "courses": [
+     {
+      "code": "REAL ES 050",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REAL ES 051L",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "REAL ES 944",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=148",
+  "retrieved": "2026-12-14 17:56 PT",
+  "match_confidence": 95,
+  "match_why": "exact: the catalog prints \"ACADEMIC PROGRAM CODE: W045276D\" for this program (p.148); read from the Internet Archive copy of the catalog PDF (snapshot 2026-12-11; the wlac.edu host sends the box HTTP 403)",
+  "machine_bar": 60,
+  "flags": [
+   "source_internet_archive_copy"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "c87a2bd3cff9deb8f1e4e40c969cdab1318750250e5c54c7d7aabadc497f9031",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)"
+ }
+}
