@@ -97,6 +97,7 @@ ALIAS_MAPS = [
     "kb/wexp_remint_out/2026-12-08/alias_map.json",       # 2026-12-08 (WEXP cleanup A2, dry run #4401, applied S784 SkyTakahe — stamps: _wexp_remint_from; CRIM M10HY to WEXP M10HY, kept number, after the A2 unmerge #4345; Sam, Dec 7 5:52 AM PT, Subjects' chat)
     "kb/mapped_remint_out/2026-12-09/alias_map.json",     # 2026-12-09 (the mapped remint, S786, dry run #4443, work order #4419 — stamps: _mapped_remint_split_from; a split, so each id maps to itself: DENT M1105 keeps dental hygiene, nursing/LVN -> NRSR M1298, other -> PHMT M1105; COMP M1038 keeps C++, C -> COMP M1115, C# -> COMP M1116; Sam, Dec 8 5:25 PM PT, Courses chat)
     "kb/subject_unfold_out/2026-12-11/musc/alias_map.json",  # 2026-12-11 (the MUSC unfold, S793, dry run #4572 — stamps: _subject_unfold_from, awaiting_remint; r-unfold-awaiting-remint-sam-2026-12-11: 9 whole moves MUSI/FMED -> MUSC, 13 splits each mapping to itself with its MUSC part in `splits`; Sam, in session S793, 2026-12-11)
+    "kb/blueprint_rekey_out/2026-12-17/alias_map.json",  # 2026-12-17 (Blueprint Reading, WELD M1073 -> CNST M1181 — stamps: _cnst_rekey_from; Sam confirmed, saved live in kb_curation 2026-12-17: Construction Technology, cross-listed Welding, Machine Tool Technology, Manufacturing Technology, Electricity, Plumbing, Drafting)
 ]
 
 

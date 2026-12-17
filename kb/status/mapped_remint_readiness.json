@@ -1,6 +1,6 @@
 {
  "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes split_pending: Sam's ruled splits whose remint has not run.",
- "members_generated_at": "2026-12-17 05:20",
+ "members_generated_at": "2026-12-17 18:18",
  "compare": "kb/status/mid_outcomes_compare_2026-12-12.json.gz",
  "bar": {
   "districts": 3,
@@ -13,12 +13,12 @@
  "target_high": 500,
  "pool": 2622,
  "ready": 620,
- "needs_text": 980,
- "held": 1022,
+ "needs_text": 981,
+ "held": 1021,
  "held_by": {
   "weak_agreement": 881,
   "over_merge": 52,
-  "split": 89
+  "split": 88
  },
  "on_the_bar": 192,
  "outlines_not_in_pairs": 1868,
@@ -2973,7 +2973,6 @@
    "RECR M1005",
    "SLNA M1018",
    "WELD M1015",
-   "WELD M1073",
    "WEXP M1001"
   ]
  },
