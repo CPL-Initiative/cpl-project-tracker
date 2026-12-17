@@ -16,3 +16,6 @@ This was an EMERGENCY checkpoint: context ran out. These Rule 9 artifacts were N
 map-custom-reports NEXT; program-requirements-harvest NEXT; Sierra "&" pairing recheck Dec 23.
 
 Next: SkyPlover (S827). No subscriptions or wakes are held beyond PR wake-ups on #4982 and #4984; drop them at start if still live.
+
+## Note from Sam (2026-12-17): don't duplicate Grok Build
+Grok Build is implementing Sam's Dec 16 Commons rulings (D1-D9, D11, D13, S1-S16; skipping D10, holding D12) in area PRs titled "(Grok Build)", opened under samueltlee and merged by cobix-merge when green; #4970 (Exhibits UI audit) landed. Pull main before touching those Commons items, and check for a Grok Build PR before starting the Subjects or Commons header work above. Open cobi-cto PRs to look at: #4944 (De Anza course-text re-score), #4954 (Credential skills side panel), #4974 (Dec 16 sam_rulings.md); the merge workflow merges them, not a session.
