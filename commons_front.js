@@ -51,7 +51,8 @@
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
     doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json",
     hunts: "kb/status/collect_hunts.json", goals: "kb/reference/commons_card_goals.json",
-    folds: "kb/reference/cid_pattern_folds.json", mapped: "kb/status/mapped_remint_readiness.json" };
+    folds: "kb/reference/cid_pattern_folds.json", mapped: "kb/status/mapped_remint_readiness.json",
+    pairs: "kb/status/cr_pair_match.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
      Credentials and Credit Recommendations are curated references, so they sit under Curate. College Data Collection
      folded into Colleges and catalogs (Sam's card goals, 2026-12-02, relayed by COBIx), so it has no card of its own.
@@ -1536,6 +1537,17 @@
       var w = HUNT_KIND[k];
       return fmt(n[k]) + " " + (w ? w[n[k] === 1 ? 0 : 1] : String(k).replace(/_/g, " "));
     }).join(", ");
+  }
+  /* The CR card's pair match (Sam, 2026-12-16, D11): kb/status/cr_pair_match.json, counts the nightly MAP Custom Report
+     load writes and main builds. Its "as of" is the Pacific day of measured_at. A missing or malformed file reads TBA. */
+  function pairMatchOf(R) {
+    var nums = ["map_pairs", "exact", "typographic", "differs", "ace_missing", "matched"];
+    if (!R || nums.some(function (k) { return typeof R[k] !== "number" || R[k] < 0; }) || !R.map_pairs) return null;
+    if (R.matched !== R.exact + R.typographic) return null;
+    var ms = Date.parse(R.measured_at || "");
+    if (isNaN(ms)) return null;
+    return { map_pairs: R.map_pairs, exact: R.exact, typographic: R.typographic, differs: R.differs, ace_missing: R.ace_missing,
+      matched: R.matched, measuredAt: R.measured_at, asOf: longDate(ptDay(ms)) };
   }
   /* kb/reference/cid_pattern_folds.json, as the Priority List reads it: the emptied M-IDs and the flagged rows. */
   /* Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT): kb/_mid_mapped_readiness.py writes the counts
@@ -4525,6 +4537,20 @@
     /* kb/status/commons.json cr facts, with a signed-in reviewer's newer decisions on top (crNow) */
     cr_wordings_settled: function (M) { var R = crNow(M); return R.settled == null ? null : { n: R.settled, of: R.wordings, words: "wordings", href: "#cr-reference" }; },
     cr_rows_settled: function (M) { var R = crNow(M); return R.settledRows == null ? null : { n: R.settledRows, of: R.rows, words: "rows", href: "#cr-reference" }; },
+    /* kb/status/cr_pair_match.json (Sam, 2026-12-16, D11): MAP's distinct (exhibit, wording) pairs against ACE's text on
+       the same exhibit, counted by the nightly MAP Custom Report load and built on main; TBA while the file is absent. */
+    cr_pairs_matched: function (M) {
+      var P = M.pairMatch;
+      return P ? { n: P.matched, of: P.map_pairs, words: "MAP pairs", href: "#cr-reference",
+        tail: ", " + Math.round(pct(P.matched, P.map_pairs)) + " percent, as of " + P.asOf } : null;
+    },
+    cr_pairs_open: function (M) {
+      var P = M.pairMatch;
+      return P ? { n: P.differs + P.ace_missing, words: "MAP pairs",
+        parts: [{ n: P.differs, words: "differ from ACE’s text", href: "#cr-reference" },
+          { n: P.ace_missing, words: "have no ACE text on their exhibit", href: "#cr-reference" }],
+        tail: ", as of " + P.asOf } : null;
+    },
     /* kb/status/cdc_integrations.json */
     integrations_live: function (M) { var I = integCounts(M); return I ? { n: I.live, of: I.of, words: "datasets on the integrations list", href: "#collect/integrations" } : null; },
     integrations_not_needed: function (M) { var I = integCounts(M); return I ? { n: I.notNeeded, words: "datasets", href: "#collect/integrations" } : null; },
@@ -4790,8 +4816,8 @@
         links: [["Open the credential list", "#exhibits/list"]] }),
       checksCard({ key: "cr", list: "#cr-reference", title: "Credit Recommendations", pill: "In progress",
         /* Sam's card goals (2026-12-02): the November 19 settled figure is dropped. Until the cr_inventory table lands, the
-           headline is the wordings the Commons tracks (kb/status/commons.json), and the inventory's rows read not
-           measured yet under the goal. */
+           headline is the wordings the Commons tracks (kb/status/commons.json). Under the goal, the pair-match measure
+           (Sam, 2026-12-16, D11: cr_pairs_matched and cr_pairs_open over kb/status/cr_pair_match.json). */
         big: R.settled == null ? "TBA" : fmt(R.settled) + " of " + fmt(R.wordings), rest: [" wordings the Commons tracks settled"],
         sub: ["The full inventory’s settled rows wait on the cr_inventory table", "#cr-reference"],
         defs: [["Why", "one wording for each credit recommendation, so the same credit reads the same everywhere."],
@@ -5607,6 +5633,7 @@
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
     var mapped = readJson(FILES.mapped).then(null, function () { return null; });   /* ready to remint as mapped (#4414) */
+    var pairs = readJson(FILES.pairs).then(null, function () { return null; });   /* the CR card's pair match (D11) */
     foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
@@ -5614,7 +5641,7 @@
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
     CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
     ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped]).then(function (r) {
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped, pairs]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -5641,6 +5668,7 @@
       });
       M.folds = foldsOf(r[14]);
       M.mapped = mappedOf(r[15]);
+      M.pairMatch = pairMatchOf(r[16]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) { JOBS_OPEN.pick = opts.job; if (typeof opts.job === "number") JOBS_PICK.n = opts.job; }   /* #commons/jobs/<key> (or an older <n>): the job the Priority List selects, expanded; drawJobs resolves a key */

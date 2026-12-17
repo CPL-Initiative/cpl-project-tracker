@@ -180,7 +180,32 @@ check("stages the Commons files the cards read, and nothing else",
                               "git add kb/reference/rulings_waiting.json", "git add kb/coci_minted_courses.json",
                               "git add kb/reference/outline_reads_on_branches.json",
                               # S819: the course card scores, the seed re-check's verdicts and the audit they feed.
-                              "git add kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json"]), adds)
+                              "git add kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json",
+                              # D11 (Sam, 2026-12-16): the CR card's pair-match counts, from the load's artifact.
+                              "git add kb/status/cr_pair_match.json"]), adds)
+# D11 (Sam, 2026-12-16, "d11 yes"): the CR card reads the pair-match counts the MAP Custom Report load writes. That job
+# holds the service key and commits nothing, so it uploads the counts in apply mode only and this job takes the newest
+# artifact inside rebuild() (a retry after a reset takes it again), checks it is counts, and never fails for it.
+_pm = script[script.find("pair_match() {"):script.find("rebuild() {")]
+check("D11: the pair-match fetch runs first inside rebuild(), takes the newest successful load's artifact on main, "
+      "checks matched = exact + typographic, and keeps main's copy with a notice when there is none",
+      "pair_match() {" in script and re.search(r"rebuild\(\) \{\n\s*pair_match\n", script)
+      and "--workflow map-custom-report-load.yml --branch main --status success" in _pm
+      and "gh run download" in _pm and "-n cr-pair-match" in _pm
+      and 'd["matched"] == d["exact"] + d["typographic"]' in _pm
+      and "::notice" in _pm and "exit 1" not in _pm and "::error" not in _pm, _pm[:200])
+check("D11: the job runs again when the MAP Custom Report load completes on main",
+      "MAP Custom Report load (staging)" in (wr.get("workflows") or []), wr.get("workflows"))
+_load = names.get("MAP Custom Report load (staging)") or {}
+_lsteps = next(iter((_load.get("jobs") or {}).values()), {}).get("steps") or []
+_up = next((s for s in _lsteps if "upload-artifact" in str(s.get("uses", ""))), {})
+_upi = _lsteps.index(_up) if _up in _lsteps else -1
+_rm = next((i for i, s in enumerate(_lsteps) if "Remove the raw pull" in str(s.get("name", ""))), -1)
+check("D11: the load uploads only the pair-match file, as cr-pair-match, in apply mode, after the raw pull is removed",
+      (_up.get("with") or {}).get("name") == "cr-pair-match"
+      and str((_up.get("with") or {}).get("path", "")).endswith("/cr_pair_match.json")
+      and "'apply'" in str(_up.get("if", "")) and "success()" in str(_up.get("if", ""))
+      and 0 <= _rm < _upi, _up)
 # COBIx on #4816 (S811): the card-description fill runs inside rebuild(), so a push retry that resets to main fills
 # the cards again rather than dropping a fill staged once before the loop.
 rb = script.find("rebuild() {")

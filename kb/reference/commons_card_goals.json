@@ -149,10 +149,10 @@
       "gate": {"metric": "cr_rows_settled", "measure": "share", "direction": "at_least", "threshold": 0.8, "counts_manual_grabs": false, "words": "Credit-recommendation wordings settled for 80 percent of exhibit uses (the rows under the wordings), counted by use, never by wording.", "jobs": []},
       "hopper": false,
       "hopper_items": [],
+      "lines_note": "Sam, December 16, 2026, D11 (\"d11 yes\", 4:02 PM PT, filed in #4974; COBIx's brief #4975): the card's lines read the live pair-match measure, MAP's distinct credit-recommendation pairs against ACE's text on the same exhibit, counted by the nightly MAP Custom Report load (kb/status/cr_pair_match.json, built on main). They replace the cr_inventory line and the two lines on the wordings the Commons tracks; the gate still reads cr_rows_settled.",
       "lines": [
-        { "label": "Rows of the full CR inventory settled (the cr_inventory table)", "not_measured": true },
-        { "label": "Wordings the Commons tracks, settled", "metric": "cr_wordings_settled" },
-        { "label": "Rows under those wordings, settled", "metric": "cr_rows_settled" }
+        { "label": "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)", "metric": "cr_pairs_matched" },
+        { "label": "Pairs still differing from ACE's text or missing it", "metric": "cr_pairs_open" }
       ]
     },
     "interconnect": {
