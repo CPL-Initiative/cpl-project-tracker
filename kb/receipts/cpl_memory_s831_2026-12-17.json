@@ -1,0 +1,11 @@
+{
+ "what": "One cpl_memory row filed by S831 (SkyDotterel), the 11:12Z firing of 2026-12-17, INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-17T11:20Z",
+ "by": "S831 (SkyDotterel)",
+ "rows": [
+  {"slug": "f-capture-names-unanswered-pages-s831", "id": "3eede09d-c89d-4123-abc8-261ac9cbe28f", "kind": "fact"}
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the slug and id above (2026-12-17T11:20Z)",
+ "rollback": "delete from cpl_memory where id in ('3eede09d-c89d-4123-abc8-261ac9cbe28f');"
+}
