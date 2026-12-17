@@ -120,7 +120,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A freehand catalog needs an authority file, not a vote](../kb-notes/methodology-a-freehand-catalog-needs-an-authority-file-not-a-vote.md) | methodology | published | 2026-09-16 | 2026-09-16 |
 | [A gate cannot protect the step that fills it](../kb-notes/methodology-a-gate-cannot-protect-the-step-that-fills-it.md) | methodology | published | 2026-08-19 | 2026-08-19 |
 | [A gateway error is not an answer](../kb-notes/methodology-a-gateway-error-is-not-an-answer.md) | methodology | published | 2026-10-02 | 2026-10-02 |
-| [A generated file accepts your edit, and that is what makes it dangerous](../kb-notes/methodology-a-generated-file-accepts-your-edit.md) | methodology | published | 2026-09-18 | 2026-09-18 |
+| [A generated file accepts your edit, and that is what makes it dangerous](../kb-notes/methodology-a-generated-file-accepts-your-edit.md) | methodology | published | 2026-09-18 | 2026-12-17 |
 | [A generated file is built with the runner's Python, because float sums round differently across versions](../kb-notes/methodology-a-generated-file-is-built-with-the-runners-python.md) | methodology | published | 2026-11-21 | 2026-11-21 |
 | [A generator committed behind its output is a trap, not a convenience](../kb-notes/methodology-a-generator-that-lags-its-output-is-a-trap.md) | methodology | published | 2026-09-05 | 2026-09-05 |
 | [A generator does not know what a comment is](../kb-notes/methodology-a-generator-does-not-know-what-a-comment-is.md) | methodology | published | 2026-09-18 | 2026-09-18 |

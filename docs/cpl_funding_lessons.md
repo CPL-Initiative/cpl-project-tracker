@@ -1,7 +1,7 @@
 ---
 title: CPL Implementation Funding tab — workstream lessons
 created: 2026-06-11
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [lessons, funding, implementation-funding, dashboard-tab, parallel-session]
 artifacts:
   - CPL_Dashboard.html / index.html (tab shell — PR #352)
@@ -753,3 +753,30 @@ Superseded by the S795 change (#4618: the noncredit attestation now serves Prior
   row. Two parts of one card read two different records; read both before calling the page wrong.
 - Sam asked for *How to meet it* on Priority 2 (NC) like the other priorities, in his three-item wording; a worker
   builds it as funding text colleges see, so COBIx reviews it before the merge.
+
+## S833 SkyWrybill (2026-12-17): a $0 that was right, a link only where it is true, and a page colleges use daily
+
+- Sam asked why Feather River's credit priority read $0. The live read says the $0 is right: 12 students and 586 units
+  eligible (`pe`), none applied; MAP's `cr_unit` holds 227 rows on 47 exhibits for the college, every one marked Needs
+  Action. The JST star on the college's row is a different measure, so it never contradicts the $0. Read the measure
+  the cell reads before calling a figure wrong.
+- The $0 explainer is shown by the institution's state, not the row's: *Why are my qualified funds $0?* shows on a $0
+  priority row only when Funds Qualified So Far reads $0 for the institution in all. The mock's audit (2026-12-17): 118
+  institutions, 17 at $0, and exactly those 17 carry the link (Butte, Cosumnes River, Cuyamaca, Folsom Lake, Gavilan,
+  Grossmont, Imperial Valley, LA City, Lake Tahoe, Marin, MiraCosta, Ohlone, Orange Coast, Palomar, Sacramento City,
+  Siskiyous, Taft). The list is a snapshot of that day's data; the gate decides it on every render.
+- Default credit for basic military training (`map_dash_student_totals_daily`, latest load at the time): of 17
+  eligible colleges with nothing applied, 15 had not set it up; LA City and Santa Barbara City had, and no student
+  carried it. Tailoring the $0 steps per college would have published each college's set-up state, so Sam chose the
+  general wording: "If the college has not yet ...".
+- Sam's wording passes, in order: the first step acts on every articulated opportunity on every student record (MAP's
+  Needs Action, `cpl_status_plan`); the third step covers every CR source, not JST alone, using MAP Student Intake's
+  list of the CRs a college's students hold most often; "consider articulating", never "articulate".
+- The college name stopped opening the landing-page bottom bar, and the details row's CPL landing page link kept
+  working (verified in the mock). A test that clicked the old chevron (`button.cf-chev`) crashed once the row toggle
+  became `.cplfund-caret`; COBIx found it on #5030 and the fix clicked the caret.
+- A Priority 2 attestation filed during the day waits for the daily performance file: Feather River filed at 16:00Z
+  and showed $4,933 after the 18:30Z rebuild. Whether it should count the day it is filed is asked, not answered.
+- Sam held the whole change (#5030, draft) for Malone's review: "I want to be very careful about changes to this page
+  because the colleges are actively using it daily." A held draft keeps COBIx's verdict; mark it ready only after the
+  review.

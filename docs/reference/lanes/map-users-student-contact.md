@@ -1,7 +1,7 @@
 ---
 title: "MAP Users / student contact — lane state"
 created: 2026-08-28
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -21,7 +21,7 @@ related:
 
 ## Status
 
-**IN REVIEW (#4925, S819, a draft): `map_coordinator_summary()` returns `map_college_id` and `entity_kind`,** so the funding rows (#4924) and the coordinator view match MAP by id. COBIx Blockers on `f261662c` (17:52Z): the migration file carries its own `BEGIN`/`COMMIT`, which `scripts/supabase_migrate.py` refuses, and `map/supabase_map_contacts.sql` must carry the same change; a worker is fixing it. **NEXT:** the fix, COBIx's verdict, the merge, a later `.apply` PR and the after-SELECTs on the receipt. Carrying MAP's own id end to end needs a MAP sync change (the steps are in its receipt under `sync_change`).
+**APPLY IN REVIEW (S833, 2026-12-17): `map_coordinator_summary()` returns `map_college_id` and `entity_kind`,** so the funding rows (#4924, merged 2026-12-16) and the coordinator view match MAP by id. #4925 closed unmerged; its port #5013 merged 10:19Z, so `kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql` is on `main`, not applied. #5028 points `kb/migrations/.apply` at it (receipt `apply.status` reads POINTER SET; COBIx's No blockers carries to `47db8b6`); its one red is check M7 in `tests/map_coordinator_summary_map_id_migration.test.js`, which refused any pointer naming the file. #5031 (tests only, low-risk, green) lets M7 accept the pointer once the receipt reads POINTER SET or applied; the merge workflow holds it only because `main` is red. Live grants re-read 2026-12-17 before the apply: anon, authenticated and service_role hold EXECUTE, PUBLIC does not, as the receipt says. **NEXT:** once `main` is green, #5031 merges, the workflow freshens #5028 and merges it; confirm the `supabase-migrate.yml` run, run the receipt's `after_selects` and record them on the receipt in a follow-up PR. Carrying MAP's own id end to end needs a MAP sync change (the steps are in its receipt under `sync_change`).
 
 ✅ **The landing pages' contacts beside the MAP users (Sam, 2026-10-31, SkyCloudberry; his words in `tests/map_users.test.js`).** Signed in, the tab carries a *Landing page* column (*3 listed, 1 not MAP user*), a stat box (*landing-page contacts not MAP users*), and in each roster an *On the landing page* table: the title the page gives each person, name, email, and their MAP role or *Not a MAP user*, a role the MAP team may add. `map_landing_contacts_roster()` (`map/supabase_map_landing_contacts_roster.sql`; reviewer or team phrase) reads the mirror `map_landing_contacts` that `map/sync_landing_contacts.py` rebuilds daily in `map-users-sync.yml` from each landing page's `api/ui-settings/<slug>`, and matches MAP users by email, else first and last name at the same college or domain. The funding tab's requester lines read the same mirror (lane *implementation-funding*).
 

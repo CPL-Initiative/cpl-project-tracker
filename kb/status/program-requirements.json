@@ -2,14 +2,14 @@
   "schema": 1,
   "project": "program-requirements",
   "written_at": "2026-12-17T04:24:43Z",
-  "session": 827,
-  "moniker": "SkyPlover",
+  "session": 833,
+  "moniker": "SkyWrybill",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_828_handoff.md",
+  "handoff": "docs/session_834_handoff.md",
   "next_step": {
-    "title": "Point the CurrIQunet census reader at the public report",
-    "text": "Ruled on Dec 16: the census reader reads the public report page, so Victor Valley and Berkeley City stop reading as sign in; then load the public outlines for Victor Valley, Napa Valley and Copper Mountain, and take Copper Mountain off the parked list."
+    "title": "Read Victor Valley's course outlines",
+    "text": "Run Victor Valley's twelve-page trial on Dec 18, then its full read and load; Monday Dec 21's rotation then captures Palo Verde, Reedley, Santa Barbara City, Cypress and Chabot, and College of San Mateo's unanswered pages are read or each takes a recorded reason."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-17T17:59Z",
+      "text": "Session 833 closed the Fresno City search row: its five programs are read and live, and the search list gained a close step that keeps the row's earlier values (pull request 5027)."
+    },
+    {
+      "at": "2026-12-17T14:45Z",
+      "text": "Session 832 read and loaded the five Fresno City College programs whose catalog headings carry a former name: five records, and the college now holds 238 program rows (pull request 5023)."
+    },
     {
       "at": "2026-12-17T04:20Z",
       "text": "Session 827 loaded Clovis Community College's course outlines: 428 courses, each with its learning outcomes and its objectives, 856 rows in all (pull request 4972)."
