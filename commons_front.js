@@ -3583,11 +3583,60 @@
     (M.doubtActs || []).forEach(function (a) { if (!a.id || !filed[a.id]) out.push(a); });
     return out;
   }
-  /* The exhibit job's acts: each held title a person saved, read live (heldLive), on the date of the save. */
+  /* The exhibit job's acts, each on its Pacific day: each held title a person saved, read live (heldLive), and each
+     exhibit-title decision a person saved on the Exhibits tab, read live (titleActsLive). A held save leaves the held
+     list once the nightly build files it, so the held read alone dropped every act the build had carried; the
+     decisions read keeps them. One act per day and kind; a day of more than three names the count. */
   function exhibitActs(M) {
-    var L = M.heldLive;
-    return ((L && L.saved) || []).filter(function (x) { return x && x.at; }).map(function (x) {
-      return { date: String(x.at).slice(0, 10), what: "named “" + x.raw + "” as " + x.value };
+    var L = M.heldLive, out = [], seen = {};
+    ((L && L.saved) || []).filter(function (x) { return x && x.at; }).forEach(function (x) {
+      var d = pacificDay(x.at);
+      seen[d + "|" + x.raw] = true;
+      out.push({ date: d, what: "named “" + x.raw + "” as " + x.value });
+    });
+    var groups = {}, order = [];
+    ((M.titleActs && M.titleActs.rows) || []).forEach(function (r) {
+      var d = pacificDay(r.at);
+      if (seen[d + "|" + r.raw]) return;
+      var k = d + "|" + r.kind;
+      if (!groups[k]) { groups[k] = { date: d, kind: r.kind, rows: [] }; order.push(k); }
+      groups[k].rows.push(r);
+    });
+    order.forEach(function (k) {
+      var g = groups[k], kept = g.kind === "kept";
+      if (g.rows.length > 3) {
+        out.push({ date: g.date, what: (kept ? "kept " : "renamed ") + plural(g.rows.length, "exhibit title", "exhibit titles") + (kept ? " under their reviewed titles" : "") });
+        return;
+      }
+      out.push({ date: g.date, what: g.rows.map(function (r) {
+        return kept ? "kept “" + r.raw + "” as " + r.value : "renamed “" + r.raw + "”, replacing " + r.value;
+      }).join("; ") });
+    });
+    return out;
+  }
+  /* The exhibit-title decisions a person saves on the Exhibits tab (exhibits.js FIELD_KEPT and FIELD_SUPERSEDES):
+     title_sweep_kept (the proposal declined, the title kept) and unified_title_supersedes (the title a save replaces),
+     each under _UNCLASSIFIED::<raw title>. Only a person writes these two fields; the CER procedures' own assignments
+     (unified_title_assignment) are a bot's as often as a person's, and the anon key cannot tell them apart, so they
+     are not read here. Read-only, Range-paged (Rule 10 b), through the anon key the page holds. */
+  var TITLE_ACTS = { url: LIVE.url, fields: ["title_sweep_kept", "unified_title_supersedes"], prefix: LIVE.prefix, page: 1000 };
+  function titleActsLive() {
+    var key = anonKey();
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var url = TITLE_ACTS.url + "?select=course_id,field,value,reviewed_at&field=in.(" + TITLE_ACTS.fields.join(",") + ")&course_id=like."
+      + encodeURIComponent(TITLE_ACTS.prefix) + "%25&order=reviewed_at.desc";
+    function page(from, acc) {
+      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + TITLE_ACTS.page - 1) } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < TITLE_ACTS.page ? acc : page(from + TITLE_ACTS.page, acc); });
+    }
+    return page(0, []).then(function (rows) {
+      return { rows: rows.filter(function (r) {
+        return r && r.reviewed_at && TITLE_ACTS.fields.indexOf(r.field) >= 0 && String(r.course_id || "").indexOf(TITLE_ACTS.prefix) === 0 && String(r.value || "").trim();
+      }).map(function (r) {
+        return { raw: String(r.course_id).slice(TITLE_ACTS.prefix.length), value: String(r.value).trim(), at: r.reviewed_at,
+          kind: r.field === "title_sweep_kept" ? "kept" : "renamed" };
+      }) };
     });
   }
   /* A Priority List row's acts (Sam, 2026-12-16): the job's own, newest first, and none older than the job's current
@@ -4881,7 +4930,7 @@
   function barClamp(h) { return Math.max(BAR_H.min, Math.min(barMax(), Math.round(h))); }
   function barAddress() {
     if (!CBAR.open) return "";
-    var sub = CDC_TABS[CBAR.tab] && CBAR.sub ? "/" + CBAR.sub : "", tail = CDC_TABS[CBAR.tab] && CBAR.college && CBAR.tail ? "/" + CBAR.tail : "";
+    var sub = (CDC_TABS[CBAR.tab] || CBAR.tab === "sources") && CBAR.sub ? "/" + CBAR.sub : "", tail = CDC_TABS[CBAR.tab] && CBAR.college && CBAR.tail ? "/" + CBAR.tail : "";
     return "commons/bar/" + CBAR.tab + sub + (CBAR.college ? "/college/" + encodeURIComponent(CBAR.college) : "") + tail;
   }
   function setBarAddress(push) {
@@ -5100,14 +5149,46 @@
     var H = M.huntsFile, HU = M.hunts;
     if (!H) return [p(["TBA: the hunt rows (kb/status/collect_hunts.json) could not be read."])];
     var pick = barCollege(M), rows = pick ? H.rows.filter(function (r) { return r.college === pick.name; }) : H.rows;
-    return [barMarks("sources"),
+    var at = huntAt(H);
+    if (at) rows = [at].concat(rows.filter(function (r) { return r !== at; }));   /* the row the address names leads */
+    return [at ? p(["Opened at one row, marked below: " + (at.college || "Statewide") + ", " + String(at.kind || "a hunt").replace(/_/g, " ")
+        + (at.found_on ? ", found " + longDay(at.found_on) : "") + ". ", a("#commons/bar/sources", "Show every row")], "cmf-hunt-at-line") : null,
+      barMarks("sources"),
       p([el("strong", { cls: "cmf-big", text: fmt(H.rows.length) }), el("span", { cls: "cmf-rest" }, [" hunt rows: one per source COBI cannot read, each with its reason, owner and recheck date"])], "cmf-headline"),
       HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" + (HU.due ? " (" + HU.dueBy + ")" : "") + ". ", a("#collect/hunts", "Open every hunt row")]) : null,
       pick ? p([plural(rows.length, "row names", "rows name") + " " + pick.name + "."]) : null,
       rows.length ? barTable("Hunt rows", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
         rows.map(function (r) {
-          return el("tr", null, [el("th", { scope: "row", text: r.college || "TBA" }), el("td", { text: r.reason || "" }), el("td", { text: r.owner || "" }), el("td", { text: r.recheck_on || "TBA" })]);
+          var here = r === at;
+          return el("tr", { id: huntRowId(r.key), "data-hunt": r.key || null, "aria-current": here ? "true" : null, cls: here ? "cmf-hunt-at" : null }, [
+            el("th", { scope: "row", id: here ? "cmf-hunt-at-h" : null, tabindex: here ? "-1" : null, text: r.college || "TBA" }), el("td", { text: r.reason || "" }), el("td", { text: r.owner || "" }), el("td", { text: r.recheck_on || "TBA" })]);
         })) : null];
+  }
+  /* One hunt row's address (#commons/bar/sources/<row key>): a page that names a row (the Exhibits re-analysis, for one)
+     opens the Sources tab at it. A key no row holds opens the tab as usual. */
+  function huntAt(H) {
+    var k = CBAR.tab === "sources" ? CBAR.sub : "";
+    return k && H && H.rows ? H.rows.filter(function (r) { return r.key === k; })[0] || null : null;
+  }
+  function huntRowId(k) { return k ? "cmf-hunt-" + String(k).replace(/[^A-Za-z0-9_-]/g, "-") : null; }
+  function showHuntAt(noFocus) {
+    var H = CBAR.M && CBAR.M.huntsFile, at = huntAt(H), row = at ? document.getElementById(huntRowId(at.key)) : null;
+    if (!row) return;
+    var th = row.querySelector("th");
+    /* The bar's body and its table each scroll on their own; each brings the row to its top, under the table head. */
+    function go() {
+      var bar = document.getElementById("cmf-cview");
+      if (bar && bar.scrollIntoView) bar.scrollIntoView({ block: "nearest" });
+      for (var n = row.parentNode; n && n !== bar && n !== document.body; n = n.parentNode) {
+        if (n.scrollHeight > n.clientHeight + 1) {
+          var head = n.querySelector && n.querySelector("thead"), d = row.getBoundingClientRect().top - n.getBoundingClientRect().top - (head && n.contains(head) ? head.offsetHeight : 0);
+          if (Math.abs(d) > 1) n.scrollTop += d;
+        }
+      }
+    }
+    go();
+    setTimeout(go, 0);
+    if (!noFocus && th && th.focus) { try { th.focus({ preventScroll: true }); } catch (e) { th.focus(); } }
   }
   function barMorePanel(M, specs) {
     var c = specs.filter(function (x) { return x.key === "colleges"; })[0];
@@ -5252,7 +5333,7 @@
     bar.setAttribute("data-open", "true");
     var sel = document.getElementById("cmf-cview-pick");
     if (sel) sel.value = CBAR.college;
-    var drawn = fresh || o.redraw || (o.college != null && o.college !== was0) || (CBAR.tab === "more" && CBAR.sub !== sub0);
+    var drawn = fresh || o.redraw || (o.college != null && o.college !== was0) || ((CBAR.tab === "more" || CBAR.tab === "sources") && CBAR.sub !== sub0);
     if (drawn) { fillPanels(CBAR.M); barNarrow(); }
     BAR_TABS.forEach(function (t) {
       var on = t[0] === CBAR.tab, b = document.getElementById("cmf-cview-tab-" + t[0]), pn = document.getElementById("cmf-cview-" + t[0]);
@@ -5265,6 +5346,7 @@
     setBarAddress(!!o.push && !was);
     var f = o.focus || o.focusTab ? document.getElementById("cmf-cview-tab-" + CBAR.tab) : null;
     if (f && f.focus) f.focus();
+    else if (CBAR.tab === "sources" && CBAR.sub && drawn) showHuntAt();
     return true;
   }
   function closeCollectBar(o) {
@@ -5295,6 +5377,7 @@
     drawMarks();
     mountCdc();
     if (fid) { var g = document.getElementById(fid); if (g && g.focus) g.focus(); }
+    if (CBAR.open && CBAR.tab === "sources" && CBAR.sub) showHuntAt(true);   /* a redraw keeps the named row in sight */
     return true;
   }
 
@@ -5590,6 +5673,9 @@
       redrawJobs(M);   /* the Jobs list takes the live count of titles still to name */
       redrawCards(M, ["exhibit"]);
     }, function (e) { M.heldLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
+    /* The exhibit-title decisions behind the Exhibit titles card's Acted on line; a failed read leaves the held saves. */
+    titleActsLive().then(function (T) { M.titleActs = T; redrawJobs(M); redrawCards(M, ["exhibit"]); },
+      function (e) { M.titleActsError = String(e && e.message || e); });
     var cr = crLive(M).then(function (F) {
       /* A read that answers null (signed out, or a session gone stale) after a failed one still takes the line off. */
       var failed = !!M.crLiveError;
@@ -5743,91 +5829,11 @@
     return true;
   }
 
-  /* ── The way back (#3566, design decision 4; Sam, 2026-11-21, item 9: "make sure I can always get back to commons
-     from any surface") ──
-     A link on the Commons front page, one of its cards, or College Data Collection marks the tab it opens; that tab then
-     carries one link at its top until the person leaves it or returns to the front page: "Back to Jobs" when Needs
-     you opened it, else "Back to CPL Commons". College Data Collection (#collect), every Commons view under
-     #commons/ and Exhibits (#exhibits) carry "Back to CPL Commons" however they were reached. The mark lives in this page's memory only: nothing
-     is stored (tabs never remember, Sam 2026-10-21). The link sits in the tab's pane, before its main container, so a
-     view that redraws its own root keeps it, and it comes first in the pane's tab order. */
-  var BACK = { tab: null, from: "", id: "cpl-back-needs" };
-  function tabOf(h) {
-    var t = String(h || "").replace(/^#/, "").split("/")[0];
-    return t === "collect" ? "commons" : t;
-  }
-  function atFront(h) { return /^#?(commons\/?|commons\/(?:jobs|needs-you)(\/.*)?|commons\/course\/.*|commons\/card\/.*)?$/.test(String(h || "")); }
-  /* College Data Collection, a Commons view other than the front page, or Exhibits, the Exhibit titles card's own page
-     (Sam's Commons Clarity list, S746 to S747: "the Exhibits pages lack back links"). */
-  function commonsView(h) {
-    var s = String(h || "").replace(/^#/, "");
-    return /^(commons\/)?collect(\/|$)/.test(s) || (/^commons\/./.test(s) && !atFront(s)) || /^exhibits(\/|$)/.test(s) || ALSO_JOBS.test(s);
-  }
-  /* Exhibits and the Common subject in doubt list are Priority List jobs as well as card pages, so they carry both ways
-     back, the Commons first (Sam's Commons review, 2026-12-02: "Add a link back to the Priority List on both"). */
-  var ALSO_JOBS = /^(exhibits(\/|$)|coci-lookup\/list\/doubt$)/;
-  function placeBack() {
-    var old = document.getElementById(BACK.id), h = location.hash || "", t = tabOf(h);
-    if (BACK.tab && (t !== BACK.tab || atFront(h))) { BACK.tab = null; BACK.from = ""; }
-    var tab = BACK.tab, from = BACK.from;
-    if (!tab && commonsView(h)) { tab = tabOf(h); from = "commons"; }
-    if (from === "commons" && ALSO_JOBS.test(h.replace(/^#/, ""))) from = "commons-jobs";
-    if (!tab) { watchBack(null); if (old) old.parentNode.removeChild(old); return null; }
-    var pane = document.getElementById("tab-" + tab);
-    if (!pane) return null;
-    watchBack(pane);
-    if (old && old.parentNode && pane.contains(old) && old.getAttribute("data-back") === from) return old;
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    ensureBackCss();
-    var links = from === "jobs" ? [a("#commons/jobs", "Back to Priority List")] : [a("#commons", "Back to CPL Commons")];
-    if (from === "commons-jobs") links.push(document.createTextNode(" · "), a("#commons/jobs", "Back to Priority List"));
-    var nav = el("nav", { id: BACK.id, cls: "cpl-back-needs", "data-back": from, "aria-label": from === "jobs" ? "Back to the Commons Priority List"
-      : from === "commons-jobs" ? "Back to the CPL Commons or its Priority List" : "Back to the CPL Commons" }, links);
-    var main = pane.querySelector(":scope > .main-container");
-    pane.insertBefore(nav, main || pane.firstChild);
-    return nav;
-  }
-  /* A tab that draws itself on arrival (Courses and Programs, Programs, the Common Subjects Reference) can clear its
-     pane and take the link with it (Sam, S723, 2026-11-24: "there's no link back to commons, so user gets stranded").
-     While the link applies, a watch on that pane puts it back whenever it goes. */
-  var BACK_WATCH = { obs: null, pane: null };
-  function watchBack(pane) {
-    if (BACK_WATCH.pane === pane) return;
-    if (BACK_WATCH.obs) BACK_WATCH.obs.disconnect();
-    BACK_WATCH.obs = null; BACK_WATCH.pane = pane;
-    if (!pane || typeof window.MutationObserver !== "function") return;
-    BACK_WATCH.obs = new MutationObserver(function () { if (!document.getElementById(BACK.id)) placeBack(); });
-    BACK_WATCH.obs.observe(pane, { childList: true, subtree: true });
-  }
-  function markBack(href, from) { BACK.tab = tabOf(href); BACK.from = from || "jobs"; }
-  document.addEventListener("click", function (e) {
-    /* Every Commons view, not only the front page and College Data Collection (S723). */
-    var l = e.target && e.target.closest ? e.target.closest("#tab-commons a[href^='#'], .cmf a[href^='#'], .cdd a[href^='#']") : null;
-    if (!l || l.hasAttribute("data-onpage")) return;
-    var href = l.getAttribute("href");
-    if (atFront(href)) return;
-    var from = l.closest(".cmf-jobs, .cmf-bar") ? "jobs" : "commons";
-    /* A link inside College Data Collection keeps the mark Jobs gave it while it stays in the Commons tab. */
-    if (from === "commons" && BACK.tab && BACK.tab === tabOf(href)) return;
-    markBack(href, from);
-    /* the hash change that follows places it; a link to the address already open places it now */
-    if (location.hash === href) placeBack();
-  }, true);
-  window.addEventListener("hashchange", placeBack);
-  window.addEventListener("cpl-tab-activated", function () { placeBack(); });
-  var BACK_CSS = [
-    ".cpl-back-needs { max-width:1400px; margin:0 auto; padding:12px 2rem 0; box-sizing:border-box; font-size:.95rem; }",
-    ".cpl-back-needs a { display:inline-block; min-height:24px; line-height:24px; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; font-weight:600; }",
-    ".cpl-back-needs a:hover { text-decoration-thickness:2px; }",
-    ".cpl-back-needs a:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; border-radius:2px; }",
-    "#tab-commons .cpl-back-needs a { color:var(--cmn-link); }",
-    "#tab-commons .cpl-back-needs a:focus-visible { outline-color:var(--cmn-accent); }",
-    "@media (max-width: 560px) { .cpl-back-needs { padding:12px 16px 0; } }"
-  ].join("\n");
-  function ensureBackCss() {
-    if (document.getElementById("cpl-back-needs-css")) return;
-    document.head.appendChild(el("style", { id: "cpl-back-needs-css", text: BACK_CSS }));
-  }
+  /* The way back to the CPL Commons lives in commons_back.js, loaded on every page so an address opened cold carries
+     its links without a visit to this tab first. */
+  function backMod() { return window.CPL_COMMONS_BACK || null; }
+  function placeBack() { var B = backMod(); return B ? B.place() : null; }
+  function markBack(href, from) { var B = backMod(); if (B) B.mark(href, from); }
 
   var TOKENS = [
     "#tab-commons { --cmf-s-programs:var(--seal-blue-text); --cmf-s-skills:#FFB600; --cmf-s-slo:#40B4E5; --cmf-s-obj:#D18A00; --cmf-seg-rule:#40B4E5; --cmf-seg-ace:#C9D4E2; --cmf-seg-cannot:#D18A00; }",
@@ -6150,7 +6156,9 @@
     ".cmf-cview-body[hidden], .cmf-cview-grip[hidden], .cmf-cview-panel[hidden] { display:none; }",
     ".cmf-cview-tabs { flex:none; display:flex; flex-wrap:wrap; gap:4px 18px; }",
     ".cmf-cview-tab[aria-selected='true'] { font-weight:700; text-decoration-thickness:3px; color:var(--cmn-heading); }",
-    ".cmf-cview-panel { flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; gap:10px; align-content:start; padding:4px 2px 8px; }",
+    /* Rows take their content's height and the panel scrolls: an auto row let a table's scroll region (whose least
+       height is 0) shrink to nothing once the lines above it filled the panel, and the Sources table never showed. */
+    ".cmf-cview-panel { flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-auto-rows:max-content; gap:10px; align-content:start; padding:4px 2px 8px; }",
     ".cmf-cview-ph { margin:0; font-size:1rem; font-family:inherit; color:var(--cmn-heading); }",
     ".cmf-cview-panel:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
     ".cmf-cview-panel p, .cmf-cview-panel ul { margin:0; max-width:var(--cpl-measure,none); }",
@@ -6159,6 +6167,10 @@
     ".cmf-cview-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.9rem; }",
     ".cmf-cview-table th, .cmf-cview-table td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--cmn-line-soft); overflow-wrap:anywhere; }",
     ".cmf-cview-table thead th { color:var(--cmn-heading); background:var(--cmn-surface); }",
+    /* A row the address names (#commons/bar/sources/<row key>): a rule beside it and the word line above say so. */
+    ".cmf-cview-table tr.cmf-hunt-at > * { background:var(--cmn-pill-bg); }",
+    ".cmf-cview-table tr.cmf-hunt-at > th { box-shadow:inset 4px 0 0 var(--cmn-accent); }",
+    ".cmf-cview-table tr.cmf-hunt-at > th:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:-2px; }",
     "@media (max-width: 560px) { .cmf-cview { padding:8px 12px 10px; } .cmf-cview-head { gap:6px 10px; } .cmf-cview-pick { max-width:100%; } }",
     "@media (prefers-reduced-motion: reduce) { .cmf-cview { scroll-behavior:auto; } }",
     ".cmf-groups { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:20px; align-items:start; }",
@@ -6285,7 +6297,7 @@
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, confirmOf: confirmOf, jobItems: jobItems, orderJobs: orderJobs, jobOrder: jobOrder, gateOf: gateOf, orderState: orderState, orderFaults: orderFaults, upstreamOf: upstreamOf, GATE_METRICS: GATE_METRICS, rowActs: rowActs, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, confirmOf: confirmOf, jobItems: jobItems, orderJobs: orderJobs, jobOrder: jobOrder, gateOf: gateOf, orderState: orderState, orderFaults: orderFaults, upstreamOf: upstreamOf, GATE_METRICS: GATE_METRICS, rowActs: rowActs, jobRecheck: jobRecheck, rankOf: rankOf, rankWords: rankWords, rankWho: rankWho, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: (backMod() || {}).BACK || null, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
