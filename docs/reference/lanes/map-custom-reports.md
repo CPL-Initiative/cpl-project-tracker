@@ -108,5 +108,5 @@ Cabrillo 42%, Napa Valley 34%, Merced 33%; 2 colleges at 50% or more, 6 at 25% o
 **NEXT:** (1) the Ready line on #4957, then the five merges (#4950, #4951, #4955, #4956, #4957); (2) build the *one of M*
 line and the top ten, and retire the old star; (3) after the next dashboard run confirm on the live page: Applied Rate,
 Next step, the default credit dropdown, the Goal 2 row; (4) `npm run a11y` on College Activity; (5) the unused
-`CHIP_WORDS` in `kb/_sync_map_dash_reports.py` and the old chip wording in `kb/governance_surface_map.json`; (6) College
-Activity's table takes the new header look once the `.exhibit-table` worker lands.
+`CHIP_WORDS` in `kb/_sync_map_dash_reports.py` and the old chip wording in `kb/governance_surface_map.json`; College Activity's
+header look landed in #4973 (S826).
