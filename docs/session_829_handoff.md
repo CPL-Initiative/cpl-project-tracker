@@ -71,6 +71,13 @@ Spend: not available; 2026-12-17T06:12Z to 2026-12-17T07:05Z. No paid read, no c
   `slugs=victor_valley`, `trial=12`; read the pages by eye; then the full read, the standing test and one load. After
   #5002 and #5003 merge, a census with `only=Victor Valley,Berkeley City` shows both rows public. Napa Valley's
   `pdflist` index. A runner read of cmccd's robots.txt. Item 3 (the COMIS weekly fetch) stays held on its retry fix.
+- **#5003's follow-up PR (COBIx's three non-blocking notes, 06:5xZ; cleared: `No blockers` on `35878343`):** after it
+  merges, branch from `main`. (1) Compare the first census after the merge with census 49204036771 for any host whose
+  outline verdict drops, since about 25 indexed hosts now start from a report. (2) `index_report` takes the first
+  course code whatever it is (Crafton Hills course 9269, titled "eee") and the newest index even when it is narrower
+  (Saddleback's Irvine-only `index_44908824732.json`): try the next code when a report reads no outline (at most 3),
+  and prefer the index with the most courses. (3) `access_with_outline` flips `sign_in` to `public` only when the
+  outline's address sits on the same host.
 - **Tail mode:** Thursday's rotation is the first firing of Thursday Pacific (08:12Z Dec 17): five free captures,
   oldest capture first, Fresno City among them. The capture waves' recheck is Dec 18.
 - **Not this session's, left as they stand:** Grok Build's #4999; COBIx's #4954 and #4944; #4925 (a migration, not
@@ -93,7 +100,7 @@ Spend: not available; 2026-12-17T06:12Z to 2026-12-17T07:05Z. No paid read, no c
 
 Mode: single (3 programs ready, floor 25; 1 outline host due). Serving model: not measured: no get_session;
 configured: claude-fable-5-2. Cost: ~$0 model estimate not available + $0 paid reads; 06:12-07:05 UTC. Collected: 0/0
-rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5003 @ 3587834310d41ce817dfa2b1ae724389cc4f1d44.
+rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none (#5003 cleared at 3587834310d41ce817dfa2b1ae724389cc4f1d44; the merge workflow lands it).
 Hunt rows added: 4.
 
 No watches held: no PR subscriptions, check-ins or artifact watches. The queue lock `S828 2026-12-17T06:12Z` is
