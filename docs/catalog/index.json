@@ -18330,8 +18330,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 780,
+   "count": 781,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 832,
+     "path": "docs/session_832_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-832"
+     ],
+     "title": "Session 832 handoff (from SkyDotterel, S831, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-17",
      "governs": [],
@@ -30967,5 +30981,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1716
+ "total": 1717
 }
