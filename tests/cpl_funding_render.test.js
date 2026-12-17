@@ -119,7 +119,7 @@ const money = function (n) { return "$" + Math.round(n).toLocaleString("en-US");
   check("renders one row per INSTITUTION (" + ROSTER_N + " — the trio included)",
     tables[0].querySelectorAll("tbody tr.cplfund-row").length === ROSTER_N);
   check("the noncredit-only three are ordinary rows; Mt. SAC NC is NOT a row (rides Mt San Antonio)",
-    /NOCE/.test(tables[0].textContent) && /SD Cont\. Ed/.test(tables[0].textContent) &&
+    /North Orange Continuing Ed\./.test(tables[0].textContent) && /San Diego Continuing Ed\./.test(tables[0].textContent) &&
     /Calbright/.test(tables[0].textContent) && tables[0].textContent.indexOf("Mt. SAC NC") === -1);
   // Rows are keyed by the INSTITUTION, not by a roster ordinal: data-id is
   // "c:<college>" (was "c:<order>"), so an expand survives any re-sort and a
@@ -189,11 +189,11 @@ const money = function (n) { return "$" + Math.round(n).toLocaleString("en-US");
       !/Three Priority Outcome-Based Allocations/.test(mountText) &&
       (mountText.match(/Funding Outcomes Required by/g) || []).length === 1);
     // "Base" / "Cap" chips beside Total Funds since 2026-09-28 (Sam's mockup).
-    check("chips are ghosted WORDS — Base / Cap / NC only, no ⬆/⬇ glyphs in the table",
+    check("chips are ghosted WORDS, Base / Cap, no NC only tag (Sam, 2026-12-16), no ⬆/⬇ glyphs in the table",
       (function () {
         const chips = Array.from(doc.querySelectorAll("#cplFundTable .cf-boundchip")).map(function (c) { return c.textContent; });
         return chips.indexOf("Base") !== -1 && chips.indexOf("Cap") !== -1;
-      })() && /NC only/.test(mountText) &&
+      })() && !/NC only/.test(mountText) &&
       !/[⬆⬇]/.test(doc.getElementById("cplFundTable").textContent));
   }
   // Sam, 2026-08-04: the noncredit FTES rides the surface, LABELLED. The old

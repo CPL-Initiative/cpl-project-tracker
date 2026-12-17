@@ -163,6 +163,14 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   with its undo). `scripts/stories_from_map_website.js` repeats the comparison ([`data_sources`](../data_sources.md)).
   **RULED (Sam, same message): Kristen manages the page and loads new stories in the manager before anywhere else.**
   **NEXT (a person):** a headline, a short story and the permission for each of the four, then Publish. Noticed: the
-  website card for John S. names "San Bernardino College". Later, from the mock: the *Shown in* toggles.
+  website card for John S. names "San Bernardino College". Garet W.'s row reads Draft. The MAP site's photo host `staging2.map.rccd.edu` is blocked from a cloud session. Later, from the mock: the *Shown in* toggles.
+- **IN REVIEW (S822, #4940, COBIx No blockers on `58a6eeda`; Sam, 2026-12-16: photos *"come in zoomed with no room to
+  crop (or zoom out)"*, *"many of the college logos come in too small"*): photo fit and logos.** *Show the whole photo*
+  (`frame.fit`); `frame.v` 2 is set only when a person moves a framing control, and the sync carries a v2 frame to the
+  public heroes; Zoom runs 100 to 300 from the whole photo; logos are sized by a box, with `trim_logo` trimming
+  margins. Its quick `test` failed only on the card-format check that #4942 fixed on main, so it waits on the merge
+  workflow's freshen. Not in it: the Fact Sheet card, Zoom on the slide show, the manager's own logo. A bare Pillow
+  import failed the quick CI job (guarded, the skip printed; `p-ci-fast-job-has-no-pillow-s822`). **NEXT:** after it
+  merges, confirm on a real story after the next Stories sync and tell Sam.
 
 **DECIDED (S814, 2026-12-15; `d-stories-sync-carries-edits-on-public-stories-s814`): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Corey's row held the new headline and short_story (saved 2026-12-14T23:06Z) and read *Needs a look*; the sync had left any story not Published as it stood. **LIVE: #4845 merged 14:52Z** (`scripts/stories_sync.py`) and **#4847 merged 15:16Z** (a blank headline or story on a row not yet Published keeps the page's words). The hint was reworded in #4851 (above).

@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-16_cpl_funding_nc_counts_student_exhibits.sql
-name=cpl_funding_nc_counts_student_exhibits
+file=kb/migrations/2026-12-17_s824_college_star_doors.sql
+name=s824_college_star_doors

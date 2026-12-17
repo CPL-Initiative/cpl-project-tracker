@@ -1,0 +1,211 @@
+{
+  "what": "cpl_memory rows for S823 (SkyGodwit, Sam driving, 2026-12-16), drafted at the full checkpoint for the conductor to run in one execute_sql call (insert, cpl_memory_log append, verify): sql then verify, joined with a newline.",
+  "written_at": "2026-12-16",
+  "row_count": 10,
+  "note": "6 decision rows with Sam's words, verified by Sam; 3 pitfalls and 1 fact proposed. No row supersedes another. No person's email. Not yet run.",
+  "slugs": [
+    "r-vet-sprint-goal2-course-credit-only-sam-2026-12-16",
+    "r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16",
+    "r-five-star-college-system-sam-2026-12-16",
+    "r-stars-one-of-m-and-top-ten-sam-2026-12-16",
+    "r-table-headers-centered-shaded-sam-2026-12-16",
+    "r-fix-three-merged-credential-issuers-sam-2026-12-16",
+    "f-fold-additive-keeps-school-issuer-override-s823",
+    "f-dash-totals-all-colleges-row-doubles-sum-s823",
+    "f-comis-weekly-fetch-never-fetched-held-s823",
+    "p-context-hook-false-emergency-after-compact-s823"
+  ],
+  "ids": [
+    "17d2a415-8b0d-516c-b0b4-167961f3039e",
+    "be8d49d2-a164-5462-807e-cf577be9290d",
+    "e2e00b69-0274-58b6-88d8-cb5253cebc51",
+    "75bee48b-7b03-508a-a0a1-1976a88e0447",
+    "b6f18c60-e9f6-55f2-929e-2ea8dbcb6ef9",
+    "cecdb310-213a-5d1c-aef9-b66bf8cd9cd3",
+    "bcc89f92-cc97-517e-9387-f648e0c7cbbe",
+    "3ceff518-2556-5eac-9aab-52b773978406",
+    "b95e84f1-e6de-5153-b3f7-df48e122e9d1",
+    "5176c725-71f8-5d41-a4a5-80b9a9d02d93"
+  ],
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-vet-sprint-goal2-course-credit-only-sam-2026-12-16','r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16','r-five-star-college-system-sam-2026-12-16','r-stars-one-of-m-and-top-ten-sam-2026-12-16','r-table-headers-centered-shaded-sam-2026-12-16','r-fix-three-merged-credential-issuers-sam-2026-12-16','f-fold-additive-keeps-school-issuer-override-s823','f-dash-totals-all-colleges-row-doubles-sum-s823','f-comis-weekly-fetch-never-fetched-held-s823','p-context-hook-false-emergency-after-compact-s823')); delete from public.cpl_memory where slug in ('r-vet-sprint-goal2-course-credit-only-sam-2026-12-16','r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16','r-five-star-college-system-sam-2026-12-16','r-stars-one-of-m-and-top-ten-sam-2026-12-16','r-table-headers-centered-shaded-sam-2026-12-16','r-fix-three-merged-credential-issuers-sam-2026-12-16','f-fold-additive-keeps-school-issuer-override-s823','f-dash-totals-all-colleges-row-doubles-sum-s823','f-comis-weekly-fetch-never-fetched-held-s823','p-context-hook-false-emergency-after-compact-s823');",
+  "sql": "insert into public.cpl_memory (id,slug,kind,org,title,summary,detail,plain,tags,source,status,verified_by,verified_at,author,event_date) values\n('17d2a415-8b0d-516c-b0b4-167961f3039e'::uuid,'r-vet-sprint-goal2-course-credit-only-sam-2026-12-16','decision','cpl','Veteran Sprint Goal 2 is met only by course credit','Sam, 2026-12-16, in session: Goal 2 of the Veteran Sprint is met only by course credit as the default for basic training: \"one of them needs to be course only so we know those colleges have satisfied goal 2 entirely.\" Built as the first choice of the College Activity default credit dropdown, \"Course only: Goal 2 met\" (#4952), and the Veteran Sprint card (#4951).','College Activity (#4952, merged) offers a default credit dropdown whose first choice is \"Course only: Goal 2 met\"; the Veteran Sprint card counts course credit only for Goal 2 (#4951, open at the S823 checkpoint).','A college meets the second Veteran Sprint goal only when its default credit for military basic training is a real course.',array['map-custom-reports','college-activity','veteran-sprint'],'#4952; #4951; docs/reference/lanes/map-custom-reports.md','verified','Sam',now(),'SkyGodwitS823','2026-12-16'),\n('be8d49d2-a164-5462-807e-cf577be9290d'::uuid,'r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16','decision','cpl','Veteran Sprint Goal 3 is credit awarded from JST recommendations','Sam, 2026-12-16, in session: \"goal 3 of vet sprint is for colleges to maximize vet credit based on their jst crs... many colleges consider their big job to collect and upload JSTs ... but that''s only step 1 and the real improvement is creating new artics for the crs on their jsts and then actually awarding (transcribing) the credit, which most are quite low on.\"','Read on College Activity as the Next step dropdown (Upload JSTs, Create articulations and apply credit, Transcribe credit, On track; each read at 75%) and the Applied Rate column (#4952). The Goal 3 star bar is a session decision: 25% of eligible credit transcribed.','The third Veteran Sprint goal is credit actually awarded to veterans for what their military transcripts recommend; uploading transcripts is only the first step.',array['map-custom-reports','college-activity','veteran-sprint'],'#4952; docs/reference/lanes/map-custom-reports.md','verified','Sam',now(),'SkyGodwitS823','2026-12-16'),\n('e2e00b69-0274-58b6-88d8-cb5253cebc51'::uuid,'r-five-star-college-system-sam-2026-12-16','decision','cpl','One five-star system for colleges; the first three are the Veteran Sprint goals','Sam, 2026-12-16: \"thinking 5 stars like yelp. maybe we give first three stars for the vet sprint goals\" and \"yes, only one system but we use the current star as the first star in our system. as we go, we can revise our star system to make it more difficult as the colleges get better.\" Also \"Build goal stars\" (#4957) and \"Build applied rate\" (#4952).','Full words: \"been thinking about assigning more that 1 star to colleges. thinking 5 stars like yelp. maybe we give first three stars for the vet sprint goals...can set a cut score for goal 3, and then figure out 2 more stars later.\" and \"i want them to feel good about where they are now and brag to other colleges about their stars and get some healthy copetition going\". Goal 3 bar 25% of eligible transcribed is the session''s, his to revise. Stars four and five are not defined; the session suggested credit for non-veterans and a posted policy, named contact and current articulations (unruled).','Colleges earn up to five stars; the first three are the three Veteran Sprint goals, and the bar rises as colleges improve.',array['map-custom-reports','college-activity','veteran-sprint','my-college'],'#4957; docs/reference/lanes/map-custom-reports.md','verified','Sam',now(),'SkyGodwitS823','2026-12-16'),\n('75bee48b-7b03-508a-a0a1-1976a88e0447'::uuid,'r-stars-one-of-m-and-top-ten-sam-2026-12-16','decision','cpl','Show \"N stars: one of M colleges\" and feature the top ten','Sam, 2026-12-16: \"yes, I like 1 0f 14! and then we can feature the top 10 or so colleges in the state\". Approves a My College line such as \"2 stars: one of 14 colleges\" with the next star''s target, and a top-ten feature (the Veteran Sprint card and the public veteran map were proposed). Not built at S823.','The older \"met any one criterion\" star shows only when the veteran data fails to load; retire it so one star system stands.','Each college sees how many stars it has, how many colleges share that count, and what earns the next star; the top ten colleges are featured.',array['my-college','college-activity','veteran-sprint'],'docs/reference/lanes/map-custom-reports.md','verified','Sam',now(),'SkyGodwitS823','2026-12-16'),\n('b6f18c60-e9f6-55f2-929e-2ea8dbcb6ef9'::uuid,'r-table-headers-centered-shaded-sam-2026-12-16','decision','cpl','Table headers: centered, shaded, plain dark blue, three-click sort','Sam, 2026-12-16: \"center all the column headers and give the header shading like the light blue top header in screenshot. I don''t want the link look on the headers, just plain dark blue text. the separating lines should be just the same gentle gray ... replace any gold text with co blue.\" Every table takes the three-click sort. Mock approved: \"mock looks great! maybe no bold on headers\".','Also: \"all the new tables don''t have the 3rd shoice of no sort, so I want them all redone to match the new format. recommend maybe a little darker blue for the tope heaer when there is a double header.\" and \"if you want to use a gentle co yellow for main header, that''s OK too\". The session chose the darker blue top row (his to revise). The .exhibit-table family is rebuilt by a worker on claude/table-headers-s823 (Option A); College Activity follows.','Column headers across COBI tables are centered on a light blue band in plain dark blue text, with gentle gray lines and no gold text.',array['presentation','tables','cobi-dark-mode','college-activity'],'claude/table-headers-s823','verified','Sam',now(),'SkyGodwitS823','2026-12-16'),\n('cecdb310-213a-5d1c-aef9-b66bf8cd9cd3'::uuid,'r-fix-three-merged-credential-issuers-sam-2026-12-16','decision','cpl','Fix the merged credentials a school was labeling','Sam, 2026-12-16: \"Fix the three titles\". Four guarded kb_curation issuing_agency_override UPDATEs: EMT and EMR to National Registry of Emergency Medical Technicians; Engine Diagnosis and Repair to ASE; Culinary Arts 1 to California Community Colleges. Cohorts cred-emt-issuer-s823@bot and cred-merged-issuer-s823@bot, receipts in #4955.','The 2026-12-05 merges left one school labeling a whole merged credential (rows saved 2026-07-08 by the team account). Before-values are on the receipts kb/receipts/kb_curation_emt_issuer_2026-12-16_s823.json and kb/receipts/kb_curation_merged_issuer_2026-12-16_s823.json. EMT training agency still reads Fontana High School.','Four merged credentials now name the body that issues them, not one high school that taught them.',array['cer-procedures','credentials','issuer'],'#4955; docs/reference/lanes/cer-procedures.md','verified','Sam',now(),'SkyGodwitS823','2026-12-16'),\n('bcc89f92-cc97-517e-9387-f648e0c7cbbe'::uuid,'f-fold-additive-keeps-school-issuer-override-s823','pitfall','cpl','The additive fold keeps a school issuer override on a merged credential','S823: of 81 folded titles, 36 carried an issuer override and 4 were school-like. The fold rule \"additive\" keeps a target''s own override when a wider title merges in, so one school can label a whole merged credential. Four fixed by hand in #4955; the rule itself is unfixed. Fix at the source: a school override survives a fold only as a trainer.','Found while fixing EMT, EMR, Engine Diagnosis and Repair and Culinary Arts 1 (Sam: \"Fix the three titles\"). Lane cer-procedures, the high school issuers bullet.','When credentials are merged, a high school named as one record''s issuer can end up labeling the whole merged credential.',array['cer-procedures','credentials','issuer','fold'],'docs/reference/lanes/cer-procedures.md','proposed',null,null,'SkyGodwitS823','2026-12-16'),\n('3ceff518-2556-5eac-9aab-52b773978406'::uuid,'f-dash-totals-all-colleges-row-doubles-sum-s823','pitfall','cpl','map_dash_student_totals_daily carries an ALL COLLEGES row','S823: map_dash_student_totals_daily carries an ALL COLLEGES row, so a plain sum doubles the statewide figure (it also carries continuing-education and apprenticeship entries). True Dec 16 statewide: eligible 1,763,291 units, applied 280,132 (16%), transcribed 118,709 (42% of applied, 7% of eligible). A session told Sam 3,526,582 eligible, double.','Exclude the ALL COLLEGES row before summing, or read it alone. Eligible units cover all CPL students, not veterans only. Credit delivered leaders (transcribed over eligible): Chaffey 58%, West Los Angeles 51%, Palo Verde 44%, Cabrillo 42%, Napa Valley 34%, Merced 33%.','The daily college totals table includes a statewide row, so adding every row counts the state twice.',array['map-custom-reports','dash','pitfall'],'docs/reference/lanes/map-custom-reports.md','proposed',null,null,'SkyGodwitS823','2026-12-16'),\n('b95e84f1-e6de-5153-b3f7-df48e122e9d1'::uuid,'f-comis-weekly-fetch-never-fetched-held-s823','fact','cpl','The COMIS weekly fetch has never fetched; held','S823: Connect item 3 (the COMIS Program Course File weekly fetch) is held. No real fetch has succeeded: run 49140859548 on Dec 13 only compared files; the four fetch runs that day failed (East Los Angeles and Sierra downloaded, Skyline timed out, then 0 rows fetched). Fix owed: retry a timed-out download and keep colleges already fetched; the Sunday cron stays off.','Sam''s Connect ruling item 3 asked to uncomment the Sunday cron in .github/workflows/program-course-fetch.yml on the belief that run 49140859548 succeeded.','The weekly download of the state course file has not yet worked, so it stays switched off until it can retry a slow college.',array['commons','program-requirements','comis','connect'],'docs/reference/lanes/commons.md','proposed',null,null,'SkyGodwitS823','2026-12-16'),\n('5176c725-71f8-5d41-a4a5-80b9a9d02d93'::uuid,'p-context-hook-false-emergency-after-compact-s823','pitfall','cpl','The context-pressure hook reads the pre-compaction size','S823: right after a compaction the context-pressure hook fired a false EMERGENCY, reading the size from before the compaction. Run python3 kb/_context_budget.py for the true figure before acting on an EMERGENCY that follows a compaction.','Also seen in S823: the privacy plugin refuses Bash commands that read excel_to_dashboard.py or index.html (and occasionally a heredoc); use Read, Grep, Edit and Write instead.','Just after the conversation is compacted, the low-room warning can be wrong; measure again before stopping work.',array['context-budget','pitfall','tooling'],'kb/_context_budget.py','proposed',null,null,'SkyGodwitS823','2026-12-16')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyGodwit (S823)', 'create', 'checkpoint auto-write for S823 (2026-12-16)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-vet-sprint-goal2-course-credit-only-sam-2026-12-16','r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16','r-five-star-college-system-sam-2026-12-16','r-stars-one-of-m-and-top-ten-sam-2026-12-16','r-table-headers-centered-shaded-sam-2026-12-16','r-fix-three-merged-credential-issuers-sam-2026-12-16','f-fold-additive-keeps-school-issuer-override-s823','f-dash-totals-all-colleges-row-doubles-sum-s823','f-comis-weekly-fetch-never-fetched-held-s823','p-context-hook-false-emergency-after-compact-s823')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');",
+  "verify": "select m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-vet-sprint-goal2-course-credit-only-sam-2026-12-16','r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16','r-five-star-college-system-sam-2026-12-16','r-stars-one-of-m-and-top-ten-sam-2026-12-16','r-table-headers-centered-shaded-sam-2026-12-16','r-fix-three-merged-credential-issuers-sam-2026-12-16','f-fold-additive-keeps-school-issuer-override-s823','f-dash-totals-all-colleges-row-doubles-sum-s823','f-comis-weekly-fetch-never-fetched-held-s823','p-context-hook-false-emergency-after-compact-s823')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+  "expect": "10 rows, each summary_len <= 400 and creates = 1.",
+  "rows": [
+    {
+      "slug": "r-vet-sprint-goal2-course-credit-only-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Veteran Sprint Goal 2 is met only by course credit",
+      "summary": "Sam, 2026-12-16, in session: Goal 2 of the Veteran Sprint is met only by course credit as the default for basic training: \"one of them needs to be course only so we know those colleges have satisfied goal 2 entirely.\" Built as the first choice of the College Activity default credit dropdown, \"Course only: Goal 2 met\" (#4952), and the Veteran Sprint card (#4951).",
+      "detail": "College Activity (#4952, merged) offers a default credit dropdown whose first choice is \"Course only: Goal 2 met\"; the Veteran Sprint card counts course credit only for Goal 2 (#4951, open at the S823 checkpoint).",
+      "plain": "A college meets the second Veteran Sprint goal only when its default credit for military basic training is a real course.",
+      "tags": [
+        "map-custom-reports",
+        "college-activity",
+        "veteran-sprint"
+      ],
+      "source": "#4952; #4951; docs/reference/lanes/map-custom-reports.md",
+      "id": "17d2a415-8b0d-516c-b0b4-167961f3039e",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-vet-sprint-goal3-award-jst-credit-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Veteran Sprint Goal 3 is credit awarded from JST recommendations",
+      "summary": "Sam, 2026-12-16, in session: \"goal 3 of vet sprint is for colleges to maximize vet credit based on their jst crs... many colleges consider their big job to collect and upload JSTs ... but that's only step 1 and the real improvement is creating new artics for the crs on their jsts and then actually awarding (transcribing) the credit, which most are quite low on.\"",
+      "detail": "Read on College Activity as the Next step dropdown (Upload JSTs, Create articulations and apply credit, Transcribe credit, On track; each read at 75%) and the Applied Rate column (#4952). The Goal 3 star bar is a session decision: 25% of eligible credit transcribed.",
+      "plain": "The third Veteran Sprint goal is credit actually awarded to veterans for what their military transcripts recommend; uploading transcripts is only the first step.",
+      "tags": [
+        "map-custom-reports",
+        "college-activity",
+        "veteran-sprint"
+      ],
+      "source": "#4952; docs/reference/lanes/map-custom-reports.md",
+      "id": "be8d49d2-a164-5462-807e-cf577be9290d",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-five-star-college-system-sam-2026-12-16",
+      "kind": "decision",
+      "title": "One five-star system for colleges; the first three are the Veteran Sprint goals",
+      "summary": "Sam, 2026-12-16: \"thinking 5 stars like yelp. maybe we give first three stars for the vet sprint goals\" and \"yes, only one system but we use the current star as the first star in our system. as we go, we can revise our star system to make it more difficult as the colleges get better.\" Also \"Build goal stars\" (#4957) and \"Build applied rate\" (#4952).",
+      "detail": "Full words: \"been thinking about assigning more that 1 star to colleges. thinking 5 stars like yelp. maybe we give first three stars for the vet sprint goals...can set a cut score for goal 3, and then figure out 2 more stars later.\" and \"i want them to feel good about where they are now and brag to other colleges about their stars and get some healthy copetition going\". Goal 3 bar 25% of eligible transcribed is the session's, his to revise. Stars four and five are not defined; the session suggested credit for non-veterans and a posted policy, named contact and current articulations (unruled).",
+      "plain": "Colleges earn up to five stars; the first three are the three Veteran Sprint goals, and the bar rises as colleges improve.",
+      "tags": [
+        "map-custom-reports",
+        "college-activity",
+        "veteran-sprint",
+        "my-college"
+      ],
+      "source": "#4957; docs/reference/lanes/map-custom-reports.md",
+      "id": "e2e00b69-0274-58b6-88d8-cb5253cebc51",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-stars-one-of-m-and-top-ten-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Show \"N stars: one of M colleges\" and feature the top ten",
+      "summary": "Sam, 2026-12-16: \"yes, I like 1 0f 14! and then we can feature the top 10 or so colleges in the state\". Approves a My College line such as \"2 stars: one of 14 colleges\" with the next star's target, and a top-ten feature (the Veteran Sprint card and the public veteran map were proposed). Not built at S823.",
+      "detail": "The older \"met any one criterion\" star shows only when the veteran data fails to load; retire it so one star system stands.",
+      "plain": "Each college sees how many stars it has, how many colleges share that count, and what earns the next star; the top ten colleges are featured.",
+      "tags": [
+        "my-college",
+        "college-activity",
+        "veteran-sprint"
+      ],
+      "source": "docs/reference/lanes/map-custom-reports.md",
+      "id": "75bee48b-7b03-508a-a0a1-1976a88e0447",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-table-headers-centered-shaded-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Table headers: centered, shaded, plain dark blue, three-click sort",
+      "summary": "Sam, 2026-12-16: \"center all the column headers and give the header shading like the light blue top header in screenshot. I don't want the link look on the headers, just plain dark blue text. the separating lines should be just the same gentle gray ... replace any gold text with co blue.\" Every table takes the three-click sort. Mock approved: \"mock looks great! maybe no bold on headers\".",
+      "detail": "Also: \"all the new tables don't have the 3rd shoice of no sort, so I want them all redone to match the new format. recommend maybe a little darker blue for the tope heaer when there is a double header.\" and \"if you want to use a gentle co yellow for main header, that's OK too\". The session chose the darker blue top row (his to revise). The .exhibit-table family is rebuilt by a worker on claude/table-headers-s823 (Option A); College Activity follows.",
+      "plain": "Column headers across COBI tables are centered on a light blue band in plain dark blue text, with gentle gray lines and no gold text.",
+      "tags": [
+        "presentation",
+        "tables",
+        "cobi-dark-mode",
+        "college-activity"
+      ],
+      "source": "claude/table-headers-s823",
+      "id": "b6f18c60-e9f6-55f2-929e-2ea8dbcb6ef9",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-fix-three-merged-credential-issuers-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Fix the merged credentials a school was labeling",
+      "summary": "Sam, 2026-12-16: \"Fix the three titles\". Four guarded kb_curation issuing_agency_override UPDATEs: EMT and EMR to National Registry of Emergency Medical Technicians; Engine Diagnosis and Repair to ASE; Culinary Arts 1 to California Community Colleges. Cohorts cred-emt-issuer-s823@bot and cred-merged-issuer-s823@bot, receipts in #4955.",
+      "detail": "The 2026-12-05 merges left one school labeling a whole merged credential (rows saved 2026-07-08 by the team account). Before-values are on the receipts kb/receipts/kb_curation_emt_issuer_2026-12-16_s823.json and kb/receipts/kb_curation_merged_issuer_2026-12-16_s823.json. EMT training agency still reads Fontana High School.",
+      "plain": "Four merged credentials now name the body that issues them, not one high school that taught them.",
+      "tags": [
+        "cer-procedures",
+        "credentials",
+        "issuer"
+      ],
+      "source": "#4955; docs/reference/lanes/cer-procedures.md",
+      "id": "cecdb310-213a-5d1c-aef9-b66bf8cd9cd3",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "f-fold-additive-keeps-school-issuer-override-s823",
+      "kind": "pitfall",
+      "title": "The additive fold keeps a school issuer override on a merged credential",
+      "summary": "S823: of 81 folded titles, 36 carried an issuer override and 4 were school-like. The fold rule \"additive\" keeps a target's own override when a wider title merges in, so one school can label a whole merged credential. Four fixed by hand in #4955; the rule itself is unfixed. Fix at the source: a school override survives a fold only as a trainer.",
+      "detail": "Found while fixing EMT, EMR, Engine Diagnosis and Repair and Culinary Arts 1 (Sam: \"Fix the three titles\"). Lane cer-procedures, the high school issuers bullet.",
+      "plain": "When credentials are merged, a high school named as one record's issuer can end up labeling the whole merged credential.",
+      "tags": [
+        "cer-procedures",
+        "credentials",
+        "issuer",
+        "fold"
+      ],
+      "source": "docs/reference/lanes/cer-procedures.md",
+      "id": "bcc89f92-cc97-517e-9387-f648e0c7cbbe",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "f-dash-totals-all-colleges-row-doubles-sum-s823",
+      "kind": "pitfall",
+      "title": "map_dash_student_totals_daily carries an ALL COLLEGES row",
+      "summary": "S823: map_dash_student_totals_daily carries an ALL COLLEGES row, so a plain sum doubles the statewide figure (it also carries continuing-education and apprenticeship entries). True Dec 16 statewide: eligible 1,763,291 units, applied 280,132 (16%), transcribed 118,709 (42% of applied, 7% of eligible). A session told Sam 3,526,582 eligible, double.",
+      "detail": "Exclude the ALL COLLEGES row before summing, or read it alone. Eligible units cover all CPL students, not veterans only. Credit delivered leaders (transcribed over eligible): Chaffey 58%, West Los Angeles 51%, Palo Verde 44%, Cabrillo 42%, Napa Valley 34%, Merced 33%.",
+      "plain": "The daily college totals table includes a statewide row, so adding every row counts the state twice.",
+      "tags": [
+        "map-custom-reports",
+        "dash",
+        "pitfall"
+      ],
+      "source": "docs/reference/lanes/map-custom-reports.md",
+      "id": "3ceff518-2556-5eac-9aab-52b773978406",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "f-comis-weekly-fetch-never-fetched-held-s823",
+      "kind": "fact",
+      "title": "The COMIS weekly fetch has never fetched; held",
+      "summary": "S823: Connect item 3 (the COMIS Program Course File weekly fetch) is held. No real fetch has succeeded: run 49140859548 on Dec 13 only compared files; the four fetch runs that day failed (East Los Angeles and Sierra downloaded, Skyline timed out, then 0 rows fetched). Fix owed: retry a timed-out download and keep colleges already fetched; the Sunday cron stays off.",
+      "detail": "Sam's Connect ruling item 3 asked to uncomment the Sunday cron in .github/workflows/program-course-fetch.yml on the belief that run 49140859548 succeeded.",
+      "plain": "The weekly download of the state course file has not yet worked, so it stays switched off until it can retry a slow college.",
+      "tags": [
+        "commons",
+        "program-requirements",
+        "comis",
+        "connect"
+      ],
+      "source": "docs/reference/lanes/commons.md",
+      "id": "b95e84f1-e6de-5153-b3f7-df48e122e9d1",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "p-context-hook-false-emergency-after-compact-s823",
+      "kind": "pitfall",
+      "title": "The context-pressure hook reads the pre-compaction size",
+      "summary": "S823: right after a compaction the context-pressure hook fired a false EMERGENCY, reading the size from before the compaction. Run python3 kb/_context_budget.py for the true figure before acting on an EMERGENCY that follows a compaction.",
+      "detail": "Also seen in S823: the privacy plugin refuses Bash commands that read excel_to_dashboard.py or index.html (and occasionally a heredoc); use Read, Grep, Edit and Write instead.",
+      "plain": "Just after the conversation is compacted, the low-room warning can be wrong; measure again before stopping work.",
+      "tags": [
+        "context-budget",
+        "pitfall",
+        "tooling"
+      ],
+      "source": "kb/_context_budget.py",
+      "id": "5176c725-71f8-5d41-a4a5-80b9a9d02d93",
+      "status": "proposed",
+      "verified_by": null
+    }
+  ],
+  "ran": "2026-12-16T23:30Z, 11 rows live (10 drafted plus r-stars-cut-scores-team-only-sam-2026-12-16), each with one create log row"
+}
