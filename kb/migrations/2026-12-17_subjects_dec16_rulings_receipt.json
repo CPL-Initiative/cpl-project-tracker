@@ -11,7 +11,24 @@
   "table": "public.kb_curation",
   "cohort_reviewer_email": "subjects-dec16@bot",
   "decided_at": "2026-12-16",
-  "status": "not applied",
+  "status": "applied",
+  "applied": {
+    "run": 49974080258,
+    "at": "2026-12-17T04:16:01Z",
+    "merge_commit": "093ecced3e2be09d785e390ca1c37c83930c8ce6",
+    "runner_receipt": "kb/receipts/migration_subjects_dec16_rulings_49974080258.json",
+    "backup_table": "public.kb_curation_backup_m20261217041601",
+    "live_check": {
+      "at": "2026-12-17T04:24:01Z",
+      "query": "the read-back select at the end of the forward file",
+      "result": {
+        "saves": 9,
+        "filings": 58,
+        "titled": 3
+      },
+      "note": "statewide filings in kb_curation went from 1,320 before the apply to 1,378"
+    }
+  },
   "declared_rows": "-- declared-rows: public.kb_curation 70 (exact: one write per row)",
   "rows_md5": "ab2e4fb6a24075547202d0446c2f8212",
   "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
@@ -207,6 +224,6 @@
   "d2": "The 1,337 shell-title courses stay held: kb/_pile_mint_dryrun.py gives a shell title no decision, and tests/subjects_dec16_rulings_test.py applies these rows to the committed read and checks the held shell-title count and Santiago Canyon AME 021 Period 1.",
   "before_value": "The three titled saves are the Dec 3 cohort's rows (subjects-s771@bot): common_code as listed, no local_title (read live on 2026-12-17 and in kb/status/subject_decisions.json). The runner's backup table holds each byte for byte.",
   "apply_how": "From main, after the PR merges on a green test and COBIx's No blockers, through kb/migrations/.apply (supabase-migrate.yml), which this PR points at the file.",
-  "undo_all": "kb/migrations/2026-12-17_subjects_dec16_rulings_rollback.sql: strips the added title keys from the three titled saves and deletes the cohort's inserts; read live first and hold out any row changed since the apply.",
+  "undo_all": "kb/migrations/2026-12-17_subjects_dec16_rulings_rollback.sql: strips local_title and title_added from the three titled saves, puts back each one's prior title_generated, and deletes the cohort's inserts; read live first and hold out any row changed since the apply.",
   "proof": "the read-back select at the end of kb/migrations/2026-12-17_subjects_dec16_rulings.sql; then the Subjects sync (kb/_sync_subject_decisions.py) carries the rows into kb/status/subject_decisions.json."
 }
