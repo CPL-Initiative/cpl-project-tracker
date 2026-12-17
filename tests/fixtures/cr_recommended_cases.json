@@ -1,0 +1,23 @@
+{
+  "_about": "Cases the Recommended wording must agree on in Python (recommended_wording in kb/cr_typographic.py) and in cr_reference.js (crRecommended); tests/cr_recommended_test.py and tests/cr_recommended.test.js both run this file, so change both, and this fixture, together. Sam's Commons rulings of 2026-12-16: D4 keeps ACE's text untouched and title-cases a lowercase military-style line in the Recommended column only; D7 keeps the X on a C-ID number; D8 says 'and', never '&'.",
+  "cases": [
+    {"case": "D4 a lowercase military-style topic", "in": "3 semester hours in basic electronics", "out": "3 semester hours in Basic Electronics"},
+    {"case": "D4 small words stay lower unless first", "in": "3 hours in the history of the united states", "out": "3 hours in The History of the United States"},
+    {"case": "D4 ACE's frame kept exactly, the topic title-cased", "in": "In the lower-division baccalaureate/associate degree category, 3 semester hours in fire behavior and combustion", "out": "In the lower-division baccalaureate/associate degree category, 3 semester hours in Fire Behavior and Combustion"},
+    {"case": "D4 two frames on one line", "in": "In the vocational certificate category, 3 semester hours in welding ii; in the upper-division baccalaureate degree category, 2 semester hours in supervision", "out": "In the vocational certificate category, 3 semester hours in Welding II; in the upper-division baccalaureate degree category, 2 semester hours in Supervision"},
+    {"case": "D4 a second lead in one topic stays as written", "in": "3 semester hours in fire behavior, 2 semester hours in first aid", "out": "3 semester hours in Fire Behavior, 2 semester hours in First Aid"},
+    {"case": "D4 lowercase acronyms come back in capitals", "in": "3 semester hours in ac/dc circuits and emt procedures (osha)", "out": "3 semester hours in AC/DC Circuits and EMT Procedures (OSHA)"},
+    {"case": "D4 a roman numeral", "in": "4 semester hours in algebra iii", "out": "4 semester hours in Algebra III"},
+    {"case": "D4 a word already carrying a capital is kept", "in": "1 hour in Basic DC Laboratory", "out": "1 hour in Basic DC Laboratory"},
+    {"case": "D4 clean_rec's unit grammar", "in": "1 hours in basic dc laboratory", "out": "1 hour in Basic DC Laboratory"},
+    {"case": "D4 no unit lead, no title-casing", "in": "Credit may be granted on the basis of institutional evaluation", "out": "Credit may be granted on the basis of institutional evaluation"},
+    {"case": "D7 a C-ID keeps its X", "in": "AUTO 120 X — Automatic Transmissions and Transaxles", "out": "AUTO 120 X — Automatic Transmissions and Transaxles"},
+    {"case": "D7 a lowercased C-ID is restored", "in": "3 hours in auto 120 x", "out": "3 hours in AUTO 120 X"},
+    {"case": "D7 a C-ID with no X is left alone", "in": "3 hours in Intro to AJ 110", "out": "3 hours in Introduction to AJ 110"},
+    {"case": "D8 ampersand", "in": "3 hours in Health & Safety", "out": "3 hours in Health and Safety"},
+    {"case": "D8 ampersand with no spaces", "in": "3 hours in Control&Supervision", "out": "3 hours in Control and Supervision"},
+    {"case": "D8 inside ACE's frame", "in": "In the lower-division baccalaureate/associate degree category, 3 semester hours in heating & air conditioning", "out": "In the lower-division baccalaureate/associate degree category, 3 semester hours in Heating and Air Conditioning"},
+    {"case": "empty in, empty out", "in": "", "out": ""},
+    {"case": "blank in, empty out", "in": "   ", "out": ""}
+  ]
+}

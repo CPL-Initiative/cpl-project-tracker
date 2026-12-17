@@ -418,7 +418,8 @@
   function decisionOf(g) { var d = decidedState(g); return d ? (DECISION_WORDS[d.decision] != null ? DECISION_WORDS[d.decision] : d.decision) : ""; }
   function listCols() {
     return [
-      { h: "Wording", w: 20, v: function (r) { return r.m.rec; } },
+      { h: "Wording", w: 10, v: function (r) { return r.m.rec; } },
+      { h: "Recommended", w: 10, v: function (r) { return crRecommended(r.m.rec); } },
       { h: "Reference", w: 18, edit: "reference", v: function (r) { return refOf(r.g); } },
       { h: "Rung", w: 7, v: function (r) { return (RUNGS[r.g.rung] || RUNGS[5]).label; } },
       { h: "Decision", w: 7, v: function (r) { return decisionOf(r.g); } },
@@ -759,11 +760,13 @@
       return w && w === w.toLowerCase() && /^[a-z]/i.test(w) && !(i && CR_SMALL[w]) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
     }).join(" ");
   }
+  function crPre(t) {
+    return crSquash(t.replace(/\s*&\s*/g, " and ").replace(/\bintro\.?\s+to\b/gi, "Introduction to").replace(/\bassembler\s+language\b/gi, "Assembly Language"));
+  }
   function crClean(text) {
     var t = crSquash(text);
     if (!t) return "";
-    t = t.replace(/\s*&\s*/g, " and ").replace(/\bintro\.?\s+to\b/gi, "Introduction to").replace(/\bassembler\s+language\b/gi, "Assembly Language");
-    t = crSquash(t);
+    t = crPre(t);
     var m = CR_HEAD.exec(t);
     if (!m) return t;
     var lo = crNum(m[1]), sep = (m[2] || "").toLowerCase(), hi = m[3], unit = m[5].toLowerCase().replace(/s$/, ""), amount, plural;
@@ -773,6 +776,43 @@
     return [amount, term, unit + (plural ? "s" : "")].filter(Boolean).join(" ") + " " + m[6].toLowerCase() + " " + crTitle(m[7]);
   }
   function crTypoKey(text) { return crSquash(crClean(text).toLowerCase().replace(/\s*-\s*/g, "-")); }
+  // The Recommended wording (Sam's Commons rulings D4, D7, D8, 2026-12-16), the port of recommended_wording in
+  // kb/cr_typographic.py: a lowercase military-style topic title-cased, ACE's frame and the unit lead kept as written,
+  // a C-ID's X kept, "and" for "&". tests/fixtures/cr_recommended_cases.json holds the cases both must agree on
+  // (tests/cr_recommended_test.py, tests/cr_recommended.test.js); change all three together. The List shows it beside
+  // the source text, never over it.
+  var CR_ACRONYMS = { ac: 1, dc: 1, emt: 1, osha: 1, csu: 1, ccna: 1, cpr: 1, hvac: 1 };
+  var CR_ROMAN = /^(?:ii|iii|iv|vi|vii|viii|ix|xi|xii)$/;
+  var CR_CID_X = /\b([A-Za-z]{2,5})(\s?)(\d{3}[A-Za-z]?)(\s+)[xX]\b/g;
+  var CR_FRAME = /(\bin the [^,;]*?\bcategory\b,?\s*)/i;
+  var CR_LEAD = /(\b\d+(?:\.\d+)?(?:\s*(?:-|–|to|or)\s*\d+(?:\.\d+)?)?\s+(?:(?:semester|quarter)\s+)?(?:hours?|units?|credits?)\s+(?:in|of)\s+)/i;
+  function crRecWord(w, first) {
+    return w.split("/").map(function (part, j) {
+      var m = /^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/.exec(part), core = m[2];
+      if (core && core === core.toLowerCase()) {
+        if (CR_ACRONYMS[core] || CR_ROMAN.test(core)) core = core.toUpperCase();
+        else if (/^[a-z]/.test(core) && ((first && j === 0) || !CR_SMALL[core])) core = core.charAt(0).toUpperCase() + core.slice(1);
+      }
+      return m[1] + core + m[3];
+    }).join("/");
+  }
+  function crRecTitle(topic) { return topic.split(" ").map(function (w, i) { return crRecWord(w, i === 0); }).join(" "); }
+  function crRecTopics(text, opensWithTopic) {
+    return text.split(CR_LEAD).map(function (p, i) { return i % 2 || (i === 0 && !opensWithTopic) ? p : crRecTitle(p); }).join("");
+  }
+  function crRecommended(text) {
+    var s = crSquash(text);
+    if (!s) return "";
+    s = s.replace(CR_CID_X, function (_, subj, sp, num, sp2) { return subj.toUpperCase() + sp + num.toUpperCase() + sp2 + "X"; });
+    var parts = s.split(CR_FRAME);
+    if (parts.length > 1 && parts[0] === "") {
+      return crSquash(s.replace(/\s*&\s*/g, " and ")).split(CR_FRAME).map(function (p, i) { return i % 2 ? p : crRecTopics(p, false); }).join("");
+    }
+    var p = crPre(s), m = CR_HEAD.exec(p);
+    if (!m) return p;
+    var c = crClean(p), mc = CR_HEAD.exec(c);
+    return c.slice(0, c.length - mc[7].length) + crRecTopics(m[7], true);
+  }
   // Read once per wording or exhibit a visit asks about; a new visit reads again (nothing is stored).
   var sbs = {};
   function sbsGet(path) {
@@ -1094,5 +1134,6 @@
     _unitRange: unitRange,
     _crClean: crClean,
     _crTypoKey: crTypoKey,
+    _crRecommended: crRecommended,
   };
 })();

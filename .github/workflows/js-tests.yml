@@ -2045,6 +2045,11 @@ jobs:
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
+      # Sam's Commons rulings D4, D7, D8 (2026-12-16): the CR List's Recommended wording title-cases a lowercase line,
+      # keeps a C-ID's X and says "and", beside the source text it never replaces; one fixture with cr_reference.js.
+      - name: CR Recommended wording guard (D4, D7, D8)
+        if: matrix.shard == 3
+        run: python3 tests/cr_recommended_test.py
       # Dash source fix 2 (Sam, 2026-12-06): Credit Distribution and Student Aggregated Values stored by name,
       # the JST-everywhere student count, default credit only where a college is set up, the College Activity
       # chip's hold, and a loader that logs and skips instead of failing the MAP load.

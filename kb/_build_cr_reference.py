@@ -314,6 +314,12 @@ def unit_range_name(wording, members):
     return "%s (%s)" % (parse_rec(wording)[3], label)
 
 
+def chosen_name(name):
+    """A name the builder chooses for a group says "and", never "&" (Sam's Commons ruling D8, 2026-12-16). Only the
+    group's canonical: a member's wording and a curator's decision keep their text. A C-ID's X suffix stays (D7)."""
+    return re.sub(r"\s*&\s*", " and ", name).strip() if name and "&" in name else name
+
+
 def load(path, label):
     if not os.path.exists(path):
         sys.exit(f"✗ missing {label}: {path}\n  build it first (see kb/README.md)")
@@ -578,7 +584,7 @@ def build():
 
         groups.append({
             "key": key if not key.startswith("\x00") else "",
-            "canonical": canonical,
+            "canonical": chosen_name(canonical),
             "canonical_source": canonical_source,
             "official_id": official_id,
             "official_title": official_title,
