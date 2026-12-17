@@ -211,7 +211,12 @@ sys.path.insert(0, os.path.join(ROOT, "kb")); import _blocked_catalogs as _BC  #
 check("Program Requirements: the issues are the failing and the unread counts, then the blocked-catalog hunt while it is open",
       [i["n"] for i in req["issues"]] == [f.get("failing"), f.get("unread")] + ([_BC.queue_issue(ROOT)["n"]] if _BC.queue_issue(ROOT) else []))
 ex = rows[1].get("facts") or {}
-check("Exhibit: a person's and a cohort's stamps sum to the stamped titles", ex.get("person") + ex.get("cohort") == ex.get("stamped") == rows[1]["pair"][0]["n"])
+check("Exhibit: a person's and a cohort's stamps sum to the stamped titles", ex.get("person") + ex.get("cohort") == ex.get("stamped"))
+# Ruling D13: the pair is the review-stamp measure, an AI-checked stamp counted at the one partial-credit weight.
+check("Exhibit: the pair credits each AI-checked stamp at its weight and every other stamp in full",
+      rows[1]["pair"][0]["n"] == ex.get("credited")
+      == ex.get("stamped") - ex.get("ai_checked") + int(round(ex.get("ai_checked") * ex.get("ai_checked_weight"))),
+      (rows[1]["pair"][0]["n"], ex.get("credited"), ex.get("stamped"), ex.get("ai_checked")))
 co = rows[2]
 check("Course: the Courses List is the row's home and its pair opens it, SkyView the second word, Progress the third "
       "(Sam, 2026-11-04: \"I want to be able to use list or skyview. Skyview is still too buggy to make the main workspace\"); "

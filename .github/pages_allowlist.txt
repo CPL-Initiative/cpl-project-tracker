@@ -104,6 +104,9 @@ withhold kb/stale_title_retires
 # #4519 retire guard read it at build time, no page does (the Exhibits List reads the decisions live). A pattern, not a
 # literal path, because the daily workflow stages it before it is tracked.
 withhold kb/left_map_decision*.json
+# The D13 AI-checked stamp's hold, written only by kb/exhibit_ai_checked.py --undo; the nightly reads it, no page does.
+# A pattern, not a literal path, because the daily workflow stages it before it is tracked.
+withhold kb/exhibit_ai_checked_hold*.json
 # The story logo sources (S803); scripts/story_logos_file.py reads them, no page does.
 withhold kb/stories
 withhold kb/subj4_*
