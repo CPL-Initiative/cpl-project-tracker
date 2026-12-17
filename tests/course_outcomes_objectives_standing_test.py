@@ -130,6 +130,28 @@ def _():
     assert read.parser_fingerprint("clovis.curriqunet.com") != read.parser_fingerprint(), "the part is not in Clovis's fingerprint"
 
 
+@check("Clovis's full read hands settle_row the page's text, so the inline objectives heading files on a full read too")
+def _():
+    # Full read 49955150703 (S826) filed objectives on 2 of 428 pages after #4913: the full read passed the page's
+    # text only to outline-reader hosts, so host_objectives_inline_head ran on no text. The trial pages held theirs.
+    pages = {c: g for t, c, g in trial_pages("curriqunet") if t == "trial_48545354818"}
+    hosp = pages["HOSP 20"]
+    report = "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1268?entityType=Course&reportId=362"
+    assert read.needs_page_text(report), "a Clovis report must get the page's text on a full read"
+    assert not read.needs_page_text("https://www.gavilan.edu/x.pdf"), "a PDF host reads its text another way"
+    assert not read.needs_page_text("https://sjcc.curriqunet.com/x"), "only the hosts that need the text get it"
+    assert not read.needs_page_text(None)
+    base = {"report": report, "objectives": [], "outcomes": hosp["outcomes"], "shape": hosp["shape"]}
+    rows = [dict(base)]
+    read.settle_row(rows, dict(base))
+    assert not rows[-1]["objectives"], "with no text there is nothing to read: the S826 fault"
+    rows = [dict(base)]
+    read.settle_row(rows, dict(base, _text=hosp["text"]))
+    assert len(rows[-1]["objectives"]) == 4, rows[-1]["objectives"]
+    src = open(os.path.join(ROOT, "kb", "_course_outcomes_read.py")).read()
+    assert 'if needs_page_text(course["report"]) and "_text" not in row:' in src, "the full read's after() must use needs_page_text"
+
+
 @check("CourseLeaf, the Coast district (pinned trial 38508460207): every page that prints SLOs also files objectives")
 def _():
     pages = trial_pages("courseleaf")

@@ -262,11 +262,15 @@ function bodyClean(b) {
     check("8: no header is marked sorted before a press", !m.doc.querySelector(".cst-t th[aria-sort]"));
     click(m, '[data-sort="name"]');
     const th = () => m.doc.querySelector('[data-sort="name"]').closest("th");
-    check("8: a press sorts low to high and says so", names().join() === "Perry,Valencia P." && th().getAttribute("aria-sort") === "ascending", names().join());
+    check("8: a first press sorts high to low and says so", names().join() === "Valencia P.,Perry" && th().getAttribute("aria-sort") === "descending"
+      && th().querySelectorAll(".cst-dir").length === 1, names().join());
     click(m, '[data-sort="name"]');
-    check("8: ⭐ a second press reverses it", names().join() === "Valencia P.,Perry" && th().getAttribute("aria-sort") === "descending", names().join());
+    check("8: ⭐ a second press sorts low to high", names().join() === "Perry,Valencia P." && th().getAttribute("aria-sort") === "ascending", names().join());
+    click(m, '[data-sort="name"]');
+    check("8: ⭐ a third press clears the sort (Sam, 2026-12-16: three clicks)", !m.doc.querySelector(".cst-t th[aria-sort]")
+      && !m.doc.querySelector(".cst-t .cst-dir") && m.M._state.sort === null);
     click(m, '[data-sort="units"]');
-    check("8: units sort as numbers, and only the sorted header carries aria-sort", names().join() === "Perry,Valencia P." && m.doc.querySelectorAll(".cst-t th[aria-sort]").length === 1);
+    check("8: units sort as numbers, high first, and only the sorted header carries aria-sort", names().join() === "Valencia P.,Perry" && m.doc.querySelectorAll(".cst-t th[aria-sort]").length === 1);
     m.w.dispatchEvent(new m.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-stories" } })); await settle();
     check("8: the sort lasts the visit only", m.M._state.sort === null && !m.doc.querySelector(".cst-t th[aria-sort]"));
   }

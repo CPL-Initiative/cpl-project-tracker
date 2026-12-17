@@ -1070,10 +1070,13 @@
       ".cst-wrap{overflow-x:auto;border:1px solid var(--cst-line);border-radius:10px;background:var(--cst-surface);}",
       ".cst-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem;}",
       ".cst-t th,.cst-t td{text-align:left;vertical-align:middle;padding:8px 10px;border-bottom:1px solid var(--cst-line);overflow-wrap:break-word;hyphens:auto;}",
-      ".cst-t th{font-size:.8rem;color:var(--cst-muted);font-weight:600;background:var(--cst-head-bg);}",
-      ".cst-sort{font:inherit;font-weight:600;color:var(--cst-link);background:none;border:0;padding:0;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}",
-      ".cst-sort:hover{color:var(--cst-link-on);}",
-      "th[aria-sort] .cst-sort{color:var(--cst-link-on);text-decoration-thickness:2px;}",
+      // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the light blue band,
+      // plain dark blue words at normal weight, gentle gray lines, no gold; the sorted column shows one small arrow.
+      ".cst-t th{font-size:.8rem;color:var(--cst-heading);font-weight:400;background:var(--cst-head-bg);text-align:center;" +
+        "border-left:1px solid var(--cst-line);border-right:1px solid var(--cst-line);}",
+      ".cst-t th:first-child{border-left:0;}.cst-t th:last-child{border-right:0;}",
+      ".cst-sort{font:inherit;font-weight:400;color:inherit;background:none;border:0;padding:0;min-height:24px;text-align:center;cursor:pointer;text-decoration:none;}",
+      ".cst-dir{font-size:.6rem;margin-left:5px;}",
       ".cst-t tr[aria-current='true'] td{background:var(--cst-sel);}",
       ".cst-thumb{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--cst-ph-bg);display:block;}",
       ".cst-noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--cst-ph-bg);color:var(--cst-ph-fg);text-align:center;}",
@@ -1290,7 +1293,8 @@
     var on = state.sort && state.sort.key === h[2], dir = on ? state.sort.dir : null;
     return '<th scope="col" class="cst-k-' + h[0] + '"' + (on ? ' aria-sort="' + (dir === "desc" ? "descending" : "ascending") + '"' : "") + '>' +
       '<button type="button" class="cst-sort" data-sort="' + h[2] + '">' + esc(h[1]) +
-      '<span class="cst-vh">' + (on ? (dir === "desc" ? ", sorted high to low; press to sort low to high" : ", sorted low to high; press to sort high to low") : ", press to sort") + "</span></button></th>";
+      (on ? '<span class="cst-dir" aria-hidden="true">' + (dir === "desc" ? "\u25BC" : "\u25B2") + "</span>" : "") +
+      '<span class="cst-vh">' + (on ? (dir === "desc" ? ", sorted high to low; press to sort low to high" : ", sorted low to high; press to clear the sort") : ", press to sort high to low") + "</span></button></th>";
   }
   function listHtml(rows) {
     if (!rows.length) return '<p class="cst-msg" id="cst-list" tabindex="-1">No story matches this filter.</p>';
@@ -1972,7 +1976,8 @@
       if (t.hasAttribute("data-filter")) { state.filter = t.getAttribute("data-filter"); render(); return; }
       if (t.hasAttribute("data-sort")) {
         var key = t.getAttribute("data-sort"), cur = state.sort;
-        state.sort = { key: key, dir: cur && cur.key === key && cur.dir === "asc" ? "desc" : "asc" };
+        // Three presses a column (Sam, 2026-12-16): high to low, low to high, then no sort (the list's own order).
+        state.sort = !cur || cur.key !== key ? { key: key, dir: "desc" } : (cur.dir === "desc" ? { key: key, dir: "asc" } : null);
         render();
         var again = document.querySelector('[data-sort="' + key + '"]'); if (again && again.focus) again.focus();
         return;
