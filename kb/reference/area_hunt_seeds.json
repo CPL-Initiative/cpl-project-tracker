@@ -2040,7 +2040,7 @@
     "21225 Computer Aided Drafting and Design - Formerly Drafting"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-18",
+   "recheck_on": "2026-12-21",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 5,
@@ -2054,7 +2054,7 @@
    ],
    "pillar": "Build",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S830, 2026-12-17: the fault is unchanged and now has its cause. Capture 50018948582 files each of the five pins (13639, 21216, 21225, 21243, 33532) as refused on its heading, which prints 'New - Formerly Old, Award'; the state lists 21216 under the old name. Read 50026277167 (only= the five) priced none, $0. #5016 reads such a heading under each name (high-risk, waits on COBIx). After it merges: one free capture, then the paid read of the five (about $0.50), keep-better, step=load."
+   "recheck_note": "S832, 2026-12-17: done for the five. #5016 did not free them (capture 50050532424 on main filed each pin 'no candidate: rule A' on the page); #5022 (merged 13:19Z) carries the reading that named the program to rule A on the page. Fresh free capture 50062753639: all five pins bind. Paid read 50070275371 (only= the five): $0.30, five passing records. Load 50070688647: 5 inserted. Live at 14:04Z: 238 rows at Fresno City (233 before). #5023 lands the records and the receipt (waits on COBIx). The row closes when #5023 merges; pin 41110 stays refused on its heading (a noncredit program headed 'Certificate') and is read from its sitemap page."
   },
   {
    "area": "programs",
