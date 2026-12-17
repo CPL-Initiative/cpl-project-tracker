@@ -7406,7 +7406,8 @@
         "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
       ],
       "pillar": "Collect",
-      "from": "S830 (SkyRuff), the 09:12Z firing, 2026-12-17 (docs/session_831_handoff.md)"
+      "from": "S830 (SkyRuff), the 09:12Z firing, 2026-12-17 (docs/session_831_handoff.md)",
+      "recheck_note": "S831, 2026-12-17 (11:12Z firing): #5018 (high-risk, waits on COBIx) makes the capture file each listed page that did not answer: pages_unanswered, a tally by access and status, and the first 100 addresses. No capture ran and nothing was spent. Monday Dec 21's rotation captures College of San Mateo once #5018 is on main; its preview then names the 36, and 41970, 42023 and 42137 are read or each takes a recorded reason."
     },
     {
       "area": "programs",
