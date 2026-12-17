@@ -147,6 +147,14 @@ block("(5) the proxy's error", function () {
     check("(5) a failed status rejects with the proxy's own message", e.message === "overloaded");
   });
 });
+block("(5) the proxy's key refused", function () {
+  // S824 (2026-12-16): a teammate's custom report on College Activity read "Error: invalid x-api-key", Anthropic's own
+  // words for the proxy's key, which no one at the page can fix.
+  const { W } = load({ proxy: "https://proxy.example/", fetch: function () { return response(401, { type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }); } });
+  return W.draft("p").then(function () { check("(5) a refused key rejects", false); }, function (e) {
+    check("(5) ⭐ a refused proxy key says in plain words that the MAP team must replace it", /key was refused/.test(e.message) && /MAP team/.test(e.message) && !/x-api-key/.test(e.message), e.message);
+  });
+});
 block("(5) a status without JSON", function () {
   const { W } = load({ proxy: "https://proxy.example/", fetch: function () { return response(502, "<html>bad gateway</html>"); } });
   return W.draft("p").then(function () { check("(5) a bodyless failure rejects", false); }, function (e) {
