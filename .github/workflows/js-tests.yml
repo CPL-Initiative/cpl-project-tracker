@@ -2045,6 +2045,11 @@ jobs:
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
+      # D5 and D6 (Sam, 2026-12-16): a Common CR recommends its range when at least half its articulations differ,
+      # and a topic under several common subjects reads "check" at 65 with its candidates.
+      - name: Common CR recommended units and common subject guard (D5, D6)
+        if: matrix.shard == 3
+        run: python3 tests/cr_units_subjects_test.py
       # Dash source fix 2 (Sam, 2026-12-06): Credit Distribution and Student Aggregated Values stored by name,
       # the JST-everywhere student count, default credit only where a college is set up, the College Activity
       # chip's hold, and a loader that logs and skips instead of failing the MAP load.
