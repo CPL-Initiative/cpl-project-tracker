@@ -1,7 +1,7 @@
 ---
 title: "My College (college action page) / MAP-team queue — lane state"
 created: 2026-08-28
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -10,6 +10,9 @@ related:
 ---
 
 # My College (college action page) / MAP-team queue
+
+**LIVE (#4968, S825, Dec 17; asked in session):** every adopt-now (P1) and check-the-fit (P3) occupation on My College
+carries the same Request Adopt chip as CPL Pathways (`adopt_panel.js`); guarded by `tests/my_college_adopt_chip.test.js`.
 
 > **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
 > consolidation). This is **always-current lane state, not an archive** —

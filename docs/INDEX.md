@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 122 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 774 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1710** | |
+| Session handoffs | 775 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1711** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-17 (S825 SkyAvocet, Sam's session, light checkpoint): #4965 (star doors function), #4966 (stars four and five, two star tables), #4967 (Custom Report refresh: region and ASCCC pickers, Clear all, adopt opportunities, Library copy), #4968 (Adopt chips on My College), #4969 (report names a source that did not load), all merged; lanes `map-custom-reports`, `my-college-action-page`; lessons *S825*; handoff `session_826_handoff.md`.
 - 2026-12-16 (S823 SkyGodwit, Sam's session, full checkpoint at WARN): #4949 (Interconnectivity card, Connect rulings 1 and 4), #4952 (College Activity: Applied Rate, Next step, Goal 2 default credit), #4953 (one issuer for Inc with or without its period); open: #4950, #4951, #4955 (four issuer receipts), #4956 (nightly issuer link check), #4957 (goal stars); Sam's five-star ruling; lanes `map-custom-reports`, `commons` and `cer-procedures` (the last two compacted to `roadmap_archive_10`); folds in S822's unmerged #4936; handoff `session_824_handoff.md`.
 - 2026-12-16 (S822 SkyDunlin, Sam's session, full checkpoint at WARN): #4939 (four MAP website stories as Drafts, and a compare tool), #4942 (the card-format test fixture), #4943 (the default military credit by MAP's own titles), #4937 (the Priority List in the Commons order of operations); open: #4940 (story photos shown whole, logos sized by a box), #4945 (receipt for Sam's batch-1 discipline rulings, 44 live curation rows, PHIL M1095 included), drafts #4946 and #4947 (Veteran Sprint Goal 2, College Activity standing); Sam's Connect rulings carried, not started; lanes `my-cpl-stories`, `commons` (compacted), `map-custom-reports`, `discipline-crosslist`, `program-requirements-harvest`; lessons *S822*; `sam_rulings` three rows; handoff `session_823_handoff.md`.
 - 2026-12-16 (S821 SkyPhalarope, Sam's session, full checkpoint at WARN): #4931 (a pair apply that empties a canonical retires it at the source), #4932 (the D7 count computed); open: #4933 (College Activity table), #4934 (`default_credit_detail` migration), #4935 (hunt rows add-or-fold), #4930 (hunt list); the Priority List order of operations in flight. Lanes `commons` and `program-requirements-harvest` compacted under 20 KB; handoff `session_822_handoff.md`.
