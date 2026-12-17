@@ -1,7 +1,7 @@
 {
   "_status": "PREVIEW — members carry College + CourseControlNumber (the re-key fix).",
   "_generated_at": "2026-05-22",
-  "count": 15537,
+  "count": 15539,
   "member_courses_total": 63852,
   "memberships": {
     "POLS M1007": [
@@ -41398,15 +41398,6 @@
     ],
     "ARCH M1107": [
       {
-        "college": "American River College",
-        "control_number": "CCC000646806",
-        "subject": "CARPT",
-        "course_number": "224",
-        "units": 1.5,
-        "credit_status": "Credit",
-        "top_code": "0952.10: Carpentry"
-      },
-      {
         "college": "Bakersfield College",
         "control_number": "CCC000241668",
         "subject": "ARCH",
@@ -41423,33 +41414,6 @@
         "units": 4.0,
         "credit_status": "Credit",
         "top_code": "0201.00: Architecture and Architectural Technology"
-      },
-      {
-        "college": "Cosumnes River College",
-        "control_number": "CCC000340758",
-        "subject": "CMT",
-        "course_number": "310",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0957.00: Civil and Construction Management Technology"
-      },
-      {
-        "college": "Cuesta College",
-        "control_number": "CCC000295376",
-        "subject": "CTCH",
-        "course_number": "250",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0952.00: Construction Crafts Technology"
-      },
-      {
-        "college": "Diablo Valley College",
-        "control_number": "CCC000165768",
-        "subject": "CONST",
-        "course_number": "144",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0957.00: Civil and Construction Management Technology"
       },
       {
         "college": "East Los Angeles College",
@@ -41497,15 +41461,6 @@
         "top_code": "0201.00: Architecture and Architectural Technology"
       },
       {
-        "college": "Norco College",
-        "control_number": "CCC000519569",
-        "subject": "CON",
-        "course_number": "61",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0952.00: Construction Crafts Technology"
-      },
-      {
         "college": "San Diego Mesa College",
         "control_number": "CCC000043836",
         "subject": "ARCH",
@@ -41522,15 +41477,6 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0201.00: Architecture and Architectural Technology"
-      },
-      {
-        "college": "Victor Valley College",
-        "control_number": "CCC000290754",
-        "subject": "CT",
-        "course_number": "106",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0952.00: Construction Crafts Technology"
       }
     ],
     "ARCH M1138": [
@@ -605744,6 +605690,64 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0699.00: Other Media and Communications"
+      }
+    ],
+    "CNST M1107": [
+      {
+        "college": "Cosumnes River College",
+        "control_number": "CCC000340758",
+        "subject": "CMT",
+        "course_number": "310",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0957.00: Civil and Construction Management Technology"
+      },
+      {
+        "college": "Cuesta College",
+        "control_number": "CCC000295376",
+        "subject": "CTCH",
+        "course_number": "250",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0952.00: Construction Crafts Technology"
+      },
+      {
+        "college": "Diablo Valley College",
+        "control_number": "CCC000165768",
+        "subject": "CONST",
+        "course_number": "144",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0957.00: Civil and Construction Management Technology"
+      },
+      {
+        "college": "Norco College",
+        "control_number": "CCC000519569",
+        "subject": "CON",
+        "course_number": "61",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0952.00: Construction Crafts Technology"
+      },
+      {
+        "college": "Victor Valley College",
+        "control_number": "CCC000290754",
+        "subject": "CT",
+        "course_number": "106",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0952.00: Construction Crafts Technology"
+      }
+    ],
+    "CARP M1107": [
+      {
+        "college": "American River College",
+        "control_number": "CCC000646806",
+        "subject": "CARPT",
+        "course_number": "224",
+        "units": 1.5,
+        "credit_status": "Credit",
+        "top_code": "0952.10: Carpentry"
       }
     ]
   },

@@ -4029,7 +4029,17 @@
        "courses": 1,
        "outline_districts": 1
       }
-     ]
+     ],
+     "approved_split": {
+      "at": "2026-12-17",
+      "by_role": "project lead",
+      "primary_discipline": "Architecture",
+      "into": [
+       "ARCH M1107 (9 Architecture courses)",
+       "CNST M1107 (5 Construction Technology courses, reused stub)",
+       "CARP M1107 (1 apprenticeship course, new)"
+      ]
+     }
     }
    ]
   },

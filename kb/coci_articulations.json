@@ -40722,31 +40722,25 @@
       "title": "Materials of Construction",
       "discipline": "Architecture",
       "confidence": 0.72,
-      "subject_spread": 8,
-      "over_merged": true,
+      "subject_spread": 2,
+      "over_merged": false,
       "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
-      "top_code_mixed": true,
+      "top_code_mixed": false,
       "noncredit_category_mixed": false,
       "colleges_offering": [
-        "American River College",
         "Bakersfield College",
         "College of the Desert",
-        "Cosumnes River College",
-        "Cuesta College",
-        "Diablo Valley College",
         "East Los Angeles College",
         "Fresno City College",
         "Los Angeles Harbor College",
         "Los Angeles Pierce College",
         "Los Angeles Trade Technical College",
-        "Norco College",
         "San Diego Mesa College",
-        "San Joaquin Delta College",
-        "Victor Valley College"
+        "San Joaquin Delta College"
       ],
-      "colleges_offering_count": 15,
+      "colleges_offering_count": 9,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
     "ARCH M1139": {
@@ -54487,6 +54481,44 @@
       ],
       "colleges_offering_count": 6,
       "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
+    },
+    "CNST M1107": {
+      "identity_system": "M-ID",
+      "title": "Materials of Construction",
+      "discipline": "Architecture",
+      "confidence": 0.72,
+      "subject_spread": 5,
+      "over_merged": false,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": true,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "Cosumnes River College",
+        "Cuesta College",
+        "Diablo Valley College",
+        "Norco College",
+        "Victor Valley College"
+      ],
+      "colleges_offering_count": 5
+    },
+    "CARP M1107": {
+      "identity_system": "M-ID",
+      "title": "Materials of Construction",
+      "discipline": "Architecture",
+      "confidence": 0.72,
+      "subject_spread": 1,
+      "over_merged": false,
+      "is_singleton": true,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": false,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "American River College"
+      ],
+      "colleges_offering_count": 1
     }
   },
   "articulations": [
@@ -80133,9 +80165,9 @@
       "_remint_from": "M-ID ARCH 246"
     },
     {
-      "course_id": "ARCH M1107",
+      "course_id": "CARP M1107",
       "identity_system": "M-ID",
-      "over_merged": true,
+      "over_merged": false,
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
       "exhibit_title": "Carpenter’s Training Center CTCNC CARP 860",
@@ -245269,5 +245301,72 @@
       "orphans_dropped": 0
     }
   ],
-  "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)"
+  "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)",
+  "_content_split_applied": [
+    {
+      "at": "2026-12-17",
+      "ruling": "Sam, 2026-12-17: three-way split of ARCH M1107, Materials of Construction. Primary discipline Architecture on ARCH M1107, CNST M1107 and CARP M1107 so Skyview keeps them on the Architecture island. Live kb_curation rows were already written and are not touched here.",
+      "primary_discipline": "Architecture",
+      "parts": [
+        {
+          "mid": "ARCH M1107",
+          "keeps_id": true,
+          "colleges": 9,
+          "cross_listed_disciplines": "Construction Technology, Carpentry",
+          "controls": [
+            "CCC000241668",
+            "CCC000303372",
+            "CCC000631905",
+            "CCC000174650",
+            "CCC000618729",
+            "CCC000608443",
+            "CCC000271943",
+            "CCC000043836",
+            "CCC000352173"
+          ]
+        },
+        {
+          "mid": "CNST M1107",
+          "reuses": "empty retired stub",
+          "colleges": 5,
+          "cross_listed_disciplines": "Construction Technology",
+          "controls": [
+            "CCC000340758",
+            "CCC000295376",
+            "CCC000165768",
+            "CCC000519569",
+            "CCC000290754"
+          ]
+        },
+        {
+          "mid": "CARP M1107",
+          "new": true,
+          "colleges": 1,
+          "cross_listed_disciplines": "Carpentry",
+          "controls": [
+            "CCC000646806"
+          ],
+          "course": "American River College CARPT 224"
+        }
+      ],
+      "top_code_mixed": {
+        "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships.",
+        "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
+        "CARP M1107": "false: 0952.10 only."
+      },
+      "outside_the_minted_membership": [
+        {
+          "college": "MiraCosta College",
+          "control": "CCC000346895",
+          "course": "DESN 105"
+        },
+        {
+          "college": "Los Angeles Trade Technical College",
+          "control": "CCC000027703",
+          "course": "CRPNTRY 117"
+        }
+      ],
+      "articulation_repointed": "MAPICA-CTCC10-1-001 (Carpenter's Training Center CTCNC CARP 860) names American River CARPT 224, so its course_id moved from ARCH M1107 to CARP M1107."
+    }
+  ]
 }

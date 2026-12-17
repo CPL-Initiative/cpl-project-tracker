@@ -1065,7 +1065,17 @@
     "reach": 0,
     "eligible": 17,
     "confidence": 23.8,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "at": "2026-12-17",
+     "by_role": "project lead",
+     "primary_discipline": "Architecture",
+     "into": [
+      "ARCH M1107 (9 Architecture courses)",
+      "CNST M1107 (5 Construction Technology courses, reused stub)",
+      "CARP M1107 (1 apprenticeship course, new)"
+     ]
+    }
    }
   ],
   [
