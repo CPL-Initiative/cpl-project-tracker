@@ -38,15 +38,7 @@ carries the same Request Adopt chip as CPL Pathways (`adopt_panel.js`); guarded 
 
 ✅ **The combined tab is CPL Pathways (Sam, Open Asks Sheet 111 card 1, 2026-10-21).** My College is off the menu since S448 and still opens at `#college-briefing`. Open: Sierra Training's *Try it in: My College* still targets the tab (cpl_chat.js delivers only into a dock inside `#tab-college-briefing`); retarget it to CPL Pathways' section if Sam wants.
 
-✅ **The college visual in the new format (Sam, 2026-11-06: *"1,2 Yes"*, then *"port it to the generator"*).** Fable advised;
-mockup https://claude.ai/artifact/ESN3ZD6pk64ARJtj4kfty7. `library/cpl-opportunity/` is the library look: five figure cards
-(each opens its courses) over one course List (`college_cpl_workbook.js` `courseRows`: a course leads with Could adopt,
-Has an exhibit, Peers credit it or None found; the first two filters each take every course that has one), a side panel
-per course (Request Adopt on its best match, every match with its MAP chips, its exhibits, why, next step) and a Programs
-view; each Could adopt row carries Request Adopt. The address carries view, status, priority, finder and open course
-(`pageState`/`pageQuery`). Exhibit lines whose course COCI lacks get their own row (Cerritos: 5 IWAP/ELAP). Print hides the
-panel; the Extract stays the whole record. Guards: `tests/college_cpl_workbook.test.js` §10; axe on the rendered Cerritos
-page passed light, dark, 390px (the a11y target still measures only the empty picker).
+**Moved (S825):** 1 settled paragraph(s), verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/my-college-action-page.md (S825 checkpoint)*.
 
 ✅ **CPL Pathways in the new format (Sam, 2026-11-06: his call 2; then *"Require college first"*).** Mockup
 https://claude.ai/artifact/R3knxBm8aG9D3FMryD377y (Cerritos, real rows). The College select comes first (*Choose a

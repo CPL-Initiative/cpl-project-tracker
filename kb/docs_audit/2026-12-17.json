@@ -11,8 +11,8 @@
   },
   "summary": {
     "files": 1730,
-    "bytes": 20681092,
-    "over_budget": 7,
+    "bytes": 20681648,
+    "over_budget": 5,
     "handoff_max": 826,
     "always_loaded_files": 1,
     "always_loaded_bytes": 62218,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 187,
-        "bytes": 7402588,
+        "bytes": 7405323,
         "over": 2
       },
       "index": {
@@ -46,8 +46,8 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 589624,
-        "over": 2
+        "bytes": 587445,
+        "over": 0
       },
       "handoff": {
         "files": 775,
@@ -56,12 +56,12 @@
       }
     },
     "by_rule": {
-      "oversized_doc": 7,
+      "oversized_doc": 5,
       "vault_heavy_path": 118
     },
     "vault": {
       "files": 35012,
-      "bytes": 2007728651,
+      "bytes": 2007729207,
       "heavy_bytes": 1398619867,
       "heavy_share": 0.697,
       "ignore_filters": [
@@ -225,32 +225,6 @@
       },
       "message": "491,867 B is 3.3× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
-        "bytes": 21239,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 1239,
-        "ratio": 1.06
-      },
-      "message": "21,239 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/map-custom-reports.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
-        "bytes": 20155,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 155,
-        "ratio": 1.01
-      },
-      "message": "20,155 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/my-college-action-page.md"
     },
     {
       "rule": "oversized_doc",
