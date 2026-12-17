@@ -97,8 +97,15 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   check("(O5) ⭐ Disciplines to confirm is job 1 and Next big move: the second mapped remint follows it",
     sam[0] && sam[0].id === "confirm" && sam[0].name === "Disciplines to confirm" && sam[1] && sam[1].id === "remint" && /^Next big move: the second mapped remint$/.test(sam[1].name), sam.slice(0, 3).map((x) => x.id));
   check("(O5) they lead because the Disciplines gate is unmet, upstream of the Courses gate", G.subjects.met === false && sam[0].order.tier === "gate" && sam[0].order.stage === 2 && sam[1].order.stage === 3);
-  check("(O5) the hopper closes Sam's list: Sources COBI cannot read and the systems behind sign-ins", sam.filter((x) => x.order.hopper).map((x) => x.id).sort().join() === "hunts,signin"
-    && sam.slice(-2).every((x) => x.order.hopper), sam.map((x) => x.id + ":" + x.order.tier));
+  // The sign-in job sits on Sam's list only while a college behind a sign-in has no ruling of his. On 2026-12-17 the
+  // census read Berkeley City and Victor Valley public (#5010), the one college left (Pasadena City) carried his
+  // Dec 7 ruling, the job moved to COBI's list, and this check, which named "hunts,signin" outright, turned main red.
+  const signin = items.filter((x) => x.id === "signin")[0];
+  const samHopper = sam.filter((x) => x.order.hopper).map((x) => x.id).sort();
+  check("(O5) the hopper closes Sam's list: Sources COBI cannot read, and the systems behind sign-ins while one waits on his ruling",
+    samHopper.join() === (signin && signin.list === "sam" ? "hunts,signin" : "hunts")
+    && sam.slice(-samHopper.length).every((x) => x.order.hopper), sam.map((x) => x.id + ":" + x.order.tier));
+  check("(O5) the sign-in job is a hopper item on whichever list holds it", !signin || signin.order.hopper === true, signin && [signin.list, signin.order.tier]);
 
   /* ── (O6) faults fail loudly ── */
   const bad = (f) => { const g = clone(GOALS); f(g.cards); return g; };
