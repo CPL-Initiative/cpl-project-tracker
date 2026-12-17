@@ -18332,8 +18332,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 783,
+   "count": 784,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 836,
+     "path": "docs/session_836_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-836"
+     ],
+     "title": "Session 836 handoff (from SkyMerlin, S835, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-17",
      "governs": [],
@@ -31011,5 +31025,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1719
+ "total": 1720
 }
