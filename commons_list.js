@@ -1173,7 +1173,9 @@
     /* The panel's shared parts (the hook's h): what every List's panel draws the same way. */
     /* A panel table's column grip: drag the header's right edge, or focus it and use the arrow keys. */
     function pnGrip(id, i, name, WD) {
-      var g = el("span", { cls: P + "pn-grip", role: "separator", "aria-orientation": "vertical", tabindex: "0", "aria-label": "Resize the " + name + " column" });
+      // A focusable separator is a widget and must say its value (axe aria-required-attr; the List's own grips do).
+      var g = el("span", { cls: P + "pn-grip", role: "separator", "aria-orientation": "vertical", tabindex: "0", "aria-label": "Resize the " + name + " column",
+        "aria-valuemin": "48", "aria-valuemax": "1200", "aria-valuenow": String(WD[i] || 120) });
       function set(px) { WD[i] = Math.max(48, Math.round(px)); redrawList(); var n = document.querySelectorAll("#" + P + "pn-" + id + " ." + P + "pn-grip")[i]; if (n) n.focus(); }
       g.addEventListener("keydown", function (e) {
         var th = g.parentNode, w = WD[i] || (th && th.getBoundingClientRect().width) || 120;
