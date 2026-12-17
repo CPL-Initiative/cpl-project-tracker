@@ -334,7 +334,7 @@
    "course|#coci-lookup/list/nodesc|blank descriptions": 537,
    "exhibit|#exhibits/list/nosubj|credentials with no Common SUBJ (# exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist": 20,
    "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2640,
-   "requirements|#program-requirements/list/unread|active programs with no record yet": 1823
+   "requirements|#program-requirements/list/unread|active programs with no record yet": 1818
   }
  },
  "outcomes": {
@@ -2185,8 +2185,8 @@
   },
   "2026-12-17": {
    "course": [
-    9254,
-    15885,
+    9259,
+    15886,
     null
    ],
    "cr": [
@@ -2200,7 +2200,7 @@
     null
    ],
    "requirements": [
-    15819,
+    15824,
     20282,
     null
    ],

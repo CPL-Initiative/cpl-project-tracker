@@ -8,27 +8,27 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 57429,
-  "pa": 49645,
-  "ppa": 124,
-  "p2": 5424,
-  "p3": 20849,
+  "pe": 57435,
+  "pa": 49648,
+  "ppa": 125,
+  "p2": 5431,
+  "p3": 20886,
   "pp": 5,
-  "ppe": 136,
-  "pac": 9217,
+  "ppe": 137,
+  "pac": 9218,
   "ptc": 8475,
-  "pe_u": 1774804.75,
-  "pa_u": 282465.7,
-  "ppa_u": 766.5,
-  "ppe_u": 7444.5,
-  "pac_u": 71354.7,
+  "pe_u": 1774962.25,
+  "pa_u": 282484.7,
+  "ppa_u": 789.5,
+  "ppe_u": 7575.5,
+  "pac_u": 71359.7,
   "ptc_u": 64586.95,
-  "p3_u": 118659.15,
+  "p3_u": 118835.15,
   "pp_u": 64.0,
   "nc_exh": 547,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 16,
+  "nc_transition": 17,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -131,13 +131,13 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Bakersfield": {
-   "pe": 668,
-   "pe_u": 28628.5,
-   "pa": 658,
-   "pa_u": 9285.5,
+   "pe": 670,
+   "pe_u": 28709.0,
+   "pa": 660,
+   "pa_u": 9297.5,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 72.0,
+   "ppa_u": 95.0,
    "p2": 77,
    "p3": 79,
    "p3_u": 1358.5,
@@ -145,9 +145,9 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 208.0,
-   "pac": 244,
-   "pac_u": 3282.5,
+   "ppe_u": 339.0,
+   "pac": 245,
+   "pac_u": 3287.5,
    "ptc": 79,
    "ptc_u": 1358.5,
    "nc_exh": 13,
@@ -867,7 +867,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 0,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Foothill": {
@@ -1167,16 +1167,16 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "LA Pierce": {
-   "pe": 2719,
-   "pe_u": 45629.0,
-   "pa": 442,
-   "pa_u": 1837.0,
+   "pe": 2721,
+   "pe_u": 45776.0,
+   "pa": 443,
+   "pa_u": 1839.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 9.0,
-   "p2": 26,
-   "p3": 286,
-   "p3_u": 1211.0,
+   "p2": 32,
+   "p3": 305,
+   "p3_u": 1292.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -1457,7 +1457,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Merced": {
    "pe": 3345,
-   "pe_u": 29747.5,
+   "pe_u": 29619.5,
    "pa": 1966,
    "pa_u": 10056.0,
    "ppa": null,
@@ -1644,16 +1644,16 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Moreno Valley": {
-   "pe": 2596,
-   "pe_u": 57237.0,
-   "pa": 2270,
-   "pa_u": 13916.0,
+   "pe": 2597,
+   "pe_u": 57240.0,
+   "pa": 2271,
+   "pa_u": 13919.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 58.5,
    "p2": 533,
-   "p3": 2195,
-   "p3_u": 13205.5,
+   "p3": 2196,
+   "p3_u": 13208.5,
    "pp": null,
    "pp_suppressed": true,
    "pp_u": 38.5,
@@ -1998,13 +1998,13 @@ window.CPL_FUNDING_PERF = {
   "Riverside": {
    "pe": 1160,
    "pe_u": 50666.0,
-   "pa": 1137,
-   "pa_u": 5890.0,
+   "pa": 1135,
+   "pa_u": 5887.0,
    "ppa": 0,
    "ppa_u": 0.0,
-   "p2": 22,
-   "p3": 958,
-   "p3_u": 4721.0,
+   "p2": 23,
+   "p3": 975,
+   "p3_u": 4813.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -2607,10 +2607,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Ventura": {
-   "pe": 203,
-   "pe_u": 11913.0,
-   "pa": 203,
-   "pa_u": 1036.0,
+   "pe": 204,
+   "pe_u": 11968.0,
+   "pa": 204,
+   "pa_u": 1041.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -2908,8 +2908,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 615,
-    "pa": 609,
+    "pe": 617,
+    "pa": 611,
     "p3": 52
    }
   },
@@ -3518,9 +3518,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 216,
-    "pa": 177,
-    "p3": 21
+    "pe": 218,
+    "pa": 178,
+    "p3": 40
    },
    "Standardized Assessment": {
     "pe": 2238,
@@ -3906,9 +3906,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Industry Certification": {
-    "pe": 152,
-    "pa": 151,
-    "p3": 137
+    "pe": 153,
+    "pa": 152,
+    "p3": 138
    },
    "Industry Certification | Military": {
     "pe": 17,
@@ -4186,8 +4186,8 @@ window.CPL_FUNDING_PERF = {
    },
    "Military": {
     "pe": 1136,
-    "pa": 1113,
-    "p3": 934
+    "pa": 1111,
+    "p3": 951
    }
   },
   "Sacramento City": {
@@ -4618,8 +4618,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Ventura": {
    "Military": {
-    "pe": 203,
-    "pa": 203,
+    "pe": 204,
+    "pa": 204,
     "p3": 0
    }
   },
@@ -4817,9 +4817,9 @@ window.CPL_FUNDING_PERF = {
    "p3": 1189
   },
   "Industry Certification": {
-   "pe": 1543,
-   "pa": 1517,
-   "p3": 1280
+   "pe": 1544,
+   "pa": 1518,
+   "p3": 1281
   },
   "Industry Certification | Military": {
    "pe": 68,
@@ -4872,9 +4872,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33881,
-   "pa": 30114,
-   "p3": 2787
+   "pe": 33886,
+   "pa": 30116,
+   "p3": 2823
   },
   "Military | Other": {
    "pe": null,
@@ -4929,18 +4929,18 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1774804.75,
-   "pa_u": 282465.7,
-   "p3_u": 118659.15
+   "pe_u": 1774962.25,
+   "pa_u": 282484.7,
+   "p3_u": 118835.15
   },
   "map": {
-   "pe_u": 1782249.25,
-   "pa_u": 283232.2,
-   "p3_u": 118723.15
+   "pe_u": 1782537.75,
+   "pa_u": 283274.2,
+   "p3_u": 118899.15
   },
   "ratio": {
-   "pe_u": 1.0042,
-   "pa_u": 1.0027,
+   "pe_u": 1.0043,
+   "pa_u": 1.0028,
    "p3_u": 1.0005
   }
  },
@@ -4954,8 +4954,8 @@ window.CPL_FUNDING_PERF = {
   "San Diego Miramar": true,
   "Bakersfield": true,
   "Norco College": true,
-  "Cabrillo": true,
   "Merced": true,
+  "Cabrillo": true,
   "West LA": true,
   "Riverside": true,
   "Long Beach": true,
@@ -5057,8 +5057,8 @@ window.CPL_FUNDING_PERF = {
   "Imperial": false,
   "Marin": false,
   "Folsom Lake": false,
-  "Palomar": false,
   "Cosumnes River": false,
+  "Palomar": false,
   "Lake Tahoe": false
  },
  "vet_star_as_of": "2026-12-17",
@@ -5102,23 +5102,23 @@ window.CPL_FUNDING_PERF = {
   },
   "Bakersfield": {
    "vets": 431,
-   "jst": 633,
-   "pct": 1.4687
+   "jst": 636,
+   "pct": 1.4756
   },
   "Norco College": {
    "vets": 686,
    "jst": 595,
    "pct": 0.8673
   },
-  "Cabrillo": {
-   "vets": 93,
-   "jst": 190,
-   "pct": 2.043
-  },
   "Merced": {
    "vets": 231,
    "jst": 277,
    "pct": 1.1991
+  },
+  "Cabrillo": {
+   "vets": 93,
+   "jst": 190,
+   "pct": 2.043
   },
   "West LA": {
    "vets": 147,
@@ -5257,8 +5257,8 @@ window.CPL_FUNDING_PERF = {
   },
   "LA Pierce": {
    "vets": 286,
-   "jst": 219,
-   "pct": 0.7657
+   "jst": 221,
+   "pct": 0.7727
   },
   "LA Trade": {
    "vets": 310,
@@ -5302,8 +5302,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Ventura": {
    "vets": 238,
-   "jst": 203,
-   "pct": 0.8529
+   "jst": 204,
+   "pct": 0.8571
   },
   "Victor Valley": {
    "vets": 74,
@@ -5624,13 +5624,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Cosumnes River": {
+   "vets": 138,
    "jst": 0,
    "pct": 0.0
   },
-  "Cosumnes River": {
-   "vets": 138,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   },
