@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-17T01:12:49Z",
- "head": "7978d03962acb84d375f7d2131ce2b551c9a262c",
+ "generated_at": "2026-12-17T03:13:04Z",
+ "head": "528bad61d224134706c34ffe5c7e12c3fcb5fb3b",
  "items": [
   {
    "id": "confirm",
@@ -3232,7 +3232,7 @@
   },
   {
    "card": "courses",
-   "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range, CIP and skills, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+   "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
    "lines": [
     {
      "label": "Cards that score ready",
@@ -3293,12 +3293,6 @@
      "met": false
     },
     {
-     "label": "Skills",
-     "metric": null,
-     "value": "not measured yet",
-     "met": false
-    },
-    {
      "label": "Credit, noncredit-enhanced or noncredit",
      "metric": null,
      "value": "not measured yet",
@@ -3314,7 +3308,6 @@
     "Objectives",
     "Units or unit range",
     "CIP",
-    "Skills",
     "Credit, noncredit-enhanced or noncredit"
    ],
    "jobs": [
