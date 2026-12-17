@@ -30,7 +30,7 @@
   "map_landing_contacts_has": "map_college_id, slug, college, contact_title"
  },
  "apply": {
-  "status": "NOT APPLIED. kb/migrations/.apply is not pointed at this file: another S819 migration holds the pointer.",
+  "status": "POINTER SET (S833, 2026-12-17): kb/migrations/.apply names this file; supabase-migrate.yml applies it from main after the pointer PR merges. The pointer was free (subjects_dec16_rulings applied 04:16Z, run 49974080258). S833's live read at 17:50Z showed the function's eight columns, so it was not yet applied.",
   "step": "after this PR merges and the pointer is free, a one-line PR sets kb/migrations/.apply to file=kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql and name=s819_coordinator_summary_map_id; supabase-migrate.yml applies it from main",
   "merge_order": "safe either way: the page reads a row without map_college_id by name"
  },
