@@ -1543,7 +1543,7 @@
   function pairMatchOf(R) {
     var nums = ["map_pairs", "exact", "typographic", "differs", "ace_missing", "matched"];
     if (!R || nums.some(function (k) { return typeof R[k] !== "number" || R[k] < 0; }) || !R.map_pairs) return null;
-    if (R.matched !== R.exact + R.typographic) return null;
+    if (R.matched !== R.exact + R.typographic || R.matched + R.differs + R.ace_missing !== R.map_pairs) return null;
     var ms = Date.parse(R.measured_at || "");
     if (isNaN(ms)) return null;
     return { map_pairs: R.map_pairs, exact: R.exact, typographic: R.typographic, differs: R.differs, ace_missing: R.ace_missing,
