@@ -28,6 +28,9 @@ import sys
 import tempfile
 import traceback
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import exhibit_ai_checked as AIC  # noqa: E402
+
 SCHEMA = 1
 OUT = "kb/status/commons.json"
 # Sam, 2026-12-02 (3:31 AM PT, relayed by COBIx to S764): nothing waits without a visible reason, owner and recheck date.
@@ -214,6 +217,11 @@ def row_exhibit(root):
     stamped = [v for v in ut.values() if v.get("reviewed_at")]
     person = sum(1 for v in stamped if not is_cohort(v.get("reviewed_by")))
     cohort = len(stamped) - person
+    # Ruling D13 (Sam's Dec 16 Commons rulings): the nightly AI-checked stamp on May-classified titles counts as partial
+    # credit on this measure, at the one weight the course auditor reads; it stays inside `cohort` and `stamped`.
+    ai_checked = sum(1 for v in stamped if AIC.is_ai_checked(v))
+    ai_weight = AIC.ai_checked_weight()
+    credited = AIC.credited(len(stamped), ai_checked, ai_weight)
     creds = load_json(root, "kb/credentials.json")
     records = [r for lst in creds.values() for r in (lst if isinstance(lst, list) else [lst])]
     rec_stamped = sum(1 for r in records if r.get("reviewed_at"))
@@ -283,9 +291,10 @@ def row_exhibit(root):
         # conflicts keep the Review card, where Change to Proposed Title and Teach a rule live.
         "links": [{"href": tab + "/list", "text": "Open Exhibits"}],
         "status_file": "kb/status/exhibit.json" if exists(root, "kb/status/exhibit.json") else None,
-        "pair": [{"n": len(stamped), "of": universe,
-                  "words": "titles carry a review stamp%s; %s credentials, %s of %s records stamped"
-                           % (", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
+        "pair": [{"n": credited, "of": universe,
+                  "words": "titles carry a review stamp%s%s; %s credentials, %s of %s records stamped"
+                           % (" (%s AI-checked, each counted at %s)" % (fmt(ai_checked), ai_weight) if ai_checked else "",
+                              ", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
                               fmt(len(creds)), fmt(rec_stamped), fmt(len(records))), "open": tab + "/list"}],
         "tests": ["curator-stamped", "procedure-settled"],
         # An issue that reads zero has nothing in it and is left out; an unread one (null, its error) stays.
@@ -337,6 +346,7 @@ def row_exhibit(root):
         ],
         "machine": {"what": "the saving run and the fold", "at": max(stamps) if stamps else None, "every_hours": 24},
         "facts": {"titles": len(ut), "backlog": backlog, "stamped": len(stamped), "person": person, "cohort": cohort, "credentials": len(creds),
+                  "ai_checked": ai_checked, "ai_checked_weight": ai_weight, "credited": credited,
                   "confirmed": person,
                   "records": len(records), "records_stamped": rec_stamped, "saved_at": saved_at, "fold_at": fold_at,
                   "map_titles": (stats["n"] or {}).get("map_titles_in_current_dataset"),
