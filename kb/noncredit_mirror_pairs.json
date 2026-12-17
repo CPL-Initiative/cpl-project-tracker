@@ -7,8 +7,8 @@
  "inputs_sha256": {
   "kb/reference/coci_course_list.xlsx": "9739efab4c7e4175a084e6283abf742968ee645a1d3e115a9473fd8227123a8d",
   "kb/reference/cb_course_basic_fall2025.csv": "85ac0b7bf9f7322b1b71bd1674feb5e5e85a64f701617ce8eeb13bde0e713e2b",
-  "kb/coci_minted_memberships.json": "1d8cf8894cfbc903e9dc2247cc9b05f0cfb441c3bf9c3ed95976ecf2996e238e",
-  "kb/crnc_mirrors.json": "507dcddcb50ef52fd9d0b8fad8759a31a9d206fed9c7a31d450c7f28ec2696de"
+  "kb/coci_minted_memberships.json": "462d0d91cf50f767078e53f882417759b09c4064d48fa3c807fc4c2da39d389a",
+  "kb/crnc_mirrors.json": "f83d5e7f96f831a2334d940e3afcb71c9de64c2c545eaae503a8333581dc9fe5"
  },
  "courses_read": {
   "credit": 125298,
