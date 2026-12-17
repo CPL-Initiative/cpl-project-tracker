@@ -417,6 +417,59 @@
         m.count = GOALS.filter(g => m[g.key] === true).length;
         return m;
       }
+      // Stars four and five (Sam, 2026-12-16; S824-S825). Team only: they show on this table and its star table,
+      // never on My College or a public page. Each door's count comes from map_college_star_doors(), baked in as
+      // row.star_doors by excel_to_dashboard.py. A door is open at its cut score:
+      //   clep 20+ exams · license 3+ (journeyworker card or license) · nc_hs 5+ (noncredit, adult school or high
+      //   school) · ic 25+ (industry certifications) · appr 10+ (apprenticeship). AP and IB are left out.
+      // Star four: four of the five doors open. Star five: star four, plus credit transcribed through two or more
+      // doors and 100+ transcribed units. The license door is not measured yet: no curated license flag exists, so
+      // its count is shown and never decides a star. A star that would turn on it reads "not measured".
+      const DOORS = [
+        { key: 'clep', label: 'CLEP exams', bar: 20, unit: 'exams' },
+        { key: 'license', label: 'Journeyworker card or license', bar: 3, unit: 'credentials', unmeasured: true },
+        { key: 'nc_hs', label: 'Noncredit, adult school or high school', bar: 5, unit: 'exhibits' },
+        { key: 'ic', label: 'Industry certifications', bar: 25, unit: 'exhibits' },
+        { key: 'appr', label: 'Apprenticeship', bar: 10, unit: 'exhibits' }
+      ];
+      const STAR4_DOORS = 4, STAR5_TX_DOORS = 2, STAR5_UNITS = 100;
+      const hasStarDoors = Array.isArray(window.COLLEGE_ACTIVITY_DATA)
+        && window.COLLEGE_ACTIVITY_DATA.some(r => r && r.star_doors);
+      // { open: [door keys], unread: [door keys], txDoors: n, units: n, star4: bool|null, star5: bool|null }
+      function starDoors(row) {
+        const d = row.star_doors;
+        if (!hasStarDoors || !d) return null;
+        const open = [], unread = [];
+        DOORS.forEach(k => {
+          if (k.unmeasured) unread.push(k.key);
+          else if ((d[k.key] || 0) >= k.bar) open.push(k.key);
+        });
+        const tx = d.tx || {};
+        const txDoors = DOORS.filter(k => !k.unmeasured && (tx[k.key] || 0) > 0).length;
+        const units = d.tx_units || 0;
+        const star4 = open.length >= STAR4_DOORS ? true : (open.length + unread.length >= STAR4_DOORS ? null : false);
+        // No MAP student rows (no college_id; COBIx on #4966): the exhibit doors still decide star four, and star five
+        // has nothing to read, so it says so instead of "Not yet" over 0 units.
+        const noRecords = d.no_records === true;
+        const star5 = noRecords ? null : star4 === false ? false
+          : (star4 === true ? (txDoors >= STAR5_TX_DOORS && units >= STAR5_UNITS) : null);
+        return { open, unread, txDoors, units, star4, star5, noRecords };
+      }
+      // The college's stars out of five: the three goals, then four and five.
+      function starCount(row) {
+        const sd = starDoors(row);
+        return goalsMet(row).count + (sd && sd.star4 === true ? 1 : 0) + (sd && sd.star5 === true ? 1 : 0);
+      }
+      function starDoorWords(row) {
+        if (!hasStarDoors) return '';
+        const sd = starDoors(row);
+        if (!sd) return ' Stars four and five: no MAP student records for this college yet.';
+        const s4 = sd.star4 === true ? 'Star four met' : (sd.star4 === false ? 'Star four not yet' : 'Star four not measured');
+        const s5 = sd.noRecords ? 'star five: no MAP student records'
+          : (sd.star5 === true ? 'star five met' : (sd.star5 === false ? 'star five not yet' : 'star five not measured'));
+        return ' ' + s4 + ' (' + sd.open.length + ' of ' + DOORS.length + ' doors open; the license door is not measured yet); '
+          + s5 + (sd.noRecords ? '.' : ' (' + sd.txDoors + ' doors with credit transcribed, ' + Math.round(sd.units).toLocaleString() + ' units).');
+      }
       // The cell's words, for the hover and for a screen reader: what is met, what is not yet (with where the
       // college is now), and what has no reading.
       function goalWords(row) {
@@ -426,7 +479,8 @@
         const unread = GOALS.filter(g => m[g.key] == null).map(g => g.met);
         return m.count + ' of ' + GOALS.length + ' Veteran Sprint goals met' + (met.length ? ': ' + met.join('; ') : '') + '.'
           + (notYet.length ? ' Not yet: ' + notYet.join('; ') + '.' : '')
-          + (unread.length ? ' Not measured: ' + unread.join('; ') + '.' : '');
+          + (unread.length ? ' Not measured: ' + unread.join('; ') + '.' : '')
+          + starDoorWords(row);
       }
       const GOAL_STARS_HEAD = 'Veteran Sprint goals met, one star for each. ' + GOALS.map((g, i) => 'Goal ' + (i + 1) + ': ' + g.want + '.').join(' ');
       const GOAL_STARS_LEGEND = 'One star for each Veteran Sprint goal a college has met. ' + GOALS.map((g, i) => 'Goal ' + (i + 1) + ': ' + g.want + '.').join(' ')
@@ -435,7 +489,7 @@
       // One star mark per goal met, the column's own mark. The stars may wrap inside the cell, so three never
       // widen the table. With none met the cell is empty to the eye and still says so in words.
       function goalStarsCell(row) {
-        const n = goalsMet(row).count, words = escAttr(goalWords(row));
+        const n = starCount(row), words = escAttr(goalWords(row));
         const stars = Array(n).fill('<span aria-hidden="true">&#11088;</span>').join('');
         return '<td class="ca-goal-stars-cell" data-goals="' + n + '" title="' + words + '" style="padding:0.2rem 0.2rem;text-align:center;font-size:0.6rem;line-height:1.2;white-space:nowrap;">'
           + '<span class="ca-goal-stars" role="img" aria-label="' + words + '"' + (n ? '' : ' style="' + SR_ONLY + '"') + '>' + stars + '</span></td>';
@@ -693,8 +747,8 @@
               vb = defaultCreditRank(b);
             } else if (sortKey === 'vstar') {
               // The number of goals met; without JST data, the older star.
-              va = hasJst ? goalsMet(a).count : (isStar(a) ? 1 : 0);
-              vb = hasJst ? goalsMet(b).count : (isStar(b) ? 1 : 0);
+              va = hasJst ? starCount(a) : (isStar(a) ? 1 : 0);
+              vb = hasJst ? starCount(b) : (isStar(b) ? 1 : 0);
             } else if (disc && (sortKey === 'exhibits' || sortKey === 'credit_recs' || sortKey === 'disciplines')) {
               const aev = getExhibitVals(a), bev = getExhibitVals(b);
               va = sortKey === 'disciplines' ? aev.disciplines : aev[sortKey];
@@ -760,6 +814,14 @@
         const m = goalsMet(r), cd = creditDelivered(r), out = { 'Goals met': m.count };
         GOALS.forEach(g => { out[g.column] = m[g.key] === true ? 'Yes' : ''; });
         out['Credit delivered %'] = cd == null ? '' : Math.round(cd * 10) / 10;
+        if (hasStarDoors) {
+          const sd = starDoors(r), yn = v => (v === true ? 'Yes' : (v === false ? '' : 'Not measured'));
+          out['Stars'] = starCount(r);
+          out['Star 4 four doors'] = sd ? yn(sd.star4) : 'No MAP student records';
+          out['Star 5 credit through two doors'] = sd && !sd.noRecords ? yn(sd.star5) : 'No MAP student records';
+          out['Doors open'] = sd ? sd.open.length : '';
+          out['Transcribed units by door'] = sd && !sd.noRecords ? Math.round(sd.units) : '';
+        }
         return out;
       }
       function exportData(format) {
@@ -900,7 +962,9 @@
         const starHead = document.querySelector('#collegeActivityTable thead th[data-sort="vstar"]');
         if (starHead) { starHead.title = GOAL_STARS_HEAD; starHead.setAttribute('scope', 'col'); }
         const legend = document.getElementById('caStarLegend');
-        if (legend) legend.textContent = GOAL_STARS_LEGEND;
+        if (legend) legend.textContent = GOAL_STARS_LEGEND + (hasStarDoors
+          ? ' Star four: credit through four of five doors. Star five: star four plus credit transcribed through two doors. The tables below explain each star.'
+          : '');
       }
       if (!hasJst) {
         const vetsJstHeader = document.getElementById('caVetsJstHeader');
@@ -986,6 +1050,82 @@
           grip.addEventListener('click', (e) => e.stopPropagation());
           th.appendChild(grip);
         });
+      })();
+
+      // The star table (Sam, 2026-12-16: "a separate table to the cobi dash that explains the current star calcs
+      // and the college stars"). Two tables under the College Activity table: each star, what it takes, its cut
+      // score and how many colleges earn it today; then each college's stars. Every college statewide, not the
+      // filtered set, so the counts agree with the first table. Team only, like the column.
+      (function renderStarTables() {
+        if (!hasJst) return;
+        const table = document.getElementById('collegeActivityTable');
+        if (!table || document.getElementById('caStarTables')) return;
+        const all = (window.COLLEGE_ACTIVITY_DATA || []).filter(r => r && r.college);
+        const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        const th = 'padding:0.35rem 0.5rem;text-align:left;font-size:0.72rem;color:var(--text-strong);border-bottom:1px solid var(--border);';
+        const td = 'padding:0.3rem 0.5rem;font-size:0.72rem;color:var(--text-body);border-bottom:1px solid var(--border);vertical-align:top;';
+        const word = v => (v === true ? 'Met' : (v === false ? 'Not yet' : 'Not measured'));
+        const tally = pred => {
+          let met = 0, unread = 0;
+          all.forEach(r => { const v = pred(r); if (v === true) met++; else if (v == null) unread++; });
+          return { met, unread };
+        };
+        const m = r => goalsMet(r);
+        const sd = r => starDoors(r);
+        const doorList = DOORS.map(k => k.label.toLowerCase() + ' ' + k.bar + '+' + (k.unmeasured ? ' (not measured yet)' : '')).join('; ');
+        const STARS = [
+          { n: 1, name: 'Goal 1, JSTs uploaded', takes: 'JSTs uploaded to MAP for reported veterans', cut: GOAL_JST_BAR + '% of reported veterans', pred: r => m(r).jst },
+          { n: 2, name: 'Goal 2, course credit only', takes: 'Basic training earns course credit by default, with no area or elective credit in the mix', cut: 'Course credit only', pred: r => m(r).course },
+          { n: 3, name: 'Goal 3, credit delivered', takes: 'Units transcribed, out of the units MAP counts the college\'s students as eligible for', cut: GOAL_DELIVERED_BAR + '% of eligible units', pred: r => m(r).delivered },
+          { n: 4, name: 'Credit through four doors', takes: 'Credit offered through four of five doors: ' + doorList + '. AP and IB are left out.', cut: STAR4_DOORS + ' of ' + DOORS.length + ' doors', pred: r => (sd(r) ? sd(r).star4 : null) },
+          { n: 5, name: 'Credit delivered through two doors', takes: 'Star four, plus credit transcribed to students through two or more of the doors', cut: STAR5_TX_DOORS + '+ doors and ' + STAR5_UNITS + '+ units', pred: r => (sd(r) ? sd(r).star5 : null) }
+        ];
+        const sec = document.createElement('section');
+        sec.id = 'caStarTables';
+        sec.setAttribute('aria-labelledby', 'caStarTablesHead');
+        sec.style.cssText = 'margin-top:1.25rem;';
+        let h = '<h3 id="caStarTablesHead" style="font-size:0.95rem;color:var(--text-strong);margin:0 0 0.25rem;">How the stars are counted</h3>'
+          + '<p style="font-size:0.75rem;color:var(--text-muted);margin:0 0 0.5rem;max-width:var(--cpl-measure,none);">The MAP team sees these stars here only; colleges do not see them yet. '
+          + 'The first three stars are the Veteran Sprint goals. ' + all.length + ' colleges are counted.'
+          + (hasStarDoors ? '' : ' Stars four and five are not measured until the nightly run reads each college\'s doors.') + '</p>'
+          + '<div role="region" aria-label="How the stars are counted" tabindex="0" style="overflow-x:auto;">'
+          + '<table class="ca-star-rules" style="width:100%;border-collapse:collapse;table-layout:fixed;">'
+          + '<colgroup><col style="width:4rem"><col style="width:22%"><col><col style="width:16%"><col style="width:12%"></colgroup>'
+          + '<thead><tr><th scope="col" style="' + th + '">Star</th><th scope="col" style="' + th + '">Name</th><th scope="col" style="' + th + '">What it takes</th>'
+          + '<th scope="col" style="' + th + '">Cut score</th><th scope="col" style="' + th + '">Colleges today</th></tr></thead><tbody>';
+        STARS.forEach(st => {
+          const t = tally(st.pred);
+          const today = (st.n > 3 && !hasStarDoors) ? 'Not measured' : t.met.toLocaleString() + (t.unread ? ' (' + t.unread + ' not measured)' : '');
+          h += '<tr><td style="' + td + '">' + st.n + '</td><td style="' + td + '">' + esc(st.name) + '</td><td style="' + td + '">' + esc(st.takes) + '</td>'
+            + '<td style="' + td + '">' + esc(st.cut) + '</td><td class="ca-star-today" data-star="' + st.n + '" style="' + td + '">' + today + '</td></tr>';
+        });
+        h += '</tbody></table></div>';
+        const rows = all.slice().sort((a, b) => starCount(b) - starCount(a) || String(a.college).localeCompare(String(b.college)));
+        h += '<h3 style="font-size:0.95rem;color:var(--text-strong);margin:1rem 0 0.25rem;">Each college\'s stars</h3>'
+          + '<div role="region" aria-label="Each college\'s stars" tabindex="0" style="overflow:auto;max-height:28rem;">'
+          + '<table class="ca-star-colleges" style="width:100%;border-collapse:collapse;table-layout:fixed;">'
+          + '<colgroup><col style="width:26%"><col style="width:7%"><col><col><col><col><col><col style="width:9%"><col style="width:9%"></colgroup>'
+          + '<thead style="position:sticky;top:0;background:var(--surface-opaque);"><tr><th scope="col" style="' + th + '">College</th><th scope="col" style="' + th + '">Stars</th>'
+          + STARS.map(st => '<th scope="col" style="' + th + '" title="' + escAttr(st.name) + '">Star ' + st.n + '</th>').join('')
+          + '<th scope="col" style="' + th + '">Doors open</th><th scope="col" style="' + th + '">Units by door</th></tr></thead><tbody>';
+        rows.forEach(r => {
+          const d = hasStarDoors ? sd(r) : null;
+          const noRecords = hasStarDoors && !d;
+          h += '<tr><th scope="row" style="' + td + 'font-weight:600;">' + esc(r.college) + '</th><td style="' + td + '">' + starCount(r) + ' of 5</td>'
+            + STARS.map(st => {
+              const v = (st.n > 3 && noRecords) || (st.n === 5 && d && d.noRecords) ? 'No MAP student records' : word(st.pred(r));
+              const col = v === 'Met' ? 'var(--text-strong);font-weight:600' : 'var(--text-muted)';
+              return '<td style="' + td + 'color:' + col + ';">' + v + '</td>';
+            }).join('')
+            + '<td style="' + td + '">' + (d ? d.open.length + ' of ' + DOORS.length : '') + '</td>'
+            + '<td style="' + td + '">' + (d ? (d.noRecords ? 'No MAP student records' : Math.round(d.units).toLocaleString()) : '') + '</td></tr>';
+        });
+        h += '</tbody></table></div>';
+        sec.innerHTML = h;
+        // After the legend row under the table, so the table, its legend and then the star tables read in order.
+        const legendEl = document.getElementById('caStarLegend');
+        const host = (legendEl && legendEl.parentElement && legendEl.parentElement.contains(table) ? null : legendEl && legendEl.parentElement) || table.parentElement;
+        host.insertAdjacentElement('afterend', sec);
       })();
 
       applyFilters();

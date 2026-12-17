@@ -1,7 +1,7 @@
 ---
 title: "MAP Custom Reports (3 new) / ITPI automation — lane state"
 created: 2026-08-28
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -18,6 +18,18 @@ related:
 > here.
 
 **What this lane is:** Wire the three new MAP Custom Reports, load them, keep them fresh.
+
+**DECIDED (S825 SkyAvocet, 2026-12-17; session decisions, Sam's to revise; `cpl_memory` `proc-college-star-doors-s824`):**
+stars four and five read each college's doors from `map_college_star_doors()` (#4965, live). Star four: four of five doors
+open at the cut scores; star five: star four plus credit transcribed through two or more doors and 100+ units. The license
+door is counted but not measured (no curated license flag), so a star that turns on it reads *Not measured*; a college with
+no MAP student rows says so. Team only: the College Activity star column and two star tables under it (#4966). Live today:
+105 colleges read, 5 at star four, 8 not measured on the license door, 0 at star five.
+
+**DECIDED (S825, 2026-12-17, asked in session; `d-college-report-refresh-s825`):** the College Activity Custom Report picks a
+Strong Workforce region or ASCCC area in one choice and carries adopt-now occupations, recommended credentials and the
+Veteran Sprint stars (#4967); a Library copy hands the .docx to the Library's Start a New Document. My College carries the
+Adopt chip on P1/P3 occupations (#4968).
 
 ## Status
 

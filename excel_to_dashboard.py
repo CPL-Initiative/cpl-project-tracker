@@ -5004,6 +5004,65 @@ def _applied_rate_fields(r):
     return out
 
 
+# ── Stars four and five (Sam, 2026-12-16; S824) ──
+# map_college_star_doors() (kb/migrations/2026-12-17_s824_college_star_doors.sql) counts each college's five
+# doors and its transcribed units by door. Team only: the College Activity table. Soft: no key, no function yet or
+# any error gives None, and the page reads stars four and five as not measured.
+STAR_DOORS_RPC = "map_college_star_doors"
+
+
+def fetch_star_doors():
+    """{college key: row} from map_college_star_doors(), or None. STAR_DOORS_FILE (a JSON list) stands in for tests."""
+    path = os.environ.get("STAR_DOORS_FILE")
+    rows = None
+    if path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                rows = json.load(f)
+        except (OSError, ValueError) as e:
+            print(f"  star doors: {path} not read ({e})")
+            return None
+    else:
+        key = os.environ.get("SUPABASE_SERVICE_KEY")
+        if not key:
+            return None
+        base = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
+        req = urllib.request.Request(f"{base}/rest/v1/rpc/{STAR_DOORS_RPC}", data=b"{}", method="POST",
+                                     headers={"apikey": key, "Authorization": f"Bearer {key}",
+                                              "Accept": "application/json", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                rows = json.loads(r.read() or b"[]")
+        except Exception as e:
+            print(f"  star doors: {STAR_DOORS_RPC}() not read ({type(e).__name__}); stars four and five read not measured")
+            return None
+    out = {_college_key(r.get("college")): r for r in (rows or []) if isinstance(r, dict) and r.get("college")}
+    print(f"  star doors: {len(out)} colleges from {STAR_DOORS_RPC}()")
+    return out
+
+
+def _star_door_fields(r):
+    """The college's doors for stars four and five: {"star_doors": {...}}, or nothing when unread."""
+    if not r:
+        return {}
+
+    def n(k):
+        v = r.get(k)
+        try:
+            return round(float(v), 2) if v is not None else 0
+        except (TypeError, ValueError):
+            return 0
+    return {"star_doors": {
+        "clep": int(n("clep_exams")), "license": int(n("license_creds")), "nc_hs": int(n("nc_hs_exhibits")),
+        "ic": int(n("ic_exhibits")), "appr": int(n("appr_exhibits")),
+        "tx": {"clep": n("clep_tx"), "license": n("license_tx"), "nc_hs": n("nc_hs_tx"), "ic": n("ic_tx"), "appr": n("appr_tx")},
+        "tx_units": n("transcribed_units"),
+        # A college with no MAP student rows comes back with no college_id and 0 transcribed units (COBIx on #4966):
+        # its exhibit doors still read; star five and its units say "No MAP student records", never 0.
+        **({"no_records": True} if not r.get("college_id") else {}),
+    }}
+
+
 def _default_credit_fields(r):
     """The record's default-credit fields; none at all when the KPI hold applies."""
     if not r:
@@ -5173,7 +5232,7 @@ def basic_training_calc_note(g):
 
 def render_college_activity_card(live_data, last_activity=None, military_students=None,
                                  exhibit_tables=None, kpi_params=None, veteran_jst=None,
-                                 default_credit=None):
+                                 default_credit=None, star_doors=None):
     """Render the full-width College Activity card — rich single-table layout.
 
     Emits:
@@ -5298,6 +5357,7 @@ def render_college_activity_card(live_data, last_activity=None, military_student
             "jst_rate":           jst_rate,
             **_default_credit_fields(dc.get(_college_key(name))),
             **_applied_rate_fields(dc.get(_college_key(name))),
+            **_star_door_fields((star_doors or {}).get(_college_key(name))),
         }
 
     all_data = (
@@ -5305,6 +5365,11 @@ def render_college_activity_card(live_data, last_activity=None, military_student
         [_record(c, "Advancing") for c in advancing] +
         [_record(c, "Inactive")  for c in inactive]
     )
+    # A College Activity name with no star-doors row is printed, so a name mismatch is seen, not silent (COBIx, #4966).
+    if star_doors:
+        _sd_missing = sorted(r["college"] for r in all_data if _college_key(r["college"]) not in star_doors)
+        if _sd_missing:
+            print(f"  star doors: {len(_sd_missing)} College Activity colleges have no row: {'; '.join(_sd_missing)}")
 
     html = template.replace("__AS_OF_DATE__", scraped_at)
 
@@ -14863,6 +14928,7 @@ def main():
         kpi_params=kpi_params,
         veteran_jst=veteran_jst,
         default_credit=default_credit_by_name(dash_totals, _now_pt().date()),
+        star_doors=fetch_star_doors(),
     )
 
     # ── Vision 2030 progress: the tab's figures, once (vision_2030_goals) ──
