@@ -1,0 +1,21 @@
+{
+  "what": "The Emergency Medical Technician credential showed Fontana Adult School as its issuing agency. A save of 2026-07-08 named that school when the title held one adult-school course; the merges of 2026-12-05 (EMT Certification and Emergency Medical Technician Basic into this title) left that save labeling the whole statewide credential. Ruling of 2026-12-16: fix it.",
+  "table": "kb_curation",
+  "kind": "guarded UPDATE, one row",
+  "cohort": "cred-emt-issuer-s823@bot",
+  "applied_at": "2026-12-16T22:59:26Z",
+  "row": {"course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician", "field": "issuing_agency_override"},
+  "before": {"value": "Fontana Adult School", "reviewer_email": "map@rccd.edu", "reviewed_at": "2026-07-08 22:49:33.033507+00"},
+  "after": {"value": "National Registry of Emergency Medical Technicians", "reviewer_email": "cred-emt-issuer-s823@bot", "reviewed_at": "2026-12-16 22:59:26.304725+00"},
+  "guard": "value='Fontana Adult School' and reviewer_email='map@rccd.edu'",
+  "rows_changed": 1,
+  "undo": "update kb_curation set value='Fontana Adult School', reviewer_email='map@rccd.edu', reviewed_at='2026-07-08 22:49:33.033507+00' where course_id='_CREDENTIAL_REVIEW::Emergency Medical Technician' and field='issuing_agency_override' and reviewer_email='cred-emt-issuer-s823@bot';",
+  "kept": "Fontana Adult School stays in the credential's list of issuing agencies and training sites (kb/credentials.json).",
+  "live_check": "The UPDATE's RETURNING row showed the new value on 2026-12-16T22:59:26Z.",
+  "same_fault_not_changed": [
+    {"title": "Emergency Medical Responder", "shows": "Fontana High School", "merged_in": "Emergency Medical Responder (EMR) Certification"},
+    {"title": "Culinary Arts 1", "shows": "Garden Grove High School", "merged_in": "Culinary Fundamentals; Culinary Fundamentals 1"},
+    {"title": "Engine Diagnosis and Repair", "shows": "Local High School", "merged_in": "Engine Repair"}
+  ],
+  "not_changed": "training_agency_override on the same title still reads Fontana High School (saved 2026-07-08)."
+}

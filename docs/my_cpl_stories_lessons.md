@@ -1,7 +1,7 @@
 ---
 title: My CPL Stories — Decisions & Lessons
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 prs: [4693, 4696, 4697, 4699, 4700, 4716, 4721, 4728, 4729]
 tags: [lessons, my-cpl-stories, library, sierra, workflows, testing]
 artifacts:
@@ -179,3 +179,17 @@ Refresh now (#4877) needed no Edge Function or workflow change: `stories-sync-no
 save-starts-the-sync path, already dispatches `stories-sync.yml` on `main`, so the button is one more caller. A press
 inside two minutes of the last one waits and retries once on its own timer rather than reporting a failure. Not yet
 pressed on the deployed site.
+
+## S822 SkyDunlin (2026-12-16): new website stories, photo fit, and a test that pinned every story
+
+- **The MAP website can run ahead of the manager.** The page held 42 stories and the manager 38;
+  `scripts/stories_from_map_website.js` compares the two and writes nothing, and the four new ones went in as Drafts
+  under one cohort (#4939). Sam then ruled that Kristen manages the page and loads new stories in the manager first,
+  so the manager stays the source.
+- **A test that pins code framing for every story fails when a person adds one.** Read the seeded keys instead, so a
+  new Draft does not turn CI red (the same shape as S816's `test-pins-persons-choice-in-data`).
+- **Photo fit (#4940).** A framing written by code and a framing a person chose must be told apart: `frame.v` 2 marks a
+  person's choice, and only that one travels to the public heroes. Logos are sized by a box after trimming margins,
+  since the source files carry wide blank borders.
+- **The MAP site's photo host** (`staging2.map.rccd.edu`) is blocked from a cloud session, so the four new photos come
+  through the manager.

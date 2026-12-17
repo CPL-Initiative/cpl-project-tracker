@@ -1,0 +1,89 @@
+{
+ "_about": "map_coordinator_summary() rows for the institutions the 2026-12-16 fix touched, as the S819 conductor read them live that day (synced 2026-12-16 06:10Z): booleans only, no person. map_college_id and entity_kind are the two columns the function is to return next (its migration is a separate pull request), filled from the committed identity crosswalk (kb/college_identity/2026-11-10/crosswalk.json); nc_lead_title_near was not part of the read and is written false. Read by tests/cpl_funding_map_row_landing.test.js.",
+ "rows": [
+  {
+   "college": "North Orange Continuing Education",
+   "has_coordinator": false,
+   "has_primary_contact": true,
+   "has_landing_page": true,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": false,
+   "has_nc_cpl_lead": true,
+   "nc_lead_title_near": false,
+   "map_college_id": 121,
+   "entity_kind": "continuing_education"
+  },
+  {
+   "college": "North Orange Continuing Education Credit",
+   "has_coordinator": false,
+   "has_primary_contact": false,
+   "has_landing_page": false,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": false,
+   "has_nc_cpl_lead": false,
+   "nc_lead_title_near": false,
+   "map_college_id": 121,
+   "entity_kind": "continuing_education"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "has_coordinator": false,
+   "has_primary_contact": true,
+   "has_landing_page": true,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": false,
+   "has_nc_cpl_lead": false,
+   "nc_lead_title_near": false,
+   "map_college_id": 119,
+   "entity_kind": "continuing_education"
+  },
+  {
+   "college": "San Diego College of Continuing Education Credit",
+   "has_coordinator": false,
+   "has_primary_contact": false,
+   "has_landing_page": true,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": false,
+   "has_nc_cpl_lead": false,
+   "nc_lead_title_near": false,
+   "map_college_id": 119,
+   "entity_kind": "continuing_education"
+  },
+  {
+   "college": "Calbright College Non-Credit",
+   "has_coordinator": true,
+   "has_primary_contact": true,
+   "has_landing_page": true,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": true,
+   "has_nc_cpl_lead": true,
+   "nc_lead_title_near": false,
+   "map_college_id": 24,
+   "entity_kind": "college"
+  },
+  {
+   "college": "Calbright College Credit",
+   "has_coordinator": false,
+   "has_primary_contact": false,
+   "has_landing_page": true,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": false,
+   "has_nc_cpl_lead": false,
+   "nc_lead_title_near": false,
+   "map_college_id": null,
+   "entity_kind": null
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "has_coordinator": true,
+   "has_primary_contact": true,
+   "has_landing_page": true,
+   "last_synced": "2026-12-16T06:10:00Z",
+   "has_cpl_assistant": true,
+   "has_nc_cpl_lead": true,
+   "nc_lead_title_near": false,
+   "map_college_id": 86,
+   "entity_kind": "college"
+  }
+ ]
+}

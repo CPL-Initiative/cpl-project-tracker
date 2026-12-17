@@ -141,7 +141,7 @@ function openDetail(window, doc, name) {
     !!colTd("current_total") && cs(colTd("current_total")).textAlign === "center");
   // The SYSTEM row alone keeps its weight (the mock keeps it bold), and chips
   // are ghosted words at normal weight.
-  // The identity chip (NC only) stays a normal-weight word; the Base / Cap
+  // A plain chip (No NC; the NC only identity chip left 2026-12-16) stays a normal-weight word; the Base / Cap
   // chip is Sam's 2026-09-28 mockup design, a small bordered word.
   check("the SYSTEM row alone stays bold; chips stay ghosted words",
     isBold(cs(doc.querySelector("tr.cplfund-systemrow td")).fontWeight) &&

@@ -1,10 +1,13 @@
-    <div style="grid-column:1/-1;background:var(--surface-opaque);border-radius:8px;
+    <div class="ca-card" style="grid-column:1/-1;background:var(--surface-opaque);border-radius:8px;
                 border:1px solid var(--border);padding:1.2rem 1.5rem;
                 box-shadow:0 8px 30px rgba(20,20,30,0.08);">
+      <!-- Blue for gold, like the other dash tables (Sam, 2026-12-15 and 2026-12-16): the title, the column heads,
+           the total row and the calculation panel take seal blue, and every control is an underlined word.
+           college_activity.js carries the card's hover, focus and panel rules. -->
 
       <!-- Header -->
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem;">
-        <span style="font-family:Georgia,serif;font-size:1rem;font-weight:bold;color:var(--mustard-text);">
+        <span id="caTitle" style="font-family:Georgia,serif;font-size:1rem;font-weight:bold;color:var(--seal-blue-text);">
           College Activity
         </span>
         <div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;">
@@ -135,22 +138,29 @@
           <option value="Public and Protective Services">Public and Protective Services</option>
           <option value="Social Sciences">Social Sciences</option>
         </select>
-        <div style="margin-left:auto;display:flex;gap:0.4rem;align-items:center;">
-          <button id="exportExcelBtn" type="button" class="analytics-export-btn" style="min-height:24px;padding:0 0.2rem;font-size:0.72rem;
-                        background:none;border:0;color:var(--cobalt);text-decoration:underline;
-                        cursor:pointer;font-weight:600;">Export Excel</button>
-          <button id="caCustomReportBtn" style="min-height:24px;padding:0.3rem 0.6rem;font-size:0.63rem;
-                        background:linear-gradient(135deg,var(--gold-accent),#FF9800);color:#000;border:none;border-radius:3px;
-                        cursor:pointer;font-weight:bold;">Custom Report</button>
+        <!-- Default credit filter (Sam, 2026-12-16). college_activity.js writes one option per combination the
+             data holds, each with its count, course only first; "All default credit" clears it. -->
+        <select id="caDefaultCreditFilter" aria-label="Filter by default credit" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">All default credit</option>
+        </select>
+        <!-- Next step filter (Sam, 2026-12-16). college_activity.js writes each step with its count: Upload JSTs,
+             Create articulations and apply credit, Transcribe credit, On track. "All next steps" clears it. -->
+        <select id="caNextStepFilter" aria-label="Filter by next step" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">All next steps</option>
+        </select>
+        <select id="caGoalsFilter" aria-label="Filter by Veteran Sprint goals met" style="padding:0.35rem 0.3rem;font-size:0.68rem;max-width:200px;
+                      background:var(--surface-opaque);border:1px solid var(--border);
+                      border-radius:4px;color:var(--text-body);appearance:none;-webkit-appearance:none;">
+          <option value="">Goals met: all colleges</option>
+        </select>
+        <div style="margin-left:auto;display:flex;gap:0.9rem;align-items:center;">
+          <button id="exportExcelBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Export Excel</button>
+          <button id="caCustomReportBtn" type="button" class="analytics-export-btn" style="min-height:24px;cursor:pointer;">Custom Report</button>
         </div>
-      </div>
-
-      <!-- Default military credit filter chip (Sam 2026-12-10) -->
-      <div style="margin:0 0 0.5rem 0;display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
-        <button type="button" id="caNoDefaultChip" class="ca-no-default-filter" aria-pressed="false"
-                style="min-height:24px;padding:0.15rem 0.7rem;font-size:0.75rem;font-weight:600;line-height:1.35;
-                       color:var(--seal-blue-text);background:transparent;border:1px solid var(--seal-blue-text);border-radius:999px;
-                       cursor:pointer;">No default credit set up</button>
       </div>
 
       <!-- Main Table Container -->
@@ -158,83 +168,84 @@
                   border-radius:4px;scrollbar-width:thin;
                   scrollbar-color:var(--border) transparent;">
         <table id="collegeActivityTable" style="width:100%;border-collapse:collapse;">
-          <thead style="position:sticky;top:0;z-index:10;background:var(--surface-muted);
+          <thead style="position:sticky;top:0;z-index:10;background:var(--surface-subtle);
                        border-bottom:2px solid var(--border);">
             <tr>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;" data-sort="tier">
                 Tier <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
-                        text-align:center;cursor:pointer;" data-sort="vstar"
-                  title="Veteran Star — a college that has uploaded JSTs for at least 75% of its reported veterans (Vets)">★ <span class="sort-indicator"></span></th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
+                        text-align:center;cursor:pointer;" data-sort="vstar" scope="col"
+                  title="Veteran Sprint goals met, one star for each.">★ <span class="sort-indicator"></span></th>
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:left;cursor:pointer;" data-sort="college">
                 College <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
-                        text-align:left;cursor:pointer;" data-sort="district">
-                District <span class="sort-indicator"></span>
-              </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="students">
                 Students <span class="sort-indicator"></span>
               </th>
-              <th id="caVetsJstHeader" style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th id="caVetsJstHeader" style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;white-space:nowrap;" data-sort="jst_rate"
                   title="Veterans reported to MIS / JSTs uploaded to MAP. ⭐ when JST ≥ 75% of Vets.">
                 Vets / JST <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;min-width:112px;padding-right:12px !important;" data-sort="default_credit" scope="col"
-                  title="The default credit for Basic Military Service (JST) the college has set up in MAP. JST students are counted at every college; default units are applied only where a default is set up.">
+                  title="Where the college stands on default credit for Basic Military Service (JST) in MAP, with the default itself under it. Course only meets Veteran Sprint Goal 2. A combination of course with area or elective is the old style. Not set up yet means no default credit.">
                 Default military credit <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="working_adults">
                 Working <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="apprentices">
                 Apprentices <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="eligible_units">
                 Applied units <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="transcribed_units">
                 Transcribed units <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="exhibits">
                 Exhibits <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="credit_recs">
                 Credit Recs <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="disciplines">
                 Disciplines <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="savings">
                 Savings <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:right;cursor:pointer;" data-sort="year_impact">
                 20-Yr Impact <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th id="caAppliedRateHeader" scope="col" style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
+                        text-align:center;cursor:pointer;" data-sort="applied_rate"
+                  title="Applied rate: the units a college has applied, out of the units MAP counts its students as eligible for.">
+                Applied Rate <span class="sort-indicator"></span>
+              </th>
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;" data-sort="trans_rate">
                 Trans. Rate <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;" data-sort="criteria_met">
                 Criteria <span class="sort-indicator"></span>
               </th>
-              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--seal-blue-text);
                         text-align:center;cursor:pointer;" data-sort="last_activity_days">
                 Last Activity <span class="sort-indicator"></span>
               </th>
@@ -254,14 +265,14 @@
           <span style="font-size:0.61rem;color:var(--text-muted);">1. Students≥500</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">2. Units≥3k</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">3. Avg≥5</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">4. Trans≥25%</span> &nbsp;·&nbsp; <span style="font-size:0.61rem;color:var(--text-muted);">5. AvgTrans≥3</span>
         </span>
         <span style="font-size:0.61rem;">&#11088;</span>
-        <span id="caStarLegend" style="font-size:0.61rem;color:var(--text-muted);margin-left:4px;">Veteran Star — JSTs uploaded for ≥75% of reported veterans (Vets)</span>
+        <span id="caStarLegend" style="font-size:0.61rem;color:var(--text-muted);margin-left:4px;">One star for each Veteran Sprint goal a college has met: JSTs uploaded, course credit only as the default for basic training, and credit delivered.</span>
         <span style="font-size:0.61rem;color:var(--text-muted);margin-left:1rem;">Last Activity: </span>
         <span style="font-size:0.61rem;color:var(--hunter);">● ≤30d</span>
         <span style="font-size:0.61rem;color:var(--mustard-text);margin-left:0.3rem;">● 31–90d</span>
         <span style="font-size:0.61rem;color:var(--crimson);margin-left:0.3rem;">● 90+d</span>
       </div>
       <div class="ca-default-credit-note" style="margin-top:0.35rem;font-size:0.61rem;color:var(--text-muted);line-height:1.45;">
-        Default military credit: the column shows the default a college has set up in MAP for Basic Military Service, in units (u). "Not set up yet" means the college has JST students and no default credit is set up or applied in MAP. A dash means the status is not known. JST students are counted at every college; the default units are applied only where a default is set up. The chip above the table shows only the colleges marked "Not set up yet"; "Clear filter" beside it shows all colleges again.
+        Default military credit: the column shows where a college stands and, under it, the default it has set up in MAP for Basic Military Service, in units (u). "Course only" means the default gives course credit and nothing else, which meets the Veteran Sprint goal for course credit. A combination, such as "Course and area", is the old style: the goal asks for course credit only. "Area only", "Elective only" and "Area and elective" give no course credit. "Not set up yet" means the college has JST students and no default credit is set up or applied in MAP. A default with no standing above it has no units by kind in MAP, and a dash means the status is not known. JST students are counted at every college; the default units are applied only where a default is set up. The default credit filter beside the discipline filter shows only the colleges at one standing; "All default credit" shows all colleges again. The Excel export carries the standing in its own column.
       </div>
 
     </div>

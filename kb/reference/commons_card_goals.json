@@ -122,7 +122,8 @@
       ]
     },
     "credentials": {
-      "goal": "Every credential counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills, and where possible training locations, issuing agency, and CIP and SOC sectors.",
+      "goal": "Every credential counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills, and where possible issuing agency, and CIP and SOC sectors.",
+      "goal_note": "Training locations left this goal until the Credential Registry feed is live: neither list holds a location field (Sam, 2026-12-16). The two lists are counted separately until they are merged (Sam, 2026-12-16).",
       "stage": 6,
       "depends_on": ["cr"],
       "unblocks": [],
@@ -130,13 +131,14 @@
       "hopper": false,
       "hopper_items": [],
       "lines": [
+        { "label": "The two lists, counted separately until they are merged", "metric": "credential_lists" },
         { "label": "Credit at one or more colleges", "metric": "credentials_with_credit" },
         { "label": "Issuer-published skills", "metric": "industry_skills" },
-        { "label": "Stable id", "not_measured": true },
-        { "label": "Credit status (potential, or has a credit recommendation)", "not_measured": true },
-        { "label": "Training locations", "not_measured": true },
-        { "label": "Issuing agency", "not_measured": true },
-        { "label": "CIP and SOC sectors", "not_measured": true }
+        { "label": "Stable id (Credential Engine ID)", "metric": "credentials_ctid" },
+        { "label": "Credit status on the CPL list", "metric": "credit_status_cpl" },
+        { "label": "Credit status in the industry catalog", "metric": "credit_status_industry" },
+        { "label": "Issuing agency", "metric": "credentials_issuer" },
+        { "label": "CIP and SOC codes", "metric": "credentials_cip_soc" }
       ]
     },
     "cr": {
@@ -168,8 +170,8 @@
       "lines": [
         { "label": "Live", "metric": "integrations_live" },
         { "label": "Not live yet", "metric": "integrations_not_live" },
-        { "label": "Ruled not needed", "not_measured": true },
-        { "label": "Blocked", "not_measured": true }
+        { "label": "Ruled not needed", "metric": "integrations_not_needed" },
+        { "label": "Blocked", "metric": "integrations_blocked" }
       ]
     },
     "plan": {

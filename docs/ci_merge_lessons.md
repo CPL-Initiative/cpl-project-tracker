@@ -1,7 +1,7 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-updated: 2026-12-15
+updated: 2026-12-16
 prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
@@ -374,3 +374,41 @@ cannot read, so its floor of 7 (recorded with #4866) read as a lost count; it no
 reproduced by running the pin script in a scratch worktree. A test passes locally and fails in CI when it reads data a
 job writes: give it its own fixture, and print the ledger's `N/N checks passed` shape. Rows:
 `status-pin-removes-bot-added-files-tests-need-fixtures`, `check-ledger-reads-only-n-of-n-shapes`.
+
+## S821 SkyPhalarope (2026-12-16): main green on the pin, every PR red on the tree, and a run that started too early
+
+- **What happened.** #4923 (merged) put a third job under *COBI is working on* (the subject rulings). `main`'s full
+  suite reads the Commons data pinned at `ci-pin-status-green` and stayed green; each PR's `fast` job reads its merge
+  tree and failed `tests/commons_cor_source_rulings.test.js` D7, which expected one or two jobs. #4930's `fast` job and
+  #4933's `test` went red on a check neither PR touched.
+- **The fix.** #4932 (test-only, label `live-data`) computes the expected count from the data.
+- **The trap after the fix.** #4933's run started seconds before #4932 merged, so it tested a merge commit without the
+  fix. One re-run of failed jobs reused that same merge ref and failed the same way. A cleared PR is never pushed to,
+  so it waits on the merge workflow's freshen step (a cleared PR whose `test` failed behind `main`; Sam, 2026-12-11).
+- **Lesson.** When every PR fails one check and `main` does not, compare the pinned data with the tree before touching
+  the PRs. After a fix merges, spend no re-run on a run that started before it. The note:
+  [`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md), *Main can
+  be green while every PR is red*.
+
+## S822 SkyDunlin (2026-12-16): the same red-PR pattern twice, and a library the quick job lacks
+
+- **The card-format test (#4942).** `tests/commons_card_format.test.js` F6 failed on every PR while `main` stayed green:
+  main's suite reads the pinned Commons data and a PR's quick job reads the PR tree, where the Subjects card had newer
+  jobs the fixture did not clear. The fix made the fixture clear them. S821 met the same shape with a different test;
+  the lesson stands: compare the pin with the tree first.
+- **Pillow in the quick job (#4940).** A test that imported Pillow bare failed the quick CI job, which does not install
+  it. Guard the import and print the skip, so the job says what it did not check
+  (`p-ci-fast-job-has-no-pillow-s822`).
+- **The Supabase write guard refuses `replace()`.** The repo's guard on data statements refused one that called
+  `replace()`; write the literal values instead.
+- **The vault's merge-read guard** wants the PR's comments and reviews read in a separate call before the merge call.
+
+## S823 SkyGodwit (2026-12-16): red tests a PR does not touch, and a single-source guard
+
+- #4950 failed two test groups on files it never touches (`priority_order_of_operations.test.js` O7;
+  `innovation_showcase_pages`, `library_team_library`, `public_library`), all passing locally on main `cc48c45f` and on
+  the head merged with main. The answer was one re-run of failed jobs once the run finished, not a code change.
+- A PR that reads the credential rename maps itself fails `tests/credential_title_resolver_single_source_test.py` in
+  CI's quick check; import `kb/credential_aliases.py`, the one resolver.
+- The privacy plugin refuses some Bash commands that read `excel_to_dashboard.py` or `index.html`, or append with a
+  heredoc; the Read, Grep, Edit and Write tools work.

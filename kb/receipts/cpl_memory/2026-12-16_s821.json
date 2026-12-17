@@ -1,0 +1,179 @@
+{
+  "what": "cpl_memory rows for S821 (SkyPhalarope, Sam driving, 2026-12-16), drafted at the full checkpoint for the conductor to run in one execute_sql call (insert, cpl_memory_log append, verify): sql then verify, joined with a newline.",
+  "written_at": "2026-12-16",
+  "row_count": 8,
+  "note": "5 decision rows with Sam's words, verified by Sam; 1 pitfall and 2 procedures proposed. No row supersedes another. No person's email. Not yet run.",
+  "slugs": [
+    "r-college-activity-table-five-fixes-sam-2026-12-16",
+    "r-default-credit-by-map-title-sam-2026-12-16",
+    "r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16",
+    "r-priority-list-prerequisites-first-sam-2026-12-16",
+    "r-commons-order-of-operations-sam-2026-12-16",
+    "p-rerun-reuses-stale-merge-and-pin-hides-red-s821",
+    "proc-hunt-rows-through-the-writer-s821",
+    "proc-default-credit-detail-modal-set-s821"
+  ],
+  "ids": [
+    "e5a8e206-d4f7-5d3e-8ecf-a42b1aaa402c",
+    "2197f5a6-bc70-5997-b683-1bc911121f40",
+    "0e127ff4-0fd7-575b-887e-4e5d229ae331",
+    "33e4b0b2-6829-52bb-8193-eea04243cf60",
+    "a9fbe19d-279c-53b8-adfa-dcc91f827cb4",
+    "32a025e7-b920-525d-beb9-09c3fdab8c43",
+    "3d503b1b-c6c2-5b48-a85e-c5858cb1e2cc",
+    "cbd81cf5-5858-5845-94fb-bdfd641d3b86"
+  ],
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-college-activity-table-five-fixes-sam-2026-12-16','r-default-credit-by-map-title-sam-2026-12-16','r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16','r-priority-list-prerequisites-first-sam-2026-12-16','r-commons-order-of-operations-sam-2026-12-16','p-rerun-reuses-stale-merge-and-pin-hides-red-s821','proc-hunt-rows-through-the-writer-s821','proc-default-credit-detail-modal-set-s821')); delete from public.cpl_memory where slug in ('r-college-activity-table-five-fixes-sam-2026-12-16','r-default-credit-by-map-title-sam-2026-12-16','r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16','r-priority-list-prerequisites-first-sam-2026-12-16','r-commons-order-of-operations-sam-2026-12-16','p-rerun-reuses-stale-merge-and-pin-hides-red-s821','proc-hunt-rows-through-the-writer-s821','proc-default-credit-detail-modal-set-s821');",
+  "sql": "insert into public.cpl_memory (id,slug,kind,org,title,summary,detail,plain,tags,source,status,verified_by,verified_at,author,event_date) values\n('e5a8e206-d4f7-5d3e-8ecf-a42b1aaa402c'::uuid,'r-college-activity-table-five-fixes-sam-2026-12-16','decision','cpl','College Activity table: five fixes','Sam, 2026-12-16, in session: \"Remove the yellow bar across the top so it matches the other dash tables.\" One \"Export Excel\" chip beside Custom Report, no CSV or JSON. \"Make every column sortable\". \"A sort should only sort, and any filter chip needs a visible way to clear it.\" \"replace \"Set up\" with the actual default from MAP\". Built in #4933.','Sam''s full words, 2026-12-16: \"Replace the Excel, CSV and JSON chips with the same single \"Export Excel\" chip the other dash tables use (keep Custom Report); CSV and JSON aren''t needed.\" #4933 (college_activity.js; COBIx No blockers on 0bd47ced): the gold bar removed, one Export Excel word, every column sorts (Trans. Rate and Criteria were the two without), a visible Clear filter on the No default credit set up chip, and the default shown as units by kind. Finding: no header click pressed the chip; the first click sorted Not set up yet to the top, which read as the filter. Guard tests/college_activity_sort_filters.test.js.','Sam asked that the College Activity table on the COBI dash look and act like the other dash tables: no gold bar, one Excel download, every column sortable, a filter that can be cleared, and each college''s actual default military credit shown in place of the words Set up.',array['commons','dash','college-activity','map-custom-reports'],'#4933; docs/reference/lanes/map-custom-reports.md','verified','Sam',now(),'SkyPhalaropeS821','2026-12-16'),\n('2197f5a6-bc70-5997-b683-1bc911121f40'::uuid,'r-default-credit-by-map-title-sam-2026-12-16','decision','cpl','Default military credit by MAP title','Sam, 2026-12-16, in session: \"show MAP''s own default credit as course and units, like \"HEAL 100 3u and PE 100 2u\", or \"6u elective\" when there''s no course. When MAP has no title for a college, fall back to the unit text you already added. Keep the migration in its own small PR through supabase-migrate.yml\".','Migration #4934 (COBIx No blockers on 0e64d244): one nullable jsonb column default_credit_detail on map_dash_student_totals_daily, with rollback and the .apply trigger. The titles change is local branch claude/default-credit-titles-s821 (36e35a6c, on #4933''s branch); it opens as a draft after #4933 merges and goes ready once the column is live. Sam also asked for a case in tests/college_activity_default_credit.test.js for the title and the fallback.','The dash will show each college''s default military credit the way MAP names it, for example HEAL 100 3 units and PE 100 2 units, and falls back to a unit count when MAP gives no title.',array['map-custom-reports','dash','college-activity','migrations'],'#4934; docs/reference/lanes/map-custom-reports.md','verified','Sam',now(),'SkyPhalaropeS821','2026-12-16'),\n('0e127ff4-0fd7-575b-887e-4e5d229ae331'::uuid,'r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16','decision','cpl','Hunt rows are added or folded','Sam, 2026-12-16, in session: \"add a test that compares area_hunt_seeds.json to main and fails on any change to leaves_when, frees or owner unless the row has a matching _edits entry with a reason, and fix the hunt-row writer so it adds a new row or records a fold instead. Recheck dates and notes can still change freely.\" Built in #4935.','COBIx''s post-merge reviews found night runs rewriting rows on #4593, #4645, #4704, #4707, #4709 and #4714; #4707 replaced the merritt-columbia rotation row outright. #4935 (COBIx No blockers on a86fa11c): kb/hunt_rows.py and tests/hunt_rows_no_rewrite_test.py; the structured record is _row_edits beside the prose _edits (session decision, yours to revise).','The list of open data hunts keeps a record of what each hunt was waiting for: a night run now adds a new hunt or marks one as folded into another, and a test stops any run that quietly changes what an existing hunt means.',array['commons','hunts','collection-rules','night-runs'],'#4935; docs/reference/lanes/commons.md','verified','Sam',now(),'SkyPhalaropeS821','2026-12-16'),\n('33e4b0b2-6829-52bb-8193-eea04243cf60'::uuid,'r-priority-list-prerequisites-first-sam-2026-12-16','decision','cpl','Priority List: prerequisites first','Sam, 2026-12-16, in session: \"anything that feeds a later item ranks above it. Disciplines to confirm goes to #1 because it sets the remint''s quality, and Next big move: the second mapped remint follows it.\" \"put an edge from each card to the cards it unblocks, sort prerequisites first, then by blast radius.\" \"each card should show only its own latest action.\"','Sam''s further words, 2026-12-16: \"Key each action to the one card it belongs to, and drop actions older than the card''s current state.\" Add a test that fails if any card sits above one it depends on. Layout: a card title stays on the triangle''s line (item 4, Industry credentials with no issuer-published skills, wrapped below it). In flight on claude/priority-list-order-actions-s821; not a PR at the S821 checkpoint.','On the Commons Priority List, work that feeds later work comes first, so confirming disciplines sits at the top and the second remint follows; each card shows only its own most recent action.',array['commons','priority-list','remint'],'docs/reference/lanes/commons.md (IN FLIGHT, S821)','verified','Sam',now(),'SkyPhalaropeS821','2026-12-16'),\n('a9fbe19d-279c-53b8-adfa-dcc91f827cb4'::uuid,'r-commons-order-of-operations-sam-2026-12-16','decision','cpl','Commons order of operations','Sam, 2026-12-16, in session (\"approved by Sam today\"): \"Stages, upstream to downstream: 1 Sources, 2 Subjects/disciplines, 3 Courses (ending in the remint), 4 Programs, 5 Connect, 6 Credentials/skills. Each card keeps its 100% mission and gets a \"good enough to move on\" gate\". Hopper items go last and never block a stage.','Gates in his words: Sources \"all 118 catalogs (met). Items Sam grabs by hand count as collected.\" Disciplines \"all 132 unconfirmed batch-1 M-IDs confirmed, with the 4 flagged (PHIL M1056, CRIM M1213, BUSI M1378, INDT M1129) ruled one by one.\" Courses \"no more than 20% of the 2,622-M-ID remint pool below the Dec 8 text bar (524 or fewer). First, commit the pair reads for the 237 M-IDs that already pass on outlines not yet in the reads, and re-score them. Batch 1 (443 M-IDs) is the second mapped remint.\" Programs \"95% of Offered.\" Connect \"CR wordings settled for 80% of exhibit uses (65.5% now, about the 203 most-used unsettled wordings), not 80% of wordings.\" Credentials \"issuer skills on 50% of the 220 credentials in MAP (36 now). Also, the builder counts 2 credentials twice (223 shown, 221 real).\" Data: \"in commons_card_goals.json, add stage, depends_on, unblocks, gate {metric, threshold, counts_manual_grabs} and hopper to each card. Interconnect, automated college connections, per-college data playbooks, hunts and the programs tail are hopper items: long-term, and they never block a stage.\" Ranking: \"the first unmet gate that blocks the most downstream work goes to #1, with Sam''s decisions on that path first. Hopper items go last.\" Test: \"fail if any item ranks above a card it depends on whose gate is unmet, or if a hopper item ranks above a non-hopper item.\"','Sam set the order the Commons works in, from sources through subjects, courses, programs and connections to credentials, with a good-enough mark for each stage before the next one leads; long-term items wait at the end of the list.',array['commons','priority-list','order-of-operations','remint'],'docs/reference/lanes/commons.md (IN FLIGHT, S821)','verified','Sam',now(),'SkyPhalaropeS821','2026-12-16'),\n('32a025e7-b920-525d-beb9-09c3fdab8c43'::uuid,'p-rerun-reuses-stale-merge-and-pin-hides-red-s821','pitfall','cpl','Main green, PRs red, re-run stale','S821, 2026-12-16: main''s full suite reads Commons data pinned at ci-pin-status-green, a PR''s fast job reads its tree, so main stayed green while every PR failed D7 in commons_cor_source_rulings (#4923 added a third job). After the fix (#4932), a run that started seconds earlier tested a stale merge commit, and a re-run of failed jobs reused it (#4933).','When every PR fails the same check and main does not, compare the pinned data with the tree first. After a fix merges, a cleared PR waits on the merge workflow''s freshen step; never push to it. Note: docs/kb-notes/methodology-a-rerun-tests-the-original-merge.md, section Main can be green while every PR is red; docs/ci_merge_lessons.md S821.','A test can pass on the main line and fail on every proposed change at once because the two read different copies of the data, and asking GitHub to re-run a failed check repeats the old test instead of picking up a fix.',array['ci','merge','data-pin','fixes-main'],'#4932; docs/kb-notes/methodology-a-rerun-tests-the-original-merge.md','proposed',null,null,'SkyPhalaropeS821','2026-12-16'),\n('3d503b1b-c6c2-5b48-a85e-c5858cb1e2cc'::uuid,'proc-hunt-rows-through-the-writer-s821','procedure','cpl','Write hunt rows through kb/hunt_rows.py','S821, 2026-12-16: change kb/reference/area_hunt_seeds.json only through kb/hunt_rows.py: add, add --replaces, fold, correct (needs a reason), recheck, check. tests/hunt_rows_no_rewrite_test.py fails a change to an existing row''s leaves_when, frees or owner without a _row_edits entry holding the reason and main''s value before. Recheck dates, notes and removals stay free.','Replayed, #4707''s merge d3d8ea23 and #4593''s merge eca6e359 both fail the test. The rule also sits in docs/reference/scheduled_sessions.md (Nothing goes quiet) and docs/reference/collection_rules.md. Lands with #4935.','A night run that finds a hunt has changed adds a new hunt or marks the old one folded, and keeps the old one''s record, instead of editing it in place.',array['commons','hunts','night-runs','collection-rules'],'#4935','proposed',null,null,'SkyPhalaropeS821','2026-12-16'),\n('cbd81cf5-5858-5845-94fb-bdfd641d3b86'::uuid,'proc-default-credit-detail-modal-set-s821','procedure','cpl','Default credit detail: the modal set','S821, 2026-12-16: default_credit_detail on map_dash_student_totals_daily holds, per college, the set of default rows most of its students carry, as [{name, units, kind}], a tie going to the set that sorts first (_default_detail in kb/_sync_map_dash_reports.py). The dash reads the titles and units, collapses a repeated title, and falls back to unit text where no row has a title.','Live aggregate read, Dec 16: 87 colleges with default rows; the most common set covers 97% of a college''s students on average and never under half; 9 colleges'' top set has a row with no title. MAP holds titles (Fitness & Wellness, CSU-GE Area E), rarely course codes. Session decision, yours to revise. Branch claude/default-credit-titles-s821 (36e35a6c); waits on #4933 and #4934.','For each college the dash shows the default military credit that most of its students received, named as MAP names it, so one unusual student does not change what the college shows.',array['map-custom-reports','dash','college-activity'],'docs/reference/lanes/map-custom-reports.md','proposed',null,null,'SkyPhalaropeS821','2026-12-16')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyPhalarope (S821)', 'create', 'checkpoint auto-write for S821 (2026-12-16)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-college-activity-table-five-fixes-sam-2026-12-16','r-default-credit-by-map-title-sam-2026-12-16','r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16','r-priority-list-prerequisites-first-sam-2026-12-16','r-commons-order-of-operations-sam-2026-12-16','p-rerun-reuses-stale-merge-and-pin-hides-red-s821','proc-hunt-rows-through-the-writer-s821','proc-default-credit-detail-modal-set-s821')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\n",
+  "verify": "select m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-college-activity-table-five-fixes-sam-2026-12-16','r-default-credit-by-map-title-sam-2026-12-16','r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16','r-priority-list-prerequisites-first-sam-2026-12-16','r-commons-order-of-operations-sam-2026-12-16','p-rerun-reuses-stale-merge-and-pin-hides-red-s821','proc-hunt-rows-through-the-writer-s821','proc-default-credit-detail-modal-set-s821')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+  "expect": "8 rows, each summary_len <= 400 and creates = 1.",
+  "rows": [
+    {
+      "slug": "r-college-activity-table-five-fixes-sam-2026-12-16",
+      "kind": "decision",
+      "title": "College Activity table: five fixes",
+      "summary": "Sam, 2026-12-16, in session: \"Remove the yellow bar across the top so it matches the other dash tables.\" One \"Export Excel\" chip beside Custom Report, no CSV or JSON. \"Make every column sortable\". \"A sort should only sort, and any filter chip needs a visible way to clear it.\" \"replace \"Set up\" with the actual default from MAP\". Built in #4933.",
+      "detail": "Sam's full words, 2026-12-16: \"Replace the Excel, CSV and JSON chips with the same single \"Export Excel\" chip the other dash tables use (keep Custom Report); CSV and JSON aren't needed.\" #4933 (college_activity.js; COBIx No blockers on 0bd47ced): the gold bar removed, one Export Excel word, every column sorts (Trans. Rate and Criteria were the two without), a visible Clear filter on the No default credit set up chip, and the default shown as units by kind. Finding: no header click pressed the chip; the first click sorted Not set up yet to the top, which read as the filter. Guard tests/college_activity_sort_filters.test.js.",
+      "plain": "Sam asked that the College Activity table on the COBI dash look and act like the other dash tables: no gold bar, one Excel download, every column sortable, a filter that can be cleared, and each college's actual default military credit shown in place of the words Set up.",
+      "tags": [
+        "commons",
+        "dash",
+        "college-activity",
+        "map-custom-reports"
+      ],
+      "source": "#4933; docs/reference/lanes/map-custom-reports.md",
+      "status": "verified",
+      "verified_by": "Sam",
+      "id": "e5a8e206-d4f7-5d3e-8ecf-a42b1aaa402c"
+    },
+    {
+      "slug": "r-default-credit-by-map-title-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Default military credit by MAP title",
+      "summary": "Sam, 2026-12-16, in session: \"show MAP's own default credit as course and units, like \"HEAL 100 3u and PE 100 2u\", or \"6u elective\" when there's no course. When MAP has no title for a college, fall back to the unit text you already added. Keep the migration in its own small PR through supabase-migrate.yml\".",
+      "detail": "Migration #4934 (COBIx No blockers on 0e64d244): one nullable jsonb column default_credit_detail on map_dash_student_totals_daily, with rollback and the .apply trigger. The titles change is local branch claude/default-credit-titles-s821 (36e35a6c, on #4933's branch); it opens as a draft after #4933 merges and goes ready once the column is live. Sam also asked for a case in tests/college_activity_default_credit.test.js for the title and the fallback.",
+      "plain": "The dash will show each college's default military credit the way MAP names it, for example HEAL 100 3 units and PE 100 2 units, and falls back to a unit count when MAP gives no title.",
+      "tags": [
+        "map-custom-reports",
+        "dash",
+        "college-activity",
+        "migrations"
+      ],
+      "source": "#4934; docs/reference/lanes/map-custom-reports.md",
+      "status": "verified",
+      "verified_by": "Sam",
+      "id": "2197f5a6-bc70-5997-b683-1bc911121f40"
+    },
+    {
+      "slug": "r-hunt-rows-add-or-fold-never-rewrite-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Hunt rows are added or folded",
+      "summary": "Sam, 2026-12-16, in session: \"add a test that compares area_hunt_seeds.json to main and fails on any change to leaves_when, frees or owner unless the row has a matching _edits entry with a reason, and fix the hunt-row writer so it adds a new row or records a fold instead. Recheck dates and notes can still change freely.\" Built in #4935.",
+      "detail": "COBIx's post-merge reviews found night runs rewriting rows on #4593, #4645, #4704, #4707, #4709 and #4714; #4707 replaced the merritt-columbia rotation row outright. #4935 (COBIx No blockers on a86fa11c): kb/hunt_rows.py and tests/hunt_rows_no_rewrite_test.py; the structured record is _row_edits beside the prose _edits (session decision, yours to revise).",
+      "plain": "The list of open data hunts keeps a record of what each hunt was waiting for: a night run now adds a new hunt or marks one as folded into another, and a test stops any run that quietly changes what an existing hunt means.",
+      "tags": [
+        "commons",
+        "hunts",
+        "collection-rules",
+        "night-runs"
+      ],
+      "source": "#4935; docs/reference/lanes/commons.md",
+      "status": "verified",
+      "verified_by": "Sam",
+      "id": "0e127ff4-0fd7-575b-887e-4e5d229ae331"
+    },
+    {
+      "slug": "r-priority-list-prerequisites-first-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Priority List: prerequisites first",
+      "summary": "Sam, 2026-12-16, in session: \"anything that feeds a later item ranks above it. Disciplines to confirm goes to #1 because it sets the remint's quality, and Next big move: the second mapped remint follows it.\" \"put an edge from each card to the cards it unblocks, sort prerequisites first, then by blast radius.\" \"each card should show only its own latest action.\"",
+      "detail": "Sam's further words, 2026-12-16: \"Key each action to the one card it belongs to, and drop actions older than the card's current state.\" Add a test that fails if any card sits above one it depends on. Layout: a card title stays on the triangle's line (item 4, Industry credentials with no issuer-published skills, wrapped below it). In flight on claude/priority-list-order-actions-s821; not a PR at the S821 checkpoint.",
+      "plain": "On the Commons Priority List, work that feeds later work comes first, so confirming disciplines sits at the top and the second remint follows; each card shows only its own most recent action.",
+      "tags": [
+        "commons",
+        "priority-list",
+        "remint"
+      ],
+      "source": "docs/reference/lanes/commons.md (IN FLIGHT, S821)",
+      "status": "verified",
+      "verified_by": "Sam",
+      "id": "33e4b0b2-6829-52bb-8193-eea04243cf60"
+    },
+    {
+      "slug": "r-commons-order-of-operations-sam-2026-12-16",
+      "kind": "decision",
+      "title": "Commons order of operations",
+      "summary": "Sam, 2026-12-16, in session (\"approved by Sam today\"): \"Stages, upstream to downstream: 1 Sources, 2 Subjects/disciplines, 3 Courses (ending in the remint), 4 Programs, 5 Connect, 6 Credentials/skills. Each card keeps its 100% mission and gets a \"good enough to move on\" gate\". Hopper items go last and never block a stage.",
+      "detail": "Gates in his words: Sources \"all 118 catalogs (met). Items Sam grabs by hand count as collected.\" Disciplines \"all 132 unconfirmed batch-1 M-IDs confirmed, with the 4 flagged (PHIL M1056, CRIM M1213, BUSI M1378, INDT M1129) ruled one by one.\" Courses \"no more than 20% of the 2,622-M-ID remint pool below the Dec 8 text bar (524 or fewer). First, commit the pair reads for the 237 M-IDs that already pass on outlines not yet in the reads, and re-score them. Batch 1 (443 M-IDs) is the second mapped remint.\" Programs \"95% of Offered.\" Connect \"CR wordings settled for 80% of exhibit uses (65.5% now, about the 203 most-used unsettled wordings), not 80% of wordings.\" Credentials \"issuer skills on 50% of the 220 credentials in MAP (36 now). Also, the builder counts 2 credentials twice (223 shown, 221 real).\" Data: \"in commons_card_goals.json, add stage, depends_on, unblocks, gate {metric, threshold, counts_manual_grabs} and hopper to each card. Interconnect, automated college connections, per-college data playbooks, hunts and the programs tail are hopper items: long-term, and they never block a stage.\" Ranking: \"the first unmet gate that blocks the most downstream work goes to #1, with Sam's decisions on that path first. Hopper items go last.\" Test: \"fail if any item ranks above a card it depends on whose gate is unmet, or if a hopper item ranks above a non-hopper item.\"",
+      "plain": "Sam set the order the Commons works in, from sources through subjects, courses, programs and connections to credentials, with a good-enough mark for each stage before the next one leads; long-term items wait at the end of the list.",
+      "tags": [
+        "commons",
+        "priority-list",
+        "order-of-operations",
+        "remint"
+      ],
+      "source": "docs/reference/lanes/commons.md (IN FLIGHT, S821)",
+      "status": "verified",
+      "verified_by": "Sam",
+      "id": "a9fbe19d-279c-53b8-adfa-dcc91f827cb4"
+    },
+    {
+      "slug": "p-rerun-reuses-stale-merge-and-pin-hides-red-s821",
+      "kind": "pitfall",
+      "title": "Main green, PRs red, re-run stale",
+      "summary": "S821, 2026-12-16: main's full suite reads Commons data pinned at ci-pin-status-green, a PR's fast job reads its tree, so main stayed green while every PR failed D7 in commons_cor_source_rulings (#4923 added a third job). After the fix (#4932), a run that started seconds earlier tested a stale merge commit, and a re-run of failed jobs reused it (#4933).",
+      "detail": "When every PR fails the same check and main does not, compare the pinned data with the tree first. After a fix merges, a cleared PR waits on the merge workflow's freshen step; never push to it. Note: docs/kb-notes/methodology-a-rerun-tests-the-original-merge.md, section Main can be green while every PR is red; docs/ci_merge_lessons.md S821.",
+      "plain": "A test can pass on the main line and fail on every proposed change at once because the two read different copies of the data, and asking GitHub to re-run a failed check repeats the old test instead of picking up a fix.",
+      "tags": [
+        "ci",
+        "merge",
+        "data-pin",
+        "fixes-main"
+      ],
+      "source": "#4932; docs/kb-notes/methodology-a-rerun-tests-the-original-merge.md",
+      "status": "proposed",
+      "verified_by": null,
+      "id": "32a025e7-b920-525d-beb9-09c3fdab8c43"
+    },
+    {
+      "slug": "proc-hunt-rows-through-the-writer-s821",
+      "kind": "procedure",
+      "title": "Write hunt rows through kb/hunt_rows.py",
+      "summary": "S821, 2026-12-16: change kb/reference/area_hunt_seeds.json only through kb/hunt_rows.py: add, add --replaces, fold, correct (needs a reason), recheck, check. tests/hunt_rows_no_rewrite_test.py fails a change to an existing row's leaves_when, frees or owner without a _row_edits entry holding the reason and main's value before. Recheck dates, notes and removals stay free.",
+      "detail": "Replayed, #4707's merge d3d8ea23 and #4593's merge eca6e359 both fail the test. The rule also sits in docs/reference/scheduled_sessions.md (Nothing goes quiet) and docs/reference/collection_rules.md. Lands with #4935.",
+      "plain": "A night run that finds a hunt has changed adds a new hunt or marks the old one folded, and keeps the old one's record, instead of editing it in place.",
+      "tags": [
+        "commons",
+        "hunts",
+        "night-runs",
+        "collection-rules"
+      ],
+      "source": "#4935",
+      "status": "proposed",
+      "verified_by": null,
+      "id": "3d503b1b-c6c2-5b48-a85e-c5858cb1e2cc"
+    },
+    {
+      "slug": "proc-default-credit-detail-modal-set-s821",
+      "kind": "procedure",
+      "title": "Default credit detail: the modal set",
+      "summary": "S821, 2026-12-16: default_credit_detail on map_dash_student_totals_daily holds, per college, the set of default rows most of its students carry, as [{name, units, kind}], a tie going to the set that sorts first (_default_detail in kb/_sync_map_dash_reports.py). The dash reads the titles and units, collapses a repeated title, and falls back to unit text where no row has a title.",
+      "detail": "Live aggregate read, Dec 16: 87 colleges with default rows; the most common set covers 97% of a college's students on average and never under half; 9 colleges' top set has a row with no title. MAP holds titles (Fitness & Wellness, CSU-GE Area E), rarely course codes. Session decision, yours to revise. Branch claude/default-credit-titles-s821 (36e35a6c); waits on #4933 and #4934.",
+      "plain": "For each college the dash shows the default military credit that most of its students received, named as MAP names it, so one unusual student does not change what the college shows.",
+      "tags": [
+        "map-custom-reports",
+        "dash",
+        "college-activity"
+      ],
+      "source": "docs/reference/lanes/map-custom-reports.md",
+      "status": "proposed",
+      "verified_by": null,
+      "id": "cbd81cf5-5858-5845-94fb-bdfd641d3b86"
+    }
+  ],
+  "ran": {
+    "at": "2026-12-16T19:58Z",
+    "by": "SkyPhalarope (S821), Supabase MCP",
+    "result": "8 rows in cpl_memory, each summary 400 characters or fewer, 8 create lines in cpl_memory_log (one live SELECT after the insert)"
+  }
+}

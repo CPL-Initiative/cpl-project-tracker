@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "about": "Hand-kept registry of the integrations College Data Collection (CDC) uses or would use (#3310 item 5): each with its status, what it would replace, its owner by role and the agreement it needs (a key into the agreements of kb/cdc_data_dictionary.json). kb/_build_cdc_sharing.py builds kb/status/cdc_integrations.json from it; commons_data_integrations.js draws the statewide view at #commons/data/integrations and exposes each college's rows for the Data sources card. People appear by role only. A status moves only with a record in the repo (a workflow, a script, a request) named in evidence.",
-  "updated": "2026-12-02",
+  "about": "Hand-kept registry of the integrations College Data Collection (CDC) uses or would use (#3310 item 5): each with its status, what it would replace, its owner by role and the agreement it needs (a key into the agreements of kb/cdc_data_dictionary.json). kb/_build_cdc_sharing.py builds kb/status/cdc_integrations.json from it; commons_data_integrations.js draws the statewide view at #commons/data/integrations and exposes each college's rows for the Data sources card. People appear by role only. A status moves only with a record in the repo (a workflow, a script, a request) named in evidence. A row ruled not needed takes the status \"not needed\" and names the ruling in its note; a row something outside our hands holds up says what in an optional \"blocked\" line.",
+  "updated": "2026-12-16",
   "statuses": {
     "live": "In use today, by the path named in its evidence.",
     "in progress": "Being built or connected now.",
     "proposed": "Asked for or planned, and not built.",
-    "not started": "Would help; nothing is asked for or built yet."
+    "not started": "Would help; nothing is asked for or built yet.",
+    "not needed": "Ruled not needed; its note names the ruling."
   },
   "roles": {
     "map": "MAP (RCCD / InfoTech)",
@@ -40,7 +41,7 @@
     { "id": "comis_datamart", "name": "COMIS Data Mart (public)", "scope": "statewide", "status": "in progress", "cadence": "",
       "replaces": "Asking for each college's program-course lists.", "owner": "co_mis", "agreement": "",
       "evidence": ["kb/reference/coci_program_course_file.csv.gz", ".github/workflows/program-course-fetch.yml", "kb/_fetch_program_course_files.py"],
-      "note": "The public Program Course File in the repo was loaded by hand (PR #3239). The workflow that would fetch it on the runner has not yet succeeded: its three runs (2026-07-16) failed, and its weekly schedule is commented out until a dispatch succeeds." },
+      "note": "The public Program Course File in the repo was loaded by hand (PR #3239). The workflow that would fetch it on the runner has not yet fetched: its three runs of 2026-07-16 and its four fetch runs of 2026-12-13 failed at the fetch step. The run that succeeded on 2026-12-13 (49140859548) compared an earlier run's partial files with the July file and asked the Data Mart for nothing. The weekly schedule stays commented out until a fetch succeeds." },
     { "id": "co_data_lake", "name": "Chancellor's Office data lake and dataset APIs", "scope": "statewide", "status": "proposed", "cadence": "",
       "replaces": "Saved snapshots: the July COCI copy and the one Fall 2025 COMIS course file.", "owner": "co_research_data", "agreement": "co_data_lake",
       "evidence": ["docs/reference/data_dictionary.md::Common Cloud"],
@@ -82,10 +83,10 @@
       "replaces": "Reading each college's program map by hand to link a program card to its map.", "owner": "ppm", "agreement": "",
       "evidence": [],
       "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The member directory opens on a college and a program opens by address, so a card can link to it; each college's own map site refuses automated reading. An access note was drafted October 17, 2026 and is not recorded as sent." },
-    { "id": "cvc", "name": "CVC Exchange course links", "scope": "statewide", "status": "proposed", "cadence": "",
+    { "id": "cvc", "name": "CVC Exchange course links", "scope": "statewide", "status": "live", "cadence": "On each visit",
       "replaces": "Course cards with no link to the same course offered online at another college.", "owner": "cvc", "agreement": "",
-      "evidence": [],
-      "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The students page allows framing; the course search asks automated readers to stay out, so the address for one course waits on CVC." },
+      "evidence": ["cpl_pathways.js", "kb/reference/cvc_college_ids.json", "tests/cpl_pathways_cvc.test.js"],
+      "note": "Live since PR #4867 (2026-12-15): CPL Pathways course cards and the course sidebar say Listed on CVC. The visitor's browser asks CVC's course search for the one course; nothing is harvested or stored (ruled 2026-12-15). As of 2026-12-15, CVC's college filter names 115 colleges, each with its CVC id in kb/reference/cvc_college_ids.json; 3 colleges are not in the filter, and no lookup runs for them. Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx)." },
     { "id": "credential_registry", "name": "Credential Registry (Credential Engine)", "scope": "statewide", "status": "proposed", "cadence": "",
       "replaces": "Credentials and credit recommendations with no Credential Engine ID (CTID) and no published CTDL record.", "owner": "credential_engine", "agreement": "",
       "evidence": [],

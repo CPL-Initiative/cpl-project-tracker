@@ -254,8 +254,10 @@ const {
     doc.querySelectorAll(".cplfund-table").length === 1);
   check("J4: the retired NC second solve is gone from the API (_ncModel/_nc)",
     T._ncModel === undefined && T._nc === undefined && !doc.querySelector("#cplFundLane"));
-  check("J4: the trio ride the one table as ordinary rows (NC only chip)",
-    !!Array.from(doc.querySelectorAll(".cplfund-row")).find(function (r) { return /NOCE/.test(r.textContent) && /NC only/.test(r.textContent); }));
+  check("J4: the trio ride the one table as ordinary rows, named as every row is and with no NC only chip (Sam, 2026-12-16)",
+    !!doc.querySelector('.cplfund-row[data-id="c:NOCE"]') &&
+    doc.querySelector('.cplfund-row[data-id="c:NOCE"] .cplfund-instname').textContent === "North Orange Continuing Ed." &&
+    !/NC only/.test(doc.querySelector('.cplfund-row[data-id="c:NOCE"]').textContent));
   // J5 — front-load is timing, not money: a noncredit-only institution's award
   // is unchanged; only the year placement moves. And origination pays no
   // advance in EITHER mode (N2 b).

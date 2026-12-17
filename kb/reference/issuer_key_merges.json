@@ -1130,6 +1130,19 @@
   },
   {
    "issuers": [
+    "BMC Software, Inc.",
+    "BMC Software, Inc"
+   ],
+   "names": [
+    "Certified BMC Professional",
+    "Certified BMC Professional"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
     "Biofeedback Certification International Alliance",
     "Biofeedback Certification International Alliance (BCIA)"
    ],
@@ -1460,6 +1473,19 @@
   },
   {
    "issuers": [
+    "Emergency Vehicle Technician Certification Commission, Inc.",
+    "Emergency Vehicle Technician Certification Commission, Inc"
+   ],
+   "names": [
+    "Management Level II Supervisor",
+    "Management Level II Supervisor"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
     "Employers Council on Flexible Compensation",
     "Employers Council on Flexible Compensation (ECFC)"
    ],
@@ -1469,6 +1495,32 @@
    ],
    "rules": [
     "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "EnviroCert International, Inc.",
+    "EnviroCert International, Inc"
+   ],
+   "names": [
+    "National Green Infrastructure Certified Practitioner",
+    "National Green Infrastructure Certified Practitioner"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "EnviroCert International, Inc.",
+    "EnviroCert International, Inc"
+   ],
+   "names": [
+    "Qualified Stormwater Manager",
+    "Qualified Stormwater Manager"
+   ],
+   "rules": [
+    "R2"
    ]
   },
   {

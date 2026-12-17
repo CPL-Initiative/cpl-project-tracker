@@ -45,6 +45,12 @@ class IssuerKey(unittest.TestCase):
         self.assertEqual(k("C++ Institute"), "c++institute")
         self.assertEqual(k("C# Academy"), "c#academy")
 
+    def test_inc_with_or_without_its_period(self):
+        """Sam, 2026-12-16: four pairs that differ only by the period after Inc are one row each."""
+        self.assertEqual(b.issuer_key("BMC Software, Inc"), b.issuer_key("BMC Software, Inc."))
+        self.assertEqual(b.issuer_key("BMC Software Inc"), b.issuer_key("BMC Software"))
+        self.assertNotEqual(b.issuer_key("Zinc"), b.issuer_key("Z"))
+
     def test_never_fuzzy(self):
         k = b.issuer_key
         self.assertNotEqual(k("American Association of Legal Nurse Consultants (Certification Board)"),
@@ -71,6 +77,16 @@ class Merges(unittest.TestCase):
         self.assertEqual(got, want)
         self.assertEqual(self.merge["unlisted"], [], "a key match no one listed: read issuer_review_groups.json")
         self.assertEqual(self.cat["_stats"]["issuer_key_merges"], len(self.listed))
+
+    def test_inc_pairs_are_one_row_each(self):
+        cat = self.rows
+        rows = [r for r in cat if r["name"] == "Certified BMC Professional"]
+        self.assertEqual([r["issuer"] for r in rows], ["BMC Software, Inc."])
+        for name in ("Management Level II Supervisor", "Qualified Stormwater Manager",
+                     "National Green Infrastructure Certified Practitioner"):
+            with_inc = [r for r in cat if r["name"] == name and "Inc" in r["issuer"]]
+            self.assertEqual(len(with_inc), 1, name)
+            self.assertTrue(with_inc[0]["issuer"].endswith("Inc."), with_inc[0]["issuer"])
 
     def test_rule_ids_recorded(self):
         for m in self.listed:

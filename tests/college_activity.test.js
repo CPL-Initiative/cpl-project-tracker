@@ -75,6 +75,22 @@ const order = Array.from(body.querySelectorAll("tr")).map(
   (tr) => (tr.textContent.indexOf("Big College") >= 0 ? "big" : "tiny"));
 check("sort: numeric row sorts above the masked row", order[0] === "big" && order[1] === "tiny");
 
+// The table has no District column (Sam, 2026-12-16), and this page has no default credit select and no title:
+// the script makes the select and starts without either.
+check("no District cell: the masked row's district is nowhere in the table", !/\bD[12]\b/.test(bodyTxt + totalsTxt));
+check("the totals row says how many colleges it sums", /2 colleges/.test(totalsTxt));
+check("the default credit filter is made beside the discipline filter, on All",
+  doc.getElementById("caDisciplineFilter").nextElementSibling === doc.getElementById("caDefaultCreditFilter")
+  && doc.getElementById("caDefaultCreditFilter").value === "");
+// Three clicks on a header: the other way, then no sort (the page opens on Students, most first).
+const th = doc.querySelector('th[data-sort="students"]');
+th.click();
+const up = Array.from(body.querySelectorAll("tr")).map((tr) => tr.children[2].textContent.trim());
+th.click();
+const off = Array.from(body.querySelectorAll("tr")).map((tr) => tr.children[2].textContent.trim());
+check("sort: the masked row sorts below the numeric row going up, and the third click gives the data's own order",
+  up.join("|") === "Tiny College|Big College" && off.join("|") === "Big College|Tiny College" && th.getAttribute("aria-sort") === "none");
+
 let pass = 0;
 for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
 console.log(`\n${pass}/${results.length} assertions passed`);

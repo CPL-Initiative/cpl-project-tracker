@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-16T21:06:36.979Z",
+  "scraped_at": "2026-12-16T22:56:14.051Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -48,17 +48,17 @@
         },
         {
           "college": "Riverside City College",
-          "students": 1160,
-          "units": 5885,
-          "avgUnits": 5.073275862068965,
+          "students": 1161,
+          "units": 5890,
+          "avgUnits": 5.073212747631352,
           "transcriptionRate": 80.2,
-          "avgTranscribed": 4.069827586206896,
+          "avgTranscribed": 4.066322136089578,
           "criteriaMetCount": 5,
-          "militaryStudents": 1138,
+          "militaryStudents": 1139,
           "nonMilitaryStudents": 24,
           "apprenticeStudents": 0,
-          "savings": 10697445,
-          "yearImpact": 37678586,
+          "savings": 10706095,
+          "yearImpact": 37708921,
           "transcribedUnits": 4721
         },
         {
@@ -608,17 +608,17 @@
         },
         {
           "college": "Santa Monica College",
-          "students": 271,
-          "units": 1861,
-          "avgUnits": 6.867158671586716,
-          "transcriptionRate": 2.4,
-          "avgTranscribed": 0.16605166051660517,
+          "students": 256,
+          "units": 1981,
+          "avgUnits": 7.73828125,
+          "transcriptionRate": 2.3,
+          "avgTranscribed": 0.17578125,
           "criteriaMetCount": 1,
-          "militaryStudents": 265,
+          "militaryStudents": 250,
           "nonMilitaryStudents": 6,
           "apprenticeStudents": 0,
-          "savings": 3129745,
-          "yearImpact": 11036558,
+          "savings": 3337345,
+          "yearImpact": 11764598,
           "transcribedUnits": 45
         },
         {
@@ -1707,6 +1707,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Palomar College",
+          "students": 0,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 0,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Cosumnes River College",
           "students": 0,
           "units": 0,
@@ -1750,21 +1765,6 @@
           "savings": 0,
           "yearImpact": 0,
           "transcribedUnits": 0
-        },
-        {
-          "college": "Palomar College",
-          "students": 0,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 0,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
-          "transcribedUnits": 0
         }
       ]
     }
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "63,757",
+      "value": "63,743",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "34,496"
+          "value": "34,482"
         },
         {
           "label": "Workforce/Other",
@@ -1832,7 +1832,7 @@
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$237M"
+          "value": "$238M"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 63757,
-    "Units": 280812.19999999995,
+    "Students": 63743,
+    "Units": 280937.19999999995,
     "TranscribedUnits": 118723.15,
-    "Savings": 417563859.25,
-    "YearImpact": 1662244024.8,
-    "MilitaryStudents": 34496,
+    "Savings": 417780109.25,
+    "YearImpact": 1663002399.8,
+    "MilitaryStudents": 34482,
     "NonMilitaryStudents": 29390,
     "AprenticeStudents": 991,
-    "AverageUnits": 4.404413633012845,
-    "TranscribedAverage": 1.8621194535501984
+    "AverageUnits": 4.407341982649075,
+    "TranscribedAverage": 1.862528434494768
   }
 }

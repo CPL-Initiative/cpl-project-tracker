@@ -626,10 +626,16 @@
       heldCodes: HS && HS.totals ? heldSplit(HS) : null,
       building: { skillsCreds: (facts("skills").with_issuer_skills != null ? facts("skills").with_issuer_skills : cred.with_issuer_skills),
         inMap: cred.in_map == null ? null : cred.in_map, mapSkills: cred.in_map_with_issuer_skills == null ? null : cred.in_map_with_issuer_skills,
-        industry: cred.credentials, issuers: cred.issuers, ctid: cred.with_ctid, outcomes: out.outcomes, outcomeCourses: out.courses,
+        industry: cred.credentials, issuers: cred.issuers, ctid: cred.with_ctid,
+        /* The Credentials card's measures on the industry catalog (Sam, 2026-12-16), each counted by the builder from
+           the catalog's rows; null (TBA) until the status file carries it. */
+        articulated: num(cred.articulated), mapCtid: num(cred.in_map_with_ctid), issuer: num(cred.with_issuer), cip: num(cred.with_cip),
+        soc: num(cred.with_soc), exhibitOnly: num(cred.exhibit_not_articulated), notInMap: num(cred.not_in_map), outcomes: out.outcomes, outcomeCourses: out.courses,
         outcomeColleges: Array.isArray(out.colleges) ? out.colleges.length : out.colleges }
     };
   }
+
+  function num(v) { return typeof v === "number" ? v : null; }
 
   /* ── the parts of the page ── */
   /* "...(more)" (Sam, 2026-11-21, item 6: replace "Counting method" with a blue, clickable "...(more)" that expands the
@@ -1642,7 +1648,7 @@
   var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator", confirm: "CPL curator", subjrule: "COBI",
     exhibit: "CPL curator", nosubj: "CPL curator", terms: "CPL curator (hands over each term report)",
     signin: "CPL curator (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
-    programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI", foldretire: "CPL curator", foldlook: "CPL curator",
+    programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "Credentials bot", owed: "COBI", foldretire: "CPL curator", foldlook: "CPL curator",
     foldstale: "COBI" };
   function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? CURATOR : "COBI")).replace(/\bSky\b/g, "COBI").replace(/^Sam\b/, CURATOR).replace(/\bSam's\b/g, "the CPL curator's").replace(/\bSam\b/g, "a curator"); }   /* Sky is internal; pages say COBI. An owner names a role, never a person */
   /* A job leaves Sam's numbered list when nothing on it still awaits him (Sam, 2026-12-06, 3:52 PM PT; the drop-when-ruled
@@ -1968,7 +1974,9 @@
       holds: "Comes after subject codes and local titles in your Nov 20 curation order.",
       x: NS.x, cobiLine: plural(NS.n, "credential", "credentials") + ", all ruled; the work is a load" + (NS.f ? ", " + waitsOnOf(NS.filings) : "") });
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
-    if (skillsLeft > 0) add({ key: "skills", pillar: "Curate", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
+    /* Issuer skills are collection work, and the Credentials bot's (Sam, 2026-12-16: the pillar is Collect, the owner
+       the Credentials bot). */
+    if (skillsLeft > 0) add({ key: "skills", pillar: "Collect", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
       metric: plural(skillsLeft, "credential", "credentials"),
       counted: "the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (" + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " with skills)",
       first: "The whole set.", rule: "Little to rule on; this is collection work for issuer skills.", holds: "Last in your Nov 20 curation order." });
@@ -4330,10 +4338,14 @@
     if (!I) return null;
     var by = {};
     I.forEach(function (x) { by[x.status] = (by[x.status] || 0) + 1; });
-    return { live: by.live || 0, of: I.length, by: by, rows: I };
+    /* A dataset ruled not needed leaves the count the list is measured against (Sam, 2026-12-16); a blocked one is
+       a row whose registry record carries a blocked line. */
+    var notNeeded = by["not needed"] || 0;
+    return { live: by.live || 0, of: I.length - notNeeded, by: by, rows: I, notNeeded: notNeeded,
+      blocked: I.filter(function (x) { return x.blocked; }).length };
   }
   function statusWords(by) {
-    return Object.keys(by).filter(function (s) { return s !== "live" && by[s]; }).map(function (s) { return fmt(by[s]) + " " + s; }).join(", ");
+    return Object.keys(by).filter(function (s) { return s !== "live" && s !== "not needed" && by[s]; }).map(function (s) { return fmt(by[s]) + " " + s; }).join(", ");
   }
   /* Hunt rows (kb/status/collect_hunts.json) whose kind starts with a prefix: the rows, and what they free. */
   function huntRows(M, prefix) {
@@ -4418,6 +4430,47 @@
     },
     /* credential_reference_data.js _stats, through kb/status/commons.json credential_list */
     credentials_with_credit: function (M) { var K = M.credentials || {}; return K.credit == null ? null : { n: K.credit, of: K.of, words: "credentials", href: "#exhibits/list" }; },
+    /* The two lists, each with its own count and never added together until they are merged (Sam, 2026-12-16): the
+       CPL list (credential_reference_data.js's unified titles) and the industry catalog
+       (kb/it_ai_credential_catalog.json's rows), with the industry rows already in MAP as the overlap. */
+    credential_lists: function (M) {
+      var K = M.credentials || {}, B = M.building || {};
+      if (K.of == null || B.industry == null) return null;
+      return { sep: "; ", parts: [{ n: K.of, words: "titles on the CPL list", href: "#exhibits/list" }, { n: B.industry, words: "rows in the industry catalog", href: "#exhibits" }],
+        tail: B.inMap == null ? "" : "; " + fmt(B.inMap) + " industry rows are in MAP, so the two lists overlap" };
+    },
+    /* The Credential Engine ID (CTID): the catalog's with_ctid, and how many of the rows in MAP carry one; the CPL
+       list's count is the titles that carry one, whatever that reads. */
+    credentials_ctid: function (M) {
+      var K = M.credentials || {}, B = M.building || {};
+      if (B.ctid == null || B.industry == null) return null;
+      return { sep: "; ", parts: [{ n: B.ctid, of: B.industry, words: "industry catalog rows", href: "#exhibits" }].concat(
+        typeof K.with_ctid === "number" && K.of != null ? [{ n: K.with_ctid, of: K.of, words: "titles on the CPL list", href: "#exhibits/list" }] : []),
+        tail: B.mapCtid != null && B.inMap != null ? "; " + fmt(B.mapCtid) + " of the " + fmt(B.inMap) + " industry rows in MAP carry one" : "" };
+    },
+    /* The credit status each list can tell apart, a list a line and never one sum. */
+    credit_status_cpl: function (M) {
+      var K = M.credentials || {};
+      if (K.credit == null || typeof K.rec_only !== "number" || typeof K.potential !== "number") return null;
+      return { sep: "; ", parts: [{ n: K.credit, words: "articulated", href: "#exhibits/list" }, { n: K.rec_only, words: "with a credit recommendation and no college yet" }, { n: K.potential, words: "potential" }] };
+    },
+    credit_status_industry: function (M) {
+      var B = M.building || {};
+      if (B.articulated == null || B.exhibitOnly == null || B.notInMap == null) return null;
+      return { sep: "; ", parts: [{ n: B.articulated, words: "articulated", href: "#exhibits" }, { n: B.exhibitOnly, words: "with a MAP exhibit no college has articulated" }, { n: B.notInMap, words: "not in MAP" }] };
+    },
+    credentials_issuer: function (M) {
+      var K = M.credentials || {}, B = M.building || {};
+      if (typeof K.with_issuer !== "number" || K.of == null || B.issuer == null || B.industry == null) return null;
+      return { sep: "; ", parts: [{ n: K.with_issuer, of: K.of, words: "titles on the CPL list", href: "#exhibits/list" }, { n: B.issuer, of: B.industry, words: "industry catalog rows", href: "#exhibits" }] };
+    },
+    credentials_cip_soc: function (M) {
+      var K = M.credentials || {}, B = M.building || {};
+      if (B.cip == null || B.soc == null || B.industry == null) return null;
+      return { sep: "; ", parts: [{ n: B.cip, of: B.industry, words: "industry catalog rows with a CIP code", href: "#exhibits" }, { n: B.soc, of: B.industry, words: "with a SOC occupation code" }].concat(
+        typeof K.with_cip === "number" && typeof K.with_soc === "number" && K.of != null
+          ? [{ n: K.with_cip, of: K.of, words: "titles on the CPL list with a CIP code", href: "#exhibits/list" }, { n: K.with_soc, of: K.of, words: "with a SOC occupation code" }] : []) };
+    },
     /* kb/reference/industry_credential_skills.json, through kb/status/commons.json */
     industry_skills: function (M) { var B = M.building || {}; return B.skillsCreds == null ? null : { n: B.skillsCreds, of: B.industry, words: "industry credentials", href: "#commons/ase" }; },
     /* kb/status/commons.json cr facts, with a signed-in reviewer's newer decisions on top (crNow) */
@@ -4425,6 +4478,8 @@
     cr_rows_settled: function (M) { var R = crNow(M); return R.settledRows == null ? null : { n: R.settledRows, of: R.rows, words: "rows", href: "#cr-reference" }; },
     /* kb/status/cdc_integrations.json */
     integrations_live: function (M) { var I = integCounts(M); return I ? { n: I.live, of: I.of, words: "datasets on the integrations list", href: "#collect/integrations" } : null; },
+    integrations_not_needed: function (M) { var I = integCounts(M); return I ? { n: I.notNeeded, words: "datasets", href: "#collect/integrations" } : null; },
+    integrations_blocked: function (M) { var I = integCounts(M); return I ? { n: I.blocked, words: "datasets", href: "#collect/integrations" } : null; },
     integrations_not_live: function (M) { var I = integCounts(M); return I ? { n: I.of - I.live, words: "datasets", href: "#collect/integrations", tail: I.of > I.live ? " (" + statusWords(I.by) + ")" : "" } : null; },
     /* the goals file's plan.phases over this page's own counts and kb/status/cdc_integrations.json */
     phases_finished: function (M) { var S = phases(M); return S.length && S.every(Boolean) ? { n: S.filter(function (s) { return s.state === "finished"; }).length, of: S.length, words: "phases", href: "#commons/card/plan",
@@ -4442,7 +4497,13 @@
     /* A measure in parts: each part its own figure and link, joined by "and". */
     if (f.parts) {
       var kids = [];
-      f.parts.forEach(function (x, i) { if (i) kids.push(i === f.parts.length - 1 ? " and " : ", "); kids.push(x.href ? a(x.href, fmt(x.n) + " " + x.words) : fmt(x.n) + " " + x.words); });
+      /* A part may be a share ("n of m"); a measure may name its own separator and a closing note. */
+      f.parts.forEach(function (x, i) {
+        var t = fmt(x.n) + (x.of != null ? " of " + fmt(x.of) : "") + " " + x.words;
+        if (i) kids.push(f.sep || (i === f.parts.length - 1 ? " and " : ", "));
+        kids.push(x.href ? a(x.href, t) : t);
+      });
+      if (f.tail) kids.push(f.tail);
       return el("li", { cls: "cmf-goal-sub", "data-metric": line.metric }, [label, el("span", { cls: "cmf-goal-v" }, kids)]);
     }
     var fig = f.text != null ? f.text : fmt(f.n) + (f.of != null ? " of " + fmt(f.of) : "") + (f.words ? " " + f.words : "");
@@ -4620,26 +4681,34 @@
       seg.map(function (s) { return el("i", { cls: s[2], style: "width:" + (s[1] / X.rows * 100).toFixed(2) + "%" }); }));
     var crLegend = el("ul", { cls: "cmf-crlegend" }, [
       el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-rule", "aria-hidden": "true" }), fmt(X.rule) + " a typographic cleanup rule would settle (" + share(X.rule) + "; a dry run, not yet applied)."]),
-      el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-ace", "aria-hidden": "true" }), fmt(X.ace) + " waiting on ACE’s recommendation text (" + share(X.ace) + "), which MAP already sends nightly but we don’t save yet."]),
+      el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-ace", "aria-hidden": "true" }), fmt(X.ace) + " waiting on ACE’s recommendation text (" + share(X.ace) + "), which is saved now; matching it to these rows remains."]),
       el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-cannot", "aria-hidden": "true" }), fmt(X.cannot) + " matching can’t clear (" + share(X.cannot) + "; " + fmt(X.cannotNoExhibit) + " worklist wordings with no exhibit, " + fmt(X.cannotTruncated) + " truncated or run-on, " + fmt(X.cannotNoId) + " with no exhibit id)."])
     ]);
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
+    /* The credit status each list can tell apart, in words (Sam, 2026-12-16: live counts, a list at a time, never one
+       sum); a count the status file does not carry reads TBA. */
+    function statusWords2(K, B) {
+      function v(n) { return typeof n === "number" ? fmt(n) : "TBA"; }
+      return "On the CPL list, " + v(K.credit) + " titles are articulated, " + v(K.rec_only) + " have a credit recommendation and no college yet, and " + v(K.potential) + " are potential. In the industry catalog, "
+        + v(B.articulated) + " rows are articulated, " + v(B.exhibitOnly) + " have a MAP exhibit no college has articulated, and " + v(B.notInMap) + " are not in MAP.";
+    }
     /* The Interconnectivity card's lists: each check's figure is its list's length. The integrations list is read. */
     var IC = integCounts(M);
+    var CVC_LIVE = !!(IC && IC.rows.some(function (x) { return x.id === "cvc" && x.status === "live"; }));
     var PRIORITY = [
       "Program Pathways Mapper · the member directory opens on a college (?search=Bakersfield) and allows framing · each college’s own map site refuses automated reading · a program opens by address (Bakersfield: /pathway/welding-to-degree/?pt=map&year=2026), so a chip can link to it · pressing Share or Print answers 403 and then every map refuses that browser until its site data is cleared (checked 2026-11-27, in Firefox and Edge), so a map opens as a link, not in a frame, until PPM says otherwise · an access note was drafted October 17, 2026 and is not recorded as sent",
-      "CVC Exchange · the students page allows framing · its course search (search.cvc.edu) asks automated readers to stay out, so the address for one course waits on CVC",
+      CVC_LIVE ? "CVC Exchange · live · CPL Pathways course cards and the course sidebar say Listed on CVC · the visitor’s browser asks CVC’s course search for the one course, and nothing is stored"
+        : "CVC Exchange · the students page allows framing · its course search (search.cvc.edu) asks automated readers to stay out, so the address for one course waits on CVC",
       "ASSIST · forbids framing (X-Frame-Options SAMEORIGIN), so it opens as a link until ASSIST names our site in its headers · its public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested"];
     /* The sign-in line is read from the census's sign-in rows (corCounts signin), never typed in (item 1a). */
     var SIGNIN = ((M.colleges || {}).cor || {}).signin || null;
     var BLOCKED = [
-      "ACE recommendation text (CreditRecommendation column) · fetched nightly, not stored · ask COBI · " + fmt(X.ace) + " rows",
-      "MAP CR ID · missing from the MAP report view we sync from · raised with the CPL team"].concat(
+      "MAP CR ID · missing from the MAP report view we sync from · the MAP team is adding it"].concat(
       SIGNIN == null ? ["Curriculum systems behind sign-ins · TBA"]
         : SIGNIN.length ? ["Curriculum systems behind sign-ins (" + signinWords(SIGNIN) + ") · blocked"] : []);
     var APIS = [
       "MAP API, to port credentials and exhibits · planned",
-      "Credential Engine ID (CTID) for credentials and credit recommendations · ask Malone",
+      "Credential Engine ID (CTID) for credentials and credit recommendations · ask the MAP team’s lead for Credential Engine",
       "curriQunet/CurricUNET public report endpoints · work at CCSF",
       "eLumen catalog API (eLumen, a curriculum system some colleges use) · would help"];
     var connect = [
@@ -4647,25 +4716,28 @@
         big: fmt(K.credit) + " of " + fmt(K.of), rest: [" credentials with at least one college giving credit"],
         /* Sam's card goals (2026-12-02): skills move to their own measure under the goal, off the headline's line; the
            line under the headline names the biggest gap, which has no count yet. */
-        sub: ["A stable id and a credit status for each credential: not measured yet", "#exhibits/list"],
+        /* Sam, 2026-12-16: a live count in place of "not measured yet". */
+        sub: [B.ctid == null || B.industry == null ? "A Credential Engine ID on each credential: TBA" : fmt(B.ctid) + " of " + fmt(B.industry) + " industry catalog rows carry a Credential Engine ID, the stable id", "#exhibits"],
         defs: [["Why", "one list, counted once per credential under one name and issuer, so a student sees how many colleges give credit, never only a yes or a no."],
           ["Finished when", "every credential is counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills."],
-          ["Scale", fmt(K.of) + " credentials across " + fmt(K.lines) + " articulation lines; " + fmt(B.industry) + " industry credentials from " + fmt(B.issuers) + " issuers."],
+          /* The two lists are counted separately until they are merged, and never added (Sam, 2026-12-16). */
+          ["Scale", "two lists, counted separately until they are merged. The CPL list holds " + fmt(K.of) + " titles across " + fmt(K.lines) + " articulation lines. The industry catalog holds " + fmt(B.industry) + " rows from " + fmt(B.issuers) + " issuers"
+            + (B.inMap == null ? "." : ", " + fmt(B.inMap) + " of them in MAP, where the two lists overlap.")],
           ["The list", "will show how many colleges give credit, never only a yes-or-no badge, so a student does not assume their own college gives credit."]],
         stages: {
           Curate: [
             { ref: "colleges", name: "Colleges giving credit, counted once per credential", fig: figOf(K.credit, " of " + fmt(K.of)), meter: meterOf(K.credit, K.of, "credentials with a college giving credit"),
               line: fmt(K.one) + " at one college, " + fmt(K.two5) + " at 2–5, " + fmt(K.six10) + " at 6–10 and " + fmt(K.eleven) + " at 11 or more (max " + K.max + ").",
               act: [["The credential list", "#exhibits/list"]] },
-            { ref: "status", name: "Each credential’s credit-recommendation status", fig: ["TBA"],
-              line: "“Has a credit recommendation” and “No credit recommendation yet” are not counted yet; the split waits on a stable credential id and a link from each credential to its exhibits. Proposed: exhibits are the evaluations under each credential (one evaluation can carry one or more credit recommendations).",
+            { ref: "status", name: "Each credential’s credit status", fig: figOf(K.credit, " articulated on the CPL list"),
+              line: statusWords2(K, B) + " One count for each credential across both lists waits on a stable credential id and a link from each credential to its exhibits. Proposed: exhibits are the evaluations under each credential (one evaluation can carry one or more credit recommendations).",
               act: [["The credential list", "#exhibits/list"], ["Credit Recommendations", "#cr-reference"]] }],
           Connect: [
             { ref: "skills", name: "Issuer-published skills on each credential", fig: figOf(B.skillsCreds, " of " + fmt(B.industry)), meter: meterOf(B.skillsCreds, B.industry, "industry credentials with skills"),
               line: "Issuer-published skills on " + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " industry credentials so far.",
               next: "the ASE slice’s public copy on the Credential Catalog; then CompTIA, the American Welding Society, NCCER and military.",
               act: [["The ASE credentials", "#commons/ase"]] }] },
-        method: [p([fmt(K.of) + " is the count of titles filed under one name. " + fmt(K.credit) + " of them have at least one college giving credit: " + fmt(K.one) + " at one college, " + fmt(K.two5) + " at 2–5, " + fmt(K.six10) + " at 6–10, and " + fmt(K.eleven) + " at 11 or more (max " + K.max + "), across " + fmt(K.lines) + " articulation lines. The other two statuses (“Has a credit recommendation” and “No credit recommendation yet”) are not yet counted once per credential; that split waits on a stable credential id and a link from each credential to its exhibits. ", a("#exhibits/list", "Open the list"), "."])],
+        method: [p([fmt(K.of) + " is the count of titles filed under one name. " + fmt(K.credit) + " of them have at least one college giving credit: " + fmt(K.one) + " at one college, " + fmt(K.two5) + " at 2–5, " + fmt(K.six10) + " at 6–10, and " + fmt(K.eleven) + " at 11 or more (max " + K.max + "), across " + fmt(K.lines) + " articulation lines. " + statusWords2(K, B) + " The two lists are counted separately until they are merged; one count for each credential across both waits on a stable credential id and a link from each credential to its exhibits. ", a("#exhibits/list", "Open the list"), "."])],
         links: [["Open the credential list", "#exhibits/list"]] }),
       checksCard({ key: "cr", list: "#cr-reference", title: "Credit Recommendations", pill: "In progress",
         /* Sam's card goals (2026-12-02): the November 19 settled figure is dropped. Until the cr_inventory table lands, the
@@ -4694,9 +4766,9 @@
                 : "The count has not moved since " + X.since + ": human credit-recommendation curation is paused, and rule-settled counts grow only when a new rule ships."),
               act: [["Open Credit Recommendations", "#cr-reference"]] }],
           Connect: [
-            { ref: "ace", name: "ACE’s recommendation text saved", fig: figOf(X.ace, " rows wait"),
-              line: "MAP already sends ACE’s recommendation text nightly; we do not save it yet.",
-              next: "ask COBI to save the CreditRecommendation column.",
+            { ref: "ace", name: "ACE’s recommendation text matched to its rows", fig: figOf(X.ace, " rows wait"),
+              line: "ACE’s recommendation text is saved; matching it to these rows remains.",
+              next: "match the saved text to these rows.",
               act: [["Wordings still open", "#cr-reference/open"]] }] },
         method: [p([fmt(X.rows) + " is " + fmt(X.pairs) + " exhibit-plus-wording pairs plus " + fmt(X.noExhibit) + " worklist wordings with no exhibit. This is the inventory that rules actually move; it is not in the tracker on main yet. Two other counts measure different things: " + fmt(X.crm) + " is the count in MAP’s Custom Reporting Module, and the Commons page today tracks a narrower set — " + fmt(R.settled) + " of " + fmt(R.wordings) + " wordings settled (" + fmt(R.rule) + " by a rule, " + fmt(R.curator) + " more by a curator). Those " + fmt(R.settled) + " have not moved since " + X.since + " because human credit-recommendation curation is paused, and rule-settled counts only grow when a new rule ships. The credit-recommendation line should later point at this " + fmt(X.rows) + "-row inventory. On the " + fmt(R.groups) + " groups: a ruling said yes on November 19 to keeping the colleges’ wording, and the 36 are recorded; each course-number link is flagged for a check. In the POST Basic Academy group, " + X.post.colleges + " colleges (" + X.post.rows + " rows) wrote “3 hours in Physical Training and Health Education (CSU GE Area E),” linked to C-ID AJ 110, whose official title is “Introduction to Criminal Justice.” In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check. ", a("#cr-reference/open", "Wordings still open"), "."]), p([LIVE_WORDS.cr])],
         links: [["Open Credit Recommendations", "#cr-reference"], ["Name-check groups", "#cr-reference/names"]] }),
@@ -4716,7 +4788,7 @@
           /* Sam, 2026-11-27: "keep these as priorities on our Connections card", and "when it's all connected properly,
              we should be able to have chips like the cpl chip for each on our cards". What a runner read found that day
              (college-page-read runs 46064228996 and 46064419390, plan kb/college_reads/outside_tools_frame_check.json). */
-          { ref: "priorities", name: "Priority connections for CPL Pathways cards", fig: figOf(PRIORITY.length, " in progress"),
+          { ref: "priorities", name: "Priority connections for CPL Pathways cards", fig: CVC_LIVE ? figOf(PRIORITY.length - 1, " in progress, 1 live") : figOf(PRIORITY.length, " in progress"),
             extra: [el("ul", { cls: "cmf-list" }, PRIORITY.map(function (t) { return el("li", { text: t }); }).concat([
               el("li", { text: "The goal · a chip beside CPL on each course and program card for each one, as each connection comes in" })]))],
             act: [["The APIs", "#collect/apis"], ["Integrations", "#collect/integrations"]] },
@@ -4737,7 +4809,7 @@
             extra: IC ? [el("ul", { cls: "cmf-list", id: "cmf-integ-list" }, IC.rows.map(function (x) { return el("li", { "data-integration": x.id, text: x.name + " · " + x.status }); }))] : [],
             line: IC ? "" : "TBA: the integrations list (kb/status/cdc_integrations.json) could not be read.",
             act: [["Integrations", "#collect/integrations"], ["The data dictionary", "#collect/dictionary"]] }] },
-        method: [p(["ACE recommendation text, from the CreditRecommendation column, is fetched nightly but not stored; ask COBI. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; that has been raised with the CPL team. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "" + (M.elumenGuest ? M.elumenGuest.page + " " : "") + "CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to Malone’s new MAP exhibit module; that work is planned. Ask Malone whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " courses active in COCI had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
+        method: [p(["ACE recommendation text, from the CreditRecommendation column, is saved; matching it to its rows remains. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; the MAP team is adding it. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "" + (M.elumenGuest ? M.elumenGuest.page + " " : "") + "CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to the MAP team’s new exhibit module; that work is planned. Ask the MAP team’s lead for Credential Engine whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " courses active in COCI had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
         links: [] })
     ];
     /* Item 4 (Sam, 2026-11-21: "check every card sits under the right one"): Credentials and Credit Recommendations are
