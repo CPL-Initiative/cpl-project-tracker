@@ -22,7 +22,7 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
+const SCRIPTS = ["commons_back.js", "commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
   "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const FILES = {};
 ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json",
@@ -73,7 +73,7 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
       l ? txt(l) : "none");
     if (hash === "#collect") {
       const pane = x.d.getElementById("tab-commons"), focusable = Array.from(pane.querySelectorAll("a[href], button, input, [tabindex='0']"));
-      check("(9) it comes first in the pane's tab order, a word link 24px tall", focusable[0] === l && /\.cpl-back-needs a \{[^}]*min-height:24px[^}]*text-decoration:underline/.test(fs.readFileSync("commons_front.js", "utf8")));
+      check("(9) it comes first in the pane's tab order, a word link 24px tall", focusable[0] === l && /\.cpl-back-needs a \{[^}]*min-height:24px[^}]*text-decoration:underline/.test(fs.readFileSync("commons_back.js", "utf8")));
     }
   }
   const front = load("#commons");

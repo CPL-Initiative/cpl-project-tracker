@@ -298,10 +298,17 @@
     return b;
   }
   function fmt(n) { return n == null ? "" : Number(n).toLocaleString("en-US"); }
-  /* "2026-10-31T07:47:00Z" -> "2026-10-31 07:47Z" */
+  /* A time a reader sees, in Pacific time: "2026-10-31T19:47:00Z" -> "Oct 31, 2026, 12:47 PM PT". A bare date, or a
+     value that is no time, reads as given. */
   function stamp(v) {
-    var m = /^(\d{4}-\d\d-\d\d)T(\d\d:\d\d)/.exec(v || "");
-    return m ? m[1] + " " + m[2] + "Z" : (v || "");
+    var s = String(v || "");
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(s)) return s;
+    var d = new Date(/(Z|[+-]\d\d:?\d\d)$/.test(s) ? s : s + "Z");
+    if (isNaN(d.getTime())) return s;
+    try {
+      return d.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" }) + ", "
+        + d.toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" }) + " PT";
+    } catch (e) { return s.slice(0, 16).replace("T", " ") + " UTC"; }
   }
   /* A stamp a reader sees, in Pacific time and words: "8:53 AM PT on November 19" (#3566 item 6: the UTC stamp). */
   function ptStamp(v) {
@@ -4632,8 +4639,45 @@
     if (L.rxP) return L.rxP;
     L.rxP = fetch(REANALYSIS_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { L.rx = d && d.summary ? d : false; }, function () { L.rx = false; })
-      .then(function () { render(); });
+      .then(function () { render(); return L.rx ? Promise.all([rxAfterLoad(L.rx), rxJevHuntLoad(L.rx)]) : null; })
+      .then(function () { if (L.rx) render(); });
     return L.rxP;
+  }
+  /* The exhibit-title decisions saved after the request (a keep, a rename): the re-analysis read only what was saved
+     before it, so a decision made after reads as not in it, with its Pacific time. A failed read says so. */
+  function rxAfterLoad(d) {
+    var L = listState(), key = anonKey();
+    if (!d.sent_at || !key) return Promise.resolve();
+    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=field,reviewed_at&field=in.(" + [FIELD_KEPT, FIELD_SUPERSEDES].join(",") + ")"
+      + "&course_id=like." + encodeURIComponent(UNCLASS_PREFIX) + "%25&reviewed_at=gt." + encodeURIComponent(d.sent_at) + "&order=reviewed_at.desc";
+    return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": "0-999" } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (rows) {
+        rows = (rows || []).filter(function (x) { return x && x.reviewed_at; });
+        L.rxAfter = { kept: rows.filter(function (x) { return x.field === FIELD_KEPT; }).length,
+          renamed: rows.filter(function (x) { return x.field === FIELD_SUPERSEDES; }).length, latest: rows.length ? rows[0].reviewed_at : "" };
+      }, function (e) { L.rxAfter = { error: String(e && e.message || e) }; });
+  }
+  /* Jev's two questions run on a runner after the findings file lands; until their answers are copied in, the hunt row
+     that says why (kb/status/collect_hunts.json, area exhibits, a row naming the re-analysis) is the place to follow. */
+  var HUNTS_URL = "kb/status/collect_hunts.json";
+  function rxJevHuntLoad(d) {
+    var L = listState();
+    if (!d.jev || d.jev.run) return Promise.resolve();
+    return fetch(HUNTS_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (H) {
+      L.rxHunt = ((H && H.rows) || []).filter(function (r) {
+        return r && r.key && r.area === "exhibits" && /reanalysis|re-analysis/i.test(r.key + " " + (r.source || ""));
+      })[0] || null;
+    }, function () { L.rxHunt = null; });
+  }
+  /* Who ran it, in words a reader knows: a session's working name (S821n) is internal, so a run that names one reads
+     as the nightly routine, with its day. */
+  function rxRunWords(run) {
+    var s = String(run || "").trim();
+    if (!s) return "the routine";
+    if (!/\bS\d+[a-z]?\b/.test(s)) return s;
+    var m = /(\d{4})-(\d{2})-(\d{2})\s*$/.exec(s);
+    return "the nightly CPL queue routine" + (m ? " on " + ptStamp(m[1] + "-" + m[2] + "-" + m[3] + "T20:00:00Z").replace(/^.* PT on /, "") : "");
   }
   function listReanalysisPanel() {
     var L = listState(), d = L.rx;
@@ -4641,10 +4685,21 @@
     if (!d) return null;
     var s = d.summary || {}, asks = d.for_sam || [];
     var counts = RX_CHECKS.filter(function (c) { return s[c[0]]; }).map(function (c) { return fmt(s[c[0]]) + " with " + c[1]; });
-    var head = "The last re-analysis (" + (stamp(d.sent_at) || "undated") + " request, by " + (d.run || "the routine") + ") looked at "
+    var head = "The last re-analysis (" + (ptStamp(d.sent_at) || "undated") + " request, run by " + rxRunWords(d.run) + ") looked at "
       + fmt(s.credentials || (d.findings || []).length) + (s.credentials === 1 ? " credential" : " credentials") + ". "
       + (asks.length ? asks.length + (asks.length === 1 ? " needs" : " need") + " your word." : "Nothing needs your word.");
     var kids = [el("p", { cls: "exh-l-rxhead", text: head })];
+    var A = L.rxAfter;
+    if (A && A.error) kids.push(el("p", { cls: "exh-muted exh-small exh-l-rxafter", text: "The title decisions saved since this request could not be read (" + A.error + ")." }));
+    else if (A && (A.kept || A.renamed)) kids.push(el("p", { cls: "exh-small exh-l-rxafter", text: "Not in this re-analysis: "
+      + [A.kept ? fmt(A.kept) + (A.kept === 1 ? " title kept" : " titles kept") : "", A.renamed ? fmt(A.renamed) + (A.renamed === 1 ? " title renamed" : " titles renamed") : ""].filter(Boolean).join(" and ")
+      + " after its request, the latest at " + ptStamp(A.latest) + "." }));
+    if (d.jev && !d.jev.run) {
+      var jev = ["Jev's two questions: not in this file yet" + (d.jev.reading ? " (" + String(d.jev.reading).replace(/\.$/, "") + ")" : "") + "."];
+      if (L.rxHunt) jev.push(" ", el("a", { href: "#commons/bar/sources/" + encodeURIComponent(L.rxHunt.key), cls: "exh-l-rxhunt", "data-hunt": L.rxHunt.key },
+        ["The hunt row that says why" + (L.rxHunt.recheck_on ? ", recheck " + L.rxHunt.recheck_on : "")]), ".");
+      kids.push(el("p", { cls: "exh-small exh-l-rxjev" }, jev));
+    }
     if (asks.length) kids.push(el("ul", { cls: "exh-l-rxlist" }, asks.map(function (a) {
       return el("li", null, [el("strong", { text: a.credential + ": " }), a.ask + (a.held_because ? " Held: " + a.held_because + "." : "")]);
     })));
