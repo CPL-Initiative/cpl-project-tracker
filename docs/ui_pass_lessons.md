@@ -362,3 +362,20 @@ Sierra Training reads `team_access` only as a one-row reviewer probe, so there i
   *Ask Sierra* word out; `funding-model-sierra` moved to `seedSierraFromChip` then, and `fact-sheet-sierra` and its dark
   twin did not, so their keyboard checks pressed a launcher the page no longer had. When a control leaves several
   pages, grep `a11y.config.js` for its selector in the same PR. The two word helpers had no other caller and went.
+
+## S827 SkyPlover (2026-12-17): the approved header, and a sort that can come back
+
+- **A third press needs the drawn order kept, not recomputed.** `commons_subjects.js`'s `gridify` sorted by moving rows
+  and returned early when no column was set, so nothing could put them back. The fix keeps the rows as drawn, before
+  any sort, and appends them in that order on the third press (#4989).
+- **On a table with a default order, the third press returns to the order it opened in, not to "unsorted".** Commons
+  Data's college list opens on its card's order or highest completeness first, so its third press restores that, and
+  its sort line says so (#4990). The funding table opens on institution A to Z; its institution column keeps two presses,
+  since its own order is one of them.
+- **Scope a header rule to the table's own header row.** `.cplfund-table th` also reaches the tables nested in a detail
+  row (the lane's standing warning), so the new look is `.cplfund-table > thead > tr > th`.
+- **A token a sibling PR adds is not there yet.** Commons Data's header names `var(--cmn-head-bg, var(--lib-head-bg))`
+  so it stands alone before #4989's token lands; no stacked branch.
+- **Never switch the checkout under a background test run.** A branch change mid-run fed half the funding tests the
+  other branch's file. Run long suites in a detached worktree (`git worktree add --detach`) and in parallel
+  (`xargs -P 8`): the 112 funding files take about 45 seconds each one at a time.

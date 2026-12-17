@@ -3,9 +3,9 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 652,
+  "decisions": 661,
   "by_band": {
-   "credit": 96,
+   "credit": 104,
    "nc:citizenship-for-immigrants": 16,
    "nc:courses-for-older-adults": 81,
    "nc:courses-for-persons-with-substantial-disabilities": 25,
@@ -16,10 +16,10 @@
    "nc:parenting": 14,
    "nc:short-term-vocational": 171,
    "nc:uncategorized": 1,
-   "whole": 5
+   "whole": 6
   },
   "colleges": 101,
-  "statewide": 1320,
+  "statewide": 1378,
   "courses": 9,
   "unreadable": 0
  },
@@ -89,10 +89,10 @@
    "college": "allan_hancock",
    "code": "GEOGR",
    "band": "credit",
-   "local_title": null,
+   "local_title": "Geography",
    "common_code": "GEOG",
    "not_a_subject": null,
-   "title_generated": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
   },
@@ -101,10 +101,10 @@
    "college": "allan_hancock",
    "code": "HUMAN",
    "band": "credit",
-   "local_title": null,
+   "local_title": "Human Services",
    "common_code": "COUN",
    "not_a_subject": null,
-   "title_generated": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
   },
@@ -1397,10 +1397,10 @@
    "college": "college_of_marin",
    "code": "H ED",
    "band": "credit",
-   "local_title": null,
+   "local_title": "Health Education",
    "common_code": "ATTR",
    "not_a_subject": null,
-   "title_generated": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
   },
@@ -2041,6 +2041,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cypress|AC/R|credit",
+   "college": "cypress",
+   "code": "AC/R",
+   "band": "credit",
+   "local_title": "Air Conditioning and Refrigeration",
+   "common_code": "HVAC",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16"
+  },
+  {
+   "key": "SUBJ:cypress|ACR|credit",
+   "college": "cypress",
+   "code": "ACR",
+   "band": "credit",
+   "local_title": "Automotive Collision Repair",
+   "common_code": "AUTB",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16"
+  },
+  {
    "key": "SUBJ:cypress|LAR|nc:elementary-and-secondary-basic-skills",
    "college": "cypress",
    "code": "LAR",
@@ -2341,6 +2365,19 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:glendale_community|CS/IS|credit",
+   "college": "glendale_community",
+   "code": "CS/IS",
+   "band": "credit",
+   "local_title": "Computer Science and Information Systems",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16",
+   "carry": false
+  },
+  {
    "key": "SUBJ:glendale_community|DSL|nc:elementary-and-secondary-basic-skills",
    "college": "glendale_community",
    "code": "DSL",
@@ -2483,6 +2520,19 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|POL S|credit",
+   "college": "glendale_community",
+   "code": "POL S",
+   "band": "credit",
+   "local_title": "Political Science",
+   "common_code": "POLS",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16",
+   "carry": false
   },
   {
    "key": "SUBJ:glendale_community|RET S|nc:courses-for-older-adults",
@@ -3025,6 +3075,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_city|E.S.L.|credit",
+   "college": "los_angeles_city",
+   "code": "E.S.L.",
+   "band": "credit",
+   "local_title": "English as a Second Language",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16"
+  },
+  {
    "key": "SUBJ:los_angeles_city|ESLCVCS|nc:english-as-a-second-language-esl",
    "college": "los_angeles_city",
    "code": "ESLCVCS",
@@ -3145,6 +3207,19 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_mission|BIOL|whole",
+   "college": "los_angeles_mission",
+   "code": "BIOL",
+   "band": "whole",
+   "local_title": "Anatomy",
+   "common_code": "BIOL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16",
+   "carry": false
+  },
+  {
    "key": "SUBJ:los_angeles_mission|MATH NC|nc:elementary-and-secondary-basic-skills",
    "college": "los_angeles_mission",
    "code": "MATH NC",
@@ -3251,6 +3326,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_southwest|ENG|credit",
+   "college": "los_angeles_southwest",
+   "code": "ENG",
+   "band": "credit",
+   "local_title": "Science, Engineering and Technology",
+   "common_code": "ENGR",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16"
   },
   {
    "key": "SUBJ:los_angeles_southwest|ESLCVCS|nc:english-as-a-second-language-esl",
@@ -7633,6 +7720,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:west_los_angeles|AVIATEK|credit",
+   "college": "west_los_angeles",
+   "code": "AVIATEK",
+   "band": "credit",
+   "local_title": "Aviation Technology",
+   "common_code": "AVIA",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16"
+  },
+  {
    "key": "SUBJ:west_los_angeles|BASIC SKILLS|nc:elementary-and-secondary-basic-skills",
    "college": "west_los_angeles",
    "code": "BASIC SKILLS",
@@ -7667,6 +7766,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:west_los_angeles|THEATER|credit",
+   "college": "west_los_angeles",
+   "code": "THEATER",
+   "band": "credit",
+   "local_title": "Theater",
+   "common_code": "THTR",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-16"
   },
   {
    "key": "SUBJ:west_los_angeles|TUTOR|nc:elementary-and-secondary-basic-skills",
@@ -8066,6 +8177,13 @@
    "discipline": "Fashion and Related Technologies",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::ADAP",
+   "code": "ADAP",
+   "discipline": "Physical Education Disabled Students",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::ADAPT",
@@ -8677,6 +8795,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::APP",
+   "code": "APP",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::APPL",
    "code": "APPL",
    "discipline": "Construction Technology",
@@ -8710,6 +8835,13 @@
    "discipline": "Aviation",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::APWE",
+   "code": "APWE",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::ARA",
@@ -9734,6 +9866,13 @@
    "at": "2026-11-24T12:46:40."
   },
   {
+   "key": "_SUBJ_DISC::BUWE",
+   "code": "BUWE",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::CA",
    "code": "CA",
    "discipline": "Culinary Arts/Food Technology",
@@ -10084,6 +10223,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::CHEMISTRYCHEM",
+   "code": "CHEMISTRYCHEM",
+   "discipline": "Chemistry",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::CHI",
    "code": "CHI",
    "discipline": "Foreign Languages",
@@ -10138,6 +10284,20 @@
    "discipline": "Child Development/Early Childhood Education",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::CHLX",
+   "code": "CHLX",
+   "discipline": "Chicano Studies",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
+   "key": "_SUBJ_DISC::CHM",
+   "code": "CHM",
+   "discipline": "Chemistry",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::CHNESE",
@@ -10196,6 +10356,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::CIMP",
+   "code": "CIMP",
+   "discipline": "Computer Information Systems",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::CIMS",
    "code": "CIMS",
    "discipline": "Computer Information Systems",
@@ -10229,6 +10396,13 @@
    "discipline": "Computer Information Systems",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:39."
+  },
+  {
+   "key": "_SUBJ_DISC::CISA",
+   "code": "CISA",
+   "discipline": "Computer Information Systems",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::CISB",
@@ -10406,6 +10580,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::CMPSCI",
+   "code": "CMPSCI",
+   "discipline": "Computer Science",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::CMPW",
    "code": "CMPW",
    "discipline": "Office Technologies",
@@ -10574,11 +10755,25 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::COOP",
+   "code": "COOP",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::COOPE",
    "code": "COOPE",
    "discipline": "Work Experience Instructors",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::COOPED",
+   "code": "COOPED",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::COPED",
@@ -10630,6 +10825,13 @@
    "at": "2026-11-24T12:46:39."
   },
   {
+   "key": "_SUBJ_DISC::COSMETOLOGYCOS",
+   "code": "COSMETOLOGYCOS",
+   "discipline": "Cosmetology",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::COSN",
    "code": "COSN",
    "discipline": "Computer Information Systems",
@@ -10656,6 +10858,13 @@
    "discipline": "Computer Information Systems",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:43."
+  },
+  {
+   "key": "_SUBJ_DISC::COTECH",
+   "code": "COTECH",
+   "discipline": "Electronics",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::COU",
@@ -10957,6 +11166,13 @@
    "discipline": "Culinary Arts/Food Technology",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:40."
+  },
+  {
+   "key": "_SUBJ_DISC::CUWE",
+   "code": "CUWE",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::CWE",
@@ -11610,6 +11826,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::EGT",
+   "code": "EGT",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::EH",
    "code": "EH",
    "discipline": "Ornamental Horticulture",
@@ -12100,6 +12323,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::ESLP",
+   "code": "ESLP",
+   "discipline": "English as a Second Language",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::ESLR",
    "code": "ESLR",
    "discipline": "English as a Second Language",
@@ -12133,6 +12363,13 @@
    "discipline": "Cosmetology",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::ESTM",
+   "code": "ESTM",
+   "discipline": "Construction Technology",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::ESTU",
@@ -12345,6 +12582,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::FDAT",
+   "code": "FDAT",
+   "discipline": "Fashion and Related Technologies",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::FDM",
    "code": "FDM",
    "discipline": "Fashion and Related Technologies",
@@ -12492,6 +12736,13 @@
    "at": "2026-11-24T12:46:40."
   },
   {
+   "key": "_SUBJ_DISC::FIWE",
+   "code": "FIWE",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::FJMP",
    "code": "FJMP",
    "discipline": "Film and Media Studies",
@@ -12511,6 +12762,13 @@
    "discipline": "Film and Media Studies",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::FLO",
+   "code": "FLO",
+   "discipline": "Ornamental Horticulture",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::FLOR",
@@ -12567,6 +12825,13 @@
    "discipline": "Fire Technology",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::FOTO",
+   "code": "FOTO",
+   "discipline": "Photography",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::FP",
@@ -12632,11 +12897,39 @@
    "at": "2026-11-24T12:46:39."
   },
   {
+   "key": "_SUBJ_DISC::FRENCHFREN",
+   "code": "FRENCHFREN",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
+   "key": "_SUBJ_DISC::FRN",
+   "code": "FRN",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
+   "key": "_SUBJ_DISC::FRNC",
+   "code": "FRNC",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::FRNCH",
    "code": "FRNCH",
    "discipline": "Foreign Languages",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::FRNH",
+   "code": "FRNH",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::FS",
@@ -12828,6 +13121,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::GEDHSET",
+   "code": "GEDHSET",
+   "discipline": "Interdisciplinary-Basic Skills: Noncredit",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::GEG",
    "code": "GEG",
    "discipline": "Geography",
@@ -12903,6 +13203,13 @@
    "discipline": "Foreign Languages",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:40."
+  },
+  {
+   "key": "_SUBJ_DISC::GERN",
+   "code": "GERN",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::GID",
@@ -13416,6 +13723,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::HTHTEK",
+   "code": "HTHTEK",
+   "discipline": "Health Information Technology",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::HTM",
    "code": "HTM",
    "discipline": "Culinary Arts/Food Technology",
@@ -13542,6 +13856,13 @@
    "at": "2026-11-24T12:46:40."
   },
   {
+   "key": "_SUBJ_DISC::ILA",
+   "code": "ILA",
+   "discipline": "Learning Assistance or Learning Skills",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::IMA",
    "code": "IMA",
    "discipline": "Multimedia",
@@ -13598,6 +13919,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::INSUR",
+   "code": "INSUR",
+   "discipline": "Business",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::INT",
    "code": "INT",
    "discipline": "Sign Language, American",
@@ -13647,6 +13975,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::IPP",
+   "code": "IPP",
+   "discipline": "Sign Language, American",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::IS",
    "code": "IS",
    "discipline": "Computer Information Systems",
@@ -13689,6 +14024,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::ITRN",
+   "code": "ITRN",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::J",
    "code": "J",
    "discipline": "Journalism",
@@ -13722,6 +14064,13 @@
    "discipline": "Foreign Languages",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:39."
+  },
+  {
+   "key": "_SUBJ_DISC::JAPANESEJAPAN",
+   "code": "JAPANESEJAPAN",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::JAPN",
@@ -14144,6 +14493,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::LCI",
+   "code": "LCI",
+   "discipline": "Foreign Languages",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::LDR",
    "code": "LDR",
    "discipline": "Business",
@@ -14240,6 +14596,13 @@
    "discipline": "Library Science",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::LIBSKL",
+   "code": "LIBSKL",
+   "discipline": "Library Science",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::LIBT",
@@ -14569,6 +14932,20 @@
    "discipline": "Business",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:40."
+  },
+  {
+   "key": "_SUBJ_DISC::MICR",
+   "code": "MICR",
+   "discipline": "Biological Sciences",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
+   "key": "_SUBJ_DISC::MICRO",
+   "code": "MICRO",
+   "discipline": "Biological Sciences",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::MICROTK",
@@ -15124,6 +15501,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::NUTF",
+   "code": "NUTF",
+   "discipline": "Nutritional Science/Dietetics",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::NUTR",
    "code": "NUTR",
    "discipline": "Dietetics/Nutritional Science",
@@ -15157,6 +15541,27 @@
    "discipline": "Office Technologies",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:43."
+  },
+  {
+   "key": "_SUBJ_DISC::OCEA",
+   "code": "OCEA",
+   "discipline": "Earth Science",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
+   "key": "_SUBJ_DISC::OCEANO",
+   "code": "OCEANO",
+   "discipline": "Earth Science",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
+   "key": "_SUBJ_DISC::OCEN",
+   "code": "OCEN",
+   "discipline": "Earth Science",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::OFAD",
@@ -15418,6 +15823,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::PEL",
+   "code": "PEL",
+   "discipline": "Physical Education Disabled Students",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::PEM",
    "code": "PEM",
    "discipline": "Kinesiology",
@@ -15507,6 +15919,13 @@
    "discipline": "Kinesiology",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::PHAR",
+   "code": "PHAR",
+   "discipline": "Pharmacy Technology",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::PHDA",
@@ -15656,6 +16075,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::PHYSIC",
+   "code": "PHYSIC",
+   "discipline": "Physics/Astronomy",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::PHYSICALEDUCATITONKINPE",
    "code": "PHYSICALEDUCATITONKINPE",
    "discipline": "Kinesiology",
@@ -15668,6 +16094,13 @@
    "discipline": "Physics/Astronomy",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:39."
+  },
+  {
+   "key": "_SUBJ_DISC::PHYSICSPHYS",
+   "code": "PHYSICSPHYS",
+   "discipline": "Physics/Astronomy",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::PHYSS",
@@ -15738,6 +16171,13 @@
    "discipline": "Ornamental Horticulture",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:43."
+  },
+  {
+   "key": "_SUBJ_DISC::PM",
+   "code": "PM",
+   "discipline": "Emergency Medical Technologies",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::PMED",
@@ -16081,6 +16521,13 @@
    "discipline": "Nursing",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::RELS",
+   "code": "RELS",
+   "discipline": "Humanities",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::RES",
@@ -16489,6 +16936,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::STEM",
+   "code": "STEM",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::STSS",
    "code": "STSS",
    "discipline": "Counseling",
@@ -16727,6 +17181,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::TUTR",
+   "code": "TUTR",
+   "discipline": "Learning Assistance or Learning Skills",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::TV",
    "code": "TV",
    "discipline": "Film and Media Studies",
@@ -16809,6 +17270,13 @@
    "discipline": "Nursing",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::VNUR",
+   "code": "VNUR",
+   "discipline": "Nursing",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::VOCN",
@@ -16902,6 +17370,13 @@
    "at": "2026-11-24T12:46:40."
   },
   {
+   "key": "_SUBJ_DISC::WEG",
+   "code": "WEG",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::WEL",
    "code": "WEL",
    "discipline": "Welding",
@@ -16928,6 +17403,13 @@
    "discipline": "Welding",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::WEX",
+   "code": "WEX",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::WEXP",
@@ -16965,11 +17447,25 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::WINE",
+   "code": "WINE",
+   "discipline": "Agricultural Production",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::WINEST",
    "code": "WINEST",
    "discipline": "Culinary Arts/Food Technology",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:43."
+  },
+  {
+   "key": "_SUBJ_DISC::WKEXP",
+   "code": "WKEXP",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::WKFP",
@@ -16984,6 +17480,13 @@
    "discipline": "Counseling",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::WKX",
+   "code": "WKX",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::WLD",
@@ -17014,6 +17517,13 @@
    "at": "2026-11-24T12:46:42."
   },
   {
+   "key": "_SUBJ_DISC::WORKEXP",
+   "code": "WORKEXP",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
+  },
+  {
    "key": "_SUBJ_DISC::WR",
    "code": "WR",
    "discipline": "English",
@@ -17026,6 +17536,13 @@
    "discipline": "Work Experience Instructors",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::WRKX",
+   "code": "WRKX",
+   "discipline": "Work Experience Instructors",
+   "who": "subjects-dec16@bot",
+   "at": "2026-12-17T04:16:01."
   },
   {
    "key": "_SUBJ_DISC::WS",

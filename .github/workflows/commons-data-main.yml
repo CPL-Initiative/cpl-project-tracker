@@ -58,6 +58,9 @@ name: Commons data on main
 #   the course card scores (S819): kb/_ccr_seed_recheck_dryrun.py --verdicts, then kb/_row_audit.py --latest-only
 #     --if-changed, before the Commons status that reads kb/row_audit/latest.json. The Daily CPL Dashboard writes the
 #     same two files; this job stands down while it runs (census_busy) and runs again when it completes.
+#   the CR card's pair-match counts (Sam, 2026-12-16, D11), first: kb/status/cr_pair_match.json from the newest
+#     cr-pair-match artifact of a successful MAP Custom Report load on main, which holds the service key and commits
+#     nothing; the load's completion starts this workflow, so the card reads the night's counts by morning.
 # kb/reference/cid_pattern_folds.json stays off: its builder needs Sam's 2 MB ranked CSV (--csv, required), which is
 # not committed. The MAP dashboard scrape is never run or dispatched here.
 #
@@ -84,7 +87,7 @@ on:
   schedule:
     - cron: '37 13 * * *'
   workflow_run:
-    workflows: ["Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures"]
+    workflows: ["Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures", "MAP Custom Report load (staging)"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -238,9 +241,31 @@ jobs:
             python3 kb/_build_exhibit_cert_links.py >/dev/null || return 1
             python3 kb/_build_side_by_side.py >/dev/null || return 1
           }
+          # The CR card's pair-match counts (Sam, 2026-12-16, D11): the newest cr-pair-match artifact of a successful
+          # MAP Custom Report load on main, which commits nothing itself. Only a file of counts with matched equal to
+          # exact + typographic is taken. None found, or a failed download, keeps main's copy with a notice; never a stop.
+          pair_match() {
+            local d ids id
+            d="${RUNNER_TEMP:-/tmp}/cr-pair-match"
+            ids=$(gh run list -R "$GITHUB_REPOSITORY" --workflow map-custom-report-load.yml --branch main --status success \
+                    --limit 10 --json databaseId -q '.[].databaseId' 2>/dev/null || true)
+            for id in $ids; do
+              rm -rf "$d"
+              if gh run download "$id" -R "$GITHUB_REPOSITORY" -n cr-pair-match -D "$d" >/dev/null 2>&1 \
+                  && [ -f "$d/cr_pair_match.json" ] \
+                  && python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); ks=("map_pairs","exact","typographic","differs","ace_missing","no_exhibit","matched"); assert all(type(d.get(k)) is int and d[k] >= 0 for k in ks) and d["matched"] == d["exact"] + d["typographic"] and d.get("measured_at")' "$d/cr_pair_match.json"; then
+                cp "$d/cr_pair_match.json" kb/status/cr_pair_match.json
+                git add kb/status/cr_pair_match.json
+                echo "The CR pair-match counts come from MAP Custom Report load run $id."
+                return 0
+              fi
+            done
+            echo "::notice title=CR pair match not refreshed::no cr-pair-match artifact on a recent successful MAP Custom Report load on main; kb/status/cr_pair_match.json stays as main holds it."
+          }
           # Rebuild and stage the two paths, then the Priority List from the data just built. True when main's files
           # are already current (written_at, generated_at and head aside: the builders leave an unmoved file alone).
           rebuild() {
+            pair_match
             # Blank card descriptions (S811, #4816; Sam, 2026-12-14: "check whether we have any [blank course
             # descriptions] and /unblock where possible"). kb/_card_descriptions.py fills a blank card from its members
             # (COCI, then kb/reference/local_course_descriptions.json, then the legacy marker at confidence 0), so a

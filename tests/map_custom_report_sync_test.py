@@ -532,6 +532,57 @@ rep, err = run(f, lambda: sync.promote("k"))
 check(err and "PROMOTION REFUSED" in err and f.promote_calls == 1,
       f"a gate's refusal is a real rollback and stays one ({err})")
 
+# ── 11. The CR card's pair-match file: counts only (Sam, 2026-12-16, D11) ──
+# The file rides a public artifact onto main and the Commons page, so it must
+# carry the side by side's counts and nothing else: never a wording, never an
+# exhibit id. matched is exact + typographic, computed, never a typed figure.
+import tempfile  # noqa: E402
+import datetime as _dt  # noqa: E402
+
+_sbs = sync.side_by_side(
+    [("AR-1", "3 hours in Supervision"), ("AR-1", "3 hours in supervision"),
+     ("AR-2", "Orienteering"), ("AR-3", "Mess hall"), ("", "No exhibit"),
+     ("AR-9", "Anything")],
+    [("AR-1", "3 hours in Supervision"), ("AR-2", "orienteering."), ("AR-3", "Something else")])
+_pm = sync.pair_match(_sbs, _dt.datetime(2026, 12, 16, 5, 30, tzinfo=_dt.timezone.utc))
+check(sorted(_pm) == sorted(["schema", "measured_at", "source", "map_pairs", "exact", "typographic",
+                             "differs", "ace_missing", "no_exhibit", "matched"]),
+      f"the pair-match file must hold exactly its counts and stamp, got {sorted(_pm)}")
+check(_pm["matched"] == _pm["exact"] + _pm["typographic"],
+      f"matched must be exact + typographic: {_pm}")
+check(_pm["matched"] + _pm["differs"] + _pm["ace_missing"] == _pm["map_pairs"] and _pm["no_exhibit"] == 1,
+      f"the buckets must add up to map_pairs, the no-exhibit pair apart: {_pm}")
+check(_pm["measured_at"] == "2026-12-16T05:30:00Z" and _pm["source"] == sync.PAIR_MATCH_SOURCE,
+      f"measured_at is UTC ISO and the source is named: {_pm['measured_at']} {_pm['source']}")
+_blob = json.dumps(_pm)
+check(not any(w in _blob for w in ("Supervision", "supervision", "Orienteering", "Mess", "AR-")),
+      "the pair-match file must carry no wording and no exhibit id")
+check(all(isinstance(_pm[k], int) for k in sync.PAIR_MATCH_FIELDS + ("matched",)),
+      "every count is an integer")
+try:
+    sync.pair_match(dict(_sbs, exact=None))
+    failures.append("a side by side with a missing count must be refused, never written as a figure")
+except ValueError:
+    pass
+
+with tempfile.TemporaryDirectory() as _td:
+    _out = os.path.join(_td, "sub", "cr_pair_match.json")
+    _doc = sync.write_pair_match(_sbs, _out)
+    check(os.path.exists(_out) and json.load(open(_out, encoding="utf-8")) == _doc and _doc["matched"] == _pm["matched"],
+          "write_pair_match writes the same document it returns")
+    _bad = sync.write_pair_match(dict(_sbs, differs=-1), os.path.join(_td, "bad.json"))
+    check(_bad == {} and not os.path.exists(os.path.join(_td, "bad.json")),
+          "a bad side by side writes no file and never raises (the MAP load is live by then)")
+_env = os.environ.get("CR_PAIR_MATCH_OUT")
+os.environ["CR_PAIR_MATCH_OUT"] = "/x/y.json"
+check(sync.pair_match_path() == "/x/y.json" and sync.pair_match_path("/a.json") == "/a.json",
+      "the path is the argument, else $CR_PAIR_MATCH_OUT")
+del os.environ["CR_PAIR_MATCH_OUT"]
+check(not os.path.abspath(sync.pair_match_path()).startswith(os.path.join(ROOT, "kb")),
+      "the default path is never inside kb/: main builds kb/status/cr_pair_match.json")
+if _env is not None:
+    os.environ["CR_PAIR_MATCH_OUT"] = _env
+
 if failures:
     print(f"FAIL — {len(failures)} problem(s):")
     for f in failures:
