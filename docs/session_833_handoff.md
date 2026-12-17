@@ -70,7 +70,7 @@ into the branch and canceled before its capture step.
 
 | PR | What it does | Where it stands |
 |---|---|---|
-| #5023 | Lands Fresno City's five program records, the keep-better account and the load receipt | High-risk; the Ready line and the note on issue #3358 follow its green `test` (see the sign-off); waits on COBIx. The load has run |
+| #5023 | Lands Fresno City's five program records, the keep-better account and the load receipt | High-risk; COBIx's No blockers on `2df06f38` came at 14:06Z; the merge workflow lands it once `test` is green on that head and the Ready line is posted. The load has run |
 | #5002 (draft) | Victor Valley's outline index | Stays a draft until its trial on Dec 18 UTC (`hunt-courses-victor-valley-trial-and-read-owed-s828`) |
 | #4954, #4944 | COBIx's: the credential skills side panel; the course-text re-score | COBIx's to land; #4954 took a new head (`a95cdd89`) at 13:19Z |
 | #4893 (draft), #4726 (draft) | S819's remint dry run; S803n's page split | As they stand, on their sessions' pointers |
@@ -101,6 +101,8 @@ The other rows stand as handoff 831 lists them.
   new provenance record. Victor Valley's trial on Dec 18 UTC (the command is in
   [`session_829_handoff`](session_829_handoff.md)). The comparison with census 49204036771 at the next full census.
   Napa Valley's `pdflist` index. A runner read of cmccd's robots.txt.
+  COBIx's note on #5023, for the next checked pass: record 13639 names PSYC 39 as an alternative to CDEV C1000 (the
+  catalog prints "same as PSYC 39", a cross-listing), flagged `catalog_addition`; the invented check passes.
 - **map-users-student-contact:** #5013's migration is on `main`, not applied. The apply is a conductor's own branch
   and one `.apply` at a time; the receipt holds the step and its SELECTs.
 - **Credential watch:** steps 3 and 4 on the next UTC day's run; the three unread issuers after Dec 24.
