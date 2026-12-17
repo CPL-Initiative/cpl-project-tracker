@@ -48,6 +48,7 @@ withhold tools
 # Root workbooks.
 withhold *.xlsx
 # kb/ staging, curated anchors and lexicons: generator inputs baked into the served unified_courses_*.js.
+withhold kb/assist
 withhold kb/ccr_curator_precedent.json
 # The credential catalog's inputs and review lists (S766): builder inputs, never read by a page.
 withhold kb/credentials_retired.json
@@ -276,6 +277,8 @@ publish activity_summaries.js
 publish admin.js
 publish adopt_panel.js
 publish annual_report.js
+publish assist_cb05_transfer_status.js
+publish assist_institutions.js
 publish assoc_editor.js
 publish budget-support
 publish budget_editor.js

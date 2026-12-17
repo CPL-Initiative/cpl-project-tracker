@@ -178,6 +178,15 @@ def build():
     return out, dict(stats)
 
 
+PROBE_TITLE = "ASME BPVC Section IX — FCAW Welder Qualification"
+
+
+def current_title(title):
+    """The title a credential carries today, from the one resolver (kb/credential_aliases.py)."""
+    import credential_aliases
+    return credential_aliases.current_title(title, ROOT)
+
+
 def main():
     rows, stats = build()
     payload = {"_generated_by": "kb/_build_peer_articulations.py",
@@ -189,9 +198,14 @@ def main():
         print(f"  {k:34} {stats[k]:,}")
 
     # Acceptance probe — Sam's own case. If this prints nothing, the join broke.
-    TITLE = "ASME BPVC Section IX — FCAW Welder Qualification"
-    hits = [r for r in rows if r["unified_title"] == TITLE]
-    print(f"\nACCEPTANCE — {TITLE}: {len(hits)} row(s)")
+    # The probe follows curated renames through the one title resolver,
+    # so a curated rename of the title does not read as a broken join: the rename of
+    # 2026-12-05 stopped the nightly sync for twelve nights (issue #4232).
+    title = current_title(PROBE_TITLE)
+    hits = [r for r in rows if r["unified_title"] == title]
+    if title != PROBE_TITLE:
+        print(f"\nACCEPTANCE — {PROBE_TITLE} is now named {title}")
+    print(f"\nACCEPTANCE — {title}: {len(hits)} row(s)")
     for r in hits:
         print(f"  {r['college']:<28} {r['subject']} {r['course_number']:<6} "
               f"{r['course_title'][:44]:<44} [{r['attribution']}]")
