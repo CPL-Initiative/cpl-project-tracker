@@ -1,0 +1,25 @@
+{
+ "what": "Three cpl_memory rows filed by S832 (SkyGreenshank), the 12:12Z firing of 2026-12-17, INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-17T14:05Z",
+ "by": "S832 (SkyGreenshank)",
+ "rows": [
+  {
+   "slug": "p-pin-heading-fix-must-reach-page-rule-a-s832",
+   "id": "30961bb0-262c-4b8f-b148-1a6e9845b04e",
+   "kind": "pitfall"
+  },
+  {
+   "slug": "p-new-status-file-on-main-needs-coverage-entry-s832",
+   "id": "b0041554-4554-4978-9cad-ba32fb4cad05",
+   "kind": "pitfall"
+  },
+  {
+   "slug": "m-fresno-five-formerly-loaded-s832",
+   "id": "d81bf263-142b-47dc-aa8c-08d97a458e8c",
+   "kind": "milestone"
+  }
+ ],
+ "live_select": "each INSERT's RETURNING clause gave the slugs and ids above (2026-12-17T13:19Z and 14:05Z)",
+ "rollback": "delete from cpl_memory where id in ('30961bb0-262c-4b8f-b148-1a6e9845b04e','b0041554-4554-4978-9cad-ba32fb4cad05','d81bf263-142b-47dc-aa8c-08d97a458e8c');"
+}
