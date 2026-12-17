@@ -100,8 +100,8 @@ const turn = () => new Promise((r) => setTimeout(r, 0));
     const drill = openCollege(w, doc);
     const row = drill && p2Row(drill);
     const btn = row && row.querySelector("button.cf-howbtn");
-    check("N1a: the COBI tab's Priority 2 (NC) row carries How to meet it on its label cell",
-      !!btn && btn.textContent === "How to meet it" && btn.closest("td").classList.contains("cf-subname"));
+    check("N1a: the COBI tab's Priority 2 (NC) row carries Explanation of NC Priority 2 on its label cell",
+      !!btn && btn.textContent === "Explanation of NC Priority 2" && btn.closest("td").classList.contains("cf-subname"));
     check("N1b: ... and only that row of the drill-in", !!drill && drill.rows.filter((r) => r.querySelector(".cf-howbtn")).length === 1);
     if (btn) dialogChecks("N2 (COBI tab)", w, doc, btn);
   }
@@ -110,7 +110,10 @@ const turn = () => new Promise((r) => setTimeout(r, 0));
     const drill = openCollege(w, doc);
     const row = drill && p2Row(drill);
     const btn = row && row.querySelector("button.cf-howbtn");
-    check("N1c: the public page's Priority 2 (NC) row carries How to meet it", !!btn && btn.textContent === "How to meet it");
+    check("N1c: the public page's Priority 2 (NC) row carries Explanation of NC Priority 2", !!btn && btn.textContent === "Explanation of NC Priority 2");
+    const mx = row && Array.from(row.querySelectorAll(".cf-maxbtn")).filter((b) => !b.classList.contains("cf-whybtn"))[0];
+    check("N1d: ... and How to maximize funding, as the credit rows do (Sam, 2026-12-17)",
+      !!mx && mx.textContent === "How to maximize funding");
     const cr = drill ? drill.rows.filter((r) => /\(CR\)/.test(r.textContent)) : [];
     check("N3: the credit rows still carry How to maximize funding (" + cr.length + ")", cr.length > 0 &&
       cr.every((r) => { const b = r.querySelector(".cf-maxbtn"); return b && b.textContent === "How to maximize funding"; }));
