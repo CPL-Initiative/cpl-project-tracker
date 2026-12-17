@@ -32,6 +32,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
 const FRONT = fs.readFileSync("commons_front.js", "utf8");
+const BACK = fs.readFileSync("commons_back.js", "utf8");
 const PRG = fs.readFileSync("commons_program_records.js", "utf8");
 const DATA = fs.readFileSync("commons_data.js", "utf8");
 const ETA = fs.readFileSync("commons_eta_clock.js", "utf8");
@@ -110,7 +111,7 @@ function load(hash, opts) {
     if (!hit) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) });
   };
-  [PROGRESS, PRG, opts.front || FRONT, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  [BACK, PROGRESS, PRG, opts.front || FRONT, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
   return { w, d: w.document, M: w.CPL_COMMONS, F: w.CPL_COMMONS_FRONT, calls };
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -146,8 +147,10 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const heldRank = (x) => x.d.querySelector('#cmf-jobs-list > li[data-job="exhibit"]');
   check("(C) ⭐ the Exhibit titles card holds no held check", !heldCheck(f));
   check("(C) ⭐ with the saves in kb_curation it is work for no one: no Jobs list row", !heldRank(f));
-  /* The held titles' read only: the cor job's hunt-or-ask rulings are a read of their own (field cor_source_ruling). */
-  const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0 && c[0].indexOf("field=eq.cor_source_ruling") < 0);
+  /* The held titles' read only: the cor job's hunt-or-ask rulings and the exhibit-title decisions (the Exhibit titles
+     card's Acted on line) are reads of their own. */
+  const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0 && c[0].indexOf("field=eq.cor_source_ruling") < 0
+    && c[0].indexOf("field=in.(title_sweep_kept,unified_title_supersedes)") < 0);
   check("(C) the read is Range-paged and read-only, in chunks of 40", live.length === Math.ceil(HELD.length / 40)
     && live.every((c) => c[1] && c[1].headers && c[1].headers.Range === "0-999" && c[1].headers["Range-Unit"] === "items" && !c[1].method));
   const off = load("#commons", { liveFails: true });
@@ -327,7 +330,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const plain = load("#program-requirements/list");
   await settle();
   plain.w.dispatchEvent(new plain.w.CustomEvent("cpl-tab-activated", { detail: { tab: "program-requirements" } }));
-  check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(FRONT.slice(FRONT.indexOf("var BACK = "), FRONT.indexOf("function ensureBackCss"))));
+  check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(BACK.slice(BACK.indexOf("var BACK = "), BACK.indexOf("function ensureBackCss"))) && BACK.indexOf("var BACK = ") > 0);
   const away = load("#commons");
   await away.M.boot(); await settle();
   (await linkTo(away, "#cr-reference/names")).dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
