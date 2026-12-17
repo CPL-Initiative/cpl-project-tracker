@@ -2240,11 +2240,12 @@
   function closeCourseSide(keepFocus) {
     if (!side.aside || !side.aside.parentNode) return;
     if (side.more && side.tile) side.tile.appendChild(side.more);
+    if (side.assist && side.tile) { assistClosePop(false); side.assist.hidden = true; side.tile.appendChild(side.assist); }
     side.aside.parentNode.removeChild(side.aside);
     if (side.split) side.split.classList.remove("open");
     if (side.tile) side.tile.classList.remove("open");
     var back = side.opener;
-    side.aside = null; side.more = null; side.tile = null; side.opener = null;
+    side.aside = null; side.more = null; side.assist = null; side.tile = null; side.opener = null;
     if (back) back.setAttribute("aria-expanded", "false");
     if (!keepFocus && back && document.contains(back)) { try { back.focus(); } catch (e) { /* best effort */ } }
   }
@@ -2456,6 +2457,9 @@
     dsec.appendChild(dtext);
     body.appendChild(dsec);
     var more = o.tile.querySelector(".cplpw-rmore");
+    // Check ASSIST: the card keeps it hidden; the sidebar shows it under the description.
+    var assistBox = o.tile.querySelector(":scope > .cplpw-rassistbox");
+    if (assistBox) { assistBox.hidden = false; body.appendChild(assistBox); side.assist = assistBox; }
     if (more) { body.appendChild(more); side.more = more; }
     aside.appendChild(body);
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCourseSide(); });
@@ -3269,6 +3273,297 @@
     return b;
   }
 
+  /* ── Check ASSIST v2 on a course card (campus-list-first flow approved 2026-12-08; ASSIST terms cleared 2026-12-16) ──
+     The chip reads "Check ASSIST — opens ASSIST", so it says the reader is sent to ASSIST and does not imply COBI
+     holds the articulation. A click:
+       1. copies the course code as the card prints it (subject, one space, number: "WELD B1A"), the way ASSIST
+          prints a course;
+       2. opens the campus popover in the course sidebar, filtered by CB05 (CB_TRANSFER_STATUS, kb/reference/cb_course_basic_fall2025.csv):
+          A = UC and CSU transferable -> UC and CSU campuses; B = CSU only -> CSU campuses;
+          C = not transferable -> no campuses, a short note instead; not on file -> no campuses, a short note.
+          The popover leads with campus-pair links, each opening a populated sending-to-receiving agreement page on ASSIST
+          (when the sending college's id was checked on a public assist.org page, assist_institutions.js; otherwise the
+          ASSIST landing page). The chip itself opens no tab (COBIx review, 2026-12-07): the sending college's own results
+          page renders "Please make a selection" until a campus is chosen, so that college-level link sits last in the
+          popover, worded "Open ASSIST for <college> (then choose a campus)".
+     Nothing here calls assist.org/api or prod.assistng.org. Links are hrefs to public assist.org pages; the only other
+     reads are this site's own two data files, loaded lazily on the first click. */
+  var ASSIST_LANDING = "https://assist.org/";
+  var ASSIST_CHIP_TEXT = "Check ASSIST — opens ASSIST";
+  var ASSIST_IDS_SRC = "assist_institutions.js";
+  var ASSIST_CB05_SRC = "assist_cb05_transfer_status.js";
+  var assistSeq = 0;
+  var assistData = { ids: null, cb05: null, loading: {} };
+
+  function assistLoadFile(src, globalName, done) {
+    if (window[globalName]) { done(true); return; }
+    if (assistData.loading[src]) { assistData.loading[src].push(done); return; }
+    assistData.loading[src] = [done];
+    var finish = function () {
+      var ok = !!window[globalName];
+      var list = assistData.loading[src] || [];
+      delete assistData.loading[src];
+      list.forEach(function (f) { f(ok); });
+    };
+    var T = window.CPL_TABS;
+    if (T && typeof T.loadScript === "function") { T.loadScript(src, globalName, finish); return; }
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = finish;
+    s.onerror = finish;
+    document.head.appendChild(s);
+  }
+  function assistEnsureData(done) {
+    var left = 2;
+    var one = function () { if (--left === 0) done(); };
+    assistLoadFile(ASSIST_IDS_SRC, "CPL_ASSIST_INSTITUTIONS", one);
+    assistLoadFile(ASSIST_CB05_SRC, "CPL_CB05_TRANSFER_STATUS", one);
+  }
+
+  function assistNormCollege(name) { return String(name || "").replace(/\s+/g, " ").trim().toUpperCase(); }
+  // The short-name crosswalk (college_short_names.js) bridges spellings such as "Mt. San Antonio College".
+  function assistCollegeKeys(name) {
+    var keys = [];
+    var push = function (k) { k = assistNormCollege(k); if (k && keys.indexOf(k) < 0) keys.push(k); };
+    push(name);
+    var f = window.cplCollegeShortRecord;
+    if (typeof f === "function") {
+      try { var r = f(String(name || "")); if (r && r.canonical) push(r.canonical); } catch (e) { /* crosswalk optional */ }
+    }
+    return keys;
+  }
+  // CB_COURSE_ID drops the space between subject and number ("WELDB1A"); hyphens stay ("ADJ-1").
+  function assistNormCourse(code) { return String(code || "").replace(/\s+/g, "").toUpperCase(); }
+  // The code copied to the clipboard: as the card prints it, whitespace collapsed to one space.
+  function assistCopyText(code) { return String(code || "").replace(/\s+/g, " ").trim(); }
+
+  function assistCb05(college, code) {
+    var d = window.CPL_CB05_TRANSFER_STATUS;
+    if (!d || !d.status) return { status: null, why: "not-loaded" };
+    var cid = assistNormCourse(code);
+    if (!cid) return { status: null, why: "no-code" };
+    var keys = assistCollegeKeys(college);
+    var foundCollege = false;
+    for (var i = 0; i < keys.length; i++) {
+      var b = d.status[keys[i]];
+      if (!b) continue;
+      foundCollege = true;
+      var order = ["A", "B", "C", "X"];
+      for (var k = 0; k < order.length; k++) {
+        var s = order[k];
+        if (b[s] && ("|" + b[s] + "|").indexOf("|" + cid + "|") >= 0) {
+          return s === "X" ? { status: null, why: "conflict" } : { status: s, why: "found" };
+        }
+      }
+    }
+    return { status: null, why: foundCollege ? "course-not-on-file" : "college-not-on-file" };
+  }
+
+  function assistIds() { return window.CPL_ASSIST_INSTITUTIONS || null; }
+  function assistYearId() {
+    var d = assistIds();
+    return d && d.academic_year && d.academic_year.checked_from_public_page ? d.academic_year.id : null;
+  }
+  function assistSendingId(college) {
+    var d = assistIds();
+    if (!d) return null;
+    var keys = assistCollegeKeys(college);
+    var list = d.sending || [];
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (!e.checked_from_public_page || !e.assist_id) continue;
+      if (keys.indexOf(assistNormCollege(e.college)) >= 0) return e.assist_id;
+    }
+    return null;
+  }
+  // Public results page listing the sending college's agreements (checked: header "from <college>").
+  function assistSendingUrl(college) {
+    var sid = assistSendingId(college), y = assistYearId();
+    if (!sid || !y) return ASSIST_LANDING;
+    return "https://assist.org/transfer/results?year=" + y + "&institution=" + sid + "&agreementType=to&view=agreement";
+  }
+  // Public results page for one sending college and one receiving campus.
+  function assistPairUrl(college, receivingId) {
+    var sid = assistSendingId(college), y = assistYearId();
+    if (!sid || !y || !receivingId) return ASSIST_LANDING;
+    return "https://assist.org/transfer/results?year=" + y + "&institution=" + sid + "&agreement=" + receivingId
+      + "&agreementType=to&view=agreement&viewBy=major";
+  }
+  function assistCampusesFor(status) {
+    var d = assistIds();
+    if (!d || (status !== "A" && status !== "B")) return [];
+    var want = status === "A" ? ["UC", "CSU"] : ["CSU"];
+    return (d.receiving || []).filter(function (r) {
+      return r.checked_from_public_page && r.in_campus_popover && want.indexOf(r.segment) >= 0;
+    });
+  }
+
+  function assistLink(href, text) {
+    var a = el("a", null, text);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+  function assistToast(msg) {
+    var t = document.getElementById("cplpw-assist-toast");
+    if (!t) {
+      t = el("div", "cplpw-assist-toast");
+      t.id = "cplpw-assist-toast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(assistToast._tid);
+    assistToast._tid = setTimeout(function () { t.hidden = true; }, 5000);
+  }
+  function assistCopy(text) {
+    var okMsg = "Copied " + text + " — paste into ASSIST’s filter (or Ctrl+F)";
+    var failMsg = "Copy " + text + " and paste into ASSIST’s filter (or Ctrl+F)";
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(function () { assistToast(okMsg); }, function () { assistToast(failMsg); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    assistToast(failMsg);
+  }
+
+  var ASSIST_CSS = [
+    ".cplpw-rassistbox[hidden] { display:none; }",
+    ".cplpw-rassistbox { display:grid; gap:6px; justify-items:start; margin:6px 0; }",
+    ".cplpw-rassist { min-width:24px; min-height:24px; font:inherit; font-size:14px; font-weight:600; line-height:1.3; background:none; border:0; padding:0; cursor:pointer; white-space:normal; text-align:left; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+    ".cplpw-rassist:hover { text-decoration-thickness:2px; }",
+    ".cplpw-rassist:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
+    ".cplpw-assist-pop { box-sizing:border-box; width:100%; max-height:24rem; overflow:auto; background: var(--surface-opaque); color: var(--text-body); border:1px solid var(--border-strong); border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 8px 24px color-mix(in srgb, var(--seal-blue) 22%, transparent); display:grid; gap:6px; white-space:normal; text-align:left; }",
+    ".cplpw-assist-pop[hidden] { display:none !important; }",
+    ".cplpw-assist-pop p { margin:0; }",
+    ".cplpw-assist-pop .note { color: var(--text-muted); }",
+    ".cplpw-assist-pop h5 { margin:4px 0 0; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); }",
+    ".cplpw-assist-pop ul { list-style:none; margin:2px 0 0; padding:0; display:grid; gap:2px; }",
+    ".cplpw-assist-pop a { color: var(--accent-link, var(--seal-blue-text)); }",
+    ".cplpw-assist-toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:60; max-width:min(36rem, calc(100vw - 24px)); background: var(--text-strong, #1c1c1a); color: var(--surface-opaque, #fff); padding:8px 14px; border-radius:6px; font-size:14px; line-height:1.35; box-shadow:0 8px 24px rgba(0,0,0,.2); }",
+    ".cplpw-assist-toast[hidden] { display:none !important; }"
+  ].join("\n");
+  function ensureAssistCss() {
+    if (document.getElementById("cplpw-assist-css")) return;
+    var s = document.createElement("style");
+    s.id = "cplpw-assist-css";
+    s.textContent = ASSIST_CSS;
+    document.head.appendChild(s);
+  }
+
+  var assistOpenPop = null;
+  function assistClosePop(refocus) {
+    if (!assistOpenPop) return;
+    var p = assistOpenPop;
+    assistOpenPop = null;
+    p.pop.hidden = true;
+    p.chip.setAttribute("aria-expanded", "false");
+    if (refocus) { try { p.chip.focus(); } catch (e) { /* best effort */ } }
+  }
+
+  function assistFillPop(pop, college, code) {
+    while (pop.firstChild) pop.removeChild(pop.firstChild);
+    var copyText = assistCopyText(code);
+    pop.appendChild(el("p", null, "The course code " + copyText + " is copied. On ASSIST, paste it into the list filter or use Ctrl+F on an agreement. ASSIST’s list filter searches the major or department list; inside an open agreement, use Ctrl+F."));
+    // Campus-pair links come first: each opens a populated sending→receiving agreement page. The college-level
+    // results page renders "Please make a selection" until the reader picks a campus (COBIx review, 2026-12-07),
+    // so it is kept at the end and worded for that.
+    var cb = assistCb05(college, code);
+    if (!window.CPL_CB05_TRANSFER_STATUS || !assistIds()) {
+      pop.appendChild(el("p", "note", "Reading the CB05 transfer status…"));
+      return;
+    }
+    if (cb.status === "C") {
+      pop.appendChild(el("p", "cb05", "CB05 C: not transferable. No UC or CSU campuses are listed for this course."));
+      pop.appendChild(assistCollegeLine(college));
+      return;
+    }
+    if (cb.status !== "A" && cb.status !== "B") {
+      pop.appendChild(el("p", "cb05", "CB05 transfer status is not on file for this course, so no campuses are listed."));
+      pop.appendChild(assistCollegeLine(college));
+      return;
+    }
+    pop.appendChild(el("p", "cb05", cb.status === "A"
+      ? "CB05 A: transferable to UC and CSU. UC and CSU campuses:"
+      : "CB05 B: transferable to CSU only. CSU campuses:"));
+    var campuses = assistCampusesFor(cb.status);
+    var sid = assistSendingId(college);
+    if (!sid) pop.appendChild(el("p", "note", "Campus links open the ASSIST landing page, because this college’s ASSIST institution id has not been checked on a public ASSIST page."));
+    ["UC", "CSU"].forEach(function (seg) {
+      var rows = campuses.filter(function (r) { return r.segment === seg; });
+      if (!rows.length) return;
+      pop.appendChild(el("h5", null, seg === "UC" ? "University of California (" + rows.length + ")" : "California State University (" + rows.length + ")"));
+      var ul = el("ul");
+      rows.forEach(function (r) {
+        var li = el("li");
+        var href = sid ? assistPairUrl(college, r.assist_id) : ASSIST_LANDING;
+        li.appendChild(assistLink(href, r.name));
+        ul.appendChild(li);
+      });
+      pop.appendChild(ul);
+    });
+    pop.appendChild(el("p", "note", "A listed campus is a UC or CSU campus on ASSIST, not a statement that this course articulates there."));
+    pop.appendChild(assistCollegeLine(college));
+  }
+  // The college-level link, last in the popover.
+  function assistCollegeLine(college) {
+    var best = assistSendingUrl(college);
+    var line = el("p", "college");
+    if (best === ASSIST_LANDING) {
+      line.appendChild(assistLink(best, "Open ASSIST (assist.org)"));
+      line.appendChild(document.createTextNode(" — this college’s ASSIST institution id has not been checked on a public ASSIST page, so the link opens the ASSIST landing page."));
+    } else {
+      line.appendChild(assistLink(best, "Open ASSIST for " + college + " (then choose a campus)"));
+      line.appendChild(document.createTextNode(" — this page asks you to choose a campus before it lists agreements."));
+    }
+    return line;
+  }
+
+  // Load the small id file (about 24 KB) when the first course card is drawn, so the click can open the
+  // sending college's page synchronously (a window.open after an async load is what popup blockers stop).
+  // The larger CB05 file (about 0.9 MB) still waits for the first click.
+  function assistPreloadIds() {
+    assistLoadFile(ASSIST_IDS_SRC, "CPL_ASSIST_INSTITUTIONS", function () {});
+  }
+
+  function assistChip(rec, code) {
+    ensureAssistCss();
+    assistPreloadIds();
+    var college = rec.college || "";
+    var copyText = assistCopyText(code);
+    var id = "cplpw-assist-" + (++assistSeq);
+    var chip = el("button", "cplpw-rassist", ASSIST_CHIP_TEXT);
+    chip.type = "button";
+    chip.setAttribute("aria-expanded", "false");
+    chip.setAttribute("aria-controls", id);
+    chip.setAttribute("aria-label", "Check ASSIST — opens ASSIST for " + copyText + " at " + college + ": copies the course code and shows ASSIST campus links");
+    var pop = el("div", "cplpw-assist-pop");
+    pop.id = id;
+    pop.hidden = true;
+    pop.setAttribute("aria-label", "Check ASSIST — opens ASSIST: campuses for " + copyText);
+
+    chip.addEventListener("click", function () {
+      var isOpen = assistOpenPop && assistOpenPop.pop === pop;
+      if (isOpen) { assistClosePop(false); return; }
+      assistClosePop(false);
+      assistCopy(copyText);
+      assistFillPop(pop, college, code);
+      pop.hidden = false;
+      chip.setAttribute("aria-expanded", "true");
+      assistOpenPop = { pop: pop, chip: chip, college: college, code: code };
+      assistEnsureData(function () {
+        if (assistOpenPop && assistOpenPop.pop === pop) assistFillPop(pop, college, code);
+      });
+    });
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); assistClosePop(true); } });
+    chip.addEventListener("keydown", function (e) { if (e.key === "Escape" && assistOpenPop && assistOpenPop.pop === pop) { e.stopPropagation(); assistClosePop(true); } });
+    return { chip: chip, pop: pop };
+  }
+
   /* A course card (Sam's compact cards, 2026-11-27: "OK, let's go with that"). Every card is one size and two rows:
      the course code (a button that opens the course sidebar) with its units, the Adopt word on courses with something
      to adopt, and the CPL control on courses with CPL here; then the title, clamped to two lines, with any
@@ -3302,6 +3597,9 @@
     /* Adopting is a college action (COBIx on #4022): the word shows in the College viewer only; the sidebar chip stays as it was. */
     var adoptWord = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild) : null;
     if (adoptWord) top.appendChild(adoptWord);
+    /* Check ASSIST sits in the card's details (the sidebar), not in row 1: in row 1 it squeezed the units to
+       nothing at desktop widths (checked in Chrome, 2026-12-07), and the compact card is ruled at two rows. */
+    var assist = assistChip(rec, c.code);
     var cpl = info.here ? cplControl(rec, c.code, info, info.title) : null;
     if (cpl) top.appendChild(cpl.button);
     li.appendChild(top);
@@ -3310,6 +3608,11 @@
     var ttl = el("span", "ttl", info.title || "");
     if (alts.length) ttl.appendChild(el("span", "or", (info.title ? " · " : "") + "or " + alts.join(", ")));
     li.appendChild(ttl);
+    var assistBox = el("div", "cplpw-rassistbox");
+    assistBox.hidden = true;
+    assistBox.appendChild(assist.chip);
+    assistBox.appendChild(assist.pop);
+    li.appendChild(assistBox);
 
     var more = el("div", "cplpw-rmore");
     more.hidden = true;
