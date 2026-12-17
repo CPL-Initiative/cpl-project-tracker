@@ -685,8 +685,8 @@
       "kind": "outline_source",
       "college": "Victor Valley College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census recorded sign_in at victorvalley.curriqunet.com",
-      "found_on": "2026-12-14",
+      "reason": "the census's victorvalley.curriqunet.com outline printed no SLO heading",
+      "found_on": "2026-12-17",
       "path_state": "unknown",
       "frees": {
         "n": 922,
@@ -4212,13 +4212,13 @@
       "college": "Berkeley City College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's bcc.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-14",
+      "found_on": "2026-12-17",
       "frees": {
         "n": 26,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-24",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
