@@ -1,11 +1,11 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-16T18:26:17Z",
+ "_generated_at": "2026-12-17T14:40:49Z",
  "procedures_hash": "9e81e13014ba",
- "queue": 25,
+ "queue": 6,
  "saved_not_folded": 0,
- "waiting": 25,
- "proposed": 24,
+ "waiting": 6,
+ "proposed": 5,
  "needs_you_count": 6,
  "not_yet_asked": 0,
  "fold_held": 0,
@@ -21,30 +21,9 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 17,
+   "settled": 0,
    "held": 1,
-   "sample": [
-    [
-     "AP English Language & Composition, ENGL C1000",
-     "AP English Language and Composition"
-    ],
-    [
-     "AP English Language & Composition, ESL 122",
-     "AP English Language and Composition"
-    ],
-    [
-     "AP English Literature & Composition, ENGL C1000",
-     "AP English Literature and Composition"
-    ],
-    [
-     "AP English Literature & Composition, ESL 122 and ENGL C1002",
-     "AP English Literature and Composition"
-    ],
-    [
-     "AP European History, HIST 105",
-     "AP European History"
-    ]
-   ]
+   "sample": []
   },
   {
    "id": "statewide-catalog",
@@ -132,7 +111,7 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 4,
    "sample": []
   },
@@ -178,7 +157,7 @@
     "skill": null,
     "also": "Open Asks Sheet 39 card 2 (2026-10-05): the OSHA issuer's name across the CER"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 1,
    "sample": []
   },
@@ -268,7 +247,7 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -297,28 +276,15 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 3,
+   "settled": 0,
    "held": 6,
-   "sample": [
-    [
-     "American Heart Association Basic Life Support (BLS)",
-     "Basic Life Support (BLS) Certification"
-    ],
-    [
-     "American Heart Association Heartsaver Pediatric First Aid CPR AED",
-     "Heartsaver Pediatric First Aid CPR AED"
-    ],
-    [
-     "Design Fundamentals-VMD 101",
-     "Design Fundamentals"
-    ]
-   ]
+   "sample": []
   }
  ],
  "classifier_run": {
   "ran": false,
   "reason": "nothing to ask: every waiting title no rule settles already has an answer under tonight's procedures and hints",
-  "at": "2026-12-16T18:26:17Z",
+  "at": "2026-12-17T14:40:49Z",
   "offered": 0,
   "asked": 0,
   "calls": 0,
