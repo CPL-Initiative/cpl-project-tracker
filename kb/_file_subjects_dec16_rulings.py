@@ -82,6 +82,16 @@ PRIOR_TITLE_GENERATED = {
 }
 
 
+APPLIED = {
+    "run": 49974080258, "at": "2026-12-17T04:16:01Z", "merge_commit": "093ecced3e2be09d785e390ca1c37c83930c8ce6",
+    "runner_receipt": "kb/receipts/migration_subjects_dec16_rulings_49974080258.json",
+    "backup_table": "public.kb_curation_backup_m20261217041601",
+    "live_check": {"at": "2026-12-17T04:24:01Z", "query": "the read-back select at the end of the forward file",
+                   "result": {"saves": 9, "filings": 58, "titled": 3},
+                   "note": "statewide filings in kb_curation went from 1,320 before the apply to 1,378"},
+}
+
+
 def prior_gen_sql(course_id):
     if course_id not in PRIOR_TITLE_GENERATED:
         return "null"
@@ -318,7 +328,7 @@ def receipt(ins, add, live, filings, holds):
                                                                     len(holds))),
         "migration": FORWARD, "rollback": ROLLBACK, "filer": "kb/_file_subjects_dec16_rulings.py",
         "source_csvs": [S_CSV, D1_CSV], "source_note": NOTE, "table": "public.kb_curation",
-        "cohort_reviewer_email": COHORT, "decided_at": DECIDED_AT, "status": "not applied",
+        "cohort_reviewer_email": COHORT, "decided_at": DECIDED_AT, "status": "applied", "applied": APPLIED,
         "declared_rows": "-- declared-rows: public.kb_curation %d (exact: one write per row)" % n,
         "rows_md5": rows_md5(ins + filings),
         "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
@@ -348,7 +358,8 @@ def receipt(ins, add, live, filings, holds):
                          "for byte." % STATUS),
         "apply_how": ("From main, after the PR merges on a green test and COBIx's No blockers, through kb/migrations/.apply "
                       "(supabase-migrate.yml), which this PR points at the file."),
-        "undo_all": ("%s: strips the added title keys from the three titled saves and deletes the cohort's inserts; read "
+        "undo_all": ("%s: strips local_title and title_added from the three titled saves, puts back each one's prior "
+                     "title_generated, and deletes the cohort's inserts; read "
                      "live first and hold out any row changed since the apply." % ROLLBACK),
         "proof": ("the read-back select at the end of %s; then the Subjects sync (kb/_sync_subject_decisions.py) carries "
                   "the rows into %s." % (FORWARD, STATUS)),
