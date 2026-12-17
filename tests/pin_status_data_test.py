@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as t:
     for f, v in (("kb/status/data.json", "v1"), ("app.js", "code1"), ("mixed.json", "d1"), ("kb/dependency_map.json", "m1"),
                  ("cobi_admin_surface.js", "s1"), ("docs/reference/dependency_map.md", "md1"),
                  ("library/my-cpl-story/index.html", "p1"), ("scripts/innovation_showcase/stories.json", "j1"),
-                 ("library/other/x.json", "x1")):
+                 ("library/other/x.json", "x1"), ("kb/status/commons.json", "c1"), ("kb/it_ai_credential_catalog.json", "k1")):
         open(os.path.join(w, f), "w").write(v)
     commit(w, "samueltlee", "base")
     sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
@@ -48,12 +48,14 @@ with tempfile.TemporaryDirectory() as t:
     open(os.path.join(w, "library/my-cpl-story/photos/new.jpg"), "w").write("jpg")
     open(os.path.join(w, "scripts/innovation_showcase/stories.json"), "w").write("j2")
     open(os.path.join(w, "library/other/x.json"), "w").write("x2")
+    open(os.path.join(w, "kb/it_ai_credential_catalog.json"), "w").write("k2")
     commit(w, "github-actions[bot]", "load")
     open(os.path.join(w, "mixed.json"), "w").write("d2")
     commit(w, "github-actions[bot]", "load2")
     open(os.path.join(w, "mixed.json"), "w").write("d3")
     open(os.path.join(w, "app.js"), "w").write("code2")
     open(os.path.join(w, "library/my-cpl-story/index.html"), "w").write("p3")
+    open(os.path.join(w, "kb/status/commons.json"), "w").write("c3")
     commit(w, "samueltlee", "human")
     sh("git push -q origin main", w)
     # A pull request that also edits the bot's data file (its own change is kept).
@@ -83,6 +85,8 @@ with tempfile.TemporaryDirectory() as t:
     check("⭐ a built set a person touched restores none of its files (the story page, its new photo, stories.json)",
           read("library/my-cpl-story/index.html") == "p3" and read("library/my-cpl-story/photos/new.jpg") == "jpg"
           and read("scripts/innovation_showcase/stories.json") == "j2", r.stdout)
+    check("the second BUILT_SETS line holds too: a hand-committed commons.json keeps the catalog it counts current",
+          read("kb/status/commons.json") == "c3" and read("kb/it_ai_credential_catalog.json") == "k2", r.stdout)
     check("a library set no person touched still reads its pinned copy", read("library/other/x.json") == "x1", r.stdout)
 
     sh("git clone -q --depth=1 -b main file://%s/origin.git live" % t, t, check_rc=False)

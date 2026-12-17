@@ -30,8 +30,11 @@ cobi_admin_surface.js
 docs/reference/dependency_map.md'
 # Paths one build writes together (one set per line, prefixes split by spaces): restored whole or not at all, below.
 # The Stories sync writes the story page, its photos and the showcase's stories.json together (scripts/stories_sync.py);
-# the showcase page stays out: it is built from the metrics files, which restore with it.
-BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json'
+# the showcase page stays out: it is built from the metrics files, which restore with it. The Credentials card's counts
+# in kb/status/commons.json are the catalog's rows counted again (commons_credentials_card C7): #4958 committed the
+# file by hand, the pin set the catalog back, and C7 went red on every shard that read them (S824).
+BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json
+kb/status/commons.json kb/it_ai_credential_catalog.json'
 
 say() { echo "pin_status_data: $*"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "- $*" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 open_() { echo "::notice::pin_status_data: $* (tests read the tree as checked out)"; exit 0; }
