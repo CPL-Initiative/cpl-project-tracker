@@ -188,11 +188,12 @@ check("stages the Commons files the cards read, and nothing else",
 # artifact inside rebuild() (a retry after a reset takes it again), checks it is counts, and never fails for it.
 _pm = script[script.find("pair_match() {"):script.find("rebuild() {")]
 check("D11: the pair-match fetch runs first inside rebuild(), takes the newest successful load's artifact on main, "
-      "checks matched = exact + typographic, and keeps main's copy with a notice when there is none",
+      "checks matched = exact + typographic and that the buckets add up to map_pairs, and keeps main's copy with a notice when there is none",
       "pair_match() {" in script and re.search(r"rebuild\(\) \{\n\s*pair_match\n", script)
       and "--workflow map-custom-report-load.yml --branch main --status success" in _pm
       and "gh run download" in _pm and "-n cr-pair-match" in _pm
       and 'd["matched"] == d["exact"] + d["typographic"]' in _pm
+      and 'd["matched"] + d["differs"] + d["ace_missing"] == d["map_pairs"]' in _pm
       and "::notice" in _pm and "exit 1" not in _pm and "::error" not in _pm, _pm[:200])
 check("D11: the job runs again when the MAP Custom Report load completes on main",
       "MAP Custom Report load (staging)" in (wr.get("workflows") or []), wr.get("workflows"))

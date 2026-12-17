@@ -262,6 +262,9 @@ def cor_one(reader, reg: dict) -> dict:
                 "outline_words": bool(OUTLINE_TEXT.search(body + " " + (page.get("title") or ""))),
                 "slos": bool(SLO_TEXT.search(body))}
         host["outline"] = outline_of(reader, college, info["system"], info["url"], page)
+        opened = access_with_outline(host["access"], host["outline"])
+        if opened != host["access"]:
+            host["access_first"], host["access"] = host["access"], opened
         hosts.append(host)
     return row_for(college, hosts, slo_pages, evidence)
 
@@ -438,13 +441,67 @@ def probe_one(reader, college: str, system: str, start_url: str, why: str,
             "links": links[:12], "pages": pages, "verdict": probe_verdict(start, pages)}
 
 
+INDEX_DIR = os.path.join(HERE, "course_outline_index")
+# The outline verdicts that prove one public page of the host was read.
+PUBLIC_VERDICTS = ("outline_with_slos", "slos", "outline", "list_only")
+
+
+def index_report(url: str, index_dir: str | None = None) -> tuple[str, str] | None:
+    """(one course's public outline report, the index file naming it) for a curriQunet or CurricUNET host, from the
+    newest committed course outline index of that host; None when no index names the host.
+
+    Sam's Connect rulings of 2026-12-16, item 2: "re-point the CurrIQunet census reader at the public report URL so
+    challenge-page dashboards (Victor Valley, Berkeley City) stop reading as sign_in". A dashboard carries a sign-in
+    form, and its outline links arrive only after the page's own search runs, so the Reader's copy holds the form and
+    no report link and the census read the host as a sign-in (census 49204036771: Victor Valley, status 200, title
+    Dashboard). The index already replays that search and files every Active course's report address, so the census
+    opens one of those instead of the dashboard. The first course code in sorted order, so a rerun reads the same page.
+    """
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if not host:
+        return None
+    best = None
+    for name in sorted(os.listdir(index_dir or INDEX_DIR)) if os.path.isdir(index_dir or INDEX_DIR) else []:
+        if not (name.startswith("index_") and name.endswith(".json")):
+            continue
+        try:
+            with open(os.path.join(index_dir or INDEX_DIR, name), encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(d, dict) or urllib.parse.urlparse(str(d.get("url") or "")).netloc.lower() != host:
+            continue
+        idx = d.get("index") if isinstance(d.get("index"), dict) else {}
+        for code in sorted(idx):
+            reports = [r for row in idx[code] or [] for r in (row.get("reports") or [])
+                       if urllib.parse.urlparse(r).netloc.lower() == host]
+            if reports:
+                if best is None or str(d.get("at") or "") >= best[0]:
+                    best = (str(d.get("at") or ""), reports[0], name)
+                break
+    return (best[1], best[2]) if best else None
+
+
+def access_with_outline(access: str, outline: dict | None) -> str:
+    """A host's access once one course's outline was read: a host whose page carries a sign-in form reads public when
+    the census opened one of its outline reports without signing in (Berkeley City, census 49204036771: the catalog
+    page read sign_in beside a report the census read as an outline). A refusal, robots or a 401/403, stays."""
+    if access == "sign_in" and (outline or {}).get("verdict") in PUBLIC_VERDICTS:
+        return "public"
+    return access
+
+
 def outline_of(reader, college: str, system: str, url: str, page: dict) -> dict:
     """One course's outline from a system host, as the probe reads it: curriQunet
     lists its public outline reports on the dashboard at the host's root, so the
     root is read there; elsewhere the page already loaded is the start. Follows one
     link (and one step further from a list)."""
     p = urllib.parse.urlparse(url)
-    if system == "curriqunet" and p.path.strip("/"):
+    indexed = index_report(url) if system in ("curriqunet", "curricunet") else None
+    if indexed:
+        # One course's public report from the host's committed index, in place of the dashboard (Sam, 2026-12-16).
+        start, first = indexed[0], None
+    elif system == "curriqunet" and p.path.strip("/"):
         start, first = "%s://%s/" % (p.scheme or "https", p.netloc), None
     elif "/DynamicReports/" in p.path:
         # One course's outline report (a COR_SEEDS start): its whole text, where the SLOs sit past 6,000 characters.
@@ -456,9 +513,12 @@ def outline_of(reader, college: str, system: str, url: str, page: dict) -> dict:
     seen = got["pages"] + ([got["start"]] if got["start"].get("access") == "public" else [])
     best = next((x for x in seen if x.get("slo")), None) or \
         next((x for x in seen if x.get("outline_fields", 0) >= 3), None)
-    return {"verdict": got["verdict"], "start": start,
-            "url": (best or {}).get("final_url") or (best or {}).get("url"),
-            "slo": ((best or {}).get("slo") or "")[:300] or None}
+    out = {"verdict": got["verdict"], "start": start,
+           "url": (best or {}).get("final_url") or (best or {}).get("url"),
+           "slo": ((best or {}).get("slo") or "")[:300] or None}
+    if indexed:
+        out["start_from"] = "kb/course_outline_index/" + indexed[1]
+    return out
 
 
 def only_matches(college: str, only: str) -> bool:
