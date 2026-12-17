@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-17T04:27:32.762Z",
+  "scraped_at": "2026-12-17T05:16:32.442Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -154,17 +154,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999993,
-          "avgUnits": 3.6405301995080603,
+          "units": 13320.699999999997,
+          "avgUnits": 3.6405301995080617,
           "transcriptionRate": 47.3,
-          "avgTranscribed": 1.7225198141568738,
+          "avgTranscribed": 1.7225198141568736,
           "criteriaMetCount": 3,
           "militaryStudents": 1744,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18682275.5,
           "yearImpact": 74826761.80000004,
-          "transcribedUnits": 6302.700000000002
+          "transcribedUnits": 6302.700000000001
         },
         {
           "college": "Merced College",
@@ -1692,6 +1692,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Folsom Lake College",
+          "students": 0,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 0,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Palomar College",
           "students": 0,
           "units": 0,
@@ -1738,21 +1753,6 @@
         },
         {
           "college": "Lake Tahoe Community College",
-          "students": 0,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 0,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Folsom Lake College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
