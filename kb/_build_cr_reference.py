@@ -314,6 +314,15 @@ def unit_range_name(wording, members):
     return "%s (%s)" % (parse_rec(wording)[3], label)
 
 
+def chosen_name(name, matched_title):
+    """A group named by a matched common title (C-ID, CCN, M-ID) says "and" where that title prints "&" (Sam's
+    Commons ruling D8, 2026-12-16, the 27 matched titles). A name taken from the colleges' own wording keeps its
+    text, as do a member's wording and a curator's decision. A C-ID's X suffix stays (D7)."""
+    if not (matched_title and name and "&" in name):
+        return name
+    return re.sub(r"\s*&\s*", " and ", name).strip()
+
+
 # ── The recommended units (D5, Sam, 2026-12-16: "d5 yes") ──────────────────
 # A group recommends its range when at least half of its articulations state a
 # figure other than the modal one, and the modal figure alone otherwise. A
@@ -779,7 +788,7 @@ def build():
 
         groups.append({
             "key": key if not key.startswith("\x00") else "",
-            "canonical": canonical,
+            "canonical": chosen_name(canonical, official_applied),
             "canonical_source": canonical_source,
             "official_id": official_id,
             "official_title": official_title,
