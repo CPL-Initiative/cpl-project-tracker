@@ -15,7 +15,7 @@ Mode: one session, tail mode (3 programs ready to read, floor 25; 0 found pages 
 host due for a preparation run, Victor Valley, 818 pages; the helper's one full read on offer was City College of San
 Francisco's new-only reread, read on Dec 14 for 2 courses, not sent again). Under the cutoff, so no worker agents.
 
-Spend: not available; 2026-12-17T06:12Z to 2026-12-17T07:05Z. No paid read, no capture, $0.
+Spend: not available; 2026-12-17T06:12Z to 2026-12-17T06:37Z. No paid read, no capture, $0.
 
 **Refreshed:** the lint (0 new in scope), the lane (`program-requirements-harvest`), four hunt rows through
 `kb/hunt_rows.py`, this handoff, three `cpl_memory` rows, the vault note. **Skipped (light):** lessons, the KB note,
@@ -31,7 +31,7 @@ Spend: not available; 2026-12-17T06:12Z to 2026-12-17T07:05Z. No paid read, no c
    line on a green `test`; low-risk merges on non-draft plus a green `test`. Never push to a cleared PR.
 3. **Work order:** collection first; Sam's direct asks go first. Tail mode (Sam, Dec 13) stands.
 4. **Grok Build** carries Sam's Dec 16 Commons and Subjects rulings in PRs titled "(Grok Build)". It was live at the
-   start of this firing (#5001, the fix for a red `main`, merged about 06:40Z). Stay off Commons and Subjects items
+   start of this firing (#5001, the fix for a red `main`, merged about 06:25Z). Stay off Commons and Subjects items
    until you have pulled `main` and checked for its PR.
 
 ## What shipped
@@ -71,7 +71,7 @@ Spend: not available; 2026-12-17T06:12Z to 2026-12-17T07:05Z. No paid read, no c
   `slugs=victor_valley`, `trial=12`; read the pages by eye; then the full read, the standing test and one load. After
   #5002 and #5003 merge, a census with `only=Victor Valley,Berkeley City` shows both rows public. Napa Valley's
   `pdflist` index. A runner read of cmccd's robots.txt. Item 3 (the COMIS weekly fetch) stays held on its retry fix.
-- **#5003's follow-up PR (COBIx's three non-blocking notes, 06:5xZ; cleared: `No blockers` on `35878343`):** after it
+- **#5003's follow-up PR (COBIx's three non-blocking notes, about 06:33Z; cleared: `No blockers` on `35878343`):** after it
   merges, branch from `main`. (1) Compare the first census after the merge with census 49204036771 for any host whose
   outline verdict drops, since about 25 indexed hosts now start from a report. (2) `index_report` takes the first
   course code whatever it is (Crafton Hills course 9269, titled "eee") and the newest index even when it is narrower
@@ -99,7 +99,7 @@ Spend: not available; 2026-12-17T06:12Z to 2026-12-17T07:05Z. No paid read, no c
 ## Sign-off
 
 Mode: single (3 programs ready, floor 25; 1 outline host due). Serving model: not measured: no get_session;
-configured: claude-fable-5-2. Cost: ~$0 model estimate not available + $0 paid reads; 06:12-07:05 UTC. Collected: 0/0
+configured: claude-fable-5-2. Cost: ~$0 model estimate not available + $0 paid reads; 06:12-06:37 UTC. Collected: 0/0
 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none (#5003 cleared at 3587834310d41ce817dfa2b1ae724389cc4f1d44; the merge workflow lands it).
 Hunt rows added: 4.
 
