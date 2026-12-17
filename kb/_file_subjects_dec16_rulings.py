@@ -72,6 +72,20 @@ RECORD_CHECK_HOLDS = {
     "NDT": ("its courses are neurodiagnostic (Basic Electroencephalography, at Orange Coast and Sacramento City), "
             "not Dental Technology; held for a person"),
 }
+
+# Each titled save's title_generated before the forward file ran, read live on 2026-12-17; the rollback puts it back.
+# A save missing here had no such key, and the rollback strips it.
+PRIOR_TITLE_GENERATED = {
+    "SUBJ:allan_hancock|GEOGR|credit": False,
+    "SUBJ:allan_hancock|HUMAN|credit": False,
+    "SUBJ:college_of_marin|H ED|credit": False,
+}
+
+
+def prior_gen_sql(course_id):
+    if course_id not in PRIOR_TITLE_GENERATED:
+        return "null"
+    return sql_text(json.dumps(PRIOR_TITLE_GENERATED[course_id]))
 # The guard every title UPDATE carries, one clause per line, so the test can name each.
 GUARD = (
     "k.field = %s" % sql_text(sd.FIELD),
@@ -269,19 +283,24 @@ def render(ins, add, live, filings, holds):
     strip = ""
     if add:
         strip = ("update public.kb_curation k\n"
-                 "   set value = (k.value::jsonb - 'local_title' - 'title_generated' - 'title_added')::text\n"
-                 "  from (values\n%s\n  ) as v(course_id, title)\n"
+                 "   set value = (case when v.prior_gen is null\n"
+                 "                     then k.value::jsonb - 'local_title' - 'title_generated' - 'title_added'\n"
+                 "                     else (k.value::jsonb - 'local_title' - 'title_added')\n"
+                 "                          || jsonb_build_object('title_generated', v.prior_gen::jsonb) end)::text\n"
+                 "  from (values\n%s\n  ) as v(course_id, title, prior_gen)\n"
                  " where k.field = %s and k.course_id = v.course_id\n"
                  "   and k.value::jsonb->'title_added'->>'by' = %s and k.value::jsonb->>'local_title' = v.title;\n"
-                 % (",\n".join("    (%s, %s)" % (sql_text(e["course_id"]), sql_text(e["local_title"])) for e in add),
+                 % (",\n".join("    (%s, %s, %s)" % (sql_text(e["course_id"]), sql_text(e["local_title"]),
+                                                    prior_gen_sql(e["course_id"])) for e in add),
                     sql_text(sd.FIELD), sql_text(COHORT)))
     rollback = (
         "-- declared-rows: public.kb_curation %d\n"
         "-- Rollback of %s. Per docs/reference/data_write_rollback.md, read live first and hold out any row changed\n"
-        "-- since the apply, then set the count to the rows this will touch. It strips the three keys the forward file\n"
-        "-- added from the %d saves it titled (where the title is still the one it added), which gives back each save's\n"
-        "-- Dec 3 value; the runner's backup table, named in the apply receipt, holds the byte-exact text. It deletes the\n"
-        "-- cohort's %d inserts (%d saves, %d statewide filings); a row a person saved under the same key stays.\n"
+        "-- since the apply, then set the count to the rows this will touch. It strips local_title and title_added from\n"
+        "-- the %d saves the forward file titled (where the title is still the one it added) and puts back each save's\n"
+        "-- Dec 3 title_generated, read live on 2026-12-17; the runner's backup table, named in the apply receipt, holds\n"
+        "-- the byte-exact text. It deletes the cohort's %d inserts (%d saves, %d statewide filings); a row a person\n"
+        "-- saved under the same key stays.\n"
         "%s"
         "delete from public.kb_curation where reviewer_email = %s\n"
         "  and field in (%s, %s);\n"
