@@ -60,6 +60,10 @@ NOT_CHECKED = {
         "kb/_program_named_gaps.py files labels wave by wave from the conductor's live read (--checked)",
     "electives_fill_section_census_2026-11-14.json":
         "a dated one-off census (S652) kept as written; its --check reports the records filed since that day",
+    "cr_pair_match.json":
+        "commons-data-main.yml copies it on main from the newest MAP Custom Report load's cr-pair-match artifact "
+        "(a live comparison of map_college_cr_unit with map_ace_catalog_cr); no committed input rebuilds it, and "
+        "tests/commons_data_main_built_test.py pins the copy step",
     "mid_outcomes_compare_2026-11-12.json":
         "a dated comparison kb/_mid_outcomes_compare.py wrote once; kb/_outline_hunt.py reads it as an input",
 }
