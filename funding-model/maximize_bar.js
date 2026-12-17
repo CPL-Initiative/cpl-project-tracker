@@ -132,7 +132,7 @@
           " more units in MAP reach the max.";
       } else {
         line = Math.round(m.actCount).toLocaleString("en-US") + " of the " + Math.round(m.maxCount).toLocaleString("en-US") +
-          " students the max counts. About " + Math.ceil(gap).toLocaleString("en-US") + " more reach it.";
+          " " + (m.countWord || "students") + " the max counts. About " + Math.ceil(gap).toLocaleString("en-US") + " more reach it.";
       }
       out.push('<p class="mbar-note">' + esc(line) + "</p>");
     }
@@ -250,6 +250,57 @@
     if (g) g.setAttribute("aria-valuenow", String(w));
     place();
   }
+  // WHY ARE MY QUALIFIED FUNDS $0? (Sam, 2026-12-17: "a very simple explanation and 3 steps to fix it"). One short
+  // explanation and three steps for the priority's measure, read from the row's own figures. MAP's page updates
+  // this figure once a day, so every list ends on checking back the next day.
+  function usDate(iso) {
+    var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    return d ? d[2] + "-" + d[3] + "-" + d[1] : "";
+  }
+  function whyHtml(m) {
+    var who = esc(m.college), pr = esc(String(m.prioLabel || "This priority").replace(/\s*\(.*$/, ""));
+    var next = "Check back the next day. This page updates once a day from MAP.";
+    var say, steps;
+    if (m.milestone === "applied") {
+      say = pr + " counts the CPL units a college applies to students' records in MAP. MAP shows no applied units for " +
+        who + " yet" + (m.eligible > 0 ? ", though it lists " + m.eligible.toLocaleString("en-US") +
+        (m.eligible === 1 ? " student" : " students") + " with eligible CPL" : "") + ".";
+      // Sam, 2026-12-17, on Feather River: "an easy step for them would be to set up their basic training default
+      // credit and any easy (common crs) their jst holders have". Most eligible CPL waiting in MAP is military.
+      steps = ["In MAP, set up default credit for basic military training.",
+        "Articulate the common credit recommendations your students' JSTs carry, such as first aid and CPR or physical fitness.",
+        "Apply the credit to each student's record. This page counts it the next day."];
+    } else if (m.milestone === "transcribed") {
+      say = pr + " counts the CPL units posted to students' transcripts. MAP shows no transcribed units for " + who + " yet.";
+      steps = ["Apply CPL units to students' records in MAP (Priority 1 counts these).",
+        "Post the units to each student's transcript and mark them transcribed in MAP.", next];
+    } else if (m.milestone === "exhibit") {
+      say = pr + " counts the exhibits in MAP built or adopted for " + who + "'s noncredit program. MAP shows none yet.";
+      steps = ["In MAP, build an exhibit for a noncredit course, or adopt a statewide exhibit.",
+        "Set the exhibit's mode of learning to Noncredit, or name the noncredit course it credits.", next];
+    } else if (m.milestone === "transition") {
+      if (m.attested) {
+        say = pr + " counts a noncredit to credit transition commitment. " + who + "'s attestation was received " +
+          esc(usDate(m.attested)) + ". The funds show after this page's next daily update.";
+        steps = ["Attest for Priority 2 on your row (done " + usDate(m.attested) + ").",
+          "Wait for the next daily update, which adds the funds.", next];
+      } else {
+        say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page. " +
+          who + " has no attestation on file yet.";
+        steps = ["Choose the commitment: a noncredit CPL course, a career exploration counseling course, or a transition staff member.",
+          "Use Attest for Priority 2 on your row and describe the commitment.", next];
+      }
+    } else {
+      say = pr + " counts " + esc(m.counts || m.measure || "an outcome recorded in MAP") + ". MAP shows none for " + who + " yet.";
+      steps = ["Read How to maximize funding for this priority's strategies.", "Record the outcome in MAP.", next];
+    }
+    var out = ["<p>" + say + "</p>"];
+    if (m.gated) out.push('<p class="mbar-note">' + who + " also has minimum conditions to meet before its funds count.</p>");
+    out.push("<h3>Three steps</h3><ol>" + steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
+    out.push('<div class="mbar-links"><a href="' + OFFICE_HOURS + '" target="_blank" rel="noopener">Get Help in Office Hours</a></div>');
+    return out.join("");
+  }
+
   function isOpen() { return !!panel && !panel.hidden; }
 
   function open(key, from) {
@@ -260,8 +311,9 @@
     opener = from || null;
     curKey = key;
     curInfo = m;
-    title.textContent = m.college + " · " + m.label;
-    body.innerHTML = html(m);
+    var why = !!(from && from.getAttribute && from.getAttribute("data-max-why"));
+    title.textContent = why ? "Why are my qualified funds $0? · " + m.label : m.college + " · " + m.label;
+    body.innerHTML = why ? whyHtml(m) : html(m);
     body.scrollTop = 0;
     panel.hidden = false;
     doc.body.classList.add("mbar-on");

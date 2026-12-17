@@ -14906,10 +14906,41 @@
       unitsPerFtes: unitsPerFtes, gated: !!o.gated,
       counts: p.metric || "", measure: measureWords(p) || "", units: unitsLine(c, fr),
       none: fr.status === "none",
-      strategies: strategies, landingPage: !!lpUrlOf(c.college)
+      strategies: strategies, landingPage: !!lpUrlOf(c.college),
+      milestone: (fr.meas && fr.meas.milestone) || "", eligible: (perfFor(c.college) || {}).pe || 0
     };
     return ' <button type="button" class="cf-maxbtn" data-max-key="' + esc(key) + '" data-max-label="' + esc(c.college + "|" + p.label) +
-      '" aria-haspopup="dialog">How to maximize funding</button>';
+      '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label);
+  }
+  // WHY ARE MY QUALIFIED FUNDS $0? (Sam, 2026-12-17: "for any colleges with 0 qualified funding so far, ... a link
+  // next to the How to maximize funding ... that opens a sidebar with a very simple explanation and 3 steps to fix
+  // it"). On a priority row whose Funds Qualified So Far reads $0, beside How to maximize funding; it opens the same
+  // panel (funding-model/maximize_bar.js) with the explanation for that priority's measure.
+  function whyZeroBtnHtml(m, key, label) {
+    if (!m || m.maxFunds <= 0.5 || m.actualFunds >= 0.5) return "";
+    return ' <button type="button" class="cf-maxbtn cf-whybtn" data-max-key="' + esc(key) + '" data-max-why="1" data-max-label="' +
+      esc(label + "|why") + '" aria-haspopup="dialog">Why are my qualified funds $0?</button>';
+  }
+  // HOW TO MAXIMIZE FUNDING ON THE NONCREDIT OUTCOMES (Sam, 2026-12-17: "there is no How to Maximize funding button
+  // for the NC priorities"). The same panel, read from the outcome's own figures: a count against its target.
+  function ncMaximizeBtnHtml(o, p, slot, f, act) {
+    if (!publicMode() || !o || !o.college || !f) return "";
+    if (MAXI_N > 5000) { MAXI = {}; MAXI_N = 0; }
+    var c = o.college, key = "m" + (++MAXI_N), fr = f.fr || {};
+    var att = ncTransIsP2(p) ? ncAttestOf(ncP2Ref(c.college)) : null;
+    MAXI[key] = {
+      college: dispName(c.college), label: p.label + (p.title ? ": " + p.title : ""),
+      maxFunds: f.maxFunds || 0, actualFunds: f.actualFunds || 0, withNc: false, slot: slot, pos: p.pos,
+      prioLabel: p.label, inFtes: false, maxCount: f.target || 0, actCount: act && act.measured ? (act.val || 0) : null,
+      countWord: ncUnitWord(p, 2), unitsPerFtes: null, gated: !!o.ncGated,
+      counts: p.metric || "", measure: measureWords(p) || "", units: "", none: false,
+      strategies: (Array.isArray(p.strategies) && p.strategies.length) ? p.strategies.slice() : [],
+      landingPage: !!lpUrlOf(c.college),
+      milestone: (fr.meas && fr.meas.milestone) || (ncTransIsP2(p) ? "transition" : ""),
+      attested: att && ncP2Counts(att) ? String(att.requested_at || att.created_at || "").slice(0, 10) : ""
+    };
+    return ' <button type="button" class="cf-maxbtn" data-max-key="' + esc(key) + '" data-max-label="' + esc(c.college + "|" + p.label) +
+      '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label);
   }
   // HOW TO MEET IT ON PRIORITY 2 (NC) (Sam, 2026-12-15: "for nc priority 2 can you add a How to meet it button like
   // the other priorities"). The transition outcome's row carries the words where a credit row carries How to
@@ -15356,7 +15387,7 @@
       if (ncShareSum(slot) > 0) nameTip.push("Share: " + fmtPctTrim(p.share / ncShareSum(slot)) + " of each institution's noncredit share.");
       var CELL = {
         college: '<td class="t cf-subname" title="' + esc(nameTip.join("\n")) + '">' + rowNameHtml(p.label, p.title, p.goals) +
-          ncP2HowBtnHtml(p, o.college) + "</td>",
+          ncMaximizeBtnHtml(o, p, slot, f, act) + ncP2HowBtnHtml(p, o.college) + "</td>",
         cr_award: dashT, cr_current: dashT,
         nc_award: '<td class="c" title="' + esc(maxTip) + '">' + fig(fmtMoney(f.maxFunds), tgtLine, f.target == null ? TBA_TIP : "") + "</td>",
         nc_current: '<td class="c' + ncGateCls + '" title="' + esc(curTip) + '">' +
