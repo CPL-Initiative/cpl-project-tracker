@@ -245305,7 +245305,7 @@
   "_content_split_applied": [
     {
       "at": "2026-12-17",
-      "ruling": "Sam, 2026-12-17: three-way split of ARCH M1107, Materials of Construction. Primary discipline Architecture on ARCH M1107, CNST M1107 and CARP M1107 so Skyview keeps them on the Architecture island. Live kb_curation rows were already written and are not touched here.",
+      "ruling": "Sam, 2026-12-17: three-way split of ARCH M1107, Materials of Construction. Primary discipline Architecture on ARCH M1107, CNST M1107 and CARP M1107 so Skyview keeps them on the Architecture island. Live kb_curation rows were already written and are not touched here. CNST M1107 still has seven merge_into pointers. No live write in this PR. Sam chooses which side gets a fresh CNST id.",
       "primary_discipline": "Architecture",
       "parts": [
         {
@@ -245323,11 +245323,13 @@
             "CCC000271943",
             "CCC000043836",
             "CCC000352173"
+          ],
+          "merge_into_still_points_here": [
+            "CARP M1037"
           ]
         },
         {
           "mid": "CNST M1107",
-          "reuses": "empty retired stub",
           "colleges": 5,
           "cross_listed_disciplines": "Construction Technology",
           "controls": [
@@ -245336,7 +245338,17 @@
             "CCC000165768",
             "CCC000519569",
             "CCC000290754"
-          ]
+          ],
+          "merge_into_still_points_here": [
+            "CNST M10BQ",
+            "CNST M10BV",
+            "CNST M10BW",
+            "CNST M10DQ",
+            "CNST M10GX",
+            "CNST M10GZ",
+            "CNST M10HA"
+          ],
+          "note": "Seven merge_into pointers in kb/coci_curation.json still name this id, and the List still shows those Mill Cabinet courses here. Sam chooses which side gets a fresh CNST id before any live write. Until then the five Construction Technology courses sit on the scorer membership beside that hold."
         },
         {
           "mid": "CARP M1107",
@@ -245346,11 +245358,12 @@
           "controls": [
             "CCC000646806"
           ],
-          "course": "American River College CARPT 224"
+          "course": "American River College CARPT 224",
+          "merge_into_still_points_here": []
         }
       ],
       "top_code_mixed": {
-        "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships.",
+        "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships. Set false on the split instruction for this PR. COBIx on #4893 found no separate ruling for the flag. The distribution on the course record is the strict count.",
         "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
         "CARP M1107": "false: 0952.10 only."
       },
@@ -245366,7 +245379,35 @@
           "course": "CRPNTRY 117"
         }
       ],
-      "articulation_repointed": "MAPICA-CTCC10-1-001 (Carpenter's Training Center CTCNC CARP 860) names American River CARPT 224, so its course_id moved from ARCH M1107 to CARP M1107."
+      "articulation_repointed": "MAPICA-CTCC10-1-001 (Carpenter's Training Center CTCNC CARP 860) names American River CARPT 224, so its course_id moved from ARCH M1107 to CARP M1107.",
+      "undo": {
+        "controls_back_to": {
+          "ARCH M1107": [
+            "CCC000340758",
+            "CCC000295376",
+            "CCC000165768",
+            "CCC000519569",
+            "CCC000290754",
+            "CCC000646806"
+          ]
+        },
+        "remove_ids": [
+          "CARP M1107"
+        ],
+        "restore": {
+          "CNST M1107": {
+            "common_title": "Advanced Blueprint Reading for Mill Cabinet",
+            "discipline": "Construction Technology",
+            "typical_units": 1.5,
+            "top_code": "0952.10",
+            "subject": "CARPT"
+          }
+        },
+        "articulation_course_id": {
+          "MAPICA-CTCC10-1-001": "ARCH M1107"
+        },
+        "then": "Move those six control numbers back onto ARCH M1107 in kb/coci_minted_memberships.json and in the M-ID column of coci_lookup_data.js, drop CARP M1107, and rebuild kb/side_by_side.json."
+      }
     }
   ]
 }

@@ -350,7 +350,7 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (2 of 3
 The compare above still holds its 7-part outline reading of 17 eligible courses. That reading is evidence. The approved membership is a three-way split of the 15 minted courses, with Architecture as the primary discipline on every id so Skyview keeps them on the Architecture island.
 
 - `ARCH M1107` keeps the id. Materials of Construction. 9 Architecture courses. Cross-listed Construction Technology and Carpentry. `over_merged` and `top_code_mixed` are false. A strict count of member TOP codes would be true: Fresno City `ARCH 21` is TOP `0953.10` and the other eight are `0201.00`. No committed test recomputes the flag from memberships, so the flag follows the ruling.
-- `CNST M1107` reuses the empty retired stub. Materials of Construction. 5 Construction Technology courses. Cross-listed Construction Technology. `top_code_mixed` is true (`0952.00` on three courses, `0957.00` on two).
+- `CNST M1107` still has seven merge_into pointers. Materials of Construction. 5 Construction Technology courses. Cross-listed Construction Technology. `top_code_mixed` is true (`0952.00` on three courses, `0957.00` on two).
 - `CARP M1107` is new. Materials of Construction. American River College `CARPT 224` (Millwright Apprenticeship, CTCNC 860). Cross-listed Carpentry.
 
 MiraCosta `DESN 105` (`CCC000346895`) and Los Angeles Trade Technical `CRPNTRY 117` (`CCC000027703`) are in the List and in the 17-course compare. They are not in the minted membership and they are not part of this split. The exhibit `MAPICA-CTCC10-1-001` names American River `CARPT 224`, so its course id is now `CARP M1107`.

@@ -569,5 +569,49 @@ if path:
     check("(8) the actions on the readiness file's states are counted beside the refreshed ones",
           sum(P["counts"]["by_action_on_readiness_file_states"].values()) == len(G) == sum(P["counts"]["by_action"].values()))
 
+# A missing required input fails the run. It is not read as "no rulings" or an empty readiness file.
+miss = tempfile.mkdtemp(prefix="content_remint_missing_")
+try:
+    os.makedirs(os.path.join(miss, "kb", "status"))
+    try:
+        cr.require_json(miss, "kb/coci_curation.json")
+        check("(14) a missing curation file fails the run", False)
+    except SystemExit as e:
+        check("(14) a missing curation file fails the run", "missing input: kb/coci_curation.json" in str(e), e)
+    try:
+        cr.require_json(miss, "kb/status/mapped_remint_readiness.json")
+        check("(14) a missing readiness file fails the run", False)
+    except SystemExit as e:
+        check("(14) a missing readiness file fails the run", "missing input: kb/status/mapped_remint_readiness.json" in str(e), e)
+    bad_dir = os.path.join(miss, "kb", "program_requirements_college", "x", "records")
+    os.makedirs(bad_dir)
+    with open(os.path.join(bad_dir, "a.json"), "w", encoding="utf-8") as f:
+        f.write("{")
+    try:
+        cr.load_plos(miss, None)
+        check("(14) an unreadable program record fails the run", False)
+    except SystemExit as e:
+        check("(14) an unreadable program record fails the run", "unreadable program records (1)" in str(e), e)
+finally:
+    shutil.rmtree(miss, ignore_errors=True)
+
+# A split that puts courses on an id must list every merge_into that still points there. Calling that id empty fails.
+art = json.load(open(os.path.join(ROOT, "kb", "coci_articulations.json"), encoding="utf-8"))
+cur = json.load(open(os.path.join(ROOT, "kb", "coci_curation.json"), encoding="utf-8"))
+pointing = {}
+for cid, v in (cur.get("curations") or {}).items():
+    if isinstance(v, dict) and v.get("merge_into"):
+        pointing.setdefault(v["merge_into"], []).append(cid)
+for split in art.get("_content_split_applied") or []:
+    check("(15) the split record has an undo line", isinstance(split.get("undo"), dict) and split["undo"].get("controls_back_to")
+          and split["undo"].get("remove_ids") and split["undo"].get("restore") and split["undo"].get("articulation_course_id"))
+    for part in split.get("parts") or []:
+        mid = part.get("mid")
+        live = sorted(pointing.get(mid) or [])
+        listed = sorted(part.get("merge_into_still_points_here") or [])
+        said = json.dumps(part).lower()
+        check("(15) %s is not called an empty stub" % mid, "empty" not in said, said[:180])
+        check("(15) every merge_into still pointing at %s is listed" % mid, live == listed, (live, listed))
+
 print("\n%d FAILED" % len(FAILS) if FAILS else "\nALL PASS")
 sys.exit(1 if FAILS else 0)

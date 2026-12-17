@@ -469,16 +469,30 @@ def file_commits(root, files):
     return {f: out.get(f) for f in files}
 
 
+def require_json(root, rel):
+    """Read one committed input. A missing or unreadable file fails the run: it is not an empty result."""
+    p = os.path.join(root, rel)
+    if not os.path.isfile(p):
+        raise SystemExit("missing input: %s" % rel)
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except ValueError as e:
+        raise SystemExit("unreadable input: %s (%s)" % (rel, e))
+
+
 def load_plos(root, cmp):
     """course key -> {"programs": {program id}, "lines": [PLO statements]} from the loaded program records: a course
-    sits in a program when the record names its code (the outline index's own record_codes pattern)."""
-    out = {}
+    sits in a program when the record names its code (the outline index's own record_codes pattern). An unreadable
+    record fails the run. Nothing is skipped and counted as zero."""
+    out, bad = {}, []
     base = os.path.join(root, "kb", "program_requirements_college")
     for path in sorted(glob.glob(os.path.join(base, "*", "records", "*.json"))):
         try:
             with open(path, encoding="utf-8") as f:
                 d = json.load(f) or {}
         except ValueError:
+            bad.append(os.path.relpath(path, root).replace(os.sep, "/"))
             continue
         rec = d.get("record") or {}
         plos = [" ".join(str(x).split()) for x in ((rec.get("program") or {}).get("outcomes") or []) if str(x).strip()]
@@ -498,6 +512,9 @@ def load_plos(root, cmp):
                 e["files"].add(os.path.relpath(os.path.dirname(path), root).replace(os.sep, "/") + "/")
                 e.setdefault("records", set()).add(pid)
                 e["lines"].extend(x for x in plos if x not in e["lines"])
+    if bad:
+        raise SystemExit("unreadable program records (%d); nothing was counted: %s"
+                         % (len(bad), ", ".join(bad[:8])))
     return out
 
 
@@ -508,13 +525,7 @@ def load_rulings(root, ac):
     a remint plan's ids pass the maps registered after its own."""
     out = defaultdict(list)
 
-    def read(rel):
-        p = os.path.join(root, rel)
-        if not os.path.exists(p):
-            return None
-        with open(p, encoding="utf-8") as f:
-            return json.load(f)
-    cur = (read("kb/coci_curation.json") or {}).get("curations") or {}
+    cur = (require_json(root, "kb/coci_curation.json") or {}).get("curations") or {}
     for cid, v in cur.items():
         if not isinstance(v, dict) or not v.get("reviewed_by") or str(v["reviewed_by"]).endswith("@bot"):
             continue
@@ -528,7 +539,7 @@ def load_rulings(root, ac):
             out[cid].append(dict(base, scope="discipline", what="a person set or confirmed the discipline"))
         if v.get("unified_title"):
             out[cid].append(dict(base, scope="title", what="a person set the title"))
-    for i, rq in enumerate((read("kb/ccr_procedures.json") or {}).get("requests") or []):
+    for i, rq in enumerate((require_json(root, "kb/ccr_procedures.json") or {}).get("requests") or []):
         if rq.get("mid"):
             out[rq["mid"]].append({"by_role": ROLE_LEAD, "at": str(rq.get("ruled_on") or ""), "scope": "discipline",
                                    "file": "kb/ccr_procedures.json", "line_or_id": "requests[%d]" % i,
@@ -653,7 +664,7 @@ def load_ctx(root=ROOT, reads="stacked"):
     through = c.pins_doc.get("_ids_current_through")
     later = ac.load_maps(ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(through) + 1:]) if through in ac.ALIAS_MAPS else []
     c.pinned = {ac.resolve_id(m["id"], later) for m in c.pins_doc.get("mids") or [] if isinstance(m, dict) and m.get("id")}
-    c.readiness_file = _read_json(root, "kb/status/mapped_remint_readiness.json") or {}
+    c.readiness_file = require_json(root, "kb/status/mapped_remint_readiness.json")
     return c
 
 
