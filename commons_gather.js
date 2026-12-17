@@ -71,6 +71,12 @@
     ".cg-table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:.82rem; font-variant-numeric:tabular-nums; }",
     ".cg-table th, .cg-table td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--border); vertical-align:top; overflow-wrap:anywhere; }",
     ".cg-table th { position:sticky; top:0; z-index:1; background: var(--surface-subtle); color: var(--text-strong); }",
+    // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the light blue band,
+    // plain dark blue words at normal weight, gentle gray lines, no gold.
+    ".cg-table thead th { text-align:center; background: var(--lib-head-bg); color: var(--seal-blue-text); font-weight:400; border-left:1px solid var(--border); border-right:1px solid var(--border); }",
+    ".cg-table thead th:first-child { border-left:0; } .cg-table thead th:last-child { border-right:0; }",
+    ".cg-hs { font:inherit; font-weight:400; color:inherit; background:none; border:0; padding:0; min-height:24px; min-width:24px; cursor:pointer; text-decoration:none; text-align:center; }",
+    ".cg-dir { font-size:.6rem; margin-left:5px; }",
     ".cg-table tr.cg-f td { position:sticky; top:30px; z-index:1; background: var(--surface-opaque); }",
     ".cg-table tr.cg-f input { width:100%; min-height:24px; font-size:.75rem; padding:2px 6px; }",
     ".cg-table th .cg-grip { position:absolute; right:0; top:0; bottom:0; width:8px; cursor:col-resize; background:none; border:0; padding:0; }",
@@ -268,10 +274,15 @@
       allBox.addEventListener("change", function () { can.forEach(function (r) { sel(r).set(allBox.checked); }); draw(); });
       var head = el("tr", null, [el("th", { scope: "col", style: "width:36px" }, [allBox])].concat(cols.map(function (c, i) {
         var at = sort[0] === i + 1, up = at && sort[1] > 0;
-        var b = word(c[1] + (at ? (c[4] ? (up ? ", low to high" : ", high to low") : (up ? ", A to Z" : ", Z to A")) : ""), function () {
-          if (sort[0] === i + 1) sort[1] = -sort[1]; else { sort[0] = i + 1; sort[1] = 1; }
+        // Three clicks a column (Sam, 2026-12-16): high to low, low to high, then no sort (the rows' own order). The
+        // header is a plain word with one small arrow on the sorted column; the label says what the next click does.
+        var b = el("button", { type: "button", cls: "cg-hs", id: "cg-" + id + "-h" + i,
+          "aria-label": !at ? "Sort by " + c[1] + ", high to low" : (up ? "Clear the sort on " + c[1] : "Sort by " + c[1] + ", low to high") },
+          [c[1], at ? el("span", { cls: "cg-dir", "aria-hidden": "true", text: up ? "\u25B2" : "\u25BC" }) : null]);
+        b.addEventListener("click", function () {
+          if (sort[0] !== i + 1) { sort[0] = i + 1; sort[1] = -1; } else if (sort[1] < 0) sort[1] = 1; else { sort[0] = 0; sort[1] = -1; }
           draw({ id: "cg-" + id + "-h" + i });
-        }, { id: "cg-" + id + "-h" + i });
+        });
         var g = el("button", { type: "button", cls: "cg-grip", "aria-label": "Resize " + c[1] + " (arrow keys)" });
         g.addEventListener("keydown", function (e) {
           var th = g.parentNode, w = wd[i] || (th && th.getBoundingClientRect().width) || 120;
@@ -284,7 +295,7 @@
           function up2() { g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up2); wd[i] = Math.round(last); draw(); }
           g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up2);
         });
-        return el("th", { scope: "col", "aria-sort": at ? (up ? "ascending" : "descending") : "none", style: wd[i] ? "width:" + wd[i] + "px" : (c[5] ? "width:" + c[5] : null) }, [b, g]);
+        return el("th", { scope: "col", "aria-sort": at ? (up ? "ascending" : "descending") : null, style: wd[i] ? "width:" + wd[i] + "px" : (c[5] ? "width:" + c[5] : null) }, [b, g]);
       })));
       var fr = el("tr", { cls: "cg-f" }, [el("td")].concat(cols.map(function (c, i) {
         var fid = "cg-" + id + "-f" + i, inp = el("input", { type: "search", id: fid, placeholder: "Filter", "aria-label": "Filter " + c[1] });

@@ -83,7 +83,7 @@
       ]
     },
     "courses": {
-      "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range, CIP and skills, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+      "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
       "stage": 3,
       "depends_on": ["subjects", "courses-data"],
       "unblocks": ["programs"],
@@ -99,7 +99,6 @@
         { "label": "Objectives", "not_measured": true },
         { "label": "Units or unit range", "metric": "cards_unit_anomaly" },
         { "label": "CIP", "not_measured": true },
-        { "label": "Skills", "not_measured": true },
         { "label": "Credit, noncredit-enhanced or noncredit", "not_measured": true }
       ]
     },

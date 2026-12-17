@@ -165,6 +165,29 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
     check("(7) signed out, no Gather control", !g.length, "no write control");
     check("(7) signed out, the sign-in fold", /Reviewers: sign in to gather/.test(txt(doc.querySelector(".cg-sum"))), "fold");
   }
+  // (10) the approved table header and the three-click sort (Sam, 2026-12-16; S826)
+  {
+    const { doc } = boot(null, "#coci-lookup/gather?w=adapt&to=PEDS%20M1029");
+    await sleep(5);
+    const reg = () => Array.from(doc.querySelectorAll(".cg-wrap")).filter((r) => r.getAttribute("aria-label").indexOf("Common courses") === 0)[0];
+    const hs = () => Array.from(reg().querySelectorAll("thead button.cg-hs"));
+    const sorted = () => Array.from(reg().querySelectorAll("thead th[aria-sort]"));
+    const arrows = () => reg().querySelectorAll(".cg-dir").length;
+    check("(10) every column header is a plain button word", hs().length > 1 && hs().every((b) => b.closest("th").getAttribute("scope") === "col"), hs().length);
+    check("(10) the table opens on its own sort, one header marked, one arrow", sorted().length === 1 && arrows() === 1, sorted().length + "/" + arrows());
+    const i = hs().findIndex((b) => !b.closest("th").hasAttribute("aria-sort"));
+    const h = () => hs()[i], th = () => h().closest("th");
+    check("(10) an unsorted header offers high to low", /, high to low$/.test(h().getAttribute("aria-label")), h().getAttribute("aria-label"));
+    h().click();
+    check("(10) first click: high to low", th().getAttribute("aria-sort") === "descending" && sorted().length === 1 && arrows() === 1);
+    h().click();
+    check("(10) second click: low to high", th().getAttribute("aria-sort") === "ascending" && /^Clear the sort/.test(h().getAttribute("aria-label")));
+    h().click();
+    check("(10) third click: no sort, no header marked, no arrow", sorted().length === 0 && arrows() === 0);
+    const css = doc.getElementById("cg-css") ? doc.getElementById("cg-css").textContent : Array.from(doc.querySelectorAll("style")).map((x) => x.textContent).join("\n");
+    check("(10) the header: centered, the light blue band, dark blue words at normal weight, gray lines",
+      /\.cg-table thead th \{ text-align:center; background: var\(--lib-head-bg\); color: var\(--seal-blue-text\); font-weight:400; border-left:1px solid var\(--border\)/.test(css));
+  }
   // (9) wired into the tab
   {
     const T = fs.readFileSync("coci_lookup.js", "utf8"), A = fs.readFileSync(".github/pages_allowlist.txt", "utf8");

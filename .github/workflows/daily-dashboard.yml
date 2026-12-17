@@ -261,6 +261,9 @@ jobs:
             git add kb/exhibit_left_map.json 2>/dev/null || true
             # The leftover-title decisions in force (S814): the Commons count and the retire guard read them.
             git add kb/left_map_decisions.json 2>/dev/null || true
+            # The AI-checked stamp's receipts and its undo hold (ruling D13; the stamps land in kb/unified_titles.json above).
+            git add kb/receipts/exhibit_ai_checked 2>/dev/null || true
+            git add kb/exhibit_ai_checked_hold.json 2>/dev/null || true
             # Identity-anchored triage suggestions (step 4b3) — the worklist's 💡 chips.
             git add kb/unclassified_suggestions.json 2>/dev/null || true
             # The local exhibit titles with spacing to correct in MAP (S815, step 4b2b).

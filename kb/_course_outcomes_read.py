@@ -1606,6 +1606,16 @@ def host_objectives_inline_head(row: dict, text: str) -> dict:
 OBJ_INLINE_HEAD_PARTS = ("host_objectives_inline_head",)
 
 
+def needs_page_text(report: str | None) -> bool:
+    """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), or a
+    host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
+    host_objectives_inline_head on no text: full read 49955150703 (Clovis, S826) filed objectives on 2 of 428 pages
+    after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text."""
+    if not report or pdf_host(report):
+        return False
+    return bool(outline_reader(report)) or urllib.parse.urlparse(report).netloc.lower() in OBJ_INLINE_HEAD_BY_HOST
+
+
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
 # outline under .../Curriculum-Committee/Outlines/; the PDF prints its objectives under "COS Course Objectives:" and
 # its SLOs under "Course Outcomes:", in mixed case, so Gavilan's caps headings (PDF_HEAD) never match them. An outline
@@ -3174,8 +3184,9 @@ def main(argv=None) -> int:
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
-            if outline_reader(course["report"]) and not pdf_host(course["report"]) and "_text" not in row:
-                # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra).
+            if needs_page_text(course["report"]) and "_text" not in row:
+                # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra), and
+                # so does a host whose objectives heading carries its lead-in (S826: Clovis).
                 row = dict(row, _text=reader.page.evaluate(FULL_BODY_JS) or "")
             page_text = settle_row(rows, row)
             if outline_reader(course["report"]):
