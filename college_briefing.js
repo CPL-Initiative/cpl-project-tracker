@@ -1241,7 +1241,62 @@
     }).join("");
   }
 
-  function oppRow(r, labels) {
+  // The Adopt link on My College (asked in session, 2026-12-17: My College "has more useful opportunities with adopt
+  // recommendation ... both should [have the Could Adopt buttons] now that those are wired in"). An occupation the
+  // college could adopt now (P1) or should check the fit of (P3) gets ONE adopt_panel.js chip over the exhibits it is
+  // not on yet: the same chip and multi-select panel as CPL Pathways' course cards and the CPL Opportunity page,
+  // naming the nearest college that gives the credit, or "Request Adopt (N)". The panel sends one Quick Adopt
+  // request. The Credential Catalog is read once, on the first chip; the labels follow when it arrives.
+  var ADOPT_CATALOG_URL = "library/adopt/adopt_data.json";
+  var ADOPT_TIERS = { P1: true, P3: true };
+  var adoptChips = { seq: 0, byKey: {}, wired: false };
+  function adoptChipFor(r, college) {
+    var P = window.CPL_ADOPT_PANEL;
+    if (!P || !college || !ADOPT_TIERS[r.priority]) return "";
+    var xd = r.exhibit_detail;
+    var titles = xd && xd.length
+      ? xd.filter(function (x) { return x && x.cer && !x.adopted; }).map(function (x) { return x.cer; })
+      : (r.exhibits || []);
+    if (!titles.length) return "";
+    var m = P.model(titles.map(function (t) { return { title: t, colleges: [], kind: "consider" }; }));
+    var key = "cba" + (++adoptChips.seq);
+    adoptChips.byKey[key] = { m: m, college: college, r: r };
+    wireAdoptChips();
+    return '<p class="cb-adopt">' + P.chipHtml(m, { home: college, attrs: ' data-cb-adopt="' + key + '"' }) + "</p>";
+  }
+  function relabelAdoptChips() {
+    var P = window.CPL_ADOPT_PANEL;
+    if (!P || typeof document === "undefined") return;
+    var list = document.querySelectorAll("[data-cb-adopt]");
+    for (var i = 0; i < list.length; i++) {
+      var c = adoptChips.byKey[list[i].getAttribute("data-cb-adopt")];
+      if (c) list[i].textContent = P.label(c.m, c.college);
+    }
+  }
+  function wireAdoptChips() {
+    if (adoptChips.wired || typeof document === "undefined") return;
+    adoptChips.wired = true;
+    var P = window.CPL_ADOPT_PANEL;
+    if (P && typeof P.load === "function") {
+      Promise.resolve(P.load(ADOPT_CATALOG_URL)).then(function () {
+        if (typeof setTimeout === "function") setTimeout(relabelAdoptChips, 0); else relabelAdoptChips();
+      }, function () {});
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-cb-adopt]") : null;
+      if (!t) return;
+      var c = adoptChips.byKey[t.getAttribute("data-cb-adopt")], P2 = window.CPL_ADOPT_PANEL;
+      if (!c || !P2) return;
+      e.preventDefault();
+      var key = t.getAttribute("data-cb-adopt");
+      P2.open(t, c.m, { home: c.college, adopterCollege: c.college, sub: c.college,
+        course: { code: (c.r.courses || [])[0] || "", title: c.r.occupation || "" },
+        program: { id: ("my-college " + c.college).slice(0, 120), label: c.college + " — My College" },
+        refind: function () { return document.querySelector('[data-cb-adopt="' + key + '"]'); } });
+    });
+  }
+
+  function oppRow(r, labels, college) {
     var tier = String(r.priority || "").toLowerCase();
     labels = labels || {};
     var secs = r.cip_sectors || [];
@@ -1274,7 +1329,7 @@
       + "</div><div class=\"cb-opp-b\">";
     h += '<div><p class="lbl">Programs</p>' + oppChips(r.programs)
       + '<p class="lbl">Courses that carry the content</p>' + oppChips(r.courses) + "</div>";
-    h += '<div><p class="lbl">MAP exhibits and what they grant</p>' + cerBlock(r)
+    h += '<div><p class="lbl">MAP exhibits and what they grant</p>' + cerBlock(r) + adoptChipFor(r, college)
       + '<p class="lbl">What this tier means</p><p class="cb-opp-ev">'
       + esc(labels[r.priority] || "") + "</p></div>";
     h += '<div><p class="lbl">Why this occupation matched</p><p class="cb-opp-ev">'
@@ -1401,7 +1456,7 @@
       + ' aria-label="Search this register">';
     h += '<span class="cb-opp-count" role="status"></span></div>';
 
-    h += '<div class="cb-opp-list">' + d.rows.map(function (r) { return oppRow(r, meta.priority_labels); }).join("") + "</div>";
+    h += '<div class="cb-opp-list">' + d.rows.map(function (r) { return oppRow(r, meta.priority_labels, college); }).join("") + "</div>";
 
     /* ⚠ WHAT IS NOT LISTED IS STILL NAMED, IN THREE DRAWERS.
      * Sam, 2026-09-17: "No need to list items where the college has no aligned
