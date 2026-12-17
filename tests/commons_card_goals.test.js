@@ -21,6 +21,7 @@
 //        catalogs collected;
 //   (G9) every measured line's figure is a link to the place that holds what it counts;
 //   (G10) ⭐ the Plan counts finished phases from data: every Phase 2 connection live moves "0 of 3" to "1 of 3".
+//   (G11) ⭐ the Courses card's 100% means names no skills until a course-skills source exists (Sam, 2026-12-16, D3).
 // Mutations that turn this red: restoring any literal in (G1); deleting a card's goal from the file (G2); drawing a
 // number for a not_measured line (G3); misspelling a metric key (G4); typing the integrations count back in (G5);
 // putting P.active back in the Programs job (G6); moving "doubt" back to Common CRs (G7); restoring the cdc card (G8).
@@ -214,6 +215,12 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   await q.M.boot(); await settle();
   check("(G10) ⭐ every Phase 2 connection live moves the Plan's finished count by one", plan0 === "0 of 3" && txt(cardOf(q, "plan").querySelector(".cmf-big")) === "1 of 3"
     && /^finished/.test(txt(goalLine(q, "plan", "phase_2") && goalLine(q, "plan", "phase_2").querySelector(".cmf-goal-v"))), plan0 + " -> " + txt(cardOf(q, "plan").querySelector(".cmf-big")));
+
+  /* ── (G11) Sam, 2026-12-16, ruling D3: the Courses card's 100% means names no skills until a course-skills source exists ── */
+  const crs = cardOf(x, "courses");
+  check("(G11) ⭐ the Courses card's goal and its measures name no skills", !/skill/i.test(GOALS.cards.courses.goal)
+    && !(GOALS.cards.courses.lines || []).some((l) => /skill/i.test(l.label)) && !/skill/i.test(txt(crs && crs.querySelector(".cmf-goal"))),
+    txt(crs && crs.querySelector(".cmf-goal")));
 
   const failed = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] ? "" : "  [" + r[2] + "]")));
