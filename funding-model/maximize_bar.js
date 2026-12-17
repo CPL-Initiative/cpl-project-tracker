@@ -274,14 +274,15 @@
   }
   // WHY ARE MY QUALIFIED FUNDS $0? (Sam, 2026-12-17: "a very simple explanation and 3 steps to fix it"). One short
   // explanation and three steps for the priority's measure, read from the row's own figures. MAP's page updates
-  // this figure once a day, so every list ends on checking back the next day.
+  // this figure every 24 hours, so every list ends on checking back after the next update.
   function usDate(iso) {
     var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
     return d ? d[2] + "-" + d[3] + "-" + d[1] : "";
   }
   function whyHtml(m) {
     var who = esc(m.college), pr = esc(String(m.prioLabel || "This priority").replace(/\s*\(.*$/, ""));
-    var next = "Check back the next day. This page updates once a day from MAP.";
+    // One timing wording with the page's top note (S835): every 24 hours from MAP.
+    var next = "Check back after the next update. This page updates every 24 hours from MAP.";
     // Sam, 2026-12-17: "For cr priorities 1 and 2, make step 1. Upload the last two years the students who have been
     // awarded AP, IB, CLEP, and Credit by Exam credit. This will immediately improve priority 1 and 2 funding and will
     // establish a baseline for your college to build upon."
@@ -304,7 +305,7 @@
       // Sam, 2026-12-17: "the first recommendation should be to take Action on all articulated opportunities on all
       // student records in MAP (e.g., click Need Action on each credit recommendation and take Action".
       steps = [UPLOAD_AWARDED, "In MAP, open each credit recommendation marked Needs Action on your students' records and take action on it. " +
-          "Credit you apply to a student's CPL Plan counts here the next day.",
+          "Credit you apply to a student's CPL Plan counts here after the next update, within 24 hours.",
         "If the college has not yet set up default credit for basic military training, set it up in MAP.",
         // Sam, 2026-12-17: "should not just focus on JST recs but all crs. MAP student intake shows a list of the most
         // common crs that students at the college hold. these are the ones they should consider articulating." Worded "consider articulating" (Sam, 2026-12-17).

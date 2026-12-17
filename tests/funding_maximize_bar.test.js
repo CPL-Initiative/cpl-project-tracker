@@ -152,7 +152,12 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   check("W4c: credit Priority 2's first step is the same upload", /<li>Upload to MAP the students the college awarded AP, IB, CLEP and Credit by Exam/.test(t2));
   const note = doc.getElementById("updateNote");
   check("W4d: a bold note near the top says the page updates every 24 hours",
-    !!note && /every 24 hours/.test(note.textContent) && !!note.closest(".masthead") && w.getComputedStyle(note).fontWeight === "700");
+    !!note && /every 24 hours from MAP, except the noncredit attestation, which updates immediately/.test(note.textContent) &&
+    !!note.closest(".masthead") && w.getComputedStyle(note).fontWeight === "700");
+  // S835: the credit panels use the same timing words as the note, never "once a day" or "the next day".
+  const crText = ["applied", "transcribed"].map((ms) => M._whyHtml({ milestone: ms, college: "Butte", prioLabel: "Priority 1 (CR)" })).join(" ");
+  check("W4e: the credit $0 panels say every 24 hours from MAP, as the top note does",
+    /every 24 hours from MAP/.test(crText) && /within 24 hours/.test(crText) && !/once a day|the next day/.test(crText));
   bar.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 }
 {
