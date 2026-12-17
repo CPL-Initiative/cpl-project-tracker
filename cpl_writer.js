@@ -184,6 +184,11 @@
   // headers (a credential the page holds outside the keeper modules, e.g. x-team-pass).
   // It rejects with a sentence a tab can show: no proxy on the page, the proxy's own
   // error message or status, the model declining, or an answer with no text.
+  // Anthropic's "invalid x-api-key" (S824, 2026-12-16, a teammate on College Activity's custom report): the proxy
+  // accepted the reader and Anthropic refused the proxy's own key, which no one at the page can fix. Say who can.
+  var KEY_REFUSED = /invalid x-api-key/i;
+  var KEY_ERROR = "The report service's Anthropic key was refused, so no report can be written right now. The MAP team "
+    + "needs to replace the key on the report proxy; nothing on this page can fix it.";
   function draft(prompt, opts) {
     opts = opts || {};
     var url = opts.url || proxyUrl();
@@ -204,7 +209,8 @@
     if (opts.signal) init.signal = opts.signal;
     return root.fetch(url, init).then(function (res) {
       return res.json().then(function (j) {
-        if (!res.ok) throw new Error((j && j.error && j.error.message) || ("the proxy answered " + res.status));
+        if (!res.ok) throw new Error(KEY_REFUSED.test((j && j.error && j.error.message) || "") ? KEY_ERROR
+          : (j && j.error && j.error.message) || ("the proxy answered " + res.status));
         return j;
       }, function () {
         throw new Error("the proxy answered " + res.status + " without a readable body");

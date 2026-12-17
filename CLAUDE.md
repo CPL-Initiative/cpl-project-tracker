@@ -435,6 +435,8 @@ first day.** Do the remembering for them.
   *paste the output, no investigation*, then what a good result looks like.
   *"I doubt I'll remember this habit"* — the session remembers.
 - **Short replies (Sam, 2026-10-20).** Status in a few lines; detail only when asked.
+  **Say what each PR does (Sam, 2026-12-16):** *"add just a bit on what the prs do so i know what's landing beyond
+  the pr numbers"*: in a status, every PR number carries a few plain words on what it changes.
   Fewer screenshots, tail long logs: tool output fills the context too.
 - **Say what you can't do, early.** No Teams/email sending (drafts only, a human
   presses send), no MAP writes (read-only system of record), no unattached

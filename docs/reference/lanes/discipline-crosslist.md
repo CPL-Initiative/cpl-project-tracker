@@ -1,7 +1,7 @@
 ---
 title: "Discipline cross-listing — nest, alias or carry two homes — lane state"
 created: 2026-09-22
-updated: 2026-11-10
+updated: 2026-12-16
 tags: [reference, roadmap-lane]
 kb-status: internal
 related:
@@ -31,6 +31,21 @@ at build time, so the sheet moves with the data).
 `cross_listed_disciplines` curation row the daily fold already reads (`xdisc`); the home stays for counting and the
 M-ID, and nothing re-mints (Sam's ruling of 2026-09-22). It is the first tab to write the field; the 21 rows before it
 came from scripts. State: the `commons` lane.
+
+**Sam's batch-1 rulings put 13 cross-lists live (S822, 2026-12-16; receipt PR #4945,
+`kb/receipts/sam_rulings_batch1_disciplines_2026-12-16_s822.json`).** INSERT-only `kb_curation` rows under cohort
+`sam-rulings-s822@bot`, 44 in all with PHIL M1095 below; undo per the receipt (the inserts by cohort, the UPDATE from its before-value). PHIL M1056 keeps Philosophy and also lists Religious
+Studies; CRIM M1213 keeps Administration of Justice and also lists Public Safety; BUSI M1378 moves to Office
+Technologies and also lists Business; INDT M1129 moves to Aviation. Then, on his *"tag the other religion courses under
+PHIL with RLST"*, ten more Philosophy cards also list Religious Studies (PHIL M1003, M1028, M1029, M1054, M1055, M1090,
+M1093, M1109, M1119, M1124). The second subject is the existing `cross_listed_disciplines` field, so no schema change
+(his words: *"don't let the secondary-tag schema block batch 1"*). **RULED (Sam, 2026-12-16):** religion courses under
+PHIL keep PHIL primary with RLST as the second subject; all BSOT courses, credit and noncredit, stay together in BSOT;
+never change a college's local subject code. **DONE (21:58Z):** on Sam's *"make PHIL M1095 Philosophy primary with RLST secondary"*, one guarded UPDATE
+of the July machine row (`trailcrew-ccr3-s112@bot`; before-value on the receipt) plus a cross-list row and a ruling
+row; the cohort holds 44 rows and 12 religion cards under Philosophy carry the tag. **NEXT:** the two moved cards keep
+their M-IDs until a re-mint under the playbook. Sam counted about 22 religion cards; the live count under Philosophy is
+12, because merged titles are not cards of their own.
 
 ## ⭐ THE FRAME — the 1,210 are four problems, not one (item 1)
 

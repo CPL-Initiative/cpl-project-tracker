@@ -381,10 +381,10 @@ ALGO_DESCRIPTIONS = {
         "last_modified": "2026-12-07",
     },
     "veteran_sprint": {
-        "source":      "Live CCCCO MAP CPL Dashboard feed (StarCollegeCount) and veteran_jst.json (veterans reported to MIS and JSTs uploaded to MAP, statewide and by college), plus the nightly MAP Custom Report load's default credit by college (map_dash_student_totals_daily) and the college identity list, for course credit for basic training. The Aug 8 values are the exact counts in veteran_jst.json and kpi_history.json on Aug 8, 2026.",
-        "formula":     "Headline = the number of Star Colleges. A college earns a star when the JSTs (Joint Services Transcripts, the military record of training and experience) uploaded to MAP are at least 75% of the veterans the college reported to MIS. JSTs uploaded is shown against the 30,000 Veteran Sprint goal. Course credit for basic training = the credit colleges whose default credit for Basic Military Service in MAP gives units for a course; area or elective units alone, the traditional way, do not count, and continuing education and partner entities stay out of the count. Military applied units = the feed's military population units. Each change compares today with Aug 8, 2026.",
+        "source":      "Live CCCCO MAP CPL Dashboard feed (StarCollegeCount) and veteran_jst.json (veterans reported to MIS and JSTs uploaded to MAP, statewide and by college), plus the nightly MAP Custom Report load's default credit by college (map_dash_student_totals_daily) and the college identity list, for course credit only for basic training. The Aug 8 values are the exact counts in veteran_jst.json and kpi_history.json on Aug 8, 2026.",
+        "formula":     "Headline = the number of Star Colleges. A college earns a star when the JSTs (Joint Services Transcripts, the military record of training and experience) uploaded to MAP are at least 75% of the veterans the college reported to MIS. JSTs uploaded is shown against the 30,000 Veteran Sprint goal. Course credit only for basic training = the credit colleges whose default credit for Basic Military Service in MAP gives units for a course and nothing else, which meets Veteran Sprint Goal 2. A course combined with area or elective units is the old style and does not count; area or elective units alone, the traditional way, do not count either; continuing education and partner entities stay out of the count. Military applied units = the feed's military population units. Each change compares today with Aug 8, 2026.",
         "assumptions": "Vet Sprint goal = 30,000 JSTs uploaded. A college's default is the set of default credit rows most of its JST students carry. The Aug 8 military applied units are the MAP card's own figure rounded to the nearest 1,000, so that row's change is approximate.",
-        "caveats":     "The headline counts colleges, not students. The course credit for basic training count has no stored Aug 8 value, so it shows no change, and it is held when the default credit reading is more than 2 days old.",
+        "caveats":     "The headline counts colleges, not students. The course credit only for basic training count has no stored Aug 8 value, so it shows no change, and it is held when the default credit reading is more than 2 days old.",
         "last_modified": "2026-12-16",
     },
     "twenty_year_impact": {
@@ -2331,11 +2331,13 @@ def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=No
             b = vb.get("vets_reported")
             rows.append({"label": "Veterans reported", "value": f"{vets:,}", "note": "reported to MIS by colleges",
                          "chg": _row_change(vets, b, f"{b:,}") if b else None})
-        # Goal 2 (Sam, 2026-12-16): credit colleges whose default gives course credit, in place of
-        # the old stand-in (colleges with a JST on file). Held, with no row, when the reading is stale.
+        # Goal 2 (Sam, 2026-12-16): credit colleges whose default is course credit only. A course
+        # combined with area or elective units is the old style and stays out of the count ("one of
+        # them needs to be course only so we know those colleges have satisfied goal 2 entirely").
+        # Held, with no row, when the reading is stale.
         if basic_training:
-            rows.append({"label": "Course credit for basic training",
-                         "value": f"{basic_training['course']:,} colleges",
+            rows.append({"label": "Course credit only for basic training",
+                         "value": f"{basic_training['course_only']:,} colleges",
                          "note": f"of {basic_training['credit_colleges']:,} credit colleges"})
         if mil_units:
             r = _parse_rounded((aug8.get("units") or {}).get("military"))
@@ -2354,7 +2356,7 @@ def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=No
         if basic_training:
             calc.append(basic_training_calc_note(basic_training))
         else:
-            calc.append(f"Course credit for basic training is held today: the default credit reading is missing or more than "
+            calc.append(f"Course credit only for basic training is held today: the default credit reading is missing or more than "
                         f"{DEFAULT_CREDIT_MAX_AGE_DAYS} days old, so no count shows.")
         if mil_units:
             calc.append(f"Military applied units, {_fmt_whole(mil_units)}: the feed's military population units. The Aug 8 figure is the MAP card's own, rounded to the nearest 1,000, so that percent is whole and approximate.")
@@ -5028,10 +5030,11 @@ def _default_credit_fields(r):
     return out
 
 
-# ── Veteran Sprint Goal 2: course credit for basic training (Sam, 2026-12-16) ──
+# ── Veteran Sprint Goal 2: course credit only for basic training (Sam, 2026-12-16) ──
 # The card's row counts the credit colleges whose default credit for Basic Military
-# Service names a course (default_spec_course > 0). Area or elective units alone is the
-# traditional way and does not count. Which entity is a credit college comes from the
+# Service is a course and nothing else (default_spec_course > 0, no area or elective units).
+# A course combined with area or elective units is the old style and does not count; area or
+# elective units alone is the traditional way and does not count either. Which entity is a credit college comes from the
 # college identity crosswalk's entity_kind (map_colleges), by MAP college_id and then by
 # name or variant: "college" counts; continuing education, partner programs and a row
 # under no known identity stay out of the denominator and are named in the note.
@@ -5071,7 +5074,8 @@ def _default_credit_kinds(r):
 
 
 def default_credit_standing(r):
-    """One row's standing: 'course' (Goal 2 met), 'area_elective' (the traditional way),
+    """One row's standing: 'course' (a course in the default; Goal 2 is met only when it is the
+    course alone, which basic_training_course_credit counts as course_only), 'area_elective' (the traditional way),
     'not_set_up', or 'unknown'. The rule college_activity.js draws in the College Activity
     column (defaultCreditStanding), stale-row guard included: no numeric default_credit_units,
     no standing."""
@@ -5090,7 +5094,9 @@ def default_credit_standing(r):
 
 def basic_training_course_credit(rows, today, kinds=None):
     """The Goal 2 counts over the credit colleges, or None when the KPI hold applies
-    (no row, every row older than DEFAULT_CREDIT_MAX_AGE_DAYS, or no college identity)."""
+    (no row, every row older than DEFAULT_CREDIT_MAX_AGE_DAYS, or no college identity).
+    course_only is the count that meets Goal 2 and the card's headline; course_plus (a course
+    combined with area or elective units) is the old style; course is the two together."""
     kinds = kinds if kinds is not None else _college_entity_kinds()
     if not rows or not kinds:
         return None
@@ -5122,8 +5128,8 @@ def basic_training_course_credit(rows, today, kinds=None):
             out["course_plus" if len(_default_credit_kinds(r)) > 1 else "course_only"] += 1
     if not out["credit_colleges"]:
         return None
-    print(f"  basic training credit: {out['course']} of {out['credit_colleges']} credit colleges give course credit "
-          f"({out['area_elective']} area or elective only, {out['not_set_up']} not set up, {out['unknown']} not known; "
+    print(f"  basic training credit: {out['course_only']} of {out['credit_colleges']} credit colleges give course credit only "
+          f"({out['course_plus']} a course combined with area or elective units, {out['area_elective']} area or elective only, {out['not_set_up']} not set up, {out['unknown']} not known; "
           f"left out {out['left_out'] or 'none'})")
     return out
 
@@ -5148,9 +5154,11 @@ def basic_training_calc_note(g):
     for kind, n in sorted(g["left_out"].items()):
         one, many = _LEFT_OUT_WORDS.get(kind, (f"{kind.replace('_', ' ')} entity", f"{kind.replace('_', ' ')} entities"))
         left.append(f"{n} {one if n == 1 else many}")
-    s = (f"Course credit for basic training, {g['course']} of {g['credit_colleges']} credit colleges: colleges whose default credit "
-         f"for Basic Military Service in MAP gives units for a course ({g['course_only']} a course only, {g['course_plus']} a course "
-         f"plus area or elective units). {cn(g['area_elective'])} give area or elective units only, the traditional way, and "
+    s = (f"Course credit only for basic training, {g['course_only']} of {g['credit_colleges']} credit colleges: colleges whose "
+         f"default credit for Basic Military Service in MAP gives units for a course and nothing else, which meets Veteran Sprint "
+         f"Goal 2. {cn(g['course_plus'])} {'combines' if g['course_plus'] == 1 else 'combine'} a course with area or elective "
+         f"units, the old style, and {'does' if g['course_plus'] == 1 else 'do'} not count. {cn(g['area_elective'])} "
+         f"{'gives' if g['area_elective'] == 1 else 'give'} area or elective units only, the traditional way, and "
          f"{'does' if g['area_elective'] == 1 else 'do'} not count. {cn(g['not_set_up'])} "
          f"{'has' if g['not_set_up'] == 1 else 'have'} no default set up yet.")
     if g["unknown"]:
@@ -12148,8 +12156,8 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         def _th(h):
             if isinstance(h, tuple):
                 text, kind = h
-                return f'<th class="exhibit-th-{kind}">{text}</th>'
-            return f'<th>{h}</th>'
+                return f'<th scope="col" class="exhibit-th-{kind}">{text}</th>'
+            return f'<th scope="col">{h}</th>'
         header_cells = "".join(_th(h) for h in headers)
         thead_html = f'<tr>{header_cells}</tr>'
         if student:
@@ -12546,7 +12554,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                        f'<td class="exhibit-cell-num">{fmt(r["colleges_earned"])}</td>'
                        f'<td>{r["credit_rec"] or "—"}</td>'
                        f'<td>{_abc_cred(r)}</td>'
-                       f'<td>{_abc_lev(r)}</td></tr>\n'),
+                       f'<td class="exhibit-cell-num">{_abc_lev(r)}</td></tr>\n'),
             student=(s_nof("course identity is not on the student record",
                            "the unified course identity each unit was applied to",
                            ["There is no total row, because a count of students across the top "
@@ -12793,7 +12801,7 @@ body::before {
     background: var(--lib-head-bg);
     color: var(--seal-blue-text);
     font-weight: 700;
-    border-top: 2px solid var(--border-strong);
+    border-top: 1px solid var(--border);
     position: sticky;
     bottom: 0;
 }
@@ -12830,30 +12838,39 @@ body::before {
     z-index: 2;
 }
 .exhibit-table th {
-    /* The label keeps --surface-subtle under it (S352 UI pass) and reads
-       --seal-blue-text in place of --mustard-text (Sam, 2026-12-15). */
-    background: var(--surface-subtle);
+    /* The table format (Sam, 2026-12-16): every column header centered, plain
+       dark blue words at normal weight on the light blue strip, thin gray
+       lines between columns and rows. cpl_analytics_tables.js makes each
+       header a sort button and says the same for a sortable table. */
+    background: var(--lib-head-bg);
     color: var(--seal-blue-text);
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-size: 0.72rem;
+    font-weight: 400;
     padding: 0.45rem 0.5rem;
-    text-align: left;
-    border-bottom: 1px solid var(--border-strong);
+    text-align: center;
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--border);
     white-space: nowrap;
 }
-/* CSC-G phase 2 — per-column header alignment so numeric / percent headers
-   anchor with their data cells in the ranking + breakdown tables. Mirrors
-   the .exhibit-cell-num / .exhibit-cell-pct conventions used on <td>. */
-.exhibit-table th.exhibit-th-num { text-align: right; }
-.exhibit-table th.exhibit-th-pct { text-align: right; }
-.exhibit-table th.exhibit-th-name { text-align: left; }
+.exhibit-table th:first-child { border-left: 0; }
+.exhibit-table th:last-child { border-right: 0; }
+/* A double header: the top row sits on the darker blue. */
+.exhibit-table tr.t7-groups th {
+    background: var(--table-head-top);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
 .exhibit-table td {
     padding: 0.35rem 0.5rem;
-    border-bottom: 1px solid rgba(28,28,26,0.06);
+    border-bottom: 1px solid var(--border);
     vertical-align: top;
 }
+/* Numbers sit centered under their headers; the name column stays left. */
+.exhibit-table td.exhibit-cell-num,
+.exhibit-table td.exhibit-cell-pct { text-align: center; }
 .exhibit-table tbody tr:hover {
     background: var(--lib-head-bg);
 }
@@ -12924,7 +12941,7 @@ body::before {
     transform: rotate(90deg);
 }
 .sw-also-entered > summary:hover {
-    color: var(--mustard-text);
+    color: var(--seal-blue-text);
 }
 .sw-raw-titles {
     list-style: none;
@@ -13010,7 +13027,7 @@ body::before {
 .sw-badge-ccc { background:rgba(44,96,26,0.16); color:var(--hunter); border:1px solid rgba(44,96,26,0.35); }
 .sw-badge-local { background:rgba(0,71,171,0.10); color:var(--cobalt); border:1px solid rgba(0,71,171,0.25); }
 /* Credit recs toggle */
-.sw-recs-toggle { cursor:pointer; color:var(--mustard-text); font-weight:600; }
+.sw-recs-toggle { cursor:pointer; color:var(--seal-blue-text); font-weight:600; }
 .sw-recs-toggle:hover { text-decoration:underline; }
 /* Credit recs panel */
 .sw-recs-panel { background:var(--surface-subtle); border:1px solid var(--border); border-radius:6px; padding:0.4rem 0.6rem; max-height:200px; overflow-y:auto; }
@@ -13022,12 +13039,12 @@ body::before {
 .sw-page-btn.active { background:rgba(227,179,65,0.25); border-color:var(--mustard-text); color:var(--mustard-text); font-weight:700; }
 .sw-page-btn[disabled] { opacity:0.3; cursor:default; }
 /* Show more link */
-.sw-show-more { cursor:pointer; color:var(--mustard-text); font-size:0.62rem; font-weight:600; }
+.sw-show-more { cursor:pointer; color:var(--seal-blue-text); font-size:0.62rem; font-weight:600; }
 .sw-show-more:hover { text-decoration:underline; }
 /* Inline credit recs */
 .sw-credit-recs { margin-top:0.25rem; padding-top:0.2rem; border-top:1px solid var(--border); }
 .sw-rec-line { font-size:0.64rem; color:var(--text-muted); line-height:1.5; padding:1px 0; }
-.sw-rec-course { font-size:0.58rem; color:var(--mustard-text); }
+.sw-rec-course { font-size:0.58rem; color:var(--seal-blue-text); }
 /* ═══ Projects inline editor (Phase 2 PR-5 — projects_editor.js) ═══ */
 .proj-auth-widget { margin:0 0 1rem 0; padding:0.75rem 1rem; background:var(--surface-subtle); border-radius:8px; font-size:0.85rem; color:var(--navy-primary); display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
 .proj-auth-widget input[type=email] { padding:0.35rem 0.5rem; border:1px solid #ccc; border-radius:5px; font-size:0.8rem; min-width:180px; }

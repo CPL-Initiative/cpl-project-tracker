@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-16T23:30:30Z",
+ "written_at": "2026-12-17T00:33:51Z",
  "rows": [
   {
    "key": "requirements",
@@ -1792,7 +1792,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-16T06:54:27Z",
+    "at": "2026-12-16T06:55:43Z",
     "every_hours": null
    },
    "facts": {
@@ -1972,12 +1972,12 @@
     "in_map_with_issuer_skills": 36,
     "tech_giant": 567,
     "with_ctid": 51,
-    "with_issuer": 7495,
-    "with_cip": 4949,
+    "with_issuer": 7491,
+    "with_cip": 4948,
     "with_soc": 20,
     "in_map_with_ctid": 22,
     "exhibit_not_articulated": 49,
-    "not_in_map": 7275
+    "not_in_map": 7271
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -2277,7 +2277,7 @@
     "kind": "not_shrinking",
     "n": 2640,
     "was": 2052,
-    "since": "2026-12-09",
+    "since": "2026-12-10",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -2288,7 +2288,7 @@
     "kind": "not_shrinking",
     "n": 19,
     "was": 3,
-    "since": "2026-12-09",
+    "since": "2026-12-10",
     "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
