@@ -111,6 +111,16 @@
     var fig = (lo === hi ? String(lo) : lo + "\u2013" + hi) + " unit" + (lo === 1 && hi === 1 ? "" : "s");
     return zero ? fig + " or noncredit" : fig;
   }
+  // A topic that occurs under several common subjects reads "check" at its confidence with the subjects it reaches,
+  // most articulations first; the local subjects never change.
+  function commonSubjectWords(rs) {
+    if (!rs) return "";
+    if (rs.flag === "check") {
+      var c = (rs.candidates || []).map(function (x) { return x.subject; }).join(", ");
+      return "check (" + rs.confidence + ")" + (c ? ": " + c : "");
+    }
+    return rs.subject || "";
+  }
 
   // ── CSS injected from JS (Rule 4 sidestep: one static file covers both HTMLs) ──
   var CSS_ID = "cr-reference-css";
@@ -426,12 +436,15 @@
       // Who decided and when, beside the rung (automation) and the decision (judgment): the retired worklist CSV's
       // guarantee, carried onto the List and its CSV.
       { h: "Decided by", w: 8, v: function (r) { var d = decidedState(r.g); return d ? (d.updated_by || "") + (d.updated_at ? ", " + String(d.updated_at).slice(0, 10) : "") : ""; } },
-      { h: "Articulations", w: 6, n: true, v: function (r) { return r.m.rows; } },
-      { h: "Colleges", w: 5, n: true, v: function (r) { return r.m.colleges_n; } },
-      { h: "Units", w: 6, v: function (r) { return unitRange([r.m]); } },
-      { h: "Credentials", w: 11, v: function (r) { return (r.m.credentials || []).join("; "); } },
-      { h: "Courses", w: 8, v: function (r) { return (r.m.courses || []).join(", "); } },
-      { h: "In group", w: 5, n: true, v: function (r) { return r.g.wordings; } }
+      { h: "Articulations", w: 5, n: true, v: function (r) { return r.m.rows; } },
+      { h: "Colleges", w: 4, n: true, v: function (r) { return r.m.colleges_n; } },
+      { h: "Units", w: 5, v: function (r) { return unitRange([r.m]); } },
+      // D5 and D6 (Sam, 2026-12-16): the group's recommended units and common subject, as the builder writes them.
+      { h: "Recommended units", w: 5, v: function (r) { return r.g.recommended_units || ""; } },
+      { h: "Common subject", w: 7, v: function (r) { return commonSubjectWords(r.g.recommended_subject); } },
+      { h: "Credentials", w: 6, v: function (r) { return (r.m.credentials || []).join("; "); } },
+      { h: "Courses", w: 5, v: function (r) { return (r.m.courses || []).join(", "); } },
+      { h: "In group", w: 4, n: true, v: function (r) { return r.g.wordings; } }
     ];
   }
   // The members a decision on this group carries: its own wordings, any pulled in, less any split out (setCanonical's).

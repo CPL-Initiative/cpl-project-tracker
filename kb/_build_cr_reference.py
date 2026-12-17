@@ -314,10 +314,205 @@ def unit_range_name(wording, members):
     return "%s (%s)" % (parse_rec(wording)[3], label)
 
 
-def chosen_name(name):
-    """A name the builder chooses for a group says "and", never "&" (Sam's Commons ruling D8, 2026-12-16). Only the
-    group's canonical: a member's wording and a curator's decision keep their text. A C-ID's X suffix stays (D7)."""
-    return re.sub(r"\s*&\s*", " and ", name).strip() if name and "&" in name else name
+def chosen_name(name, matched_title):
+    """A group named by a matched common title (C-ID, CCN, M-ID) says "and" where that title prints "&" (Sam's
+    Commons ruling D8, 2026-12-16, the 27 matched titles). A name taken from the colleges' own wording keeps its
+    text, as do a member's wording and a curator's decision. A C-ID's X suffix stays (D7)."""
+    if not (matched_title and name and "&" in name):
+        return name
+    return re.sub(r"\s*&\s*", " and ", name).strip()
+
+
+# ── The recommended units (D5, Sam, 2026-12-16: "d5 yes") ──────────────────
+# A group recommends its range when at least half of its articulations state a
+# figure other than the modal one, and the modal figure alone otherwise. A
+# member's figure is its (low, high) pair, weighted by its rows; a member that
+# states no figure neither counts nor widens. This is the recommended figure
+# only: the name keeps the range rule above (units never split an identity).
+def _modal_figure(members):
+    """(the modal (low, high) pair, the share of stating rows that differ from
+    it); (None, None) when no member states a figure."""
+    weight = collections.Counter()
+    for m in members:
+        if m.get("units_lo") is None:
+            continue
+        weight[(m["units_lo"], m["units_hi"])] += m.get("rows") or 0
+    total = sum(weight.values())
+    if not total:
+        return None, None
+    modal = min(weight, key=lambda f: (-weight[f], f))
+    return modal, (total - weight[modal]) / total
+
+
+def units_differ_share(members):
+    """The share (0-1, 3 decimals) of the rows stating a figure whose figure
+    differs from the modal one; None when no member states a figure."""
+    share = _modal_figure(members)[1]
+    return None if share is None else round(share, 3)
+
+
+def recommended_units(members):
+    """The range when the differing share is at least half, else the modal
+    figure worded as unit_range_label() words one figure; "" when no member
+    states a figure."""
+    modal, share = _modal_figure(members)
+    if modal is None:
+        return ""
+    if share >= 0.5:
+        return unit_range_label(members) or ""
+    return unit_range_label([{"units_lo": modal[0], "units_hi": modal[1]}]) or ""
+
+
+# ── The recommended common subject (D6, Sam, 2026-12-16) ───────────────────
+#   "d6 I think yes, but first aid is one that occurs in several subjects so
+#    recommend"
+# A group's common subject comes from the course identities it reaches: an
+# M-ID's SUBJ4 prefix, or a C-ID's code through the authority attribution, then
+# the subject map, to its MQ discipline and that discipline's canonical SUBJ4.
+# A generic title matched in an odd subject is left blank, flagged "check" at
+# 65, with the subjects its topic reaches as candidates. It is written to this
+# field only; the local `subjects` list never changes.
+SUBJ4_CANON = os.path.join(ROOT, "kb", "discipline_canonical_subj4.json")
+AUTHORITY_CODES = os.path.join(ROOT, "kb", "reference", "authority_subject_codes.json")
+SUBJECT_MAP = os.path.join(ROOT, "kb", "reference", "subject_discipline_map.json")
+CHECK_CONFIDENCE = 65
+ODD_MIN_ROWS, ODD_MIN_SHARE = 2, 0.10
+MID_RE = re.compile(r"^([A-Z]{4}) M[0-9A-Z]+$")
+
+
+def _read_json(path):
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_subject_tables():
+    """({C-ID code (uppercase alphanumeric) -> SUBJ4}, the canonical SUBJ4s)
+    from the repo's tables."""
+    from _alias_canon import alternate_to_canonical
+    canon = {d: (v or {}).get("canonical_subj4") or ""
+             for d, v in (_read_json(SUBJ4_CANON).get("disciplines") or {}).items()}
+    alt = alternate_to_canonical()
+
+    def subj4(disc):
+        return canon.get(alt.get(disc, disc)) or None
+
+    out = {}
+    for code, disc in (_read_json(SUBJECT_MAP).get("map") or {}).items():
+        s = subj4(disc)
+        if s:
+            out[re.sub(r"[^A-Z0-9]", "", code.upper())] = s
+    # The authority attribution names the C-ID codes' own discipline, so it
+    # outranks the local-subject map where both speak.
+    for e in (_read_json(AUTHORITY_CODES).get("codes") or {}).values():
+        if (e.get("system") or "").lower() != "c-id":
+            continue
+        att = sorted(e.get("attributed") or [],
+                     key=lambda a: (not a.get("chip_primary"), -(a.get("rows") or 0), a.get("discipline") or ""))
+        s = subj4(att[0]["discipline"]) if att else None
+        if s:
+            out[re.sub(r"[^A-Z0-9]", "", (e.get("code") or "").upper())] = s
+    return out, {v for v in canon.values() if v}
+
+
+def course_subject(course_id, cid_subjects, live_subj4=()):
+    """A course identity's common subject, or None when it cannot be read.
+    The payload's M-IDs are re-keyed by each re-mint apply, so the prefix is
+    read as stored. A C-ID code that is itself a live SUBJ4 is its own common
+    subject: SPAN 100 files under SPAN, where the M-IDs file Spanish, never
+    under the Foreign Languages umbrella its discipline names."""
+    cid = (course_id or "").strip().upper()
+    m = MID_RE.match(cid)
+    if m:
+        return m.group(1)
+    code = re.sub(r"[^A-Z0-9]", "", cid.split(" ")[0]) if cid else ""
+    if code in live_subj4:
+        return code
+    return cid_subjects.get(code)
+
+
+def subject_signals(course_rows, cid_subjects, live_subj4=()):
+    """(Counter SUBJ4 -> rows, rows whose identity could not be read)."""
+    sig, unresolved = collections.Counter(), 0
+    for course, rows in course_rows.items():
+        s = course_subject(course, cid_subjects, live_subj4)
+        if s:
+            sig[s] += rows
+        else:
+            unresolved += rows
+    return sig, unresolved
+
+
+def topic_words(key):
+    return frozenset((key or "").split())
+
+
+def topic_families(keys):
+    """{key -> keys sharing its topic}. A topic is a group key of at least two
+    words; a key belongs to every topic whose words it holds, its own
+    included, and its family is every key holding the words of any of those
+    topics. "community first aid safety" holds "first aid", so it reaches
+    "first aid cpr aed" through it; it never reaches "cpr aed" groups that do
+    not hold "first aid", so families do not chain."""
+    words = {k: topic_words(k) for k in keys if k}
+    by_word = collections.defaultdict(set)
+    for k, w in words.items():
+        for t in w:
+            by_word[t].add(k)
+    holders = {}
+
+    def holding(w):
+        if w not in holders:
+            holders[w] = set.intersection(*(by_word[t] for t in w))
+        return holders[w]
+
+    fam = {}
+    for k, w in words.items():
+        near = {k}
+        topics = [w] if len(w) >= 2 else []
+        topics += [words[o] for o in set.union(*(by_word[t] for t in w))
+                   if len(words[o]) >= 2 and words[o] < w]
+        for tw in topics:
+            near |= holding(tw)
+        fam[k] = near
+    return fam
+
+
+def recommended_subject(signals, family_signals, unresolved=0):
+    """The group's recommended common subject.
+
+    `signals` are the group's own SUBJ4 rows, `family_signals` those of every
+    group sharing its topic (its own included). One subject holding more than
+    half, with the topic occurring under no other subject, is recommended at
+    its share (100 only when every signal agrees, else at most 89). A topic
+    occurring under two or more subjects, or no clear majority, reads blank,
+    "check", 65, with the topic's subjects ranked by rows.
+
+    A subject occurs under a topic at ODD_MIN_ROWS rows and ODD_MIN_SHARE of
+    the topic's rows: one stray articulation (AVIA beside AUTO's 118 on Engine
+    Performance) lowers the confidence and stays a candidate, but does not
+    blank the subject."""
+    def ranked(c):
+        tot = sum(c.values()) or 1
+        return [{"subject": s, "rows": n, "share": round(n / tot, 3)}
+                for s, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
+    if not signals:
+        return {"subject": "", "confidence": 0, "flag": "", "candidates": []}
+    fam = collections.Counter(family_signals)
+    for s, n in signals.items():
+        fam[s] = max(fam[s], n)
+    fam_total = sum(fam.values())
+    total = sum(signals.values())
+    top, n = min(signals.items(), key=lambda x: (-x[1], x[0]))
+    share = n / total
+    odd = [s for s, k in fam.items()
+           if s != top and k >= ODD_MIN_ROWS and k / fam_total >= ODD_MIN_SHARE]
+    if odd or share <= 0.5:
+        return {"subject": "", "confidence": CHECK_CONFIDENCE, "flag": "check", "candidates": ranked(fam)}
+    agree = len(fam) == 1 and not unresolved
+    return {"subject": top, "confidence": 100 if agree else min(89, round(share * 100)),
+            "flag": "", "candidates": ranked(signals)}
 
 
 def load(path, label):
@@ -339,6 +534,11 @@ def build():
     stats["groups_named_by_range"] = 0
     stats["groups_held_by_a_screen"] = 0   # 0 since card 14: a zero, not a missing key
     stats["groups_named_noncredit"] = 0    # card 3 (sheet 4): wordings that state only 0
+    for k in ("groups_units_range", "groups_units_one_figure", "groups_subject_check",
+              "groups_subject_recommended", "groups_subject_no_signal", "subject_rows_unresolved"):
+        stats[k] = 0
+    cid_subjects, canon_subj4 = load_subject_tables()
+    signals = {}
 
     # ── The published statewide lines: rung 1, the authority ───────────────
     # These are MAP's own curated recommendations, already public on the Fact
@@ -383,6 +583,8 @@ def build():
             cred_courses[r["unified_title"]].add(r["course_id"])
     single_course_creds = {k for k, v in cred_courses.items() if len(v) == 1}
     stats["single_course_credentials"] = len(single_course_creds)
+    live_subj4 = canon_subj4 | {m.group(1) for r in peers
+                                for m in [MID_RE.match((r.get("course_id") or "").strip().upper())] if m}
 
     # ── Aggregate every distinct credit_rec string ─────────────────────────
     agg = {}
@@ -399,6 +601,7 @@ def build():
                 "shape_ok": lo is not None,
                 "rows": 0, "credentials": set(), "colleges": set(),
                 "subjects": set(), "courses": set(), "cids": set(),
+                "course_rows": collections.Counter(),
             }
         e["rows"] += 1
         e["credentials"].add(r["unified_title"])
@@ -408,6 +611,7 @@ def build():
             e["subjects"].add(r["subject"])
         if r.get("course_id"):
             e["courses"].add(r["course_id"])
+            e["course_rows"][r["course_id"]] += 1
             if (r.get("identity_system") or "").upper() == "C-ID":
                 e["cids"].add(r["course_id"])
     stats["distinct_strings"] = len(agg)
@@ -584,7 +788,7 @@ def build():
 
         groups.append({
             "key": key if not key.startswith("\x00") else "",
-            "canonical": chosen_name(canonical),
+            "canonical": chosen_name(canonical, official_applied),
             "canonical_source": canonical_source,
             "official_id": official_id,
             "official_title": official_title,
@@ -601,6 +805,8 @@ def build():
             "acts_automatically": acts,
             "screens_objecting": sorted(set(objecting)),
             "units_differ": units_differ,
+            "recommended_units": recommended_units(members),
+            "units_differ_share": units_differ_share(members),
             "wordings": len(members),
             "rows": sum(m["rows"] for m in members),
             "credentials": len(creds_all),
@@ -628,6 +834,29 @@ def build():
             } for m in members],
             "sample_credentials": sorted(creds_all)[:8],
         })
+        signals[id(groups[-1])] = subject_signals(
+            sum((m["course_rows"] for m in members), collections.Counter()), cid_subjects, live_subj4)
+
+    # The recommended common subject (D6) reads every group sharing a topic,
+    # so it is set once all groups exist.
+    families = topic_families([g["key"] for g in groups])
+    sig_by_key = {g["key"]: signals[id(g)][0] for g in groups if g["key"]}
+    for g in groups:
+        sig, unresolved = signals[id(g)]
+        fam = collections.Counter()
+        for k in families.get(g["key"], ()):
+            fam += sig_by_key[k]
+        g["recommended_subject"] = recommended_subject(sig, fam, unresolved)
+        rs = g["recommended_subject"]
+        if rs["flag"] == "check":
+            stats["groups_subject_check"] += 1
+        elif rs["subject"]:
+            stats["groups_subject_recommended"] += 1
+        else:
+            stats["groups_subject_no_signal"] += 1
+        stats["subject_rows_unresolved"] += unresolved
+        if g["recommended_units"]:
+            stats["groups_units_range" if g["units_differ_share"] >= 0.5 else "groups_units_one_figure"] += 1
 
     # Rank: the decisions worth making, first.
     groups.sort(key=lambda g: (-g["collapse_value"], -g["rows"], g["canonical"]))

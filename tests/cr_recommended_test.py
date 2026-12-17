@@ -78,16 +78,18 @@ for c in CASES["cases"]:
     check(rec(c["in"]) == c["out"], f"fixture {c['case']!r}: {rec(c['in'])!r} != {c['out']!r}")
 check(len(CASES["cases"]) >= 15, "the fixture keeps its cases")
 
-# D8 in the builder: a name it chooses says "and"; the C-ID's X stays (D7); a name with no & is returned as it was.
-check(build_cr.chosen_name("AUTO 120 X — Automatic Transmissions & Transaxles")
-      == "AUTO 120 X — Automatic Transmissions and Transaxles", "builder: an official title says and, the X stays")
-check(build_cr.chosen_name("AUTO 120 X — Automatic Transmissions and Transaxles")
+# D8 in the builder: a group named by a matched common title says "and"; the C-ID's X stays (D7); a name taken from
+# the colleges' own wording is outside the ruling's 27 matched titles and keeps its "&".
+check(build_cr.chosen_name("AUTO 120 X — Automatic Transmissions & Transaxles", True)
+      == "AUTO 120 X — Automatic Transmissions and Transaxles", "builder: a matched title says and, the X stays")
+check(build_cr.chosen_name("AUTO 120 X — Automatic Transmissions and Transaxles", True)
       == "AUTO 120 X — Automatic Transmissions and Transaxles", "builder: AUTO 120 X never loses its X")
-check(build_cr.chosen_name("3 hours in Control&Supervision") == "3 hours in Control and Supervision",
-      "builder: a most-colleges wording used as the name says and")
-check(build_cr.chosen_name("3  hours in Supervision") == "3  hours in Supervision", "builder: a name with no & is untouched")
+check(build_cr.chosen_name("3 hours in Control&Supervision", False) == "3 hours in Control&Supervision",
+      "builder: a most-colleges wording used as the name is not renamed")
+check(build_cr.chosen_name("3  hours in Supervision", True) == "3  hours in Supervision", "builder: a name with no & is untouched")
 src_b = open(os.path.join(ROOT, "kb", "_build_cr_reference.py"), encoding="utf-8").read()
-check('"canonical": chosen_name(canonical)' in src_b, "builder: the group's canonical goes through chosen_name")
+check('"canonical": chosen_name(canonical, official_applied)' in src_b,
+      "builder: only a group named by an applied official title goes through D8")
 check('"rec": m["rec"]' in src_b, "builder: a member's wording is written as the source holds it")
 
 if failures:

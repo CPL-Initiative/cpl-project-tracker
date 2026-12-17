@@ -203,6 +203,7 @@
     "cpl_theme.test.js": 66,
     "cr_recommended.test.js": 10,
     "cr_reference.test.js": 42,
+    "cr_units_subjects.test.js": 5,
     "csm_workspace_stages.test.js": 33,
     "csr_alias_chip.test.js": 7,
     "csr_authority_chip.test.js": 9,
