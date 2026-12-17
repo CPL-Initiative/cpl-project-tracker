@@ -778,6 +778,28 @@ def building_credentials(root):
     at = inp.get("watch_verified_on") or inp.get("cos_synced_at")
     if at and len(str(at)) == 10:
         at = str(at) + "T00:00:00Z"
+    # The Credentials card's measures (Sam, 2026-12-16: live counts in place of "TBA" and "not measured yet"), counted
+    # from the catalog's own rows, each row once by its id: an issuing agency, a CIP code, a SOC occupation code (the
+    # Credential Registry's occupation terms on a row that carries them), the Credential Engine ID among the rows in
+    # MAP, and the credit status MAP gives each row. A catalog with no row list leaves every one null, never a zero.
+    rows = d.get("credentials")
+    rows = list({r.get("id") or i: r for i, r in enumerate(rows) if isinstance(r, dict)}.values()) if isinstance(rows, list) else None
+
+    def n_rows(test):
+        return None if rows is None else sum(1 for r in rows if test(r))
+
+    def in_map(r):
+        return bool(r.get("map_status")) and r.get("map_status") != "not in MAP"
+
+    def has_soc(r):
+        return any(isinstance(o, dict) and o.get("code") and "occupational classification" in str(o.get("framework") or "").lower()
+                   for o in ((r.get("ctdl") or {}).get("occupation_type") or []))
+    measures = {"with_issuer": n_rows(lambda r: bool(str(r.get("issuer") or "").strip())),
+                "with_cip": n_rows(lambda r: bool((r.get("cip") or {}).get("code"))),
+                "with_soc": n_rows(has_soc),
+                "in_map_with_ctid": n_rows(lambda r: bool(r.get("ctid")) and in_map(r)),
+                "exhibit_not_articulated": n_rows(lambda r: in_map(r) and r.get("map_status") != "articulated"),
+                "not_in_map": n_rows(lambda r: r.get("map_status") == "not in MAP")}
     return {"key": "credentials", "title": "Industry credentials", "tab": "#exhibits",
             "links": [{"href": "#exhibits", "text": "Open Exhibits"}],
             "pair": [{"n": n, "of": None, "words": "credentials from %s issuers" % fmt_int(issuers), "open": "#exhibits"}],
@@ -785,7 +807,7 @@ def building_credentials(root):
             "facts": {"credentials": n, "issuers": issuers, "in_map": st.get("in_map"), "articulated": st.get("articulated"),
                       "with_issuer_skills": st.get("with_issuer_skills"),
                       "in_map_with_issuer_skills": st.get("in_map_with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
-                      "with_ctid": st.get("with_ctid")},
+                      "with_ctid": st.get("with_ctid"), **measures},
             "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
 
 
@@ -808,7 +830,19 @@ def credential_list(root):
             for loc in a.get("local") or []:
                 cols.update(loc.get("colleges") or [])
         sizes.append(len(cols))
+    # The card's other measures on this list (Sam, 2026-12-16), each title once: an issuing agency, and the credit
+    # status the file can tell apart. A title with a credit recommendation and no articulation line is counted on
+    # its own, so the card shows that count rather than assuming it. A Credential Engine ID, a CIP code and a SOC
+    # code are counted as the titles that carry one, which is none while the list holds no such field. No training
+    # location is counted: neither list holds a location field.
+    def has_rec(t):
+        return bool(str(t.get("gen_rec") or "").strip() or str(t.get("ccc_rec") or "").strip())
+    rec_only = sum(1 for t in ut if has_rec(t) and not (t.get("n_articulation_lines") or 0))
     return {"of": st.get("unified_titles", len(ut)), "credit": len(sizes),
+            "with_issuer": sum(1 for t in ut if str(t.get("issuer") or "").strip()),
+            "rec_only": rec_only, "potential": len(ut) - len(sizes) - rec_only,
+            "with_ctid": sum(1 for t in ut if t.get("ctid")), "with_cip": sum(1 for t in ut if t.get("cip")),
+            "with_soc": sum(1 for t in ut if t.get("soc")),
             "one": sum(1 for n in sizes if n == 1), "two5": sum(1 for n in sizes if 2 <= n <= 5),
             "six10": sum(1 for n in sizes if 6 <= n <= 10), "eleven": sum(1 for n in sizes if n >= 11),
             "max": max(sizes) if sizes else 0,
