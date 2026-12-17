@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 266,
  "with_closed_list": 251,
- "started": "2026-12-17T12:17:00Z",
+ "started": "2026-12-17T13:23:17Z",
  "curriqunet": {
   "catalog": 1758,
   "view_prefix": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/",
@@ -39,18 +39,15 @@
  "site_pins": {
   "13639": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6582",
-   "bound": false,
-   "why": "the pinned page is no candidate: rule A: the page does not print the program's title with its award"
+   "bound": true
   },
   "21216": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6604",
-   "bound": false,
-   "why": "the pinned page is no candidate: rule A: the page does not print the program's title with its award"
+   "bound": true
   },
   "21225": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Drafting-and-Design-Programs/6591",
-   "bound": false,
-   "why": "the pinned page is no candidate: rule A: the page does not print the program's title with its award"
+   "bound": true
   },
   "21242": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-Service-Management-Programs/6678",
@@ -58,8 +55,7 @@
   },
   "21243": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Paralegal-Programs/6762",
-   "bound": false,
-   "why": "the pinned page is no candidate: rule A: the page does not print the program's title with its award"
+   "bound": true
   },
   "30874": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
@@ -69,8 +65,7 @@
   },
   "33532": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Medical-Assistant-Programs/6742",
-   "bound": false,
-   "why": "the pinned page is no candidate: rule A: the page does not print the program's title with its award"
+   "bound": true
   },
   "41110": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/6542",
@@ -91,9 +86,9 @@
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 169,
-   "hits": 146,
-   "recall": 0.864,
+   "tested": 174,
+   "hits": 150,
+   "recall": 0.862,
    "false": 0,
    "false_off_own": 1,
    "false_no_claims": 1,
@@ -473,7 +468,7 @@
   }
  },
  "loads": 477,
- "seconds": 2124.8,
+ "seconds": 2239.2,
  "found": 238,
  "by_method": {
   "catalog_lookup": 5,
@@ -2058,5 +2053,5 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/7120/7123"
   }
  },
- "run": "50050532424"
+ "run": "50062753639"
 }
