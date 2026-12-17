@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_48544664327.json
 slugs=clovis_community
 parts=2
-run=2026-12-17T02:05Z S826 Clovis Community College full reread (hunt-courses-sjcc-clovis-outline-leads), the Dec 17 UTC full read: report 362 for each of the 428 courses, one page every 3 seconds or slower in two parts, with #4913's objectives heading ("Objectives: In the process of completing this course, students will:"). Read 48546903287 filed objectives on 2 of 428 and was never loaded; this read is loaded with both kinds after the standing test and a dry run
+run=2026-12-17T03:00Z S826 Clovis Community College full reread after #4976 (the full read now hands the page text to the objectives step; read 49955150703 filed objectives on 2 of 428 and left the branch unloaded): report 362 for the 428 courses in two parts, loaded with both kinds after the standing test and a dry run
