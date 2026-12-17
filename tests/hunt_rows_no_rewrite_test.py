@@ -230,6 +230,23 @@ else:
           any("hunt-programs-rotation-captures-merritt-columbia-s803n: leaves_when" in x for x in v)
           and any("hunt-programs-rotation-captures-merritt-columbia-s803n: frees" in x for x in v), v)
 
+# A new row's examples are a list of up to three strings (#5009: three rows carried one string each, and the Commons
+# build's row test failed on the handoff PR).
+def _refused(row):
+    try:
+        h._need(dict(row), {"rows": []})
+    except SystemExit:
+        return True
+    return False
+
+
+_ROW = {"id": "hunt-x", "area": "programs", "reason": "r", "owner": "The CPL queue (nightly)",
+        "recheck_on": "2026-12-18", "found_on": "2026-12-17", "leaves_when": "w"}
+check("add refuses examples given as one string", _refused(dict(_ROW, examples="a; b; c")))
+check("add refuses four examples", _refused(dict(_ROW, examples=["a", "b", "c", "d"])))
+check("add takes a list of up to three examples, or none",
+      not _refused(dict(_ROW, examples=["a", "b", "c"])) and not _refused(_ROW))
+
 if FAILS:
     print("%d of %d FAILED" % (len(FAILS), N[0]))
     sys.exit(1)
