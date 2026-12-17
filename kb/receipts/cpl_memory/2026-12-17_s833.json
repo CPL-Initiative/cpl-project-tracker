@@ -249,5 +249,11 @@
       "status": "proposed",
       "verified_by": null
     }
-  ]
+  ],
+  "applied": {
+    "at": "2026-12-17T19:3xZ",
+    "by": "S833 conductor, Supabase execute_sql",
+    "live_select": "13 rows live for the 13 slugs, every summary <= 400 characters",
+    "changed_from_draft": "d-why-zero-steps-general-wording-sam-2026-12-17 went in as status proposed (no verified_by): Sam asked for the general 'If the college has not yet' wording but never answered the offer to tailor per college, so the row says that instead of 'chose over'."
+  }
 }
