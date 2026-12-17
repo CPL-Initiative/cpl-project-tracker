@@ -2,6 +2,8 @@
 title: "Session 822 handoff (from SkyPhalarope, S821, Dec 16, 2026)"
 date: 2026-12-16
 tags: [handoff, session-822]
+superseded: true
+superseded_by: session_826_handoff.md
 ---
 
 # Session 822 handoff (from SkyPhalarope, S821, Dec 16, 2026)
