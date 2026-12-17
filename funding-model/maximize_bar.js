@@ -292,23 +292,14 @@
       steps = ["In MAP, build an exhibit for a noncredit course, or adopt a statewide exhibit.",
         "Set the exhibit's mode of learning to Noncredit, or name the noncredit course it credits.", next];
     } else if (m.milestone === "transition") {
-      // COBIx on #5030: "the next daily update" holds only while the attestation is as new as the day's figures.
-      if (m.attested && m.asOf && m.attested < m.asOf) {
-        say = pr + " counts a noncredit to credit transition commitment. " + who + "'s attestation was received " +
-          esc(usDate(m.attested)) + " and is on file, yet the funds read $0.";
-        steps = ["Check that your row shows the Noncredit Priority 2 attestation as on file.",
-          "Ask about it in Office Hours, which can trace the figure.", next];
-      } else if (m.attested) {
-        say = pr + " counts a noncredit to credit transition commitment. " + who + "'s attestation was received " +
-          esc(usDate(m.attested)) + ". The funds show after this page's next daily update.";
-        steps = ["Attest for Priority 2 on your row (done " + usDate(m.attested) + ").",
-          "Wait for the next daily update, which adds the funds.", next];
-      } else {
-        say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page. " +
-          who + " has no attestation on file yet.";
-        steps = ["Choose the commitment: a noncredit CPL course, a career exploration counseling course, or a transition staff member.",
-          "Use Attest for Priority 2 on your row and describe the commitment.", next];
-      }
+      // Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done when there is one. on card 1
+      // the step 1 is not correct--they don't choose one of the options, they just attest that they meet the commitment."
+      say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page." +
+        (m.attested ? " " + who + "'s attestation was received " + esc(usDate(m.attested)) + "." : "") +
+        " The funds show after this page's next daily update.";
+      steps = ["Attest for Priority 2 on your row that the college meets the commitment" +
+          (m.attested ? " (done " + usDate(m.attested) + ")." : "."),
+        "Wait for the next daily update, which adds the funds.", next];
     } else {
       say = pr + " counts " + esc(m.counts || m.measure || "an outcome recorded in MAP") + ". MAP shows none for " + who + " yet.";
       steps = ["Read How to maximize funding for this priority's strategies.", "Record the outcome in MAP.", next];
@@ -371,6 +362,7 @@
   window.CPL_MAXIMIZE_BAR = {
     open: open, close: close, isOpen: isOpen,
     width: function () { return w; }, setWidth: setW,
-    key: function () { return curKey; }
+    key: function () { return curKey; },
+    _whyHtml: whyHtml
   };
 })();

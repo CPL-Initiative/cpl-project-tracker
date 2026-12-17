@@ -9,6 +9,9 @@
 //   W1  "Why are my qualified funds $0?" (Sam, 2026-12-17) is missing on a $0 priority row, or shows on a funded one.
 //   W2  its panel does not open titled for that row, or lacks the CPL Plan note and its three steps (act on each Needs
 //       Action credit recommendation, then two "If the college has not yet ...").
+//   W3  NC Priority 2's $0 panel (Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done
+//       when there is one"): one wording whether or not an attestation is on file, step 1 attests that the college
+//       meets the commitment (never "choose" one of the options), and "(done <date>)" shows only with an attestation.
 //   (The noncredit rows' How to maximize funding: N1c in funding_nc_p2_how_to_meet.test.js, whose fixture draws them.)
 //
 // Run from repo root: `npm test` (or `node tests/funding_maximize_bar.test.js`).
@@ -131,6 +134,28 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
     steps.length === 3 && /marked Needs Action/.test(steps[0]) && /^If the college has not yet/.test(steps[1]) && /^If the college has not yet/.test(steps[2]) &&
     /Student Intake/.test(steps[2]) && /consider articulating them/.test(steps[2]) && !/first aid|JSTs carry/.test(steps[2]));
   bar.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+}
+{
+  // W3: one wording for NC Priority 2, with or without an attestation, and however old it is.
+  const { M } = page();
+  const base = { milestone: "transition", college: "Butte", prioLabel: "Priority 2 (NC)", asOf: "2026-12-17" };
+  const cases = [null, "2026-12-17", "2026-12-10"].map((d) => {
+    const { JSDOM: J } = require("jsdom");
+    const div = new J("<div></div>").window.document.querySelector("div");
+    div.innerHTML = M._whyHtml(Object.assign({}, base, d ? { attested: d } : {}));
+    return { d, say: div.querySelector("p").textContent, steps: Array.from(div.querySelectorAll("ol li")).map((li) => li.textContent) };
+  });
+  const stem = (t) => t.replace(/ Butte's attestation was received [\d-]+\./, "").replace(/ \(done [\d-]+\)/, "");
+  check("W3a: the same explanation and steps in every case, but for the date",
+    cases.every((c) => stem(c.say) === stem(cases[0].say) && c.steps.length === 3 &&
+      c.steps.every((t, i) => stem(t) === stem(cases[0].steps[i]))));
+  check("W3b: step 1 attests that the college meets the commitment, and never asks it to choose one",
+    /^Attest for Priority 2 on your row that the college meets the commitment/.test(cases[0].steps[0]) &&
+    cases.every((c) => !/Choose|choose/.test(c.steps.join(" "))));
+  check("W3c: (done <date>) and the received date show only with an attestation",
+    !/done|received/.test(cases[0].steps[0] + cases[0].say) &&
+    /\(done 12-17-2026\)/.test(cases[1].steps[0]) && /received 12-10-2026/.test(cases[2].say) &&
+    /\(done 12-10-2026\)/.test(cases[2].steps[0]));
 }
 {
   const { window } = H.freshDom();
