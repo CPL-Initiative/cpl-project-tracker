@@ -173,7 +173,13 @@ check("4c: the role is the exact title, in any case; a near title names noncredi
   /l\.contact_title ~\* 'non-\?credit'\s*and lower\(trim\(l\.contact_title\)\) <> 'noncredit cpl lead'\) as nc_lead_title_near/.test(fn));
 check("4d: PUBLIC's default EXECUTE is revoked, then the three roles that read it are granted",
   /revoke all on function public\.map_coordinator_summary\(\) from public;\s*grant execute on function public\.map_coordinator_summary\(\) to anon, authenticated, service_role;/.test(MIG));
-check("4e: the source of truth carries the same function", SRCSQL.indexOf(fn) >= 0);
+// The source of truth has moved on twice since (2026-11-25: the lead from the College Contacts report; S819,
+// 2026-12-16: MAP's institution id), so it is held to the newest migration's function, and to this one's two reads.
+const NEWEST = fs.readFileSync(path.join(ROOT, "kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql"), "utf8");
+const fnNow = (NEWEST.match(/create function public\.map_coordinator_summary\(\)[\s\S]*?\$\$;/) || [""])[0];
+check("4e: the source of truth carries the function as its newest migration declares it, with both landing-title reads",
+  !!fnNow && SRCSQL.indexOf(fnNow) >= 0 && (fnNow.match(/exists \(select 1 from public\.map_landing_contacts l/g) || []).length === 2 &&
+  /lower\(trim\(l\.contact_title\)\) = 'noncredit cpl lead'\)\) as has_nc_cpl_lead/.test(fnNow));
 check("4f: the rollback restores the six-column function and its grant",
   /has_cpl_assistant boolean\)\s*language sql/.test(BACK) && !/has_nc_cpl_lead boolean/.test(BACK) &&
   /grant execute on function public\.map_coordinator_summary\(\) to anon, authenticated, service_role;/.test(BACK));

@@ -131,11 +131,16 @@ create policy mcn_update on public.map_college_nudges for update
 -- landing pages' colleges matches map_college_contacts by name.
 -- A return type cannot change under CREATE OR REPLACE, so the function is
 -- dropped and recreated; the grant below restores what it held.
+-- MAP'S INSTITUTION ID (Sam, 2026-12-16, S819; kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql): two
+-- columns appended, map_college_id and entity_kind, from map_colleges (canonical name first, then a variant), so the
+-- funding page matches MAP's rows to its own by id and keeps the name as the fallback. has_nc_cpl_lead reads the
+-- College Contacts report's lead or the landing-page title (2026-11-25). The body below is that migration's.
 drop function if exists public.map_coordinator_summary();
 create function public.map_coordinator_summary()
 returns table (college text, has_coordinator boolean, has_primary_contact boolean,
                has_landing_page boolean, last_synced timestamptz, has_cpl_assistant boolean,
-               has_nc_cpl_lead boolean, nc_lead_title_near boolean)
+               has_nc_cpl_lead boolean, nc_lead_title_near boolean,
+               map_college_id integer, entity_kind text)
 language sql stable security definer set search_path = public as $$
   select c.college,
          (nullif(trim(coalesce(c.cpl_coordinator, '')), '') is not null
@@ -145,14 +150,27 @@ language sql stable security definer set search_path = public as $$
          (coalesce(c.landing_page_url, '') ~* '^https://[^[:space:]]+$') as has_landing_page,
          c.synced_at as last_synced,
          (nullif(trim(coalesce(c.cpl_assistant_email, '')), '') is not null) as has_cpl_assistant,
-         exists (select 1 from public.map_landing_contacts l
-                  where lower(trim(l.college)) = lower(trim(c.college))
-                    and lower(trim(l.contact_title)) = 'noncredit cpl lead') as has_nc_cpl_lead,
+         (nullif(trim(coalesce(c.nc_cpl_lead, '')), '') is not null
+          or nullif(trim(coalesce(c.nc_cpl_lead_email, '')), '') is not null
+          or exists (select 1 from public.map_landing_contacts l
+                      where lower(trim(l.college)) = lower(trim(c.college))
+                        and lower(trim(l.contact_title)) = 'noncredit cpl lead')) as has_nc_cpl_lead,
          exists (select 1 from public.map_landing_contacts l
                   where lower(trim(l.college)) = lower(trim(c.college))
                     and l.contact_title ~* 'non-?credit'
-                    and lower(trim(l.contact_title)) <> 'noncredit cpl lead') as nc_lead_title_near
-  from public.map_college_contacts c;
+                    and lower(trim(l.contact_title)) <> 'noncredit cpl lead') as nc_lead_title_near,
+         m.college_id as map_college_id,
+         m.entity_kind as entity_kind
+  from public.map_college_contacts c
+  left join lateral (
+    select mc.college_id, mc.entity_kind
+    from public.map_colleges mc
+    where lower(trim(mc.college_name)) = lower(trim(c.college))
+       or exists (select 1 from unnest(mc.variants) v where lower(trim(v)) = lower(trim(c.college)))
+    -- A canonical name outranks a variant ("Mission College" is both), then the lower id, so the answer is one row.
+    order by (lower(trim(mc.college_name)) = lower(trim(c.college))) desc, mc.college_id
+    limit 1
+  ) m on true;
 $$;
 -- PUBLIC holds EXECUTE from creation; the page and the tab read this as anon, by design (booleans alone).
 revoke all on function public.map_coordinator_summary() from public;
