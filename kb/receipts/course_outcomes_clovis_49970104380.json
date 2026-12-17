@@ -1,0 +1,5158 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "clovis",
+ "load_run": "49970104380",
+ "reads": [
+  "kb/course_outcomes/clovis/read_49963280626_p1of2.json",
+  "kb/course_outcomes/clovis/read_49963280626_p2of2.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 856,
+ "inserted": 856,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 148176,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 19"
+  },
+  {
+   "id": 148177,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 19"
+  },
+  {
+   "id": 148178,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 40"
+  },
+  {
+   "id": 148179,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 40"
+  },
+  {
+   "id": 148180,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 4B"
+  },
+  {
+   "id": 148181,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 4B"
+  },
+  {
+   "id": 148182,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 62"
+  },
+  {
+   "id": 148183,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 62"
+  },
+  {
+   "id": 148184,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 350"
+  },
+  {
+   "id": 148185,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 350"
+  },
+  {
+   "id": 148186,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 352"
+  },
+  {
+   "id": 148187,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 352"
+  },
+  {
+   "id": 148188,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 354"
+  },
+  {
+   "id": 148189,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 354"
+  },
+  {
+   "id": 148190,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 50A"
+  },
+  {
+   "id": 148191,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 50A"
+  },
+  {
+   "id": 148192,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 50C"
+  },
+  {
+   "id": 148193,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 50C"
+  },
+  {
+   "id": 148194,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 51A"
+  },
+  {
+   "id": 148195,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 51A"
+  },
+  {
+   "id": 148196,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 51C"
+  },
+  {
+   "id": 148197,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 51C"
+  },
+  {
+   "id": 148198,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 52A"
+  },
+  {
+   "id": 148199,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 52A"
+  },
+  {
+   "id": 148200,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 52C"
+  },
+  {
+   "id": 148201,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 52C"
+  },
+  {
+   "id": 148202,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 53A"
+  },
+  {
+   "id": 148203,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 53A"
+  },
+  {
+   "id": 148204,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 53C"
+  },
+  {
+   "id": 148205,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 53C"
+  },
+  {
+   "id": 148206,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 54A"
+  },
+  {
+   "id": 148207,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 54A"
+  },
+  {
+   "id": 148208,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 13"
+  },
+  {
+   "id": 148209,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 13"
+  },
+  {
+   "id": 148210,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 148211,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 148212,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 148213,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 148214,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 2"
+  },
+  {
+   "id": 148215,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 2"
+  },
+  {
+   "id": 148216,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 3"
+  },
+  {
+   "id": 148217,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 3"
+  },
+  {
+   "id": 148218,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 4"
+  },
+  {
+   "id": 148219,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 4"
+  },
+  {
+   "id": 148220,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 5"
+  },
+  {
+   "id": 148221,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 5"
+  },
+  {
+   "id": 148222,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 52"
+  },
+  {
+   "id": 148223,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 52"
+  },
+  {
+   "id": 148224,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 11"
+  },
+  {
+   "id": 148225,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 11"
+  },
+  {
+   "id": 148226,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 19"
+  },
+  {
+   "id": 148227,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 19"
+  },
+  {
+   "id": 148228,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 148229,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 148230,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 148231,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 148232,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 37A"
+  },
+  {
+   "id": 148233,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 37A"
+  },
+  {
+   "id": 148234,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 41A"
+  },
+  {
+   "id": 148235,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 41A"
+  },
+  {
+   "id": 148236,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 43"
+  },
+  {
+   "id": 148237,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 43"
+  },
+  {
+   "id": 148238,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 53"
+  },
+  {
+   "id": 148239,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 53"
+  },
+  {
+   "id": 148240,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 148241,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 148242,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 148243,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 148244,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 148245,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 148246,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 148247,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 148248,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 148249,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 148250,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 148251,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 148252,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ASL 6"
+  },
+  {
+   "id": 148253,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ASL 6"
+  },
+  {
+   "id": 148254,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 12"
+  },
+  {
+   "id": 148255,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 12"
+  },
+  {
+   "id": 148256,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 18"
+  },
+  {
+   "id": 148257,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 18"
+  },
+  {
+   "id": 148258,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 23"
+  },
+  {
+   "id": 148259,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 23"
+  },
+  {
+   "id": 148260,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 33"
+  },
+  {
+   "id": 148261,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 33"
+  },
+  {
+   "id": 148262,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 358"
+  },
+  {
+   "id": 148263,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 358"
+  },
+  {
+   "id": 148264,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 360"
+  },
+  {
+   "id": 148265,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 360"
+  },
+  {
+   "id": 148266,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 362"
+  },
+  {
+   "id": 148267,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 362"
+  },
+  {
+   "id": 148268,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 364"
+  },
+  {
+   "id": 148269,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 364"
+  },
+  {
+   "id": 148270,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 38"
+  },
+  {
+   "id": 148271,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 38"
+  },
+  {
+   "id": 148272,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 47"
+  },
+  {
+   "id": 148273,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 47"
+  },
+  {
+   "id": 148274,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 52"
+  },
+  {
+   "id": 148275,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 52"
+  },
+  {
+   "id": 148276,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 11B"
+  },
+  {
+   "id": 148277,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 11B"
+  },
+  {
+   "id": 148278,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 13"
+  },
+  {
+   "id": 148279,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 13"
+  },
+  {
+   "id": 148280,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 17"
+  },
+  {
+   "id": 148281,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 17"
+  },
+  {
+   "id": 148282,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 148283,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 148284,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 25"
+  },
+  {
+   "id": 148285,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 25"
+  },
+  {
+   "id": 148286,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 148287,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 148288,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 148289,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 148290,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 148291,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 148292,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 148293,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 148294,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 28A"
+  },
+  {
+   "id": 148295,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 28A"
+  },
+  {
+   "id": 148296,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 29A"
+  },
+  {
+   "id": 148297,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 29A"
+  },
+  {
+   "id": 148298,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 148299,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 148300,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 8"
+  },
+  {
+   "id": 148301,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 8"
+  },
+  {
+   "id": 148302,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHIN 2"
+  },
+  {
+   "id": 148303,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHIN 2"
+  },
+  {
+   "id": 148304,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 148305,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 148306,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM 25"
+  },
+  {
+   "id": 148307,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM 25"
+  },
+  {
+   "id": 148308,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 148309,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 148310,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 148311,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 148312,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COUN 47"
+  },
+  {
+   "id": 148313,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COUN 47"
+  },
+  {
+   "id": 148314,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 1"
+  },
+  {
+   "id": 148315,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 1"
+  },
+  {
+   "id": 148316,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 12"
+  },
+  {
+   "id": 148317,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 12"
+  },
+  {
+   "id": 148318,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 14"
+  },
+  {
+   "id": 148319,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 14"
+  },
+  {
+   "id": 148320,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 20"
+  },
+  {
+   "id": 148321,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 20"
+  },
+  {
+   "id": 148322,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 24"
+  },
+  {
+   "id": 148323,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 24"
+  },
+  {
+   "id": 148324,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 3"
+  },
+  {
+   "id": 148325,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 3"
+  },
+  {
+   "id": 148326,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 5"
+  },
+  {
+   "id": 148327,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 5"
+  },
+  {
+   "id": 148328,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 7"
+  },
+  {
+   "id": 148329,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 7"
+  },
+  {
+   "id": 148330,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 1"
+  },
+  {
+   "id": 148331,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 1"
+  },
+  {
+   "id": 148332,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 40"
+  },
+  {
+   "id": 148333,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 40"
+  },
+  {
+   "id": 148334,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 45"
+  },
+  {
+   "id": 148335,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 45"
+  },
+  {
+   "id": 148336,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 12A"
+  },
+  {
+   "id": 148337,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 12A"
+  },
+  {
+   "id": 148338,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 15"
+  },
+  {
+   "id": 148339,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 15"
+  },
+  {
+   "id": 148340,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 9"
+  },
+  {
+   "id": 148341,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 9"
+  },
+  {
+   "id": 148342,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 1"
+  },
+  {
+   "id": 148343,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 1"
+  },
+  {
+   "id": 148344,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 148345,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 148346,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 13"
+  },
+  {
+   "id": 148347,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 13"
+  },
+  {
+   "id": 148348,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 15"
+  },
+  {
+   "id": 148349,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 15"
+  },
+  {
+   "id": 148350,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 20"
+  },
+  {
+   "id": 148351,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 20"
+  },
+  {
+   "id": 148352,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 3"
+  },
+  {
+   "id": 148353,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 3"
+  },
+  {
+   "id": 148354,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 148355,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 148356,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 40"
+  },
+  {
+   "id": 148357,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 40"
+  },
+  {
+   "id": 148358,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 45"
+  },
+  {
+   "id": 148359,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 45"
+  },
+  {
+   "id": 148360,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 6"
+  },
+  {
+   "id": 148361,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 6"
+  },
+  {
+   "id": 148362,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 8"
+  },
+  {
+   "id": 148363,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 8"
+  },
+  {
+   "id": 148364,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 148365,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 148366,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 125"
+  },
+  {
+   "id": 148367,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 125"
+  },
+  {
+   "id": 148368,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 148369,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 148370,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15E"
+  },
+  {
+   "id": 148371,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15E"
+  },
+  {
+   "id": 148372,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 41"
+  },
+  {
+   "id": 148373,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 41"
+  },
+  {
+   "id": 148374,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 43B"
+  },
+  {
+   "id": 148375,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 43B"
+  },
+  {
+   "id": 148376,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 44B"
+  },
+  {
+   "id": 148377,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 44B"
+  },
+  {
+   "id": 148378,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 148379,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 148380,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 49"
+  },
+  {
+   "id": 148381,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 49"
+  },
+  {
+   "id": 148382,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 148383,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 148384,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 148385,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 148386,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 148387,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 148388,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 148389,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 148390,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 40"
+  },
+  {
+   "id": 148391,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 40"
+  },
+  {
+   "id": 148392,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 148393,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 148394,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 148395,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 148396,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 35H"
+  },
+  {
+   "id": 148397,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 35H"
+  },
+  {
+   "id": 148398,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FILM 1"
+  },
+  {
+   "id": 148399,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FILM 1"
+  },
+  {
+   "id": 148400,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FILM 2B"
+  },
+  {
+   "id": 148401,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FILM 2B"
+  },
+  {
+   "id": 148402,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FN 40"
+  },
+  {
+   "id": 148403,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FN 40"
+  },
+  {
+   "id": 148404,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 2"
+  },
+  {
+   "id": 148405,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 2"
+  },
+  {
+   "id": 148406,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 4"
+  },
+  {
+   "id": 148407,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 4"
+  },
+  {
+   "id": 148408,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 148409,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 148410,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 15"
+  },
+  {
+   "id": 148411,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 15"
+  },
+  {
+   "id": 148412,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 1L"
+  },
+  {
+   "id": 148413,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 1L"
+  },
+  {
+   "id": 148414,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 20"
+  },
+  {
+   "id": 148415,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 20"
+  },
+  {
+   "id": 148416,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 148417,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 148418,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOL 2WL"
+  },
+  {
+   "id": 148419,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOL 2WL"
+  },
+  {
+   "id": 148420,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 1"
+  },
+  {
+   "id": 148421,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 1"
+  },
+  {
+   "id": 148422,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 3"
+  },
+  {
+   "id": 148423,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 3"
+  },
+  {
+   "id": 148424,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HCA 103"
+  },
+  {
+   "id": 148425,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HCA 103"
+  },
+  {
+   "id": 148426,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HCA 5"
+  },
+  {
+   "id": 148427,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HCA 5"
+  },
+  {
+   "id": 148428,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 10"
+  },
+  {
+   "id": 148429,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 10"
+  },
+  {
+   "id": 148430,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 148431,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 148432,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 31"
+  },
+  {
+   "id": 148433,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 31"
+  },
+  {
+   "id": 148434,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 33"
+  },
+  {
+   "id": 148435,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 33"
+  },
+  {
+   "id": 148436,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 148437,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 148438,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 148439,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 148440,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HOSP 20"
+  },
+  {
+   "id": 148441,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HOSP 20"
+  },
+  {
+   "id": 148442,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HS 19F"
+  },
+  {
+   "id": 148443,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HS 19F"
+  },
+  {
+   "id": 148444,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HS 9"
+  },
+  {
+   "id": 148445,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HS 9"
+  },
+  {
+   "id": 148446,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 15"
+  },
+  {
+   "id": 148447,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 15"
+  },
+  {
+   "id": 148448,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 18"
+  },
+  {
+   "id": 148449,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 18"
+  },
+  {
+   "id": 148450,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 31"
+  },
+  {
+   "id": 148451,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 31"
+  },
+  {
+   "id": 148452,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 40A"
+  },
+  {
+   "id": 148453,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 40A"
+  },
+  {
+   "id": 148454,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 42A"
+  },
+  {
+   "id": 148455,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 42A"
+  },
+  {
+   "id": 148456,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 47"
+  },
+  {
+   "id": 148457,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 47"
+  },
+  {
+   "id": 148458,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 62"
+  },
+  {
+   "id": 148459,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 62"
+  },
+  {
+   "id": 148460,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 64"
+  },
+  {
+   "id": 148461,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 64"
+  },
+  {
+   "id": 148462,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "JOURN 1"
+  },
+  {
+   "id": 148463,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "JOURN 1"
+  },
+  {
+   "id": 148464,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "LING 10"
+  },
+  {
+   "id": 148465,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "LING 10"
+  },
+  {
+   "id": 148466,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 148467,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 148468,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH 10B"
+  },
+  {
+   "id": 148469,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH 10B"
+  },
+  {
+   "id": 148470,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH 45"
+  },
+  {
+   "id": 148471,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH 45"
+  },
+  {
+   "id": 148472,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 148473,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 148474,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MKTG 10"
+  },
+  {
+   "id": 148475,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MKTG 10"
+  },
+  {
+   "id": 148476,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MKTG 12"
+  },
+  {
+   "id": 148477,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MKTG 12"
+  },
+  {
+   "id": 148478,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 16"
+  },
+  {
+   "id": 148479,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 16"
+  },
+  {
+   "id": 148480,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 148481,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 148482,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 20"
+  },
+  {
+   "id": 148483,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 20"
+  },
+  {
+   "id": 148484,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 148485,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 148486,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 23A"
+  },
+  {
+   "id": 148487,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 23A"
+  },
+  {
+   "id": 148488,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 2B"
+  },
+  {
+   "id": 148489,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 2B"
+  },
+  {
+   "id": 148490,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 148491,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 148492,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7B"
+  },
+  {
+   "id": 148493,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7B"
+  },
+  {
+   "id": 148494,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7D"
+  },
+  {
+   "id": 148495,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7D"
+  },
+  {
+   "id": 148496,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 1"
+  },
+  {
+   "id": 148497,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 1"
+  },
+  {
+   "id": 148498,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 3"
+  },
+  {
+   "id": 148499,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 3"
+  },
+  {
+   "id": 148500,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 5"
+  },
+  {
+   "id": 148501,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 5"
+  },
+  {
+   "id": 148502,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 7"
+  },
+  {
+   "id": 148503,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 7"
+  },
+  {
+   "id": 148504,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OT 17"
+  },
+  {
+   "id": 148505,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OT 17"
+  },
+  {
+   "id": 148506,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 10"
+  },
+  {
+   "id": 148507,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 10"
+  },
+  {
+   "id": 148508,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 2"
+  },
+  {
+   "id": 148509,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 2"
+  },
+  {
+   "id": 148510,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 21"
+  },
+  {
+   "id": 148511,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 21"
+  },
+  {
+   "id": 148512,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 3"
+  },
+  {
+   "id": 148513,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 3"
+  },
+  {
+   "id": 148514,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 32"
+  },
+  {
+   "id": 148515,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 32"
+  },
+  {
+   "id": 148516,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 40"
+  },
+  {
+   "id": 148517,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 40"
+  },
+  {
+   "id": 148518,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 42"
+  },
+  {
+   "id": 148519,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 42"
+  },
+  {
+   "id": 148520,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 50"
+  },
+  {
+   "id": 148521,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 50"
+  },
+  {
+   "id": 148522,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 6"
+  },
+  {
+   "id": 148523,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 6"
+  },
+  {
+   "id": 148524,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 12B"
+  },
+  {
+   "id": 148525,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 12B"
+  },
+  {
+   "id": 148526,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 15"
+  },
+  {
+   "id": 148527,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 15"
+  },
+  {
+   "id": 148528,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 16"
+  },
+  {
+   "id": 148529,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 16"
+  },
+  {
+   "id": 148530,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 148531,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 148532,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 32C"
+  },
+  {
+   "id": 148533,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 32C"
+  },
+  {
+   "id": 148534,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 36C"
+  },
+  {
+   "id": 148535,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 36C"
+  },
+  {
+   "id": 148536,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 39B"
+  },
+  {
+   "id": 148537,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 39B"
+  },
+  {
+   "id": 148538,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 43C"
+  },
+  {
+   "id": 148539,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 43C"
+  },
+  {
+   "id": 148540,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 49"
+  },
+  {
+   "id": 148541,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 49"
+  },
+  {
+   "id": 148542,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 6"
+  },
+  {
+   "id": 148543,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 6"
+  },
+  {
+   "id": 148544,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 71"
+  },
+  {
+   "id": 148545,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 71"
+  },
+  {
+   "id": 148546,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 148547,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 148548,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1D"
+  },
+  {
+   "id": 148549,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1D"
+  },
+  {
+   "id": 148550,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 148551,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 148552,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 148553,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 148554,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHOTO 1"
+  },
+  {
+   "id": 148555,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHOTO 1"
+  },
+  {
+   "id": 148556,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 148557,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 148558,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 148559,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 148560,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PLS 1"
+  },
+  {
+   "id": 148561,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PLS 1"
+  },
+  {
+   "id": 148562,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PLS 2"
+  },
+  {
+   "id": 148563,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PLS 2"
+  },
+  {
+   "id": 148564,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 148565,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 148566,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 148567,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 148568,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 148569,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 148570,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 148571,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 148572,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 33"
+  },
+  {
+   "id": 148573,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 33"
+  },
+  {
+   "id": 148574,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 38"
+  },
+  {
+   "id": 148575,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 38"
+  },
+  {
+   "id": 148576,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 148577,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 148578,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 148579,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 148580,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SCI 1A"
+  },
+  {
+   "id": 148581,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SCI 1A"
+  },
+  {
+   "id": 148582,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 1B"
+  },
+  {
+   "id": 148583,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 1B"
+  },
+  {
+   "id": 148584,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 3"
+  },
+  {
+   "id": 148585,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 3"
+  },
+  {
+   "id": 148586,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 8"
+  },
+  {
+   "id": 148587,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 8"
+  },
+  {
+   "id": 148588,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 148589,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 148590,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 148591,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 148592,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 148593,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 148594,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 148595,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 148596,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 148597,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 148598,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 102"
+  },
+  {
+   "id": 148599,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 102"
+  },
+  {
+   "id": 148600,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 107"
+  },
+  {
+   "id": 148601,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 107"
+  },
+  {
+   "id": 148602,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 114"
+  },
+  {
+   "id": 148603,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 114"
+  },
+  {
+   "id": 148604,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 31"
+  },
+  {
+   "id": 148605,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 31"
+  },
+  {
+   "id": 148606,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 4A"
+  },
+  {
+   "id": 148607,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 4A"
+  },
+  {
+   "id": 148608,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 53"
+  },
+  {
+   "id": 148609,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 53"
+  },
+  {
+   "id": 148610,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 63"
+  },
+  {
+   "id": 148611,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ACCTG 63"
+  },
+  {
+   "id": 148612,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 351"
+  },
+  {
+   "id": 148613,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 351"
+  },
+  {
+   "id": 148614,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 353"
+  },
+  {
+   "id": 148615,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 353"
+  },
+  {
+   "id": 148616,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 50"
+  },
+  {
+   "id": 148617,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 50"
+  },
+  {
+   "id": 148618,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 50B"
+  },
+  {
+   "id": 148619,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 50B"
+  },
+  {
+   "id": 148620,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 51"
+  },
+  {
+   "id": 148621,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 51"
+  },
+  {
+   "id": 148622,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 51B"
+  },
+  {
+   "id": 148623,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 51B"
+  },
+  {
+   "id": 148624,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 52"
+  },
+  {
+   "id": 148625,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 52"
+  },
+  {
+   "id": 148626,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 52B"
+  },
+  {
+   "id": 148627,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 52B"
+  },
+  {
+   "id": 148628,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 53"
+  },
+  {
+   "id": 148629,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 53"
+  },
+  {
+   "id": 148630,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 53B"
+  },
+  {
+   "id": 148631,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 53B"
+  },
+  {
+   "id": 148632,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 54"
+  },
+  {
+   "id": 148633,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 54"
+  },
+  {
+   "id": 148634,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "AG 54B"
+  },
+  {
+   "id": 148635,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "AG 54B"
+  },
+  {
+   "id": 148636,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 148637,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 148638,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 4"
+  },
+  {
+   "id": 148639,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ANTH 4"
+  },
+  {
+   "id": 148640,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 19"
+  },
+  {
+   "id": 148641,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 19"
+  },
+  {
+   "id": 148642,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 23"
+  },
+  {
+   "id": 148643,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 23"
+  },
+  {
+   "id": 148644,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 35"
+  },
+  {
+   "id": 148645,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 35"
+  },
+  {
+   "id": 148646,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 45"
+  },
+  {
+   "id": 148647,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 45"
+  },
+  {
+   "id": 148648,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARM 51"
+  },
+  {
+   "id": 148649,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARM 51"
+  },
+  {
+   "id": 148650,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 10"
+  },
+  {
+   "id": 148651,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 10"
+  },
+  {
+   "id": 148652,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 148653,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 148654,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 2"
+  },
+  {
+   "id": 148655,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 2"
+  },
+  {
+   "id": 148656,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 148657,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 148658,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 148659,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 148660,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 148661,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 148662,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 42A"
+  },
+  {
+   "id": 148663,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 42A"
+  },
+  {
+   "id": 148664,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 44"
+  },
+  {
+   "id": 148665,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 44"
+  },
+  {
+   "id": 148666,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 54"
+  },
+  {
+   "id": 148667,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 54"
+  },
+  {
+   "id": 148668,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ART 8"
+  },
+  {
+   "id": 148669,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ART 8"
+  },
+  {
+   "id": 148670,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARTH 26"
+  },
+  {
+   "id": 148671,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARTH 26"
+  },
+  {
+   "id": 148672,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 148673,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 148674,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 148675,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 148676,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 148677,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 148678,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 148679,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 148680,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 10"
+  },
+  {
+   "id": 148681,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 10"
+  },
+  {
+   "id": 148682,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 15"
+  },
+  {
+   "id": 148683,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 15"
+  },
+  {
+   "id": 148684,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 19"
+  },
+  {
+   "id": 148685,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 19"
+  },
+  {
+   "id": 148686,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 27"
+  },
+  {
+   "id": 148687,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 27"
+  },
+  {
+   "id": 148688,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 357"
+  },
+  {
+   "id": 148689,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 357"
+  },
+  {
+   "id": 148690,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 359"
+  },
+  {
+   "id": 148691,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 359"
+  },
+  {
+   "id": 148692,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 361"
+  },
+  {
+   "id": 148693,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 361"
+  },
+  {
+   "id": 148694,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 363"
+  },
+  {
+   "id": 148695,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 363"
+  },
+  {
+   "id": 148696,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 365"
+  },
+  {
+   "id": 148697,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 365"
+  },
+  {
+   "id": 148698,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 39"
+  },
+  {
+   "id": 148699,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 39"
+  },
+  {
+   "id": 148700,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BA 5"
+  },
+  {
+   "id": 148701,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BA 5"
+  },
+  {
+   "id": 148702,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 11A"
+  },
+  {
+   "id": 148703,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 11A"
+  },
+  {
+   "id": 148704,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 122"
+  },
+  {
+   "id": 148705,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 122"
+  },
+  {
+   "id": 148706,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 13L"
+  },
+  {
+   "id": 148707,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 13L"
+  },
+  {
+   "id": 148708,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 148709,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 148710,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 148711,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 148712,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 148713,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 148714,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 7"
+  },
+  {
+   "id": 148715,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL 7"
+  },
+  {
+   "id": 148716,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 148717,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 148718,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 148719,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 148720,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 148721,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 148722,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 28B"
+  },
+  {
+   "id": 148723,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 28B"
+  },
+  {
+   "id": 148724,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 29B"
+  },
+  {
+   "id": 148725,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 29B"
+  },
+  {
+   "id": 148726,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 148727,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 148728,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CHIN 1"
+  },
+  {
+   "id": 148729,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CHIN 1"
+  },
+  {
+   "id": 148730,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM 10"
+  },
+  {
+   "id": 148731,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM 10"
+  },
+  {
+   "id": 148732,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 148733,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 148734,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 148735,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 148736,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 148737,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 148738,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 148739,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 148740,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "COUN 53"
+  },
+  {
+   "id": 148741,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "COUN 53"
+  },
+  {
+   "id": 148742,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 11"
+  },
+  {
+   "id": 148743,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 11"
+  },
+  {
+   "id": 148744,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 13"
+  },
+  {
+   "id": 148745,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 13"
+  },
+  {
+   "id": 148746,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 15"
+  },
+  {
+   "id": 148747,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 15"
+  },
+  {
+   "id": 148748,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 23"
+  },
+  {
+   "id": 148749,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 23"
+  },
+  {
+   "id": 148750,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 28"
+  },
+  {
+   "id": 148751,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 28"
+  },
+  {
+   "id": 148752,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 4"
+  },
+  {
+   "id": 148753,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 4"
+  },
+  {
+   "id": 148754,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 6"
+  },
+  {
+   "id": 148755,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 6"
+  },
+  {
+   "id": 148756,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 8"
+  },
+  {
+   "id": 148757,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CRIM 8"
+  },
+  {
+   "id": 148758,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 148759,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 148760,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 148761,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 148762,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 10"
+  },
+  {
+   "id": 148763,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 10"
+  },
+  {
+   "id": 148764,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 14"
+  },
+  {
+   "id": 148765,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 14"
+  },
+  {
+   "id": 148766,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 28"
+  },
+  {
+   "id": 148767,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DANCE 28"
+  },
+  {
+   "id": 148768,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "DATA 8"
+  },
+  {
+   "id": 148769,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "DATA 8"
+  },
+  {
+   "id": 148770,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 148771,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 148772,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 12"
+  },
+  {
+   "id": 148773,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 12"
+  },
+  {
+   "id": 148774,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 148775,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 148776,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 19"
+  },
+  {
+   "id": 148777,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 19"
+  },
+  {
+   "id": 148778,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 21"
+  },
+  {
+   "id": 148779,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 21"
+  },
+  {
+   "id": 148780,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 30"
+  },
+  {
+   "id": 148781,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 30"
+  },
+  {
+   "id": 148782,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 4"
+  },
+  {
+   "id": 148783,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 4"
+  },
+  {
+   "id": 148784,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 41"
+  },
+  {
+   "id": 148785,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 41"
+  },
+  {
+   "id": 148786,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 5"
+  },
+  {
+   "id": 148787,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 5"
+  },
+  {
+   "id": 148788,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECE 7"
+  },
+  {
+   "id": 148789,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECE 7"
+  },
+  {
+   "id": 148790,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 148791,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 148792,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 148793,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 148794,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 126"
+  },
+  {
+   "id": 148795,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 126"
+  },
+  {
+   "id": 148796,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 148797,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 148798,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15F"
+  },
+  {
+   "id": 148799,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 15F"
+  },
+  {
+   "id": 148800,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 43A"
+  },
+  {
+   "id": 148801,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 43A"
+  },
+  {
+   "id": 148802,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 44A"
+  },
+  {
+   "id": 148803,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 44A"
+  },
+  {
+   "id": 148804,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 148805,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 148806,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 148807,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 148808,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 148809,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 148810,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 148811,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 148812,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 148813,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 148814,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 148815,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 148816,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 148817,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 148818,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 5"
+  },
+  {
+   "id": 148819,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 5"
+  },
+  {
+   "id": 148820,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 148821,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 148822,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 35"
+  },
+  {
+   "id": 148823,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 35"
+  },
+  {
+   "id": 148824,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 51"
+  },
+  {
+   "id": 148825,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "ETHNST 51"
+  },
+  {
+   "id": 148826,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FILM 2A"
+  },
+  {
+   "id": 148827,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FILM 2A"
+  },
+  {
+   "id": 148828,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FN 35"
+  },
+  {
+   "id": 148829,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FN 35"
+  },
+  {
+   "id": 148830,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 1"
+  },
+  {
+   "id": 148831,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 1"
+  },
+  {
+   "id": 148832,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 3"
+  },
+  {
+   "id": 148833,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "FRENCH 3"
+  },
+  {
+   "id": 148834,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 148835,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 148836,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 11"
+  },
+  {
+   "id": 148837,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 11"
+  },
+  {
+   "id": 148838,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 18"
+  },
+  {
+   "id": 148839,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 18"
+  },
+  {
+   "id": 148840,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 148841,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 148842,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 30"
+  },
+  {
+   "id": 148843,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOG 30"
+  },
+  {
+   "id": 148844,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 148845,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 148846,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GEOL 9"
+  },
+  {
+   "id": 148847,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GEOL 9"
+  },
+  {
+   "id": 148848,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 2"
+  },
+  {
+   "id": 148849,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 2"
+  },
+  {
+   "id": 148850,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 4"
+  },
+  {
+   "id": 148851,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "GERMAN 4"
+  },
+  {
+   "id": 148852,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HCA 104"
+  },
+  {
+   "id": 148853,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HCA 104"
+  },
+  {
+   "id": 148854,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 148855,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 148856,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 148857,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 148858,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 23"
+  },
+  {
+   "id": 148859,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 23"
+  },
+  {
+   "id": 148860,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 148861,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 148862,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HIST 35"
+  },
+  {
+   "id": 148863,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HIST 35"
+  },
+  {
+   "id": 148864,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 148865,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 148866,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HONORS 2A"
+  },
+  {
+   "id": 148867,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HONORS 2A"
+  },
+  {
+   "id": 148868,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HOSP 30"
+  },
+  {
+   "id": 148869,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HOSP 30"
+  },
+  {
+   "id": 148870,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "HS 20"
+  },
+  {
+   "id": 148871,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "HS 20"
+  },
+  {
+   "id": 148872,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 13"
+  },
+  {
+   "id": 148873,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 13"
+  },
+  {
+   "id": 148874,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 16"
+  },
+  {
+   "id": 148875,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 16"
+  },
+  {
+   "id": 148876,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 19"
+  },
+  {
+   "id": 148877,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 19"
+  },
+  {
+   "id": 148878,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 33"
+  },
+  {
+   "id": 148879,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 33"
+  },
+  {
+   "id": 148880,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 40B"
+  },
+  {
+   "id": 148881,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 40B"
+  },
+  {
+   "id": 148882,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 42B"
+  },
+  {
+   "id": 148883,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 42B"
+  },
+  {
+   "id": 148884,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 50A"
+  },
+  {
+   "id": 148885,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 50A"
+  },
+  {
+   "id": 148886,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 63"
+  },
+  {
+   "id": 148887,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 63"
+  },
+  {
+   "id": 148888,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "IS 66"
+  },
+  {
+   "id": 148889,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "IS 66"
+  },
+  {
+   "id": 148890,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "KINES 22"
+  },
+  {
+   "id": 148891,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "KINES 22"
+  },
+  {
+   "id": 148892,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "LING 11"
+  },
+  {
+   "id": 148893,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "LING 11"
+  },
+  {
+   "id": 148894,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH 10A"
+  },
+  {
+   "id": 148895,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH 10A"
+  },
+  {
+   "id": 148896,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH 17"
+  },
+  {
+   "id": 148897,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH 17"
+  },
+  {
+   "id": 148898,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 148899,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 148900,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 148901,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 148902,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MKTG 11"
+  },
+  {
+   "id": 148903,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MKTG 11"
+  },
+  {
+   "id": 148904,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 148905,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 148906,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 16A"
+  },
+  {
+   "id": 148907,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 16A"
+  },
+  {
+   "id": 148908,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 148909,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 148910,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 21"
+  },
+  {
+   "id": 148911,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 21"
+  },
+  {
+   "id": 148912,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 23"
+  },
+  {
+   "id": 148913,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 23"
+  },
+  {
+   "id": 148914,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 2A"
+  },
+  {
+   "id": 148915,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 2A"
+  },
+  {
+   "id": 148916,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 148917,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 148918,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7A"
+  },
+  {
+   "id": 148919,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7A"
+  },
+  {
+   "id": 148920,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7C"
+  },
+  {
+   "id": 148921,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 7C"
+  },
+  {
+   "id": 148922,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 148923,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 148924,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 2A"
+  },
+  {
+   "id": 148925,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 2A"
+  },
+  {
+   "id": 148926,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 4A"
+  },
+  {
+   "id": 148927,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 4A"
+  },
+  {
+   "id": 148928,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 6"
+  },
+  {
+   "id": 148929,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "MUSCO 6"
+  },
+  {
+   "id": 148930,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OT 10"
+  },
+  {
+   "id": 148931,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OT 10"
+  },
+  {
+   "id": 148932,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 1"
+  },
+  {
+   "id": 148933,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 1"
+  },
+  {
+   "id": 148934,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 11"
+  },
+  {
+   "id": 148935,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 11"
+  },
+  {
+   "id": 148936,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 20"
+  },
+  {
+   "id": 148937,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 20"
+  },
+  {
+   "id": 148938,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 22"
+  },
+  {
+   "id": 148939,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 22"
+  },
+  {
+   "id": 148940,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 30"
+  },
+  {
+   "id": 148941,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 30"
+  },
+  {
+   "id": 148942,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 4"
+  },
+  {
+   "id": 148943,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 4"
+  },
+  {
+   "id": 148944,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 41"
+  },
+  {
+   "id": 148945,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 41"
+  },
+  {
+   "id": 148946,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 5"
+  },
+  {
+   "id": 148947,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 5"
+  },
+  {
+   "id": 148948,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "OTA 51"
+  },
+  {
+   "id": 148949,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "OTA 51"
+  },
+  {
+   "id": 148950,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 12"
+  },
+  {
+   "id": 148951,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 12"
+  },
+  {
+   "id": 148952,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 14"
+  },
+  {
+   "id": 148953,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 14"
+  },
+  {
+   "id": 148954,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 15B"
+  },
+  {
+   "id": 148955,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 15B"
+  },
+  {
+   "id": 148956,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 19"
+  },
+  {
+   "id": 148957,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 19"
+  },
+  {
+   "id": 148958,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 32B"
+  },
+  {
+   "id": 148959,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 32B"
+  },
+  {
+   "id": 148960,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 36B"
+  },
+  {
+   "id": 148961,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 36B"
+  },
+  {
+   "id": 148962,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 36D"
+  },
+  {
+   "id": 148963,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 36D"
+  },
+  {
+   "id": 148964,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 43B"
+  },
+  {
+   "id": 148965,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 43B"
+  },
+  {
+   "id": 148966,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 45"
+  },
+  {
+   "id": 148967,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 45"
+  },
+  {
+   "id": 148968,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 49A"
+  },
+  {
+   "id": 148969,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 49A"
+  },
+  {
+   "id": 148970,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 148971,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 148972,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 148973,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 148974,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1CH"
+  },
+  {
+   "id": 148975,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 1CH"
+  },
+  {
+   "id": 148976,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 148977,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 148978,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 148979,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 148980,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 148981,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 148982,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 148983,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 148984,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 148985,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 148986,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 148987,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 148988,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PLS 1L"
+  },
+  {
+   "id": 148989,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PLS 1L"
+  },
+  {
+   "id": 148990,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PLS 2L"
+  },
+  {
+   "id": 148991,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PLS 2L"
+  },
+  {
+   "id": 148992,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "POLS 24"
+  },
+  {
+   "id": 148993,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "POLS 24"
+  },
+  {
+   "id": 148994,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 148995,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 148996,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 148997,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 148998,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 25"
+  },
+  {
+   "id": 148999,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 25"
+  },
+  {
+   "id": 149000,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 36"
+  },
+  {
+   "id": 149001,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 36"
+  },
+  {
+   "id": 149002,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 42"
+  },
+  {
+   "id": 149003,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 42"
+  },
+  {
+   "id": 149004,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 149005,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 149006,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 149007,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 149008,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 11"
+  },
+  {
+   "id": 149009,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 11"
+  },
+  {
+   "id": 149010,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 149011,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 149012,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 32"
+  },
+  {
+   "id": 149013,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI 32"
+  },
+  {
+   "id": 149014,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 149015,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 149016,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 15"
+  },
+  {
+   "id": 149017,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 15"
+  },
+  {
+   "id": 149018,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 149019,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 149020,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 3NS"
+  },
+  {
+   "id": 149021,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 3NS"
+  },
+  {
+   "id": 149022,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 4NS"
+  },
+  {
+   "id": 149023,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "SPAN 4NS"
+  },
+  {
+   "id": 149024,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 101"
+  },
+  {
+   "id": 149025,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 101"
+  },
+  {
+   "id": 149026,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 106"
+  },
+  {
+   "id": 149027,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 106"
+  },
+  {
+   "id": 149028,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 112"
+  },
+  {
+   "id": 149029,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 112"
+  },
+  {
+   "id": 149030,
+   "kind": "objective",
+   "college": "Clovis Community College",
+   "course_code": "WTD 115"
+  },
+  {
+   "id": 149031,
+   "kind": "slo",
+   "college": "Clovis Community College",
+   "course_code": "WTD 115"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (148176, 148177, 148178, 148179, 148180, 148181, 148182, 148183, 148184, 148185, 148186, 148187, 148188, 148189, 148190, 148191, 148192, 148193, 148194, 148195, 148196, 148197, 148198, 148199, 148200, 148201, 148202, 148203, 148204, 148205, 148206, 148207, 148208, 148209, 148210, 148211, 148212, 148213, 148214, 148215, 148216, 148217, 148218, 148219, 148220, 148221, 148222, 148223, 148224, 148225, 148226, 148227, 148228, 148229, 148230, 148231, 148232, 148233, 148234, 148235, 148236, 148237, 148238, 148239, 148240, 148241, 148242, 148243, 148244, 148245, 148246, 148247, 148248, 148249, 148250, 148251, 148252, 148253, 148254, 148255, 148256, 148257, 148258, 148259, 148260, 148261, 148262, 148263, 148264, 148265, 148266, 148267, 148268, 148269, 148270, 148271, 148272, 148273, 148274, 148275, 148276, 148277, 148278, 148279, 148280, 148281, 148282, 148283, 148284, 148285, 148286, 148287, 148288, 148289, 148290, 148291, 148292, 148293, 148294, 148295, 148296, 148297, 148298, 148299, 148300, 148301, 148302, 148303, 148304, 148305, 148306, 148307, 148308, 148309, 148310, 148311, 148312, 148313, 148314, 148315, 148316, 148317, 148318, 148319, 148320, 148321, 148322, 148323, 148324, 148325, 148326, 148327, 148328, 148329, 148330, 148331, 148332, 148333, 148334, 148335, 148336, 148337, 148338, 148339, 148340, 148341, 148342, 148343, 148344, 148345, 148346, 148347, 148348, 148349, 148350, 148351, 148352, 148353, 148354, 148355, 148356, 148357, 148358, 148359, 148360, 148361, 148362, 148363, 148364, 148365, 148366, 148367, 148368, 148369, 148370, 148371, 148372, 148373, 148374, 148375, 148376, 148377, 148378, 148379, 148380, 148381, 148382, 148383, 148384, 148385, 148386, 148387, 148388, 148389, 148390, 148391, 148392, 148393, 148394, 148395, 148396, 148397, 148398, 148399, 148400, 148401, 148402, 148403, 148404, 148405, 148406, 148407, 148408, 148409, 148410, 148411, 148412, 148413, 148414, 148415, 148416, 148417, 148418, 148419, 148420, 148421, 148422, 148423, 148424, 148425, 148426, 148427, 148428, 148429, 148430, 148431, 148432, 148433, 148434, 148435, 148436, 148437, 148438, 148439, 148440, 148441, 148442, 148443, 148444, 148445, 148446, 148447, 148448, 148449, 148450, 148451, 148452, 148453, 148454, 148455, 148456, 148457, 148458, 148459, 148460, 148461, 148462, 148463, 148464, 148465, 148466, 148467, 148468, 148469, 148470, 148471, 148472, 148473, 148474, 148475, 148476, 148477, 148478, 148479, 148480, 148481, 148482, 148483, 148484, 148485, 148486, 148487, 148488, 148489, 148490, 148491, 148492, 148493, 148494, 148495, 148496, 148497, 148498, 148499, 148500, 148501, 148502, 148503, 148504, 148505, 148506, 148507, 148508, 148509, 148510, 148511, 148512, 148513, 148514, 148515, 148516, 148517, 148518, 148519, 148520, 148521, 148522, 148523, 148524, 148525, 148526, 148527, 148528, 148529, 148530, 148531, 148532, 148533, 148534, 148535, 148536, 148537, 148538, 148539, 148540, 148541, 148542, 148543, 148544, 148545, 148546, 148547, 148548, 148549, 148550, 148551, 148552, 148553, 148554, 148555, 148556, 148557, 148558, 148559, 148560, 148561, 148562, 148563, 148564, 148565, 148566, 148567, 148568, 148569, 148570, 148571, 148572, 148573, 148574, 148575, 148576, 148577, 148578, 148579, 148580, 148581, 148582, 148583, 148584, 148585, 148586, 148587, 148588, 148589, 148590, 148591, 148592, 148593, 148594, 148595, 148596, 148597, 148598, 148599, 148600, 148601, 148602, 148603, 148604, 148605, 148606, 148607, 148608, 148609, 148610, 148611, 148612, 148613, 148614, 148615, 148616, 148617, 148618, 148619, 148620, 148621, 148622, 148623, 148624, 148625, 148626, 148627, 148628, 148629, 148630, 148631, 148632, 148633, 148634, 148635, 148636, 148637, 148638, 148639, 148640, 148641, 148642, 148643, 148644, 148645, 148646, 148647, 148648, 148649, 148650, 148651, 148652, 148653, 148654, 148655, 148656, 148657, 148658, 148659, 148660, 148661, 148662, 148663, 148664, 148665, 148666, 148667, 148668, 148669, 148670, 148671, 148672, 148673, 148674, 148675, 148676, 148677, 148678, 148679, 148680, 148681, 148682, 148683, 148684, 148685, 148686, 148687, 148688, 148689, 148690, 148691, 148692, 148693, 148694, 148695, 148696, 148697, 148698, 148699, 148700, 148701, 148702, 148703, 148704, 148705, 148706, 148707, 148708, 148709, 148710, 148711, 148712, 148713, 148714, 148715, 148716, 148717, 148718, 148719, 148720, 148721, 148722, 148723, 148724, 148725, 148726, 148727, 148728, 148729, 148730, 148731, 148732, 148733, 148734, 148735, 148736, 148737, 148738, 148739, 148740, 148741, 148742, 148743, 148744, 148745, 148746, 148747, 148748, 148749, 148750, 148751, 148752, 148753, 148754, 148755, 148756, 148757, 148758, 148759, 148760, 148761, 148762, 148763, 148764, 148765, 148766, 148767, 148768, 148769, 148770, 148771, 148772, 148773, 148774, 148775, 148776, 148777, 148778, 148779, 148780, 148781, 148782, 148783, 148784, 148785, 148786, 148787, 148788, 148789, 148790, 148791, 148792, 148793, 148794, 148795, 148796, 148797, 148798, 148799, 148800, 148801, 148802, 148803, 148804, 148805, 148806, 148807, 148808, 148809, 148810, 148811, 148812, 148813, 148814, 148815, 148816, 148817, 148818, 148819, 148820, 148821, 148822, 148823, 148824, 148825, 148826, 148827, 148828, 148829, 148830, 148831, 148832, 148833, 148834, 148835, 148836, 148837, 148838, 148839, 148840, 148841, 148842, 148843, 148844, 148845, 148846, 148847, 148848, 148849, 148850, 148851, 148852, 148853, 148854, 148855, 148856, 148857, 148858, 148859, 148860, 148861, 148862, 148863, 148864, 148865, 148866, 148867, 148868, 148869, 148870, 148871, 148872, 148873, 148874, 148875, 148876, 148877, 148878, 148879, 148880, 148881, 148882, 148883, 148884, 148885, 148886, 148887, 148888, 148889, 148890, 148891, 148892, 148893, 148894, 148895, 148896, 148897, 148898, 148899, 148900, 148901, 148902, 148903, 148904, 148905, 148906, 148907, 148908, 148909, 148910, 148911, 148912, 148913, 148914, 148915, 148916, 148917, 148918, 148919, 148920, 148921, 148922, 148923, 148924, 148925, 148926, 148927, 148928, 148929, 148930, 148931, 148932, 148933, 148934, 148935, 148936, 148937, 148938, 148939, 148940, 148941, 148942, 148943, 148944, 148945, 148946, 148947, 148948, 148949, 148950, 148951, 148952, 148953, 148954, 148955, 148956, 148957, 148958, 148959, 148960, 148961, 148962, 148963, 148964, 148965, 148966, 148967, 148968, 148969, 148970, 148971, 148972, 148973, 148974, 148975, 148976, 148977, 148978, 148979, 148980, 148981, 148982, 148983, 148984, 148985, 148986, 148987, 148988, 148989, 148990, 148991, 148992, 148993, 148994, 148995, 148996, 148997, 148998, 148999, 149000, 149001, 149002, 149003, 149004, 149005, 149006, 149007, 149008, 149009, 149010, 149011, 149012, 149013, 149014, 149015, 149016, 149017, 149018, 149019, 149020, 149021, 149022, 149023, 149024, 149025, 149026, 149027, 149028, 149029, 149030, 149031);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
