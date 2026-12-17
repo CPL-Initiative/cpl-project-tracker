@@ -1,7 +1,7 @@
 ---
 title: "MAP Custom Reports (3 new) / ITPI automation — lane state"
 created: 2026-08-28
-updated: 2026-11-14
+updated: 2026-12-16
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -42,3 +42,55 @@ the first promotion still reads the old totals); (2) COBIx's two notes (S781, `c
 (0 on 2026-12-08 by a live read);
 (3) done: `map-custom-report-load.yml` run 47843732366 succeeded at 14:53Z Dec 7, and COBIx read its load in #4308
 (S781 found it; no hunt row owed).
+
+**LIVE (S821 and S822, Sam's asks of 2026-12-16): the COBI dash's College Activity table and the default by MAP's
+titles.** (1) [#4933](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4933), merged (`college_activity.js`):
+the gold top bar removed, one *Export Excel* word beside *Custom Report* (CSV and JSON gone), every column sorts (Enter
+and Space, `aria-sort`), a sort only sorts and the *No default credit set up* chip has a visible *Clear filter*. Guard
+`tests/college_activity_sort_filters.test.js`. (2) [#4934](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4934),
+merged and applied (supabase-migrate run 49895689511): one nullable jsonb column `default_credit_detail` on
+`map_dash_student_totals_daily`. (3) [#4943](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4943), merged:
+`_default_detail` in `kb/_sync_map_dash_reports.py` fills the column with the set of default rows most of a college's
+students carry (`[{name, units, kind}]`); `college_activity.js` reads *HEAL 100 3u and PE 100 2u*, collapses a repeated
+title, and falls back to units by kind (*3u area, 1u course*, *6u elective*) where MAP holds no title. Guards
+`tests/college_activity_default_credit.test.js`, `tests/map_dash_reports_test.py`. **DECIDED (S821):** the detail is
+the modal per-student set. **State, live read 2026-12-16 21:30Z (load_date 2026-12-16, 118 rows):**
+`default_credit_detail` is null on all 118; the MAP Custom Report load fills it at 04:57 UTC nightly. Default mix:
+course only 15, course plus area or elective 17, area only 45, area plus elective 10, none 31 (27 flagged no default).
+**NEXT:** after the 04:57 UTC load, confirm the cells read as a local course and units (COBIx's follow-up on #4943);
+never dispatch that load at midday (a midday promotion stalled Sierra on 2026-10-29).
+
+**LIVE (S822 and S823, Sam's asks of 2026-12-16): Veteran Sprint goals on College Activity.** #4946 and #4947 merged
+(Goal 2 as course credit for basic training; each college's standing, the dash tables' look).
+[#4952](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4952), merged `5cdd999a`: three-click sort (up, down,
+none), the *no default credit* chip gone, the District column gone (the District filter and the export column stay), a
+default credit dropdown whose first choice is *Course only: Goal 2 met*, an **Applied Rate** column (MAP applied units
+over MAP eligible units; Sam: *"Build applied rate"*), a **Next step** dropdown (*Upload JSTs*, *Create articulations and
+apply credit*, *Transcribe credit*, *On track*, each read at 75%), the title in blue.
+**DECIDED (Sam, 2026-12-16):** Goal 2 is met only by course credit as the default for basic training (*"one of them needs
+to be course only so we know those colleges have satisfied goal 2 entirely"*); Goal 3 is credit actually awarded for the
+credit recommendations on a college's JSTs, uploading JSTs being only step 1 (his words in the S823 vault braindump).
+**DECIDED (Sam, 2026-12-16): one five-star system.** The first three stars are the three Veteran Sprint goals, the current
+star becomes the first, the bar rises as colleges improve, stars four and five come later (*"i want them to feel good
+about where they are now and brag to other colleges about their stars"*). **DECIDED (S823, his to revise):** the Goal 3
+star at 25% of eligible credit transcribed. **IN FLIGHT:**
+[#4957](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4957) (branch `claude/college-activity-goal-stars-s823b`,
+head `3049b98c`), a star per goal and a *Goals met* dropdown; high-risk (`daily-dashboard.yml` runs `college_activity.js`),
+so it needs a Ready line once `test` passes on its head. [#4951](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4951),
+the Veteran Sprint card counting course credit only for Goal 2, waits on tests.
+**APPROVED, NOT BUILT (Sam: *"yes, I like 1 0f 14! and then we can feature the top 10 or so colleges in the state"*):** on
+My College, a line such as *2 stars: one of 14 colleges* with the next star's target, and a top-ten feature (proposed on
+the Veteran Sprint card and the public veteran map). The older *met any one criterion* star shows only when the veteran
+data fails to load; retire it so one star system stands. Unruled session suggestions: star four, credit delivered to
+students who are not veterans; star five, a posted CPL policy, a named contact and current articulations in MAP; show
+only the earnable stars until four and five are defined.
+**FINDING (S823): `map_dash_student_totals_daily` carries an ALL COLLEGES row,** so a plain sum doubles the statewide
+figure; it also carries continuing-education and apprenticeship entries. True Dec 16 statewide: eligible 1,763,291 units,
+applied 280,132 (16%), transcribed 118,709 (42% of applied, 7% of eligible). Eligible units cover all CPL students, not
+veterans only. Credit delivered (transcribed over eligible) leaders: Chaffey 58%, West Los Angeles 51%, Palo Verde 44%,
+Cabrillo 42%, Napa Valley 34%, Merced 33%; 2 colleges at 50% or more, 6 at 25% or more, 11 at 10% or more.
+**NEXT:** (1) the Ready line on #4957, then the five merges (#4950, #4951, #4955, #4956, #4957); (2) build the *one of M*
+line and the top ten, and retire the old star; (3) after the next dashboard run confirm on the live page: Applied Rate,
+Next step, the default credit dropdown, the Goal 2 row; (4) `npm run a11y` on College Activity; (5) the unused
+`CHIP_WORDS` in `kb/_sync_map_dash_reports.py` and the old chip wording in `kb/governance_surface_map.json`; (6) College
+Activity's table takes the new header look once the `.exhibit-table` worker lands.

@@ -13,6 +13,8 @@ the re-point's new titles. This is a **FULL** Rule 9 checkpoint, the second of t
 
 Spend: not available; 2026-12-16T00:05Z to 2026-12-16T05:45Z. (The start time is approximate.)
 
+S819's part of this handoff, its night list and open PRs: [`session_821n_2026-12-16.md`](session_821n_2026-12-16.md).
+
 **Refreshed:** the lint (0, and `--apply`), the lane (1: `cer-procedures`, the pair paragraph rewritten as current
 truth, the old one verbatim in `roadmap_archive_10`), lessons (4: `exhibit_canonicalization_lessons`, *S820*), the
 index (6), this handoff (8), `cpl_memory` (10: five rows written and verified live, receipt
