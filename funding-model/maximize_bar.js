@@ -325,8 +325,7 @@
       // Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done when there is one. on card 1
       // the step 1 is not correct--they don't choose one of the options, they just attest that they meet the commitment."
       say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page." +
-        (m.attested ? " " + who + "'s attestation was received " + esc(usDate(m.attested)) + "." : "") +
-        " The funds show on this page as soon as the college attests.";
+        (m.attested ? " " + who + "'s attestation was received " + esc(usDate(m.attested)) + "." : "");
       // Sam, 2026-12-17: "we only need 1 step for the nc attestation note and we don't need to call it a step, we
       // just instruct them to do the attestation". One instruction, no heading, no numbered list.
       steps = ["Attest for Priority 2 on your row that the college meets the commitment" +

@@ -183,7 +183,7 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
     /daily update \(tomorrow morning\)/.test(nc1) && /Two steps/.test(nc1));
   check("W3e: NC Priority 2 counts the day it is filed: one instruction (no step heading or list), funds right away, no daily-update wait",
     cases.every((c) => /The funds show right away\./.test(c.steps[0]) && !/daily update|tomorrow/.test(c.say + c.steps[0])) &&
-    cases.every((c) => c.ol === 0) && /as soon as the college attests/.test(cases[0].say));
+    cases.every((c) => c.ol === 0));
 }
 {
   const { window } = H.freshDom();
