@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-17T04:11:06Z",
+ "written_at": "2026-12-17T04:53:59Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3439,
+     "n": 4237,
      "of": 6280,
-     "words": "titles carry a review stamp, counting 6 titles MAP carries with no entry yet; 3,193 credentials, 2,795 of 3,615 records stamped",
+     "words": "titles carry a review stamp (1,064 AI-checked, each counted at 0.75), counting 6 titles MAP carries with no entry yet; 3,193 credentials, 2,795 of 3,615 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -143,24 +143,24 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-16T23:07:46Z",
+    "at": "2026-12-17T04:42:23Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6274,
     "backlog": 6,
-    "stamped": 3439,
+    "stamped": 4503,
     "person": 1569,
-    "cohort": 1870,
+    "cohort": 2934,
     "credentials": 3193,
-    "ai_checked": 0,
+    "ai_checked": 1064,
     "ai_checked_weight": 0.75,
-    "credited": 3439,
+    "credited": 4237,
     "confirmed": 1569,
     "records": 3615,
     "records_stamped": 2795,
     "saved_at": "2026-12-16T03:16:30Z",
-    "fold_at": "2026-12-16T23:07:46Z",
+    "fold_at": "2026-12-17T04:42:23Z",
     "map_titles": 5903,
     "unclassified": 6,
     "left_map": 0,
@@ -210,9 +210,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 9229,
+     "n": 9254,
      "of": 15885,
-     "words": "cards the auditor scores 0.85 or better; 6,261 at needs review, 395 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 6,236 at needs review, 395 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -221,7 +221,7 @@
    ],
    "issues": [
     {
-     "n": 4101,
+     "n": 4076,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -263,23 +263,23 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-16T23:28:54+00:00",
+    "at": "2026-12-17T04:50:24+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15885,
-    "ready": 9229,
-    "needs_review": 6261,
+    "ready": 9254,
+    "needs_review": 6236,
     "needs_repair": 395,
     "not_ready": 0,
     "cap": 0.79,
-    "at_90": 4963,
+    "at_90": 4980,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 9229,
-      "at_90": 4963,
+      "at_85": 9254,
+      "at_90": 4980,
       "needs_repair": 395
      },
      "without": {
@@ -287,12 +287,12 @@
       "at_90": 2367,
       "needs_repair": 516
      },
-     "cards_up": 7993,
+     "cards_up": 8031,
      "cards_down": 0,
      "credited": {
-      "person": 1832,
-      "ai_checked": 942,
-      "bulk_confirm": 5521
+      "person": 1839,
+      "ai_checked": 925,
+      "bulk_confirm": 5571
      }
     },
     "kept_not_counted": {
@@ -307,9 +307,9 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 4101,
+     "cards": 4076,
      "disciplines": 135,
-     "batch1": 126,
+     "batch1": 125,
      "batch1_ids": [
       "AGRI M1067",
       "ANTH M1042",
@@ -328,7 +328,6 @@
       "BIOL M1151",
       "BIOL M1178",
       "BIOL M1214",
-      "BIOL M1254",
       "BSOT M1213",
       "BUSI M1019",
       "BUSI M1027",
@@ -439,10 +438,10 @@
       "WELD M1117"
      ],
      "batch1_of": 443,
-     "batch1_below_ready": 139,
+     "batch1_below_ready": 138,
      "batch_source": "kb/reference/remint_batch1_mids.json",
      "lift": 0.21,
-     "lifts_to_ready": 3873,
+     "lifts_to_ready": 3849,
      "pending": 730,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
@@ -458,19 +457,19 @@
       {
        "discipline": "Computer Information Systems",
        "code": "ITIS",
-       "cards": 101,
+       "cards": 97,
        "batch1": 7,
        "pending": 1,
-       "lifts_to_ready": 98,
+       "lifts_to_ready": 94,
        "first": "ITIS M1252"
       },
       {
        "discipline": "Biological Sciences",
        "code": "BIOL",
-       "cards": 96,
-       "batch1": 7,
+       "cards": 92,
+       "batch1": 6,
        "pending": 0,
-       "lifts_to_ready": 92,
+       "lifts_to_ready": 89,
        "first": "BIOL M1178"
       },
       {
@@ -593,10 +592,10 @@
       {
        "discipline": "Emergency Medical Technologies",
        "code": "EMST",
-       "cards": 42,
+       "cards": 41,
        "batch1": 2,
        "pending": 1,
-       "lifts_to_ready": 40,
+       "lifts_to_ready": 39,
        "first": "EMST M1045"
       },
       {
@@ -771,15 +770,6 @@
        "first": "COMM M1034"
       },
       {
-       "discipline": "Chemistry",
-       "code": "CHEM",
-       "cards": 23,
-       "batch1": 1,
-       "pending": 0,
-       "lifts_to_ready": 22,
-       "first": "CHEM M1079"
-      },
-      {
        "discipline": "Chicano Studies",
        "code": "ETHN",
        "cards": 22,
@@ -814,6 +804,15 @@
        "pending": 0,
        "lifts_to_ready": 16,
        "first": "HORT M1036"
+      },
+      {
+       "discipline": "Chemistry",
+       "code": "CHEM",
+       "cards": 15,
+       "batch1": 1,
+       "pending": 0,
+       "lifts_to_ready": 14,
+       "first": "CHEM M1079"
       },
       {
        "discipline": "Culinary Arts/Food Technology",
@@ -872,10 +871,10 @@
       {
        "discipline": "Sign Language, American",
        "code": "SLNA",
-       "cards": 9,
+       "cards": 7,
        "batch1": 1,
        "pending": 0,
-       "lifts_to_ready": 9,
+       "lifts_to_ready": 7,
        "first": "SLNA M1028"
       },
       {
@@ -1023,15 +1022,6 @@
        "first": "OLAD M9044"
       },
       {
-       "discipline": "Agricultural Production",
-       "code": "AGPR",
-       "cards": 23,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 23,
-       "first": "AGPS M1015"
-      },
-      {
        "discipline": "Photography",
        "code": "PHOT",
        "cards": 23,
@@ -1039,6 +1029,15 @@
        "pending": 11,
        "lifts_to_ready": 23,
        "first": "PHOT M1045"
+      },
+      {
+       "discipline": "Agricultural Production",
+       "code": "AGPR",
+       "cards": 22,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 22,
+       "first": "AGPS M1015"
       },
       {
        "discipline": "Auto Body Technology",
@@ -1131,15 +1130,6 @@
        "first": "DRAF M1057"
       },
       {
-       "discipline": "Foreign Languages",
-       "code": "FLNG",
-       "cards": 18,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 18,
-       "first": "SPAN M1026"
-      },
-      {
        "discipline": "Court Reporting",
        "code": "CTRP",
        "cards": 17,
@@ -1228,6 +1218,15 @@
        "pending": 0,
        "lifts_to_ready": 13,
        "first": "HTEC M1069"
+      },
+      {
+       "discipline": "Foreign Languages",
+       "code": "FLNG",
+       "cards": 13,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 13,
+       "first": "SPAN M1026"
       },
       {
        "discipline": "Graphic Arts",
@@ -1721,7 +1720,7 @@
      "blank_description": 537,
      "discipline_title_mismatch": 944,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 4101,
+     "seed_untouched_discipline": 4076,
      "top_discipline_disagreement": 1040,
      "unit_anomaly": 3195
     }
@@ -1756,7 +1755,7 @@
     {
      "n": 491,
      "of": 2344,
-     "words": "wordings resolve to a settled reference; 6,143 of 9,377 articulations",
+     "words": "wordings resolve to a settled reference; 6,153 of 9,427 articulations",
      "open": "#cr-reference/list"
     }
    ],
@@ -1771,13 +1770,6 @@
      "owner": "a curator",
      "carry": "no_procedure",
      "open": "#cr-reference/open"
-    },
-    {
-     "n": 1,
-     "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
-     "owner": "a curator",
-     "carry": "unsure",
-     "open": "#cr-reference/names"
     }
    ],
    "procedures": [
@@ -1795,14 +1787,14 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-16T17:52:54Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
     "groups": 2159,
     "by_rule": 156,
     "rung_5": 1933,
-    "rows": 9377,
+    "rows": 9427,
     "decided": 66,
     "decisions_through": "Nov 19, 2026",
     "live_rows": 0,
@@ -1811,17 +1803,17 @@
     "receipts": 2,
     "wordings": 2344,
     "settled": 491,
-    "settled_rows": 6143,
+    "settled_rows": 6153,
     "rule_wordings": 411,
-    "rule_rows": 4885,
+    "rule_rows": 4893,
     "rule_groups": 226,
     "curator_wordings": 139,
     "curator_only": 80,
     "confirmed": 139,
     "confirmed_settled": 139,
-    "curator_only_rows": 1258,
+    "curator_only_rows": 1260,
     "unsettled": 1853,
-    "unsettled_rows": 3234,
+    "unsettled_rows": 3274,
     "head": {
      "50": {
       "settled": 48,
@@ -1836,16 +1828,16 @@
      "250": {
       "settled": 162,
       "of": 250,
-      "rows": 6510
+      "rows": 6511
      }
     },
     "awaiting_look": 135,
-    "names_to_check": 1,
+    "names_to_check": 0,
     "held_by_screen": 0,
     "named_by_range": 88,
     "named_noncredit": 7,
     "units_differ": 113,
-    "named_official": 296
+    "named_official": 298
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -1921,7 +1913,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-16T23:07:42Z",
+    "at": "2026-12-17T04:42:17Z",
     "every_hours": 24
    },
    "facts": {
@@ -1934,7 +1926,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-16",
+    "scanned_at": "2026-12-17",
     "procedures_on": 6
    },
    "sources": [
@@ -2003,9 +1995,9 @@
    ],
    "pair": [
     {
-     "n": 128556,
+     "n": 130188,
      "of": null,
-     "words": "outcomes read from 72,101 courses at 86 colleges",
+     "words": "outcomes read from 72,529 courses at 87 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2013,8 +2005,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 128556,
-    "courses": 72101,
+    "outcomes": 130188,
+    "courses": 72529,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2027,6 +2019,7 @@
      "chabot",
      "chaffey",
      "city_of_san_francisco",
+     "clovis_community",
      "coastline_community",
      "college_of_alameda",
      "college_of_marin",
@@ -2103,11 +2096,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 163
+    "reads": 165
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-16T07:24:07Z",
+    "at": "2026-12-17T03:30:09Z",
     "every_hours": null
    },
    "sources": [
@@ -2151,7 +2144,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 4101,
+      "n": 4076,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -2184,14 +2177,6 @@
       "words": "titles held for a person",
       "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 1)",
       "open": "#exhibits/held"
-     },
-     {
-      "ref": "cr",
-      "title": "Common CR Reference",
-      "n": 1,
-      "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
-      "owner": "a curator",
-      "open": "#cr-reference/names"
      },
      {
       "ref": "subjects",
@@ -2461,8 +2446,8 @@
     },
     {
      "name": "rung 3",
-     "placed": 45,
-     "untouched": 45,
+     "placed": 43,
+     "untouched": 43,
      "kept": 0,
      "renamed": 0,
      "moved": 0,
@@ -2473,8 +2458,8 @@
     },
     {
      "name": "rung 4",
-     "placed": 42,
-     "untouched": 42,
+     "placed": 44,
+     "untouched": 44,
      "kept": 0,
      "renamed": 0,
      "moved": 0,
@@ -2629,7 +2614,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-16T23:10:18+00:00",
+  "at": "2026-12-17T04:45:00+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
