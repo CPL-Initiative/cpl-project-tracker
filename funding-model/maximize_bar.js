@@ -279,7 +279,10 @@
       steps = ["In MAP, open each credit recommendation marked Needs Action on your students' records and take action on it. " +
           "Credit you apply to a student's CPL Plan counts here the next day.",
         "If the college has not yet set up default credit for basic military training, set it up in MAP.",
-        "If the college has not yet articulated the common credit recommendations its students' JSTs carry, such as first aid and CPR or physical fitness, articulate them."];
+        // Sam, 2026-12-17: "should not just focus on JST recs but all crs. MAP student intake shows a list of the most
+        // common crs that students at the college hold. these are the ones they should consider articulating."
+        "If the college has not yet articulated the credit recommendations its students hold most often, articulate them. " +
+          "MAP's Student Intake lists them, from every source, not only JSTs."];
     } else if (m.milestone === "transcribed") {
       say = pr + " counts the CPL units posted to students' transcripts. MAP shows no transcribed units for " + who + " yet.";
       steps = ["Apply CPL units to students' records in MAP (Priority 1 counts these).",
