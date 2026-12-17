@@ -1,0 +1,17 @@
+item,college,slug,code,band,local_title,common_code,title_generated,carry,action,note
+S1,Los Angeles City College,los_angeles_city,E.S.L.,credit,English as a Second Language,ESOL,true,,insert,keep common ESOL
+S2,Los Angeles Mission College,los_angeles_mission,BIOL,whole,Anatomy,BIOL,true,false,insert,keep common BIOL; BIOL folds onto BIOLOGY (printed Biology) and this title names BIOL alone
+S3,Los Angeles Southwest College,los_angeles_southwest,ENG,credit,"Science, Engineering and Technology",ENGR,true,,insert,not in catalog; keep common ENGR
+S4,Los Angeles Trade-Technical College,los_angeles_trade_technical,DEISLTK,whole,Diesel and Related Technology,DIES,true,,live,the Dec 3 ruling confirmed: common DIES; folds onto DIESLTK
+S5,Los Angeles Trade-Technical College,los_angeles_trade_technical,DIESEL,whole,Diesel and Related Technology,DIES,true,,live,the Dec 3 ruling confirmed: common DIES; folds onto DIESLTK
+S6,Los Angeles Trade-Technical College,los_angeles_trade_technical,HLTHHOC,whole,Health Occupations,HTEC,true,,live,the Dec 3 ruling confirmed: common HTEC; folds onto HLTHOCC
+S7,West Los Angeles College,west_los_angeles,AVIATEK,credit,Aviation Technology,AVIA,true,,insert,keep common AVIA
+S8,West Los Angeles College,west_los_angeles,THEATER,credit,Theater,THTR,true,,insert,keep common THTR
+S9,Allan Hancock College,allan_hancock,GEOGR,credit,Geography,GEOG,true,,add_title,not in catalog; keep common GEOG; folds onto GEOG
+S10,Allan Hancock College,allan_hancock,HUMAN,credit,Human Services,COUN,true,,add_title,not in catalog; the Dec 3 ruling's common COUN; folds onto HUSV
+S11,College of Marin,college_of_marin,H ED,credit,Health Education,ATTR,true,,add_title,not in catalog; keep common ATTR as saved Dec 3
+S12,Cypress College,cypress,AC/R,credit,Air Conditioning and Refrigeration,HVAC,true,,insert,not in catalog; keep common HVAC
+S13,Cypress College,cypress,ACR,credit,Automotive Collision Repair,AUTB,true,,insert,not in catalog; keep common AUTB
+S14,Glendale Community College,glendale_community,AD ST,credit,Addiction Studies,COUN,true,,live,the Dec 3 ruling confirmed: common COUN; folds onto ADST
+S15,Glendale Community College,glendale_community,CS/IS,credit,Computer Science and Information Systems,ITIS,true,false,insert,not in catalog; keep common ITIS; CS/IS folds onto CSIS and this save names CS/IS alone
+S16,Glendale Community College,glendale_community,POL S,credit,Political Science,POLS,true,false,insert,not in catalog; keep common POLS; POL S folds onto POLS and this save names POL S alone

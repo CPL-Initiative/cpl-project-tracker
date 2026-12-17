@@ -636,7 +636,9 @@ def compute_plan(inp, today):
         band = band_of(c["credit"])
         conf = None
         ruling = None
-        pd = decision_of(c) if kind is None else None   # a shell title never takes a decision
+        # A shell title never takes a decision. Ruling D2 of 2026-12-16 keeps every shell-title course held (they are
+        # college- and trade-specific, as Santiago Canyon's AME 021 "Period 1"): tests/subjects_dec16_rulings_test.py.
+        pd = decision_of(c) if kind is None else None
         if kind in RULED_BY_KIND:
             rk = RULED_BY_KIND[kind]
             if not re.match(rk["bare"], seed.ntitle(c["title"])):
