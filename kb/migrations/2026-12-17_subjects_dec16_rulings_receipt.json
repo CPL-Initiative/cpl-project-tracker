@@ -1,0 +1,212 @@
+{
+  "_what": "Receipt for kb/migrations/2026-12-17_subjects_dec16_rulings.sql: the Commons Subjects rulings of 2026-12-16. 70 kb_curation writes, one each: 3 guarded title UPDATEs, 9 subject_decision INSERTs and 58 statewide filings under one cohort; 68 D1 disagreements held; D2 writes nothing.",
+  "migration": "kb/migrations/2026-12-17_subjects_dec16_rulings.sql",
+  "rollback": "kb/migrations/2026-12-17_subjects_dec16_rulings_rollback.sql",
+  "filer": "kb/_file_subjects_dec16_rulings.py",
+  "source_csvs": [
+    "kb/reference/subjects_rulings_2026-12-16.csv",
+    "kb/reference/subjects_d1_peer_votes_2026-12-16.csv"
+  ],
+  "source_note": "docs/notes/subjects-rulings-2026-12-16.md",
+  "table": "public.kb_curation",
+  "cohort_reviewer_email": "subjects-dec16@bot",
+  "decided_at": "2026-12-16",
+  "status": "not applied",
+  "declared_rows": "-- declared-rows: public.kb_curation 70 (exact: one write per row)",
+  "rows_md5": "ab2e4fb6a24075547202d0446c2f8212",
+  "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
+  "s_rulings": {
+    "insert": [
+      {
+        "item": "S1",
+        "key": "SUBJ:los_angeles_city|E.S.L.|credit",
+        "local_title": "English as a Second Language",
+        "common_code": "ESOL",
+        "carry": true,
+        "folds_to": null
+      },
+      {
+        "item": "S2",
+        "key": "SUBJ:los_angeles_mission|BIOL|whole",
+        "local_title": "Anatomy",
+        "common_code": "BIOL",
+        "carry": false,
+        "folds_to": "BIOLOGY"
+      },
+      {
+        "item": "S3",
+        "key": "SUBJ:los_angeles_southwest|ENG|credit",
+        "local_title": "Science, Engineering and Technology",
+        "common_code": "ENGR",
+        "carry": true,
+        "folds_to": null
+      },
+      {
+        "item": "S7",
+        "key": "SUBJ:west_los_angeles|AVIATEK|credit",
+        "local_title": "Aviation Technology",
+        "common_code": "AVIA",
+        "carry": true,
+        "folds_to": null
+      },
+      {
+        "item": "S8",
+        "key": "SUBJ:west_los_angeles|THEATER|credit",
+        "local_title": "Theater",
+        "common_code": "THTR",
+        "carry": true,
+        "folds_to": null
+      },
+      {
+        "item": "S12",
+        "key": "SUBJ:cypress|AC/R|credit",
+        "local_title": "Air Conditioning and Refrigeration",
+        "common_code": "HVAC",
+        "carry": true,
+        "folds_to": null
+      },
+      {
+        "item": "S13",
+        "key": "SUBJ:cypress|ACR|credit",
+        "local_title": "Automotive Collision Repair",
+        "common_code": "AUTB",
+        "carry": true,
+        "folds_to": null
+      },
+      {
+        "item": "S15",
+        "key": "SUBJ:glendale_community|CS/IS|credit",
+        "local_title": "Computer Science and Information Systems",
+        "common_code": "ITIS",
+        "carry": false,
+        "folds_to": "CSIS"
+      },
+      {
+        "item": "S16",
+        "key": "SUBJ:glendale_community|POL S|credit",
+        "local_title": "Political Science",
+        "common_code": "POLS",
+        "carry": false,
+        "folds_to": "POLS"
+      }
+    ],
+    "add_title": [
+      {
+        "item": "S9",
+        "key": "SUBJ:allan_hancock|GEOGR|credit",
+        "local_title": "Geography",
+        "before": {
+          "common_code": "GEOG",
+          "local_title": null
+        },
+        "folds_to": "GEOG"
+      },
+      {
+        "item": "S10",
+        "key": "SUBJ:allan_hancock|HUMAN|credit",
+        "local_title": "Human Services",
+        "before": {
+          "common_code": "COUN",
+          "local_title": null
+        },
+        "folds_to": "HUSV"
+      },
+      {
+        "item": "S11",
+        "key": "SUBJ:college_of_marin|H ED|credit",
+        "local_title": "Health Education",
+        "before": {
+          "common_code": "ATTR",
+          "local_title": null
+        },
+        "folds_to": null
+      }
+    ],
+    "live": [
+      {
+        "item": "S4",
+        "key": "SUBJ:los_angeles_trade_technical|DEISLTK|whole",
+        "local_title": "Diesel and Related Technology",
+        "common_code": "DIES",
+        "folds_to": "DIESLTK"
+      },
+      {
+        "item": "S5",
+        "key": "SUBJ:los_angeles_trade_technical|DIESEL|whole",
+        "local_title": "Diesel and Related Technology",
+        "common_code": "DIES",
+        "folds_to": "DIESLTK"
+      },
+      {
+        "item": "S6",
+        "key": "SUBJ:los_angeles_trade_technical|HLTHHOC|whole",
+        "local_title": "Health Occupations",
+        "common_code": "HTEC",
+        "folds_to": "HLTHOCC"
+      },
+      {
+        "item": "S14",
+        "key": "SUBJ:glendale_community|AD ST|credit",
+        "local_title": "Addiction Studies",
+        "common_code": "COUN",
+        "folds_to": "ADST"
+      }
+    ]
+  },
+  "d1": {
+    "rule": "a code no person filed whose peers agree (3 or more votes, 75% or more on one common code); filed where the recommender's call is that code, held where it is another",
+    "read_from": "kb/status/statewide_subject_codes.json as committed when kb/reference/subjects_d1_peer_votes_2026-12-16.csv was frozen",
+    "filed": 58,
+    "filed_courses": 788,
+    "agreed": 59,
+    "held": 68,
+    "held_by_class": {
+      "confirm": 1,
+      "draft_differs": 2,
+      "noncredit": 51,
+      "peers": 14
+    },
+    "held_by_record_check": [
+      {
+        "code": "NDT",
+        "why": "its courses are neurodiagnostic (Basic Electroencephalography, at Orange Coast and Sacramento City), not Dental Technology; held for a person"
+      }
+    ],
+    "filed_by_common": {
+      "AGPR": 1,
+      "BIOL": 2,
+      "BSKL": 1,
+      "BUSI": 1,
+      "CHEM": 2,
+      "CNST": 1,
+      "COMP": 1,
+      "COSM": 1,
+      "ELET": 1,
+      "EMST": 1,
+      "ESOL": 1,
+      "ETHN": 1,
+      "FASH": 1,
+      "FDNT": 1,
+      "FLNG": 7,
+      "GEOL": 3,
+      "HEIT": 1,
+      "HORT": 1,
+      "HUMA": 1,
+      "ITIS": 2,
+      "LIBR": 1,
+      "LSKL": 2,
+      "NRSR": 1,
+      "PEDS": 2,
+      "PHMT": 1,
+      "PHOT": 1,
+      "PHYS": 2,
+      "SLNA": 1,
+      "WEXP": 16
+    }
+  },
+  "d2": "The 1,337 shell-title courses stay held: kb/_pile_mint_dryrun.py gives a shell title no decision, and tests/subjects_dec16_rulings_test.py applies these rows to the committed read and checks the held shell-title count and Santiago Canyon AME 021 Period 1.",
+  "before_value": "The three titled saves are the Dec 3 cohort's rows (subjects-s771@bot): common_code as listed, no local_title (read live on 2026-12-17 and in kb/status/subject_decisions.json). The runner's backup table holds each byte for byte.",
+  "apply_how": "From main, after the PR merges on a green test and COBIx's No blockers, through kb/migrations/.apply (supabase-migrate.yml), which this PR points at the file.",
+  "undo_all": "kb/migrations/2026-12-17_subjects_dec16_rulings_rollback.sql: strips the added title keys from the three titled saves and deletes the cohort's inserts; read live first and hold out any row changed since the apply.",
+  "proof": "the read-back select at the end of kb/migrations/2026-12-17_subjects_dec16_rulings.sql; then the Subjects sync (kb/_sync_subject_decisions.py) carries the rows into kb/status/subject_decisions.json."
+}
