@@ -212,7 +212,13 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
   const t = T._ncTransTally();
   check("6i: a confirmed A and a confirmed D count; rejected and removed do not",
     t.n === 2 && t.names.length === 2 && t.names[0] === "Merritt" && /San Antonio/.test(t.names[1]));
-  check("7a: no dollar moves with commitments on file (the measure is the nightly build's, never the page's)", demo() === before);
+  // Sam, 2026-12-17: "can you count the nc attestation on the day it's filed?" (replaces 7a's nightly-only rule).
+  const after = T._ncPrios("Mt San Antonio", "1");
+  check("7a: a counting commitment earns Priority 2 on the page the day it is filed, before the nightly build",
+    demo() !== before && Number(after[1].earned) > 0 && Number(after[0].earned) === Number(before.split(",")[0]));
+  T._setElig({ coordOk: true, ncAttestOk: true, ncAttest: {}, ncLead: { Laney: true }, ncTransOk: true, ncTrans: [] });
+  T.render();
+  check("7b: without a counting commitment, Priority 2 earns nothing", demo() === before);
 }
 
 // ── 8. today's published config measures nc_course: the page renders as it did before (Sam, 2026-12-10, #4552) ──

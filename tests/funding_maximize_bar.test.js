@@ -13,6 +13,8 @@
 //       Exam awards; every panel introduces Office Hours with "The easiest step:", larger and bold, with "The CPL Team
 //       can do most of the work for you:)" below; applied credit's definition sits in parentheses, not after a colon;
 //       and the page carries a bold note near the top that it updates every 24 hours.
+//   W3f (Sam, 2026-12-17) the noncredit attestation note's How to meet it closes it and opens Priority 2's How to meet it.
+//   W3e (Sam, 2026-12-17) NC Priority 2 counts the day it is filed: one instruction, no step heading or list, funds right away.
 //   W3d (Sam, 2026-12-17) the noncredit cards drop the separate check-back step and say "(tomorrow morning)".
 //   W3  NC Priority 2's $0 panel (Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done
 //       when there is one"): one wording whether or not an attestation is on file, step 1 attests that the college
@@ -161,11 +163,12 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
     const { JSDOM: J } = require("jsdom");
     const div = new J("<div></div>").window.document.querySelector("div");
     div.innerHTML = M._whyHtml(Object.assign({}, base, d ? { attested: d } : {}));
-    return { d, say: div.querySelector("p").textContent, steps: Array.from(div.querySelectorAll("ol li")).map((li) => li.textContent) };
+    return { d, say: div.querySelector("p").textContent, steps: Array.from(div.querySelectorAll("p.mbar-do")).map((x) => x.textContent),
+      ol: div.querySelectorAll("ol, h3").length };
   });
   const stem = (t) => t.replace(/ Butte's attestation was received [\d-]+\./, "").replace(/ \(done [\d-]+\)/, "");
   check("W3a: the same explanation and steps in every case, but for the date",
-    cases.every((c) => stem(c.say) === stem(cases[0].say) && c.steps.length === 2 &&
+    cases.every((c) => stem(c.say) === stem(cases[0].say) && c.steps.length === 1 &&
       c.steps.every((t, i) => stem(t) === stem(cases[0].steps[i]))));
   check("W3b: step 1 attests that the college meets the commitment, and never asks it to choose one",
     /^Attest for Priority 2 on your row that the college meets the commitment/.test(cases[0].steps[0]) &&
@@ -175,10 +178,12 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
     /\(done 12-17-2026\)/.test(cases[1].steps[0]) && /received 12-10-2026/.test(cases[2].say) &&
     /\(done 12-10-2026\)/.test(cases[2].steps[0]));
   const nc1 = M._whyHtml({ milestone: "exhibit", college: "Butte", prioLabel: "Priority 1 (NC)" });
-  check("W3d: neither noncredit card repeats Check back the next day; each names the daily update (tomorrow morning)",
+  check("W3d: neither noncredit card repeats Check back the next day; NC Priority 1 names the daily update (tomorrow morning)",
     !/Check back the next day/.test(nc1 + cases.map((c) => c.steps.join(" ")).join(" ")) &&
-    /daily update \(tomorrow morning\)/.test(nc1) && /daily update \(tomorrow morning\)/.test(cases[0].steps[1]) &&
-    /Two steps/.test(nc1));
+    /daily update \(tomorrow morning\)/.test(nc1) && /Two steps/.test(nc1));
+  check("W3e: NC Priority 2 counts the day it is filed: one instruction (no step heading or list), funds right away, no daily-update wait",
+    cases.every((c) => /The funds show right away\./.test(c.steps[0]) && !/daily update|tomorrow/.test(c.say + c.steps[0])) &&
+    cases.every((c) => c.ol === 0) && /as soon as the college attests/.test(cases[0].say));
 }
 {
   const { window } = H.freshDom();
@@ -189,4 +194,21 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   check("M1b: the COBI tab's detail rows carry no such link", doc.querySelectorAll(".cf-maxbtn").length === 0);
 }
 
+{
+  // W3f (Sam, 2026-12-17): "add a link in the note to close the nc attestation note and open the How to meet it note".
+  const { w, doc, T, M } = page();
+  const real = T.maximizeInfo;
+  T.maximizeInfo = (k) => Object.assign({}, real.call(T, k) || {}, { milestone: "transition", college: "Butte",
+    label: "Priority 2 (NC)", prioLabel: "Priority 2 (NC)", asOf: "2026-12-17" });
+  let asked = null;
+  T.howToOpen = (kind, college) => { asked = kind + "|" + college; return true; };
+  const why = doc.createElement("button");
+  why.setAttribute("data-max-why", "1"); why.setAttribute("data-max-key", "zz");
+  doc.body.appendChild(why);
+  M.open("zz", why);
+  const link = doc.querySelector(".mbar-body button.mbar-tohow");
+  click(w, link);
+  check("W3f: the noncredit attestation note's How to meet it closes the note and opens Priority 2's How to meet it",
+    !!link && link.textContent === "How to meet it" && !M.isOpen() && asked === "nc_p2|Butte");
+}
 finish();

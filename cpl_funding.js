@@ -12926,6 +12926,14 @@
     var toActual = function (v) {
       return meas.unit === "units" ? unitsToCplFtes(c ? baseCollege(c.college) || c : null, v) : v;
     };
+    // NONCREDIT PRIORITY 2 COUNTS THE DAY IT IS FILED (Sam, 2026-12-17: "can you count the nc attestation on the
+    // day it's filed?"). The page reads the commitments and the p2 attestations live; one that counts
+    // (ncTransReported, the builder's rule) earns here at once, before the overnight build carries it. The build
+    // then agrees, so this only ever raises a 0 to the 1 the build will publish.
+    if (meas.src === NC_TRANS_SRC && c && ncTransFeedsOk() && ncTransReported(c.college) &&
+        !(rec && Number(rec[meas.src]) >= 1)) {
+      return { f: Math.min(1, 1 / target), status: "earned", actual: 1, raw: 1, target: target, meas: meas, sameDay: true };
+    }
     if (!rec || rec[meas.src] == null) {
       // Feed published, no value for this college: it has posted nothing → $0
       // earned (this is the incentive). A privacy mask (a count under the

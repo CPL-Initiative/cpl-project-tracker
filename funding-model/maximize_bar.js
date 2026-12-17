@@ -88,11 +88,14 @@
       ".mbar-note{color:var(--text-muted)}",
       ".mbar-links{display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin-top:22px}",
       ".mbar-help{flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px}",
-      ".mbar-help-lead{font-weight:700}",
+      ".mbar-help-lead{font-weight:700}.mbar-do{font-weight:700}",
       ".mbar-help-link{font-size:1.25em; font-weight:700}",
       ".mbar-help-note{flex:1 0 100%}",
       ".mbar-sierra{display:inline-flex; align-items:center; gap:6px; font:inherit; color:var(--cobalt); background:none; border:0;",
       "  padding:0 2px; min-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}",
+      ".mbar-tohow{font:inherit; color:var(--cobalt); background:none; border:0; padding:0 2px; min-height:24px;",
+      "  text-decoration:underline; text-underline-offset:3px; cursor:pointer}",
+      ".mbar-tohow:focus-visible{outline:3px solid var(--focus-ring); outline-offset:-2px}",
       ".mbar-sierra svg{flex:none; width:40px; height:12px; overflow:visible}",
       ".mbar-grip:focus-visible, .mbar-close:focus-visible, .mbar-links a:focus-visible, .mbar-sierra:focus-visible{outline:3px solid var(--focus-ring); outline-offset:-2px}",
       "body.mbar-on{padding-right:var(--mbar-w, 0px)}",
@@ -190,6 +193,14 @@
     panel.querySelector(".mbar-close").addEventListener("click", close);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Esc") close(); });
     body.addEventListener("click", function (e) {
+      // Sam, 2026-12-17: "add a link in the note to close the nc attestation note and open the How to meet it note".
+      var th = e.target && e.target.closest ? e.target.closest(".mbar-tohow") : null;
+      if (th && curInfo) {
+        var T2 = window.CPL_FUNDING_TAB, col = curInfo.college, back = opener;
+        close();
+        if (T2 && typeof T2.howToOpen === "function") T2.howToOpen("nc_p2", col, { surface: "funding", opener: back });
+        return;
+      }
       var sb = e.target && e.target.closest ? e.target.closest(".mbar-sierra") : null;
       if (sb && curInfo) {
         var q = "What can " + curInfo.college + " do to raise its CPL outcomes for " +
@@ -315,17 +326,22 @@
       // the step 1 is not correct--they don't choose one of the options, they just attest that they meet the commitment."
       say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page." +
         (m.attested ? " " + who + "'s attestation was received " + esc(usDate(m.attested)) + "." : "") +
-        " The funds show after this page's next daily update (tomorrow morning).";
+        " The funds show on this page as soon as the college attests.";
+      // Sam, 2026-12-17: "we only need 1 step for the nc attestation note and we don't need to call it a step, we
+      // just instruct them to do the attestation". One instruction, no heading, no numbered list.
       steps = ["Attest for Priority 2 on your row that the college meets the commitment" +
-          (m.attested ? " (done " + usDate(m.attested) + ")." : "."),
-        "Wait for the next daily update (tomorrow morning), which adds the funds."];
+          (m.attested ? " (done " + usDate(m.attested) + ")" : "") + ". The funds show right away."];
     } else {
       say = pr + " counts " + esc(m.counts || m.measure || "an outcome recorded in MAP") + ". MAP shows none for " + who + " yet.";
       steps = ["Read How to maximize funding for this priority's strategies.", "Record the outcome in MAP.", next];
     }
     var out = ["<p>" + say + "</p>"];
     if (m.gated) out.push('<p class="mbar-note">' + who + " also has minimum conditions to meet before its funds count.</p>");
-    out.push("<h3>" + (["One step", "Two steps", "Three steps", "Four steps", "Five steps"][steps.length - 1] || "Steps") + "</h3><ol>" + steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
+    if (m.milestone === "transition") {
+      out.push('<p class="mbar-do">' + esc(steps[0]) + "</p>");
+      out.push('<p><button type="button" class="mbar-tohow" aria-haspopup="dialog">How to meet it</button></p>');
+    }
+    else out.push("<h3>" + (["One step", "Two steps", "Three steps", "Four steps", "Five steps"][steps.length - 1] || "Steps") + "</h3><ol>" + steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
     out.push('<div class="mbar-links">' + helpHtml() + "</div>");
     return out.join("");
   }
