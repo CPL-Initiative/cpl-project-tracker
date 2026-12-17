@@ -129,7 +129,7 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   const steps = Array.from(bar.querySelectorAll("ol li")).map((li) => li.textContent);
   check("W2c: three steps: act on each Needs Action credit recommendation, then two that open If the college has not yet (" + steps.length + ")",
     steps.length === 3 && /marked Needs Action/.test(steps[0]) && /^If the college has not yet/.test(steps[1]) && /^If the college has not yet/.test(steps[2]) &&
-    /Student Intake/.test(steps[2]) && !/first aid|JSTs carry/.test(steps[2]));
+    /Student Intake/.test(steps[2]) && /consider articulating them/.test(steps[2]) && !/first aid|JSTs carry/.test(steps[2]));
   bar.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 }
 {
