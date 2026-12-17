@@ -46,7 +46,7 @@ got = rec(FRAME + "3 semester hours in fire behavior and combustion")
 check(got == FRAME + "3 semester hours in Fire Behavior and Combustion", "D4: ACE's frame is kept exactly: " + got)
 check(got.startswith(FRAME), "D4: the frame keeps its lowercase words: " + got)
 got = rec("3 semester hours in fire behavior, 2 semester hours in first aid")
-check("2 semester hours in First Aid" in got, "D4: a second unit lead stays lowercase: " + got)
+check(got.endswith("2 semester hours in first aid"), "D4: a second unit lead and its topic stay as written: " + got)
 
 # Acronyms and roman numerals stay (or come back) uppercase; a capital already written is never lowered.
 check(rec("3 semester hours in ac/dc circuits and emt procedures (osha)")

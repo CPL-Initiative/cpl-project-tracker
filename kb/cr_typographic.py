@@ -110,25 +110,52 @@ _LEAD = re.compile(
     r"(?:hours?|units?|credits?)\s+(?:in|of)\s+)", re.I)
 
 
+# Any other lead the workbook reads ("credit in", "1 hour for", "0-6 hours may be granted in"): kept as written, and
+# the topic after its "in" or "for" title-cased (PRE_RE in ace_cr_rules.py).
+_REC_PRE = re.compile(
+    r"^(?P<pre>(?:additional\s+)?(?:credit|hours?)\b.*?"
+    r"|(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:-|\u2013|\u2014|to|or)\s*(?:\d+(?:\.\d+)?|\.\d+))?\s+(?:hours?|units?|semesters?|credits?)\b.*?)"
+    r"\s(?P<kw>in|for)\s+(?P<rest>\S.*)$", re.I)
+
+
 def _rec_word(w: str, first: bool) -> str:
-    out = []
-    for j, part in enumerate(w.split("/")):
-        pre, core, post = re.match(r"^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$", part).groups()
-        if core and core == core.lower():
-            if core in REC_ACRONYMS or _ROMAN.match(core):
-                core = core.upper()
-            elif re.match(r"[a-z]", core) and (first and j == 0 or core not in SMALL):
-                core = core[:1].upper() + core[1:]
-        out.append(pre + core + post)
-    return "/".join(out)
+    """Each part of a hyphenated or slashed word is capitalized, a small word too ("Black-And-White"); a part after
+    a number stays as written ("24-week"); a word that already carries a capital stays as written."""
+    pre, core, post = re.match(r"^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$", w).groups()
+    parts = re.split(r"([-/\u2013])", core)
+    for k in range(0, len(parts), 2):
+        p = parts[k]
+        if not p or p != p.lower() or any(ch.isdigit() for ch in p):
+            continue
+        if k and any(ch.isdigit() for ch in parts[0]):
+            continue
+        if p in REC_ACRONYMS or _ROMAN.match(p):
+            parts[k] = p.upper()
+        elif p[:1].isalpha() and (first and k == 0 or len(parts) > 1 or p not in SMALL):
+            parts[k] = p[:1].upper() + p[1:]
+    return pre + "".join(parts) + post
+
+
+# Where a qualifier starts ("for completion of ...", "if served as ..."): it stays as written and only the subject
+# before it is title-cased, as in the Review workbook's `Case & spacing` sheet (TAIL_RE in COBIx's ace_cr_rules.py).
+_REC_TAIL = re.compile(
+    r"\s(?:on the basis of\b|additional credit\b|[Ii]f\b|[Ww]hen\b|to include\b|as follows\b|may be\b|A combined total\b"
+    r"|\d+(?:\.\d+)? semester hours\b"
+    r"|[Ff]or (?:those|completion|students|all|new|managers?|Army|Navy|Air|Marine|professional|dental|hospital|health|an?"
+    r"|persons|personnel)\b)")
 
 
 def _rec_title(topic: str) -> str:
-    return " ".join(_rec_word(w, i == 0) for i, w in enumerate(topic.split(" ")))
+    m = _REC_TAIL.search(topic)
+    subject, tail = (topic[:m.start()], topic[m.start():]) if m else (topic, "")
+    return " ".join(_rec_word(w, i == 0) for i, w in enumerate(subject.split(" "))) + tail
 
 
 def _rec_topics(text: str, opens_with_topic: bool) -> str:
-    """Title-case each topic in `text`; a further unit lead inside it ("..., 2 semester hours in ...") stays as is."""
+    """Title-case the topic after each lead. A line that opens with its topic title-cases only that subject; a
+    further lead inside it ("..., 2 semester hours in ...") and its topic stay as written, as in the workbook."""
+    if opens_with_topic:
+        return _rec_title(text)
     parts = _LEAD.split(text)
     return "".join(p if i % 2 or (i == 0 and not opens_with_topic) else _rec_title(p)
                    for i, p in enumerate(parts))
@@ -148,7 +175,8 @@ def recommended_wording(text: str) -> str:
     p = _pre(s)
     m = _HEAD.match(p)
     if not m:
-        return p
+        w = _REC_PRE.match(p)
+        return f"{w.group('pre')} {w.group('kw')} {_rec_topics(w.group('rest'), True)}" if w else p
     c = clean_rec(p)
     return c[:_HEAD.match(c).start("topic")] + _rec_topics(m.group("topic"), True)
 

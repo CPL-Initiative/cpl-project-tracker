@@ -787,17 +787,26 @@
   var CR_FRAME = /(\bin the [^,;]*?\bcategory\b,?\s*)/i;
   var CR_LEAD = /(\b\d+(?:\.\d+)?(?:\s*(?:-|–|to|or)\s*\d+(?:\.\d+)?)?\s+(?:(?:semester|quarter)\s+)?(?:hours?|units?|credits?)\s+(?:in|of)\s+)/i;
   function crRecWord(w, first) {
-    return w.split("/").map(function (part, j) {
-      var m = /^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/.exec(part), core = m[2];
-      if (core && core === core.toLowerCase()) {
-        if (CR_ACRONYMS[core] || CR_ROMAN.test(core)) core = core.toUpperCase();
-        else if (/^[a-z]/.test(core) && ((first && j === 0) || !CR_SMALL[core])) core = core.charAt(0).toUpperCase() + core.slice(1);
-      }
-      return m[1] + core + m[3];
-    }).join("/");
+    var m = /^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/.exec(w), parts = m[2].split(/([-/\u2013])/);
+    for (var k = 0; k < parts.length; k += 2) {
+      var p = parts[k];
+      if (!p || p !== p.toLowerCase() || /\d/.test(p)) continue;
+      if (k && /\d/.test(parts[0])) continue;
+      if (CR_ACRONYMS[p] || CR_ROMAN.test(p)) parts[k] = p.toUpperCase();
+      else if (/^[a-z]/.test(p) && ((first && k === 0) || parts.length > 1 || !CR_SMALL[p])) parts[k] = p.charAt(0).toUpperCase() + p.slice(1);
+    }
+    return m[1] + parts.join("") + m[3];
   }
-  function crRecTitle(topic) { return topic.split(" ").map(function (w, i) { return crRecWord(w, i === 0); }).join(" "); }
+  // Where a qualifier starts: it stays as written and only the subject before it is title-cased (_REC_TAIL).
+  var CR_REC_TAIL = /\s(?:on the basis of\b|additional credit\b|[Ii]f\b|[Ww]hen\b|to include\b|as follows\b|may be\b|A combined total\b|\d+(?:\.\d+)? semester hours\b|[Ff]or (?:those|completion|students|all|new|managers?|Army|Navy|Air|Marine|professional|dental|hospital|health|an?|persons|personnel)\b)/;
+  // Any other lead the workbook reads ("credit in", "1 hour for"): kept as written, the topic after it title-cased.
+  var CR_REC_PRE = /^((?:additional\s+)?(?:credit|hours?)\b.*?|(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:-|\u2013|\u2014|to|or)\s*(?:\d+(?:\.\d+)?|\.\d+))?\s+(?:hours?|units?|semesters?|credits?)\b.*?)\s(in|for)\s+(\S.*)$/i;
+  function crRecTitle(topic) {
+    var m = CR_REC_TAIL.exec(topic), subject = m ? topic.slice(0, m.index) : topic, tail = m ? topic.slice(m.index) : "";
+    return subject.split(" ").map(function (w, i) { return crRecWord(w, i === 0); }).join(" ") + tail;
+  }
   function crRecTopics(text, opensWithTopic) {
+    if (opensWithTopic) return crRecTitle(text);
     return text.split(CR_LEAD).map(function (p, i) { return i % 2 || (i === 0 && !opensWithTopic) ? p : crRecTitle(p); }).join("");
   }
   function crRecommended(text) {
@@ -809,7 +818,10 @@
       return crSquash(s.replace(/\s*&\s*/g, " and ")).split(CR_FRAME).map(function (p, i) { return i % 2 ? p : crRecTopics(p, false); }).join("");
     }
     var p = crPre(s), m = CR_HEAD.exec(p);
-    if (!m) return p;
+    if (!m) {
+      var w = CR_REC_PRE.exec(p);
+      return w ? w[1] + " " + w[2] + " " + crRecTopics(w[3], true) : p;
+    }
     var c = crClean(p), mc = CR_HEAD.exec(c);
     return c.slice(0, c.length - mc[7].length) + crRecTopics(m[7], true);
   }
