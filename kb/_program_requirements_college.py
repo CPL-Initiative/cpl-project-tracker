@@ -6516,6 +6516,24 @@ def site_award_only(line: str, rx: re.Pattern) -> bool:
     return set(re.findall(r"[a-z]+", rest.lower())) <= SITE_AWARD_REST | {"certificate", "achievement"}
 
 
+# Fresno City heads a renamed program with both names: "Child Development - Formerly Associate Teacher, Certificate of
+# Achievement - Major #5618", and the state lists some under the new name (13639 Child Development) and some under
+# the old (21216 Networking/Computer Technician, headed "Network Security/Computer Technician - Formerly
+# Networking/Computer Technician, ..."). Rule A read the old name as another program's words and refused all five
+# pins (capture 50018948582; read 50026277167 priced none: "no text in the capture"). The heading is read twice more,
+# once under each name with the rest of the line (the award) kept; rule A still decides each reading.
+FORMERLY_HEAD = re.compile(r"^(?P<new>.+?)\s*(?:[-–]\s*|\(\s*)formerly\s+(?P<old>[^,()]+?)\s*\)?(?P<rest>,.*|)$", re.I)
+
+
+def formerly_heads(head: str) -> list[str]:
+    """The two readings of a heading that prints a program's new name and its old one after "Formerly": the new
+    name with the rest of the line, then the old name with it. Empty when the heading prints no such clause."""
+    m = FORMERLY_HEAD.match((head or "").strip())
+    if not m or not m.group("new").strip() or not m.group("old").strip():
+        return []
+    return [m.group("new").strip() + m.group("rest"), m.group("old").strip() + m.group("rest")]
+
+
 def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     """(whether the page's own heading prints the program's title with its award, the heading tested). The heading
     is the page's h1 as the capture holds it, which drop_banner_h1() blanks where the catalog prints one banner on
@@ -6536,7 +6554,8 @@ def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
         # had handed it). The page's heading is its h1 alone; a blank h1 names nothing.
         title0 = ""
     heads = [x for x in ((h1 or "").strip(), title0) if x]
-    named = any(RC.heading_line([x], program.get("title"), program.get("award")) >= 0 for x in heads)
+    named = any(RC.heading_line([x], program.get("title"), program.get("award")) >= 0
+                for x in heads + [v for h in heads for v in formerly_heads(h)])
     if not named:
         # A heading that prints the title alone, its award on the line under it (S721).
         for x in heads:
@@ -7085,6 +7104,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                   % (college, len(programs), report["with_closed_list"], len(urls), delay / 1000), flush=True)
         # A page's own program pages beneath it are read too (child_pages()), once each.
         queue, seen, i = list(urls), set(urls), 0
+        unanswered: list[dict] = []
         # A bot check on an index page stops the read before its first program page (S683). A Coursedog
         # catalog keeps its own account of challenges (cd_challenged_programs, S646).
         if platform != "coursedog":
@@ -7096,6 +7116,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
             if platform != "coursedog" and site_challenge(report, got, reader):
                 break
             if got.get("access") != "ok":
+                unanswered.append(unanswered_page(u, got))
                 continue
             if platform not in ("curriqunet", "elumen", "acalog"):
                 for kid in child_pages(child_base(got.get("final_url") or u, platform), got.get("links"), start, scope):
@@ -7111,6 +7132,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
         report["pages_read"] = len(pages)
         report["pages_listed"], report["pages_answered"], report["listing_failed"] = \
             pages_account(report, platform, len(queue))
+        report.update(unanswered_account(unanswered))
         if platform not in ("curriqunet", "elumen", "acalog"):
             report["child_pages"] = len(queue) - len(urls)
         report["banner_h1"] = drop_banner_h1(pages)
@@ -7285,6 +7307,38 @@ def failed_calls(errors: list | None) -> int:
             continue
         n += 1
     return n
+
+
+UNANSWERED_KEPT = 100   # addresses a capture files; the count and the tally by status cover every one
+
+
+def unanswered_page(url: str, got: dict) -> dict:
+    """One listed page that did not answer, as the capture files it: its address, what the reader made
+    of it (access) and what the server returned (status), with the reader's error when it gave one.
+    College of San Mateo's free captures of Dec 13 and Dec 17 (run 50018928959) each answered 241 of 277
+    pages and named none of the 36, so a dead link and a slow page read alike and three programs with
+    text waited behind pages nobody could name (hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830)."""
+    got = got or {}
+    row = {"url": url, "access": got.get("access") or "no_answer", "status": got.get("status")}
+    final = got.get("final_url")
+    if final and final != url:
+        row["final_url"] = final
+    if got.get("error"):
+        row["error"] = str(got["error"]).splitlines()[0][:200]
+    return row
+
+
+def unanswered_account(rows: list[dict]) -> dict:
+    """The capture's account of its unanswered pages: how many, a tally by access and status that covers
+    every one, and the first UNANSWERED_KEPT addresses. Nothing here changes pages_listed or
+    pages_answered; a capture that answered every page files the count 0 and two empty values."""
+    by: dict[str, int] = {}
+    for r in rows:
+        key = "%s %s" % (r.get("access"), r.get("status") if r.get("status") is not None else "no status")
+        by[key] = by.get(key, 0) + 1
+    return {"pages_unanswered": len(rows),
+            "pages_unanswered_by_status": dict(sorted(by.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "pages_unanswered_list": rows[:UNANSWERED_KEPT]}
 
 
 def pages_account(report: dict, platform: str | None, queue_len: int) -> tuple[int, int, int]:

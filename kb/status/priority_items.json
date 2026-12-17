@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-17T10:44:34Z",
- "head": "229d7344464119bf0f23d918b54d15178fdc0cf1",
+ "generated_at": "2026-12-17T11:45:18Z",
+ "head": "d1b50dea0f8982b27f89f2f719daaa628ea2459e",
  "items": [
   {
    "id": "confirm",
@@ -3433,13 +3433,17 @@
     {
      "label": "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)",
      "metric": "cr_pairs_matched",
-     "value": "TBA",
+     "n": 24155,
+     "of": 30669,
+     "value": "24155 of 30669 MAP pairs",
      "met": false
     },
     {
      "label": "Pairs still differing from ACE's text or missing it",
      "metric": "cr_pairs_open",
-     "value": "TBA",
+     "n": 6514,
+     "of": null,
+     "value": "5474 differ from ACE’s text and 1040 have no ACE text on their exhibit",
      "met": false
     }
    ],
