@@ -14907,7 +14907,8 @@
       counts: p.metric || "", measure: measureWords(p) || "", units: unitsLine(c, fr),
       none: fr.status === "none",
       strategies: strategies, landingPage: !!lpUrlOf(c.college),
-      milestone: (fr.meas && fr.meas.milestone) || "", eligible: (perfFor(c.college) || {}).pe || 0
+      milestone: (fr.meas && fr.meas.milestone) || "", eligible: (perfFor(c.college) || {}).pe || 0,
+      eligibleUnits: (perfFor(c.college) || {}).pe_u || 0
     };
     return ' <button type="button" class="cf-maxbtn" data-max-key="' + esc(key) + '" data-max-label="' + esc(c.college + "|" + p.label) +
       '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label);

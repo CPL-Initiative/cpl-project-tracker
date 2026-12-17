@@ -262,9 +262,14 @@
     var next = "Check back the next day. This page updates once a day from MAP.";
     var say, steps;
     if (m.milestone === "applied") {
-      say = pr + " counts the CPL units a college applies to students' records in MAP. MAP shows no applied units for " +
-        who + " yet" + (m.eligible > 0 ? ", though it lists " + m.eligible.toLocaleString("en-US") +
-        (m.eligible === 1 ? " student" : " students") + " with eligible CPL" : "") + ".";
+      // Sam, 2026-12-17: define applied credit ("basically approved articulated credit") and name the credit waiting
+      // in MAP by MAP's own status, Needs Action (cpl_status_plan; MAP's others: In Process, Applied to CPL Plan, Not
+      // Applicable). Most of a $0 college's eligible credit reads Needs Action; some colleges also hold In Process.
+      say = pr + " counts applied credit: CPL the college has approved and added to a student's record in MAP. " +
+        "MAP shows no applied credit for " + who + " yet." + (m.eligible > 0 ? " It lists " +
+        m.eligible.toLocaleString("en-US") + (m.eligible === 1 ? " student" : " students") +
+        (m.eligibleUnits > 0 ? " with " + Math.round(m.eligibleUnits).toLocaleString("en-US") + " units of potential credit" : " with eligible CPL") +
+        ", most of it marked Needs Action in MAP: waiting for the college's decision." : "");
       // Sam, 2026-12-17, on Feather River: "an easy step for them would be to set up their basic training default
       // credit and any easy (common crs) their jst holders have". Most eligible CPL waiting in MAP is military.
       steps = ["In MAP, set up default credit for basic military training.",
