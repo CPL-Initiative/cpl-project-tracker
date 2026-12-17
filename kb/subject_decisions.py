@@ -43,6 +43,12 @@ code's noncredit courses (r-noncredit-disciplines-separate-in-mqs-sam-2026-11-21
 the other of credit and whole has one, that save stands, marked moved: the page's rule (commons_subjects.js savedOf),
 so the page and the build read one decision.
 
+A FOLDED CODE (kb/coci_subject_folds.py, kb/coci_campus_letter.py). A save on a code that folds onto another carries to
+that code (base_code), unless a save on that code itself exists, and the folded-from row keeps showing its own save
+(folded_for; Subjects rulings S4-S6, S9, S10 and S14 of 2026-12-16: LATTC HUMAN's row still read HUMA). A save whose
+value sets "carry": false names its own code's row only: it never carries, so it cannot retitle or recode the fold
+target (S2 of 2026-12-16: LA Mission BIOL's "Anatomy" must not retitle BIOLOGY, printed "Biology").
+
 NONCREDIT (#3655). A noncredit decision touches the college's noncredit courses (COCI N and E alike) under the code in
 its own category only (noncredit_for, for_noncredit_course). A code has one local title: a code with credit courses
 keeps it on its credit row, and a noncredit-only code on the row of its dominant category, the one with the most
@@ -270,6 +276,7 @@ class Decisions:
         self.college, self.noncredit, self.statewide, self.refused = {}, {}, {}, []
         self.course = {}
         self.picks = {}
+        self.folded = {}
         carried = []
         for d in self.doc.get("decisions") or []:
             why = None
@@ -302,7 +309,7 @@ class Decisions:
             # A save on a code COCI glued a campus letter to (Cerro Coso's ADMJC) carries to the folded code (ADMJ),
             # unless a save on that code itself exists: kb/coci_campus_letter.py, S744.
             base = code_key(base_code(k[0], k[1]))
-            if base != rec["code"]:
+            if base != rec["code"] and d.get("carry") is not False:
                 carried.append((rec, base, cat_slug))
                 continue
             if cat_slug:
@@ -312,6 +319,8 @@ class Decisions:
                 self.college[(k[0], rec["code"], k[2])] = rec
         for rec, base, cat_slug in carried:
             rec = dict(rec, code=base, carried_from=rec["code"])
+            if not cat_slug:
+                self.folded[(rec["slug"], rec["carried_from"], rec["band"])] = rec
             if cat_slug:
                 rec.update(category=self.nc_slugs.get(cat_slug), category_slug=cat_slug)
                 self.noncredit.setdefault((rec["slug"], base, cat_slug), rec)
@@ -406,6 +415,19 @@ class Decisions:
         there = self.college.get((slug, k, OTHER_BAND[band]))
         return dict(there, moved=True) if there else None
 
+    def folded_for(self, slug, code, band):
+        """The save made on a code that folds onto another, for the folded-from row itself (the other of credit and
+        whole marked moved), with folded_to naming the code it carried to; or None. Read by the Subjects row alone,
+        never by for_row, so the mint reads the carried save on the fold target only."""
+        if band not in BANDS:
+            return None
+        k = code_key(code)
+        here = self.folded.get((slug, k, band))
+        if here:
+            return dict(here, code=k, folded_to=here["code"], moved=False)
+        there = self.folded.get((slug, k, OTHER_BAND[band]))
+        return dict(there, code=k, folded_to=there["code"], moved=True) if there else None
+
     def noncredit_for(self, slug, code):
         """Every noncredit decision for one college's code, {category slug: record}."""
         k = code_key(code)
@@ -489,7 +511,7 @@ class Decisions:
         (the caller's subject map, then its recommendation, answer). row (printed_name, credit_courses,
         noncredit_courses, categories) lets a family rule answer; without it none does. A code the map leaves
         unmapped on purpose takes no family rule and no statewide filing (the guard above)."""
-        r = self.for_row(slug, code, band)
+        r = self.for_row(slug, code, band) or self.folded_for(slug, code, band)
         if r:
             return r, "subject_decision"
         f, guard = self.family_for(slug, code, band, row)

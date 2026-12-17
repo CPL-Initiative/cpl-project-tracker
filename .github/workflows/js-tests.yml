@@ -760,6 +760,12 @@ jobs:
       - name: Subjects job 6 held codes (2026-12-03, kb/_file_subjects_job6_held.py)
         if: matrix.shard == 5
         run: python3 tests/subjects_job6_held_test.py
+      # The Commons Subjects rulings of 2026-12-16: S1-S16 on each code's own row (a carry-false save on a folding
+      # code), D1's peer-agreed filings with the disagreements held, the exact-count SQL, a folded-from row showing its
+      # own save, and D2: with every row applied, the pile mint still holds every shell-title course.
+      - name: Subjects rulings of 2026-12-16 (D1, D2, S1-S16, kb/_file_subjects_dec16_rulings.py)
+        if: matrix.shard == 5
+        run: python3 tests/subjects_dec16_rulings_test.py
       # COBI's common-subject picks (S749): a pick stands ahead of a statewide filing and behind a person's save, never
       # routes a mint, and a noncredit band or a code not yet canonical is refused and listed. Pure stdlib.
       - name: COBI common-subject picks (kb/subject_decisions.py)

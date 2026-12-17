@@ -143,6 +143,8 @@ withhold kb/reference/exhibits_production_2026-12-14
 # The pinned Citrus / Desert false rows (S767): build_ccr_atlas.py embeds the list; no page fetches it.
 withhold kb/reference/coci_false_college_rows.json
 withhold kb/reference/subjects_job6_2026-12-03.csv
+withhold kb/reference/subjects_rulings_2026-12-16.csv
+withhold kb/reference/subjects_d1_peer_votes_2026-12-16.csv
 withhold kb/reference/mtsac
 withhold kb/reference/cip_taxonomy_2026-09.pdf
 withhold kb/reference/cip_taxonomy_202609.json
