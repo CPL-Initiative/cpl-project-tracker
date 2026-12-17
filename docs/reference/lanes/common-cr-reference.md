@@ -17,6 +17,13 @@ related:
 
 ## Status
 
+✅ **DECIDED: the Review sheet accepted as recommended (D9; Sam, 2026-12-16, 4:02 PM PT, in a chat with COBIx: *"d9
+yes"*).** The Common CRs bot's Review sheet (`ace-cr-side-by-side-2026-12-04.xlsx`, from `map_ace_catalog_cr`) holds
+837 groups: 580 folds, 243 format fixes and 14 spelling fixes, 1,480 ACE wordings. They are in
+`kb/reference/cr_review_accepted_d9.json` (built by `kb/_extract_cr_review_d9.py`; `kb/cr_review_d9.py` looks one up).
+Each is a recommended CR beside ACE's wording as stored; ACE's text is never changed. No live table holds a
+recommended column yet (`cr_inventory`, #3453, was never built), so the file is the record until one does.
+
 ✅ **DECIDED: the college wording rule (Sam, 2026-11-19, 12:42 PM PT, in his words: *"Forward all your recommendations and
 yes on the 36"*, relayed by COBIx on #3566).** The 36 groups an official C-ID number reaches with a title that shares no
 word with the colleges' wording (`official_id` set and `title_divergent` true in `kb/cr_reference_worklist.json`; 42

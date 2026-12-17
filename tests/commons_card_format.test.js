@@ -77,9 +77,13 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
   check("(F3) each mark is a word with an aria-label naming it", ml.length > 0 && ml.every((m) => m.getAttribute("aria-label") === txt(m) && /^(Collect|Curate|Connect): /.test(txt(m))));
   /* The Subjects card's Curate job is the titles to check. Since #4142 a generated title takes a code off that list, so
      the live file may hold none: pin the job with a fixture (the file with its generated titles cleared), as F6 does,
-     rather than the day's data. */
+     rather than the day's data. Since the Dec 16 Subjects rulings the codes left without a generated title carry a
+     recommendation or a save, so the fixture also adds one code of its own with neither. */
   const LST = J("kb/status/local_subject_titles.json"), gi = LST.columns.indexOf("generated");
-  const noGen = Object.assign({}, LST, { colleges: LST.colleges.map((c) => Object.assign({}, c, { rows: (c.rows || []).map((r) => { const q = r.slice(); if (gi >= 0 && gi < q.length) q[gi] = null; return q; }) })) });
+  const own = LST.columns.map(() => null), put = (k, v) => { if (LST.columns.indexOf(k) >= 0) own[LST.columns.indexOf(k)] = v; };
+  put("code", "ZZ TEST"); put("catalog_courses", 0); put("state_courses", 1); put("side", "state");
+  put("title_state", "not_in_catalog"); put("credit_courses", 1); put("noncredit_courses", 0);
+  const noGen = Object.assign({}, LST, { colleges: LST.colleges.map((c, i) => Object.assign({}, c, { rows: (c.rows || []).map((r) => { const q = r.slice(); if (gi >= 0 && gi < q.length) q[gi] = null; return q; }).concat(i ? [] : [own]) })) });
   const z = load({ files: { "kb/status/local_subject_titles.json": noGen } });
   await z.M.boot(); await settle();
   const subjects = z.d.querySelector('.cmf-card[data-key="subjects"]'), courses = d.querySelector('.cmf-card[data-key="courses"]');
