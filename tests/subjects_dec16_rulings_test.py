@@ -224,9 +224,14 @@ want = {("allan_hancock", "HUMAN"): ("COUN", None, "HUSV"),
         ("los_angeles_trade_technical", "DIESEL"): ("DIES", "Diesel and Related Technology", "DIESLTK"),
         ("los_angeles_trade_technical", "HLTHHOC"): ("HTEC", "Health Occupations", "HLTHOCC"),
         ("glendale_community", "AD ST"): ("COUN", "Addiction Studies", "ADST")}
-miss = [k for k, (cm, t, to) in want.items()
-        if not rows.get(k) or rows[k][ic] != cm or (t and rows[k][iname] != t)
-        or (rows[k][idec] or {}).get("folded_to") != to]
+# A folded-from code whose courses the COCI Lookup now files wholly under the target (Hancock HUMAN under HUSV, the
+# S835 lookup refresh) has no row of its own; then the target row must read the same common subject.
+def _off(k, cm, t, to):
+    if not rows.get(k):
+        tgt = rows.get((k[0], to))
+        return not tgt or tgt[ic] != cm
+    return rows[k][ic] != cm or (t and rows[k][iname] != t) or (rows[k][idec] or {}).get("folded_to") != to
+miss = [k for k, (cm, t, to) in want.items() if _off(k, cm, t, to)]
 check("(6) the folded-from rows read their own saves (HUMAN is COUN, not HUMA)", not miss, miss)
 
 # ── (7) D2: the shell titles stay held ────────────────────────────────────────
