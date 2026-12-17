@@ -64,9 +64,9 @@
     "score": 56
    },
    "several agree": {
-    "right": 741,
-    "asked": 1159,
-    "share": 0.639,
+    "right": 742,
+    "asked": 1160,
+    "share": 0.64,
     "score": 64
    }
   },
@@ -78,9 +78,9 @@
     "score": 76
    },
    "same letters": {
-    "right": 8,
-    "asked": 10,
-    "share": 0.8,
+    "right": 10,
+    "asked": 12,
+    "share": 0.833,
     "score": 59
    }
   }
@@ -20936,14 +20936,14 @@
   "common_none": 118,
   "common_under_60": 96,
   "no_common": 470,
-  "no_title": 28,
+  "no_title": 24,
   "noncredit_common": 71,
   "noncredit_no_common": 254,
   "noncredit_no_title": 3,
   "noncredit_title_unused_condition": 1,
-  "title_60_to_89": 10,
+  "title_60_to_89": 9,
   "title_90_plus": 6,
-  "title_none": 10,
+  "title_none": 7,
   "title_under_60": 2
  },
  "colleges": [
@@ -21739,7 +21739,7 @@
       "title": "Health Education",
       "confidence": 88,
       "from": "other_colleges",
-      "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 80% of the time). Another source reads differently.",
+      "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 83% of the time). Another source reads differently.",
       "also": [
        {
         "title": "Kinesiology",
@@ -21754,7 +21754,7 @@
          "other_colleges",
          "sibling"
         ],
-        "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 80% of the time)."
+        "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 83% of the time)."
        },
        {
         "title": "Kinesiology",
@@ -22775,27 +22775,6 @@
      }
     },
     {
-     "code": "AD ST",
-     "title": {
-      "title": "Addiction Studies Counseling",
-      "confidence": 85,
-      "from": "program_titles",
-      "why": "program titles: 2 of 2 programs (several agree, right 64% of the time); sibling: code ADST at the same college (same letters, right 80% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Addiction Studies Counseling",
-        "confidence": 85,
-        "from": [
-         "program_titles",
-         "sibling"
-        ],
-        "why": "program titles: 2 of 2 programs (several agree, right 64% of the time); sibling: code ADST at the same college (same letters, right 80% of the time)."
-       }
-      ]
-     }
-    },
-    {
      "code": "AT",
      "common": {
       "code": "AUTO",
@@ -22811,7 +22790,7 @@
       "title": "Computer Science and Information Systems",
       "confidence": 92,
       "from": "program_titles",
-      "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 80% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time). The sources agree.",
+      "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 83% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -22822,7 +22801,7 @@
          "sibling",
          "course_joins"
         ],
-        "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 80% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time)."
+        "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 83% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      }
@@ -22854,7 +22833,7 @@
       "title": "Political Science",
       "confidence": 95,
       "from": "course_joins",
-      "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 80% of the time). The sources agree.",
+      "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 83% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -22864,7 +22843,7 @@
          "course_joins",
          "sibling"
         ],
-        "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 80% of the time)."
+        "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 83% of the time)."
        }
       ]
      }

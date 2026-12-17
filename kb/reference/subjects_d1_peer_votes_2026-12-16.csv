@@ -1,0 +1,127 @@
+code,verdict,common_code,discipline,peer_lead,peer_votes,peer_share,recommend,recommend_confidence,class,courses,colleges,note
+ADAP,file,PEDS,Physical Education Disabled Students,PEDS,6,1.0000,PEDS,1.000,peers,9,3,
+APP,file,WEXP,Work Experience Instructors,WEXP,3,1.0000,WEXP,0.182,peers,13,4,
+APWE,file,WEXP,Work Experience Instructors,WEXP,14,1.0000,WEXP,0.665,peers,14,1,
+BUWE,file,WEXP,Work Experience Instructors,WEXP,5,1.0000,WEXP,0.248,peers,5,1,
+CHEMISTRYCHEM,file,CHEM,Chemistry,CHEM,8,0.8750,CHEM,0.795,peers,13,1,
+CHLX,file,ETHN,Chicano Studies,ETHN,5,0.8000,ETHN,0.636,peers,6,1,
+CHM,file,CHEM,Chemistry,CHEM,5,1.0000,CHEM,0.343,peers,40,4,
+CIMP,file,ITIS,Computer Information Systems,ITIS,3,1.0000,ITIS,0.801,peers,10,1,
+CISA,file,ITIS,Computer Information Systems,ITIS,3,1.0000,ITIS,0.895,peers,34,4,
+CMPSCI,file,COMP,Computer Science,COMP,4,0.7500,COMP,0.647,peers,13,1,
+COOP,file,WEXP,Work Experience Instructors,WEXP,5,1.0000,WEXP,0.043,peers,5,3,
+COOPED,file,WEXP,Work Experience Instructors,WEXP,24,1.0000,WEXP,0.166,peers,24,6,
+COSMETOLOGYCOS,file,COSM,Cosmetology,COSM,4,1.0000,COSM,0.705,peers,16,1,
+COTECH,file,ELET,Electronics,ELET,4,0.7500,ELET,0.703,peers,8,2,
+CUWE,file,WEXP,Work Experience Instructors,WEXP,4,1.0000,WEXP,0.214,peers,4,1,
+EGT,file,WEXP,Work Experience Instructors,WEXP,4,1.0000,WEXP,0.708,peers,7,1,
+ESLP,file,ESOL,English as a Second Language,ESOL,4,1.0000,ESOL,0.888,peers,4,3,
+ESTM,file,CNST,Construction Technology,CNST,3,1.0000,CNST,0.661,peers,6,1,
+FDAT,file,FASH,Fashion and Related Technologies,FASH,4,0.7500,FASH,0.861,peers,19,1,
+FIWE,file,WEXP,Work Experience Instructors,WEXP,4,1.0000,WEXP,0.050,peers,4,1,
+FLO,file,HORT,Ornamental Horticulture,HORT,5,0.8000,HORT,0.565,peers,8,1,
+FOTO,file,PHOT,Photography,PHOT,3,1.0000,PHOT,0.333,peers,5,1,
+FRENCHFREN,file,FLNG,Foreign Languages,FLNG,4,1.0000,FLNG,0.890,peers,4,1,
+FRN,file,FLNG,Foreign Languages,FLNG,3,1.0000,FLNG,0.351,peers,3,1,
+FRNC,file,FLNG,Foreign Languages,FLNG,8,1.0000,FLNG,0.535,peers,38,4,
+FRNH,file,FLNG,Foreign Languages,FLNG,4,1.0000,FLNG,0.890,peers,5,1,
+GEDHSET,file,BSKL,Interdisciplinary-Basic Skills: Noncredit,BSKL,3,1.0000,BSKL,1.000,noncredit,8,1,
+GERN,file,FLNG,Foreign Languages,FLNG,4,1.0000,FLNG,0.839,peers,4,1,
+HTHTEK,file,HEIT,Health Information Technology,HEIT,3,1.0000,HEIT,0.828,peers,28,2,
+ILA,file,LSKL,Learning Assistance or Learning Skills,LSKL,3,1.0000,LSKL,0.882,peers,10,3,
+INSUR,file,BUSI,Business,BUSI,3,1.0000,BUSI,0.556,peers,3,1,
+IPP,file,SLNA,"Sign Language, American",SLNA,5,1.0000,SLNA,0.692,peers,9,1,
+ITRN,file,WEXP,Work Experience Instructors,WEXP,3,1.0000,WEXP,0.162,peers,8,2,
+JAPANESEJAPAN,file,FLNG,Foreign Languages,FLNG,4,1.0000,FLNG,0.888,peers,5,1,
+LCI,file,FLNG,Foreign Languages,FLNG,3,1.0000,FLNG,0.757,peers,17,1,
+LIBSKL,file,LIBR,Library Science,LIBR,5,1.0000,LIBR,0.664,peers,12,4,
+MICR,file,BIOL,Biological Sciences,BIOL,11,1.0000,BIOL,0.638,peers,21,12,
+MICRO,file,BIOL,Biological Sciences,BIOL,10,1.0000,BIOL,0.784,peers,28,11,
+NUTF,file,FDNT,Nutritional Science/Dietetics,FDNT,4,0.7500,FDNT,0.984,peers,18,2,
+OCEA,file,GEOL,Earth Science,GEOL,6,1.0000,GEOL,0.744,peers,20,11,
+OCEANO,file,GEOL,Earth Science,GEOL,7,1.0000,GEOL,0.548,peers,19,7,
+OCEN,file,GEOL,Earth Science,GEOL,7,0.8570,GEOL,0.648,peers,13,5,
+PEL,file,PEDS,Physical Education Disabled Students,PEDS,3,1.0000,PEDS,0.236,peers,3,1,
+PHAR,file,PHMT,Pharmacy Technology,PHMT,9,0.8890,PHMT,0.756,peers,38,3,
+PHYSIC,file,PHYS,Physics/Astronomy,PHYS,3,1.0000,PHYS,0.872,peers,23,3,
+PHYSICSPHYS,file,PHYS,Physics/Astronomy,PHYS,3,1.0000,PHYS,0.480,peers,6,1,
+PM,file,EMST,Emergency Medical Technologies,EMST,4,0.7500,EMST,0.537,peers,19,4,
+RELS,file,HUMA,Humanities,HUMA,7,0.8570,HUMA,0.780,peers,16,4,
+STEM,file,WEXP,Work Experience Instructors,WEXP,12,0.8330,WEXP,0.672,peers,24,8,
+TUTR,file,LSKL,Learning Assistance or Learning Skills,LSKL,6,1.0000,LSKL,0.871,peers,38,15,
+VNUR,file,NRSR,Nursing,NRSR,11,1.0000,NRSR,0.735,peers,11,1,
+WEG,file,WEXP,Work Experience Instructors,WEXP,5,1.0000,WEXP,0.043,peers,5,2,
+WEX,file,WEXP,Work Experience Instructors,WEXP,9,1.0000,WEXP,0.580,peers,9,2,
+WINE,file,AGPR,Agricultural Production,AGPR,5,0.8000,AGPR,0.554,peers,29,2,
+WKEXP,file,WEXP,Work Experience Instructors,WEXP,7,1.0000,WEXP,0.156,peers,8,7,
+WKX,file,WEXP,Work Experience Instructors,WEXP,6,1.0000,WEXP,0.120,peers,7,4,
+WORKEXP,file,WEXP,Work Experience Instructors,WEXP,4,1.0000,WEXP,0.035,peers,4,1,
+WRKX,file,WEXP,Work Experience Instructors,WEXP,8,1.0000,WEXP,0.555,peers,8,4,
+ACADPR,hold,MATH,,MATH,5,0.8000,BSKL,1.000,noncredit,31,6,the recommender reads another code
+ACTV,hold,BUSI,,BUSI,3,1.0000,VOCE,0.143,noncredit,7,1,the recommender reads another code
+AENG,hold,ESOL,,ESOL,3,1.0000,ESLN,1.000,noncredit,4,1,the recommender reads another code
+AESL,hold,ESOL,,ESOL,30,1.0000,ESLN,0.941,noncredit,40,2,the recommender reads another code
+AGBS,hold,WEXP,,WEXP,5,0.8000,BUSI,0.566,peers,31,3,the recommender reads another code
+AMR,hold,WEXP,,WEXP,5,0.8000,HVAC,0.548,peers,14,1,the recommender reads another code
+AQUA,hold,KINE,,KINE,6,1.0000,BIOL,0.289,peers,39,4,the recommender reads another code
+BARB,hold,COSM,,COSM,3,1.0000,BARB,0.524,draft_differs,23,3,the recommender reads another code
+BASK,hold,EDUC,,EDUC,4,0.7500,BSKL,1.000,noncredit,24,1,the recommender reads another code
+BGN,hold,BSOT,,BSOT,3,1.0000,BUSI,0.488,peers,11,1,the recommender reads another code
+BMGR,hold,BUSI,,BUSI,6,1.0000,VOCE,1.000,noncredit,52,1,the recommender reads another code
+CHICANO,hold,HIST,,HIST,8,1.0000,ETHN,0.731,draft_differs,101,9,the recommender reads another code
+CRAE,hold,ARTS,,ARTS,4,1.0000,OLAD,1.000,noncredit,52,1,the recommender reads another code
+CRMO,hold,MUSI,,MUSI,3,1.0000,OLAD,1.000,noncredit,26,1,the recommender reads another code
+CRPL,hold,COUN,,COUN,4,1.0000,VOCE,1.000,noncredit,42,1,the recommender reads another code
+CTV,hold,ELEC,,ELEC,4,0.7500,VOCE,1.000,noncredit,20,1,the recommender reads another code
+EART,hold,ARTS,,ARTS,4,0.7500,OLAD,1.000,noncredit,57,3,the recommender reads another code
+ELDN,hold,ESOL,,ESOL,20,1.0000,ESLN,1.000,noncredit,25,1,the recommender reads another code
+ELIC,hold,ESOL,,ESOL,12,1.0000,ESLN,1.000,noncredit,24,1,the recommender reads another code
+ELL,hold,ESOL,,ESOL,55,1.0000,ESLN,1.000,noncredit,56,4,the recommender reads another code
+ELW,hold,ESOL,,ESOL,10,1.0000,ESLN,0.846,noncredit,13,1,the recommender reads another code
+EMLS,hold,ESOL,,ESOL,110,0.9820,ESLN,0.977,noncredit,122,4,the recommender reads another code
+ENGLISHASASECONDLANGUAGEESL,hold,ESOL,,ESOL,20,1.0000,ESLN,1.000,noncredit,27,1,the recommender reads another code
+ENP,hold,BUSI,,BUSI,6,1.0000,VOCE,1.000,noncredit,65,3,the recommender reads another code
+ENSL,hold,ESOL,,ESOL,33,1.0000,ESLN,1.000,noncredit,35,2,the recommender reads another code
+ESLA,hold,ESOL,,ESOL,178,0.9940,ESLN,0.980,noncredit,247,3,the recommender reads another code
+ESLB,hold,ESOL,,ESOL,5,1.0000,ESLN,1.000,noncredit,5,1,the recommender reads another code
+ESLC,hold,ESOL,,ESOL,4,1.0000,CTZN,1.000,noncredit,4,1,the recommender reads another code
+ESLCVCS,hold,ESOL,,ESOL,39,1.0000,ESLN,0.914,noncredit,39,8,the recommender reads another code
+ESLF,hold,ESOL,,ESOL,19,1.0000,ESLN,1.000,noncredit,24,1,the recommender reads another code
+ESLN,hold,ESOL,,ESOL,232,0.9960,ESLN,0.965,noncredit,233,7,the recommender reads another code
+ESLNC,hold,ESOL,,ESOL,155,0.9940,ESLN,1.000,noncredit,155,10,the recommender reads another code
+ESLV,hold,ESOL,,ESOL,60,0.9830,ESLN,1.000,noncredit,68,4,the recommender reads another code
+FINANCE,hold,WEXP,,WEXP,4,1.0000,BUSI,0.143,peers,26,9,the recommender reads another code
+GCMW,hold,ITIS,,ITIS,4,0.7500,ARTS,0.584,peers,13,1,the recommender reads another code
+HSED,hold,ELEC,,ELEC,9,0.7780,BSKL,1.000,noncredit,17,1,the recommender reads another code
+HSENG,hold,ENGL,,ENGL,4,1.0000,BSKL,1.000,noncredit,48,3,the recommender reads another code
+KIN,hold,KINE,,KINE,495,0.8120,PEDS,0.510,confirm,2247,45,the recommender reads another code
+MATHNC,hold,MATH,,MATH,5,1.0000,BSKL,1.000,noncredit,21,4,the recommender reads another code
+MEDAS,hold,HTEC,,HTEC,9,0.7780,EMST,0.721,peers,18,1,the recommender reads another code
+NAUT,hold,AUTO,,AUTO,10,1.0000,VOCE,0.174,noncredit,38,1,the recommender reads another code
+NBIZ,hold,REAL,,REAL,5,0.8000,VOCE,0.333,noncredit,14,1,the recommender reads another code
+NCBUS,hold,BUSI,,BUSI,4,0.7500,VOCE,0.636,noncredit,13,1,the recommender reads another code
+NCE,hold,ESOL,,ESOL,30,0.9670,ESLN,0.966,noncredit,35,2,the recommender reads another code
+NCEL,hold,ESOL,,ESOL,50,1.0000,ESLN,1.000,noncredit,55,2,the recommender reads another code
+NCESL,hold,ESOL,,ESOL,52,1.0000,ESLN,0.947,noncredit,52,2,the recommender reads another code
+NCFIRT,hold,FIRE,,FIRE,54,0.9810,HLSN,0.772,noncredit,104,1,the recommender reads another code
+NCPE,hold,PEDS,,PEDS,8,1.0000,DSPN,1.000,noncredit,8,1,the recommender reads another code
+NCREAL,hold,REAL,,REAL,4,1.0000,VOCE,1.000,noncredit,6,1,the recommender reads another code
+NCRL,hold,REAL,,REAL,6,1.0000,VOCE,1.000,noncredit,10,1,the recommender reads another code
+NDT,hold,DENT,Dental Technology,DENT,4,0.7500,DENT,0.191,peers,28,2,"record check: its courses are neurodiagnostic (Basic Electroencephalography, at Orange Coast and Sacramento City), not Dental Technology; held for a person"
+NESL,hold,ESOL,,ESOL,95,1.0000,ESLN,1.000,noncredit,106,5,the recommender reads another code
+NMAT,hold,MATH,,MATH,3,1.0000,BSKL,1.000,noncredit,8,1,the recommender reads another code
+NMUS,hold,MUSI,,MUSI,7,1.0000,OLAD,1.000,noncredit,16,2,the recommender reads another code
+NVOC,hold,WELD,,WELD,3,1.0000,VOCE,1.000,noncredit,24,1,the recommender reads another code
+OCEAN,hold,GEOL,,GEOL,6,0.8330,BIOL,0.744,peers,23,9,the recommender reads another code
+OFFT,hold,BUSI,,BUSI,7,0.8570,VOCE,0.184,noncredit,43,2,the recommender reads another code
+OLDADL,hold,MUSI,,MUSI,3,1.0000,OLAD,1.000,noncredit,31,6,the recommender reads another code
+OLDR,hold,ARTS,,ARTS,4,0.7500,OLAD,1.000,noncredit,36,1,the recommender reads another code
+PEN,hold,PEDS,,PEDS,10,0.8000,DSPN,1.000,noncredit,10,1,the recommender reads another code
+PHRMCTK,hold,WEXP,,WEXP,3,1.0000,PHMT,0.362,peers,21,2,the recommender reads another code
+SDEV,hold,COUN,,COUN,4,0.7500,BSKL,1.000,noncredit,11,3,the recommender reads another code
+SRM,hold,WEXP,,WEXP,5,0.8000,BUSI,0.528,peers,8,1,the recommender reads another code
+SWM,hold,WEXP,,WEXP,4,0.7500,ELET,0.206,peers,7,1,the recommender reads another code
+TAILRNG,hold,WEXP,,WEXP,5,0.8000,FASH,0.323,peers,11,1,the recommender reads another code
+TT,hold,WEXP,,WEXP,5,0.8000,TRVL,0.164,peers,13,1,the recommender reads another code
+VFPA,hold,DANC,,DANC,10,0.9000,VOCE,1.000,noncredit,21,1,the recommender reads another code
+VRE,hold,REAL,,REAL,7,0.8570,VOCE,1.000,noncredit,17,1,the recommender reads another code

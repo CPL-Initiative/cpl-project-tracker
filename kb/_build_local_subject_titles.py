@@ -619,6 +619,8 @@ def build(root=ROOT):
                 if by == "subject_decision":
                     decision["band"], decision["moved"] = rec["band"], rec["moved"]
                     applied.add(rec["key"])
+                    if rec.get("folded_to"):
+                        decision["folded_to"] = rec["folded_to"]
                 if rec.get("title_key"):
                     decision["title_key"], decision["title_moved"] = rec["title_key"], rec["title_moved"]
                     applied.add(rec["title_key"])
