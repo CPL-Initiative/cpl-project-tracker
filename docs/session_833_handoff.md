@@ -17,7 +17,7 @@ Mode: one session, tail mode (3 programs ready to read, floor 25, 30 more waitin
 read; no lookup cohort due; the night's outline runs were spent by S828; Thursday's rotation ran at 09:12Z). Under the
 cutoff, so no worker agents. The paid read fired on its event: a merged reader fix that names its five programs.
 
-Spend: $0.30 of paid reads (run 50070275371); model spend not available; 2026-12-17T12:12Z to about 14:20Z.
+Spend: $0.30 of paid reads (run 50070275371); model spend not available; 2026-12-17T12:12Z to about 14:55Z.
 
 **Refreshed:** the lint, the lane (`program-requirements-harvest`), one hunt row rechecked through `kb/hunt_rows.py`,
 this handoff, three `cpl_memory` rows, the vault note. **Skipped (light):** lessons, the KB note, `kb/README.md`,
@@ -53,7 +53,7 @@ this handoff, three `cpl_memory` rows, the vault note. **Skipped (light):** less
   five pins: the heading test passed, and rule A on the page (`RC.site_page`) read the raw heading and filed each "the
   pinned page is no candidate: rule A". `site_pinned()` now hands the reading that named the program to that check
   (`RC.PIN_FORMERLY`); `heading_line()` still decides. The S830 test gains the whole path (31 of 31).
-- [#5023](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5023) (open, **high-risk** by the derived rule):
+- [#5023](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5023) (merged 14:45Z on COBIx's No blockers; high-risk by the derived rule):
   Fresno City's five programs, read and loaded. Fresh free capture 50062753639 (304 of 304 pages, all five pins bind);
   paid read 50070275371 (`only=13639,21216,21225,21243,33532`, `sources_from=50062753639`; estimate $0.50, cost $0.30;
   five records, each passing at coverage 1.0 with the arithmetic equal); keep-better: five new; load 50070688647: 5
@@ -70,7 +70,6 @@ into the branch and canceled before its capture step.
 
 | PR | What it does | Where it stands |
 |---|---|---|
-| #5023 | Lands Fresno City's five program records, the keep-better account and the load receipt | High-risk; COBIx's No blockers on `2df06f38` came at 14:06Z; the merge workflow lands it once `test` is green on that head and the Ready line is posted. The load has run |
 | #5002 (draft) | Victor Valley's outline index | Stays a draft until its trial on Dec 18 UTC (`hunt-courses-victor-valley-trial-and-read-owed-s828`) |
 | #4954, #4944 | COBIx's: the credential skills side panel; the course-text re-score | COBIx's to land; #4954 took a new head (`a95cdd89`) at 13:19Z |
 | #4893 (draft), #4726 (draft) | S819's remint dry run; S803n's page split | As they stand, on their sessions' pointers |
@@ -89,13 +88,13 @@ into the branch and canceled before its capture step.
 
 | Row | What | Owner | Recheck |
 |---|---|---|---|
-| `hunt-programs-i1read-fresno-price-refusals` | The five are read and live; the row closes (`kb/hunt_rows.py fold` or its close) when #5023 merges | Sky (Programs) | 2026-12-21 |
+| `hunt-programs-i1read-fresno-price-refusals` | The five are read, live and landed (#5023). Nothing is left on the row; `kb/hunt_rows.py` has no close step, so S833 retires it or asks COBIx for one on issue #3358 | Sky (Programs) | 2026-12-21 |
 
 The other rows stand as handoff 831 lists them.
 
 ## Open work, from the lane NEXT lines
 
-- **program-requirements-harvest:** #5023 to land. Monday Dec 21's rotation: Palo Verde, Reedley, Santa Barbara City,
+- **program-requirements-harvest:** Monday Dec 21's rotation: Palo Verde, Reedley, Santa Barbara City,
   Cypress and Chabot by newest `loaded_at`; Southwestern once more; College of San Mateo, whose preview now names its
   36 unanswered pages (#5018), then 41970, 42023 and 42137 are read or each takes a recorded reason; American River's
   new provenance record. Victor Valley's trial on Dec 18 UTC (the command is in
@@ -115,6 +114,9 @@ The other rows stand as handoff 831 lists them.
   the earlier capture's own sources and binds no pin again.
 - A fix to a pin's heading test is tested through `site_pinned()` with the page checks on. The heading test and rule A
   on the page are two checks, and #5016 reached only the first.
+- A land PR's first head failed `fast` on two status files the new records move (`kb/status/program_ladders/<slug>.json`
+  and `kb/status/local_subject_recommendations.json`). After keep-better, run `python3 kb/_build_program_ladders.py`
+  and `python3 kb/_build_local_subject_recommendations.py` before the land PR opens.
 - A capture runs about 36 minutes at Fresno City. A firing that sends one past its first half hour releases and takes
   the lock again under the same name, so the next firing reads a live lock.
 - Chain a dispatch after the step it depends on with `&&`. A dispatch on its own line ran on the branch before `main`
@@ -124,8 +126,8 @@ The other rows stand as handoff 831 lists them.
 
 Mode: single (3 programs ready, floor 25; 1 freed batch of 5; 0 rotation captures due; 0 outline runs left tonight).
 Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.30 paid reads;
-12:12-14:20 UTC. Collected: 5/0 rows; outline rows 0. Substantive PRs merged: 2 (#5021, #5022). Waiting on COBIx:
-#5023 @ 2df06f38cb0a2f7997adad4fdcd5e0e43dce22c5. Hunt rows added: 0.
+12:12-14:55 UTC. Collected: 5/0 rows; outline rows 0. Substantive PRs merged: 3 (#5021, #5022, #5023). Waiting on
+COBIx: none. Hunt rows added: 0.
 
 No watches held: no PR subscriptions, check-ins or artifact watches. The queue lock `S832 2026-12-17T12:12Z` is
 released. Next moniker: SkyDowitcher.
