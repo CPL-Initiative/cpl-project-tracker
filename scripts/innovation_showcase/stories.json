@@ -388,7 +388,8 @@
   "story": "Julio worked construction full-time and went to school part-time, and he was 6 elective units short. Faculty suggested a portfolio of his certificates and the skills his employer verified. It earned the 6 units, and he graduated as soon as he finished his last general education class in summer 2025.",
   "quote": "",
   "src": "web + deck s50",
-  "fullName": "Julio A."
+  "fullName": "Julio A.",
+  "logo": "logos/cabrillo-college.png"
  },
  {
   "k": "joey",
@@ -400,7 +401,8 @@
   "story": "Joey deployed in 2003 for Operation Enduring Freedom and served three more tours, which kept pushing his education back. Working full-time in law enforcement, he struggled to fit in classes. Then he learned about MAP and CPL, which gave him 30 units. He earned his A.A. in 2021 as an active reservist, then transferred to CSU San Bernardino for his bachelor’s and master’s degrees.",
   "quote": "",
   "src": "web + deck s13 (deck says Norco)",
-  "fullName": "Joey M."
+  "fullName": "Joey M.",
+  "logo": "logos/san-bernardino-valley-college.png"
  },
  {
   "k": "darrell",
@@ -412,7 +414,8 @@
   "story": "Darrell operated tactical satellite and microwave systems in the Army. In spring 2020, Norco College awarded him 26 degree-applicable units toward an A.S. in Digital Electronics. That gave him back six months and saved him thousands in fees, books and living costs.",
   "quote": "",
   "src": "web + deck s15",
-  "fullName": "Darrell P."
+  "fullName": "Darrell P.",
+  "logo": "logos/norco-college.png"
  },
  {
   "k": "josias",
@@ -438,7 +441,8 @@
   "story": "Mauricio served four years as a Marine corporal, with two deployments, and wanted to keep building on his military specialty as an engineer. Through MAP, Norco College awarded him 30 units, saving him a year and a half on the way to his engineering degree.",
   "quote": "",
   "src": "web + deck s16",
-  "fullName": "Mauricio C."
+  "fullName": "Mauricio C.",
+  "logo": "logos/norco-college.png"
  },
  {
   "k": "perry",
@@ -451,7 +455,8 @@
   "story": "Perry trained at a radiology center that was not regionally accredited, so his courses could not transfer the usual way. Through CPL, including an oral exam with Cabrillo faculty, he earned credit for four radiologic technology courses and advanced placement in Cabrillo’s Radiologic Technology program.",
   "quote": "",
   "src": "web + deck s42 (units summed from 4 listed courses at 2.0)",
-  "fullName": "Perry"
+  "fullName": "Perry",
+  "logo": "logos/cabrillo-college.png"
  },
  {
   "k": "johnr",
@@ -465,7 +470,8 @@
   "quote": "",
   "src": "web + deck s18",
   "fullName": "John R.",
-  "photoFrom": "stories/johnr-1797135369422-1.png"
+  "photoFrom": "stories/johnr-1797135369422-1.png",
+  "logo": "logos/norco-college.png"
  },
  {
   "k": "jason",
@@ -477,7 +483,8 @@
   "story": "Jason’s Firefighter I certification earned 26 units at Miramar College. Today he teaches there as an adjunct instructor in the Fire Protection Technology program.",
   "quote": "",
   "src": "web + deck s21",
-  "fullName": "Jason E."
+  "fullName": "Jason E.",
+  "logo": "logos/san-diego-miramar-college.png"
  },
  {
   "k": "juan",
@@ -489,7 +496,8 @@
   "story": "Juan served three tours in Iraq as a Marine. His Joint Service Transcript earned 6 units at Cabrillo. He graduated with an associate degree in kinesiology and met the job standards in a competitive field.",
   "quote": "",
   "src": "web + deck s49",
-  "fullName": "Juan D."
+  "fullName": "Juan D.",
+  "logo": "logos/cabrillo-college.png"
  },
  {
   "k": "harold",
@@ -502,7 +510,8 @@
   "story": "Harold has 26 years in law enforcement. His POST Basic Academy certification earned 24 units toward an A.S. in Administration of Justice, plus 6 more units that transfer to the CSU.",
   "quote": "",
   "src": "web + deck s17",
-  "fullName": "Harold S."
+  "fullName": "Harold S.",
+  "logo": "logos/norco-college.png"
  },
  {
   "k": "doron",
@@ -514,6 +523,7 @@
   "story": "Doron is an engineer. His industry credential, plus Credit by Exam that confirmed his on-the-job training, earned 24 units across eight engineering technology courses. He now teaches at Cabrillo as associate faculty.",
   "quote": "",
   "src": "web + deck s44",
-  "fullName": "Doron"
+  "fullName": "Doron",
+  "logo": "logos/cabrillo-college.png"
  }
 ]
