@@ -35689,6 +35689,13 @@
       "reviewed_by": "trailcrew-ccr1-s111@bot",
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00"
     },
+    "CNST M1181": {
+      "unified_title": "Blueprint Reading (Metal Trades)",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T16:16:18.335154+00:00",
+      "discipline": "Construction Technology",
+      "cross_listed_disciplines": "Welding, Machine Tool Technology, Manufacturing Technology, Electricity, Plumbing, Drafting"
+    },
     "CNST M9001": {
       "merge_into": "CNST M9027",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -153179,11 +153186,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "WELD M1073": {
-      "unified_title": "Blueprint Reading (Metal Trades)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "WELD M1074": {
       "unified_title": "Blueprint Reading for Welders and Machinists",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -154210,7 +154212,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10NO": {
-      "merge_into": "WELD M1073",
+      "merge_into": "CNST M1181",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },

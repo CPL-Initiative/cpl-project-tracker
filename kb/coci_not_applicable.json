@@ -15,7 +15,7 @@
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
-"_ids_current_through":"kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
+"_ids_current_through":"kb/blueprint_rekey_out/2026-12-17/alias_map.json",
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
