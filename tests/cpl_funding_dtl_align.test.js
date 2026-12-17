@@ -153,7 +153,7 @@ function styleOf(doc, css) { const el = doc.createElement("div"); el.setAttribut
   const starsIn = (r) => (r ? r.querySelectorAll(".cplfund-vstar").length : -1);
 
   // A noncredit-only row, flagged on purpose: its requirement is met another way.
-  const ncoRow = rows().find((r) => /NC only/.test(r.textContent));
+  const ncoRow = rows().find((r) => r.getAttribute("data-id") === "c:NOCE");
   const ncoKey = ncoRow && ncoRow.getAttribute("data-id").slice(2);
   window.CPL_FUNDING_PERF.vet_star[ncoKey] = true;
   T.render();

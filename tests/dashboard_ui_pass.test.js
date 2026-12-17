@@ -78,8 +78,9 @@ for (const [f, h] of HTMLS) {
 // Blue for gold on the analytics cards (Sam, 2026-12-15). The generator holds the
 // rule; a committed HTML keeps the mustard label until the next dashboard run
 // rewrites its card CSS, so there the check is the ground, with either ink.
-check("excel_to_dashboard.py: the exhibit table head is --seal-blue-text on --surface-subtle",
-  /\.exhibit-table th \{[^}]*background: var\(--surface-subtle\);\s*color: var\(--seal-blue-text\)/.test(GEN));
+// The table format (Sam, 2026-12-16) moves the head to the light blue strip.
+check("excel_to_dashboard.py: the exhibit table head is --seal-blue-text on the light blue strip",
+  /\.exhibit-table th \{[^}]*background: var\(--lib-head-bg\);\s*color: var\(--seal-blue-text\)/.test(GEN));
 {
   const a = GEN.indexOf("\n.exhibit-card {"), b = GEN.indexOf("\n.exhibit-cell-name {");
   const cards = (a > 0 && b > a ? GEN.slice(a, b) : "").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -93,8 +94,8 @@ check("excel_to_dashboard.py: the exhibit table head is --seal-blue-text on --su
 }
 for (const [f, src] of [["excel_to_dashboard.py", GEN], ...HTMLS]) {
   if (f !== "excel_to_dashboard.py") {
-    check(`${f}: the exhibit table head sits on --surface-subtle`,
-      /\.exhibit-table th \{[^}]*background: var\(--surface-subtle\);\s*color: var\(--(seal-blue-text|mustard-text)\)/.test(src));
+    check(`${f}: the exhibit table head sits on --surface-subtle, or the light blue strip once the page is rebuilt`,
+      /\.exhibit-table th \{[^}]*background: var\(--(surface-subtle|lib-head-bg)\);\s*color: var\(--(seal-blue-text|mustard-text)\)/.test(src));
   }
   check(`${f}: the chart legend notes read --text-muted`,
     /<p style="color:var\(--text-muted\);[^"]*">Solid lines = actuals/.test(src) &&

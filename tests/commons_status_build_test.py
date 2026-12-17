@@ -605,6 +605,32 @@ check("the membership gap is the minted cards with no published membership",
       MB.get("missing") == sum(1 for k in _courses if not k.startswith("_") and not _mem.get(k)), MB)
 _cat = B.load_json(ROOT, "kb/it_ai_credential_catalog.json")["_stats"]
 check("the CTID count is the credential catalog's own", [b for b in data["building"] if b["key"] == "credentials"][0]["facts"].get("with_ctid") == _cat.get("with_ctid"))
+# ── The Credentials card's measures (Sam, 2026-12-16): counted from each list's own rows, never typed in ──
+_cf = [b for b in data["building"] if b["key"] == "credentials"][0]["facts"]
+_rows = B.load_json(ROOT, "kb/it_ai_credential_catalog.json")["credentials"]
+check("the industry measures are the catalog's rows: issuer, CIP, the CTID in MAP, and the three credit statuses",
+      _cf.get("with_issuer") == sum(1 for r in _rows if str(r.get("issuer") or "").strip())
+      and _cf.get("with_cip") == sum(1 for r in _rows if (r.get("cip") or {}).get("code"))
+      and _cf.get("in_map_with_ctid") == sum(1 for r in _rows if r.get("ctid") and r["map_status"] != "not in MAP")
+      and _cf.get("articulated") + _cf.get("exhibit_not_articulated") + _cf.get("not_in_map") == len(_rows) == _cf.get("credentials"), _cf)
+check("the CPL list's measures are its titles: issuer, and three credit statuses that add to the titles",
+      CL.get("with_issuer") == sum(1 for t in _crd["unified_titles"] if str(t.get("issuer") or "").strip())
+      and CL.get("credit") + CL.get("rec_only") + CL.get("potential") == len(_crd["unified_titles"]) == CL.get("of"), CL)
+with tempfile.TemporaryDirectory() as _td:
+    os.makedirs(os.path.join(_td, "kb"))
+    _row = {"id": "X1", "issuer": "An Issuer", "name": "A", "map_status": "articulated", "ctid": "ce-1", "cip": {"code": "11.0101"},
+            "ctdl": {"occupation_type": [{"framework": "Standard Occupational Classification", "code": "15-1232.00"}]}}
+    _two = {"id": "X2", "issuer": " ", "name": "B", "map_status": "not in MAP", "cip": {"code": None}}
+    with open(os.path.join(_td, "kb", "it_ai_credential_catalog.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"_stats": {"credentials": 2}, "credentials": [_row, dict(_row), _two]}, _fh)
+    _f = B.building_credentials(_td)["facts"]
+    check("a catalog row listed twice is counted once in every measure (fixture)",
+          (_f["with_issuer"], _f["with_cip"], _f["with_soc"], _f["in_map_with_ctid"], _f["exhibit_not_articulated"], _f["not_in_map"]) == (1, 1, 1, 1, 0, 1), _f)
+    with open(os.path.join(_td, "kb", "it_ai_credential_catalog.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"_stats": {"credentials": 2}}, _fh)
+    _f = B.building_credentials(_td)["facts"]
+    check("a catalog with no row list leaves each measure null, never a zero (fixture)",
+          all(_f[k] is None for k in ("with_issuer", "with_cip", "with_soc", "in_map_with_ctid", "exhibit_not_articulated", "not_in_map")), _f)
 _r = B.outcomes_reading(ROOT)
 _cd = B.load_json(ROOT, B.COMMONS_DATA)["live"]
 check("the day's SLO and objective reading is the live read's, keyed by its read day",

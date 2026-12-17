@@ -1,7 +1,7 @@
 ---
 title: A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main
 created: 2026-12-08
-updated: 2026-12-12
+updated: 2026-12-16
 tags: [methodology, ci, github, pull-requests, fixes-main]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -55,6 +55,19 @@ red `main`. Only an event that moves the branch (update-branch, a merge of `main
 `main` went red twice that day (a vocabulary guard at 20:29Z, then an out-of-memory suite). Each open PR that failed
 on `main`'s failure stayed red under a re-run of its failed jobs until an event moved its branch; the fixes (#4678,
 #4682) reached it only through a fresh run on a recomputed merge.
+
+## Main can be green while every PR is red (S821, 2026-12-16)
+
+A second way into the same trap. `main`'s full suite reads the Commons data pinned at the tag `ci-pin-status-green`; a
+PR's `fast` job reads the data in its own merge tree. When a data rebuild on `main` adds something a test did not
+expect (#4923 added a third *COBI is working on* job, and `tests/commons_cor_source_rulings.test.js` D7 expected one or
+two), `main` stays green on the pinned data while every PR's `fast` job goes red. The fix (#4932) computed the count.
+A PR run that started seconds before #4932 merged then tested a merge commit without it, and a re-run of its failed
+jobs reused that merge commit and failed again (#4933, one re-run spent). Two moves follow: when every PR fails the
+same check and `main` does not, read the check against the tree and not the pin
+([`methodology-a-data-pin-must-exclude-files-derived-from-code`](methodology-a-data-pin-must-exclude-files-derived-from-code.md));
+and once the fix merges, a cleared PR waits on the merge workflow's freshen step (a cleared PR whose `test` failed
+behind `main`), never a session's push.
 
 ## When this applies (and when it doesn't)
 
