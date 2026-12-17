@@ -277,6 +277,60 @@ try:
     check("9 Berkeley City's row: a catalog page with a sign-in form beside an outline the census read is public",
           cor.access_with_outline("sign_in", {"verdict": "outline", "url": "https://bcc.curriqunet.com/DynamicReports/"
                                               "AllFieldsReportByEntity/1?entityType=Course&reportId=314"}) == "public")
+
+    # 10. COBIx's three notes on #5003 (2026-12-17): the widest index, the next course after a report with no
+    # outline, and a sign-in form opened only by a page on the same host.
+    _W = "https://wide.curriqunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=4"
+    with open(os.path.join(_idx, "index_5.json"), "w") as _fh:
+        _json.dump({"url": "https://wide.curriqunet.com/", "at": "2026-11-01T00:00:00Z",
+                    "index": {"A 1": [{"reports": [_W % 1]}], "B 1": [{"reports": [_W % 2]}],
+                              "C 1": [{"reports": [_W % 3]}], "D 1": [{"reports": [_W % 4]}]}}, _fh)
+    with open(os.path.join(_idx, "index_6.json"), "w") as _fh:
+        _json.dump({"url": "https://wide.curriqunet.com/", "at": "2026-12-17T00:00:00Z",
+                    "index": {"Z 9": [{"reports": [_W % 9]}]}}, _fh)
+    check("10 a host's widest index is read, never a newer one that lists fewer courses (Saddleback's Irvine-only run)",
+          cor.index_report("https://wide.curriqunet.com/", _idx) == (_W % 1, "index_5.json")
+          and cor.index_reports("https://wide.curriqunet.com/", _idx) == ([_W % 1, _W % 2, _W % 3], "index_5.json"),
+          cor.index_reports("https://wide.curriqunet.com/", _idx))
+
+    class _TestRecordReader:
+        """The first `empty` reports open with no outline on them (Crafton Hills course 9269, titled "eee")."""
+        def __init__(self, empty, status=200):
+            self.loaded, self.empty, self.status = [], empty, status
+            outer = self
+
+            class _P:
+                def evaluate(self, js):
+                    return "eee" if len(outer.loaded) <= outer.empty else outline_body
+            self.page = _P()
+
+        def load(self, url):
+            self.loaded.append(url)
+            return {"url": url, "final_url": url, "status": self.status, "title": "Course Outline",
+                    "content_type": "text/html", "body": "", "html": "", "links": []}
+
+    _wd = {"url": "https://wide.curriqunet.com/", "final_url": "https://wide.curriqunet.com/", "status": 200,
+           "title": "Dashboard", "body": "", "html": "", "links": []}
+    t1 = _TestRecordReader(1)
+    o1 = cor.outline_of(t1, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("10 a first report with no outline on it sends the census to the next course, and the row names both",
+          t1.loaded == [_W % 1, _W % 2] and o1["verdict"] == "outline_with_slos" and o1["url"] == _W % 2
+          and o1["starts_tried"] == [_W % 1, _W % 2], (t1.loaded, o1))
+    t9 = _TestRecordReader(9)
+    o9 = cor.outline_of(t9, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("10 at most three courses are tried, and a host with no outline on any stays list_only",
+          t9.loaded == [_W % 1, _W % 2, _W % 3] and o9["verdict"] == "list_only", (t9.loaded, o9))
+    t403 = _TestRecordReader(0, status=403)
+    o403 = cor.outline_of(t403, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("10 a refusal is asked once: no second course after a 403",
+          t403.loaded == [_W % 1] and o403["verdict"] == "refused" and "starts_tried" not in o403, (t403.loaded, o403))
+    check("10 a sign-in form reads public only when the page that was read sits on the same host",
+          cor.access_with_outline("sign_in", o1, "wide.curriqunet.com") == "public"
+          and cor.access_with_outline("sign_in", o1, "other.curriqunet.com") == "sign_in"
+          and cor.access_with_outline("sign_in", {"verdict": "outline", "url": None, "start": _W % 1},
+                                      "wide.curriqunet.com") == "public"
+          and cor.access_with_outline("sign_in", {"verdict": "outline"}, "wide.curriqunet.com") == "sign_in"
+          and cor.access_with_outline("refused", o1, "wide.curriqunet.com") == "refused")
 finally:
     cor.INDEX_DIR = _keep
 
