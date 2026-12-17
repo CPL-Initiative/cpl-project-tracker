@@ -54,6 +54,7 @@ withhold kb/ccr_curator_precedent.json
 withhold kb/credentials_retired.json
 withhold kb/reference/local_course_descriptions.json
 withhold kb/reference/credential_link_checks.json
+withhold kb/reference/cr_review_accepted_d9.json
 withhold kb/reference/industry_cer_join_check.json
 withhold kb/reference/issuer_key_merges.json
 withhold kb/reference/issuer_review_groups.json
