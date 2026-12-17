@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 266,
  "with_closed_list": 251,
- "started": "2026-12-03T07:10:47Z",
+ "started": "2026-12-17T13:23:17Z",
  "curriqunet": {
   "catalog": 1758,
   "view_prefix": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/",
@@ -32,22 +32,22 @@
  "pages_listed": 304,
  "pages_answered": 304,
  "listing_failed": 0,
+ "pages_unanswered": 0,
+ "pages_unanswered_by_status": {},
+ "pages_unanswered_list": [],
  "banner_h1": null,
  "site_pins": {
   "13639": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6582",
-   "bound": false,
-   "why": "the pinned page's heading ('Child Development - Formerly Associate Teacher, Certificate of Achievement - Major #5618') does not print the program's title, or prints another award"
+   "bound": true
   },
   "21216": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6604",
-   "bound": false,
-   "why": "the pinned page's heading ('Network Security/Computer Technician - Formerly Networking/Computer Technician, Certificate of Achievement - Major #2721') does not print the program's title, or prints another award"
+   "bound": true
   },
   "21225": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Drafting-and-Design-Programs/6591",
-   "bound": false,
-   "why": "the pinned page's heading ('Computer Aided Drafting and Design - Formerly Drafting, Certificate of Achievement - Major #3051') does not print the program's title, or prints another award"
+   "bound": true
   },
   "21242": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-Service-Management-Programs/6678",
@@ -55,8 +55,7 @@
   },
   "21243": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Paralegal-Programs/6762",
-   "bound": false,
-   "why": "the pinned page's heading ('Paralegal Studies - Formerly Paralegal, Certificate of Achievement - Major #2553') does not print the program's title, or prints another award"
+   "bound": true
   },
   "30874": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
@@ -66,20 +65,30 @@
   },
   "33532": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Medical-Assistant-Programs/6742",
-   "bound": false,
-   "why": "the pinned page's heading ('Clinical Medical Assistant - Formerly Medical Assistant-Clinician, Certificate of Achievement - Major #2122') does not print the program's title, or prints another award"
+   "bound": true
   },
   "41110": {
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/6542",
    "bound": false,
    "why": "the pinned page's heading (\"Competencies for Today's Evolving Workplace - Formerly 21st Century Work Competencies, Certificate - Major #2037\") does not print the program's title, or prints another award"
+  },
+  "40684": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Construction-Programs/6610",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "found",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Construction-Programs/6610",
+    "at_pinned_page": true
+   }
   }
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 169,
-   "hits": 146,
-   "recall": 0.864,
+   "tested": 174,
+   "hits": 150,
+   "recall": 0.862,
    "false": 0,
    "false_off_own": 1,
    "false_no_claims": 1,
@@ -109,12 +118,12 @@
   },
   "programs": 15,
   "by_result": {
-   "not_matched": 9,
-   "found": 6
+   "not_matched": 8,
+   "found": 7
   },
-  "found": 6,
-  "found_active": 6,
-  "found_pages": 6,
+  "found": 7,
+  "found_active": 7,
+  "found_pages": 7,
   "found_programs": [
    {
     "control_number": "31292",
@@ -167,6 +176,20 @@
      "adt"
     ],
     "filed": true
+   },
+   {
+    "control_number": "40684",
+    "title": "Residential Construction",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Construction-Programs/6610",
+    "h1": "Construction Trades I - Formerly Residential Construction, Certificate of Achievement - Major #8094",
+    "page_title": "Construction Trades I - Formerly Residential Construction, Certificate of Achievement - Major #8094",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "44252",
@@ -246,14 +269,6 @@
     "why": "no page read names it by title and award"
    },
    {
-    "control_number": "40684",
-    "title": "Residential Construction",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
-   },
-   {
     "control_number": "41131",
     "title": "LiUNA Laborers' Construction",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
@@ -274,11 +289,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 219,
-   "right": 173,
+   "tested": 220,
+   "right": 174,
    "wrong": 11,
    "not_found": 35,
-   "recall": 0.79,
+   "recall": 0.791,
    "wrongs": [
     {
      "control_number": "19814",
@@ -447,13 +462,14 @@
    "bar": 79,
    "filed": 5,
    "unfiled": {
+    "rule A": 1,
     "rule B": 1
    }
   }
  },
  "loads": 477,
- "seconds": 2134.8,
- "found": 233,
+ "seconds": 2239.2,
+ "found": 238,
  "by_method": {
   "catalog_lookup": 5,
   "no_closed_list": 10,
@@ -925,36 +941,56 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/fresno_city",
-  "kept": 218,
+  "kept": 221,
   "kept_moved": 0,
-  "programs": 3,
+  "programs": 5,
   "list": [
    {
-    "control_number": "21242",
-    "title": "Food Services Management",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-Service-Management-Programs/6678",
+    "control_number": "13639",
+    "title": "Child Development",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6582",
     "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
    },
    {
-    "control_number": "30874",
-    "title": "Maintenance Mechanic",
-    "award": "Noncredit program",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
-    "coverage": 0.0,
+    "control_number": "21216",
+    "title": "Networking/Computer Technician",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6604",
+    "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
    },
    {
-    "control_number": "41110",
-    "title": "Competencies for Today’s Evolving Workplace",
-    "award": "Noncredit program",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/6542",
-    "coverage": 0.0,
+    "control_number": "21225",
+    "title": "Computer Aided Drafting and Design",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Drafting-and-Design-Programs/6591",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "21243",
+    "title": "Paralegal Studies",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Paralegal-Programs/6762",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "33532",
+    "title": "Clinical Medical Assistant",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Medical-Assistant-Programs/6742",
+    "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
@@ -1061,9 +1097,11 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "21242",
-   "30874",
-   "41110"
+   "13639",
+   "21216",
+   "21225",
+   "21243",
+   "33532"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -1314,6 +1352,10 @@
    "sha256": "a8097ba871a5651a0e23d05b4913eda64eaac4be2acae4bc1f78d55b076afe72",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6597"
   },
+  "13639": {
+   "sha256": "647e794a266f130891a0498dbf57fc742818d384ee0a487b39251d0e6145b719",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6582"
+  },
   "13640": {
    "sha256": "aa2fe6711a4267e4f25c1b70b1bb75a0f400f7d47417cdb355645d0563212b61",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6586"
@@ -1422,6 +1464,10 @@
    "sha256": "80094f467c619899003c4f712a67de08e72abb7bc72a8e0bf85bb0a2a3c43e14",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6557"
   },
+  "21216": {
+   "sha256": "dfb73d3299f181fa67da106a35377c45c40ef7284dfaa21953eea4dd2caa299c",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6604"
+  },
   "21217": {
    "sha256": "755b0188e479d01b20cd8956e09232b554d226ac947972a7d32d201eaba96043",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6607"
@@ -1445,6 +1491,10 @@
   "21224": {
    "sha256": "79fcb7c9a96ae62324604b4e7de3893f5a066fa6cfe7845b63651a995debde4b",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Construction-Programs/6609"
+  },
+  "21225": {
+   "sha256": "95718a62dcbbb27d1beeb8c3c76eaa18be2dcd933a01be190f7cd9cf55f8e64f",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Drafting-and-Design-Programs/6591"
   },
   "21226": {
    "sha256": "2dec546caddabe4c6c9a0bb6003e00e8af4ad8c5a41e290d110c2784745c73dd",
@@ -1481,6 +1531,10 @@
   "21242": {
    "sha256": "c428a0505d8eef41ec7011e1f2e39550400f89f2ec09a2475aab2cd18038124e",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-Service-Management-Programs/6678"
+  },
+  "21243": {
+   "sha256": "b127cefe37962e032ca66be61bc1466b61be899fd92863c84f46a2ae6da19ebb",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Paralegal-Programs/6762"
   },
   "21244": {
    "sha256": "84a48af02458a138dfc122ca3577090d55cd64f38433bf57ac44b57c83a166be",
@@ -1577,6 +1631,10 @@
   "33355": {
    "sha256": "2f48c303686704851ba2639afe60b15f2e6fe5fc9a992a43b9dc32e44e32a930",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Chemistry-Programs/6567"
+  },
+  "33532": {
+   "sha256": "7c4676134eb672f5b6358c703a0a00eb0fbb7837b31a3923932a7eead4533c7f",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Medical-Assistant-Programs/6742"
   },
   "35161": {
    "sha256": "a79a1ae46a9773e250d0514af2753b35104f0d17c53ffc06569a53e1b6a50dfb",
@@ -2003,17 +2061,10 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/7120/7123"
   }
  },
- "refused_staged": [
-  "13639",
-  "21216",
-  "21225",
-  "21243",
-  "33532"
- ],
  "staged_from": {
-  "run": "47055564796",
+  "run": "50062753639",
   "proof": "text sha256 of 238 programs",
   "pages_loaded": 0
  },
- "run": "47076892984"
+ "run": "50070275371"
 }

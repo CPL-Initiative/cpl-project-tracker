@@ -2,10 +2,10 @@
  "college": "Fresno City College",
  "programs": 266,
  "with_closed_list": 251,
- "found": 233,
- "extracted": 233,
+ "found": 238,
+ "extracted": 238,
  "errors": 0,
- "passed_machine_checks": 220,
+ "passed_machine_checks": 225,
  "failed": {
   "coverage": 7,
   "invented": 1,
@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.15,
- "cost_usd_filed": 14.02,
+ "cost_usd_run": 0.3,
+ "cost_usd_filed": 14.32,
  "cost_per_program": 0.0602,
- "extract_calls": 3,
+ "extract_calls": 5,
  "extract_failed": [],
  "not_found": [
   {
@@ -296,5 +296,5 @@
    "status": "Active"
   }
  ],
- "run": "47076892984"
+ "run": "50070275371"
 }

@@ -2559,12 +2559,34 @@
   "title": "Child Development",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "CDEV1",
+   "CDEV3",
+   "CDEV30",
+   "CDEV6",
+   "CDEVC1000"
+  ],
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6582",
+   "title": "Child Development - Formerly Associate Teacher, Certificate of Achievement - Major #5618",
+   "h1": "Child Development - Formerly Associate Teacher, Certificate of Achievement - Major #5618",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "child development - formerly associate teacher, certificate of achievement - major #5618",
+    "section_fit": 0.9,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 1184,
+  "text_truncated": false
  },
  {
   "control_number": "13640",
@@ -3601,12 +3623,39 @@
   "title": "Networking/Computer Technician",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "CIT15",
+   "CIT40",
+   "CIT45",
+   "CIT48B",
+   "CIT49",
+   "CIT50",
+   "CIT57",
+   "CIT58B",
+   "CIT58C",
+   "CIT58F"
+  ],
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6604",
+   "title": "Network Security/Computer Technician - Formerly Networking/Computer Technician, Certificate of Achievement - Major #2721",
+   "h1": "Network Security/Computer Technician - Formerly Networking/Computer Technician, Certificate of Achievement - Major #2721",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "network security/computer technician - formerly networking/computer technician, certificate of achievement - major #2721",
+    "section_fit": 0.429,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 1276,
+  "text_truncated": false
  },
  {
   "control_number": "21217",
@@ -3846,12 +3895,41 @@
   "title": "Computer Aided Drafting and Design",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "AT10",
+   "CADD10",
+   "CADD14",
+   "CADD16",
+   "CADD20",
+   "CADD22",
+   "CADD23",
+   "CADD24",
+   "CADD28",
+   "CADD32",
+   "CADD42",
+   "DRAFT12"
+  ],
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Drafting-and-Design-Programs/6591",
+   "title": "Computer Aided Drafting and Design - Formerly Drafting, Certificate of Achievement - Major #3051",
+   "h1": "Computer Aided Drafting and Design - Formerly Drafting, Certificate of Achievement - Major #3051",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "computer aided drafting and design - formerly drafting, certificate of achievement - major #3051",
+    "section_fit": 0.9,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 1671,
+  "text_truncated": false
  },
  {
   "control_number": "21226",
@@ -4218,12 +4296,53 @@
   "title": "Paralegal Studies",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "BA20",
+   "BT140",
+   "BT28",
+   "BT29",
+   "PLEGAL1",
+   "PLEGAL10",
+   "PLEGAL11",
+   "PLEGAL12",
+   "PLEGAL14",
+   "PLEGAL15",
+   "PLEGAL156",
+   "PLEGAL17",
+   "PLEGAL18",
+   "PLEGAL19",
+   "PLEGAL20",
+   "PLEGAL2A",
+   "PLEGAL2B",
+   "PLEGAL3",
+   "PLEGAL4",
+   "PLEGAL5",
+   "PLEGAL6A",
+   "PLEGAL6B",
+   "PLEGAL7",
+   "PLEGAL8"
+  ],
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Paralegal-Programs/6762",
+   "title": "Paralegal Studies - Formerly Paralegal, Certificate of Achievement - Major #2553",
+   "h1": "Paralegal Studies - Formerly Paralegal, Certificate of Achievement - Major #2553",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "paralegal studies - formerly paralegal, certificate of achievement - major #2553",
+    "section_fit": 0.9,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 24,
-  "text_chars": 0
+  "text_chars": 2098,
+  "text_truncated": false
  },
  {
   "control_number": "21244",
@@ -5304,12 +5423,36 @@
   "title": "Clinical Medical Assistant",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "AHLTH11",
+   "AHLTH12",
+   "MA19",
+   "MA4",
+   "MA5",
+   "MA6A",
+   "MA6B"
+  ],
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Medical-Assistant-Programs/6742",
+   "title": "Clinical Medical Assistant - Formerly Medical Assistant-Clinician, Certificate of Achievement - Major #2122",
+   "h1": "Clinical Medical Assistant - Formerly Medical Assistant-Clinician, Certificate of Achievement - Major #2122",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "clinical medical assistant - formerly medical assistant-clinician, certificate of achievement - major #2122",
+    "section_fit": 0.9,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 2298,
+  "text_truncated": false
  },
  {
   "control_number": "35161",
