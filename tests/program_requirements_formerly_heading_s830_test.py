@@ -14,6 +14,12 @@ row is hunt-programs-i1read-fresno-price-refusals.
   2. The reading stays rule A's: another award, another program and the old name on a heading with no "Formerly"
      are each refused, and a heading with no such clause reads as before.
   3. formerly_heads() gives the two readings with the rest of the line kept, a parenthesized clause included.
+  4. (S832) The pin binds through site_pinned() for a program the page checks mark. After #5016 the heading test
+     passed and rule A on the page (RC.site_page) still read the raw heading: capture 50050532424 (2026-12-17) filed
+     all five as "the pinned page is no candidate: rule A: the page does not print the program's title with its
+     award". site_pinned() now hands the reading that named the program to rule A on the page (RC.PIN_FORMERLY).
+     The page's body is a fixture built on the filed heading (the capture's page text is the run's artifact); the
+     wrong joins stay refused through the whole path.
 Pure stdlib.
 """
 import os
@@ -69,6 +75,52 @@ check(C.formerly_heads("Paralegal Studies (Formerly Paralegal), Certificate of A
       "3 a parenthesized clause reads the same way")
 check(C.formerly_heads("Formerly Drafting") == [] and C.formerly_heads("") == [] and C.formerly_heads(None) == [],
       "3 a heading that is the clause alone, or empty, gives none")
+
+# ── 4. site_pinned(), the whole path, page checks on ────────────────────────────────
+CODES = ["CHDEV 1", "CHDEV 30", "CHDEV 39"]
+
+
+def fixture(cn, title, award, heading, marked=True):
+    url = "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/programs/%s" % cn
+    body = heading + "\nProgram Requirements\n" + "".join("%s Course %d 3\n" % (c, k) for k, c in enumerate(CODES)) \
+        + "Total Units 9\n"
+    got = {"url": url, "final_url": url, "title": "", "h1": heading, "body": body, "content": body, "links": []}
+    pg = {"url": url, "title": "", "h1": heading, "body": body, "content": body, "got": got, "codes": C.page_net(got)}
+    prog = {"control_number": cn, "title": title, "award": award, "shape": "certificate", "status": "Active",
+            "closed_list": [{"code": c} for c in CODES], "load_id": "1", C.RC.MARK: marked}
+    return prog, pg
+
+
+def pinned(cn, title, award, heading, marked=True):
+    prog, pg = fixture(cn, title, award, heading, marked)
+    return C.site_pinned([prog], [pg], {cn: {"url": pg["url"]}}).get(cn, {})
+
+
+check(C.RC.abc_on(), "4 the page checks are on, so a marked program is read by rules A to C")
+for cn, title, award, heading in FIVE:
+    got = pinned(cn, title, award, heading)
+    check((got.get("best") or {}).get("pinned") is True and got["best"].get("coverage") == 1.0,
+          "4 Fresno City %s binds on its pinned page, page checks on (%s)" % (cn, got.get("why")))
+    check("best" in pinned(cn, title, award, heading, marked=False), "4 %s binds unmarked too, as before" % cn)
+check(C.site_heading_formerly(fixture(*FIVE[1])[1], {"title": FIVE[1][1], "award": FIVE[1][2]})
+      == "Networking/Computer Technician, Certificate of Achievement - Major #2721",
+      "4 21216 is read under the old name, the one the state lists")
+check(C.site_heading_formerly(fixture(*FIVE[0])[1], {"title": FIVE[0][1], "award": FIVE[0][2]})
+      == "Child Development, Certificate of Achievement - Major #5618", "4 13639 is read under the new name")
+check("why" in pinned("90001", "Paralegal Studies", "A.S. Degree", H), "4 a degree does not bind on the certificate's page")
+check("why" in pinned("90002", "Criminology", COA30, H), "4 another program does not bind")
+plain = "Child Development, Certificate of Achievement - Major #5618"
+check(C.site_heading_formerly(fixture("13639", "Child Development", COA8, plain)[1],
+                              {"title": "Child Development", "award": COA8}) is None
+      and "best" in pinned("13639", "Child Development", COA8, plain),
+      "4 a heading with no clause hands rule A no second reading and binds as before")
+prog, pg = fixture(*FIVE[0])
+kept, why = C.RC.site_page(pg, prog, pg["body"], C.P.find_codes(pg["body"], prog["closed_list"]), "innerText")
+check(kept is None and "rule A" in (why or ""),
+      "4 without the pin's reading, rule A on the page refuses the raw heading (the fault capture 50050532424 filed)")
+kept, why = C.RC.site_page(pg, dict(prog, **{C.RC.PIN_FORMERLY: "Criminology, Certificate of Achievement"}),
+                           pg["body"], C.P.find_codes(pg["body"], prog["closed_list"]), "innerText")
+check(kept is None, "4 a reading that names another program passes nothing: heading_line still decides")
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)
