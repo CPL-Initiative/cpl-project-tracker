@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1731,
-    "bytes": 20706021,
-    "over_budget": 5,
-    "handoff_max": 828,
+    "files": 1734,
+    "bytes": 20721792,
+    "over_budget": 7,
+    "handoff_max": 829,
     "always_loaded_files": 1,
     "always_loaded_bytes": 62218,
     "superseded_files": 0,
@@ -25,8 +25,8 @@
         "over": 1
       },
       "other": {
-        "files": 187,
-        "bytes": 7421227,
+        "files": 188,
+        "bytes": 7425262,
         "over": 2
       },
       "index": {
@@ -46,24 +46,24 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 588158,
-        "over": 0
+        "bytes": 590746,
+        "over": 2
       },
       "handoff": {
-        "files": 776,
-        "bytes": 6552976,
+        "files": 778,
+        "bytes": 6562124,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 5,
+      "oversized_doc": 7,
       "vault_heavy_path": 118
     },
     "vault": {
-      "files": 35023,
-      "bytes": 2007826345,
-      "heavy_bytes": 1398659309,
-      "heavy_share": 0.697,
+      "files": 35053,
+      "bytes": 2019005510,
+      "heavy_bytes": 1400470209,
+      "heavy_share": 0.694,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -143,6 +143,7 @@
         "cpl-project-tracker/regional_cpl_opportunity_la.js",
         "cpl-project-tracker/kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json",
         "cpl-project-tracker/coci_lookup_desc_B.js",
+        "cpl-project-tracker/kb/cr_reference_worklist.json",
         "cpl-project-tracker/kb/noncredit_mirror_pairs.json",
         "cpl-project-tracker/coci_lookup_desc_H.js",
         "cpl-project-tracker/kb/exhibit_audit/latest.json",
@@ -160,14 +161,13 @@
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json",
         "cpl-project-tracker/kb/receipts/course_outcomes_laccd_46294292032.json",
         "cpl-project-tracker/kb/remint_out/alias_map.json",
+        "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
         "cpl-project-tracker/coci_programs_data.js",
-        "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
         "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-12.json.gz",
-        "cpl-project-tracker/kb/cr_reference_worklist.json",
         "cpl-project-tracker/coci_lookup_desc_F.js",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/mpc_cor.csv",
@@ -230,6 +230,32 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
+        "bytes": 20147,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 147,
+        "ratio": 1.01
+      },
+      "message": "20,147 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/cer-procedures.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
+        "bytes": 20125,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 125,
+        "ratio": 1.01
+      },
+      "message": "20,125 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/program-requirements-harvest.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
         "bytes": 154778,
         "limit": 150000,
         "lane": "other",
@@ -277,10 +303,10 @@
       "fixable": false,
       "path": "kb/unclassified_fold",
       "detail": {
-        "bytes": 71106524,
+        "bytes": 72282142,
         "kind": "dir"
       },
-      "message": "directory totals 71,106,524 B inside the vault"
+      "message": "directory totals 72,282,142 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -317,10 +343,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24192310,
+        "bytes": 24274378,
         "kind": "dir"
       },
-      "message": "directory totals 24,192,310 B inside the vault"
+      "message": "directory totals 24,274,378 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -347,10 +373,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 16818455,
+        "bytes": 16840109,
         "kind": "dir"
       },
-      "message": "directory totals 16,818,455 B inside the vault"
+      "message": "directory totals 16,840,109 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -397,10 +423,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10249545,
+        "bytes": 10253538,
         "kind": "dir"
       },
-      "message": "directory totals 10,249,545 B inside the vault"
+      "message": "directory totals 10,253,538 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -607,10 +633,10 @@
       "fixable": false,
       "path": "statewide_data.js",
       "detail": {
-        "bytes": 13931132,
+        "bytes": 13932340,
         "kind": "file"
       },
-      "message": "13,931,132 B single file inside the vault"
+      "message": "13,932,340 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -667,10 +693,10 @@
       "fixable": false,
       "path": "kb/row_audit/latest.json",
       "detail": {
-        "bytes": 10349948,
+        "bytes": 10348954,
         "kind": "file"
       },
-      "message": "10,349,948 B single file inside the vault"
+      "message": "10,348,954 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -797,10 +823,10 @@
       "fixable": false,
       "path": "exports/unified_courses.xlsx",
       "detail": {
-        "bytes": 6714563,
+        "bytes": 6714562,
         "kind": "file"
       },
-      "message": "6,714,563 B single file inside the vault"
+      "message": "6,714,562 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -847,10 +873,10 @@
       "fixable": false,
       "path": "kb/status/local_subject_titles.json",
       "detail": {
-        "bytes": 4908387,
+        "bytes": 4911507,
         "kind": "file"
       },
-      "message": "4,908,387 B single file inside the vault"
+      "message": "4,911,507 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1035,6 +1061,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/cr_reference_worklist.json",
+      "detail": {
+        "bytes": 2802202,
+        "kind": "file"
+      },
+      "message": "2,802,202 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/noncredit_mirror_pairs.json",
       "detail": {
         "bytes": 2784153,
@@ -1057,10 +1093,10 @@
       "fixable": false,
       "path": "kb/exhibit_audit/latest.json",
       "detail": {
-        "bytes": 2722228,
+        "bytes": 2731180,
         "kind": "file"
       },
-      "message": "2,722,228 B single file inside the vault"
+      "message": "2,731,180 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1087,10 +1123,10 @@
       "fixable": false,
       "path": "kb/status/statewide_subject_codes.json",
       "detail": {
-        "bytes": 2620337,
+        "bytes": 2622088,
         "kind": "file"
       },
-      "message": "2,620,337 B single file inside the vault"
+      "message": "2,622,088 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1205,6 +1241,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/unified_titles.json",
+      "detail": {
+        "bytes": 2497358,
+        "kind": "file"
+      },
+      "message": "2,497,358 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json",
       "detail": {
         "bytes": 2488912,
@@ -1235,16 +1281,6 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/unified_titles.json",
-      "detail": {
-        "bytes": 2428198,
-        "kind": "file"
-      },
-      "message": "2,428,198 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
       "detail": {
         "bytes": 2414353,
@@ -1271,16 +1307,6 @@
         "kind": "file"
       },
       "message": "2,367,784 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/cr_reference_worklist.json",
-      "detail": {
-        "bytes": 2358248,
-        "kind": "file"
-      },
-      "message": "2,358,248 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1407,10 +1433,10 @@
       "fixable": false,
       "path": "kb/exhibits_adoption.json",
       "detail": {
-        "bytes": 2063953,
+        "bytes": 2064370,
         "kind": "file"
       },
-      "message": "2,063,953 B single file inside the vault"
+      "message": "2,064,370 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
