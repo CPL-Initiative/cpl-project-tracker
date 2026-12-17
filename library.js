@@ -8203,12 +8203,27 @@
     // A plain arrival (#library, or a view with no piece in it) opens no sidebar and no draft for any row (Sam,
     // 2026-12-15: "the sidebar does not open for a particular row when the page is first loaded").
     if (!state.arrivePiece) { closeBar(); state.guide = false; }
-    return load();
+    var loaded = load();
+    Promise.resolve(loaded).then(takeHandoff, function () {});
+    return loaded;
+  }
+  // A report handed over by another tab (the College Activity report, S825): read once and cleared, never stored. The
+  // file goes into Start a New Document as a document to draft from, the same road a dropped file takes, and the person
+  // presses Start; nothing is written until they do.
+  function takeHandoff() {
+    var h = window.CPL_LIBRARY_HANDOFF;
+    if (!h || !h.file || !document.getElementById(ROOT_ID)) return;
+    window.CPL_LIBRARY_HANDOFF = null;
+    state.boxOpen = true;
+    takeFile(h.file);
+    if (h.note) say(h.note);
+    render();
   }
 
   window.CPL_LIBRARY = {
     _nextCheckRun: nextCheckRun,
     activate: activate,
+    takeHandoff: takeHandoff,
     render: render,
     load: load,
     _state: state,
