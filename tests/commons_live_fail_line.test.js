@@ -34,7 +34,18 @@ const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/comm
      had nothing to fail. One held title, the first of the 103 as it stood at 7cce159c, keeps the read, its line and
      its job whatever the committed count reads. */
   "kb/exhibits_review.json": Object.assign(J("kb/exhibits_review.json"), { held: [{ raw: "COMM C1000: Public Speaking - Credit by Exam (ACE CR)",
-    step: "Proposed", why: "the classifier is unsure (0.80)", colleges: [75, 79, 91], title: "Public Speaking", issuer: "California Community Colleges" }] }) };
+    step: "Proposed", why: "the classifier is unsure (0.80)", colleges: [75, 79, 91], title: "Public Speaking", issuer: "California Community Colleges" }] }),
+  /* The test's own untitled code (the Dec 16 Subjects rulings): the committed titles file's last codes to check took
+     their saves, and an empty list draws no titles job, so the Subjects saves overlay had no job row to fail. One code
+     with no title, no generated title and no recommendation keeps the job whatever the committed count reads. */
+  "kb/status/local_subject_titles.json": withUntitled(J("kb/status/local_subject_titles.json")) };
+function withUntitled(LST) {
+  const c = LST.columns, row = c.map(() => null), set = (k, v) => { if (c.indexOf(k) >= 0) row[c.indexOf(k)] = v; };
+  set("code", "ZZ TEST"); set("catalog_courses", 0); set("state_courses", 1); set("side", "state");
+  set("title_state", "not_in_catalog"); set("credit_courses", 1); set("noncredit_courses", 0);
+  const colleges = LST.colleges.map((x, i) => (i ? x : Object.assign({}, x, { rows: (x.rows || []).concat([row]) })));
+  return Object.assign({}, LST, { colleges });
+}
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
 const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };

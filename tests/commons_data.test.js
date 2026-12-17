@@ -838,6 +838,19 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("default 6b ⭐ (review): a second click reverses it, high first, and the colleges the read does not hold stay last",
     JSON.stringify(rows(d3)) === '["Alpha College","Gamma College","Beta College","Delta College","Epsilon Continuing Education"]' && ariaSort(d3, "overall") === "descending"
     && /^Sorted by overall, high first, for this visit; colleges the database count does not hold last\./.test(txt(sortLine(d3))));
+  const ovB = () => d3.d.querySelector('button.cdd-sort[data-sort="overall"]');
+  check("default 6b2: the sorted heading shows one small arrow, hidden from a screen reader, and keeps its words for one",
+    ovB().querySelectorAll(".cdd-dir[aria-hidden=true]").length === 1 && ovB().querySelector(".cdd-dir").getAttribute("data-d") === "\u25BC"
+    && /high first/.test(txt(ovB().querySelector(".cdd-sr"))) && !d3.d.querySelector('button.cdd-sort[data-sort="name"] .cdd-dir'));
+  ovB().click();
+  check("default 6b3 ⭐ (Sam, 2026-12-16): a third press returns to the order the list opened in, highest completeness first",
+    JSON.stringify(rows(d3)) === '["Alpha College","Gamma College","Beta College","Delta College","Epsilon Continuing Education"]' && /^Sorted highest overall completeness first/.test(txt(sortLine(d3)))
+    && ariaSort(d3, "overall") === "descending" && d3.d.activeElement.getAttribute("data-sort") === "overall", JSON.stringify(rows(d3)) + " / " + txt(sortLine(d3)));
+  ovB().click();
+  check("default 6b4: a fourth press starts over, low first", ariaSort(d3, "overall") === "ascending" && /^Sorted by overall, low first, for this visit/.test(txt(sortLine(d3))));
+  check("default 6b5 ⭐: the approved header: centered, the light blue band, dark blue words at normal weight, gray lines",
+    /\.cdd-table thead th\.cdd-hd \{ text-align:center; background:var\(--cmn-head-bg, var\(--lib-head-bg\)\); color:var\(--cmn-heading\); font-weight:400;/.test(SRC)
+    && Array.from(d3.d.querySelectorAll("#cdd-colleges thead th")).every((th) => th.classList.contains("cdd-hd")));
   d3.d.querySelector('button.cdd-sort[data-sort="pr"]').click();
   check("default 6c (review): a person's sort on another column says where colleges with no value go", /^Sorted by program requirements, low first, for this visit; colleges with no value first\./.test(txt(sortLine(d3))), txt(sortLine(d3)));
   // A card's order lasts only while its list shows.

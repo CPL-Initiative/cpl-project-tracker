@@ -1,2 +1,2 @@
-host=foothill
-run=2026-12-16T07:32Z S821n night run, Foothill College, new-only reread (read 49742113829, 1 part, 84 wanted courses no filed read held SLOs for; 64 answered and every one prints SLOs, 316 items, and objectives; 20 answered HTTP 404, the same 20 as read 47078468453; dry run 128 rows, 64 SLO and 64 objective, 785 items; insert-only, 128 max; live at 07:31Z: 1,244 SLO rows and 1,244 objective rows for the college, none for AHS 55, ASTR 10A, ASTR 10B, BIOL 12 or ENGR 11, 135,387 in the table)
+host=clovis
+run=2026-12-17T04:00Z S827 Clovis Community College full reread after #4976 (read 49963280626, 2 parts, 428 courses from report 362; every course prints SLOs and objectives; dry run 856 rows, 428 SLO and 428 objective, 5,044 items, 0 skipped, 0 held back; insert-only, 856 max; live at 03:55Z: no rows for the college, 135,493 in the table)

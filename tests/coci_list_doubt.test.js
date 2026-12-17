@@ -522,6 +522,9 @@ function rule(t, value, words, similar) {
     check("(14) ⭐ History shows the saved move with Take it back", /Moved to WELD M1109/.test(txt(bar())) && Array.from(bar().querySelectorAll("button")).some((b) => txt(b) === "Take it back"), txt(bar()).slice(0, 300));
     check("(14) and its table sorts, filters and resizes (r-lists-sort-resize-filter-act-on-row)",
       !!bar().querySelector(".ccl-pn-f input[type=search]") && !!bar().querySelector(".ccl-pn-grip[role=separator]") && !!bar().querySelector("th button"));
+    check("(14) a panel grip says its value, as a focusable separator must (axe aria-required-attr; S826)",
+      Array.from(bar().querySelectorAll(".ccl-pn-grip[role=separator]")).every((g) => /^\d+$/.test(g.getAttribute("aria-valuenow") || "")
+        && g.getAttribute("aria-valuemin") === "48" && g.getAttribute("aria-valuemax") === "1200"));
     Array.from(t.d.querySelectorAll(".ccl-ptabs [role=tab]")).find((b) => txt(b) === "Its common course").click();
     await until(() => /Local courses under ENGL M1001/.test((bar().querySelector("[role=region]") || {}).getAttribute ? bar().querySelector("[role=region]").getAttribute("aria-label") : ""));
     check("(14) ⭐ Its common course lists each local course with what was done to it", /Moved to WELD M1109/.test(txt(bar())), txt(bar()).slice(0, 300));

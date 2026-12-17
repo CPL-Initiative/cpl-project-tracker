@@ -760,6 +760,12 @@ jobs:
       - name: Subjects job 6 held codes (2026-12-03, kb/_file_subjects_job6_held.py)
         if: matrix.shard == 5
         run: python3 tests/subjects_job6_held_test.py
+      # The Commons Subjects rulings of 2026-12-16: S1-S16 on each code's own row (a carry-false save on a folding
+      # code), D1's peer-agreed filings with the disagreements held, the exact-count SQL, a folded-from row showing its
+      # own save, and D2: with every row applied, the pile mint still holds every shell-title course.
+      - name: Subjects rulings of 2026-12-16 (D1, D2, S1-S16, kb/_file_subjects_dec16_rulings.py)
+        if: matrix.shard == 5
+        run: python3 tests/subjects_dec16_rulings_test.py
       # COBI's common-subject picks (S749): a pick stands ahead of a statewide filing and behind a person's save, never
       # routes a mint, and a noncredit band or a code not yet canonical is refused and listed. Pure stdlib.
       - name: COBI common-subject picks (kb/subject_decisions.py)
@@ -2045,6 +2051,15 @@ jobs:
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
+      # D5 and D6 (Sam, 2026-12-16): a Common CR recommends its range when at least half its articulations differ,
+      # and a topic under several common subjects reads "check" at 65 with its candidates.
+      - name: Common CR recommended units and common subject guard (D5, D6)
+        if: matrix.shard == 3
+        run: python3 tests/cr_units_subjects_test.py
+      # D9 (Sam, 2026-12-16, "d9 yes"): the Review sheet's 837 groups accepted as recommended, ACE's text kept.
+      - name: Common CRs Review sheet accepted (D9 counts, one group per wording, lookup)
+        if: matrix.shard == 3
+        run: python3 tests/cr_review_d9_test.py
       # Dash source fix 2 (Sam, 2026-12-06): Credit Distribution and Student Aggregated Values stored by name,
       # the JST-everywhere student count, default credit only where a college is set up, the College Activity
       # chip's hold, and a loader that logs and skips instead of failing the MAP load.
@@ -2191,6 +2206,11 @@ jobs:
       - name: CER fold holds each conflict by itself
         if: matrix.shard == 4
         run: python3 tests/fold_unclassified_test.py
+      # Ruling D13 (Sam's Dec 16 Commons rulings): the nightly AI-checked stamp on May-classified titles at 0.9+, its
+      # partial credit on the review-stamp measure, a person's override and the undo.
+      - name: Exhibit AI-checked stamp (D13)
+        if: matrix.shard == 4
+        run: python3 tests/exhibit_ai_checked_test.py
       # The Commons tab's figures (Sam, 2026-10-18): the builder reads every row from the
       # committed files, a figure it cannot read is null with its error, never a zero.
       - name: Commons status builder reads every row

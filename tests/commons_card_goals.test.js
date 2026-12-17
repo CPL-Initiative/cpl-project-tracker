@@ -21,7 +21,8 @@
 //        catalogs collected;
 //   (G9) every measured line's figure is a link to the place that holds what it counts;
 //   (G10) ⭐ the Plan counts finished phases from data: every Phase 2 connection live moves "0 of 3" to "1 of 3".
-//   (G11) ⭐ the CR card reads the pair match (Sam, 2026-12-16, D11) from kb/status/cr_pair_match.json: matched of
+//   (G11) ⭐ the Courses card's 100% means names no skills until a course-skills source exists (Sam, 2026-12-16, D3).
+//   (G12) ⭐ the CR card reads the pair match (Sam, 2026-12-16, D11) from kb/status/cr_pair_match.json: matched of
 //        map_pairs with its share and "as of" day, linked to #cr-reference; TBA with no file or a malformed one; the old
 //        cr_inventory not-measured line is gone.
 // Mutations that turn this red: restoring any literal in (G1); deleting a card's goal from the file (G2); drawing a
@@ -221,36 +222,41 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   check("(G10) ⭐ every Phase 2 connection live moves the Plan's finished count by one", plan0 === "0 of 3" && txt(cardOf(q, "plan").querySelector(".cmf-big")) === "1 of 3"
     && /^finished/.test(txt(goalLine(q, "plan", "phase_2") && goalLine(q, "plan", "phase_2").querySelector(".cmf-goal-v"))), plan0 + " -> " + txt(cardOf(q, "plan").querySelector(".cmf-big")));
 
-  /* ── (G11) the CR card reads the pair match from its file (Sam, 2026-12-16, D11) ── */
+  /* ── (G11) Sam, 2026-12-16, ruling D3: the Courses card's 100% means names no skills until a course-skills source exists ── */
+  const crs = cardOf(x, "courses");
+  check("(G11) ⭐ the Courses card's goal and its measures name no skills", !/skill/i.test(GOALS.cards.courses.goal)
+    && !(GOALS.cards.courses.lines || []).some((l) => /skill/i.test(l.label)) && !/skill/i.test(txt(crs && crs.querySelector(".cmf-goal"))),
+    txt(crs && crs.querySelector(".cmf-goal")));
+  /* ── (G12) the CR card reads the pair match from its file (Sam, 2026-12-16, D11) ── */
   const crLines = GOALS.cards.cr.lines || [];
-  check("(G11) ⭐ no line on the CR card is the old cr_inventory not-measured line, and none is not_measured",
+  check("(G12) ⭐ no line on the CR card is the old cr_inventory not-measured line, and none is not_measured",
     crLines.every((l) => !/cr_inventory/.test(l.label) && !l.not_measured) && crLines.some((l) => l.metric === "cr_pairs_matched"), crLines.map((l) => l.label).join(" | "));
-  check("(G11) the gate still reads a metric the page computes", !!known[GOALS.cards.cr.gate.metric], GOALS.cards.cr.gate.metric);
+  check("(G12) the gate still reads a metric the page computes", !!known[GOALS.cards.cr.gate.metric], GOALS.cards.cr.gate.metric);
   const PMX = { schema: 1, measured_at: "2026-12-17T05:30:00Z", source: "map_college_cr_unit vs map_ace_catalog_cr",
     map_pairs: 30560, exact: 2536, typographic: 21522, differs: 5464, ace_missing: 1038, no_exhibit: 72, matched: 24058 };
   const pm = load({ [PAIRS]: PMX });
   await pm.M.boot(); await settle();
   const mLine = goalLine(pm, "cr", "cr_pairs_matched"), oLine = goalLine(pm, "cr", "cr_pairs_open");
   const mv = txt(mLine && mLine.querySelector(".cmf-goal-v")), ov = txt(oLine && oLine.querySelector(".cmf-goal-v"));
-  check("(G11) ⭐ the matched line reads matched of map_pairs from the file, its share, and the Pacific day it was measured",
+  check("(G12) ⭐ the matched line reads matched of map_pairs from the file, its share, and the Pacific day it was measured",
     mv === "24,058 of 30,560 MAP pairs, 79 percent, as of December 16, 2026", mv);
-  check("(G11) ⭐ the matched figure opens the CR Reference, which holds what it counts",
+  check("(G12) ⭐ the matched figure opens the CR Reference, which holds what it counts",
     !!mLine && (mLine.querySelector(".cmf-goal-v a") || {}).getAttribute && mLine.querySelector(".cmf-goal-v a").getAttribute("href") === "#cr-reference"
       && txt(mLine.querySelector(".cmf-goal-v a")) === "24,058 of 30,560 MAP pairs", mLine && mLine.innerHTML);
-  check("(G11) the open line reads the differing and missing counts from the same file, each a link",
+  check("(G12) the open line reads the differing and missing counts from the same file, each a link",
     ov === "5,464 differ from ACE’s text and 1,038 have no ACE text on their exhibit, as of December 16, 2026"
       && oLine.querySelectorAll('.cmf-goal-v a[href="#cr-reference"]').length === 2, ov);
   const moved = load({ [PAIRS]: Object.assign(clone(PMX), { exact: 2600, matched: 24122, differs: 5400 }) });
   await moved.M.boot(); await settle();
-  check("(G11) ⭐ the figure is computed from the file: a new count moves it",
+  check("(G12) ⭐ the figure is computed from the file: a new count moves it",
     /^24,122 of 30,560 MAP pairs/.test(txt(goalLine(moved, "cr", "cr_pairs_matched").querySelector(".cmf-goal-v"))), txt(goalLine(moved, "cr", "cr_pairs_matched")));
   const nofile = load({ [PAIRS]: null }), bad = load({ [PAIRS]: Object.assign(clone(PMX), { matched: 99999 }) });
   await nofile.M.boot(); await bad.M.boot(); await settle();
   const tv = (w, m) => txt(goalLine(w, "cr", m) && goalLine(w, "cr", m).querySelector(".cmf-goal-v"));
-  check("(G11) ⭐ with no file, both pair lines read TBA, never a typed-in number",
+  check("(G12) ⭐ with no file, both pair lines read TBA, never a typed-in number",
     tv(nofile, "cr_pairs_matched") === "TBA" && tv(nofile, "cr_pairs_open") === "TBA", tv(nofile, "cr_pairs_matched") + " | " + tv(nofile, "cr_pairs_open"));
-  check("(G11) a file whose matched is not exact + typographic reads TBA", tv(bad, "cr_pairs_matched") === "TBA", tv(bad, "cr_pairs_matched"));
-  check("(G11) commons_front.js types in none of the pair-match counts", !/24,?0[45]8|30,?5[36]0|24,?157|30,?534/.test(FRONT), (FRONT.match(/24,?0[45]8|30,?5[36]0|24,?157|30,?534/) || [""])[0]);
+  check("(G12) a file whose matched is not exact + typographic reads TBA", tv(bad, "cr_pairs_matched") === "TBA", tv(bad, "cr_pairs_matched"));
+  check("(G12) commons_front.js types in none of the pair-match counts", !/24,?0[45]8|30,?5[36]0|24,?157|30,?534/.test(FRONT), (FRONT.match(/24,?0[45]8|30,?5[36]0|24,?157|30,?534/) || [""])[0]);
 
   const failed = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] ? "" : "  [" + r[2] + "]")));
