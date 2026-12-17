@@ -2191,6 +2191,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/mid_readiness_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mid_short_code_gate_test.py` | workflows: `js-tests.yml` | — |
 | `tests/migration_declared_rows_test.py` | workflows: `js-tests.yml` | — |
+| `tests/migration_no_transaction_control_test.py` | workflows: `js-tests.yml` | — |
 | `tests/missed_subject_pages_test.py` | workflows: `js-tests.yml` | — |
 | `tests/model_run_gates_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mojibake_repair_test.py` | workflows: `js-tests.yml` | — |
@@ -2368,6 +2369,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_requirements_extraction_gate_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_follow_up_s697_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_follow_up_s703_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_formerly_heading_s830_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_found_pages_s748_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_found_pages_s750_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_fragment_path_test.py` | workflows: `js-tests.yml` | — |
@@ -2401,6 +2403,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_requirements_site_pins_s720_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_sjdelta_aliases_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_staged_rounds_s819_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_unanswered_pages_s831_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_units_rules_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_wave_a_s739_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_wave_test.py` | workflows: `js-tests.yml` | — |
@@ -2786,5 +2789,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1764 file
+Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1767 file
 datasets · 215 external services · 860 consumers · 88 workflows · 42 tabs.
