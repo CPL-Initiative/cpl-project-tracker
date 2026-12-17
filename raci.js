@@ -128,11 +128,16 @@
     a.scope = "col";
     a["aria-sort"] = active ? (sortState.dir > 0 ? "ascending" : "descending") : "none";
     var btn = el("button", { type: "button", "class": "raci-th-btn" },
-      [label, caret ? el("span", { "aria-hidden": "true" }, [caret]) : null]);
+      [label, caret ? el("span", { "class": "raci-th-dir", "aria-hidden": "true" }, [caret.trim()]) : null]);
+    btn.setAttribute("aria-label", !active ? "Sort by " + label + ", high to low"
+      : (sortState.dir < 0 ? "Sort by " + label + ", low to high" : "Clear the sort on " + label));
     var th = el("th", a, [btn]);
+    // Three clicks a column, as every table now sorts (Sam, 2026-12-16): high to low, low to high, then no sort
+    // (col null: the matrix returns to its tree, the directory to its own order).
     function go() {
-      if (sortState.col === col) sortState.dir = -sortState.dir;
-      else { sortState.col = col; sortState.dir = 1; }
+      if (sortState.col !== col) { sortState.col = col; sortState.dir = -1; }
+      else if (sortState.dir < 0) sortState.dir = 1;
+      else { sortState.col = null; sortState.dir = 1; }
       onChange();
     }
     th.addEventListener("click", go);
@@ -1549,10 +1554,15 @@
       ".raci-upd-btn,.raci-copy-btn,.raci-itemnudge-btn{margin-left:18px;font-size:.78rem;vertical-align:middle;}" +
       ".raci-table{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--surface-opaque);border:1px solid var(--border);border-radius:8px;overflow:hidden;}" +
       ".raci-table-holder{overflow-x:auto;max-width:100%;}" +
-      ".raci-table th{background:var(--navy-primary);color:var(--on-accent);font-weight:600;text-align:left;padding:.5rem .6rem;font-size:.78rem;}" +
-      ".raci-th-btn{border:0;background:none;color:inherit;font:inherit;padding:0;min-height:24px;text-align:left;cursor:pointer;}.raci-th-btn:focus-visible{outline-color:var(--on-accent);}" +
-      ".raci-th-sort{cursor:pointer;user-select:none;}.raci-th-sort:hover{background:var(--navy-secondary);}" +
-      ".raci-th-active{background:var(--navy-secondary);}" +
+      // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the light blue band,
+      // plain dark blue words at normal weight, gentle gray lines, no gold; the sorted column shows one small arrow.
+      ".raci-table th{background:var(--lib-head-bg);color:var(--seal-blue-text);font-weight:400;text-align:center;padding:.5rem .6rem;font-size:.78rem;" +
+      "border:1px solid var(--border);border-top:0;border-bottom:0;box-shadow:inset 0 -1px 0 var(--border);}" +
+      ".raci-table th:first-child{border-left:0;}.raci-table th:last-child{border-right:0;}" +
+      ".raci-th-btn{border:0;background:none;color:inherit;font:inherit;font-weight:400;padding:0;min-height:24px;text-align:center;cursor:pointer;}" +
+      ".raci-th-btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}" +
+      ".raci-th-dir{font-size:.6rem;margin-left:5px;}" +
+      ".raci-th-sort{cursor:pointer;user-select:none;}" +
       ".raci-tree-reset{font-size:.78rem;margin-left:.15rem;}" +
       ".raci-sort-note{color:var(--text-muted);}" +
       ".raci-th-item{min-width:240px;}" +
