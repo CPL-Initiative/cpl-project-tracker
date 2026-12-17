@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-17T00:22:29Z",
+ "run_id": "49940529802",
+ "rows": 42,
+ "by_status": {
+  "Published": 37,
+  "Draft": 5
+ },
+ "before": 38,
+ "after": 38,
+ "changes": [
+  {
+   "k": "john-s",
+   "action": "updated",
+   "fields": [
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "garet",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/garet-1797451568566.jpg",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null,
+   "not_published": "Draft"
+  }
+ ],
+ "updated_not_published": [
+  {
+   "k": "garet",
+   "status": "Draft"
+  }
+ ],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}
