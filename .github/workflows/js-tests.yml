@@ -1652,6 +1652,11 @@ jobs:
       - name: Site pins, the plural reading (S742, Coastline 43057 and the statewide self-recall)
         if: matrix.shard == 2
         run: python3 tests/program_requirements_pin_plural_s742_test.py
+      # S830: a pinned page's heading that prints a renamed program's new name and its old one after "Formerly"
+      # (Fresno City's five) is read under each name; rule A still decides each reading. Pure stdlib.
+      - name: Site pins, a heading with a Formerly clause (S830, Fresno City's five)
+        if: matrix.shard == 2
+        run: python3 tests/program_requirements_formerly_heading_s830_test.py
       # S748: where a college opts in, the capture files the catalog lookup's found page as a no-closed-list
       # program's source (off for every college today), with its self-recall against each passing record's page.
       - name: Found pages of no-closed-list programs (S748, off by default, the statewide self-recall)
