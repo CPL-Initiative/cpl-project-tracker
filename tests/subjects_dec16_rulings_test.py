@@ -160,8 +160,32 @@ def _not_yet_applied(path):
     return bool(status) and not status.lower().startswith("applied")
 
 
-check("(4) kb/migrations/.apply names this file, a later migration, or an earlier one not yet applied",
-      trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD or _not_yet_applied(trig.get("file")), trig)
+def _applied_at(path):
+    """When a migration's receipt says it applied ("applied": {"at": ...} or a status "APPLIED YYYY-MM-DD HH:MMZ"),
+    as a sortable "YYYY-MM-DDTHH:MM" string, or "" when the receipt does not say."""
+    rec = (path or "")[:-len(".sql")] + "_receipt.json" if (path or "").endswith(".sql") else ""
+    try:
+        r = json.loads(text(rec))
+    except Exception:
+        return ""
+    at = str((r.get("applied") or {}).get("at") or "") if isinstance(r.get("applied"), dict) else ""
+    if not at:
+        st = str((r.get("apply") or {}).get("status") or r.get("status") or "")
+        m = re.match(r"\s*APPLIED\s+(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})", st, re.I)
+        at = (m.group(1) + "T" + m.group(2)) if m else ""
+    return at.replace(" ", "T")[:16]
+
+
+def _applied_after_forward(path):
+    """An earlier-dated migration applied after this one (S835: #5035 applied the Dec 16 coordinator file at
+    2026-12-17 20:13Z, after this file's 04:16Z, and the pointer still names it). Both receipts carry the time."""
+    a, f = _applied_at(path), _applied_at(F.FORWARD)
+    return bool(a and f and a > f)
+
+
+check("(4) kb/migrations/.apply names this file, a later migration, or an earlier one not yet applied or applied after it",
+      trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD or _not_yet_applied(trig.get("file"))
+      or _applied_after_forward(trig.get("file")), trig)
 
 # ── (5) the build reads a folded code's save ──────────────────────────────────
 canon_doc = json.loads(text(F.CANONICAL))
