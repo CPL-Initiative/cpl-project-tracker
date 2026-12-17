@@ -18330,8 +18330,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 781,
+   "count": 782,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 833,
+     "path": "docs/session_833_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-833"
+     ],
+     "title": "Session 833 handoff (from SkyGreenshank, S832, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-17",
      "governs": [],
@@ -30981,5 +30995,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1717
+ "total": 1718
 }
