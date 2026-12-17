@@ -1,4 +1,4 @@
-catalog=foothill
-parts=1
-new_only=1
-run=2026-12-16T07:30Z S821n night run, Foothill College new-only reread (d-outline-reread-new-only-s808n): only the wanted courses no complete filed read holds SLOs for (84 of 1,317 measured on main: 64 never asked, 20 that answered 404 in read 47078468453, hunt-courses-foothill-404-pages). No load from this push
+index=kb/course_outline_index/index_48544664327.json
+slugs=clovis_community
+parts=2
+run=2026-12-17T02:05Z S826 Clovis Community College full reread (hunt-courses-sjcc-clovis-outline-leads), the Dec 17 UTC full read: report 362 for each of the 428 courses, one page every 3 seconds or slower in two parts, with #4913's objectives heading ("Objectives: In the process of completing this course, students will:"). Read 48546903287 filed objectives on 2 of 428 and was never loaded; this read is loaded with both kinds after the standing test and a dry run
