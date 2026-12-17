@@ -4,7 +4,7 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1767,
+  "file_datasets": 1769,
   "external_services": 215,
   "consumers": 860,
   "workflows": 88,
@@ -13773,6 +13773,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/blueprint_rekey_out/<date>/alias_map.json": {
+   "consumers": [
+    {
+     "id": "script:kb/alias_chain.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 100
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/budget_snapshot.json": {
    "consumers": [
     {
@@ -24198,7 +24211,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 40
+     "line": 44
     },
     {
      "id": "script:scripts/close_job_rulings.py",
@@ -34472,6 +34485,19 @@
    "main_committers": []
   },
   "file:tests/blocked_hosts_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/blueprint_rekey_m1073_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -97229,6 +97255,7 @@
     "tests/lints_shards_test.py",
     "tests/merge_candidate_queue_test.py",
     "tests/alias_chain_single_source_test.py",
+    "tests/blueprint_rekey_m1073_test.py",
     "tests/skyview_built_from_source_test.py",
     "veteran-sprint-map/build_selfcontained.py",
     "tests/stop_hook_git_check_test.py",
