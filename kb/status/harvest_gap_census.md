@@ -1,8 +1,8 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-17 04:49Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-17 14:50Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 15824 · without a passing record 1129.
+Universe 20282 · passing 15829 · without a passing record 1124.
 
 Of the passing, 54 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
@@ -27,7 +27,7 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | Cause | Programs |
 |---|---:|
 | no closed list in the Program Course File | 517 |
-| page not found | 571 |
+| page not found | 566 |
 | page found, never extracted | 3 |
 | extracted, places none of its courses | 30 |
 | live, coverage fails | 8 |
@@ -43,16 +43,16 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | 5 | a reader change finds the program's page (a free page read first) | Saddleback College | 25 | free |  |
 | 6 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | San Diego College of Continuing Education | 24 | free |  |
 | 7 | a reader change hands it its own page, then extraction | College of the Desert | 23 | paid | $1.83 |
-| 8 | a reader change finds the program's page (a free page read first) | Fresno City College | 23 | free |  |
-| 9 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Butte College | 23 | free |  |
-| 10 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Contra Costa College | 23 | free |  |
-| 11 | a reader change finds the program's page (a free page read first) | Diablo Valley College | 20 | free |  |
-| 12 | a reader change finds the program's page (a free page read first) | Mt. San Jacinto College | 20 | free |  |
-| 13 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | College of the Canyons | 19 | free |  |
-| 14 | a reader change finds the program's page (a free page read first) | North Orange Continuing Education | 19 | free |  |
-| 15 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | San Jose City College | 19 | free |  |
-| 16 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Golden West College | 18 | free |  |
-| 17 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Sacramento City College | 18 | free |  |
+| 8 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Butte College | 23 | free |  |
+| 9 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Contra Costa College | 23 | free |  |
+| 10 | a reader change finds the program's page (a free page read first) | Diablo Valley College | 20 | free |  |
+| 11 | a reader change finds the program's page (a free page read first) | Mt. San Jacinto College | 20 | free |  |
+| 12 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | College of the Canyons | 19 | free |  |
+| 13 | a reader change finds the program's page (a free page read first) | North Orange Continuing Education | 19 | free |  |
+| 14 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | San Jose City College | 19 | free |  |
+| 15 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Golden West College | 18 | free |  |
+| 16 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Sacramento City College | 18 | free |  |
+| 17 | a reader change finds the program's page (a free page read first) | Fresno City College | 18 | free |  |
 | 18 | a reader change finds the program's page (a free page read first) | Gavilan College | 16 | free |  |
 | 19 | a reader change finds the program's page (a free page read first) | Laney College | 16 | free |  |
 | 20 | a reader change finds the program's page (a free page read first) | Cerritos College | 15 | free |  |

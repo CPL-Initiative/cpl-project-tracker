@@ -106,7 +106,8 @@
   "2026-12-08": 4.09,
   "2026-12-09": 0.21,
   "2026-12-12": 6.2,
-  "2026-12-13": 2.43
+  "2026-12-13": 2.43,
+  "2026-12-17": 0.3
  },
  "runner_runs": {
   "38322747831": {
@@ -1973,6 +1974,11 @@
    "college": "copper_mountain",
    "usd": 0.47,
    "day": "2026-12-13"
+  },
+  "50070275371": {
+   "college": "fresno_city",
+   "usd": 0.3,
+   "day": "2026-12-17"
   }
  },
  "runner_since": "2026-11-17",
@@ -2003,9 +2009,9 @@
    "sessions": 5,
    "not_available": 0,
    "tags": {
-    "curation": 136.0,
+    "collection": 256.0,
     "infrastructure": 109.9,
-    "collection": 256.0
+    "curation": 136.0
    },
    "untagged_usd": 0.0,
    "estimate_usd": 288.0
