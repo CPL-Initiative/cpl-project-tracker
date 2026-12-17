@@ -51,7 +51,8 @@
     var ths = table.tHead ? table.tHead.querySelectorAll('th') : [];
     for (var i = 0; i < ths.length; i++) {
       var th = ths[i], on = i === col;
-      th.setAttribute('aria-sort', on ? (dir === 1 ? 'ascending' : 'descending') : 'none');
+      if (on) th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
       var btn = th.querySelector('button.fs-sort');
       var arrow = th.querySelector('.fs-sort-arrow');
       if (arrow) {
@@ -60,9 +61,9 @@
       }
       if (btn) {
         var name = btn.getAttribute('data-col') || text(btn).replace(/\s+$/, '');
-        var next = !on ? 'descending' : (dir === 1 ? 'descending' : 'ascending');
-        var now = on ? (dir === 1 ? 'ascending' : 'descending') : 'unsorted';
-        btn.setAttribute('aria-label', 'Sort by ' + name + ', currently ' + now + '. Activate to sort ' + next + '.');
+        var next = !on ? 'sort high to low' : (dir === 1 ? 'clear the sort' : 'sort low to high');
+        var now = on ? (dir === 1 ? 'low to high' : 'high to low') : 'unsorted';
+        btn.setAttribute('aria-label', 'Sort by ' + name + ', currently ' + now + '. Activate to ' + next + '.');
       }
     }
   }
@@ -109,6 +110,21 @@
     applyPreview(table);
   }
 
+  // The rows in the order the page built them (data-i), pinned rows and the total last; no column sorted.
+  function unsort(table) {
+    var tbody = table.tBodies[0];
+    if (!tbody) return;
+    var rows = Array.prototype.slice.call(tbody.rows);
+    rows.sort(function (a, b) { return (+a.getAttribute('data-i')) - (+b.getAttribute('data-i')); });
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r) { frag.appendChild(r); });
+    tbody.appendChild(frag);
+    table.setAttribute('data-sort-col', '-1');
+    table.setAttribute('data-sort-dir', '-1');
+    setAria(table, -1, -1);
+    applyPreview(table);
+  }
+
   function wireTable(table) {
     var ths = table.tHead ? table.tHead.querySelectorAll('th') : [];
     for (var i = 0; i < ths.length; i++) (function (i, th) {
@@ -118,9 +134,11 @@
         e.preventDefault();
         var cur = parseInt(table.getAttribute('data-sort-col') || '-1', 10);
         var dir = parseInt(table.getAttribute('data-sort-dir') || '-1', 10);
-        // First click on a column is descending; a second click flips to ascending.
-        var next = (cur === i) ? -dir : -1;
-        keepScroll(function () { sortBy(table, i, next); });
+        // Three clicks a column (Sam, 2026-12-16): high to low, low to high, then no sort, where the rows
+        // return to the order the page was built in.
+        if (cur !== i) keepScroll(function () { sortBy(table, i, -1); });
+        else if (dir === -1) keepScroll(function () { sortBy(table, i, 1); });
+        else keepScroll(function () { unsort(table); });
       });
     })(i, ths[i]);
 
@@ -149,5 +167,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  window.CPL_FACTSHEET_DASH = { sortBy: sortBy, applyPreview: applyPreview };
+  window.CPL_FACTSHEET_DASH = { sortBy: sortBy, unsort: unsort, applyPreview: applyPreview };
 })();
