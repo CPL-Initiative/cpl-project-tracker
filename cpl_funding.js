@@ -4458,8 +4458,8 @@
       "and the staff time to evaluate transcripts and record CPL in MAP. The college's designated official " +
       "reports on how the funding was used by the report deadlines in the Timeline.",
     "Q: How often do the figures on this page change?",
-    "The figures refresh from MAP data once a day, so a CPL request, an articulation or a transcription " +
-      "recorded in MAP shows here after the next refresh.",
+    "The figures refresh from MAP data every 24 hours, so a CPL request, an articulation or a transcription " +
+      "recorded in MAP shows here after the next refresh. A noncredit attestation filed on this page counts immediately.",
     "Q: Are the CPL Funding Dashboard totals limited to the current academic year?",
     "No. The dashboard uses cumulative MAP records rather than limiting calculations to a single catalog or " +
       "academic year. However, you can filter by academic year to see filtered results.",
