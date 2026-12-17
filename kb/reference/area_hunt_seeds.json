@@ -7182,7 +7182,8 @@
     "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)"
+   "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)",
+   "recheck_note": "S829, 07:45Z Dec 17: #5008 merged about 07:42Z. Census run 50003304807 (only=Victor Valley,Berkeley City, run=7) started 07:43Z on claude/relaxed-pasteur-17c8zs; outcome not recorded at the firing's end. Still owed: read its file, and the comparison with census 49204036771 at the next full census."
   },
   {
    "area": "credentials",

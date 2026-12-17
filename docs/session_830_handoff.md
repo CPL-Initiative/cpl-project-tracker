@@ -14,7 +14,7 @@ Mode: one session, tail mode (3 programs ready to read, floor 25, 30 more waitin
 read; no lookup cohort due; the night's outline preparation runs were spent by S828 on Victor Valley and Copper
 Mountain, and no full read was on offer). Under the cutoff, so no worker agents.
 
-Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:40Z. No paid read, no capture, $0.
+Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:50Z. No paid read, no capture, $0.
 
 **Refreshed:** the lint, the lane (`program-requirements-harvest`), three hunt rows and one recheck through
 `kb/hunt_rows.py`, this handoff, three `cpl_memory` rows, the vault note. **Skipped (light):** lessons, the KB note,
@@ -39,10 +39,13 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:40Z. No paid read, no c
 - [#5006](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5006) (merged, 07:29Z): S828's light checkpoint
   (handoff 829, four hunt rows, the harvest lane), ported from #5005 with the daily spend file rebuilt. #5005 is
   closed with a pointer; nothing in it was dropped.
-- [#5008](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5008) (open, **high-risk**): the follow-up to
-  #5003 with COBIx's three notes. The census reads a host's widest index, tries the next course after a report with
+- [#5008](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5008) (merged about 07:42Z on COBIx's
+  `No blockers on 155a2a31`, **high-risk**): the follow-up to #5003 with COBIx's three notes. The census reads a host's widest index, tries the next course after a report with
   no outline (three at most; a refusal is asked once), and changes `sign_in` to `public` only for a page on the same
-  host. `tests/course_outline_census_test.py` 40 of 40. No live census ran on it.
+  host. `tests/course_outline_census_test.py` 40 of 40.
+- Census run 50003304807 (started 07:43Z, on `claude/relaxed-pasteur-17c8zs`, `only=Victor Valley,Berkeley City`,
+  `run=7`): still running when this was written; outcome not recorded here. The job commits
+  `kb/course_outline_census/census_50003304807.json` to that branch, which has no PR yet.
 - [#5007](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5007) (open, low-risk): the credential watch for
   Dec 17 UTC. Read: Anthropic, GIAC, IAPP, Amazon Web Services, IBM, Oracle, Salesforce. Three added, all Oracle (AI
   Database Advanced PL/SQL Professional; Data Center Technician I and II). EC-Council, OpenAI and Meta are under
@@ -53,7 +56,7 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:40Z. No paid read, no c
 
 | PR | What it does | Where it stands |
 |---|---|---|
-| #5008 | The census follow-up | Waiting on COBIx; the Ready line goes up when `test` is green on its head |
+| `claude/relaxed-pasteur-17c8zs` (no PR) | The two-college census's trigger file and, once run 50003304807 ends, its census file | The next firing reads the file, opens the PR, and records whether both rows read public |
 | #5007 | The Dec 17 credential watch | The merge workflow lands it on a green `test` |
 | #5002 (draft) | Victor Valley's outline index | Stays a draft until its trial on Dec 18 UTC (`hunt-courses-victor-valley-trial-and-read-owed-s828`) |
 | #4925 | The coordinator summary migration, not applied | Cleared, and `test` fails on its own change: `tests/migration_no_transaction_control_test.py` is run by no CI step and is not on the UNRUN list. One line by the branch's session, then a fresh review (`hunt-prs-4925-own-test-failure-s829`) |
@@ -85,8 +88,10 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:40Z. No paid read, no c
 
 - **Tail mode, the 08:12Z firing:** Thursday's rotation (the first firing of Thursday Pacific): five free captures,
   oldest capture first, Fresno City among them. This firing ended before it so the lock is free.
-- **program-requirements-harvest (Sam's Connect item 2):** after #5008 merges, a census with
-  `only=Victor Valley,Berkeley City`, then the comparison with census 49204036771. Victor Valley's trial on Dec 18 UTC
+- **program-requirements-harvest (Sam's Connect item 2):** read census run 50003304807's file and record whether
+  Victor Valley and Berkeley City read public; the comparison with census 49204036771 waits for the next full census
+  (Sunday, or a dispatch). COBIx's one new note on #5008 (non-blocking): keep the best verdict across the tries
+  (`VERDICT_RANK`) in place of the last, for a host whose first report reads `list_only` and whose second refuses. Victor Valley's trial on Dec 18 UTC
   (the command is in [`session_829_handoff`](session_829_handoff.md)). Napa Valley's `pdflist` index. A runner read of
   cmccd's robots.txt. Item 3 (the COMIS weekly fetch) stays held on its retry fix.
 - **Credential watch:** steps 3 and 4 on the next UTC day's run; the three unread issuers after Dec 24.
@@ -104,8 +109,8 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:40Z. No paid read, no c
 ## Sign-off
 
 Mode: single (3 programs ready, floor 25; 0 outline runs left tonight). Serving model: not measured: no get_session;
-configured: claude-fable-5-2. Cost: ~$0 model estimate not available + $0 paid reads; 07:12-07:40 UTC. Collected: 0/0
-rows; outline rows 0. Substantive PRs merged: 1. Waiting on COBIx: #5008 @ 155a2a31b098a4f68cec4f6c6ec4ad0ad9a93ba1.
+configured: claude-fable-5-2. Cost: ~$0 model estimate not available + $0 paid reads; 07:12-07:50 UTC. Collected: 0/0
+rows; outline rows 0. Substantive PRs merged: 2. Waiting on COBIx: none.
 Hunt rows added: 3.
 
 No watches held: no PR subscriptions, check-ins or artifact watches. The queue lock `S829 2026-12-17T07:12Z` is
