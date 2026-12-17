@@ -9,6 +9,10 @@
 //   W1  "Why are my qualified funds $0?" (Sam, 2026-12-17) is missing on a $0 priority row, or shows on a funded one.
 //   W2  its panel does not open titled for that row, or lacks the CPL Plan note and its three steps (act on each Needs
 //       Action credit recommendation, then two "If the college has not yet ...").
+//   W4  (Sam, 2026-12-17) credit Priorities 1 and 2 lead with uploading the last two years' AP, IB, CLEP and Credit by
+//       Exam awards; every panel introduces Office Hours with "The easiest step:", larger and bold, with "The CPL Team
+//       can do most of the work for you:)" below; applied credit's definition sits in parentheses, not after a colon;
+//       and the page carries a bold note near the top that it updates every 24 hours.
 //   W3  NC Priority 2's $0 panel (Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done
 //       when there is one"): one wording whether or not an attestation is on file, step 1 attests that the college
 //       meets the commitment (never "choose" one of the options), and "(done <date>)" shows only with an attestation.
@@ -130,9 +134,22 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   check("W2b: it says applied credit sits on a student's CPL Plan and is not transcribed",
     /student's CPL Plan in MAP/.test(body) && /does not transcribe it/.test(body) && /12 students with 586 units/.test(body));
   const steps = Array.from(bar.querySelectorAll("ol li")).map((li) => li.textContent);
-  check("W2c: three steps: act on each Needs Action credit recommendation, then two that open If the college has not yet (" + steps.length + ")",
-    steps.length === 3 && /marked Needs Action/.test(steps[0]) && /^If the college has not yet/.test(steps[1]) && /^If the college has not yet/.test(steps[2]) &&
-    /Student Intake/.test(steps[2]) && /consider articulating them/.test(steps[2]) && !/first aid|JSTs carry/.test(steps[2]));
+  check("W2c: four steps: upload the awards, act on each Needs Action credit recommendation, then two that open If the college has not yet (" + steps.length + ")",
+    steps.length === 4 && /AP, IB, CLEP and Credit by Exam/.test(steps[0]) && /marked Needs Action/.test(steps[1]) &&
+    /^If the college has not yet/.test(steps[2]) && /^If the college has not yet/.test(steps[3]) &&
+    /Student Intake/.test(steps[3]) && /consider articulating them/.test(steps[3]) && !/first aid|JSTs carry/.test(steps[3]));
+  check("W4a: the heading counts the steps, and applied credit's definition is in parentheses",
+    bar.querySelector(".mbar-body h3").textContent === "Four steps" && /counts applied credit \(CPL the college has approved/.test(body) &&
+    !/applied credit:/.test(body));
+  const help = bar.querySelector(".mbar-help");
+  check("W4b: Office Hours is introduced as the easiest step, bold, with the CPL Team note below",
+    !!help && /^The easiest step: /.test(help.textContent) && !!help.querySelector("a.mbar-help-link") &&
+    /The CPL Team can do most of the work for you:\)$/.test(help.textContent));
+  const t2 = M._whyHtml({ milestone: "transcribed", college: "Laney", prioLabel: "Priority 2 (CR)" });
+  check("W4c: credit Priority 2's first step is the same upload", /<li>Upload to MAP the students the college awarded AP, IB, CLEP and Credit by Exam/.test(t2));
+  const note = doc.getElementById("updateNote");
+  check("W4d: a bold note near the top says the page updates every 24 hours",
+    !!note && /every 24 hours/.test(note.textContent) && !!note.closest(".masthead") && w.getComputedStyle(note).fontWeight === "700");
   bar.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 }
 {
