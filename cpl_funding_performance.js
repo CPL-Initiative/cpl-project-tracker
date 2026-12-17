@@ -4,12 +4,12 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-16",
+ "as_of": "2026-12-17",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 57114,
-  "pa": 49330,
+  "pe": 57429,
+  "pa": 49645,
   "ppa": 124,
   "p2": 5424,
   "p3": 20849,
@@ -17,17 +17,14 @@ window.CPL_FUNDING_PERF = {
   "ppe": 136,
   "pac": 9217,
   "ptc": 8475,
-  "pe_u": 1759656.75,
-  "pa_u": 280171.7,
-  "ppa_u": 765.5,
-  "ppe_u": 7461.5,
+  "pe_u": 1774804.75,
+  "pa_u": 282465.7,
+  "ppa_u": 766.5,
+  "ppe_u": 7444.5,
   "pac_u": 71354.7,
   "ptc_u": 64586.95,
   "p3_u": 118659.15,
   "pp_u": 64.0,
-  "nc_exh": 547,
-  "nc_course": 0,
-  "nc_cdcp": 7134,
   "nc_transition": 16,
   "nc_transition_coci": 0
  },
@@ -52,9 +49,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 37,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -76,35 +70,27 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 62,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "American River": {
-   "pe": 59,
-   "pe_u": 3580.0,
-   "pa": 59,
-   "pa_u": 177.0,
-   "ppa": null,
-   "ppa_suppressed": true,
-   "ppa_u": 3.0,
+   "pe": 106,
+   "pe_u": 6192.0,
+   "pa": 106,
+   "pa_u": 318.0,
+   "ppa": 0,
+   "ppa_u": 0.0,
    "p2": 0,
    "p3": 0,
    "p3_u": 0.0,
    "pp": 0,
    "pp_u": 0.0,
-   "ppe": null,
-   "ppe_suppressed": true,
-   "ppe_u": 21.0,
+   "ppe": 0,
+   "ppe_u": 0.0,
    "pac": 0,
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -126,9 +112,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 71,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -152,9 +135,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 3282.5,
    "ptc": 79,
    "ptc_u": 1358.5,
-   "nc_exh": 13,
-   "nc_course": 0,
-   "nc_cdcp": 134,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -176,9 +156,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 15,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -202,9 +179,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 27,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -227,9 +201,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 17,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -251,9 +222,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 9318.25,
    "ptc": 1811,
    "ptc_u": 7587.5,
-   "nc_exh": 100,
-   "nc_course": 0,
-   "nc_cdcp": 166,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -277,17 +245,14 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "Canyons": {
-   "pe": 539,
-   "pe_u": 22495.0,
-   "pa": 539,
-   "pa_u": 1617.0,
+   "pe": 540,
+   "pe_u": 22542.0,
+   "pa": 540,
+   "pa_u": 1620.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 23.0,
@@ -303,9 +268,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 11,
-   "nc_course": 0,
-   "nc_cdcp": 272,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -327,9 +289,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 4,
-   "nc_course": 0,
-   "nc_cdcp": 58,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -353,9 +312,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 15,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -378,9 +334,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 1,
-   "nc_course": 0,
-   "nc_cdcp": 76,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -404,9 +357,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 30606.5,
    "ptc": 3660,
    "ptc_u": 30587.5,
-   "nc_exh": 5,
-   "nc_course": 0,
-   "nc_cdcp": 34,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -428,9 +378,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 52,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -454,9 +401,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 26,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -480,9 +424,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 90,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -504,9 +445,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 8,
-   "nc_course": 0,
-   "nc_cdcp": 5,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -528,9 +466,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 131.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 16,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -553,9 +488,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 35,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -579,9 +511,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 46,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -603,9 +532,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 36,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -631,9 +557,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 58.5,
-   "nc_exh": 4,
-   "nc_course": 0,
-   "nc_cdcp": 121,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -656,9 +579,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 4,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -682,9 +602,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 1.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 9,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -708,9 +625,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 30,
-   "nc_course": 0,
-   "nc_cdcp": 86,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -736,9 +650,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 104.5,
-   "nc_exh": 3,
-   "nc_course": 0,
-   "nc_cdcp": 188,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -762,9 +673,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 42,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -788,9 +696,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 120.0,
    "ptc": 28,
    "ptc_u": 84.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 99,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -816,9 +721,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 138,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -842,9 +744,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -866,9 +765,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -892,9 +788,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -926,7 +819,7 @@ window.CPL_FUNDING_PERF = {
    "pa_u": 1083.0,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 28.0,
+   "ppa_u": 32.0,
    "p2": null,
    "p2_suppressed": true,
    "p3": null,
@@ -936,14 +829,11 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 548.0,
+   "ppe_u": 552.0,
    "pac": 0,
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -965,9 +855,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 42,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -989,9 +876,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 1,
-   "nc_course": 0,
-   "nc_cdcp": 128,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1015,9 +899,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 354.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 5,
-   "nc_course": 0,
-   "nc_cdcp": 66,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1040,9 +921,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 3,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1064,9 +942,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 1,
-   "nc_course": 0,
-   "nc_cdcp": 45,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1088,9 +963,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 1389.5,
    "ptc": 83,
    "ptc_u": 1389.5,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 40,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1112,9 +984,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 161,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1136,9 +1005,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 92,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1162,9 +1028,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 94.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 12,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1190,9 +1053,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 185.0,
-   "nc_exh": 1,
-   "nc_course": 0,
-   "nc_cdcp": 62,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1216,9 +1076,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 37,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1242,9 +1099,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 8,
-   "nc_course": 0,
-   "nc_cdcp": 75,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1268,9 +1122,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 965.0,
    "ptc": 189,
    "ptc_u": 945.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 111,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1292,9 +1143,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 39,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1318,9 +1166,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 60,
-   "nc_course": 0,
-   "nc_cdcp": 58,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1342,9 +1187,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 22,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1368,9 +1210,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 11,
-   "nc_course": 0,
-   "nc_cdcp": 199,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1396,9 +1235,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 9.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 32,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1425,9 +1261,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 4.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 25,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1451,9 +1284,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 6,
-   "nc_course": 0,
-   "nc_cdcp": 33,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1479,9 +1309,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 27.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 45,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1504,9 +1331,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 28,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1531,9 +1355,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 39,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1561,9 +1382,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 6.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 86,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1587,9 +1405,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 1792.0,
    "ptc": 230,
    "ptc_u": 1723.5,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 37,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1613,9 +1428,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 4,
-   "nc_course": 0,
-   "nc_cdcp": 82,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1639,9 +1451,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 27,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1666,9 +1475,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 2206.5,
    "ptc": 698,
    "ptc_u": 2206.5,
-   "nc_exh": 4,
-   "nc_course": 0,
-   "nc_cdcp": 61,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1692,9 +1498,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 30,
-   "nc_course": 0,
-   "nc_cdcp": 196,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1716,9 +1519,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 16,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1740,9 +1540,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 1178.5,
    "ptc": 246,
    "ptc_u": 1170.5,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 33,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1764,9 +1561,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 4796.5,
    "ptc": 302,
    "ptc_u": 3249.0,
-   "nc_exh": 6,
-   "nc_course": 0,
-   "nc_cdcp": 48,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1788,9 +1582,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 114,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1813,9 +1604,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 110,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1839,9 +1627,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 25,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1863,9 +1648,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 516.25,
    "ptc": 23,
    "ptc_u": 516.25,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 17,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -1889,9 +1671,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 156,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1918,9 +1697,6 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 10.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 31,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1942,9 +1718,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 24,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1967,9 +1740,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 24.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 3,
-   "nc_course": 0,
-   "nc_cdcp": 73,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -1991,9 +1761,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 85,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2016,9 +1783,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 3,
-   "nc_course": 0,
-   "nc_cdcp": 66,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2041,9 +1805,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2067,9 +1828,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 4,
-   "nc_course": 0,
-   "nc_cdcp": 139,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2091,9 +1849,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 905.0,
    "ptc": 87,
    "ptc_u": 748.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 46,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2117,9 +1872,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 21,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2143,9 +1895,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 26,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2169,17 +1918,14 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 18,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "San Francisco": {
-   "pe": 1908,
-   "pe_u": 85541.5,
-   "pa": 1906,
-   "pa_u": 14796.0,
+   "pe": 1912,
+   "pe_u": 85870.5,
+   "pa": 1910,
+   "pa_u": 14827.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 10.5,
@@ -2196,9 +1942,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 607.0,
    "ptc": 35,
    "ptc_u": 249.0,
-   "nc_exh": 4,
-   "nc_course": 0,
-   "nc_cdcp": 141,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2221,9 +1964,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 28,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2247,9 +1987,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 12,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2273,9 +2010,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2297,9 +2031,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 566.2,
    "ptc": 45,
    "ptc_u": 454.2,
-   "nc_exh": 29,
-   "nc_course": 0,
-   "nc_cdcp": 216,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -2321,17 +2052,14 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 234,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Santa Monica": {
-   "pe": 242,
-   "pe_u": 10225.0,
-   "pa": 242,
-   "pa_u": 1949.0,
+   "pe": 502,
+   "pe_u": 22283.0,
+   "pa": 502,
+   "pa_u": 4029.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 32.0,
@@ -2349,9 +2077,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 56,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2375,9 +2100,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 107,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2401,9 +2123,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 3706.5,
    "ptc": 282,
    "ptc_u": 3644.5,
-   "nc_exh": 1,
-   "nc_course": 0,
-   "nc_cdcp": 208,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -2425,17 +2144,14 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 21,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "Shasta": {
-   "pe": 193,
-   "pe_u": 8168.0,
-   "pa": 193,
-   "pa_u": 1173.0,
+   "pe": 195,
+   "pe_u": 8298.0,
+   "pa": 195,
+   "pa_u": 1185.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
@@ -2451,9 +2167,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 7,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2477,9 +2190,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 21,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2501,9 +2211,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 30,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2525,9 +2232,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2552,15 +2256,12 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 27,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Southwestern": {
    "pe": 683,
-   "pe_u": 43352.0,
+   "pe_u": 43294.0,
    "pa": 664,
    "pa_u": 3330.0,
    "ppa": null,
@@ -2578,9 +2279,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 174,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2602,9 +2300,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 3,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2626,9 +2321,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 34,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2652,9 +2344,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 50,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2676,9 +2365,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 320.0,
    "ptc": 46,
    "ptc_u": 320.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 21,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2702,9 +2388,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 25,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2729,9 +2412,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 8012.0,
    "ptc": 605,
    "ptc_u": 7948.5,
-   "nc_exh": 2,
-   "nc_course": 0,
-   "nc_cdcp": 138,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2755,17 +2435,14 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 99,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "Woodland": {
-   "pe": 36,
-   "pe_u": 1049.0,
-   "pa": 36,
-   "pa_u": 72.0,
+   "pe": 37,
+   "pe_u": 1079.0,
+   "pa": 37,
+   "pa_u": 99.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -2779,9 +2456,6 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 4,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -2804,51 +2478,30 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 6,
-   "nc_transition": 0,
-   "nc_transition_coci": 0
-  },
-  "Cosumnes River": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
-   "nc_transition": 0,
-   "nc_transition_coci": 0
-  },
-  "Folsom Lake": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 0,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "Imperial": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 28,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "Lake Tahoe": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 30,
-   "nc_transition": 0,
-   "nc_transition_coci": 0
-  },
-  "Marin": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 12,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
   "Palomar": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 50,
+   "nc_transition": 0,
+   "nc_transition_coci": 0
+  },
+  "Folsom Lake": {
+   "nc_transition": 0,
+   "nc_transition_coci": 0
+  },
+  "Marin": {
+   "nc_transition": 0,
+   "nc_transition_coci": 0
+  },
+  "Cosumnes River": {
    "nc_transition": 0,
    "nc_transition_coci": 0
   }
@@ -2884,8 +2537,8 @@ window.CPL_FUNDING_PERF = {
   },
   "American River": {
    "Military": {
-    "pe": 59,
-    "pa": 59,
+    "pe": 106,
+    "pa": 106,
     "p3": 0
    }
   },
@@ -3019,8 +2672,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Canyons": {
    "Military": {
-    "pe": 539,
-    "pa": 539,
+    "pe": 540,
+    "pa": 540,
     "p3": 0
    }
   },
@@ -4389,8 +4042,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1875,
-    "pa": 1874,
+    "pe": 1879,
+    "pa": 1878,
     "p3": 15
    },
    "Military | Standardized Assessment": {
@@ -4571,8 +4224,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Shasta": {
    "Military": {
-    "pe": 193,
-    "pa": 193,
+    "pe": 195,
+    "pa": 195,
     "p3": 0
    }
   },
@@ -4710,10 +4363,19 @@ window.CPL_FUNDING_PERF = {
    }
   },
   "Woodland": {
-   "Military": {
-    "pe": 36,
-    "pa": 36,
+   "Industry Certification": {
+    "pe": null,
+    "pe_suppressed": true,
+    "pa": null,
+    "pa_suppressed": true,
     "p3": 0
+   },
+   "Military": {
+    "pe": null,
+    "pa": null,
+    "p3": 0,
+    "pe_suppressed": true,
+    "pa_suppressed": true
    }
   },
   "Yuba": {
@@ -4810,8 +4472,8 @@ window.CPL_FUNDING_PERF = {
    "p3": 1189
   },
   "Industry Certification": {
-   "pe": 1542,
-   "pa": 1516,
+   "pe": 1543,
+   "pa": 1517,
    "p3": 1280
   },
   "Industry Certification | Military": {
@@ -4865,8 +4527,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33567,
-   "pa": 29800,
+   "pe": 33881,
+   "pa": 30114,
    "p3": 2787
   },
   "Military | Other": {
@@ -4922,13 +4584,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1759656.75,
-   "pa_u": 280171.7,
+   "pe_u": 1774804.75,
+   "pa_u": 282465.7,
    "p3_u": 118659.15
   },
   "map": {
-   "pe_u": 1767118.25,
-   "pa_u": 280937.2,
+   "pe_u": 1782249.25,
+   "pa_u": 283232.2,
    "p3_u": 118723.15
   },
   "ratio": {
@@ -4954,6 +4616,7 @@ window.CPL_FUNDING_PERF = {
   "Long Beach": true,
   "De Anza": true,
   "El Camino": true,
+  "Santa Monica": true,
   "Coastline": true,
   "Saddleback": true,
   "Southwestern": true,
@@ -4966,7 +4629,6 @@ window.CPL_FUNDING_PERF = {
   "Santa Ana": true,
   "Mt. San Jacinto": true,
   "Cypress": true,
-  "Santa Monica": false,
   "LA Valley": true,
   "Santa Rosa": true,
   "Irvine": true,
@@ -5012,6 +4674,7 @@ window.CPL_FUNDING_PERF = {
   "Palo Verde": true,
   "West Hills Coalinga": true,
   "Hartnell": true,
+  "American River": false,
   "Skyline": true,
   "Berkeley City": true,
   "Copper Mountain": true,
@@ -5020,13 +4683,12 @@ window.CPL_FUNDING_PERF = {
   "Columbia": true,
   "Redwoods": true,
   "Madera": true,
-  "American River": false,
   "Alameda": true,
   "Compton": true,
   "Cuesta": true,
   "Los Medanos": true,
-  "Canada": false,
   "Woodland": true,
+  "Canada": false,
   "Mendocino": false,
   "Chabot": false,
   "Moorpark": true,
@@ -5049,14 +4711,14 @@ window.CPL_FUNDING_PERF = {
   "Taft": false,
   "Imperial": false,
   "Marin": false,
-  "Folsom Lake": false,
   "Palomar": false,
   "Cosumnes River": false,
-  "Lake Tahoe": false
+  "Lake Tahoe": false,
+  "Folsom Lake": false
  },
- "vet_star_as_of": "2026-12-16",
+ "vet_star_as_of": "2026-12-17",
  "vet_star_threshold": 0.75,
- "vet_star_n": 85,
+ "vet_star_n": 86,
  "vet_jst": {
   "Chaffey": {
    "vets": 207,
@@ -5070,8 +4732,8 @@ window.CPL_FUNDING_PERF = {
   },
   "San Francisco": {
    "vets": 1326,
-   "jst": 1883,
-   "pct": 1.4201
+   "jst": 1887,
+   "pct": 1.4231
   },
   "San Diego Mesa": {
    "vets": 1151,
@@ -5138,6 +4800,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 461,
    "pct": 1.4098
   },
+  "Santa Monica": {
+   "vets": 631,
+   "jst": 514,
+   "pct": 0.8146
+  },
   "Coastline": {
    "vets": 188,
    "jst": 1083,
@@ -5198,11 +4865,6 @@ window.CPL_FUNDING_PERF = {
    "jst": 387,
    "pct": 1.5542
   },
-  "Santa Monica": {
-   "vets": 631,
-   "jst": 250,
-   "pct": 0.3962
-  },
   "LA Valley": {
    "vets": 213,
    "jst": 364,
@@ -5230,8 +4892,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Canyons": {
    "vets": 413,
-   "jst": 539,
-   "pct": 1.3051
+   "jst": 540,
+   "pct": 1.3075
   },
   "East LA": {
    "vets": 642,
@@ -5270,8 +4932,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Shasta": {
    "vets": 250,
-   "jst": 194,
-   "pct": 0.776
+   "jst": 196,
+   "pct": 0.784
   },
   "Antelope Valley": {
    "vets": 286,
@@ -5290,8 +4952,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Fullerton": {
    "vets": 306,
-   "jst": 564,
-   "pct": 1.8431
+   "jst": 565,
+   "pct": 1.8464
   },
   "Ventura": {
    "vets": 238,
@@ -5428,6 +5090,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 112,
    "pct": 0.918
   },
+  "American River": {
+   "vets": 311,
+   "jst": 106,
+   "pct": 0.3408
+  },
   "Skyline": {
    "vets": 138,
    "jst": 105,
@@ -5468,11 +5135,6 @@ window.CPL_FUNDING_PERF = {
    "jst": 52,
    "pct": 0.8814
   },
-  "American River": {
-   "vets": 311,
-   "jst": 60,
-   "pct": 0.1929
-  },
   "Alameda": {
    "vets": 21,
    "jst": 30,
@@ -5493,15 +5155,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 265,
    "pct": 1.7208
   },
-  "Canada": {
-   "vets": 52,
-   "jst": 30,
-   "pct": 0.5769
-  },
   "Woodland": {
    "vets": 24,
    "jst": 36,
    "pct": 1.5
+  },
+  "Canada": {
+   "vets": 52,
+   "jst": 30,
+   "pct": 0.5769
   },
   "Mendocino": {
    "vets": 61,
@@ -5612,11 +5274,6 @@ window.CPL_FUNDING_PERF = {
    "jst": null,
    "jst_suppressed": true
   },
-  "Folsom Lake": {
-   "vets": 80,
-   "jst": 0,
-   "pct": 0.0
-  },
   "Palomar": {
    "vets": 1091,
    "jst": 0,
@@ -5631,38 +5288,29 @@ window.CPL_FUNDING_PERF = {
    "vets": 57,
    "jst": 0,
    "pct": 0.0
+  },
+  "Folsom Lake": {
+   "vets": 80,
+   "jst": 0,
+   "pct": 0.0
   }
  },
  "origination": {
   "in_scope": {
-   "Calbright": {
-    "nc_exh": 42,
-    "nc_course": 0,
-    "nc_exh_listed": 242,
-    "nc_exh_on_students": 42,
-    "nc_transition": 1,
+   "Mt. SAC NC": {
+    "nc_transition": 0,
     "nc_transition_coci": 0
    },
    "NOCE": {
-    "nc_exh": 33,
-    "nc_course": 0,
-    "nc_cdcp": 199,
-    "nc_exh_listed": 0,
-    "nc_exh_on_students": 33,
     "nc_transition": 1,
     "nc_transition_coci": 0
    },
    "SD Cont. Ed": {
-    "nc_exh": 45,
-    "nc_course": 0,
-    "nc_cdcp": 310,
-    "nc_exh_listed": 45,
-    "nc_exh_on_students": 10,
     "nc_transition": 0,
     "nc_transition_coci": 0
    },
-   "Mt. SAC NC": {
-    "nc_transition": 0,
+   "Calbright": {
+    "nc_transition": 1,
     "nc_transition_coci": 0
    }
   }

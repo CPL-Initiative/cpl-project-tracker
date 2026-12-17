@@ -1,4 +1,4 @@
-{"schema":1,"college":"Solano Community College","slug":"solano_community","basis":"live","census_at":"2026-12-17 04:36Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Solano Community College","slug":"solano_community","basis":"live","census_at":"2026-12-17 04:49Z","correction_rules":true,"programs":[
 {"cn":"06512","title":"Management","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"06514","title":"Marketing","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"45560","title":"Photography","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},

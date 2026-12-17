@@ -380,6 +380,50 @@ def report_ace_crs(pairs: list, stats: dict, cr_rows: list) -> dict:
     return sbs
 
 
+PAIR_MATCH_SOURCE = "map_college_cr_unit vs map_ace_catalog_cr"
+PAIR_MATCH_FIELDS = ("map_pairs", "exact", "typographic", "differs", "ace_missing", "no_exhibit")
+
+
+def pair_match_path(arg: str | None = None) -> str:
+    """Where the pair-match file goes: --pair-match-out, else $CR_PAIR_MATCH_OUT, else the runner's temp folder.
+    Never a tracked path: kb/status/cr_pair_match.json is built on main by commons-data-main.yml from the artifact."""
+    import tempfile
+    return arg or os.environ.get("CR_PAIR_MATCH_OUT") or os.path.join(
+        os.environ.get("RUNNER_TEMP") or tempfile.gettempdir(), "cr_pair_match.json")
+
+
+def pair_match(sbs: dict, now: _dt.datetime | None = None) -> dict:
+    """The CR card's pair-match measure (Sam, 2026-12-16, D11): MAP's distinct (exhibit, wording) pairs whose
+    wording matches ACE's text on the same exhibit, exactly or in type only. Counts only, never a wording."""
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    out = {"schema": 1, "measured_at": now.astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "source": PAIR_MATCH_SOURCE}
+    for k in PAIR_MATCH_FIELDS:
+        v = sbs.get(k)
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            raise ValueError(f"the side by side has no count for {k}: {v!r}")
+        out[k] = v
+    out["matched"] = out["exact"] + out["typographic"]
+    if out["matched"] + out["differs"] + out["ace_missing"] != out["map_pairs"]:
+        raise ValueError("the pair-match buckets do not add up to map_pairs")
+    return out
+
+
+def write_pair_match(sbs: dict, path: str) -> dict:
+    """Write the pair-match file; a failure is logged and never fails the load (the MAP load is live by now)."""
+    try:
+        doc = pair_match(sbs)
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=1)
+            f.write("\n")
+    except (OSError, ValueError) as e:
+        print(f"::warning::the CR pair-match file was not written: {e}")
+        return {}
+    print(f"   CR pair match: {doc['matched']:,} of {doc['map_pairs']:,} MAP pairs match ACE's text -> {path}")
+    return doc
+
+
 def report_self_recall(cr_rows: list, pairs: list, key: str) -> dict | None:
     """The self-recall line: the typographic rule against curators' own placements in cr_reference_decisions.
 
@@ -972,6 +1016,9 @@ def main() -> int:
     ap.add_argument("--no-promote", action="store_true",
                     help="load staging but do NOT promote to live (staging is inert; "
                          "use this to inspect a pull before it lands)")
+    ap.add_argument("--pair-match-out", default=None,
+                    help="where a promoted run writes the CR pair-match counts (default $CR_PAIR_MATCH_OUT, "
+                         "else $RUNNER_TEMP/cr_pair_match.json)")
     args = ap.parse_args()
 
     path = find_input(args.input)
@@ -1009,10 +1056,10 @@ def main() -> int:
     held = [n for n in HELD_COLUMNS if n in (st_ds.get("columnName") or [])]
     print(f"\n   fetched but NOT stored ({len(held)}): {', '.join(held)}")
 
-    ace_fatal = None
+    ace_fatal, sbs = None, None
     try:
         ace_crs, ace_stats = ace_catalog_crs(report)
-        report_ace_crs(ace_crs, ace_stats, cr_rows)
+        sbs = report_ace_crs(ace_crs, ace_stats, cr_rows)
     except AceCheckFailed as e:
         ace_fatal, ace_crs = str(e.code), []
         print(f"::error::{ace_fatal} map_ace_catalog_cr is LEFT ALONE tonight; the MAP load goes ahead, "
@@ -1072,6 +1119,8 @@ def main() -> int:
               f"map_data_loads {rb['id']} at {rb['loaded_at']}")
         print(f"   {rb['note']}")
         print("\nLive is current.")
+        if sbs is not None:
+            write_pair_match(sbs, pair_match_path(args.pair_match_out))
         dash_reports(report, st_rows, key)
         return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal)
     cr, st, stu = rep.get("cr_unit", {}), rep.get("student", {}), rep.get("students", {})
@@ -1082,6 +1131,8 @@ def main() -> int:
     for w in rep.get("warnings") or []:
         print(f"   ⚠️  {w}")
     print("\nLive is current.")
+    if sbs is not None:
+        write_pair_match(sbs, pair_match_path(args.pair_match_out))
     dash_reports(report, st_rows, key)
     return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal)
 

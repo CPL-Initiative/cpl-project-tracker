@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-16T22:56:14.253127+00:00",
+  "scraped_at": "2026-12-17T04:27:33.179850+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34482,
-    "star_colleges": 85
+    "jst": 34800,
+    "star_colleges": 86
   },
-  "computed_star_colleges": 85,
+  "computed_star_colleges": 86,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -22,7 +22,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1883,
+      "jst": 1887,
       "star": true
     },
     "San Diego Mesa College": {
@@ -90,6 +90,11 @@
       "jst": 461,
       "star": true
     },
+    "Santa Monica College": {
+      "vets": 631,
+      "jst": 514,
+      "star": true
+    },
     "Coastline Community College": {
       "vets": 188,
       "jst": 1083,
@@ -150,11 +155,6 @@
       "jst": 387,
       "star": true
     },
-    "Santa Monica College": {
-      "vets": 631,
-      "jst": 250,
-      "star": false
-    },
     "Los Angeles Valley College": {
       "vets": 213,
       "jst": 364,
@@ -182,7 +182,7 @@
     },
     "College of the Canyons": {
       "vets": 413,
-      "jst": 539,
+      "jst": 540,
       "star": true
     },
     "East Los Angeles College": {
@@ -222,7 +222,7 @@
     },
     "Shasta College": {
       "vets": 250,
-      "jst": 194,
+      "jst": 196,
       "star": true
     },
     "Antelope Valley College": {
@@ -242,7 +242,7 @@
     },
     "Fullerton College": {
       "vets": 306,
-      "jst": 564,
+      "jst": 565,
       "star": true
     },
     "Ventura College": {
@@ -380,6 +380,11 @@
       "jst": 112,
       "star": true
     },
+    "American River College": {
+      "vets": 311,
+      "jst": 106,
+      "star": false
+    },
     "Skyline College": {
       "vets": 138,
       "jst": 105,
@@ -420,11 +425,6 @@
       "jst": 52,
       "star": true
     },
-    "American River College": {
-      "vets": 311,
-      "jst": 60,
-      "star": false
-    },
     "College of Alameda": {
       "vets": 21,
       "jst": 30,
@@ -445,15 +445,15 @@
       "jst": 265,
       "star": true
     },
-    "Cañada College": {
-      "vets": 52,
-      "jst": 30,
-      "star": false
-    },
     "Woodland Community College": {
       "vets": 24,
       "jst": 36,
       "star": true
+    },
+    "Cañada College": {
+      "vets": 52,
+      "jst": 30,
+      "star": false
     },
     "Mendocino College": {
       "vets": 61,
@@ -565,11 +565,6 @@
       "jst": 1,
       "star": false
     },
-    "Folsom Lake College": {
-      "vets": 80,
-      "jst": 0,
-      "star": false
-    },
     "Palomar College": {
       "vets": 1091,
       "jst": 0,
@@ -587,6 +582,11 @@
     },
     "Lake Tahoe Community College": {
       "vets": 57,
+      "jst": 0,
+      "star": false
+    },
+    "Folsom Lake College": {
+      "vets": 80,
       "jst": 0,
       "star": false
     }

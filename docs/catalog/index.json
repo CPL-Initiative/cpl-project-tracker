@@ -17625,7 +17625,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -17767,7 +17767,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -18330,8 +18330,33 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 775,
+   "count": 777,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 828,
+     "path": "docs/session_828_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-828"
+     ],
+     "title": "Session 828 handoff (from SkyPlover, S827, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "n": 827,
+     "path": "docs/session_827_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 827 handoff (EMERGENCY checkpoint by SkyGrebe, S826, 2026-12-17)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-17",
      "governs": [],
@@ -30900,5 +30925,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1711
+ "total": 1713
 }
