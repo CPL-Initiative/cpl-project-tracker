@@ -146,8 +146,22 @@ check("(4) the rollback puts back each titled save's prior title_generated inste
       len(undo) == 3 and all(c in F.PRIOR_TITLE_GENERATED and g == F.prior_gen_sql(c) for c, g in undo)
       and "|| jsonb_build_object('title_generated', v.prior_gen::jsonb)" in rb, undo)
 trig = M.parse_trigger(text("kb/migrations/.apply"))
-check("(4) kb/migrations/.apply names this file, or a later migration",
-      trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD, trig)
+
+
+def _not_yet_applied(path):
+    """A migration filed before this one but applied after it (S833, #5028: #5013's Dec 16 file went to the pointer
+    on Dec 17, after this file). Its receipt beside it says it is not applied; a file name alone cannot tell."""
+    rec = (path or "")[:-len(".sql")] + "_receipt.json" if (path or "").endswith(".sql") else ""
+    try:
+        r = json.loads(text(rec))
+    except Exception:
+        return False
+    status = str((r.get("apply") or {}).get("status") or r.get("status") or "")
+    return bool(status) and not status.lower().startswith("applied")
+
+
+check("(4) kb/migrations/.apply names this file, a later migration, or an earlier one not yet applied",
+      trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD or _not_yet_applied(trig.get("file")), trig)
 
 # ── (5) the build reads a folded code's save ──────────────────────────────────
 canon_doc = json.loads(text(F.CANONICAL))
