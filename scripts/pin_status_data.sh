@@ -28,6 +28,10 @@ BOT_RE='^github-actions'
 CODE_DERIVED='kb/dependency_map.json
 cobi_admin_surface.js
 docs/reference/dependency_map.md'
+# Paths one build writes together (one set per line, prefixes split by spaces): restored whole or not at all, below.
+# The Stories sync writes the story page, its photos and the showcase's stories.json together (scripts/stories_sync.py);
+# the showcase page stays out: it is built from the metrics files, which restore with it.
+BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json'
 
 say() { echo "pin_status_data: $*"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "- $*" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 open_() { echo "::notice::pin_status_data: $* (tests read the tree as checked out)"; exit 0; }
@@ -64,6 +68,27 @@ run() {
   own=$(git diff --no-renames --name-only "$base" HEAD 2>/dev/null) || open_ "cannot read this tree's own changes"
   list=$(printf '%s\n' "$list" | grep -vxF -- "$CODE_DERIVED" || true)
   [ -n "$own" ] && list=$(comm -23 <(printf '%s\n' "$list") <(printf '%s\n' "$own" | sort))
+  # A built set restores whole or not at all (S824, 2026-12-16, runs 49930251059 and 49932570637). The Stories sync (a
+  # bot) wrote john-s's story, photo and stories.json; #4940 (a person) then changed the story page. The page stayed
+  # current while the photo and stories.json went back to the pin, and public_library, innovation_showcase_pages and
+  # library_team_library went red on main. So when a person, or this tree, changed any file of a set since the pin, no
+  # file of that set is restored. Each library/<slug>/ folder is a set of its own; BUILT_SETS joins the paths one build
+  # writes together, one set per line.
+  local touched held
+  touched=$( { git log --no-renames --format='@%an' --name-only "$pin..$base" 2>/dev/null \
+      | awk -v bot="$BOT_RE" '/^@/ { a = substr($0, 2); next } NF && a !~ bot { print }'; printf '%s\n' "$own"; } | sort -u)
+  held=$(printf '%s\n' "$touched" | awk -v sets="$BUILT_SETS" -F/ '
+    BEGIN { n = split(sets, L, "\n"); for (i = 1; i <= n; i++) { m = split(L[i], P, " "); for (j = 1; j <= m; j++) grp[P[j]] = i } }
+    NF { if ($1 == "library" && NF > 2) print "dir:" $1 "/" $2 "/"
+         for (p in grp) if (index($0, p) == 1) print "set:" grp[p] }' | sort -u)
+  if [ -n "$held" ]; then
+    list=$(printf '%s\n' "$list" | awk -v sets="$BUILT_SETS" -F/ '
+      BEGIN { n = split(sets, L, "\n"); for (i = 1; i <= n; i++) { m = split(L[i], P, " "); for (j = 1; j <= m; j++) grp[P[j]] = i } }
+      NR == FNR { h[$0] = 1; next }
+      { if ($1 == "library" && NF > 2 && (("dir:" $1 "/" $2 "/") in h)) next
+        for (p in grp) if (index($0, p) == 1 && (("set:" grp[p]) in h)) next
+        print }' <(printf '%s\n' "$held") - || true)
+  fi
   [ -n "$list" ] || { say "$n commits since the pin ${pin:0:8}; no bot-only file to restore"; exit 0; }
 
   # Stage every pinned copy first; the tree changes only once all of them are in hand, so a failure leaves it as is.
