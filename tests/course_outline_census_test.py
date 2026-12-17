@@ -205,6 +205,81 @@ check("7 on curriQunet the census opens the dashboard at the host's root, where 
                         "https://x.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7?entityType=Course&reportId=4"]
       and got["verdict"] in ("outline_with_slos", "slos") and got["slo"], (cq.loaded, got))
 
+# 9. A curriQunet host's public report comes from its committed index, in place of the dashboard (Sam's Connect
+# rulings of 2026-12-16, item 2: Victor Valley and Berkeley City read sign_in on census 49204036771).
+import json as _json
+import tempfile as _tempfile
+
+_idx = _tempfile.mkdtemp()
+_VV = "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=270"
+with open(os.path.join(_idx, "index_1.json"), "w") as _fh:
+    _json.dump({"url": "https://victorvalley.curriqunet.com/", "at": "2026-12-01T00:00:00Z",
+                "index": {"ACCT 1": [{"course_id": 9, "reports": [_VV % 9]}]}}, _fh)
+with open(os.path.join(_idx, "index_2.json"), "w") as _fh:
+    _json.dump({"url": "https://victorvalley.curriqunet.com/", "at": "2026-12-17T00:00:00Z",
+                "index": {"WELD 5": [{"course_id": 5, "reports": [_VV % 5]}], "AJ 1": [{"course_id": 3, "reports": []}],
+                          "BIOL 1": [{"course_id": 4, "reports": ["https://other.example/x", _VV % 4]}]}}, _fh)
+with open(os.path.join(_idx, "index_3.json"), "w") as _fh:
+    _fh.write("{not json")
+with open(os.path.join(_idx, "index_4.json"), "w") as _fh:
+    _json.dump({"url": "gavilan", "index": {"A 1": [{"reports": ["https://www.gavilan.edu/a.pdf"]}]}}, _fh)
+check("9 the newest index of the host names the report, its first course in sorted order with a report on that host",
+      cor.index_report("https://victorvalley.curriqunet.com/", _idx) == (_VV % 4, "index_2.json"),
+      cor.index_report("https://victorvalley.curriqunet.com/", _idx))
+check("9 a host no index names, an unreadable index and an empty address give none",
+      cor.index_report("https://cmccd.curriqunet.com/", _idx) is None and cor.index_report("", _idx) is None
+      and cor.index_report("https://victorvalley.curriqunet.com/", os.path.join(_idx, "missing")) is None)
+
+
+class _VvReader:
+    """Victor Valley's dashboard as the Reader saw it: a sign-in form and no report link; the report opens."""
+    def __init__(self, report_status=200, report_html=""):
+        self.loaded, self.page, self.rs, self.rh = [], _Page(), report_status, report_html
+
+    def load(self, url):
+        self.loaded.append(url)
+        if "/DynamicReports/" in url:
+            return {"url": url, "final_url": url, "status": self.rs, "title": "Course Outline", "content_type": "text/html",
+                    "body": outline_body, "html": self.rh, "links": []}
+        return {"url": url, "final_url": url, "status": 200, "title": "Dashboard", "body": "Log in to continue.",
+                "html": '<input type="password" name="p">', "links": []}
+
+
+class _OutlinePage:
+    def evaluate(self, js):
+        return outline_body
+
+
+_keep, cor.INDEX_DIR = cor.INDEX_DIR, _idx
+try:
+    _dash = _VvReader().load("https://victorvalley.curriqunet.com/")
+    vr = _VvReader()
+    vr.page = _OutlinePage()
+    vo = cor.outline_of(vr, "Victor Valley College", "curriqunet", "https://victorvalley.curriqunet.com/", _dash)
+    check("9 with an index, the census opens the report and never asks the dashboard for it",
+          vr.loaded == [_VV % 4] and vo["verdict"] == "outline_with_slos" and vo["url"] == _VV % 4
+          and vo["start_from"] == "kb/course_outline_index/index_2.json", (vr.loaded, vo))
+    check("9 the dashboard's sign_in reads public once a report opened; the first reading is kept beside it",
+          cor.access_of(_dash) == "sign_in" and cor.access_with_outline("sign_in", vo) == "public")
+    refused = _VvReader(report_status=403)
+    ro = cor.outline_of(refused, "Victor Valley College", "curriqunet", "https://victorvalley.curriqunet.com/", _dash)
+    signin = _VvReader(report_html='<input type="password" name="p">')
+    signin.page = type("P", (), {"evaluate": lambda self, js: "Log in to continue. Password"})()
+    so = cor.outline_of(signin, "Victor Valley College", "curriqunet", "https://victorvalley.curriqunet.com/", _dash)
+    check("9 a report that answers 403 or asks for a sign-in opens nothing: the host stays as it read",
+          ro["verdict"] == "refused" and cor.access_with_outline("sign_in", ro) == "sign_in"
+          and so["verdict"] == "sign_in" and cor.access_with_outline("sign_in", so) == "sign_in", (ro, so))
+    check("9 a refusal is never opened by an outline verdict, and a public host stays public",
+          cor.access_with_outline("refused", {"verdict": "outline"}) == "refused"
+          and cor.access_with_outline("unreached", {"verdict": "outline_with_slos"}) == "unreached"
+          and cor.access_with_outline("public", {"verdict": "sign_in"}) == "public"
+          and cor.access_with_outline("sign_in", None) == "sign_in")
+    check("9 Berkeley City's row: a catalog page with a sign-in form beside an outline the census read is public",
+          cor.access_with_outline("sign_in", {"verdict": "outline", "url": "https://bcc.curriqunet.com/DynamicReports/"
+                                              "AllFieldsReportByEntity/1?entityType=Course&reportId=314"}) == "public")
+finally:
+    cor.INDEX_DIR = _keep
+
 # 8. --only takes several colleges in one run (S683), and one part still works as before.
 check("8 --only keeps every college a comma-separated part names, and no other",
       cor.only_matches("Fullerton College", "Fullerton,Grossmont, Southwestern")
