@@ -264,5 +264,11 @@
   "45956",
   "46181",
   "46239"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-17T14:04:17Z",
+  "by": "S832 (SkyGreenshank), through the Supabase tools",
+  "query": "select control_number, program_title, extracted_run, checked, loaded_at from program_requirement_records where college='Fresno City College' and control_number in ('13639','21216','21225','21243','33532')",
+  "result": "5 rows: 13639 Child Development, 21216 Networking/Computer Technician, 21225 Computer Aided Drafting and Design, 21243 Paralegal Studies, 33532 Clinical Medical Assistant; each extracted_run 50070275371, checked false, loaded_at 2026-12-17T14:03:53Z. The college holds 238 rows (233 at 13:23Z, before the load)."
+ }
 }
