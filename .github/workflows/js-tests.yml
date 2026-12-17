@@ -1136,6 +1136,11 @@ jobs:
         run: |
           pip install --quiet pyyaml
           python3 tests/program_requirements_wave_test.py
+      # S831: a capture files each listed page that did not answer with its address, access and status
+      # (College of San Mateo's 36 of 277, runs of Dec 13 and Dec 17). Pure stdlib.
+      - name: Program requirements capture names its unanswered pages (S831)
+        if: matrix.shard == 1
+        run: python3 tests/program_requirements_unanswered_pages_s831_test.py
       # S653: every extraction is priced before a model call, fresh or restaged ($40 a college a run), and a
       # workflow step that runs the college extraction without its price step's go, or with an empty hard
       # stop, fails here. Python with PyYAML (installed above).
