@@ -2321,7 +2321,7 @@
    "source": "kb/reference/issuer_review_groups.json (the industry credential catalog's issuer review list)",
    "reason": "Not merged by rule: 1 near-pair (an issuer with a non-acronym parenthetical) and 215 same-name, different-issuer groups (454 rows). The issuer key merges only an acronym, Inc., a leading The, & and case or punctuation; anything else is two issuers until a person says otherwise.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Credentials area bot (prepare); a person decides",
    "examples": [
     "American Association of Legal Nurse Consultants (AALNC) vs (Certification Board), Legal Nurse Consultant Certified",
@@ -2338,7 +2338,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Re-measured from kb/reference/issuer_review_groups.json on main 8c35339c: 1 near-pair and 215 same-name groups (454 rows), the same as Dec 2. No decision by a person is recorded. Nothing moved."
   },
   {
    "area": "credentials",
@@ -2349,7 +2350,7 @@
    "source": "kb/reference/industry_cer_join_check.json, verdict person",
    "reason": "Industry rows marked 'not in MAP' that share a title with a CER credential, where the issuer string or name leaves it open whether they are the same credential. The row stays as it is until a person sets in_map or related in the check file.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Credentials area bot",
    "examples": [
     "Certiport, Microsoft Office Specialist Expert (Office 2019)",
@@ -2366,7 +2367,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Re-measured from kb/reference/industry_cer_join_check.json on main 8c35339c: 8 of its 32 checks still read verdict person (16 in_map, 8 related); its _checked_on is still 2026-12-02. Nothing moved."
   },
   {
    "area": "credentials",
@@ -2377,7 +2379,7 @@
    "source": "Supabase chatbox_credential_recs (Sierra's recommendation rows)",
    "reason": "59 recommendation rows sit on ghost titles of chatbox_credentials; the recs sync is upsert-only, so the chatbox ghost delete leaves them behind. Plan their delete or re-point the same way, with a receipt.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Credentials area bot",
    "examples": [
     "Hydraulics/Pneumatics",
@@ -2394,7 +2396,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the count needs the ghost titles of chatbox_credentials (chatbox-ghost-delete.yml mode=plan computes them) joined to live chatbox_credential_recs, and this run dispatched nothing. A plain live read on Dec 16 found 6,325 recs rows and 3,858 credential rows, which does not give the ghost count. Outcome not recorded."
   },
   {
    "area": "credentials",
@@ -2405,7 +2408,7 @@
    "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
    "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-19",
    "owner": "Credentials area bot; recheck nightly via the link check",
    "examples": [
     "aaham.org/page/CRCP (403)",
@@ -2422,7 +2425,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: kb/reference/credential_link_checks.json still holds no checks, because a session cannot run the check (the proxy refused 87% on Dec 3; every host read NXDOMAIN on Dec 16). credential-link-check.yml runs it nightly on a runner from the night after its PR merges, 1,500 URLs a night; read the file's _stats on the next recheck and restate this row's count from it. Outcome not recorded."
   },
   {
    "area": "credentials",
@@ -2433,7 +2437,7 @@
    "source": "credential_reference_data.js (the CER), likely-duplicate titles",
    "reason": "40 likely-duplicate CER groups (83 records). A merge goes through the cred-rename apply with its receipt, never this hunt row.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Credentials area bot (prepare); Sam rules",
    "examples": [
     "Brakes (ASE A5 standards) vs Brakes (ASE A5)",
@@ -2450,7 +2454,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the audit's duplicate grouping (40 groups, 83 records) is in no script or file on main, so the count cannot be re-derived the same way. No cred-rename receipt names these groups. Outcome not recorded."
   },
   {
    "area": "credentials",
@@ -2461,7 +2466,7 @@
    "source": "credential_reference_data.js (the CER), bundled identities",
    "reason": "135 bundled CER identities outside a declared family (ASE bundles are one), serving 3,534 of 30,078 students (11.7%). Each needs a ruling: split, keep as a bundle, or declare a family.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Credentials area bot (prepare); Sam rules",
    "examples": [
     "EMT Certification",
@@ -2478,7 +2483,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the audit's list of 135 bundled identities is in no script or file on main. credential_reference_data.js (generated 2026-12-16) carries a family on 25 titles. No ruling is recorded. Outcome not recorded."
   },
   {
    "area": "credentials",
@@ -2489,7 +2495,7 @@
    "source": "credential_reference_data.js (the CER), issuer field",
    "reason": "In the CER, 40 titles carry no issuer and 28 carry 'Local High School'. Name the issuer from the exhibit. The Las Positas apprenticeship rows already have their own row, hunt-exhibits-nosig-issuer-missing-las-positas.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Exhibits area bot (existing rows) and Credentials area bot",
    "examples": [
     "Apprenticeship Aerial Work Platform Initial (no issuer)",
@@ -2515,7 +2521,8 @@
      "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
      "recheck_on": "2026-12-09"
     }
-   ]
+   ],
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Read from credential_reference_data.js (generated 2026-12-16T21:11Z): of 3,193 titles, 121 carry no issuer (none of them articulated) and 47 carry 'Local High School' (11 articulated). The audit's 40 and 28 were counted on a base this run could not match, so the two pairs are not a trend. The example 'Apprenticeship Aerial Work Platform Initial' still has no issuer. Outcome not recorded."
   },
   {
    "area": "credentials",
@@ -2526,7 +2533,7 @@
    "source": "kb/reference/california_occupational_licenses.json and kb/it_ai_credential_catalog.json",
    "reason": "California insurance agent and adjuster licenses carry the issuer 'California Department of Industrial Relations'; the California Department of Insurance issues them. Cite the Department of Insurance license page, then fix the issuer in batch 2.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-23",
    "owner": "Credentials area bot",
    "examples": [
     "Limited Lines Automobile Insurance Agent",
@@ -2543,7 +2550,8 @@
     "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
    ],
    "pillar": "Collect",
-   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Re-measured from kb/it_ai_credential_catalog.json on main 8c35339c: the same 8 insurance license rows still carry 'California Department of Industrial Relations', and no row names the Department of Insurance. The Department's license page was not read (not reachable from this run). Nothing moved."
   },
   {
    "area": "exhibits",
