@@ -1,0 +1,16 @@
+{
+  "_status": "Blueprint Reading re-key WELD M1073 -> CNST M1181 (receipt) - APPLIED",
+  "_at": "2026-12-17",
+  "_count": 1,
+  "_ruling": "Sam confirmed, already saved live in public.kb_curation on 2026-12-17 by cobix@bot: Blueprint Reading moves from WELD M1073 to CNST M1181. Primary discipline Construction Technology. Cross-listed disciplines: Welding, Machine Tool Technology, Manufacturing Technology, Electricity, Plumbing, Drafting. Unified title: Blueprint Reading (Metal Trades).",
+  "_occupancy": "Before apply, M1181 had no live course key and no articulation under CNST, WELD, MACH, MANU, ELEC, PLMB, DRAF, or ENGR. CNST M1181 remains only as the 2026-06-12 fold source of CNST M1091 (Residential Plumbing), which is an earlier map and still resolves there.",
+  "aliases": {
+    "WELD M1073": {
+      "new_id": "CNST M1181",
+      "route": "CNST",
+      "discipline": "Construction Technology",
+      "title": "Blueprint Reading (Metal Trades)"
+    }
+  },
+  "_applied_at": "2026-12-17"
+}
