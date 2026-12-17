@@ -30,9 +30,11 @@ with tempfile.TemporaryDirectory() as t:
     sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
     w = os.path.join(t, "w")
     sh("git checkout -q -b main && mkdir -p kb/status", w)
-    sh("mkdir -p docs/reference", w)
+    sh("mkdir -p docs/reference library/my-cpl-story/photos library/other scripts/innovation_showcase", w)
     for f, v in (("kb/status/data.json", "v1"), ("app.js", "code1"), ("mixed.json", "d1"), ("kb/dependency_map.json", "m1"),
-                 ("cobi_admin_surface.js", "s1"), ("docs/reference/dependency_map.md", "md1")):
+                 ("cobi_admin_surface.js", "s1"), ("docs/reference/dependency_map.md", "md1"),
+                 ("library/my-cpl-story/index.html", "p1"), ("scripts/innovation_showcase/stories.json", "j1"),
+                 ("library/other/x.json", "x1"), ("kb/status/commons.json", "c1"), ("kb/it_ai_credential_catalog.json", "k1")):
         open(os.path.join(w, f), "w").write(v)
     commit(w, "samueltlee", "base")
     sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
@@ -41,11 +43,19 @@ with tempfile.TemporaryDirectory() as t:
     open(os.path.join(w, "kb/dependency_map.json"), "w").write("m2")
     open(os.path.join(w, "cobi_admin_surface.js"), "w").write("s2")
     open(os.path.join(w, "docs/reference/dependency_map.md"), "w").write("md2")
+    # The Stories sync (S824): one bot commit writes the story page, a new photo and stories.json together.
+    open(os.path.join(w, "library/my-cpl-story/index.html"), "w").write("p2")
+    open(os.path.join(w, "library/my-cpl-story/photos/new.jpg"), "w").write("jpg")
+    open(os.path.join(w, "scripts/innovation_showcase/stories.json"), "w").write("j2")
+    open(os.path.join(w, "library/other/x.json"), "w").write("x2")
+    open(os.path.join(w, "kb/it_ai_credential_catalog.json"), "w").write("k2")
     commit(w, "github-actions[bot]", "load")
     open(os.path.join(w, "mixed.json"), "w").write("d2")
     commit(w, "github-actions[bot]", "load2")
     open(os.path.join(w, "mixed.json"), "w").write("d3")
     open(os.path.join(w, "app.js"), "w").write("code2")
+    open(os.path.join(w, "library/my-cpl-story/index.html"), "w").write("p3")
+    open(os.path.join(w, "kb/status/commons.json"), "w").write("c3")
     commit(w, "samueltlee", "human")
     sh("git push -q origin main", w)
     # A pull request that also edits the bot's data file (its own change is kept).
@@ -70,6 +80,14 @@ with tempfile.TemporaryDirectory() as t:
     # S816: the hourly job commits these two beside the map, so a bot-only change to either must stay current too.
     check("what the hourly job builds from the map is never pinned either (cobi_admin_surface.js, the map's page)",
           read("cobi_admin_surface.js") == "s2" and read("docs/reference/dependency_map.md") == "md2", r.stdout)
+    # S824 (runs 49930251059, 49932570637): a person changed the story page after the Stories sync, so the photo and
+    # stories.json that sync wrote stay with it; a library/<slug>/ set no person touched still restores.
+    check("⭐ a built set a person touched restores none of its files (the story page, its new photo, stories.json)",
+          read("library/my-cpl-story/index.html") == "p3" and read("library/my-cpl-story/photos/new.jpg") == "jpg"
+          and read("scripts/innovation_showcase/stories.json") == "j2", r.stdout)
+    check("the second BUILT_SETS line holds too: a hand-committed commons.json keeps the catalog it counts current",
+          read("kb/status/commons.json") == "c3" and read("kb/it_ai_credential_catalog.json") == "k2", r.stdout)
+    check("a library set no person touched still reads its pinned copy", read("library/other/x.json") == "x1", r.stdout)
 
     sh("git clone -q --depth=1 -b main file://%s/origin.git live" % t, t, check_rc=False)
     live = os.path.join(t, "live")
