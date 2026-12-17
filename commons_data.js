@@ -2143,20 +2143,29 @@
     function drawHead() {
       head.textContent = "";
       COLUMNS.forEach(function (col) {
-        if (col.nosort) { head.appendChild(el("th", { scope: "col", text: col.label })); return; }
+        if (col.nosort) { head.appendChild(el("th", { scope: "col", cls: "cdd-hd", text: col.label })); return; }
         var on = S.sort.k === col.k;
         /* The default order is no click of the person's: a first click on its column starts their own sort, low first. */
         var mine = on && !S.sort.auto && !S.sort.card;
         var b = el("button", { type: "button", cls: "cmn-word cdd-sort", "data-sort": col.k, text: col.label });
-        if (on) b.appendChild(el("span", { cls: "cdd-dir", text: " (" + (col.k === "name" ? SORT_WORDS[String(S.sort.d)].name : SORT_WORDS[String(S.sort.d)].other) + ")" }));
+        /* The approved header (Sam, 2026-12-16): the column's word, one small arrow on the sorted column drawn by CSS from
+           data-d, and the order's words for a screen reader only (the line above the list says them for everyone). */
+        if (on) {
+          b.appendChild(el("span", { cls: "cdd-sr", text: " (" + (col.k === "name" ? SORT_WORDS[String(S.sort.d)].name : SORT_WORDS[String(S.sort.d)].other) + ")" }));
+          b.appendChild(el("span", { cls: "cdd-dir", "aria-hidden": "true", "data-d": S.sort.d === 1 ? "\u25B2" : "\u25BC" }));
+        }
         b.addEventListener("click", function () {
-          S.sort = { k: col.k, d: mine ? -S.sort.d : col.d0 };
+          /* Three presses a column (Sam, 2026-12-16): its first direction, the other, then the order the list opened in
+             (its card's order, or the default). */
+          if (!mine) S.sort = { k: col.k, d: col.d0 };
+          else if (S.sort.d === col.d0) S.sort = { k: col.k, d: -col.d0 };
+          else S.sort = FILTER_SORT[S.filter] ? { k: FILTER_SORT[S.filter].k, d: FILTER_SORT[S.filter].d, card: true } : defaultSort(M);
           drawHead(); drawBody();
           /* The header row is drawn again: the focus returns to the same column's new word, never to the body. */
           var again = head.querySelector('button.cdd-sort[data-sort="' + col.k + '"]');
           if (again && again.focus) again.focus();
         });
-        head.appendChild(el("th", { scope: "col", "aria-sort": on ? (S.sort.d === 1 ? "ascending" : "descending") : "none" }, [b]));
+        head.appendChild(el("th", { scope: "col", cls: "cdd-hd", "aria-sort": on ? (S.sort.d === 1 ? "ascending" : "descending") : "none" }, [b]));
       });
     }
     function drawBody() {
@@ -2695,7 +2704,11 @@
     ".cdd-table th, .cdd-table td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--cmn-line-soft); color:var(--cmn-ink); overflow-wrap:break-word; }",
     ".cdd-table thead th { font-size:.8rem; font-weight:700; vertical-align:bottom; }",
     ".cdd-table thead button.cmn-word { font-size:.82rem; }",
-    ".cdd-dir { font-weight:400; color:var(--cmn-muted); text-decoration:none; }",
+    /* The approved table header on the college list (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the
+       light blue band, plain dark blue words at normal weight, gentle gray lines, no gold; one small arrow. */
+    ".cdd-table thead th.cdd-hd { text-align:center; background:var(--cmn-head-bg, var(--lib-head-bg)); color:var(--cmn-heading); font-weight:400; border-left:1px solid var(--cmn-line); border-right:1px solid var(--cmn-line); }",
+    ".cdd-table thead th.cdd-hd button.cdd-sort { color:inherit; font-weight:400; text-align:center; text-decoration:none; }",
+    ".cdd-dir { font-size:.6rem; margin-left:5px; color:inherit; } .cdd-dir::after { content:attr(data-d); }",
     ".cdd-table tbody th { font-weight:400; }",
     ".cdd-name { display:block; font-weight:700; color:var(--cmn-heading); }",
     ".cdd-dist, .cdd-of, .cdd-flags { display:block; font-size:.84rem; color:var(--cmn-muted); }",
