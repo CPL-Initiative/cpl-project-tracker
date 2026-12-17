@@ -1,6 +1,6 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 1d6a74519fc8 (2026-12-17; the newest capture it reads started 2026-12-17), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit 25ae6a72d1df (2026-12-17; the newest capture it reads started 2026-12-17), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
 All colleges: 20081 records, 16489 agree, 204 disagree (132 of them pass on the committed files), 3388 cannot tell (252 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
 
