@@ -14,6 +14,9 @@ So, for a row that is already on main:
     keeps what it was waiting for (its leaves_when, frees and owner), where it went and why.
   - A real correction of a guarded field (a typo, a miscount) is `correct ID --field F --value V --reason ...`. It
     writes the `_row_edits` entry the test asks for, with the value before, so nothing is erased.
+  - Or the row is CLOSED (`close ID --reason ...`): its leaves_when is met and nothing is left on it. It leaves the
+    list, and `_row_edits` keeps what it was waiting for and the reason it is done (S833, 2026-12-17: the Fresno City
+    row S832 asked about on issue #3358 sat on the list with a DONE note, still counting its five programs).
   - `recheck_on`, `recheck_note`, `note` and every other field change freely (`recheck`, or by hand).
 
 `_row_edits` is the structured record the test reads: a list of {id, kind, fields, reason, on, by, before, ...}.
@@ -24,6 +27,7 @@ this tree against main, and CI runs that on every pull request.
 
   python3 kb/hunt_rows.py add ROW.json [--replaces OLD_ID --reason "..."] --by "S821n"
   python3 kb/hunt_rows.py fold OLD_ID --into ID --reason "..." --by "S821n"
+  python3 kb/hunt_rows.py close ID --reason "..." --by "S833"
   python3 kb/hunt_rows.py correct ID --field leaves_when --value "..." --reason "..." --by "S821n"
   python3 kb/hunt_rows.py recheck ID --on 2026-12-23 [--note "..."]
   python3 kb/hunt_rows.py check [--base REF]        # this tree against main (or REF)
@@ -40,7 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REL = "kb/reference/area_hunt_seeds.json"
 PATH = os.path.join(ROOT, *REL.split("/"))
 GUARDED = ("leaves_when", "frees", "owner")
-KINDS = ("correct", "fold", "replace")
+KINDS = ("correct", "fold", "replace", "close")
 
 
 def load(path=None):
@@ -108,6 +112,8 @@ def violations(base, head):
         elif e["kind"] == "fold" and (e.get("id") in h or e.get("into") not in h):
             out.append("_row_edits: the fold of %r must leave the list and name a row that is on it (into %r)"
                        % (e.get("id"), e.get("into")))
+        elif e["kind"] == "close" and e.get("id") in h:
+            out.append("_row_edits: the close of %r must take the row off the list" % e.get("id"))
         elif e["kind"] == "replace" and (e.get("id") not in h or (h.get(e.get("by_row")) or {}).get("replaces") != e.get("id")):
             out.append("_row_edits: %r is replaced by %r only when both rows are on the list and the new one "
                        "carries replaces: %r" % (e.get("id"), e.get("by_row"), e.get("id")))
@@ -196,6 +202,18 @@ def cmd_fold(a, d):
     return "folded %s into %s; _row_edits keeps what it was waiting for" % (a.id, a.into)
 
 
+def cmd_close(a, d):
+    rows = _by_id(d)
+    if a.id not in rows:
+        raise SystemExit("no such row: %s" % a.id)
+    old = rows[a.id]
+    _log(d, {"id": a.id, "kind": "close", "reason": a.reason, "on": _today(), "by": a.by,
+             "before": {f: old.get(f) for f in GUARDED if f in old}, "area": old.get("area")})
+    d["rows"] = [r for r in d["rows"] if r.get("id") != a.id]
+    d["gaps"] = [g for g in d.get("gaps") or [] if not (isinstance(g, dict) and g.get("id") == a.id)]
+    return "closed %s; _row_edits keeps what it was waiting for and why it is done" % a.id
+
+
 def cmd_correct(a, d):
     rows = _by_id(d)
     if a.id not in rows:
@@ -243,6 +261,8 @@ def main(argv=None):
     s.add_argument("--by", required=True)
     s = sub.add_parser("fold"); s.add_argument("id"); s.add_argument("--into", required=True)
     s.add_argument("--reason", required=True); s.add_argument("--by", required=True)
+    s = sub.add_parser("close"); s.add_argument("id"); s.add_argument("--reason", required=True)
+    s.add_argument("--by", required=True)
     s = sub.add_parser("correct"); s.add_argument("id"); s.add_argument("--field", required=True)
     s.add_argument("--value", required=True); s.add_argument("--reason", required=True)
     s.add_argument("--by", required=True)
@@ -252,7 +272,7 @@ def main(argv=None):
     if getattr(a, "reason", None) is not None and len(a.reason.strip()) < 12:
         raise SystemExit("--reason is a sentence: what changed and why")
     d = load()
-    msg = {"add": cmd_add, "fold": cmd_fold, "correct": cmd_correct, "recheck": cmd_recheck, "check": cmd_check}[a.cmd](a, d)
+    msg = {"add": cmd_add, "fold": cmd_fold, "close": cmd_close, "correct": cmd_correct, "recheck": cmd_recheck, "check": cmd_check}[a.cmd](a, d)
     if a.cmd != "check":
         save(d)
         print(msg)
