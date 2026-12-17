@@ -131,7 +131,21 @@
         st.textContent = '.ca-card .algo-details summary::before,.ca-card .algo-details[open] summary,'
           + '.ca-card .algo-details .algo-label{color:var(--seal-blue-text);}'
           + '.ca-card #caCustomReportBtn:hover,.ca-card #exportExcelBtn:hover{text-decoration-thickness:2px !important;}'
-          + '.ca-card #caCustomReportBtn:focus-visible,.ca-card #exportExcelBtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}';
+          + '.ca-card #caCustomReportBtn:focus-visible,.ca-card #exportExcelBtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}'
+          // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the light blue
+          // band, plain dark blue words at normal weight, gentle gray lines, no gold. The main table's header cells
+          // carry inline styles from the page, so these rules win with !important; the star tables take them too.
+          + '#collegeActivityTable thead{background:var(--lib-head-bg) !important;border-bottom:0 !important;}'
+          + '#collegeActivityTable thead th,.ca-star-rules thead th,.ca-star-colleges thead th{text-align:center !important;'
+          + 'background:var(--lib-head-bg);color:var(--seal-blue-text) !important;font-weight:400 !important;'
+          + 'border:1px solid var(--border);border-top:0;border-bottom:0;box-shadow:inset 0 -1px 0 var(--border);}'
+          + '#collegeActivityTable thead th:first-child,.ca-star-rules thead th:first-child,.ca-star-colleges thead th:first-child{border-left:0;}'
+          + '#collegeActivityTable thead th:last-child,.ca-star-rules thead th:last-child,.ca-star-colleges thead th:last-child{border-right:0;}'
+          + '#collegeActivityTable thead th:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px;}'
+          + '.ca-star-colleges button.ca-sort{background:none;border:0;padding:0;margin:0;min-height:24px;min-width:24px;max-width:100%;'
+          + 'font:inherit;font-weight:400;color:inherit;cursor:pointer;text-decoration:none;}'
+          + '.ca-star-colleges button.ca-sort:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}'
+          + '.ca-star-colleges .ca-dir{font-size:0.6rem;margin-left:5px;}';
         document.head.appendChild(st);
       })();
       // The card title is CO blue (Sam, 2026-12-16: "make the title co blue"). The template says so; a page built
@@ -1062,7 +1076,7 @@
         if (!table || document.getElementById('caStarTables')) return;
         const all = (window.COLLEGE_ACTIVITY_DATA || []).filter(r => r && r.college);
         const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        const th = 'padding:0.35rem 0.5rem;text-align:left;font-size:0.72rem;color:var(--text-strong);border-bottom:1px solid var(--border);';
+        const th = 'padding:0.35rem 0.5rem;text-align:center;font-size:0.72rem;font-weight:400;color:var(--seal-blue-text);background:var(--lib-head-bg);';
         const td = 'padding:0.3rem 0.5rem;font-size:0.72rem;color:var(--text-body);border-bottom:1px solid var(--border);vertical-align:top;';
         const word = v => (v === true ? 'Met' : (v === false ? 'Not yet' : 'Not measured'));
         const tally = pred => {
@@ -1105,7 +1119,7 @@
           + '<div role="region" aria-label="Each college\'s stars" tabindex="0" style="overflow:auto;max-height:28rem;">'
           + '<table class="ca-star-colleges" style="width:100%;border-collapse:collapse;table-layout:fixed;">'
           + '<colgroup><col style="width:26%"><col style="width:7%"><col><col><col><col><col><col style="width:9%"><col style="width:9%"></colgroup>'
-          + '<thead style="position:sticky;top:0;background:var(--surface-opaque);"><tr><th scope="col" style="' + th + '">College</th><th scope="col" style="' + th + '">Stars</th>'
+          + '<thead style="position:sticky;top:0;background:var(--lib-head-bg);"><tr><th scope="col" style="' + th + '">College</th><th scope="col" style="' + th + '">Stars</th>'
           + STARS.map(st => '<th scope="col" style="' + th + '" title="' + escAttr(st.name) + '">Star ' + st.n + '</th>').join('')
           + '<th scope="col" style="' + th + '">Doors open</th><th scope="col" style="' + th + '">Units by door</th></tr></thead><tbody>';
         rows.forEach(r => {
@@ -1126,7 +1140,63 @@
         const legendEl = document.getElementById('caStarLegend');
         const host = (legendEl && legendEl.parentElement && legendEl.parentElement.contains(table) ? null : legendEl && legendEl.parentElement) || table.parentElement;
         host.insertAdjacentElement('afterend', sec);
+        starSort(sec.querySelector('table.ca-star-colleges'));
       })();
+
+      // Each college's stars sorts in three clicks a column, as the other tables do (Sam, 2026-12-16): high to low,
+      // low to high, then no sort, where the rows return to the order they were built in. The header is a real
+      // button; one small arrow shows on the sorted column, and aria-sort sits on its <th> only. Never stored.
+      function starSort(table) {
+        if (!table || !table.tHead) return;
+        const tbody = table.tBodies[0];
+        Array.from(tbody.rows).forEach((r, i) => { r._caO = i; });
+        const ths = Array.from(table.tHead.rows[0].cells);
+        const keyOf = text => {
+          const t = String(text).trim();
+          const m = /^-?[\d,]+(\.\d+)?/.exec(t);
+          return m ? { n: parseFloat(m[0].replace(/,/g, '')) } : (t === '' ? { n: -Infinity } : { t: t.toLowerCase() });
+        };
+        const cmp = (a, b) => (a.n != null && b.n != null) ? a.n - b.n
+          : (a.n != null ? 1 : (b.n != null ? -1 : (a.t < b.t ? -1 : (a.t > b.t ? 1 : 0))));
+        let at = -1, dir = 0;
+        const label = (th, i) => {
+          const word = th.querySelector('.ca-word').textContent;
+          const next = i !== at ? 'high to low' : (dir < 0 ? 'low to high' : '');
+          th.querySelector('button').setAttribute('aria-label', next ? 'Sort by ' + word + ', ' + next : 'Clear the sort on ' + word);
+        };
+        ths.forEach((th, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ca-sort';
+          const w = document.createElement('span');
+          w.className = 'ca-word';
+          w.textContent = th.textContent.trim();
+          b.appendChild(w);
+          th.textContent = '';
+          th.appendChild(b);
+          b.addEventListener('click', () => {
+            if (at !== i) { at = i; dir = -1; } else if (dir < 0) dir = 1; else { at = -1; dir = 0; }
+            const rows = Array.from(tbody.rows);
+            if (at < 0) rows.sort((x, y) => x._caO - y._caO);
+            else rows.sort((x, y) => dir * cmp(keyOf(x.cells[at].textContent), keyOf(y.cells[at].textContent)) || x._caO - y._caO);
+            rows.forEach(r => tbody.appendChild(r));
+            ths.forEach((h, j) => {
+              const old = h.querySelector('.ca-dir');
+              if (old) old.remove();
+              if (j === at) {
+                h.setAttribute('aria-sort', dir < 0 ? 'descending' : 'ascending');
+                const a = document.createElement('span');
+                a.className = 'ca-dir';
+                a.setAttribute('aria-hidden', 'true');
+                a.textContent = dir < 0 ? '\u25BC' : '\u25B2';
+                h.querySelector('button').appendChild(a);
+              } else h.removeAttribute('aria-sort');
+              label(h, j);
+            });
+          });
+          label(th, i);
+        });
+      }
 
       applyFilters();
     })();
