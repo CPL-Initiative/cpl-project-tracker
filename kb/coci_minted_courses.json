@@ -670611,8 +670611,8 @@
       "cte": true,
       "_subj4_fold_from": "WELD M1079"
     },
-    "WELD M1073": {
-      "course_id": "WELD M1073",
+    "CNST M1181": {
+      "course_id": "CNST M1181",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -670621,8 +670621,8 @@
       "description": "Covers the analysis and interpretation of construction documents. Topics include the alphabet of lines, symbols, plot plans, foundation plans, floor plans, elevations, sectionals, framing details, and dealing with incomplete and inaccurate drawings. Reviews new construction and remodels in residential and commercial sectors. May be offered in a distance-learning format.",
       "description_source": "local catalog (representative/modal)",
       "subject": "WELD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "WELD",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -670659,7 +670659,8 @@
       "_remint_from": "M-ID WELD 142",
       "_subj4_remint_from": "WELD M1022",
       "cte": true,
-      "_subj4_fold_from": "WELD M1081"
+      "_subj4_fold_from": "WELD M1081",
+      "_cnst_rekey_from": "WELD M1073"
     },
     "WELD M1074": {
       "course_id": "WELD M1074",

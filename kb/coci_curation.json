@@ -153179,10 +153179,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "WELD M1073": {
+    "CNST M1181": {
       "unified_title": "Blueprint Reading (Metal Trades)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Construction Technology",
+      "cross_listed_disciplines": "Welding, Machine Tool Technology, Manufacturing Technology, Electricity, Plumbing, Drafting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T16:16:18.335154+00:00"
     },
     "WELD M1074": {
       "unified_title": "Blueprint Reading for Welders and Machinists",
