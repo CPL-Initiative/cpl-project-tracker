@@ -209,6 +209,19 @@ const posts = (x) => x.calls.filter((c) => c.method !== "GET");
   check("(2) ⭐ a press sorts A to Z and aria-sort says so", asc.join("|") === asc.slice().sort().join("|") && sorts[0].closest("th").getAttribute("aria-sort") === "ascending" && /, A to Z$/.test(txt(sorts[0])), asc.join("|"));
   sorts[0].click();
   check("(2) a second press reverses it", colleges().join("|") === asc.slice().reverse().join("|") && sorts[0].closest("th").getAttribute("aria-sort") === "descending");
+  check("(2) the sorted header shows one small arrow, hidden from a screen reader", sorts[0].querySelectorAll(".csb-dir[aria-hidden=true]").length === 1
+    && sorts[0].querySelector(".csb-dir").getAttribute("data-d") === "\u25BC" && !/[\u25B2\u25BC]/.test(txt(sorts[0])) && sorts[1].querySelectorAll(".csb-dir").length === 0);
+  const before = colleges();
+  sorts[0].click();
+  check("(2) ⭐ a third press clears the sort: the table's own order, no aria-sort, no arrow (Sam, 2026-12-16)",
+    sorts[0].closest("th").getAttribute("aria-sort") === "none" && !sorts[0].querySelector(".csb-dir") && txt(sorts[0]) === "College"
+    && colleges().join("|") !== before.join("|"), colleges().join("|"));
+  sorts[0].click();
+  check("(2) a fourth press starts over at A to Z", colleges().join("|") === asc.join("|") && sorts[0].closest("th").getAttribute("aria-sort") === "ascending");
+  const CSS = SCRIPTS[3], CM = SCRIPTS[4];
+  check("(2) ⭐ the approved header: centered, the light blue band, dark blue words at normal weight, gray lines",
+    /\.csb-table thead th\.csb-th \{ text-align:center; background:var\(--cmn-head-bg\); color:var\(--cmn-heading\); font-weight:400;[^}]*border-left:1px solid var\(--cmn-line\)/.test(CSS)
+    && (CM.match(/--cmn-head-bg:/g) || []).length === 3 && !/--cmn-head-bg:#(?!E6EEF7)/.test(CM));
   const g0 = tbl.querySelector("thead .csb-grip");
   g0.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
   check("(2) ⭐ a separator resizes its column from the keyboard", /px$/.test(tbl.querySelector("col").style.width) && /px$/.test(tbl.style.width));
