@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_826_handoff.md
+---
+
 # Session 825 handoff (SkyPlover, S824): EMERGENCY checkpoint
 
 Emergency checkpoint at the context limit. Not refreshed: INDEX, To-Do feed, pipeline tab, kb/README, root README, lessons, kb-notes, vault note, lane files, cpl_memory rows, decision sheet.

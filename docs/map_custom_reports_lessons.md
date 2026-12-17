@@ -1155,3 +1155,17 @@ print "staging holds exactly the rows sent" and `map_data_loads` should gain id
 - **Stars start from today's standing (Sam).** One five-star system, the current star kept as the first, the bar raised
   as colleges improve, so a college can feel good now and compete. The Goal 3 cut at 25% of eligible transcribed is the
   session's choice: 6 colleges clear it today.
+
+## S825 (SkyAvocet, 2026-12-17): the star doors, and a report that names what to do next
+
+- **A function that never drops a row can still hide a gap.** `map_college_star_doors()` returns every college with
+  exhibits; one with no MAP student rows comes back with a null `college_id` and 0 units, which read as "Not yet" on star
+  five. COBIx caught it (#4966, 8cd40c7). The fix carries `no_records` from the generator, so the page says *No MAP student
+  records* instead of a zero it never measured.
+- **A docs-only change still reds the fast job.** Adding a handoff file to a code PR made `docs index + catalogs` STALE;
+  rebuild with `python3 kb/_build_docs_index.py` before the push.
+- **"Currently filtered" picked everyone.** With no table filter, the button selected all 116 colleges. A picker shows a
+  filter word only when the filter narrows the set.
+- **The report reads the same opportunity files the page does.** The adopt catalog and the regional opportunity files
+  feed both My College and the report, so the report's "credit ready to adopt" matches what a college sees on its page
+  (Chaffey: 23 adopt-now occupations in the browser check).
