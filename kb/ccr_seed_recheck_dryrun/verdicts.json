@@ -1290,11 +1290,11 @@
 "verdict": "unsettled"
 },
 "AGRI M1023": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Agriculture",
 "source": null,
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "for_a_curator"
 },
 "AGRI M1024": {
 "desc": "desc_differs_close",
@@ -4321,11 +4321,11 @@
 "verdict": "unsettled"
 },
 "ARTS M1081": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Art",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "ARTS M1082": {
 "desc": "desc_differs_clear",
@@ -10362,7 +10362,7 @@
 "verdict": "unsettled"
 },
 "AUTO M1165": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10817,7 +10817,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1246": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10880,7 +10880,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1255": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -11188,11 +11188,11 @@
 "verdict": "unsettled"
 },
 "AUTO M1301": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1302": {
 "desc": "desc_agrees_close",
@@ -20365,7 +20365,7 @@
 "verdict": "unsettled"
 },
 "CARP M1015": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Carpentry",
 "source": "top_code",
 "top": "top_agrees",
@@ -20470,7 +20470,7 @@
 "verdict": "unsettled"
 },
 "CARP M1032": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Carpentry",
 "source": "top_code",
 "top": "top_agrees",
@@ -20729,7 +20729,7 @@
 "verdict": "unsettled"
 },
 "CBIT M1011": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Building Codes and Regulations",
 "source": null,
 "top": "top_differs",
@@ -20848,7 +20848,7 @@
 "verdict": "unsettled"
 },
 "CDEV M1043": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Child Development/Early Childhood Education",
 "source": null,
 "top": "top_agrees",
@@ -22136,11 +22136,11 @@
 "verdict": "unsettled"
 },
 "CHEM M1018": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Chemistry",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "CHEM M1019": {
 "desc": "desc_differs_clear",
@@ -22402,7 +22402,7 @@
 "verdict": "unsettled"
 },
 "CHEM M1061": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Chemistry",
 "source": null,
 "top": "no_top",
@@ -23116,7 +23116,7 @@
 "verdict": "unsettled"
 },
 "CNSM M1024": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Construction Management",
 "source": null,
 "top": "top_agrees",
@@ -23214,7 +23214,7 @@
 "verdict": "unsettled"
 },
 "CNSM M1038": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Construction Management",
 "source": null,
 "top": "top_agrees",
@@ -23403,7 +23403,7 @@
 "verdict": "unsettled"
 },
 "CNST M1040": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_thin",
 "discipline": "Construction Technology",
 "source": "top_code",
 "top": "top_agrees",
@@ -23942,7 +23942,7 @@
 "verdict": "for_a_curator"
 },
 "CNST M9029": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Construction Technology",
 "source": null,
 "top": "top_differs",
@@ -35415,7 +35415,7 @@
 "verdict": "unsettled"
 },
 "DIES M1008": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Diesel Mechanics",
 "source": "title_keyword",
 "top": "top_agrees",
@@ -37186,11 +37186,11 @@
 "verdict": "for_a_curator"
 },
 "EDUC M1018": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Education",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "EDUC M1019": {
 "desc": "desc_differs_close",
@@ -46804,7 +46804,7 @@
 "verdict": "for_a_curator"
 },
 "FDNT M1054": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Nutritional Science/Dietetics",
 "source": null,
 "top": "top_differs",
@@ -59894,7 +59894,7 @@
 "verdict": "for_a_curator"
 },
 "IDST M9062": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Interdisciplinary Studies",
 "source": "top_division",
 "top": "no_top",
@@ -62435,11 +62435,11 @@
 "verdict": "for_a_curator"
 },
 "INDT M1094": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Industrial Technology",
 "source": "top_division",
 "top": "no_top",
-"verdict": "unsettled"
+"verdict": "for_a_curator"
 },
 "INDT M1096": {
 "desc": "desc_differs_thin",
@@ -62988,11 +62988,11 @@
 "verdict": "unsettled"
 },
 "INTD M1011": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Interior Design",
 "source": "top_code",
 "top": "top_agrees",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description_and_top"
 },
 "INTD M1013": {
 "desc": "desc_differs_clear",
@@ -76463,7 +76463,7 @@
 "verdict": "unsettled"
 },
 "MUSI M1414": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Music",
 "source": null,
 "top": "top_agrees",
@@ -77632,7 +77632,7 @@
 "verdict": "for_a_curator"
 },
 "MUSI M1650": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Music",
 "source": null,
 "top": "top_differs",
@@ -82539,7 +82539,7 @@
 "verdict": "unsettled"
 },
 "PHOT M1045": {
-"desc": "desc_agrees_thin",
+"desc": "desc_agrees_close",
 "discipline": "Photography",
 "source": null,
 "top": "no_top",
@@ -84037,7 +84037,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "PLMB M1019": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Plumbing",
 "source": "title_keyword",
 "top": "top_agrees",
@@ -94306,11 +94306,11 @@
 "verdict": "unsettled"
 },
 "WELD M1007": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "WELD M1008": {
 "desc": "desc_differs_close",
@@ -94488,7 +94488,7 @@
 "verdict": "unsettled"
 },
 "WELD M1035": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
@@ -94680,13 +94680,6 @@
 "desc": "desc_differs_clear",
 "discipline": "Welding",
 "source": "description",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"CNST M1181": {
-"desc": "desc_differs_close",
-"discipline": "Construction Technology",
-"source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
@@ -94964,14 +94957,14 @@
 "verdict": "for_a_curator"
 },
 "WELD M1122": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "WELD M1123": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Welding",
 "source": "title_keyword",
 "top": "top_differs",
@@ -95160,18 +95153,18 @@
 "verdict": "unsettled"
 },
 "WELD M1150": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
 },
 "WELD M1151": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "WELD M1152": {
 "desc": "desc_differs_clear",
@@ -95321,11 +95314,11 @@
 "verdict": "unsettled"
 },
 "WELD M1173": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "WELD M1174": {
 "desc": "desc_differs_close",
@@ -95398,11 +95391,11 @@
 "verdict": "for_a_curator"
 },
 "WELD M9004": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Welding",
 "source": "title_keyword",
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "WELD M9005": {
 "desc": "desc_differs_thin",
@@ -95757,8 +95750,8 @@
 },
 "counts": {
 "confirmed_by_description": 1247,
-"confirmed_by_description_and_top": 1275,
-"for_a_curator": 3305,
-"unsettled": 7852
+"confirmed_by_description_and_top": 1277,
+"for_a_curator": 3298,
+"unsettled": 7856
 }
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-17T14:58:56Z",
+ "written_at": "2026-12-17T18:07:24Z",
  "rows": [
   {
    "key": "requirements",
@@ -210,9 +210,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 9254,
+     "n": 9257,
      "of": 15885,
-     "words": "cards the auditor scores 0.85 or better; 6,236 at needs review, 395 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 6,233 at needs review, 395 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -221,7 +221,7 @@
    ],
    "issues": [
     {
-     "n": 4076,
+     "n": 4074,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -263,35 +263,35 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-17T05:43:56+00:00",
+    "at": "2026-12-17T18:06:17+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15885,
-    "ready": 9254,
-    "needs_review": 6236,
+    "ready": 9257,
+    "needs_review": 6233,
     "needs_repair": 395,
     "not_ready": 0,
     "cap": 0.79,
-    "at_90": 4980,
+    "at_90": 4981,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 9254,
-      "at_90": 4980,
+      "at_85": 9257,
+      "at_90": 4981,
       "needs_repair": 395
      },
      "without": {
-      "at_85": 4337,
-      "at_90": 2367,
+      "at_85": 4338,
+      "at_90": 2368,
       "needs_repair": 516
      },
-     "cards_up": 8031,
+     "cards_up": 8033,
      "cards_down": 0,
      "credited": {
       "person": 1839,
-      "ai_checked": 925,
+      "ai_checked": 927,
       "bulk_confirm": 5571
      }
     },
@@ -307,7 +307,7 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 4076,
+     "cards": 4074,
      "disciplines": 135,
      "batch1": 125,
      "batch1_ids": [
@@ -441,7 +441,7 @@
      "batch1_below_ready": 138,
      "batch_source": "kb/reference/remint_batch1_mids.json",
      "lift": 0.21,
-     "lifts_to_ready": 3849,
+     "lifts_to_ready": 3847,
      "pending": 730,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
@@ -484,10 +484,10 @@
       {
        "discipline": "Welding",
        "code": "WELD",
-       "cards": 33,
+       "cards": 32,
        "batch1": 5,
        "pending": 1,
-       "lifts_to_ready": 32,
+       "lifts_to_ready": 31,
        "first": "WELD M1109"
       },
       {
@@ -511,10 +511,10 @@
       {
        "discipline": "Automotive Technology",
        "code": "AUTO",
-       "cards": 68,
+       "cards": 67,
        "batch1": 4,
        "pending": 0,
-       "lifts_to_ready": 63,
+       "lifts_to_ready": 62,
        "first": "AUTO M1025"
       },
       {
@@ -1720,8 +1720,8 @@
      "blank_description": 537,
      "discipline_title_mismatch": 944,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 4076,
-     "top_discipline_disagreement": 1040,
+     "seed_untouched_discipline": 4074,
+     "top_discipline_disagreement": 1039,
      "unit_anomaly": 3195
     }
    },
@@ -2144,7 +2144,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 4076,
+      "n": 4074,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
