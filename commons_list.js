@@ -756,20 +756,34 @@
         // column says "Sorted ascending" or "Sorted descending" under it, and a screen reader hears what a press does.
         var dirWord = up ? "ascending" : "descending";
         var b = el("button", S.quiet ? { type: "button", cls: P + "sort" } : { type: "button", cls: P + "sort", title: "Press to sort by this column; Shift and press to sort within the sort already set" },
-          S.quiet ? [c.h, el("span", { cls: CL.vh, text: ", sort " + (on ? (up ? "descending" : "ascending") : (c.firstDir < 0 ? "descending" : "ascending")) })] : [c.h + sortWords]);
+          S.quiet ? [c.h, el("span", { cls: CL.vh, text: ", sort " + (on ? (up ? "descending" : "ascending") : (c.firstDir < 0 ? "descending" : "ascending")) })]
+            // The approved header (Sam, 2026-12-16): the column's word, one small arrow on a sorted column (its level
+            // number where two or more are set), and the direction words for a screen reader only.
+            // The words come before the arrow, so a header still reads "<name>, A to Z" (tests find a column by it).
+            : [c.h, on ? el("span", { cls: CL.vh, text: sortWords }) : null,
+               // The arrow is drawn by CSS from data-d, so it stays out of the header's text.
+               on ? el("span", { cls: P + "dir", "aria-hidden": "true", "data-d": (lvs.length > 1 ? (lvIdx + 1) + " " : "") + (up ? "\u25B2" : "\u25BC") }) : null]);
         b.addEventListener("click", function (e) {
           L.ai = false;
           // A press makes the sort the person's own: it starts from the sort on screen and holds for the visit.
           L.sort = JSON.parse(JSON.stringify(lvs)); L.sortMine = true;
           if (e.shiftKey) {
             if (on) L.sort[lvIdx].dir = -L.sort[lvIdx].dir; else L.sort.push({ col: i, dir: c.firstDir < 0 ? -1 : 1 });
-          } else L.sort = [{ col: i, dir: on && L.sort.length === 1 ? -L.sort[0].dir : (c.firstDir < 0 ? -1 : 1) }];
+          } else {
+            // Three presses a column (Sam, 2026-12-16): the column's first direction, the other, then no sort (the
+            // List's own order, as Clear the sort sets it). A quiet List keeps its two-press header (Sam's mock of
+            // 2026-12-11).
+            var first = c.firstDir < 0 ? -1 : 1;
+            if (!on || L.sort.length !== 1) L.sort = [{ col: i, dir: first }];
+            else if (L.sort[0].dir === first || S.quiet) L.sort = [{ col: i, dir: -L.sort[0].dir }];
+            else L.sort = [{ col: 0, dir: 1 }];
+          }
           redrawList();
           var nb2 = document.querySelectorAll("." + P + "sort")[i]; if (nb2) nb2.focus();
         });
         if (S.quiet) return el("th", lvIdx === 0 ? { scope: "col", "aria-sort": dirWord } : { scope: "col" },
           [b, lvIdx === 0 ? el("span", { cls: P + "sortstate", "aria-hidden": "true", text: c.sortWords && c.sortWords[up ? "asc" : "desc"] ? c.sortWords[up ? "asc" : "desc"] : "Sorted " + dirWord }) : null, listGrip(i, c.h)]);
-        return el("th", { scope: "col", "aria-sort": lvIdx === 0 ? (up ? "ascending" : "descending") : "none" }, [b, listGrip(i, c.h)]);
+        return el("th", { scope: "col", cls: P + "hd", "aria-sort": lvIdx === 0 ? (up ? "ascending" : "descending") : "none" }, [b, listGrip(i, c.h)]);
       })).concat(HAS_EDIT && !EDIT_LEAD ? [el("th", { scope: "col" }, [el("span", { cls: CL.vh, text: "Edit" })])] : []));
       var filterRow = el("tr", { cls: P + "cf" }, (SEL ? [el("td")] : []).concat(S.flag ? [el("td")] : []).concat(EDIT_LEAD ? [el("td")] : []).concat(C.map(function (c, i) {
         var inp = el("input", { type: "search", cls: P + "in " + P + "cfin", id: P + "cf-" + i, autocomplete: "off",
@@ -1173,7 +1187,9 @@
     /* The panel's shared parts (the hook's h): what every List's panel draws the same way. */
     /* A panel table's column grip: drag the header's right edge, or focus it and use the arrow keys. */
     function pnGrip(id, i, name, WD) {
-      var g = el("span", { cls: P + "pn-grip", role: "separator", "aria-orientation": "vertical", tabindex: "0", "aria-label": "Resize the " + name + " column" });
+      // A focusable separator is a widget and must say its value (axe aria-required-attr; the List's own grips do).
+      var g = el("span", { cls: P + "pn-grip", role: "separator", "aria-orientation": "vertical", tabindex: "0", "aria-label": "Resize the " + name + " column",
+        "aria-valuemin": "48", "aria-valuemax": "1200", "aria-valuenow": String(WD[i] || 120) });
       function set(px) { WD[i] = Math.max(48, Math.round(px)); redrawList(); var n = document.querySelectorAll("#" + P + "pn-" + id + " ." + P + "pn-grip")[i]; if (n) n.focus(); }
       g.addEventListener("keydown", function (e) {
         var th = g.parentNode, w = WD[i] || (th && th.getBoundingClientRect().width) || 120;
@@ -1627,6 +1643,11 @@
         f + "table ins{text-decoration:none;font-weight:600}",
         p + "count{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:2px 0 4px}",
         p + "sort{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--text-strong);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px;min-height:24px}",
+        // The approved table header on a List that is not quiet (Sam, 2026-12-16, S823: "maybe no bold on headers"):
+        // centered, the light blue band, plain dark blue words at normal weight, gentle gray lines, no gold.
+        p + "table th" + p + "hd{text-align:center;background:var(--lib-head-bg);color:var(--seal-blue-text);font-weight:400;border-left:1px solid var(--border);border-right:1px solid var(--border)}",
+        p + "table th" + p + "hd " + p + "sort{font-weight:400;color:inherit;text-align:center;text-decoration:none}",
+        p + "dir{font-size:.6rem;margin-left:5px}" + p + "dir::after{content:attr(data-d)}",
         p + "cf td{background:var(--surface-opaque);padding:5px 4px 4px;border-bottom:1px solid var(--border)}",
         p + "cfin{width:100%;min-width:24px;box-sizing:border-box;font-size:.6875rem;min-height:24px}",
         "." + CL.vh + "{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",

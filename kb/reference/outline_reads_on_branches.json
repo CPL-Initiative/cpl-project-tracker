@@ -75,6 +75,15 @@
    "slugs": "clovis_community"
   },
   {
+   "path": "kb/course_outcomes/clovis/read_49963280626_p1of2.json",
+   "at": "2026-12-17T03:13:53Z",
+   "wanted": 428,
+   "slice": 214,
+   "trial": false,
+   "branch": "claude/cool-gates-o2n3ev",
+   "slugs": "clovis_community"
+  },
+  {
    "path": "kb/course_outcomes/trial_48627858195/read.json",
    "at": "2026-12-10T19:28:39Z",
    "wanted": 406,
