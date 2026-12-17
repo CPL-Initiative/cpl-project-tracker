@@ -77,7 +77,13 @@ function recompute(ev, set) {
   const use = withData.filter((s) => ok || set.corroborating_sources.indexOf(s) < 0);
   let num = 0, den = 0;
   use.forEach((s) => { const c = S[s].state === "human" ? 1 : S[s].state === "ai_checked" ? ai : 0; num += W[s] * c * S[s].score; den += W[s]; });
-  return den ? Math.round(1000 * num / den) / 10 : null;
+  if (!den) return null;
+  // Python round(x, 1) sends an exact half to the even tenth (26.25 -> 26.2). A value
+  // only a hair above the half (28.650000000000006) is not a tie and rounds up, as Python does.
+  const scaled = 1000 * num / den;
+  const floor = Math.floor(scaled);
+  if (scaled === floor + 0.5) return (floor % 2 === 0 ? floor : floor + 1) / 10;
+  return Math.round(scaled) / 10;
 }
 
 // ── The fixture the fold draws: one confirmed course, one split, one course the run does not cover. ──
