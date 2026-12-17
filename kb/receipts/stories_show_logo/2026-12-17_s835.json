@@ -1,0 +1,23 @@
+{
+  "table": "cpl_stories",
+  "at": "2026-12-17T21:15:57Z",
+  "session": "S835",
+  "ruling": "Sam, 2026-12-17, in session: \"the college logos aren't showing on the hero stories, can you fix?\" Ten published stories carried show_logo false (all stamped 2026-12-16 17:33:34, one batch), though each college's logo is on file under library/my-cpl-story/logos/.",
+  "write": "update cpl_stories set show_logo = true where story_key in (the ten) and show_logo = false and updated_at in the 2026-12-16 17:33:34 second",
+  "before": {"show_logo": false, "updated_at": "2026-12-16 17:33:34 (each row)"},
+  "rows": [
+    {"story_key": "darrell", "college": "Norco College"},
+    {"story_key": "doron", "college": "Cabrillo College"},
+    {"story_key": "harold", "college": "Norco College"},
+    {"story_key": "jason", "college": "San Diego Miramar College"},
+    {"story_key": "joey", "college": "San Bernardino Valley College"},
+    {"story_key": "johnr", "college": "Norco College"},
+    {"story_key": "juan", "college": "Cabrillo College"},
+    {"story_key": "julio", "college": "Cabrillo College"},
+    {"story_key": "mauricio", "college": "Norco College"},
+    {"story_key": "perry", "college": "Cabrillo College"}
+  ],
+  "after_select": "all ten read show_logo true, updated_at 2026-12-17 21:15:57.805104+00",
+  "undo": "update cpl_stories set show_logo = false where story_key in ('darrell','doron','harold','jason','joey','johnr','juan','julio','mauricio','perry') and updated_at = '2026-12-17 21:15:57.805104+00';",
+  "reaches_pages": "the hourly Stories sync (stories-sync.yml, :23) writes the logos into library/my-cpl-story/index.html, which every story hero reads"
+}
