@@ -1099,7 +1099,7 @@
           + '<div role="region" aria-label="Each college\'s stars" tabindex="0" style="overflow:auto;max-height:28rem;">'
           + '<table class="ca-star-colleges" style="width:100%;border-collapse:collapse;table-layout:fixed;">'
           + '<colgroup><col style="width:26%"><col style="width:7%"><col><col><col><col><col><col style="width:9%"><col style="width:9%"></colgroup>'
-          + '<thead style="position:sticky;top:0;background:var(--bg-card,var(--surface,#fff));"><tr><th scope="col" style="' + th + '">College</th><th scope="col" style="' + th + '">Stars</th>'
+          + '<thead style="position:sticky;top:0;background:var(--surface-opaque);"><tr><th scope="col" style="' + th + '">College</th><th scope="col" style="' + th + '">Stars</th>'
           + STARS.map(st => '<th scope="col" style="' + th + '" title="' + escAttr(st.name) + '">Star ' + st.n + '</th>').join('')
           + '<th scope="col" style="' + th + '">Doors open</th><th scope="col" style="' + th + '">Units by door</th></tr></thead><tbody>';
         rows.forEach(r => {
