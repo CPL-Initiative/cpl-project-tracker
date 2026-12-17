@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -18,6 +18,19 @@ sees only the exceptions. Sam, 2026-10-18 ~02:55Z (vault braindump
 `braindump-2026-10-18-0300-cer-procedures-automate-curation`): *"I want to be able to add more procedures to have you
 classify and complete common exhibit titles and elements as we go. I don't have enough time to curate the growing list
 and want to further automate so curation is manageable."*
+
+## The AI-checked stamp on May titles (ruling D13, Sam's Dec 16 Commons rulings; Grok Build, 2026-12-17)
+
+**DECIDED (D13):** the nightly stamp (`kb/exhibit_ai_checked.py --apply`, in `scripts/daily_build.sh` after the fold
+and the leftover-title decisions) marks every unstamped May-classified title at 0.9+ confidence that MAP still lists as
+reviewed, under `exhibit-ai-checked-d13@bot` with `review_kind: ai_checked`; repo files only, a receipt per night under
+`kb/receipts/exhibit_ai_checked/`. The Commons Exhibit pair counts each at the one partial-credit weight
+(`kb/status/confidence_settings.json`, 0.75); `facts.stamped` still counts every stamp. 1,130 May titles at 0.9+ had no
+stamp on 2026-12-17; 57 have left MAP, leaving the ruling's 1,073; 9 of those carry a person's saved assignment and are
+not stamped (person-settled wins), so the first night stamps 1,064. **Override:** a person's same-title save takes the
+stamp over; a different title re-points it through the fold's supersede lane; a cohort's save never displaces it.
+**Undo:** `python3 kb/exhibit_ai_checked.py --undo` unstamps them all and writes `kb/exhibit_ai_checked_hold.json`,
+which holds the nightly until a PR removes it. Tests: `tests/exhibit_ai_checked_test.py`.
 
 ## Exhibits production filing, notes 1 to 3 and the Dec 6 corrections (S776, 2026-12-05 to 07)
 

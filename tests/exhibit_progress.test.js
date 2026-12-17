@@ -88,7 +88,8 @@ async function setup(opts) {
   const f = ex.facts;
   const nums = Array.from(doc.querySelectorAll(".prh-pg-n b")).map(txt);
   check("headline: every title, and the stamped ones (the Commons row's pair)",
-    nums[0] === f.titles.toLocaleString("en-US") && nums[1] === f.stamped.toLocaleString("en-US") && ex.pair[0].n === f.stamped);
+    nums[0] === f.titles.toLocaleString("en-US") && nums[1] === f.stamped.toLocaleString("en-US")
+      && ex.pair[0].n === (f.credited != null ? f.credited : f.stamped));
   check("headline: a person's and a cohort's stamps are said under the bar",
     txt(doc.querySelector(".prh-pg-within")).indexOf(f.person.toLocaleString("en-US") + " by a person") >= 0);
   const steps = Array.from(doc.querySelectorAll(".prh-pg-step h4")).map(txt);
@@ -104,6 +105,10 @@ async function setup(opts) {
     /3 titles held last night \(the classifier is unsure 2, a merge would join two issuers 1\); 1 saved assignment/.test(txt(held)));
   const procs = Array.from(doc.querySelectorAll(".prh-pg-part")).filter((c) => txt(c.querySelector("h4")) === "The nightly procedures")[0];
   check("procedures card: live, the rules and the guidance counted", /Live/.test(txt(procs)) && /2 applied by code, 1 read by the classifier/.test(txt(procs)));
+  // Ruling D13: the classifier's May answers at 0.9+ carry an AI-checked stamp, and the card says so and at what weight.
+  const stamps = Array.from(doc.querySelectorAll(".prh-pg-part")).filter((c) => txt(c.querySelector("h4")) === "Review stamps")[0];
+  check("stamps card: the AI-checked stamp is named with its weight, never 'the classifier's answer alone carries none'",
+    /AI-checked stamp/.test(txt(stamps)) && /counted at 0\.75/.test(txt(stamps)) && !/carries none/.test(txt(stamps)));
   check("side column: the run log's next step", /Read the held titles/.test(txt(doc.querySelector(".prh-pg-side"))));
   check("no NaN or undefined drawn", !/NaN|undefined/.test(txt(doc.body)));
 
