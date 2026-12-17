@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1738,
-    "bytes": 20770805,
+    "bytes": 20770876,
     "over_budget": 7,
     "handoff_max": 833,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 594156,
+        "bytes": 594133,
         "over": 2
       },
       "handoff": {
         "files": 782,
-        "bytes": 6599639,
+        "bytes": 6599733,
         "over": 1
       }
     },
@@ -60,9 +60,9 @@
       "vault_heavy_path": 118
     },
     "vault": {
-      "files": 35076,
-      "bytes": 2019646722,
-      "heavy_bytes": 1400553281,
+      "files": 35083,
+      "bytes": 2019691698,
+      "heavy_bytes": 1400594154,
       "heavy_share": 0.693,
       "ignore_filters": [
         "ckpt/kb/program_requirements_college",
@@ -243,13 +243,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 23535,
+        "bytes": 23512,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 3535,
+        "over_by": 3512,
         "ratio": 1.18
       },
-      "message": "23,535 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "23,512 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -283,10 +283,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 169302820,
+        "bytes": 169339759,
         "kind": "dir"
       },
-      "message": "directory totals 169,302,820 B inside the vault"
+      "message": "directory totals 169,339,759 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -343,10 +343,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24305914,
+        "bytes": 24309848,
         "kind": "dir"
       },
-      "message": "directory totals 24,305,914 B inside the vault"
+      "message": "directory totals 24,309,848 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
