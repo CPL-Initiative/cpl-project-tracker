@@ -176,7 +176,9 @@
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-describedby", "svTip-" + c.key);
     // Each card carries the square with its own part filled (Sam, 2026-12-12, the four-part square), "All" all four.
-    b.innerHTML = (typeof T.quadKey === "function" ? '<span class="sv-q">' + T.quadKey(c.key) + "</span>" : "") +
+    // The noncredit course attestation card carries no square (Sam, 2026-12-17): it is an outcome, not one of
+    // the four conditions the square counts.
+    b.innerHTML = (typeof T.quadKey === "function" && c.key !== "nct" ? '<span class="sv-q">' + T.quadKey(c.key) + "</span>" : "") +
       '<span class="sv-n"></span><span class="sv-of"></span><span class="sv-k"></span>';
     var tip = doc.createElement("span");
     tip.className = "sv-tip";

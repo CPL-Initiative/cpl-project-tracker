@@ -14723,7 +14723,7 @@
   // name's button: the print copy flattens that button to its text, and its
   // accessible name stays the name.
   function leadHtml(c, id) {
-    return '<span class="cf-lead">' + chevHtml(false, lpUrlOf(c.college) ? { id: id, name: dispName(c.college) } : null) +
+    return '<span class="cf-lead">' + chevHtml(false, null) +
       '<span class="cf-elig">' + eligGlyph(c.college) + "</span>" +
       '<span class="cf-starslot">' + vetStarHtml(c) + "</span></span>";
   }
@@ -14750,7 +14750,9 @@
     return (k && k.url) || "";
   }
   function nameButtonHtml(c, id) {
-    var name = dispName(c.college), url = lpUrlOf(c.college);
+    // The name no longer opens the landing page bar (Sam, 2026-12-17): it reads as plain text, and the Minimum
+    // Conditions line keeps its CPL landing page link.
+    var name = dispName(c.college), url = "";
     if (url) {
       return '<button type="button" class="cplfund-caret cf-lpname" data-lp-url="' + esc(url) + '" data-lp-name="' +
         esc(name) + '" title="Click to see the College Landing page below." aria-label="' + esc(name + ": open its CPL landing page") +
