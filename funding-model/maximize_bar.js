@@ -25,6 +25,13 @@
   var doc = document;
   var MIN_W = 320, VIEW_LEFT = 360, NARROW = 900;
   var OFFICE_HOURS = "https://map.rccd.edu/get-involved/";
+  // Sam, 2026-12-17: "for all cards, enlarge and bold the Get Help in Office Hours button and add a label to introduce
+  // it, 'The easiest step: ' and add this below the button, 'The CPL Team can do most of the work for you:)'".
+  function helpHtml() {
+    return '<span class="mbar-help"><span class="mbar-help-lead">The easiest step: </span>' +
+      '<a class="mbar-help-link" href="' + OFFICE_HOURS + '" target="_blank" rel="noopener">Get Help in Office Hours</a>' +
+      '<span class="mbar-help-note">The CPL Team can do most of the work for you:)</span></span>';
+  }
   // Sierra's mark, Mt Whitney's east-face ridge (sierra/whitney-mark.svg), as a blue ridgeline on the white panel
   // (Sam, 2026-11-25: "use the sierra logo with white background and blue ridgeline"). The white snow patch of her
   // navy version has nothing to show against white, so the line stands alone. A static string, never input.
@@ -80,8 +87,15 @@
       ".mbar-pct{font-weight:700; font-variant-numeric:tabular-nums}",
       ".mbar-note{color:var(--text-muted)}",
       ".mbar-links{display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin-top:22px}",
+      ".mbar-help{flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px}",
+      ".mbar-help-lead{font-weight:700}.mbar-do{font-weight:700}",
+      ".mbar-help-link{font-size:1.25em; font-weight:700}",
+      ".mbar-help-note{flex:1 0 100%}",
       ".mbar-sierra{display:inline-flex; align-items:center; gap:6px; font:inherit; color:var(--cobalt); background:none; border:0;",
       "  padding:0 2px; min-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}",
+      ".mbar-tohow{font:inherit; color:var(--cobalt); background:none; border:0; padding:0 2px; min-height:24px;",
+      "  text-decoration:underline; text-underline-offset:3px; cursor:pointer}",
+      ".mbar-tohow:focus-visible{outline:3px solid var(--focus-ring); outline-offset:-2px}",
       ".mbar-sierra svg{flex:none; width:40px; height:12px; overflow:visible}",
       ".mbar-grip:focus-visible, .mbar-close:focus-visible, .mbar-links a:focus-visible, .mbar-sierra:focus-visible{outline:3px solid var(--focus-ring); outline-offset:-2px}",
       "body.mbar-on{padding-right:var(--mbar-w, 0px)}",
@@ -132,9 +146,15 @@
           " more units in MAP reach the max.";
       } else {
         line = Math.round(m.actCount).toLocaleString("en-US") + " of the " + Math.round(m.maxCount).toLocaleString("en-US") +
-          " students the max counts. About " + Math.ceil(gap).toLocaleString("en-US") + " more reach it.";
+          " " + (m.countWord || "students") + " the max counts. About " + Math.ceil(gap).toLocaleString("en-US") + " more reach it.";
       }
       out.push('<p class="mbar-note">' + esc(line) + "</p>");
+    }
+    // Sam, 2026-12-17: "on p1 and 2 how to max funding note, make the steps the same as the $0 funds note--which are
+    // simpler and less intimidating". Credit Priorities 1 and 2 list the $0 note's steps in place of the strategies.
+    if (m.milestone === "applied" || m.milestone === "transcribed") {
+      out.push(stepsHtml(whyParts(m).steps));
+      return out.concat([linksHtml(m)]).join("");
     }
     var next = [], done = [];
     (m.strategies || []).forEach(function (s) {
@@ -149,16 +169,19 @@
         done.map(function (s) { return "<li>" + esc(s) + " (on file in MAP)</li>"; }).join("") + "</ul>");
     }
     // The priority's strategies on the page (Sam, 2026-11-25: "change the label to 'Priority 1 Strategies'").
-    var stratLabel = (String(m.prioLabel || "").replace(/\s*\(.*$/, "") || "Priority") + " Strategies";
     // Ask Sierra, with her mark (Sam, 2026-11-25: "add the sierra logo to the ask sierra link"), where the page carries
     // her side bar (../sierra/sidebar.js). She answers from the knowledge base, not the funding figures, so the
     // question is about the priority's work, not the college's numbers.
+    out.push(linksHtml(m));
+    return out.join("");
+  }
+  function linksHtml(m) {
+    var stratLabel = (String(m.prioLabel || "").replace(/\s*\(.*$/, "") || "Priority") + " Strategies";
     var sierra = window.CPL_SIERRA_BAR && typeof window.CPL_SIERRA_BAR.ask === "function";
-    out.push('<div class="mbar-links"><a href="' + OFFICE_HOURS + '" target="_blank" rel="noopener">Get Help in Office Hours</a>' +
+    return '<div class="mbar-links">' + helpHtml() +
       (doc.getElementById("outcomes") ? '<a href="#outcomes" class="mbar-strat">' + esc(stratLabel) + "</a>" : "") +
       (sierra ? '<button type="button" class="mbar-sierra">' + SIERRA_RIDGE +
-        "Ask Sierra about this priority</button>" : "") + "</div>");
-    return out.join("");
+        "Ask Sierra about this priority</button>" : "") + "</div>";
   }
 
   function build() {
@@ -179,6 +202,14 @@
     panel.querySelector(".mbar-close").addEventListener("click", close);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Esc") close(); });
     body.addEventListener("click", function (e) {
+      // Sam, 2026-12-17: "add a link in the note to close the nc attestation note and open the How to meet it note".
+      var th = e.target && e.target.closest ? e.target.closest(".mbar-tohow") : null;
+      if (th && curInfo) {
+        var T2 = window.CPL_FUNDING_TAB, col = curInfo.college, back = opener;
+        close();
+        if (T2 && typeof T2.howToOpen === "function") T2.howToOpen("nc_p2", col, { surface: "funding", opener: back });
+        return;
+      }
       var sb = e.target && e.target.closest ? e.target.closest(".mbar-sierra") : null;
       if (sb && curInfo) {
         var q = "What can " + curInfo.college + " do to raise its CPL outcomes for " +
@@ -250,6 +281,91 @@
     if (g) g.setAttribute("aria-valuenow", String(w));
     place();
   }
+  // WHY ARE MY QUALIFIED FUNDS $0? (Sam, 2026-12-17: "a very simple explanation and 3 steps to fix it"). One short
+  // explanation and three steps for the priority's measure, read from the row's own figures. MAP's page updates
+  // this figure every 24 hours, so every list ends on checking back after the next update.
+  function usDate(iso) {
+    var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    return d ? d[2] + "-" + d[3] + "-" + d[1] : "";
+  }
+  function whyParts(m) {
+    var who = esc(m.college), pr = esc(String(m.prioLabel || "This priority").replace(/\s*\(.*$/, ""));
+    // One timing wording with the page's top note (S835): every 24 hours from MAP.
+    var next = "Check back after the next update. This page updates every 24 hours from MAP.";
+    // Sam, 2026-12-17: "For cr priorities 1 and 2, make step 1. Upload the last two years the students who have been
+    // awarded AP, IB, CLEP, and Credit by Exam credit. This will immediately improve priority 1 and 2 funding and will
+    // establish a baseline for your college to build upon."
+    // Sam, 2026-12-17: add after Credit by Exam (Cx) "including high school articulated courses (Cx) and JSTs for all
+    // enrolled military".
+    var UPLOAD_AWARDED = "Upload to MAP the students the college awarded AP, IB, CLEP and Credit by Exam (Cx) credit in the last two years, " +
+      "including high school articulated courses (Cx) and JSTs for all enrolled military. " +
+      "This will immediately improve Priority 1 and 2 funding and will establish a baseline for your college to build upon.";
+    var say, steps;
+    if (m.milestone === "applied") {
+      // Sam, 2026-12-17: define applied credit ("basically approved articulated credit") and name the credit waiting
+      // in MAP by MAP's own status, Needs Action (cpl_status_plan; MAP's others: In Process, Applied to CPL Plan, Not
+      // Applicable). Most of a $0 college's eligible credit reads Needs Action; some colleges also hold In Process.
+      say = pr + " counts applied credit (CPL the college has approved and added to a student's CPL Plan in MAP). " +
+        "Applying credit does not transcribe it; it shows the credit the student could accept, if appropriate. " +
+        "MAP shows no applied credit for " + who + " yet." + (m.eligible > 0 ? " It lists " +
+        m.eligible.toLocaleString("en-US") + (m.eligible === 1 ? " student" : " students") +
+        (m.eligibleUnits > 0 ? " with " + Math.round(m.eligibleUnits).toLocaleString("en-US") + " units of potential credit" : " with eligible CPL") +
+        ", most of it marked Needs Action in MAP: waiting for the college's decision." : "");
+      // Sam, 2026-12-17, on Feather River: "an easy step for them would be to set up their basic training default
+      // credit and any easy (common crs) their jst holders have". Most eligible CPL waiting in MAP is military.
+      // Sam, 2026-12-17: the steps are general advice, so each reads "If the college has not yet ..., then ...".
+      // Sam, 2026-12-17: "the first recommendation should be to take Action on all articulated opportunities on all
+      // student records in MAP (e.g., click Need Action on each credit recommendation and take Action".
+      steps = [UPLOAD_AWARDED, "In MAP, open each credit recommendation marked Needs Action on your students' records and take action on it. " +
+          "Credit you apply to a student's CPL Plan counts here after the next update, within 24 hours.",
+        "If the college has not yet set up default credit for basic military training, set it up in MAP.",
+        // Sam, 2026-12-17: "should not just focus on JST recs but all crs. MAP student intake shows a list of the most
+        // common crs that students at the college hold. these are the ones they should consider articulating." Worded "consider articulating" (Sam, 2026-12-17).
+        "If the college has not yet articulated the credit recommendations its students hold most often, consider articulating them. " +
+          "MAP's Student Intake lists them, from every source, not only JSTs."];
+    } else if (m.milestone === "transcribed") {
+      say = pr + " counts the CPL units posted to students' transcripts. MAP shows no transcribed units for " + who + " yet.";
+      steps = [UPLOAD_AWARDED, "Apply CPL units to students' records in MAP (Priority 1 counts these).",
+        "Post the units to each student's transcript and mark them transcribed in MAP.", next];
+    } else if (m.milestone === "exhibit") {
+      // Sam, 2026-12-17: "take off redundant step 3 on nc $0 cards and just add in parens after daily update (tomorrow
+      // morning)". Both noncredit cards end on the daily update, not on a separate check-back step.
+      say = pr + " counts the exhibits in MAP built or adopted for " + who + "'s noncredit program. MAP shows none yet.";
+      steps = ["In MAP, build an exhibit for a noncredit course, or adopt a statewide exhibit.",
+        "Set the exhibit's mode of learning to Noncredit, or name the noncredit course it credits. " +
+          "It counts after the next daily update (tomorrow morning)."];
+    } else if (m.milestone === "transition") {
+      // Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done when there is one. on card 1
+      // the step 1 is not correct--they don't choose one of the options, they just attest that they meet the commitment."
+      say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page." +
+        (m.attested ? " " + who + "'s attestation was received " + esc(usDate(m.attested)) + "." : "");
+      // Sam, 2026-12-17: "we only need 1 step for the nc attestation note and we don't need to call it a step, we
+      // just instruct them to do the attestation". One instruction, no heading, no numbered list.
+      steps = ["Attest for Priority 2 on your row that the college meets the commitment" +
+          (m.attested ? " (done " + usDate(m.attested) + ")" : "") + ". The funds show right away."];
+    } else {
+      say = pr + " counts " + esc(m.counts || m.measure || "an outcome recorded in MAP") + ". MAP shows none for " + who + " yet.";
+      steps = ["Read How to maximize funding for this priority's strategies.", "Record the outcome in MAP.", next];
+    }
+    return { say: say, steps: steps };
+  }
+  function stepsHtml(steps) {
+    return "<h3>" + (["One step", "Two steps", "Three steps", "Four steps", "Five steps"][steps.length - 1] || "Steps") + "</h3><ol>" +
+      steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>";
+  }
+  function whyHtml(m) {
+    var who = esc(m.college), wp = whyParts(m), say = wp.say, steps = wp.steps;
+    var out = ["<p>" + say + "</p>"];
+    if (m.gated) out.push('<p class="mbar-note">' + who + " also has minimum conditions to meet before its funds count.</p>");
+    if (m.milestone === "transition") {
+      out.push('<p class="mbar-do">' + esc(steps[0]) + "</p>");
+      out.push('<p><button type="button" class="mbar-tohow" aria-haspopup="dialog">How to meet it</button></p>');
+    }
+    else out.push(stepsHtml(steps));
+    out.push('<div class="mbar-links">' + helpHtml() + "</div>");
+    return out.join("");
+  }
+
   function isOpen() { return !!panel && !panel.hidden; }
 
   function open(key, from) {
@@ -260,8 +376,9 @@
     opener = from || null;
     curKey = key;
     curInfo = m;
-    title.textContent = m.college + " · " + m.label;
-    body.innerHTML = html(m);
+    var why = !!(from && from.getAttribute && from.getAttribute("data-max-why"));
+    title.textContent = why ? "Why are my qualified funds $0? · " + m.label : m.college + " · " + m.label;
+    body.innerHTML = why ? whyHtml(m) : html(m);
     body.scrollTop = 0;
     panel.hidden = false;
     doc.body.classList.add("mbar-on");
@@ -300,6 +417,8 @@
   window.CPL_MAXIMIZE_BAR = {
     open: open, close: close, isOpen: isOpen,
     width: function () { return w; }, setWidth: setW,
-    key: function () { return curKey; }
+    key: function () { return curKey; },
+    _whyHtml: whyHtml,
+    _html: html
   };
 })();

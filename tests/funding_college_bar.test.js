@@ -1,7 +1,7 @@
 // The college's CPL landing page in a bottom bar on the public funding page (Sam, 2026-11-25). What fails without it:
 //
-//   B1  a name with a landing page on file does not open the bar, or also opens the row's detail.
-//   B2  the caret before the pie is not the row's toggle where the name opens the page (no way left to the detail).
+//   B1  a name opens the bar again (Sam, 2026-12-17: the name is plain text and opens the row's detail).
+//   B2  the landing page is no longer linked from the Minimum Conditions line.
 //   B3  a name without a page on file, or the COBI tab's table, lost its toggle.
 //   B4  the bar's top row: the college, How to Configure the College Landing Page (the Contents video link),
 //       Configure Landing Page in MAP (MAP's sign-in), Close; the frame loads the page; Escape closes and the name
@@ -44,15 +44,20 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   const n = tr.querySelector(".cplfund-instname"); return n && n.textContent.trim() === name; })[0];
 
 {
+  // Sam, 2026-12-17: the name no longer opens the bar. It reads as plain text in the page's own color and opens the
+  // row's detail; the landing page stays one press away on the Minimum Conditions line. The bar itself still works.
   const { w, doc, B } = page();
   let tr = rowOf(doc, "Laney");
-  const nm = tr && tr.querySelector(".cf-lpname");
-  check("B1a: a name with a page on file is the landing-page link", !!nm && nm.getAttribute("data-lp-url") === URL_A &&
-    !nm.hasAttribute("aria-expanded") && nm.getAttribute("title") === "Click to see the College Landing page below.");
-  click(w, nm);
+  check("B1a: a name with a page on file is the row toggle now, never the landing-page link",
+    !!tr && !tr.querySelector(".cf-lpname") && tr.querySelector(".cplfund-caret").getAttribute("aria-expanded") === "false" &&
+    !tr.querySelector("button.cf-chev"));
+  click(w, tr.querySelector(".cplfund-caret"));
   tr = rowOf(doc, "Laney");
-  check("B1b: pressing it opens the bar on that page and leaves the row closed", B.isOpen() &&
-    doc.querySelector("#collegeBar .cbar-frame").getAttribute("src") === URL_A && !tr.classList.contains("cplfund-open"));
+  check("B1b: pressing the name opens the row's detail and leaves the bar closed", !B.isOpen() && tr.classList.contains("cplfund-open"));
+  check("B2: the landing page is still linked on the Minimum Conditions line",
+    Array.from(doc.querySelectorAll(".cf-cond-who a")).some((a) => a.getAttribute("href") === URL_A));
+  check("B1c: opened directly, the bar shows the page", B.open(URL_A, "Laney") !== false && B.isOpen() &&
+    doc.querySelector("#collegeBar .cbar-frame").getAttribute("src") === URL_A);
   const bar = doc.getElementById("collegeBar");
   const links = Array.from(bar.querySelectorAll(".cbar-top a")).map((a) => a.textContent + "=" + a.getAttribute("href"));
   check("B4a: the top row names the college and carries the two links and Close (" + links.join(" | ") + ")",
@@ -71,18 +76,10 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   check("B5: the grip resizes by keys, from 160px to the window (" + up + "," + low + "," + B.height() + ")",
     up === 460 && low === 160 && B.height() === w.innerHeight);
   bar.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-  check("B4b: Escape closes it and the name has focus again", !B.isOpen() && doc.activeElement &&
-    doc.activeElement.classList.contains("cf-lpname"));
-  tr = rowOf(doc, "Laney");
-  const chev = tr.querySelector("button.cf-chev");
-  click(w, chev);
-  tr = rowOf(doc, "Laney");
-  check("B2: the caret is the row's toggle button there, and opens the detail", !!chev &&
-    chev.getAttribute("aria-label") === "Laney, per-priority detail" && tr.classList.contains("cplfund-open") &&
-    tr.querySelector("button.cf-chev").getAttribute("aria-expanded") === "true");
+  check("B4b: Escape closes it", !B.isOpen());
   const butte = rowOf(doc, "Butte");
-  check("B6: a non-https address never becomes a link (Butte keeps its toggle)", !!butte && !butte.querySelector(".cf-lpname") &&
-    butte.querySelector(".cplfund-caret").getAttribute("aria-expanded") === "false" && !butte.querySelector("button.cf-chev"));
+  check("B6: Butte's name is the row toggle too", !!butte && !butte.querySelector(".cf-lpname") &&
+    butte.querySelector(".cplfund-caret").getAttribute("aria-expanded") === "false");
   check("B6b: the bar refuses a non-https address", B.open("javascript:alert(1)", "X") === false);
   const ver = doc.querySelector(".cplh-end > .ver");
   check("B7: signed out, the As of / Ver. label is hidden", !!ver && ver.hidden === true);
