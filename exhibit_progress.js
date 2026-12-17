@@ -143,10 +143,15 @@
       status: function (x) { return x.stamped < x.titles ? "going" : "done"; },
       what: function (x) {
         return fmtN(x.stamped) + " of " + fmtN(x.titles) + " titles carry a review stamp, " + fmtN(x.person) + " a person's and " + fmtN(x.cohort) +
-          " a procedure's or a session cohort's; " + fmtN(x.recordsStamped) + " of " + fmtN(x.records) + " credential records are stamped.";
+          " a procedure's or a session cohort's" + (x.aiChecked ? " (" + fmtN(x.aiChecked) + " of them AI-checked)" : "") + "; " +
+          fmtN(x.recordsStamped) + " of " + fmtN(x.records) + " credential records are stamped.";
       },
       meter: function (x) { return [x.stamped, x.titles, "stamped"]; },
-      foot: function () { return "A stamp says a person or a procedure in force settled the title; the classifier's answer alone carries none."; },
+      foot: function (x) {
+        return "A stamp says a person or a procedure in force settled the title. The classifier's answer carries one only as an AI-checked stamp: "
+          + "a May title it placed at 0.9 or higher, stamped nightly and counted at " + (x.aiWeight != null ? x.aiWeight : 0.75)
+          + " on the review-stamp measure. A person's save takes the stamp over.";
+      },
       open: function () { return ["Open the reference", TO.all]; } },
     { id: "confidence", title: "The classifier's confidence", needs: ["facts"],
       status: function (x) { return x.below80 ? "going" : "done"; },
@@ -224,6 +229,7 @@
       Q: Q, errors: errors, now: now, decider: "a ruling",
       facts: f, report: rep, queues: queuesIn ? true : null,
       titles: f && f.titles, stamped: f && f.stamped, person: f && f.person, cohort: f && f.cohort,
+      aiChecked: f && f.ai_checked, aiWeight: f && f.ai_checked_weight,
       credentials: api.credentials != null ? api.credentials : f && f.credentials,
       records: f && f.records, recordsStamped: f && f.records_stamped,
       mapTitles: f && f.map_titles, unclassified: f && f.unclassified, leftMap: f && f.left_map,

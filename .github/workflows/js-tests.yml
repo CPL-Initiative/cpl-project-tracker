@@ -2045,6 +2045,10 @@ jobs:
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
+      # D9 (Sam, 2026-12-16, "d9 yes"): the Review sheet's 837 groups accepted as recommended, ACE's text kept.
+      - name: Common CRs Review sheet accepted (D9 counts, one group per wording, lookup)
+        if: matrix.shard == 3
+        run: python3 tests/cr_review_d9_test.py
       # Dash source fix 2 (Sam, 2026-12-06): Credit Distribution and Student Aggregated Values stored by name,
       # the JST-everywhere student count, default credit only where a college is set up, the College Activity
       # chip's hold, and a loader that logs and skips instead of failing the MAP load.
@@ -2191,6 +2195,11 @@ jobs:
       - name: CER fold holds each conflict by itself
         if: matrix.shard == 4
         run: python3 tests/fold_unclassified_test.py
+      # Ruling D13 (Sam's Dec 16 Commons rulings): the nightly AI-checked stamp on May-classified titles at 0.9+, its
+      # partial credit on the review-stamp measure, a person's override and the undo.
+      - name: Exhibit AI-checked stamp (D13)
+        if: matrix.shard == 4
+        run: python3 tests/exhibit_ai_checked_test.py
       # The Commons tab's figures (Sam, 2026-10-18): the builder reads every row from the
       # committed files, a figure it cannot read is null with its error, never a zero.
       - name: Commons status builder reads every row
