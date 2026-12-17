@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 820,
-  "moniker": "SkyAvocet",
+  "session": 821,
+  "moniker": "SkyPhalarope",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_821_handoff.md",
+  "handoff": "docs/session_822_handoff.md",
   "calls": [
     {
       "title": "Apply the pair re-point plan?",
@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-16T03:59:37Z",
+  "written_at": "2026-12-16T19:43:45Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Fix the pair rule at its source",
-    "text": "The pair re-point is applied and must not be applied again. Next, change the apply so a re-point that empties a canonical title retires it, and one that creates a twin title carries the common subject a person saved."
+    "title": "Carry a saved common subject at the source",
+    "text": "The pair re-point is applied and must not be applied again. An apply that empties a canonical title now retires it at the source. Next, a re-point that creates a twin title carries the common subject a person saved, and the two held exhibits wait on their hunt row until December 23."
   },
   "changes": [
+    {
+      "at": "2026-12-16T19:40:00Z",
+      "text": "Session 821 made the pair apply retire a canonical title it empties, with its ledger line, and the undo put it back (pull request 4931, merged). On the December 15 receipt the rule names the same five titles retired by hand. The two held exhibits get a hunt row (pull request 4930)."
+    },
     {
       "at": "2026-12-16T04:20:00Z",
       "text": "Session 820 cleaned up after the pair re-point applied on Dec 15 (144 local titles under 66 new canonical names): five emptied titles retired (pull request 4890), two tests read a MAP read that moves (4897), three listings show ACE and State Fire Training as issuing agency again (4898), and nine common subjects a person saved were carried to the new titles (4900)."

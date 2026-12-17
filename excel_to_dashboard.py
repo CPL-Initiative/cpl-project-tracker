@@ -381,10 +381,10 @@ ALGO_DESCRIPTIONS = {
         "last_modified": "2026-12-07",
     },
     "veteran_sprint": {
-        "source":      "Live CCCCO MAP CPL Dashboard feed (StarCollegeCount) and veteran_jst.json (veterans reported to MIS and JSTs uploaded to MAP, statewide and by college), plus the nightly MAP Custom Report load's default credit by college (map_dash_student_totals_daily) and the college identity list, for course credit for basic training. The Aug 8 values are the exact counts in veteran_jst.json and kpi_history.json on Aug 8, 2026.",
-        "formula":     "Headline = the number of Star Colleges. A college earns a star when the JSTs (Joint Services Transcripts, the military record of training and experience) uploaded to MAP are at least 75% of the veterans the college reported to MIS. JSTs uploaded is shown against the 30,000 Veteran Sprint goal. Course credit for basic training = the credit colleges whose default credit for Basic Military Service in MAP gives units for a course; area or elective units alone, the traditional way, do not count, and continuing education and partner entities stay out of the count. Military applied units = the feed's military population units. Each change compares today with Aug 8, 2026.",
+        "source":      "Live CCCCO MAP CPL Dashboard feed (StarCollegeCount) and veteran_jst.json (veterans reported to MIS and JSTs uploaded to MAP, statewide and by college), plus the nightly MAP Custom Report load's default credit by college (map_dash_student_totals_daily) and the college identity list, for course credit only for basic training. The Aug 8 values are the exact counts in veteran_jst.json and kpi_history.json on Aug 8, 2026.",
+        "formula":     "Headline = the number of Star Colleges. A college earns a star when the JSTs (Joint Services Transcripts, the military record of training and experience) uploaded to MAP are at least 75% of the veterans the college reported to MIS. JSTs uploaded is shown against the 30,000 Veteran Sprint goal. Course credit only for basic training = the credit colleges whose default credit for Basic Military Service in MAP gives units for a course and nothing else, which meets Veteran Sprint Goal 2. A course combined with area or elective units is the old style and does not count; area or elective units alone, the traditional way, do not count either; continuing education and partner entities stay out of the count. Military applied units = the feed's military population units. Each change compares today with Aug 8, 2026.",
         "assumptions": "Vet Sprint goal = 30,000 JSTs uploaded. A college's default is the set of default credit rows most of its JST students carry. The Aug 8 military applied units are the MAP card's own figure rounded to the nearest 1,000, so that row's change is approximate.",
-        "caveats":     "The headline counts colleges, not students. The course credit for basic training count has no stored Aug 8 value, so it shows no change, and it is held when the default credit reading is more than 2 days old.",
+        "caveats":     "The headline counts colleges, not students. The course credit only for basic training count has no stored Aug 8 value, so it shows no change, and it is held when the default credit reading is more than 2 days old.",
         "last_modified": "2026-12-16",
     },
     "twenty_year_impact": {
@@ -2331,11 +2331,13 @@ def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=No
             b = vb.get("vets_reported")
             rows.append({"label": "Veterans reported", "value": f"{vets:,}", "note": "reported to MIS by colleges",
                          "chg": _row_change(vets, b, f"{b:,}") if b else None})
-        # Goal 2 (Sam, 2026-12-16): credit colleges whose default gives course credit, in place of
-        # the old stand-in (colleges with a JST on file). Held, with no row, when the reading is stale.
+        # Goal 2 (Sam, 2026-12-16): credit colleges whose default is course credit only. A course
+        # combined with area or elective units is the old style and stays out of the count ("one of
+        # them needs to be course only so we know those colleges have satisfied goal 2 entirely").
+        # Held, with no row, when the reading is stale.
         if basic_training:
-            rows.append({"label": "Course credit for basic training",
-                         "value": f"{basic_training['course']:,} colleges",
+            rows.append({"label": "Course credit only for basic training",
+                         "value": f"{basic_training['course_only']:,} colleges",
                          "note": f"of {basic_training['credit_colleges']:,} credit colleges"})
         if mil_units:
             r = _parse_rounded((aug8.get("units") or {}).get("military"))
@@ -2354,7 +2356,7 @@ def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=No
         if basic_training:
             calc.append(basic_training_calc_note(basic_training))
         else:
-            calc.append(f"Course credit for basic training is held today: the default credit reading is missing or more than "
+            calc.append(f"Course credit only for basic training is held today: the default credit reading is missing or more than "
                         f"{DEFAULT_CREDIT_MAX_AGE_DAYS} days old, so no count shows.")
         if mil_units:
             calc.append(f"Military applied units, {_fmt_whole(mil_units)}: the feed's military population units. The Aug 8 figure is the MAP card's own, rounded to the nearest 1,000, so that percent is whole and approximate.")
@@ -5087,10 +5089,11 @@ def _default_credit_fields(r):
     return out
 
 
-# ── Veteran Sprint Goal 2: course credit for basic training (Sam, 2026-12-16) ──
+# ── Veteran Sprint Goal 2: course credit only for basic training (Sam, 2026-12-16) ──
 # The card's row counts the credit colleges whose default credit for Basic Military
-# Service names a course (default_spec_course > 0). Area or elective units alone is the
-# traditional way and does not count. Which entity is a credit college comes from the
+# Service is a course and nothing else (default_spec_course > 0, no area or elective units).
+# A course combined with area or elective units is the old style and does not count; area or
+# elective units alone is the traditional way and does not count either. Which entity is a credit college comes from the
 # college identity crosswalk's entity_kind (map_colleges), by MAP college_id and then by
 # name or variant: "college" counts; continuing education, partner programs and a row
 # under no known identity stay out of the denominator and are named in the note.
@@ -5130,7 +5133,8 @@ def _default_credit_kinds(r):
 
 
 def default_credit_standing(r):
-    """One row's standing: 'course' (Goal 2 met), 'area_elective' (the traditional way),
+    """One row's standing: 'course' (a course in the default; Goal 2 is met only when it is the
+    course alone, which basic_training_course_credit counts as course_only), 'area_elective' (the traditional way),
     'not_set_up', or 'unknown'. The rule college_activity.js draws in the College Activity
     column (defaultCreditStanding), stale-row guard included: no numeric default_credit_units,
     no standing."""
@@ -5149,7 +5153,9 @@ def default_credit_standing(r):
 
 def basic_training_course_credit(rows, today, kinds=None):
     """The Goal 2 counts over the credit colleges, or None when the KPI hold applies
-    (no row, every row older than DEFAULT_CREDIT_MAX_AGE_DAYS, or no college identity)."""
+    (no row, every row older than DEFAULT_CREDIT_MAX_AGE_DAYS, or no college identity).
+    course_only is the count that meets Goal 2 and the card's headline; course_plus (a course
+    combined with area or elective units) is the old style; course is the two together."""
     kinds = kinds if kinds is not None else _college_entity_kinds()
     if not rows or not kinds:
         return None
@@ -5181,8 +5187,8 @@ def basic_training_course_credit(rows, today, kinds=None):
             out["course_plus" if len(_default_credit_kinds(r)) > 1 else "course_only"] += 1
     if not out["credit_colleges"]:
         return None
-    print(f"  basic training credit: {out['course']} of {out['credit_colleges']} credit colleges give course credit "
-          f"({out['area_elective']} area or elective only, {out['not_set_up']} not set up, {out['unknown']} not known; "
+    print(f"  basic training credit: {out['course_only']} of {out['credit_colleges']} credit colleges give course credit only "
+          f"({out['course_plus']} a course combined with area or elective units, {out['area_elective']} area or elective only, {out['not_set_up']} not set up, {out['unknown']} not known; "
           f"left out {out['left_out'] or 'none'})")
     return out
 
@@ -5207,9 +5213,11 @@ def basic_training_calc_note(g):
     for kind, n in sorted(g["left_out"].items()):
         one, many = _LEFT_OUT_WORDS.get(kind, (f"{kind.replace('_', ' ')} entity", f"{kind.replace('_', ' ')} entities"))
         left.append(f"{n} {one if n == 1 else many}")
-    s = (f"Course credit for basic training, {g['course']} of {g['credit_colleges']} credit colleges: colleges whose default credit "
-         f"for Basic Military Service in MAP gives units for a course ({g['course_only']} a course only, {g['course_plus']} a course "
-         f"plus area or elective units). {cn(g['area_elective'])} give area or elective units only, the traditional way, and "
+    s = (f"Course credit only for basic training, {g['course_only']} of {g['credit_colleges']} credit colleges: colleges whose "
+         f"default credit for Basic Military Service in MAP gives units for a course and nothing else, which meets Veteran Sprint "
+         f"Goal 2. {cn(g['course_plus'])} {'combines' if g['course_plus'] == 1 else 'combine'} a course with area or elective "
+         f"units, the old style, and {'does' if g['course_plus'] == 1 else 'do'} not count. {cn(g['area_elective'])} "
+         f"{'gives' if g['area_elective'] == 1 else 'give'} area or elective units only, the traditional way, and "
          f"{'does' if g['area_elective'] == 1 else 'do'} not count. {cn(g['not_set_up'])} "
          f"{'has' if g['not_set_up'] == 1 else 'have'} no default set up yet.")
     if g["unknown"]:

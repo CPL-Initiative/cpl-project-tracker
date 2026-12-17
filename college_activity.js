@@ -878,6 +878,8 @@
       // The College Activity panel uses a college-specific report generator
       // (college_report_generator.js). Falls back to the project-level
       // generator if the college one hasn't loaded.
+      // The report reads each college's stars in the table's own words, never a copy of the rules (S825).
+      window.CPL_COLLEGE_ACTIVITY_WORDS = { goals: row => (hasJst ? goalWords(row) : '') };
       if (customReportBtn) {
         customReportBtn.addEventListener('click', () => {
           window._caFilteredData = filteredData;

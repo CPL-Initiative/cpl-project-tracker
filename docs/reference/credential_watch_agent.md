@@ -1,7 +1,7 @@
 ---
 title: "The industry-credential watch agent"
 created: 2026-09-30
-updated: 2026-11-15
+updated: 2026-12-16
 tags: [reference, credential-registry, partner-crosswalks, watch-agent, routine]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -115,8 +115,11 @@ covers what only reading can.
 5. Run `python3 kb/_build_it_ai_credential_catalog.py`,
    `python3 kb/_diff_credential_watch.py --out kb/credential_watch_out/<date>.md` and
    `python3 kb/_build_exhibit_cert_links.py` (the exhibit-to-cert link reads the catalog's ids).
-6. **No change** (the report says so and no skills were added): commit nothing,
-   open nothing, end the run.
+6. **No change** (the report says so and no skills were added): commit the watch
+   file's `_issuers_read` dates and any `_issuers_unread` entries alone, on
+   `claude/credential-watch-<date>`, in a PR titled *no change*, and end the run.
+   The dates are what moves the slice (2026-12-16; before it, a no-change night
+   left none and the next night could not tell what had been read).
 7. **Change:** branch `claude/credential-watch-<date>`, commit the two reference
    files, the catalog and the report, open a PR whose body is the report, and
    follow the repo's branch policy (merge on a green `test`). If the GitHub PR
@@ -148,6 +151,33 @@ covers what only reading can.
   "CIP sector is best" ruling). The agent does not vote a CIP. When the
   Credential Engine Registry API is live, its `instructionalProgramType` is the
   better source for a credential that carries one.
+
+## The stall of 2026-11-16 to 2026-12-11, and the restart (Sam, 2026-12-16)
+
+No run landed between #3353 (Nov 15) and #4703 (Dec 13). The cause was in the queue's instructions, never in a
+workflow: step 10 ran only on single-session nights, every conductor run from 2026-11-17 held it
+(`d-credential-watch-held-in-conductor-runs-s721`), and the first line saying so was the hunt row of 2026-12-12. From
+Dec 12 it ran again in part: #4703 (Dec 13) and #4829 (Dec 15) landed, Dec 12 and 14 read issuers with no change and so
+left no date, and on Dec 16 the session's permission check stopped the command that fetched the issuers' pages. Sam,
+2026-12-16: *"Restart the nightly credential harvest (stalled since Nov 15)."* Step 10 now runs every UTC day,
+conductor nights included, a no-change night lands its read dates, and an issuer that does not answer is recorded
+under `_issuers_unread` ([`scheduled_sessions`](scheduled_sessions.md), step 10).
+
+Seven issuers did not answer the session between Dec 12 and 15: EC-Council, Oracle and Snowflake (HTTP 403 from the
+site), IBM, Salesforce and Google Cloud (a page cut short), and OpenAI and Anthropic (academy.openai.com and
+academy.claude.com are outside the session's allowed hosts; adding them to the environment's network settings is
+Sam's).
+
+## The issuer link check (nightly, on a runner)
+
+`.github/workflows/credential-link-check.yml` runs `kb/_check_credential_links.py` at 02:51 UTC and commits
+`kb/reference/credential_link_checks.json` to `main` (Sam, 2026-12-16). A session cannot run it: on 2026-12-03 the
+session's proxy refused 4,157 of 4,777 URLs, and on 2026-12-16 every host read NXDOMAIN from the sandbox; the script
+writes nothing in either case. A night checks 1,500 URLs, at most 25 of one host, one request at a time a host and 2
+seconds apart, HEAD then GET: first a 404 waiting for its second check, then a URL never checked, then the oldest
+check. The run prints every URL it left for a later night with its reason, and a failing link keeps its line with
+its status and date. The daily build's adoption page reads only `broken`. Guard:
+`tests/credential_link_check_test.py`.
 
 ## The network
 
