@@ -6534,6 +6534,19 @@ def formerly_heads(head: str) -> list[str]:
     return [m.group("new").strip() + m.group("rest"), m.group("old").strip() + m.group("rest")]
 
 
+def site_heading_formerly(pg: dict, program: dict) -> str | None:
+    """The "Formerly" reading of the page's heading that names the program by rule A (RC.heading_line), or None:
+    where the heading prints no such clause, or neither name is the program's with its award. site_pinned() hands
+    it to rule A on the page (RC.PIN_FORMERLY), so the page is read under the name its heading test passed (S832)."""
+    h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
+    title0 = "" if AC_PROGRAM.search(pg.get("url") or "") else site_title_head(pg)
+    for h in ((h1 or "").strip(), title0):
+        for v in formerly_heads(h) if h else []:
+            if RC.heading_line([v], program.get("title"), program.get("award")) >= 0:
+                return v
+    return None
+
+
 def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     """(whether the page's own heading prints the program's title with its award, the heading tested). The heading
     is the page's h1 as the capture holds it, which drop_banner_h1() blanks where the catalog prints one banner on
@@ -6782,6 +6795,10 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
             prog["title"] = as_printed
         if award_printed:
             prog["award"] = award_printed
+        if not title_only:
+            formerly = site_heading_formerly(pg, prog)
+            if formerly:
+                prog[RC.PIN_FORMERLY] = formerly
         cands = candidates(prog, [pg], programs, {})
         if not cands and (pin or {}).get("round"):
             # A catalog-check round's pin whose heading names the program binds at low coverage where the only loss
