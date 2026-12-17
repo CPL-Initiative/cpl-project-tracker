@@ -2051,6 +2051,11 @@ jobs:
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
+      # D5 and D6 (Sam, 2026-12-16): a Common CR recommends its range when at least half its articulations differ,
+      # and a topic under several common subjects reads "check" at 65 with its candidates.
+      - name: Common CR recommended units and common subject guard (D5, D6)
+        if: matrix.shard == 3
+        run: python3 tests/cr_units_subjects_test.py
       # D9 (Sam, 2026-12-16, "d9 yes"): the Review sheet's 837 groups accepted as recommended, ACE's text kept.
       - name: Common CRs Review sheet accepted (D9 counts, one group per wording, lookup)
         if: matrix.shard == 3
