@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-17T14:41:07Z",
+ "written_at": "2026-12-17T14:58:56Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15819,
+     "n": 15824,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -33,7 +33,7 @@
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1823,
+     "n": 1818,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,15 +55,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-13T12:31:39Z",
+    "at": "2026-12-17T13:23:17Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15819,
+    "complete": 15824,
     "failing": 2640,
-    "unread": 1823,
-    "records": 20074,
+    "unread": 1818,
+    "records": 20079,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -2235,7 +2235,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1823,
+    "n": 1818,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
