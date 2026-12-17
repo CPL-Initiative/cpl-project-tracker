@@ -1,6 +1,6 @@
 # Stray-code local subjects a person picks (S733, 2026-11-25)
 
-The 50 local subjects behind the stray M-ID codes whose common subject scores under 90 of 100, from `20261125_stray_code_rescore.csv` (`kb/_stray_code_rescore.py` says how the score is measured). Each line: the confidence, the college, the local code and its title, the courses on it, sample course titles, and the suggested common subject where one source names one.
+The 48 local subjects behind the stray M-ID codes whose common subject scores under 90 of 100, from `20261125_stray_code_rescore.csv` (`kb/_stray_code_rescore.py` says how the score is measured). Each line: the confidence, the college, the local code and its title, the courses on it, sample course titles, and the suggested common subject where one source names one.
 
 | Confidence | College | Local subject | Title | Courses | Sample course titles | Suggested |
 |---|---|---|---|---|---|---|
@@ -8,8 +8,6 @@ The 50 local subjects behind the stray M-ID codes whose common subject scores un
 | 88 | Santa Ana College | JAMS | Journalism and Media Studies | 4 | Advanced Intermediate Multimedia News Production; Advanced Multimedia News Production; Vis | JOUR Journalism |
 | 78 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
 | 67 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
-| 66 | Madera College | LIBSKL | Library Skills | 1 | Information and Computer Literacy | LIBR Library Science |
-| 66 | Reedley College | LIBSKL | Library Skills | 3 | Information and Computer Literacy; Information and Computer Literacy; AI Literacy: in Educ | LIBR Library Science |
 | 65 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
 | 64 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
 | 63 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
