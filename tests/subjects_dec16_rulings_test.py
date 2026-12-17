@@ -88,9 +88,10 @@ check("(2) S4-S6 and S14 are live in the committed read with the ruled title and
       all(held.get(e["course_id"]) and held[e["course_id"]]["local_title"] == e["local_title"]
           and held[e["course_id"]]["common_code"] == e["common_code"] for e in live),
       [e["item"] for e in live if not held.get(e["course_id"])])
-check("(2) the three titled saves hold the ruled common code and no title in the committed read",
+# Applied on 2026-12-17: once the nightly sync reads it back, each titled save carries the ruled title.
+check("(2) the three titled saves hold the ruled common code, and no title or the ruled one, in the committed read",
       all(held.get(e["course_id"]) and held[e["course_id"]]["common_code"] == e["common_code"]
-          and not held[e["course_id"]]["local_title"] for e in add))
+          and (held[e["course_id"]]["local_title"] or e["local_title"]) == e["local_title"] for e in add))
 
 # ── (3) D1 ────────────────────────────────────────────────────────────────────
 fixture = {"codes": [
