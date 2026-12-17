@@ -1188,6 +1188,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/authority_recode_out/2026-09-03/seed_edits.json` | scripts: `kb/_authority_recode_dryrun.py`, `kb/_zband_retire_dryrun.py` | — |
 | `kb/authority_recode_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/blank_stray_remint_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
+| `kb/blueprint_rekey_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/budget_snapshot.json` | scripts: `kb/_load_budget.py` | scripts: `kb/_load_budget.py` · committed by: `daily-dashboard.yml` |
 | `kb/catalog_framing.json` | tabs: `program-requirements` | — |
 | `kb/ccr_cpl_funnel.json` | scripts: `kb/_build_ccr_cpl.py` | — |
@@ -1937,6 +1938,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/bash_read_guard_test.py` | workflows: `js-tests.yml` | — |
 | `tests/blocked_catalogs_test.py` | workflows: `js-tests.yml` | — |
 | `tests/blocked_hosts_test.py` | workflows: `js-tests.yml` | — |
+| `tests/blueprint_rekey_m1073_test.py` | workflows: `js-tests.yml` | — |
 | `tests/browser_install_single_source_test.py` | workflows: `js-tests.yml` | — |
 | `tests/budget_ledger_structure_test.py` | workflows: `js-tests.yml` | — |
 | `tests/budget_section_first_light_test.py` | workflows: `js-tests.yml` | — |
@@ -2789,5 +2791,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1767 file
+Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1769 file
 datasets · 215 external services · 860 consumers · 88 workflows · 42 tabs.
