@@ -6516,6 +6516,24 @@ def site_award_only(line: str, rx: re.Pattern) -> bool:
     return set(re.findall(r"[a-z]+", rest.lower())) <= SITE_AWARD_REST | {"certificate", "achievement"}
 
 
+# Fresno City heads a renamed program with both names: "Child Development - Formerly Associate Teacher, Certificate of
+# Achievement - Major #5618", and the state lists some under the new name (13639 Child Development) and some under
+# the old (21216 Networking/Computer Technician, headed "Network Security/Computer Technician - Formerly
+# Networking/Computer Technician, ..."). Rule A read the old name as another program's words and refused all five
+# pins (capture 50018948582; read 50026277167 priced none: "no text in the capture"). The heading is read twice more,
+# once under each name with the rest of the line (the award) kept; rule A still decides each reading.
+FORMERLY_HEAD = re.compile(r"^(?P<new>.+?)\s*(?:[-–]\s*|\(\s*)formerly\s+(?P<old>[^,()]+?)\s*\)?(?P<rest>,.*|)$", re.I)
+
+
+def formerly_heads(head: str) -> list[str]:
+    """The two readings of a heading that prints a program's new name and its old one after "Formerly": the new
+    name with the rest of the line, then the old name with it. Empty when the heading prints no such clause."""
+    m = FORMERLY_HEAD.match((head or "").strip())
+    if not m or not m.group("new").strip() or not m.group("old").strip():
+        return []
+    return [m.group("new").strip() + m.group("rest"), m.group("old").strip() + m.group("rest")]
+
+
 def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     """(whether the page's own heading prints the program's title with its award, the heading tested). The heading
     is the page's h1 as the capture holds it, which drop_banner_h1() blanks where the catalog prints one banner on
@@ -6536,7 +6554,8 @@ def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
         # had handed it). The page's heading is its h1 alone; a blank h1 names nothing.
         title0 = ""
     heads = [x for x in ((h1 or "").strip(), title0) if x]
-    named = any(RC.heading_line([x], program.get("title"), program.get("award")) >= 0 for x in heads)
+    named = any(RC.heading_line([x], program.get("title"), program.get("award")) >= 0
+                for x in heads + [v for h in heads for v in formerly_heads(h)])
     if not named:
         # A heading that prints the title alone, its award on the line under it (S721).
         for x in heads:
