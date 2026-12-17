@@ -1,0 +1,14 @@
+{
+ "what": "Four cpl_memory rows filed by S830 (SkyRuff), the 09:12Z firing of 2026-12-17, INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-17T10:13Z",
+ "by": "S830 (SkyRuff)",
+ "rows": [
+  {"slug": "p-check-naming-todays-list-turns-main-red-when-data-moves-s830", "id": "2abe8ba5-9465-4645-b0d2-83bc36d9be70", "kind": "pitfall"},
+  {"slug": "f-fresno-formerly-heading-refuses-five-pins-s830", "id": "26c56966-4125-46e0-9675-e2c6e2cfff95", "kind": "fact"},
+  {"slug": "m-rotation-dec17-five-captures-s830", "id": "c84a2da2-b4a1-4a6f-af1c-c4cfb9619fa4", "kind": "milestone"},
+  {"slug": "p-hunt-row-examples-as-one-string-fails-the-commons-build-s830", "id": "ffbdedaf-e83a-42d9-9ad9-28e349ff9d9d", "kind": "pitfall"}
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the four slugs and ids above (2026-12-17T10:13Z)",
+ "rollback": "delete from cpl_memory where id in ('2abe8ba5-9465-4645-b0d2-83bc36d9be70','26c56966-4125-46e0-9675-e2c6e2cfff95','c84a2da2-b4a1-4a6f-af1c-c4cfb9619fa4','ffbdedaf-e83a-42d9-9ad9-28e349ff9d9d');"
+}

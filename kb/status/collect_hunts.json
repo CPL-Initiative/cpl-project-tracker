@@ -2,15 +2,15 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 340,
+    "rows": 343,
     "frees": 30270,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 11,
       "courses": 30270,
-      "credentials": 881,
-      "other": 6324,
+      "credentials": 884,
+      "other": 6350,
       "programs": 2511
     },
     "kinds": {
@@ -39,8 +39,8 @@
         "frees": 3805
       },
       "credentials_review": {
-        "rows": 8,
-        "frees": 1517
+        "rows": 9,
+        "frees": 1520
       },
       "outline_reader_not_run": {
         "rows": 2,
@@ -91,8 +91,8 @@
         "frees": 319
       },
       "rechecks_not_run": {
-        "rows": 3,
-        "frees": 186
+        "rows": 4,
+        "frees": 211
       },
       "reader_build_item": {
         "rows": 1,
@@ -251,8 +251,8 @@
         "frees": 7
       },
       "programs_unlanded_branch": {
-        "rows": 4,
-        "frees": 10
+        "rows": 5,
+        "frees": 11
       },
       "noncredit_program_not_in_coci": {
         "rows": 1,
@@ -4348,6 +4348,35 @@
       "leaves_when": "the loader carries a read row's load_flag, a test pins it, and a live SELECT finds objectives_only_slo_link on the 25 rows"
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-census-after-5008-not-run-s829",
+      "key": "hunt-courses-census-after-5008-not-run-s829",
+      "kind": "rechecks_not_run",
+      "college": "Statewide",
+      "source": "PR #5008 (the census follow-up to #5003); course-outline-census.yml; kb/course_outline_census/census_49204036771.json",
+      "reason": "Sam's Connect rulings of 2026-12-16, item 2. #5003 merged at 06:39Z and no census has run since. #5008 (high-risk, waiting on COBIx at the end of the 07:12Z firing) takes COBIx's three notes: the widest index, the next course after a report with no outline, a same-host sign-in flip. Owed after it merges: one census with only=Victor Valley,Berkeley City, which should show both rows public; then a comparison of the first full census with census 49204036771 for any host whose outline verdict drops, since about 25 indexed hosts now start from a report (COBIx's note 1).",
+      "examples": [
+        "Victor Valley College: sign_in on census 49204036771, index 49990609488 holds 1,267 report addresses",
+        "Berkeley City College: sign_in beside an outline the census read",
+        "Saddleback College: reads index_44887971233.json (1,676 courses) under #5008"
+      ],
+      "found_on": "2026-12-17",
+      "recheck_on": "2026-12-18",
+      "owner": "The CPL queue (nightly)",
+      "leaves_when": "A census run after #5008's merge shows Victor Valley and Berkeley City public, and the comparison with census 49204036771 is recorded.",
+      "frees": {
+        "n": 25,
+        "what": "indexed curriQunet and CurricUNET hosts whose census row now starts from a report"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Collect",
+      "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)",
+      "recheck_note": "S829, 07:48Z Dec 17: #5008 merged about 07:42Z. Census run 50003304807 (only=Victor Valley,Berkeley City) ended in success at 07:47Z on claude/relaxed-pasteur-17c8zs: both rows read public with verdict outline (Berkeley City sign_in first, then public at report 314; Victor Valley at report 270, course 7049). Still owed: land the census file, and the comparison with census 49204036771 at the next full census."
+    },
+    {
       "area": "exhibits",
       "id": "hunt-exhibits-mode-of-learning-per-exhibit",
       "key": "hunt-exhibits-mode-of-learning-per-exhibit",
@@ -4716,7 +4745,7 @@
       ],
       "found_on": "2026-12-12",
       "owner": "The CPL queue (nightly)",
-      "recheck_on": "2026-12-17",
+      "recheck_on": "2026-12-18",
       "frees": {
         "n": 19,
         "what": "issuers watched (2 read Dec 13, 3 read Dec 12 with no change, 7 not readable from the session, 7 not read since Nov 14 to 15)"
@@ -4729,7 +4758,7 @@
       "pillar": "Collect",
       "from": "S796n night run, the 07:12Z firing of 2026-12-12",
       "leaves_when": "step 10 runs nightly again and each of the four unreadable issuers has a read or a recorded reason",
-      "recheck_note": "S821n, 2026-12-16 (the 07:12Z firing): step 10 did not run. The slice was EC-Council, GIAC, IAPP, Anthropic, OpenAI, Amazon Web Services and IBM. The session's permission check stopped the command that fetched their catalog pages, and the denial was not routed around, so no issuer was read and no date moved. The same slice is next."
+      "recheck_note": "S829, 2026-12-17 (the 07:12Z firing): step 10 ran (#5007). Read: Anthropic, GIAC, IAPP, Amazon Web Services, IBM, Oracle, Salesforce; three Oracle certifications added. EC-Council, OpenAI and Meta are under _issuers_unread with reasons (hunt-credentials-three-issuers-unread-dec17-s829). Steps 3 and 4 were not run: outcome not recorded. The next slice is the seven oldest _issuers_read dates once #5007 is on main."
     },
     {
       "area": "programs",
@@ -7462,6 +7491,34 @@
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
     },
     {
+      "area": "credentials",
+      "id": "hunt-credentials-three-issuers-unread-dec17-s829",
+      "key": "hunt-credentials-three-issuers-unread-dec17-s829",
+      "kind": "credentials_review",
+      "college": "Statewide",
+      "source": "kb/reference/industry_credential_watch.json, _issuers_unread (PR #5007); scheduled_sessions step 10",
+      "reason": "The Dec 17 slice could not read three issuers, and none was routed around. EC-Council: www.eccouncil.org/train-certify/ answered HTTP 403 with a bot challenge page (title 'Just a moment...'). OpenAI: openai.com and academy.openai.com are outside the session's network settings (the proxy refused the connection). Meta: www.coursera.org/partners/meta answered 200 and its text names no certificate. Each keeps its read date (EC-Council and OpenAI 2026-11-13, Meta 2026-11-14) and is tried again after 7 days. Steps 3 and 4 of the watch (the unverified rows, the skills harvest) were not run on Dec 17: outcome not recorded; four rows stay verified false (Oracle 2, Anthropic 1, OpenAI 1).",
+      "examples": [
+        "EC-Council: 35 rows, four marked new (AIE, CAIPM, COASP, CRAGE)",
+        "OpenAI: 1 row, AI Foundations Certificate, unverified",
+        "Meta: 7 Coursera professional certificates"
+      ],
+      "found_on": "2026-12-17",
+      "recheck_on": "2026-12-24",
+      "owner": "CPL curator (an allowed host for OpenAI in the routine's network settings; another source for EC-Council's list)",
+      "leaves_when": "Each of EC-Council, OpenAI and Meta has a read date after 2026-12-17 or a source Sam names for its list.",
+      "frees": {
+        "n": 3,
+        "what": "credential issuers not read since mid-November"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Collect",
+      "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)"
+    },
+    {
       "area": "exhibits",
       "id": "hunt-exhibits-nosig-issuer-autodesk",
       "kind": "exhibit_no_signal",
@@ -9841,6 +9898,34 @@
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
       "recheck_on": "2026-12-17"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-prs-4925-own-test-failure-s829",
+      "key": "hunt-prs-4925-own-test-failure-s829",
+      "kind": "programs_unlanded_branch",
+      "college": "Statewide",
+      "source": "PR #4925 (claude/map-coordinator-summary-id-s819, the map_coordinator_summary() migration, not applied); check run lints (4), job 154112575744, on head b27b4f62",
+      "reason": "#4925 is cleared by COBIx, and test fails on every freshened head on the PR's own change: 'every file under tests/ runs in CI or is listed with its reason' names tests/migration_no_transaction_control_test.py, which no pull-request step runs and which is not on the UNRUN list in tests/every_test_runs_test.py. The merge workflow freshened the branch three times between 05:15Z and 06:59Z on Dec 17 and COBIx carried the clearance over each time, so it cannot land as it stands. S829 pushed nothing to it (a cleared PR, another session's branch) and named the failing check on the thread at 07:30Z.",
+      "examples": [
+        "05:15Z head 4cf7d53c: lints (4) fails on 'every file under tests/ runs in CI or is listed with its reason'",
+        "06:41Z head aec842a3: the same failure",
+        "06:59Z head b27b4f62: the same failure; the fix is one line in a tests workflow step or the UNRUN list"
+      ],
+      "found_on": "2026-12-17",
+      "recheck_on": "2026-12-18",
+      "owner": "COBI (the session that owns the S819 branch)",
+      "leaves_when": "#4925 is merged, or closed with a pointer to the PR that carries its migration.",
+      "frees": {
+        "n": 1,
+        "what": "migration waiting to merge (map_coordinator_summary() returns MAP's institution id)"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Collect",
+      "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)"
     },
     {
       "area": "programs",
