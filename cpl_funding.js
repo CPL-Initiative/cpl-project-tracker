@@ -862,6 +862,11 @@
     // header, and aria-sort carries the state for a reader who cannot see it) —
     // so it is ghosted CO blue on white, the quietest thing in the header row.
     ".cplfund-table th .arr { font-size: .7rem; color: var(--cobalt-on-dark); margin-left: 2px; }",
+    // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"), on the institution table's own
+    // header row only (nested tables in a detail row keep theirs): centered, the light blue band, plain dark blue
+    // words at normal weight, gentle gray lines, no gold. The arrow takes the words' color.
+    ".cplfund-table > thead > tr > th { background: var(--lib-head-bg); color: var(--seal-blue-text); font-weight: 400; text-align: center; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }",
+    ".cplfund-table > thead > tr > th .arr { color: inherit; font-size: .6rem; margin-left: 5px; }",
     ".cplfund-table td { padding: 5px 7px; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }",
     ".cplfund-table td.trunc { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }",
     ".cplfund-table tbody tr.cplfund-row { cursor: pointer; }",
@@ -18711,11 +18716,12 @@
     holder.querySelectorAll("th[data-sort]").forEach(function (th) {
       function doSort() {
         var k = th.getAttribute("data-sort");
-        if (state.sortKey === k) state.sortDir = -state.sortDir;
-        else {
-          state.sortKey = k;
-          state.sortDir = (k === "college" || k === "district" || k === "county" || k === "counties" || k === "order") ? 1 : -1;
-        }
+        // Three presses a column (Sam, 2026-12-16): its first direction, the other, then the order the table opens in
+        // (institution, A to Z).
+        var first = (k === "college" || k === "district" || k === "county" || k === "counties" || k === "order") ? 1 : -1;
+        if (state.sortKey !== k) { state.sortKey = k; state.sortDir = first; }
+        else if (state.sortDir === first || k === "college") state.sortDir = -state.sortDir;
+        else { state.sortKey = "college"; state.sortDir = 1; }
         refreshTable();
       }
       th.addEventListener("click", doSort);

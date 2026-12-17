@@ -88,9 +88,10 @@ check("(2) S4-S6 and S14 are live in the committed read with the ruled title and
       all(held.get(e["course_id"]) and held[e["course_id"]]["local_title"] == e["local_title"]
           and held[e["course_id"]]["common_code"] == e["common_code"] for e in live),
       [e["item"] for e in live if not held.get(e["course_id"])])
-check("(2) the three titled saves hold the ruled common code and no title in the committed read",
+# Applied on 2026-12-17: once the nightly sync reads it back, each titled save carries the ruled title.
+check("(2) the three titled saves hold the ruled common code, and no title or the ruled one, in the committed read",
       all(held.get(e["course_id"]) and held[e["course_id"]]["common_code"] == e["common_code"]
-          and not held[e["course_id"]]["local_title"] for e in add))
+          and (held[e["course_id"]]["local_title"] or e["local_title"]) == e["local_title"] for e in add))
 
 # ── (3) D1 ────────────────────────────────────────────────────────────────────
 fixture = {"codes": [
@@ -140,6 +141,10 @@ check("(4) no person is named in a written value", not re.search(r"\b(Sam|Ashley
 check("(4) no DELETE, TRUNCATE or DROP in the forward file", not re.search(r"\b(delete|truncate|drop)\b", fwd, re.I))
 check("(4) the rollback deletes only the cohort's rows",
       "delete from public.kb_curation where reviewer_email = 'subjects-dec16@bot'" in rb and rb.count("delete from") == 1)
+undo = re.findall(r"^    \('(SUBJ:[^']*)', '[^']*', ('false'|'true'|null)\),?$", rb, re.M)
+check("(4) the rollback puts back each titled save's prior title_generated instead of dropping it",
+      len(undo) == 3 and all(c in F.PRIOR_TITLE_GENERATED and g == F.prior_gen_sql(c) for c, g in undo)
+      and "|| jsonb_build_object('title_generated', v.prior_gen::jsonb)" in rb, undo)
 trig = M.parse_trigger(text("kb/migrations/.apply"))
 check("(4) kb/migrations/.apply names this file, or a later migration",
       trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD, trig)
