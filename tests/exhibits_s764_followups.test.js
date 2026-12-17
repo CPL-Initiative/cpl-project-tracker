@@ -19,7 +19,7 @@
 //        Turns red when: listVisible stops folding, or a bot's supersedes folds a title.
 //   (3) ⭐ #exhibits and #coci-lookup/list/doubt carry Back to CPL Commons and Back to Priority List; College Data
 //        Collection still carries only the first.
-//        Turns red when: ALSO_JOBS leaves commons_front.js placeBack, or either address leaves it.
+//        Turns red when: ALSO_JOBS leaves commons_back.js placeBack, or either address leaves it.
 //
 // Run from repo root: `npm test` (or `node tests/exhibits_s764_followups.test.js`).
 const fs = require("fs");
@@ -135,7 +135,7 @@ function loadExhibits(hash) {
 
 // ── the Commons front page, as tests/commons_way_back.test.js loads it ──
 const PANES = ["commons", "exhibits", "program-requirements", "coci-lookup"];
-const COMMONS_SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
+const COMMONS_SCRIPTS = ["commons_back.js", "commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
   "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 function loadCommons(hash) {
   const files = {};

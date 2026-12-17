@@ -17493,7 +17493,7 @@
      ],
      "title": "MAP Custom Reports (3 new) / ITPI automation \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -18330,8 +18330,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 773,
+   "count": 774,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 825,
+     "path": "docs/session_825_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 825 handoff (SkyPlover, S824): EMERGENCY checkpoint",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-16",
      "governs": [],
@@ -30875,5 +30886,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1709
+ "total": 1710
 }

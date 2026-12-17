@@ -597,13 +597,20 @@
                 if (onStep) onStep('Reading what each college could adopt…');
                 regionLoads = Promise.all(list.map(function (code) {
                     var g = regionGlobal(code);
-                    return loadScriptOnce(g.file, g.name).then(function (d) { return [code, d]; });
+                    return loadScriptOnce(g.file, g.name).then(function (d) {
+                        if (!d) notes.push('The credit-to-adopt detail for the ' + ((window.CPL_SWP_REGIONS.regions[code] || {}).name || code) + ' region did not load.');
+                        return [code, d];
+                    });
                 })).then(function (pairs) { var o = {}; pairs.forEach(function (p) { o[p[0]] = p[1]; }); return o; });
             }
             if (onStep) onStep('Reading the Credential Catalog…');
             return Promise.all([regionLoads, loadAdoptCatalog()]).then(function (got) {
                 var regions = got[0], D = got[1];
                 if (!D) notes.push('The Credential Catalog did not load, so recommended credentials are left out.');
+                // A trace for whoever finds a gap in a report (COBIx on #4967): what did not load, by name.
+                var missing = Object.keys(regions).filter(function (k) { return !regions[k]; }).map(function (k) { return regionGlobal(k).file; });
+                if (!D) missing.push(ADOPT_URL);
+                if (missing.length && window.console && console.warn) console.warn('[College report] not loaded: ' + missing.join(', '));
                 var byCollege = {};
                 colleges.forEach(function (c) {
                     var code = regionCodeOf(c.college);
