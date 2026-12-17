@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-16T23:16:10Z",
-  "session": 823,
-  "moniker": "SkyGodwit",
+  "written_at": "2026-12-17T04:24:43Z",
+  "session": 827,
+  "moniker": "SkyPlover",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_824_handoff.md",
+  "handoff": "docs/session_828_handoff.md",
   "next_step": {
     "title": "Point the CurrIQunet census reader at the public report",
     "text": "Ruled on Dec 16: the census reader reads the public report page, so Victor Valley and Berkeley City stop reading as sign in; then load the public outlines for Victor Valley, Napa Valley and Copper Mountain, and take Copper Mountain off the parked list."
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-17T04:20Z",
+      "text": "Session 827 loaded Clovis Community College's course outlines: 428 courses, each with its learning outcomes and its objectives, 856 rows in all (pull request 4972)."
+    },
     {
       "at": "2026-12-16T23:30Z",
       "text": "The weekly state course file download stays off: it has not yet fetched a full run, so it needs a retry for a slow college first."
@@ -1663,6 +1667,16 @@
       "set_aside": 479,
       "duplicate_in_coci": 18,
       "tail": 1129
+    },
+    {
+      "day": "2026-12-17",
+      "active": 20282,
+      "complete": 15824,
+      "colleges": 118,
+      "gaps_noted": 2850,
+      "set_aside": 479,
+      "duplicate_in_coci": 18,
+      "tail": 1129
     }
   ],
   "next_run": {
@@ -1671,7 +1685,7 @@
     "at": "2026-12-17T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "gaps": 2890,
     "parts": {
       "links": {
@@ -1698,7 +1712,7 @@
       ],
       "outcomes": {
         "slo": [
-          59554,
+          59953,
           88736
         ],
         "plo": [

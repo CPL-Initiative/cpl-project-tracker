@@ -1,7 +1,7 @@
 ---
 title: "The Commons — one tracking system for the common references, and a Commons dash — lane state"
 created: 2026-10-18
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [reference, roadmap-lane, commons, program-requirements, cer, ccr, cr-reference, csr]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -39,6 +39,8 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 | Common Subjects Reference (Sam's addition, Sheet 95) | `#canonical-subj4` | [common-subjects-reference](common-subjects-reference.md) | carries all five parts since S425: the Progress view, a procedure per card, the daily scan, the run log |
 
 ## Status
+
+**LIVE (S826, S827; Sam, 2026-12-16, `sam_rulings.md` row "maybe no bold on headers"): the approved table header across the Commons.** Centered, the light blue band, dark blue words at normal weight, gray lines, one small arrow on the sorted column, and three presses a column (first direction, the other, then the order the table opened in). Landed: the List engine #4982, its panel grips #4984, Gather #4981, Subjects #4989 (new `--cmn-head-bg` in `commons.js`'s three palettes and `commons_look.js`'s copy), Commons Data's college list #4990. **NEXT:** the funding table (`cpl_funding.js`, high risk, waits on COBIx's verdict); the Library's quiet List keeps its own header (Sam's mock of 2026-12-11).
 
 **LIVE (#4949, merged `8c35339c`, S823; Sam's Connect rulings items 1 and 4, 2026-12-16): the Interconnectivity card.** CVC live (6 of 16), a *not needed* status in `kb/cdc_integrations.json` so `kb/reference/commons_card_goals.json` measures *Ruled not needed* and *Blocked*, the stale ACE and MAP CR ID wording fixed, no person's name on the card. **Item 2 not started:** re-point the CurrIQunet census reader at the public report URL; load outlines for Victor Valley (reportId=270), Napa Valley and Copper Mountain (reportId=148); take Copper Mountain off the parked list; the Ohlone browser capture (the `program-requirements-harvest` lane). **Item 3 HELD:** the COMIS weekly fetch has never fetched (run 49140859548 on Dec 13 only compared files; the four fetch runs that day failed: East Los Angeles and Sierra downloaded, Skyline timed out, then 0 rows fetched). Fix owed: retry a timed-out download and keep the colleges already fetched; the Sunday schedule stays off until then.
 

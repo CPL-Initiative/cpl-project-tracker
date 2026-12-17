@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1730,
-    "bytes": 20681648,
+    "files": 1731,
+    "bytes": 20706021,
     "over_budget": 5,
-    "handoff_max": 826,
+    "handoff_max": 828,
     "always_loaded_files": 1,
     "always_loaded_bytes": 62218,
     "superseded_files": 0,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 187,
-        "bytes": 7405323,
+        "bytes": 7421227,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 12660,
+        "bytes": 12933,
         "over": 0
       },
       "lessons": {
         "files": 89,
-        "bytes": 3008710,
+        "bytes": 3010202,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 587445,
+        "bytes": 588158,
         "over": 0
       },
       "handoff": {
-        "files": 775,
-        "bytes": 6546985,
+        "files": 776,
+        "bytes": 6552976,
         "over": 1
       }
     },
@@ -60,9 +60,9 @@
       "vault_heavy_path": 118
     },
     "vault": {
-      "files": 35012,
-      "bytes": 2007729207,
-      "heavy_bytes": 1398619867,
+      "files": 35023,
+      "bytes": 2007826345,
+      "heavy_bytes": 1398659309,
       "heavy_share": 0.697,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -317,10 +317,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24152868,
+        "bytes": 24192310,
         "kind": "dir"
       },
-      "message": "directory totals 24,152,868 B inside the vault"
+      "message": "directory totals 24,192,310 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
