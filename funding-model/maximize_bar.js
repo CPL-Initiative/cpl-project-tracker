@@ -150,6 +150,12 @@
       }
       out.push('<p class="mbar-note">' + esc(line) + "</p>");
     }
+    // Sam, 2026-12-17: "on p1 and 2 how to max funding note, make the steps the same as the $0 funds note--which are
+    // simpler and less intimidating". Credit Priorities 1 and 2 list the $0 note's steps in place of the strategies.
+    if (m.milestone === "applied" || m.milestone === "transcribed") {
+      out.push(stepsHtml(whyParts(m).steps));
+      return out.concat([linksHtml(m)]).join("");
+    }
     var next = [], done = [];
     (m.strategies || []).forEach(function (s) {
       if (m.landingPage && /landing page/i.test(s) && /configure/i.test(s)) done.push(s); else next.push(s);
@@ -163,16 +169,19 @@
         done.map(function (s) { return "<li>" + esc(s) + " (on file in MAP)</li>"; }).join("") + "</ul>");
     }
     // The priority's strategies on the page (Sam, 2026-11-25: "change the label to 'Priority 1 Strategies'").
-    var stratLabel = (String(m.prioLabel || "").replace(/\s*\(.*$/, "") || "Priority") + " Strategies";
     // Ask Sierra, with her mark (Sam, 2026-11-25: "add the sierra logo to the ask sierra link"), where the page carries
     // her side bar (../sierra/sidebar.js). She answers from the knowledge base, not the funding figures, so the
     // question is about the priority's work, not the college's numbers.
+    out.push(linksHtml(m));
+    return out.join("");
+  }
+  function linksHtml(m) {
+    var stratLabel = (String(m.prioLabel || "").replace(/\s*\(.*$/, "") || "Priority") + " Strategies";
     var sierra = window.CPL_SIERRA_BAR && typeof window.CPL_SIERRA_BAR.ask === "function";
-    out.push('<div class="mbar-links">' + helpHtml() +
+    return '<div class="mbar-links">' + helpHtml() +
       (doc.getElementById("outcomes") ? '<a href="#outcomes" class="mbar-strat">' + esc(stratLabel) + "</a>" : "") +
       (sierra ? '<button type="button" class="mbar-sierra">' + SIERRA_RIDGE +
-        "Ask Sierra about this priority</button>" : "") + "</div>");
-    return out.join("");
+        "Ask Sierra about this priority</button>" : "") + "</div>";
   }
 
   function build() {
@@ -279,14 +288,17 @@
     var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
     return d ? d[2] + "-" + d[3] + "-" + d[1] : "";
   }
-  function whyHtml(m) {
+  function whyParts(m) {
     var who = esc(m.college), pr = esc(String(m.prioLabel || "This priority").replace(/\s*\(.*$/, ""));
     // One timing wording with the page's top note (S835): every 24 hours from MAP.
     var next = "Check back after the next update. This page updates every 24 hours from MAP.";
     // Sam, 2026-12-17: "For cr priorities 1 and 2, make step 1. Upload the last two years the students who have been
     // awarded AP, IB, CLEP, and Credit by Exam credit. This will immediately improve priority 1 and 2 funding and will
     // establish a baseline for your college to build upon."
-    var UPLOAD_AWARDED = "Upload to MAP the students the college awarded AP, IB, CLEP and Credit by Exam credit in the last two years. " +
+    // Sam, 2026-12-17: add after Credit by Exam (Cx) "including high school articulated courses (Cx) and JSTs for all
+    // enrolled military".
+    var UPLOAD_AWARDED = "Upload to MAP the students the college awarded AP, IB, CLEP and Credit by Exam (Cx) credit in the last two years, " +
+      "including high school articulated courses (Cx) and JSTs for all enrolled military. " +
       "This will immediately improve Priority 1 and 2 funding and will establish a baseline for your college to build upon.";
     var say, steps;
     if (m.milestone === "applied") {
@@ -335,13 +347,21 @@
       say = pr + " counts " + esc(m.counts || m.measure || "an outcome recorded in MAP") + ". MAP shows none for " + who + " yet.";
       steps = ["Read How to maximize funding for this priority's strategies.", "Record the outcome in MAP.", next];
     }
+    return { say: say, steps: steps };
+  }
+  function stepsHtml(steps) {
+    return "<h3>" + (["One step", "Two steps", "Three steps", "Four steps", "Five steps"][steps.length - 1] || "Steps") + "</h3><ol>" +
+      steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>";
+  }
+  function whyHtml(m) {
+    var who = esc(m.college), wp = whyParts(m), say = wp.say, steps = wp.steps;
     var out = ["<p>" + say + "</p>"];
     if (m.gated) out.push('<p class="mbar-note">' + who + " also has minimum conditions to meet before its funds count.</p>");
     if (m.milestone === "transition") {
       out.push('<p class="mbar-do">' + esc(steps[0]) + "</p>");
       out.push('<p><button type="button" class="mbar-tohow" aria-haspopup="dialog">How to meet it</button></p>');
     }
-    else out.push("<h3>" + (["One step", "Two steps", "Three steps", "Four steps", "Five steps"][steps.length - 1] || "Steps") + "</h3><ol>" + steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
+    else out.push(stepsHtml(steps));
     out.push('<div class="mbar-links">' + helpHtml() + "</div>");
     return out.join("");
   }
@@ -398,6 +418,7 @@
     open: open, close: close, isOpen: isOpen,
     width: function () { return w; }, setWidth: setW,
     key: function () { return curKey; },
-    _whyHtml: whyHtml
+    _whyHtml: whyHtml,
+    _html: html
   };
 })();

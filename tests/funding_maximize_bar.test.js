@@ -13,6 +13,7 @@
 //       Exam awards; every panel introduces Office Hours with "The easiest step:", larger and bold, with "The CPL Team
 //       can do most of the work for you:)" below; applied credit's definition sits in parentheses, not after a colon;
 //       and the page carries a bold note near the top that it updates every 24 hours.
+//   W5  (Sam, 2026-12-17) credit P1/P2 How to maximize funding lists the $0 note's steps; the upload step adds Cx and JSTs.
 //   W3f (Sam, 2026-12-17) the noncredit attestation note's How to meet it closes it and opens Priority 2's How to meet it.
 //   W3e (Sam, 2026-12-17) NC Priority 2 counts the day it is filed: one instruction, no step heading or list, funds right away.
 //   W3d (Sam, 2026-12-17) the noncredit cards drop the separate check-back step and say "(tomorrow morning)".
@@ -215,5 +216,19 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   click(w, link);
   check("W3f: the noncredit attestation note's How to meet it closes the note and opens Priority 2's How to meet it",
     !!link && link.textContent === "How to meet it" && !M.isOpen() && asked === "nc_p2|Butte");
+}
+{
+  // W5 (Sam, 2026-12-17): "on p1 and 2 how to max funding note, make the steps the same as the $0 funds note"; the
+  // upload step adds "including high school articulated courses (Cx) and JSTs for all enrolled military".
+  const { M } = page();
+  const lis = (h) => { const d = new JSDOM("<div>" + h + "</div>").window.document; return Array.from(d.querySelectorAll("ol li")).map((li) => li.textContent); };
+  ["applied", "transcribed"].forEach((ms, i) => {
+    const m = { milestone: ms, college: "Butte", prioLabel: "Priority " + (i + 1) + " (CR)", maxFunds: 1000, actualFunds: 0 };
+    const why = lis(M._whyHtml(m)), max = lis(M._html(m));
+    check("W5" + "ab"[i] + ": credit Priority " + (i + 1) + "'s How to maximize funding lists the $0 note's steps",
+      why.length === 4 && JSON.stringify(why) === JSON.stringify(max) && /Office Hours/.test(M._html(m)));
+    check("W5" + "cd"[i] + ": its upload step names Credit by Exam (Cx), high school articulated courses (Cx) and JSTs for all enrolled military",
+      /Credit by Exam \(Cx\) credit in the last two years, including high school articulated courses \(Cx\) and JSTs for all enrolled military\./.test(why[0]));
+  });
 }
 finish();
