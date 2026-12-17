@@ -2,6 +2,8 @@
 title: "Session 824 handoff (from SkyGodwit, S823, Dec 16, 2026)"
 date: 2026-12-16
 tags: [handoff, session-824]
+superseded: true
+superseded_by: session_826_handoff.md
 ---
 
 # Session 824 handoff (from SkyGodwit, S823, Dec 16, 2026)
