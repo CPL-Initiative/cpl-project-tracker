@@ -44,8 +44,10 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:50Z. No paid read, no c
   no outline (three at most; a refusal is asked once), and changes `sign_in` to `public` only for a page on the same
   host. `tests/course_outline_census_test.py` 40 of 40.
 - Census run 50003304807 (started 07:43Z, on `claude/relaxed-pasteur-17c8zs`, `only=Victor Valley,Berkeley City`,
-  `run=7`): still running when this was written; outcome not recorded here. The job commits
-  `kb/course_outline_census/census_50003304807.json` to that branch, which has no PR yet.
+  `run=7`), success at 07:47Z: both rows read `public` with verdict `outline`. Berkeley City's host read `sign_in`
+  first and `public` once its report opened (report 314); Victor Valley's read report 270 for course 7049. Its
+  `start_from` is empty: Victor Valley's index is on #5002's branch, not on `main`. The file is
+  `kb/course_outline_census/census_50003304807.json` on that branch.
 - [#5007](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5007) (open, low-risk): the credential watch for
   Dec 17 UTC. Read: Anthropic, GIAC, IAPP, Amazon Web Services, IBM, Oracle, Salesforce. Three added, all Oracle (AI
   Database Advanced PL/SQL Professional; Data Center Technician I and II). EC-Council, OpenAI and Meta are under
@@ -56,7 +58,7 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:50Z. No paid read, no c
 
 | PR | What it does | Where it stands |
 |---|---|---|
-| `claude/relaxed-pasteur-17c8zs` (no PR) | The two-college census's trigger file and, once run 50003304807 ends, its census file | The next firing reads the file, opens the PR, and records whether both rows read public |
+| `claude/relaxed-pasteur-17c8zs` (no PR) | The two-college census's trigger file and census file (both rows public) | The next firing opens or lands its PR |
 | #5007 | The Dec 17 credential watch | The merge workflow lands it on a green `test` |
 | #5002 (draft) | Victor Valley's outline index | Stays a draft until its trial on Dec 18 UTC (`hunt-courses-victor-valley-trial-and-read-owed-s828`) |
 | #4925 | The coordinator summary migration, not applied | Cleared, and `test` fails on its own change: `tests/migration_no_transaction_control_test.py` is run by no CI step and is not on the UNRUN list. One line by the branch's session, then a fresh review (`hunt-prs-4925-own-test-failure-s829`) |
@@ -88,8 +90,8 @@ Spend: not available; 2026-12-17T07:12Z to 2026-12-17T07:50Z. No paid read, no c
 
 - **Tail mode, the 08:12Z firing:** Thursday's rotation (the first firing of Thursday Pacific): five free captures,
   oldest capture first, Fresno City among them. This firing ended before it so the lock is free.
-- **program-requirements-harvest (Sam's Connect item 2):** read census run 50003304807's file and record whether
-  Victor Valley and Berkeley City read public; the comparison with census 49204036771 waits for the next full census
+- **program-requirements-harvest (Sam's Connect item 2):** land census run 50003304807's file (both rows
+  public); the comparison with census 49204036771 waits for the next full census
   (Sunday, or a dispatch). COBIx's one new note on #5008 (non-blocking): keep the best verdict across the tries
   (`VERDICT_RANK`) in place of the last, for a host whose first report reads `list_only` and whose second refuses. Victor Valley's trial on Dec 18 UTC
   (the command is in [`session_829_handoff`](session_829_handoff.md)). Napa Valley's `pdflist` index. A runner read of

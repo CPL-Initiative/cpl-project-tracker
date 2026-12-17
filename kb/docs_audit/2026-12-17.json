@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1735,
-    "bytes": 20731509,
+    "bytes": 20731636,
     "over_budget": 7,
     "handoff_max": 830,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 591273,
+        "bytes": 591298,
         "over": 2
       },
       "handoff": {
         "files": 779,
-        "bytes": 6571206,
+        "bytes": 6571308,
         "over": 1
       }
     },
@@ -61,8 +61,8 @@
     },
     "vault": {
       "files": 35056,
-      "bytes": 2019034024,
-      "heavy_bytes": 1400477645,
+      "bytes": 2019078869,
+      "heavy_bytes": 1400481519,
       "heavy_share": 0.694,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -243,13 +243,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20652,
+        "bytes": 20677,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 652,
+        "over_by": 677,
         "ratio": 1.03
       },
-      "message": "20,652 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "20,677 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -343,10 +343,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24281814,
+        "bytes": 24285688,
         "kind": "dir"
       },
-      "message": "directory totals 24,281,814 B inside the vault"
+      "message": "directory totals 24,285,688 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",

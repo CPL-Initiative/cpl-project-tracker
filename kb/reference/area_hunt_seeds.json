@@ -7183,7 +7183,7 @@
    ],
    "pillar": "Collect",
    "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)",
-   "recheck_note": "S829, 07:45Z Dec 17: #5008 merged about 07:42Z. Census run 50003304807 (only=Victor Valley,Berkeley City, run=7) started 07:43Z on claude/relaxed-pasteur-17c8zs; outcome not recorded at the firing's end. Still owed: read its file, and the comparison with census 49204036771 at the next full census."
+   "recheck_note": "S829, 07:48Z Dec 17: #5008 merged about 07:42Z. Census run 50003304807 (only=Victor Valley,Berkeley City) ended in success at 07:47Z on claude/relaxed-pasteur-17c8zs: both rows read public with verdict outline (Berkeley City sign_in first, then public at report 314; Victor Valley at report 270, course 7049). Still owed: land the census file, and the comparison with census 49204036771 at the next full census."
   },
   {
    "area": "credentials",
