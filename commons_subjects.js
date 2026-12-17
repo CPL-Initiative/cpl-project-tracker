@@ -678,8 +678,10 @@
     var G = GRID[key] || (GRID[key] = { col: def ? def.col : -1, dir: def ? def.dir : 1, widths: null });
     var ths = Array.prototype.slice.call(head.children), cols = tbl.querySelectorAll("col");
     var data = function (tr) { return !tr.classList.contains("csb-nc-cat") && !(tr.children.length === 1 && tr.children[0].hasAttribute("colspan")); };
+    /* The rows as drawn, before any sort: a column's third press puts them back (Sam, 2026-12-16). */
+    var drawn = Array.prototype.slice.call(body.children);
     function sortRows() {
-      if (G.col < 0) return;
+      if (G.col < 0) { drawn.forEach(function (tr) { body.appendChild(tr); }); return; }
       var all = Array.prototype.slice.call(body.children), segs = [[]];
       all.forEach(function (tr) { if (!data(tr)) segs.push([tr]); else segs[segs.length - 1].push(tr); });
       var vals = all.filter(data).map(function (tr) { return cellValue(tr, G.col); }).filter(Boolean);
@@ -716,7 +718,14 @@
       buttons.forEach(function (b, i) {
         if (!b) return;
         var on = G.col === i, words = numeric0(i) ? (G.dir > 0 ? ", low to high" : ", high to low") : (G.dir > 0 ? ", A to Z" : ", Z to A");
-        b.textContent = labels[i] + (on ? words : "");
+        /* The approved header (Sam, 2026-12-16): the column's word, one small arrow on the sorted column drawn by CSS
+           from data-d, and the direction words for a screen reader only, so the button still reads "<name>, A to Z". */
+        b.textContent = "";
+        b.appendChild(document.createTextNode(labels[i]));
+        if (on) {
+          b.appendChild(el("span", { cls: "csb-vh", text: words }));
+          b.appendChild(el("span", { cls: "csb-dir", "aria-hidden": "true", "data-d": G.dir > 0 ? "\u25B2" : "\u25BC" }));
+        }
         ths[i].setAttribute("aria-sort", on ? (G.dir > 0 ? "ascending" : "descending") : "none");
       });
     }
@@ -724,9 +733,10 @@
       var label = labels[i];
       th.classList.add("csb-th");
       if (!(skip && skip.indexOf(i) >= 0)) {
-        var b = el("button", { type: "button", cls: "csb-sort", "data-csb-sort": String(i), title: "Press to sort by this column; press again to reverse it", text: label });
+        var b = el("button", { type: "button", cls: "csb-sort", "data-csb-sort": String(i), title: "Press to sort by this column; press again to reverse it, and a third time for the table's own order", text: label });
         b.addEventListener("click", function () {
-          if (G.col === i) G.dir = -G.dir; else { G.col = i; G.dir = 1; }
+          /* Three presses a column (Sam, 2026-12-16): A to Z (low to high), the other way, then the rows as drawn. */
+          if (G.col !== i) { G.col = i; G.dir = 1; } else if (G.dir > 0) G.dir = -1; else G.col = -1;
           sortRows(); heads(); b.focus();
         });
         th.textContent = "";
@@ -3382,6 +3392,11 @@
     ".csb-sort { all:unset; box-sizing:border-box; display:inline-block; vertical-align:top; cursor:pointer; min-height:24px; font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }",
     ".csb-sort:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; border-radius:2px; }",
     ".csb-th[aria-sort='ascending'] .csb-sort, .csb-th[aria-sort='descending'] .csb-sort { color:var(--cmn-heading); }",
+    /* The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the light blue band,
+       plain dark blue words at normal weight, gentle gray lines, no gold; one small arrow on the sorted column. */
+    ".csb-table thead th.csb-th { text-align:center; background:var(--cmn-head-bg); color:var(--cmn-heading); font-weight:400; font-size:.8rem; letter-spacing:normal; text-transform:none; border-left:1px solid var(--cmn-line); border-right:1px solid var(--cmn-line); }",
+    ".csb-table thead th.csb-th .csb-sort { text-align:center; text-decoration:none; color:inherit; }",
+    ".csb-dir { font-size:.6rem; margin-left:5px; } .csb-dir::after { content:attr(data-d); }",
     ".csw-chips { display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0; }",
     ".csw-chips button[aria-pressed=\"true\"] { color:var(--cmn-heading); font-weight:700; text-decoration-thickness:2px; }",
     ".csw input[type=search] { min-height:32px; padding:4px 8px; width:min(420px, 100%); border:1px solid var(--cmn-line); border-radius:8px; font:inherit; color:var(--cmn-ink); background:var(--cmn-surface); }",

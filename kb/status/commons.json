@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-17T02:16:26Z",
+ "written_at": "2026-12-17T04:11:06Z",
  "rows": [
   {
    "key": "requirements",
@@ -153,6 +153,9 @@
     "person": 1569,
     "cohort": 1870,
     "credentials": 3193,
+    "ai_checked": 0,
+    "ai_checked_weight": 0.75,
+    "credited": 3439,
     "confirmed": 1569,
     "records": 3615,
     "records_stamped": 2795,
@@ -1792,7 +1795,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-16T12:21:43Z",
+    "at": "2026-12-16T17:52:54Z",
     "every_hours": null
    },
    "facts": {

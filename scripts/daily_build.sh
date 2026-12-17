@@ -192,6 +192,11 @@ if [ -n "${SUPABASE_SERVICE_KEY:-}" ]; then
 else
   echo "SUPABASE_SERVICE_KEY not set — skipping curation sync."
 fi
+# Ruling D13 (Sam's Dec 16 Commons rulings): stamp the May-classified exhibit titles at 0.9+ confidence as AI-checked,
+# after the fold and the leftover-title decisions and before the pipeline bakes the reference. Repo files only
+# (kb/unified_titles.json, a receipt under kb/receipts/exhibit_ai_checked/); a person's save takes a stamp over, and
+# `python3 kb/exhibit_ai_checked.py --undo` takes them all back and holds this line.
+python3 kb/exhibit_ai_checked.py --apply || echo "::warning title=AI-checked stamp not applied::kb/exhibit_ai_checked.py failed; kb/unified_titles.json keeps yesterday's stamps. Check the step log."
 STEP
 
 # ── Step 4: Run pipeline ─────────────────────────────────────
