@@ -1,0 +1,284 @@
+{
+ "college": "MiraCosta College",
+ "control_number": "21983",
+ "shape": "certificate",
+ "title": "Management",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.miracosta.edu/disciplines/businessadministration/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf discipline page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "ACCT202",
+    "BUS117",
+    "BUS120",
+    "BUS130",
+    "BUS131",
+    "BUS133",
+    "BUS134",
+    "BUS136",
+    "BUS140",
+    "BUS204",
+    "BUS289",
+    "BUS290",
+    "BUS292",
+    "COMM106",
+    "COMMC1000",
+    "HOSP100"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Management (Certificate of Achievement)",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "develop communication, critical thinking, and problem solving skills that will effectively prepare them for a career in management."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 117",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 136",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 290",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select at least 9 units from the following: 9",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "ACCT 202",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 133",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 134",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 140",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 204",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 289",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 292",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 106",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HOSP 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.miracosta.edu/disciplines/businessadministration/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "ae6869ce6f6e56a24b8f54d8d700380bc106cc82dba2eab0c62b67fd2988ed37",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

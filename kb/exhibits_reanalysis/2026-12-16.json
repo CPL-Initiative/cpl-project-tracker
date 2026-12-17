@@ -1,0 +1,1515 @@
+{
+ "request": "_EXHIBIT_REANALYSIS::2026-12-15T14:45:47.130Z-ed4i",
+ "sent_by": "slee@cccco.edu",
+ "sent_at": "2026-12-15T14:45:47.130Z",
+ "run": "S821n, the CPL Queue routine (night run, the 07:12Z firing), 2026-12-16",
+ "method": "code checks (kb/_exhibit_reanalysis_checks.py, no model); Jev's two questions follow on a runner once this file is on main (typesafe-smoke.yml, reanalysis=kb/exhibits_reanalysis/2026-12-16.json)",
+ "changes_read": "90 _CREDENTIAL_REVIEW:: saves by the sender since the last done row (2026-11-10T06:26:59Z), on 57 credentials; the request's changed list was empty. 86 are the ASE title saves of 2026-11-11 15:26Z (17 cert_rename_kept, 37 unified_title_override, 32 unified_title_merge_confirm); then an issuing agency on Heating and Air Conditioning and a cleared list flag (2026-11-11), and a training agency and training site on Preproduction for Video, Photography, and Media (2026-11-23). The sender has saved no _CREDENTIAL_REVIEW:: row since 2026-11-23.",
+ "comments": "",
+ "comments_answer": "The request carried no comments; nothing to answer.",
+ "summary": {
+  "credentials": 57,
+  "rename_collision": 0,
+  "issuer_spellings": 0,
+  "stem_issuer_differs": 0,
+  "no_cpl_type": 3,
+  "shared_mid_same_issuer": 14,
+  "not_in_reference": 34
+ },
+ "for_sam": [],
+ "notes": [
+  "No rename collides with an existing key, no issuer is spelled two ways, and no title's siblings carry a different issuer.",
+  "not_in_reference, 34 credentials: the reference built on main on 2026-12-16 holds no row under the title the save is keyed by (ASE Bundle — A4, A5; Automotive Braking Systems; Heating and Air Conditioning). Each is a title the same saves merged or renamed away, so the save did its work. No action.",
+  "shared_mid_same_issuer, 14 credentials: the single ASE tests (A1 to A9, G1, L1) share courses such as AUTO M10XY with one another, and each is its own test. Three pairs set a test beside a standards-based title or a program: ASE A5: Brakes with Brakes (ASE A5 Standards) on AUTO M1073; ASE L1 with Engine Performance (ASE A8 Standards) on AUTO M1190; ASE G1 with Automotive Technology Maintenance and Light Repair (MLR) on AUTO M9040. The saves of 2026-11-11 named the standards titles apart from the tests on purpose, so none is proposed as one credential under two names. Jev's first question reads these pairs on the runner.",
+  "no_cpl_type, 3 credentials: ASE xEV: Electrified Vehicle Safety; ASE Master Medium/Heavy Truck Technician (T1–T8); Preproduction for Video, Photography, and Media. The check flags them; whether a college articulates each was not read in this pass.",
+  "The issuing agency saved on Heating and Air Conditioning (California Community College Chancellor's Office, 2026-11-11) is keyed by a title that now reads Heating and Air Conditioning (ASE A7 standards); the save stays as the sender wrote it."
+ ],
+ "findings": [
+  {
+   "credential": "ASE A1: Engine Repair",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Engine Repair (ASE A1)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1065",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M1065",
+       "credential": "ASE Certificate Bundles: A2 + A3"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A2: Automatic Transmission/Transaxle",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Automatic Transmission/Transaxle (ASE A2)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1060",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M1065",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M1065",
+       "credential": "ASE Certificate Bundles: A2 + A3"
+      },
+      {
+       "mid": "AUTO M10SQ",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A3: Manual Drive Train and Axles",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Manual Drive Train and Axles (ASE A3)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1060",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10SQ",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A4: Suspension and Steering",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Suspension and Steering (ASE A4)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1038",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10HW",
+       "credential": "Automotive Wheel Alignment"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A5: Brakes",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Brakes (ASE A5)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1038",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M1073",
+       "credential": "Brakes (ASE A5 Standards)"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A6: Electrical/Electronic Systems",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Electrical/Electronic Systems (ASE A6)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1092",
+       "credential": "ASE L1: Advanced Engine Performance Specialist"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A7: Heating and Air Conditioning",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Heating and Air Conditioning (ASE A7)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      },
+      {
+       "mid": "AUTO M10YA",
+       "credential": "ASE A1: Engine Repair"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A8: Engine Performance",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Engine Performance (ASE A8)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1025",
+       "credential": "ASE L1: Advanced Engine Performance Specialist"
+      },
+      {
+       "mid": "AUTO M1033",
+       "credential": "ASE L1: Advanced Engine Performance Specialist"
+      },
+      {
+       "mid": "AUTO M10VH",
+       "credential": "Automotive Fuel Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)",
+    "California Community Colleges"
+   ]
+  },
+  {
+   "credential": "ASE A9: Light Vehicle Diesel Engines",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Light Vehicle Diesel Engines (ASE A9)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      },
+      {
+       "mid": "AUTO M10YA",
+       "credential": "ASE A1: Engine Repair"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE C1: Service Consultant",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Automobile Service Consultant (ASE C1)"
+    }
+   ],
+   "checks": [],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE F1: Alternate Fuels (CNG Light Vehicles)",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Alternate Fuels (ASE F1)"
+    }
+   ],
+   "checks": [],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE G1: Auto Maintenance and Light Repair",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Auto Maintenance and Light Repair (ASE G1)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A2: Automatic Transmission/Transaxle"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A3: Manual Drive Train and Axles"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A4: Suspension and Steering"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A5: Brakes"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A7: Heating and Air Conditioning"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M10XY",
+       "credential": "ASE A9: Light Vehicle Diesel Engines"
+      },
+      {
+       "mid": "AUTO M10YA",
+       "credential": "ASE A1: Engine Repair"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE L1: Advanced Engine Performance Specialist",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Advanced Engine Performance Specialist (ASE L1)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1025",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M1033",
+       "credential": "ASE A8: Engine Performance"
+      },
+      {
+       "mid": "AUTO M1092",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      },
+      {
+       "mid": "AUTO M1190",
+       "credential": "Engine Performance (ASE A8 Standards)"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3)"
+    }
+   ],
+   "checks": [],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Advanced Driver Assistance Systems Specialist (ASE L4)"
+    }
+   ],
+   "checks": [],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE T8: Preventive Maintenance Inspection",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Preventive Maintenance Inspection (ASE T8)"
+    }
+   ],
+   "checks": [],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE xEV: Electrified Vehicle Safety",
+   "saves": [
+    {
+     "field": "cert_rename_kept",
+     "value": "Electrified Vehicle Safety (ASE xEV)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "no_cpl_type"
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE A2+A3 — Automatic Transmission and Manual Drive Train (combined)",
+   "saves": [
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Automotive Air Conditioner",
+   "saves": [
+    {
+     "field": "unified_title_override",
+     "value": "Heating and Air Conditioning (ASE A7 standards)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Automotive Braking Systems",
+   "saves": [
+    {
+     "field": "unified_title_override",
+     "value": "Brakes (ASE A5 standards)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Automotive Electrical/Electronics 1 (ASE A6 Electrical/Electronic Systems)",
+   "saves": [
+    {
+     "field": "unified_title_override",
+     "value": "Electrical/Electronic Systems 1 (ASE A6 standards)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Automotive Electrical/Electronics 2 (ASE A6 Electrical/Electronic Systems)",
+   "saves": [
+    {
+     "field": "unified_title_override",
+     "value": "Electrical/Electronic Systems 2 (ASE A6 standards)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Engine Performance 2 (ASE A8 Engine Performance)",
+   "saves": [
+    {
+     "field": "unified_title_override",
+     "value": "Engine Performance 2 (ASE A8 standards)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Advanced Electrical and Electronic Systems",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE A2 + A3 + A6 — Transmission, Drive Train, and Electrical",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE A8 + L1 — Engine Performance and Advanced Engine Performance",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE A9 + L2 — Light Vehicle Diesel and Medium/Heavy Diesel Advanced",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — A1, A6, A8, L1",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — A2, A3, A6",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — A4, A5",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — A4, A5, A6",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — A6 or T6 + L3",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — A6, A8, L1",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — L2, T8, SP/2 HD",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T2, T5, T7, T8 + MACS/609",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T2, T6, T8 + Snap-on 604",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T2, T8",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T3, T4, T5, T8",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T3, T8, SP/2 HD",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T4, T8, SP/2 HD",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T5, T8",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T5, T8, SP/2 HD",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T6, L2 + Cummins ISX + SP/2 HD",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T6, T8 + Snap-on 604",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Bundle — T7, T8 + MACS/609",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE C1 or G1 — Service Consultant or Auto Maintenance and Light Repair",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Certification (any A1–A8)",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1112",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE G1 + ALI Lift It Right Bundle",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE L1 + L2 — Advanced Engine Performance and Electronic Diesel Engine Diagnosis",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Master Automobile Technician",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1185",
+       "credential": "ASE A6: Electrical/Electronic Systems"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE Master Automobile Technician (A1–A8 + L1)",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE Master Automobile Technician (A1–A8) or L3",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "ASE Master Medium/Heavy Truck Technician (T1–T8)",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "ASE Certificate Bundles"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "ASE Certificate Bundles"
+    }
+   ],
+   "checks": [
+    {
+     "check": "no_cpl_type"
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "Engine Performance 1 (ASE A8 Engine Performance)",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "Engine Performance (ASE A8 standards)"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "Engine Performance (ASE A8 standards)"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "Heating and Air Conditioning",
+   "saves": [
+    {
+     "field": "unified_title_merge_confirm",
+     "value": "Heating and Air Conditioning (ASE A7 standards)"
+    },
+    {
+     "field": "unified_title_override",
+     "value": "Heating and Air Conditioning (ASE A7 standards)"
+    },
+    {
+     "field": "issuing_agency_override",
+     "value": "California Community College Chancellor's Office"
+    }
+   ],
+   "checks": [
+    {
+     "check": "not_in_reference",
+     "detail": "no built row by this title"
+    }
+   ]
+  },
+  {
+   "credential": "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair",
+   "saves": [
+    {
+     "field": "list_flag",
+     "value": ""
+    }
+   ],
+   "checks": [
+    {
+     "check": "shared_mid_same_issuer",
+     "pairs": [
+      {
+       "mid": "AUTO M1118",
+       "credential": "ASE A1: Engine Repair"
+      },
+      {
+       "mid": "AUTO M1118",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      },
+      {
+       "mid": "AUTO M11AJ",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      },
+      {
+       "mid": "AUTO M9040",
+       "credential": "ASE G1: Auto Maintenance and Light Repair"
+      },
+      {
+       "mid": "AUTO M9040",
+       "credential": "Automotive Technology Maintenance and Light Repair (MLR)"
+      }
+     ]
+    }
+   ],
+   "issuer_now": [
+    "National Institute for Automotive Service Excellence (ASE)"
+   ]
+  },
+  {
+   "credential": "Preproduction for Video, Photography, and Media",
+   "saves": [
+    {
+     "field": "training_sites_override",
+     "value": "[{\"site\":\"Cabrillo College Noncredit\"}]"
+    },
+    {
+     "field": "training_agency_override",
+     "value": "Cabrillo College Noncredit"
+    }
+   ],
+   "checks": [
+    {
+     "check": "no_cpl_type"
+    }
+   ],
+   "issuer_now": [
+    "California Community Colleges"
+   ]
+  }
+ ],
+ "jev": {
+  "run": null,
+  "reading": "not yet run: the next firing dispatches typesafe-smoke.yml with this file once it is on main and copies the artifact here"
+ }
+}

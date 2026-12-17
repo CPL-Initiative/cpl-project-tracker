@@ -379,7 +379,8 @@ def table(root="."):
 
 
 def append_retires(root, day, at, retires):
-    """The fold's one write to the retire ledger: each retire of an applied fold, appended once, never rewritten."""
+    """The one write to the retire ledger: each retire of an applied fold, appended once, never rewritten. A retire
+    that is no nightly fold's (a pair re-point that emptied a title, kb/_cred_rename_apply.py) names itself in `by`."""
     path = os.path.join(root, RETIRES)
     doc = _read(path) or {}
     rows = doc.get("retires") or []
@@ -390,7 +391,7 @@ def append_retires(root, day, at, retires):
         to = r.get("to") or []
         to = [to] if isinstance(to, str) else list(to)
         if t and (day, t, tuple(to)) not in have:
-            rows.append({"day": day, "at": at, "title": t, "to": to})
+            rows.append({"day": day, "at": at, "title": t, "to": to, **({"by": r["by"]} if r.get("by") else {})})
             have.add((day, t, tuple(to)))
             added += 1
     if added or not os.path.exists(path):

@@ -1,0 +1,17 @@
+{
+ "what": "cpl_memory rows for the S821n night run (the 07:12Z firing, 2026-12-16), written in one execute_sql call (insert on conflict (slug) do nothing, cpl_memory_log append, verify).",
+ "written_at": "2026-12-16",
+ "row_count": 2,
+ "slugs": [
+  "m-foothill-new-only-outline-load-s821n",
+  "m-exhibit-reanalysis-dec15-request-done-s821n"
+ ],
+ "ids": [
+  "6aa5833c-e1bf-41c8-b81d-c419b0b49310",
+  "c0e67c8f-5112-4d90-bfbf-b0da4adae903"
+ ],
+ "note": "Two milestones, both proposed. No row supersedes another. No person's email.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('m-foothill-new-only-outline-load-s821n','m-exhibit-reanalysis-dec15-request-done-s821n')); delete from public.cpl_memory where slug in ('m-foothill-new-only-outline-load-s821n','m-exhibit-reanalysis-dec15-request-done-s821n');",
+ "verify": "select m.slug, m.status, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates from public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id where m.slug in ('m-foothill-new-only-outline-load-s821n','m-exhibit-reanalysis-dec15-request-done-s821n') group by 1,2,3;",
+ "ran": "2026-12-16, one execute_sql call; verify read 2 rows, each creates = 1, summary_len 338 and 367."
+}

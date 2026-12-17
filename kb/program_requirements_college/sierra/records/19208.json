@@ -1,0 +1,391 @@
+{
+ "college": "Sierra College",
+ "control_number": "19208",
+ "shape": "certificate",
+ "title": "General Engineering Technology",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 22,
+   "codes": [
+    "BUS250",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM3A",
+    "CHEM3B",
+    "ENGR101",
+    "ENGR110",
+    "ENGR137",
+    "ENGR151",
+    "ENGR220",
+    "ENGR230",
+    "MATH27",
+    "MATH29",
+    "MECH10",
+    "PHYS105",
+    "PHYS105L",
+    "PHYS110",
+    "PHYS110L",
+    "PHYS205",
+    "PHYS205L",
+    "PHYS210",
+    "PHYS210L"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    37.0
+   ],
+   "stated": [
+    32.0,
+    37.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "General Engineering Technology - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 37
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 0250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 0001A",
+      "units": 5,
+      "units_max": 6,
+      "alternatives": [
+       {
+        "code": "CHEM 0003A",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "CHEM 0003B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 0101",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 0151",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 0027",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MECH 0010",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following physics course combinations: 5",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "PHYS 0105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0105L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0205",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0205L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 6-10 units from the following: 6-10",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "CHEM 0001B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 0110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 0137",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 0220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR 0230",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 0029",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0110L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0210",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0210L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "202612161",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer",
+  "retrieved": "2026-12-14 17:08 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "8993caab1efe93d651cba446ea2fbcd3bdfa377f8da473ecc6f34e7c76607adb",
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "filed_changes": [
+   "6 bare alternative codes written as objects",
+   "public false: a code with no subject (0105L, 0205L, 0110L, 0210L)",
+   "subject given to 0105L, 0205L, 0110L, 0210L from the page's own '&' line (lab_code_takes_its_line_subject); the flag course_code_without_subject is off and public follows confidence",
+   "rescored by the repo scorer over the rewritten record"
+  ],
+  "subject_fix": {
+   "rule": "lab_code_takes_its_line_subject",
+   "by": "S819",
+   "ruling": "Sam, 2026-12-16",
+   "page": {
+    "file": "engineering.html",
+    "sha256": "61d8b555db5c33eeb3dbe252d4dfd0bb93ee23a594e6f94cd33835227edcc43c",
+    "branch": "cobix/handoff-20261215-commons-cards",
+    "folder": "handoffs/20261215/inventory-only/sierra_pages"
+   },
+   "before_extracted_run": "20261216",
+   "codes": [
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    }
+   ]
+  }
+ }
+}

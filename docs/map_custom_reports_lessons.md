@@ -1141,3 +1141,31 @@ print "staging holds exactly the rows sent" and `map_data_loads` should gain id
 - **Staged memory rows meet the table's checks late.** S604's receipt carried a 440-character summary against
   `cpl_memory_summary_check` (400); the playbook now measures each row before a receipt is staged (#2931).
 
+
+## S823 (SkyGodwit, 2026-12-16): the statewide row, and stars that reward where colleges are now
+
+- **A daily totals table can hold its own total.** `map_dash_student_totals_daily` carries an ALL COLLEGES row beside
+  the colleges (and continuing-education and apprenticeship entries), so a plain sum reported 3,526,582 eligible units
+  to Sam, twice the true 1,763,291. The ratios were right because the row doubles every column alike, which is why the
+  error read as plausible. Exclude the row before summing, or read it alone.
+- **Applied, then transcribed.** Statewide on Dec 16: 280,132 units applied (16% of eligible) and 118,709 transcribed
+  (42% of applied, 7% of eligible). Sam's Goal 3 reading names the gap: colleges treat uploading JSTs as the job, and the
+  improvement is new articulations and credit actually awarded. College Activity now shows both rates and a Next step
+  read at 75%.
+- **Stars start from today's standing (Sam).** One five-star system, the current star kept as the first, the bar raised
+  as colleges improve, so a college can feel good now and compete. The Goal 3 cut at 25% of eligible transcribed is the
+  session's choice: 6 colleges clear it today.
+
+## S825 (SkyAvocet, 2026-12-17): the star doors, and a report that names what to do next
+
+- **A function that never drops a row can still hide a gap.** `map_college_star_doors()` returns every college with
+  exhibits; one with no MAP student rows comes back with a null `college_id` and 0 units, which read as "Not yet" on star
+  five. COBIx caught it (#4966, 8cd40c7). The fix carries `no_records` from the generator, so the page says *No MAP student
+  records* instead of a zero it never measured.
+- **A docs-only change still reds the fast job.** Adding a handoff file to a code PR made `docs index + catalogs` STALE;
+  rebuild with `python3 kb/_build_docs_index.py` before the push.
+- **"Currently filtered" picked everyone.** With no table filter, the button selected all 116 colleges. A picker shows a
+  filter word only when the filter narrows the set.
+- **The report reads the same opportunity files the page does.** The adopt catalog and the regional opportunity files
+  feed both My College and the report, so the report's "credit ready to adopt" matches what a college sees on its page
+  (Chaffey: 23 adopt-now occupations in the browser check).

@@ -1,0 +1,150 @@
+{
+ "run": "50003304807",
+ "at": "2026-12-17T07:47:38Z",
+ "loads": 14,
+ "summary": {
+  "colleges": 2,
+  "by_system": {
+   "curriqunet": 2
+  },
+  "by_access": {
+   "public": 2
+  },
+  "by_outline": {
+   "outline": 2
+  },
+  "prints_slos": 0
+ },
+ "rows": [
+  {
+   "college": "Berkeley City College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://bcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://bcc.curriqunet.com/catalog/view/",
+     "from": "registry",
+     "host": "bcc.curriqunet.com",
+     "status": 200,
+     "final_url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://bcc.curriqunet.com/",
+      "url": "https://bcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+      "slo": null
+     },
+     "access_first": "sign_in"
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.berkeleycitycollege.edu/",
+     "final_url": "https://www.berkeleycitycollege.edu/",
+     "status": 200,
+     "title": "Berkeley City College Homepage"
+    },
+    {
+     "why": "catalog",
+     "url": "https://bcc.curriqunet.com/catalog/view/",
+     "final_url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.berkeleycitycollege.edu/curriculum-committee",
+     "final_url": "https://www.berkeleycitycollege.edu/curriculum-committee",
+     "status": 200,
+     "title": "Curriculum Committee"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://bcc.curriqunet.com/catalog/view/",
+     "final_url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Victor Valley College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://victorvalley.curriqunet.com/",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7049?entityType=Course&reportId=270",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://victorvalley.curriqunet.com/",
+     "from": "registry",
+     "host": "victorvalley.curriqunet.com",
+     "status": 200,
+     "final_url": "https://victorvalley.curriqunet.com/",
+     "title": "Dashboard",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://victorvalley.curriqunet.com/",
+      "url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7049?entityType=Course&reportId=270",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.vvc.edu/",
+     "final_url": "https://www.vvc.edu/",
+     "status": 200,
+     "title": "Victor Valley College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://catalog.vvc.edu/",
+     "final_url": "https://catalog.vvc.edu/",
+     "status": 200,
+     "title": "Catalog Home | Victor Valley College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.vvc.edu/curriculum-committee",
+     "final_url": "https://www.vvc.edu/curriculum-committee",
+     "status": 200,
+     "title": "Curriculum Committee | Victor Valley College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.vvc.edu/psychology-course-outlines",
+     "final_url": "https://www.vvc.edu/psychology-course-outlines",
+     "status": 200,
+     "title": "Psychology Course Outlines | Victor Valley College"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://victorvalley.curriqunet.com/",
+     "final_url": "https://victorvalley.curriqunet.com/",
+     "status": 200,
+     "title": "Dashboard"
+    }
+   ]
+  }
+ ]
+}

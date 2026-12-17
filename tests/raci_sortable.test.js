@@ -90,16 +90,20 @@ function matrixItemIds(doc) {
   check("tree-view reset restores the nested indentation", /padding-left:1\.75rem/.test(indentOf("project:1.2")));
   check("tree-view reset clears the sort caret", !/▲|▼/.test(doc.querySelector(".raci-th-item").textContent));
 
-  // (b) sort by the R column → projects ordered by Responsible name (Abe < Zed).
-  const rTh = doc.querySelectorAll(".raci-table .raci-th-sort")[1]; // R · Responsible
-  rTh.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
-  const idsAfterR = matrixItemIds(doc).filter(function (k) { return k === "project:1.1" || k === "project:1.2"; });
-  check("sorting by R orders by Responsible name (1.2 'Abe' before 1.1 'Zed')",
-    idsAfterR.indexOf("project:1.2") < idsAfterR.indexOf("project:1.1"));
-  // Reverse: second click flips direction.
-  rTh.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
-  const idsDesc = matrixItemIds(doc).filter(function (k) { return k === "project:1.1" || k === "project:1.2"; });
-  check("second click on R reverses the order", idsDesc.indexOf("project:1.1") < idsDesc.indexOf("project:1.2"));
+  // (b) sort by the R column: three clicks (Sam, 2026-12-16), high to low first (Zed before Abe), then low to high,
+  // then no sort, where the matrix returns to its tree.
+  const rTh = () => doc.querySelectorAll(".raci-table .raci-th-sort")[1]; // R · Responsible
+  const pair = () => matrixItemIds(doc).filter(function (k) { return k === "project:1.1" || k === "project:1.2"; });
+  rTh().dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  check("first click on R: high to low (1.1 'Zed' before 1.2 'Abe')", pair().indexOf("project:1.1") < pair().indexOf("project:1.2"));
+  check("first click: aria-sort descending, one arrow", rTh().getAttribute("aria-sort") === "descending"
+    && doc.querySelectorAll(".raci-table .raci-th-dir").length === 1);
+  rTh().dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  check("second click on R: low to high (1.2 'Abe' before 1.1 'Zed')", pair().indexOf("project:1.2") < pair().indexOf("project:1.1"));
+  rTh().dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  check("third click on R: no sort, the tree again", /padding-left:1\.75rem/.test(indentOf("project:1.2"))
+    && !doc.querySelector(".raci-table .raci-th-dir") && rTh().getAttribute("aria-sort") === "none");
+  check("the header button says what the next click does", /high to low$/.test(rTh().querySelector("button").getAttribute("aria-label")));
 
   // (c) directory sort.
   doc.querySelector('.raci-toggle[data-view="directory"]')
@@ -120,10 +124,12 @@ function matrixItemIds(doc) {
   check("directory exposes a sortable Name header", !!nameTh);
   nameTh.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   const asc = dirNames();
-  check("directory sorts by Name ascending (Aaron first)", asc[0] === "Aaron Blake" && asc[asc.length - 1] === "Zara Quinn");
-  nameTh.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  check("directory: first click sorts Name high to low (Zara first)", asc[0] === "Zara Quinn" && asc[asc.length - 1] === "Aaron Blake");
+  const nameTh2 = () => Array.prototype.filter.call(doc.querySelectorAll(".raci-dir .raci-th-sort"),
+    function (th) { return /Name/.test(th.textContent); })[0];
+  nameTh2().dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   const desc = dirNames();
-  check("second click reverses (Zara first)", desc[0] === "Zara Quinn");
+  check("second click: low to high (Aaron first)", desc[0] === "Aaron Blake");
 
   // (d) state.members order is never mutated by sorting.
   check("state.members canonical order preserved (Zara, Aaron, Mona)",

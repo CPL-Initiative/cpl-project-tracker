@@ -83,6 +83,14 @@ handoffs that record the counts test it.
 takes the waiting Library briefs, Exhibits-tab rules, re-analysis requests, contacts harvest and credential harvest
 (steps 6 to 10), oldest first.
 
+**Step 10 runs every UTC day, conductor nights included (Sam, 2026-12-16: *"Restart the nightly credential harvest
+(stalled since Nov 15)"*).** Why it stalled: every conductor run from 2026-11-17 held it and kept to collection
+(`d-credential-watch-held-in-conductor-runs-s721`), and no rule sent it anywhere else, so nothing landed between #3353
+(Nov 15) and #4703 (Dec 13). On a conductor night the conductor gives step 10 to one worker once collection is under
+way (web reads and three local builds, no Supabase); the conductor opens its PR and files any `cpl_memory` row. A run
+that cannot run it says why in the handoff and on the hunt row `hunt-credentials-watch-not-run-since-nov-15`; it is
+never skipped without a line.
+
 **COBIx reviews on every push (Sam, 2026-12-03, 5:23 AM PT).** The run marks a land PR ready as soon as `test` is
 green and acts as soon as a COBIx comment lands on the exact head or a valid carry-over: it merges a cleared PR at once,
 as it stands, in arrival order, and never waits for a later 1 AM or 5 AM firing. A land PR still open at the end of
@@ -410,6 +418,15 @@ one batched fetch (#3543), so the size check needs nothing more.
    order*), with these changes for the nightly cadence.
    - **A slice of issuers:** the 7 in `_issuers_watched` whose `_issuers_read` date is oldest or missing (a full pass in
      three nights); set each one's date as it is read. Steps 3 and 4 keep their caps (15 unverified rows, 25 skills).
+   - **The slice always moves (2026-12-16).** A night with no change still lands the watch file's `_issuers_read`
+     dates in the day's `claude/credential-watch-<date>` PR (the instruction's step 6), so the next night reads the
+     next seven and a later firing of the same day finds the PR and does not read them again. Before this a no-change
+     read left no date, and Dec 12 to 14 re-derived the slice from the hunt row's note.
+   - **An issuer that does not answer** (a 403, a page cut short, a host the session cannot reach) is not routed
+     around: the run writes it under `_issuers_unread` in the watch file (`{"on": <date>, "reason": <what answered>}`),
+     leaves its `_issuers_read` date, and takes the next issuer in line so the slice still holds seven read issuers
+     when seven can be read. An issuer under `_issuers_unread` is tried again after 7 days, and its entry is removed
+     when it is read.
    - **Rebuild the link too:** after the catalog, `python3 kb/_build_exhibit_cert_links.py`.
    - **This session merges the PR** on a passing `test`, and files the `cpl_memory` row for a material event itself
      (tag `credential-registry`); the queue holds the Supabase connector the routine lacked.
@@ -417,7 +434,8 @@ one batched fetch (#3543), so the size check needs nothing more.
 
    **Stopping rule:** when 14 nights in a row each add or change fewer than 25 credentials, change the cadence to
    weekly (the night before Monday) with this line, unless Sam keeps it daily. A night with no change ends at the
-   instruction's step 6: no commit, no PR. It never writes MAP, the CER's files or curation rows, or a schedule.
+   instruction's step 6: the read dates alone, in a small PR. It never writes MAP, the CER's files or curation rows,
+   or a schedule.
 
 11. **The course SLO and objectives read** (Sam, 2026-11-01: *"yes to SLO hints and the nightly harvest"*; `cpl_memory`
    `sam-slo-hints-and-nightly-harvest-2026-11-01`). **Armed: yes.** **Objectives are collected with every SLO read**
@@ -594,6 +612,22 @@ reason, 2 or 3 examples, the date found, the owner and the recheck date
 Collect items in Sam's lightning round. A run never routes around a block. Until `kb/_collect_hunts.py` (#4077) is
 on `main`, the handoff or night section carries a *Hunt rows* table with the same fields. Never "run it again" in
 prose, never "for a person" with no owner and date, and never a branch left unlanded without a row or a pointer.
+
+**A hunt row on `main` is never rewritten (Sam, 2026-12-16; COBIx's post-merge reviews on #4593, #4645, #4704, #4707,
+#4709 and #4714).** A row records what a wait was waiting for, so its `leaves_when`, `frees` and `owner` stay as
+filed. Write the file with `kb/hunt_rows.py`, never by hand for those three fields:
+
+- the exit test, the scope or the owner changed: `python3 kb/hunt_rows.py add ROW.json --replaces OLD_ID --reason "..."
+  --by "<run>"` adds the later state as its own row and leaves the old row as it was;
+- two rows wait on the same thing: `python3 kb/hunt_rows.py fold OLD_ID --into ID --reason "..." --by "<run>"`; the
+  row leaves and `_row_edits` keeps what it was waiting for;
+- a real correction (a miscount, a typo): `python3 kb/hunt_rows.py correct ID --field frees --value '{...}' --reason
+  "..." --by "<run>"`, which records the value before;
+- a recheck: `python3 kb/hunt_rows.py recheck ID --on YYYY-MM-DD --note "..."`. Recheck dates, notes and every other
+  field change freely.
+
+`tests/hunt_rows_no_rewrite_test.py` compares the file with `main` on every pull request and fails on a guarded
+change with no `_row_edits` entry. A wait that moves to Sam is a new row owned by Sam, never an owner edit.
 
 - **A permission-check denial** is a hunt row with what was asked and why; the run finishes what does not depend on
   it. A Supabase write the connector holds for a person's confirmation names its receipt on the row.

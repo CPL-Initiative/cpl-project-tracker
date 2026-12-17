@@ -101,8 +101,8 @@ function posts(t) { return t.calls.filter((c) => c.method === "POST"); }
     t.d.querySelectorAll(".crl-table thead tr:first-child th[scope='col']").length === heads.length && !!t.d.querySelector(".crl-wrap[role='region'][aria-label]")
     && heads.indexOf("Flag") === 1 && heads.some((h) => /^Reference/.test(h)) && heads.some((h) => /^Rung/.test(h)) && heads.some((h) => /^Decision/.test(h)), heads.join(","));
   const eng = rows(t.d).find((r) => /^3 or 4 hours/.test(txt(r.children[2])));
-  check("(2) the Reference column reads the decision's name over the builder's", txt(eng.children[3]) === "Engine Performance (3 to 5 units)"
-    && txt(eng.children[5]) === "Deferred", txt(eng));
+  check("(2) the Reference column reads the decision's name over the builder's", txt(eng.children[4]) === "Engine Performance (3 to 5 units)"
+    && txt(eng.children[6]) === "Deferred", txt(eng));
 
   words(t.d, "Decided").click(); await settle();
   check("(3) Decided shows the decided group's wordings", rows(t.d).length === 2 && rows(t.d).every((r) => /Engine/.test(txt(r))));
@@ -156,7 +156,7 @@ function posts(t) { return t.calls.filter((c) => c.method === "POST"); }
   const x = tab();
   x.M.activate(); await settle();
   const weld = rows(x.d).find((r) => /Welding/.test(txt(r.children[2])));
-  weld.children[3].querySelector("button").click(); await settle();
+  weld.children[4].querySelector("button").click(); await settle();
   const drawer = x.d.querySelector(".crl-drawer");
   check("(7) the Reference drawer lists the group's wordings", !!drawer && /resolves to 4 hours in Welding/.test(txt(drawer)) && /4 hours in Welding \(12\)/.test(txt(drawer)), txt(drawer));
   const n2 = posts(x).length;
@@ -165,7 +165,7 @@ function posts(t) { return t.calls.filter((c) => c.method === "POST"); }
   check("(7) ⭐ Confirm the group records confirmed, the reference kept", p.length === 1 && p[0].body[0].decision === "confirmed"
     && p[0].body[0].canonical === "4 hours in Welding" && p[0].body[0].group_key === "welding");
   const after = rows(x.d).find((r) => /Welding/.test(txt(r.children[2])));
-  check("(7) the row then reads Confirmed", txt(after.children[5]) === "Confirmed", txt(after));
+  check("(7) the row then reads Confirmed", txt(after.children[6]) === "Confirmed", txt(after));
   check("(8) no raw hex in the List's CSS", !/#[0-9a-fA-F]{3,6}\b/.test(txt(x.d.getElementById("crl-css"))));
 
   const f = tab({ flags: [{ course_id: "_CR_LIST::4 hours in Welding", value: "2026-11-01T21:30:00Z" }] });

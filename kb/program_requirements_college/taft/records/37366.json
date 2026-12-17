@@ -145,7 +145,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the nature and function of the labor market system.",
+    "Assess the efficiency in the provision of goods and services",
+    "Assess the operation of economic institutions",
+    "Apply quantitative methods of analysis",
+    "Apply economic therapy to real life situations"
+   ],
    "careers": []
   },
   "blocks": [
@@ -295,5 +301,71 @@
    "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
   }
  ],
- "read_run": "39100858309"
+ "read_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Economics for Transfer: Associate in Arts",
+   "award_heading_in_catalog": "Economics for Transfer: Associate in Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 19,
+   "docx_paragraph_index": 6177,
+   "text_file_line": 3229,
+   "block_lead_in": "1.\tExplain the nature and function of the labor market system."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the nature and function of the labor market system.",
+    "text_file_lines": [
+     3230
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess the efficiency in the provision of goods and services",
+    "text_file_lines": [
+     3231
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Assess the operation of economic institutions",
+    "text_file_lines": [
+     3232
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply quantitative methods of analysis",
+    "text_file_lines": [
+     3233
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply economic therapy to real life situations",
+    "text_file_lines": [
+     3234
+    ]
+   }
+  ]
+ }
 }

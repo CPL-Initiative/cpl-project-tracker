@@ -1,0 +1,265 @@
+{
+ "college": "Foothill College",
+ "control_number": "39996",
+ "shape": "certificate",
+ "title": "Software Development in C++",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/computer-science-fall/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 14,
+   "listed": 14,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [
+    "Students will be able to use standard software engineering tools to create reusable code.",
+    "Students will be able to design a large program that takes advantage of existing code libraries.",
+    "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+    "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+    "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+    "Students will be able to design and implement security policies for organizations of all sizes (Cybersecurity certificate)."
+   ],
+   "why": [
+    "not in the catalog text as printed: Students will be able to use standard software engineering tools to create reusa",
+    "not in the catalog text as printed: Students will be able to design a large program that takes advantage of existing",
+    "not in the catalog text as printed: Students will be able to organize a complex program in a logical way, enabling t",
+    "not in the catalog text as printed: Students will be able to comprehend user requirements and produce code and docum",
+    "not in the catalog text as printed: Students will be able to develop software that solves problems in a variety of f",
+    "not in the catalog text as printed: Students will be able to design and implement security policies for organization"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Software Development in C++",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to use standard software engineering tools to create reusable code.",
+    "Students will be able to design a large program that takes advantage of existing code libraries.",
+    "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+    "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+    "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+    "Students will be able to design and implement security policies for organizations of all sizes (Cybersecurity certificate)."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "C S 2A",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 2B",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "And select a minimum of 18 units from the following: 18",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "C S 2C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 18",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MATH 22",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 22A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 30A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 31A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 40A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 50A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 1A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MATH 1AH",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "STAT C1000",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/computer-science-fall/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "match_confidence": 75,
+  "match_why": "exact title and award type; ambiguous with Software Development in C++",
+  "machine_bar": 60,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "fb4a00a2d267e1274858d2703767292652f47eb7091c670f08a70c8e1688b5ad",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "why_below_80": "catalog match confidence 75 (exact title and award type; ambiguous with Software Development in C++)",
+  "filed_changes": [
+   "3 bare alternative codes written as objects"
+  ]
+ }
+}

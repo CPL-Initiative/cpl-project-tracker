@@ -1,0 +1,261 @@
+{
+ "college": "Foothill College",
+ "control_number": "39675",
+ "shape": "certificate",
+ "title": "Bio-Health Diversity and Inclusion Leadership",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/biological-sciences/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 7,
+   "listed": 7,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "BIOL1BH",
+    "BIOL81",
+    "CHEM81",
+    "CS81",
+    "MATH83"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    2.0,
+    4.0
+   ],
+   "stated": [
+    17.0,
+    22.0
+   ],
+   "against": "program",
+   "why": [
+    "a required course in 'Option 1' has no units",
+    "a required course in 'Option 2' has no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [
+    "The biology majors sequence prepares students to use the scientific method to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources.",
+    "The biology majors sequence prepares students to apply evolutionary theory at the molecular, cellular, organismal, and population levels to explain the unity and diversity of living things."
+   ],
+   "why": [
+    "not in the catalog text as printed: The biology majors sequence prepares students to use the scientific method to fo",
+    "not in the catalog text as printed: The biology majors sequence prepares students to apply evolutionary theory at th"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Bio-Health Diversity and Inclusion Leadership",
+   "measure": "units",
+   "total_units": {
+    "min": 17,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "The biology majors sequence prepares students to use the scientific method to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources.",
+    "The biology majors sequence prepares students to apply evolutionary theory at the molecular, cellular, organismal, and population levels to explain the unity and diversity of living things."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Option 1",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 1A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 1B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 1BH",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 1C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Option 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 40A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 40B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 40C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "And, for either option, select one of the following: 2-4",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "AHS 55",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 81",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHEM 81",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "C S 81",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "MATH 83",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/biological-sciences/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type",
+  "machine_bar": 20,
+  "flags": [
+   "units_dont_add_up",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "d31efaee9d0c4f03673bb8115fb993ebd90fc903c48f38752f7feeda0dfa1f04",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "why_below_80": "units check is incomplete",
+  "filed_changes": [
+   "4 bare alternative codes written as objects"
+  ]
+ }
+}

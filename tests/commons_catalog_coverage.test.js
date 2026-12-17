@@ -2,9 +2,10 @@
 // item statewide"), and the Programs card read from the same live census.
 //
 // WHAT THIS GUARDS:
-//   (C1) ⭐ the card's headline is split (Sam, 2026-12-09, r-split-catalog-headline-sam-2026-12-09): "32,809 of 38,257
-//        catalog items collected (86%): programs and program outcomes" (40,550 and 81% before Sam's Dec 13 ruling set
-//        the tail of 2,293 aside from the programs target), then the course outline items, from
+//   (C1) ⭐ the card's headline is split (Sam, 2026-12-09, r-split-catalog-headline-sam-2026-12-09): "32,809 of 40,550
+//        catalog items collected (81%): programs and program outcomes" (38,257 and 86% while the Dec 13 ruling set the
+//        tail of 2,293 aside from the programs target; the owner's Dec 15 ruling counts progress against offered
+//        programs, so the tail is back in the count), then the course outline items, from
 //        kb/status/commons_data.json's catalog_coverage (built here by kb/_catalog_coverage.py over the frozen December
 //        6 rows, tests/fixtures/catalog_coverage_2026-12-06.json, with 7 of Allan Hancock's gap set aside, college to
 //        confirm, as a census with the set_aside block files them), never a typed-in figure;
@@ -17,9 +18,9 @@
 //        at 17,906 (its December 3 day), and the headline's figure when the census is older; its target is the
 //        headline's (the last day's active less its set_aside, none on December 3), so the date and what is left agree;
 //   (C5) without a live catalog_coverage the figure reads TBA, never the older colleges-connected headline;
-//   (C6) ⭐ the tail set aside (Sam, 2026-12-13): a headline day carrying the census's gap as `tail` reads a target of
-//        Active less the set-aside less the tail, nothing left and a computed share; a day without it keeps the
-//        December 9 target; no share is typed into either file.
+//   (C6) ⭐ the Offered denominator (the owner, 2026-12-15): a headline day carrying the census's gap as `tail` reads a
+//        target of Active in COCI less the not-in-catalog set-aside, the tail left to collect and a computed share;
+//        with the Dec 13 switch put back on the tail leaves the target; no share is typed into either file.
 // Mutations that turn this red: typing a figure into the card (C1); restoring a statewide-only line (C3); reading the
 // Programs card from the headline alone (C4).
 // Run from repo root: `node tests/commons_catalog_coverage.test.js`.
@@ -91,16 +92,16 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   await x.M.boot(); await settle();
   const col = card(x.d, "colleges");
   const head = txt(col && col.querySelector(".cmf-headline"));
-  check("(C1) ⭐ the headline reads the catalog items: 32,809 of 38,257 (86%)", head === "32,809 of 38,257 catalog items collected (86%): programs and program outcomes", head);
+  check("(C1) ⭐ the headline reads the catalog items: 32,809 of 40,550 (81%)", head === "32,809 of 40,550 catalog items collected (81%): programs and program outcomes", head);
   const sub = col && col.querySelector(".cmf-subline"), st = txt(sub);
   check("(C1) ⭐ the line under it reads the course outline items: 77,412 of 177,472 (44%)", /^Course outline items \(course SLOs and objectives\): 77,412 of 177,472 \(44%\); /.test(st), st);
-  check("(C2) the pooled figure stays, small", /; all four pooled 110,221 of 215,729 \(51%\); /.test(st), st);
-  check("(C2) the four fields, each less its set-aside, the programs field naming its tail (Sam, 2026-12-13)", /programs 17,982 of 17,982 \(the tail of 2,293 set aside\), program outcomes 14,827 of 20,275, course SLOs 41,868 of 88,736, course objectives 35,544 of 88,736/.test(st), st);
+  check("(C2) the pooled figure stays, small", /; all four pooled 110,221 of 218,022 \(51%\); /.test(st), st);
+  check("(C2) the four fields, each less its set-aside, the programs field of offered programs (the owner, 2026-12-15)", /programs 17,982 of 20,275, program outcomes 14,827 of 20,275, course SLOs 41,868 of 88,736, course objectives 35,544 of 88,736/.test(st), st);
   check("(C2) and 118 of 118 colleges with a saved catalog read", /118 of 118 colleges with a saved catalog read$/.test(st), st);
   const subA = sub && sub.querySelector("a");
   check("(C2) the line opens the drill-down in the bar", !!subA && subA.getAttribute("href") === "#commons/bar/catalogs", subA && subA.getAttribute("href"));
   const meters = col ? Array.from(col.querySelectorAll(".cmf-meter")).map((m) => m.getAttribute("aria-label") || "") : [];
-  check("(C1) a meter for each line carries its share in words", meters.some((m) => /32,809 of 38,257 catalog items collected, 86 percent/.test(m))
+  check("(C1) a meter for each line carries its share in words", meters.some((m) => /32,809 of 40,550 catalog items collected, 81 percent/.test(m))
     && meters.some((m) => /77,412 of 177,472 course outline items collected, 44 percent/.test(m)), meters.join(" | "));
 
   /* (C4) the Programs card: the census leads when the headline lags */
@@ -127,8 +128,8 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   // the words never return. (A bare /713/ over the table matched a college's own count once the tail moved the sums.)
   const lone713 = Array.from(tbl.querySelectorAll("td, th")).filter((c) => /^[-−]?713$/.test(txt(c)));
   check("(C3) ⭐ no statewide-only line: each college carries its own set-aside", !coci && !lone713.length && !/COCI[- ]only/i.test(txt(tbl)), txt(coci));
-  check("(C3) ⭐ the rows sum back to the headline", got === 110221 && need === 215729, got + " of " + need);
-  check("(C3) the Statewide row reads the headline", !!total && txt(total.querySelector('td[data-field="all"]')) === "110,221 of 215,729 (51%)", txt(total));
+  check("(C3) ⭐ the rows sum back to the headline", got === 110221 && need === 218022, got + " of " + need);
+  check("(C3) the Statewide row reads the headline", !!total && txt(total.querySelector('td[data-field="all"]')) === "110,221 of 218,022 (51%)", txt(total));
   check("(C3) every header cell has a scope", Array.from(tbl.querySelectorAll("th")).every((t) => t.hasAttribute("scope")));
   check("(C3) the table scrolls in its own labeled region", !!tbl.querySelector('.cmf-cview-scroll[role="region"][aria-label]'));
 
@@ -156,23 +157,25 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   const ON = SCRIPTS.map((s) => (s === PRG_SRC ? s.replace(/^  var TAIL_SET_ASIDE = (true|false);$/m, "  var TAIL_SET_ASIDE = true;") : s));
   const loadOn = (hash, files) => { const keep = SCRIPTS.slice(); SCRIPTS.splice(0, SCRIPTS.length, ...ON); try { return load(hash, files); } finally { SCRIPTS.splice(0, SCRIPTS.length, ...keep); } };
   const PRt = clone(PR), lastT = PRt.headline[PRt.headline.length - 1];
-  Object.assign(lastT, { active: 20282, complete: 15795, gaps_noted: 2234, set_aside: 163, tail: 2090 });
+  /* The Dec 14 day as it stood: the census counted no duplicate in COCI until Dec 16, so the fixture carries none. */
+  Object.assign(lastT, { active: 20282, complete: 15795, gaps_noted: 2234, set_aside: 163, duplicate_in_coci: 0, tail: 2090 });
   const xo = loadOn("#commons", { [DATA_PATH]: dataWith(COV), [PR_PATH]: PRt });
   const Rt = xo.w.CPL_PROGRAM_RECORDS.compute(PRt);
-  check("(C6) ⭐ the target is Active less the set-aside less the tail: 18,029, nothing left, 88.9% collected",
-    Rt.target === 18029 && Rt.left === 0 && Rt.tail === 2090 && (Math.round(Rt.share * 1000) / 10).toFixed(1) === "88.9", JSON.stringify([Rt.target, Rt.left, Rt.tail, Rt.share]));
-  const noTail = clone(PRt); delete noTail.headline[noTail.headline.length - 1].tail;
-  const Rn = xo.w.CPL_PROGRAM_RECORDS.compute(noTail);
-  check("(C6) a day with no tail keeps the December 9 target: 20,119, with 2,090 left",
-    Rn.target === 20119 && Rn.left === 2090 && Rn.tail === 0, JSON.stringify([Rn.target, Rn.left]));
+  check("(C6) with the Dec 13 switch put back on, the tail leaves the target: 18,029, nothing left",
+    Rt.target === 18029 && Rt.left === 0 && Rt.tail === 2090, JSON.stringify([Rt.target, Rt.left, Rt.tail]));
+  const xs = load("#commons", { [DATA_PATH]: dataWith(COV), [PR_PATH]: PRt });
+  const Rs = xs.w.CPL_PROGRAM_RECORDS.compute(PRt);
+  check("(C6) ⭐ as shipped the target is the offered programs: Active in COCI less the 163 not in catalog, 20,119, with 2,090 left, 89.6% collected",
+    Rs.target === 20119 && Rs.left === 2090 && Rs.tail === 0 && Rs.notInCatalog === 163 && Rs.target + Rs.flagged.not_in_catalog === Rs.active
+    && (Math.round(Rs.share * 1000) / 10).toFixed(1) === "89.6", JSON.stringify([Rs.target, Rs.left, Rs.tail, Rs.share]));
   const src = fs.readFileSync("commons_program_records.js", "utf8") + fs.readFileSync("commons_front.js", "utf8");
-  check("(C6) ⭐ no share is typed in: neither file holds 88.9", !/88\.9/.test(src));
-  const v = xo;
+  check("(C6) ⭐ no share is typed in: neither file holds 88.9 or 89.6", !/88\.9|89\.6/.test(src));
+  const v = xs;
   await v.M.boot(); await settle();
   const pageT = txt(v.d.body);
-  check("(C6) ⭐ the page says the programs are at their target, with the share and the tail",
-    /Programs are at their target: 18,029 of 20,282 Active programs collected \(88\.9%\), complete or with a gap noted; the tail of 2,090 is set aside\./.test(pageT),
-    (pageT.match(/Programs are at their target[^.]*\./) || pageT.match(/Set by program records[^.]*\./) || [""])[0]);
+  check("(C6) ⭐ the page names each bucket: offered programs collected, not in catalog flagged, active in COCI",
+    /Programs: 18,029 of 20,119 offered programs collected \(89\.6%\)\. Not in catalog: 163 flagged\. Active in COCI: 20,282\./.test(pageT),
+    (pageT.match(/Programs: [^.]*\.[^.]*\.[^.]*\./) || [""])[0]);
 
   finish();
 })().catch((e) => { console.error(e); process.exit(1); });

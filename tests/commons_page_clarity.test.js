@@ -75,6 +75,8 @@ function rankOf(li) {
 }
 function inRank(list) {
   return list.every((li, i) => { const b = rankOf(li); if (!(b.score >= 0) || b.band < 0) return false; if (!i) return true;
+    /* Since Dec 16 (Sam's order of operations) the rank orders the rows inside each group of the order (data-order). */
+    if ((list[i - 1].getAttribute("data-order") || "") !== (li.getAttribute("data-order") || "")) return true;
     const a = rankOf(list[i - 1]); return ((b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.score - a.score || a.band - b.band) <= 0; });
 }
 const rankWords = (list) => list.map((li) => { const r = rankOf(li); return (r.pin ? "pin " : "") + r.score + ":" + r.band + ":" + li.getAttribute("data-job"); }).join(" ");
@@ -260,7 +262,7 @@ const etaOf = (y, name) => { const tr = etaLine(y, name), c = tr && tr.querySele
   const phases = plan ? Array.from(plan.querySelectorAll(".cmf-phase")) : [];
   check("(5) ⭐ the Plan card lists Phases 1, 2 and 3", phases.map((p) => txt(p.querySelector("h4"))).join(" | ") === "Phase 1, now | Phase 2, partner data | Phase 3, live connections");
   check("(5) each phase says what it collects, curates and connects, and what is left", phases.every((p) => Array.from(p.querySelectorAll("dt")).map(txt).join(",") === "Collected,Curated,Connected,Left"));
-  check("(5) Phase 1's Left line carries this page's own count of programs left", /^About [\d,]+ Active programs/.test(txt(phases[0].querySelectorAll("dd")[3])));
+  check("(5) Phase 1's Left line carries this page's own count of programs left", /^About [\d,]+ offered programs/.test(txt(phases[0].querySelectorAll("dd")[3])));
 
   // ── (6) ...(more) ──
   check("(6) ⭐ no Counting Method, Calculation Method or More detail control survives", !Array.from(x.d.querySelectorAll(".cmf summary, .cmf button")).some((b) => /Counting Method|Calculation Method|^More detail$/i.test(txt(b))));

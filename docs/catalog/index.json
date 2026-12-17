@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 629,
+   "count": 630,
    "docs": [
     {
      "created": "2026-08-14",
@@ -3856,7 +3856,7 @@
      ],
      "title": "A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main",
      "type": "methodology",
-     "updated": "2026-12-12"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-10-03",
@@ -11838,6 +11838,29 @@
      "updated": "2026-11-27"
     },
     {
+     "created": "2026-12-16",
+     "governs": [
+      "chatbox/sync_chatbox_exhibits.py",
+      "chatbox_exhibits",
+      "map_colleges"
+     ],
+     "path": "docs/kb-notes/reference-exhibit-table-keeps-one-id-per-title.md",
+     "status": "internal",
+     "tags": [
+      "reference",
+      "exhibits",
+      "map",
+      "chatbox-exhibits",
+      "counts",
+      "discrepancy",
+      "funding",
+      "sierra"
+     ],
+     "title": "Our exhibit table keeps one exhibit ID per college and title, and reads the Articulation College column",
+     "type": "reference",
+     "updated": "2026-12-16"
+    },
+    {
      "created": "2026-08-06",
      "governs": [
       "chatbox/supabase_search_exhibits_by_topic_v2.sql",
@@ -12779,7 +12802,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-07-14",
@@ -13940,7 +13963,7 @@
      ],
      "title": "My CPL Stories \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-05",
@@ -14633,7 +14656,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-11-14",
@@ -14859,7 +14882,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 121,
+   "count": 122,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16477,6 +16500,24 @@
      "updated": ""
     },
     {
+     "created": "2026-12-16",
+     "governs": [],
+     "path": "docs/session_821n_2026-12-16.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session-821",
+      "program-requirements-harvest",
+      "commons",
+      "common-subjects-reference",
+      "implementation-funding",
+      "library"
+     ],
+     "title": "Session 821 handoff, S819's part (from SkyYellowlegs, S819, Dec 16, 2026)",
+     "type": null,
+     "updated": "2026-12-16"
+    },
+    {
      "created": "2026-12-13",
      "governs": [],
      "path": "docs/session_803n_2026-12-13.md",
@@ -17171,7 +17212,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-09-08",
@@ -17242,7 +17283,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17303,7 +17344,7 @@
      ],
      "title": "Discipline cross-listing \u2014 nest, alias or carry two homes \u2014 lane state",
      "type": null,
-     "updated": "2026-11-10"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17394,7 +17435,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-10-23",
@@ -17426,7 +17467,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17452,7 +17493,7 @@
      ],
      "title": "MAP Custom Reports (3 new) / ITPI automation \u2014 lane state",
      "type": null,
-     "updated": "2026-11-14"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -17465,7 +17506,7 @@
      ],
      "title": "MAP Users / student contact \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17504,7 +17545,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-12-12",
@@ -17519,7 +17560,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-28",
@@ -17584,7 +17625,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -17726,7 +17767,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -17918,7 +17959,7 @@
      ],
      "title": "Data sources: the register of datasets that could fill a Commons gap",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-08-30",
@@ -18158,7 +18199,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-14"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-10-04",
@@ -18232,7 +18273,7 @@
      ],
      "title": "The industry-credential watch agent",
      "type": null,
-     "updated": "2026-11-15"
+     "updated": "2026-12-16"
     },
     {
      "created": "2026-10-06",
@@ -18289,8 +18330,198 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 768,
+   "count": 782,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 833,
+     "path": "docs/session_833_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-833"
+     ],
+     "title": "Session 833 handoff (from SkyGreenshank, S832, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 832,
+     "path": "docs/session_832_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-832"
+     ],
+     "title": "Session 832 handoff (from SkyDotterel, S831, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 831,
+     "path": "docs/session_831_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-831"
+     ],
+     "title": "Session 831 handoff (from SkyRuff, S830, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 830,
+     "path": "docs/session_830_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-830"
+     ],
+     "title": "Session 830 handoff (from SkyStilt, S829, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 829,
+     "path": "docs/session_829_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-829"
+     ],
+     "title": "Session 829 handoff (from SkyWrybill, S828, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 828,
+     "path": "docs/session_828_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-828"
+     ],
+     "title": "Session 828 handoff (from SkyPlover, S827, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "n": 827,
+     "path": "docs/session_827_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 827 handoff (EMERGENCY checkpoint by SkyGrebe, S826, 2026-12-17)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 826,
+     "path": "docs/session_826_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-826"
+     ],
+     "title": "Session 826 handoff (from SkyAvocet, S825, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "n": 825,
+     "path": "docs/session_825_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 825 handoff (SkyPlover, S824): EMERGENCY checkpoint",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-16",
+     "governs": [],
+     "n": 824,
+     "path": "docs/session_824_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-824"
+     ],
+     "title": "Session 824 handoff (from SkyGodwit, S823, Dec 16, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-16",
+     "governs": [],
+     "n": 823,
+     "path": "docs/session_823_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-823"
+     ],
+     "title": "Session 823 handoff (from SkyDunlin, S822, Dec 16, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-16",
+     "governs": [],
+     "n": 822,
+     "path": "docs/session_822_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-822"
+     ],
+     "title": "Session 822 handoff (from SkyPhalarope, S821, Dec 16, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-16",
+     "governs": [],
+     "n": 821,
+     "path": "docs/session_821_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-821"
+     ],
+     "title": "Session 821 handoff (from SkyAvocet, S820, Dec 16, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 820,
+     "path": "docs/session_820_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-820"
+     ],
+     "title": "Session 820 handoff (from SkyYellowlegs, S819, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-15",
      "governs": [],
@@ -30764,5 +30995,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1702
+ "total": 1718
 }

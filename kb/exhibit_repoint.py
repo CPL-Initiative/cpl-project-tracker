@@ -295,6 +295,34 @@ def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None, no_co
     return [dict(r, _key=key, _grain=grain, _held=held) for r, key, grain, held in decided]
 
 
+def names_of(rec):
+    """Every canonical one unified_titles entry names: its title-grain link and each exhibit-grain link."""
+    rec = rec or {}
+    return {t for t in [rec.get("unified_title")] + list((rec.get("exhibit_unified_titles") or {}).values()) if t}
+
+
+def retire_emptied(ut_before, ut, creds, applied):
+    """Take out of `creds` each canonical this apply emptied, and return {title: {"records", "to"}}.
+
+    Emptied: an entry this apply changed named the title before, and no unified_titles entry names it now. The
+    credential catalog's keys are the reference's titles (tests/credential_catalog_issuer_key_test.py), so a key left
+    behind with no local title turns `main` red and leaves a dead end in the Exhibits review list (the apply of
+    2026-12-15 left five; #4890 retired them by hand). `to` is where the apply sent the title's exhibits, for the
+    retire ledger's line (kb/unclassified_fold/retires.json). A title an exhibit-grain row only partly moved is
+    still named by its entry's title-grain link, so it stays."""
+    was = set()
+    for before in ut_before.values():
+        was |= names_of(before)
+    now = set()
+    for rec in ut.values():
+        now |= names_of(rec)
+    out = {}
+    for title in sorted(t for t in was - now if t in creds):
+        to = sorted({a["to"] for a in applied if a.get("from") == title and a.get("to")})
+        out[title] = {"records": creds.pop(title), "to": to}
+    return out
+
+
 NO_COURSE_HOLD = "no credited course: the canonical title it would create takes no articulation with it"
 
 
@@ -359,6 +387,12 @@ def _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no
             art_issuer = (sorted(recs, key=lambda x: (-(x.get("confidence_issuer") or 0.0),
                                                       x.get("issuing_agency") or ""))[0].get("issuing_agency")
                           if recs else r.get("target_issuer"))
+            # A row marked keep_listing_issuer (the cert-based twin rule, kb/exhibit_blocker_rules.py) moves an
+            # exhibit to a typed twin of the same title: a listing that already names its issuing agency keeps it,
+            # and the target's or the row's issuer fills only a listing that names none (Sam, 2026-12-15, after the
+            # first apply moved two ACE listings and one State Fire Training listing to California Community
+            # Colleges). A graded split, unmarked, still takes the row's issuer for its new key.
+            keep_own = bool(r.get("keep_listing_issuer"))
             if to not in creds:
                 cred_created[to] = None
                 creds[to] = [{"issuing_agency": r.get("target_issuer"), "training_agency": None,
@@ -372,7 +406,7 @@ def _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no
                     continue
                 before = {"unified_title": a.get("unified_title"), "issuing_agency": a.get("issuing_agency")}
                 a["unified_title"] = to
-                if art_issuer:
+                if art_issuer and not (keep_own and a.get("issuing_agency")):
                     a["issuing_agency"] = art_issuer
                 art_changed.append({"course_id": a.get("course_id"), "exhibit_id": e,
                                     "exhibit_title": a.get("exhibit_title"), "before": before,
@@ -383,18 +417,24 @@ def _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no
     # Guard: every articulation this apply did not name is byte-identical.
     changed_idx = {(c["course_id"], c["exhibit_id"], c["exhibit_title"]) for c in art_changed}
     _ = untouched_before
+    cred_retired = retire_emptied(ut_before, ut, creds, applied)
     undo = {
         "_about": "Every value the pair re-point changed, before and after. undo_pairs() reverses it; a value "
-                  "changed since is refused. A title or credential absent before is null.",
+                  "changed since is refused. A title or credential absent before is null. credentials_retired holds "
+                  "each canonical the apply emptied (no local title names it any more), with its records and the "
+                  "titles its exhibits went to; the undo puts it back as a key.",
         "unified_titles": {k: {"before": b, "after": copy.deepcopy(ut.get(k))} for k, b in ut_before.items()},
         "credentials_created": {k: copy.deepcopy(creds[k]) for k in cred_created},
+        "credentials_retired": cred_retired,
         "articulations": art_changed,
     }
     report = {"applied": applied, "held": held,
+              "retired": [{"title": k, "to": v["to"]} for k, v in cred_retired.items()],
               "counts": {"rows": len(rows), "applicable": len(decided), "applied": len(applied), "held": len(held),
                          "by_batch_applied": dict(Counter(a["batch"] for a in applied)),
                          "by_grain": dict(Counter(a["grain"] for a in applied)),
                          "titles_changed": len(ut_before), "credentials_created": len(cred_created),
+                         "credentials_retired": len(cred_retired),
                          "articulations_reissued": len(art_changed),
                          "articulation_pairs_reissued": len({(c["exhibit_id"], c["exhibit_title"]) for c in art_changed}),
                          "articulations_untouched": len(arts) - len(changed_idx)}}
@@ -455,6 +495,16 @@ def undo_pairs(undo, ut, creds, arts, force=False):
     for r in ut.values():
         named.add((r or {}).get("unified_title"))
         named.update(((r or {}).get("exhibit_unified_titles") or {}).values())
+    # A canonical the apply retired goes back as a key once a restored title names it again. One that is a key
+    # already (a rename since made it a title again) is left as it stands and listed.
+    for k, v in (undo.get("credentials_retired") or {}).items():
+        if k in creds:
+            skipped.append(("credentials", k, "retired by the apply and a key again since"))
+        elif k in named:
+            creds[k] = copy.deepcopy(v["records"])
+        else:
+            # Its local title was left whole (changed since), so nothing names it: it stays retired, and is listed.
+            skipped.append(("credentials", k, "retired by the apply; no restored title names it"))
     for k, after in (undo.get("credentials_created") or {}).items():
         if creds.get(k) != after:
             skipped.append(("credentials", k, "changed since the apply"))

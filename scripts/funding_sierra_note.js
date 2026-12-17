@@ -165,8 +165,11 @@ const state = (r) => (r.pending ? "not yet known" : (r.met ? "met" : "not yet me
 // short name the page shows ("Cabrillo"), so cpl-chat finds the section by the
 // name its college lookup resolves (S529; S528's Cabrillo ask found three other
 // colleges). The short name is the page's own key for the row.
-// The funding page's two display names that no short-name record or alias folds.
+// The funding page's two display names that no short-name record or alias folds: the names its rows show
+// since 2026-12-16, and the row keys they showed before.
 const PAGE_ONLY_NAMES = {
+  "North Orange Continuing Ed.": "North Orange Continuing Education",
+  "San Diego Continuing Ed.": "San Diego College of Continuing Education",
   "NOCE": "North Orange Continuing Education",
   "SD Cont. Ed": "San Diego College of Continuing Education"
 };
@@ -325,6 +328,15 @@ if (require.main === module) {
   // --no-public builds offline (the tests); the workflow reads the public rows.
   (argv.includes("--no-public") ? Promise.resolve(null) : fetchPublic()).then((pub) => {
     const note = buildNote(c.cfg, c.savedAt, pub);
+    // The daily check Sam asked for (2026-12-16): a MAP college with a Noncredit CPL Lead or a landing page that
+    // lands on no funding row is named in this run's log as a warning. The note is still written.
+    if (pub && Array.isArray(pub.coord)) {
+      try {
+        const L = require("./funding_map_row_landing.js");
+        const res = L.check(L.boot().CPL_FUNDING_TAB, pub.coord);
+        L.report(res).forEach((l) => console.log((/^NO FUNDING ROW/.test(l) ? "::warning title=MAP college on no funding row::" : "") + l));
+      } catch (e) { console.log("::warning title=MAP row landing check did not run::" + (e && e.message)); }
+    }
     if (outPath) { fs.writeFileSync(outPath, note); console.log("wrote " + outPath + " (" + note.length + " chars)"); }
     else process.stdout.write(note);
   });

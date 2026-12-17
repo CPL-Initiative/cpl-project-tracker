@@ -397,6 +397,7 @@ if os.path.isfile(RECEIPT):
     images = {}
     for college in sorted({r["college"] for r in full}):
         for row in C.load_rows(college)[0]:
+            row = C.before_plo_handover(college, row)   # S819: less a hand-over's added program outcomes
             images[(college, str(row["control_number"]))] = dict(row, checks=B.without_bar(row["checks"]))  # S752
     # Two later plans touch S680's rows, never the same row. S681's named gaps (kb/_program_named_gaps.py) give the
     # five A5 rows a unit-arithmetic score and its note: the load posts that plan's checks. A row S681's units rules
@@ -549,6 +550,7 @@ if os.path.isfile(RECEIPT_681):
     for college in sorted({r["college"] for r in full681}):
         for row in C.load_rows(college)[0]:
             # S752: the load's checks carry the confidence bar; a receipt written before it compares without it.
+            row = C.before_plo_handover(college, row)   # S819: less a hand-over's added program outcomes
             imgs[(college, str(row["control_number"]))] = dict(row, checks=B.without_bar(row["checks"]))
     check(all((imgs.get((r["college"], str(r["control_number"]))) or {}).get("record") == r["after_image"]["record"]
               and imgs[(r["college"], str(r["control_number"]))]["checks"] == r["after_image"]["checks"]

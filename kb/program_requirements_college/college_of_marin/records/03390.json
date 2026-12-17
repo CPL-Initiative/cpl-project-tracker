@@ -1,0 +1,359 @@
+{
+ "college": "College of Marin",
+ "control_number": "03390",
+ "shape": "degree",
+ "title": "Applied Design: Two-dimensional",
+ "award": "A.S. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-applied-design-two-dimensional-occupational-fall-2026-credit-noncredit",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 20,
+   "codes": [
+    "ART103",
+    "ART105",
+    "ART107",
+    "ART111",
+    "ART112",
+    "ART113",
+    "ART130",
+    "ART131",
+    "ART134",
+    "ART135",
+    "ART140",
+    "ART141",
+    "ART144",
+    "ART145",
+    "ART148",
+    "ART152",
+    "ART153",
+    "ARTHC1100",
+    "ARTHC1200",
+    "BUS101"
+   ],
+   "flagged": [
+    "ART103",
+    "ART105",
+    "ART107",
+    "ART111",
+    "ART112",
+    "ART113",
+    "ART130",
+    "ART131",
+    "ART134",
+    "ART135",
+    "ART140",
+    "ART141",
+    "ART144",
+    "ART145",
+    "ART148",
+    "ART152",
+    "ART153",
+    "ARTHC1100",
+    "ARTHC1200",
+    "BUS101"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    73.0,
+    73.0
+   ],
+   "stated": [
+    35.0,
+    35.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 73.0-73.0; the catalog states 35.0-35.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Applied Design: Two-dimensional, Occupational",
+   "measure": "units",
+   "total_units": {
+    "min": 35,
+    "max": 35
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Evaluate and critique art/design/architecture/interior design works in terms of formal design criteria: Elements of design (line, space, shape, value, color, texture), and Principles of design (balance, repetition, variation, emphasis, economy, proportion).",
+    "Critically analyze and discuss diverse historical, and contemporary works of art, architecture and design.",
+    "Create art that engages and builds on historical and contemporary practices, materials, and theories of art.",
+    "Translate conceptual and visual experience into images, objects or architectural/interior designs.",
+    "Present finished artwork for peer, professional and academic review."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "1. Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "ART112",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART113",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART130",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART148",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2. Art History or Business",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ARTHC1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTHC1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3. Two-dimensional Design Emphasis",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "ART131",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART134",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART135",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART140",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART141",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART144",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART145",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART152",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART153",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-applied-design-two-dimensional-occupational-fall-2026-credit-noncredit",
+  "retrieved": "2026-12-14 17:59 PT",
+  "match_confidence": 80,
+  "match_why": "one title contains the other (Applied Design: Two-dimensional vs Applied Design: Two-dimensional, Occupational)",
+  "machine_bar": 20,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "6981e45b0099283df514b72e7c82080308bc9b3ff050b2016fc32750d20d960a",
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "why_below_80": "units check is unequal"
+ }
+}

@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -71,6 +71,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | The course outline of record's MQ discipline | Assessed | Subjects (the CSR and the MQ view), Courses | Keep the field in the SLO pass's reader and file it per course |
 | LACCD's class schedule search (PeopleSoft guest), each subject code beside its printed title at the nine LACCD colleges | Found (Sam, 2026-11-26) | Subjects (local subject titles), Courses | Read each college's subject list from the guest search on the runners; file the titles through `kb/_file_found_subject_titles.py` with the page as the finding |
 | MAP College Contacts report: IT Contact, Lead Manager, Primary Contact Phone, the VRC official from the MAP cohort application (each with its email) | Found (Sam's screenshot, 2026-11-24); the sync reads the report's other 22 fields | Student-contact routing, the CSM Workspace | Add the fields to `CONTACTS_FIELD_MAP` in `map/sync_map_users.py` after a value-signature probe confirms each exact API name (MAP rejects the whole report on an unknown column), with columns on `map_college_contacts`; the Noncredit CPL Lead field follows when ITPI adds it (Sam is asking Pedro) |
+| The MAP website's CPL Success Stories page | Connected, by hand (S822) | My CPL Stories | Kristen loads new stories in the manager first, so the page becomes a check, not a source |
 
 ### CPL-AI, the Foundation and ASCCC's certification recommendations
 Faculty-reviewed credit recommendations for 115 industry certifications, each paired with courses colleges could
@@ -326,3 +327,14 @@ Education are not in the filter). A harvest was deliberately not built: nothing 
 Sam, 2026-11-04 (S573): *"west ed has a whole environmental scan of datasets and connections I need to feed to you."*
 When it arrives, each dataset it names gets its own entry here and walks the four steps; a dataset already listed
 gains what the scan says about it.
+
+### The MAP website's CPL Success Stories page
+Found by SkyDunlin on 2026-12-16 (S822), on Sam's ask: *"we also have some new stories on the map website that aren't in
+the list yet. is there already an easy way to bring those in?"* The page (https://map.rccd.edu/cplstories/, WordPress page
+5693, read through `/wp-json/wp/v2/pages/5693`) keeps its cards (name, college, credits, credit type, path, description,
+quote, photo address) in a `var students` list inside a base64 raw-HTML block. `scripts/stories_from_map_website.js` reads
+it, compares names with `cpl_stories` and prints the missing stories as Draft rows; a session runs the INSERT (receipts
+under `kb/receipts/stories_web/`). The photos sit on staging2.map.rccd.edu, which a cloud session's network does not allow.
+Sam, same message: *"kristen will be managing this page and will begin loading any new stories to the manager before
+anywhere else, so this will be resolved soon"*, so the read is a check for drift, with no schedule. Lane:
+[`my-cpl-stories`](lanes/my-cpl-stories.md).

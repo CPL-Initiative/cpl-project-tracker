@@ -60,7 +60,7 @@ DICT = {
 }
 REG = {
     "schema": 1, "updated": "2026-11-15",
-    "statuses": {"live": "x", "in progress": "x", "proposed": "x", "not started": "x"},
+    "statuses": {"live": "x", "in progress": "x", "proposed": "x", "not started": "x", "not needed": "x"},
     "roles": {"r": "A role"},
     "integrations": [
         {"id": "s", "name": "Statewide", "scope": "statewide", "status": "live", "replaces": "x", "owner": "r",

@@ -15,10 +15,24 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-768 document(s).
+782 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 833 | [Session 833 handoff (from SkyGreenshank, S832, Dec 17, 2026)](../session_833_handoff.md) | 2026-12-17 |
+| 832 | [Session 832 handoff (from SkyDotterel, S831, Dec 17, 2026)](../session_832_handoff.md) | 2026-12-17 |
+| 831 | [Session 831 handoff (from SkyRuff, S830, Dec 17, 2026)](../session_831_handoff.md) | 2026-12-17 |
+| 830 | [Session 830 handoff (from SkyStilt, S829, Dec 17, 2026)](../session_830_handoff.md) | 2026-12-17 |
+| 829 | [Session 829 handoff (from SkyWrybill, S828, Dec 17, 2026)](../session_829_handoff.md) | 2026-12-17 |
+| 828 | [Session 828 handoff (from SkyPlover, S827, Dec 17, 2026)](../session_828_handoff.md) | 2026-12-17 |
+| 827 | [Session 827 handoff (EMERGENCY checkpoint by SkyGrebe, S826, 2026-12-17)](../session_827_handoff.md) |  |
+| 826 | [Session 826 handoff (from SkyAvocet, S825, Dec 17, 2026)](../session_826_handoff.md) | 2026-12-17 |
+| 825 | [Session 825 handoff (SkyPlover, S824): EMERGENCY checkpoint](../session_825_handoff.md) |  |
+| 824 | [Session 824 handoff (from SkyGodwit, S823, Dec 16, 2026)](../session_824_handoff.md) | 2026-12-16 |
+| 823 | [Session 823 handoff (from SkyDunlin, S822, Dec 16, 2026)](../session_823_handoff.md) | 2026-12-16 |
+| 822 | [Session 822 handoff (from SkyPhalarope, S821, Dec 16, 2026)](../session_822_handoff.md) | 2026-12-16 |
+| 821 | [Session 821 handoff (from SkyAvocet, S820, Dec 16, 2026)](../session_821_handoff.md) | 2026-12-16 |
+| 820 | [Session 820 handoff (from SkyYellowlegs, S819, Dec 15, 2026)](../session_820_handoff.md) | 2026-12-15 |
 | 819 | [Session 819 handoff (from SkyLapwing, S818, Dec 15, 2026)](../session_819_handoff.md) | 2026-12-15 |
 | 818 | [Session 818 handoff (from SkyKilldeer, S817, Dec 15, 2026)](../session_818_handoff.md) | 2026-12-15 |
 | 817 | [Session 817 handoff (from SkyDunlin, S816, Dec 15, 2026)](../session_817_handoff.md) | 2026-12-15 |

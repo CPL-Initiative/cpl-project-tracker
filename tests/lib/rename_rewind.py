@@ -64,3 +64,44 @@ def put_back_retired(root, unified_titles_path, articulations_path=None):
         with open(articulations_path, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, indent=2)
             f.write("\n")
+
+
+def undo_pairs_since(root, credentials_path, unified_titles_path, articulations_path):
+    """Undo every applied pair re-point (kb/cred_rename_out/*-pairs*/pair_undo.json, newest first) over copies of the
+    three files, so an older rename's undo finds the values its apply left. A pair re-point moves one exhibit's link
+    to another canonical title and re-issues its listings (2026-12-15: 144 rows, 84 listings), which an older receipt's
+    undo reads as changed since. A canonical title the re-point emptied and S820 retired
+    (kb/credentials_retired.json) goes back as a key first, since the undone link names it again. Returns the values
+    the pair undo left in place. Never used on the repo's files."""
+    import glob
+    import sys
+    sys.path.insert(0, os.path.join(root, "kb"))
+    import exhibit_repoint as xr
+    with open(unified_titles_path, encoding="utf-8") as f:
+        ut = json.load(f)
+    with open(credentials_path, encoding="utf-8") as f:
+        cr = json.load(f)
+    with open(articulations_path, encoding="utf-8") as f:
+        doc = json.load(f)
+    arts = doc.get("articulations") or []
+    with open(os.path.join(root, "kb", "credentials_retired.json"), encoding="utf-8") as f:
+        retired = json.load(f)
+    left = []
+    for folder in sorted(glob.glob(os.path.join(root, "kb", "cred_rename_out", "*-pairs*")), reverse=True):
+        path = os.path.join(folder, "pair_undo.json")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            undo = json.load(f)
+        for ba in (undo.get("unified_titles") or {}).values():
+            before = (ba.get("before") or {}).get("unified_title") if isinstance(ba.get("before"), dict) else ba.get("before")
+            if before and before not in cr and before in retired:
+                cr[before] = retired[before]["records"]
+        ut, cr, arts, skipped = xr.undo_pairs(undo, ut, cr, arts, force=True)
+        left.extend(skipped)
+    doc["articulations"] = arts
+    for path, obj in ((unified_titles_path, ut), (credentials_path, cr), (articulations_path, doc)):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    return left

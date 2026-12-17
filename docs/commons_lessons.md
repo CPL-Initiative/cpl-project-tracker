@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -931,3 +931,59 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   and short ranges, never a whole read (`p-worker-whole-read-of-giant-file-s813`).
 - Noticed, not fixed: a body row shows around the sticky Total row on the Discipline card; `kb/_test_light_theme.py`
   fails 3 checks on main.
+
+## S819 SkyYellowlegs (2026-12-16): credit by scope, a rescore with no card down, and a CI limit that blocks a cleared PR
+
+- **The scope of a person's confirm is the row's own `field` (Sam, 8:59 AM PT).** A confirm of batch 1 writes
+  `discipline`, full credit; a confirm of all cards under a common subject writes `discipline_bulk_confirm`, scored at
+  the partial-credit setting in `kb/status/confidence_settings.json`, as the Nov 24 bulk confirm was. No schema change
+  was needed, and every reader that counts a person's confirm must now read both names (COBIx's note for #4893's
+  apply guard, `kb/_alignment_remint_apply.py` `person_n`).
+- **A rescore is checked by what fell, not only by what rose.** #4920 set `AI_CHECKED_WEIGHT_DEFAULT` to 0.75: cards
+  at 85 or higher went from 4,322 to 9,204 and no card went down. A figure Sam quoted (121 of 145; 5,107) did not
+  reproduce (a worker read 120 and 5,226); the difference is recorded, not explained.
+- **A CI time limit can hold a cleared PR with no failing test.** #4924 carried COBIx's No blockers, but its `fast`
+  job ran into `timeout-minutes` 30 (its jsdom tests take about 23 minutes), so `test` never went green. #4927 raises it
+  to 45; the lasting fix is `scripts/ci_fast_select.py` choosing full mode once a selection is large.
+- **A wide window is its own layout.** The public Library hero (#4926) failed only past the 1320px page, where the left
+  gutter grows: a cap that holds the gutter inside it leaves the caption about 130px at 2,170px. Measure at 901, 1011,
+  1517 and 2170 px before calling a hero fixed.
+- **Match on the id the source system owns, then the name.** The funding rows (#4924) now read MAP's institution id
+  first; the name stays the fallback. A lookup by shown name (Sierra's funding note) still misses the nine colleges
+  with a display alias.
+- Not run in the sandbox: `npm run a11y` for #4920, #4923 and #4926 (the browser closes); the Commons cards behind
+  sign-in were not seen.
+
+## S821 SkyPhalarope (2026-12-16): hunt rows are added or folded, the Priority List takes Sam's order of operations
+
+- **Hunt rows (Sam, 2026-12-16).** COBIx's post-merge reviews found night runs rewriting existing rows in
+  `kb/reference/area_hunt_seeds.json` (#4593, #4645, #4704, #4707, #4709, #4714): most changed `leaves_when`, some
+  `frees`, and #4707 replaced the merritt-columbia rotation row outright, so the record of what each row waited for
+  was lost. #4935 adds `kb/hunt_rows.py` as the one writer (add, add with `--replaces`, fold, correct, recheck, check)
+  and `tests/hunt_rows_no_rewrite_test.py`, which compares the file with `main` and fails on a change to an existing
+  row's `leaves_when`, `frees` or `owner` without a `_row_edits` entry carrying a reason and main's value before.
+  Replaying #4707's and #4593's merges fails it, which is the test of the test. Recheck dates and notes stay free; a
+  removed row is not held (removal is the normal way a row leaves).
+- **Sierra's lab rows (#4930).** A live read showed all ten Sierra records public with their lab subjects, so four
+  hunt rows left; what remains is a wording gap (the "&" pairing reads "or"), kept as its own row rather than fixed
+  blind.
+- **Priority List (in flight).** Sam's rule is that a card ranks below the cards it depends on while their gates are
+  unmet, and hopper items rank last; the gates are data in `kb/reference/commons_card_goals.json`, so the order is
+  computed and a test can check it. A worker builds it on `claude/priority-list-order-actions-s821`; it is not
+  reviewed yet.
+
+## S822 SkyDunlin (2026-12-16): Sam's batch-1 discipline rulings, and counting cards through the overlay
+
+- **Count live cards through the curation overlay.** An id-keyed read of `kb/coci_minted_courses.json` alone misreads
+  which cards are live, because `kb/coci_curation.json` merges and re-homes cards on top of it. The conductor first
+  counted 19 religion cards under Philosophy; the audited count (`kb/row_audit/latest.json`) is 11 (12 with PHIL M1095), since nine religion
+  titles are merged into other cards. Sam's own estimate was about 22. Read the auditor's view, or the overlay, before a
+  count reaches Sam.
+- **A second subject needs no schema.** Sam asked for a light secondary tag; the existing `cross_listed_disciplines`
+  field already carries it into the daily fold (`xdisc`), and a cross-list never re-mints. 41 INSERT-only rows under
+  one cohort, so their undo is one delete (receipt PR #4945).
+- **A held card stays held.** PHIL M1095 already carries a July bot row setting Religious Studies as its common
+  subject, so making Philosophy primary took a guarded UPDATE with its before-value on the receipt, not an insert; the
+  class ruling did not cover rewriting an earlier row, so Sam named the card himself and the conductor ran it.
+- **Priority List (#4937, merged).** Reviewed and marked ready: the gates are computed from `commons_card_goals.json`, and
+  both collection gates count hand grabs (the Programs gate's reading decided by the session).

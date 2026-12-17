@@ -130,7 +130,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "PLO 1 – Create meaningful learning experiences based subject matter.",
+    "PLO 2 –Demonstrate effective verbal, nonverbal, written, technological, and media communication skills through the exchange of ideas and information with instructors, peers, and others.",
+    "PLO 3 - Engage in self-reflection and use this knowledge to analyze past experiences and develop plans for improvement.",
+    "PLO 4 – Demonstrate skills required in the field of education including: maintaining accurate records (such as attendance, lesson completion, and progress), use of questioning and discussion techniques to support learning, observation and performance of common educational practices in classroom settings (such as lecture, grading, class management, instructional demonstration).",
+    "PLO 5 – Model cordial and cooperative relationships with others that contribute positively to supporting a diversity of learning styles and activities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -327,5 +333,71 @@
    "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
   }
  ],
- "read_run": "39100858309"
+ "read_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Elementary Teacher Education for Transfer: Associate in Arts",
+   "award_heading_in_catalog": "Elementary Teacher Education for Transfer: Associate in Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 20,
+   "docx_paragraph_index": 6265,
+   "text_file_line": 3283,
+   "block_lead_in": "Students are awarded an Associate in Arts in Elementary Teacher Education transfer pattern after demonstrating a level of mastery appropriate to the associate in art level in each of the defined goal areas and successful completion of general education requirements."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "PLO 1 – Create meaningful learning experiences based subject matter.",
+    "text_file_lines": [
+     3286
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "PLO 2 –Demonstrate effective verbal, nonverbal, written, technological, and media communication skills through the exchange of ideas and information with instructors, peers, and others.",
+    "text_file_lines": [
+     3287
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "PLO 3 - Engage in self-reflection and use this knowledge to analyze past experiences and develop plans for improvement.",
+    "text_file_lines": [
+     3288
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "PLO 4 – Demonstrate skills required in the field of education including: maintaining accurate records (such as attendance, lesson completion, and progress), use of questioning and discussion techniques to support learning, observation and performance of common educational practices in classroom settings (such as lecture, grading, class management, instructional demonstration).",
+    "text_file_lines": [
+     3289
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "PLO 5 – Model cordial and cooperative relationships with others that contribute positively to supporting a diversity of learning styles and activities.",
+    "text_file_lines": [
+     3290
+    ]
+   }
+  ]
+ }
 }

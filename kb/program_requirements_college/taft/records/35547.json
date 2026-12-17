@@ -140,7 +140,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and explain the definitive characteristics of living organisms in a clear and concise manner.",
+    "Demonstrate an understanding of evolution and its relationship to the unity and diversity of living organisms.",
+    "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critical analyzing experimental data, and formulating conclusions based on the experimental data.",
+    "Find, select, and evaluate various types of scientific information including research articles, mass media sources, and web information,",
+    "Demonstrate the safe and correct operating procedures in the use and treatment of common lab equipment and materials."
+   ],
    "careers": []
   },
   "blocks": [
@@ -252,5 +258,72 @@
    "words": "Completion of the California General Education Transfer Curriculum (Cal-GETC) is required (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Completion of this pattern satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T))"
   }
  ],
- "read_run": "39100858309"
+ "read_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Biology for Transfer: Associate in Science",
+   "award_heading_in_catalog": "Biology for Transfer: Associate in Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 6,
+   "docx_paragraph_index": 4601,
+   "text_file_line": 2638,
+   "block_lead_in": "The Associate in Science in Biology degree for Transfer (AS-T) provides a clear and \tdirect route for students to seamlessly transfer as a junior to a Biology program at a \tCSU."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and explain the definitive characteristics of living organisms in a clear and concise manner.",
+    "text_file_lines": [
+     2641
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of evolution and its relationship to the unity and diversity of living organisms.",
+    "text_file_lines": [
+     2642
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critical analyzing experimental data, and formulating conclusions based on the experimental data.",
+    "text_file_lines": [
+     2643,
+     2644
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Find, select, and evaluate various types of scientific information including research articles, mass media sources, and web information,",
+    "text_file_lines": [
+     2645
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the safe and correct operating procedures in the use and treatment of common lab equipment and materials.",
+    "text_file_lines": [
+     2646
+    ]
+   }
+  ]
+ }
 }

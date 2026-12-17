@@ -1,0 +1,25 @@
+{
+ "what": "Three cpl_memory rows filed by S829 (SkyStilt), the 07:12Z firing of 2026-12-17, INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-17T07:31Z",
+ "by": "S829 (SkyStilt)",
+ "rows": [
+  {
+   "slug": "f-census-follow-up-widest-index-next-course-same-host-s829",
+   "id": "fe7151aa-1ebc-4612-9bf1-fb018767d7d2",
+   "kind": "fact"
+  },
+  {
+   "slug": "f-4925-fails-on-its-own-unlisted-test-s829",
+   "id": "112dc5a0-7c42-4c17-b4a0-7af30ab89863",
+   "kind": "fact"
+  },
+  {
+   "slug": "m-credential-watch-dec17-oracle-three-s829",
+   "id": "50847929-6c47-418e-a550-73287e8372e3",
+   "kind": "milestone"
+  }
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the three slugs and ids above (2026-12-17T07:31Z)",
+ "rollback": "delete from cpl_memory where id in ('fe7151aa-1ebc-4612-9bf1-fb018767d7d2','112dc5a0-7c42-4c17-b4a0-7af30ab89863','50847929-6c47-418e-a550-73287e8372e3');"
+}

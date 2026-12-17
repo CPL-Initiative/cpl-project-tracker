@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T00:08:34Z",
+ "generated_at": "2026-12-16T03:08:46Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -164,9 +164,9 @@
    ],
    "id": "da7c1bbc297b",
    "issuer": "California Community Colleges",
-   "proposed_exists": true,
+   "proposed_exists": false,
    "proposed_locals": 0,
-   "proposed_issuer": "California Community Colleges",
+   "proposed_issuer": "",
    "current_locals": 1,
    "moves_all": true
   },
@@ -218,9 +218,9 @@
    ],
    "id": "282fc5ca51c3",
    "issuer": "California Community Colleges",
-   "proposed_exists": true,
+   "proposed_exists": false,
    "proposed_locals": 0,
-   "proposed_issuer": "California Community Colleges",
+   "proposed_issuer": "",
    "current_locals": 1,
    "moves_all": true
   },
@@ -489,9 +489,9 @@
    ],
    "id": "39437e4339e7",
    "issuer": "California Community Colleges",
-   "proposed_exists": true,
+   "proposed_exists": false,
    "proposed_locals": 0,
-   "proposed_issuer": "California Community Colleges",
+   "proposed_issuer": "",
    "current_locals": 1,
    "moves_all": true
   },
@@ -625,9 +625,9 @@
    ],
    "id": "179f42abf3d4",
    "issuer": "California Community Colleges",
-   "proposed_exists": true,
+   "proposed_exists": false,
    "proposed_locals": 0,
-   "proposed_issuer": "California Community Colleges",
+   "proposed_issuer": "",
    "current_locals": 1,
    "moves_all": true
   },
@@ -1084,9 +1084,9 @@
    ],
    "id": "4cb0099f0257",
    "issuer": "California Community Colleges",
-   "proposed_exists": true,
+   "proposed_exists": false,
    "proposed_locals": 0,
-   "proposed_issuer": "California Community Colleges",
+   "proposed_issuer": "",
    "current_locals": 1,
    "moves_all": true
   },

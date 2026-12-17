@@ -1,0 +1,2641 @@
+{
+ "session": "S819",
+ "college": "Taft College",
+ "table": "public.program_requirement_records",
+ "migration": "kb/migrations/2026-12-16_s819_taft_plo_handover.sql",
+ "rollback": "kb/migrations/2026-12-16_s819_taft_plo_handover_rollback.sql",
+ "batch": "taft_plo_handover_20261216",
+ "flag": "source_handover_taft_catalog_2026_27",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'taft_plo_handover_20261216'",
+ "source": {
+  "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+  "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+  "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+  "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+  "branch": "cobix/handoff-20261215-commons-cards",
+  "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+  "handover": "kb/program_requirements_handover/taft_2026-27/",
+  "by": "COBIx's Programs bot (cobi-cto)",
+  "filed_by": "S819 (SkyYellowlegs's worker)"
+ },
+ "counts": {
+  "programs": 56,
+  "outcomes_added": 234,
+  "appended_to_existing_rows": 50,
+  "inserted_outcomes_only_rows": 6,
+  "own_block": {
+   "programs": 45,
+   "outcomes_added": 183,
+   "existing": 42,
+   "outcomes_only": 3
+  },
+  "section_level_ruling_2026_12_15": {
+   "programs": 11,
+   "outcomes_added": 51,
+   "existing": 8,
+   "outcomes_only": 3
+  },
+  "outcomes_already_held_and_kept": 2,
+  "skipped": {
+   "already_held": {
+    "programs": 4,
+    "outcomes": 12
+   },
+   "local_only_certificates": {
+    "blocks": 2,
+    "outcomes": 6
+   },
+   "modern_policing_46515": {
+    "programs": 1,
+    "outcomes_in_handover": 0
+   }
+  }
+ },
+ "rules": {
+  "blocks": 51,
+  "blocks_whose_lead_in_names_a_major_or_degree": 29,
+  "of_those_kept_to_their_one_program": 25,
+  "of_those_shared_under_the_dec_15_ruling": {
+   "2": [
+    "20602",
+    "30284"
+   ],
+   "18": [
+    "15508",
+    "15509",
+    "19514",
+    "30281",
+    "30282",
+    "30283"
+   ],
+   "36": [
+    "18009"
+   ],
+   "51": [
+    "36460",
+    "36461"
+   ]
+  },
+  "blocks_shared_by_inference": 0,
+  "section_level_certificates": 11,
+  "skipped_program_46515_rows_in_handover": 0
+ },
+ "section_ruling": "Sam, 2026-12-15, 4:19 PM PT: the outcomes block before a degree also counts for the certificates in the same section (Administrative Services, Early Care, Management, Welding)",
+ "skipped": [
+  {
+   "block": 12,
+   "control_number": "36178",
+   "catalog_award_heading": "Court Reporting: Certificate of Achievement",
+   "outcomes": 4,
+   "action": "keep_existing_same",
+   "why": "the record already holds these outcomes"
+  },
+  {
+   "block": 13,
+   "control_number": "40806",
+   "catalog_award_heading": "Dental Hygiene:  Associate of Science",
+   "outcomes": 6,
+   "action": "keep_existing_wording_differs",
+   "why": "the record already holds these outcomes, from a second printing in its own award section; the committed text stays"
+  },
+  {
+   "block": 27,
+   "control_number": null,
+   "catalog_award_heading": "Advanced Information Technology and Management: Certificate (Locally Approved Certificate)",
+   "outcomes": 3,
+   "action": "block_no_active_coci_program",
+   "why": "a locally approved certificate with no Active state program (local only)"
+  },
+  {
+   "block": 34,
+   "control_number": "30014",
+   "catalog_award_heading": "Liberal Arts Area of Emphasis: Math and Science: Associate of Arts",
+   "outcomes": 1,
+   "action": "keep_existing_same",
+   "why": "the record already holds these outcomes"
+  },
+  {
+   "block": 35,
+   "control_number": "30016",
+   "catalog_award_heading": "Liberal Arts Area of Emphasis: Natural Science-Physical Science: Associate of Arts",
+   "outcomes": 1,
+   "action": "keep_existing_same",
+   "why": "the record already holds these outcomes"
+  },
+  {
+   "block": 37,
+   "control_number": null,
+   "catalog_award_heading": "Management - Customer Service: Certificate (Locally Approved Certificate)",
+   "outcomes": 3,
+   "action": "block_no_active_coci_program",
+   "why": "a locally approved certificate with no Active state program (local only)"
+  },
+  {
+   "control_number": "46515",
+   "outcomes": 0,
+   "action": "skip_named_by_sam",
+   "why": "Associate of Science in Modern Policing: not in the handed file; the online catalog prints 4 outcomes under the older title Criminal Justice Administration, a different source and a different title (Sam, 2026-12-16: skip)"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "02091",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 5,
+   "text_file_line": 2615,
+   "docx_paragraph_index": 4563,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Employ evidence-based reasoning when analyzing information in the completion of non-computational life science problems.",
+     "text_file_lines": [
+      2616
+     ]
+    }
+   ],
+   "outcomes_after": 1
+  },
+  {
+   "control_number": "02092",
+   "title": "General Business",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 24,
+   "text_file_line": 3463,
+   "docx_paragraph_index": 6701,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply legal and ethical constraints of management to specific business situations.",
+     "text_file_lines": [
+      3465
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Integrate contemporary business practices and technologies to make effective decisions across many business scenarios.",
+     "text_file_lines": [
+      3466
+     ]
+    }
+   ],
+   "outcomes_after": 2
+  },
+  {
+   "control_number": "02094",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 7,
+   "text_file_line": 2680,
+   "docx_paragraph_index": 4666,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing their course of study will be able to demonstrate a fundamental understanding of sociocultural, legal, and ethical situations to recommend practical alternatives.",
+     "text_file_lines": [
+      2682
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students completing their course of study will be able to utilize current technology to analyze, prepare, and present information both orally and in writing.",
+     "text_file_lines": [
+      2683
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students completing their course of study will be able to use theory and applied methods to problem-solve in diverse business situations and as a foundation for advanced study.",
+     "text_file_lines": [
+      2684
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "02099",
+   "title": "Physical Education",
+   "award": "A.A. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 88,
+   "block": 44,
+   "text_file_line": 4256,
+   "docx_paragraph_index": 9365,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the skills necessary to participate, perform, and progress in a variety of sport and/or exercise classes.",
+     "text_file_lines": [
+      4258
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and explain the rules, concepts and vocabulary used in the Physical Education curriculum.",
+     "text_file_lines": [
+      4259
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply the cognitive and/or movement experiences from the Physical Education curriculum in order to participate in lifelong fitness.",
+     "text_file_lines": [
+      4260
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "02107",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 3,
+   "text_file_line": 2525,
+   "docx_paragraph_index": 4425,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create art in various media using the resources of production.",
+     "text_file_lines": [
+      2527
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand, evaluate, and utilize the elements of art and principles of design.",
+     "text_file_lines": [
+      2528
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the history of the development of styles and media.",
+     "text_file_lines": [
+      2529
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the practices of safety procedures.",
+     "text_file_lines": [
+      2530
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Critique and objectively evaluate their work and the work of their peers.",
+     "text_file_lines": [
+      2531
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "02112",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 38,
+   "text_file_line": 4031,
+   "docx_paragraph_index": 8877,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare and contrast various mathematical models and then apply the appropriate model to real world problems",
+     "text_file_lines": [
+      4033
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe, compare and contrast various mathematical functions used in everyday language.",
+     "text_file_lines": [
+      4034
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and utilize appropriate mathematical operations in the simplification of expressions and solutions of equations.",
+     "text_file_lines": [
+      4035
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "02113",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 45,
+   "text_file_line": 4291,
+   "docx_paragraph_index": 9562,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the safe and correct operating procedures in the use and treatment of common laboratory equipment and materials.",
+     "text_file_lines": [
+      4293
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critically analyzing experimental data, and formulating conclusions based on the experimental data.",
+     "text_file_lines": [
+      4294
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency in physical science computations.",
+     "text_file_lines": [
+      4295
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ evidence based reasoning when analyzing information in the completion of non-computational physical science problems.",
+     "text_file_lines": [
+      4296
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "02115",
+   "title": "Early Care, Education & Family Studies",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 90,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "10426",
+   "title": "Administrative Services",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 92,
+   "block": 2,
+   "text_file_line": 2469,
+   "docx_paragraph_index": 4258,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+     "text_file_lines": [
+      2471
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+     "text_file_lines": [
+      2472
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations.",
+     "text_file_lines": [
+      2473
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "15508",
+   "title": "Early Intervention Assistant II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "15509",
+   "title": "Early Intervention Assistant I",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "16725",
+   "title": "Occupational Safety and Health",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 90,
+   "block": 42,
+   "text_file_line": 4144,
+   "docx_paragraph_index": 9088,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of federal and state standards Occupational Safety and Health Administration (OSHA) in general industries.",
+     "text_file_lines": [
+      4146
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply integrated technical knowledge resulting in functional application of health and safety processed.",
+     "text_file_lines": [
+      4147
+     ]
+    }
+   ],
+   "outcomes_after": 2
+  },
+  {
+   "control_number": "17861",
+   "title": "Direct Support Education",
+   "award": "A.S. Degree",
+   "write": "insert",
+   "application": "own_block",
+   "confidence": 92,
+   "block": 15,
+   "text_file_line": 3019,
+   "docx_paragraph_index": 5482,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+     "text_file_lines": [
+      3021
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+     "text_file_lines": [
+      3022
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+     "text_file_lines": [
+      3023
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand how to support people effectively and safely when managing their medications.",
+     "text_file_lines": [
+      3024
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+     "text_file_lines": [
+      3025
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively.",
+     "text_file_lines": [
+      3026
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "18009",
+   "title": "Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 36,
+   "text_file_line": 3977,
+   "docx_paragraph_index": 8673,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Synthesize business and personal growth skills into strategies useful in public and private sectors.",
+     "text_file_lines": [
+      3979
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize specific business concepts to work effectively in personal and business environments.",
+     "text_file_lines": [
+      3980
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exhibit a high standard of professional practice by demonstrating ethical and social responsibility in a multi-cultural team oriented rapidly changing environment.",
+     "text_file_lines": [
+      3981
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "19514",
+   "title": "Early Care, Education & Family Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "19722",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 92,
+   "block": 51,
+   "text_file_line": 4606,
+   "docx_paragraph_index": 10447,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proper safety practices when working in a welding environment.",
+     "text_file_lines": [
+      4608
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate technical welding skills and knowledge sufficient to meet industry standards and perform various welding projects.",
+     "text_file_lines": [
+      4609
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply various hand, measuring, and layout tools to weld projects.",
+     "text_file_lines": [
+      4610
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply skills in reading and applied mathematics as related to welding.",
+     "text_file_lines": [
+      4611
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate work attributes that contribute to personal success and contribute to the goals of an organization for which one is or will be employed.",
+     "text_file_lines": [
+      4612
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Pass industry code testing certifications required for employment based upon area of interest.",
+     "text_file_lines": [
+      4613
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "19723",
+   "title": "Management",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 92,
+   "block": 36,
+   "text_file_line": 3977,
+   "docx_paragraph_index": 8673,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Synthesize business and personal growth skills into strategies useful in public and private sectors.",
+     "text_file_lines": [
+      3979
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize specific business concepts to work effectively in personal and business environments.",
+     "text_file_lines": [
+      3980
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exhibit a high standard of professional practice by demonstrating ethical and social responsibility in a multi-cultural team oriented rapidly changing environment.",
+     "text_file_lines": [
+      3981
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "20602",
+   "title": "Administrative Services",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 2,
+   "text_file_line": 2469,
+   "docx_paragraph_index": 4258,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+     "text_file_lines": [
+      2471
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+     "text_file_lines": [
+      2472
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations.",
+     "text_file_lines": [
+      2473
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "30010",
+   "title": "Liberal Arts Arts and Humanities",
+   "award": "A.A. Degree",
+   "write": "insert",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 32,
+   "text_file_line": 3798,
+   "docx_paragraph_index": 7858,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Cross-correlate cultural, historical, or biographical motifs, ideas, objects, or issues for similarity or distinction.",
+     "text_file_lines": [
+      3800
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze subject-specific ideas, objects issues, or motifs.",
+     "text_file_lines": [
+      3801
+     ]
+    }
+   ],
+   "outcomes_after": 2
+  },
+  {
+   "control_number": "30012",
+   "title": "Liberal Arts: Communication",
+   "award": "A.A. Degree",
+   "write": "insert",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 33,
+   "text_file_line": 3854,
+   "docx_paragraph_index": 8142,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare and present clear presentations.",
+     "text_file_lines": [
+      3856
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate, organize, and present information",
+     "text_file_lines": [
+      3857
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use cultural contexts to create appropriate presentations",
+     "text_file_lines": [
+      3858
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create evidence-based arguments",
+     "text_file_lines": [
+      3859
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "30281",
+   "title": "Master Teacher in Early Care Education & Family Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "insert",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 80,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "30282",
+   "title": "Associate Teacher in Early Care, Education, and Family Studies",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
+   "write": "insert",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 80,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "30283",
+   "title": "Teacher in Early Care, Education, and Family Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "write": "insert",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 80,
+   "block": 18,
+   "text_file_line": 3125,
+   "docx_paragraph_index": 5671,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3127
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3128
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3129
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3130
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3131
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "30284",
+   "title": "Administrative Services II",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 2,
+   "text_file_line": 2469,
+   "docx_paragraph_index": 4258,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing their course of study will be able to design and complete professional documents to support communication across the business environment.",
+     "text_file_lines": [
+      2471
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students completing their course of study will be able to effectively perform routine, clerical, administrative, and business functions.",
+     "text_file_lines": [
+      2472
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students completing their course of study will exhibit appropriate dress, professional attitude and customer relations.",
+     "text_file_lines": [
+      2473
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "31290",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 4,
+   "text_file_line": 2563,
+   "docx_paragraph_index": 4493,
+   "outcomes_before": [
+    "Apply art history terminology in the analysis and evaluation of works of art and architecture through written tests, presentations, and oral discussions, the intersection of form, content, and patronage in the formation of visual culture.",
+    "Develop critical interdisciplinary thinking, both in oral and written form, through comparative analysis and development of visual acuity."
+   ],
+   "added": [
+    {
+     "seq": 3,
+     "text": "Discern and appreciate the wide range of ethnically, culturally, and socially diverse art forms, representations, and practices.",
+     "text_file_lines": [
+      2567
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify the interrelationship of form and content in the artworks and architectural monuments of Europe, Asia, Africa, and the Americas.",
+     "text_file_lines": [
+      2568
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Locate works of art and architecture within diverse historical, political, religious and philosophical contexts.",
+     "text_file_lines": [
+      2569
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "31443",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 17,
+   "text_file_line": 3086,
+   "docx_paragraph_index": 5609,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+     "text_file_lines": [
+      3088
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+     "text_file_lines": [
+      3089
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+     "text_file_lines": [
+      3090
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+     "text_file_lines": [
+      3091
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+     "text_file_lines": [
+      3092
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "31460",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 49,
+   "text_file_line": 4530,
+   "docx_paragraph_index": 9969,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create art that engages and builds on historical and contemporary practices, theories, and materials.",
+     "text_file_lines": [
+      4532
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically analyze and assess diverse historical and contemporary works of art, architecture, and design.",
+     "text_file_lines": [
+      4533
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and critique their own artwork and receive criticism from others.",
+     "text_file_lines": [
+      4534
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Express artistic concepts and intents in written and oral formats.",
+     "text_file_lines": [
+      4535
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Present finished artwork for peer and academic review.",
+     "text_file_lines": [
+      4536
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Translate concepts and visual experience into images or tactile forms.",
+     "text_file_lines": [
+      4537
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "32259",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 23,
+   "text_file_line": 3413,
+   "docx_paragraph_index": 6599,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Write clear and coherent compositions",
+     "text_file_lines": [
+      3414
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create evidence-based arguments",
+     "text_file_lines": [
+      3415
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate expository and literary texts",
+     "text_file_lines": [
+      3416
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Support original interpretation of literary texts",
+     "text_file_lines": [
+      3417
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze forms of literary texts",
+     "text_file_lines": [
+      3418
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Use cultural contexts to comprehend texts",
+     "text_file_lines": [
+      3419
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "32456",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 1,
+   "text_file_line": 2427,
+   "docx_paragraph_index": 4167,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a criminal justice career.",
+     "text_file_lines": [
+      2429
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal law, policing, corrections, investigations, and the roles, responsibilities, and limitations of the criminal justice system.",
+     "text_file_lines": [
+      2430
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+     "text_file_lines": [
+      2431
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Civic Engagement - Cooperate with professionals in the criminal justice system, recognize the roles and responsibilities of members of the criminal justice system, and apply an understanding of industry best practices and the personal commitment required for public service.",
+     "text_file_lines": [
+      2432
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "35547",
+   "title": "AS-T in Biology",
+   "award": "A.S. T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 6,
+   "text_file_line": 2638,
+   "docx_paragraph_index": 4601,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and explain the definitive characteristics of living organisms in a clear and concise manner.",
+     "text_file_lines": [
+      2641
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of evolution and its relationship to the unity and diversity of living organisms.",
+     "text_file_lines": [
+      2642
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ the scientific method by proposing hypotheses based on observations, testing the hypotheses, critical analyzing experimental data, and formulating conclusions based on the experimental data.",
+     "text_file_lines": [
+      2643,
+      2644
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Find, select, and evaluate various types of scientific information including research articles, mass media sources, and web information,",
+     "text_file_lines": [
+      2645
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the safe and correct operating procedures in the use and treatment of common lab equipment and materials.",
+     "text_file_lines": [
+      2646
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "36460",
+   "title": "Pipe Code Welding",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 51,
+   "text_file_line": 4606,
+   "docx_paragraph_index": 10447,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proper safety practices when working in a welding environment.",
+     "text_file_lines": [
+      4608
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate technical welding skills and knowledge sufficient to meet industry standards and perform various welding projects.",
+     "text_file_lines": [
+      4609
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply various hand, measuring, and layout tools to weld projects.",
+     "text_file_lines": [
+      4610
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply skills in reading and applied mathematics as related to welding.",
+     "text_file_lines": [
+      4611
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate work attributes that contribute to personal success and contribute to the goals of an organization for which one is or will be employed.",
+     "text_file_lines": [
+      4612
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Pass industry code testing certifications required for employment based upon area of interest.",
+     "text_file_lines": [
+      4613
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "36461",
+   "title": "Structural Code Welding",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "write": "append",
+   "application": "section_level_ruling_2026_12_15",
+   "confidence": 85,
+   "block": 51,
+   "text_file_line": 4606,
+   "docx_paragraph_index": 10447,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proper safety practices when working in a welding environment.",
+     "text_file_lines": [
+      4608
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate technical welding skills and knowledge sufficient to meet industry standards and perform various welding projects.",
+     "text_file_lines": [
+      4609
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply various hand, measuring, and layout tools to weld projects.",
+     "text_file_lines": [
+      4610
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply skills in reading and applied mathematics as related to welding.",
+     "text_file_lines": [
+      4611
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate work attributes that contribute to personal success and contribute to the goals of an organization for which one is or will be employed.",
+     "text_file_lines": [
+      4612
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Pass industry code testing certifications required for employment based upon area of interest.",
+     "text_file_lines": [
+      4613
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "36763",
+   "title": "AA-T Spanish",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 48,
+   "text_file_line": 4481,
+   "docx_paragraph_index": 9900,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "PLO 1 - Create and give a clear presentation in Spanish.",
+     "text_file_lines": [
+      4483
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "PLO 2 - Speak with others in Spanish at the ACTFL Intermediate Level.",
+     "text_file_lines": [
+      4484
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "PLO 3 - Create compositions in Spanish at the ACTFL Intermediate Level.",
+     "text_file_lines": [
+      4485
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "PLO 4 - Create and give a presentation about the different music types and foods from Spanish speaking countries.",
+     "text_file_lines": [
+      4486
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "PSLO 5 Be able to summarize the main historical events that shaped Latin American culture and civilization from the precolonial period to the present time.",
+     "text_file_lines": [
+      4487
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "36928",
+   "title": "Energy Technology",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 21,
+   "text_file_line": 3332,
+   "docx_paragraph_index": 6374,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and take immediate action to communicate with competent authority any major problems or safety-related issues in an energy-related operation or facility through a variety of methods and communication venues.",
+     "text_file_lines": [
+      3334
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Solve problems as an individual or as part of a team, and take corrective action in an energy-related operation or facility, using their skills in data analysis, reading gauges, and/or observing various other plant performance indicators.",
+     "text_file_lines": [
+      3335
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Take part in and/or manage teams that can analyze plant performance, externalities that can affect plant performance, and environmental issues, in order to implement proper procedures that will improve upon the capability of an energy-related operation or facility.",
+     "text_file_lines": [
+      3336
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Clearly demonstrate understanding of regulations and laws governing an energy-related operation or facility, and also apply ethical and other industry-wide acceptable standards that will accentuate professional behaviors.",
+     "text_file_lines": [
+      3337
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Show through a variety of methods their understanding of scientific, technological, engineering, and mathematical competencies required to safely and efficiently perform assigned requirements in an energy-related operation or facility.",
+     "text_file_lines": [
+      3338
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "37366",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 19,
+   "text_file_line": 3229,
+   "docx_paragraph_index": 6177,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the nature and function of the labor market system.",
+     "text_file_lines": [
+      3230
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess the efficiency in the provision of goods and services",
+     "text_file_lines": [
+      3231
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the operation of economic institutions",
+     "text_file_lines": [
+      3232
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply quantitative methods of analysis",
+     "text_file_lines": [
+      3233
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply economic therapy to real life situations",
+     "text_file_lines": [
+      3234
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "40076",
+   "title": "Disability Services",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 85,
+   "block": 16,
+   "text_file_line": 3054,
+   "docx_paragraph_index": 5553,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to use critical thinking and analysis to solve problems when working with individuals with disabilities (K- Knowledge)",
+     "text_file_lines": [
+      3056
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to demonstrate cultural competencies and safe practices.  (S- Skills)",
+     "text_file_lines": [
+      3057
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to apply and reflect on their ethics and professional practices in various settings when working with individuals with disabilities. (A-Affective)",
+     "text_file_lines": [
+      3058
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "40272",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 20,
+   "text_file_line": 3283,
+   "docx_paragraph_index": 6265,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "PLO 1 – Create meaningful learning experiences based subject matter.",
+     "text_file_lines": [
+      3286
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "PLO 2 –Demonstrate effective verbal, nonverbal, written, technological, and media communication skills through the exchange of ideas and information with instructors, peers, and others.",
+     "text_file_lines": [
+      3287
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "PLO 3 - Engage in self-reflection and use this knowledge to analyze past experiences and develop plans for improvement.",
+     "text_file_lines": [
+      3288
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "PLO 4 – Demonstrate skills required in the field of education including: maintaining accurate records (such as attendance, lesson completion, and progress), use of questioning and discussion techniques to support learning, observation and performance of common educational practices in classroom settings (such as lecture, grading, class management, instructional demonstration).",
+     "text_file_lines": [
+      3289
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "PLO 5 – Model cordial and cooperative relationships with others that contribute positively to supporting a diversity of learning styles and activities.",
+     "text_file_lines": [
+      3290
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "41722",
+   "title": "Industrial Electronics",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 26,
+   "text_file_line": 3548,
+   "docx_paragraph_index": 6936,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "First and foremost, have a comprehensive understanding of electrical hazards when working on energized systems.",
+     "text_file_lines": [
+      3550
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the working relationship between electrical and control systems and their interactions. This will result in problem solving ability for errors in electrical systems.",
+     "text_file_lines": [
+      3551
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Learn to work with others on project teams that plan and execute the development and operation of electronic control systems.",
+     "text_file_lines": [
+      3552
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate a basic understanding of regulations and laws governing an electronic work conducted and apply ethical and other industry-wide acceptable standards that will accentuate professional behaviors.",
+     "text_file_lines": [
+      3553
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand the potential application of electronic and automation to improve and enhance processes used throughout civilization.",
+     "text_file_lines": [
+      3554
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "41771",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 8,
+   "text_file_line": 2714,
+   "docx_paragraph_index": 4736,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing their course of study will be able to use theory and applied methods to problem-solve in diverse business situations and as a foundation for advanced study.",
+     "text_file_lines": [
+      2717
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students completing their course of study will be able to utilize current technology to analyze, prepare, and present information both orally and in writing.",
+     "text_file_lines": [
+      2719
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students completing their course of study will be able to demonstrate a fundamental understanding of socio-cultural, legal, and ethical situations to recommend practical alternatives.",
+     "text_file_lines": [
+      2721
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "43025",
+   "title": "Law, Public Policy and Society",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 31,
+   "text_file_line": 3730,
+   "docx_paragraph_index": 7631,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Law, Public Policy, and Society AA-T Program #1 - Ethics and Professionalism - Distinguish between ethical behavior and professional standards that influence personal decisions and promote honesty, integrity, concepts of social justice, and the influence of leadership in a legal or public policy/service career.",
+     "text_file_lines": [
+      3732
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Law, Public Policy, and Society AA-T Program #2 - Discipline Specific Content - Demonstrate and evaluate discipline specific knowledge including differentiating between diverse course content including criminal and civil law, police power, policy development, and the roles, responsibilities, and limitations of the legal or public policy/service professional.",
+     "text_file_lines": [
+      3733
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Law, Public Policy, and Society AA-T Program #3 - Communications and Technology - Employ the use of technology to access, organize, and communicate information and distinguish valid sources, data, and evidence in the social sciences. Demonstrate the ability to communicate effectively according to industry standards.",
+     "text_file_lines": [
+      3734
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Law, Public Policy, and Society AA-T Program #4 - Civic Engagement - Cooperate with professionals in the criminal justice, federal, state, and local government systems, recognize the adapting roles and responsibilities of members of the public policy/service system, and apply an understanding of industry best practices and the personal commitment required for public service.",
+     "text_file_lines": [
+      3735
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "43511",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 22,
+   "text_file_line": 3379,
+   "docx_paragraph_index": 6508,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Student demonstration of critical thinking, creativity, and problem-solving skills as individuals and as teams.",
+     "text_file_lines": [
+      3380
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proper application of foundational engineering, math and science skills while solving current industry problems.",
+     "text_file_lines": [
+      3381
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Make effective career choices in the engineering field.",
+     "text_file_lines": [
+      3382
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "43601",
+   "title": "Dental Hygiene Administration: Bachelor’s of Science",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 14,
+   "text_file_line": 2974,
+   "docx_paragraph_index": 5406,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Legal and Ethical Principles. Graduates will integrate personal and professional ethics with legal aspects governing the research and practice of the dental hygiene profession.",
+     "text_file_lines": [
+      2978
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Community Awareness. Graduates will evaluate local public oral health needs and design services to address identified needs.",
+     "text_file_lines": [
+      2979
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Life Long Learning. Graduates will value life-long learning of experience, skills, and knowledge of current trends in and emerging techniques and approaches within the dental field by creating a professional growth plan.",
+     "text_file_lines": [
+      2980
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critical Thinking. Graduates will construct, analyze and select problem-solving strategies related to research methods, adult learning, business, and administration of patient care through various career options.",
+     "text_file_lines": [
+      2981
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "44006",
+   "title": "Associate in Arts in Kinesiology: Sport Management",
+   "award": "A.A. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 29,
+   "text_file_line": 3641,
+   "docx_paragraph_index": 7242,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop adequate knowledge, competencies, and communication skills needed to be successful sport management professionals in a variety of settings.",
+     "text_file_lines": [
+      3642
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the appropriate motivational skills, leadership skills, and fundamental business principles for producing a sporting event including skills in management, finance, economics, and marketing.",
+     "text_file_lines": [
+      3643
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the role of sports in society within sociological, economic, and political contexts.",
+     "text_file_lines": [
+      3644
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate the social and ethical responsibilities within the sport industry.",
+     "text_file_lines": [
+      3645
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "44343",
+   "title": "Associate in Arts in Kinesiology",
+   "award": "A.A. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 28,
+   "text_file_line": 3609,
+   "docx_paragraph_index": 7048,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a solid knowledge base of the concepts of Kinesiology, which is the study of function and performance of the human body.",
+     "text_file_lines": [
+      3610
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explore various academic and career opportunities available with a degree in Kinesiology.",
+     "text_file_lines": [
+      3611
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Respect and use critical and creative thinking, in the analysis and approach of Health and Kinesiology.",
+     "text_file_lines": [
+      3612
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand and apply the fundamental concepts of basic movement of Kinesiology and are able to utilize those concepts in everyday life, both personally and professionally.",
+     "text_file_lines": [
+      3613
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Act and think ethically and reflect other values that are the underpinnings of Health and Kinesiology as a discipline.",
+     "text_file_lines": [
+      3614
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "44521",
+   "title": "Court Reporting",
+   "award": "A.S. Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 11,
+   "text_file_line": 2839,
+   "docx_paragraph_index": 4969,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Effectively perform routine court reporting duties",
+     "text_file_lines": [
+      2841
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Pass the California Court Reporters Board Examination for Licensure",
+     "text_file_lines": [
+      2842
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply appropriate ethical behavior in the profession",
+     "text_file_lines": [
+      2843
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Exhibit professional qualities and attitude",
+     "text_file_lines": [
+      2844
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "44582",
+   "title": "Paramedic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 43,
+   "text_file_line": 4185,
+   "docx_paragraph_index": 9234,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to the role of an entry level paramedic. Assessment: Written exams, verbal reports",
+     "text_file_lines": [
+      4186
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate technical proficiency in all skills necessary to fulfill the role of the entry level paramedic. Assessment: Skill competency demonstrations, successful completion of field internship",
+     "text_file_lines": [
+      4187
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate personal behaviors consistent with professional and employer expectations for the entry level paramedic. Assessment: Effective assessment tool, successful completion of field internship",
+     "text_file_lines": [
+      4188
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "44611",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 9,
+   "text_file_line": 2759,
+   "docx_paragraph_index": 4817,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare and present clear presentations.",
+     "text_file_lines": [
+      2760
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate, organize and present information.",
+     "text_file_lines": [
+      2761
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use cultural contexts to create appropriate presentations.",
+     "text_file_lines": [
+      2762
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create evidence-based arguments.",
+     "text_file_lines": [
+      2763
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "44612",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 25,
+   "text_file_line": 3506,
+   "docx_paragraph_index": 6828,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates of the history program should demonstrate critical thought regarding the nature of historical interpretation, the variety of historical sources, and the structure of historical argument and be able to apply that understanding to answering historical questions.",
+     "text_file_lines": [
+      3508
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Graduates of the history programs should be able to interpret primary and secondary sources and compose an argument which explains their historical significance in western, non-western, and ancient societies regarding the following: race, class, gender, and ethnicity; technological and scientific developments; political trends; attitudes, conflicts, and events; and social and cultural developments.",
+     "text_file_lines": [
+      3509
+     ]
+    }
+   ],
+   "outcomes_after": 2
+  },
+  {
+   "control_number": "44615",
+   "title": "Administrative Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 40,
+   "text_file_line": 4105,
+   "docx_paragraph_index": 8984,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Research online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant.",
+     "text_file_lines": [
+      4106
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform Administrative Medical Assisting procedures competently, such as OSHA standards, electronic technologies, and medical records.",
+     "text_file_lines": [
+      4107
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Achieve entry level Medical Assisting competencies, such as verbal communication, clerical skills, patient contact, basic banking procedures, and medical insurance to satisfy industry needs.",
+     "text_file_lines": [
+      4108
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Identify Apply State of California regulations that govern the healthcare industry for Medical Assistants.",
+     "text_file_lines": [
+      4109
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Exhibit depth and breadth of knowledge of concepts and principles of medical assisting.",
+     "text_file_lines": [
+      4110
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "44621",
+   "title": "Clinical Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 41,
+   "text_file_line": 4122,
+   "docx_paragraph_index": 9034,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Research online and traditional reference materials effectively to stay informed about emerging trends and breakthroughs in healthcare issues related to the medical assistant's role in healthcare. Analyze emerging trends and breakthroughs regarding healthcare issues related to the role of a medical assistant.",
+     "text_file_lines": [
+      4123
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform Medical Assisting procedures competently, such as OSHA standards, electronic technologies, and medical records.",
+     "text_file_lines": [
+      4124
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Achieve entry level Medical Assisting competencies, such as verbal communication, medical and surgical aseptic, and physical assessments which satisfy industry needs.",
+     "text_file_lines": [
+      4125
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply State of California regulations that govern the healthcare industry for Medical Assistants.",
+     "text_file_lines": [
+      4126
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Exhibit depth and breadth of knowledge of concepts and principles of clinical medical assisting.",
+     "text_file_lines": [
+      4127
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "44656",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 10,
+   "text_file_line": 2803,
+   "docx_paragraph_index": 4897,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate critical thinking, creativity and problem-solving skills as individuals and as teams.",
+     "text_file_lines": [
+      2805
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply foundational computer programming, math and science skills while solving current industry problems.",
+     "text_file_lines": [
+      2806
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Make effective career choices in the computer programming field.",
+     "text_file_lines": [
+      2807
+     ]
+    }
+   ],
+   "outcomes_after": 3
+  },
+  {
+   "control_number": "44749",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 47,
+   "text_file_line": 4427,
+   "docx_paragraph_index": 9820,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Accessing, reviewing, and analyzing current sociological literature.",
+     "text_file_lines": [
+      4429
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Diversity of research methodologies.",
+     "text_file_lines": [
+      4430
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Diversity of social life, inequality, social conflict, and relations of power.",
+     "text_file_lines": [
+      4431
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Integrating life goals and professional and career interests with a sociological perspective.",
+     "text_file_lines": [
+      4432
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Theoretical perspectives that inform sociological analysis.",
+     "text_file_lines": [
+      4433
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Major substantive areas of sociological analysis.",
+     "text_file_lines": [
+      4434
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "45145",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 30,
+   "text_file_line": 3677,
+   "docx_paragraph_index": 7461,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Construct a solid knowledge base of the concepts of Kinesiology, which is the study of physical activity through performance, scholarly analysis, and professional practice.",
+     "text_file_lines": [
+      3679
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare and contrast the historical, ethical and philosophical concepts as related to the Health and Kinesiology fields.",
+     "text_file_lines": [
+      3680
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Using critical and creative thinking, formulate an analysis in the application of Health and Kinesiology.",
+     "text_file_lines": [
+      3681
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate the fundamental concepts of basic movement of Kinesiology and are able to utilize those concepts in everyday life, both personally and professionally.",
+     "text_file_lines": [
+      3682
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Graduates act and think ethically and reflect other values that are the underpinnings of Health and Kinesiology as a discipline.",
+     "text_file_lines": [
+      3683
+     ]
+    }
+   ],
+   "outcomes_after": 5
+  },
+  {
+   "control_number": "45358",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 92,
+   "block": 50,
+   "text_file_line": 4574,
+   "docx_paragraph_index": 10055,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an ability to think logically and critically in solving problems; explain conclusions; and evaluate, support, or critique the thinking of others through effective oral and written communication skills.",
+     "text_file_lines": [
+      4576
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the abilities to reason quantitatively, practice computational skills, and explain and apply mathematical or quantitative reasoning concepts to solve problems.",
+     "text_file_lines": [
+      4577
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate a better understanding of the interrelationship between the self and the creative arts and of the humanities in a variety of cultures.",
+     "text_file_lines": [
+      4578
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Solve problems and issues from respective disciplinary perspectives and will examine issues in their contemporary as well as historical settings and in a variety of cultural contexts; and explore the principles, methodologies, value systems and ethics employed in social scientific inquiry.",
+     "text_file_lines": [
+      4579
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze of scientific theories, concepts, and data about both living and non-living systems; to achieve an understanding and appreciation of scientific principles and the scientific method, as well as the potential limits of scientific endeavors and the value systems and ethics associated with human inquiry.",
+     "text_file_lines": [
+      4580
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Articulate concepts and theory regarding the intersection of race and racism as they relate to class, gender, sexuality, religion, national origin, immigration, ability, language from marginalized communities to include the cultures, traditions and contributions of these groups in a multicultural environment.",
+     "text_file_lines": [
+      4581
+     ]
+    }
+   ],
+   "outcomes_after": 6
+  },
+  {
+   "control_number": "45767",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 39,
+   "text_file_line": 4067,
+   "docx_paragraph_index": 8925,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare and contrast various mathematical models and then apply the appropriate model to real world problems",
+     "text_file_lines": [
+      4069
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe, compare and contrast various mathematical functions used in everyday language",
+     "text_file_lines": [
+      4070
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and utilize appropriate mathematical operations in the simplification of expressions and solutions of equations",
+     "text_file_lines": [
+      4071
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Enter a Mathematics baccalaureate degree program at a CSU with possible concentrations in Applied Mathematics, Economics, Statistics, Teaching Mathematics, and Theoretical Mathematics.",
+     "text_file_lines": [
+      4072
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  },
+  {
+   "control_number": "45903",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "write": "append",
+   "application": "own_block",
+   "confidence": 95,
+   "block": 46,
+   "text_file_line": 4371,
+   "docx_paragraph_index": 9726,
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Knowledge base in Psychology",
+     "text_file_lines": [
+      4373
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Scientific Inquiry and Critical Thinking",
+     "text_file_lines": [
+      4374
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Ethical and Social Responsibility in a Diverse World.",
+     "text_file_lines": [
+      4375
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communication",
+     "text_file_lines": [
+      4376
+     ]
+    }
+   ],
+   "outcomes_after": 4
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-16_s819_taft_plo_handover_rollback.sql through kb/migrations/.apply: one statement that restores the 50 appended rows' outcomes and removes the 6 outcomes-only rows, every one found by checks->'plo_handover'->>'batch' = 'taft_plo_handover_20261216'.",
+ "live_select": "select count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) filter (where control_number = '31290') as art_history_31290 from public.program_requirement_records where college = 'Taft College' and checks->'plo_handover'->>'batch' = 'taft_plo_handover_20261216';",
+ "live_select_expected": {
+  "rows": 56,
+  "with_outcomes": 56,
+  "outcomes": 236,
+  "art_history_31290": 5
+ },
+ "live_select_result": {
+  "rows": 56,
+  "with_outcomes": 56,
+  "outcomes": 236,
+  "art_history_31290": 5,
+  "read_at": "2026-12-16T04:44Z",
+  "apply_run": 49719904128
+ },
+ "live_select_note": "Run after the load (supabase-migrate.yml run 49719904128, success): the row matches live_select_expected."
+}

@@ -75,15 +75,6 @@
    "slugs": "clovis_community"
   },
   {
-   "path": "kb/course_outcomes/trial_48545354818/read.json",
-   "at": "2026-12-10T12:32:16Z",
-   "wanted": 428,
-   "slice": 5,
-   "trial": true,
-   "branch": "claude/slo-clovis_community",
-   "slugs": "clovis_community"
-  },
-  {
    "path": "kb/course_outcomes/trial_48627858195/read.json",
    "at": "2026-12-10T19:28:39Z",
    "wanted": 406,

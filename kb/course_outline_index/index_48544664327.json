@@ -1,0 +1,5695 @@
+{
+ "run": "48544664327",
+ "at": "2026-12-10T12:24:09Z",
+ "url": "https://clovis.curriqunet.com/",
+ "search": {
+  "url": "https://clovis.curriqunet.com/",
+  "status": 200,
+  "title": "Dashboard",
+  "outline_links": [
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/137?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/437?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/488?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/38?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1035?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1036?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/39?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/489?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/635?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1357?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1038?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/490?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/36?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/37?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/491?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1041?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/634?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/637?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/640?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/647?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1039?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/633?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/728?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/734?entityType=Course&reportId=362",
+   "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/735?entityType=Course&reportId=362"
+  ],
+  "total_rows": 1189,
+  "rows_read": 1189,
+  "search_pages": 6,
+  "page_size": 200
+ },
+ "loads": 1,
+ "status_keep": "Active",
+ "client": null,
+ "rows_seen": {
+  "status_titles": {
+   "Historical": 646,
+   "Active": 543
+  },
+  "client_labels": {
+   "Clovis": 1189
+  },
+  "client_status": {
+   "Clovis | Historical": 646,
+   "Clovis | Active": 543
+  },
+  "row_fields": [
+   "872-81",
+   "873-1088",
+   "888-86",
+   "Active",
+   "AllowNonAdminReactivation",
+   "AllowReactivation",
+   "BaseId",
+   "CanOriginate",
+   "ClientAllowMultipleApproved",
+   "ClientEntitySubTypeId",
+   "ClientEntityTypeId",
+   "ClientId",
+   "ClientTitle",
+   "CloneSourceImplementDate",
+   "Code",
+   "CourseId",
+   "CourseNumber",
+   "CreatedOn",
+   "CrossListingNonSource",
+   "Editable",
+   "EntityId",
+   "EntityTypeId",
+   "FamilyHeadByStatusEntityId",
+   "FamilyHeadIsDeactivation",
+   "FormUrl",
+   "HasApprovedInFamily",
+   "HasDeactivateProposalTypes",
+   "HasDraftInFamily",
+   "HasModifyProposalTypes",
+   "HasReviewInFamily",
+   "HeadOfFamily",
+   "ImplementDate",
+   "IsCoContributor",
+   "IsOriginator",
+   "LastModified",
+   "LastUpdated",
+   "LaunchDate",
+   "MetaReports",
+   "MetaTemplateId",
+   "MetaTemplateTypeId",
+   "PTAllowMultipleApproved",
+   "ProcessActionTypeId",
+   "ProposalId",
+   "ProposalTitle",
+   "ProposalType-1",
+   "ProposalTypeId",
+   "ProposalTypeTitle",
+   "PublicEntityTitle",
+   "RowNumber",
+   "StatusAliasId",
+   "StatusBaseId",
+   "StatusTitle",
+   "SubjectCode",
+   "Title",
+   "TotalRows",
+   "status-1"
+  ],
+  "code_from_field": [],
+  "shared_code_fields": []
+ },
+ "report_form": "DynamicReports/AllFieldsReportByEntity/{course_id}?entityType=Course&reportId={report_id}",
+ "report_form_from": "the page's own outline links",
+ "report_title": "outline",
+ "report_ids": null,
+ "report_titles": [
+  {
+   "id": 4,
+   "title": "All Fields",
+   "rows": 1189,
+   "comparison": false,
+   "read": false
+  },
+  {
+   "id": 362,
+   "title": "Course Outline",
+   "rows": 1189,
+   "comparison": false,
+   "read": true
+  },
+  {
+   "id": 487,
+   "title": "Distance Education Report",
+   "rows": 1189,
+   "comparison": false,
+   "read": false
+  },
+  {
+   "id": 409,
+   "title": "Impact",
+   "rows": 1189,
+   "comparison": false,
+   "read": false
+  },
+  {
+   "id": 488,
+   "title": "Abridged Comparison",
+   "rows": 632,
+   "comparison": true,
+   "read": false
+  },
+  {
+   "id": 43,
+   "title": "Comparison",
+   "rows": 632,
+   "comparison": true,
+   "read": false
+  }
+ ],
+ "sample_row": {
+  "CourseId": 137,
+  "SubjectCode": null,
+  "CourseNumber": "1",
+  "StatusTitle": "Active",
+  "ProposalTypeTitle": "New Course",
+  "MetaReports": [
+   {
+    "Id": 4,
+    "Title": "All Fields",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 1,
+    "MetaTemplateTypeId": 1,
+    "SortOrder": 4,
+    "ClientId": 1,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/137?entityType=Course&amp;reportId=4\" target=\"_blank\">All Fields</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":false}",
+    "ParsedAttributes": [
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 362,
+    "Title": "Course Outline",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 1,
+    "MetaTemplateTypeId": 1,
+    "SortOrder": 4,
+    "ClientId": 1,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/137?entityType=Course&amp;reportId=362\" target=\"_blank\">Course Outline</a>",
+    "IsPublicReport": true,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":true,\"reportTemplateId\":29}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 487,
+    "Title": "Distance Education Report",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 1,
+    "MetaTemplateTypeId": 1,
+    "SortOrder": 4,
+    "ClientId": 1,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/137?entityType=Course&amp;reportId=487\" target=\"_blank\">Distance Education Report</a>",
+    "IsPublicReport": true,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":true,\"reportTemplateId\":35}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   },
+   {
+    "Id": 409,
+    "Title": "Impact",
+    "MetaReportTypeId": 4,
+    "ProcessActionTypeId": 1,
+    "MetaTemplateTypeId": 1,
+    "SortOrder": 4,
+    "ClientId": 1,
+    "OutputFormatId": 5,
+    "Url": "<a class=\"dropdown-item\" data-output-format=\"HTML\" href=\"/DynamicReports/AllFieldsReportByEntity/137?entityType=Course&amp;reportId=409\" target=\"_blank\">Impact</a>",
+    "IsPublicReport": false,
+    "Heading": null,
+    "Subheading": null,
+    "ReportAttributes": "{\"isPublicReport\":false,\"reportTemplateId\":20}",
+    "ParsedAttributes": [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ]
+   }
+  ]
+ },
+ "active_codes": 539,
+ "active_with_report": 539,
+ "wanted_union": 456,
+ "wanted_with_outline": 428,
+ "coverage": {
+  "clovis_community": {
+   "courses": 456,
+   "with_outline": 428
+  }
+ },
+ "missing": [
+  "ANTH C1000",
+  "ANTHRO 1",
+  "ANTHRO 13",
+  "ANTHRO 1L",
+  "ANTHRO 2",
+  "ART 26",
+  "ART 41",
+  "BA 19V",
+  "BIOL 10",
+  "BIOL 10L",
+  "BIOL 3",
+  "COMM 2",
+  "CSCI 25",
+  "ECE 2",
+  "HIST C1002",
+  "HIST C1002H",
+  "IS 19V",
+  "IS 61",
+  "MATH 5A",
+  "MATH 5B",
+  "MECH 19V",
+  "PHYSICS 2A",
+  "PHYSICS 2B",
+  "PSY C1000H",
+  "PYSC 42",
+  "SOC 1A",
+  "SOC 1B",
+  "STAT 7"
+ ],
+ "index": {
+  "ACCTG 4A": [
+   {
+    "course_id": 1035,
+    "title": "Financial Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1035?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 4B": [
+   {
+    "course_id": 1036,
+    "title": "Managerial Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1036?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 10": [
+   {
+    "course_id": 635,
+    "title": "Introduction to Accounting Cycle Fundamentals",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/635?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 19": [
+   {
+    "course_id": 1357,
+    "title": "Work Experience Education, Accounting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1357?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 31": [
+   {
+    "course_id": 1038,
+    "title": "Computerized Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1038?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 40": [
+   {
+    "course_id": 1041,
+    "title": "Applied Accounting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1041?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 53": [
+   {
+    "course_id": 634,
+    "title": "Tax Accounting - Individual",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/634?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 62": [
+   {
+    "course_id": 637,
+    "title": "Tax Accounting - Business Entities",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/637?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 63": [
+   {
+    "course_id": 640,
+    "title": "Enrolled Agent Prep Course",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/640?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 81": [
+   {
+    "course_id": 1039,
+    "title": "Small Business Accounting ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1039?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ACCTG 146": [
+   {
+    "course_id": 633,
+    "title": "Income Tax - A Short Course",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/633?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 50": [
+   {
+    "course_id": 728,
+    "title": "Agriculture Technical Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/728?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 50A": [
+   {
+    "course_id": 734,
+    "title": "Agriculture Technical Literacy - Digital Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/734?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 50B": [
+   {
+    "course_id": 735,
+    "title": "Agriculture Technical Literacy - Applied Technical Reading",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/735?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 50C": [
+   {
+    "course_id": 736,
+    "title": "Agriculture Technical Literacy - Applied Technical Writing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/736?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 51": [
+   {
+    "course_id": 729,
+    "title": "Agricultural Systems",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/729?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 51A": [
+   {
+    "course_id": 737,
+    "title": "Agricultural Systems - General Agriculture Systems Fundamentals",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/737?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 51B": [
+   {
+    "course_id": 738,
+    "title": "Agricultural Systems - Animal Production Systems",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/738?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 51C": [
+   {
+    "course_id": 739,
+    "title": "Agricultural Systems - Crop Production Systems",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/739?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 52": [
+   {
+    "course_id": 731,
+    "title": "Agricultural Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/731?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 52A": [
+   {
+    "course_id": 740,
+    "title": "Agricultural Safety - Basic Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/740?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 52B": [
+   {
+    "course_id": 743,
+    "title": "Agricultural Safety - Tool Operation",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/743?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 52C": [
+   {
+    "course_id": 744,
+    "title": "Agricultural Safety - Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/744?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 53": [
+   {
+    "course_id": 732,
+    "title": "Equipment Operation, Configuration & Troubleshooting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/732?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 53A": [
+   {
+    "course_id": 745,
+    "title": "Basic Equipment Operation",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/745?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 53B": [
+   {
+    "course_id": 746,
+    "title": "Basic Equipment Configuration",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/746?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 53C": [
+   {
+    "course_id": 747,
+    "title": "Basic Equipment Troubleshooting",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/747?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 54": [
+   {
+    "course_id": 733,
+    "title": "Workplace Effectiveness",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/733?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 54A": [
+   {
+    "course_id": 748,
+    "title": "Workplace Effectiveness - Industry Communication",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/748?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 54B": [
+   {
+    "course_id": 749,
+    "title": "Workplace Effectiveness - Employability Skills",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/749?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 350": [
+   {
+    "course_id": 1417,
+    "title": "Agriculture Technical Literacy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1417?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 351": [
+   {
+    "course_id": 1418,
+    "title": "Agricultural Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1418?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 352": [
+   {
+    "course_id": 1419,
+    "title": "Agricultural Safety",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1419?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 353": [
+   {
+    "course_id": 1420,
+    "title": "Equipment Operation, Configuration & Troubleshooting ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1420?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "AG 354": [
+   {
+    "course_id": 1421,
+    "title": "Workplace Effectiveness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1421?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ANTH 2": [
+   {
+    "course_id": 1023,
+    "title": "Cultural Anthropology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1023?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ANTH 3": [
+   {
+    "course_id": 1043,
+    "title": "Introduction to Archaeology and Prehistory",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1043?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ANTH 4": [
+   {
+    "course_id": 1024,
+    "title": "Introduction to Archaeology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1024?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ANTH 13": [
+   {
+    "course_id": 1044,
+    "title": "Anthropology of Magic, Witchcraft and Religion",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1044?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ANTH C1001": [
+   {
+    "course_id": 1374,
+    "title": "Introduction to Biological Anthropology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1374?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ANTH C1001L": [
+   {
+    "course_id": 1390,
+    "title": "Biological Anthropology Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1390?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 2": [
+   {
+    "course_id": 1246,
+    "title": "Mechanical Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1246?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 3": [
+   {
+    "course_id": 1247,
+    "title": "Electricity and Electronics (AC & DC)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1247?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 3B": [
+   {
+    "course_id": 363,
+    "title": "Electricity and Electronics - AC",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/363?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 4": [
+   {
+    "course_id": 1252,
+    "title": "Electric Motors - Controls",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1252?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 5": [
+   {
+    "course_id": 1253,
+    "title": "Programmable Logic Controllers (PLCs)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1253?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 19": [
+   {
+    "course_id": 754,
+    "title": "Work Experience Education, Mechatronics/Industrial Automation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/754?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 23": [
+   {
+    "course_id": 1254,
+    "title": "Instrumentation and Process Control",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1254?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 35": [
+   {
+    "course_id": 1256,
+    "title": "Industrial Communications Networks",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1256?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 45": [
+   {
+    "course_id": 1257,
+    "title": "Industrial Automation Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1257?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 51": [
+   {
+    "course_id": 627,
+    "title": "Introduction to Industrial Robotics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/627?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARM 52": [
+   {
+    "course_id": 812,
+    "title": "Industrial Robotics Systems",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/812?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 2": [
+   {
+    "course_id": 1294,
+    "title": "Art Appreciation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1294?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 3": [
+   {
+    "course_id": 1292,
+    "title": "Two-Dimensional Design",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1292?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 4": [
+   {
+    "course_id": 1287,
+    "title": "Three-Dimensional Design",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1287?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 7": [
+   {
+    "course_id": 1288,
+    "title": "Beginning Drawing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1288?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 8": [
+   {
+    "course_id": 1308,
+    "title": "Beginning Figure Drawing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1308?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 9": [
+   {
+    "course_id": 1306,
+    "title": "Beginning Painting: Oil and Acrylic",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1306?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 10": [
+   {
+    "course_id": 1290,
+    "title": "Beginning Ceramics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1290?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 11": [
+   {
+    "course_id": 1291,
+    "title": "Beginning Sculpture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1291?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 13": [
+   {
+    "course_id": 1293,
+    "title": "Beginning Watercolor Painting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1293?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 17": [
+   {
+    "course_id": 1305,
+    "title": "Intermediate Drawing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1305?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 18": [
+   {
+    "course_id": 922,
+    "title": "Intermediate Figure Drawing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/922?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 19": [
+   {
+    "course_id": 1307,
+    "title": "Intermediate Painting: Oil/Acrylic",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1307?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 20": [
+   {
+    "course_id": 1311,
+    "title": "Intermediate Ceramics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1311?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 21": [
+   {
+    "course_id": 1312,
+    "title": "Intermediate Sculpture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1312?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 23": [
+   {
+    "course_id": 1298,
+    "title": "Intermediate Watercolor Painting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1298?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 30A": [
+   {
+    "course_id": 1318,
+    "title": "Illustrator: Beginning Computer Drawing and Design",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1318?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 30B": [
+   {
+    "course_id": 1321,
+    "title": "Illustrator: Intermediate Computer Drawing and Design",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1321?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 37A": [
+   {
+    "course_id": 1322,
+    "title": "Photoshop: Digital Visual Art",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1322?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 37B": [
+   {
+    "course_id": 1323,
+    "title": "Photoshop: Intermediate Digital Visual Art",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1323?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 41A": [
+   {
+    "course_id": 1324,
+    "title": "Computerized Multimedia",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1324?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 41B": [
+   {
+    "course_id": 1325,
+    "title": "Intermediate Digital Multimedia",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1325?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 42A": [
+   {
+    "course_id": 1326,
+    "title": "Computer Animation/3D",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1326?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 42B": [
+   {
+    "course_id": 1327,
+    "title": "Intermediate 3D Animation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1327?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 43": [
+   {
+    "course_id": 1313,
+    "title": "Independent Projects Studio",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1313?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 44": [
+   {
+    "course_id": 1328,
+    "title": "Digital Video Editing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1328?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 53": [
+   {
+    "course_id": 1297,
+    "title": "Color Theory",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1297?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ART 54": [
+   {
+    "course_id": 1329,
+    "title": "Introduction to Graphic Design",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1329?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARTH 26": [
+   {
+    "course_id": 1295,
+    "title": "Arts of Africa, Oceania, Indigenous North America",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1295?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARTH C1100": [
+   {
+    "course_id": 1340,
+    "title": "Survey of Art from Prehistory to the Medieval Era",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1340?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARTH C1200": [
+   {
+    "course_id": 1341,
+    "title": "Survey of Art from the Renaissance to Contemporary",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1341?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ARTH C1200H": [
+   {
+    "course_id": 1342,
+    "title": "Survey of Art from the Renaissance to Contemporary - Honors",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1342?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ASL 1": [
+   {
+    "course_id": 898,
+    "title": "Beginning American Sign Language",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/898?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ASL 2": [
+   {
+    "course_id": 899,
+    "title": "High-Beginning American Sign Language",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/899?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ASL 3": [
+   {
+    "course_id": 900,
+    "title": "Intermediate American Sign Language",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/900?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ASL 4": [
+   {
+    "course_id": 895,
+    "title": "High-Intermediate American Sign Language",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/895?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ASL 5": [
+   {
+    "course_id": 896,
+    "title": "Deaf Culture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/896?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ASL 6": [
+   {
+    "course_id": 897,
+    "title": "Structure of American Sign Language",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/897?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 5": [
+   {
+    "course_id": 781,
+    "title": "Business Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/781?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 10": [
+   {
+    "course_id": 782,
+    "title": "Introduction to Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/782?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 12": [
+   {
+    "course_id": 1524,
+    "title": "Introduction to Hospitality",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1524?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 15": [
+   {
+    "course_id": 1456,
+    "title": "Introduction to Management",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1456?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 18": [
+   {
+    "course_id": 1525,
+    "title": "Business Law and the Legal Environment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1525?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 19": [
+   {
+    "course_id": 1526,
+    "title": "Work Experience Education, Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1526?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 23": [
+   {
+    "course_id": 1097,
+    "title": "Elementary Statistics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1097?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 27": [
+   {
+    "course_id": 1528,
+    "title": "Students in Free Enterprise SIFE/CEO",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1528?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 30": [
+   {
+    "course_id": 1529,
+    "title": "Personal Finance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1529?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 33": [
+   {
+    "course_id": 1530,
+    "title": "Human Relations in Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1530?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 38": [
+   {
+    "course_id": 1531,
+    "title": "Operation of the Small Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1531?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 39": [
+   {
+    "course_id": 815,
+    "title": "Finite Mathematics for Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/815?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 47": [
+   {
+    "course_id": 1533,
+    "title": "Careers in Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1533?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 52": [
+   {
+    "course_id": 1534,
+    "title": "Introduction to Entrepreneurship",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1534?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 357": [
+   {
+    "course_id": 831,
+    "title": "Writing a Job-Winning Resume",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/831?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 358": [
+   {
+    "course_id": 832,
+    "title": "Writing a Job-Winning Cover Leter",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/832?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 359": [
+   {
+    "course_id": 833,
+    "title": "Succeeding At Job Interviews",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/833?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 360": [
+   {
+    "course_id": 834,
+    "title": "Deciding Your Career Path",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/834?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 361": [
+   {
+    "course_id": 835,
+    "title": "Identifying Your Career Path",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/835?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 362": [
+   {
+    "course_id": 836,
+    "title": "Developing Your Career Path",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/836?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 363": [
+   {
+    "course_id": 837,
+    "title": "Developing a Professional Prescence",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/837?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 364": [
+   {
+    "course_id": 838,
+    "title": "Employing Effective Written Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/838?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BA 365": [
+   {
+    "course_id": 839,
+    "title": "Public Speaking for Success",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/839?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 2": [
+   {
+    "course_id": 1304,
+    "title": "Environmental Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1304?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 5": [
+   {
+    "course_id": 1227,
+    "title": "Human Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1227?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 7": [
+   {
+    "course_id": 977,
+    "title": "Field Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/977?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 11A": [
+   {
+    "course_id": 1231,
+    "title": "Biology for Science Majors I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1231?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 11B": [
+   {
+    "course_id": 1232,
+    "title": "Biology for Science Majors II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1232?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 12": [
+   {
+    "course_id": 1233,
+    "title": "Research in Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1233?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 13": [
+   {
+    "course_id": 1234,
+    "title": "Environmental Science Lecture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1234?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 13L": [
+   {
+    "course_id": 1235,
+    "title": "Environmental Science Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1235?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 17": [
+   {
+    "course_id": 935,
+    "title": "Wildlife and Plant Conservation Field Methods",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/935?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 20": [
+   {
+    "course_id": 87,
+    "title": "Human Anatomy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/87?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 22": [
+   {
+    "course_id": 1154,
+    "title": "Human Physiology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1154?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 25": [
+   {
+    "course_id": 89,
+    "title": "Introduction to Anatomy and Physiology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/89?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 31": [
+   {
+    "course_id": 1224,
+    "title": "Microbiology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1224?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 122": [
+   {
+    "course_id": 86,
+    "title": "Introduction to Concepts of Human Anatomy and Physiology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/86?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL 272": [
+   {
+    "course_id": 1238,
+    "title": "Assistance in Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1238?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL C1000": [
+   {
+    "course_id": 1396,
+    "title": "Introduction to Biology with Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1396?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL C1001": [
+   {
+    "course_id": 1395,
+    "title": "Introduction to Biology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1395?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "BIOL C1001L": [
+   {
+    "course_id": 1376,
+    "title": "Introduction to Biology Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1376?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CDEV C1000": [
+   {
+    "course_id": 1382,
+    "title": "Child Growth and Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1382?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHDEV 301": [
+   {
+    "course_id": 790,
+    "title": "Positive Parenting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/790?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHDEV 302": [
+   {
+    "course_id": 791,
+    "title": "Parenting the 0-3 Year Old Child",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/791?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 1A": [
+   {
+    "course_id": 1086,
+    "title": "General Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1086?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 1B": [
+   {
+    "course_id": 1064,
+    "title": "General Chemistry and Qualitative Analysis",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1064?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 3A": [
+   {
+    "course_id": 1065,
+    "title": "Introductory General Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1065?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 3B": [
+   {
+    "course_id": 1066,
+    "title": "Introductory Organic and Biological Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1066?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 8": [
+   {
+    "course_id": 1067,
+    "title": "Elementary Organic Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1067?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 10": [
+   {
+    "course_id": 1068,
+    "title": "Elementary Chemistry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1068?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 28A": [
+   {
+    "course_id": 1069,
+    "title": "Organic Chemistry I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1069?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 28B": [
+   {
+    "course_id": 1070,
+    "title": "Organic Chemistry II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1070?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 29A": [
+   {
+    "course_id": 1071,
+    "title": "Organic Chemistry Laboratory I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1071?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 29B": [
+   {
+    "course_id": 1072,
+    "title": "Organic Chemistry Laboratory II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1072?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 299A": [
+   {
+    "course_id": 1095,
+    "title": "Research in Chemistry (I)",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1095?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 299B": [
+   {
+    "course_id": 1449,
+    "title": "Research in Chemistry (II)",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1449?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 299C": [
+   {
+    "course_id": 1450,
+    "title": "Research in Chemistry (III)",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1450?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHEM 299D": [
+   {
+    "course_id": 1451,
+    "title": "Research in Chemistry (IV)",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1451?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHIN 1": [
+   {
+    "course_id": 495,
+    "title": "Beginning Chinese",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/495?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CHIN 2": [
+   {
+    "course_id": 496,
+    "title": "High-Beginning Chinese",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/496?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 4": [
+   {
+    "course_id": 779,
+    "title": "Persuasion",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/779?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 8": [
+   {
+    "course_id": 867,
+    "title": "Group Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/867?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 10": [
+   {
+    "course_id": 875,
+    "title": "Intercultural Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/875?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 12": [
+   {
+    "course_id": 874,
+    "title": "Oral Interpretation Appreciation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/874?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 15": [
+   {
+    "course_id": 814,
+    "title": "Computer-Mediated Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/814?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 25": [
+   {
+    "course_id": 813,
+    "title": "Argumentation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/813?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 26": [
+   {
+    "course_id": 1220,
+    "title": "Forensics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1220?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM C1000": [
+   {
+    "course_id": 1027,
+    "title": "Introduction to Public Speaking",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1027?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM C1000H": [
+   {
+    "course_id": 1028,
+    "title": "Introduction to Public Speaking - Honors",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1028?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM C1004": [
+   {
+    "course_id": 1147,
+    "title": "Interpersonal Communication",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1147?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COTR 19V": [
+   {
+    "course_id": 152,
+    "title": "Cooperative Work Experience, Vocational",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/152?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COUN 3A": [
+   {
+    "course_id": 507,
+    "title": "Understanding Transfer: California State University",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/507?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COUN 47": [
+   {
+    "course_id": 1453,
+    "title": "Learning Strategies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1453?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COUN 53": [
+   {
+    "course_id": 1452,
+    "title": "College and Life Management",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1452?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 1": [
+   {
+    "course_id": 949,
+    "title": "Introduction to Criminology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/949?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 3": [
+   {
+    "course_id": 979,
+    "title": "Legal Aspects of Evidence",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/979?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 4": [
+   {
+    "course_id": 980,
+    "title": "Principles & Procedures of the Justice System",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/980?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 5": [
+   {
+    "course_id": 981,
+    "title": "Community Relations",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/981?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 6": [
+   {
+    "course_id": 982,
+    "title": "Criminal Law",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/982?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 7": [
+   {
+    "course_id": 983,
+    "title": "Police Operations and Procedures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/983?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 8": [
+   {
+    "course_id": 984,
+    "title": "Criminal Investigations",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/984?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 10": [
+   {
+    "course_id": 994,
+    "title": "Vice Control",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/994?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 11": [
+   {
+    "course_id": 986,
+    "title": "Juvenile Delinquency",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/986?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 12": [
+   {
+    "course_id": 987,
+    "title": "Criminal Justice Communications",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/987?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 13": [
+   {
+    "course_id": 988,
+    "title": "The Constitution and Your Individual Rights",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/988?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 14": [
+   {
+    "course_id": 989,
+    "title": "Multicultural Issues within Public Safety",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/989?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 15": [
+   {
+    "course_id": 990,
+    "title": "Introduction to Police Ethics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/990?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 19": [
+   {
+    "course_id": 768,
+    "title": "Work Experience Education, Criminal Justice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/768?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 20": [
+   {
+    "course_id": 985,
+    "title": "Introduction to Corrections",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/985?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 23": [
+   {
+    "course_id": 991,
+    "title": "Correctional Interviewing and Counseling",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/991?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 24": [
+   {
+    "course_id": 992,
+    "title": "Control and Supervision in Corrections",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/992?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CRIM 28": [
+   {
+    "course_id": 993,
+    "title": "Probation and Parole",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/993?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CSCI 1": [
+   {
+    "course_id": 774,
+    "title": "Critical Thinking and Computer Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/774?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CSCI 26": [
+   {
+    "course_id": 775,
+    "title": "Discrete Mathematics for Computer Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/775?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CSCI 40": [
+   {
+    "course_id": 1348,
+    "title": "Programming Concepts and Methodology I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1348?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CSCI 41": [
+   {
+    "course_id": 777,
+    "title": "Programming Concepts and Methodology II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/777?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "CSCI 45": [
+   {
+    "course_id": 778,
+    "title": "Computer Organization and Assembly Language Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/778?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DANCE 9": [
+   {
+    "course_id": 1379,
+    "title": "Dance Conditioning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1379?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DANCE 10": [
+   {
+    "course_id": 1380,
+    "title": "Modern Dance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1380?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DANCE 12A": [
+   {
+    "course_id": 1381,
+    "title": "Ballet",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1381?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DANCE 14": [
+   {
+    "course_id": 1383,
+    "title": "Beginning Jazz Dance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1383?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DANCE 15": [
+   {
+    "course_id": 1384,
+    "title": "Intermediate Jazz Dance Technique",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1384?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DANCE 28": [
+   {
+    "course_id": 1385,
+    "title": "Intermediate Modern Dance Technique",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1385?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "DATA 8": [
+   {
+    "course_id": 773,
+    "title": "Foundations of Data Science",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/773?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 1": [
+   {
+    "course_id": 1112,
+    "title": "Principles and Practices of Teaching Young Children",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1112?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 3": [
+   {
+    "course_id": 1131,
+    "title": "Introduction to Curriculum",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1131?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 4": [
+   {
+    "course_id": 1134,
+    "title": "Child, Family, and Community",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1134?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 5": [
+   {
+    "course_id": 1140,
+    "title": "Observation and Assessment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1140?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 6": [
+   {
+    "course_id": 1132,
+    "title": "Health, Safety, and Nutrition in Early Childhood Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1132?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 7": [
+   {
+    "course_id": 1136,
+    "title": "Diversity and Culture in Early Care Education Programs",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1136?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 8": [
+   {
+    "course_id": 1138,
+    "title": "Early Childhood Practicum",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1138?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 10": [
+   {
+    "course_id": 811,
+    "title": "Advanced Practicum in Early Childhood Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/811?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 11": [
+   {
+    "course_id": 810,
+    "title": "Guidance for Young Children",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/810?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 12": [
+   {
+    "course_id": 809,
+    "title": "Child Abuse",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/809?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 13": [
+   {
+    "course_id": 808,
+    "title": "Emergent Literacy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/808?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 14": [
+   {
+    "course_id": 801,
+    "title": "Lifespan Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/801?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 15": [
+   {
+    "course_id": 806,
+    "title": "Parent Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/806?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 19": [
+   {
+    "course_id": 764,
+    "title": " Work Experience Education, Early Childhood Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/764?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 20": [
+   {
+    "course_id": 804,
+    "title": "Infant and Toddler Practicum",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/804?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 21": [
+   {
+    "course_id": 921,
+    "title": "Advanced Infant and Toddler Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/921?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 30": [
+   {
+    "course_id": 911,
+    "title": "The Young Child With Special Needs",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/911?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 31": [
+   {
+    "course_id": 802,
+    "title": "Early Intervention",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/802?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 40": [
+   {
+    "course_id": 1133,
+    "title": "Administration I, Programs in Early Childhood Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1133?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 41": [
+   {
+    "course_id": 1137,
+    "title": "Administration II, Personnel and Leadership in Early Childhood Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1137?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 45": [
+   {
+    "course_id": 1139,
+    "title": "Adult Supervision and Mentoring in Early Care and Education",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1139?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECE 50": [
+   {
+    "course_id": 1149,
+    "title": "Family Childcare Programs",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1149?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECON C2001": [
+   {
+    "course_id": 1155,
+    "title": "Principles of Microeconomics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1155?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ECON C2002": [
+   {
+    "course_id": 1497,
+    "title": "Principles of Macroeconomics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1497?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "EDUC 10": [
+   {
+    "course_id": 1261,
+    "title": "Introduction to Teaching",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1261?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 1B": [
+   {
+    "course_id": 1009,
+    "title": "Introduction to the Study of Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1009?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 1BH": [
+   {
+    "course_id": 1010,
+    "title": "Honors Introduction to the Study of Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1010?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 15A": [
+   {
+    "course_id": 999,
+    "title": "Creative Writing: Poetry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/999?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 15B": [
+   {
+    "course_id": 1000,
+    "title": "Creative Writing: Fiction",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1000?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 15E": [
+   {
+    "course_id": 1001,
+    "title": "Creative Writing: Non-Fiction",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1001?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 15F": [
+   {
+    "course_id": 1002,
+    "title": "Creative Writing: Screenwriting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1002?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 41": [
+   {
+    "course_id": 1003,
+    "title": "Themes in Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1003?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 43A": [
+   {
+    "course_id": 1004,
+    "title": "American Literature: Origins Through Reconstruction (1877)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1004?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 43B": [
+   {
+    "course_id": 1005,
+    "title": "American Literature: 1877 to Present",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1005?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 44A": [
+   {
+    "course_id": 995,
+    "title": "World Literature to the Renaissance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/995?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 44B": [
+   {
+    "course_id": 997,
+    "title": "World Literature Since the Renaissance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/997?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 46A": [
+   {
+    "course_id": 1006,
+    "title": "British Literature to 1800",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1006?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 46B": [
+   {
+    "course_id": 1007,
+    "title": "British Literature from 1800 to the Present",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1007?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 47": [
+   {
+    "course_id": 998,
+    "title": "Shakespeare",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/998?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 49": [
+   {
+    "course_id": 1008,
+    "title": "Latinx Literature",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1008?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 72": [
+   {
+    "course_id": 1073,
+    "title": "Writing Center Theory and Practice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1073?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 72A": [
+   {
+    "course_id": 1074,
+    "title": "Advanced Writing Center Theory and Practice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1074?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 125": [
+   {
+    "course_id": 212,
+    "title": "Writing Skills for College",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/212?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 126": [
+   {
+    "course_id": 213,
+    "title": "Reading Skills for College",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/213?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 205": [
+   {
+    "course_id": 222,
+    "title": "Strategic Skills for Success in English",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/222?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL 272": [
+   {
+    "course_id": 1075,
+    "title": "Assistance in College Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1075?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL C1000": [
+   {
+    "course_id": 944,
+    "title": "Academic Reading and Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/944?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL C1000H": [
+   {
+    "course_id": 948,
+    "title": "Academic Reading and Writing - Honors",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/948?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL C1001": [
+   {
+    "course_id": 1019,
+    "title": "Critical Thinking and Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1019?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL C1001H": [
+   {
+    "course_id": 978,
+    "title": "Critical Thinking and Writing - Honors",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/978?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL C1002": [
+   {
+    "course_id": 1345,
+    "title": "Introduction to Literature",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1345?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGL C1002H": [
+   {
+    "course_id": 1346,
+    "title": "Introduction to Literature - Honors",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1346?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 2": [
+   {
+    "course_id": 1351,
+    "title": "Engineering Graphics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1351?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 4": [
+   {
+    "course_id": 702,
+    "title": "Engineering Materials",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/702?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 4L": [
+   {
+    "course_id": 1347,
+    "title": "Engineering Materials Laboratory",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1347?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 5": [
+   {
+    "course_id": 840,
+    "title": "Programming and Problem-Solving in MATLAB",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/840?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 6": [
+   {
+    "course_id": 653,
+    "title": "Electric Circuit Analysis With Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/653?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 8": [
+   {
+    "course_id": 652,
+    "title": "Statics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/652?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 10": [
+   {
+    "course_id": 701,
+    "title": "Introduction to Engineering",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/701?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ENGR 40": [
+   {
+    "course_id": 1352,
+    "title": "Programming for Scientists and Engineers",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1352?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 340": [
+   {
+    "course_id": 694,
+    "title": "Transition to College",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/694?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 341": [
+   {
+    "course_id": 705,
+    "title": "Strategies for Academic Success",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/705?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 342": [
+   {
+    "course_id": 707,
+    "title": "Professional Communication",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/707?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 350": [
+   {
+    "course_id": 708,
+    "title": "Career Assessment and Awareness",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/708?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 351": [
+   {
+    "course_id": 709,
+    "title": "Career Preparation",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/709?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 352": [
+   {
+    "course_id": 710,
+    "title": "Career Sustainability ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/710?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 377": [
+   {
+    "course_id": 711,
+    "title": "Computer Skills for College and Career",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/711?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESL 313": [
+   {
+    "course_id": 636,
+    "title": "Intermediate Academic Reading and Writing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/636?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESL 314": [
+   {
+    "course_id": 690,
+    "title": "Discourse in the Humanities",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/690?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESL 315": [
+   {
+    "course_id": 692,
+    "title": "Advanced Discourse in the Humanities",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/692?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 4": [
+   {
+    "course_id": 1423,
+    "title": "Introduction to Chicana/O Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1423?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 10": [
+   {
+    "course_id": 1367,
+    "title": "Introduction to Ethnic Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1367?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 24": [
+   {
+    "course_id": 629,
+    "title": "La Chicana and Latina",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/629?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 31": [
+   {
+    "course_id": 628,
+    "title": "American Indian Culture",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/628?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 32": [
+   {
+    "course_id": 1399,
+    "title": "A History of Mexican American People",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1399?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 35": [
+   {
+    "course_id": 1388,
+    "title": "Introduction to Asian-American Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1388?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 35H": [
+   {
+    "course_id": 1159,
+    "title": "Honors Introduction to Asian American Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1159?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 51": [
+   {
+    "course_id": 1402,
+    "title": "Introduction to African-American Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1402?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FILM 1": [
+   {
+    "course_id": 511,
+    "title": "Introduction to Film Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/511?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FILM 2A": [
+   {
+    "course_id": 512,
+    "title": "History of Cinema: 1895-1960",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/512?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FILM 2B": [
+   {
+    "course_id": 513,
+    "title": "History of Cinema: 1960 to Present",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/513?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FN 35": [
+   {
+    "course_id": 763,
+    "title": "Nutrition and Health",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/763?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FN 40": [
+   {
+    "course_id": 771,
+    "title": "Nutrition",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/771?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FRENCH 1": [
+   {
+    "course_id": 514,
+    "title": "Beginning French",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/514?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FRENCH 2": [
+   {
+    "course_id": 515,
+    "title": "High-Beginning French",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/515?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FRENCH 3": [
+   {
+    "course_id": 516,
+    "title": "Intermediate French",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/516?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FRENCH 4": [
+   {
+    "course_id": 517,
+    "title": "High-Intermediate French",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/517?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 1": [
+   {
+    "course_id": 246,
+    "title": "Introduction to Food Microbiology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/246?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 2": [
+   {
+    "course_id": 252,
+    "title": "Food Processing, Packaging, and Agricultural: Laws & Regulations",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/252?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 130": [
+   {
+    "course_id": 247,
+    "title": "Introduction to Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/247?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 131": [
+   {
+    "course_id": 248,
+    "title": "Agricultural Practices for Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/248?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 132": [
+   {
+    "course_id": 249,
+    "title": "Food Safety Management",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/249?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 133": [
+   {
+    "course_id": 250,
+    "title": "Facility Management for Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/250?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 134": [
+   {
+    "course_id": 251,
+    "title": "Environmental Effects on Food Borne Path",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/251?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 1": [
+   {
+    "course_id": 880,
+    "title": "Physical Geography",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/880?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 1L": [
+   {
+    "course_id": 881,
+    "title": "Physical Geography, Laboratory",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/881?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 2": [
+   {
+    "course_id": 882,
+    "title": "Cultural Geography",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/882?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 6": [
+   {
+    "course_id": 883,
+    "title": "World Regional Geography",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/883?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 10": [
+   {
+    "course_id": 884,
+    "title": "Introduction to Geographic Information Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/884?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 11": [
+   {
+    "course_id": 892,
+    "title": "Introduction to Geospatial Applications",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/892?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 12": [
+   {
+    "course_id": 916,
+    "title": "Introduction to Global Positioning Systems (GPS) and Field Data Collection",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/916?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 15": [
+   {
+    "course_id": 1413,
+    "title": "Weather and Climatic Hazards",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1413?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 18": [
+   {
+    "course_id": 893,
+    "title": "Introduction to Remote Sensing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/893?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 20": [
+   {
+    "course_id": 886,
+    "title": "California Geography",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/886?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOG 30": [
+   {
+    "course_id": 713,
+    "title": "Regional Field Studies",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/713?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOL 1": [
+   {
+    "course_id": 696,
+    "title": "Physical Geology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/696?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOL 2WL": [
+   {
+    "course_id": 691,
+    "title": "Historical Geology with Lab, Ancient Life and Environments",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/691?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOL 4": [
+   {
+    "course_id": 697,
+    "title": "California Geology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/697?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOL 6": [
+   {
+    "course_id": 698,
+    "title": "Environmental Geology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/698?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GEOL 9": [
+   {
+    "course_id": 699,
+    "title": "Introduction to Earth Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/699?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GERMAN 1": [
+   {
+    "course_id": 542,
+    "title": "Beginning German",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/542?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GERMAN 2": [
+   {
+    "course_id": 543,
+    "title": "High-Beginning German",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/543?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GERMAN 3": [
+   {
+    "course_id": 544,
+    "title": "Intermediate German",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/544?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "GERMAN 4": [
+   {
+    "course_id": 546,
+    "title": "High-Intermediate German",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/546?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HCA 5": [
+   {
+    "course_id": 901,
+    "title": "Introduction to Health Care and Careers",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/901?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HCA 103": [
+   {
+    "course_id": 907,
+    "title": "Medical Office Administration",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/907?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HCA 104": [
+   {
+    "course_id": 908,
+    "title": "Medical Billing Procedures",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/908?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 1": [
+   {
+    "course_id": 1389,
+    "title": "Western Civilization to 1648",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1389?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 2": [
+   {
+    "course_id": 1397,
+    "title": "Western Civilization from 1648",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1397?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 10": [
+   {
+    "course_id": 1344,
+    "title": "History of Law and Democracy in the US ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1344?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 20": [
+   {
+    "course_id": 1063,
+    "title": "World History I to 1600",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1063?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 23": [
+   {
+    "course_id": 1398,
+    "title": "World History II Since 1500",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1398?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 31": [
+   {
+    "course_id": 1393,
+    "title": "A Survey of the History of Africa",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1393?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 32": [
+   {
+    "course_id": 1392,
+    "title": "A History of Mexican American People",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1392?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 33": [
+   {
+    "course_id": 1400,
+    "title": "A Survey of Latin American History",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1400?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST 35": [
+   {
+    "course_id": 1401,
+    "title": "A Survey of the History of East Asia",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1401?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HIST C1001": [
+   {
+    "course_id": 1026,
+    "title": "United States History to 1877",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1026?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HLTH 1": [
+   {
+    "course_id": 1404,
+    "title": "Contemporary Health Issues",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1404?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HLTH 2": [
+   {
+    "course_id": 1406,
+    "title": "First Aid and Safety",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1406?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HLTH 14": [
+   {
+    "course_id": 1087,
+    "title": "Interpreting in Health Care I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1087?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HLTH 15": [
+   {
+    "course_id": 1088,
+    "title": "Interpreting in Health Care II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1088?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HLTH 16": [
+   {
+    "course_id": 1089,
+    "title": "Field Work in Health Care Interpreting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1089?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HONORS 2A": [
+   {
+    "course_id": 945,
+    "title": "Honors Seminar: Communication or Critical Thinking",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/945?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HONORS 3A": [
+   {
+    "course_id": 917,
+    "title": "Honors Forum--Applied Sciences",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/917?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HONORS 3B": [
+   {
+    "course_id": 918,
+    "title": "Honors Forum--Humanities",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/918?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HONORS 3C": [
+   {
+    "course_id": 919,
+    "title": "Honors Forum--Natural and Biological Sciences",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/919?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HONORS 3D": [
+   {
+    "course_id": 920,
+    "title": "Honors Forum--Social Sciences",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/920?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HOSP 20": [
+   {
+    "course_id": 1268,
+    "title": "Hospitality Cost Control",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1268?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HOSP 30": [
+   {
+    "course_id": 1269,
+    "title": "Introduction to Food and Beverage Management",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1269?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HS 9": [
+   {
+    "course_id": 566,
+    "title": "Social Work and Human Services Seminar",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/566?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HS 19F": [
+   {
+    "course_id": 1331,
+    "title": "Social Work and Human Services Fieldwork",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1331?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HS 20": [
+   {
+    "course_id": 1496,
+    "title": "Introduction to Social Welfare",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1496?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "HS 24": [
+   {
+    "course_id": 1319,
+    "title": "Fundamentals of Interviewing and Counseling",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1319?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 50": [
+   {
+    "course_id": 769,
+    "title": "College Success",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/769?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 251": [
+   {
+    "course_id": 323,
+    "title": "Academic Literacy",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/323?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 300": [
+   {
+    "course_id": 766,
+    "title": "Academic Learning Center",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/766?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 301": [
+   {
+    "course_id": 325,
+    "title": "Basic Skills Development",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/325?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 11": [
+   {
+    "course_id": 1506,
+    "title": "Learning & Working in a Digital Society",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1506?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 13": [
+   {
+    "course_id": 1507,
+    "title": "Database Essentials",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1507?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 15": [
+   {
+    "course_id": 1508,
+    "title": "Computer Concepts",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1508?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 16": [
+   {
+    "course_id": 1509,
+    "title": "Word Processing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1509?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 18": [
+   {
+    "course_id": 1510,
+    "title": "Spreadsheet Fundamentals",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1510?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 19": [
+   {
+    "course_id": 1511,
+    "title": "Work Experience Education, Information Systems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1511?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 20": [
+   {
+    "course_id": 1512,
+    "title": "Technology & Society: Exploring Impact & Interaction",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1512?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 31": [
+   {
+    "course_id": 1513,
+    "title": "Introduction to Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1513?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 33": [
+   {
+    "course_id": 1514,
+    "title": "Beginning Java Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1514?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 40A": [
+   {
+    "course_id": 1515,
+    "title": "Web Development with HTML, CSS, and JavaScript",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1515?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 40B": [
+   {
+    "course_id": 1516,
+    "title": "Advanced Web Design Concepts, Design, and Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1516?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 42A": [
+   {
+    "course_id": 1517,
+    "title": "Graphics Design for the Web",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1517?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 42B": [
+   {
+    "course_id": 1518,
+    "title": "Animating for Web Designs",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1518?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 47": [
+   {
+    "course_id": 1519,
+    "title": "Visual Basic",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1519?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 50A": [
+   {
+    "course_id": 1520,
+    "title": "Introduction to Game Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1520?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 50B": [
+   {
+    "course_id": 1521,
+    "title": "Intermediate Game Programming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1521?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 62": [
+   {
+    "course_id": 1522,
+    "title": "Computer & Communication Essentials - Troubleshooting and Maintenance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1522?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 63": [
+   {
+    "course_id": 1523,
+    "title": "Computer Networking I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1523?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 64": [
+   {
+    "course_id": 1547,
+    "title": "Computer Networking II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1547?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 66": [
+   {
+    "course_id": 1546,
+    "title": "Office and Customer Skills for Technicians",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1546?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 70": [
+   {
+    "course_id": 1545,
+    "title": "Introduction to Information Systems Security",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1545?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 71": [
+   {
+    "course_id": 1544,
+    "title": "Introduction to Cybersecurity: Ethical Hacking",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1544?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 72": [
+   {
+    "course_id": 1543,
+    "title": "Computer Forensics Fundamentals",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1543?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "JOURN 1": [
+   {
+    "course_id": 926,
+    "title": "Introduction to Mass Communications",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/926?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "KINES 20": [
+   {
+    "course_id": 1489,
+    "title": "Athletic Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1489?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "KINES 22": [
+   {
+    "course_id": 329,
+    "title": "Introduction to Kinesiology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/329?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "KINES 26": [
+   {
+    "course_id": 1505,
+    "title": " Strength Training Techniques",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1505?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "KINES 33": [
+   {
+    "course_id": 1332,
+    "title": "Sport Exercise Psychology ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1332?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "LIBSKL 1": [
+   {
+    "course_id": 772,
+    "title": "Information Competency/Research Skills",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/772?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "LING 10": [
+   {
+    "course_id": 529,
+    "title": "Introduction to Language",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/529?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "LING 11": [
+   {
+    "course_id": 530,
+    "title": "Introduction to Language for Teachers",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/530?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 3A": [
+   {
+    "course_id": 1264,
+    "title": "College Algebra",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1264?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 4A": [
+   {
+    "course_id": 1274,
+    "title": "Trigonometry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1274?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 4B": [
+   {
+    "course_id": 1263,
+    "title": "Precalculus",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1263?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 4P": [
+   {
+    "course_id": 532,
+    "title": "Mathematics for College Students",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/532?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 6": [
+   {
+    "course_id": 1276,
+    "title": "Math Analysis III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1276?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 10A": [
+   {
+    "course_id": 1280,
+    "title": "Structure and Concepts in Mathematics I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1280?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 10B": [
+   {
+    "course_id": 1279,
+    "title": "Structure and Concepts in Mathematics II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1279?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 17": [
+   {
+    "course_id": 1277,
+    "title": "Differential Equations and Linear Algebra",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1277?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 45": [
+   {
+    "course_id": 1278,
+    "title": "Contemporary Mathematics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1278?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 103": [
+   {
+    "course_id": 1299,
+    "title": "Intermediate Algebra",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1299?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 201": [
+   {
+    "course_id": 1300,
+    "title": "Elementary Algebra",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1300?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 204S": [
+   {
+    "course_id": 1301,
+    "title": "Trigonometry Support",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1301?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 205A": [
+   {
+    "course_id": 770,
+    "title": "Assistance in Calculus",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/770?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 211S": [
+   {
+    "course_id": 1317,
+    "title": "Elementary Statistics Support",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1317?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 250": [
+   {
+    "course_id": 1302,
+    "title": "College Arithmetic",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1302?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 256": [
+   {
+    "course_id": 1309,
+    "title": "Topics Before Algebra",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1309?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 272": [
+   {
+    "course_id": 1303,
+    "title": "Assistance in College Mathematics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1303?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 303": [
+   {
+    "course_id": 348,
+    "title": "Math Review for Stem Pathway",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/348?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH 311": [
+   {
+    "course_id": 349,
+    "title": "Math Review for Non-Stem Pathway",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/349?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH C2210": [
+   {
+    "course_id": 1373,
+    "title": " Calculus I: Early Transcendentals",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1373?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MATH C2220": [
+   {
+    "course_id": 1391,
+    "title": "Calculus II: Early Transcendentals",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1391?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MKTG 10": [
+   {
+    "course_id": 860,
+    "title": "Introduction to Marketing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/860?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MKTG 11": [
+   {
+    "course_id": 861,
+    "title": "Salesmanship",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/861?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MKTG 12": [
+   {
+    "course_id": 862,
+    "title": "Advertising and Promotion",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/862?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 1A": [
+   {
+    "course_id": 1569,
+    "title": "Music Theory I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1569?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 1B": [
+   {
+    "course_id": 1570,
+    "title": "Music Theory II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1570?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 2A": [
+   {
+    "course_id": 1571,
+    "title": "Music Theory III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1571?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 2B": [
+   {
+    "course_id": 1572,
+    "title": "Music Theory IV",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1572?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 3": [
+   {
+    "course_id": 1076,
+    "title": "Music Fundamentals",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1076?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 7A": [
+   {
+    "course_id": 1574,
+    "title": "Ear Training: Level I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1574?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 7B": [
+   {
+    "course_id": 1575,
+    "title": "Ear Training: Level II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1575?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 7C": [
+   {
+    "course_id": 1576,
+    "title": "Ear Training: Level III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1576?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 7D": [
+   {
+    "course_id": 1577,
+    "title": "Ear Training IV",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1577?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 12": [
+   {
+    "course_id": 1077,
+    "title": "Music Appreciation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1077?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 16": [
+   {
+    "course_id": 1567,
+    "title": "Jazz History and Appreciation",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1567?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 16A": [
+   {
+    "course_id": 1566,
+    "title": "Hip Hop Music and Culture",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1566?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 20": [
+   {
+    "course_id": 1561,
+    "title": "Beginning Piano: Level I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1561?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 21": [
+   {
+    "course_id": 1562,
+    "title": "Beginning Piano: Level II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1562?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 22": [
+   {
+    "course_id": 1563,
+    "title": "Intermediate/Advanced Piano",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1563?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 23": [
+   {
+    "course_id": 1564,
+    "title": "Global Drumming",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1564?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 23A": [
+   {
+    "course_id": 1586,
+    "title": "Contemporary Performance Ensemble",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1586?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 31": [
+   {
+    "course_id": 1565,
+    "title": "Concert Choir",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1565?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUS 81": [
+   {
+    "course_id": 1578,
+    "title": "Applied Music Masterclass and Lessons",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1578?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 1": [
+   {
+    "course_id": 1579,
+    "title": "Introduction to Music Technology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1579?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 2A": [
+   {
+    "course_id": 1580,
+    "title": "Electronic Music I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1580?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 3": [
+   {
+    "course_id": 1581,
+    "title": "Live Sound",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1581?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 4A": [
+   {
+    "course_id": 1582,
+    "title": "Recording I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1582?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 5": [
+   {
+    "course_id": 1583,
+    "title": "Music Business",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1583?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 6": [
+   {
+    "course_id": 1584,
+    "title": "Songwriting",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1584?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "MUSCO 7": [
+   {
+    "course_id": 1585,
+    "title": "Commercial Music Performance",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1585?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OT 10": [
+   {
+    "course_id": 902,
+    "title": "Medical Terminology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/902?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OT 17": [
+   {
+    "course_id": 903,
+    "title": "Job Retention and Responsibilities",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/903?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 1": [
+   {
+    "course_id": 950,
+    "title": "Structural Foundations and Theory of Occupational Therapy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/950?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 2": [
+   {
+    "course_id": 951,
+    "title": "Conceptual Fundamentals of Occupational Therapy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/951?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 3": [
+   {
+    "course_id": 952,
+    "title": "Management of Occupational Therapy Services",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/952?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 4": [
+   {
+    "course_id": 953,
+    "title": "Contemporary Models and Emerging Practice in Occupational Therapy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/953?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 5": [
+   {
+    "course_id": 954,
+    "title": "Documenting the Occupational Therapy Process",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/954?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 6": [
+   {
+    "course_id": 955,
+    "title": "Clinical Reasoning and Electronic Documentation in Occupational Therapy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/955?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 10": [
+   {
+    "course_id": 956,
+    "title": "Functional Biomechanics and Applied Kinesiology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/956?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 11": [
+   {
+    "course_id": 957,
+    "title": "Functional Biomechanics and Applied Kinesiology Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/957?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 20": [
+   {
+    "course_id": 958,
+    "title": "Theory and Process in Psychosocial Dysfunction",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/958?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 21": [
+   {
+    "course_id": 968,
+    "title": "Theory and Process in Psychosocial Dysfunction Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/968?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 22": [
+   {
+    "course_id": 966,
+    "title": "Introduction to Clinical Practice in Psychosocial Dysfunction (FieldWork Level 1 for OTA)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/966?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 30": [
+   {
+    "course_id": 962,
+    "title": "Theory and Process in Developmental Disabilities and Pediatric Conditions (Fieldwork Level I for OTA)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/962?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 32": [
+   {
+    "course_id": 906,
+    "title": "Introduction to Clinical Practice in Developmental Disabilities and Pediatric Conditions (Fieldwork Level I for OTA)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/906?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 40": [
+   {
+    "course_id": 961,
+    "title": "Theory and Process in Physical Dysfunction",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/961?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 41": [
+   {
+    "course_id": 960,
+    "title": "Theory and Process in Physical Dysfunction Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/960?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 42": [
+   {
+    "course_id": 965,
+    "title": "Introduction to Clinical Practice in Physical Dysfunction and Emerging Practice (Fieldwork Level I for OTA)",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/965?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 50": [
+   {
+    "course_id": 964,
+    "title": "Fieldwork Level II for the OTA #1",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/964?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "OTA 51": [
+   {
+    "course_id": 963,
+    "title": "Fieldwork Level II for the OTA #2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/963?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 6": [
+   {
+    "course_id": 1460,
+    "title": "Fitness and Health",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1460?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 7": [
+   {
+    "course_id": 1461,
+    "title": "Golf",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1461?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 12": [
+   {
+    "course_id": 1462,
+    "title": "Beginning Swim for Fitness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1462?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 12B": [
+   {
+    "course_id": 1463,
+    "title": "Intermediate Swim for Fitness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1463?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 14": [
+   {
+    "course_id": 1464,
+    "title": "Volleyball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1464?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 14B": [
+   {
+    "course_id": 1594,
+    "title": "Intermediate Volleyball",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1594?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 15": [
+   {
+    "course_id": 1465,
+    "title": "Weight Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1465?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 15B": [
+   {
+    "course_id": 1466,
+    "title": "Advanced Weight Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1466?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 16": [
+   {
+    "course_id": 1467,
+    "title": "Fitness Walking",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1467?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 19": [
+   {
+    "course_id": 1468,
+    "title": "Weight Training and Aerobics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1468?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 29": [
+   {
+    "course_id": 1469,
+    "title": "Yoga",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1469?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 32B": [
+   {
+    "course_id": 1470,
+    "title": "Competitive Cross-Country",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1470?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 32C": [
+   {
+    "course_id": 1471,
+    "title": "Off-Season Conditioning for Cross-Country",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1471?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 36B": [
+   {
+    "course_id": 1472,
+    "title": "Competitive Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1472?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 36C": [
+   {
+    "course_id": 1474,
+    "title": "Off-season Conditioning for Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1474?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 36D": [
+   {
+    "course_id": 1475,
+    "title": "Athletic Recovery",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1475?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 38B": [
+   {
+    "course_id": 1479,
+    "title": "Competitive Tennis",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1479?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 38C": [
+   {
+    "course_id": 1480,
+    "title": "Off-Season Conditioning for Tennis",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1480?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 39B": [
+   {
+    "course_id": 1485,
+    "title": "Competitive Track and Field",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1485?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 39C": [
+   {
+    "course_id": 1486,
+    "title": "Off-Season Conditioning for Track & Field",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1486?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 40B": [
+   {
+    "course_id": 1481,
+    "title": "Competitive Volleyball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1481?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 40C": [
+   {
+    "course_id": 1482,
+    "title": "Off-Season Conditioning for Volleyball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1482?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 43B": [
+   {
+    "course_id": 1484,
+    "title": "Competitive Swimming and Diving",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1484?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 43C": [
+   {
+    "course_id": 1483,
+    "title": "Off-Season Conditioning for Swimming and Diving",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1483?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 44B": [
+   {
+    "course_id": 1592,
+    "title": "Competitive Beach Volleyball",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1592?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 44C": [
+   {
+    "course_id": 1593,
+    "title": "Off-Season Conditioning for Beach Volleyball",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1593?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 45": [
+   {
+    "course_id": 1487,
+    "title": "Performance Training & Conditioning Techniques for Intercollegiate Athletics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1487?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 49": [
+   {
+    "course_id": 1488,
+    "title": "Weight Training for Collegiate Athletes",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1488?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 49A": [
+   {
+    "course_id": 1477,
+    "title": "Beginning Circuit Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1477?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PE 71": [
+   {
+    "course_id": 1476,
+    "title": "Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1476?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PH 1": [
+   {
+    "course_id": 1371,
+    "title": "Introduction to Public Health",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1371?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 1": [
+   {
+    "course_id": 1042,
+    "title": "Introduction to Philosophy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1042?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 1C": [
+   {
+    "course_id": 1045,
+    "title": "Ethics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1045?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 1CH": [
+   {
+    "course_id": 850,
+    "title": "Honors Ethics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/850?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 1D": [
+   {
+    "course_id": 1046,
+    "title": "World Religions",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1046?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 1EB": [
+   {
+    "course_id": 1051,
+    "title": "Ethics Bowl",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1051?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 2": [
+   {
+    "course_id": 1052,
+    "title": "Critical Reasoning and Analytic Writing",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1052?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 3": [
+   {
+    "course_id": 1049,
+    "title": "Introduction to Social and Political Philosophy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1049?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 3A": [
+   {
+    "course_id": 1055,
+    "title": "History of Ancient Philosophy",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1055?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 4": [
+   {
+    "course_id": 1053,
+    "title": "Introduction to Logic",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1053?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHIL 6": [
+   {
+    "course_id": 1054,
+    "title": "Symbolic Logic",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1054?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHOTO 1": [
+   {
+    "course_id": 1424,
+    "title": "Photography Theory and Cultural practice",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1424?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHOTO 2": [
+   {
+    "course_id": 548,
+    "title": "Intermediate Digital Photography",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/548?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 2A": [
+   {
+    "course_id": 1457,
+    "title": "General Physics I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1457?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 2B": [
+   {
+    "course_id": 1490,
+    "title": "General Physics II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1490?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 4A": [
+   {
+    "course_id": 1491,
+    "title": "Physics for Scientists and Engineers I",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1491?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 4B": [
+   {
+    "course_id": 1492,
+    "title": "Physics for Scientists and Engineers II",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1492?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 4C": [
+   {
+    "course_id": 1493,
+    "title": "Physics for Scientists and Engineers III",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1493?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 10": [
+   {
+    "course_id": 550,
+    "title": "Conceptual Physics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/550?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PHYS 272": [
+   {
+    "course_id": 438,
+    "title": "Assistance in Physics",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/438?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PLS 1": [
+   {
+    "course_id": 1241,
+    "title": "Introduction to Plant Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1241?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PLS 1L": [
+   {
+    "course_id": 1242,
+    "title": "Plant Science Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1242?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PLS 2": [
+   {
+    "course_id": 975,
+    "title": "Soils",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/975?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PLS 2L": [
+   {
+    "course_id": 976,
+    "title": "Soils Lab",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/976?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "POLS 3": [
+   {
+    "course_id": 1114,
+    "title": "Introduction to Political Theory and Thought",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1114?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "POLS 5": [
+   {
+    "course_id": 1115,
+    "title": "Comparative Government",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1115?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "POLS 24": [
+   {
+    "course_id": 1116,
+    "title": "International Relations",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1116?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "POLS 110": [
+   {
+    "course_id": 1117,
+    "title": "American Institutions",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1117?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "POLS C1000": [
+   {
+    "course_id": 1030,
+    "title": "American Government and Politics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1030?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "POLS C1000H": [
+   {
+    "course_id": 1031,
+    "title": "American Government and Politics - Honors",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1031?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 5": [
+   {
+    "course_id": 1265,
+    "title": "Social Psychology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1265?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 16": [
+   {
+    "course_id": 1255,
+    "title": "Abnormal Psychology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1255?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 25": [
+   {
+    "course_id": 1251,
+    "title": "Human Sexuality",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1251?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 33": [
+   {
+    "course_id": 1459,
+    "title": "Personal and Social Adjustment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1459?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 36": [
+   {
+    "course_id": 1258,
+    "title": "Introduction to Biological Psychology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1258?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 38": [
+   {
+    "course_id": 1260,
+    "title": "Lifespan Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1260?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 42": [
+   {
+    "course_id": 1262,
+    "title": "Statistics for the Behavioral Sciences",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1262?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC 45": [
+   {
+    "course_id": 1266,
+    "title": "Introduction to Research Methods in Psychology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1266?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC C1000": [
+   {
+    "course_id": 1032,
+    "title": "Introduction to Psychology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1032?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "PSYC C1000H": [
+   {
+    "course_id": 1422,
+    "title": "Introduction to Psychology - Honors",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1422?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "REHT 111": [
+   {
+    "course_id": 460,
+    "title": "Rehabilitation Aide",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/460?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "REHT 112": [
+   {
+    "course_id": 461,
+    "title": "Rehabilitation Aide Externship",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/461?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "REHT 113": [
+   {
+    "course_id": 462,
+    "title": "Seminar for Rehabilitation Aide Externsh",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/462?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SCI 1A": [
+   {
+    "course_id": 1549,
+    "title": "Introductory Chemical and Physical Science",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1549?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI 1B": [
+   {
+    "course_id": 1082,
+    "title": "Critical Thinking About Social Problems",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1082?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI 2": [
+   {
+    "course_id": 1083,
+    "title": "American Minority Groups",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1083?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI 3": [
+   {
+    "course_id": 1084,
+    "title": "Introduction to Social Justice Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1084?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI 8": [
+   {
+    "course_id": 1085,
+    "title": "Introduction to Global Studies",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1085?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI 11": [
+   {
+    "course_id": 1093,
+    "title": "Sociology of Gender",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1093?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI 32": [
+   {
+    "course_id": 1094,
+    "title": "Courtship, Marriage, and Divorce: Family & Interpersonal Relationships",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1094?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SOCI C1000": [
+   {
+    "course_id": 1375,
+    "title": "Introduction to Sociology",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1375?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 1": [
+   {
+    "course_id": 499,
+    "title": "Beginning Spanish",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/499?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 2": [
+   {
+    "course_id": 500,
+    "title": "High-Beginning Spanish",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/500?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 3": [
+   {
+    "course_id": 501,
+    "title": "Intermediate Spanish",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/501?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 3NS": [
+   {
+    "course_id": 503,
+    "title": "Intermediate Spanish for Spanish Speakers",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/503?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 4": [
+   {
+    "course_id": 502,
+    "title": "High-Intermediate Spanish",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/502?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 4NS": [
+   {
+    "course_id": 504,
+    "title": "High-Intermediate Spanish for Spanish Speakers",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/504?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 15": [
+   {
+    "course_id": 505,
+    "title": "Practical Spanish Conversation, Intermediate Level",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/505?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "SPAN 16": [
+   {
+    "course_id": 506,
+    "title": "Practical Spanish Conversation, High-Intermediate Level",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/506?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "STAT C1000": [
+   {
+    "course_id": 1034,
+    "title": "Introduction to Statistics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1034?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WKEXP 19": [
+   {
+    "course_id": 762,
+    "title": "Work Experience Education, General",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/762?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 101": [
+   {
+    "course_id": 967,
+    "title": "Basic Drinking Water Treatment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/967?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 102": [
+   {
+    "course_id": 973,
+    "title": "Advanced Drinking Water Treatment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/973?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 106": [
+   {
+    "course_id": 974,
+    "title": "Basic Wastewater Treatment and Distribution",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/974?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 107": [
+   {
+    "course_id": 972,
+    "title": "Advanced Wastewater Treatment",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/972?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 112": [
+   {
+    "course_id": 971,
+    "title": "Water Distribution",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/971?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 114": [
+   {
+    "course_id": 970,
+    "title": "Water Mathematics",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/970?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "WTD 115": [
+   {
+    "course_id": 969,
+    "title": "Drinking Water Math",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/969?entityType=Course&reportId=362"
+    ]
+   }
+  ]
+ }
+}

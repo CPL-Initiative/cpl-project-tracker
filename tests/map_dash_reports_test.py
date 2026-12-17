@@ -226,6 +226,31 @@ check(co["default_credit_status"] == "unknown" and co["default_credit_units"] ==
 check(cu["default_spec_units"] == 6 and cu["default_credit_units"] == 6 * 3 and cu["no_default_credit"] is False,
       f"set up by potential only: spec from potential, units added, not flagged: {cu}")
 check(g["no_default_credit"] is True, "not set up with JST: flagged")
+
+# The default itself, by MAP's titles (S821; Sam, 2026-12-16): the set of default rows most students carry.
+check(e["default_credit_detail"] == [{"name": None, "units": 3, "kind": "course"}, {"name": None, "units": 6, "kind": "area"}],
+      f"rows with no title in MAP keep their units and kind, name None: {e['default_credit_detail']}")
+check(g["default_credit_detail"] is None and la["default_credit_detail"] is None and co["default_credit_detail"] is None,
+      "no detail where no default is set up, where its rows carry 0 units, or where the setup is unknown")
+check(cu["default_credit_detail"] == [{"name": None, "units": 6, "kind": "area"}],
+      f"the most common set wins (two students at 6, one at 9): {cu['default_credit_detail']}")
+check(snap[0]["default_credit_detail"] is None, "the statewide row carries no detail")
+
+
+def titled(sk, rows):
+    return [dict(detail(7, sk, exhibit="Default Credit", course_type=ct, applied=u), credit_rec=t) for t, u, ct in rows]
+
+
+NAMED = [("  HEAL  100 ", 3, BMS_C), ("PE 100", 2, BMS_C)]
+by = dash.default_credit_by_college(
+    titled(1, NAMED) + titled(2, list(reversed(NAMED))) + titled(3, NAMED)
+    + titled(4, [("HEAL 100", 3, BMS_C)]) + [detail(7, 5, course_type="Elective", potential=3)])
+check(by[7]["detail"] == [{"name": "HEAL 100", "units": 3, "kind": "course"}, {"name": "PE 100", "units": 2, "kind": "course"}],
+      f"MAP's own titles, spaces tidied, the same whatever order the rows arrive in: {by[7]['detail']}")
+check(all(set(x) == {"name", "units", "kind"} for x in by[7]["detail"]),
+      "an entry is a title, units and a kind: no student key and no count")
+tie = dash.default_credit_by_college(titled(1, [("B", 3, BMS_C)]) + titled(2, [("A", 3, BMS_C)]))
+check(tie[7]["detail"] == [{"name": "A", "units": 3, "kind": "course"}], f"a tie goes to the set that sorts first: {tie[7]['detail']}")
 check(all(r["no_default_credit"] == (r["jst_students"] > 0 and r["default_credit_status"] != "unknown"
                                      and r["default_credit_applied_units"] == 0 and r["default_credit_units"] == 0)
           for r in snap[1:]), "no_default_credit is exactly JST > 0, status known, no default credit at all")

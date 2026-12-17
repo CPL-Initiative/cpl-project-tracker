@@ -256,12 +256,30 @@ def hold_honors_pairs(curations, rows, live=None, maps=None):
     return {"held": held, "set_aside": person_wins}
 
 
+# An all-cards confirm by common subject (Courses List, #4923; Sam, 2026-12-16, 8:59 AM PT: partial credit, like the
+# Nov 24 bulk confirm). The page writes it under its own field, never `discipline`, so it is never folded into a
+# card's entry and never reads as a person's save of that card. It lands beside the entries, for the auditor
+# (kb/_row_audit.py BULK_CONFIRMS_KEY): {card id: {discipline, at}}, a person's rows only.
+BULK_CONFIRM_FIELD = "discipline_bulk_confirm"
+
+
+def fold_bulk_confirms(rows):
+    out = {}
+    for row in rows:
+        if (row.get("field") or "").strip() != BULK_CONFIRM_FIELD or not is_person(row.get("reviewer_email")):
+            continue
+        cid, val = row.get("course_id"), (row.get("value") or "").strip()
+        if cid and val:
+            out[cid] = {"discipline": val, "at": row.get("reviewed_at") or ""}
+    return dict(sorted(out.items()))
+
+
 def main():
     if not KEY:
         sys.exit("Set SUPABASE_SERVICE_KEY (service_role key) in the environment.")
     rows = fetch_rows()
     curations, skipped, honors = fold_rows(rows)
-    out = overlay_doc(curations, honors, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    out = overlay_doc(curations, honors, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), fold_bulk_confirms(rows))
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(serialize(out))
     print(f"wrote {OUT}: {len(curations)} curated course_ids "
@@ -273,7 +291,7 @@ def serialize(doc):
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
-def overlay_doc(curations, honors, synced_at):
+def overlay_doc(curations, honors, synced_at, bulk_confirms=None):
     """The overlay document kb/coci_curation.json holds."""
     out = {
         "_about": ("Human curation overlay for the COCI staging KB. Git-canonical and "
@@ -292,6 +310,9 @@ def overlay_doc(curations, honors, synced_at):
         out["_honors_held"] = honors["held"]
     if honors.get("set_aside"):
         out["_honors_set_aside"] = honors["set_aside"]
+    # Present only when an all-cards confirm exists: otherwise the overlay is byte-identical to the fold before it.
+    if bulk_confirms:
+        out["_bulk_confirms"] = bulk_confirms
     return out
 
 

@@ -129,8 +129,29 @@ cond = str(job.get("if", ""))
 check("one job, on main only (a census run on another branch starts nothing)",
       len(jobs) == 1 and "github.ref == 'refs/heads/main'" in cond
       and "github.event.workflow_run.head_branch == 'main'" in cond, cond)
-check("it may write contents and read runs, nothing more",
-      job.get("permissions") == {"contents": "write", "actions": "read"}, job.get("permissions"))
+check("it may write contents and start and read runs (the gap census on a dispatch, S819), nothing more",
+      job.get("permissions") == {"contents": "write", "actions": "write"}, job.get("permissions"))
+# S819 (Sam, 2026-12-16: "Rerun the gap census after the load and wire it into Refresh everything"): the Commons
+# Refresh dispatches this workflow, so a dispatch runs the gap census first, waits, and takes main as it left it.
+_cf = next((s for s in (job.get("steps") or []) if "gap census first" in str(s.get("name", ""))), {})
+_cfr = str(_cf.get("run", ""))
+_names = [str(s.get("name", "")) for s in (job.get("steps") or [])]
+check("a dispatch, and only a dispatch, starts the gap census on main first (a census's completion starts no census)",
+      _cf.get("if") == "github.event_name == 'workflow_dispatch'"
+      and "gh workflow run harvest-gap-census.yml" in _cfr and "--ref main" in _cfr
+      and sum(str(s.get("run", "")).count("gh workflow run") for s in (job.get("steps") or [])) == 1, _cf.get("if"))
+check("it starts no second census while one is going, waits for it, then takes main as the census left it",
+      _cfr.find('if [ "$(census_runs)" = "0" ]; then') >= 0
+      and _cfr.find('if [ "$(census_runs)" = "0" ]; then') < _cfr.find("gh workflow run harvest-gap-census.yml")
+      and _cfr.find("sleep 15") > _cfr.find("gh workflow run harvest-gap-census.yml")
+      and _cfr.rstrip().endswith("git reset -q --hard origin/main"))
+check("the census step fails soft (no set -e; each failure warns) and holds no secret",
+      "set -uo pipefail" in _cfr and "set -e" not in _cfr and _cfr.count("::warning") == 3
+      and "secrets." not in str(_cf))
+check("it runs before any step stages a file, so its reset drops nothing",
+      _cf and all("git add" not in str(s.get("run", "")) for s in (job.get("steps") or [])[:_names.index(_cf.get("name"))]))
+check("the job's time covers the wait for the census (25 minutes) and the rebuild",
+      job.get("timeout-minutes", 0) >= 45 and "seq 1 100" in _cfr, job.get("timeout-minutes"))
 steps = job.get("steps") or []
 co = next((s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")), {})
 w = co.get("with") or {}
@@ -157,7 +178,35 @@ check("stages the Commons files the cards read, and nothing else",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
                               "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json", "git add $staged",
                               "git add kb/reference/rulings_waiting.json", "git add kb/coci_minted_courses.json",
-                              "git add kb/reference/outline_reads_on_branches.json"]), adds)
+                              "git add kb/reference/outline_reads_on_branches.json",
+                              # S819: the course card scores, the seed re-check's verdicts and the audit they feed.
+                              "git add kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json",
+                              # D11 (Sam, 2026-12-16): the CR card's pair-match counts, from the load's artifact.
+                              "git add kb/status/cr_pair_match.json"]), adds)
+# D11 (Sam, 2026-12-16, "d11 yes"): the CR card reads the pair-match counts the MAP Custom Report load writes. That job
+# holds the service key and commits nothing, so it uploads the counts in apply mode only and this job takes the newest
+# artifact inside rebuild() (a retry after a reset takes it again), checks it is counts, and never fails for it.
+_pm = script[script.find("pair_match() {"):script.find("rebuild() {")]
+check("D11: the pair-match fetch runs first inside rebuild(), takes the newest successful load's artifact on main, "
+      "checks matched = exact + typographic and that the buckets add up to map_pairs, and keeps main's copy with a notice when there is none",
+      "pair_match() {" in script and re.search(r"rebuild\(\) \{\n\s*pair_match\n", script)
+      and "--workflow map-custom-report-load.yml --branch main --status success" in _pm
+      and "gh run download" in _pm and "-n cr-pair-match" in _pm
+      and 'd["matched"] == d["exact"] + d["typographic"]' in _pm
+      and 'd["matched"] + d["differs"] + d["ace_missing"] == d["map_pairs"]' in _pm
+      and "::notice" in _pm and "exit 1" not in _pm and "::error" not in _pm, _pm[:200])
+check("D11: the job runs again when the MAP Custom Report load completes on main",
+      "MAP Custom Report load (staging)" in (wr.get("workflows") or []), wr.get("workflows"))
+_load = names.get("MAP Custom Report load (staging)") or {}
+_lsteps = next(iter((_load.get("jobs") or {}).values()), {}).get("steps") or []
+_up = next((s for s in _lsteps if "upload-artifact" in str(s.get("uses", ""))), {})
+_upi = _lsteps.index(_up) if _up in _lsteps else -1
+_rm = next((i for i, s in enumerate(_lsteps) if "Remove the raw pull" in str(s.get("name", ""))), -1)
+check("D11: the load uploads only the pair-match file, as cr-pair-match, in apply mode, after the raw pull is removed",
+      (_up.get("with") or {}).get("name") == "cr-pair-match"
+      and str((_up.get("with") or {}).get("path", "")).endswith("/cr_pair_match.json")
+      and "'apply'" in str(_up.get("if", "")) and "success()" in str(_up.get("if", ""))
+      and 0 <= _rm < _upi, _up)
 # COBIx on #4816 (S811): the card-description fill runs inside rebuild(), so a push retry that resets to main fills
 # the cards again rather than dropping a fill staged once before the loop.
 rb = script.find("rebuild() {")
@@ -172,7 +221,11 @@ check("the names scrub runs on the rebuilt status files after the last builder a
       script.find("node scripts/build_priority_items.js") < script.find("python3 tests/public_pages_no_names_test.py --scrub $staged")
       < script.find("git diff --cached --quiet") and "exit 1" not in seg and "git add $staged" in seg and "git diff --cached --name-only -- 'kb/status/*.json'" in script, seg)
 order = ["python3 scripts/close_job_rulings.py", "python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
-         "if exhibits; then", "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
+         "if exhibits; then",
+         # S819 (the rulings of Dec 15 and 16, 2026): a Refresh rescoring the course cards. The verdicts, then the
+         # audit, before the Commons status that reads it; tests/seed_recheck_verdicts_kept_test.py runs the step.
+         "python3 kb/_ccr_seed_recheck_dryrun.py --verdicts", "python3 kb/_row_audit.py --latest-only --if-changed",
+         "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
          "python3 kb/_build_commons_status.py --out kb/status/commons.json --if-changed --quiet",
          "node scripts/build_priority_items.js"]
 rb = script[script.find("rebuild() {"):]

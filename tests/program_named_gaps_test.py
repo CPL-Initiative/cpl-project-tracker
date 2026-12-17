@@ -197,6 +197,7 @@ if os.path.isfile(RECEIPT):
         for r in C.load_rows(college)[0]:
             # The load's checks carry the confidence bar and its flags since S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28);
             # a receipt written before them compares against the checks less those two fields (B.without_bar).
+            r = C.before_plo_handover(college, r)   # S819: less a hand-over's added program outcomes
             imgs[(college, str(r["control_number"]))] = dict(r, checks=B.without_bar(r["checks"]))
     # S681's part A rewrote most of these rows' scores: there the load posts S681's after-image, elsewhere S680's.
     R681 = os.path.join(ROOT, "kb", "receipts", "program_requirement_records_named_gaps_2026-11-18_s681.json")
@@ -411,6 +412,7 @@ check(next(r for r in rows681 if key(r) == ("Taft College", "31290"))["confidenc
 imgs681 = {}
 for college in sorted({r["college"] for r in rows681}):
     for r in C.load_rows(college)[0]:
+        r = C.before_plo_handover(college, r)   # S819: less a hand-over's added program outcomes
         imgs681[(college, str(r["control_number"]))] = dict(r, checks=B.without_bar(r["checks"]))  # S752: less the bar
 check(all(imgs681[key(r)]["checks"] == r["after_image"]["checks"] and imgs681[key(r)]["record"]
           == r["before_image"]["record"] for r in rows681 if key(r) not in later681),

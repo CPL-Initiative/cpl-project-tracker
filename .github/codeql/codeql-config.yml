@@ -47,6 +47,7 @@ paths-ignore:
   - 'unified_courses_*.js'
   - 'credential_reference_data.js'
   - 'cpl_pathways_membership_data.js'
+  - 'assist_cb05_transfer_status.js'
   - 'statewide_data.js'
   - 'statewide_prescriptive.js'
   - 'fact-sheet/statewide_recs.js'

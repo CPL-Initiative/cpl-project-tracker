@@ -62,7 +62,7 @@ check("the cap sits just below ready", RA.tier_of(RA.NO_MEMBER_CAP) == "needs_re
 
 # Wiring: main() applies the cap to every Course row, after the score and before the tier.
 src = open(os.path.join(ROOT, "kb", "_row_audit.py"), encoding="utf-8").read()
-body = src[src.index("def main():"):src.index("def _build_cluster_fix")]
+body = src[src.index("def audit("):src.index("def _build_cluster_fix")]   # S819: main()'s scoring moved into audit()
 i_score = body.index("f_score, m_score = _compute_scores(faculty")
 i_cap = body.index("_no_member_cap(course_id, tags, f_score, list_counts, curation)")
 i_tier = body.index('"faculty_readiness":   tier_of(f_score)')

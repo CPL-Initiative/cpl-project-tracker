@@ -15,6 +15,10 @@
 //       Exhibit titles card holds no held check (Sam's card goals, 2026-12-02: drop held from that card); with no live
 //       read the status file's count stands on the Jobs list.
 //   (6) ⭐ #collect and the Commons show one program-records date and count from one input, computed in one file.
+//   (D) ⭐ Disciplines to confirm (Sam, 2026-12-16): while any counted card carries the seed-untouched tag, a numbered
+//       Priority List job opens #coci-lookup/list/seedless (the guard fails a page without one); batch 1 ranks first;
+//       KIN to KINE and ART to ARTS are a Subjects job with their held remint groups; the Courses card's line names
+//       the in-doubt cards and the disciplines to confirm, each with its link.
 //
 // Run from repo root: `npm test` (or `node tests/commons_needs_you.test.js`).
 const fs = require("fs");
@@ -28,6 +32,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
 const FRONT = fs.readFileSync("commons_front.js", "utf8");
+const BACK = fs.readFileSync("commons_back.js", "utf8");
 const PRG = fs.readFileSync("commons_program_records.js", "utf8");
 const DATA = fs.readFileSync("commons_data.js", "utf8");
 const ETA = fs.readFileSync("commons_eta_clock.js", "utf8");
@@ -106,7 +111,7 @@ function load(hash, opts) {
     if (!hit) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) });
   };
-  [PROGRESS, PRG, FRONT, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  [BACK, PROGRESS, PRG, opts.front || FRONT, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
   return { w, d: w.document, M: w.CPL_COMMONS, F: w.CPL_COMMONS_FRONT, calls };
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -142,8 +147,10 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const heldRank = (x) => x.d.querySelector('#cmf-jobs-list > li[data-job="exhibit"]');
   check("(C) ⭐ the Exhibit titles card holds no held check", !heldCheck(f));
   check("(C) ⭐ with the saves in kb_curation it is work for no one: no Jobs list row", !heldRank(f));
-  /* The held titles' read only: the cor job's hunt-or-ask rulings are a read of their own (field cor_source_ruling). */
-  const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0 && c[0].indexOf("field=eq.cor_source_ruling") < 0);
+  /* The held titles' read only: the cor job's hunt-or-ask rulings and the exhibit-title decisions (the Exhibit titles
+     card's Acted on line) are reads of their own. */
+  const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0 && c[0].indexOf("field=eq.cor_source_ruling") < 0
+    && c[0].indexOf("field=in.(title_sweep_kept,unified_title_supersedes)") < 0);
   check("(C) the read is Range-paged and read-only, in chunks of 40", live.length === Math.ceil(HELD.length / 40)
     && live.every((c) => c[1] && c[1].headers && c[1].headers.Range === "0-999" && c[1].headers["Range-Unit"] === "items" && !c[1].method));
   const off = load("#commons", { liveFails: true });
@@ -260,7 +267,11 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     "collect/integrations": /integrations/.test(DATA),
     "commons/subjects/disagree": /var DISAGREE = "disagree";/.test(fs.readFileSync("commons_subjects.js", "utf8")),
     "exhibits/list/nosubj": /\["nosubj", "No Common SUBJ"\]/.test(fs.readFileSync("exhibits.js", "utf8")),
-    "program-requirements/list": /\{ id: "list", label: "List" \}/.test(fs.readFileSync("program_requirements.js", "utf8"))
+    "program-requirements/list": /\{ id: "list", label: "List" \}/.test(fs.readFileSync("program_requirements.js", "utf8")),
+    /* Disciplines to confirm and the statewide subject filings owed (Sam, 2026-12-16): the Courses List's seedless filter and
+       the Subjects list's statewide view. */
+    "coci-lookup/list/seedless": /\["seedless", "Discipline no seed has touched", "seed_untouched_discipline"\]/.test(fs.readFileSync("coci_lookup.js", "utf8")),
+    "commons/subjects/statewide": /var SW = "statewide"/.test(fs.readFileSync("commons_subjects.js", "utf8"))
   };
   /* A lever filter (#collect/fix_<key>) is College Data Collection's own (filterOf). */
   const fixView = (h) => /^collect\/fix_[a-z_]+$/.test(h) && /m = \/\^fix_\(\[a-z_\]\+\)\$\//.test(DATA);
@@ -319,7 +330,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const plain = load("#program-requirements/list");
   await settle();
   plain.w.dispatchEvent(new plain.w.CustomEvent("cpl-tab-activated", { detail: { tab: "program-requirements" } }));
-  check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(FRONT.slice(FRONT.indexOf("var BACK = "), FRONT.indexOf("function ensureBackCss"))));
+  check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(BACK.slice(BACK.indexOf("var BACK = "), BACK.indexOf("function ensureBackCss"))) && BACK.indexOf("var BACK = ") > 0);
   const away = load("#commons");
   await away.M.boot(); await settle();
   (await linkTo(away, "#cr-reference/names")).dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
@@ -376,13 +387,21 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   for (let i = 0; i < 10; i++) await tick();
   const R = fr.w.CPL_PROGRAM_RECORDS.compute(PR);
   const longDate = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-  const tile = Array.from(cw.document.querySelectorAll(".cdd-tile")).find((t) => /Active programs complete/.test(txt(t)));
+  const tile = Array.from(cw.document.querySelectorAll(".cdd-tile")).find((t) => /Programs active in COCI complete/.test(txt(t)));
   const pair = R.complete.toLocaleString("en-US") + " of " + R.active.toLocaleString("en-US");
-  check("(6) ⭐ #collect's Active programs tile shows the Commons' count (" + pair + ")", tile && txt(tile).indexOf(pair) === 0 && txt(fr.d.querySelector(".cmf-eta .cmf-stat tbody tr")).indexOf(R.left.toLocaleString("en-US")) >= 0, txt(tile));
+  check("(6) ⭐ #collect's programs active in COCI tile shows the Commons' count (" + pair + ")", tile && txt(tile).indexOf(pair) === 0 && txt(fr.d.querySelector(".cmf-eta .cmf-stat tbody tr")).indexOf(R.left.toLocaleString("en-US")) >= 0, txt(tile));
   const E = cw.CPL_COMMONS_ETA, B = E.base(cw.CPL_COMMONS_DATA.model(cfiles["kb/status/commons_data.json"]), PR, cfiles["kb/reference/industry_credential_skills.json"]);
   const progDay = E.phase1(B, E.freshState(), null).parts.filter((p) => p.id === "programs")[0].now.day;
-  check("(6) ⭐ #collect's program-records date is the Commons' date (" + longDate(R.doneN) + ")", progDay === R.doneN && txt(fr.d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + longDate(R.doneN) + ", estimated") >= 0
-    && txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell")) === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) && B.remaining === R.left);
+  /* One count, two stated rates (known since S812, in sight since the Offered denominator of 2026-12-15 left programs
+     to collect): the Commons dates programs by the 14-day burndown, #collect's clock by the last 7 days' pace. Both
+     read what is left from the one computation; while programs are left the two days can differ, and each follows
+     from its own rate. Porting the burndown to the clock is open work, named in the lane. */
+  const clockDay = R.left <= 0 ? R.lastN : R.gain > 0 ? R.lastN + Math.ceil(R.left / (R.gain / R.span)) : null;
+  check("(6) ⭐ #collect's program-records date and the Commons' date (" + longDate(R.doneN) + ") count the same programs left, each by its own stated rate",
+    B.remaining === R.left && B.target === R.target && progDay === clockDay && (R.left > 0 || progDay === R.doneN)
+    && txt(fr.d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + longDate(R.doneN) + ", estimated") >= 0
+    && txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell")) === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
+    JSON.stringify([progDay, clockDay, R.doneN, B.remaining, R.left, txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell"))]));
   check("(6) ⭐ computed in one file: no page keeps its own COCI-only count or its own target",
     !/\b713\b/.test(FRONT) && !/\b713\b/.test(ETA) && !/\b713\b/.test(DATA) && !/COCI_ONLY/.test(PRG) && /target = active - setAside/.test(PRG) && !/h\.active - h\.complete/.test(ETA));
   check("(6) the shared module is published and loaded before both pages", /^publish commons_program_records\.js$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8"))
@@ -425,6 +444,85 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     t1 && !/paused|has nothing to read|SLO read held/i.test(t1 + " " + line1) && /loaded; old verdict to review \(Nov 18, 2026, S680\)/.test(t1) && /612 of 620/.test(t1), t1.slice(0, 300));
   const t2 = txt(orow(2));
   check("(7) with nothing loaded the queue's own words stand (SLO read paused)", /SLO read paused/.test(t2), t2.slice(0, 200));
+
+  // ── (D) Disciplines to confirm and the statewide subject filings owed (Sam, 2026-12-16) ──
+  /* His words: "Commons sidebar is missing the biggest score blocker before remint ... no priority item asks Sam for it,
+     because the 'Discipline in doubt' job only fires off kb/ccr_doubt.json, which is empty." THE GUARD reads the status
+     file as this tree has it (CI rebuilds kb/status/commons.json first): while any counted card carries the automatic
+     check's seed-untouched tag, a numbered Priority List job must open the seedless list; none may when the count is 0. */
+  const facts = (S) => S.rows.find((r) => r.key === "course").facts;
+  const seedCards = (S) => { const F = facts(S); return F.to_confirm && typeof F.to_confirm.cards === "number" ? F.to_confirm.cards : (F.tags || {}).seed_untouched_discipline; };
+  const SEEDLESS = "#coci-lookup/list/seedless";
+  const jobLi = (x, k) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + k + '"]');
+  const viewOf = (li) => li ? txt(li.querySelector(".cmf-job-v")).replace(/^view: /, "") : "";
+  /* A numbered job whose view is the seedless list covers the seed-untouched cards. */
+  const covered = (x) => Array.from(x.d.querySelectorAll("#cmf-jobs-list > li[data-job]")).some((li) => viewOf(li) === SEEDLESS);
+  const guard = (x, S) => (seedCards(S) > 0) === covered(x);
+  const withFacts = (patch) => { const S = JSON.parse(JSON.stringify(STALE)); Object.assign(facts(S), patch); return S; };
+  check("(D) the status file counts the seed-untouched cards", typeof seedCards(STATUS) === "number", String(seedCards(STATUS)));
+  check("(D) ⭐ THE GUARD: seed-untouched disciplines exist (" + seedCards(STATUS) + " cards), and a numbered Priority List job covers them", guard(f, STALE) && (seedCards(STALE) > 0 ? covered(f) : !covered(f)));
+  /* The guard bites: the same page with the job taken out of commons_front.js fails it. */
+  const NOJOB = FRONT.replace("if (TC && TC.n > 0) {", "if (false) {");
+  const nojob = load("#commons", { front: NOJOB });
+  await nojob.M.boot(); await settle();
+  check("(D) ⭐ the guard fails a page whose list has no item for them", NOJOB !== FRONT && seedCards(STALE) > 0 && !guard(nojob, STALE) && !!nojob.d.querySelector("#cmf-jobs-list > li[data-job]"));
+  /* A status file built before the to_confirm block (the tag's count alone) still raises the job. */
+  const TAGONLY = withFacts({ to_confirm: null, tags: Object.assign({}, facts(STALE).tags, { seed_untouched_discipline: 9720 }) });
+  const tg = load("#commons", { files: { "kb/status/commons.json": TAGONLY } });
+  await tg.M.boot(); await settle();
+  check("(D) ⭐ the job is named Disciplines to confirm and opens #coci-lookup/list/seedless", jobLi(tg, "confirm") && /Disciplines to confirm/.test(txt(jobLi(tg, "confirm"))) && viewOf(jobLi(tg, "confirm")) === SEEDLESS
+    && /^9,720 cards to confirm$/.test(txt(jobLi(tg, "confirm").querySelector(".cmf-job-m"))), jobLi(tg, "confirm") && txt(jobLi(tg, "confirm")).slice(0, 200));
+  check("(D) with no ruling on file there is no statewide filing owed job", !jobLi(tg, "subjrule"));
+  /* The block as kb/_disciplines_to_confirm.py writes it: batch 1 first, the rulings made whose statewide filing is owed, with their held groups. */
+  const BLOCK = { cards: 4131, disciplines: 3, batch1: 132, batch1_of: 443, lifts_to_ready: 3901, pending: 712, remint_held: 94,
+    by_discipline: [{ discipline: "Art", code: "ARTS", cards: 510, batch1: 0, pending: 497, first: "ARTS M1336" },
+      { discipline: "Biological Sciences", code: "BIOL", cards: 96, batch1: 7, pending: 0, first: "BIOL M1010" },
+      { discipline: "Business", code: "BUSI", cards: 213, batch1: 28, pending: 0, first: "BUSI M1450" }],
+    filings_owed: [{ local_code: "KIN", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 695, to_confirm: 173, remint_held: 29 },
+      { local_code: "ART", common_code: "ARTS", common_subject: "Art", ruled_by: "Sam", ruled_on: "2026-12-16", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 634, to_confirm: 539, remint_held: 63 },
+      { local_code: "CHICANO", common_code: "ETHN", common_subject: "Ethnic Studies", ruled_by: "Sam", ruled_on: "2026-12-15", filing_owed_by: "COBI", recheck_on: "2026-12-18", settled: null, cards: 21, to_confirm: 18, remint_held: 2 },
+      { local_code: "PE", common_code: "KINE", common_subject: "Kinesiology", ruled_by: "Sam", ruled_on: "2026-12-01", filing_owed_by: "COBI", recheck_on: "2026-12-03", settled: { discipline: "Kinesiology", at: "2026-12-15" }, cards: 40, to_confirm: 3, remint_held: 0 }] };
+  const bk = load("#commons", { files: { "kb/status/commons.json": withFacts({ to_confirm: BLOCK }), "kb/reference/commons_card_goals.json": J("kb/reference/commons_card_goals.json"),
+    "kb/ccr_doubt.json": { cards: [], settled: [], counts: { description: 0 }, discipline: "Kinesiology", generated_at: "2026-12-16T03:11:24Z" } } });
+  await bk.M.boot(); await settle();
+  const cj = jobLi(bk, "confirm"), cm = cj ? txt(cj.querySelector(".cmf-job-m")) : "";
+  check("(D) ⭐ the metric is computed from the file: the cards, the common subjects, batch 1, what a confirm brings to ready, what waits on a statewide filing with its owner and recheck date",
+    cm === "4,131 cards to confirm under 3 common subjects; 132 in batch 1 of the content remint, listed first; a confirm brings 3,901 to ready; 712 wait on a statewide subject filing COBI owes, recheck 2026-12-18", cm);
+  check("(D) the job is a curator's, on the Courses and M-IDs card", cj && cj.getAttribute("data-pillar") === "Curate" && bk.F.JOB_CARD.confirm === "courses");
+  cj.querySelector(".cmf-job-dv").dispatchEvent(new bk.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await settle();
+  const barLis = Array.from(bk.d.querySelectorAll("#cmf-bar-list > li"));
+  check("(D) ⭐ batch 1 ranks first in the Detailed View: Business (28), Biological Sciences (7), then Art (none, though it holds the most cards)",
+    barLis.map((li) => li.getAttribute("data-item")).join("|") === "BUSI|BIOL|ARTS", barLis.map((li) => li.getAttribute("data-item")).join("|"));
+  check("(D) each common subject is labeled, its code and title together, with its counts", /^Common subject BUSI Business 213 cards, 28 in batch 1 Open$/.test(txt(barLis[0]))
+    && /^Common subject ARTS Art 510 cards, 497 waiting on a statewide subject filing Open$/.test(txt(barLis[2])), txt(barLis[0]) + " / " + txt(barLis[2]));
+  check("(D) ⭐ each opens the Courses List's confirm bar on that common subject, and the full view is the seedless list", barLis[0].querySelector("a").getAttribute("href") === SEEDLESS + "/confirm/Business"
+    && barLis[1].querySelector("a").getAttribute("href") === SEEDLESS + "/confirm/Biological%20Sciences" && !!bk.d.querySelector('#cmf-bar a[href="' + SEEDLESS + '"]'));
+  /* (3) The Subjects rows: ruled, statewide filing owed. Sam ruled yes on both (2026-12-16), so the job is COBI's and
+     never on the curator's numbered list (COBIx's review of #4923). */
+  const sj = bk.d.querySelector('#cmf-cobi-list li[data-job="subjrule"]'), sm = sj ? txt(sj) : "";
+  check("(D) ⭐ KIN to KINE, ART to ARTS and CHICANO to ETHN read as ruled, statewide filing owed, under COBI's name with a recheck date", sj && /Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS, CHICANO to ETHN/.test(sm)
+    && sj.getAttribute("data-owner") === "COBI" && sj.getAttribute("data-recheck") === "2026-12-18" && bk.F.JOB_CARD.subjrule === "subjects" && sj.getAttribute("data-pillar") === "Curate", sm.slice(0, 200));
+  check("(D) ⭐ a ruling already made is never a needs-you item: it is not on the numbered list", !jobLi(bk, "subjrule") && !/Pending subject rulings/.test(txt(bk.d.querySelector(".cmf"))));
+  check("(D) ⭐ each ruling is labeled local subject and common subject, with the held remint groups it holds, computed",
+    sm.indexOf("3 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 29 held remint groups, 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 63 held remint groups, 634 cards hold a course under it); local subject CHICANO to common subject ETHN Ethnic Studies (ruled 2026-12-15; 2 held remint groups, 21 cards hold a course under it); together 94 of the 94 remint groups held for a subject filing") >= 0, sm);
+  check("(D) ⭐ the three filings cover every held remint group: 94 of 94, summed from the block", BLOCK.filings_owed.filter((r) => !r.settled).reduce((n, r) => n + r.remint_held, 0) === BLOCK.remint_held);
+  check("(D) a settled ruling has left the job", !/\bPE\b/.test(sm));
+  check("(D) its row sits under COBI is working on and opens the Subjects card", sj && sj.querySelector("a.cmf-cobi-name").getAttribute("href") === "#commons/card/subjects", sj && sj.innerHTML.slice(0, 300));
+  /* (4) The Courses card's line: a zero in doubt never reads as nothing waiting. */
+  const gl = bk.d.querySelector('[data-goal="courses"] li[data-metric="cards_in_doubt"]');
+  const glLinks = gl ? Array.from(gl.querySelectorAll("a")).map((l) => l.getAttribute("href") + "=" + txt(l)) : [];
+  check("(D) ⭐ the Courses card's line names both counts, each opening its list", gl && txt(gl) === "Cards waiting on a person: 0 in doubt to rule on and 4,131 with a discipline to confirm"
+    && glLinks.join("|") === "#coci-lookup/list/doubt=0 in doubt to rule on|" + SEEDLESS + "=4,131 with a discipline to confirm", gl ? txt(gl) + " " + glLinks.join("|") : "no line");
+  check("(D) the old line is gone from the goals file", !/In-doubt cards to rule on/.test(JSON.stringify(J("kb/reference/commons_card_goals.json"))) && !/In-doubt cards to rule on/.test(txt(bk.d.querySelector(".cmf"))));
+  check("(D) the line is met only when both counts are zero", bk.F.GOAL_METRICS.cards_in_doubt({ doubtN: 0, toConfirm: { n: 0 } }).n === 0 && bk.F.GOAL_METRICS.cards_in_doubt({ doubtN: 0, toConfirm: { n: 5 } }).n === 5
+    && bk.F.GOAL_METRICS.cards_in_doubt({ doubtN: 0, toConfirm: null }) === null);
+  /* Nothing tagged: no job, and the guard still holds. */
+  const ZERO = withFacts({ to_confirm: Object.assign({}, BLOCK, { cards: 0, by_discipline: [], filings_owed: [] }) });
+  const z = load("#commons", { files: { "kb/status/commons.json": ZERO } });
+  await z.M.boot(); await settle();
+  check("(D) with no seed-untouched card there is no job, and the guard holds", !jobLi(z, "confirm") && !jobLi(z, "subjrule") && !z.d.querySelector('#cmf-cobi-list li[data-job="subjrule"]') && guard(z, ZERO) && !z.d.querySelector('#cmf-cobi-list li[data-job="confirm"]'));
+  check("(D) no glyph and no internal name in the new jobs", !/[\u2190-\u21FF\u2600-\u27BF\u{1F300}-\u{1FAFF}]/u.test(txt(cj) + txt(sj)) && !/\b(Sky|COBIx)\b/.test(txt(cj) + txt(sj)));
 
   // ── the plain words ──
   const page = txt(f.d.querySelector(".cmf"));

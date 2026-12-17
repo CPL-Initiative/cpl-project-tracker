@@ -33,6 +33,9 @@ NOT_CHECKED = {
         "the content remint's dated dry run (kb/_content_remint.py, S819): a rebuild rescoring every outline takes "
         "about ten minutes and reads the nightly members file, so it differs by design after the next daily run; "
         "tests/content_remint_test.py and tests/course_card_evidence.test.js hold its shape",
+    "confidence_settings.json":
+        "a setting a person edits (the AI-checked partial-credit weight, default 0.75), read by kb/_row_audit.py; no "
+        "builder writes it, so there is nothing to rebuild and compare; tests/course_rescore_test.py pins its default",
     "subject_title_guesses.json":
         "the lightning round's best-guess titles (S737), written once by four model reviewers and their web checks; "
         "no committed input rebuilds a guess, and a person's accept, never the file, makes a title",
@@ -61,6 +64,10 @@ NOT_CHECKED = {
         "kb/_program_named_gaps.py files labels wave by wave from the conductor's live read (--checked)",
     "electives_fill_section_census_2026-11-14.json":
         "a dated one-off census (S652) kept as written; its --check reports the records filed since that day",
+    "cr_pair_match.json":
+        "commons-data-main.yml copies it on main from the newest MAP Custom Report load's cr-pair-match artifact "
+        "(a live comparison of map_college_cr_unit with map_ace_catalog_cr); no committed input rebuilds it, and "
+        "tests/commons_data_main_built_test.py pins the copy step",
     "mid_outcomes_compare_2026-11-12.json":
         "a dated comparison kb/_mid_outcomes_compare.py wrote once; kb/_outline_hunt.py reads it as an input",
 }

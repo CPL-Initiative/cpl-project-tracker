@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-16T00:00:49Z",
-  "count": 31205,
+  "_synced_at": "2026-12-17T05:18:18Z",
+  "count": 31211,
   "curations": {
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -28105,9 +28105,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1378": {
-      "unified_title": "Microcomputer Keyboarding 2 and Document Processing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "discipline": "Office Technologies",
+      "unified_title": "Microcomputer Keyboarding 2 and Document Processing"
     },
     "BUSI M1382": {
       "merge_into": "BUSI M1384",
@@ -43468,6 +43470,12 @@
       "unified_title": "Dispatcher Public Safety (Basic)",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "CRIM M1213": {
+      "cross_listed_disciplines": "Public Safety",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "discipline": "Administration of Justice"
     },
     "CRIM M1216": {
       "unified_title": "Field Training Program - Law Enforcement",
@@ -102379,9 +102387,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M1129": {
-      "unified_title": "Reciprocating Powerplant Systems and Components Applications",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Aviation",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "unified_title": "Reciprocating Powerplant Systems and Components Applications"
     },
     "INDT M1130": {
       "unified_title": "Nondestructive Testing and Materials Processes Applications",
@@ -111366,9 +111375,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1152": {
-      "unified_title": "Anatomy and Physiology for Yoga Teachers",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "keep-backfill-s819@bot",
+      "reviewed_at": "2026-11-09T14:57:00+00:00",
+      "unified_title": "Anatomy and Physiology for Yoga Teachers"
     },
     "KINE M1156": {
       "unified_title": "Introduction to Applied Kinesiology and Anatomy",
@@ -136626,6 +136636,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "PHIL M1003": {
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy"
+    },
     "PHIL M1011": {
       "unified_title": "Critical Thinking and Argumentative Writing",
       "reviewed_by": "automerge-v1@bot",
@@ -136662,14 +136678,18 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M1028": {
-      "unified_title": "Religion: Philosophical and Comparative Inquiry",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy",
+      "unified_title": "Religion: Philosophical and Comparative Inquiry"
     },
     "PHIL M1029": {
-      "unified_title": "Religions of the Middle East & the West",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy",
+      "unified_title": "Religions of the Middle East & the West"
     },
     "PHIL M1031": {
       "merge_into": "PHIL M1029",
@@ -136716,15 +136736,25 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "PHIL M1054": {
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy"
+    },
     "PHIL M1055": {
-      "unified_title": "Introduction to Eastern Religion and Philosophy",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy",
+      "unified_title": "Introduction to Eastern Religion and Philosophy"
     },
     "PHIL M1056": {
-      "unified_title": "Great Religions of the Eastern World",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "discipline": "Philosophy",
+      "unified_title": "Great Religions of the Eastern World"
     },
     "PHIL M1069": {
       "unified_title": "Experimental Offering in Philosophy",
@@ -136741,6 +136771,18 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "PHIL M1090": {
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy"
+    },
+    "PHIL M1093": {
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy"
+    },
     "PHIL M1094": {
       "merge_into": "HUMA M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -136748,9 +136790,10 @@
       "unified_title": "Introduction to the World Religions"
     },
     "PHIL M1095": {
-      "discipline": "Religious Studies",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:58:00+00:00",
+      "discipline": "Philosophy",
       "unified_title": "Introduction to Religious Studies"
     },
     "PHIL M10AI": {
@@ -137115,6 +137158,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "PHIL M1109": {
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy"
+    },
     "PHIL M1110": {
       "unified_title": "The Philosophy of Science",
       "reviewed_by": "automerge-v1@bot",
@@ -137156,9 +137205,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M1119": {
-      "unified_title": "Comp World Relig/Near East",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy",
+      "unified_title": "Comp World Relig/Near East"
     },
     "PHIL M1120": {
       "unified_title": "Critical Reasoning and Writing",
@@ -137181,9 +137232,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PHIL M1124": {
-      "unified_title": "Introduction to World Religions Honors",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:52:00+00:00",
+      "discipline": "Philosophy",
+      "unified_title": "Introduction to World Religions Honors"
     },
     "PHIL M1125": {
       "unified_title": "Introduction to Philosophy: Theory of Knowledge",

@@ -1,0 +1,428 @@
+{
+ "college": "College of Marin",
+ "control_number": "03396",
+ "shape": "degree",
+ "title": "Nursing: Registered",
+ "award": "A.S. Degree",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-nursing-registered-occupational-or-transfer-fall-2026-credit-noncredit",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the eLumen catalog program page via its public content feed, staged 2026-12-15; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 25,
+   "codes": [
+    "NE180",
+    "NE180L",
+    "NE181",
+    "NE182",
+    "NE185",
+    "NE185L",
+    "NE188",
+    "NE280",
+    "NE280L",
+    "NE281",
+    "NE283A",
+    "NE283AL",
+    "NE283B",
+    "NE283BL",
+    "NE284",
+    "NE284L",
+    "NE285",
+    "NE285L",
+    "NE286",
+    "NE286L",
+    "NE288A",
+    "NE288B",
+    "PSY112",
+    "PSY114",
+    "PSYCC1000"
+   ],
+   "flagged": [
+    "NE180",
+    "NE180L",
+    "NE181",
+    "NE182",
+    "NE185",
+    "NE185L",
+    "NE188",
+    "NE280",
+    "NE280L",
+    "NE281",
+    "NE283A",
+    "NE283AL",
+    "NE283B",
+    "NE283BL",
+    "NE284",
+    "NE284L",
+    "NE285",
+    "NE285L",
+    "NE286",
+    "NE286L",
+    "NE288A",
+    "NE288B",
+    "PSY112",
+    "PSYCC1000"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    44.5,
+    44.5
+   ],
+   "stated": [
+    44.5,
+    44.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Nursing, Registered, Occupational or Transfer",
+   "measure": "units",
+   "total_units": {
+    "min": 44.5,
+    "max": 44.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate inclusive care by integrating patient's culture, preferences, values, and needs, while minimizing bias and acknowledging the worth and dignity of patients and their support systems. (Person-Centered Care)",
+    "Demonstrate sound clinical judgment substantiated by current scientific evidence. (Clinical Judgment/Evidence-based Practice)",
+    "Function effectively within nursing and inter-professional teams, utilizing open communication, mutual respect, and shared decision-making to achieve safe, quality patient care. (Teamwork/Collaboration)",
+    "Use information and technology to communicate, manage knowledge, mitigate error, and support decision-making. (Information Competency)",
+    "Minimize risk potential by demonstrating advocacy and providing safe patient care across a variety of health care settings. (Quality Improvement/Safety)",
+    "Exhibit the knowledge, skills, and attitudes of an entry-level professional nurse. (Professionalism)"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "1. First Semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 14.5,
+     "max": 14.5
+    },
+    "courses": [
+     {
+      "code": "NE180L",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE181",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE185",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE185L",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE188",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2. Second Semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 13,
+     "max": 13
+    },
+    "courses": [
+     {
+      "code": "NE182",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE280",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE280L",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE283A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE283AL",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE288A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Choose one: PSY112 or PSY114",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSY112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSY114",
+        "units": 3,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3. Third Semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "NE281",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE283B",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE283BL",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE284",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE284L",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE288B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "4. Fourth Semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "NE285",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE285L",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE286",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NE286L",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261215",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261215_matches",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-nursing-registered-occupational-or-transfer-fall-2026-credit-noncredit",
+  "retrieved": "2026-12-15 16:43 PT",
+  "match_confidence": 80,
+  "match_why": "renamed: COCI \"Nursing: Registered\" A.S.; the catalog prints \"A.S. in Nursing, Registered, Occupational or Transfer\"",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "6ce18e2",
+   "folder": "handoffs/20261215/inventory-only/staged_matches",
+   "ask": "FOR_SKY.md, Ask 6",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)"
+  },
+  "staged_sha256": "7cfc2725eb73a32743fb7b96805e0bb2cb843fb32133e764107c0e0cdfc9ebef",
+  "parser_notes": [
+   "the \"Choose one: PSY112 or PSY114\" pair is recorded as one course with the other as its alternative"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

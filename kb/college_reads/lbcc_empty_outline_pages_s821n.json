@@ -1,0 +1,41 @@
+{
+ "_readme": "S821n night run, 2026-12-16 (the 13:12Z firing). A recheck of hunt-courses-lbcc-cor-w1-empty-pages. Read 49326428411 (2026-12-14) opened nine Long Beach City College course pages at HTTP 200 that print the heading 'Student Learning Outcomes & Course Objectives' and parsed no SLO from them (eight parsed no objective either; FASH 645 parsed seven objectives). The filed read keeps no page text, so this read prints what stands under that heading on three of the eight and on FASH 645.",
+ "college": "Long Beach City College",
+ "questions": {
+  "empty": "What the page prints under 'Student Learning Outcomes & Course Objectives': outcomes the reader missed, or nothing.",
+  "slo_only": "Whether FASH 645 prints SLOs beside the seven objectives the reader parsed."
+ },
+ "keywords": [
+  "Student Learning Outcomes",
+  "Course Objectives",
+  "Learning Outcomes",
+  "Upon (successful )?completion",
+  "students will"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/auto-651/"
+  },
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/const-283/"
+  },
+  {
+   "answers": [
+    "empty"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/arth-c1100/"
+  },
+  {
+   "answers": [
+    "slo_only"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/fash-645/"
+  }
+ ]
+}

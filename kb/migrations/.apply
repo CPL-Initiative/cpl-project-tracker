@@ -1,3 +1,2 @@
-file=kb/migrations/2026-12-15_s814_left_map_keep_374.sql
-name=s814_left_map_keep_374
-# Second apply (S815): the first, supabase-migrate run 49595021348, was refused whole (reviewer_label is a generated column).
+file=kb/migrations/2026-12-17_subjects_dec16_rulings.sql
+name=subjects_dec16_rulings

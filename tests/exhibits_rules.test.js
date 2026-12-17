@@ -119,7 +119,7 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
     && /Amended, 2026-10-31: “rely on the official titles from AP”/.test(txt(bf)) && !/\bSam\b/.test(txt(bf)) && /settled 30 and held 64 for a person/.test(txt(bf)));
   const ib = Array.from(t.d.querySelectorAll("article.exh-rq")).find(function (a) { return txt(a.querySelector("h4")) === "IB takes the official name"; });
   check("an off procedure sent from the tab says both", /Switched off\. Sent from this tab/.test(txt(ib)));
-  check("the last run's time is named", /Last run 2026-11-01 07:47Z/.test(txt(root)));
+  check("the last run's time is named, in Pacific time (the UI audit of 2026-12-16)", /Last run Nov 1, 2026, 12:47\sAM PT/.test(txt(root)));
   const swSec = t.d.getElementById("exh-rules-sweep");
   check("Another look's rules are listed with their words and tonight's cards",
     /Another look: titles already in the reference \(2\)/.test(txt(swSec)) && /An automotive course gets the ASE test in parentheses\./.test(txt(root))
@@ -160,7 +160,7 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   await t.M.boot(); await settle();
   const ibt = cardFor(t.d, "IB on the AP pattern");
   check("a switch row the routine has not carried out reads Turning on, by whom and when",
-    /^Turning on\./.test(txt(ibt.querySelector(".exh-rq-state"))) && /Turned on 2026-11-01 15:00Z by slee@cccco\.edu/.test(txt(ibt)));
+    /^Turning on\./.test(txt(ibt.querySelector(".exh-rq-state"))) && /Turned on Nov 1, 2026, 7:00\sAM PT by slee@cccco\.edu/.test(txt(ibt)));
   byText(ibt, "button", "Discard instead").click(); await settle();
   w = writes(t);
   check("Discard instead replaces the switch", w.length === 1 && w[0].body.value === "discard" && w[0].body.field === "cer_procedure_switch");

@@ -42,6 +42,41 @@ def check(name, ok, got=None):
 
 F = json.load(open(FIX, encoding="utf-8"))
 rows = [dict(zip(F["fields"], r)) for r in F["rows"]]
+# (9) first, on the switch as shipped: the Offered denominator (the owner, 2026-12-15, 4:03 PM PT).
+SHIPPED = CC.TAIL_SET_ASIDE
+LBL = json.load(open(os.path.join(ROOT, "kb", "reference", "count_labels.json"), encoding="utf-8"))
+check("(9) the tail switch ships off: progress counts against Offered", SHIPPED is False, SHIPPED)
+check("(9) the builder reads its labels from kb/reference/count_labels.json",
+      CC.LABELS == LBL and CC.PROGRESS_BUCKET == LBL["progress_denominator"] == "offered")
+rows9 = [dict(r) for r in rows]
+rows9[0]["set_aside"], rows9[1]["set_aside"] = 3, 2
+rows9[0]["duplicates"] = 1  # of the 3 set aside, one is a second COCI listing (Duplicate in COCI; ruling, 2026-12-16)
+B9 = CC.block(rows9, F["connected"], F["colleges"], catalog_checked=19)
+S9 = B9["statewide"]
+P9 = S9["fields"]["programs"]
+check("(9) programs and program outcomes carry the offered bucket; the course fields read catalog_unchecked",
+      [S9["fields"][k]["denominator_bucket"] for k in CC.FIELDS] == ["offered", "offered", "catalog_unchecked", "catalog_unchecked"])
+check("(9) the recount: offered + flagged not in catalog + flagged duplicate in COCI = Active in COCI, no other exclusion",
+      P9["needed"] + P9["flagged"]["not_in_catalog"] + P9["flagged"]["duplicate_in_coci"] == S9["coci_active"]
+      == sum(r["active"] for r in rows) and P9["flagged"]["not_in_catalog"] == S9["not_in_catalog"] == 4
+      and P9["flagged"]["duplicate_in_coci"] == S9["duplicate_in_coci"] == 1 and S9["tail"] == 0, (P9, S9["coci_active"]))
+check("(9) program outcomes share that denominator", S9["fields"]["plos"]["needed"] == P9["needed"]
+      and S9["fields"]["plos"]["flagged"] == {"not_in_catalog": 4, "duplicate_in_coci": 1})
+check("(9) each college recounts the same way",
+      all(c["fields"]["programs"]["needed"] + sum(c["fields"]["programs"]["flagged"].values()) == r["active"]
+          and c["fields"]["programs"]["denominator_bucket"] == "offered"
+          for c, r in ((c, next(r for r in rows9 if r["id"] == c["id"])) for c in B9["colleges"])))
+check("(9) a program still to collect stays in the denominator",
+      P9["needed"] - P9["collected"] == sum(r["gap"] + (r.get("discontinued") or 0) for r in rows9) > 0,
+      P9["needed"] - P9["collected"])
+check("(9) the course fields say how many colleges have a catalog course list on file",
+      S9["fields"]["slos"]["catalog_checked"] == {"colleges": 19, "of": F["colleges"]} == S9["courses_catalog_checked"]
+      and CC.block(rows9)["statewide"]["courses_catalog_checked"] is None)
+check("(9) the rule's words name no bare Active",
+      "Program active in COCI" not in B9["rule"] and "offered programs" in B9["rule"] and "active in COCI" in B9["rule"], B9["rule"])
+
+# (1) to (8) read the December 13 rule (the tail set aside), kept behind its switch.
+CC.TAIL_SET_ASIDE = True
 B = CC.block(rows, F["connected"], F["colleges"])
 S = B["statewide"]
 
@@ -103,9 +138,9 @@ check("(8) statewide: the tail is 2,300, the programs still listed by the census
 check("(8) each college's programs needed is what it collected, and its tail is its census gap",
       all(c["fields"]["programs"]["needed"] == c["fields"]["programs"]["collected"] for c in B["colleges"])
       and sum(c["fields"]["programs"]["tail"] for c in B["colleges"]) == 2300)
-check("(8) program outcomes keep their target: Active programs less those set aside, college to confirm",
+check("(8) program outcomes keep their target: programs active in COCI less those set aside, college to confirm",
       S["fields"]["plos"]["needed"] == sum(r["active"] for r in rows) - S["set_aside"])
-check("(8) no share is typed in: the source holds no 88.9", "88.9" not in open(os.path.join(ROOT, "kb", "_catalog_coverage.py"), encoding="utf-8").read().split("TAIL_SET_ASIDE = True")[1])
+check("(8) no share is typed in: the source holds no 88.9", "88.9" not in open(os.path.join(ROOT, "kb", "_catalog_coverage.py"), encoding="utf-8").read().split("\nTAIL_SET_ASIDE = ")[1])
 CC.TAIL_SET_ASIDE = False
 S8 = CC.block(rows)["statewide"]
 CC.TAIL_SET_ASIDE = True
@@ -134,6 +169,7 @@ check("(6) either way the programs collected agree",
 spec = importlib.util.spec_from_file_location("build_cdd", os.path.join(ROOT, "kb", "_build_commons_data_status.py"))
 bm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bm)
+CC.TAIL_SET_ASIDE = SHIPPED
 d = bm.build(ROOT)
 cc = d.get("catalog_coverage") or {}
 cs = cc.get("statewide") or {}
@@ -150,8 +186,13 @@ if cc.get("basis") == "live":
     check("(7) the set-aside leaves the programs needed", cs["fields"]["programs"]["needed"]
           == sum(x["fields"]["programs"]["needed"] + x["fields"]["programs"]["set_aside"] for x in cc["colleges"]) - cs["set_aside"]
           and isinstance(cs["set_aside"], int) and cs["set_aside"] > 0, cs["set_aside"])
-    check("(7) the tail is the census's gap, and the programs target is what is collected",
-          cs["tail"] == lc["gap"] and pf["needed"] == pf["collected"] == chk[0] + chk[1], (cs.get("tail"), lc["gap"], pf))
+    check("(7) offered programs: what is left is the census's gap, and nothing else leaves the denominator",
+          cs["tail"] == 0 and pf["needed"] - pf["collected"] == lc["gap"] and pf["collected"] == chk[0] + chk[1]
+          and pf["needed"] + pf["flagged"]["not_in_catalog"] + pf["flagged"].get("duplicate_in_coci", 0) == cs["coci_active"] == lc["universe"]
+          and pf["denominator_bucket"] == "offered", (cs.get("tail"), lc["gap"], pf))
+    check("(7) the builder counts the colleges with a catalog course list on file",
+          (cs.get("courses_catalog_checked") or {}).get("colleges") == len(json.load(open(os.path.join(
+              ROOT, "kb", "hand_filed_catalogs", "courses", "index.json"), encoding="utf-8"))["colleges"]), cs.get("courses_catalog_checked"))
     check("(7) connected is the colleges with a collected catalog", cs["connected"] == d["statewide"]["harvested"])
 
 print("\n%d failed" % len(fails) if fails else "\nall passed")

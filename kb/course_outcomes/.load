@@ -1,2 +1,2 @@
-host=dvc
-run=2026-12-15T07:26Z S812n night run, Diablo Valley College, new-only reread (read 49486489981, 1 part, 61 wanted courses no filed read held SLOs for; 22 printed Student Learning Outcomes, 111 items; 39 answered HTTP 200 with an empty page, as they did in the November read; dry run 22 rows, all SLO; insert-only, 22 max; live at 07:25Z: 946 SLO rows for the college, none for ADJUS 280, LT 101, MATH 125 or SIGN 283, 135,365 in the table)
+host=clovis
+run=2026-12-17T04:00Z S827 Clovis Community College full reread after #4976 (read 49963280626, 2 parts, 428 courses from report 362; every course prints SLOs and objectives; dry run 856 rows, 428 SLO and 428 objective, 5,044 items, 0 skipped, 0 held back; insert-only, 856 max; live at 03:55Z: no rows for the college, 135,493 in the table)

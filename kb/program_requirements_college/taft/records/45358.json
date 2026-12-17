@@ -194,7 +194,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an ability to think logically and critically in solving problems; explain conclusions; and evaluate, support, or critique the thinking of others through effective oral and written communication skills.",
+    "Demonstrate the abilities to reason quantitatively, practice computational skills, and explain and apply mathematical or quantitative reasoning concepts to solve problems.",
+    "Demonstrate a better understanding of the interrelationship between the self and the creative arts and of the humanities in a variety of cultures.",
+    "Solve problems and issues from respective disciplinary perspectives and will examine issues in their contemporary as well as historical settings and in a variety of cultural contexts; and explore the principles, methodologies, value systems and ethics employed in social scientific inquiry.",
+    "Analyze of scientific theories, concepts, and data about both living and non-living systems; to achieve an understanding and appreciation of scientific principles and the scientific method, as well as the potential limits of scientific endeavors and the value systems and ethics associated with human inquiry.",
+    "Articulate concepts and theory regarding the intersection of race and racism as they relate to class, gender, sexuality, religion, national origin, immigration, ability, language from marginalized communities to include the cultures, traditions and contributions of these groups in a multicultural environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1129,5 +1136,78 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 92,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award_heading_in_catalog": "Cal-GETC: Certificate of Achievement",
+   "heading": "Program Learning Outcomes",
+   "block_number": 50,
+   "docx_paragraph_index": 10055,
+   "text_file_line": 4574,
+   "block_lead_in": "Upon successful completion, the student will:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an ability to think logically and critically in solving problems; explain conclusions; and evaluate, support, or critique the thinking of others through effective oral and written communication skills.",
+    "text_file_lines": [
+     4576
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the abilities to reason quantitatively, practice computational skills, and explain and apply mathematical or quantitative reasoning concepts to solve problems.",
+    "text_file_lines": [
+     4577
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate a better understanding of the interrelationship between the self and the creative arts and of the humanities in a variety of cultures.",
+    "text_file_lines": [
+     4578
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Solve problems and issues from respective disciplinary perspectives and will examine issues in their contemporary as well as historical settings and in a variety of cultural contexts; and explore the principles, methodologies, value systems and ethics employed in social scientific inquiry.",
+    "text_file_lines": [
+     4579
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze of scientific theories, concepts, and data about both living and non-living systems; to achieve an understanding and appreciation of scientific principles and the scientific method, as well as the potential limits of scientific endeavors and the value systems and ethics associated with human inquiry.",
+    "text_file_lines": [
+     4580
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Articulate concepts and theory regarding the intersection of race and racism as they relate to class, gender, sexuality, religion, national origin, immigration, ability, language from marginalized communities to include the cultures, traditions and contributions of these groups in a multicultural environment.",
+    "text_file_lines": [
+     4581
+    ]
+   }
+  ]
+ }
 }

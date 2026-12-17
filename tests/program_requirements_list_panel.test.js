@@ -101,8 +101,8 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
 const COMMONS_DOC = { schema: 1, rows: [{ key: "requirements", title: "Common Programs",
   pair: [{ n: 13553, of: 20282, words: "complete at 114 colleges", open: "#program-requirements/list" },
     { n: 32, of: 20282, words: "confirmed by a person, 28 of them complete", open: "#program-requirements/list", error: null }],
-  issues: [{ n: 3380, words: "active programs whose record fails a check", open: "#program-requirements/list/fail" },
-    { n: 3349, words: "active programs with no record yet", open: "#program-requirements/list/unread" }] }] };
+  issues: [{ n: 3380, words: "programs active in COCI whose record fails a check", open: "#program-requirements/list/fail" },
+    { n: 3349, words: "programs active in COCI with no record yet", open: "#program-requirements/list/unread" }] }] };
 function full(r) {
   return Object.assign(r, { _light: false, checked: true, checked_by: "ashley@rccd.edu", checked_at: "2026-10-20T17:00:00Z", measure: "units",
     total_min: 18, total_max: 18, catalog_year: "2026-2027", source_url: "https://example.edu/welding",
@@ -124,7 +124,7 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
   const ln = lineOf(t.d);
   const parts = ln ? Array.from(ln.children).filter((x) => !x.classList.contains("prl-sep")).map(txt) : [];
   check("(1) ⭐ the line reads the requirements row", parts.join(" | ") === "13,553 of 20,282 complete at 114 colleges | 32 confirmed by a person"
-    + " | 3,380 active programs whose record fails a check | 3,349 active programs with no record yet", parts.join(" | "));
+    + " | 3,380 programs active in COCI whose record fails a check | 3,349 programs active in COCI with no record yet", parts.join(" | "));
   check("(1) the Commons file is read once", t.reads.filter((u) => /commons\.json/.test(u)).length === 1);
   const lw = (re) => Array.from(lineOf(t.d).querySelectorAll("button")).find((b) => re.test(txt(b)));
   check("(2) the List's own counts are plain text on All; the issues are words", !lw(/^13,553/) && !lw(/^32 /) && !!lw(/^3,380/) && !!lw(/^3,349/));

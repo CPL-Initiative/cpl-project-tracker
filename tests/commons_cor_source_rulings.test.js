@@ -186,10 +186,13 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   check("(D1) ⭐ Sam's list is every other job, numbered 1..M (13 on the Dec 6 files)", S22.length === doc.items.filter((x) => x.list !== "cobi").length && S22.every((x, i) => x.list_n === i + 1), S22.map((x) => x.id).join());
   check("(D1) ⭐ the first Sam job's prompt reads job 1 of M, M Sam's count", S22[0] && S22[0].prompt.indexOf("job 1 of " + S22.length + " (" + S22[0].id + ") on CPL Commons") > 0, S22[0] && S22[0].prompt.split("\n")[0]);
   /* Since S812 (COBIx's audit, Dec 15) the order is the rank, not the fixed pillar order: a pin first, then the score. */
-  check("(D1) the first Sam job is the highest ranked", S22.every((x) => S22[0].rank.pin || S22[0].rank.score >= x.rank.score), S22.map((x) => x.id + " " + x.rank.score).join());
+  /* Since Dec 16 (Sam's order of operations) the rank orders each group of the order: the same tier and stage. */
+  const grp = (x) => x.order.tier + ":" + x.order.stage;
+  const inRank = (L) => L.every((x, i) => i === 0 || grp(L[i - 1]) !== grp(x) || L[i - 1].rank.pin || L[i - 1].rank.score >= x.rank.score);
+  check("(D1) Sam's list runs in rank order inside each group of the order", inRank(S22), S22.map((x) => x.id + " " + grp(x) + " " + x.rank.score).join());
   const d2 = await B.build({ files: files1, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }), S2 = samOf(d2), c2s = corOf(d2);
   check("(D2) ⭐ one unruled college keeps cor on Sam's list, in rank order", c2s && c2s.list === "sam"
-    && S2.every((x, i) => i === 0 || S2[i - 1].rank.pin || S2[i - 1].rank.score >= x.rank.score), S2.map((x) => x.id + " " + x.rank.score).join());
+    && inRank(S2), S2.map((x) => x.id + " " + x.rank.score).join());
   check("(D2) ⭐ its prompt counts it in of", c2s && c2s.prompt.indexOf("job " + c2s.list_n + " of " + S2.length + " (cor) on CPL Commons") > 0 && S2.length === d2.items.filter((x) => x.list !== "cobi").length, c2s && c2s.prompt.split("\n")[0]);
   check("(D2) the job awaits Sam, so no sweep prompt", c2s && c2s.needs_sam.awaiting === true && c2s.sweep_prompt === null);
   const c3 = corOf(await B.build({ files: files2, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
@@ -233,7 +236,11 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   check("(D7) ⭐ the section sits under the numbered list, collapsed by default", sec && PD.getElementById("cmf-jobs-list").compareDocumentPosition(sec) & 4
     && fb && fb.tagName === "BUTTON" && fb.getAttribute("aria-expanded") === "false" && fb.getAttribute("aria-controls") === "cmf-cobi-body" && body && body.hasAttribute("hidden")
     && PW.localStorage.getItem(KEY) == null, sec && sec.outerHTML.slice(0, 200));
-  check("(D7) ⭐ collapsed it reads COBI is working on: 1 job, plus Expand", PD.getElementById("cmf-cobi-h").textContent === "COBI is working on: " + (1 + doc.items.filter((x) => x.id === "catalogdata").length) + " job" + (doc.items.some((x) => x.id === "catalogdata") ? "s" : "") && fb.textContent === "Expand");
+  /* cor, plus each other job the tree's data puts in the section: the catalog data still to collect, and the subject
+     rulings whose statewide filing COBI owes (#4923, 2026-12-16: the first count read 1 or 2 and went red in the
+     fast job, which reads the tree's data, once the three rulings of Dec 16 were on file). */
+  const cobiN = 1 + doc.items.filter((x) => x.id === "catalogdata" || x.id === "subjrule").length;
+  check("(D7) ⭐ collapsed it reads COBI is working on: 1 job, plus Expand", PD.getElementById("cmf-cobi-h").textContent === "COBI is working on: " + cobiN + " job" + (cobiN === 1 ? "" : "s") && fb.textContent === "Expand");
   check("(D7) its rows are unnumbered and cor is not a numbered row", PD.querySelector("#cmf-cobi-list").tagName === "UL" && !PD.querySelector('#cmf-jobs-list > li[data-job="cor"]'));
   fb.click(); await settle();
   check("(D7) ⭐ Expand opens it and keeps the choice", fb.getAttribute("aria-expanded") === "true" && fb.textContent === "Collapse" && !body.hasAttribute("hidden") && PW.localStorage.getItem(KEY) === "expanded");

@@ -1,0 +1,107 @@
+{
+ "what": "Four stories on the MAP website's CPL Success Stories page that cpl_stories did not hold, inserted as Drafts.",
+ "asked_by": "Sam, 2026-12-16, in session: \"we also have some new stories on the map website that aren't in the list yet. is there already an easy way to bring those in?\"",
+ "source": {
+  "page": "https://map.rccd.edu/cplstories/",
+  "api": "https://map.rccd.edu/wp-json/wp/v2/pages/5693",
+  "page_modified": "2026-12-10T11:15:53",
+  "stories_on_page": 42,
+  "stories_in_manager_before": 38,
+  "tool": "scripts/stories_from_map_website.js"
+ },
+ "table": "cpl_stories",
+ "project": "hvuwhnbuahrtptokpqfh",
+ "kind": "INSERT only, ON CONFLICT (story_key) DO NOTHING",
+ "cohort_updated_by": "stories-web-s822@bot",
+ "statement": "insert into cpl_stories (story_key,display_name,college,path,units,units_label,story,full_story,quote,status,status_why,photo_url,frame,web,source,updated_by,show_logo,display_order) values\n('jeremiah','Jeremiah R.','San Bernardino Valley College','Pilot → College Student','13','','When Jeremiah enrolled at San Bernardino Valley College, he earned 13 credits for his private pilot certifications.','When Jeremiah enrolled at San Bernardino Valley College, he earned 13 credits for his private pilot certifications.','CPL allowed me to receive credit for a course I had already gained knowledge and experience in, which meant I didn’t have to spend additional time taking those courses.','Draft','Brought in from the MAP website''s CPL Success Stories page on Dec 16, 2026. Not reviewed yet.','https://staging2.map.rccd.edu/wp-content/uploads/2026/12/jeremiah.png','{\"dx\": 50, \"dy\": 35, \"py\": 35, \"zoom\": 100, \"sigX\": 5, \"sigY\": 4, \"sharpen\": 0}'::jsonb,'{\"name\": \"Jeremiah R.\", \"path\": \"Pilot → College Student\", \"quote\": \"CPL allowed me to receive credit for a course I had already gained knowledge and experience in, which meant I didn’t have to spend additional time taking those courses.\", \"college\": \"San Bernardino Valley College\"}'::jsonb,'web: map.rccd.edu/cplstories (page modified 2026-12-10), Industry Certification','stories-web-s822@bot',true,39),\n('daisy','Daisy M.','San Bernardino Valley College','Microsoft Certified → College Student','10','','When Daisy enrolled at San Bernardino Valley College, she earned 10 credits for her Microsoft certifications, saving her from taking 3 IT courses. She plans to transfer to CSUSB.','When Daisy enrolled at San Bernardino Valley College, she earned 10 credits for her Microsoft certifications, saving her from taking 3 IT courses. She plans to transfer to CSUSB.','','Draft','Brought in from the MAP website''s CPL Success Stories page on Dec 16, 2026. Not reviewed yet.','https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Daisy.png','{\"dx\": 50, \"dy\": 35, \"py\": 35, \"zoom\": 100, \"sigX\": 5, \"sigY\": 4, \"sharpen\": 0}'::jsonb,'{\"name\": \"Daisy M.\", \"path\": \"Microsoft Certified → College Student\", \"quote\": \"When Daisy enrolled at San Bernardino Valley College, she earned 10 credits for her Microsoft certifications, saving her from taking 3 IT courses. She plans to transfer to CSUSB.\", \"college\": \"San Bernardino Valley College\"}'::jsonb,'web: map.rccd.edu/cplstories (page modified 2026-12-10), Industry Certification','stories-web-s822@bot',true,40),\n('celeste','Celeste L.','Cabrillo College','Wine Steward → College Graduate','33','','When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.','When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.','','Draft','Brought in from the MAP website''s CPL Success Stories page on Dec 16, 2026. Not reviewed yet.','https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Celeste-headshot.jpg','{\"dx\": 50, \"dy\": 35, \"py\": 35, \"zoom\": 100, \"sigX\": 5, \"sigY\": 4, \"sharpen\": 0}'::jsonb,'{\"name\": \"Celeste L.\", \"path\": \"Wine Steward → College Graduate\", \"quote\": \"When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.\", \"college\": \"Cabrillo College\"}'::jsonb,'web: map.rccd.edu/cplstories (page modified 2026-12-10), Industry Certification','stories-web-s822@bot',true,41),\n('markus','Markus B.','Cabrillo College','IT Professional → College Student','10','','When Markus enrolled at Cabrillo College, he earned 10 credits through his industry credentials and through Credit by Exam, which verified his on-the-job training.','When Markus enrolled at Cabrillo College, he earned 10 credits through his industry credentials and through Credit by Exam, which verified his on-the-job training.','My journey was made all the better by the fact that I was able to get my degree in part from my own self-guided studies without having to repeat things.','Draft','Brought in from the MAP website''s CPL Success Stories page on Dec 16, 2026. Not reviewed yet.','https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Markus-scaled.jpeg','{\"dx\": 50, \"dy\": 35, \"py\": 35, \"zoom\": 100, \"sigX\": 5, \"sigY\": 4, \"sharpen\": 0}'::jsonb,'{\"name\": \"Markus B.\", \"path\": \"IT Professional → College Student\", \"quote\": \"My journey was made all the better by the fact that I was able to get my degree in part from my own self-guided studies without having to repeat things.\", \"college\": \"Cabrillo College\"}'::jsonb,'web: map.rccd.edu/cplstories (page modified 2026-12-10), Industry Certification & Credit by Exam','stories-web-s822@bot',true,42)\non conflict (story_key) do nothing returning story_key, display_name, college, units, status, display_order, created_at;",
+ "ran_at": "2026-12-16T20:15:54Z",
+ "inserted": [
+  {
+   "story_key": "jeremiah",
+   "display_name": "Jeremiah R.",
+   "college": "San Bernardino Valley College",
+   "status": "Draft",
+   "display_order": 39
+  },
+  {
+   "story_key": "daisy",
+   "display_name": "Daisy M.",
+   "college": "San Bernardino Valley College",
+   "status": "Draft",
+   "display_order": 40
+  },
+  {
+   "story_key": "celeste",
+   "display_name": "Celeste L.",
+   "college": "Cabrillo College",
+   "status": "Draft",
+   "display_order": 41
+  },
+  {
+   "story_key": "markus",
+   "display_name": "Markus B.",
+   "college": "Cabrillo College",
+   "status": "Draft",
+   "display_order": 42
+  }
+ ],
+ "web_rows_as_read": [
+  {
+   "name": "Jeremiah R.",
+   "photo": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/jeremiah.png",
+   "credits": "13 Credits Received",
+   "creditType": "Industry Certification",
+   "transition": "Pilot → College Student",
+   "description": "When Jeremiah enrolled at San Bernardino Valley College, he earned 13 credits for his private pilot certifications.",
+   "quote": "CPL allowed me to receive credit for a course I had already gained knowledge and experience in, which meant I didn’t have to spend additional time taking those courses.",
+   "college": "San Bernardino Valley College"
+  },
+  {
+   "name": "Daisy M.",
+   "photo": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Daisy.png",
+   "credits": "10 Credits Received",
+   "creditType": "Industry Certification",
+   "transition": "Microsoft Certified → College Student",
+   "description": "When Daisy enrolled at San Bernardino Valley College, she earned 10 credits for her Microsoft certifications, saving her from taking 3 IT courses. She plans to transfer to CSUSB.",
+   "quote": null,
+   "college": "San Bernardino Valley College"
+  },
+  {
+   "name": "Celeste L.",
+   "photo": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Celeste-headshot.jpg",
+   "credits": "33 Credits Received",
+   "creditType": "Industry Certification",
+   "transition": "Wine Steward → College Graduate  ",
+   "description": "When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.",
+   "quote": null,
+   "college": "Cabrillo College"
+  },
+  {
+   "name": "Markus B.",
+   "photo": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Markus-scaled.jpeg",
+   "credits": "10 Credits Received",
+   "creditType": "Industry Certification & Credit by Exam",
+   "transition": "IT Professional → College Student",
+   "description": "When Markus enrolled at Cabrillo College, he earned 10 credits through his industry credentials and through Credit by Exam, which verified his on-the-job training.",
+   "quote": "My journey was made all the better by the fact that I was able to get my degree in part from my own self-guided studies without having to repeat things.",
+   "college": "Cabrillo College"
+  }
+ ],
+ "live_select": {
+  "read_at": "2026-12-16T20:17:17Z",
+  "query": "select count(*) total, count(*) filter (where status='Published') published, count(*) filter (where status='Draft') draft, count(*) filter (where updated_by='stories-web-s822@bot') cohort from cpl_stories",
+  "total": 42,
+  "published": 37,
+  "draft": 5,
+  "cohort": 4
+ },
+ "undo": "delete from cpl_stories where story_key in ('jeremiah','daisy','celeste','markus') and created_at = '2026-12-16 20:15:54.801403+00' and updated_by = 'stories-web-s822@bot'; (a row a person has since saved carries their updated_by and is left alone: person-settled wins)",
+ "not_done": [
+  "The four photos sit on staging2.map.rccd.edu, which this session's network does not allow; the manager shows them from photo_url and the sync fetches one from a runner when the story is published.",
+  "Consent reads Not recorded on all four; headline and short story are empty for a person to write."
+ ],
+ "noticed": [
+  "The website card for John S. names 'San Bernardino College'; the manager holds San Bernardino Valley College.",
+  "The website card for Garet W. names 'Santa Rosa College'; the manager holds Santa Rosa Junior College."
+ ]
+}

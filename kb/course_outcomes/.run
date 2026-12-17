@@ -1,4 +1,4 @@
-catalog=diablo_valley
-parts=1
-new_only=1
-run=2026-12-15T07:30Z S812n night run, Diablo Valley College new-only reread (d-outline-reread-new-only-s808n; hunt-courses-reread-repeats-loaded-read): only the wanted courses no complete filed read holds SLOs for (61 of 1,007 measured on main; the November read 44252382792 filed most of them with no SLO heading). No load from this push
+index=kb/course_outline_index/index_48544664327.json
+slugs=clovis_community
+parts=2
+run=2026-12-17T03:00Z S826 Clovis Community College full reread after #4976 (the full read now hands the page text to the objectives step; read 49955150703 filed objectives on 2 of 428 and left the branch unloaded): report 362 for the 428 courses in two parts, loaded with both kinds after the standing test and a dry run

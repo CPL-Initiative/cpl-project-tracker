@@ -4,15 +4,15 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2031,
-    "asked": 4188,
+    "right": 2034,
+    "asked": 4191,
     "share": 0.485,
-    "score": 48
+    "score": 49
    },
    "most courses agree": {
-    "right": 3979,
-    "asked": 4539,
-    "share": 0.877,
+    "right": 3982,
+    "asked": 4544,
+    "share": 0.876,
     "score": 88
    }
   },
@@ -24,64 +24,64 @@
     "score": 99
    },
    "mixed": {
-    "right": 177,
-    "asked": 202,
-    "share": 0.876,
+    "right": 179,
+    "asked": 204,
+    "share": 0.877,
     "score": 88
    },
    "one college": {
-    "right": 54,
-    "asked": 56,
-    "share": 0.964,
-    "score": 96
+    "right": 56,
+    "asked": 60,
+    "share": 0.933,
+    "score": 93
    }
   },
   "other_colleges": {
    "all agree": {
-    "right": 1723,
-    "asked": 1831,
-    "share": 0.941,
+    "right": 1698,
+    "asked": 1807,
+    "share": 0.94,
     "score": 94
    },
    "mixed": {
-    "right": 4793,
-    "asked": 5480,
+    "right": 4818,
+    "asked": 5508,
     "share": 0.875,
     "score": 87
    },
    "one college": {
-    "right": 474,
-    "asked": 674,
-    "share": 0.703,
-    "score": 70
+    "right": 478,
+    "asked": 678,
+    "share": 0.705,
+    "score": 71
    }
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1083,
-    "asked": 1930,
-    "share": 0.561,
+    "right": 1090,
+    "asked": 1936,
+    "share": 0.563,
     "score": 56
    },
    "several agree": {
-    "right": 710,
-    "asked": 1116,
-    "share": 0.636,
+    "right": 747,
+    "asked": 1164,
+    "share": 0.642,
     "score": 64
    }
   },
   "sibling": {
    "one letter apart": {
-    "right": 527,
-    "asked": 692,
-    "share": 0.762,
+    "right": 529,
+    "asked": 696,
+    "share": 0.76,
     "score": 76
    },
    "same letters": {
-    "right": 8,
-    "asked": 10,
+    "right": 16,
+    "asked": 20,
     "share": 0.8,
-    "score": 59
+    "score": 80
    }
   }
  },
@@ -20934,16 +20934,16 @@
   "common_90_plus": 156,
   "common_no_code_yet": 100,
   "common_none": 118,
-  "common_under_60": 96,
-  "no_common": 470,
-  "no_title": 28,
+  "common_under_60": 93,
+  "no_common": 467,
+  "no_title": 12,
   "noncredit_common": 71,
   "noncredit_no_common": 254,
   "noncredit_no_title": 3,
   "noncredit_title_unused_condition": 1,
-  "title_60_to_89": 10,
-  "title_90_plus": 6,
-  "title_none": 10,
+  "title_60_to_89": 2,
+  "title_90_plus": 1,
+  "title_none": 7,
   "title_under_60": 2
  },
  "colleges": [
@@ -21014,27 +21014,6 @@
      }
     },
     {
-     "code": "GEOGR",
-     "title": {
-      "title": "Geography",
-      "confidence": 93,
-      "from": "sibling",
-      "why": "sibling: code GEOG at the same college (one letter apart, right 76% of the time); other colleges: 1 of 1 other colleges (one college, right 70% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Geography",
-        "confidence": 93,
-        "from": [
-         "sibling",
-         "other_colleges"
-        ],
-        "why": "sibling: code GEOG at the same college (one letter apart, right 76% of the time); other colleges: 1 of 1 other colleges (one college, right 70% of the time)."
-       }
-      ]
-     }
-    },
-    {
      "code": "HEALT",
      "title": {
       "title": "Health & Safety (NC)",
@@ -21072,26 +21051,6 @@
       "confidence": 95,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under CULN."
-     }
-    },
-    {
-     "code": "HUMAN",
-     "title": {
-      "title": "Humanities",
-      "confidence": 94,
-      "from": "other_colleges",
-      "why": "other colleges: 25 of 25 other colleges (all agree, right 94% of the time).",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Humanities",
-        "confidence": 94,
-        "from": [
-         "other_colleges"
-        ],
-        "why": "other colleges: 25 of 25 other colleges (all agree, right 94% of the time)."
-       }
-      ]
      }
     },
     {
@@ -21734,40 +21693,6 @@
      }
     },
     {
-     "code": "H ED",
-     "title": {
-      "title": "Health Education",
-      "confidence": 88,
-      "from": "other_colleges",
-      "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 80% of the time). Another source reads differently.",
-      "also": [
-       {
-        "title": "Kinesiology",
-        "from": "course_joins"
-       }
-      ],
-      "candidates": [
-       {
-        "title": "Health Education",
-        "confidence": 88,
-        "from": [
-         "other_colleges",
-         "sibling"
-        ],
-        "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 80% of the time)."
-       },
-       {
-        "title": "Kinesiology",
-        "confidence": 48,
-        "from": [
-         "course_joins"
-        ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
-       }
-      ]
-     }
-    },
-    {
      "code": "HOSP",
      "common": {
       "code": "CULN",
@@ -22289,7 +22214,7 @@
        },
        {
         "title": "Police Academy",
-        "confidence": 70,
+        "confidence": 71,
         "from": [
          "other_colleges"
         ],
@@ -22400,72 +22325,6 @@
    "slug": "cypress",
    "rows": [
     {
-     "code": "AC/R",
-     "title": {
-      "title": "Air Conditioning and Refrigeration",
-      "confidence": 81,
-      "from": "program_titles",
-      "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 48% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Air Conditioning and Refrigeration",
-        "confidence": 81,
-        "from": [
-         "program_titles",
-         "course_joins"
-        ],
-        "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 48% of the time)."
-       }
-      ]
-     }
-    },
-    {
-     "code": "ACR",
-     "title": {
-      "title": "Air Conditioning and Refrigeration",
-      "confidence": 87,
-      "from": "other_colleges",
-      "why": "other colleges: 3 of 6 other colleges (mixed, right 88% of the time). Another source reads differently.",
-      "also": [
-       {
-        "title": "Auto Collision 1: Detail Technician",
-        "from": "program_titles"
-       },
-       {
-        "title": "Automotive Collision Repair",
-        "from": "course_joins"
-       }
-      ],
-      "candidates": [
-       {
-        "title": "Air Conditioning and Refrigeration",
-        "confidence": 87,
-        "from": [
-         "other_colleges"
-        ],
-        "why": "other colleges: 3 of 6 other colleges (mixed, right 88% of the time)."
-       },
-       {
-        "title": "Auto Collision 1: Detail Technician",
-        "confidence": 56,
-        "from": [
-         "program_titles"
-        ],
-        "why": "program titles: 1 of 7 programs (one or mixed, right 56% of the time)."
-       },
-       {
-        "title": "Automotive Collision Repair",
-        "confidence": 48,
-        "from": [
-         "course_joins"
-        ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
-       }
-      ]
-     }
-    },
-    {
      "code": "AT",
      "common": {
       "code": "AUTO",
@@ -22479,14 +22338,14 @@
      "code": "C",
      "title": {
       "title": "Business",
-      "confidence": 48,
+      "confidence": 49,
       "from": "course_joins",
       "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time).",
       "also": [],
       "candidates": [
        {
         "title": "Business",
-        "confidence": 48,
+        "confidence": 49,
         "from": [
          "course_joins"
         ],
@@ -22497,7 +22356,7 @@
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 48,
+      "confidence": 49,
       "from": "title",
       "why": "The title names the discipline Business."
      }
@@ -22719,14 +22578,14 @@
      "code": "F",
      "title": {
       "title": "Kinesiology",
-      "confidence": 48,
+      "confidence": 49,
       "from": "course_joins",
       "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time).",
       "also": [],
       "candidates": [
        {
         "title": "Kinesiology",
-        "confidence": 48,
+        "confidence": 49,
         "from": [
          "course_joins"
         ],
@@ -22737,7 +22596,7 @@
      "common": {
       "code": "KINE",
       "discipline": "Kinesiology",
-      "confidence": 48,
+      "confidence": 49,
       "from": "title",
       "why": "The title names the discipline Kinesiology."
      }
@@ -22775,27 +22634,6 @@
      }
     },
     {
-     "code": "AD ST",
-     "title": {
-      "title": "Addiction Studies Counseling",
-      "confidence": 85,
-      "from": "program_titles",
-      "why": "program titles: 2 of 2 programs (several agree, right 64% of the time); sibling: code ADST at the same college (same letters, right 80% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Addiction Studies Counseling",
-        "confidence": 85,
-        "from": [
-         "program_titles",
-         "sibling"
-        ],
-        "why": "program titles: 2 of 2 programs (several agree, right 64% of the time); sibling: code ADST at the same college (same letters, right 80% of the time)."
-       }
-      ]
-     }
-    },
-    {
      "code": "AT",
      "common": {
       "code": "AUTO",
@@ -22803,28 +22641,6 @@
       "confidence": 59,
       "from": "same_code_statewide",
       "why": "181 of 225 courses under this code statewide sit under AUTO."
-     }
-    },
-    {
-     "code": "CS/IS",
-     "title": {
-      "title": "Computer Science and Information Systems",
-      "confidence": 92,
-      "from": "program_titles",
-      "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 80% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Computer Science and Information Systems",
-        "confidence": 92,
-        "from": [
-         "program_titles",
-         "sibling",
-         "course_joins"
-        ],
-        "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 80% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time)."
-       }
-      ]
      }
     },
     {
@@ -22846,27 +22662,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (12 of 17 noncredit courses, 71%)."
-     }
-    },
-    {
-     "code": "POL S",
-     "title": {
-      "title": "Political Science",
-      "confidence": 95,
-      "from": "course_joins",
-      "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 80% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Political Science",
-        "confidence": 95,
-        "from": [
-         "course_joins",
-         "sibling"
-        ],
-        "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 80% of the time)."
-       }
-      ]
      }
     },
     {
@@ -23276,81 +23071,12 @@
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (24 of 28 noncredit courses, 86%)."
      }
-    },
-    {
-     "code": "E.S.L.",
-     "title": {
-      "title": "English as a Second Language-12",
-      "confidence": 89,
-      "from": "district",
-      "why": "district: 5 of 7 colleges in the district (mixed, right 88% of the time); course joins: 13 of 14 joined courses (most courses agree, right 88% of the time). Another source reads differently.",
-      "also": [
-       {
-        "title": "ESL Milestone - Language Arts, Oral Communication",
-        "from": "program_titles"
-       }
-      ],
-      "candidates": [
-       {
-        "title": "English as a Second Language-12",
-        "confidence": 89,
-        "from": [
-         "district",
-         "course_joins"
-        ],
-        "why": "district: 5 of 7 colleges in the district (mixed, right 88% of the time); course joins: 13 of 14 joined courses (most courses agree, right 88% of the time)."
-       },
-       {
-        "title": "ESL Milestone - Language Arts, Oral Communication",
-        "confidence": 56,
-        "from": [
-         "program_titles"
-        ],
-        "why": "program titles: 1 of 2 programs (one or mixed, right 56% of the time)."
-       }
-      ],
-      "search": {
-       "query": "Los Angeles City College E.S.L. courses lacc.edu",
-       "searched_on": "2026-11-24",
-       "result_title": "Learn English at LACC",
-       "result_url": "https://lacc.edu/academics/esl",
-       "where": "college site"
-      }
-     }
     }
    ]
   },
   {
    "slug": "los_angeles_mission",
    "rows": [
-    {
-     "code": "BIOL",
-     "title": {
-      "title": "Biology",
-      "confidence": 99,
-      "from": "district",
-      "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); other colleges: 74 of 84 other colleges (mixed, right 88% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Biology",
-        "confidence": 99,
-        "from": [
-         "district",
-         "other_colleges"
-        ],
-        "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); other colleges: 74 of 84 other colleges (mixed, right 88% of the time)."
-       }
-      ],
-      "search": {
-       "query": "\"Los Angeles Mission College\" BIOL 110 Anatomy course catalog",
-       "searched_on": "2026-11-24",
-       "result_title": null,
-       "result_url": null,
-       "where": "none"
-      }
-     }
-    },
     {
      "code": "BSICSKL",
      "common": {
@@ -23392,60 +23118,6 @@
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (12 of 19 noncredit courses, 63%)."
-     }
-    },
-    {
-     "code": "ENG",
-     "title": {
-      "title": "Science, Engineering and Technology",
-      "confidence": 89,
-      "from": "district",
-      "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); web search: the college's own site gives this title (set at 80 of 100, not measured). Another source reads differently.",
-      "also": [
-       {
-        "title": "English",
-        "from": "other_colleges"
-       },
-       {
-        "title": "Business",
-        "from": "course_joins"
-       }
-      ],
-      "candidates": [
-       {
-        "title": "Science, Engineering and Technology",
-        "confidence": 89,
-        "from": [
-         "district",
-         "web_search"
-        ],
-        "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); web search: the college's own site gives this title (set at 80 of 100, not measured)."
-       },
-       {
-        "title": "English",
-        "confidence": 89,
-        "from": [
-         "other_colleges",
-         "sibling"
-        ],
-        "why": "other colleges: 9 of 11 other colleges (mixed, right 88% of the time); sibling: code ENGL at the same college (one letter apart, right 76% of the time)."
-       },
-       {
-        "title": "Business",
-        "confidence": 88,
-        "from": [
-         "course_joins"
-        ],
-        "why": "course joins: 4 of 5 joined courses (most courses agree, right 88% of the time)."
-       }
-      ],
-      "search": {
-       "query": "Los Angeles Southwest College Engineering General ENG GEN \"Electrical Circuits\" (lasc.edu only)",
-       "searched_on": "2026-11-21",
-       "result_title": "Engineering (Skill Certificate)",
-       "result_url": "https://www.lasc.edu/programs/divisions/Math-Science-Health-Kinesiology-Nursing/Science-Health-Kinesiology/engineering-sc",
-       "where": "college site"
-      }
      }
     }
    ]
@@ -23804,16 +23476,6 @@
    "slug": "moreno_valley",
    "rows": [
     {
-     "code": "APP",
-     "common": {
-      "code": "ELEC",
-      "discipline": "Electricity",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "8 of 10 courses under this code statewide sit under ELEC."
-     }
-    },
-    {
      "code": "FST",
      "common": {
       "code": "FIRE",
@@ -23941,16 +23603,6 @@
   {
    "slug": "norco",
    "rows": [
-    {
-     "code": "APP",
-     "common": {
-      "code": "ELEC",
-      "discipline": "Electricity",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "8 of 10 courses under this code statewide sit under ELEC."
-     }
-    },
     {
      "code": "PDS",
      "common": {
@@ -24607,16 +24259,6 @@
   {
    "slug": "riverside_city",
    "rows": [
-    {
-     "code": "APP",
-     "common": {
-      "code": "ELEC",
-      "discipline": "Electricity",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "8 of 10 courses under this code statewide sit under ELEC."
-     }
-    },
     {
      "code": "FST",
      "common": {
@@ -25457,46 +25099,6 @@
    "slug": "west_los_angeles",
    "rows": [
     {
-     "code": "AVIATEK",
-     "title": {
-      "title": "Aviation Technology",
-      "confidence": 80,
-      "from": "web_search",
-      "why": "web search: the college's own site gives this title (set at 80 of 100, not measured). Another source reads differently.",
-      "also": [
-       {
-        "title": "Aircraft Power Plant Technician",
-        "from": "program_titles"
-       }
-      ],
-      "candidates": [
-       {
-        "title": "Aviation Technology",
-        "confidence": 80,
-        "from": [
-         "web_search"
-        ],
-        "why": "web search: the college's own site gives this title (set at 80 of 100, not measured)."
-       },
-       {
-        "title": "Aircraft Power Plant Technician",
-        "confidence": 56,
-        "from": [
-         "program_titles"
-        ],
-        "why": "program titles: 1 of 3 programs (one or mixed, right 56% of the time)."
-       }
-      ],
-      "search": {
-       "query": "wlac.edu AVIATEK Aviation Maintenance Technology Basic Aircraft Science",
-       "searched_on": "2026-11-24",
-       "result_title": "Aviation Technology",
-       "result_url": "https://wlac.edu/aviation-technology/index.aspx",
-       "where": "college site"
-      }
-     }
-    },
-    {
      "code": "BASIC SKILLS",
      "common": {
       "code": null,
@@ -25526,46 +25128,6 @@
       "confidence": 97,
       "from": "title",
       "why": "The title names the discipline Family and Consumer Studies/ Home Economics."
-     }
-    },
-    {
-     "code": "THEATER",
-     "title": {
-      "title": "Theater",
-      "confidence": 88,
-      "from": "district",
-      "why": "district: 7 of 8 colleges in the district (mixed, right 88% of the time). Another source reads differently.",
-      "also": [
-       {
-        "title": "Theatre Arts",
-        "from": "course_joins"
-       }
-      ],
-      "candidates": [
-       {
-        "title": "Theater",
-        "confidence": 88,
-        "from": [
-         "district"
-        ],
-        "why": "district: 7 of 8 colleges in the district (mixed, right 88% of the time)."
-       },
-       {
-        "title": "Theatre Arts",
-        "confidence": 88,
-        "from": [
-         "course_joins"
-        ],
-        "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time)."
-       }
-      ],
-      "search": {
-       "query": "wlac.edu THEATER Introduction to the Theater History of the World Theater Introduction to Acting",
-       "searched_on": "2026-11-24",
-       "result_title": null,
-       "result_url": null,
-       "where": "none"
-      }
      }
     }
    ]

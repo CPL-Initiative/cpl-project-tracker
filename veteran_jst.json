@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-15T23:59:39.646315+00:00",
+  "scraped_at": "2026-12-17T05:16:32.817568+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34324,
-    "star_colleges": 85
+    "jst": 34800,
+    "star_colleges": 86
   },
-  "computed_star_colleges": 85,
+  "computed_star_colleges": 86,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -22,17 +22,17 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1883,
+      "jst": 1887,
       "star": true
     },
     "San Diego Mesa College": {
       "vets": 1151,
-      "jst": 1675,
+      "jst": 1686,
       "star": true
     },
     "San Diego City College": {
       "vets": 810,
-      "jst": 1596,
+      "jst": 1605,
       "star": true
     },
     "Moreno Valley College": {
@@ -42,12 +42,12 @@
     },
     "San Diego Miramar College": {
       "vets": 1172,
-      "jst": 1725,
+      "jst": 1744,
       "star": true
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 627,
+      "jst": 633,
       "star": true
     },
     "Norco College": {
@@ -72,7 +72,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 1138,
+      "jst": 1139,
       "star": true
     },
     "Long Beach City College": {
@@ -82,12 +82,17 @@
     },
     "De Anza College": {
       "vets": 273,
-      "jst": 1004,
+      "jst": 1009,
       "star": true
     },
     "El Camino College": {
       "vets": 327,
       "jst": 461,
+      "star": true
+    },
+    "Santa Monica College": {
+      "vets": 631,
+      "jst": 514,
       "star": true
     },
     "Coastline Community College": {
@@ -127,7 +132,7 @@
     },
     "Modesto Junior College": {
       "vets": 223,
-      "jst": 171,
+      "jst": 173,
       "star": true
     },
     "Barstow Community College": {
@@ -177,7 +182,7 @@
     },
     "College of the Canyons": {
       "vets": 413,
-      "jst": 538,
+      "jst": 540,
       "star": true
     },
     "East Los Angeles College": {
@@ -197,7 +202,7 @@
     },
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 217,
+      "jst": 219,
       "star": true
     },
     "Los Angeles Trade Technical College": {
@@ -210,19 +215,14 @@
       "jst": 197,
       "star": false
     },
-    "Santa Monica College": {
-      "vets": 631,
-      "jst": 150,
-      "star": false
-    },
     "Clovis Community College": {
       "vets": 135,
-      "jst": 201,
+      "jst": 202,
       "star": true
     },
     "Shasta College": {
       "vets": 250,
-      "jst": 194,
+      "jst": 196,
       "star": true
     },
     "Antelope Valley College": {
@@ -242,7 +242,7 @@
     },
     "Fullerton College": {
       "vets": 306,
-      "jst": 564,
+      "jst": 565,
       "star": true
     },
     "Ventura College": {
@@ -380,6 +380,11 @@
       "jst": 112,
       "star": true
     },
+    "American River College": {
+      "vets": 311,
+      "jst": 106,
+      "star": false
+    },
     "Skyline College": {
       "vets": 138,
       "jst": 105,
@@ -420,11 +425,6 @@
       "jst": 52,
       "star": true
     },
-    "American River College": {
-      "vets": 311,
-      "jst": 60,
-      "star": false
-    },
     "College of Alameda": {
       "vets": 21,
       "jst": 30,
@@ -442,18 +442,18 @@
     },
     "Los Medanos College": {
       "vets": 154,
-      "jst": 264,
+      "jst": 265,
+      "star": true
+    },
+    "Woodland Community College": {
+      "vets": 24,
+      "jst": 36,
       "star": true
     },
     "Cañada College": {
       "vets": 52,
       "jst": 30,
       "star": false
-    },
-    "Woodland Community College": {
-      "vets": 24,
-      "jst": 36,
-      "star": true
     },
     "Mendocino College": {
       "vets": 61,
@@ -570,13 +570,13 @@
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     },

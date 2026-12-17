@@ -2,7 +2,7 @@
 """Plain words in what Sam reads (Sam, 2026-11-16, relayed by COBIx on #3395, item 1).
 
 Sam pasted a Commons card he could not interpret: "Should a program checked against its college's own course list
-count in the headline? 1,604 active programs have no closed course list in the state's Program Course File..." and
+count in the headline? 1,604 programs active in COCI have no closed course list in the state's Program Course File..." and
 asked what "closed course list" and "the headline" mean. Insider terms make his answers come out unsure. So a term
 on the list below may not appear in anything he is asked to read unless the same sentence defines it: a parenthetical
 right after the term, or the word "means".
@@ -62,7 +62,7 @@ def check(name, cond, why=""):
 
 
 # The rule itself, on fixtures.
-check("Sam's own example fails", offenses("1,604 active programs have no closed course list in the state's file.")
+check("Sam's own example fails", offenses("1,604 programs active in COCI have no closed course list in the state's file.")
       and offenses("Should it count in the headline?"))
 check("a parenthetical right after the term defines it",
       not offenses("1,604 programs have no closed course list (the courses the state's file names for a program)."))
@@ -100,7 +100,7 @@ samples = ["from the live read, Nov 17", "Claude billing", "key overall, basis l
            "counted from 2026-11-17", "in kb/status/x.json", "the headline series"]
 check("avoid_words: each of COBIx's examples (#3480 Source 4) is caught", all(any(p.search(x) for p in pats) for x in samples),
       [x for x in samples if not any(p.search(x) for p in pats)])
-check("avoid_words: plain words pass", not any(p.search("Since Nov 17, 2026, the database count reads 94 of 134 Active programs.") for p in pats))
+check("avoid_words: plain words pass", not any(p.search("Since Nov 17, 2026, the database count reads 94 of 134 programs active in COCI.") for p in pats))
 
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:

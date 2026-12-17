@@ -111,6 +111,16 @@
     var fig = (lo === hi ? String(lo) : lo + "\u2013" + hi) + " unit" + (lo === 1 && hi === 1 ? "" : "s");
     return zero ? fig + " or noncredit" : fig;
   }
+  // A topic that occurs under several common subjects reads "check" at its confidence with the subjects it reaches,
+  // most articulations first; the local subjects never change.
+  function commonSubjectWords(rs) {
+    if (!rs) return "";
+    if (rs.flag === "check") {
+      var c = (rs.candidates || []).map(function (x) { return x.subject; }).join(", ");
+      return "check (" + rs.confidence + ")" + (c ? ": " + c : "");
+    }
+    return rs.subject || "";
+  }
 
   // ── CSS injected from JS (Rule 4 sidestep: one static file covers both HTMLs) ──
   var CSS_ID = "cr-reference-css";
@@ -418,19 +428,23 @@
   function decisionOf(g) { var d = decidedState(g); return d ? (DECISION_WORDS[d.decision] != null ? DECISION_WORDS[d.decision] : d.decision) : ""; }
   function listCols() {
     return [
-      { h: "Wording", w: 20, v: function (r) { return r.m.rec; } },
+      { h: "Wording", w: 10, v: function (r) { return r.m.rec; } },
+      { h: "Recommended", w: 10, v: function (r) { return crRecommended(r.m.rec); } },
       { h: "Reference", w: 18, edit: "reference", v: function (r) { return refOf(r.g); } },
       { h: "Rung", w: 7, v: function (r) { return (RUNGS[r.g.rung] || RUNGS[5]).label; } },
       { h: "Decision", w: 7, v: function (r) { return decisionOf(r.g); } },
       // Who decided and when, beside the rung (automation) and the decision (judgment): the retired worklist CSV's
       // guarantee, carried onto the List and its CSV.
       { h: "Decided by", w: 8, v: function (r) { var d = decidedState(r.g); return d ? (d.updated_by || "") + (d.updated_at ? ", " + String(d.updated_at).slice(0, 10) : "") : ""; } },
-      { h: "Articulations", w: 6, n: true, v: function (r) { return r.m.rows; } },
-      { h: "Colleges", w: 5, n: true, v: function (r) { return r.m.colleges_n; } },
-      { h: "Units", w: 6, v: function (r) { return unitRange([r.m]); } },
-      { h: "Credentials", w: 11, v: function (r) { return (r.m.credentials || []).join("; "); } },
-      { h: "Courses", w: 8, v: function (r) { return (r.m.courses || []).join(", "); } },
-      { h: "In group", w: 5, n: true, v: function (r) { return r.g.wordings; } }
+      { h: "Articulations", w: 5, n: true, v: function (r) { return r.m.rows; } },
+      { h: "Colleges", w: 4, n: true, v: function (r) { return r.m.colleges_n; } },
+      { h: "Units", w: 5, v: function (r) { return unitRange([r.m]); } },
+      // D5 and D6 (Sam, 2026-12-16): the group's recommended units and common subject, as the builder writes them.
+      { h: "Recommended units", w: 5, v: function (r) { return r.g.recommended_units || ""; } },
+      { h: "Common subject", w: 7, v: function (r) { return commonSubjectWords(r.g.recommended_subject); } },
+      { h: "Credentials", w: 6, v: function (r) { return (r.m.credentials || []).join("; "); } },
+      { h: "Courses", w: 5, v: function (r) { return (r.m.courses || []).join(", "); } },
+      { h: "In group", w: 4, n: true, v: function (r) { return r.g.wordings; } }
     ];
   }
   // The members a decision on this group carries: its own wordings, any pulled in, less any split out (setCanonical's).
@@ -759,11 +773,13 @@
       return w && w === w.toLowerCase() && /^[a-z]/i.test(w) && !(i && CR_SMALL[w]) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
     }).join(" ");
   }
+  function crPre(t) {
+    return crSquash(t.replace(/\s*&\s*/g, " and ").replace(/\bintro\.?\s+to\b/gi, "Introduction to").replace(/\bassembler\s+language\b/gi, "Assembly Language"));
+  }
   function crClean(text) {
     var t = crSquash(text);
     if (!t) return "";
-    t = t.replace(/\s*&\s*/g, " and ").replace(/\bintro\.?\s+to\b/gi, "Introduction to").replace(/\bassembler\s+language\b/gi, "Assembly Language");
-    t = crSquash(t);
+    t = crPre(t);
     var m = CR_HEAD.exec(t);
     if (!m) return t;
     var lo = crNum(m[1]), sep = (m[2] || "").toLowerCase(), hi = m[3], unit = m[5].toLowerCase().replace(/s$/, ""), amount, plural;
@@ -773,6 +789,55 @@
     return [amount, term, unit + (plural ? "s" : "")].filter(Boolean).join(" ") + " " + m[6].toLowerCase() + " " + crTitle(m[7]);
   }
   function crTypoKey(text) { return crSquash(crClean(text).toLowerCase().replace(/\s*-\s*/g, "-")); }
+  // The Recommended wording (Sam's Commons rulings D4, D7, D8, 2026-12-16), the port of recommended_wording in
+  // kb/cr_typographic.py: a lowercase military-style topic title-cased, ACE's frame and the unit lead kept as written,
+  // a C-ID's X kept, "and" for "&". tests/fixtures/cr_recommended_cases.json holds the cases both must agree on
+  // (tests/cr_recommended_test.py, tests/cr_recommended.test.js); change all three together. The List shows it beside
+  // the source text, never over it.
+  var CR_ACRONYMS = { ac: 1, dc: 1, emt: 1, osha: 1, csu: 1, ccna: 1, cpr: 1, hvac: 1 };
+  var CR_ROMAN = /^(?:ii|iii|iv|vi|vii|viii|ix|xi|xii)$/;
+  var CR_CID_X = /\b([A-Za-z]{2,5})(\s?)(\d{3}[A-Za-z]?)(\s+)[xX]\b/g;
+  var CR_FRAME = /(\bin the [^,;]*?\bcategory\b,?\s*)/i;
+  var CR_LEAD = /(\b\d+(?:\.\d+)?(?:\s*(?:-|–|to|or)\s*\d+(?:\.\d+)?)?\s+(?:(?:semester|quarter)\s+)?(?:hours?|units?|credits?)\s+(?:in|of)\s+)/i;
+  function crRecWord(w, first) {
+    var m = /^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/.exec(w), parts = m[2].split(/([-/\u2013])/);
+    for (var k = 0; k < parts.length; k += 2) {
+      var p = parts[k];
+      if (!p || p !== p.toLowerCase() || /\d/.test(p)) continue;
+      if (k && /\d/.test(parts[0])) continue;
+      if (CR_ACRONYMS[p] || CR_ROMAN.test(p)) parts[k] = p.toUpperCase();
+      else if (/^[a-z]/.test(p) && ((first && k === 0) || parts.length > 1 || !CR_SMALL[p])) parts[k] = p.charAt(0).toUpperCase() + p.slice(1);
+    }
+    return m[1] + parts.join("") + m[3];
+  }
+  // Where a qualifier starts: it stays as written and only the subject before it is title-cased (_REC_TAIL).
+  var CR_REC_TAIL = /\s(?:on the basis of\b|additional credit\b|[Ii]f\b|[Ww]hen\b|to include\b|as follows\b|may be\b|A combined total\b|\d+(?:\.\d+)? semester hours\b|[Ff]or (?:those|completion|students|all|new|managers?|Army|Navy|Air|Marine|professional|dental|hospital|health|an?|persons|personnel)\b)/;
+  // Any other lead the workbook reads ("credit in", "1 hour for"): kept as written, the topic after it title-cased.
+  var CR_REC_PRE = /^((?:additional\s+)?(?:credit|hours?)\b.*?|(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:-|\u2013|\u2014|to|or)\s*(?:\d+(?:\.\d+)?|\.\d+))?\s+(?:hours?|units?|semesters?|credits?)\b.*?)\s(in|for)\s+(\S.*)$/i;
+  function crRecTitle(topic) {
+    var m = CR_REC_TAIL.exec(topic), subject = m ? topic.slice(0, m.index) : topic, tail = m ? topic.slice(m.index) : "";
+    return subject.split(" ").map(function (w, i) { return crRecWord(w, i === 0); }).join(" ") + tail;
+  }
+  function crRecTopics(text, opensWithTopic) {
+    if (opensWithTopic) return crRecTitle(text);
+    return text.split(CR_LEAD).map(function (p, i) { return i % 2 || (i === 0 && !opensWithTopic) ? p : crRecTitle(p); }).join("");
+  }
+  function crRecommended(text) {
+    var s = crSquash(text);
+    if (!s) return "";
+    s = s.replace(CR_CID_X, function (_, subj, sp, num, sp2) { return subj.toUpperCase() + sp + num.toUpperCase() + sp2 + "X"; });
+    var parts = s.split(CR_FRAME);
+    if (parts.length > 1 && parts[0] === "") {
+      return crSquash(s.replace(/\s*&\s*/g, " and ")).split(CR_FRAME).map(function (p, i) { return i % 2 ? p : crRecTopics(p, false); }).join("");
+    }
+    var p = crPre(s), m = CR_HEAD.exec(p);
+    if (!m) {
+      var w = CR_REC_PRE.exec(p);
+      return w ? w[1] + " " + w[2] + " " + crRecTopics(w[3], true) : p;
+    }
+    var c = crClean(p), mc = CR_HEAD.exec(c);
+    return c.slice(0, c.length - mc[7].length) + crRecTopics(m[7], true);
+  }
   // Read once per wording or exhibit a visit asks about; a new visit reads again (nothing is stored).
   var sbs = {};
   function sbsGet(path) {
@@ -1094,5 +1159,6 @@
     _unitRange: unitRange,
     _crClean: crClean,
     _crTypoKey: crTypoKey,
+    _crRecommended: crRecommended,
   };
 })();

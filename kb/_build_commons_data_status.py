@@ -1243,6 +1243,14 @@ def without_fields(built: dict, fields: list) -> dict:
     return out
 
 
+def catalog_course_lists(root: str):
+    """How many colleges have a printed catalog course list on file (kb/hand_filed_catalogs/courses/index.json), the
+    only place a course can be checked against its college's catalog; None when the index is not there."""
+    idx = _maybe(os.path.join(root, "kb", "hand_filed_catalogs", "courses", "index.json"))
+    cols = (idx or {}).get("colleges")
+    return len({c.get("slug") for c in cols if c.get("slug")}) if isinstance(cols, list) else None
+
+
 def build(root: str, live_path: str | None = None, previous: dict | None = None, accept_active_shift: bool = False,
           census_path: str | None = None) -> dict:
     cw_path = crosswalk_path(root)
@@ -1401,7 +1409,8 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     aside_keys = {k for k, v in PCB.not_in_catalog_round().items() if v["recommendation"] in PCB.SET_ASIDE_LETTERS}
     catalog_coverage = CC.block(CC.rows_from(colleges, live, craw, resolve, aside_keys),
                                 connected=statewide["harvested"], colleges=statewide["colleges"],
-                                read_at=live.get("read_at"), census_at=(craw or {}).get("written_at"))
+                                read_at=live.get("read_at"), census_at=(craw or {}).get("written_at"),
+                                catalog_checked=catalog_course_lists(root))
     written_at = iso_now()
     import _cor_still_needed as COR  # noqa: E402  (COR still needed, S755: every college by what its COR needs)
     cor_needed = COR.status(root, colleges, live, outcomes, today=written_at[:10])

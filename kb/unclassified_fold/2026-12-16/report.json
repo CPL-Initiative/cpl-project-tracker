@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-16T00:00:53Z",
+  "_generated_at": "2026-12-16T23:07:46Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -1953,6 +1953,22 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "AP English Language & Composition, ENGL C1000",
+      "assigned": "AP English Language and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP English Language & Composition, ESL 122",
+      "assigned": "AP English Language and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AP English Language (Score 3-5)",
       "assigned": "AP English Language and Composition",
       "issuer": "College Board",
@@ -2062,6 +2078,22 @@
       "issuer": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP English Literature & Composition, ENGL C1000",
+      "assigned": "AP English Literature and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP English Literature & Composition, ESL 122 and ENGL C1002",
+      "assigned": "AP English Literature and Composition",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -2374,6 +2406,22 @@
       "issuer": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP European History, HIST 105",
+      "assigned": "AP European History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP European History, HIST 106",
+      "assigned": "AP European History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -3441,6 +3489,22 @@
       "why": "retired by Sam (#4519): the old title stays out of kb/unified_titles.json"
     },
     {
+      "raw": "AP Music Theory, MUS 105",
+      "assigned": "AP Music Theory",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP Music Theory, MUS 106",
+      "assigned": "AP Music Theory",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AP Music Theory, Score of 3",
       "assigned": "AP Music Theory",
       "issuer": "College Board",
@@ -3857,6 +3921,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "AP Physics C: Electricity & Magnetism",
+      "assigned": "AP Physics C: Electricity and Magnetism",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AP Physics C: Electricity & Magnt (Score of 3)",
       "assigned": "AP Physics C: Electricity and Magnetism",
       "issuer": "College Board",
@@ -4022,6 +4094,22 @@
       "issuer": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP PreCalculus, MATH 170 and MATH 175",
+      "assigned": "AP Precalculus",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP PreCalculus, MATH 176",
+      "assigned": "AP Precalculus",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -5009,6 +5097,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "AP US Government & Politics",
+      "assigned": "AP United States Government and Politics",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AP US Government and Politics",
       "assigned": "AP United States Government and Politics",
       "issuer": "College Board",
@@ -5054,6 +5150,22 @@
       "issuer": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP US History, HIST C1001",
+      "assigned": "AP United States History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP US History, HIST C1002",
+      "assigned": "AP United States History",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -5150,6 +5262,22 @@
       "issuer": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP World History Modern, HIST 100",
+      "assigned": "AP World History: Modern",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AP World History Modern, HIST 101",
+      "assigned": "AP World History: Modern",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -6022,6 +6150,22 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:33:14.857089+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "American Heart Association Basic Life Support (BLS)",
+      "assigned": "Basic Life Support (BLS) Certification",
+      "issuer": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "American Heart Association Heartsaver Pediatric First Aid CPR AED",
+      "assigned": "Heartsaver Pediatric First Aid CPR AED",
+      "issuer": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -13982,6 +14126,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-09T23:38:17.858232+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Design Fundamentals-VMD 101",
+      "assigned": "Design Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -25969,6 +26121,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "REALES 1, Real Estate Principles",
+      "assigned": "Real Estate Principles",
+      "issuer": "",
+      "reviewed_by": "map@rccd.edu",
+      "reviewed_at": "2026-06-02T18:32:36.011415+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "REALES 3, Real Estate Practice",
       "assigned": "Real Estate Practice",
       "issuer": "",
@@ -27449,24 +27609,7 @@
       "why": "already classified to the same target"
     }
   ],
-  "supersede": [
-    {
-      "raw": "REALES 1, Real Estate Principles",
-      "assigned": "Real Estate Principles",
-      "issuer": "",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-02T18:32:36.011415+00:00",
-      "spellings": [
-        "REALES 1, Real Estate Principles"
-      ],
-      "disagreeing": [
-        "REALES 1, Real Estate Principles"
-      ],
-      "displaced": [
-        "Real Estate Principles (Industry Certification)"
-      ]
-    }
-  ],
+  "supersede": [],
   "revise": [],
   "credential_moves": [],
   "credential_retires": [],

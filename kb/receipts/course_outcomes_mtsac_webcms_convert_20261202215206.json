@@ -30,7 +30,7 @@
   "rows": 2086,
   "items": 60655,
   "noncredit": 481,
-  "not_in_program_records": 458,
+  "not_in_program_records": 448,
   "skipped": 1,
   "two_cb00_outlines": 19,
   "older_outlines_held": 17,
@@ -44,7 +44,7 @@
   "confidence": 50,
   "control_number_not_in_snapshot": 307,
   "renamed_code": 19,
-  "not_in_program_records": "458, added by the loader"
+  "not_in_program_records": "448, added by the loader"
  },
  "skipped": [
   {

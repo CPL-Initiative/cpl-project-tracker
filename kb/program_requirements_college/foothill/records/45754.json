@@ -1,0 +1,214 @@
+{
+ "college": "Foothill College",
+ "control_number": "45754",
+ "shape": "certificate",
+ "title": "Principles of Machine Learning and Artificial Intelligence",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/artificial-intelligence-fall/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf program page, one award section; staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "CS12B"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    22.0,
+    22.0
+   ],
+   "stated": [
+    22.0,
+    22.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [
+    "Students will be able to design, develop, and deploy machine learning models—including supervised, unsupervised, and reinforcement learning systems—using industry-standard programming languages and frameworks to solve complex, real-world data problems.",
+    "Students will demonstrate the ability to perform the full data pipeline process, including data acquisition, cleaning, feature engineering, and statistical analysis, ensuring the integrity and quality of datasets used for training autonomous systems.",
+    "Students will critically evaluate the ethical implications of AI technologies, identifying potential biases in algorithms and data, and proposing mitigation strategies to ensure fairness, privacy, and transparency in automated decision-making."
+   ],
+   "why": [
+    "not in the catalog text as printed: Students will be able to design, develop, and deploy machine learning models-inc",
+    "not in the catalog text as printed: Students will demonstrate the ability to perform the full data pipeline process,",
+    "not in the catalog text as printed: Students will critically evaluate the ethical implications of AI technologies, i"
+   ],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Principles of Machine Learning and Artificial Intelligence",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to design, develop, and deploy machine learning models—including supervised, unsupervised, and reinforcement learning systems—using industry-standard programming languages and frameworks to solve complex, real-world data problems.",
+    "Students will demonstrate the ability to perform the full data pipeline process, including data acquisition, cleaning, feature engineering, and statistical analysis, ensuring the integrity and quality of datasets used for training autonomous systems.",
+    "Students will critically evaluate the ethical implications of AI technologies, identifying potential biases in algorithms and data, and proposing mitigation strategies to ensure fairness, privacy, and transparency in automated decision-making."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "C S 3A",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 8A",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 12A",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 15",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHIL 15",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "And one course from the following: 4.5",
+    "rule": "choose_units",
+    "minimum": 4.5,
+    "option_group": null,
+    "stated": {
+     "min": 4.5,
+     "max": 4.5
+    },
+    "courses": [
+     {
+      "code": "C S 11A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "C S 12B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261216",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214_rounds",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/artificial-intelligence-fall/",
+  "retrieved": "2026-12-14 17:46 PT",
+  "match_confidence": 75,
+  "match_why": "exact title and award type; ambiguous with Principles of Machine Learning and Artificial Intelligence",
+  "machine_bar": 60,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "339688851d",
+   "folder": "handoffs/20261215/staged-446",
+   "note": "FOR_SKY.md",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819"
+  },
+  "staged_sha256": "fa0accb53bab92715e2b29ba4500d495d54b2f5db1c2f20fc903c6f18cd9e18a",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "why_below_80": "catalog match confidence 75 (exact title and award type; ambiguous with Principles of Machine Learning and Artificial Intelligence)",
+  "filed_changes": [
+   "1 bare alternative codes written as objects"
+  ]
+ }
+}

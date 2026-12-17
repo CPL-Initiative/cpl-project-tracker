@@ -1,0 +1,758 @@
+{
+ "batch": "hand_filed_20261215_matches",
+ "extracted_run": "20261215",
+ "public_at": 80,
+ "handoff": {
+  "branch": "cobix/handoff-20261215-commons-cards",
+  "commit": "6ce18e2",
+  "folder": "handoffs/20261215/inventory-only/staged_matches",
+  "ask": "FOR_SKY.md, Ask 6",
+  "by": "COBIx's Programs bot (cobi-cto)",
+  "filed_by": "S819 (SkyYellowlegs's worker)"
+ },
+ "records": 46,
+ "public": 36,
+ "not_public": 10,
+ "refused": [],
+ "with_outcomes": 16,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261215_matches';",
+ "colleges": {
+  "ca_ada": {
+   "college": "Cañada College",
+   "records": [
+    {
+     "control_number": "05707",
+     "title": "Kinesiology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php",
+     "outcomes": 0,
+     "sha256": "31f15744519fef3ff54be59ec197534584c38307823d0d5857cf03802b688bf9"
+    },
+    {
+     "control_number": "05711",
+     "title": "Theater Arts",
+     "award": "A.A. Degree",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php",
+     "outcomes": 0,
+     "sha256": "a9e05db4372a89bbc1fe0107ae2182cb8839f2acabddea0b88f6af67c94c2964"
+    },
+    {
+     "control_number": "05715",
+     "title": "Spanish",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/spanish-aa.php",
+     "outcomes": 0,
+     "sha256": "ea3140e6063c0835712e2c5e105a262406b0619638368e49351ead72b79d5ca3"
+    },
+    {
+     "control_number": "05719",
+     "title": "English",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/english-aa.php",
+     "outcomes": 0,
+     "sha256": "459a7a3a14110f9338004a3048d0d96dfa2fc0c9ecc7bbdbc7866d523a96712a"
+    },
+    {
+     "control_number": "05725",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/physics-as.php",
+     "outcomes": 0,
+     "sha256": "08fe69784eb5362d52e520a047b5492fb843e9d2ab1315ecda05c58f32f5c158"
+    },
+    {
+     "control_number": "05729",
+     "title": "Psychology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/psychology-aa.php",
+     "outcomes": 0,
+     "sha256": "c2250ac34298e765eb28d74e8c03ed242eac3f5942b7fcd5bf5640af96635380"
+    },
+    {
+     "control_number": "05733",
+     "title": "Economics",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/economics-aa.php",
+     "outcomes": 0,
+     "sha256": "19cf0be996bce68e409d0fc342c384d782241b68a3453b77cb8773cbf0cbf6ef"
+    },
+    {
+     "control_number": "05734",
+     "title": "History",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/history-aa.php",
+     "outcomes": 0,
+     "sha256": "bc9082847ee92a804ec10e837d1ee62579d348f4bbe902c26b16d2f760dd1ca3"
+    },
+    {
+     "control_number": "05737",
+     "title": "Sociology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.canadacollege.edu/current/programs/sociology-aa.php",
+     "outcomes": 0,
+     "sha256": "4cc29eb086860e17b50a812c9ad776d8118ab329421da3554e8215d3da6ed38c"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cañada College\" -f only=05707,05711,05715,05719,05725,05729,05733,05734,05737"
+  },
+  "college_of_marin": {
+   "college": "College of Marin",
+   "records": [
+    {
+     "control_number": "03396",
+     "title": "Nursing: Registered",
+     "award": "A.S. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-nursing-registered-occupational-or-transfer-fall-2026-credit-noncredit",
+     "outcomes": 6,
+     "sha256": "0324056a93c59e0a1beb1c6b523eb98c718bc19c6c2fe4e0e013ebe3352a8e2f"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of Marin\" -f only=03396"
+  },
+  "college_of_san_mateo": {
+   "college": "College of San Mateo",
+   "records": [
+    {
+     "control_number": "05789",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php",
+     "outcomes": 0,
+     "sha256": "978ad46846204e2589ee34d4cc387d2cb0f078ccf1bc502ced4c79efc0388048"
+    },
+    {
+     "control_number": "09103",
+     "title": "Electronic Music",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+     "outcomes": 0,
+     "sha256": "afd9f403293674fd06b0c8494cd5efeb66b272f155abaf170a702ef870d8dbb0"
+    },
+    {
+     "control_number": "21925",
+     "title": "CIS: Applications and Development",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/computer-science-applications-and-development-ca.php",
+     "outcomes": 0,
+     "sha256": "526b494e04bc34d753504e4d6ca7244c9911c33bf9a15173ae63c3cc236166c5"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of San Mateo\" -f only=05789,09103,21925"
+  },
+  "east_los_angeles": {
+   "college": "East Los Angeles College",
+   "records": [
+    {
+     "control_number": "08267",
+     "title": "Licensed Vocational Nurse to Registered Nurse",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added",
+      "hand_filed_catalog_owner_upload"
+     ],
+     "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=302",
+     "outcomes": 2,
+     "sha256": "8e4f61b04ad378de767000f47e45628ea5f29ae3b2c71d9e2740d6e8ac37f3f2"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"East Los Angeles College\" -f only=08267"
+  },
+  "el_camino": {
+   "college": "El Camino College",
+   "records": [
+    {
+     "control_number": "02533",
+     "title": "Administration of Justice",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "hand_filed_catalog_owner_upload"
+     ],
+     "source_url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=74",
+     "outcomes": 0,
+     "sha256": "f263b2cdac78a29b0eac62fc0a152b68dc7d8b06a97e445dd62e4eb8cf892930"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"El Camino College\" -f only=02533"
+  },
+  "foothill": {
+   "college": "Foothill College",
+   "records": [
+    {
+     "control_number": "06044",
+     "title": "Art History",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/art-history/",
+     "outcomes": 2,
+     "sha256": "42d95153ae3420afd034ace93d5b6a82e6ac83278ac6436b5f94d8b382dc69a3"
+    },
+    {
+     "control_number": "06057",
+     "title": "Spanish",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/spanish/",
+     "outcomes": 2,
+     "sha256": "ebc01946a8eadac9af25257ac912dacb8835e5d4b30198ea501fad83dad51b1d"
+    },
+    {
+     "control_number": "06086",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/physics/",
+     "outcomes": 3,
+     "sha256": "b4b02a9d319e8b4f58ceb6c2823d407d6d214bc9a926af427c2e03e13d2e850b"
+    },
+    {
+     "control_number": "06097",
+     "title": "History",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/history/",
+     "outcomes": 2,
+     "sha256": "1e72862aa364a8c1e3543fa07b9a76c7377966da09b5af4e35de22da96e3ee4c"
+    },
+    {
+     "control_number": "06099",
+     "title": "Political Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/political-science/",
+     "outcomes": 2,
+     "sha256": "9452cb3f9950c7b33881dc399f48ac06af13b41e30df204f2694a431eba0bbd5"
+    },
+    {
+     "control_number": "06100",
+     "title": "Sociology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/sociology/",
+     "outcomes": 2,
+     "sha256": "38f184d9310719d8e6fd30ed8a6b7f4ff74255cc88a80732e9da23bf2248c18d"
+    },
+    {
+     "control_number": "19484",
+     "title": "Art History",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/art-history/",
+     "outcomes": 2,
+     "sha256": "45281be1f4d323ae2d53e3a34d1614b6adf7730506b1db3ebb6aa4870cd2be82"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Foothill College\" -f only=06044,06057,06086,06097,06099,06100,19484"
+  },
+  "miracosta": {
+   "college": "MiraCosta College",
+   "records": [
+    {
+     "control_number": "34012",
+     "title": "Biomanufacturing",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.miracosta.edu/disciplines/biotechnology/",
+     "outcomes": 2,
+     "sha256": "59cf48fb196f14c41b5c1507364312c77b032c664880e34d540db39c83936db5"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"MiraCosta College\" -f only=34012"
+  },
+  "pasadena_city": {
+   "college": "Pasadena City College",
+   "records": [
+    {
+     "control_number": "03123",
+     "title": "CAD DESIGNER - MECHANICAL DESIGN & FABRICATION - LEVEL 2",
+     "award": "A.S. Degree",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-designer-mech-design-and-fab-level-2-as-coa/",
+     "outcomes": 4,
+     "sha256": "47be21f1b74e78bff6e9d973ea5795876c6bea61834bfc8f3a336497a7540842"
+    },
+    {
+     "control_number": "14689",
+     "title": "AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHNICIAN",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-powertrain-technician-as-cert-achievement/",
+     "outcomes": 3,
+     "sha256": "f203e0542bbb348c9b2989d86e58a4dd322e2e71af35ad27d0315b23fb77c15f"
+    },
+    {
+     "control_number": "19245",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/music/music-aa/",
+     "outcomes": 5,
+     "sha256": "50b57e2e1a303a3058e32cd080a58d0eda88e1966ad4204063534291664a338c"
+    },
+    {
+     "control_number": "22595",
+     "title": "VIDEO PRODUCTION",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/television-radio/video-production-as-cert-achievement/",
+     "outcomes": 4,
+     "sha256": "c4cd959a0a444ce3acf8d9c556fa960dbb51c47f06691fe4e8726c60afb09aa7"
+    },
+    {
+     "control_number": "43088",
+     "title": "CAD/BIM DESIGNER - BUILDING DESIGN & ENVIRONMENT - LEVEL 2",
+     "award": "A.S. Degree",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/design-technology/cad-bim-designer-building-design-and-env-level-2-as-coa/",
+     "outcomes": 4,
+     "sha256": "587ae4cd3bb82991e41b380b10f8068f338049b7276da7686b4b5129f743f146"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Pasadena City College\" -f only=03123,14689,19245,22595,43088"
+  },
+  "sierra": {
+   "college": "Sierra College",
+   "records": [
+    {
+     "control_number": "04292",
+     "title": "Music",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/music/",
+     "outcomes": 0,
+     "sha256": "fefb74ef4ed97990a4992b61c258b3e091f4becf3d8ca1f3271129b80cf04506"
+    },
+    {
+     "control_number": "04302",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/chemistry/",
+     "outcomes": 0,
+     "sha256": "accf3f5b1f14ca60bdc9f0960b28c6abc8a7551edef10c5286911fb71e827e2d"
+    },
+    {
+     "control_number": "04303",
+     "title": "Geology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/earth-science/",
+     "outcomes": 0,
+     "sha256": "385e323ada040b5f3886aa0d0f83486c494da038bfe69fb3df41218a3a8a80ee"
+    },
+    {
+     "control_number": "04308",
+     "title": "Early Childhood Education",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/human-development-family/",
+     "outcomes": 0,
+     "sha256": "a31d06a3b6989d1bbd9fb68e88e0a14d265bb3fbcffa696f1dce83fcfb2cc719"
+    },
+    {
+     "control_number": "10509",
+     "title": "Drafting and Engineering Support: Mechanical/Civil",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+     "outcomes": 0,
+     "sha256": "b525e49649033a6652e1c4ee653c2a33a86ff9f7c72c1f971e1f19ad6ddd5703"
+    },
+    {
+     "control_number": "10836",
+     "title": "Drafting and Engineering Support: Mechanical/Civil",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+     "outcomes": 0,
+     "sha256": "cd9a7ab35492fda9525a7bda118aeb488042dfa2c4085376f9a1ef30aa45e306"
+    },
+    {
+     "control_number": "10839",
+     "title": "Early Childhood Education",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/human-development-family/",
+     "outcomes": 0,
+     "sha256": "caff4c369187045eaa95bcbc1d2fa1f71a3d4b81da1932e436d915252b7493fb"
+    },
+    {
+     "control_number": "10861",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/music/",
+     "outcomes": 0,
+     "sha256": "1c41ccb539c8bd1c5e4f6090fcbe7db5db1785bb06f22181b59278b18d4ba673"
+    },
+    {
+     "control_number": "13871",
+     "title": "Philosophy",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/philosophy/",
+     "outcomes": 0,
+     "sha256": "1d8d26521f969ae276b140124c9c2f5d5851a0795c1cc593bc444aa4f9e968d5"
+    },
+    {
+     "control_number": "21575",
+     "title": "Drafting and Engineering Support: Mechanical/Civil",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "places_none_of_list",
+      "label_not_title_award",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+     "outcomes": 0,
+     "sha256": "0407daaa0398becfeca27fea5f37a7cc94331ac2fb78319e9a226a1b93d122ae"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Sierra College\" -f only=04292,04302,04303,04308,10509,10836,10839,10861,13871,21575"
+  },
+  "skyline": {
+   "college": "Skyline College",
+   "records": [
+    {
+     "control_number": "18615",
+     "title": "Interdisc Studies (Opt II,III,IV): Social & Natural Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+     "outcomes": 0,
+     "sha256": "8e1cf8b2fb174aaf06e11f9db9ab5c6d9aebc68be56bc1d5d050074bdc84d9f0"
+    },
+    {
+     "control_number": "18682",
+     "title": "Interdisc. Studies (Opt I): Social & Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+     "outcomes": 0,
+     "sha256": "9bd20f3dc4b5c147a32f03e1d4baf2e86a4a8f476850965dfcae751fbde95000"
+    },
+    {
+     "control_number": "18683",
+     "title": "Inter. Studies (Opt II,III,IV): Social & Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+     "outcomes": 0,
+     "sha256": "bb7b1dd8cebca8a003d5d6592fb0ec0e70ea18ad67edc86bd53684a09e7bb79d"
+    },
+    {
+     "control_number": "18827",
+     "title": "Interdisciplinary Studies (Opt 1): Health & Physical Educ",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-health-and-physical-education-aa.php",
+     "outcomes": 0,
+     "sha256": "f263a33f5af098fd5b204b86bb092521b08b85d24a038456a3d0d5b5418b70b0"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Skyline College\" -f only=18615,18682,18683,18827"
+  },
+  "southwestern": {
+   "college": "Southwestern College",
+   "records": [
+    {
+     "control_number": "08159",
+     "title": "Business Administration",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+     "outcomes": 0,
+     "sha256": "5686e4b868799d4accde4ba4750f11770fa514a702042b39ca8d253b2560346a"
+    },
+    {
+     "control_number": "19319",
+     "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/",
+     "outcomes": 0,
+     "sha256": "30f28d5ca1270f26b61efe6ba7d005674c626af9e0d7d7435d9ec16dfa4f4fff"
+    },
+    {
+     "control_number": "33655",
+     "title": "Journalism",
+     "award": "A.A- T Degree",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/journalism/journalism-transfer-aa/",
+     "outcomes": 0,
+     "sha256": "4c645ae8ed93d488e4d4419cefd17e3c698c679ebeb141f6eaf04f7cf20d11b9"
+    },
+    {
+     "control_number": "38018",
+     "title": "Social Work and Human Services",
+     "award": "A.A- T Degree",
+     "confidence": 50,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-adt/",
+     "outcomes": 7,
+     "sha256": "7d0075a149a86de797dfc071a3a27f77449746ee3ccfc5d046fbc9a30afc132b"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Southwestern College\" -f only=08159,19319,33655,38018"
+  }
+ },
+ "listed": 49,
+ "left_out": [
+  {
+   "college": "College of San Mateo",
+   "control_number": "21963",
+   "title": "Computer Aided Drafting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "why": "not staged: the rename is not confirmed. The only drafting certificate printed is \"CAD/Drafting Technology\" Certificate of Achievement, 18 units, while COCI lists \"Computer Aided Drafting\" at 21 units, and the catalog prints no \"formerly\" note. Needs a person."
+  },
+  {
+   "college": "El Camino College",
+   "control_number": "02529",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "why": "not staged: the El Camino catalog prints the heading \"Physics, AS\" and a description, but no course list, units or outcomes under it. There is no full record to stage. Needs a person."
+  },
+  {
+   "college": "El Camino College",
+   "control_number": "02540",
+   "title": "Geography",
+   "award": "A.S. Degree",
+   "why": "not staged: the El Camino catalog prints the heading \"Geography, AS\" and a description, but no course list, units or outcomes under it. There is no full record to stage. Needs a person."
+  }
+ ],
+ "at_or_over_public_line": 36,
+ "held_from_public_by_flag": 0
+}

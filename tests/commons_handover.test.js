@@ -43,7 +43,7 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
 const HO_SRC = fs.readFileSync("commons_handover.js", "utf8");
-const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), HO_SRC,
+const SCRIPTS = [fs.readFileSync("commons_back.js", "utf8"), fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), HO_SRC,
   fs.readFileSync("commons_front.js", "utf8"), fs.readFileSync("commons_data.js", "utf8"), fs.readFileSync("commons.js", "utf8")];
 const FILES = {};
 ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json"]

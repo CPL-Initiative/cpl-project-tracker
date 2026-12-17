@@ -138,7 +138,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Legal and Ethical Principles. Graduates will integrate personal and professional ethics with legal aspects governing the research and practice of the dental hygiene profession.",
+    "Community Awareness. Graduates will evaluate local public oral health needs and design services to address identified needs.",
+    "Life Long Learning. Graduates will value life-long learning of experience, skills, and knowledge of current trends in and emerging techniques and approaches within the dental field by creating a professional growth plan.",
+    "Critical Thinking. Graduates will construct, analyze and select problem-solving strategies related to research methods, adult learning, business, and administration of patient care through various career options."
+   ],
    "careers": []
   },
   "blocks": [
@@ -272,5 +277,64 @@
    "The heading reads 'Bachelor of Science', while the program title given reads 'Bachelor’s of Science'."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Dental Hygiene Administration: Bachelor of Science",
+   "award_heading_in_catalog": "Dental Hygiene Administration: Bachelor of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 14,
+   "docx_paragraph_index": 5406,
+   "text_file_line": 2974,
+   "block_lead_in": "Upon successful completing of the Bachelor of Science degree program, student will be able to apply:"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Legal and Ethical Principles. Graduates will integrate personal and professional ethics with legal aspects governing the research and practice of the dental hygiene profession.",
+    "text_file_lines": [
+     2978
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Community Awareness. Graduates will evaluate local public oral health needs and design services to address identified needs.",
+    "text_file_lines": [
+     2979
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Life Long Learning. Graduates will value life-long learning of experience, skills, and knowledge of current trends in and emerging techniques and approaches within the dental field by creating a professional growth plan.",
+    "text_file_lines": [
+     2980
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Critical Thinking. Graduates will construct, analyze and select problem-solving strategies related to research methods, adult learning, business, and administration of patient care through various career options.",
+    "text_file_lines": [
+     2981
+    ]
+   }
+  ]
+ }
 }

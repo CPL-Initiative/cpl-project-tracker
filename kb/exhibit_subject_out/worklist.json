@@ -2,20 +2,20 @@
  "schema": 1,
  "_about": "Credentials with no Common SUBJ after the subject fill (kb/_exhibit_subject_fill.py), each with why, and a suggested subject from its title words where one exists. A suggestion is never a decision: title words were wrong on ASE MIL7 (Sam, 2026-11-11). The Commons' Exhibit card counts `no_subject`.",
  "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
- "written_at": "2026-12-15T04:08:20Z",
+ "written_at": "2026-12-17T14:40:53Z",
  "mode": "on",
  "live_read": true,
  "by_rung": {
   "courses, several colleges": 0,
-  "courses, one college": 112,
+  "courses, one college": 1,
   "issuer family": 0
  },
- "written": 112,
+ "written": 1,
  "not_yet_written": 0,
- "no_subject": 16,
- "left": 16,
- "left_exhibits": 18,
- "suggested": 2,
+ "no_subject": 20,
+ "left": 20,
+ "left_exhibits": 22,
+ "suggested": 3,
  "not_held": [],
  "items": [
   {
@@ -46,11 +46,27 @@
    ]
   },
   {
+   "title": "Design Fundamentals",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPPRA-VMD1-1-001"
+   ]
+  },
+  {
    "title": "Digital Video Production 1",
    "why": "no signal",
    "issuer": "Local High School",
    "exhibits": [
     "MAPCxH-HCBE25-1-001"
+   ]
+  },
+  {
+   "title": "GDS045 : Web Design and Development 1",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE21-1-001"
    ]
   },
   {
@@ -84,6 +100,16 @@
    "exhibits": [
     "MAPCxH-HCBE6-1-001"
    ]
+  },
+  {
+   "title": "NAUI Scuba Diver",
+   "why": "no signal",
+   "issuer": "National Association of Underwater Instructors (NAUI)",
+   "exhibits": [
+    "MAPICI-NNAO-1-001"
+   ],
+   "suggested": "WEXP",
+   "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
    "title": "Nursing Assistant Clinical Experience",
@@ -154,6 +180,14 @@
    "issuer": "",
    "exhibits": [
     "MAPICS-FS6–1-1-001"
+   ]
+  },
+  {
+   "title": "User Experience Design (UX)",
+   "why": "no signal",
+   "issuer": "Local High School",
+   "exhibits": [
+    "MAPCxH-HCBE23-1-001"
    ]
   }
  ]

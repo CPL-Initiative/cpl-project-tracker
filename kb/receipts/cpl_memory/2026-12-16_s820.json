@@ -1,0 +1,135 @@
+{
+ "what": "cpl_memory rows for S820 (SkyAvocet, Sam driving, 2026-12-16), written at the full checkpoint in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "written_at": "2026-12-16",
+ "row_count": 5,
+ "note": "1 milestone verified by Sam (his go on the digest, recorded by S819); 1 session decision and 1 fact proposed; 1 pitfall and 1 fact verified by a merged PR. No row supersedes another. No person's email.",
+ "slugs": [
+  "m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15",
+  "d-cer-pair-twin-carries-saved-common-subject-s820",
+  "p-cer-apply-that-empties-a-title-must-retire-it-s820",
+  "f-cer-pair-three-listings-keep-issuer-s820",
+  "f-taft-plo-236-staged-234-added-art-history-s820"
+ ],
+ "ids": [
+  "f3a4ffcb-516d-4cbf-900d-288dc0adaa53",
+  "05deaa2d-32ad-4bf5-a697-5e69eff5bc40",
+  "13646490-6091-4d1a-927a-2baa606b99b8",
+  "199aa817-40f0-4193-97c6-18defe44e181",
+  "bfd54faa-4b8e-456f-b33b-81178a204ded"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15','d-cer-pair-twin-carries-saved-common-subject-s820','p-cer-apply-that-empties-a-title-must-retire-it-s820','f-cer-pair-three-listings-keep-issuer-s820','f-taft-plo-236-staged-234-added-art-history-s820')); delete from public.cpl_memory where slug in ('m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15','d-cer-pair-twin-carries-saved-common-subject-s820','p-cer-apply-that-empties-a-title-must-retire-it-s820','f-cer-pair-three-listings-keep-issuer-s820','f-taft-plo-236-staged-234-added-art-history-s820');",
+ "sql": "insert into public.cpl_memory (id,slug,kind,org,title,summary,detail,plain,tags,source,status,verified_by,verified_at,author,event_date) values\n('f3a4ffcb-516d-4cbf-900d-288dc0adaa53'::uuid,'m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15','milestone','cpl','Pair re-point applied, Dec 15, 2026','Applied once on Sam''s go, 2026-12-15: cred-pairs-apply.yml run 49677358037, commit 4935a1a5, digest e0149e7c75046f47. 144 rows applied, 9 held, 66 canonical titles created, 84 listings re-issued. Receipt and undo in kb/cred_rename_out/2026-12-15-pairs/. Never apply it again.','S819 dispatched the apply after #4884 merged and a dry run on main printed the digest. S820 followed with #4890 (five emptied titles retired), #4897 (two tests read a MAP read that moves), #4898 (three listings keep their issuing agency) and #4900 (nine saved common subjects carried to their twins).','The plan Sam approved, moving 144 local exhibit titles under 66 new certification-based credential names, is done and can be undone from its receipt.',array['cer-procedures','exhibits','pair-repoint'],'kb/cred_rename_out/2026-12-15-pairs/; docs/reference/lanes/cer-procedures.md','verified','Sam',now(),'SkyAvocetS820','2026-12-16'),\n('05deaa2d-32ad-4bf5-a697-5e69eff5bc40'::uuid,'d-cer-pair-twin-carries-saved-common-subject-s820','decision','cpl','A re-pointed twin keeps the saved common subject','S820, 2026-12-16, yours to revise: nine titles the pair re-point moved carried a common subject Sam saved Dec 4 to 7; eight twins read another from their listings (Field Studies and Seminar 1: COUN, he filed IDST). 18 kb_curation rows, insert-only, cohort pair-subject-carry-s820@bot, carry each to its twin. Undo: one delete by cohort.','Rows sit on _CREDENTIAL_REVIEW::<title> (Industry Certification), fields subj_override and subj_source; subj_source ends with the note that it was carried after the pair re-point of Dec 15, 2026. Subjects: California Water ENVS; Electrical Safety ELEC; Equipment Service and Safety AGRI; Field Studies and Seminar 1 IDST; Hydraulics and Pneumatics INDT; Introduction to Mechanical Technology ENGR; Irrigation Wells, Pumps, and Drive Systems AGRI; Preparation for Mechanical Technology INDT; Profiling Terrorism HLMS. Receipt kb/receipts/kb_curation_pair_subject_carry_s820.json (#4900). Source fix still owed in apply_rows.','When exhibits moved to a new credential name, the subject Sam had already chosen for them was copied to the new name so each exhibit shows the same subject as before.',array['cer-procedures','exhibits','pair-repoint','common-subjects'],'#4900; kb/receipts/kb_curation_pair_subject_carry_s820.json','proposed',null,null,'SkyAvocetS820','2026-12-16'),\n('13646490-6091-4d1a-927a-2baa606b99b8'::uuid,'p-cer-apply-that-empties-a-title-must-retire-it-s820','pitfall','cpl','An apply that empties a title must retire it','S820, 2026-12-16: the pair re-point emptied five canonical titles and left their keys in kb/credentials.json; main went red. Retire is three files together: credentials_retired.json, a ledger line in kb/unclassified_fold/retires.json, and a rebuilt credential_title_moves.json. Without the ledger line the Exhibits review list shows dead ends. #4890 fixed it; the source fix is owed.','Titles: Automotive Brake Inspection; BIM and Sustainable Design Strategies 1; Field Studies and Seminar 1; Garde Manger: Intermediate Professional Culinary Cookery; IT Support Fundamentals 1. The help-desk ruling in kb/occupation_credential_map.json was recurated to the new title. A lint shard stops at its first failing step, so #4890''s CI surfaced two more failing tests the red main run never reached. Source fix: apply_rows in kb/exhibit_repoint.py.','Moving every exhibit off a credential name leaves an empty name behind; the same run has to retire it or the next checks fail.',array['cer-procedures','exhibits','pair-repoint','testing'],'#4890; docs/exhibit_canonicalization_lessons.md','verified','#4890 (merged)',now(),'SkyAvocetS820','2026-12-16'),\n('199aa817-40f0-4193-97c6-18defe44e181'::uuid,'f-cer-pair-three-listings-keep-issuer-s820','fact','cpl','Three re-issued listings keep their issuing agency','S820, 2026-12-16, #4898 (COBIx No blockers on cdeebf97), on Sam''s note of Dec 15: WELD M10DB on MAPICI-A2AW-1-001 and MAPMM-A2AA-1-001 reads ACE and FIRE M1274 on MAPICI-F3CF-1-001 reads State Fire Training. Rule: a cert-based twin keeps its listing''s issuer (keep_listing_issuer from rule_cert_twin). pair_undo.json matches. The three canonical records still read California Community Colleges.','apply_rows in kb/exhibit_repoint.py: when the row carries keep_listing_issuer and the listing has an issuing_agency, the listing keeps it. COBIx checked all 84 re-issued listings. Receipt kb/cred_rename_out/2026-12-15-pairs/issuer_kept_s820.json. Open: whether the three new canonical titles'' own records should name ACE and State Fire Training; Sam''s note names the listings only.','Three course listings that the name change had relabeled as issued by the California Community Colleges show their real issuing agency again.',array['cer-procedures','exhibits','pair-repoint','issuer'],'#4898','verified','#4898 (merged, COBIx)',now(),'SkyAvocetS820','2026-12-16'),\n('bfd54faa-4b8e-456f-b33b-81178a204ded'::uuid,'f-taft-plo-236-staged-234-added-art-history-s820','fact','cpl','Taft outcomes: 236 staged, 234 added','S820, 2026-12-16, read from #4889''s receipt and record file: 236 Taft program outcomes were staged (185 program, 51 certificate) on 56 programs. The load adds 234 because 2 Art History (31290) outcomes are already on its row; add-only ends that row at 5 and the batch at 236. Live SELECT after the merge is expected to read 56 rows, 236 outcomes. Not yet read live.','Receipt kb/receipts/program_requirement_records_taft_plo_handover_s819.json on branch claude/taft-plo-load-s819. The apply and the live SELECT belong to S819 after the merge.','Nothing was dropped from the Taft hand-over: two of the 236 outcomes were already on file, so 234 are new.',array['program-requirements','taft','outcomes'],'#4889','proposed',null,null,'SkyAvocetS820','2026-12-16')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyAvocet (S820)', 'create', 'checkpoint auto-write for S820 (2026-12-16)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15','d-cer-pair-twin-carries-saved-common-subject-s820','p-cer-apply-that-empties-a-title-must-retire-it-s820','f-cer-pair-three-listings-keep-issuer-s820','f-taft-plo-236-staged-234-added-art-history-s820')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15','d-cer-pair-twin-carries-saved-common-subject-s820','p-cer-apply-that-empties-a-title-must-retire-it-s820','f-cer-pair-three-listings-keep-issuer-s820','f-taft-plo-236-staged-234-added-art-history-s820')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+ "verify": "select m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15','d-cer-pair-twin-carries-saved-common-subject-s820','p-cer-apply-that-empties-a-title-must-retire-it-s820','f-cer-pair-three-listings-keep-issuer-s820','f-taft-plo-236-staged-234-added-art-history-s820')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+ "expect": "5 rows, each summary_len <= 400 and creates = 1.",
+ "rows": [
+  {
+   "slug": "m-cer-pair-repoint-applied-digest-e0149e7c-2026-12-15",
+   "kind": "milestone",
+   "title": "Pair re-point applied, Dec 15, 2026",
+   "summary": "Applied once on Sam's go, 2026-12-15: cred-pairs-apply.yml run 49677358037, commit 4935a1a5, digest e0149e7c75046f47. 144 rows applied, 9 held, 66 canonical titles created, 84 listings re-issued. Receipt and undo in kb/cred_rename_out/2026-12-15-pairs/. Never apply it again.",
+   "detail": "S819 dispatched the apply after #4884 merged and a dry run on main printed the digest. S820 followed with #4890 (five emptied titles retired), #4897 (two tests read a MAP read that moves), #4898 (three listings keep their issuing agency) and #4900 (nine saved common subjects carried to their twins).",
+   "plain": "The plan Sam approved, moving 144 local exhibit titles under 66 new certification-based credential names, is done and can be undone from its receipt.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "pair-repoint"
+   ],
+   "source": "kb/cred_rename_out/2026-12-15-pairs/; docs/reference/lanes/cer-procedures.md",
+   "status": "verified",
+   "verified_by": "Sam",
+   "id": "f3a4ffcb-516d-4cbf-900d-288dc0adaa53"
+  },
+  {
+   "slug": "d-cer-pair-twin-carries-saved-common-subject-s820",
+   "kind": "decision",
+   "title": "A re-pointed twin keeps the saved common subject",
+   "summary": "S820, 2026-12-16, yours to revise: nine titles the pair re-point moved carried a common subject Sam saved Dec 4 to 7; eight twins read another from their listings (Field Studies and Seminar 1: COUN, he filed IDST). 18 kb_curation rows, insert-only, cohort pair-subject-carry-s820@bot, carry each to its twin. Undo: one delete by cohort.",
+   "detail": "Rows sit on _CREDENTIAL_REVIEW::<title> (Industry Certification), fields subj_override and subj_source; subj_source ends with the note that it was carried after the pair re-point of Dec 15, 2026. Subjects: California Water ENVS; Electrical Safety ELEC; Equipment Service and Safety AGRI; Field Studies and Seminar 1 IDST; Hydraulics and Pneumatics INDT; Introduction to Mechanical Technology ENGR; Irrigation Wells, Pumps, and Drive Systems AGRI; Preparation for Mechanical Technology INDT; Profiling Terrorism HLMS. Receipt kb/receipts/kb_curation_pair_subject_carry_s820.json (#4900). Source fix still owed in apply_rows.",
+   "plain": "When exhibits moved to a new credential name, the subject Sam had already chosen for them was copied to the new name so each exhibit shows the same subject as before.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "pair-repoint",
+    "common-subjects"
+   ],
+   "source": "#4900; kb/receipts/kb_curation_pair_subject_carry_s820.json",
+   "status": "proposed",
+   "verified_by": null,
+   "id": "05deaa2d-32ad-4bf5-a697-5e69eff5bc40"
+  },
+  {
+   "slug": "p-cer-apply-that-empties-a-title-must-retire-it-s820",
+   "kind": "pitfall",
+   "title": "An apply that empties a title must retire it",
+   "summary": "S820, 2026-12-16: the pair re-point emptied five canonical titles and left their keys in kb/credentials.json; main went red. Retire is three files together: credentials_retired.json, a ledger line in kb/unclassified_fold/retires.json, and a rebuilt credential_title_moves.json. Without the ledger line the Exhibits review list shows dead ends. #4890 fixed it; the source fix is owed.",
+   "detail": "Titles: Automotive Brake Inspection; BIM and Sustainable Design Strategies 1; Field Studies and Seminar 1; Garde Manger: Intermediate Professional Culinary Cookery; IT Support Fundamentals 1. The help-desk ruling in kb/occupation_credential_map.json was recurated to the new title. A lint shard stops at its first failing step, so #4890's CI surfaced two more failing tests the red main run never reached. Source fix: apply_rows in kb/exhibit_repoint.py.",
+   "plain": "Moving every exhibit off a credential name leaves an empty name behind; the same run has to retire it or the next checks fail.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "pair-repoint",
+    "testing"
+   ],
+   "source": "#4890; docs/exhibit_canonicalization_lessons.md",
+   "status": "verified",
+   "verified_by": "#4890 (merged)",
+   "id": "13646490-6091-4d1a-927a-2baa606b99b8"
+  },
+  {
+   "slug": "f-cer-pair-three-listings-keep-issuer-s820",
+   "kind": "fact",
+   "title": "Three re-issued listings keep their issuing agency",
+   "summary": "S820, 2026-12-16, #4898 (COBIx No blockers on cdeebf97), on Sam's note of Dec 15: WELD M10DB on MAPICI-A2AW-1-001 and MAPMM-A2AA-1-001 reads ACE and FIRE M1274 on MAPICI-F3CF-1-001 reads State Fire Training. Rule: a cert-based twin keeps its listing's issuer (keep_listing_issuer from rule_cert_twin). pair_undo.json matches. The three canonical records still read California Community Colleges.",
+   "detail": "apply_rows in kb/exhibit_repoint.py: when the row carries keep_listing_issuer and the listing has an issuing_agency, the listing keeps it. COBIx checked all 84 re-issued listings. Receipt kb/cred_rename_out/2026-12-15-pairs/issuer_kept_s820.json. Open: whether the three new canonical titles' own records should name ACE and State Fire Training; Sam's note names the listings only.",
+   "plain": "Three course listings that the name change had relabeled as issued by the California Community Colleges show their real issuing agency again.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "pair-repoint",
+    "issuer"
+   ],
+   "source": "#4898",
+   "status": "verified",
+   "verified_by": "#4898 (merged, COBIx)",
+   "id": "199aa817-40f0-4193-97c6-18defe44e181"
+  },
+  {
+   "slug": "f-taft-plo-236-staged-234-added-art-history-s820",
+   "kind": "fact",
+   "title": "Taft outcomes: 236 staged, 234 added",
+   "summary": "S820, 2026-12-16, read from #4889's receipt and record file: 236 Taft program outcomes were staged (185 program, 51 certificate) on 56 programs. The load adds 234 because 2 Art History (31290) outcomes are already on its row; add-only ends that row at 5 and the batch at 236. Live SELECT after the merge is expected to read 56 rows, 236 outcomes. Not yet read live.",
+   "detail": "Receipt kb/receipts/program_requirement_records_taft_plo_handover_s819.json on branch claude/taft-plo-load-s819. The apply and the live SELECT belong to S819 after the merge.",
+   "plain": "Nothing was dropped from the Taft hand-over: two of the 236 outcomes were already on file, so 234 are new.",
+   "tags": [
+    "program-requirements",
+    "taft",
+    "outcomes"
+   ],
+   "source": "#4889",
+   "status": "proposed",
+   "verified_by": null,
+   "id": "bfd54faa-4b8e-456f-b33b-81178a204ded"
+  }
+ ],
+ "ran": "2026-12-16, one execute_sql call; verify read 5 rows, each creates = 1, summary_len 275 to 395.",
+ "second_checkpoint": {
+  "written_at": "2026-12-16",
+  "rows": [
+   {
+    "slug": "p-commons-first-duplicate-in-coci-count-turned-main-red-s820",
+    "kind": "pitfall",
+    "status": "proposed",
+    "id": "7c2f6c1e-0a3b-4d0e-9a51-5b8e2f4d9a10"
+   }
+  ],
+  "updated": [
+   {
+    "slug": "f-taft-plo-236-staged-234-added-art-history-s820",
+    "change": "summary, status verified, verified_by \"live SELECT (S819, #4902)\" after the load; logged as an update in cpl_memory_log"
+   }
+  ],
+  "rollback": "delete from public.cpl_memory_log where memory_id = '7c2f6c1e-0a3b-4d0e-9a51-5b8e2f4d9a10'; delete from public.cpl_memory where slug = 'p-commons-first-duplicate-in-coci-count-turned-main-red-s820';",
+  "verify": "select slug, status from public.cpl_memory where slug = 'p-commons-first-duplicate-in-coci-count-turned-main-red-s820';",
+  "ran": "one row, proposed, summary 376 characters"
+ }
+}

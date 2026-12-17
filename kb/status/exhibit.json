@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "session": 816,
-  "moniker": "SkyDunlin",
+  "session": 821,
+  "moniker": "SkyPhalarope",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_817_handoff.md",
+  "handoff": "docs/session_822_handoff.md",
   "calls": [
+    {
+      "title": "Apply the pair re-point plan?",
+      "text": "The plan renames under 66 new canonical names for 144 local exhibit titles and re-issues 84 listings; two names that credit no course are held out. The report and both digests are on issue 4885.",
+      "if_no_reply": "Nothing is applied.",
+      "link": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4885",
+      "link_text": "Issue 4885",
+      "answer": {
+        "by": "Sam",
+        "at": "2026-12-15",
+        "words": "apply the pair re-point with digest e0149e7c75046f47 once #4884 has merged and a dry run on main prints that digest."
+      }
+    },
     {
       "title": "Correct seven triage titles?",
       "text": "Four whole-college Credit by Exam exhibits carry one course's title (Plant Propagation among them), and CompTIA A+, Network+ and Server+ sit under Security+, from the 2026-11-01 triage.",
@@ -14,7 +26,7 @@
       "link_text": "Open Asks Sheet 163, card 4",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-07",
+        "at": "2026-12-15",
         "words": "Correct all seven"
       }
     },
@@ -26,7 +38,7 @@
       "link_text": "Open Sheet 180",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-10",
+        "at": "2026-12-15",
         "words": "Correct the clear two, on Open Asks Sheet 180 card 6, and go with the recommendation on the other three."
       }
     },
@@ -38,7 +50,7 @@
       "link_text": "Open Sheet 194",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-14",
+        "at": "2026-12-15",
         "words": "Fix both, remove the Water Treatment row (Open Asks Sheet 195 card 4, Complete 01:18Z, sam-sheet-195-answers-2026-11-14). Carried out: both rows read California Veterinary Medical Association (CVMA), and Water Treatment Facilities carries its own issuer (overlay synced 2026-11-16T06:20Z)."
       }
     },
@@ -50,7 +62,7 @@
       "link_text": "Open Sheet 194",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-13",
+        "at": "2026-12-15",
         "words": "I changed those las positas exhibits in the exhibit commons and think we have a loop going where the reanalysis does know I just relied on them and then brings them back endlessly"
       }
     },
@@ -65,7 +77,7 @@
       "todo_id": "slash-whole-name-titles-s679",
       "answer": {
         "by": "Sam",
-        "at": "2026-11-18",
+        "at": "2026-12-15",
         "words": "They stay as printed: the eight titles that join two whole names with a slash keep the slash (his November 18 ruling, recorded on the Commons decision record in S687, #3566)."
       }
     },
@@ -80,20 +92,32 @@
       "todo_id": "automotive-issuer-santiago-summit-s776",
       "answer": {
         "by": "SkyPotoroo (S776), deciding by the newer-save rule",
-        "at": "2026-12-05",
+        "at": "2026-12-15",
         "words": "It shows Summit High School, the later of the two saves by the same reviewer. Anyone can change it in the Exhibits List."
       }
     }
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-15T18:30:38Z",
+  "written_at": "2026-12-16T19:43:45Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Load the keep decisions, then check them live",
-    "text": "See pull request 4858 through its merge so the migration runner loads the 374 keep decisions, record one live check on the receipt in a small pull request, count how many of the 374 MAP still lists, and check whether the 71 rule-2 keep rows fall inside them."
+    "title": "Carry a saved common subject at the source",
+    "text": "The pair re-point is applied and must not be applied again. An apply that empties a canonical title now retires it at the source. Next, a re-point that creates a twin title carries the common subject a person saved, and the two held exhibits wait on their hunt row until December 23."
   },
   "changes": [
+    {
+      "at": "2026-12-16T19:40:00Z",
+      "text": "Session 821 made the pair apply retire a canonical title it empties, with its ledger line, and the undo put it back (pull request 4931, merged). On the December 15 receipt the rule names the same five titles retired by hand. The two held exhibits get a hunt row (pull request 4930)."
+    },
+    {
+      "at": "2026-12-16T04:20:00Z",
+      "text": "Session 820 cleaned up after the pair re-point applied on Dec 15 (144 local titles under 66 new canonical names): five emptied titles retired (pull request 4890), two tests read a MAP read that moves (4897), three listings show ACE and State Fire Training as issuing agency again (4898), and nine common subjects a person saved were carried to the new titles (4900)."
+    },
+    {
+      "at": "2026-12-15T23:15:00Z",
+      "text": "Session 819 ran the pair re-point dry run on the main branch twice (digest 015194f7b30a4310), pushed the full report to a review branch with a link on issue 4885, and opened pull request 4884, which holds any row whose new canonical name credits no course (digest e0149e7c75046f47). Nothing was applied."
+    },
     {
       "at": "2026-12-15T18:30:00Z",
       "text": "Session 816 opened pull request 4865: the panel for titles that have left MAP names the local exhibit title and the canonical CER title apart. Pull request 4858, which loads the 374 keep decisions, is cleared and waits only on the main branch's tests."

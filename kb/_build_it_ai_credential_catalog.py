@@ -610,13 +610,14 @@ def load_js_object(path):
 
 # One issuer under a CareerOneStop string and a Credential Engine string
 # ("Pet Sitters International" and "Pet Sitters International (PSI)"; "Autodesk"
-# and "Autodesk, Inc."). issuer_key applies R1 to R5, in order, and nothing else:
+# and "Autodesk, Inc."; "BMC Software, Inc" and "BMC Software, Inc.", R2 with or
+# without its period since 2026-12-16). issuer_key applies R1 to R5, in order, and nothing else:
 # no initials, no substrings, so it never guesses (issuer_agrees() is fuzzy and
 # stays out of this key). A pair the key would merge merges only when
 # kb/reference/issuer_key_merges.json lists it; any other pair stays two rows and
 # lands on kb/reference/issuer_review_groups.json for a person.
 _R1 = re.compile(r"\s*\((?=[^)]*[A-Z])[A-Z0-9&/.\\-]+\)\s*$")
-_R2 = re.compile(r",?\s+Inc\.$")
+_R2 = re.compile(r",?\s+Inc\.?$")
 _R3 = re.compile(r"^The\s+")
 _MARKS = re.compile(r"[\u00ae\u2122\u00a9]")
 _CATALOG_ISSUERS = {name for _p, name, _s in ISSUERS}
@@ -718,6 +719,11 @@ def _add(rows, index, issuer, name, fields, source, merge=None):
                     hit["issuer"] = issuer
                 if ce and fields.get("url"):
                     hit["url"] = fields["url"]
+                # Two strings that differ only by the period after Inc: the one with
+                # the period is shown ("BMC Software, Inc." over "BMC Software, Inc").
+                both = (prior["_issuer0"], issuer)
+                if both[0].rstrip(".") == both[1].rstrip("."):
+                    hit["issuer"] = max(both, key=len)
             else:
                 merge["unlisted"].append(rec)
     if hit is None:
@@ -1037,7 +1043,11 @@ def build(root=ROOT, allow_all_merges=False):
 
     # Issuer-published skills: joined like everything else, on (issuer, exam
     # code) first and (issuer, core name) second.
-    skills_attached = 0
+    # The count is the catalog rows that carry skills, each once: two entries
+    # in the skills file can name one credential (CCNA and "CCNA Certification",
+    # Certified Ethical Hacker and its "(CEH)" form), and counting entries read
+    # 223 where 221 rows held skills (Sam, 2026-12-16).
+    skilled = {}
     for sk in skills.get("credentials", []):
         if not sk.get("verified") or not sk.get("skills"):
             continue
@@ -1051,7 +1061,8 @@ def build(root=ROOT, allow_all_merges=False):
         hit["skills"] = {"kind": sk.get("skills_kind"), "exam_version": sk.get("exam_version"),
                          "domains": sk["skills"], "source_url": sk.get("source_url"),
                          "harvested_on": skills.get("_harvested_on")}
-        skills_attached += 1
+        skilled[id(hit)] = hit
+    skills_attached = len(skilled)
 
     # Credential Engine's most-referenced credentials: the Registry's CTID and
     # CTDL terms ride on the catalog row they are, joined on the core name and
@@ -1213,6 +1224,7 @@ def build(root=ROOT, allow_all_merges=False):
             "in_map": sum(r["map_status"] != "not in MAP" for r in rows),
             "articulated": sum(r["map_status"] == "articulated" for r in rows),
             "with_issuer_skills": skills_attached,
+            "in_map_with_issuer_skills": sum(bool(r.get("skills")) and r["map_status"] != "not in MAP" for r in rows),
             "wide_rows_joined_to_map": wide_joined,
             "ce_top50_hand_joined": hand_joined,
             "ce_top50_hand_kept_out": hand_kept_out,

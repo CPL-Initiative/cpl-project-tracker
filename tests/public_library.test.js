@@ -166,6 +166,16 @@ block("(2d)", function () {
   });
   check("(2d) ⭐ every link carries a line saying what it is, named as its description, under ~12 words", !bad.length,
     bad.map(function (a) { return a.textContent; }).join(", "));
+  // A wide window (S819, 2026-12-16): the left gutter grows past the 1320px page, so a caption capped at a bare 34rem was
+  // squeezed to a few words a line, Pause photos slid under the My CPL Story mark, and the photo column went wide enough to
+  // crop a face. jsdom measures nothing, so these pin the three rules; the measured widths are in the PR.
+  check("(hero) the caption's cap adds the left gutter, so its text keeps 34rem on a wide window",
+    /\.hero-sig \{[^}]*max-width: calc\(34rem \+ var\(--gutter-l\)\);/.test(PAGE) && !/\.hero-sig \{[^}]*max-width: 34rem;/.test(PAGE));
+  check("(hero) Pause photos is held clear of the My CPL Story mark at every two-column width",
+    /\.hero-pause \{[^}]*right: clamp\(16px, calc\(14\.6vw - 127px\), var\(--gutter-r\)\);/.test(PAGE) &&
+    /@media \(min-width: 901px\) and \(max-width: 1100px\) \{ \.hero-markwrap \{ left: 8%; \} \}/.test(PAGE));
+  check("(hero) the photo column keeps its shape on a wide window, so a face stays in the arc",
+    /\.hero-visual \{[^}]*min-height: clamp\(260px, 30vw, 640px\);/.test(PAGE));
   check("(2d) the line is the page's muted gray, on its surface, in a panel that fits the window",
     /\.cplh-desc \{ color: var\(--muted\);/.test(PAGE) && /\.cplh-panel \{[^}]*width: min\(38rem, calc\(100% - var\(--gutter-l\) - var\(--gutter-r\)\)\);[^}]*background: var\(--surface\);/.test(PAGE));
   if (word && panel && links.length) {
@@ -568,7 +578,7 @@ block("(6e)", function () {
   check("(6e) Pause photos is a button outside the hidden frame", !!btn && btn.tagName === "BUTTON" && !btn.closest('[aria-hidden="true"]'));
   check("(6e) the page ships no stock photo: the arc is empty until the stories fill it", d.querySelectorAll("#lib-hero img").length === 0 && !/photos\/hero-[a-z0-9-]+\.jpg/.test(PAGE));
   check("(6e) the page loads the shared story hero before its own script", /<script src="\.\/story_hero\.js"><\/script>\s*<script src="\.\/public_library\.js"><\/script>/.test(PAGE));
-  check("(6e) a slide's photo takes its framing from the story's FRAME (--dy), not one fixed middle", /\.hero-slide img\s*\{[^}]*object-position:\s*50% var\(--dy, 30%\)/.test(PAGE));
+  check("(6e) a slide's photo takes its framing from the story's FRAME (--dy), not one fixed middle", /\.hero-slide img\s*\{[^}]*object-position:\s*var\(--dx, 50%\) var\(--dy, 30%\)/.test(PAGE));
   // Every photo the story view as shipped names is on disk beside it.
   const SH = (function () { const w = new JSDOM("", { runScripts: "outside-only" }).window; w.eval(SH_JS); return w.CPL_STORY_HERO; })();
   const shipped = SH.parse(fs.readFileSync("library/my-cpl-story/index.html", "utf8")) || [];

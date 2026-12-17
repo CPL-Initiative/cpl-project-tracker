@@ -59,15 +59,19 @@ def _title(topic: str) -> str:
     return " ".join(out)
 
 
+def _pre(s: str) -> str:
+    s = re.sub(r"\s*&\s*", " and ", s)
+    s = re.sub(r"\bintro\.?\s+to\b", "Introduction to", s, flags=re.I)
+    s = re.sub(r"\bassembler\s+language\b", "Assembly Language", s, flags=re.I)
+    return _squash(s)
+
+
 def clean_rec(text: str) -> str:
     """The cleaned comparison form of one wording. Never written over the source text."""
     s = _squash(text)
     if not s:
         return ""
-    s = re.sub(r"\s*&\s*", " and ", s)
-    s = re.sub(r"\bintro\.?\s+to\b", "Introduction to", s, flags=re.I)
-    s = re.sub(r"\bassembler\s+language\b", "Assembly Language", s, flags=re.I)
-    s = _squash(s)
+    s = _pre(s)
     m = _HEAD.match(s)
     if not m:
         return s
@@ -84,6 +88,97 @@ def clean_rec(text: str) -> str:
     term = (m.group("term") or "").strip().lower()
     head = " ".join(x for x in (amount, term, unit + ("s" if plural else "")) if x)
     return f"{head} {m.group('prep').lower()} {_title(m.group('topic'))}"
+
+
+# ── The Recommended wording (Sam's Commons rulings D4, D7, D8, 2026-12-16) ──
+# What a person sees in the CR List's Recommended column, beside the source text it never replaces. D4: ACE's own
+# text stays untouched and a lowercase military-style line is title-cased. D7: a C-ID number keeps its X suffix
+# (a CTE C-ID, which needs no intersegmental agreement). D8: "and", never "&". cr_reference.js carries the same rule
+# (`crRecommended`); tests/fixtures/cr_recommended_cases.json holds the cases both must agree on
+# (tests/cr_recommended_test.py here, tests/cr_recommended.test.js there). Change both, and the fixture, together.
+
+# Lowercase acronyms the Recommended wording restores to capitals; a word not listed is only capitalized.
+REC_ACRONYMS = frozenset("ac dc emt osha csu ccna cpr hvac".split())
+_ROMAN = re.compile(r"^(?:ii|iii|iv|vi|vii|viii|ix|xi|xii)$")
+# A C-ID number with its X suffix: the subject and the X come back in capitals, the spacing as written.
+_CID_X = re.compile(r"\b([A-Za-z]{2,5})(\s?)(\d{3}[A-Za-z]?)(\s+)[xX]\b")
+# ACE's frame ("In the lower-division baccalaureate/associate degree category, ") and a unit lead
+# ("3 semester hours in "): both kept exactly as written; only the topic after a lead is title-cased.
+_FRAME = re.compile(r"(\bin the [^,;]*?\bcategory\b,?\s*)", re.I)
+_LEAD = re.compile(
+    r"(\b" + _NUM + r"(?:\s*(?:-|–|to|or)\s*" + _NUM + r")?\s+(?:(?:semester|quarter)\s+)?"
+    r"(?:hours?|units?|credits?)\s+(?:in|of)\s+)", re.I)
+
+
+# Any other lead the workbook reads ("credit in", "1 hour for", "0-6 hours may be granted in"): kept as written, and
+# the topic after its "in" or "for" title-cased (PRE_RE in ace_cr_rules.py).
+_REC_PRE = re.compile(
+    r"^(?P<pre>(?:additional\s+)?(?:credit|hours?)\b.*?"
+    r"|(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:-|\u2013|\u2014|to|or)\s*(?:\d+(?:\.\d+)?|\.\d+))?\s+(?:hours?|units?|semesters?|credits?)\b.*?)"
+    r"\s(?P<kw>in|for)\s+(?P<rest>\S.*)$", re.I)
+
+
+def _rec_word(w: str, first: bool) -> str:
+    """Each part of a hyphenated or slashed word is capitalized, a small word too ("Black-And-White"); a part after
+    a number stays as written ("24-week"); a word that already carries a capital stays as written."""
+    pre, core, post = re.match(r"^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$", w).groups()
+    parts = re.split(r"([-/\u2013])", core)
+    for k in range(0, len(parts), 2):
+        p = parts[k]
+        if not p or p != p.lower() or any(ch.isdigit() for ch in p):
+            continue
+        if k and any(ch.isdigit() for ch in parts[0]):
+            continue
+        if p in REC_ACRONYMS or _ROMAN.match(p):
+            parts[k] = p.upper()
+        elif p[:1].isalpha() and (first and k == 0 or len(parts) > 1 or p not in SMALL):
+            parts[k] = p[:1].upper() + p[1:]
+    return pre + "".join(parts) + post
+
+
+# Where a qualifier starts ("for completion of ...", "if served as ..."): it stays as written and only the subject
+# before it is title-cased, as in the Review workbook's `Case & spacing` sheet (TAIL_RE in COBIx's ace_cr_rules.py).
+_REC_TAIL = re.compile(
+    r"\s(?:on the basis of\b|additional credit\b|[Ii]f\b|[Ww]hen\b|to include\b|as follows\b|may be\b|A combined total\b"
+    r"|\d+(?:\.\d+)? semester hours\b"
+    r"|[Ff]or (?:those|completion|students|all|new|managers?|Army|Navy|Air|Marine|professional|dental|hospital|health|an?"
+    r"|persons|personnel)\b)")
+
+
+def _rec_title(topic: str) -> str:
+    m = _REC_TAIL.search(topic)
+    subject, tail = (topic[:m.start()], topic[m.start():]) if m else (topic, "")
+    return " ".join(_rec_word(w, i == 0) for i, w in enumerate(subject.split(" "))) + tail
+
+
+def _rec_topics(text: str, opens_with_topic: bool) -> str:
+    """Title-case the topic after each lead. A line that opens with its topic title-cases only that subject; a
+    further lead inside it ("..., 2 semester hours in ...") and its topic stay as written, as in the workbook."""
+    if opens_with_topic:
+        return _rec_title(text)
+    parts = _LEAD.split(text)
+    return "".join(p if i % 2 or (i == 0 and not opens_with_topic) else _rec_title(p)
+                   for i, p in enumerate(parts))
+
+
+def recommended_wording(text: str) -> str:
+    """The wording a person should see in a Recommended column. Never written over the source text."""
+    s = _squash(text)
+    if not s:
+        return ""
+    s = _CID_X.sub(lambda m: m.group(1).upper() + m.group(2) + m.group(3).upper() + m.group(4) + "X", s)
+    parts = _FRAME.split(s)
+    if len(parts) > 1 and parts[0] == "":
+        s = _squash(re.sub(r"\s*&\s*", " and ", s))
+        parts = _FRAME.split(s)
+        return "".join(p if i % 2 else _rec_topics(p, False) for i, p in enumerate(parts))
+    p = _pre(s)
+    m = _HEAD.match(p)
+    if not m:
+        w = _REC_PRE.match(p)
+        return f"{w.group('pre')} {w.group('kw')} {_rec_topics(w.group('rest'), True)}" if w else p
+    c = clean_rec(p)
+    return c[:_HEAD.match(c).start("topic")] + _rec_topics(m.group("topic"), True)
 
 
 def typo_key(text: str) -> str:

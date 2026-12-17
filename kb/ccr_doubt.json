@@ -4,11 +4,11 @@
  "counts": {
   "carried": 0,
   "description": 0,
-  "settled": 25,
+  "settled": 27,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-16T00:10:52Z",
+ "generated_at": "2026-12-17T05:30:18Z",
  "schema": 1,
  "settled": [
   {
@@ -38,6 +38,13 @@
    "why": []
   },
   {
+   "at": "2026-11-09",
+   "id": "KINE M1152",
+   "kept": "Kinesiology",
+   "title": "Anatomy and Physiology for Yoga Teachers",
+   "why": []
+  },
+  {
    "at": "2026-11-24",
    "id": "KINE M1267",
    "moved_to": "Physical Education Disabled Students",
@@ -53,7 +60,6 @@
    "merged_into": "KINE M1655",
    "title": "Beginner Hatha Chair Yoga",
    "why": [
-    "description",
     "top"
    ]
   },
@@ -164,6 +170,15 @@
    "title": "Introduction to Sports Medicine",
    "why": [
     "top"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1801",
+   "kept": "Kinesiology",
+   "title": "Lifeguarding",
+   "why": [
+    "description"
    ]
   },
   {

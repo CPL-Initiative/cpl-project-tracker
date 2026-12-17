@@ -55,6 +55,12 @@ name: Commons data on main
 #   the Commons data and the hunt rows (as before), then kb/_build_commons_status.py --if-changed
 #     (kb/status/commons.json, after the Commons data it reads; --out keeps kb/status/commons_history.json as
 #     committed, which the census and the daily stamp), and the Priority List last.
+#   the course card scores (S819): kb/_ccr_seed_recheck_dryrun.py --verdicts, then kb/_row_audit.py --latest-only
+#     --if-changed, before the Commons status that reads kb/row_audit/latest.json. The Daily CPL Dashboard writes the
+#     same two files; this job stands down while it runs (census_busy) and runs again when it completes.
+#   the CR card's pair-match counts (Sam, 2026-12-16, D11), first: kb/status/cr_pair_match.json from the newest
+#     cr-pair-match artifact of a successful MAP Custom Report load on main, which holds the service key and commits
+#     nothing; the load's completion starts this workflow, so the card reads the night's counts by morning.
 # kb/reference/cid_pattern_folds.json stays off: its builder needs Sam's 2 MB ranked CSV (--csv, required), which is
 # not committed. The MAP dashboard scrape is never run or dispatched here.
 #
@@ -64,6 +70,16 @@ name: Commons data on main
 # dashboard or the CER procedures is running on main, this job leaves the files to it and runs again when it
 # completes, so neither side's push meets a conflict on a file the other built.
 
+#
+# THE GAP CENSUS FIRST, ON A DISPATCH (Sam, 2026-12-16: "Rerun the gap census after the load and wire it into Refresh
+# everything"). The Commons Refresh button dispatches this workflow (commons_refresh.js), and a rebuild reads the gap
+# census as main holds it, so a Refresh after a program load showed the census of the morning. On a workflow_dispatch
+# alone, the job first starts harvest-gap-census.yml on main (or takes the run already going), waits for it, and takes
+# main as the census left it; then it rebuilds as before. The census stays the one writer of its files. Fails soft: a
+# census that does not start, fails or runs past the wait warns, and the rebuild reads the census main holds. NO LOOP:
+# the census's completion starts this workflow by workflow_run, never by a dispatch, so that run starts no census.
+# Starting a workflow asks actions: write of the built-in token; a dispatch is the one event that token may start.
+
 on:
   push:
     branches: [main]
@@ -71,7 +87,7 @@ on:
   schedule:
     - cron: '37 13 * * *'
   workflow_run:
-    workflows: ["Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures"]
+    workflows: ["Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures", "MAP Custom Report load (staging)"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -87,10 +103,12 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 50, not 20 (S819): a dispatch waits for the gap census (7 to 14 minutes measured, 25 at most) before it rebuilds.
+    timeout-minutes: 50
     permissions:
       contents: write
-      actions: read
+      # write, not read (S819): a dispatch starts the gap census (gh workflow run), and the job still lists runs.
+      actions: write
     steps:
       # main's newest tree, whatever push started the run. Everything but kb/receipts/ (1.6 GB of the tree), which
       # the Commons builder never reads; the Collect hunt rows read the course-outcome load receipts (11 MB), the
@@ -123,6 +141,50 @@ jobs:
         with:
           node-version: '20'
       - run: npm install --no-save --ignore-scripts
+
+      # A Refresh (or any dispatch) reads the live program records again before it rebuilds: the gap census runs on
+      # main first, and this job takes main as the census left it. It runs before any file is staged below, so the
+      # reset drops nothing. Every failure warns and goes on: the rebuild then reads the census main holds.
+      - name: On a dispatch, run the gap census first and wait for it (fails soft)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          census_runs() {
+            gh run list -R "$GITHUB_REPOSITORY" --workflow harvest-gap-census.yml --branch main --limit 20 \
+              --json status -q '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0
+          }
+          if [ "$(census_runs)" = "0" ]; then
+            if ! gh workflow run harvest-gap-census.yml -R "$GITHUB_REPOSITORY" --ref main; then
+              echo "::warning title=Gap census not started::harvest-gap-census.yml did not start; the rebuild reads the census main holds."
+              exit 0
+            fi
+            # A dispatched run takes a few seconds to list.
+            for i in $(seq 1 12); do
+              [ "$(census_runs)" != "0" ] && break
+              sleep 10
+            done
+          else
+            echo "::notice::A gap census run on main is already going; this run waits for it and starts no second one."
+          fi
+          # 100 looks, 15 s apart: 25 minutes at most.
+          for i in $(seq 1 100); do
+            [ "$(census_runs)" = "0" ] && break
+            sleep 15
+          done
+          if [ "$(census_runs)" != "0" ]; then
+            echo "::warning title=Gap census still running::the census ran past 25 minutes; this run leaves the files to it, and its completion starts the rebuild."
+            exit 0
+          fi
+          last=$(gh run list -R "$GITHUB_REPOSITORY" --workflow harvest-gap-census.yml --branch main --limit 1 \
+                   --json conclusion,databaseId -q '.[0] | "\(.conclusion) (run \(.databaseId))"' 2>/dev/null || echo unknown)
+          case "$last" in
+            success*) echo "The gap census finished: $last." ;;
+            *) echo "::warning title=Gap census did not succeed::the newest census run on main ended $last; the rebuild reads the census main holds." ;;
+          esac
+          git fetch -q origin +refs/heads/main:refs/remotes/origin/main
+          git reset -q --hard origin/main
 
       # The M-ID readiness count (kb/_mid_readiness.py) is built here after each merge, so a COR wave PR that adds reads
       # never commits it (COBIx relay, 2026-12-05). It reads the noncredit categories from an .xlsx, so openpyxl, pinned
@@ -179,9 +241,31 @@ jobs:
             python3 kb/_build_exhibit_cert_links.py >/dev/null || return 1
             python3 kb/_build_side_by_side.py >/dev/null || return 1
           }
+          # The CR card's pair-match counts (Sam, 2026-12-16, D11): the newest cr-pair-match artifact of a successful
+          # MAP Custom Report load on main, which commits nothing itself. Only a file of counts with matched equal to
+          # exact + typographic, and buckets adding up to map_pairs, is taken. None found, or a failed download, keeps main's copy with a notice; never a stop.
+          pair_match() {
+            local d ids id
+            d="${RUNNER_TEMP:-/tmp}/cr-pair-match"
+            ids=$(gh run list -R "$GITHUB_REPOSITORY" --workflow map-custom-report-load.yml --branch main --status success \
+                    --limit 10 --json databaseId -q '.[].databaseId' 2>/dev/null || true)
+            for id in $ids; do
+              rm -rf "$d"
+              if gh run download "$id" -R "$GITHUB_REPOSITORY" -n cr-pair-match -D "$d" >/dev/null 2>&1 \
+                  && [ -f "$d/cr_pair_match.json" ] \
+                  && python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); ks=("map_pairs","exact","typographic","differs","ace_missing","no_exhibit","matched"); assert all(type(d.get(k)) is int and d[k] >= 0 for k in ks) and d["matched"] == d["exact"] + d["typographic"] and d["matched"] + d["differs"] + d["ace_missing"] == d["map_pairs"] and d.get("measured_at")' "$d/cr_pair_match.json"; then
+                cp "$d/cr_pair_match.json" kb/status/cr_pair_match.json
+                git add kb/status/cr_pair_match.json
+                echo "The CR pair-match counts come from MAP Custom Report load run $id."
+                return 0
+              fi
+            done
+            echo "::notice title=CR pair match not refreshed::no cr-pair-match artifact on a recent successful MAP Custom Report load on main; kb/status/cr_pair_match.json stays as main holds it."
+          }
           # Rebuild and stage the two paths, then the Priority List from the data just built. True when main's files
           # are already current (written_at, generated_at and head aside: the builders leave an unmoved file alone).
           rebuild() {
+            pair_match
             # Blank card descriptions (S811, #4816; Sam, 2026-12-14: "check whether we have any [blank course
             # descriptions] and /unblock where possible"). kb/_card_descriptions.py fills a blank card from its members
             # (COCI, then kb/reference/local_course_descriptions.json, then the legacy marker at confidence 0), so a
@@ -227,6 +311,19 @@ jobs:
             else
               echo "::warning title=Branch reads not refreshed::kb/_outline_read_state.py --branches failed; the copy main holds stands."
               git checkout -- kb/reference/outline_reads_on_branches.json 2>/dev/null || true
+            fi
+            # The Courses and M-IDs card's scores (S819; Sam, 2026-12-16: rescore the course cards and "wire it into Refresh
+            # everything"). The seed re-check writes its per-card verdicts, then the auditor scores every card from them
+            # and the other curation receipts, before the Commons status reads kb/row_audit/latest.json. --latest-only
+            # writes no dated report (the daily build keeps those); --if-changed leaves a file alone when only its time
+            # stamp would move, so a quiet tree commits nothing. Both read committed files only. A failure warns and
+            # puts both files back as main holds them, so the card never reads new scores beside old verdicts.
+            if python3 kb/_ccr_seed_recheck_dryrun.py --verdicts >/dev/null \
+                && python3 kb/_row_audit.py --latest-only --if-changed >/dev/null; then
+              git add kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json
+            else
+              echo "::warning title=Course card scores not rebuilt::the seed re-check verdicts or the auditor failed; both files stay as main holds them."
+              git checkout -- kb/ccr_seed_recheck_dryrun/verdicts.json kb/row_audit/latest.json 2>/dev/null || true
             fi
             if ! python3 kb/_build_commons_data_status.py --check --quiet; then
               python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }

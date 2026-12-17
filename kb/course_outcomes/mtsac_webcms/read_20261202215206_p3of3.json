@@ -24525,7 +24525,9 @@
    "title": "Design Drawing and Communication",
    "course_id": "42206",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20AR141",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -39650,7 +39652,9 @@
    "title": "Physical Therapy Aide",
    "course_id": "42244",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20PT81",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42175,7 +42179,9 @@
    "title": "Oxyacetylene Welding",
    "course_id": "43862",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL50",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42250,7 +42256,9 @@
    "title": "Basic Electric Arc Welding",
    "course_id": "43588",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL51",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42330,7 +42338,9 @@
    "title": "Welding Metallurgy",
    "course_id": "41721",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL53A",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42683,7 +42693,9 @@
    "title": "Construction Fabrication and Welding",
    "course_id": "41545",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL80",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42745,7 +42757,9 @@
    "title": "Pipe and Tube Welding",
    "course_id": "40403",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL81",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42809,7 +42823,9 @@
    "title": "Gas Tungsten Arc Welding",
    "course_id": "43871",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL90A",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42884,7 +42900,9 @@
    "title": "Semiautomatic Arc Welding Process",
    "course_id": "43872",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL90B",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -42958,7 +42976,9 @@
    "title": "Automotive Welding, Cutting and Modification",
    "course_id": "43589",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20WL91",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",

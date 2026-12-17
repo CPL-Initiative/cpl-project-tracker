@@ -1566,6 +1566,56 @@ def host_outcomes_end(row: dict) -> dict:
 SLO_END_PARTS = ("host_outcomes_end",)
 
 
+# A host whose objectives heading carries its lead-in on the same line (S821n). Clovis Community College's Course
+# Outline (report 362 on clovis.curriqunet.com) prints "Objectives: In the process of completing this course, students
+# will:" and then one objective a line, up to "Student Learning Outcomes: Upon completion ...". OBJ_TITLE takes a
+# heading alone on its line, so trial 48545354818 filed SLOs on 5 of 5 pages and objectives on none (HOSP 20: 4
+# printed, COMM 10: 9 printed), and full read 48546903287 filed objectives on 2 of 428. Like the two cuts above, it
+# runs on the parsed row with the page's text, after read_one and in reparse, never inside the base parse, and joins
+# this host's fingerprint alone. A row that already holds objectives comes back as it was.
+OBJ_INLINE_HEAD_BY_HOST = {"clovis.curriqunet.com": re.compile(r"^[ \t]*(objectives)[ \t]*:[ \t]+(\S.*:)[ \t]*$", re.I)}
+
+
+def host_objectives_inline_head(row: dict, text: str) -> dict:
+    """The row with the objectives its host prints under a heading that carries the lead-in on its own line
+    (OBJ_INLINE_HEAD_BY_HOST): each line after it, blank lines passed over, up to the next section heading. A row from
+    any other host, one that already files objectives, or a page that prints no such heading comes back as it was."""
+    head = OBJ_INLINE_HEAD_BY_HOST.get(urllib.parse.urlparse(row.get("report") or "").netloc.lower())
+    if not head or row.get("objectives"):
+        return row
+    lines = (text or "").split("\n")
+    for i, line in enumerate(lines):
+        m = head.match(line)
+        if not m:
+            continue
+        items = []
+        for raw in lines[i + 1:i + 200]:
+            s = raw.strip()
+            if not s:
+                continue
+            if _obj_ends(s) or head.match(s):
+                break
+            items.append(MARKER.sub("", s, count=1).strip())
+        items = [x for x in items if x]
+        if items:
+            return {**row, "objectives": items, "objectives_heading": m.group(1).strip(),
+                    "objectives_lead": m.group(2).strip(), "objectives_fingerprint": fingerprint(items)}
+    return row
+
+
+OBJ_INLINE_HEAD_PARTS = ("host_objectives_inline_head",)
+
+
+def needs_page_text(report: str | None) -> bool:
+    """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), or a
+    host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
+    host_objectives_inline_head on no text: full read 49955150703 (Clovis, S826) filed objectives on 2 of 428 pages
+    after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text."""
+    if not report or pdf_host(report):
+        return False
+    return bool(outline_reader(report)) or urllib.parse.urlparse(report).netloc.lower() in OBJ_INLINE_HEAD_BY_HOST
+
+
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
 # outline under .../Curriculum-Committee/Outlines/; the PDF prints its objectives under "COS Course Objectives:" and
 # its SLOs under "Course Outcomes:", in mixed case, so Gavilan's caps headings (PDF_HEAD) never match them. An outline
@@ -2785,6 +2835,9 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in SLO_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_END_PARTS]
         parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
+    if netloc in OBJ_INLINE_HEAD_BY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_INLINE_HEAD_PARTS]
+        parts.append("OBJ_INLINE_HEAD=%r/%d" % (OBJ_INLINE_HEAD_BY_HOST[netloc].pattern, OBJ_INLINE_HEAD_BY_HOST[netloc].flags))
     if netloc == CHAFFEY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in CHAFFEY_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in CHAFFEY_PATTERNS]
@@ -2928,7 +2981,8 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = outline_reader_parse(host_pdf_parse(host_outcomes_end(host_objectives_end(rows[-1])), text), text)
+    rows[-1] = outline_reader_parse(host_pdf_parse(host_outcomes_end(host_objectives_end(
+        host_objectives_inline_head(rows[-1], text))), text), text)
     return text
 
 
@@ -2971,7 +3025,8 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = outline_reader_parse(host_outcomes_end(host_objectives_end(apply_sections(row, page_html))), text)
+        d["rows"][i] = outline_reader_parse(host_outcomes_end(host_objectives_end(
+            host_objectives_inline_head(apply_sections(row, page_html), text))), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
@@ -3129,8 +3184,9 @@ def main(argv=None) -> int:
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
-            if outline_reader(course["report"]) and not pdf_host(course["report"]) and "_text" not in row:
-                # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra).
+            if needs_page_text(course["report"]) and "_text" not in row:
+                # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra), and
+                # so does a host whose objectives heading carries its lead-in (S826: Clovis).
                 row = dict(row, _text=reader.page.evaluate(FULL_BODY_JS) or "")
             page_text = settle_row(rows, row)
             if outline_reader(course["report"]):

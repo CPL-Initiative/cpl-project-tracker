@@ -17,6 +17,7 @@ Run: python3 tests/credential_catalog_issuer_key_test.py
 """
 import json
 import os
+import re
 import sys
 import unittest
 
@@ -44,6 +45,12 @@ class IssuerKey(unittest.TestCase):
         self.assertEqual(k("C++ Institute"), "c++institute")
         self.assertEqual(k("C# Academy"), "c#academy")
 
+    def test_inc_with_or_without_its_period(self):
+        """Sam, 2026-12-16: four pairs that differ only by the period after Inc are one row each."""
+        self.assertEqual(b.issuer_key("BMC Software, Inc"), b.issuer_key("BMC Software, Inc."))
+        self.assertEqual(b.issuer_key("BMC Software Inc"), b.issuer_key("BMC Software"))
+        self.assertNotEqual(b.issuer_key("Zinc"), b.issuer_key("Z"))
+
     def test_never_fuzzy(self):
         k = b.issuer_key
         self.assertNotEqual(k("American Association of Legal Nurse Consultants (Certification Board)"),
@@ -70,6 +77,16 @@ class Merges(unittest.TestCase):
         self.assertEqual(got, want)
         self.assertEqual(self.merge["unlisted"], [], "a key match no one listed: read issuer_review_groups.json")
         self.assertEqual(self.cat["_stats"]["issuer_key_merges"], len(self.listed))
+
+    def test_inc_pairs_are_one_row_each(self):
+        cat = self.rows
+        rows = [r for r in cat if r["name"] == "Certified BMC Professional"]
+        self.assertEqual([r["issuer"] for r in rows], ["BMC Software, Inc."])
+        for name in ("Management Level II Supervisor", "Qualified Stormwater Manager",
+                     "National Green Infrastructure Certified Practitioner"):
+            with_inc = [r for r in cat if r["name"] == name and "Inc" in r["issuer"]]
+            self.assertEqual(len(with_inc), 1, name)
+            self.assertTrue(with_inc[0]["issuer"].endswith("Inc."), with_inc[0]["issuer"])
 
     def test_rule_ids_recorded(self):
         for m in self.listed:
@@ -204,7 +221,9 @@ class JoinCheck(unittest.TestCase):
 
 class RetiredKeys(unittest.TestCase):
     """Stale kb/credentials.json keys move to kb/credentials_retired.json, records intact: 23 on Dec 2 (S766), and 9
-    on Dec 11 (S793) when the daily export stopped naming them (six were old spellings whose new titles are keyed)."""
+    on Dec 11 (S793) when the daily export stopped naming them (six were old spellings whose new titles are keyed), and 5
+    on Dec 16 (S820) that the pair re-point of Dec 15 emptied: each one's only exhibit moved to its Industry Certification
+    canonical."""
 
     def test_keys_are_the_reference_titles(self):
         creds = load("kb/credentials.json")
@@ -214,11 +233,20 @@ class RetiredKeys(unittest.TestCase):
 
     def test_retired_file(self):
         ret = load("kb/credentials_retired.json")
-        self.assertEqual(len(ret), 32)
         by_day = {}
         for v in ret.values():
             by_day[v["retired_on"]] = by_day.get(v["retired_on"], 0) + 1
-        self.assertEqual(by_day, {"2026-12-02": 23, "2026-12-11": 9})
+        hand = {"2026-12-02": 23, "2026-12-11": 9, "2026-12-16": 5}
+        self.assertEqual({d: n for d, n in by_day.items() if d in hand}, hand)
+        # A later day is a pair re-point's own retire (S821: the apply retires each canonical it empties,
+        # kb/exhibit_repoint.py retire_emptied): its reason names the receipt folder, and the folder's undo holds it.
+        for t, v in ret.items():
+            if v["retired_on"] in hand:
+                continue
+            m = re.search(r"receipt (kb/cred_rename_out/[\w-]+)", v["reason"])
+            self.assertTrue(m, "%r was retired on %s by no pair re-point receipt" % (t, v["retired_on"]))
+            undo = load(m.group(1) + "/pair_undo.json")
+            self.assertIn(t, undo.get("credentials_retired") or {}, t)
         creds = load("kb/credentials.json")
         # A retired key stays out of the reference unless a ruled rename since made it a title again (S776 moved
         # "Automotive Maintenance & Light Repair" onto "Automotive Maintenance and Light Repair"): then some earlier
@@ -229,7 +257,6 @@ class RetiredKeys(unittest.TestCase):
         for t, v in ret.items():
             if t in creds:
                 self.assertIn(t, renamed_onto, "%r is live again and no rename names it" % t)
-            self.assertIn(v["retired_on"], ("2026-12-02", "2026-12-11"))
             self.assertTrue(v["records"])
         reviewed = sum(1 for v in ret.values() if v["retired_on"] == "2026-12-02" and "map@rccd.edu" in json.dumps(v["records"]))
         self.assertEqual(reviewed, 16)

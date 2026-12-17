@@ -1,0 +1,34 @@
+{
+ "_about": "Sam's follow-up to the pair re-point of 2026-12-15 (issue #4885): three re-issued listings keep the issuing agency they had before the apply. S820 set each back in kb/coci_articulations.json and set the same three after-values in pair_undo.json, so the receipt's undo still finds every listing it re-issued. Nothing else in the apply changed. Undo this fix: git revert its commit.",
+ "session": "S820",
+ "date": "2026-12-16",
+ "plan_digest": "e0149e7c75046f47",
+ "selected_by": "every re-issued listing in pair_undo.json whose issuing agency before the apply was named and differed from the one the apply wrote",
+ "listings": [
+  {
+   "course_id": "WELD M10DB",
+   "exhibit_id": "MAPICI-A2AW-1-001",
+   "exhibit_title": "AGM 211\tAdvanced Agricultural Welding - Industry Certification",
+   "unified_title": "Advanced Agricultural Welding (Industry Certification)",
+   "issuing_agency_before_this_fix": "California Community Colleges",
+   "issuing_agency_now": "American Council on Education (ACE)"
+  },
+  {
+   "course_id": "WELD M10DB",
+   "exhibit_id": "MAPMM-A2AA-1-001",
+   "exhibit_title": "AGM 211 Advanced Agricultural Welding - Military",
+   "unified_title": "Advanced Agricultural Welding (Military)",
+   "issuing_agency_before_this_fix": "California Community Colleges",
+   "issuing_agency_now": "American Council on Education (ACE)"
+  },
+  {
+   "course_id": "FIRE M1274",
+   "exhibit_id": "MAPICI-F3CF-1-001",
+   "exhibit_title": "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+   "unified_title": "Building Construction for Fire Protection (Industry Certification)",
+   "issuing_agency_before_this_fix": "California Community Colleges",
+   "issuing_agency_now": "California State Fire Training (SFT)"
+  }
+ ],
+ "rule_fixed_at": "kb/exhibit_repoint.py apply_rows (keep_listing_issuer), set by kb/exhibit_blocker_rules.py rule_cert_twin"
+}

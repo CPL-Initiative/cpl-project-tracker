@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-17_s824_college_star_doors.sql",
+ "name": "s824_college_star_doors",
+ "version": "20261217004518",
+ "sha256": "a9e22cb7a05fe5c21665bea202376968d90439c17d70a0b1ff71ea8eb7fcae20",
+ "run": "49944020870",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

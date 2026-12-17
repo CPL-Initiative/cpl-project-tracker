@@ -1205,3 +1205,14 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
   `tests/library_any_file.test.js` E2 pins the box's button word.
 - **Two PRs on one file:** a second Library PR that touches `library.js` waits for the first to merge, then moves onto
   `main` (a WIP commit or a tagged stash, `checkout -B` from `origin/main`, reapply) rather than stacking.
+
+
+## S819 SkyYellowlegs (2026-12-15, Sam driving): exports, earlier drafts, and the draft in hand
+
+- **A live look after deploy found what tests and a stand-in browser missed.** The Word export (#4879) passed its jsdom
+  tests, yet the training guide exported 0 of 10 pictures: a `.docx` cannot hold WebP. #4882 redraws each WebP picture
+  as PNG in the browser. Look at the deployed page with a real record before calling an export done.
+- **Words that describe a deployed function turn untrue when the function changes.** #4883 and #4886 touched the same
+  `library.js` lines an hour apart. Ship the words and the function in one PR.
+- **The new-piece Revise fix kept COBIx's route.** #4886 still drafts from the starter in parts (#4523) and adds the
+  draft in hand as input, rather than reverting to the edit path; three tests pin that choice.

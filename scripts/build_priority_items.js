@@ -100,6 +100,8 @@ function goalLine(F, M, line) {
   if (!f) return { label: line.label, metric: line.metric, value: "TBA", met: false };
   if (f.text != null) return { label: line.label, metric: line.metric, value: f.text, met: /^finished/.test(f.text) };
   const met = LEFT.test(line.metric) ? f.n === 0 : f.of != null ? f.n >= f.of : false;
+  /* A measure in parts (cards_in_doubt: the cards in doubt and the disciplines to confirm): the value names each part. */
+  if (f.parts) return { label: line.label, metric: line.metric, n: f.n, of: null, value: f.parts.map((x) => x.n + (x.of != null ? " of " + x.of : "") + " " + x.words).join(f.sep || " and "), met: met };
   return { label: line.label, metric: line.metric, n: f.n, of: f.of == null ? null : f.of, value: f.n + (f.of != null ? " of " + f.of : "") + (f.words ? " " + f.words : ""), met: met };
 }
 
@@ -184,12 +186,15 @@ async function build(opts) {
       /* The rank the page sorts by, recomputed on every build (COBIx's audit, Dec 15; S812): what the job frees, in course
          equivalents, times its readiness; pin marks the Next big move. */
       rank: it.rank ? JSON.parse(JSON.stringify(it.rank)) : null,
+      /* Where the order of operations puts the job (Sam, 2026-12-16): the card whose gate it moves (else its own), that
+         card's stage, and its group: gate (it moves an unmet gate), mission (the rest of a card's work) or hopper. */
+      order: JSON.parse(JSON.stringify(it.order || null)),
       to: it.to || "#commons/jobs/" + it.key, owner: it.owner, recheck: it.recheck,
       pillars: JSON.parse(JSON.stringify(F.jobStates(it))), next_need: F.nextNeed(it),
       needs_sam: needsSam(it),
       /* Settled and parked (Sam, 2026-12-12, S802): what left the job's count, by reason, so a bot sees it too. */
       parked: F.droplist && F.droplist.parkedOf ? JSON.parse(JSON.stringify(F.droplist.parkedOf(it))) : [],
-      sam_acted: JSON.parse(JSON.stringify(F.jobActs(it))),
+      sam_acted: JSON.parse(JSON.stringify(F.rowActs(it))),   /* its own acts, none older than its current state */
       prompt: F.jobNote(it, n, of), sweep_prompt: null,
       owner_bot: bot ? { area: bot.area, id: bot.id } : null, assist_bots: assists(it.key),
       state_hash: null, live_overlay: LIVE_OVERLAY[it.key] || null, view: view
@@ -206,14 +211,46 @@ async function build(opts) {
       open: lines.filter((l) => !l.met).map((l) => l.label), jobs: items.filter((x) => x.card === k).map((x) => x.id),
       pillars: cs[k] ? JSON.parse(JSON.stringify(cs[k])) : null, owner_bot: cardOwner(botsFile, k) };
   }).filter((c) => c.short_of_100).map((c) => { delete c.short_of_100; return c; });
+  /* The order of operations as the page computed it: each gate's figure, threshold and whether it is met, and each
+     card's stage and edges. A fault in the goals file, or a list that breaks the order, stops the build. */
+  const faults = F.orderFaults(M.goals), OS = JSON.parse(JSON.stringify(F.orderState(M))), gcards = (M.goals && M.goals.cards) || {};
+  if (faults.length) throw new Error("kb/reference/commons_card_goals.json, the order of operations: " + faults.join("; "));
+  const order_of_operations = { stages: OS.stages, gates: OS.gates,
+    cards: Object.keys(gcards).map((k) => ({ card: k, stage: gcards[k].stage == null ? null : gcards[k].stage, depends_on: (gcards[k].depends_on || []).slice(),
+      unblocks: (gcards[k].unblocks || []).slice(), hopper: !!gcards[k].hopper })) };
+  const broke = orderViolations(items, order_of_operations);
+  if (broke.length) throw new Error("The Priority List breaks the order of operations: " + broke.join("; "));
   w.close();
   return {
-    about: "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
+    order_of_operations: order_of_operations,
+    about: "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
     generated_at: opts.now || new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     head: opts.head !== undefined ? opts.head : headSha(),
     items: items,
     card_items: card_items
   };
+}
+
+/* The two ways a list breaks the order of operations (Sam, 2026-12-16), as sentences, inside each list (Sam's numbered
+   list and the rows under COBI is working on are drawn apart): an item above a job that moves the unmet gate of a card
+   its own card depends on, directly or through another; and a hopper item above one that is not. O is the file's
+   order_of_operations ({ gates, cards }). */
+function orderViolations(items, O) {
+  const cards = {}, out = [];
+  ((O && O.cards) || []).forEach((c) => { cards[c.card] = c; });
+  const gates = (O && O.gates) || {};
+  const up = (k) => { const seen = {}; (function walk(x) { ((cards[x] || {}).depends_on || []).forEach((d) => { if (!seen[d]) { seen[d] = true; walk(d); } }); })(k); return Object.keys(seen); };
+  ["sam", "cobi"].forEach((list) => {
+    const L = (items || []).filter((x) => x.list === list);
+    L.forEach((a, i) => {
+      const needs = a.order && a.order.card ? up(a.order.card).filter((c) => gates[c] && !gates[c].met) : [];
+      L.slice(i + 1).forEach((b) => {
+        if (a.order && b.order && a.order.hopper && !b.order.hopper) out.push(a.id + " is a hopper item and sits above " + b.id + ", which is not");
+        needs.forEach((c) => { if ((gates[c].jobs || []).indexOf(b.id) >= 0 && !(b.order && b.order.hopper)) out.push(a.id + " sits above " + b.id + ", which moves the unmet gate of " + c + ", a card " + a.order.card + " depends on"); });
+      });
+    });
+  });
+  return out;
 }
 
 /* Unchanged but for generated_at and head: the file stays as it is, so a quiet merge commits nothing. */
@@ -222,7 +259,7 @@ function same(a, b) {
   return strip(a) === strip(b);
 }
 
-module.exports = { build, loadPage, stateHash, needsSam, sweepPrompt, goalLine, cardOwner, same, LIVE_OVERLAY, OUT };
+module.exports = { build, loadPage, orderViolations, stateHash, needsSam, sweepPrompt, goalLine, cardOwner, same, LIVE_OVERLAY, OUT };
 
 if (require.main === module) {
   build().then((doc) => {

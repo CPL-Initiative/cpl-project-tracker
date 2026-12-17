@@ -238,6 +238,7 @@ STATE_SCORE = {
     "inferred-low":          0.60,  # title_keyword / description / top_code / top_division (heuristic)
     "machine-decided":       0.80,  # confidence_v1 / past_rulings_v1 / music_split_v1 (issue 3454): the scorer decided
     "session-mint":          0.60,  # pile_mint (kb/_pile_mint_apply.py): a session's mint, no person confirmed
+    "ai-checked":            0.75,  # set below from AI_CHECKED_WEIGHT: an AI-checked value with a receipt and a passed check, and the Nov 24 bulk confirm (ruling, Dec 16)
     "aggregated-varied":     0.40,  # members disagree; spread shown, no single value
     "seed-untouched":        0.30,  # original Phase B seed, never re-checked
     "off-scheme":            0.00,  # ID family doesn't follow CCN-aligned scheme
@@ -448,6 +449,179 @@ def _apply_curation_overlay(card, fields, curation_entry):
                 "description"):
         if curation_entry.get(key) is not None:
             fields[key] = {"state": "curated", "value": curation_entry[key]}
+
+
+# ─── curation receipts (ruling, Dec 15: scores reflect the curation already done) ──────────────────────────
+# The overlay above is one receipt; these are the others the auditor did not read. A person's ruling or confirm tied
+# to the card reads as curated (1.00), exactly as the overlay does. A machine value that carries a receipt and passed
+# the seed_recheck check (the catalog description fits the discipline with a clear margin and TOP names no other;
+# kb/ccr_procedures.json "seed_recheck", on, set 2026-11-08) reads as ai-checked (0.75). A receipt only confirms the
+# value the card already carries; it never changes a value, and the overlay always wins.
+SEED_CONFIRM_GLOB = os.path.join("ccr_seed_confirm_out", "*", "*.json")       # per-discipline confirms (Sheets 174, 180)
+SUBJECT_DECISIONS = os.path.join("status", "subject_decisions.json")           # statewide filings, _SUBJ_DISC::<CODE>
+PROCEDURES = "ccr_procedures.json"                                             # requests: a person's keep rulings
+REMINT_PLANS_GLOB = os.path.join("mapped_remint_out", "*", "plan.json")        # the Dec 8 split rulings
+RECHECK_VERDICTS = os.path.join("ccr_seed_recheck_dryrun", "verdicts.json")    # per-card seed_recheck verdicts
+REMINT_RULED_PARTS = {"nursing/LVN": "Nursing", "dental hygiene": "Dental Technology",
+                      "C": "Computer Science", "C++": "Computer Science", "C#": "Computer Science"}
+AI_CHECKED_SOURCES = (None, "title_keyword", "description", "top_code", "top_division", "pile_mint")
+
+# The partial-credit weight (ruling, Dec 16): an AI-checked value with a receipt and a passed check counts at 0.75,
+# below a person's ruling or confirm (1.00). One setting; the default is 0.75.
+AI_CHECKED_WEIGHT_DEFAULT = 0.75
+AI_CHECKED_WEIGHT_FILE = os.path.join("status", "confidence_settings.json")   # optional: {"ai_checked_weight": 0.75}
+
+
+def _ai_checked_weight():
+    raw = os.environ.get("COBI_AI_CHECKED_WEIGHT")
+    if raw is None:
+        try:
+            raw = (load(AI_CHECKED_WEIGHT_FILE) or {}).get("ai_checked_weight")
+        except (IOError, ValueError):
+            raw = None
+    try:
+        w = float(raw) if raw is not None else AI_CHECKED_WEIGHT_DEFAULT
+    except (TypeError, ValueError):
+        w = AI_CHECKED_WEIGHT_DEFAULT
+    return w if 0.0 <= w <= 1.0 else AI_CHECKED_WEIGHT_DEFAULT
+
+
+STATE_SCORE["ai-checked"] = _ai_checked_weight()
+
+# The Nov 24 bulk confirm by subject code (ruling, Dec 16): the 1,309 statewide filings in
+# kb/status/subject_decisions.json saved within one minute (2026-11-24 12:46 UTC) count as AI-checked partial
+# credit, not as a full confirm. Every other statewide filing, and every other human receipt, keeps full credit.
+BULK_CONFIRM_MINUTE = "2026-11-24T12:46"
+
+
+# The all-cards confirm by common subject (ruling, Dec 16, 8:59 AM PT: "a confirm with 'batch 1 only' counts as a full
+# human confirm, but a confirm with 'all cards' gets partial credit at 0.75 weight, like the Nov 24 bulk confirm").
+# The Courses List writes an all-cards confirm as its own kb_curation field, so the row itself says which it is; the
+# daily sync folds those rows into the overlay's _bulk_confirms (kb/_apply_curation.py). A batch-1 confirm is a plain
+# `discipline` row and reads curated through the overlay, as any person's save does.
+BULK_CONFIRM_FIELD = "discipline_bulk_confirm"
+BULK_CONFIRMS_KEY = "_bulk_confirms"
+
+
+def _load_receipts(courses, singletons, curation, memberships, list_doc, bulk_confirms=None):
+    """{card_id: {"class": "human"|"ai"|"bulk", "source": str, "value": discipline}}; absent files read as no receipts."""
+    import glob as _glob
+    try:
+        from _alias_canon import alternate_to_canonical
+        _rev = alternate_to_canonical()
+    except Exception:  # pragma: no cover
+        _rev = {}
+    canon = lambda d: _rev.get(d, d) if d else d
+    out = {}
+
+    RANK = {"ai": 0, "bulk": 0, "human": 1}
+
+    def add(cid, cls, source, value):
+        # A person's receipt always wins over a partial one; a partial one never replaces a person's.
+        if cid not in out or RANK[cls] > RANK[out[cid]["class"]]:
+            out[cid] = {"class": cls, "source": source, "value": value}
+
+    def uncurated(cid):
+        c = curation.get(cid) or {}
+        return not c.get("discipline") and not c.get("merge_into")
+
+    # 1. statewide filings: every member course's local subject code is filed under the card's discipline.
+    try:
+        sd = load(SUBJECT_DECISIONS) or {}
+    except (IOError, ValueError):
+        sd = {}
+    filing = {_norm_subj_code(x.get("code")): canon(x.get("discipline"))
+              for x in sd.get("statewide") or [] if x.get("discipline")}
+    bulk_codes = {_norm_subj_code(x.get("code")) for x in sd.get("statewide") or []
+                  if x.get("discipline") and str(x.get("at") or "")[:16] == BULK_CONFIRM_MINUTE}
+    other_codes = {_norm_subj_code(x.get("code")) for x in sd.get("statewide") or []
+                   if x.get("discipline") and str(x.get("at") or "")[:16] != BULK_CONFIRM_MINUTE}
+    lst = (list_doc or {}).get("members") or {}
+    if filing:
+        for cid, rec in list(courses.items()) + list(singletons.items()):
+            if cid.startswith("_") or not isinstance(rec, dict) or not uncurated(cid) or not rec.get("discipline"):
+                continue
+            if cid in courses:
+                codes = [m.get("subject") for m in memberships.get(cid) or []] or                         [str(r.get("n") or "").split(" ")[0] for r in lst.get(cid) or []]
+            else:
+                codes = [rec.get("subject")]
+            codes = [_norm_subj_code(c) for c in codes if c]
+            if codes and all(filing.get(c) == canon(rec["discipline"]) for c in codes):
+                if all(c in other_codes for c in codes):
+                    add(cid, "human", "statewide subject filing, all %d member codes" % len(codes), rec["discipline"])
+                else:
+                    # Depends on at least one Nov 24 bulk filing: partial credit (ruling, Dec 16).
+                    add(cid, "bulk", "Nov 24 bulk confirm by subject code (partial credit), all %d member codes" % len(codes),
+                        rec["discipline"])
+    # 1b. the all-cards confirms by common subject: partial credit, and only for the value the card still carries.
+    # A stored id that is no longer a card resolves through the one applied chain before it is compared (Rule 7):
+    # kb/_disciplines_to_confirm.py current_map imports the one resolver, so nothing is restated here.
+    if bulk_confirms:
+        try:
+            from _disciplines_to_confirm import current_map
+            _now = current_map(bulk_confirms, courses)
+        except Exception:  # pragma: no cover
+            _now = {}
+        for old, b in sorted(bulk_confirms.items()):
+            cid = _now.get(old, old)
+            rec = courses.get(cid) or {}
+            if isinstance(b, dict) and rec.get("discipline") and uncurated(cid) and canon(rec["discipline"]) == canon(b.get("discipline")):
+                add(cid, "bulk", "all-cards confirm by common subject (partial credit), saved %s" % str(b.get("at") or "")[:10], rec["discipline"])
+    # 2. per-discipline seed confirms: the receipt lists the card and the card still carries that stamp.
+    for f in sorted(_glob.glob(os.path.join(HERE, SEED_CONFIRM_GLOB))):
+        try:
+            d = load(f)
+        except (IOError, ValueError):
+            continue
+        for cid in d.get("before") or {}:
+            rec = courses.get(cid) or {}
+            if rec.get("discipline_source") == "description_and_top" and canon(rec.get("discipline")) == canon(d.get("discipline")):
+                add(cid, "human", "seed confirm %s" % os.path.relpath(f, HERE), rec.get("discipline"))
+    # 3. a person's keep ruling the overlay never saved (issue 3447: a Keep PATCHed validated_at only).
+    try:
+        reqs = (load(PROCEDURES) or {}).get("requests") or []
+    except (IOError, ValueError):
+        reqs = []
+    for rq in reqs:
+        cid = rq.get("mid")
+        if rq.get("ruling") == "keep" and uncurated(cid) and (courses.get(cid) or {}).get("discipline"):
+            add(cid, "human", "keep ruling %s (kb/ccr_procedures.json)" % rq.get("ruled_on"), courses[cid]["discipline"])
+    # 4. the Dec 8 remint rulings: a ruled split part that names the card's field.
+    for f in sorted(_glob.glob(os.path.join(HERE, REMINT_PLANS_GLOB))):
+        try:
+            pl = load(f)
+        except (IOError, ValueError):
+            continue
+        for old, al in (pl.get("alias") or {}).items():
+            for s in al.get("splits") or []:
+                nid, want = s.get("new_id"), REMINT_RULED_PARTS.get(s.get("part"))
+                if want and (courses.get(nid) or {}).get("discipline") == want and uncurated(nid):
+                    add(nid, "human", "remint ruling (%s, part %s)" % (old, s.get("part")), want)
+    # 5. the seed_recheck verdicts (machine; partial credit).
+    try:
+        ver = (load(RECHECK_VERDICTS) or {}).get("cards") or {}
+    except (IOError, ValueError):
+        ver = {}
+    for cid, v in ver.items():
+        rec = courses.get(cid) or {}
+        if str(v.get("verdict", "")).startswith("confirmed_by_description") and uncurated(cid)                 and rec.get("discipline_source") in AI_CHECKED_SOURCES and rec.get("discipline") == v.get("discipline"):
+            add(cid, "ai", "seed_recheck %s" % v["verdict"], rec.get("discipline"))
+    return out
+
+
+def _apply_receipts(card_id, fields, receipts):
+    """Promote the discipline field by its receipt; never below its current state, never a different value."""
+    r = (receipts or {}).get(card_id)
+    f = fields.get("discipline") or {}
+    if not r or f.get("state") == "curated" or f.get("value") != r["value"]:
+        return
+    if r["class"] == "human":
+        fields["discipline"] = {"state": "curated", "value": f.get("value"), "receipt": r["source"],
+                                "receipt_class": "person"}
+    elif r["class"] in ("ai", "bulk") and STATE_SCORE["ai-checked"] > STATE_SCORE.get(f.get("state"), 0.0):
+        fields["discipline"] = {"state": "ai-checked", "value": f.get("value"), "receipt": r["source"],
+                                "receipt_class": "bulk_confirm" if r["class"] == "bulk" else "ai_checked",
+                                "was": f.get("state")}
 
 
 # ─── cluster aggregation ─────────────────────────────────────────────────────
@@ -1398,7 +1572,9 @@ def _tags_for_cluster(cluster_id, faculty_fields, members_resolved,
 
 # ─── main ────────────────────────────────────────────────────────────────────
 
-def main():
+def audit(use_receipts=True, with_before=True):
+    """(cards, flags, before): every card scored, the course flags, and the same cards scored with no receipt applied
+    (None when with_before is off or use_receipts is off). Reads committed files only; writes nothing."""
     courses = load("coci_minted_courses.json")["courses"]
     singletons = load("coci_minted_singletons.json")["courses"]
     # Official anchor ids — valid merge_into targets since curators fold
@@ -1478,11 +1654,12 @@ def main():
 
     # The Courses List's college courses per card, for the zero-courses cap.
     try:
-        list_counts = _list_member_counts(
-            _flags.loadjs(os.path.join(os.path.dirname(HERE), "unified_courses_members.js")) if _flags else None,
-            curation)
+        list_doc = _flags.loadjs(os.path.join(os.path.dirname(HERE), "unified_courses_members.js")) if _flags else None
     except (IOError, ValueError):
-        list_counts = None
+        list_doc = None
+    list_counts = _list_member_counts(list_doc, curation)
+    # The curation receipts beside the overlay (see _load_receipts).
+    receipts = _load_receipts(courses, singletons, curation, memberships, list_doc, curation_blob.get(BULK_CONFIRMS_KEY))
 
     # The cards whose member courses carry a description (S811): blank_description counts a card only when none does.
     try:
@@ -1490,193 +1667,201 @@ def main():
     except (IOError, ValueError):
         member_desc_ids = set()
 
-    cards = []
+    def build(receipts):
+        """Every card, scored with these receipts. An empty set scores the cards as they stood before the
+        receipts counted, so the stats can say how many cards the credit moved and that none moved down."""
+        cards = []
 
-    # ── M-IDs ─────────────────────────────────────────────────────────
-    for course_id, rec in courses.items():
-        cur = curation.get(course_id)
-        faculty = {
-            "discipline":    _classify_mid_discipline(rec),
-            "credit_status": _classify_mid_credit(rec),
-            "typical_units": _classify_mid_units(rec),
-            "top_code":      _classify_mid_top(rec),
-            "confidence":    _classify_mid_conf(rec),
-            "description":   _classify_mid_description(rec, course_id in member_desc_ids),
-        }
-        _apply_curation_overlay(None, faculty, cur)
-        # All MC fields are not_yet_captured for every row right now (SLO
-        # ingestion deferred), so we don't inline that block per-row — it's
-        # listed once in the metadata header. When any MC field graduates to
-        # a non-default state for any row, inline ONLY that field here.
-        # Compute tags FIRST so per-tag penalties can be folded into the score.
-        # See TAG_PENALTY_ON_DISCIPLINE — multiple discipline cross-validation
-        # signals firing on one row depress its faculty_trust_score (instead
-        # of all states-equal rows getting the same score regardless of how
-        # much evidence accumulated against them).
-        tags = _tags_for_mid(rec, faculty, disc_bag=disc_bag,
-                             subject_map=subject_map, top_disc=top_disc,
-                             disc_to_modal_subj4=disc_to_modal_subj4,
-                             mid_unit_modal=mid_unit_modal, mid_top_div=mid_top_div,
-                             subj_disc_dist=subj_disc_dist, subj_lex=subj_lex)
-        tags += _curation_orphan_tags(cur, course_id, courses, singletons, anchor_ids)
-        mc = {}
-        f_score, m_score = _compute_scores(faculty, _virtual_mc(mc), tags=tags)
-        f_score = _no_member_cap(course_id, tags, f_score, list_counts, curation)
-        card = {
-            "row_id": course_id,
-            "row_kind": "Course",
-            "id_system": rec.get("id_system", "M-ID"),
-            "title": rec.get("common_title"),
-            "subject": rec.get("subject"),
-            "leverage": {
-                "members": rec.get("corroboration_members") or 0,
-                "source_colleges": rec.get("source_college_count") or 0,
-                "subject_spread": rec.get("subject_spread") or 0,
-            },
-            "faculty_fields": faculty,
-            "faculty_trust_score": f_score,
-            "mc_ready_score":      m_score,
-            "faculty_readiness":   tier_of(f_score),
-            "mc_readiness":        tier_of(m_score),
-            "tags": tags,
-        }
-        # Re-key provenance (Session 54): if a FLAGGED row's SUBJ4 was changed by
-        # a prior re-key (the SUBJ4 fold's _subj4_fold_from carries a DIFFERENT
-        # SUBJ4), surface that prior identity so a curator can tell a deliberate
-        # cross-discipline re-key (e.g. an ex-CISC → BUSI subject_collision row)
-        # from a real misassignment — without digging into the staging file.
-        if tags:
-            _ff = rec.get("_subj4_fold_from") or rec.get("_remint_from") or ""
-            _s4 = rec.get("subject_4letter") or ""
-            if _ff and _s4 and not _ff.replace("M-ID ", "").startswith(_s4 + " "):
-                card["rekey"] = _ff
-        # subject_discipline_outlier: surface the cohort-implied correction so
-        # the Unified Courses tab can pre-fill it in the bulk re-discipline UI.
-        if "subject_discipline_outlier" in tags:
-            _alt = _classify_subject_discipline_outlier(
-                rec, faculty["discipline"].get("value"), subj_disc_dist, top_disc, subj_lex)
-            if _alt:
-                card["suggested_fix"] = {"discipline": _alt}
-        if cur:
-            card["reviewed_by"] = cur.get("reviewed_by")
-            card["reviewed_at"] = cur.get("reviewed_at")
-        if mc:
-            card["mc_fields"] = mc
-        # member_top_divergence detail (report-only; lives on the full card, not
-        # the slim latest.json summary) — the member TOP-division breakdown +
-        # whether the assigned discipline is the members' plurality division.
-        if "member_top_divergence" in tags:
-            info = mid_top_div[course_id]
-            fams_sorted = sorted(info["fams"].items(), key=lambda kv: (-kv[1], kv[0]))
-            dominant_fam = fams_sorted[0][0]
-            assigned_fams = disc_to_fams.get(rec.get("discipline"))
-            card["audit_detail"] = {
-                "member_top_divergence": {
-                    "n": info["n"],
-                    "minority_share": round((info["n"] - fams_sorted[0][1]) / info["n"], 2),
-                    "divisions": [{"fam": f, "count": c,
-                                   "label": info["labels"].get(f, f)} for f, c in fams_sorted],
-                    # True when the assigned discipline's division(s) don't include
-                    # the members' plurality division — the highest-severity subset.
-                    "assigned_is_minority": bool(assigned_fams) and dominant_fam not in assigned_fams,
-                }
+        # ── M-IDs ─────────────────────────────────────────────────────────
+        for course_id, rec in courses.items():
+            cur = curation.get(course_id)
+            faculty = {
+                "discipline":    _classify_mid_discipline(rec),
+                "credit_status": _classify_mid_credit(rec),
+                "typical_units": _classify_mid_units(rec),
+                "top_code":      _classify_mid_top(rec),
+                "confidence":    _classify_mid_conf(rec),
+                "description":   _classify_mid_description(rec, course_id in member_desc_ids),
             }
-        cards.append(card)
+            _apply_curation_overlay(None, faculty, cur)
+            _apply_receipts(course_id, faculty, receipts)
+            # All MC fields are not_yet_captured for every row right now (SLO
+            # ingestion deferred), so we don't inline that block per-row — it's
+            # listed once in the metadata header. When any MC field graduates to
+            # a non-default state for any row, inline ONLY that field here.
+            # Compute tags FIRST so per-tag penalties can be folded into the score.
+            # See TAG_PENALTY_ON_DISCIPLINE — multiple discipline cross-validation
+            # signals firing on one row depress its faculty_trust_score (instead
+            # of all states-equal rows getting the same score regardless of how
+            # much evidence accumulated against them).
+            tags = _tags_for_mid(rec, faculty, disc_bag=disc_bag,
+                                 subject_map=subject_map, top_disc=top_disc,
+                                 disc_to_modal_subj4=disc_to_modal_subj4,
+                                 mid_unit_modal=mid_unit_modal, mid_top_div=mid_top_div,
+                                 subj_disc_dist=subj_disc_dist, subj_lex=subj_lex)
+            tags += _curation_orphan_tags(cur, course_id, courses, singletons, anchor_ids)
+            mc = {}
+            f_score, m_score = _compute_scores(faculty, _virtual_mc(mc), tags=tags)
+            f_score = _no_member_cap(course_id, tags, f_score, list_counts, curation)
+            card = {
+                "row_id": course_id,
+                "row_kind": "Course",
+                "id_system": rec.get("id_system", "M-ID"),
+                "title": rec.get("common_title"),
+                "subject": rec.get("subject"),
+                "leverage": {
+                    "members": rec.get("corroboration_members") or 0,
+                    "source_colleges": rec.get("source_college_count") or 0,
+                    "subject_spread": rec.get("subject_spread") or 0,
+                },
+                "faculty_fields": faculty,
+                "faculty_trust_score": f_score,
+                "mc_ready_score":      m_score,
+                "faculty_readiness":   tier_of(f_score),
+                "mc_readiness":        tier_of(m_score),
+                "tags": tags,
+            }
+            # Re-key provenance (Session 54): if a FLAGGED row's SUBJ4 was changed by
+            # a prior re-key (the SUBJ4 fold's _subj4_fold_from carries a DIFFERENT
+            # SUBJ4), surface that prior identity so a curator can tell a deliberate
+            # cross-discipline re-key (e.g. an ex-CISC → BUSI subject_collision row)
+            # from a real misassignment — without digging into the staging file.
+            if tags:
+                _ff = rec.get("_subj4_fold_from") or rec.get("_remint_from") or ""
+                _s4 = rec.get("subject_4letter") or ""
+                if _ff and _s4 and not _ff.replace("M-ID ", "").startswith(_s4 + " "):
+                    card["rekey"] = _ff
+            # subject_discipline_outlier: surface the cohort-implied correction so
+            # the Unified Courses tab can pre-fill it in the bulk re-discipline UI.
+            if "subject_discipline_outlier" in tags:
+                _alt = _classify_subject_discipline_outlier(
+                    rec, faculty["discipline"].get("value"), subj_disc_dist, top_disc, subj_lex)
+                if _alt:
+                    card["suggested_fix"] = {"discipline": _alt}
+            if cur:
+                card["reviewed_by"] = cur.get("reviewed_by")
+                card["reviewed_at"] = cur.get("reviewed_at")
+            if mc:
+                card["mc_fields"] = mc
+            # member_top_divergence detail (report-only; lives on the full card, not
+            # the slim latest.json summary) — the member TOP-division breakdown +
+            # whether the assigned discipline is the members' plurality division.
+            if "member_top_divergence" in tags:
+                info = mid_top_div[course_id]
+                fams_sorted = sorted(info["fams"].items(), key=lambda kv: (-kv[1], kv[0]))
+                dominant_fam = fams_sorted[0][0]
+                assigned_fams = disc_to_fams.get(rec.get("discipline"))
+                card["audit_detail"] = {
+                    "member_top_divergence": {
+                        "n": info["n"],
+                        "minority_share": round((info["n"] - fams_sorted[0][1]) / info["n"], 2),
+                        "divisions": [{"fam": f, "count": c,
+                                       "label": info["labels"].get(f, f)} for f, c in fams_sorted],
+                        # True when the assigned discipline's division(s) don't include
+                        # the members' plurality division — the highest-severity subset.
+                        "assigned_is_minority": bool(assigned_fams) and dominant_fam not in assigned_fams,
+                    }
+                }
+            cards.append(card)
 
-    # ── Unified merge targets ─────────────────────────────────────────
-    for cluster_id, members in cluster_members.items():
-        cur = curation.get(cluster_id) or {}
-        agg_fields, n_resolved, n_dropped = _classify_cluster_fields(
-            cluster_id, members, courses, singletons)
-        # Unified-row discipline comes from curation if present (it's the curator's
-        # chosen unified discipline), else from majority of members.
-        if cur.get("discipline"):
-            agg_fields["discipline"] = {"state": "curated", "value": cur["discipline"]}
-        else:
-            disc_state, disc_val, disc_spread = _agg_field(
-                [(courses.get(m) or singletons.get(m) or {}).get("discipline") for m in members])
-            agg_fields["discipline"] = {"state": disc_state, "value": disc_val}
-            if disc_spread:
-                agg_fields["discipline"]["spread"] = disc_spread
+        # ── Unified merge targets ─────────────────────────────────────────
+        for cluster_id, members in cluster_members.items():
+            cur = curation.get(cluster_id) or {}
+            agg_fields, n_resolved, n_dropped = _classify_cluster_fields(
+                cluster_id, members, courses, singletons)
+            # Unified-row discipline comes from curation if present (it's the curator's
+            # chosen unified discipline), else from majority of members.
+            if cur.get("discipline"):
+                agg_fields["discipline"] = {"state": "curated", "value": cur["discipline"]}
+            else:
+                disc_state, disc_val, disc_spread = _agg_field(
+                    [(courses.get(m) or singletons.get(m) or {}).get("discipline") for m in members])
+                agg_fields["discipline"] = {"state": disc_state, "value": disc_val}
+                if disc_spread:
+                    agg_fields["discipline"]["spread"] = disc_spread
 
-        colleges = _cluster_member_colleges(members, courses, singletons)
-        tags = _tags_for_cluster(cluster_id, agg_fields, n_resolved, n_dropped, colleges)
-        tags += _curation_orphan_tags(cur, cluster_id, courses, singletons, anchor_ids)
-        mc = {}
-        f_score, m_score = _compute_scores(agg_fields, _virtual_mc(mc), tags=tags)
-        card = {
-            "row_id": cluster_id,
-            "row_kind": "Unified",
-            "id_system": "Unified",
-            "title": cur.get("unified_title"),
-            "leverage": {
-                "members": n_resolved,
-                "members_dropped": n_dropped,
-                "source_colleges_known": len(colleges),
-            },
-            "members": members,
-            "faculty_fields": agg_fields,
-            "faculty_trust_score": f_score,
-            "mc_ready_score":      m_score,
-            "faculty_readiness":   tier_of(f_score),
-            "mc_readiness":        tier_of(m_score),
-            "tags": tags,
-            "reviewed_by": cur.get("reviewed_by"),
-            "reviewed_at": cur.get("reviewed_at"),
-            "suggested_fix": _build_cluster_fix(cluster_id, agg_fields),
-        }
-        if mc:
-            card["mc_fields"] = mc
-        cards.append(card)
+            _apply_receipts(cluster_id, agg_fields, receipts)
+            colleges = _cluster_member_colleges(members, courses, singletons)
+            tags = _tags_for_cluster(cluster_id, agg_fields, n_resolved, n_dropped, colleges)
+            tags += _curation_orphan_tags(cur, cluster_id, courses, singletons, anchor_ids)
+            mc = {}
+            f_score, m_score = _compute_scores(agg_fields, _virtual_mc(mc), tags=tags)
+            card = {
+                "row_id": cluster_id,
+                "row_kind": "Unified",
+                "id_system": "Unified",
+                "title": cur.get("unified_title"),
+                "leverage": {
+                    "members": n_resolved,
+                    "members_dropped": n_dropped,
+                    "source_colleges_known": len(colleges),
+                },
+                "members": members,
+                "faculty_fields": agg_fields,
+                "faculty_trust_score": f_score,
+                "mc_ready_score":      m_score,
+                "faculty_readiness":   tier_of(f_score),
+                "mc_readiness":        tier_of(m_score),
+                "tags": tags,
+                "reviewed_by": cur.get("reviewed_by"),
+                "reviewed_at": cur.get("reviewed_at"),
+                "suggested_fix": _build_cluster_fix(cluster_id, agg_fields),
+            }
+            if mc:
+                card["mc_fields"] = mc
+            cards.append(card)
 
-    # ── Singletons: the ONE cross-cutting mis-mint signal ─────────────
-    # Phase 1a is otherwise cluster-only (singletons are too noisy for the full
-    # rule set), but subject_discipline_outlier is worth surfacing for
-    # singletons — that's exactly where the HVAC M10FR class lives (single-
-    # member minted courses the cluster-only rules never see). Each flagged
-    # singleton gets a card carrying ONLY this tag.
-    for course_id, rec in singletons.items():
-        cur = curation.get(course_id)
-        faculty = {
-            "discipline":    _classify_mid_discipline(rec),
-            "credit_status": _classify_mid_credit(rec),
-            "typical_units": _classify_mid_units(rec),
-            "top_code":      _classify_mid_top(rec),
-            "confidence":    _classify_mid_conf(rec),
-            "description":   _classify_mid_description(rec),
-        }
-        _apply_curation_overlay(None, faculty, cur)
-        if faculty["discipline"].get("state") == "curated":
-            continue  # curator already set it — never re-flag a completed fix
-        alt = _classify_subject_discipline_outlier(
-            rec, faculty["discipline"].get("value"), subj_disc_dist, top_disc, subj_lex)
-        if not alt:
-            continue
-        tags = ["subject_discipline_outlier"]
-        f_score, m_score = _compute_scores(faculty, _virtual_mc({}), tags=tags)
-        card = {
-            "row_id": course_id,
-            "row_kind": "Singleton",
-            "id_system": rec.get("id_system", "M-ID"),
-            "title": rec.get("common_title"),
-            "subject": rec.get("subject"),
-            "leverage": {
-                "members": rec.get("corroboration_members") or 1,
-                "source_colleges": rec.get("source_college_count") or 1,
-                "subject_spread": rec.get("subject_spread") or 0,
-            },
-            "faculty_fields": faculty,
-            "faculty_trust_score": f_score,
-            "mc_ready_score":      m_score,
-            "faculty_readiness":   tier_of(f_score),
-            "mc_readiness":        tier_of(m_score),
-            "tags": tags,
-            "suggested_fix": {"discipline": alt},
-        }
-        if cur:
-            card["reviewed_by"] = cur.get("reviewed_by")
-            card["reviewed_at"] = cur.get("reviewed_at")
-        cards.append(card)
+        # ── Singletons: the ONE cross-cutting mis-mint signal ─────────────
+        # Phase 1a is otherwise cluster-only (singletons are too noisy for the full
+        # rule set), but subject_discipline_outlier is worth surfacing for
+        # singletons — that's exactly where the HVAC M10FR class lives (single-
+        # member minted courses the cluster-only rules never see). Each flagged
+        # singleton gets a card carrying ONLY this tag.
+        for course_id, rec in singletons.items():
+            cur = curation.get(course_id)
+            faculty = {
+                "discipline":    _classify_mid_discipline(rec),
+                "credit_status": _classify_mid_credit(rec),
+                "typical_units": _classify_mid_units(rec),
+                "top_code":      _classify_mid_top(rec),
+                "confidence":    _classify_mid_conf(rec),
+                "description":   _classify_mid_description(rec),
+            }
+            _apply_curation_overlay(None, faculty, cur)
+            if faculty["discipline"].get("state") == "curated":
+                continue  # curator already set it — never re-flag a completed fix
+            _apply_receipts(course_id, faculty, receipts)  # after the guard: a confirmed singleton stays counted
+            alt = _classify_subject_discipline_outlier(
+                rec, faculty["discipline"].get("value"), subj_disc_dist, top_disc, subj_lex)
+            if not alt:
+                continue
+            tags = ["subject_discipline_outlier"]
+            f_score, m_score = _compute_scores(faculty, _virtual_mc({}), tags=tags)
+            card = {
+                "row_id": course_id,
+                "row_kind": "Singleton",
+                "id_system": rec.get("id_system", "M-ID"),
+                "title": rec.get("common_title"),
+                "subject": rec.get("subject"),
+                "leverage": {
+                    "members": rec.get("corroboration_members") or 1,
+                    "source_colleges": rec.get("source_college_count") or 1,
+                    "subject_spread": rec.get("subject_spread") or 0,
+                },
+                "faculty_fields": faculty,
+                "faculty_trust_score": f_score,
+                "mc_ready_score":      m_score,
+                "faculty_readiness":   tier_of(f_score),
+                "mc_readiness":        tier_of(m_score),
+                "tags": tags,
+                "suggested_fix": {"discipline": alt},
+            }
+            if cur:
+                card["reviewed_by"] = cur.get("reviewed_by")
+                card["reviewed_at"] = cur.get("reviewed_at")
+            cards.append(card)
+        return cards
+
 
     # ── outputs ───────────────────────────────────────────────────────
     flags = None
@@ -1685,7 +1870,22 @@ def main():
         titles.update({k: v.get("unified_title") for k, v in curation.items()
                        if isinstance(v, dict) and v.get("unified_title")})
         flags = _flags.load_flags(os.path.dirname(HERE), titles=titles)
-    _write_outputs(cards, flags)
+    cards = build(receipts if use_receipts else {})
+    # The same cards with no receipt applied: the before of the before-and-after the stats carry.
+    before = (build({}) if receipts else cards) if (use_receipts and with_before) else None
+    return cards, flags, before
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="The row Trust-Card auditor: writes kb/row_audit/latest.json.")
+    ap.add_argument("--latest-only", action="store_true",
+                    help="write kb/row_audit/latest.json alone, no dated report (the Commons rebuild on main)")
+    ap.add_argument("--if-changed", action="store_true",
+                    help="leave latest.json as it is when nothing but its time stamp would move")
+    args = ap.parse_args(argv)
+    cards, flags, before = audit()
+    _write_outputs(cards, flags, before, latest_only=args.latest_only, if_changed=args.if_changed)
 
 
 def _build_cluster_fix(cluster_id, fields):
@@ -1707,7 +1907,7 @@ def _build_cluster_fix(cluster_id, fields):
     }
 
 
-def _write_outputs(cards, flags=None):
+def _write_outputs(cards, flags=None, before=None, latest_only=False, if_changed=False):
     if not os.path.isdir(OUT):
         os.makedirs(OUT)
 
@@ -1811,15 +2011,33 @@ def _write_outputs(cards, flags=None):
 
     summary_payload = {
         **metadata,
-        "stats": _stats(cards, flags),
+        "stats": _stats(cards, flags, before),
         "rows": [_summary(c) for c in cards],
     }
     latest_path = os.path.join(OUT, "latest.json")
+    if if_changed:
+        # A rebuild that would move nothing but the time stamp leaves the file alone, so a quiet tree commits nothing
+        # (the Commons rebuild on main). Compared as JSON, the stamp aside.
+        try:
+            with open(latest_path, encoding="utf-8") as f:
+                held = json.load(f)
+        except (IOError, ValueError):
+            held = None
+        fresh = json.loads(json.dumps(summary_payload, ensure_ascii=False))
+        if held is not None and {k: v for k, v in held.items() if k != "_generated_at"} == \
+                {k: v for k, v in fresh.items() if k != "_generated_at"}:
+            print(f"[row_audit] {latest_path} is current; left as it is")
+            return
     with open(latest_path, "w", encoding="utf-8") as f:
         json.dump(summary_payload, f, ensure_ascii=False, separators=(",", ":"))
+    if latest_only:
+        s = summary_payload["stats"]
+        print(f"[row_audit] {TODAY}: {s['total_cards']} cards, faculty readiness {dict(s['faculty_readiness'])}; "
+              f"wrote {latest_path} alone")
+        return
 
     full_path = os.path.join(OUT, f"{TODAY}.full.json")
-    full_payload = {**metadata, "stats": _stats(cards, flags), "rows": cards}
+    full_payload = {**metadata, "stats": summary_payload["stats"], "rows": cards}
     with open(full_path, "w", encoding="utf-8") as f:
         json.dump(full_payload, f, ensure_ascii=False, separators=(",", ":"))
 
@@ -1840,7 +2058,53 @@ def _write_outputs(cards, flags=None):
     print(f"           wrote: {full_path}    ({os.path.getsize(full_path)//1024} KB, gitignored)")
 
 
-def _stats(cards, flags=None):
+SCORE_EPS = 1e-9
+
+
+def best_scores(cards, flags=None):
+    """{card id: its faculty trust score}, over the distinct cards no flag takes out. A merge target writes a Course
+    row and a Unified row and counts once, at the better of the two."""
+    best = {}
+    for c in cards:
+        i = c["row_id"]
+        if i not in best or c["faculty_trust_score"] > best[i]:
+            best[i] = c["faculty_trust_score"]
+    return {i: v for i, v in best.items() if flags is None or flags.counted(i)}
+
+
+def score_counts(best):
+    """The Courses and M-IDs card's three figures from best_scores: cards at 85 or better, at 90 or better, and at
+    needs repair."""
+    return {"at_85": sum(1 for v in best.values() if v >= 0.85 - SCORE_EPS),
+            "at_90": sum(1 for v in best.values() if v >= 0.90 - SCORE_EPS),
+            "needs_repair": sum(1 for v in best.values() if tier_of(v) == "needs_repair")}
+
+
+def receipt_credit(cards, flags, before):
+    """What the curation receipts moved (rulings of Dec 15 and Dec 16, 2026): the counts with and without them, the
+    cards that moved up and down (down is always 0: a receipt only promotes), and the cards each kind of receipt
+    credits. Computed from the two scorings, never typed in."""
+    now, was = best_scores(cards, flags), best_scores(before, flags)
+    kinds = {}
+    for c in cards:
+        k = ((c.get("faculty_fields") or {}).get("discipline") or {}).get("receipt_class")
+        if k and c["row_id"] in now:
+            kinds.setdefault(c["row_id"], set()).add(k)
+    # A card with two rows counts once, under the fuller credit.
+    order = ("person", "ai_checked", "bulk_confirm")
+    by = Counter(next(k for k in order if k in ks) for ks in kinds.values())
+    return {
+        "ai_checked_weight": STATE_SCORE["ai-checked"],
+        "bulk_confirm_minute": BULK_CONFIRM_MINUTE,
+        "with": score_counts(now),
+        "without": score_counts(was),
+        "cards_up": sum(1 for i, v in now.items() if i in was and v > was[i] + SCORE_EPS),
+        "cards_down": sum(1 for i, v in now.items() if i in was and v < was[i] - SCORE_EPS),
+        "credited": {k: by.get(k, 0) for k in order},
+    }
+
+
+def _stats(cards, flags=None, before=None):
     """Counts over the distinct cards no flag takes out (Sam, 2026-11-17). A merge target writes a Course row and a
     Unified row; it counts once, at the better of its two tiers (a merge target's Unified row reads the fields its
     members carry), with the union of both rows' tags. by_kind still counts rows; rows_written and distinct_cards
@@ -1866,6 +2130,10 @@ def _stats(cards, flags=None):
         "rows_written": len(cards),
         "distinct_cards": len(first),
     }
+    if all("faculty_trust_score" in c for c in cards):
+        out["score_counts"] = score_counts(best_scores(cards, flags))
+    if before is not None:
+        out["receipt_credit"] = receipt_credit(cards, flags, before)
     if flags is not None:
         out["kept_not_counted"] = Counter(flags.hidden_kind(i) for i in first if not flags.counted(i))
         out["kept_in_counts_by_a_person"] = sum(1 for i in first if flags.kinds(i) and flags.counted(i))

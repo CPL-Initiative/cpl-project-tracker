@@ -1,0 +1,698 @@
+{
+ "college": "Sierra College",
+ "control_number": "04303",
+ "shape": "degree",
+ "title": "Geology",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.sierracollege.edu/departments/earth-science/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-15; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 47,
+   "codes": [
+    "ASTR10",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM3A",
+    "CHEM3B",
+    "ESCI1",
+    "ESCI15",
+    "ESCI15L",
+    "ESCI1L",
+    "ESCI2",
+    "ESCI3",
+    "ESCI3L",
+    "ESCI50",
+    "ESCI54A",
+    "ESCI54B",
+    "ESCI54C",
+    "ESCI54D",
+    "ESCI54E",
+    "ESCI55A",
+    "ESCI55B",
+    "ESCI55C",
+    "ESCI55D",
+    "ESCI55E",
+    "ESCI55F",
+    "ESCI56A",
+    "ESCI56B",
+    "ESCI56C",
+    "ESCI56D",
+    "ESCI56E",
+    "ESCI56F",
+    "ESCI56G",
+    "GEOG4",
+    "GEOG90",
+    "MATH29",
+    "MATH30",
+    "PHYS10",
+    "PHYS105",
+    "PHYS105L",
+    "PHYS10L",
+    "PHYS110",
+    "PHYS110L",
+    "PHYS205",
+    "PHYS205L",
+    "PHYS210",
+    "PHYS210L",
+    "PHYS215",
+    "PHYS215L"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    24.0
+   ],
+   "stated": [
+    19.0,
+    24.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     19.0,
+     24.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     36.0,
+     41.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Geology - AS Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESCI 0001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0001L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0003L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 1-2 units from the following: 1 1-2",
+    "rule": "choose_units",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 1,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ESCI 0054A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055F",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056F",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 4-6 units from the following: 4-6",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CHEM 0001A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHEM 0003A",
+        "units": null,
+        "units_max": null
+       },
+       {
+        "code": "CHEM 0003B",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0010L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0105L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0205",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0205L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select 6-8 units from the following: 6-8",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "ASTR 0010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 0001B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0015L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0050",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0054E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056G",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0055F",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 0056F",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 0004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 0090",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 0029",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 0030",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0110L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0210",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0210L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 0215",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYS 0215L",
+        "units": null,
+        "units_max": null
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "202612161",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261215_matches",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.sierracollege.edu/departments/earth-science/",
+  "retrieved": "2026-12-15 16:43 PT",
+  "match_confidence": 95,
+  "match_why": "Sierra prints this local A.S. degree, same title and award as COCI",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "6ce18e2",
+   "folder": "handoffs/20261215/inventory-only/staged_matches",
+   "ask": "FOR_SKY.md, Ask 6",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)"
+  },
+  "staged_sha256": "2f78ca371f0b469618fe88142ea6e01e5f5c23afc33bb913a2036a3ded87d6a8",
+  "parser_notes": [],
+  "found_in_catalog_after_all": true,
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "filed_changes": [
+   "8 bare alternative codes written as objects",
+   "public false: a code with no subject (0010L, 0105L, 0205L, 0110L, 0210L, 0215L)",
+   "subject given to 0010L, 0105L, 0205L, 0110L, 0210L, 0215L from the page's own '&' line (lab_code_takes_its_line_subject); the flag course_code_without_subject is off and public follows confidence",
+   "rescored by the repo scorer over the rewritten record"
+  ],
+  "subject_fix": {
+   "rule": "lab_code_takes_its_line_subject",
+   "by": "S819",
+   "ruling": "Sam, 2026-12-16",
+   "page": {
+    "file": "earth-science.html",
+    "sha256": "2c5d5a6049fed0dc78ce93d516cff320602ed9ae89812385040663a178fb9e10",
+    "branch": "cobix/handoff-20261215-commons-cards",
+    "folder": "handoffs/20261215/inventory-only/sierra_pages"
+   },
+   "before_extracted_run": "20261215",
+   "codes": [
+    {
+     "bare": "0010L",
+     "code": "PHYS 0010L",
+     "subject": "PHYS",
+     "with": "PHYS 0010",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0010 / & 0010L | Basic Concepts in Physics / and Basic Concepts in Physics Laboratory"
+    },
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 3,
+     "course_list": 3,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 3,
+     "course_list": 3,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    },
+    {
+     "bare": "0215L",
+     "code": "PHYS 0215L",
+     "subject": "PHYS",
+     "with": "PHYS 0215",
+     "block": 3,
+     "course_list": 3,
+     "printed": "PHYS 0215 / & 0215L | Principles of Physics: Heat, Waves and Modern Physics / and Principles of Physics Laboratory: Heat, Waves and Modern Physics"
+    }
+   ]
+  }
+ }
+}

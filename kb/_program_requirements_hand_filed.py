@@ -29,13 +29,34 @@ The load function inserts and never touches a row already there; its receipt nam
 rollback (delete ... where checked = false and control_number in (...)). The plan (MANIFEST) lists each college's
 dispatch line.
 
-    python3 kb/_program_requirements_hand_filed.py file --from DIR    # write the records and the manifest
-    python3 kb/_program_requirements_hand_filed.py --check            # the records match the manifest
+A SECOND BATCH (S819; Sam, 2026-12-16: "load the 46 inventory-only programs that turned up in their college
+catalogs, from staged_matches/, as an add-only PR with an undo"). BATCHES names each batch: its hand run, the handoff
+it came from, and, where the handoff carries one, the summary list (a CSV beside the staged folders) that names every
+program of the ask. A program the list names and no staged record covers is left out and printed with the list's own
+reason (LEFT_OUT in the manifest), so none drops silently; a staged record the list does not name refuses the filing.
+The first batch is BATCH below, unchanged; --batch names another.
+
+TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed:
+  bare alternatives   an alternative staged as a bare code ("MATH 1AH") is written as the record shape's object
+                      ({"code", "units": null, "units_max": null}), the scorer's own reading of a bare code
+                      (kb/_program_requirements_score.py alternatives()). The display build reads objects only.
+  NO_SUBJECT          a course or alternative whose code opens with a digit ("0010L", from a printed "PHYS 0010 &
+                      0010L") names no subject: the reader took a lecture's lab for an alternative. The record files
+                      and loads with the flag course_code_without_subject and public false, whatever its confidence,
+                      until the page is read again; nothing in it is corrected by hand.
+                      Sierra's (S819; Sam, 2026-12-16): kb/_program_requirements_lab_subject.py gives a lab
+                      code the subject its own catalog line prints and files the record again under its
+                      own run; filing this batch again would put the staged code back.
+
+    python3 kb/_program_requirements_hand_filed.py file --from DIR [--batch NAME]   # write the records and the manifest
+    python3 kb/_program_requirements_hand_filed.py --check [--batch NAME]           # the records match the manifest
+    python3 kb/_program_requirements_hand_filed.py --check --all                    # every batch
 Guard: tests/program_requirements_hand_filed_s811_test.py.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import glob
 import hashlib
 import json
@@ -54,33 +75,94 @@ HANDOFF = {"branch": "cobix/handoff-20261214", "commit": "fae1860",
 MANIFEST = os.path.join(COLLEGE_DIR, "%s.json" % BATCH)
 # Kept from the staged file as they are; the staging block becomes hand_filed, and nothing else is added.
 DROP = ("staging",)
+# The 46 inventory-only programs found in their college catalogs after all (COBIx's FOR_SKY.md, Ask 6).
+MATCHES = "hand_filed_20261215_matches"
+BATCHES = {
+    BATCH: {"extracted_run": HAND_RUN, "handoff": HANDOFF, "summary": None},
+    MATCHES: {
+        "extracted_run": "20261215",
+        "handoff": {"branch": "cobix/handoff-20261215-commons-cards", "commit": "6ce18e2",
+                    "folder": "handoffs/20261215/inventory-only/staged_matches", "ask": "FOR_SKY.md, Ask 6",
+                    "by": "COBIx's Programs bot (cobi-cto)", "filed_by": "S819 (SkyYellowlegs's worker)"},
+        "summary": "staged_matches_20261215.csv"},
+}
+# Staging keys a later handoff added; each is carried into hand_filed only where the staged file has it.
+EXTRA = ("parser_notes", "found_in_catalog_after_all", "closed_list")
+NO_SUBJECT = "course_code_without_subject"
+
+
+def shape_alternatives(record: dict) -> tuple[int, list[str]]:
+    """Write each bare-code alternative of record as an object, in place; returns how many were rewritten and the
+    codes, of courses and alternatives alike, that open with a digit (no subject)."""
+    rewritten, no_subject = 0, []
+    for block in record.get("blocks") or []:
+        for course in block.get("courses") or []:
+            alts = course.get("alternatives")
+            if isinstance(alts, list):
+                for i, a in enumerate(alts):
+                    if isinstance(a, str):
+                        alts[i] = {"code": a, "units": None, "units_max": None}
+                        rewritten += 1
+            for entry in [course] + [a for a in (alts or []) if isinstance(a, dict)]:
+                code = str(entry.get("code") or "")
+                if code[:1].isdigit():
+                    no_subject.append(code)
+    return rewritten, no_subject
+
+
+def manifest_path(batch: str = BATCH, dest_dir: str = COLLEGE_DIR) -> str:
+    return os.path.join(dest_dir, "%s.json" % batch)
 
 
 def sha(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def hand_filed_record(staged: dict, staged_sha: str) -> dict:
-    """The record as filed: the staged record less its staging block, with HAND_RUN and the hand_filed block."""
+def hand_filed_record(staged: dict, staged_sha: str, batch: str = BATCH) -> dict:
+    """The record as filed: the staged record less its staging block, with the batch's hand run and the hand_filed
+    block."""
+    cfg = BATCHES[batch]
     st = dict(staged.get("staging") or {})
     conf = st.get("confidence")
     if not isinstance(conf, (int, float)) or isinstance(conf, bool) or not 0 <= conf <= 100:
         raise ValueError("%s: staging.confidence %r is not a 0-100 number" % (staged.get("control_number"), conf))
-    out = {k: v for k, v in staged.items() if k not in DROP}
-    out["extracted_run"] = HAND_RUN
+    out = json.loads(json.dumps({k: v for k, v in staged.items() if k not in DROP}))
+    rewritten, no_subject = shape_alternatives(out.get("record") or {})
+    out["extracted_run"] = cfg["extracted_run"]
     out["hand_filed"] = {
-        "batch": BATCH, "confidence": int(conf), "public": conf >= PUBLIC_AT,
+        "batch": batch, "confidence": int(conf), "public": conf >= PUBLIC_AT,
         "source_url": st.get("source_url") or staged.get("source_url"), "retrieved": st.get("retrieved"),
         "match_confidence": st.get("match_confidence"), "match_why": st.get("match_why"),
         "machine_bar": st.get("machine_bar"), "flags": list(st.get("flags") or []),
-        "parser_issues": list(st.get("parser_issues") or []), "handoff": HANDOFF, "staged_sha256": staged_sha}
+        "parser_issues": list(st.get("parser_issues") or []), "handoff": cfg["handoff"], "staged_sha256": staged_sha}
+    out["hand_filed"].update({k: st[k] for k in EXTRA if k in st})
+    changes = []
+    if rewritten:
+        changes.append("%d bare alternative codes written as objects" % rewritten)
+    if no_subject:
+        out["hand_filed"]["public"] = False
+        out["hand_filed"]["flags"].append(NO_SUBJECT)
+        changes.append("public false: a code with no subject (%s)" % ", ".join(no_subject))
+    if changes:
+        out["hand_filed"]["filed_changes"] = changes
     return out
 
 
-def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print) -> dict:
+def summary_rows(src_dir: str, batch: str) -> list[dict] | None:
+    """The handoff's summary list for a batch (one row a program of the ask), or None where the batch has none."""
+    name = BATCHES[batch]["summary"]
+    if not name:
+        return None
+    with open(os.path.join(src_dir, name), encoding="utf-8", newline="") as fh:
+        return [{"college": r["college"], "control_number": r["COCI control number"], "title": r["title"],
+                 "award": r["award"], "status": (r.get("status") or "").strip()} for r in csv.DictReader(fh)]
+
+
+def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> dict:
     """File every staged record under src_dir/<slug>/records/ into dest_dir/<slug>/records/, and return the
     manifest. A control number a read already filed is refused, with its reason, and nothing of it is written."""
-    plan, refused = {}, []
+    cfg = BATCHES[batch]
+    plan, refused, staged_keys = {}, [], set()
     for path in sorted(glob.glob(os.path.join(src_dir, "*", "records", "*.json"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(path)))
         with open(path, encoding="utf-8") as fh:
@@ -93,15 +175,18 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print) -> dict:
         elif os.path.exists(dst):
             with open(dst, encoding="utf-8") as fh:
                 prior = json.load(fh)
-            if (prior.get("hand_filed") or {}).get("batch") != BATCH:
+            if (prior.get("hand_filed") or {}).get("batch") != batch:
                 why = "a read already filed %s (run %s)" % (cn, prior.get("extracted_run"))
         elif staged.get("error") or not isinstance(staged.get("record"), dict):
             why = "no record in the staged file"
+        staged_keys.add((staged.get("college"), cn))
         if why:
             refused.append({"slug": slug, "control_number": cn, "why": why})
             log("skip %s %s: %s" % (slug, cn, why))
             continue
-        rec = hand_filed_record(staged, sha(staged))
+        rec = hand_filed_record(staged, sha(staged), batch)
+        for change in rec["hand_filed"].get("filed_changes") or []:
+            log("note %s %s: %s" % (slug, cn, change))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, "w", encoding="utf-8") as fh:
             json.dump(rec, fh, ensure_ascii=False, indent=1)
@@ -109,27 +194,50 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print) -> dict:
         col = plan.setdefault(slug, {"college": rec["college"], "records": []})
         col["records"].append({"control_number": cn, "title": rec.get("title"), "award": rec.get("award"),
                                "confidence": rec["hand_filed"]["confidence"], "public": rec["hand_filed"]["public"],
-                               "source_url": rec["hand_filed"]["source_url"], "sha256": sha(rec)})
+                               "flags": rec["hand_filed"]["flags"],
+                               "source_url": rec["hand_filed"]["source_url"],
+                               "outcomes": len(((rec.get("record") or {}).get("program") or {}).get("outcomes") or []),
+                               "sha256": sha(rec)})
     for slug, col in plan.items():
         keys = ",".join(r["control_number"] for r in col["records"])
         col["load"] = ('gh workflow run program-requirements-college.yml -f step=load -f college="%s" -f only=%s'
                        % (col["college"], keys))
     n = sum(len(c["records"]) for c in plan.values())
     pub = sum(1 for c in plan.values() for r in c["records"] if r["public"])
-    manifest = {"batch": BATCH, "extracted_run": HAND_RUN, "public_at": PUBLIC_AT, "handoff": HANDOFF,
+    manifest = {"batch": batch, "extracted_run": cfg["extracted_run"], "public_at": PUBLIC_AT,
+                "handoff": cfg["handoff"],
                 "records": n, "public": pub, "not_public": n - pub, "refused": refused,
+                "with_outcomes": sum(1 for c in plan.values() for r in c["records"] if r["outcomes"]),
                 "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_"
                             "<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records "
-                            "where checked = false and checks->'hand_filed'->>'batch' = '%s';" % BATCH,
+                            "where checked = false and checks->'hand_filed'->>'batch' = '%s';" % batch,
                 "colleges": dict(sorted(plan.items()))}
-    log("filed %d hand-read records (%d public at %d or more, %d not public), %d refused"
-        % (n, pub, PUBLIC_AT, n - pub, len(refused)))
+    listed = summary_rows(src_dir, batch)
+    if listed is not None:
+        # The ask's own list against the staged folders: a listed program with no staged record is left out with the
+        # list's reason; a staged record the list does not name is a mismatch, and the filing stops.
+        named = {(r["college"], r["control_number"]) for r in listed}
+        stray = sorted(staged_keys - named)
+        if stray:
+            raise ValueError("staged records the summary list does not name: %r" % stray)
+        left = [r for r in listed if (r["college"], r["control_number"]) not in staged_keys]
+        for r in left:
+            log("skip %s %s %s: %s" % (r["college"], r["control_number"], r["title"], r["status"] or "no staged record"))
+        manifest["listed"] = len(listed)
+        manifest["left_out"] = [{"college": r["college"], "control_number": r["control_number"], "title": r["title"],
+                                 "award": r["award"], "why": r["status"] or "no staged record"} for r in left]
+        log("the list names %d programs: %d staged, %d left out for a person" % (len(listed), len(staged_keys), len(left)))
+    at = sum(1 for c in plan.values() for r in c["records"] if r["confidence"] >= PUBLIC_AT)
+    manifest["at_or_over_public_line"] = at
+    manifest["held_from_public_by_flag"] = at - pub
+    log("filed %d hand-read records (%d at %d or more, %d public, %d not public), %d refused"
+        % (n, at, PUBLIC_AT, pub, n - pub, len(refused)))
     return manifest
 
 
-def check(manifest_path: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[str]:
+def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[str]:
     """Each manifest record is filed as named; returns the problems (empty when all match)."""
-    with open(manifest_path, encoding="utf-8") as fh:
+    with open(manifest_file, encoding="utf-8") as fh:
         man = json.load(fh)
     bad = []
     for slug, col in man["colleges"].items():
@@ -151,16 +259,18 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", nargs="?", choices=("file",))
     ap.add_argument("--from", dest="src")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--batch", default=BATCH, choices=sorted(BATCHES))
+    ap.add_argument("--all", action="store_true", help="--check every batch")
     a = ap.parse_args(argv)
     if a.check:
-        bad = check()
+        bad = [b for name in (sorted(BATCHES) if a.all else [a.batch]) for b in check(manifest_path(name))]
         for b in bad:
             print(b)
         print("hand-filed records: %s" % ("match the manifest" if not bad else "%d problems" % len(bad)))
         return 1 if bad else 0
     if a.cmd == "file" and a.src:
-        man = file_batch(a.src)
-        with open(MANIFEST, "w", encoding="utf-8") as fh:
+        man = file_batch(a.src, batch=a.batch)
+        with open(manifest_path(a.batch), "w", encoding="utf-8") as fh:
             json.dump(man, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
         return 0

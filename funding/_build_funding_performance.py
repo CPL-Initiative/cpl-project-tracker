@@ -707,6 +707,29 @@ def read_career_attainment(resolve, path=None):
 # A standalone counts at its district's credit colleges (Calbright statewide):
 # the exhibits sit there, the CDCP titles are its own.
 #
+# THE STUDENT-ARTICULATION COUNT, for the noncredit-only institutions alone
+# (Malone, 2026-12-16, in session; Sam approves the merge). A second way to
+# count NC-1: take each exhibit on at least one of the institution's own
+# students (both of its MAP entries, "... Credit" and the noncredit one), and
+# count it once for every college that articulates it, anywhere in the state.
+# His worked example: three exhibits articulated at 3 colleges each and three
+# at 1 each count 12. The RPC returns the exhibit IDs as `student_exhibits`
+# (IDs only: no student, no student count); the colleges come from the same
+# `exhibits` set the channels read.
+#   NOCE, SD Cont. Ed   nc_exh = the higher of the channel count and this count
+#   Calbright           nc_exh = this count alone (feeder `nc_exh_count`:
+#                       "student_articulations" in cpl_funding_data.js). Its
+#                       channel count was every Noncredit-mode exhibit in the
+#                       state (242 on 2026-12-16), none of it Calbright's.
+# Both raw counts ride the artifact beside nc_exh: nc_exh_listed (channels) and
+# nc_exh_on_students (this count). A payload without `student_exhibits` (the
+# RPC before its migration) keeps the channel count for NOCE and SD Cont. Ed
+# and leaves Calbright's nc_exh ABSENT: TBA, never the statewide figure.
+# ⚠️ chatbox_exhibits keeps one exhibit ID per (college, title), so an exhibit
+# that shares its title with another at one college can count a college short
+# (docs/kb-notes/reference-exhibit-table-keeps-one-id-per-title.md). These counts
+# are floors.
+#
 # ⚠️ ABSENT, NEVER ZERO, WHEN UNKNOWN. nc_cdcp is emitted only for an institution
 # whose COCI courses carry a funding category (Calbright's carry none): a
 # missing denominator reads TBA, where a 0 would set a target of 2. With no
@@ -718,6 +741,17 @@ NC_COUNTS_RPC = "cpl_funding_nc_counts"
 # are what the filter can express (COBIx on #4510, row 2c).
 NC_MODE_QUALIFYING_TYPES = frozenset({"Credit By Exam", "Industry Certification", "Portfolio Review"})
 NC_CHANNELS = ("title", "cdcp_twin", "crosswalk", "attested", "mode")
+
+
+def _nc_exh_count_modes():
+    """Feeder short -> its `nc_exh_count` rule from cpl_funding_data.js, for the
+    feeders that name one. "student_articulations": NC-1 is the
+    student-articulation count alone (Calbright)."""
+    with open(FUNDING_DATA, encoding="utf-8") as f:
+        m = re.search(r"window\.CPL_FUNDING = (\{.*\});\s*$", f.read(), re.S)
+    d = json.loads(m.group(1)) if m else {}
+    return {fd["short"]: fd["nc_exh_count"] for fd in d.get("feeders", [])
+            if fd.get("short") and fd.get("nc_exh_count")}
 
 
 def nc_mode_type_ok(cpl_type, has_type):
@@ -813,7 +847,7 @@ def exhibits_stale_warning(data, today=None, max_days=2):
     return None
 
 
-def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=(), receipt=None):
+def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=(), receipt=None, count_modes=None):
     """Institution key -> {nc_cdcp, nc_exh, nc_course}, plus unmatched COCI names.
 
     Keys are funding-college names (resolve) or standalone shorts
@@ -864,11 +898,29 @@ def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=(), recei
         if k:
             xwalk.setdefault(k, []).append(r)
 
+    # The student-articulation count's two sets. `on_students` is None when the
+    # payload has no `student_exhibits` key (the RPC before its migration):
+    # unknown, which is not "no exhibits on students".
+    count_modes = count_modes or {}
+    on_students = None
+    if "student_exhibits" in data:
+        on_students = {}
+        for r in data.get("student_exhibits") or []:
+            k = feeder_resolve(r.get("college"))
+            eid = str(r.get("exhibit_id") or "").strip()
+            if k and k in scopes and eid:
+                on_students.setdefault(k, set()).add(eid)
+    articulating = {}   # exhibit ID -> every college MAP lists it at, by MAP's own name
+    for e in data.get("exhibits") or []:
+        eid = str(e.get("exhibit_id") or "").strip()
+        if eid and e.get("college"):
+            articulating.setdefault(eid, set()).add(e.get("college"))
+
     rc = receipt if receipt is not None else {}
     rc.update({"by_channel": {c: 0 for c in NC_CHANNELS}, "dropped_by_type": {}, "retained": [],
-               "typed": any(x[8] for x in exhibits)})
+               "typed": any(x[8] for x in exhibits), "standalone": []})
     out = {}
-    for k in sorted(set(cdcp) | set(att)):
+    for k in sorted(set(cdcp) | set(att) | set(on_students or ())):
         mine, tset = pool(k), titles.get(k, set())
         chan = {}   # xid -> the channels it counted through, in NC_CHANNELS order
         byx = {x[1]: x for x in mine}
@@ -919,6 +971,25 @@ def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=(), recei
                "nc_course": 1 if course and (k, str(course).strip()) in confirmed else 0}
         if k in cdcp:
             rec["nc_cdcp"] = cdcp[k]
+        if k in scopes:
+            # A noncredit-only institution: see THE STUDENT-ARTICULATION COUNT above.
+            alone = count_modes.get(k) == "student_articulations"
+            mine_ids = (on_students or {}).get(k, set())
+            adopt = sum(len(articulating.get(eid, ())) for eid in mine_ids)
+            rec["nc_exh_listed"] = len(hit)
+            if on_students is None:
+                if alone:
+                    del rec["nc_exh"]          # absent, never the statewide channel count
+                rule = "student exhibits not in the payload; " + ("left absent" if alone else "listed kept")
+            else:
+                rec["nc_exh_on_students"] = adopt
+                rec["nc_exh"] = adopt if alone else max(len(hit), adopt)
+                rule = "on students alone" if alone else "the higher"
+            rc["standalone"].append({"institution": k, "listed": len(hit),
+                                     "on_students": None if on_students is None else adopt,
+                                     "student_exhibit_ids": len(mine_ids),
+                                     "unarticulated": sorted(e for e in mine_ids if e not in articulating),
+                                     "counted": rec.get("nc_exh"), "rule": rule})
         out[k] = rec
     return out, sorted(n for n in unmatched if n)
 
@@ -931,7 +1002,8 @@ def nc_receipt_lines(rc):
         return []
     if not rc.get("typed"):
         return ["funding-performance: nc receipt: the payload carries no cpl_type (the RPC before the S791 "
-                "migration); the mode-of-learning channel counts every type, as before #4510."]
+                "migration); the mode-of-learning channel counts every type, as before #4510."] \
+            + nc_standalone_receipt_lines(rc)
     ch = rc.get("by_channel") or {}
     dropped = rc.get("dropped_by_type") or {}
     kept = rc.get("retained") or []
@@ -945,6 +1017,21 @@ def nc_receipt_lines(rc):
     for r in sorted(kept, key=lambda r: (r["institution"], r["exhibit_id"])):
         lines.append(f"funding-performance: nc receipt:   {r['institution']} | {r['exhibit_id']} | "
                      f"{r['cpl_type'] or '(blank)'} | {'+'.join(r['channels'])}")
+    return lines + nc_standalone_receipt_lines(rc)
+
+
+def nc_standalone_receipt_lines(rc):
+    """One line per noncredit-only institution: its channel count, its
+    student-articulation count, which one NC-1 took, and the exhibit IDs on its
+    students that MAP's exhibit list shows at no college (they count nothing)."""
+    lines = []
+    for r in sorted((rc or {}).get("standalone") or [], key=lambda r: r["institution"]):
+        on = "not in the payload" if r["on_students"] is None else \
+            f"{r['on_students']} from {r['student_exhibit_ids']} exhibit ID(s) on its students"
+        gone = r.get("unarticulated") or []
+        lines.append(f"funding-performance: nc receipt: {r['institution']}: listed={r['listed']}, on students={on}, "
+                     f"counted={'absent' if r['counted'] is None else r['counted']} ({r['rule']})"
+                     + (f"; at no college in the exhibit list: {', '.join(gone)}" if gone else ""))
     return lines
 
 
@@ -1790,7 +1877,8 @@ def main():
         if warn:
             print(warn)
         nc_rc = {}
-        nc, nc_unmatched = nc_outcome_counts(nc_data, resolve, feeder_resolve, scopes, xwalk, nc_rc)
+        nc, nc_unmatched = nc_outcome_counts(nc_data, resolve, feeder_resolve, scopes, xwalk, nc_rc,
+                                             _nc_exh_count_modes())
         apply_nc_counts(payload, nc, scopes)
         sw = payload["statewide"]
         print(f"funding-performance: noncredit outcomes for {len(nc)} institutions "

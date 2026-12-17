@@ -1,0 +1,13 @@
+{
+ "what": "Three cpl_memory rows filed by S828 (SkyWrybill), the 06:12Z firing of 2026-12-17, INSERT-only with ON CONFLICT DO NOTHING",
+ "table": "cpl_memory",
+ "at": "2026-12-17T06:31Z",
+ "by": "S828 (SkyWrybill)",
+ "rows": [
+  {"slug": "f-victor-valley-curriqunet-public-s828", "id": "3e41a01a-270b-4693-81aa-5e9ee6db3c93", "kind": "fact"},
+  {"slug": "f-copper-mountain-curriqunet-refused-at-robots-s828", "id": "2482676b-3d0b-4151-9da3-37aa64a3f93d", "kind": "fact"},
+  {"slug": "d-second-preparation-run-in-unused-full-read-slot-s828", "id": "26f78a54-5e9e-4bf3-810c-abe7823d222d", "kind": "decision"}
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the three slugs and ids above (2026-12-17T06:31Z)",
+ "rollback": "delete from cpl_memory where id in ('3e41a01a-270b-4693-81aa-5e9ee6db3c93','2482676b-3d0b-4151-9da3-37aa64a3f93d','26f78a54-5e9e-4bf3-810c-abe7823d222d');"
+}

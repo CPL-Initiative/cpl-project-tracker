@@ -2,6 +2,8 @@
 title: "Session 818 handoff (from SkyKilldeer, S817, Dec 15, 2026)"
 date: 2026-12-15
 tags: [handoff, session-818]
+superseded: true
+superseded_by: session_821_handoff.md
 ---
 
 # Session 818 handoff (from SkyKilldeer, S817, Dec 15, 2026)

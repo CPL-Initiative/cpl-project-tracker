@@ -28,6 +28,9 @@ import sys
 import tempfile
 import traceback
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import exhibit_ai_checked as AIC  # noqa: E402
+
 SCHEMA = 1
 OUT = "kb/status/commons.json"
 # Sam, 2026-12-02 (3:31 AM PT, relayed by COBIx to S764): nothing waits without a visible reason, owner and recheck date.
@@ -214,6 +217,11 @@ def row_exhibit(root):
     stamped = [v for v in ut.values() if v.get("reviewed_at")]
     person = sum(1 for v in stamped if not is_cohort(v.get("reviewed_by")))
     cohort = len(stamped) - person
+    # Ruling D13 (Sam's Dec 16 Commons rulings): the nightly AI-checked stamp on May-classified titles counts as partial
+    # credit on this measure, at the one weight the course auditor reads; it stays inside `cohort` and `stamped`.
+    ai_checked = sum(1 for v in stamped if AIC.is_ai_checked(v))
+    ai_weight = AIC.ai_checked_weight()
+    credited = AIC.credited(len(stamped), ai_checked, ai_weight)
     creds = load_json(root, "kb/credentials.json")
     records = [r for lst in creds.values() for r in (lst if isinstance(lst, list) else [lst])]
     rec_stamped = sum(1 for r in records if r.get("reviewed_at"))
@@ -283,9 +291,10 @@ def row_exhibit(root):
         # conflicts keep the Review card, where Change to Proposed Title and Teach a rule live.
         "links": [{"href": tab + "/list", "text": "Open Exhibits"}],
         "status_file": "kb/status/exhibit.json" if exists(root, "kb/status/exhibit.json") else None,
-        "pair": [{"n": len(stamped), "of": universe,
-                  "words": "titles carry a review stamp%s; %s credentials, %s of %s records stamped"
-                           % (", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
+        "pair": [{"n": credited, "of": universe,
+                  "words": "titles carry a review stamp%s%s; %s credentials, %s of %s records stamped"
+                           % (" (%s AI-checked, each counted at %s)" % (fmt(ai_checked), ai_weight) if ai_checked else "",
+                              ", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
                               fmt(len(creds)), fmt(rec_stamped), fmt(len(records))), "open": tab + "/list"}],
         "tests": ["curator-stamped", "procedure-settled"],
         # An issue that reads zero has nothing in it and is left out; an unread one (null, its error) stays.
@@ -337,6 +346,7 @@ def row_exhibit(root):
         ],
         "machine": {"what": "the saving run and the fold", "at": max(stamps) if stamps else None, "every_hours": 24},
         "facts": {"titles": len(ut), "backlog": backlog, "stamped": len(stamped), "person": person, "cohort": cohort, "credentials": len(creds),
+                  "ai_checked": ai_checked, "ai_checked_weight": ai_weight, "credited": credited,
                   "confirmed": person,
                   "records": len(records), "records_stamped": rec_stamped, "saved_at": saved_at, "fold_at": fold_at,
                   "map_titles": (stats["n"] or {}).get("map_titles_in_current_dataset"),
@@ -383,6 +393,14 @@ def row_course(root):
     # (kb/_ccr_seed_recheck_dryrun.py --doubt). A ruled card is curated, so the next run leaves it out.
     doubt = figure(lambda: load_json(root, "kb/ccr_doubt.json"))
     dn = doubt["n"] or {}
+    # Disciplines to confirm (Sam, 2026-12-16: "no priority item asks Sam for it, because the 'Discipline in doubt' job
+    # only fires off kb/ccr_doubt.json, which is empty"): the cards carrying the auditor's seed-untouched tag, by the
+    # common subject each carries, batch 1 first, with the subject rulings whose statewide filing is owed (kb/_disciplines_to_confirm.py).
+    # The Priority List's Disciplines to confirm and statewide filing owed jobs read it; null when it cannot be built.
+    def to_confirm():
+        import _disciplines_to_confirm
+        return _disciplines_to_confirm.build(root)
+    confirm = figure(to_confirm)
     procedures = [
         {"n": counts.get("identities"), "words": "identities and %s stand-alone courses on the canvas (the %s layout)%s"
          % (fmt(counts.get("stand_alone")), str(cv.get("_generated_from", ""))[:10],
@@ -434,16 +452,23 @@ def row_course(root):
         "machine": {"what": "the auditor", "at": A.get("_generated_at"), "every_hours": 24},
         "facts": {"total": st["total_cards"], "ready": fr.get("ready", 0), "needs_review": fr.get("needs_review", 0),
                   "needs_repair": fr.get("needs_repair", 0), "not_ready": fr.get("not_ready", 0), "cap": cap["n"],
+                  # The cards at 90 or better, and what the curation receipts moved (S819; the rulings of Dec 15 and
+                  # Dec 16, 2026): the auditor's own two scorings, with and without the receipts. Absent from an
+                  # audit written before the rescore, and the card then says nothing about it.
+                  "at_90": (st.get("score_counts") or {}).get("at_90"),
+                  "receipt_credit": st.get("receipt_credit"),
                   "kept_not_counted": dict(kept),
                   "confirmed": conf["n"]["confirmed"] if conf["n"] else None,
                   "confirmed_ready": conf["n"]["ready"] if conf["n"] else None,
                   "confirmed_kept": conf["n"]["kept"] if conf["n"] else None,
+                  "to_confirm": confirm["n"], "to_confirm_error": confirm["error"],
                   # One count a tag, each a card carrying it (the auditor counts a card once): COCI Lookup's Progress
                   # view reads these for its three questions, so the page and this card share one read (S559).
                   "tags": {k: tags.get(k) for k in ("blank_description", "discipline_title_mismatch", "blank_discipline",
                            "seed_untouched_discipline", "top_discipline_disagreement", "unit_anomaly")}},
         "sources": ["kb/row_audit/latest.json", "kb/coci_curation.json", "prototype/ccr_universe.json",
-                    "unified_courses_standalone.js", "kb/ccr_doubt.json"],
+                    "unified_courses_standalone.js", "kb/ccr_doubt.json"]
+                   + [x for x in (confirm["n"] or {}).get("sources") or [] if x != "kb/row_audit/latest.json"],
     }
 
 
@@ -763,13 +788,36 @@ def building_credentials(root):
     at = inp.get("watch_verified_on") or inp.get("cos_synced_at")
     if at and len(str(at)) == 10:
         at = str(at) + "T00:00:00Z"
+    # The Credentials card's measures (Sam, 2026-12-16: live counts in place of "TBA" and "not measured yet"), counted
+    # from the catalog's own rows, each row once by its id: an issuing agency, a CIP code, a SOC occupation code (the
+    # Credential Registry's occupation terms on a row that carries them), the Credential Engine ID among the rows in
+    # MAP, and the credit status MAP gives each row. A catalog with no row list leaves every one null, never a zero.
+    rows = d.get("credentials")
+    rows = list({r.get("id") or i: r for i, r in enumerate(rows) if isinstance(r, dict)}.values()) if isinstance(rows, list) else None
+
+    def n_rows(test):
+        return None if rows is None else sum(1 for r in rows if test(r))
+
+    def in_map(r):
+        return bool(r.get("map_status")) and r.get("map_status") != "not in MAP"
+
+    def has_soc(r):
+        return any(isinstance(o, dict) and o.get("code") and "occupational classification" in str(o.get("framework") or "").lower()
+                   for o in ((r.get("ctdl") or {}).get("occupation_type") or []))
+    measures = {"with_issuer": n_rows(lambda r: bool(str(r.get("issuer") or "").strip())),
+                "with_cip": n_rows(lambda r: bool((r.get("cip") or {}).get("code"))),
+                "with_soc": n_rows(has_soc),
+                "in_map_with_ctid": n_rows(lambda r: bool(r.get("ctid")) and in_map(r)),
+                "exhibit_not_articulated": n_rows(lambda r: in_map(r) and r.get("map_status") != "articulated"),
+                "not_in_map": n_rows(lambda r: r.get("map_status") == "not in MAP")}
     return {"key": "credentials", "title": "Industry credentials", "tab": "#exhibits",
             "links": [{"href": "#exhibits", "text": "Open Exhibits"}],
             "pair": [{"n": n, "of": None, "words": "credentials from %s issuers" % fmt_int(issuers), "open": "#exhibits"}],
             "tests": ["issuer-published"],
             "facts": {"credentials": n, "issuers": issuers, "in_map": st.get("in_map"), "articulated": st.get("articulated"),
-                      "with_issuer_skills": st.get("with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
-                      "with_ctid": st.get("with_ctid")},
+                      "with_issuer_skills": st.get("with_issuer_skills"),
+                      "in_map_with_issuer_skills": st.get("in_map_with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
+                      "with_ctid": st.get("with_ctid"), **measures},
             "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
 
 
@@ -792,7 +840,19 @@ def credential_list(root):
             for loc in a.get("local") or []:
                 cols.update(loc.get("colleges") or [])
         sizes.append(len(cols))
+    # The card's other measures on this list (Sam, 2026-12-16), each title once: an issuing agency, and the credit
+    # status the file can tell apart. A title with a credit recommendation and no articulation line is counted on
+    # its own, so the card shows that count rather than assuming it. A Credential Engine ID, a CIP code and a SOC
+    # code are counted as the titles that carry one, which is none while the list holds no such field. No training
+    # location is counted: neither list holds a location field.
+    def has_rec(t):
+        return bool(str(t.get("gen_rec") or "").strip() or str(t.get("ccc_rec") or "").strip())
+    rec_only = sum(1 for t in ut if has_rec(t) and not (t.get("n_articulation_lines") or 0))
     return {"of": st.get("unified_titles", len(ut)), "credit": len(sizes),
+            "with_issuer": sum(1 for t in ut if str(t.get("issuer") or "").strip()),
+            "rec_only": rec_only, "potential": len(ut) - len(sizes) - rec_only,
+            "with_ctid": sum(1 for t in ut if t.get("ctid")), "with_cip": sum(1 for t in ut if t.get("cip")),
+            "with_soc": sum(1 for t in ut if t.get("soc")),
             "one": sum(1 for n in sizes if n == 1), "two5": sum(1 for n in sizes if 2 <= n <= 5),
             "six10": sum(1 for n in sizes if 6 <= n <= 10), "eleven": sum(1 for n in sizes if n >= 11),
             "max": max(sizes) if sizes else 0,

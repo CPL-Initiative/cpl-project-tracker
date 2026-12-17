@@ -1,0 +1,640 @@
+{
+ "what": "Sierra College program records whose lab codes took their subject from the page's own line",
+ "rule": "lab_code_takes_its_line_subject",
+ "ruling": "Sam, 2026-12-16: \"Keep the seven Sierra records at 85 hidden until their course codes carry a subject. Fix the subject first, then let them go public through the normal 80+ rule in the same load, with an undo.\"",
+ "college": "Sierra College",
+ "extracted_run": "202612161",
+ "public_at": 80,
+ "pages": {
+  "branch": "cobix/handoff-20261215-commons-cards",
+  "folder": "handoffs/20261215/inventory-only/sierra_pages"
+ },
+ "named": 10,
+ "settled": 10,
+ "left_hidden": 0,
+ "public": 10,
+ "not_public": 0,
+ "codes_given_a_subject": 29,
+ "by_group": {
+  "ruled": {
+   "named": 7,
+   "settled": 7,
+   "public": 7
+  },
+  "added": {
+   "named": 3,
+   "settled": 3,
+   "public": 3
+  }
+ },
+ "groups": {
+  "ruled": "the seven Sam's ruling names (batch hand_filed_20261214_rounds, #4899)",
+  "added": "an addition the ruling does not name: the three of #4892 held by the same flag (batch hand_filed_20261215_matches); ADDED in the script is the one line that names them"
+ },
+ "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Sierra College\" -f force=202612161",
+ "undo": "python3 kb/_program_requirements_lab_subject.py undo (writes each record file back from records[].before_text and each batch manifest's entries and counts from batch_before); the rows: the rollback in the re-read's receipt, kb/receipts/program_requirement_records_college_reread_sierra_<run>.json, which holds each replaced row's before-values",
+ "left": [],
+ "batch_before": {
+  "hand_filed_20261214_rounds": {
+   "counts": {
+    "public": 246,
+    "not_public": 195,
+    "held_from_public_by_flag": 7
+   },
+   "entries": {
+    "09789": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "01e8f9c10662121f52120eb27950f32a60750e5b33504877d8710fdf3a01c1ec"
+    },
+    "10859": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "e9ebc26b25a5761a3ceb3ebebfa118beadcaf0d4206d73f5144129fc9f7d7fb9"
+    },
+    "10862": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "7efa5abcdda2b518e1bceaa4c36247f5b1fe3f4cd2f1b3991eff7629c2bb8580"
+    },
+    "15562": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "dc735d941de08a6238eeff1a6aac6347b14bc04cbdec67f4dcefcb529837c3ee"
+    },
+    "17909": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "6eb93628b0b153c9ba8776ace6c822d720d7fb7d1b86d2f6d8816a2ee17a6f99"
+    },
+    "19207": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "74cd54ba5a8d256d5ceda9ae002af50ba8893d987ab5467db3e9254190e29686"
+    },
+    "19208": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "7635373441e994bf152cea37ff35a29843c96608a649b217997d4c00eb83fe34"
+    }
+   }
+  },
+  "hand_filed_20261215_matches": {
+   "counts": {
+    "public": 33,
+    "not_public": 13,
+    "held_from_public_by_flag": 3
+   },
+   "entries": {
+    "04303": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "4b3cb49fc0331aeb2343c33e16d73cbd151fa0d93b99fb473a30dd92ca2ee501"
+    },
+    "04308": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "d76d78e6cefbe4b6b3e09287555c2788860a0453cb607c999e8577694a55ed64"
+    },
+    "10839": {
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "course_code_without_subject"
+     ],
+     "sha256": "5c934c7dbc0bf5545c97e70a616e944ecbcfc80408bc35ec1c6eddcde54d05ff"
+    }
+   }
+  }
+ },
+ "records": [
+  {
+   "control_number": "09789",
+   "group": "ruled",
+   "title": "Natural Science",
+   "award": "A.S. Degree",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "natural-science.html",
+   "page_sha256": "88ed972ebbc5fd49aebbf06ed1795e7f2125ee0a95f39db5a5ecee762b112bcf",
+   "codes": [
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    },
+    {
+     "bare": "0215L",
+     "code": "PHYS 0215L",
+     "subject": "PHYS",
+     "with": "PHYS 0215",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0215 / & 0215L | Principles of Physics: Heat, Waves and Modern Physics / and Principles of Physics Laboratory: Heat, Waves and Modern Physics"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/09789.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "80b1a8e6762fb9cae1ca4a2e05768ed5e971670f8e342664a118504da7432f27",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"09789\",\n \"shape\": \"degree\",\n \"title\": \"Natural Science\",\n \"award\": \"A.S. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/natural-science/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 83,\n   \"codes\": [\n    \"0105L\",\n    \"0110L\",\n    \"0205L\",\n    \"0210L\",\n    \"0215L\",\n    \"AGRI156\",\n    \"AGRI198\",\n    \"AGRI221\",\n    \"ANTH1\",\n    \"ANTH10\",\n    \"ANTH1L\",\n    \"ASTR10\",\n    \"ASTR11\",\n    \"ASTR14\",\n    \"ASTR2\",\n    \"ASTR25\",\n    \"ASTR5\",\n    \"ASTR7\",\n    \"BIOL1\",\n    \"BIOL10\",\n    \"BIOL11\",\n    \"BIOL14\",\n    \"BIOL140\",\n    \"BIOL15\",\n    \"BIOL2\",\n    \"BIOL21\",\n    \"BIOL24\",\n    \"BIOL3\",\n    \"BIOL33\",\n    \"BIOL4\",\n    \"BIOL5\",\n    \"BIOL55\",\n    \"BIOL56\",\n    \"BIOL56L\",\n    \"BIOL6\",\n    \"CHEM12A\",\n    \"CHEM12B\",\n    \"CHEM1A\",\n    \"CHEM1B\",\n    \"CHEM2A\",\n    \"CHEM2B\",\n    \"CHEM3A\",\n    \"CHEM3B\",\n    \"CHEM5\",\n    \"ESCI1\",\n    \"ESCI10\",\n    \"ESCI10L\",\n    \"ESCI15\",\n    \"ESCI15L\",\n    \"ESCI1L\",\n    \"ESCI2\",\n    \"ESCI3\",\n    \"ESCI3L\",\n    \"ESCI7\",\n    \"ESS1\",\n    \"ESS10\",\n    \"ESS14\",\n    \"ESS1L\",\n    \"ESS7\",\n    \"ESS8\",\n    \"GEOG1\",\n    \"GEOG1L\",\n    \"GEOG4\",\n    \"MATH12\",\n    \"MATH16A\",\n    \"MATH16B\",\n    \"MATH27\",\n    \"MATH29\",\n    \"MATH30\",\n    \"MATH31\",\n    \"MATH32\",\n    \"MATH33\",\n    \"MATH42\",\n    \"PHYS10\",\n    \"PHYS105\",\n    \"PHYS10L\",\n    \"PHYS110\",\n    \"PHYS205\",\n    \"PHYS210\",\n    \"PHYS215\",\n    \"PSYC140\",\n    \"PSYC140L\",\n    \"STATC1000\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    18.0,\n    18.0\n   ],\n   \"stated\": [\n    18.0,\n    18.0\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     18.0,\n     18.0\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     42.0,\n     42.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Natural Science - AA or AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 18,\n    \"max\": 18\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Select 18 units from the following: 18\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 18,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 18,\n     \"max\": 18\n    },\n    \"courses\": [\n     {\n      \"code\": \"AGRI 0198\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"AGRI 0221\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ANTH 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ANTH 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ANTH 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0007\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0011\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0014\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0025\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0003\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0004\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0006\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0011\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0014\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"ESS 0014\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0021\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"AGRI 0156\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0024\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0033\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0055\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0056\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0056L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0140\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0002A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0002B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0003A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0003B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0012A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0012B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0003\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0003L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0010L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0015L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0007\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"ESCI 0007\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0008\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0004\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0012\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0016A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0016B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0027\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0029\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0030\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0031\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0032\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0033\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0042\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0010L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0105\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0105L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0110L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0210\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0210L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0215\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0215L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PSYC 0140\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PSYC 0140L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"STAT C1000\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/natural-science/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"aac876b3321d6e72a1284943efa8dbc6ac02cb0df0efc17fbe5b013446d7b406\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"8 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0105L, 0110L, 0205L, 0210L, 0215L)\"\n  ]\n }\n}\n",
+   "after_sha256": "20a5b23bda030749ca34f7bb7eec9090594c79d69a156bc31beeb3e1685f9732",
+   "sha256": "bdffc66ab00dcd2b88c015a4819f6b12af5a2b48c053e2b0979943e9ba0c2f37"
+  },
+  {
+   "control_number": "10859",
+   "group": "ruled",
+   "title": "Mathematics",
+   "award": "A.A. Degree",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "mathematics.html",
+   "page_sha256": "733cfa0a7bd532a419921973f737cf063531f23b54e8ca486d5696a4f3de9f13",
+   "codes": [
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/10859.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "fe76feb18dd97351bcd9a7144528eab5ffeecd2afe998180f5e2cd10ea94f654",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"10859\",\n \"shape\": \"degree\",\n \"title\": \"Mathematics\",\n \"award\": \"A.A. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/mathematics/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 14,\n   \"codes\": [\n    \"0205L\",\n    \"CSCI12\",\n    \"CSCI27\",\n    \"CSCI46\",\n    \"MATH10\",\n    \"MATH15\",\n    \"MATH17\",\n    \"MATH18\",\n    \"MATH30\",\n    \"MATH31\",\n    \"MATH32\",\n    \"MATH33\",\n    \"PHYS205\",\n    \"STATC1000\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    21.0,\n    23.0\n   ],\n   \"stated\": [\n    21.0,\n    23.0\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     21.0,\n     23.0\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     37.0,\n     39.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Mathematics - AA or AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 21,\n    \"max\": 23\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"MATH 0030\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0031\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0032\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0033\",\n      \"units\": 6,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 3-5 units from the following: 3-5\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 3,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 3,\n     \"max\": 5\n    },\n    \"courses\": [\n     {\n      \"code\": \"CSCI 0012\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CSCI 0027\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CSCI 0046\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0017\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0018\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"STAT C1000\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/mathematics/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"05f843b8489f70e5bcf32fdfcf29f0d9aa32b9c548b69294a93c80bd9053b56e\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"1 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0205L)\"\n  ]\n }\n}\n",
+   "after_sha256": "84c5329a95a847266e93391a03593f8d8ba0236c4fff2cbd1c7a5222b7806a39",
+   "sha256": "4482cf0f0c803cc6b807849bdeee6d62af20c0f4e348f45100d18518d6b010f8"
+  },
+  {
+   "control_number": "10862",
+   "group": "ruled",
+   "title": "Natural Science",
+   "award": "A.A. Degree",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "natural-science.html",
+   "page_sha256": "88ed972ebbc5fd49aebbf06ed1795e7f2125ee0a95f39db5a5ecee762b112bcf",
+   "codes": [
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    },
+    {
+     "bare": "0215L",
+     "code": "PHYS 0215L",
+     "subject": "PHYS",
+     "with": "PHYS 0215",
+     "block": 0,
+     "course_list": 1,
+     "printed": "PHYS 0215 / & 0215L | Principles of Physics: Heat, Waves and Modern Physics / and Principles of Physics Laboratory: Heat, Waves and Modern Physics"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/10862.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "f199047a79ac72afc3d420be3e2d9ee9d9117774cf8664e349b23bba748e7335",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"10862\",\n \"shape\": \"degree\",\n \"title\": \"Natural Science\",\n \"award\": \"A.A. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/natural-science/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 83,\n   \"codes\": [\n    \"0105L\",\n    \"0110L\",\n    \"0205L\",\n    \"0210L\",\n    \"0215L\",\n    \"AGRI156\",\n    \"AGRI198\",\n    \"AGRI221\",\n    \"ANTH1\",\n    \"ANTH10\",\n    \"ANTH1L\",\n    \"ASTR10\",\n    \"ASTR11\",\n    \"ASTR14\",\n    \"ASTR2\",\n    \"ASTR25\",\n    \"ASTR5\",\n    \"ASTR7\",\n    \"BIOL1\",\n    \"BIOL10\",\n    \"BIOL11\",\n    \"BIOL14\",\n    \"BIOL140\",\n    \"BIOL15\",\n    \"BIOL2\",\n    \"BIOL21\",\n    \"BIOL24\",\n    \"BIOL3\",\n    \"BIOL33\",\n    \"BIOL4\",\n    \"BIOL5\",\n    \"BIOL55\",\n    \"BIOL56\",\n    \"BIOL56L\",\n    \"BIOL6\",\n    \"CHEM12A\",\n    \"CHEM12B\",\n    \"CHEM1A\",\n    \"CHEM1B\",\n    \"CHEM2A\",\n    \"CHEM2B\",\n    \"CHEM3A\",\n    \"CHEM3B\",\n    \"CHEM5\",\n    \"ESCI1\",\n    \"ESCI10\",\n    \"ESCI10L\",\n    \"ESCI15\",\n    \"ESCI15L\",\n    \"ESCI1L\",\n    \"ESCI2\",\n    \"ESCI3\",\n    \"ESCI3L\",\n    \"ESCI7\",\n    \"ESS1\",\n    \"ESS10\",\n    \"ESS14\",\n    \"ESS1L\",\n    \"ESS7\",\n    \"ESS8\",\n    \"GEOG1\",\n    \"GEOG1L\",\n    \"GEOG4\",\n    \"MATH12\",\n    \"MATH16A\",\n    \"MATH16B\",\n    \"MATH27\",\n    \"MATH29\",\n    \"MATH30\",\n    \"MATH31\",\n    \"MATH32\",\n    \"MATH33\",\n    \"MATH42\",\n    \"PHYS10\",\n    \"PHYS105\",\n    \"PHYS10L\",\n    \"PHYS110\",\n    \"PHYS205\",\n    \"PHYS210\",\n    \"PHYS215\",\n    \"PSYC140\",\n    \"PSYC140L\",\n    \"STATC1000\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    18.0,\n    18.0\n   ],\n   \"stated\": [\n    18.0,\n    18.0\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     18.0,\n     18.0\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     42.0,\n     42.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Natural Science - AA or AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 18,\n    \"max\": 18\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Select 18 units from the following: 18\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 18,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 18,\n     \"max\": 18\n    },\n    \"courses\": [\n     {\n      \"code\": \"AGRI 0198\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"AGRI 0221\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ANTH 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ANTH 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ANTH 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0007\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0011\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0014\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ASTR 0025\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0003\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0004\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0006\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0011\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0014\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"ESS 0014\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0021\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"AGRI 0156\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0024\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0033\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0055\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0056\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0056L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"BIOL 0140\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0002A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0002B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0003A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0003B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0012A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0012B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0003\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0003L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0010L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0015L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0007\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"ESCI 0007\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0008\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESS 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0001L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0004\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0012\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0016A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0016B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0027\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0029\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0030\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0031\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0032\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0033\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0042\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0010L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0105\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0105L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0110L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0210\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0210L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0215\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0215L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PSYC 0140\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PSYC 0140L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"STAT C1000\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/natural-science/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"a575e559b94910494d3963c2439105a6438dd95c78afc2edf314db29970b6d32\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"8 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0105L, 0110L, 0205L, 0210L, 0215L)\"\n  ]\n }\n}\n",
+   "after_sha256": "f19c26a3d7c44c63a3f2efa47a9079a2be6975364cd0b0db2bb9f118a7e9bcec",
+   "sha256": "e9d9718657704c99e04116bb3c78820e507ba50484cd305c140e3df09089420e"
+  },
+  {
+   "control_number": "15562",
+   "group": "ruled",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "mathematics.html",
+   "page_sha256": "733cfa0a7bd532a419921973f737cf063531f23b54e8ca486d5696a4f3de9f13",
+   "codes": [
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/15562.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "0c7203f360bbcd88a6d5c71824c2db25bcc665dcc29eeebf408c4e841a481411",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"15562\",\n \"shape\": \"degree\",\n \"title\": \"Mathematics\",\n \"award\": \"A.S. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/mathematics/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 14,\n   \"codes\": [\n    \"0205L\",\n    \"CSCI12\",\n    \"CSCI27\",\n    \"CSCI46\",\n    \"MATH10\",\n    \"MATH15\",\n    \"MATH17\",\n    \"MATH18\",\n    \"MATH30\",\n    \"MATH31\",\n    \"MATH32\",\n    \"MATH33\",\n    \"PHYS205\",\n    \"STATC1000\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    21.0,\n    23.0\n   ],\n   \"stated\": [\n    21.0,\n    23.0\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     21.0,\n     23.0\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     37.0,\n     39.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Mathematics - AA or AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 21,\n    \"max\": 23\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"MATH 0030\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0031\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0032\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0033\",\n      \"units\": 6,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 3-5 units from the following: 3-5\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 3,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 3,\n     \"max\": 5\n    },\n    \"courses\": [\n     {\n      \"code\": \"CSCI 0012\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CSCI 0027\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CSCI 0046\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0017\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0018\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"STAT C1000\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/mathematics/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"e8985a4e5779e6b804cfbf7a17c9213a129b895355acf18c7420015659af7e41\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"1 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0205L)\"\n  ]\n }\n}\n",
+   "after_sha256": "6e1589c1cc573f8c6e5aaea2de52ada6b5e7b5819f3352bf1847aed119a60b82",
+   "sha256": "6fe352d816e51abfaca34f156e2b50062a8871fb9201a9d01b27f3bcceed46cc"
+  },
+  {
+   "control_number": "17909",
+   "group": "ruled",
+   "title": "Liberal Studies: Elementary Education",
+   "award": "A.A. Degree",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "education.html",
+   "page_sha256": "a9a74ddb257b15ec5cce0ab753e808fcf7d85835c6b90329e1dd06906e66a455",
+   "codes": [
+    {
+     "bare": "0010L",
+     "code": "ESCI 0010L",
+     "subject": "ESCI",
+     "with": "ESCI 0010",
+     "block": 0,
+     "course_list": 2,
+     "printed": "ESCI 0010 / & 0010L | Introduction to Earth Science / and Introduction to Earth Science Laboratory"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/17909.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "e5bcbf0990fbb618ce2bdb6ced919213ffa65a734abaf801cf94720eeb533c30",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"17909\",\n \"shape\": \"degree\",\n \"title\": \"Liberal Studies: Elementary Education\",\n \"award\": \"A.A. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/education/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 16,\n   \"codes\": [\n    \"0010L\",\n    \"BIOL11\",\n    \"COMM5\",\n    \"ECONC2002\",\n    \"EDU10\",\n    \"EDU7\",\n    \"ENGL2\",\n    \"ENGLC1001\",\n    \"ENGLC1002\",\n    \"ESCI10\",\n    \"HDEV9\",\n    \"HIST50\",\n    \"HIST51\",\n    \"HISTC1001\",\n    \"MATH17\",\n    \"POLSC1000\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    22.0,\n    22.0\n   ],\n   \"stated\": [\n    22.0,\n    22.0\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     22.0,\n     22.0\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     38.0,\n     38.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Liberal Studies - Elementary Education - AA Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 22,\n    \"max\": 22\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Select 4 units from the following natural sciences courses: 4\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 4,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 4,\n     \"max\": 4\n    },\n    \"courses\": [\n     {\n      \"code\": \"BIOL 0011\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0010L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 15 units from the following social sciences and humanities courses: 15\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 15,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 15,\n     \"max\": 15\n    },\n    \"courses\": [\n     {\n      \"code\": \"ECON C2002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"EDU 0007\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"EDU 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HIST 0050\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HIST 0051\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0009\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HIST C1001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"POLS C1000\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 3 units from the following language and rationality courses: 3\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 3,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 3,\n     \"max\": 3\n    },\n    \"courses\": [\n     {\n      \"code\": \"ENGL C1001\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"ENGL C1002\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGL 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"COMM 0005\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0017\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/education/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"75cdef6e927f769e6dbba81261964242514f262614e72d82caee4bf4336fe2d0\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"2 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0010L)\"\n  ]\n }\n}\n",
+   "after_sha256": "ea36d11cbfdfcd34b1757e8544e1bd23ddbe292b3ee0a642a0fd8d29b5e6268b",
+   "sha256": "78f694e1dc51db2e3b1d38a1c2e06fc2a42dfea50c38cd70800d962cee87cd64"
+  },
+  {
+   "control_number": "19207",
+   "group": "ruled",
+   "title": "Civil Engineering Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "engineering.html",
+   "page_sha256": "61d8b555db5c33eeb3dbe252d4dfd0bb93ee23a594e6f94cd33835227edcc43c",
+   "codes": [
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 1,
+     "course_list": 2,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 1,
+     "course_list": 2,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 2,
+     "course_list": 2,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 2,
+     "course_list": 2,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/19207.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "9f7d6be8d0f55061a24cc662fda42125f2448ff158cd69e3d3a8e05f86528689",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"19207\",\n \"shape\": \"certificate\",\n \"title\": \"Civil Engineering Technology\",\n \"award\": \"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 20,\n   \"codes\": [\n    \"0105L\",\n    \"0110L\",\n    \"0205L\",\n    \"0210L\",\n    \"BUS250\",\n    \"CHEM1A\",\n    \"CHEM3A\",\n    \"CHEM3B\",\n    \"ENGR101\",\n    \"ENGR110\",\n    \"ENGR137\",\n    \"ENGR151\",\n    \"ENGR180\",\n    \"GEOG90\",\n    \"MATH27\",\n    \"MECH10\",\n    \"PHYS105\",\n    \"PHYS110\",\n    \"PHYS205\",\n    \"PHYS210\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    33.0,\n    36.0\n   ],\n   \"stated\": [\n    33.0,\n    36.0\n   ],\n   \"against\": \"program\",\n   \"why\": []\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"n/a\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Civil Engineering Technology - Certificate of Achievement\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 33,\n    \"max\": 36\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": []\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"BUS 0250\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001A\",\n      \"units\": 5,\n      \"units_max\": 6,\n      \"alternatives\": [\n       {\n        \"code\": \"CHEM 0003A\",\n        \"units\": null,\n        \"units_max\": null\n       },\n       {\n        \"code\": \"CHEM 0003B\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0101\",\n      \"units\": 1,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0151\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0180\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0027\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MECH 0010\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select one of the following physics course combinations: 5\",\n    \"rule\": \"choose_courses\",\n    \"minimum\": 1,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 5,\n     \"max\": 5\n    },\n    \"courses\": [\n     {\n      \"code\": \"PHYS 0105\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0105L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 3-5 units from the following: 3-5\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 3,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 3,\n     \"max\": 5\n    },\n    \"courses\": [\n     {\n      \"code\": \"ENGR 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0137\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0090\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0110L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0210\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0210L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"4d6eb7578b4f2f2865372ce27cb61f25dc56943d11f8263eaa44fd2526d6ceb5\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"6 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0105L, 0205L, 0110L, 0210L)\"\n  ]\n }\n}\n",
+   "after_sha256": "2d8efd9e7ae7d4b69be0d700f9c65204941c1612e924a5923acb0d6a2b7ec3e0",
+   "sha256": "6709954a7dd18a4662d429fb39a26d7a34f581b453956c2ee5441db5a88847be"
+  },
+  {
+   "control_number": "19208",
+   "group": "ruled",
+   "title": "General Engineering Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "batch": "hand_filed_20261214_rounds",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "engineering.html",
+   "page_sha256": "61d8b555db5c33eeb3dbe252d4dfd0bb93ee23a594e6f94cd33835227edcc43c",
+   "codes": [
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 1,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/19208.json",
+   "before_extracted_run": "20261216",
+   "before_sha256": "f59966e3d8141d8822b1c5579621f488818175cb15605599276e65dc74e1e3ea",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"19208\",\n \"shape\": \"certificate\",\n \"title\": \"General Engineering Technology\",\n \"award\": \"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 22,\n   \"codes\": [\n    \"0105L\",\n    \"0110L\",\n    \"0205L\",\n    \"0210L\",\n    \"BUS250\",\n    \"CHEM1A\",\n    \"CHEM1B\",\n    \"CHEM3A\",\n    \"CHEM3B\",\n    \"ENGR101\",\n    \"ENGR110\",\n    \"ENGR137\",\n    \"ENGR151\",\n    \"ENGR220\",\n    \"ENGR230\",\n    \"MATH27\",\n    \"MATH29\",\n    \"MECH10\",\n    \"PHYS105\",\n    \"PHYS110\",\n    \"PHYS205\",\n    \"PHYS210\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    32.0,\n    37.0\n   ],\n   \"stated\": [\n    32.0,\n    37.0\n   ],\n   \"against\": \"program\",\n   \"why\": []\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"n/a\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"General Engineering Technology - Certificate of Achievement\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 32,\n    \"max\": 37\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": []\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"BUS 0250\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001A\",\n      \"units\": 5,\n      \"units_max\": 6,\n      \"alternatives\": [\n       {\n        \"code\": \"CHEM 0003A\",\n        \"units\": null,\n        \"units_max\": null\n       },\n       {\n        \"code\": \"CHEM 0003B\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0101\",\n      \"units\": 1,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0151\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0027\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MECH 0010\",\n      \"units\": 4,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select one of the following physics course combinations: 5\",\n    \"rule\": \"choose_courses\",\n    \"minimum\": 1,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 5,\n     \"max\": 5\n    },\n    \"courses\": [\n     {\n      \"code\": \"PHYS 0105\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0105L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 6-10 units from the following: 6-10\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 6,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 6,\n     \"max\": 10\n    },\n    \"courses\": [\n     {\n      \"code\": \"CHEM 0001B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0137\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0220\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ENGR 0230\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0029\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0110L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0210\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0210L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261216\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261214_rounds\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/engineering/#degreescertificatestextcontainer\",\n  \"retrieved\": \"2026-12-14 17:08 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"exact title and award type\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"339688851d\",\n   \"folder\": \"handoffs/20261215/staged-446\",\n   \"note\": \"FOR_SKY.md\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819\"\n  },\n  \"staged_sha256\": \"8993caab1efe93d651cba446ea2fbcd3bdfa377f8da473ecc6f34e7c76607adb\",\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"6 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0105L, 0205L, 0110L, 0210L)\"\n  ]\n }\n}\n",
+   "after_sha256": "2e53f11f5ab69077e3eb301db473779f1f4afdebf49924f9901760e17c009f44",
+   "sha256": "1357923225dfcd4b9db39b98ea705d3b9f04cf838f8ad1b29bcba830effe0a85"
+  },
+  {
+   "control_number": "04303",
+   "group": "added",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "batch": "hand_filed_20261215_matches",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "earth-science.html",
+   "page_sha256": "2c5d5a6049fed0dc78ce93d516cff320602ed9ae89812385040663a178fb9e10",
+   "codes": [
+    {
+     "bare": "0010L",
+     "code": "PHYS 0010L",
+     "subject": "PHYS",
+     "with": "PHYS 0010",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0010 / & 0010L | Basic Concepts in Physics / and Basic Concepts in Physics Laboratory"
+    },
+    {
+     "bare": "0105L",
+     "code": "PHYS 0105L",
+     "subject": "PHYS",
+     "with": "PHYS 0105",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0105 / & 0105L | General Physics I / and General Physics I Laboratory"
+    },
+    {
+     "bare": "0205L",
+     "code": "PHYS 0205L",
+     "subject": "PHYS",
+     "with": "PHYS 0205",
+     "block": 2,
+     "course_list": 3,
+     "printed": "PHYS 0205 / & 0205L | Principles of Physics: Mechanics / and Principles of Physics Laboratory: Mechanics"
+    },
+    {
+     "bare": "0110L",
+     "code": "PHYS 0110L",
+     "subject": "PHYS",
+     "with": "PHYS 0110",
+     "block": 3,
+     "course_list": 3,
+     "printed": "PHYS 0110 / & 0110L | General Physics II / and General Physics II Laboratory"
+    },
+    {
+     "bare": "0210L",
+     "code": "PHYS 0210L",
+     "subject": "PHYS",
+     "with": "PHYS 0210",
+     "block": 3,
+     "course_list": 3,
+     "printed": "PHYS 0210 / & 0210L | Principles of Physics: Electricity and Magnetism / and Principles of Physics Laboratory: Electricity and Magnetism"
+    },
+    {
+     "bare": "0215L",
+     "code": "PHYS 0215L",
+     "subject": "PHYS",
+     "with": "PHYS 0215",
+     "block": 3,
+     "course_list": 3,
+     "printed": "PHYS 0215 / & 0215L | Principles of Physics: Heat, Waves and Modern Physics / and Principles of Physics Laboratory: Heat, Waves and Modern Physics"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/04303.json",
+   "before_extracted_run": "20261215",
+   "before_sha256": "a806807cadd8b7d30aa129a78b3eb6b59aa01ed76dcebfd0970f472d6b985f4a",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"04303\",\n \"shape\": \"degree\",\n \"title\": \"Geology\",\n \"award\": \"A.S. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/earth-science/\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-15; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 47,\n   \"codes\": [\n    \"0010L\",\n    \"0105L\",\n    \"0110L\",\n    \"0205L\",\n    \"0210L\",\n    \"0215L\",\n    \"ASTR10\",\n    \"CHEM1A\",\n    \"CHEM1B\",\n    \"CHEM3A\",\n    \"CHEM3B\",\n    \"ESCI1\",\n    \"ESCI15\",\n    \"ESCI15L\",\n    \"ESCI1L\",\n    \"ESCI2\",\n    \"ESCI3\",\n    \"ESCI3L\",\n    \"ESCI50\",\n    \"ESCI54A\",\n    \"ESCI54B\",\n    \"ESCI54C\",\n    \"ESCI54D\",\n    \"ESCI54E\",\n    \"ESCI55A\",\n    \"ESCI55B\",\n    \"ESCI55C\",\n    \"ESCI55D\",\n    \"ESCI55E\",\n    \"ESCI55F\",\n    \"ESCI56A\",\n    \"ESCI56B\",\n    \"ESCI56C\",\n    \"ESCI56D\",\n    \"ESCI56E\",\n    \"ESCI56F\",\n    \"ESCI56G\",\n    \"GEOG4\",\n    \"GEOG90\",\n    \"MATH29\",\n    \"MATH30\",\n    \"PHYS10\",\n    \"PHYS105\",\n    \"PHYS110\",\n    \"PHYS205\",\n    \"PHYS210\",\n    \"PHYS215\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    19.0,\n    24.0\n   ],\n   \"stated\": [\n    19.0,\n    24.0\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     19.0,\n     24.0\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     36.0,\n     41.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Geology - AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 19,\n    \"max\": 24\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"ESCI 0001\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0001L\",\n      \"units\": 1,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0003\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0003L\",\n      \"units\": 1,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 1-2 units from the following: 1 1-2\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 1,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 1,\n     \"max\": 2\n    },\n    \"courses\": [\n     {\n      \"code\": \"ESCI 0054A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054C\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054D\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054E\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055C\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055F\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056F\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 4-6 units from the following: 4-6\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 4,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 4,\n     \"max\": 6\n    },\n    \"courses\": [\n     {\n      \"code\": \"CHEM 0001A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"CHEM 0003A\",\n        \"units\": null,\n        \"units_max\": null\n       },\n       {\n        \"code\": \"CHEM 0003B\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0010L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0105\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0105L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0205\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0205L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select 6-8 units from the following: 6-8\",\n    \"rule\": \"choose_units\",\n    \"minimum\": 6,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 6,\n     \"max\": 8\n    },\n    \"courses\": [\n     {\n      \"code\": \"ASTR 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"CHEM 0001B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0002\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0015\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0015L\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0050\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054C\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054D\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0054E\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055C\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055D\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055E\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056A\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056B\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056C\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056D\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056E\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056G\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0055F\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"ESCI 0056F\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0004\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"GEOG 0090\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0029\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"MATH 0030\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0110\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0110L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0210\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0210L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"PHYS 0215\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0215L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261215\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261215_matches\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/earth-science/\",\n  \"retrieved\": \"2026-12-15 16:43 PT\",\n  \"match_confidence\": 95,\n  \"match_why\": \"Sierra prints this local A.S. degree, same title and award as COCI\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"6ce18e2\",\n   \"folder\": \"handoffs/20261215/inventory-only/staged_matches\",\n   \"ask\": \"FOR_SKY.md, Ask 6\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819 (SkyYellowlegs's worker)\"\n  },\n  \"staged_sha256\": \"2f78ca371f0b469618fe88142ea6e01e5f5c23afc33bb913a2036a3ded87d6a8\",\n  \"parser_notes\": [],\n  \"found_in_catalog_after_all\": true,\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"8 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0010L, 0105L, 0205L, 0110L, 0210L, 0215L)\"\n  ]\n }\n}\n",
+   "after_sha256": "c131c107dfa89c3233b46356ffe668c012f821149a0ecb913ba52209fdee908c",
+   "sha256": "385e323ada040b5f3886aa0d0f83486c494da038bfe69fb3df41218a3a8a80ee"
+  },
+  {
+   "control_number": "04308",
+   "group": "added",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "batch": "hand_filed_20261215_matches",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "human-development-family.html",
+   "page_sha256": "1e575057c891664e37bf86293e47ecf76c9834179557181e6034be071e0ec7ca",
+   "codes": [
+    {
+     "bare": "0010L",
+     "code": "HDEV 0010L",
+     "subject": "HDEV",
+     "with": "HDEV 0010",
+     "block": 1,
+     "course_list": 3,
+     "printed": "HDEV 0010 / & 0010L | Practicum Experience in Early Childhood Education / and Practicum Experience in Early Childhood Education Lab"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/04308.json",
+   "before_extracted_run": "20261215",
+   "before_sha256": "dd1708aa296c397c655dd1038c3fe382fa17a6b37d7ed296d64897d38ed16d78",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"04308\",\n \"shape\": \"degree\",\n \"title\": \"Early Childhood Education\",\n \"award\": \"A.S. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/human-development-family/\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-15; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 10,\n   \"codes\": [\n    \"0010L\",\n    \"HDEV10\",\n    \"HDEV2\",\n    \"HDEV25\",\n    \"HDEV27\",\n    \"HDEV3\",\n    \"HDEV4\",\n    \"HDEV5\",\n    \"HDEV7\",\n    \"HDEV9\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    24.0,\n    25.5\n   ],\n   \"stated\": [\n    24.0,\n    25.5\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     24.0,\n     25.5\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     34.5,\n     36.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Early Childhood Education - AA or AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 24,\n    \"max\": 25.5\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"HDEV 0002\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0003\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0004\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0005\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0007\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0009\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0025\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select one of the following options: 3-4.5\",\n    \"rule\": \"choose_courses\",\n    \"minimum\": 1,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 3,\n     \"max\": 4.5\n    },\n    \"courses\": [\n     {\n      \"code\": \"HDEV 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0010L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0027\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261215\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261215_matches\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/human-development-family/\",\n  \"retrieved\": \"2026-12-15 16:43 PT\",\n  \"match_confidence\": 90,\n  \"match_why\": \"Sierra prints this program under the heading \\\"AA or AS Degree\\\", so both the A.A. and the A.S. are printed; same title as COCI\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"6ce18e2\",\n   \"folder\": \"handoffs/20261215/inventory-only/staged_matches\",\n   \"ask\": \"FOR_SKY.md, Ask 6\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819 (SkyYellowlegs's worker)\"\n  },\n  \"staged_sha256\": \"decc42caa97c7f3045598c579ad8f918a7251107fe64dc32a44c0b1c61905d84\",\n  \"parser_notes\": [],\n  \"found_in_catalog_after_all\": true,\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"1 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0010L)\"\n  ]\n }\n}\n",
+   "after_sha256": "6273bfc17cfc6c67e9e7ff2e982359e055742623c31ff46223c7c6b49f93652f",
+   "sha256": "a31d06a3b6989d1bbd9fb68e88e0a14d265bb3fbcffa696f1dce83fcfb2cc719"
+  },
+  {
+   "control_number": "10839",
+   "group": "added",
+   "title": "Early Childhood Education",
+   "award": "A.A. Degree",
+   "batch": "hand_filed_20261215_matches",
+   "confidence": 85,
+   "public": true,
+   "flags": [
+    "no_state_course_list",
+    "course_added"
+   ],
+   "page": "human-development-family.html",
+   "page_sha256": "1e575057c891664e37bf86293e47ecf76c9834179557181e6034be071e0ec7ca",
+   "codes": [
+    {
+     "bare": "0010L",
+     "code": "HDEV 0010L",
+     "subject": "HDEV",
+     "with": "HDEV 0010",
+     "block": 1,
+     "course_list": 3,
+     "printed": "HDEV 0010 / & 0010L | Practicum Experience in Early Childhood Education / and Practicum Experience in Early Childhood Education Lab"
+    }
+   ],
+   "path": "kb/program_requirements_college/sierra/records/10839.json",
+   "before_extracted_run": "20261215",
+   "before_sha256": "57ccc94c3ba88986aac9cacb796b0e4bcfc903e63dd00f3f0405f9462f9bea0e",
+   "before_text": "{\n \"college\": \"Sierra College\",\n \"control_number\": \"10839\",\n \"shape\": \"degree\",\n \"title\": \"Early Childhood Education\",\n \"award\": \"A.A. Degree\",\n \"source_url\": \"https://catalog.sierracollege.edu/departments/human-development-family/\",\n \"record_shape\": 6,\n \"model\": \"none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-15; not an extraction run)\",\n \"error\": null,\n \"score\": {\n  \"measure\": \"units\",\n  \"coverage\": {\n   \"placed\": 0,\n   \"listed\": 0,\n   \"share\": null,\n   \"missing\": [],\n   \"unexplained\": [],\n   \"none_placed\": false,\n   \"no_list\": {\n    \"gap\": \"no_state_course_list\",\n    \"words\": \"The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them.\"\n   },\n   \"pass\": false\n  },\n  \"invented\": {\n   \"count\": 10,\n   \"codes\": [\n    \"0010L\",\n    \"HDEV10\",\n    \"HDEV2\",\n    \"HDEV25\",\n    \"HDEV27\",\n    \"HDEV3\",\n    \"HDEV4\",\n    \"HDEV5\",\n    \"HDEV7\",\n    \"HDEV9\"\n   ],\n   \"flagged\": [],\n   \"pass\": false\n  },\n  \"arithmetic\": {\n   \"pass\": true,\n   \"status\": \"equal\",\n   \"computed\": [\n    24.0,\n    25.5\n   ],\n   \"stated\": [\n    24.0,\n    25.5\n   ],\n   \"against\": \"program\",\n   \"why\": [],\n   \"degree\": {\n    \"pass\": true,\n    \"status\": \"equal\",\n    \"computed\": [\n     24.0,\n     25.5\n    ],\n    \"stated\": [\n     60.0,\n     60.0\n    ],\n    \"against\": \"degree\",\n    \"ge\": null,\n    \"why\": [],\n    \"minimum\": true,\n    \"fill\": [\n     34.5,\n     36.0\n    ]\n   }\n  },\n  \"repeated\": {\n   \"codes\": [],\n   \"pass\": true\n  },\n  \"outcomes\": {\n   \"program\": 0,\n   \"courses\": 0,\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"why\": [],\n   \"heading_printed\": false,\n   \"heading_without_outcomes\": false,\n   \"pass\": true\n  },\n  \"careers\": {\n   \"count\": 0,\n   \"not_verbatim\": [],\n   \"pass\": true\n  },\n  \"degree\": {\n   \"status\": \"read\"\n  },\n  \"pass\": false\n },\n \"record\": {\n  \"program\": {\n   \"section_heading\": \"Early Childhood Education - AA or AS Degree\",\n   \"measure\": \"units\",\n   \"total_units\": {\n    \"min\": 24,\n    \"max\": 25.5\n   },\n   \"open_elective_units\": null,\n   \"degree_elective_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"ge_pattern\": null,\n   \"degree_total\": {\n    \"min\": 60,\n    \"max\": 60\n   },\n   \"ge_units\": {\n    \"min\": null,\n    \"max\": null\n   },\n   \"electives_fill_degree\": false,\n   \"outcomes\": [],\n   \"careers\": [],\n   \"degree_total_minimum\": true\n  },\n  \"blocks\": [\n   {\n    \"name\": \"Required Courses\",\n    \"rule\": \"all\",\n    \"minimum\": null,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": null,\n     \"max\": null\n    },\n    \"courses\": [\n     {\n      \"code\": \"HDEV 0002\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0003\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0004\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0005\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0007\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0009\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0025\",\n      \"units\": 3,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"Select one of the following options: 3-4.5\",\n    \"rule\": \"choose_courses\",\n    \"minimum\": 1,\n    \"option_group\": null,\n    \"stated\": {\n     \"min\": 3,\n     \"max\": 4.5\n    },\n    \"courses\": [\n     {\n      \"code\": \"HDEV 0010\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [\n       {\n        \"code\": \"0010L\",\n        \"units\": null,\n        \"units_max\": null\n       }\n      ],\n      \"catalog_addition\": false\n     },\n     {\n      \"code\": \"HDEV 0027\",\n      \"units\": null,\n      \"units_max\": null,\n      \"alternatives\": [],\n      \"catalog_addition\": false\n     }\n    ]\n   }\n  ],\n  \"course_outcomes\": [],\n  \"missing_explained\": [],\n  \"notes\": []\n },\n \"extracted_run\": \"20261215\",\n \"catalog_year\": \"2026-2027\",\n \"hand_filed\": {\n  \"batch\": \"hand_filed_20261215_matches\",\n  \"confidence\": 85,\n  \"public\": false,\n  \"source_url\": \"https://catalog.sierracollege.edu/departments/human-development-family/\",\n  \"retrieved\": \"2026-12-15 16:43 PT\",\n  \"match_confidence\": 90,\n  \"match_why\": \"Sierra prints this program under the heading \\\"AA or AS Degree\\\", so both the A.A. and the A.S. are printed; same title as COCI\",\n  \"machine_bar\": 0,\n  \"flags\": [\n   \"no_state_course_list\",\n   \"course_added\",\n   \"course_code_without_subject\"\n  ],\n  \"parser_issues\": [],\n  \"handoff\": {\n   \"branch\": \"cobix/handoff-20261215-commons-cards\",\n   \"commit\": \"6ce18e2\",\n   \"folder\": \"handoffs/20261215/inventory-only/staged_matches\",\n   \"ask\": \"FOR_SKY.md, Ask 6\",\n   \"by\": \"COBIx's Programs bot (cobi-cto)\",\n   \"filed_by\": \"S819 (SkyYellowlegs's worker)\"\n  },\n  \"staged_sha256\": \"f59069532328056165592e5db4eb40650cb893fe796ceb1a505396d5511d6ffa\",\n  \"parser_notes\": [],\n  \"found_in_catalog_after_all\": true,\n  \"closed_list\": \"none: the state Program Course File lists no course for this program\",\n  \"filed_changes\": [\n   \"1 bare alternative codes written as objects\",\n   \"public false: a code with no subject (0010L)\"\n  ]\n }\n}\n",
+   "after_sha256": "d1dde62e398779fa3a0a83bf16111b420812005044496eab9b41c762893a627f",
+   "sha256": "caff4c369187045eaa95bcbc1d2fa1f71a3d4b81da1932e436d915252b7493fb"
+  }
+ ]
+}

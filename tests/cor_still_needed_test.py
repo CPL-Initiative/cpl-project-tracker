@@ -48,7 +48,7 @@ check("blocked rows carry the census access that put them there, and none has SL
       all(r.get("access") in COR.BLOCKED and not r["slo"] for r in by["blocked"]["colleges"]))
 check("A: SLOs on file and no registry link", all(r["slo"] and not r["link"] for r in by["on_file_no_link"]["colleges"]))
 # S761: "Nothing needed for SLOs now" is the scheduler's done test (gap 0, or the outline prints none), never a bare count.
-check("K: SLOs on every Active-program course with a link, or the outline prints none",
+check("K: SLOs on every course on a program active in COCI with a link, or the outline prints none",
       all((r["slo"] and r["link"] and r.get("gap") == 0) or str(r.get("note", "")).startswith("SLOs: the outline prints none.")
           for r in by["on_file"]["colleges"]), [r["college"] for r in by["on_file"]["colleges"]])
 check("L: SLOs on file with a link and a gap, the gap on the row",

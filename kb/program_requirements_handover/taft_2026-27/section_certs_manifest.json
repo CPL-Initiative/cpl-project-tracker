@@ -1,0 +1,123 @@
+[
+ {
+  "block": 2,
+  "control_number": "20602",
+  "coci_status": "Active",
+  "coci_title": "Administrative Services",
+  "catalog_award_heading": "Administrative Services: Certificate of Achievement",
+  "outcomes": 3,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/20602.json"
+ },
+ {
+  "block": 2,
+  "control_number": "30284",
+  "coci_status": "Active",
+  "coci_title": "Administrative Services II",
+  "catalog_award_heading": "Administrative Services II: Certificate of Achievement",
+  "outcomes": 3,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/30284.json"
+ },
+ {
+  "block": 18,
+  "control_number": "19514",
+  "coci_status": "Active",
+  "coci_title": "Early Care, Education & Family Studies",
+  "catalog_award_heading": "Early Care, Education, and Family Studies: Certificate of Achievement",
+  "outcomes": 5,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/19514.json"
+ },
+ {
+  "block": 18,
+  "control_number": "15509",
+  "coci_status": "Active",
+  "coci_title": "Early Intervention Assistant I",
+  "catalog_award_heading": "Early Intervention Assistant I: Certificate of Achievement",
+  "outcomes": 5,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/15509.json"
+ },
+ {
+  "block": 18,
+  "control_number": "15508",
+  "coci_status": "Active",
+  "coci_title": "Early Intervention Assistant II",
+  "catalog_award_heading": "Early Intervention Assistant II: Certificate of Achievement",
+  "outcomes": 5,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/15508.json"
+ },
+ {
+  "block": 18,
+  "control_number": "30282",
+  "coci_status": "Active",
+  "coci_title": "Associate Teacher in Early Care, Education, and Family Studies",
+  "catalog_award_heading": "Child Development Associate Teacher: Certificate of Achievement",
+  "outcomes": 5,
+  "confidence": 80,
+  "action": "section_level_outcomes_only_no_record_yet",
+  "file": "staged/taft/section_certificates/30282.json"
+ },
+ {
+  "block": 18,
+  "control_number": "30283",
+  "coci_status": "Active",
+  "coci_title": "Teacher in Early Care, Education, and Family Studies",
+  "catalog_award_heading": "Teacher: Certificate of Achievement",
+  "outcomes": 5,
+  "confidence": 80,
+  "action": "section_level_outcomes_only_no_record_yet",
+  "file": "staged/taft/section_certificates/30283.json"
+ },
+ {
+  "block": 18,
+  "control_number": "30281",
+  "coci_status": "Active",
+  "coci_title": "Master Teacher in Early Care Education & Family Studies",
+  "catalog_award_heading": "Master Teacher: Certificate of Achievement",
+  "outcomes": 5,
+  "confidence": 80,
+  "action": "section_level_outcomes_only_no_record_yet",
+  "file": "staged/taft/section_certificates/30281.json"
+ },
+ {
+  "block": 36,
+  "control_number": "18009",
+  "coci_status": "Active",
+  "coci_title": "Management",
+  "catalog_award_heading": "Management: Certificate of Achievement",
+  "outcomes": 3,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/18009.json"
+ },
+ {
+  "block": 51,
+  "control_number": "36461",
+  "coci_status": "Active",
+  "coci_title": "Structural Code Welding",
+  "catalog_award_heading": "Structural Code Welding: Certificate of Achievement",
+  "outcomes": 6,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/36461.json"
+ },
+ {
+  "block": 51,
+  "control_number": "36460",
+  "coci_status": "Active",
+  "coci_title": "Pipe Code Welding",
+  "catalog_award_heading": "Pipe Code Welding: Certificate of Achievement",
+  "outcomes": 6,
+  "confidence": 85,
+  "action": "section_level_add_outcomes_to_existing_record",
+  "file": "staged/taft/section_certificates/36460.json"
+ }
+]

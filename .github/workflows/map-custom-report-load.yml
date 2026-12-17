@@ -101,9 +101,12 @@ jobs:
           python3 tests/map_ace_catalog_cr_test.py
           python3 tests/map_key_sketch_one_pull_test.py
 
+      # A promoted run also writes the CR card's pair-match counts (Sam, 2026-12-16, D11) to the runner's temp
+      # folder: MAP's distinct (exhibit, wording) pairs against ACE's text, counts only, never a wording.
       - name: Load staging and promote
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          CR_PAIR_MATCH_OUT: ${{ runner.temp }}/cr_pair_match.json
         run: |
           MODE="${{ github.event.inputs.mode || 'apply' }}"
           echo "mode: $MODE"
@@ -119,3 +122,15 @@ jobs:
       - name: Remove the raw pull
         if: always()
         run: rm -f CustomReport_latest.json CustomReport_*.json
+
+      # The pair-match counts go to main through an artifact, since this job commits nothing: commons-data-main.yml
+      # downloads the newest one into kb/status/cr_pair_match.json. Apply mode only, after the raw pull is gone; the
+      # one file uploaded is the aggregate counts. A run that wrote none uploads nothing.
+      - name: Upload the CR pair-match counts
+        if: success() && (github.event.inputs.mode || 'apply') == 'apply'
+        uses: actions/upload-artifact@v7
+        with:
+          name: cr-pair-match
+          path: ${{ runner.temp }}/cr_pair_match.json
+          if-no-files-found: warn
+          retention-days: 5

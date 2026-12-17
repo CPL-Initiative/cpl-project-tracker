@@ -194,9 +194,9 @@ check("(4) records by status: Active 4, passing 2 (equal and unstated), with PLO
       (ah["records"]["active"], ah["records"]["active_passing"], ah["records"]["active_with_plos"],
        ah["records"]["teachout_passing"], ah["records"]["approved"], ah["records"]["approved_passing"]) == (4, 2, 2, 1, 1, 0), ah["records"])
 check("(4) every record and the person-confirmed ones are counts", (ah["records"]["total"], ah["records"]["checked"]) == (6, 1))
-check("(4) courses on Active programs are distinct codes (ACCT 101 on two programs, ACCT-102 spelled with a hyphen)",
+check("(4) courses on programs active in COCI are distinct codes (ACCT 101 on two programs, ACCT-102 spelled with a hyphen)",
       ah["program_courses"] == {"rows": 5, "active_courses": 3, "key_collisions": 0}, ah["program_courses"])
-check("(4) SLO courses: 3 read, 2 on Active programs; objectives 1; another kind is not counted; the newest load per kind",
+check("(4) SLO courses: 3 read, 2 on programs active in COCI; objectives 1; another kind is not counted; the newest load per kind",
       (ah["outcomes"]["slo_courses"], ah["outcomes"]["slo_courses_on_active"], ah["outcomes"]["objective_courses"],
        ah["outcomes"]["slo_loaded_at"], ah["outcomes"]["objective_loaded_at"]) == (3, 2, 1, "2026-11-03T00:00:00Z", "2026-11-04T00:00:00Z"),
       ah["outcomes"])
@@ -325,7 +325,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("(5b) ⭐ a one-chunk read (20 colleges) keeps the previous block",
           chunk["colleges"] == normal["colleges"] and chunk["last_attempt"]["error_class"] == "short read", chunk["last_attempt"])
     thin = take(full_block(active_each=120), normal)
-    check("(5b) every college but fewer Active programs than the band allows (a part-loaded table) keeps the previous block",
+    check("(5b) every college but fewer programs active in COCI than the band allows (a part-loaded table) keeps the previous block",
           thin["colleges"] == normal["colleges"] and thin["last_attempt"]["counts"]["active"] == 120 * len(UNIVERSE))
     near = take(full_block(active_each=160, at="2026-11-15T06:00:00Z"), normal)
     check("(5b) a read within the band of the previous one (-6%) is taken", near["state"] == "read" and near["read_at"] == "2026-11-15T06:00:00Z")

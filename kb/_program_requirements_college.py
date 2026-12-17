@@ -6516,6 +6516,37 @@ def site_award_only(line: str, rx: re.Pattern) -> bool:
     return set(re.findall(r"[a-z]+", rest.lower())) <= SITE_AWARD_REST | {"certificate", "achievement"}
 
 
+# Fresno City heads a renamed program with both names: "Child Development - Formerly Associate Teacher, Certificate of
+# Achievement - Major #5618", and the state lists some under the new name (13639 Child Development) and some under
+# the old (21216 Networking/Computer Technician, headed "Network Security/Computer Technician - Formerly
+# Networking/Computer Technician, ..."). Rule A read the old name as another program's words and refused all five
+# pins (capture 50018948582; read 50026277167 priced none: "no text in the capture"). The heading is read twice more,
+# once under each name with the rest of the line (the award) kept; rule A still decides each reading.
+FORMERLY_HEAD = re.compile(r"^(?P<new>.+?)\s*(?:[-–]\s*|\(\s*)formerly\s+(?P<old>[^,()]+?)\s*\)?(?P<rest>,.*|)$", re.I)
+
+
+def formerly_heads(head: str) -> list[str]:
+    """The two readings of a heading that prints a program's new name and its old one after "Formerly": the new
+    name with the rest of the line, then the old name with it. Empty when the heading prints no such clause."""
+    m = FORMERLY_HEAD.match((head or "").strip())
+    if not m or not m.group("new").strip() or not m.group("old").strip():
+        return []
+    return [m.group("new").strip() + m.group("rest"), m.group("old").strip() + m.group("rest")]
+
+
+def site_heading_formerly(pg: dict, program: dict) -> str | None:
+    """The "Formerly" reading of the page's heading that names the program by rule A (RC.heading_line), or None:
+    where the heading prints no such clause, or neither name is the program's with its award. site_pinned() hands
+    it to rule A on the page (RC.PIN_FORMERLY), so the page is read under the name its heading test passed (S832)."""
+    h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
+    title0 = "" if AC_PROGRAM.search(pg.get("url") or "") else site_title_head(pg)
+    for h in ((h1 or "").strip(), title0):
+        for v in formerly_heads(h) if h else []:
+            if RC.heading_line([v], program.get("title"), program.get("award")) >= 0:
+                return v
+    return None
+
+
 def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     """(whether the page's own heading prints the program's title with its award, the heading tested). The heading
     is the page's h1 as the capture holds it, which drop_banner_h1() blanks where the catalog prints one banner on
@@ -6536,7 +6567,8 @@ def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
         # had handed it). The page's heading is its h1 alone; a blank h1 names nothing.
         title0 = ""
     heads = [x for x in ((h1 or "").strip(), title0) if x]
-    named = any(RC.heading_line([x], program.get("title"), program.get("award")) >= 0 for x in heads)
+    named = any(RC.heading_line([x], program.get("title"), program.get("award")) >= 0
+                for x in heads + [v for h in heads for v in formerly_heads(h)])
     if not named:
         # A heading that prints the title alone, its award on the line under it (S721).
         for x in heads:
@@ -6763,6 +6795,10 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
             prog["title"] = as_printed
         if award_printed:
             prog["award"] = award_printed
+        if not title_only:
+            formerly = site_heading_formerly(pg, prog)
+            if formerly:
+                prog[RC.PIN_FORMERLY] = formerly
         cands = candidates(prog, [pg], programs, {})
         if not cands and (pin or {}).get("round"):
             # A catalog-check round's pin whose heading names the program binds at low coverage where the only loss
@@ -7085,6 +7121,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                   % (college, len(programs), report["with_closed_list"], len(urls), delay / 1000), flush=True)
         # A page's own program pages beneath it are read too (child_pages()), once each.
         queue, seen, i = list(urls), set(urls), 0
+        unanswered: list[dict] = []
         # A bot check on an index page stops the read before its first program page (S683). A Coursedog
         # catalog keeps its own account of challenges (cd_challenged_programs, S646).
         if platform != "coursedog":
@@ -7096,6 +7133,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
             if platform != "coursedog" and site_challenge(report, got, reader):
                 break
             if got.get("access") != "ok":
+                unanswered.append(unanswered_page(u, got))
                 continue
             if platform not in ("curriqunet", "elumen", "acalog"):
                 for kid in child_pages(child_base(got.get("final_url") or u, platform), got.get("links"), start, scope):
@@ -7111,6 +7149,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
         report["pages_read"] = len(pages)
         report["pages_listed"], report["pages_answered"], report["listing_failed"] = \
             pages_account(report, platform, len(queue))
+        report.update(unanswered_account(unanswered))
         if platform not in ("curriqunet", "elumen", "acalog"):
             report["child_pages"] = len(queue) - len(urls)
         report["banner_h1"] = drop_banner_h1(pages)
@@ -7285,6 +7324,38 @@ def failed_calls(errors: list | None) -> int:
             continue
         n += 1
     return n
+
+
+UNANSWERED_KEPT = 100   # addresses a capture files; the count and the tally by status cover every one
+
+
+def unanswered_page(url: str, got: dict) -> dict:
+    """One listed page that did not answer, as the capture files it: its address, what the reader made
+    of it (access) and what the server returned (status), with the reader's error when it gave one.
+    College of San Mateo's free captures of Dec 13 and Dec 17 (run 50018928959) each answered 241 of 277
+    pages and named none of the 36, so a dead link and a slow page read alike and three programs with
+    text waited behind pages nobody could name (hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830)."""
+    got = got or {}
+    row = {"url": url, "access": got.get("access") or "no_answer", "status": got.get("status")}
+    final = got.get("final_url")
+    if final and final != url:
+        row["final_url"] = final
+    if got.get("error"):
+        row["error"] = str(got["error"]).splitlines()[0][:200]
+    return row
+
+
+def unanswered_account(rows: list[dict]) -> dict:
+    """The capture's account of its unanswered pages: how many, a tally by access and status that covers
+    every one, and the first UNANSWERED_KEPT addresses. Nothing here changes pages_listed or
+    pages_answered; a capture that answered every page files the count 0 and two empty values."""
+    by: dict[str, int] = {}
+    for r in rows:
+        key = "%s %s" % (r.get("access"), r.get("status") if r.get("status") is not None else "no status")
+        by[key] = by.get(key, 0) + 1
+    return {"pages_unanswered": len(rows),
+            "pages_unanswered_by_status": dict(sorted(by.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "pages_unanswered_list": rows[:UNANSWERED_KEPT]}
 
 
 def pages_account(report: dict, platform: str | None, queue_len: int) -> tuple[int, int, int]:
@@ -9717,10 +9788,32 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
                        # 0-100 confidence and whether the display shows it, so one filter finds the batch.
                        **({"hand_filed": {k: rec["hand_filed"].get(k) for k in ("batch", "confidence", "public")}}
                           if isinstance(rec.get("hand_filed"), dict) else {}),
+                       # Program outcomes added from a handed-over catalog (kb/_taft_plo_handover_s819.py, S819): the
+                       # batch, its bare flag, the 0-100 confidence and which rule attached the block, so one filter
+                       # on checks->'plo_handover'->>'batch' finds the batch after any later load or reread.
+                       **({"plo_handover": {k: rec["plo_handover"].get(k)
+                                            for k in ("batch", "flag", "confidence", "application")}}
+                          if isinstance(rec.get("plo_handover"), dict) else {}),
                        # One 0-100 bar and its public flags (kb/_program_confidence_bar.py names both fields).
                        **B.checks_fields(bar)},
             "extracted_run": run})
     return rows, skipped
+
+
+def before_plo_handover(college: str, row: dict) -> dict:
+    """A load row as it stood before a hand-over added program outcomes to its record (S819): checks less
+    plo_handover, and the outcomes the record file says it held before (plo_handover.before). A receipt written
+    before the hand-over compares against this, the way one written before the bar uses without_bar. A row with no
+    hand-over comes back as it is."""
+    if "plo_handover" not in (row.get("checks") or {}):
+        return row
+    path = os.path.join(COLLEGE_DIR, slug_of(college), "records", "%s.json" % row["control_number"])
+    with open(path, encoding="utf-8") as fh:
+        before = (json.load(fh)["plo_handover"].get("before") or {}).get("outcomes") or []
+    out = json.loads(json.dumps(row))
+    out["checks"].pop("plo_handover")
+    out["record"]["program"]["outcomes"] = before
+    return out
 
 
 def receipt_path(college: str, run_id: str) -> str:

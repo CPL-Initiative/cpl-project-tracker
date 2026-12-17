@@ -117,8 +117,8 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
 const COMMONS_DOC = { schema: 1, rows: [{ key: "requirements", title: "Common Programs",
   pair: [{ n: 13553, of: 20282, words: "complete at 114 colleges", open: "#program-requirements/list" },
     { n: 32, of: 20282, words: "confirmed by a person, 28 of them complete", open: "#program-requirements/list", error: null }],
-  issues: [{ n: 3380, words: "active programs whose record fails a check", open: "#program-requirements/list/fail" },
-    { n: 3349, words: "active programs with no record yet", open: "#program-requirements/list/unread" }] }] };
+  issues: [{ n: 3380, words: "programs active in COCI whose record fails a check", open: "#program-requirements/list/fail" },
+    { n: 3349, words: "programs active in COCI with no record yet", open: "#program-requirements/list/unread" }] }] };
 function full(r) {
   return Object.assign(r, { _light: false, checked: true, checked_by: "ashley@rccd.edu", checked_at: "2026-10-20T17:00:00Z", measure: "units",
     total_min: 18, total_max: 18, catalog_year: "2026-2027", source_url: "https://example.edu/welding",

@@ -101,6 +101,9 @@ OUTDIR = os.path.join(HERE, "unclassified_fold", date.today().isoformat())
 
 CLASSIFIED_BY = "curator (CER unclassified-triage)"
 
+sys.path.insert(0, HERE)
+import exhibit_ai_checked  # noqa: E402
+
 
 def load(path):
     with open(path, encoding="utf-8") as f:
@@ -112,6 +115,13 @@ def _machine_unreviewed(entry):
     only kind a curator assignment may supersede. Human-reviewed entries and
     prior curator folds always CONFLICT instead."""
     return not (entry.get("reviewed_by") or "") and entry.get("classified_by") != CLASSIFIED_BY
+
+
+def _draft_against(entry, reviewer):
+    """A classification this assignment may supersede: an unreviewed machine draft, or, against a person's save, a
+    title carrying only the nightly AI-checked stamp (ruling D13: human override)."""
+    person = bool((reviewer or "").strip()) and not (reviewer or "").strip().lower().endswith("@bot")
+    return _machine_unreviewed(entry) or (person and exhibit_ai_checked.is_ai_checked(entry))
 
 
 def _spellings_of(raw, ut):
@@ -161,11 +171,11 @@ def classify(assignments, ut, now=None, retired=frozenset()):
             clean.append(rec)
         elif not disagreeing:
             skip.append({**rec, "why": "already classified to the same target"})
-        elif all(_machine_unreviewed(ut[s]) for s in disagreeing):
+        elif all(_draft_against(ut[s], rec["reviewed_by"]) for s in disagreeing):
             supersede.append({**rec, "spellings": spellings, "disagreeing": disagreeing,
                               "displaced": sorted({ut[s].get("unified_title") or "" for s in disagreeing})})
         else:
-            held = [(s, ut[s]) for s in disagreeing if not _machine_unreviewed(ut[s])]
+            held = [(s, ut[s]) for s in disagreeing if not _draft_against(ut[s], rec["reviewed_by"])]
             newest = max(_entry_ts(e) for _, e in held)
             sup = now((a.get("supersedes") or "").strip())
             # Only a person revises a person's title: a machine row naming `supersedes` never brings a title back

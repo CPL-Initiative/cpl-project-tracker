@@ -170,14 +170,19 @@ def shape(rows, statewide_read=True, slugs=None):
             if bad:
                 unreadable.append({"key": cid, "why": "%s is not text" % " and ".join(bad)})
                 continue
-            decisions.append({
+            rec = {
                 "key": cid, "college": k[0], "code": k[1], "band": k[2],
                 "local_title": (v.get("local_title") or "").strip() or None,
                 "common_code": (v.get("common_code") or "").strip().upper() or None,
                 "not_a_subject": True if v.get("not_a_subject") else None,
                 "title_generated": True if v.get("title_generated") else None,
                 "who": safe_who(v.get("decided_by") or r.get("reviewer_label")),
-                "at": str(v.get("decided_at") or r.get("reviewed_at") or "")[:20] or None})
+                "at": str(v.get("decided_at") or r.get("reviewed_at") or "")[:20] or None}
+            # A save that names its own code's row only (kb/subject_decisions.py, carry): written only when set, so
+            # the file's other rows keep their bytes.
+            if v.get("carry") is False:
+                rec["carry"] = False
+            decisions.append(rec)
         elif field == sd.STATEWIDE_FIELD and cid.startswith(sd.STATEWIDE_PREFIX):
             disc = r.get("value")
             disc = disc.strip() if isinstance(disc, str) else None

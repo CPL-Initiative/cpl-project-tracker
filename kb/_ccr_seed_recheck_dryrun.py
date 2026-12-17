@@ -32,7 +32,7 @@ verdict from both. SLOs reach thirteen colleges so far and join when the nightly
 Curated cards are left out (reviewed_at, a curation-overlay discipline or merge_into). Course CIP, the exit from TOP
 (fall 2026), is not filled yet. Read-only: nothing in the catalog changes, and lifting a card's score is Sam's call.
 
-Writes kb/ccr_seed_recheck_dryrun/{plan.json, report.md}; `--discipline NAME` adds that discipline's worklist.
+Writes kb/ccr_seed_recheck_dryrun/{plan.json, report.md, verdicts.json} (`--verdicts`: verdicts.json alone); `--discipline NAME` adds that discipline's worklist.
 
 `--doubt` also writes kb/ccr_doubt.json, the Courses List's *Discipline in doubt* job (Sam, 2026-11-09: "make a built
 in way for me to rule on them so our procedures can be adjusted to handle similar edge cases"): the active discipline's
@@ -120,6 +120,53 @@ def combine(top_kind, desc_kind):
             (desc_kind.startswith("desc_differs") and top_kind == "top_differs"):
         return "for_a_curator"
     return "unsettled"
+
+
+LOW_SOURCES = ("title_keyword", "description", "top_code", "top_division", "pile_mint")
+
+
+def verdicts(courses, memberships, topmap, cur, model, desc):
+    """Every uncurated card the check can judge, with its verdict: the seed cards and the cards a machine stamped with
+    a heuristic source. kb/_row_audit.py reads the confirmed ones as ai-checked. No card is left out of the file."""
+    import _ccr_desc_signal as S
+    out = {}
+    for cid, rec in courses.items():
+        if cid.startswith("_") or not isinstance(rec, dict) or not rec.get("discipline"):
+            continue
+        c = cur.get(cid) or {}
+        src = rec.get("discipline_source")
+        if c.get("discipline") or c.get("merge_into") or (src and src not in LOW_SOURCES):
+            continue
+        disc = rec["discipline"]
+        members = memberships.get(cid) or []
+        votes = Counter(topmap[t] for t in (top_code(m) for m in members) if t in topmap)
+        if not votes:
+            tk = "no_top"
+        else:
+            best = votes.most_common()
+            tk = "top_agrees" if [d for d, n in best if n == best[0][1]] == [disc] else "top_differs"
+        toks = S.tokens(S.record_text(cid, rec, memberships, desc or {}))
+        r = model.rank(toks) if len(toks) >= 5 else []
+        dk = "no_desc" if not r else ("desc_agrees" if r[0][0] == disc else "desc_differs") + "_" + S.margin_band(r)
+        out[cid] = {"discipline": disc, "source": src, "top": tk, "desc": dk, "verdict": combine(tk, dk)}
+    return out
+
+
+VERDICTS = "verdicts.json"
+
+
+def write_verdicts(courses, memberships, topmap, cur, model, desc):
+    """kb/ccr_seed_recheck_dryrun/verdicts.json: the per-card receipt kb/_row_audit.py reads (ruling, Dec 15, 2026:
+    scores reflect the curation already done). It carries no time stamp, so an unmoved tree rewrites it byte for byte.
+    The daily build keeps and commits it; only plan.json and report.md are put back there."""
+    ver = verdicts(courses, memberships, topmap, cur, model, desc)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, VERDICTS), "w", encoding="utf-8") as f:
+        json.dump({"_about": "Per-card seed_recheck verdicts (kb/_ccr_seed_recheck_dryrun.py). A confirmed verdict is a "
+                             "machine check under the seed_recheck procedure, never a person's ruling.",
+                   "counts": dict(Counter(v["verdict"] for v in ver.values())), "cards": ver}, f, indent=0, sort_keys=True)
+        f.write("\n")
+    return ver
 
 
 def doubt_cards(discipline, rows):
@@ -237,6 +284,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--discipline", help="also write this discipline's worklist")
     ap.add_argument("--doubt", action="store_true", help="also write kb/ccr_doubt.json for the active discipline")
+    ap.add_argument("--verdicts", action="store_true",
+                    help="write kb/ccr_seed_recheck_dryrun/verdicts.json alone: no plan, report or doubt list")
     ap.add_argument("--no-fill-members", action="store_true",
                     help="read only kb/coci_minted_memberships.json (the reading before the membership fix)")
     args = ap.parse_args()
@@ -261,6 +310,10 @@ def main():
     train = S.trusted(courses, singles, cur, mem, desc)
     evaluation = S.evaluate(train)
     model = S.Model([(d, t) for _c, d, t, _b in train])
+    if args.verdicts:
+        ver = write_verdicts(courses, mem, topmap, cur, model, desc)
+        print("seed re-check verdicts:", dict(Counter(v["verdict"] for v in ver.values())))
+        return 0
     out = classify(courses, mem, topmap, cur, model, desc)
     kinds = ("top_agrees", "top_differs", "no_top")
     by = {d: {k: len(v.get(k, [])) for k in kinds} for d, v in out.items()}
@@ -288,6 +341,7 @@ def main():
     with open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8") as f:
         json.dump(plan, f, indent=1, sort_keys=True)
         f.write("\n")
+    write_verdicts(courses, mem, topmap, cur, model, desc)
     lines = ["# The Common Course Reference's seed disciplines, re-checked against TOP (dry run)", "",
              "Generated by `kb/_ccr_seed_recheck_dryrun.py`. Read-only. TOP corroborates only: a card it agrees with "
              "has two signals; a card it differs on is a curator's.", "",

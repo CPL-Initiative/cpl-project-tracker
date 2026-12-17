@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to the role of an entry level paramedic. Assessment: Written exams, verbal reports",
+    "Demonstrate technical proficiency in all skills necessary to fulfill the role of the entry level paramedic. Assessment: Skill competency demonstrations, successful completion of field internship",
+    "Demonstrate personal behaviors consistent with professional and employer expectations for the entry level paramedic. Assessment: Effective assessment tool, successful completion of field internship"
+   ],
    "careers": [
     "Paramedics"
    ]
@@ -172,5 +176,57 @@
    "No program learning outcomes are printed in the provided text."
   ]
  },
- "extracted_run": "39100858309"
+ "extracted_run": "39100858309",
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "add_outcomes_to_existing_record",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Paramedic: Certification of Achievement",
+   "award_heading_in_catalog": "Paramedic: Certificate of Achievement",
+   "heading": "Program Learning Outcomes",
+   "block_number": 43,
+   "docx_paragraph_index": 9234,
+   "text_file_line": 4185,
+   "block_lead_in": "1. Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to the role of an entry level paramedic. Assessment: Written exams, verbal reports"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to the role of an entry level paramedic. Assessment: Written exams, verbal reports",
+    "text_file_lines": [
+     4186
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate technical proficiency in all skills necessary to fulfill the role of the entry level paramedic. Assessment: Skill competency demonstrations, successful completion of field internship",
+    "text_file_lines": [
+     4187
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate personal behaviors consistent with professional and employer expectations for the entry level paramedic. Assessment: Effective assessment tool, successful completion of field internship",
+    "text_file_lines": [
+     4188
+    ]
+   }
+  ]
+ }
 }

@@ -526,8 +526,11 @@
     // that section. Each photo keeps the hero's rounded right corners on its own clip.
     "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
     "#lib-teamhero .lib-slide.on{opacity:1;}",
-    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
+    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
     "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
+    // A story framed in the manager with Show the whole photo (S822): the photo whole, over a soft blurred copy of itself.
+    "#lib-teamhero .lib-slide.fit img{position:relative;object-fit:contain;}",
+    "#lib-teamhero .lib-slide.fit img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8);}",
     "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
     "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
     "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
@@ -540,7 +543,7 @@
     "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
     "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
     // A story's college logo below the headline (2026-12-15), the rule library/story_hero.js holds for the public heroes.
-    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:clamp(28px,1.5rem + .4vw,32px);width:auto;max-width:min(16rem,100%);" +
+    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:auto;width:auto;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);" +
       "object-fit:contain;margin-top:4px;padding:var(--lib-logo-pad);border-radius:4px;background:var(--lib-logo-plate);}",
     // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
     "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
@@ -551,7 +554,7 @@
       "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
       "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
       "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}#lib-teamhero .lib-sig .sh-logo{justify-self:start;}" +
-      "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
+      "#lib-teamhero .lib-slide img{object-position:var(--dx,50%) var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));transform-origin:var(--po,var(--do,50% 50%));}}",
     "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
   ];
   function ensureCss() {
@@ -6907,16 +6910,31 @@
       heroShow(hero.i + 1);
     }, HERO_MS);
   }
+  // A story's framing, as library/story_hero.js framing() holds it for the public heroes: the frame a person set in the
+  // My CPL Stories manager rides on the entry (frame: x, y, py, z, fit; S822) and wins over HERO_FRAME; "fit" shows the
+  // whole photo over a soft blurred copy of itself. An entry without one is framed by HERO_FRAME, as before.
+  function heroNum(v, d, lo, hi) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
+  function heroFraming(p) {
+    var e = p && p.frame;
+    if (e && typeof e === "object") {
+      var x = heroNum(e.x, 50, 0, 100), y = heroNum(e.y, 35, 0, 100), py = heroNum(e.py, y, 0, 100), z = heroNum(e.z, 100, 100, 300) / 100;
+      return { cls: e.fit ? " fit" : "", back: !!e.fit,
+        vars: ["--dx:" + x + "%", "--dy:" + y + "%", "--py:" + py + "%", "--ds:" + z, "--ps:" + z, "--do:" + x + "% " + y + "%", "--po:" + x + "% " + py + "%"] };
+    }
+    var f = HERO_FRAME[p.k] || {}, v = [];
+    if (f.dy) v.push("--dy:" + f.dy);
+    if (f.py) v.push("--py:" + f.py);
+    if (f.ds) v.push("--ds:" + f.ds);
+    if (f.ps) v.push("--ps:" + f.ps);
+    if (f.d0) v.push("--do:" + f.d0);
+    return { cls: (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : ""), back: false, vars: v };
+  }
   function heroSlides() {
     return hero.stories.map(function (p, n) {
-      var f = HERO_FRAME[p.k] || {}, vars = [];
-      if (f.dy) vars.push("--dy:" + f.dy);
-      if (f.py) vars.push("--py:" + f.py);
-      if (f.ds) vars.push("--ds:" + f.ds);
-      if (f.ps) vars.push("--ps:" + f.ps);
-      if (f.d0) vars.push("--do:" + f.d0);
-      return '<div class="lib-slide' + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + (n === hero.i ? " on" : "") + '"' +
-        (vars.length ? ' style="' + vars.join(";") + '"' : "") + '><img src="' + esc(STORY_DIR + p.photo) + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
+      var fr = heroFraming(p), vars = fr.vars, src = esc(STORY_DIR + p.photo);
+      return '<div class="lib-slide' + fr.cls + (n === hero.i ? " on" : "") + '"' +
+        (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy">' : "") +
+        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
     }).join("");
   }
   function heroFill() {
@@ -8185,12 +8203,27 @@
     // A plain arrival (#library, or a view with no piece in it) opens no sidebar and no draft for any row (Sam,
     // 2026-12-15: "the sidebar does not open for a particular row when the page is first loaded").
     if (!state.arrivePiece) { closeBar(); state.guide = false; }
-    return load();
+    var loaded = load();
+    Promise.resolve(loaded).then(takeHandoff, function () {});
+    return loaded;
+  }
+  // A report handed over by another tab (the College Activity report, S825): read once and cleared, never stored. The
+  // file goes into Start a New Document as a document to draft from, the same road a dropped file takes, and the person
+  // presses Start; nothing is written until they do.
+  function takeHandoff() {
+    var h = window.CPL_LIBRARY_HANDOFF;
+    if (!h || !h.file || !document.getElementById(ROOT_ID)) return;
+    window.CPL_LIBRARY_HANDOFF = null;
+    state.boxOpen = true;
+    takeFile(h.file);
+    if (h.note) say(h.note);
+    render();
   }
 
   window.CPL_LIBRARY = {
     _nextCheckRun: nextCheckRun,
     activate: activate,
+    takeHandoff: takeHandoff,
     render: render,
     load: load,
     _state: state,
@@ -8227,6 +8260,6 @@
     _editText: { mark: markEditable, take: takeEdits, clean: cleanWords, page: editedPage, script: editScript, state: function () { return state.editText; }, onMessage: onEditMessage },
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
-    _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, css: HERO_CSS, caption: storyCaption, parse: parseStories }, _tipFor: tipFor
+    _hero: { show: heroShow, stop: heroStop, state: hero, slides: heroSlides, framing: heroFraming, frame: HERO_FRAME, css: HERO_CSS, caption: storyCaption, parse: parseStories }, _tipFor: tipFor
   };
 })();
