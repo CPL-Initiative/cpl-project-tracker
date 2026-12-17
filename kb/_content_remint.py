@@ -88,6 +88,9 @@ if HERE not in sys.path:
 
 OUT_ROOT = os.path.join("kb", "content_remint_out")
 EVIDENCE = os.path.join("kb", "status", "remint_evidence.json")
+# The approved splits (Sam, 2026-12-17, the ARCH M1107 three-way split): the ruling's words, written once. The build
+# copies each entry onto its group in every output; nothing types it into an output by hand (COBIx on #4893).
+APPROVED_SPLITS = os.path.join(OUT_ROOT, "approved_splits.json")
 HANDOFF_IDS = os.path.join(OUT_ROOT, "handoff_batch1_ids.json")
 SESSION = "S819"
 SPEC = "COBIx, handoffs/20261215/remint/FOR_SKY.md on cobix/handoff-20261215-remint (commit d1d61c3)"
@@ -564,15 +567,46 @@ def load_rulings(root, ac):
     return out
 
 
+def _map_date(path):
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", path)
+    return m.group(1) if m else ""
+
+
 def era_guard(ac, compare_date):
-    """The compare's keys are current-era ids as of its date. A map registered after that date would have to be
-    applied before they meet the live set; none may be skipped in silence (Rule 7, ruling 8)."""
-    last = ac.ALIAS_MAPS[-1]
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", last)
-    if m and compare_date and m.group(1) > compare_date:
-        raise SystemExit("ERA FAIL: %s is newer than the compare of %s; resolve the compare's ids through "
-                         "kb/alias_chain.py before reading it" % (last, compare_date))
-    return last
+    """The compare's keys are current-era ids as of its date. Every map registered after that date is pending for
+    them and is applied before they meet the live set (resolve_compare); none is skipped in silence (Rule 7, ruling
+    8). The pending maps must be a chronological suffix of the chain, or the compare's era is unknowable.
+    Returns (last map, pending map paths)."""
+    chain = list(ac.ALIAS_MAPS)
+    if not compare_date:
+        return chain[-1], []
+    pending = [p for p in chain if _map_date(p) > compare_date]
+    if pending and chain[len(chain) - len(pending):] != pending:
+        raise SystemExit("ERA FAIL: the maps newer than the compare of %s are not a suffix of kb/alias_chain.py's "
+                         "chain: %s" % (compare_date, pending))
+    return chain[-1], pending
+
+
+def resolve_compare(ac, compare, pending):
+    """Re-key the compare's `mids` (and each merge_with mid) through the maps newer than the compare, with
+    kb/alias_chain.py's one resolver. Two ids landing on one is a stop, never a silent overwrite.
+    Returns the moves as [(old, new)]."""
+    if not pending:
+        return []
+    maps = ac.load_maps(pending)
+    mids, moves, out = compare.get("mids") or {}, [], {}
+    for k, rec in mids.items():
+        new = ac.resolve_id(k, maps)
+        if new in out:
+            raise SystemExit("ERA FAIL: %s and another compare id both resolve to %s" % (k, new))
+        if new != k:
+            moves.append((k, new))
+        for mw in (rec.get("merge_with") or []) if isinstance(rec, dict) else []:
+            if isinstance(mw, dict) and mw.get("mid"):
+                mw["mid"] = ac.resolve_id(mw["mid"], maps)
+        out[new] = rec
+    compare["mids"] = out
+    return moves
 
 
 # ── The build ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -592,7 +626,8 @@ def load_ctx(root=ROOT, reads="stacked"):
     c.compare_path, c.compare = mmr.newest_compare(root)
     if not c.compare:
         raise SystemExit("no kb/status/mid_outcomes_compare_<date>.json(.gz) to read")
-    c.era = era_guard(ac, c.compare.get("date"))
+    c.era, pending = era_guard(ac, c.compare.get("date"))
+    c.compare_moves = resolve_compare(ac, c.compare, pending)
     c.members, c.members_at = cmp.load_members(root)
     raw = cmp.load_js(os.path.join(root, "unified_courses_members.js"))
     c.raw_codes = {mid: [r.get("n") or "" for r in rows] for mid, rows in (raw.get("members") or {}).items()}
@@ -920,6 +955,10 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
         rows.append(row)
     if any(r["action"] == "C" for r in rows):
         rehearse_ids(c, rows)
+    approved = (_read_json(c.root, APPROVED_SPLITS.replace(os.sep, "/")) or {}).get("splits") or {}
+    for r in rows:
+        if r["mid"] in approved:
+            r["approved_split"] = {k: v for k, v in approved[r["mid"]].items() if k != "report_md"}
     unread_by = Counter(x for r in rows for x in r.pop("_unread_colleges"))
     by_action = Counter(r["action"] for r in rows)
     handoff = _read_json(c.root, HANDOFF_IDS.replace(os.sep, "/")) or {}
@@ -938,10 +977,12 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
         "_about": ("The content remint, batch 1: a DRY RUN (kb/_content_remint.py, %s; %s). Nothing is applied: no "
                    "M-ID, alias map, forwarding row, catalog record or table is written, and a rehearsal id is "
                    "reserved nowhere. Each group carries its evidence block; a receipt's files index the files "
-                   "table. No person is named: by_role holds a role word." % (SESSION, SPEC)),
+                   "table. No person is named: by_role holds a role word." % (SESSION, SPEC))
+                  + approved_about(rows),
         "date": date, "dry_run": True, "applied": False, "batch": 1,
         "inputs": {"members_generated_at": c.members_at, "compare": c.compare_path, "compare_date": c.compare.get("date"),
-                   "alias_chain_through": c.era, "districts_from": c.crosswalk,
+                   "alias_chain_through": c.era, "compare_ids_resolved": [list(m) for m in getattr(c, "compare_moves", [])],
+                   "districts_from": c.crosswalk,
                    "reads": {"mode": c.reads, "hosts": len(c.hosts), "rows": c.rows_n,
                              "courses_with_outline_text": len(c.sims.space.vec)}},
         "settings": {"credit_weight_ai": credit_weight_ai, "weights": dict(WEIGHTS), "content_sources": list(PRIMARY),
@@ -989,7 +1030,8 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
                             "state": r["state"], "pin_drift": r["pin_drift"], "evidence": r["evidence"],
                             "apply_rule_pass": r["apply_rule_pass"],
                             "parts": [{"label": p["label"], "title": p["title"], "keeps_id": p["keeps_id"],
-                                       "courses": len(p["members"]), "evidence": p["evidence"]} for p in r["parts"]]}
+                                       "courses": len(p["members"]), "evidence": p["evidence"]} for p in r["parts"]],
+                            **with_approved(r)}
                  for r in rows},
     }
     rehearsal = {"_about": "The split of every C row, rehearsed in memory. A rehearsal id is reserved nowhere and no "
@@ -1009,9 +1051,25 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
              "date": date, "dry_run": True, "rows": len(held),
              "groups": [[{"mid": r["mid"], "title": r["title"], "action": r["action"], "reach": r["reach"],
                           "eligible": r["evidence"]["counts"]["eligible"], "confidence": r["confidence"],
-                          "why": r["compare"]["why"]} for r in held[i:i + REVIEW_GROUP]]
+                          "why": r["compare"]["why"], **with_approved(r)} for r in held[i:i + REVIEW_GROUP]]
                         for i in range(0, len(held), REVIEW_GROUP)]}
-    return plan, ev_doc, rehearsal, queue, render(plan), split_queue(rows, date)
+    return plan, ev_doc, rehearsal, queue, render(plan, approved), split_queue(rows, date)
+
+
+def with_approved(r):
+    """{"approved_split": ...} for a group the committed approved_splits.json names, else {}."""
+    return {"approved_split": r["approved_split"]} if r.get("approved_split") else {}
+
+
+def approved_about(rows):
+    """The plan's sentence on the approved splits, built from the rows that carry one."""
+    ids = [r["mid"] for r in rows if r.get("approved_split")]
+    if not ids:
+        return ""
+    return (" The approved split%s of %s %s recorded on that group's approved_split (from %s) and written to the "
+            "identity files; the compare's outline parts stay its evidence."
+            % ("" if len(ids) == 1 else "s", ", ".join(ids), "is" if len(ids) == 1 else "are",
+               APPROVED_SPLITS.replace(os.sep, "/")))
 
 
 def split_counts(rows):
@@ -1053,7 +1111,8 @@ def split_queue(rows, date):
                        "conditions_held": r["evidence"]["split_rule"]["conditions_held"],
                        "reason": r["evidence"]["split_rule"]["reason"],
                        "parts": [{"label": p["label"], "title": p["title"], "courses": len(p["members"]),
-                                  "outline_districts": p["evidence"]["counts"]["outline_districts"]} for p in r["parts"]]}
+                                  "outline_districts": p["evidence"]["counts"]["outline_districts"]} for p in r["parts"]],
+                       **with_approved(r)}
                       for r in chunk]})
     return {"_about": "The splits the rule of %s sends to review, %d at a time, for the Commons review queue. A DRY RUN: "
                       "nothing is queued anywhere, no page reads this file yet, and no card can be saved. Order: most "
@@ -1065,7 +1124,7 @@ def split_queue(rows, date):
             "batches": batches}
 
 
-def render(plan):
+def render(plan, approved=None):
     c, b, o = plan["counts"], plan["batch_rule"], plan["outlines"]
     rows = list(plan["groups"].values())
     L = ["# Content remint, batch 1: dry run of %s" % plan["date"], "",
@@ -1147,6 +1206,10 @@ def render(plan):
         L.append("")
     if not any(r["action"] == "C" for r in rows):
         L.append("None in this batch.")
+    # Each approved split's section, as approved_splits.json writes it, for the groups in this plan.
+    for mid in sorted((approved or {})):
+        if mid in plan["groups"] and (approved[mid] or {}).get("report_md"):
+            L += ["", approved[mid]["report_md"].rstrip("\n"), ""]
     return "\n".join(L).rstrip("\n") + "\n"
 
 

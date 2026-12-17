@@ -19,31 +19,31 @@
   "words": "A split goes through without review only when every part has outline text from 2 or more districts, a second source (description or title/code) splits the same way, and the confidence is 85 or higher. Every other split, including any backed only by program outcomes, goes to the Commons review queue 6 at a time."
  },
  "counts": {
-  "splits": 306,
-  "parts": 1061,
+  "splits": 302,
+  "parts": 1046,
   "automatic": 0,
-  "review": 306,
+  "review": 302,
   "review_batches": 51,
   "by_action": {
    "B": {
     "automatic": 0,
-    "review": 39
+    "review": 41
    },
    "C": {
     "automatic": 0,
-    "review": 49
+    "review": 47
    },
    "D": {
     "automatic": 0,
-    "review": 218
+    "review": 214
    }
   },
   "review_missing": {
-   "outline_text_2_districts": 298,
-   "second_source_agrees": 250,
-   "confidence_85": 306
+   "outline_text_2_districts": 294,
+   "second_source_agrees": 247,
+   "confidence_85": 302
   },
-  "review_program_outcomes_only": 8,
+  "review_program_outcomes_only": 7,
   "miss_only_confidence": 3
  },
  "automatic": [],
@@ -52,7 +52,7 @@
    "kind": "remint-split",
    "batch": 1,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -281,7 +281,7 @@
    "kind": "remint-split",
    "batch": 2,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -373,7 +373,7 @@
        "label": "part 1",
        "title": "Elementary Japanese I",
        "courses": 42,
-       "outline_districts": 15
+       "outline_districts": 16
       },
       {
        "label": "part 2",
@@ -527,7 +527,7 @@
    "kind": "remint-split",
    "batch": 3,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -738,7 +738,7 @@
    "kind": "remint-split",
    "batch": 4,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -833,7 +833,7 @@
     {
      "id": "WELD M1061",
      "title": "Shielded Metal Arc Welding (Stick Electrode)",
-     "action": "C",
+     "action": "B",
      "reach": 1,
      "eligible": 10,
      "confidence": null,
@@ -956,7 +956,7 @@
    "kind": "remint-split",
    "batch": 5,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -1192,7 +1192,7 @@
    "kind": "remint-split",
    "batch": 6,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -1426,7 +1426,7 @@
    "kind": "remint-split",
    "batch": 7,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -1631,7 +1631,7 @@
    "kind": "remint-split",
    "batch": 8,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -1883,7 +1883,7 @@
    "kind": "remint-split",
    "batch": 9,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -2125,7 +2125,7 @@
    "kind": "remint-split",
    "batch": 10,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -2194,53 +2194,6 @@
      ]
     },
     {
-     "id": "PSYC M1099",
-     "title": "Psychology of Personality: Personal, Social, Cultural Differences",
-     "action": "D",
-     "reach": 0,
-     "eligible": 27,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "4 of 5 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored",
-      "no source sets the parts apart"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Theories of Personality",
-       "courses": 23,
-       "outline_districts": 12
-      },
-      {
-       "label": "part 2",
-       "title": "Psychology of Personality: Personal, Social, Cultural Differences",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Introduction to Theories of Personality",
-       "courses": 1,
-       "outline_districts": 0
-      },
-      {
-       "label": "part 4",
-       "title": "Psychology Of Personality",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 5",
-       "title": "Theories of Personality",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
      "id": "BUSI M1368",
      "title": "Introduction to Management",
      "action": "D",
@@ -2258,7 +2211,7 @@
        "label": "part 1",
        "title": "Introduction to Management",
        "courses": 21,
-       "outline_districts": 11
+       "outline_districts": 12
       },
       {
        "label": "part 2",
@@ -2287,46 +2240,6 @@
       {
        "label": "part 6",
        "title": "Introduction To Management",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
-     "id": "ECON M1026",
-     "title": "Global Issues in the Political Economy",
-     "action": "D",
-     "reach": 0,
-     "eligible": 26,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "3 of 4 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "International Political Economy",
-       "courses": 21,
-       "outline_districts": 8
-      },
-      {
-       "label": "part 2",
-       "title": "Introduction to Political Economy",
-       "courses": 3,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Women in the Global Economy",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 4",
-       "title": "Women in the Economy",
        "courses": 1,
        "outline_districts": 1
       }
@@ -2365,19 +2278,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 11,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "ASTR M1004",
      "title": "Descriptive Introduction to Astronomy",
@@ -2457,7 +2358,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 11,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "ENGL M1263",
      "title": "Literature and Film",
@@ -2623,19 +2536,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 12,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "BUSI M1098",
      "title": "Advertising",
@@ -2697,7 +2598,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 12,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "DENT M1083",
      "title": "Beginning Radiology for Dental Assisting",
@@ -2833,19 +2746,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 13,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "COMP M1036",
      "title": "C++ and Object-Oriented Programming",
@@ -2880,6 +2781,64 @@
       }
      ]
     },
+    {
+     "id": "CRIM M1150",
+     "title": "Interviewing and Counseling",
+     "action": "D",
+     "reach": 0,
+     "eligible": 23,
+     "confidence": null,
+     "conditions_held": [],
+     "reason": [
+      "4 of 5 parts hold outline text from fewer than 2 districts",
+      "neither the descriptions nor the titles and course numbers split the same way",
+      "the confidence is not scored"
+     ],
+     "parts": [
+      {
+       "label": "part 1",
+       "title": "Correctional Interviewing and Counseling",
+       "courses": 19,
+       "outline_districts": 8
+      },
+      {
+       "label": "part 2",
+       "title": "Counseling and Case Management in Correctional Facilities",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 3",
+       "title": "Correctional Counseling",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 4",
+       "title": "Correctional Interviewing and Counseling",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 5",
+       "title": "Correctional Interviewing And Counseling",
+       "courses": 1,
+       "outline_districts": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 13,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "FREN M1003",
      "title": "Intermediate French 1",
@@ -2961,6 +2920,88 @@
       {
        "label": "part 3",
        "title": "Javascript Programming",
+       "courses": 1,
+       "outline_districts": 1
+      }
+     ]
+    },
+    {
+     "id": "JAPN M1018",
+     "title": "Elementary Japanese 2",
+     "action": "D",
+     "reach": 0,
+     "eligible": 23,
+     "confidence": null,
+     "conditions_held": [],
+     "reason": [
+      "10 of 11 parts hold outline text from fewer than 2 districts",
+      "neither the descriptions nor the titles and course numbers split the same way",
+      "the confidence is not scored"
+     ],
+     "parts": [
+      {
+       "label": "part 1",
+       "title": "Elementary Japanese II",
+       "courses": 13,
+       "outline_districts": 2
+      },
+      {
+       "label": "part 2",
+       "title": "Elementary Japanese II",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 3",
+       "title": "Elementary Japanese II",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 4",
+       "title": "Elementary Japanese Ii",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 5",
+       "title": "Elementary Japanese Ii",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 6",
+       "title": "Elementary Japanese II",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 7",
+       "title": "Elementary Japanese II",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 8",
+       "title": "Elementary Japanese II",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 9",
+       "title": "Elementary Japanese II",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 10",
+       "title": "Elementary Japanese 2",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 11",
+       "title": "Elementary Japanese 2",
        "courses": 1,
        "outline_districts": 1
       }
@@ -3062,7 +3103,7 @@
    "kind": "remint-split",
    "batch": 14,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -3114,7 +3155,7 @@
        "label": "part 1",
        "title": "Astronomy Laboratory",
        "courses": 17,
-       "outline_districts": 6
+       "outline_districts": 7
       },
       {
        "label": "part 2",
@@ -3290,7 +3331,7 @@
    "kind": "remint-split",
    "batch": 15,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -3371,40 +3412,6 @@
       {
        "label": "part 5",
        "title": "Intermediate French II",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
-     "id": "PHIL M1029",
-     "title": "Religions of the Middle East & the West",
-     "action": "D",
-     "reach": 0,
-     "eligible": 20,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "2 of 3 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Comparative Religions",
-       "courses": 18,
-       "outline_districts": 6
-      },
-      {
-       "label": "part 2",
-       "title": "Comparative Survey of World Religions",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Comparative World Religions",
        "courses": 1,
        "outline_districts": 1
       }
@@ -3560,19 +3567,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 16,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "DENT M1079",
      "title": "Dental Materials",
@@ -3612,7 +3607,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 16,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "ITAL M1020",
      "title": "Elementary Italian 1",
@@ -3789,19 +3796,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 17,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "HIST M1112",
      "title": "History of Asia from Pre-History to Early Modern",
@@ -3830,7 +3825,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 17,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "ITAL M1022",
      "title": "Elementary Italian 2",
@@ -4031,28 +4038,82 @@
       }
      ],
      "approved_split": {
-      "at": "2026-12-17",
       "by_role": "project lead",
+      "at": "2026-12-17",
+      "scope": "grouping",
+      "title": "Materials of Construction",
       "primary_discipline": "Architecture",
-      "into": [
-       "ARCH M1107 (9 Architecture courses)",
-       "CNST M1107 (5 Construction Technology courses; seven merge_into pointers still name it)",
-       "CARP M1107 (1 apprenticeship course, new)"
+      "why": "Three-way split so Skyview keeps ARCH M1107, CNST M1107 and CARP M1107 on the Architecture island. The dry-run compare's 7 outline parts stay in this file as evidence; they are not the approved membership.",
+      "parts": [
+       {
+        "mid": "ARCH M1107",
+        "keeps_id": true,
+        "colleges": 9,
+        "cross_listed_disciplines": "Construction Technology, Carpentry",
+        "controls": [
+         "CCC000241668",
+         "CCC000303372",
+         "CCC000631905",
+         "CCC000174650",
+         "CCC000618729",
+         "CCC000608443",
+         "CCC000271943",
+         "CCC000043836",
+         "CCC000352173"
+        ]
+       },
+       {
+        "mid": "CNST M1107",
+        "merge_into_still_points_here": [
+         "CNST M10BQ",
+         "CNST M10BV",
+         "CNST M10BW",
+         "CNST M10DQ",
+         "CNST M10GX",
+         "CNST M10GZ",
+         "CNST M10HA"
+        ],
+        "note": "Seven merge_into pointers still name this id.",
+        "colleges": 5,
+        "cross_listed_disciplines": "Construction Technology",
+        "controls": [
+         "CCC000340758",
+         "CCC000295376",
+         "CCC000165768",
+         "CCC000519569",
+         "CCC000290754"
+        ]
+       },
+       {
+        "mid": "CARP M1107",
+        "new": true,
+        "colleges": 1,
+        "cross_listed_disciplines": "Carpentry",
+        "controls": [
+         "CCC000646806"
+        ],
+        "course": "American River College CARPT 224"
+       }
+      ],
+      "top_code_mixed": {
+       "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships.",
+       "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
+       "CARP M1107": "false: 0952.10 only."
+      },
+      "outside_the_minted_membership": [
+       {
+        "college": "MiraCosta College",
+        "control": "CCC000346895",
+        "course": "DESN 105"
+       },
+       {
+        "college": "Los Angeles Trade Technical College",
+        "control": "CCC000027703",
+        "course": "CRPNTRY 117"
+       }
       ]
      }
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 18,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "CNST M1065",
      "title": "Construction Field Practice: Exterior and Interior Finish",
@@ -4080,7 +4141,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 18,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "COMM M1060",
      "title": "Introduction to Organizational Communication",
@@ -4293,19 +4366,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 19,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "NRSR M1133",
      "title": "Medical Surgical Nursing 2",
@@ -4351,7 +4412,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 19,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "PARA M1037",
      "title": "Introduction to Civil Procedure and Litigation Practice",
@@ -4398,7 +4471,7 @@
        "label": "part 1",
        "title": "Introductory Physics",
        "courses": 10,
-       "outline_districts": 2
+       "outline_districts": 3
       },
       {
        "label": "part 2",
@@ -4539,19 +4612,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 20,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "BUSI M1405",
      "title": "Project Management",
@@ -4597,7 +4658,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 20,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "ENVR M1069",
      "title": "Ecology and Use of Fire in Forest Ecosystems",
@@ -4761,19 +4834,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 21,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "NRSR M1140",
      "title": "Medical-Surgical Nursing 3",
@@ -4819,7 +4880,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 21,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "PHIL M1058",
      "title": "Environmental Ethics",
@@ -5002,6 +5075,34 @@
        "outline_districts": 1
       }
      ]
+    },
+    {
+     "id": "CRIM M1135",
+     "title": "Control and Supervision in Corrections",
+     "action": "B",
+     "reach": 0,
+     "eligible": 15,
+     "confidence": null,
+     "conditions_held": [],
+     "reason": [
+      "1 of 2 parts hold outline text from fewer than 2 districts",
+      "neither the descriptions nor the titles and course numbers split the same way",
+      "the confidence is not scored"
+     ],
+     "parts": [
+      {
+       "label": "part 1",
+       "title": "Control and Supervision in Corrections",
+       "courses": 14,
+       "outline_districts": 4
+      },
+      {
+       "label": "part 2",
+       "title": "Control and Supervision in Corrections",
+       "courses": 1,
+       "outline_districts": 1
+      }
+     ]
     }
    ]
   },
@@ -5009,7 +5110,7 @@
    "kind": "remint-split",
    "batch": 22,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -5262,7 +5363,7 @@
    "kind": "remint-split",
    "batch": 23,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -5468,7 +5569,7 @@
    "kind": "remint-split",
    "batch": 24,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -5726,7 +5827,7 @@
    "kind": "remint-split",
    "batch": 25,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -5871,13 +5972,13 @@
      "action": "C",
      "reach": 0,
      "eligible": 14,
-     "confidence": 30.0,
+     "confidence": 30.1,
      "conditions_held": [
       "outline_text_2_districts",
       "second_source_agrees"
      ],
      "reason": [
-      "the confidence is 30.0, under 85"
+      "the confidence is 30.1, under 85"
      ],
      "parts": [
       {
@@ -5963,7 +6064,7 @@
    "kind": "remint-split",
    "batch": 26,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -6223,7 +6324,7 @@
    "kind": "remint-split",
    "batch": 27,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -6464,7 +6565,7 @@
    "kind": "remint-split",
    "batch": 28,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -6675,7 +6776,7 @@
    "kind": "remint-split",
    "batch": 29,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -6905,7 +7006,7 @@
    "kind": "remint-split",
    "batch": 30,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -6930,7 +7031,7 @@
        "label": "part 1",
        "title": "Introduction to Social and Political Philosophy",
        "courses": 10,
-       "outline_districts": 5
+       "outline_districts": 6
       },
       {
        "label": "part 2",
@@ -7158,7 +7259,7 @@
    "kind": "remint-split",
    "batch": 31,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -7389,7 +7490,7 @@
    "kind": "remint-split",
    "batch": 32,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -7535,6 +7636,34 @@
      ]
     },
     {
+     "id": "GERM M1022",
+     "title": "Intermediate German (Third Semester)",
+     "action": "D",
+     "reach": 0,
+     "eligible": 12,
+     "confidence": null,
+     "conditions_held": [],
+     "reason": [
+      "1 of 2 parts hold outline text from fewer than 2 districts",
+      "neither the descriptions nor the titles and course numbers split the same way",
+      "the confidence is not scored"
+     ],
+     "parts": [
+      {
+       "label": "part 1",
+       "title": "Intermediate German",
+       "courses": 11,
+       "outline_districts": 4
+      },
+      {
+       "label": "part 2",
+       "title": "Intermediate German",
+       "courses": 1,
+       "outline_districts": 1
+      }
+     ]
+    },
+    {
      "id": "ITAL M1026",
      "title": "Intermediate Italian 1",
      "action": "D",
@@ -7607,7 +7736,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 33,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "LEGL M1027",
      "title": "Law Office Management",
@@ -7635,19 +7776,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 33,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "MANU M1048",
      "title": "Rail Vehicle Pneumatic & Hydraulic Controls, HVAC & Car Body",
@@ -7861,7 +7990,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 34,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "ARCH M1035",
      "title": "Architectural Design 2",
@@ -7895,19 +8036,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 34,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "ARCH M1054",
      "title": "Architectural Rendering and Visual Communication",
@@ -8096,7 +8225,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 35,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "CDEV M1180",
      "title": "Care of Infants and Toddlers: Curriculum and Environments",
@@ -8125,19 +8266,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 35,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "COMP M1038",
      "title": "Programming in C++",
@@ -8290,7 +8419,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 36,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "FIRE M1219",
      "title": "Firefighter Academy",
@@ -8319,19 +8460,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 36,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "FREN M1014",
      "title": "Beginning French",
@@ -8379,52 +8508,6 @@
       {
        "label": "part 6",
        "title": "Beginning French I",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
-     "id": "HEIT M1005",
-     "title": "Introduction to Anatomy and Physiology for Allied Health",
-     "action": "D",
-     "reach": 0,
-     "eligible": 11,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "4 of 5 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Allied Health Communication",
-       "courses": 7,
-       "outline_districts": 2
-      },
-      {
-       "label": "part 2",
-       "title": "Supervision for the Allied Health Professional",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Pharmacology For Allied Health",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 4",
-       "title": "Communication for Allied Health Careers",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 5",
-       "title": "Introduction To Allied Health Programs",
        "courses": 1,
        "outline_districts": 1
       }
@@ -8591,7 +8674,7 @@
    "kind": "remint-split",
    "batch": 37,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -8827,7 +8910,7 @@
    "kind": "remint-split",
    "batch": 38,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -9028,7 +9111,7 @@
    "kind": "remint-split",
    "batch": 39,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -9213,6 +9296,47 @@
      ]
     },
     {
+     "id": "ENGL M1338",
+     "title": "Mexican American/Latinx Literature of the U.S.",
+     "action": "C",
+     "reach": 0,
+     "eligible": 10,
+     "confidence": null,
+     "conditions_held": [
+      "second_source_agrees"
+     ],
+     "reason": [
+      "1 of 2 parts hold outline text from fewer than 2 districts",
+      "the confidence is not scored"
+     ],
+     "parts": [
+      {
+       "label": "part 1",
+       "title": "Latinx Literature of the United States",
+       "courses": 9,
+       "outline_districts": 4
+      },
+      {
+       "label": "part 2",
+       "title": "Mexican American/Latinx Literature of the U.S.",
+       "courses": 1,
+       "outline_districts": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 40,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
+    {
      "id": "FDNT M1061",
      "title": "The Culture of Food",
      "action": "D",
@@ -9245,19 +9369,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 40,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "HUMA M1010",
      "title": "Western Humanities: Arts, Ideas, and Values",
@@ -9311,65 +9423,6 @@
       {
        "label": "part 7",
        "title": "Arts, Ideas and Values",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
-     "id": "INDT M1109",
-     "title": "Construction Blueprints, Specifications, Measurements, and Codes",
-     "action": "D",
-     "reach": 0,
-     "eligible": 10,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "7 of 7 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored",
-      "the split is backed only by program outcomes"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Construction Blueprints, Specifications, Measurements, and Codes",
-       "courses": 4,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 2",
-       "title": "Plans and Specifications",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Construction Contract Documents, Codes and Specifications",
-       "courses": 1,
-       "outline_districts": 0
-      },
-      {
-       "label": "part 4",
-       "title": "Construction Contract Documents",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 5",
-       "title": "Plans, Specifications, & Surveying",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 6",
-       "title": "Plans & Specifications, Codes & Standards",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 7",
-       "title": "Specifications & Codes",
        "courses": 1,
        "outline_districts": 1
       }
@@ -9513,7 +9566,7 @@
    "kind": "remint-split",
    "batch": 41,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -9737,7 +9790,7 @@
    "kind": "remint-split",
    "batch": 42,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -9995,7 +10048,7 @@
    "kind": "remint-split",
    "batch": 43,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -10262,7 +10315,7 @@
    "kind": "remint-split",
    "batch": 44,
    "n": 6,
-   "of": 306,
+   "of": 302,
    "title": "Review 6 proposed splits of a common course",
    "teaches": "Split or keep together; each answer decides one common course.",
    "stop": "The batch ends when its cards are decided.",
@@ -10384,35 +10437,6 @@
      ]
     },
     {
-     "id": "HORT M1043",
-     "title": "Principles of Environmental Horticulture",
-     "action": "C",
-     "reach": 0,
-     "eligible": 9,
-     "confidence": null,
-     "conditions_held": [
-      "second_source_agrees"
-     ],
-     "reason": [
-      "1 of 2 parts hold outline text from fewer than 2 districts",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Principles of Environmental Horticulture",
-       "courses": 8,
-       "outline_districts": 4
-      },
-      {
-       "label": "part 2",
-       "title": "Environmental Horticulture Winter Skills",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
      "id": "HVAC M1004",
      "title": "Advanced Building Automation Networks and Programming",
      "action": "D",
@@ -10430,7 +10454,7 @@
        "label": "part 1",
        "title": "Advanced Building Automation Networks and Programming",
        "courses": 6,
-       "outline_districts": 3
+       "outline_districts": 4
       },
       {
        "label": "part 2",
@@ -10445,19 +10469,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 45,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "ITIS M1578",
      "title": "Introduction to Web Development Coding HTML and CSS",
@@ -10476,7 +10488,7 @@
        "label": "part 1",
        "title": "HTML, CSS, and JavaScript Programming",
        "courses": 8,
-       "outline_districts": 6
+       "outline_districts": 7
       },
       {
        "label": "part 2",
@@ -10485,7 +10497,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 45,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "LEGL M1007",
      "title": "California and Federal Civil Procedure Legal Forms",
@@ -10675,19 +10699,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 46,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "WELD M1046",
      "title": "Intermediate Gas Tungsten Arc Welding (GTAW)",
@@ -10715,7 +10727,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 46,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "WELD M1050",
      "title": "Gas Tungsten Arc Welding (GTAW)",
@@ -10791,46 +10815,6 @@
       {
        "label": "part 6",
        "title": "Construction Materials and Methods",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
-     "id": "ARCH M1137",
-     "title": "Portfolio A",
-     "action": "D",
-     "reach": 0,
-     "eligible": 8,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "3 of 4 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Portfolio",
-       "courses": 5,
-       "outline_districts": 2
-      },
-      {
-       "label": "part 2",
-       "title": "Portfolio",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Portfolio",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 4",
-       "title": "Portfolio",
        "courses": 1,
        "outline_districts": 1
       }
@@ -10915,19 +10899,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 47,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "DENT M1052",
      "title": "Community Dental Health 1",
@@ -10984,7 +10956,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 47,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "ENVS M1083",
      "title": "Theory, Operation, and Maintenance of Industrial Pumps",
@@ -11110,19 +11094,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 48,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "HIST M1052",
      "title": "The African-American Experience in U.S. History Through the Civil War",
@@ -11177,40 +11149,6 @@
      ]
     },
     {
-     "id": "HVAC M1107",
-     "title": "Residential HVACR System Components",
-     "action": "D",
-     "reach": 0,
-     "eligible": 8,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "2 of 3 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Advanced HVACR Components",
-       "courses": 6,
-       "outline_districts": 4
-      },
-      {
-       "label": "part 2",
-       "title": "Rf 302 Hvacr Control Systems",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Advanced HVACR Systems",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
      "id": "INDT M1093",
      "title": "Plane Surveying 2",
      "action": "D",
@@ -11243,7 +11181,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 48,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "INTD M1020",
      "title": "Interior Design Studio 1",
@@ -11347,19 +11297,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 49,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "NRSR M1170",
      "title": "Medical-Surgical Nursing A",
@@ -11463,7 +11401,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 49,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "CRIM M1213",
      "title": "Introduction to Emergency Management",
@@ -11560,19 +11510,7 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 50,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
+    },
     {
      "id": "PARA M1033",
      "title": "Paralegal/Legal Assistant Professional Responsibility, Communications, and Ethics",
@@ -11686,7 +11624,19 @@
        "outline_districts": 1
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 50,
+   "n": 6,
+   "of": 302,
+   "title": "Review 6 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "AVIA M1038",
      "title": "Instrument Pilot/Instructor Ground School",
@@ -11783,47 +11733,6 @@
        "outline_districts": 1
       }
      ]
-    }
-   ]
-  },
-  {
-   "kind": "remint-split",
-   "batch": 51,
-   "n": 6,
-   "of": 306,
-   "title": "Review 6 proposed splits of a common course",
-   "teaches": "Split or keep together; each answer decides one common course.",
-   "stop": "The batch ends when its cards are decided.",
-   "at": "2026-12-16",
-   "cards": [
-    {
-     "id": "ENVR M1008",
-     "title": "Xeriscape: Water Conservation in the Landscape",
-     "action": "C",
-     "reach": 0,
-     "eligible": 6,
-     "confidence": null,
-     "conditions_held": [
-      "second_source_agrees"
-     ],
-     "reason": [
-      "1 of 2 parts hold outline text from fewer than 2 districts",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Sustainable Water Management & Conservation",
-       "courses": 5,
-       "outline_districts": 4
-      },
-      {
-       "label": "part 2",
-       "title": "Water Resources and Conservation",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
     },
     {
      "id": "ENVS M1036",
@@ -11848,6 +11757,40 @@
       {
        "label": "part 2",
        "title": "Water And Soil Conservation",
+       "courses": 1,
+       "outline_districts": 1
+      }
+     ]
+    },
+    {
+     "id": "HIST M1062",
+     "title": "A Survey of the History of Africa",
+     "action": "D",
+     "reach": 0,
+     "eligible": 6,
+     "confidence": null,
+     "conditions_held": [],
+     "reason": [
+      "2 of 3 parts hold outline text from fewer than 2 districts",
+      "neither the descriptions nor the titles and course numbers split the same way",
+      "the confidence is not scored"
+     ],
+     "parts": [
+      {
+       "label": "part 1",
+       "title": "History of Africa",
+       "courses": 4,
+       "outline_districts": 3
+      },
+      {
+       "label": "part 2",
+       "title": "History of Africa",
+       "courses": 1,
+       "outline_districts": 1
+      },
+      {
+       "label": "part 3",
+       "title": "History Of Africa",
        "courses": 1,
        "outline_districts": 1
       }
@@ -11881,7 +11824,19 @@
        "outline_districts": 2
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "kind": "remint-split",
+   "batch": 51,
+   "n": 2,
+   "of": 302,
+   "title": "Review 2 proposed splits of a common course",
+   "teaches": "Split or keep together; each answer decides one common course.",
+   "stop": "The batch ends when its cards are decided.",
+   "at": "2026-12-16",
+   "cards": [
     {
      "id": "MUSC M1081",
      "title": "Recording Arts 2",
@@ -11911,52 +11866,6 @@
       {
        "label": "part 3",
        "title": "Recording Arts 2",
-       "courses": 1,
-       "outline_districts": 1
-      }
-     ]
-    },
-    {
-     "id": "RSPT M1012",
-     "title": "Case Management in Pulmonary Emergency Medicine",
-     "action": "D",
-     "reach": 0,
-     "eligible": 6,
-     "confidence": null,
-     "conditions_held": [],
-     "reason": [
-      "5 of 5 parts hold outline text from fewer than 2 districts",
-      "neither the descriptions nor the titles and course numbers split the same way",
-      "the confidence is not scored"
-     ],
-     "parts": [
-      {
-       "label": "part 1",
-       "title": "Comprehensive Pulmonary Assessment",
-       "courses": 2,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 2",
-       "title": "Pulmonary Case Assessment",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 3",
-       "title": "Patient Assessment & Pulmonary Disease",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 4",
-       "title": "Pulmonary Assessment",
-       "courses": 1,
-       "outline_districts": 1
-      },
-      {
-       "label": "part 5",
-       "title": "Case Management in Pulmonary Emergency Medicine",
        "courses": 1,
        "outline_districts": 1
       }

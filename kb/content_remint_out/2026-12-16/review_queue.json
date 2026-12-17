@@ -2,7 +2,7 @@
  "_about": "B, D and E rows for a person, 6 at a time, most student reach first (the compare's exhibit reach), then most eligible courses.",
  "date": "2026-12-16",
  "dry_run": true,
- "rows": 291,
+ "rows": 289,
  "groups": [
   [
    {
@@ -11,7 +11,7 @@
     "action": "B",
     "reach": 5,
     "eligible": 33,
-    "confidence": 41.8,
+    "confidence": 41.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -20,7 +20,7 @@
     "action": "D",
     "reach": 3,
     "eligible": 30,
-    "confidence": 22.0,
+    "confidence": 22.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -47,7 +47,7 @@
     "action": "D",
     "reach": 2,
     "eligible": 17,
-    "confidence": 29.6,
+    "confidence": 29.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -94,7 +94,7 @@
     "action": "D",
     "reach": 1,
     "eligible": 44,
-    "confidence": 32.0,
+    "confidence": 31.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -123,7 +123,7 @@
     "action": "D",
     "reach": 1,
     "eligible": 29,
-    "confidence": 28.0,
+    "confidence": 28.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -150,7 +150,7 @@
     "action": "D",
     "reach": 1,
     "eligible": 20,
-    "confidence": 26.4,
+    "confidence": 26.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -179,7 +179,7 @@
     "action": "D",
     "reach": 1,
     "eligible": 17,
-    "confidence": 31.6,
+    "confidence": 31.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -219,6 +219,17 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
+    "mid": "WELD M1061",
+    "title": "Shielded Metal Arc Welding (Stick Electrode)",
+    "action": "B",
+    "reach": 1,
+    "eligible": 10,
+    "confidence": 33.5,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   }
+  ],
+  [
+   {
     "mid": "BIOL M1145",
     "title": "Introduction to Biotechnology",
     "action": "D",
@@ -226,9 +237,7 @@
     "eligible": 9,
     "confidence": 33.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1143",
     "title": "Bookkeeping",
@@ -273,7 +282,9 @@
     "eligible": 65,
     "confidence": 30.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "ETHS M1065",
     "title": "Introduction to African History",
@@ -282,9 +293,7 @@
     "eligible": 63,
     "confidence": 25.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "ANTH M1101",
     "title": "Magic, Witchcraft, and Religion",
@@ -318,7 +327,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 58,
-    "confidence": 29.1,
+    "confidence": 29.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -329,7 +338,9 @@
     "eligible": 55,
     "confidence": 28.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "BIOL M1126",
     "title": "Marine Biology (Non-Laboratory)",
@@ -338,16 +349,14 @@
     "eligible": 54,
     "confidence": 32.5,
     "why": "outcomes agree (mean 0.30)"
-   }
-  ],
-  [
+   },
    {
     "mid": "REAL M1012",
     "title": "Appraisal 2: Residential Real Estate Appraisal",
     "action": "B",
     "reach": 0,
     "eligible": 52,
-    "confidence": 34.1,
+    "confidence": 34.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -356,7 +365,7 @@
     "action": "E",
     "reach": 0,
     "eligible": 48,
-    "confidence": 30.7,
+    "confidence": 30.6,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
    },
    {
@@ -383,9 +392,11 @@
     "action": "B",
     "reach": 0,
     "eligible": 45,
-    "confidence": 35.6,
+    "confidence": 35.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "ENGL M1330",
     "title": "Introduction to Shakespeare (The Drama)",
@@ -394,9 +405,7 @@
     "eligible": 45,
     "confidence": 31.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "GEOL M1057",
     "title": "Introduction to Physical Oceanography",
@@ -421,7 +430,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 41,
-    "confidence": 26.2,
+    "confidence": 26.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -441,7 +450,9 @@
     "eligible": 39,
     "confidence": 23.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "BUSI M1163",
     "title": "English for Business",
@@ -450,9 +461,7 @@
     "eligible": 37,
     "confidence": 27.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "ENGL M1107",
     "title": "Introduction to the Bible as Literature",
@@ -486,7 +495,7 @@
     "action": "E",
     "reach": 0,
     "eligible": 34,
-    "confidence": 36.5,
+    "confidence": 35.4,
     "why": "outcomes agree (mean 0.34)"
    },
    {
@@ -497,7 +506,9 @@
     "eligible": 34,
     "confidence": 23.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "THTR M1016",
     "title": "Acting for the Camera",
@@ -506,9 +517,7 @@
     "eligible": 33,
     "confidence": 29.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "ANTH M1017",
     "title": "Native American Cultures of North America",
@@ -524,7 +533,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 31,
-    "confidence": 29.5,
+    "confidence": 29.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -542,7 +551,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 29,
-    "confidence": 23.8,
+    "confidence": 23.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -553,7 +562,9 @@
     "eligible": 29,
     "confidence": 30.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "ARAB M1005",
     "title": "Elementary Modern Standard Arabic 1",
@@ -562,16 +573,14 @@
     "eligible": 27,
     "confidence": 31.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "CRIM M1309",
     "title": "Report Writing for Public Safety Personnel",
     "action": "D",
     "reach": 0,
     "eligible": 27,
-    "confidence": 23.9,
+    "confidence": 23.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -584,30 +593,12 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
-    "mid": "PSYC M1099",
-    "title": "Psychology of Personality: Personal, Social, Cultural Differences",
-    "action": "D",
-    "reach": 0,
-    "eligible": 27,
-    "confidence": 28.5,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
-   {
     "mid": "BUSI M1368",
     "title": "Introduction to Management",
     "action": "D",
     "reach": 0,
     "eligible": 26,
-    "confidence": 27.1,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
-   {
-    "mid": "ECON M1026",
-    "title": "Global Issues in the Political Economy",
-    "action": "D",
-    "reach": 0,
-    "eligible": 26,
-    "confidence": 24.0,
+    "confidence": 27.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -618,9 +609,7 @@
     "eligible": 26,
     "confidence": 28.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "REAL M1043",
     "title": "Introduction to Property Management",
@@ -629,7 +618,9 @@
     "eligible": 26,
     "confidence": 32.9,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.25)"
-   },
+   }
+  ],
+  [
    {
     "mid": "ASTR M1004",
     "title": "Descriptive Introduction to Astronomy",
@@ -674,9 +665,7 @@
     "eligible": 25,
     "confidence": 23.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "SPAN M1067",
     "title": "Conversational Spanish",
@@ -685,7 +674,9 @@
     "eligible": 25,
     "confidence": 26.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "BUSI M1098",
     "title": "Advertising",
@@ -728,11 +719,9 @@
     "action": "D",
     "reach": 0,
     "eligible": 24,
-    "confidence": 29.0,
+    "confidence": 29.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1401",
     "title": "Principles of Management and Organization",
@@ -741,7 +730,9 @@
     "eligible": 23,
     "confidence": 21.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "COMP M1036",
     "title": "C++ and Object-Oriented Programming",
@@ -749,6 +740,15 @@
     "reach": 0,
     "eligible": 23,
     "confidence": 26.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1150",
+    "title": "Interviewing and Counseling",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 27.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -770,6 +770,15 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
+    "mid": "JAPN M1018",
+    "title": "Elementary Japanese 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 28.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
     "mid": "LEGL M1025",
     "title": "Immigration Law",
     "action": "D",
@@ -777,7 +786,9 @@
     "eligible": 23,
     "confidence": 31.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "LEGL M1032",
     "title": "Personal Injury and the Law of Torts",
@@ -786,9 +797,7 @@
     "eligible": 23,
     "confidence": 34.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1088",
     "title": "Accounting for QuickBooks for Certification",
@@ -804,7 +813,7 @@
     "action": "E",
     "reach": 0,
     "eligible": 22,
-    "confidence": 29.5,
+    "confidence": 29.7,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.25)"
    },
    {
@@ -831,9 +840,11 @@
     "action": "D",
     "reach": 0,
     "eligible": 21,
-    "confidence": 27.2,
+    "confidence": 27.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "ENGL M1196",
     "title": "Creative Writing Nonfiction (Adv)",
@@ -842,9 +853,7 @@
     "eligible": 21,
     "confidence": 28.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "NRSR M1057",
     "title": "Maternal Child Nursing A",
@@ -889,7 +898,9 @@
     "eligible": 20,
     "confidence": 25.3,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
-   },
+   }
+  ],
+  [
    {
     "mid": "FREN M1006",
     "title": "Intermediate French 2",
@@ -898,9 +909,7 @@
     "eligible": 20,
     "confidence": 29.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "FTVE M1069",
     "title": "Documentary Production Fundamentals 2",
@@ -918,15 +927,6 @@
     "eligible": 20,
     "confidence": 28.4,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
-   },
-   {
-    "mid": "PHIL M1029",
-    "title": "Religions of the Middle East & the West",
-    "action": "D",
-    "reach": 0,
-    "eligible": 20,
-    "confidence": 26.5,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
     "mid": "PHYS M1022",
@@ -981,7 +981,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 19,
-    "confidence": 22.1,
+    "confidence": 22.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -990,7 +990,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 19,
-    "confidence": 31.2,
+    "confidence": 31.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1008,7 +1008,7 @@
     "action": "B",
     "reach": 0,
     "eligible": 18,
-    "confidence": 25.0,
+    "confidence": 25.5,
     "why": "outcomes and the descriptions say the groups differ; the titles do not"
    }
   ],
@@ -1067,13 +1067,79 @@
     "confidence": 23.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
     "approved_split": {
-     "at": "2026-12-17",
      "by_role": "project lead",
+     "at": "2026-12-17",
+     "scope": "grouping",
+     "title": "Materials of Construction",
      "primary_discipline": "Architecture",
-     "into": [
-      "ARCH M1107 (9 Architecture courses)",
-      "CNST M1107 (5 Construction Technology courses; seven merge_into pointers still name it)",
-      "CARP M1107 (1 apprenticeship course, new)"
+     "why": "Three-way split so Skyview keeps ARCH M1107, CNST M1107 and CARP M1107 on the Architecture island. The dry-run compare's 7 outline parts stay in this file as evidence; they are not the approved membership.",
+     "parts": [
+      {
+       "mid": "ARCH M1107",
+       "keeps_id": true,
+       "colleges": 9,
+       "cross_listed_disciplines": "Construction Technology, Carpentry",
+       "controls": [
+        "CCC000241668",
+        "CCC000303372",
+        "CCC000631905",
+        "CCC000174650",
+        "CCC000618729",
+        "CCC000608443",
+        "CCC000271943",
+        "CCC000043836",
+        "CCC000352173"
+       ]
+      },
+      {
+       "mid": "CNST M1107",
+       "merge_into_still_points_here": [
+        "CNST M10BQ",
+        "CNST M10BV",
+        "CNST M10BW",
+        "CNST M10DQ",
+        "CNST M10GX",
+        "CNST M10GZ",
+        "CNST M10HA"
+       ],
+       "note": "Seven merge_into pointers still name this id.",
+       "colleges": 5,
+       "cross_listed_disciplines": "Construction Technology",
+       "controls": [
+        "CCC000340758",
+        "CCC000295376",
+        "CCC000165768",
+        "CCC000519569",
+        "CCC000290754"
+       ]
+      },
+      {
+       "mid": "CARP M1107",
+       "new": true,
+       "colleges": 1,
+       "cross_listed_disciplines": "Carpentry",
+       "controls": [
+        "CCC000646806"
+       ],
+       "course": "American River College CARPT 224"
+      }
+     ],
+     "top_code_mixed": {
+      "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships.",
+      "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
+      "CARP M1107": "false: 0952.10 only."
+     },
+     "outside_the_minted_membership": [
+      {
+       "college": "MiraCosta College",
+       "control": "CCC000346895",
+       "course": "DESN 105"
+      },
+      {
+       "college": "Los Angeles Trade Technical College",
+       "control": "CCC000027703",
+       "course": "CRPNTRY 117"
+      }
      ]
     }
    }
@@ -1121,7 +1187,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 17,
-    "confidence": 26.3,
+    "confidence": 26.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1130,7 +1196,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 17,
-    "confidence": 26.6,
+    "confidence": 26.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    }
   ],
@@ -1150,7 +1216,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 17,
-    "confidence": 27.6,
+    "confidence": 27.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1186,7 +1252,7 @@
     "action": "E",
     "reach": 0,
     "eligible": 16,
-    "confidence": 23.9,
+    "confidence": 23.8,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
    }
   ],
@@ -1253,7 +1319,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 16,
-    "confidence": 27.6,
+    "confidence": 27.4,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1262,7 +1328,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 16,
-    "confidence": 25.4,
+    "confidence": 24.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1313,6 +1379,15 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
+    "mid": "CRIM M1135",
+    "title": "Control and Supervision in Corrections",
+    "action": "B",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 31.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
     "mid": "ELCT M1012",
     "title": "Analog Circuits and Semiconductor Devices",
     "action": "D",
@@ -1345,20 +1420,20 @@
     "action": "D",
     "reach": 0,
     "eligible": 15,
-    "confidence": 24.5,
+    "confidence": 24.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "HIST M1026",
     "title": "History of African Civilizations Since 1800",
     "action": "D",
     "reach": 0,
     "eligible": 15,
-    "confidence": 25.2,
+    "confidence": 25.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "MULT M1012",
     "title": "Introduction to 3D Computer Animation: Character Motion",
@@ -1401,9 +1476,11 @@
     "action": "E",
     "reach": 0,
     "eligible": 14,
-    "confidence": 28.1,
+    "confidence": 28.0,
     "why": "outcomes agree (mean 0.31)"
-   },
+   }
+  ],
+  [
    {
     "mid": "BUSI M1186",
     "title": "Introduction to International Business",
@@ -1412,16 +1489,14 @@
     "eligible": 14,
     "confidence": 25.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1367",
     "title": "Contemporary Issues in Global Trade & Logistics",
     "action": "D",
     "reach": 0,
     "eligible": 14,
-    "confidence": 23.5,
+    "confidence": 23.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1459,7 +1534,9 @@
     "eligible": 14,
     "confidence": 16.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "DENT M1043",
     "title": "Clinical Experience 2",
@@ -1468,9 +1545,7 @@
     "eligible": 14,
     "confidence": 16.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "ECON M1021",
     "title": "Introduction to Economics",
@@ -1515,7 +1590,9 @@
     "eligible": 14,
     "confidence": 34.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "HORT M1033",
     "title": "Irrigation Systems Design and Management",
@@ -1524,16 +1601,14 @@
     "eligible": 14,
     "confidence": 26.2,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.30)"
-   }
-  ],
-  [
+   },
    {
     "mid": "JAPN M1023",
     "title": "Intermediate Japanese 2",
     "action": "D",
     "reach": 0,
     "eligible": 14,
-    "confidence": 29.1,
+    "confidence": 29.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1569,9 +1644,11 @@
     "action": "D",
     "reach": 0,
     "eligible": 13,
-    "confidence": 29.1,
+    "confidence": 29.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "BIOL M1223",
     "title": "Human Heredity, Evolution, and Society",
@@ -1580,9 +1657,7 @@
     "eligible": 13,
     "confidence": 28.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1384",
     "title": "Leadership in Action: Organizational Learning",
@@ -1616,7 +1691,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 13,
-    "confidence": 32.5,
+    "confidence": 32.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1627,7 +1702,9 @@
     "eligible": 13,
     "confidence": 22.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "ETHS M1187",
     "title": "Peace, Nonviolence and Conflict Resolution",
@@ -1636,16 +1713,14 @@
     "eligible": 13,
     "confidence": 17.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "HIST M1077",
     "title": "Asian American History",
     "action": "D",
     "reach": 0,
     "eligible": 13,
-    "confidence": 28.9,
+    "confidence": 28.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1681,27 +1756,27 @@
     "action": "D",
     "reach": 0,
     "eligible": 13,
-    "confidence": 27.9,
+    "confidence": 28.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "JAPN M1021",
     "title": "Intermediate Japanese 1",
     "action": "D",
     "reach": 0,
     "eligible": 13,
-    "confidence": 26.9,
+    "confidence": 27.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "MGMT M1017",
     "title": "Elements of Supervision",
     "action": "D",
     "reach": 0,
     "eligible": 13,
-    "confidence": 28.1,
+    "confidence": 28.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1728,7 +1803,7 @@
     "action": "E",
     "reach": 0,
     "eligible": 13,
-    "confidence": 27.3,
+    "confidence": 27.0,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
    },
    {
@@ -1739,7 +1814,9 @@
     "eligible": 13,
     "confidence": 32.2,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
-   },
+   }
+  ],
+  [
    {
     "mid": "PHIL M1019",
     "title": "Asian Philosophy",
@@ -1748,9 +1825,7 @@
     "eligible": 13,
     "confidence": 27.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "PHYS M1054",
     "title": "Introduction to Physics",
@@ -1766,7 +1841,7 @@
     "action": "E",
     "reach": 0,
     "eligible": 13,
-    "confidence": 25.2,
+    "confidence": 25.1,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.24)"
    },
    {
@@ -1795,7 +1870,9 @@
     "eligible": 12,
     "confidence": 31.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "BUSI M1296",
     "title": "Essentials of Import/Export Procedures",
@@ -1804,9 +1881,7 @@
     "eligible": 12,
     "confidence": 18.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1415",
     "title": "Introduction to Transportation Management",
@@ -1831,7 +1906,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 12,
-    "confidence": 25.5,
+    "confidence": 25.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -1851,7 +1926,9 @@
     "eligible": 12,
     "confidence": 20.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "ENGL M1357",
     "title": "Mythology",
@@ -1860,9 +1937,7 @@
     "eligible": 12,
     "confidence": 25.1,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
-   }
-  ],
-  [
+   },
    {
     "mid": "ETHS M1166",
     "title": "La Chicana: Mexican-American Women in Contemporary Society",
@@ -1882,6 +1957,15 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
+    "mid": "GERM M1022",
+    "title": "Intermediate German (Third Semester)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 31.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
     "mid": "ITAL M1026",
     "title": "Intermediate Italian 1",
     "action": "D",
@@ -1898,7 +1982,9 @@
     "eligible": 12,
     "confidence": 23.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "LEGL M1027",
     "title": "Law Office Management",
@@ -1916,9 +2002,7 @@
     "eligible": 12,
     "confidence": 19.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "PTAS M1017",
     "title": "Therapeutic Exercise - Exercise Programs, Protocols and Procedures",
@@ -1954,7 +2038,9 @@
     "eligible": 12,
     "confidence": 28.6,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
-   },
+   }
+  ],
+  [
    {
     "mid": "ARCH M1035",
     "title": "Architectural Design 2",
@@ -1972,9 +2058,7 @@
     "eligible": 11,
     "confidence": 23.1,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "AUTO M1139",
     "title": "Manual Transmission and Drivetrain Systems",
@@ -2010,7 +2094,9 @@
     "eligible": 11,
     "confidence": 100.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "COUN M1027",
     "title": "Anger Management and Effective Communication",
@@ -2028,9 +2114,7 @@
     "eligible": 11,
     "confidence": 29.5,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
-   }
-  ],
-  [
+   },
    {
     "mid": "DRAF M1020",
     "title": "Computer Aided Drafting (CAD)",
@@ -2055,16 +2139,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 11,
-    "confidence": 30.3,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
-   {
-    "mid": "HEIT M1005",
-    "title": "Introduction to Anatomy and Physiology for Allied Health",
-    "action": "D",
-    "reach": 0,
-    "eligible": 11,
-    "confidence": 17.1,
+    "confidence": 30.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2075,7 +2150,9 @@
     "eligible": 11,
     "confidence": 28.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "HVAC M1055",
     "title": "Introduction to Sheet Metal Fabrication",
@@ -2084,9 +2161,7 @@
     "eligible": 11,
     "confidence": 18.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "JOUR M1016",
     "title": "Introduction to Screen, Media, and Broadcast Writing",
@@ -2131,25 +2206,25 @@
     "eligible": 11,
     "confidence": 28.5,
     "why": "the members connect only through a chain of agreeing pairs (mean 0.25)"
-   },
+   }
+  ],
+  [
    {
     "mid": "REAL M1016",
     "title": "Mortgage Brokering/Lending in California",
     "action": "D",
     "reach": 0,
     "eligible": 11,
-    "confidence": 33.6,
+    "confidence": 33.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "SLNA M1037",
     "title": "Intermediate American Sign Language",
     "action": "D",
     "reach": 0,
     "eligible": 11,
-    "confidence": 28.4,
+    "confidence": 28.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2158,7 +2233,7 @@
     "action": "B",
     "reach": 0,
     "eligible": 11,
-    "confidence": 30.6,
+    "confidence": 30.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2167,7 +2242,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 10,
-    "confidence": 29.4,
+    "confidence": 29.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2176,7 +2251,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 10,
-    "confidence": 35.1,
+    "confidence": 34.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2187,7 +2262,9 @@
     "eligible": 10,
     "confidence": 29.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "BUSI M1037",
     "title": "Accounting for Entrepreneurs and Business Managers",
@@ -2196,9 +2273,7 @@
     "eligible": 10,
     "confidence": 29.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "BUSI M1298",
     "title": "Fundamentals of Importing and Exporting",
@@ -2223,7 +2298,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 10,
-    "confidence": 29.7,
+    "confidence": 29.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2243,7 +2318,9 @@
     "eligible": 10,
     "confidence": 27.4,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "HUMA M1010",
     "title": "Western Humanities: Arts, Ideas, and Values",
@@ -2251,17 +2328,6 @@
     "reach": 0,
     "eligible": 10,
     "confidence": 23.4,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
-   {
-    "mid": "INDT M1109",
-    "title": "Construction Blueprints, Specifications, Measurements, and Codes",
-    "action": "D",
-    "reach": 0,
-    "eligible": 10,
-    "confidence": 17.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2297,7 +2363,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 10,
-    "confidence": 21.2,
+    "confidence": 21.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2391,7 +2457,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 9,
-    "confidence": 25.4,
+    "confidence": 25.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2418,7 +2484,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 9,
-    "confidence": 20.3,
+    "confidence": 20.2,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    }
   ],
@@ -2429,7 +2495,7 @@
     "action": "B",
     "reach": 0,
     "eligible": 9,
-    "confidence": 22.3,
+    "confidence": 22.6,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2456,7 +2522,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 9,
-    "confidence": 23.9,
+    "confidence": 24.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2498,15 +2564,6 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
-    "mid": "ARCH M1137",
-    "title": "Portfolio A",
-    "action": "D",
-    "reach": 0,
-    "eligible": 8,
-    "confidence": 23.0,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
-   {
     "mid": "AUTO M1055",
     "title": "Arc & Oxyacetylene Welding Practice Level 1",
     "action": "D",
@@ -2532,9 +2589,7 @@
     "eligible": 8,
     "confidence": 37.0,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "ENVS M1083",
     "title": "Theory, Operation, and Maintenance of Industrial Pumps",
@@ -2543,7 +2598,9 @@
     "eligible": 8,
     "confidence": 31.9,
     "why": "outcomes and the descriptions say the groups differ; the titles do not"
-   },
+   }
+  ],
+  [
    {
     "mid": "ETHA M1005",
     "title": "Medical Billing (Medisoft)",
@@ -2572,15 +2629,6 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
-    "mid": "HVAC M1107",
-    "title": "Residential HVACR System Components",
-    "action": "D",
-    "reach": 0,
-    "eligible": 8,
-    "confidence": 20.9,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
-   {
     "mid": "INDT M1093",
     "title": "Plane Surveying 2",
     "action": "D",
@@ -2588,9 +2636,7 @@
     "eligible": 8,
     "confidence": 27.5,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "LEGL M1013",
     "title": "Computer Application and E-Discovery for Paralegals",
@@ -2608,7 +2654,9 @@
     "eligible": 8,
     "confidence": 30.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "CRIM M1213",
     "title": "Introduction to Emergency Management",
@@ -2624,7 +2672,7 @@
     "action": "D",
     "reach": 0,
     "eligible": 7,
-    "confidence": 28.9,
+    "confidence": 28.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2644,16 +2692,14 @@
     "eligible": 7,
     "confidence": 26.9,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "THTR M1270",
     "title": "Stage Movement",
     "action": "D",
     "reach": 0,
     "eligible": 7,
-    "confidence": 31.1,
+    "confidence": 30.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2664,14 +2710,16 @@
     "eligible": 6,
     "confidence": 28.3,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "AVIA M1038",
     "title": "Instrument Pilot/Instructor Ground School",
     "action": "B",
     "reach": 0,
     "eligible": 6,
-    "confidence": 25.7,
+    "confidence": 25.8,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
@@ -2693,6 +2741,15 @@
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
    },
    {
+    "mid": "HIST M1062",
+    "title": "A Survey of the History of Africa",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 33.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
     "mid": "ITIS M1324",
     "title": "Web Development 1",
     "action": "D",
@@ -2700,27 +2757,18 @@
     "eligible": 6,
     "confidence": 29.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   }
-  ],
-  [
+   },
    {
     "mid": "MUSC M1081",
     "title": "Recording Arts 2",
     "action": "D",
     "reach": 0,
     "eligible": 6,
-    "confidence": 27.8,
+    "confidence": 27.7,
     "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
-   {
-    "mid": "RSPT M1012",
-    "title": "Case Management in Pulmonary Emergency Medicine",
-    "action": "D",
-    "reach": 0,
-    "eligible": 6,
-    "confidence": 22.4,
-    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
-   },
+   }
+  ],
+  [
    {
     "mid": "RSPT M1032",
     "title": "Pharmacology for Respiratory Care",

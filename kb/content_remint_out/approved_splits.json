@@ -1,0 +1,82 @@
+{
+ "_about": "The approved splits the content remint records beside the compare's evidence: one entry per common course, keyed by its id. kb/_content_remint.py copies each entry, as written here, onto that group in plan.json, kb/status/remint_evidence.json, review_queue.json and split_review_queue.json, and its report_md section into report.md. A ruling is written here once, never by hand into an output. The identity files carry the membership; this file carries the ruling's words. by_role holds a role word.",
+ "splits": {
+  "ARCH M1107": {
+   "by_role": "project lead",
+   "at": "2026-12-17",
+   "scope": "grouping",
+   "title": "Materials of Construction",
+   "primary_discipline": "Architecture",
+   "why": "Three-way split so Skyview keeps ARCH M1107, CNST M1107 and CARP M1107 on the Architecture island. The dry-run compare's 7 outline parts stay in this file as evidence; they are not the approved membership.",
+   "parts": [
+    {
+     "mid": "ARCH M1107",
+     "keeps_id": true,
+     "colleges": 9,
+     "cross_listed_disciplines": "Construction Technology, Carpentry",
+     "controls": [
+      "CCC000241668",
+      "CCC000303372",
+      "CCC000631905",
+      "CCC000174650",
+      "CCC000618729",
+      "CCC000608443",
+      "CCC000271943",
+      "CCC000043836",
+      "CCC000352173"
+     ]
+    },
+    {
+     "mid": "CNST M1107",
+     "merge_into_still_points_here": [
+      "CNST M10BQ",
+      "CNST M10BV",
+      "CNST M10BW",
+      "CNST M10DQ",
+      "CNST M10GX",
+      "CNST M10GZ",
+      "CNST M10HA"
+     ],
+     "note": "Seven merge_into pointers still name this id.",
+     "colleges": 5,
+     "cross_listed_disciplines": "Construction Technology",
+     "controls": [
+      "CCC000340758",
+      "CCC000295376",
+      "CCC000165768",
+      "CCC000519569",
+      "CCC000290754"
+     ]
+    },
+    {
+     "mid": "CARP M1107",
+     "new": true,
+     "colleges": 1,
+     "cross_listed_disciplines": "Carpentry",
+     "controls": [
+      "CCC000646806"
+     ],
+     "course": "American River College CARPT 224"
+    }
+   ],
+   "top_code_mixed": {
+    "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships.",
+    "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
+    "CARP M1107": "false: 0952.10 only."
+   },
+   "outside_the_minted_membership": [
+    {
+     "college": "MiraCosta College",
+     "control": "CCC000346895",
+     "course": "DESN 105"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "control": "CCC000027703",
+     "course": "CRPNTRY 117"
+    }
+   ],
+   "report_md": "## Approved split of ARCH M1107 (Sam, 2026-12-17)\n\nThe compare above still holds its 7-part outline reading of 17 eligible courses. That reading is evidence. The approved membership is a three-way split of the 15 minted courses, with Architecture as the primary discipline on every id so Skyview keeps them on the Architecture island.\n\n- `ARCH M1107` keeps the id. Materials of Construction. 9 Architecture courses. Cross-listed Construction Technology and Carpentry. `over_merged` and `top_code_mixed` are false. A strict count of member TOP codes would be true: Fresno City `ARCH 21` is TOP `0953.10` and the other eight are `0201.00`. No committed test recomputes the flag from memberships, so the flag follows the ruling.\n- `CNST M1107` still has seven merge_into pointers. Materials of Construction. 5 Construction Technology courses. Cross-listed Construction Technology. `top_code_mixed` is true (`0952.00` on three courses, `0957.00` on two).\n- `CARP M1107` is new. Materials of Construction. American River College `CARPT 224` (Millwright Apprenticeship, CTCNC 860). Cross-listed Carpentry.\n\nMiraCosta `DESN 105` (`CCC000346895`) and Los Angeles Trade Technical `CRPNTRY 117` (`CCC000027703`) are in the List and in the 17-course compare. They are not in the minted membership and they are not part of this split. The exhibit `MAPICA-CTCC10-1-001` names American River `CARPT 224`, so its course id is now `CARP M1107`."
+  }
+ }
+}

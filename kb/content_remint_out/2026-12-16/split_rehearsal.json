@@ -1490,6 +1490,80 @@
     }
    ]
   },
+  "ENGL M1338": {
+   "title": "Mexican American/Latinx Literature of the U.S.",
+   "eligible": 10,
+   "split_confidence": null,
+   "apply_rule_pass": false,
+   "apply_rule_why": [
+    "1 of 2 parts hold outline text from fewer than 2 districts",
+    "the split's confidence is not scored, under 85"
+   ],
+   "parts": [
+    {
+     "label": "part 1",
+     "keeps_id": true,
+     "rehearsal_id": "ENGL M1338",
+     "how": "keeps the id",
+     "why": "the largest outline group; 4 members with no outline text stay with it",
+     "title": "Latinx Literature of the United States",
+     "members": [
+      [
+       "Los Angeles Southwest College",
+       "ENGLISH 235"
+      ],
+      [
+       "Antelope Valley College",
+       "ENGL 256"
+      ],
+      [
+       "Moreno Valley College",
+       "ENGL 25"
+      ],
+      [
+       "Norco College",
+       "ENGL 25"
+      ],
+      [
+       "Riverside City College",
+       "ENGL 25"
+      ],
+      [
+       "West Valley College",
+       "ENGL 13"
+      ],
+      [
+       "West Valley College",
+       "ETHN 13"
+      ],
+      [
+       "Oxnard College",
+       "ENGL R129"
+      ],
+      [
+       "Clovis Community College",
+       "ENGL 49"
+      ]
+     ],
+     "confidence": 28.0
+    },
+    {
+     "label": "part 2",
+     "keeps_id": false,
+     "rehearsal_id": "ENGL M1447",
+     "how": "gap-filled",
+     "why": "an outline group the compare set apart",
+     "title": "Mexican American/Latinx Literature of the U.S.",
+     "members": [
+      [
+       "Chabot College",
+       "ENGL 22"
+      ]
+     ],
+     "confidence": null
+    }
+   ]
+  },
   "ENVR M1007": {
    "title": "Conservation of Natural Resources",
    "eligible": 9,
@@ -1554,64 +1628,6 @@
       [
        "Los Angeles Pierce College",
        "PLNT SC 901"
-      ]
-     ],
-     "confidence": null
-    }
-   ]
-  },
-  "ENVR M1008": {
-   "title": "Xeriscape: Water Conservation in the Landscape",
-   "eligible": 6,
-   "split_confidence": null,
-   "apply_rule_pass": false,
-   "apply_rule_why": [
-    "1 of 2 parts hold outline text from fewer than 2 districts",
-    "the split's confidence is not scored, under 85"
-   ],
-   "parts": [
-    {
-     "label": "part 1",
-     "keeps_id": true,
-     "rehearsal_id": "ENVR M1008",
-     "how": "keeps the id",
-     "why": "the largest outline group; 1 member with no outline text stays with it",
-     "title": "Sustainable Water Management & Conservation",
-     "members": [
-      [
-       "Los Angeles Pierce College",
-       "PLNT SC 828"
-      ],
-      [
-       "Foothill College",
-       "HORT 090X"
-      ],
-      [
-       "Cuyamaca College",
-       "OH 102"
-      ],
-      [
-       "College of the Sequoias",
-       "OH 218"
-      ],
-      [
-       "Yuba College",
-       "NTRSC 5"
-      ]
-     ],
-     "confidence": 27.7
-    },
-    {
-     "label": "part 2",
-     "keeps_id": false,
-     "rehearsal_id": "ENVR M1035",
-     "how": "gap-filled",
-     "why": "an outline group the compare set apart",
-     "title": "Water Resources and Conservation",
-     "members": [
-      [
-       "American River College",
-       "NATR 346"
       ]
      ],
      "confidence": null
@@ -1758,7 +1774,7 @@
        "FASH 118"
       ]
      ],
-     "confidence": 24.4
+     "confidence": 24.3
     },
     {
      "label": "part 2",
@@ -1828,7 +1844,7 @@
        "FTWO 130"
       ]
      ],
-     "confidence": 38.1
+     "confidence": 38.2
     },
     {
      "label": "part 2",
@@ -2062,7 +2078,7 @@
        "FMA 123"
       ]
      ],
-     "confidence": 24.9
+     "confidence": 25.0
     },
     {
      "label": "part 2",
@@ -2084,10 +2100,10 @@
   "HIST M1096": {
    "title": "Military History of the United States Since 1900",
    "eligible": 14,
-   "split_confidence": 30.0,
+   "split_confidence": 30.1,
    "apply_rule_pass": false,
    "apply_rule_why": [
-    "the split's confidence is 30.0, under 85"
+    "the split's confidence is 30.1, under 85"
    ],
    "parts": [
     {
@@ -2143,7 +2159,7 @@
        "HIST 152"
       ]
      ],
-     "confidence": 30.0
+     "confidence": 30.1
     },
     {
      "label": "part 2",
@@ -2257,7 +2273,7 @@
        "HIST 24"
       ]
      ],
-     "confidence": 31.3
+     "confidence": 31.8
     },
     {
      "label": "part 2",
@@ -2270,76 +2286,6 @@
       [
        "Laney College",
        "ASAME 26"
-      ]
-     ],
-     "confidence": null
-    }
-   ]
-  },
-  "HORT M1043": {
-   "title": "Principles of Environmental Horticulture",
-   "eligible": 9,
-   "split_confidence": null,
-   "apply_rule_pass": false,
-   "apply_rule_why": [
-    "1 of 2 parts hold outline text from fewer than 2 districts",
-    "the split's confidence is not scored, under 85"
-   ],
-   "parts": [
-    {
-     "label": "part 1",
-     "keeps_id": true,
-     "rehearsal_id": "HORT M1043",
-     "how": "keeps the id",
-     "why": "the largest outline group; 3 members with no outline text stay with it",
-     "title": "Principles of Environmental Horticulture",
-     "members": [
-      [
-       "Reedley College",
-       "EH 30"
-      ],
-      [
-       "American River College",
-       "HORT 143"
-      ],
-      [
-       "Monterey Peninsula College",
-       "HORT 52"
-      ],
-      [
-       "Fresno City College",
-       "DEVSER 276"
-      ],
-      [
-       "Los Angeles Pierce College",
-       "PLNT SC 714"
-      ],
-      [
-       "Madera College",
-       "EH 30"
-      ],
-      [
-       "Fullerton College",
-       "HORT 002 F"
-      ],
-      [
-       "Fullerton College",
-       "F HORT002"
-      ]
-     ],
-     "confidence": 25.7
-    },
-    {
-     "label": "part 2",
-     "keeps_id": false,
-     "rehearsal_id": "HORT M1116",
-     "how": "gap-filled",
-     "why": "an outline group the compare set apart",
-     "title": "Environmental Horticulture Winter Skills",
-     "members": [
-      [
-       "Foothill College",
-       "HORT 080B"
       ]
      ],
      "confidence": null
@@ -2592,7 +2538,7 @@
        "IT C275X"
       ]
      ],
-     "confidence": 28.1
+     "confidence": 28.2
     },
     {
      "label": "part 2",
@@ -2759,7 +2705,7 @@
        "MACH 140"
       ]
      ],
-     "confidence": 27.6
+     "confidence": 27.5
     },
     {
      "label": "part 2",
@@ -3329,7 +3275,7 @@
        "PHIL 30"
       ]
      ],
-     "confidence": 29.9
+     "confidence": 29.4
     },
     {
      "label": "part 2",
@@ -3534,7 +3480,7 @@
        "PSYC 125"
       ]
      ],
-     "confidence": 30.5
+     "confidence": 30.6
     },
     {
      "label": "part 2",
@@ -4004,80 +3950,6 @@
     }
    ]
   },
-  "WELD M1061": {
-   "title": "Shielded Metal Arc Welding (Stick Electrode)",
-   "eligible": 10,
-   "split_confidence": null,
-   "apply_rule_pass": false,
-   "apply_rule_why": [
-    "1 of 2 parts hold outline text from fewer than 2 districts",
-    "the split's confidence is not scored, under 85"
-   ],
-   "parts": [
-    {
-     "label": "part 1",
-     "keeps_id": true,
-     "rehearsal_id": "WELD M1061",
-     "how": "keeps the id",
-     "why": "the largest outline group; 3 members with no outline text stay with it",
-     "title": "Shielded Metal Arc Welding",
-     "members": [
-      [
-       "Bakersfield College",
-       "WELD B53A"
-      ],
-      [
-       "Cerro Coso Community College",
-       "WELD C102"
-      ],
-      [
-       "College of the Sequoias",
-       "WELD 162"
-      ],
-      [
-       "Palomar College",
-       "WELD 110"
-      ],
-      [
-       "Los Angeles Pierce College",
-       "WELDING 261"
-      ],
-      [
-       "Butte College",
-       "WLD 24"
-      ],
-      [
-       "Palo Verde College",
-       "WEL 101"
-      ],
-      [
-       "Taft College",
-       "WELD 1510"
-      ],
-      [
-       "Laney College",
-       "WELD 211D"
-      ]
-     ],
-     "confidence": 34.8
-    },
-    {
-     "label": "part 2",
-     "keeps_id": false,
-     "rehearsal_id": "WELD M1181",
-     "how": "gap-filled",
-     "why": "an outline group the compare set apart",
-     "title": "Shielded Metal Arc Welding (Pipe)",
-     "members": [
-      [
-       "American River College",
-       "WELD 322"
-      ]
-     ],
-     "confidence": null
-    }
-   ]
-  },
   "WELD M1074": {
    "title": "Blueprint Reading for Welders and Machinists",
    "eligible": 12,
@@ -4142,7 +4014,7 @@
     {
      "label": "part 2",
      "keeps_id": false,
-     "rehearsal_id": "WELD M1182",
+     "rehearsal_id": "WELD M1181",
      "how": "gap-filled",
      "why": "an outline group the compare set apart",
      "title": "Welding Symbol & Blueprint Applications",
@@ -4157,7 +4029,7 @@
     {
      "label": "part 3",
      "keeps_id": false,
-     "rehearsal_id": "WELD M1183",
+     "rehearsal_id": "WELD M1182",
      "how": "gap-filled",
      "why": "an outline group the compare set apart",
      "title": "Math & Layout for Welders",
