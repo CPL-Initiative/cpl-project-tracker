@@ -2054,7 +2054,7 @@
    ],
    "pillar": "Build",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S832, 2026-12-17: done for the five. #5016 did not free them (capture 50050532424 on main filed each pin 'no candidate: rule A' on the page); #5022 (merged 13:19Z) carries the reading that named the program to rule A on the page. Fresh free capture 50062753639: all five pins bind. Paid read 50070275371 (only= the five): $0.30, five passing records. Load 50070688647: 5 inserted. Live at 14:04Z: 238 rows at Fresno City (233 before). #5023 lands the records and the receipt (waits on COBIx). The row closes when #5023 merges; pin 41110 stays refused on its heading (a noncredit program headed 'Certificate') and is read from its sitemap page."
+   "recheck_note": "S832, 2026-12-17: DONE for the five. #5022 (merged 13:19Z) carries the reading that named the program to rule A on the page; fresh free capture 50062753639 bound all five pins; paid read 50070275371 (only= the five) cost $0.30 and filed five passing records; load 50070688647 inserted 5; #5023 (merged 14:45Z on COBIx's No blockers) landed the records and the receipt. Live at 14:04Z: 238 rows at Fresno City (233 before). Nothing is left to free on this row: the next session that holds the number retires it (the writer has no close step; say so on issue #3358 if it needs one). Pin 41110 stays refused on its heading (a noncredit program headed 'Certificate') and is read from its sitemap page."
   },
   {
    "area": "programs",
