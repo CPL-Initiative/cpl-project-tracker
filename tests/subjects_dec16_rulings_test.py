@@ -140,6 +140,10 @@ check("(4) no person is named in a written value", not re.search(r"\b(Sam|Ashley
 check("(4) no DELETE, TRUNCATE or DROP in the forward file", not re.search(r"\b(delete|truncate|drop)\b", fwd, re.I))
 check("(4) the rollback deletes only the cohort's rows",
       "delete from public.kb_curation where reviewer_email = 'subjects-dec16@bot'" in rb and rb.count("delete from") == 1)
+undo = re.findall(r"^    \('(SUBJ:[^']*)', '[^']*', ('false'|'true'|null)\),?$", rb, re.M)
+check("(4) the rollback puts back each titled save's prior title_generated instead of dropping it",
+      len(undo) == 3 and all(c in F.PRIOR_TITLE_GENERATED and g == F.prior_gen_sql(c) for c, g in undo)
+      and "|| jsonb_build_object('title_generated', v.prior_gen::jsonb)" in rb, undo)
 trig = M.parse_trigger(text("kb/migrations/.apply"))
 check("(4) kb/migrations/.apply names this file, or a later migration",
       trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD, trig)
