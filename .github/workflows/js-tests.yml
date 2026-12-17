@@ -2348,6 +2348,12 @@ jobs:
       - name: Credential catalog issuer key, join check and retired keys
         if: matrix.shard == 4
         run: python3 tests/credential_catalog_issuer_key_test.py
+      # The nightly issuer link check (Sam, 2026-12-16): the slice rotates, every URL left for a later night is
+      # counted, a failing link keeps its line, one host is asked one request at a time, HEAD then GET, and
+      # credential-link-check.yml keeps its schedule and stages only the results file.
+      - name: Credential issuer link check, the slice and the counts
+        if: matrix.shard == 4
+        run: python3 tests/credential_link_check_test.py
       # The credential panel's training sites (Sheet 147 step 2): the overlay sync and exhibits.js
       # resolve the list against the one-trainer field by one rule; Mode A3 fills with the first site.
       - name: Credential panel training sites
@@ -3472,6 +3478,9 @@ jobs:
       - name: Credential title resolver has one copy
         if: matrix.shard == 5
         run: python3 tests/credential_title_resolver_single_source_test.py
+      - name: The peer-articulations check follows a renamed title (issue 4232)
+        if: matrix.shard == 5
+        run: python3 tests/peer_articulations_probe_test.py
       # The tests no workflow ran (S653b, 2026-11-14). The census found 32 Python tests under tests/ that no
       # pull-request step named; four had gone red unseen (standards_2_ruled_renames, ccc_metric,
       # custom_report_duplicate_view, powershell_ascii), now repaired. A 33rd, custom_report_payload, ran only in the
