@@ -448,9 +448,12 @@
         const txDoors = DOORS.filter(k => !k.unmeasured && (tx[k.key] || 0) > 0).length;
         const units = d.tx_units || 0;
         const star4 = open.length >= STAR4_DOORS ? true : (open.length + unread.length >= STAR4_DOORS ? null : false);
-        const star5 = star4 === false ? false
+        // No MAP student rows (no college_id; COBIx on #4966): the exhibit doors still decide star four, and star five
+        // has nothing to read, so it says so instead of "Not yet" over 0 units.
+        const noRecords = d.no_records === true;
+        const star5 = noRecords ? null : star4 === false ? false
           : (star4 === true ? (txDoors >= STAR5_TX_DOORS && units >= STAR5_UNITS) : null);
-        return { open, unread, txDoors, units, star4, star5 };
+        return { open, unread, txDoors, units, star4, star5, noRecords };
       }
       // The college's stars out of five: the three goals, then four and five.
       function starCount(row) {
@@ -462,9 +465,10 @@
         const sd = starDoors(row);
         if (!sd) return ' Stars four and five: no MAP student records for this college yet.';
         const s4 = sd.star4 === true ? 'Star four met' : (sd.star4 === false ? 'Star four not yet' : 'Star four not measured');
-        const s5 = sd.star5 === true ? 'star five met' : (sd.star5 === false ? 'star five not yet' : 'star five not measured');
+        const s5 = sd.noRecords ? 'star five: no MAP student records'
+          : (sd.star5 === true ? 'star five met' : (sd.star5 === false ? 'star five not yet' : 'star five not measured'));
         return ' ' + s4 + ' (' + sd.open.length + ' of ' + DOORS.length + ' doors open; the license door is not measured yet); '
-          + s5 + ' (' + sd.txDoors + ' doors with credit transcribed, ' + Math.round(sd.units).toLocaleString() + ' units).';
+          + s5 + (sd.noRecords ? '.' : ' (' + sd.txDoors + ' doors with credit transcribed, ' + Math.round(sd.units).toLocaleString() + ' units).');
       }
       // The cell's words, for the hover and for a screen reader: what is met, what is not yet (with where the
       // college is now), and what has no reading.
@@ -814,9 +818,9 @@
           const sd = starDoors(r), yn = v => (v === true ? 'Yes' : (v === false ? '' : 'Not measured'));
           out['Stars'] = starCount(r);
           out['Star 4 four doors'] = sd ? yn(sd.star4) : 'No MAP student records';
-          out['Star 5 credit through two doors'] = sd ? yn(sd.star5) : 'No MAP student records';
+          out['Star 5 credit through two doors'] = sd && !sd.noRecords ? yn(sd.star5) : 'No MAP student records';
           out['Doors open'] = sd ? sd.open.length : '';
-          out['Transcribed units by door'] = sd ? Math.round(sd.units) : '';
+          out['Transcribed units by door'] = sd && !sd.noRecords ? Math.round(sd.units) : '';
         }
         return out;
       }
@@ -1107,12 +1111,12 @@
           const noRecords = hasStarDoors && !d;
           h += '<tr><th scope="row" style="' + td + 'font-weight:600;">' + esc(r.college) + '</th><td style="' + td + '">' + starCount(r) + ' of 5</td>'
             + STARS.map(st => {
-              const v = st.n > 3 && noRecords ? 'No MAP student records' : word(st.pred(r));
+              const v = (st.n > 3 && noRecords) || (st.n === 5 && d && d.noRecords) ? 'No MAP student records' : word(st.pred(r));
               const col = v === 'Met' ? 'var(--text-strong);font-weight:600' : 'var(--text-muted)';
               return '<td style="' + td + 'color:' + col + ';">' + v + '</td>';
             }).join('')
             + '<td style="' + td + '">' + (d ? d.open.length + ' of ' + DOORS.length : '') + '</td>'
-            + '<td style="' + td + '">' + (d ? Math.round(d.units).toLocaleString() : '') + '</td></tr>';
+            + '<td style="' + td + '">' + (d ? (d.noRecords ? 'No MAP student records' : Math.round(d.units).toLocaleString()) : '') + '</td></tr>';
         });
         h += '</tbody></table></div>';
         sec.innerHTML = h;

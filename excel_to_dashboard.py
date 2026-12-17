@@ -5055,6 +5055,9 @@ def _star_door_fields(r):
         "ic": int(n("ic_exhibits")), "appr": int(n("appr_exhibits")),
         "tx": {"clep": n("clep_tx"), "license": n("license_tx"), "nc_hs": n("nc_hs_tx"), "ic": n("ic_tx"), "appr": n("appr_tx")},
         "tx_units": n("transcribed_units"),
+        # A college with no MAP student rows comes back with no college_id and 0 transcribed units (COBIx on #4966):
+        # its exhibit doors still read; star five and its units say "No MAP student records", never 0.
+        **({"no_records": True} if not r.get("college_id") else {}),
     }}
 
 
@@ -5354,6 +5357,11 @@ def render_college_activity_card(live_data, last_activity=None, military_student
         [_record(c, "Advancing") for c in advancing] +
         [_record(c, "Inactive")  for c in inactive]
     )
+    # A College Activity name with no star-doors row is printed, so a name mismatch is seen, not silent (COBIx, #4966).
+    if star_doors:
+        _sd_missing = sorted(r["college"] for r in all_data if _college_key(r["college"]) not in star_doors)
+        if _sd_missing:
+            print(f"  star doors: {len(_sd_missing)} College Activity colleges have no row: {'; '.join(_sd_missing)}")
 
     html = template.replace("__AS_OF_DATE__", scraped_at)
 
