@@ -157,6 +157,11 @@ def _need(row, d):
     for k in ("id", "area", "reason", "owner", "recheck_on", "found_on", "leaves_when"):
         if not row.get(k):
             raise SystemExit("the row needs %s" % k)
+    # The Commons build shows a row's examples as a list of up to three (tests/commons_hunts.test.js). A row whose
+    # examples were one string passed here and failed there, on the handoff PR that carried it (#5009, S829).
+    ex = row.get("examples")
+    if ex is not None and not (isinstance(ex, list) and len(ex) <= 3 and all(isinstance(x, str) for x in ex)):
+        raise SystemExit("the row's examples are a list of up to three strings (one string is not a list)")
     if row["id"] in _by_id(d):
         raise SystemExit("%s is already a row. A row on the list is not rewritten: give the later state its own id, "
                          "with --replaces %s if it takes this one's place." % (row["id"], row["id"]))
