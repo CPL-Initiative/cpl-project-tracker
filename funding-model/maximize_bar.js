@@ -304,18 +304,21 @@
       steps = [UPLOAD_AWARDED, "Apply CPL units to students' records in MAP (Priority 1 counts these).",
         "Post the units to each student's transcript and mark them transcribed in MAP.", next];
     } else if (m.milestone === "exhibit") {
+      // Sam, 2026-12-17: "take off redundant step 3 on nc $0 cards and just add in parens after daily update (tomorrow
+      // morning)". Both noncredit cards end on the daily update, not on a separate check-back step.
       say = pr + " counts the exhibits in MAP built or adopted for " + who + "'s noncredit program. MAP shows none yet.";
       steps = ["In MAP, build an exhibit for a noncredit course, or adopt a statewide exhibit.",
-        "Set the exhibit's mode of learning to Noncredit, or name the noncredit course it credits.", next];
+        "Set the exhibit's mode of learning to Noncredit, or name the noncredit course it credits. " +
+          "It counts after the next daily update (tomorrow morning)."];
     } else if (m.milestone === "transition") {
       // Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done when there is one. on card 1
       // the step 1 is not correct--they don't choose one of the options, they just attest that they meet the commitment."
       say = pr + " counts a noncredit to credit transition commitment that the college attests to on this page." +
         (m.attested ? " " + who + "'s attestation was received " + esc(usDate(m.attested)) + "." : "") +
-        " The funds show after this page's next daily update.";
+        " The funds show after this page's next daily update (tomorrow morning).";
       steps = ["Attest for Priority 2 on your row that the college meets the commitment" +
           (m.attested ? " (done " + usDate(m.attested) + ")." : "."),
-        "Wait for the next daily update, which adds the funds.", next];
+        "Wait for the next daily update (tomorrow morning), which adds the funds."];
     } else {
       say = pr + " counts " + esc(m.counts || m.measure || "an outcome recorded in MAP") + ". MAP shows none for " + who + " yet.";
       steps = ["Read How to maximize funding for this priority's strategies.", "Record the outcome in MAP.", next];

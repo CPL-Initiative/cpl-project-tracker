@@ -13,6 +13,7 @@
 //       Exam awards; every panel introduces Office Hours with "The easiest step:", larger and bold, with "The CPL Team
 //       can do most of the work for you:)" below; applied credit's definition sits in parentheses, not after a colon;
 //       and the page carries a bold note near the top that it updates every 24 hours.
+//   W3d (Sam, 2026-12-17) the noncredit cards drop the separate check-back step and say "(tomorrow morning)".
 //   W3  NC Priority 2's $0 panel (Sam, 2026-12-17: "use just card 2 for all instances by only showing the date done
 //       when there is one"): one wording whether or not an attestation is on file, step 1 attests that the college
 //       meets the commitment (never "choose" one of the options), and "(done <date>)" shows only with an attestation.
@@ -164,7 +165,7 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   });
   const stem = (t) => t.replace(/ Butte's attestation was received [\d-]+\./, "").replace(/ \(done [\d-]+\)/, "");
   check("W3a: the same explanation and steps in every case, but for the date",
-    cases.every((c) => stem(c.say) === stem(cases[0].say) && c.steps.length === 3 &&
+    cases.every((c) => stem(c.say) === stem(cases[0].say) && c.steps.length === 2 &&
       c.steps.every((t, i) => stem(t) === stem(cases[0].steps[i]))));
   check("W3b: step 1 attests that the college meets the commitment, and never asks it to choose one",
     /^Attest for Priority 2 on your row that the college meets the commitment/.test(cases[0].steps[0]) &&
@@ -173,6 +174,11 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
     !/done|received/.test(cases[0].steps[0] + cases[0].say) &&
     /\(done 12-17-2026\)/.test(cases[1].steps[0]) && /received 12-10-2026/.test(cases[2].say) &&
     /\(done 12-10-2026\)/.test(cases[2].steps[0]));
+  const nc1 = M._whyHtml({ milestone: "exhibit", college: "Butte", prioLabel: "Priority 1 (NC)" });
+  check("W3d: neither noncredit card repeats Check back the next day; each names the daily update (tomorrow morning)",
+    !/Check back the next day/.test(nc1 + cases.map((c) => c.steps.join(" ")).join(" ")) &&
+    /daily update \(tomorrow morning\)/.test(nc1) && /daily update \(tomorrow morning\)/.test(cases[0].steps[1]) &&
+    /Two steps/.test(nc1));
 }
 {
   const { window } = H.freshDom();
