@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 122 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 783 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1719** | |
+| Session handoffs | 784 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1720** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-17 (S835 SkyMerlin, Sam's session, full checkpoint): #5030 (the public funding page's Dec 17 changes, approved for prod), #5038 (ten stories' logos on), #5040 (`fixes-main`: the subjects pointer check), #5041 (COCI Lookup refresh and the subject family); open: #5042 (funding lane line). Lane compacted: `implementation-funding`; `docs/session_836_handoff.md`.
 - 2026-12-17 (S833 SkyWrybill, Sam's session, full checkpoint at WARN): #5027 (`kb/hunt_rows.py` close kind; Fresno City's row closed), #5029 (the Dec 16 Subjects pointer check accepts an earlier migration); open: #5028 (coordinator summary apply pointer), #5031 (its M7 check), #5030 (the funding page's Dec 17 changes, draft, held for Malone's review); `main` red on the Blueprint Reading rekey export. Lanes compacted: `implementation-funding`, `program-requirements-harvest`; `docs/session_834_handoff.md`.
 - 2026-12-17 (S827 SkyPlover, Sam's session, full checkpoint): #4989 (Subjects headers and three-press sort), #4990 (Commons Data college list headers), #4972 (Clovis outlines, 856 rows loaded), #4992 (funding table header, high risk, open); `docs/session_828_handoff.md`.
 - 2026-12-17 (S825 SkyAvocet, Sam's session, light checkpoint): #4965 (star doors function), #4966 (stars four and five, two star tables), #4967 (Custom Report refresh: region and ASCCC pickers, Clear all, adopt opportunities, Library copy), #4968 (Adopt chips on My College), #4969 (report names a source that did not load), all merged; lanes `map-custom-reports`, `my-college-action-page`; lessons *S825*; handoff `session_826_handoff.md`.
