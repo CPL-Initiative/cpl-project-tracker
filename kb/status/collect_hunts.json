@@ -10,8 +10,8 @@
       "colleges": 11,
       "courses": 30270,
       "credentials": 884,
-      "other": 6350,
-      "programs": 2511
+      "other": 6349,
+      "programs": 2514
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -107,8 +107,8 @@
         "frees": 137
       },
       "programs_reader_fault": {
-        "rows": 3,
-        "frees": 173
+        "rows": 4,
+        "frees": 176
       },
       "programs_lookup_off": {
         "rows": 1,
@@ -251,8 +251,8 @@
         "frees": 7
       },
       "programs_unlanded_branch": {
-        "rows": 5,
-        "frees": 11
+        "rows": 4,
+        "frees": 10
       },
       "noncredit_program_not_in_coci": {
         "rows": 1,
@@ -1498,7 +1498,8 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-17"
+      "recheck_on": "2026-12-21",
+      "recheck_note": "S830, 2026-12-17: not done. Thursday's five captures went to the three colleges owed one, Lake Tahoe and Fresno City; the new provenance record and its capture wait for Monday's rotation. Outcome not recorded."
     },
     {
       "kind": "outline_verdict",
@@ -3507,7 +3508,8 @@
       "pillar": "Collect",
       "from": "S796n night run, the 08:13Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-17"
+      "recheck_on": "2026-12-21",
+      "recheck_note": "S830, 2026-12-17 (the 09:12Z firing, Thursday's rotation): free capture 50018910432 on claude/s830-capture-southwestern met the same answer a third time (Dec 12, Dec 13, Dec 17): robots.txt answered a challenge, 0 pages read in 5.9 seconds, 233 programs not_found. Nothing was tried around it and the preview is not a capture. The challenge has now stood for five days; docs/reference/blocked_sources.md holds no other route for catalog.swccd.edu. Next: Monday's rotation (Dec 21) tries once more; if it meets the challenge again, a new row passes it to Sam with the Nov 30 capture as the example."
     },
     {
       "kind": "outline_reread",
@@ -5529,7 +5531,8 @@
       ],
       "from": "S796n night run, the 10:12Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-17"
+      "recheck_on": "2026-12-21",
+      "recheck_note": "S830, 2026-12-17 (Thursday's rotation): free capture 50018919815 answered 143 of 153 listed pages (143 on Dec 13 and Nov 30, 136 on Dec 12); ten still do not answer. It lists 19789, 19790, 19791, 33075 and 33824 at the coverage each already holds (0.972, 0.98, 0.955, 0.9, 0.925), and 21937 Real Estate with no closed list at 0.0. None gained, so no paid read was sent: the five rereads are recorded as no gain. Still open: the ten pages' statuses."
     },
     {
       "area": "programs",
@@ -6676,7 +6679,7 @@
         "21225 Computer Aided Drafting and Design - Formerly Drafting"
       ],
       "found_on": "2026-12-03",
-      "recheck_on": "2026-12-05",
+      "recheck_on": "2026-12-18",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 5,
@@ -6689,7 +6692,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+      "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+      "recheck_note": "S830, 2026-12-17: the fault is unchanged and now has its cause. Capture 50018948582 files each of the five pins (13639, 21216, 21225, 21243, 33532) as refused on its heading, which prints 'New - Formerly Old, Award'; the state lists 21216 under the old name. Read 50026277167 (only= the five) priced none, $0. #5016 reads such a heading under each name (high-risk, waits on COBIx). After it merges: one free capture, then the paid read of the five (about $0.50), keep-better, step=load."
     },
     {
       "area": "programs",
@@ -6840,7 +6844,8 @@
       "pillar": "Collect",
       "from": "S803n night run, the 08:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-17"
+      "recheck_on": "2026-12-21",
+      "recheck_note": "S830, 2026-12-17: Thursday's five, sent by the 09:12Z firing (the 08:12Z one stood down), each extract=0, $0: Southwestern 50018910432 (challenge, 0 pages), College of Marin 50018919815 (143 of 153; 56 kept, 39 held at no gain, 6 listed, none gained), College of San Mateo 50018928959 (241 of 277; 60 kept, 4 listed), Lake Tahoe 50018939172 (99 of 99; 79 kept, none listed; 4 general education patterns not found), Fresno City 50018948582 (304 of 304; 221 kept, 12 held at no gain, 5 listed, each a pin refused on its heading: #5016). Next five on Monday Dec 21, by newest loaded_at (live read 09:16Z): Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot (each Nov 30)."
     },
     {
       "kind": "outline_by_hand",
@@ -6986,7 +6991,8 @@
       ],
       "from": "S803n night run, the 13:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-17"
+      "recheck_on": "2026-12-21",
+      "recheck_note": "S830, 2026-12-17 (Thursday's rotation): free capture 50018928959 answered 241 of 277 pages again and lists the same four (30818 no text; 41970 at 0.2, 42023 at 0.462, 42137 at 0.571). Every page did not answer, so no paid read was sent. The capture names none of the 36 pages: hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830 carries the reader fault."
     },
     {
       "area": "programs",
@@ -7373,6 +7379,34 @@
       "pillar": "Collect",
       "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
       "leaves_when": "the four registry records name the loaded source and its runs"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830",
+      "key": "hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830",
+      "kind": "programs_reader_fault",
+      "college": "College of San Mateo",
+      "source": "The free capture of 2026-12-13 (the run hunt-programs-san-mateo-partial-capture-four-not-read-s803n names) and capture 50018928959 of 2026-12-17 (claude/s830-capture-san-mateo, kb/program_requirements_college/college_of_san_mateo/capture_preview.json); kb/_program_requirements_college.py, the listed and answered page counts",
+      "reason": "Two free captures four days apart answered the same 241 of 277 listed pages, so the 36 are not a passing fault. The capture files no address and no status for a page that does not answer on a custom HTML catalog: the preview holds the two counts and nothing else, and the run log prints no HTTP status. A read with only= is refused while the capture is partial (read 49116775662, Dec 13), so three programs with text wait behind pages nobody can name: 41970 (coverage 0.2), 42023 (0.462) and 42137 (0.571). 30818 Mathematics A.S.-T holds no text. A reader fault: the capture should file each listed page that did not answer with its address and what it returned, so a dead link reads as a dead link and a partial capture as partial. No paid read was sent on Dec 17 and nothing was spent.",
+      "examples": [
+        "run 50018928959 (2026-12-17): pages_listed 277, pages_answered 241, 294 loads in 1,426 seconds; the preview names none of the 36",
+        "42137 Business Analytics: was not_found, coverage 0.571 in this capture; estimate $0.42 for the four listed",
+        "read 49116775662 (2026-12-13, only=41970,42023): priced at $0.21, no extraction, 'the capture is partial (241 of 277 pages answered)'"
+      ],
+      "found_on": "2026-12-17",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (Programs)",
+      "leaves_when": "A capture of College of San Mateo files each unanswered page with its address and status, and 41970, 42023 and 42137 are read or each carries a recorded reason.",
+      "frees": {
+        "n": 3,
+        "what": "programs with text in the capture and no record (41970, 42023, 42137)"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Collect",
+      "from": "S830 (SkyRuff), the 09:12Z firing, 2026-12-17 (docs/session_831_handoff.md)"
     },
     {
       "area": "programs",
@@ -9897,35 +9931,8 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-17"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-prs-4925-own-test-failure-s829",
-      "key": "hunt-prs-4925-own-test-failure-s829",
-      "kind": "programs_unlanded_branch",
-      "college": "Statewide",
-      "source": "PR #4925 (claude/map-coordinator-summary-id-s819, the map_coordinator_summary() migration, not applied); check run lints (4), job 154112575744, on head b27b4f62",
-      "reason": "#4925 is cleared by COBIx, and test fails on every freshened head on the PR's own change: 'every file under tests/ runs in CI or is listed with its reason' names tests/migration_no_transaction_control_test.py, which no pull-request step runs and which is not on the UNRUN list in tests/every_test_runs_test.py. The merge workflow freshened the branch three times between 05:15Z and 06:59Z on Dec 17 and COBIx carried the clearance over each time, so it cannot land as it stands. S829 pushed nothing to it (a cleared PR, another session's branch) and named the failing check on the thread at 07:30Z.",
-      "examples": [
-        "05:15Z head 4cf7d53c: lints (4) fails on 'every file under tests/ runs in CI or is listed with its reason'",
-        "06:41Z head aec842a3: the same failure",
-        "06:59Z head b27b4f62: the same failure; the fix is one line in a tests workflow step or the UNRUN list"
-      ],
-      "found_on": "2026-12-17",
-      "recheck_on": "2026-12-18",
-      "owner": "COBI (the session that owns the S819 branch)",
-      "leaves_when": "#4925 is merged, or closed with a pointer to the PR that carries its migration.",
-      "frees": {
-        "n": 1,
-        "what": "migration waiting to merge (map_coordinator_summary() returns MAP's institution id)"
-      },
-      "actions": [
-        "Read the examples and the file named in the source",
-        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
-      ],
-      "pillar": "Collect",
-      "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)"
+      "recheck_on": "2026-12-21",
+      "recheck_note": "S830, 2026-12-17: not rechecked this firing; no capture of Evergreen Valley was in Thursday's five. Outcome not recorded."
     },
     {
       "area": "programs",
