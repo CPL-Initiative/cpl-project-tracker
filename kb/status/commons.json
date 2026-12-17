@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-17T18:46:00Z",
+ "written_at": "2026-12-17T19:46:50Z",
  "rows": [
   {
    "key": "requirements",
@@ -211,8 +211,8 @@
    "pair": [
     {
      "n": 9259,
-     "of": 15886,
-     "words": "cards the auditor scores 0.85 or better; 6,232 at needs review, 395 at needs repair, 0 not ready",
+     "of": 15885,
+     "words": "cards the auditor scores 0.85 or better; 6,231 at needs review, 395 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -263,13 +263,13 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-17T18:44:54+00:00",
+    "at": "2026-12-17T19:45:58+00:00",
     "every_hours": 24
    },
    "facts": {
-    "total": 15886,
+    "total": 15885,
     "ready": 9259,
-    "needs_review": 6232,
+    "needs_review": 6231,
     "needs_repair": 395,
     "not_ready": 0,
     "cap": 0.79,
