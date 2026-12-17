@@ -6,6 +6,10 @@
 //   M4  no Get Help in Office Hours link to MAP's Get Involved page, or no Priority N Strategies link.
 //   M5  the panel does not give the page its width (beside, never over), or resizes past 360px of view left.
 //   M6  Escape does not close it, or focus does not return to the link.
+//   W1  "Why are my qualified funds $0?" (Sam, 2026-12-17) is missing on a $0 priority row, or shows on a funded one.
+//   W2  its panel does not open titled for that row, or lacks the CPL Plan note and its three steps (act on each Needs
+//       Action credit recommendation, then two "If the college has not yet ...").
+//   (The noncredit rows' How to maximize funding: N1c in funding_nc_p2_how_to_meet.test.js, whose fixture draws them.)
 //
 // Run from repo root: `npm test` (or `node tests/funding_maximize_bar.test.js`).
 const fs = require("fs");
@@ -19,10 +23,15 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("funding-model/index.html");
 const STRATS = ["Configure your College CPL Landing Page, including a CPL Request Email", "Batch upload all transcribed CPL"];
 
-function page() {
+function page(perfData) {
   const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://example.org/funding-model/", pretendToBeVisual: true });
   const w = dom.window;
   w.CPL_FUNDING_NO_REMOTE = true;
+  if (perfData) {
+    // The day's real file, with the named colleges' records replaced, so every field the page reads is present.
+    w.eval(read("cpl_funding_performance.js"));
+    Object.keys(perfData).forEach((k) => { w.CPL_FUNDING_PERF.colleges[k] = Object.assign({}, w.CPL_FUNDING_PERF.colleges[k], perfData[k]); });
+  }
   w.scrollTo = function () {}; w.scrollBy = function () {};
   w.Element.prototype.scrollIntoView = function () {};
   ["cpl_funding_data.js", "funding_model_payload.js", "cpl_funding.js"].forEach((f) => w.eval(read(f)));
@@ -42,7 +51,7 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
 
 {
   const { w, doc, M } = page();
-  click(w, rowOf(doc, "Laney").querySelector("button.cf-chev"));
+  click(w, rowOf(doc, "Laney").querySelector(".cplfund-caret"));
   const sub = Array.from(doc.querySelectorAll("#cplFundTable tr.cplfund-subrow"))[0];
   const btn = sub && sub.querySelector(".cf-maxbtn");
   check("M1a: a credit priority row carries How to maximize funding, on its own label cell",
@@ -87,6 +96,40 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
   click(w, bsub.querySelector(".cf-maxbtn"));
   const bsteps = Array.from(doc.querySelectorAll("#maximizeBar ol li")).map((li) => li.textContent);
   check("M3b: without a landing page on file, configuring one stays a step", bsteps.length === 2 && /Landing Page/.test(bsteps[0]));
+}
+{
+  // W: Laney has eligible credit and nothing applied; Butte has applied and transcribed units.
+  const P = {
+    Laney: { pe: 12, pe_u: 586, pa: 0, pa_u: 0, p3: 0, p3_u: 0 },
+    Butte: { pe: 60, pe_u: 900, pa: 60, pa_u: 900, p3: 60, p3_u: 900 } };
+  const { w, doc, M, T } = page(P);
+  // Pin the credit priorities to MAP's applied and transcribed units, as the live config does.
+  T._setShared({ participationDeadline: "2099-11-01", yearPriorities: { "1": {
+    "0": { strategies: STRATS, metric_src: "pa_u" }, "1": { metric_src: "p3_u" } } } });
+  T.render();
+  const subsOf = (name) => Array.from(doc.querySelectorAll("#cplFundTable tr.cplfund-subrow")).filter((r) => {
+    let q = r.previousElementSibling; while (q && !q.classList.contains("cplfund-row")) q = q.previousElementSibling;
+    return q && q.querySelector(".cplfund-instname").textContent.trim() === name; });
+  click(w, rowOf(doc, "Laney").querySelector(".cplfund-caret"));
+  click(w, rowOf(doc, "Butte").querySelector(".cplfund-caret"));
+  const lp1 = subsOf("Laney").filter((r) => /Priority 1 \(CR\)/.test(r.textContent))[0];
+  const bp1 = subsOf("Butte").filter((r) => /Priority 1 \(CR\)/.test(r.textContent))[0];
+  const why = lp1 && lp1.querySelector(".cf-whybtn");
+  check("W1a: a $0 credit priority row carries Why are my qualified funds $0?",
+    !!why && why.textContent === "Why are my qualified funds $0?");
+  check("W1b: a funded priority row does not", !!bp1 && !bp1.querySelector(".cf-whybtn"));
+  click(w, why);
+  const bar = doc.getElementById("maximizeBar");
+  const title = bar && bar.querySelector(".mbar-title").textContent;
+  check("W2a: the panel opens titled for that row (" + title + ")", M.isOpen() &&
+    /^Why are my qualified funds \$0\? · Priority 1 \(CR\)/.test(title));
+  const body = bar.querySelector(".mbar-body").textContent;
+  check("W2b: it says applied credit sits on a student's CPL Plan and is not transcribed",
+    /student's CPL Plan in MAP/.test(body) && /does not transcribe it/.test(body) && /12 students with 586 units/.test(body));
+  const steps = Array.from(bar.querySelectorAll("ol li")).map((li) => li.textContent);
+  check("W2c: three steps: act on each Needs Action credit recommendation, then two that open If the college has not yet (" + steps.length + ")",
+    steps.length === 3 && /marked Needs Action/.test(steps[0]) && /^If the college has not yet/.test(steps[1]) && /^If the college has not yet/.test(steps[2]));
+  bar.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 }
 {
   const { window } = H.freshDom();

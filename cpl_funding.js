@@ -14752,13 +14752,7 @@
   function nameButtonHtml(c, id) {
     // The name no longer opens the landing page bar (Sam, 2026-12-17): it reads as plain text, and the Minimum
     // Conditions line keeps its CPL landing page link.
-    var name = dispName(c.college), url = "";
-    if (url) {
-      return '<button type="button" class="cplfund-caret cf-lpname" data-lp-url="' + esc(url) + '" data-lp-name="' +
-        esc(name) + '" title="Click to see the College Landing page below." aria-label="' + esc(name + ": open its CPL landing page") +
-        '"><span class="cplfund-instname">' +
-        esc(name) + "</span></button>";
-    }
+    var name = dispName(c.college);
     return '<button type="button" class="cplfund-caret" aria-expanded="' + (state.open[id] ? "true" : "false") +
       '" aria-label="' + esc(name + ", per-priority detail") + '"><span class="cplfund-instname">' + esc(name) + "</span></button>";
   }
@@ -14911,14 +14905,18 @@
       eligibleUnits: (perfFor(c.college) || {}).pe_u || 0
     };
     return ' <button type="button" class="cf-maxbtn" data-max-key="' + esc(key) + '" data-max-label="' + esc(c.college + "|" + p.label) +
-      '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label);
+      '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label, c);
   }
   // WHY ARE MY QUALIFIED FUNDS $0? (Sam, 2026-12-17: "for any colleges with 0 qualified funding so far, ... a link
   // next to the How to maximize funding ... that opens a sidebar with a very simple explanation and 3 steps to fix
   // it"). On a priority row whose Funds Qualified So Far reads $0, beside How to maximize funding; it opens the same
   // panel (funding-model/maximize_bar.js) with the explanation for that priority's measure.
-  function whyZeroBtnHtml(m, key, label) {
+  // Only for an institution whose Funds Qualified So Far reads $0 in all (Sam, 2026-12-17: "can the link to $0
+  // explanation only show on colleges with $0 quald funds?"): the institution row's own figure, gray part included.
+  function whyZeroBtnHtml(m, key, label, c) {
     if (!m || m.maxFunds <= 0.5 || m.actualFunds >= 0.5) return "";
+    var row = c ? collegeAlloc(c) : null;
+    if (!row || curFig(row, "earned_total").fig >= 0.5) return "";
     return ' <button type="button" class="cf-maxbtn cf-whybtn" data-max-key="' + esc(key) + '" data-max-why="1" data-max-label="' +
       esc(label + "|why") + '" aria-haspopup="dialog">Why are my qualified funds $0?</button>';
   }
@@ -14938,19 +14936,23 @@
       strategies: (Array.isArray(p.strategies) && p.strategies.length) ? p.strategies.slice() : [],
       landingPage: !!lpUrlOf(c.college),
       milestone: (fr.meas && fr.meas.milestone) || (ncTransIsP2(p) ? "transition" : ""),
-      attested: att && ncP2Counts(att) ? String(att.requested_at || att.created_at || "").slice(0, 10) : ""
+      attested: att && ncP2Counts(att) ? String(att.requested_at || att.created_at || "").slice(0, 10) : "",
+      // The day the page's daily figures were built: an attestation on or after it waits for the next update.
+      asOf: String((perf() || {}).as_of || "")
     };
     return ' <button type="button" class="cf-maxbtn" data-max-key="' + esc(key) + '" data-max-label="' + esc(c.college + "|" + p.label) +
-      '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label);
+      '" aria-haspopup="dialog">How to maximize funding</button>' + whyZeroBtnHtml(MAXI[key], key, c.college + "|" + p.label, c);
   }
   // HOW TO MEET IT ON PRIORITY 2 (NC) (Sam, 2026-12-15: "for nc priority 2 can you add a How to meet it button like
   // the other priorities"). The transition outcome's row carries the words where a credit row carries How to
   // maximize funding, on every surface that draws the row, attested or not; they open the How to meet it dialog
   // (howToOpen, wired in wireTable by data-condhowto) with the mc_how_nc_p2 passage.
+  // Sam, 2026-12-17: on the row the words read "Explanation of NC Priority 2"; the unchecked attestation item keeps
+  // How to meet it, as every unmet condition does.
   function ncP2HowBtnHtml(p, c) {
     if (!ncTransIsP2(p) || !HOW_BY_KIND.nc_p2) return "";
     return ' <button type="button" class="cf-howbtn" data-condhowto="nc_p2" data-condhowtoc="' + esc(c ? c.college : "") +
-      '" aria-haspopup="dialog">How to meet it</button>';
+      '" aria-haspopup="dialog">Explanation of NC Priority 2</button>';
   }
   function maximizeInfo(key) { return MAXI[key] ? JSON.parse(JSON.stringify(MAXI[key])) : null; }
   function prioLabelTip(p, slot, np) {

@@ -274,9 +274,12 @@
       // Sam, 2026-12-17, on Feather River: "an easy step for them would be to set up their basic training default
       // credit and any easy (common crs) their jst holders have". Most eligible CPL waiting in MAP is military.
       // Sam, 2026-12-17: the steps are general advice, so each reads "If the college has not yet ..., then ...".
-      steps = ["If the college has not yet set up default credit for basic military training, set it up in MAP.",
-        "If the college has not yet articulated the common credit recommendations its students' JSTs carry, such as first aid and CPR or physical fitness, articulate them.",
-        "Then apply the credit to each student's CPL Plan. This page counts it the next day."];
+      // Sam, 2026-12-17: "the first recommendation should be to take Action on all articulated opportunities on all
+      // student records in MAP (e.g., click Need Action on each credit recommendation and take Action".
+      steps = ["In MAP, open each credit recommendation marked Needs Action on your students' records and take action on it. " +
+          "Credit you apply to a student's CPL Plan counts here the next day.",
+        "If the college has not yet set up default credit for basic military training, set it up in MAP.",
+        "If the college has not yet articulated the common credit recommendations its students' JSTs carry, such as first aid and CPR or physical fitness, articulate them."];
     } else if (m.milestone === "transcribed") {
       say = pr + " counts the CPL units posted to students' transcripts. MAP shows no transcribed units for " + who + " yet.";
       steps = ["Apply CPL units to students' records in MAP (Priority 1 counts these).",
@@ -286,7 +289,13 @@
       steps = ["In MAP, build an exhibit for a noncredit course, or adopt a statewide exhibit.",
         "Set the exhibit's mode of learning to Noncredit, or name the noncredit course it credits.", next];
     } else if (m.milestone === "transition") {
-      if (m.attested) {
+      // COBIx on #5030: "the next daily update" holds only while the attestation is as new as the day's figures.
+      if (m.attested && m.asOf && m.attested < m.asOf) {
+        say = pr + " counts a noncredit to credit transition commitment. " + who + "'s attestation was received " +
+          esc(usDate(m.attested)) + " and is on file, yet the funds read $0.";
+        steps = ["Check that your row shows the Noncredit Priority 2 attestation as on file.",
+          "Ask about it in Office Hours, which can trace the figure.", next];
+      } else if (m.attested) {
         say = pr + " counts a noncredit to credit transition commitment. " + who + "'s attestation was received " +
           esc(usDate(m.attested)) + ". The funds show after this page's next daily update.";
         steps = ["Attest for Priority 2 on your row (done " + usDate(m.attested) + ").",
