@@ -4,11 +4,11 @@
 "_inputs":{
 "coci_courses":{
 "path":"coci_lookup_data.js",
-"sha256":"cd9881f9a5ddd3968cbec9b7b2701b10e609a8ec736b089d863422e2b29e1972"
+"sha256":"c3cdef2e49735e3ff17ec4c6a2db0f61cce012443ba585529163857e5af8aaf7"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"6ad313709a9e8de88ce165f660520aab3c1293fd9f9671d1eb047c6b9f15fed4"
+"sha256":"2448f770c173bca67ad262030d1fb841096f25190cd371d4b615b945f9f8cc16"
 },
 "fall_2025":{
 "path":"kb/reference/cb_course_basic_fall2025.csv",
@@ -16,7 +16,7 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"1d8cf8894cfbc903e9dc2247cc9b05f0cfb441c3bf9c3ed95976ecf2996e238e"
+"sha256":"462d0d91cf50f767078e53f882417759b09c4064d48fa3c807fc4c2da39d389a"
 },
 "status":{
 "path":"kb/reference/coci_program_course_file.csv.gz",
