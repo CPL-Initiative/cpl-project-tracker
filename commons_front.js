@@ -5150,10 +5150,10 @@
     if (!H) return [p(["TBA: the hunt rows (kb/status/collect_hunts.json) could not be read."])];
     var pick = barCollege(M), rows = pick ? H.rows.filter(function (r) { return r.college === pick.name; }) : H.rows;
     var at = huntAt(H);
-    if (at && rows.indexOf(at) < 0) rows = [at].concat(rows);
-    return [barMarks("sources"),
-      at ? p(["Opened at one row, marked below: " + (at.college || "Statewide") + ", " + String(at.kind || "a hunt").replace(/_/g, " ")
+    if (at) rows = [at].concat(rows.filter(function (r) { return r !== at; }));   /* the row the address names leads */
+    return [at ? p(["Opened at one row, marked below: " + (at.college || "Statewide") + ", " + String(at.kind || "a hunt").replace(/_/g, " ")
         + (at.found_on ? ", found " + longDay(at.found_on) : "") + ". ", a("#commons/bar/sources", "Show every row")], "cmf-hunt-at-line") : null,
+      barMarks("sources"),
       p([el("strong", { cls: "cmf-big", text: fmt(H.rows.length) }), el("span", { cls: "cmf-rest" }, [" hunt rows: one per source COBI cannot read, each with its reason, owner and recheck date"])], "cmf-headline"),
       HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" + (HU.due ? " (" + HU.dueBy + ")" : "") + ". ", a("#collect/hunts", "Open every hunt row")]) : null,
       pick ? p([plural(rows.length, "row names", "rows name") + " " + pick.name + "."]) : null,
@@ -5161,7 +5161,7 @@
         rows.map(function (r) {
           var here = r === at;
           return el("tr", { id: huntRowId(r.key), "data-hunt": r.key || null, "aria-current": here ? "true" : null, cls: here ? "cmf-hunt-at" : null }, [
-            el("th", { scope: "row", tabindex: here ? "-1" : null, text: r.college || "TBA" }), el("td", { text: r.reason || "" }), el("td", { text: r.owner || "" }), el("td", { text: r.recheck_on || "TBA" })]);
+            el("th", { scope: "row", id: here ? "cmf-hunt-at-h" : null, tabindex: here ? "-1" : null, text: r.college || "TBA" }), el("td", { text: r.reason || "" }), el("td", { text: r.owner || "" }), el("td", { text: r.recheck_on || "TBA" })]);
         })) : null];
   }
   /* One hunt row's address (#commons/bar/sources/<row key>): a page that names a row (the Exhibits re-analysis, for one)
@@ -5171,12 +5171,24 @@
     return k && H && H.rows ? H.rows.filter(function (r) { return r.key === k; })[0] || null : null;
   }
   function huntRowId(k) { return k ? "cmf-hunt-" + String(k).replace(/[^A-Za-z0-9_-]/g, "-") : null; }
-  function showHuntAt() {
+  function showHuntAt(noFocus) {
     var H = CBAR.M && CBAR.M.huntsFile, at = huntAt(H), row = at ? document.getElementById(huntRowId(at.key)) : null;
     if (!row) return;
-    if (row.scrollIntoView) row.scrollIntoView({ block: "nearest" });
     var th = row.querySelector("th");
-    if (th && th.focus) th.focus();
+    /* The bar's body and its table each scroll on their own; each brings the row to its top, under the table head. */
+    function go() {
+      var bar = document.getElementById("cmf-cview");
+      if (bar && bar.scrollIntoView) bar.scrollIntoView({ block: "nearest" });
+      for (var n = row.parentNode; n && n !== bar && n !== document.body; n = n.parentNode) {
+        if (n.scrollHeight > n.clientHeight + 1) {
+          var head = n.querySelector && n.querySelector("thead"), d = row.getBoundingClientRect().top - n.getBoundingClientRect().top - (head && n.contains(head) ? head.offsetHeight : 0);
+          if (Math.abs(d) > 1) n.scrollTop += d;
+        }
+      }
+    }
+    go();
+    setTimeout(go, 0);
+    if (!noFocus && th && th.focus) { try { th.focus({ preventScroll: true }); } catch (e) { th.focus(); } }
   }
   function barMorePanel(M, specs) {
     var c = specs.filter(function (x) { return x.key === "colleges"; })[0];
@@ -5365,6 +5377,7 @@
     drawMarks();
     mountCdc();
     if (fid) { var g = document.getElementById(fid); if (g && g.focus) g.focus(); }
+    if (CBAR.open && CBAR.tab === "sources" && CBAR.sub) showHuntAt(true);   /* a redraw keeps the named row in sight */
     return true;
   }
 
@@ -6143,7 +6156,9 @@
     ".cmf-cview-body[hidden], .cmf-cview-grip[hidden], .cmf-cview-panel[hidden] { display:none; }",
     ".cmf-cview-tabs { flex:none; display:flex; flex-wrap:wrap; gap:4px 18px; }",
     ".cmf-cview-tab[aria-selected='true'] { font-weight:700; text-decoration-thickness:3px; color:var(--cmn-heading); }",
-    ".cmf-cview-panel { flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; gap:10px; align-content:start; padding:4px 2px 8px; }",
+    /* Rows take their content's height and the panel scrolls: an auto row let a table's scroll region (whose least
+       height is 0) shrink to nothing once the lines above it filled the panel, and the Sources table never showed. */
+    ".cmf-cview-panel { flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-auto-rows:max-content; gap:10px; align-content:start; padding:4px 2px 8px; }",
     ".cmf-cview-ph { margin:0; font-size:1rem; font-family:inherit; color:var(--cmn-heading); }",
     ".cmf-cview-panel:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
     ".cmf-cview-panel p, .cmf-cview-panel ul { margin:0; max-width:var(--cpl-measure,none); }",

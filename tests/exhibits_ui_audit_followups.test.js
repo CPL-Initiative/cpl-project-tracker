@@ -154,8 +154,11 @@ function loadExhibits(hash, opts) {
     && !s1.d.getElementById("cmf-cview-sources").hasAttribute("hidden"), tr ? tr.outerHTML.slice(0, 200) : txt(s1.d.getElementById("cmf-cview-sources")).slice(0, 200));
   check("(3) a line above says so and offers every row", /Opened at one row, marked below: Statewide, artifact not reached, found Dec 16, 2026\./.test(txt(s1.d.querySelector("#cmf-cview-sources .cmf-hunt-at-line")))
     && !!s1.d.querySelector('#cmf-cview-sources .cmf-hunt-at-line a[href="#commons/bar/sources"]'));
+  check("(3) the bar's panel rows take their content's height, so a table's scroll region never collapses to nothing",
+    /"\.cmf-cview-panel \{[^"]*display:grid; grid-auto-rows:max-content;/.test(FRONT_SRC));
   check("(3) the address keeps the row", s1.w.location.hash === "#commons/bar/sources/" + JEV_KEY, s1.w.location.hash);
   check("(3) only that row is marked", s1.d.querySelectorAll("#cmf-cview-sources tr[aria-current]").length === 1);
+  check("(3) the named row leads the table, so the narrow bar shows it without a scroll", s1.d.querySelector("#cmf-cview-sources tbody tr") === tr);
 
   // ── (5) the way back on a cold Exhibits address, with no Commons script but commons_back.js ──
   for (const hash of ["#exhibits/held", "#exhibits/list", "#coci-lookup/list/doubt"]) {
