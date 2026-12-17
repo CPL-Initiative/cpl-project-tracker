@@ -216,12 +216,12 @@ const POOL = 25240308;
         names[iCal + 1].localeCompare("Calbright") > 0;
     })());
   // "Base" / "Cap" since 2026-09-28 (Sam: plain chips that explain themselves on hover).
-  check("D8: chips are ghosted WORDS — 'Base' / 'Cap' / 'NC only' (no ⬆/⬇ glyphs)",
+  check("D8: chips are ghosted WORDS, 'Base' / 'Cap', and no row is tagged NC only (Sam, 2026-12-16; no ⬆/⬇ glyphs)",
     (function () {
       const chips = Array.from(doc.querySelectorAll("#cplFundTable .cf-boundchip")).map(function (c) { return c.textContent; });
       return chips.indexOf("Base") !== -1 && chips.indexOf("Cap") !== -1 &&
         chips.every(function (t) { return t === "Base" || t === "Cap"; });
-    })() && /NC only/.test(text) &&
+    })() && !/NC only/.test(text) &&
     !/[⬆⬇]/.test(doc.getElementById("cplFundTable").textContent));
   check("D9: section titles carry Sam's renames (2026-08-31)",
     /Funding Breakdown/.test(text) && /Minimum Conditions/.test(text) &&
@@ -315,7 +315,7 @@ const POOL = 25240308;
       const lines = csv.split("\r\n");
       const head = lines[1] || "";
       return /Credit share/.test(head) && /Noncredit share/.test(head) && /Max award/.test(head) &&
-        lines.filter(function (l) { return /NOCE|Calbright|SD Cont\. Ed/.test(l); }).length >= 3 &&
+        lines.filter(function (l) { return /North Orange Continuing Ed\.|Calbright|San Diego Continuing Ed\./.test(l); }).length >= 3 &&
         lines.length >= 120;   // meta + header + 118 institutions + SYSTEM
     })());
 

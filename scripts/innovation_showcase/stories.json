@@ -108,7 +108,14 @@
   "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-16",
   "fullName": "John S.",
   "logo": "logos/san-bernardino-valley-college.png",
-  "photoFrom": "stories/john-s-1797442156805.jpg"
+  "photoFrom": "stories/john-s-1797442156805.jpg",
+  "frame": {
+   "x": 50,
+   "y": 90,
+   "py": 20,
+   "z": 100,
+   "fit": false
+  }
  },
  {
   "k": "sierra",
@@ -299,7 +306,8 @@
   "quote": "As I approached the sunset of my career, I looked one last time and realized that CPL was there to help me complete my degree.",
   "src": "web + deck s38",
   "fullName": "Garet W.",
-  "logo": "logos/santa-rosa-junior-college.png"
+  "logo": "logos/santa-rosa-junior-college.png",
+  "photoFrom": "stories/garet-1797451568566.jpg"
  },
  {
   "k": "haley",

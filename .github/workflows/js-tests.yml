@@ -2051,6 +2051,11 @@ jobs:
       - name: Dash reports guard (stored reports, student rule, default credit, the chip's hold)
         if: matrix.shard == 3
         run: python3 tests/map_dash_reports_test.py
+      # #4952 (Sam, 2026-12-16, "build applied rate"): College Activity's Applied Rate is applied over eligible, never a
+      # rate over nothing. It landed with no step, which turned every_test_runs red on main (S824).
+      - name: College Activity Applied Rate (applied over eligible, nothing over zero)
+        if: matrix.shard == 3
+        run: python3 tests/college_activity_applied_rate_test.py
       # #4308 (Sam, 2026-12-07): every SAV student counts at the feed's colleges (null, zero and potential
       # included), other entities sit outside the headline, test students are logged, statewide = sum.
       - name: Dash headline counts every student MAP has
