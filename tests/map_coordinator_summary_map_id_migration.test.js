@@ -9,7 +9,7 @@
 //   M4  a file carries its own BEGIN or COMMIT (the runner refuses it), or the schema source declares another shape.
 //   M5  it returns a name, an email or a person.
 //   M6  the rollback is not the function as the last migration left it.
-//   M7  the apply pointer names it before its grants are read live.
+//   M7  the apply pointer names it while the receipt still reads NOT APPLIED, or before its grants are read live.
 //
 // Run from repo root: `npm test` (or `node tests/map_coordinator_summary_map_id_migration.test.js`).
 const fs = require("fs");
@@ -57,8 +57,11 @@ check("M6: the rollback restores the function the previous file created, express
 check("M6b: the id comes from map_colleges, a canonical name before a variant, one row",
   /from public\.map_colleges mc/.test(sel) && /unnest\(mc\.variants\)/.test(sel) &&
   /order by \(lower\(trim\(mc\.college_name\)\) = lower\(trim\(c\.college\)\)\) desc, mc\.college_id\s+limit 1/.test(sel));
-check("M7: the apply pointer does not name this file, and the receipt says what to read before it does",
-  !/coordinator_summary_map_id/.test(read("kb/migrations/.apply")) && /^NOT APPLIED/.test(RECEIPT.apply.status) &&
+// The pointer may name this file once the receipt says so (S833, 2026-12-17: the apply PR sets both together);
+// before then the receipt reads NOT APPLIED and the pointer names another file.
+const POINTED = /coordinator_summary_map_id/.test(read("kb/migrations/.apply"));
+check("M7: the apply pointer names this file only when the receipt says it is set, and the receipt says what to read before it does",
+  (POINTED ? /^(POINTER SET|applied)/i.test(RECEIPT.apply.status) : /^NOT APPLIED/.test(RECEIPT.apply.status)) &&
   RECEIPT.after_selects.length >= 3 && /has_function_privilege/.test(RECEIPT.grants.live_check_before_apply) &&
   RECEIPT.writes_rows === 0);
 

@@ -2068,7 +2068,9 @@
      "governs": [
       "tests/skyview_built_from_source_test.py",
       "scripts/check_generated.sh",
-      "prototype/build_ccr_atlas.py"
+      "prototype/build_ccr_atlas.py",
+      "kb/_apply_curation.py",
+      "tests/blueprint_rekey_m1073_test.py"
      ],
      "path": "docs/kb-notes/methodology-a-generated-file-accepts-your-edit.md",
      "status": "published",
@@ -2080,7 +2082,7 @@
      ],
      "title": "A generated file accepts your edit, and that is what makes it dangerous",
      "type": "methodology",
-     "updated": "2026-09-18"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-11-21",
@@ -13302,7 +13304,7 @@
      ],
      "title": "CPL Implementation Funding tab \u2014 workstream lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-06-21",
@@ -17435,7 +17437,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-10-23",
@@ -17506,7 +17508,7 @@
      ],
      "title": "MAP Users / student contact \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -18330,8 +18332,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 782,
+   "count": 783,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 834,
+     "path": "docs/session_834_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-834"
+     ],
+     "title": "Session 834 handoff (from SkyWrybill, S833, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-17",
      "governs": [],
@@ -30995,5 +31011,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1718
+ "total": 1719
 }
