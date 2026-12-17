@@ -175,8 +175,19 @@ alone = [r["title"] for r in recs.values() if (r.get("title", {}).get("candidate
 # Sam, 2026-11-24 (S722), updating his 2026-11-21 word that a search "lifts or lowers": "If you did a web search and found
 # a match ... your confidence bar should get higher". A title from the college's own site reads at WEB_SCORE["title"]
 # (80), a label at WEB_SCORE["label"] (55); neither reaches 90 alone.
-check("a search by itself scores 80 for a title and 55 for a label, never 90 (Sam, S722)", alone and all(
+check("a search by itself scores 80 for a title and 55 for a label, never 90 (Sam, S722)", all(
     t["confidence"] < 90 and t["confidence"] in (R.WEB_SCORE["title"], R.WEB_SCORE["label"]) for t in alone))
+# The committed data can run out of rows a search alone names: a ruling that files a recommended title decides its
+# row (West LA AVIATEK, S7 of 2026-12-16, was the last). These rows are the test's own, so the rule is always read.
+def _alone(search):
+    data = type("D", (), {"titled": {}, "by_college": {"zz_test": {}}, "courses": {}, "programs": {},
+                          "searches": {("zz_test", "ZZT"): search}})()
+    return R.recommend_title(data, {}, {"slug": "zz_test", "code": "ZZT", "credit_courses": 1})
+_t = _alone({"title": "Zymurgy", "where": "college site", "query": "q", "searched_on": "2026-12-17"})
+_l = _alone({"label": "Zymurgy Department", "where": "catalog", "query": "q", "searched_on": "2026-12-17"})
+check("a search by itself scores 80 for a title and 55 for a label, never 90 (Sam, S722), on the test's own rows",
+      _t and _l and (_t["from"], _t["confidence"]) == ("web_search", R.WEB_SCORE["title"]) == ("web_search", 80)
+      and (_l["from"], _l["confidence"]) == ("web_search", R.WEB_SCORE["label"]) == ("web_search", 55))
 labeled = {(x["college"], x["local_code"]) for x in sr if x.get("label") and not x.get("title")}
 check("a department label is kept and read: a row it alone names says it is a label",
       labeled and all("label" in recs[k]["title"]["why"] for k in labeled if k in recs and recs[k].get("title", {}).get("from") == "web_search"))

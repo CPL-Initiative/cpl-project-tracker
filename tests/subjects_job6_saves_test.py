@@ -280,7 +280,15 @@ def honored(r):
         before = [u["before"] for u in receipt["updates"] if u["course_id"] == r["course_id"]][0]
         return (m["who"] == "Sam" and m["local_title"] == r["local_title"]
                 and (m["common_code"] or None) == (before["common_code"] or None))
-    return m["common_code"] == r["common_code"] and m["local_title"] == r["local_title"] and m["at"] == "2026-12-03"
+    title = r["local_title"] or LATER_TITLES.get(r["course_id"], "")
+    return m["common_code"] == r["common_code"] and (m["local_title"] or "") == title and m["at"] == "2026-12-03"
+
+
+# A row job 6 filed with no title can take one from a later ruling that titled it in place (S9-S11 of 2026-12-16 titled
+# Hancock GEOGR and HUMAN and Marin H ED, applied 2026-12-17); its common code and date stay job 6's.
+LATER_TITLES = {"%s%s|%s|%s" % (sd.PREFIX, x["slug"], x["code"], x["band"]): x["local_title"]
+                for x in csv.DictReader(open(os.path.join(ROOT, "kb", "reference", "subjects_rulings_2026-12-16.csv"),
+                                             encoding="utf-8")) if x["action"] == "add_title"}
 
 
 miss = [r["course_id"] for r in rows if not honored(r)]
