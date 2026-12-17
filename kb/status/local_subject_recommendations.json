@@ -4,9 +4,9 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2034,
+    "right": 2035,
     "asked": 4191,
-    "share": 0.485,
+    "share": 0.486,
     "score": 49
    },
    "most courses agree": {
@@ -22340,7 +22340,7 @@
       "title": "Business",
       "confidence": 49,
       "from": "course_joins",
-      "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time).",
+      "why": "course joins: 1 of 1 joined courses (few or mixed, right 49% of the time).",
       "also": [],
       "candidates": [
        {
@@ -22349,7 +22349,7 @@
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
+        "why": "course joins: 1 of 1 joined courses (few or mixed, right 49% of the time)."
        }
       ]
      },
@@ -22580,7 +22580,7 @@
       "title": "Kinesiology",
       "confidence": 49,
       "from": "course_joins",
-      "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time).",
+      "why": "course joins: 6 of 44 joined courses (few or mixed, right 49% of the time).",
       "also": [],
       "candidates": [
        {
@@ -22589,7 +22589,7 @@
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time)."
+        "why": "course joins: 6 of 44 joined courses (few or mixed, right 49% of the time)."
        }
       ]
      },
