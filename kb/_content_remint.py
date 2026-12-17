@@ -955,7 +955,7 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
         rows.append(row)
     if any(r["action"] == "C" for r in rows):
         rehearse_ids(c, rows)
-    approved = (_read_json(c.root, APPROVED_SPLITS.replace(os.sep, "/")) or {}).get("splits") or {}
+    approved = load_approved_splits(c.root)
     for r in rows:
         if r["mid"] in approved:
             r["approved_split"] = {k: v for k, v in approved[r["mid"]].items() if k != "report_md"}
@@ -1054,6 +1054,17 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
                           "why": r["compare"]["why"], **with_approved(r)} for r in held[i:i + REVIEW_GROUP]]
                         for i in range(0, len(held), REVIEW_GROUP)]}
     return plan, ev_doc, rehearsal, queue, render(plan, approved), split_queue(rows, date)
+
+
+def load_approved_splits(root):
+    """The committed approved splits. A missing file, or a file with no splits object, fails the run.
+    An empty splits object is a real answer (none approved). It is not the same as a missing file."""
+    rel = APPROVED_SPLITS.replace(os.sep, "/")
+    doc = require_json(root, rel)
+    splits = doc.get("splits") if isinstance(doc, dict) else None
+    if not isinstance(splits, dict):
+        raise SystemExit("missing input: %s has no splits" % rel)
+    return splits
 
 
 def with_approved(r):

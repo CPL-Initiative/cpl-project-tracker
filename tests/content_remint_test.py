@@ -212,6 +212,10 @@ def fixture(root):
 
 tmp = tempfile.mkdtemp(prefix="content_remint_test_")
 try:
+    approved_dir = os.path.join(tmp, "kb", "content_remint_out")
+    os.makedirs(approved_dir)
+    with open(os.path.join(approved_dir, "approved_splits.json"), "w", encoding="utf-8") as f:
+        json.dump({"splits": {}}, f)
     built = cr.build(tmp, date="2026-12-16", ctx=fixture(tmp))
     plan, ev_doc, rehearsal, queue, md, splitq = built
     G = plan["groups"]
@@ -416,6 +420,7 @@ try:
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
     wrote = sorted(os.path.relpath(p, tmp) for p in glob.glob(os.path.join(tmp, "**", "*.*"), recursive=True))
+    wrote = [p for p in wrote if p != "kb/content_remint_out/approved_splits.json"]
     check("(11) the builder writes its six outputs and nothing else", wrote == sorted([
         "kb/content_remint_out/2026-12-16/plan.json", "kb/content_remint_out/2026-12-16/report.md",
         "kb/content_remint_out/2026-12-16/review_queue.json", "kb/content_remint_out/2026-12-16/split_rehearsal.json",
@@ -583,6 +588,21 @@ try:
         check("(14) a missing readiness file fails the run", False)
     except SystemExit as e:
         check("(14) a missing readiness file fails the run", "missing input: kb/status/mapped_remint_readiness.json" in str(e), e)
+    try:
+        cr.require_json(miss, "kb/content_remint_out/approved_splits.json")
+        check("(14) a missing approved-splits file fails the run", False)
+    except SystemExit as e:
+        check("(14) a missing approved-splits file fails the run",
+              "missing input: kb/content_remint_out/approved_splits.json" in str(e), e)
+    os.makedirs(os.path.join(miss, "kb", "content_remint_out"))
+    with open(os.path.join(miss, "kb", "content_remint_out", "approved_splits.json"), "w", encoding="utf-8") as f:
+        json.dump({}, f)
+    try:
+        cr.load_approved_splits(miss)
+        check("(14) an approved-splits file with no splits object fails the run", False)
+    except SystemExit as e:
+        check("(14) an approved-splits file with no splits object fails the run",
+              "has no splits" in str(e), e)
     bad_dir = os.path.join(miss, "kb", "program_requirements_college", "x", "records")
     os.makedirs(bad_dir)
     with open(os.path.join(bad_dir, "a.json"), "w", encoding="utf-8") as f:
