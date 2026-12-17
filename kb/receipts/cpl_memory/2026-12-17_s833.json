@@ -1,0 +1,253 @@
+{
+  "what": "cpl_memory rows for S833 (SkyWrybill, Sam driving, 2026-12-17), drafted at the full checkpoint for the conductor to run in one execute_sql call (insert, cpl_memory_log append, verify): sql then verify, joined with a newline.",
+  "written_at": "2026-12-17",
+  "row_count": 13,
+  "note": "8 decision rows from Sam, verified by Sam (seven with his words verbatim; one records his choice, his words not recorded); 1 fact, 1 question, 2 pitfalls and 1 procedure proposed. No row supersedes another: r-funding-nc-p2-link-explanation-sam-2026-12-17 renames the link the 2026-12-15 row records and leaves it standing. No person's email. Not yet run.",
+  "slugs": [
+    "r-funding-nc-attestation-card-no-squares-sam-2026-12-17",
+    "r-funding-college-name-plain-text-sam-2026-12-17",
+    "r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17",
+    "r-funding-why-zero-first-step-needs-action-sam-2026-12-17",
+    "r-funding-why-zero-third-step-all-crs-sam-2026-12-17",
+    "r-funding-nc-p2-link-explanation-sam-2026-12-17",
+    "r-funding-page-hold-for-malone-sam-2026-12-17",
+    "d-why-zero-steps-general-wording-sam-2026-12-17",
+    "f-feather-river-credit-zero-correct-s833",
+    "q-nc-p2-count-attestation-day-filed-s833",
+    "p-hand-edit-of-exported-curation-json-reverted-s833",
+    "p-migration-test-refuses-its-own-apply-pointer-s833",
+    "f-hunt-rows-close-kind-s833"
+  ],
+  "ids": [
+    "a8c24ec3-fd20-5a89-a4e9-790950df3171",
+    "35a59439-2bc7-5dbe-9ea5-75516376abbd",
+    "ffb2f134-ec7f-5cd9-9ea8-cd9f500e8a85",
+    "1b49c8fd-2798-5e39-9b69-c236f55954e2",
+    "4493cca2-a7d6-575c-8616-8581b8d86f5b",
+    "0515c80e-497a-563e-941b-d624b9bf8317",
+    "26eb6122-0ce7-5848-8bfe-63f0e82b239a",
+    "6c64e04e-5a11-55b1-8139-ffad44884739",
+    "87c6640e-e546-5627-9ee5-4ab3dd0f2a78",
+    "c61d3621-2dec-50ec-80ff-f19ae0c1e923",
+    "187424f7-156e-5d31-98a6-062b78e6d517",
+    "f57299ca-9324-53f7-a6fe-6e8a5dd11051",
+    "e5aa065d-9428-5bf2-8b08-86f4eb28b0c8"
+  ],
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-funding-nc-attestation-card-no-squares-sam-2026-12-17','r-funding-college-name-plain-text-sam-2026-12-17','r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17','r-funding-why-zero-first-step-needs-action-sam-2026-12-17','r-funding-why-zero-third-step-all-crs-sam-2026-12-17','r-funding-nc-p2-link-explanation-sam-2026-12-17','r-funding-page-hold-for-malone-sam-2026-12-17','d-why-zero-steps-general-wording-sam-2026-12-17','f-feather-river-credit-zero-correct-s833','q-nc-p2-count-attestation-day-filed-s833','p-hand-edit-of-exported-curation-json-reverted-s833','p-migration-test-refuses-its-own-apply-pointer-s833','f-hunt-rows-close-kind-s833')); delete from public.cpl_memory where slug in ('r-funding-nc-attestation-card-no-squares-sam-2026-12-17','r-funding-college-name-plain-text-sam-2026-12-17','r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17','r-funding-why-zero-first-step-needs-action-sam-2026-12-17','r-funding-why-zero-third-step-all-crs-sam-2026-12-17','r-funding-nc-p2-link-explanation-sam-2026-12-17','r-funding-page-hold-for-malone-sam-2026-12-17','d-why-zero-steps-general-wording-sam-2026-12-17','f-feather-river-credit-zero-correct-s833','q-nc-p2-count-attestation-day-filed-s833','p-hand-edit-of-exported-curation-json-reverted-s833','p-migration-test-refuses-its-own-apply-pointer-s833','f-hunt-rows-close-kind-s833');",
+  "sql": "insert into public.cpl_memory (id,slug,kind,org,title,summary,detail,plain,tags,source,status,verified_by,verified_at,author,event_date) values\n('a8c24ec3-fd20-5a89-a4e9-790950df3171'::uuid,'r-funding-nc-attestation-card-no-squares-sam-2026-12-17','decision','cpl','The noncredit course attestation count card shows no four-part square','Sam, 2026-12-17, in session, on the public funding page: \"take off the 4 squares on the nc attestation count box\". Built in funding-model/simple_view.js on draft #5030, which is held for Malone''s review.','The four-part mark comes off the noncredit course attestation count card only; the four-part square elsewhere on the page (#4659) stands. Draft #5030, head f9b09a24, COBIx No blockers on 2283caab.','The card that counts noncredit course attestations no longer shows the small four-square picture.',array['implementation-funding','funding-page'],'#5030; docs/reference/lanes/implementation-funding.md','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('35a59439-2bc7-5dbe-9ea5-75516376abbd'::uuid,'r-funding-college-name-plain-text-sam-2026-12-17','decision','cpl','The college name is plain text; the details row keeps the landing page link','Sam, 2026-12-17, in session: \"take off the link that opens the bottom bar on the College Name and make the college name the same regular black font\", then \"i still want the link to the landing page in the details row to work\". Built on draft #5030: the name is plain text with the row toggle, and the details row''s link opens the landing page in a new tab.','cpl_funding.js on #5030: the name no longer opens the landing-page bottom bar; the row toggle is .cplfund-caret. The details row''s CPL landing page link was verified in the mock to open the page in a new tab.','Clicking a college''s name no longer opens a panel; the link to the college''s CPL page in the row''s details still works.',array['implementation-funding','funding-page'],'#5030; docs/reference/lanes/implementation-funding.md','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('ffb2f134-ec7f-5cd9-9ea8-cd9f500e8a85'::uuid,'r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17','decision','cpl','Why are my qualified funds $0? shows only where an institution qualified for $0 in all','Sam, 2026-12-17, in session, asked that the $0 explanation link \"only show on colleges with $0 quald funds\". Built on draft #5030: the link sits beside How to maximize funding on each $0 priority row only when Funds Qualified So Far reads $0 for the institution. The mock''s audit: 17 of 118 institutions, exactly those 17.','The 17 at the 2026-12-17 audit: Butte, Cosumnes River, Cuyamaca, Folsom Lake, Gavilan, Grossmont, Imperial Valley, LA City, Lake Tahoe, Marin, MiraCosta, Ohlone, Orange Coast, Palomar, Sacramento City, Siskiyous, Taft. The gate decides it on every render; the list is that day''s data. COBIx asks for a test of the institution-level gate after it ships.','The explanation of a $0 amount appears only for colleges that have qualified for no funding yet.',array['implementation-funding','funding-page'],'#5030; docs/cpl_funding_lessons.md (S833)','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('1b49c8fd-2798-5e39-9b69-c236f55954e2'::uuid,'r-funding-why-zero-first-step-needs-action-sam-2026-12-17','decision','cpl','The $0 explainer''s first step: act on every articulated opportunity in MAP','Sam, 2026-12-17, in session: \"the first recommendation should be to take Action on all articulated opportunities on all student records in MAP\". Built in whyHtml (funding-model/maximize_bar.js, #5030): act on each CR marked Needs Action, MAP''s own cpl_status_plan word; the others are In Process, Applied to CPL Plan and Not Applicable.','The panel defines applied credit as CPL added to a student''s CPL Plan in MAP, not yet transcribed. The second step: if the college has not yet set up default credit for basic military training.','The first thing a college with $0 should do is act on every credit opportunity MAP already shows on its students'' records.',array['implementation-funding','funding-page'],'#5030; docs/reference/lanes/implementation-funding.md','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('4493cca2-a7d6-575c-8616-8581b8d86f5b'::uuid,'r-funding-why-zero-third-step-all-crs-sam-2026-12-17','decision','cpl','The $0 explainer''s third step covers every CR source, worded as consider articulating','Sam, 2026-12-17, in session: step 3 \"should not just focus on JST recs but all crs. MAP student intake shows a list of the most common crs that students at the college hold. these are the ones they should consider articulating.\" Then: revise it to \"consider articulating\" rather than \"articulate\". Built on #5030.','The step reads: if the college has not yet, consider articulating the CRs its students hold most often, all sources, which MAP Student Intake lists. The three steps open \"If the college has not yet ...\" where they depend on a college''s state.','A college with $0 should look at the credit recommendations its students hold most often, from any source, and consider building articulations for them.',array['implementation-funding','funding-page'],'#5030; docs/cpl_funding_lessons.md (S833)','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('0515c80e-497a-563e-941b-d624b9bf8317'::uuid,'r-funding-nc-p2-link-explanation-sam-2026-12-17','decision','cpl','The NC Priority 2 row''s link reads Explanation of NC Priority 2','Sam, 2026-12-17, in session: \"the ''How to meet it'' link should be ''Explanation of NC Priority 2''\". Built on draft #5030 (tests/funding_nc_p2_how_to_meet.test.js). It renames the link that r-funding-nc-p2-how-to-meet-it-sam-2026-12-15 records; that row is not superseded.','Noncredit rows also gain How to maximize funding on #5030. The 2026-12-15 row records the button and its three items; only the label changes.','The noncredit Priority 2 link now says what it opens: an explanation of that priority.',array['implementation-funding','funding-page'],'#5030; docs/reference/lanes/implementation-funding.md','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('26eb6122-0ce7-5848-8bfe-63f0e82b239a'::uuid,'r-funding-page-hold-for-malone-sam-2026-12-17','decision','cpl','The Dec 17 funding page changes wait for Malone''s review','Sam, 2026-12-17, in session: \"don''t ship until i run this by malone\" and \"I want to be very careful about changes to this page because the colleges are actively using it daily\". Draft #5030 stays a draft until he brings Malone''s answer; COBIx''s No blockers on 2283caab stands.','After it ships: COBIx''s two follow-up tests (the older-attestation branch; the institution-level $0 gate). The funding figures colleges see wait for Sam under the branch policy as well.','Nothing changes on the public funding page until Malone has reviewed it, because colleges use the page every day.',array['implementation-funding','funding-page','hold'],'#5030; docs/reference/lanes/implementation-funding.md','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('6c64e04e-5a11-55b1-8139-ffad44884739'::uuid,'d-why-zero-steps-general-wording-sam-2026-12-17','decision','cpl','The $0 steps stay general rather than tailored per college','Sam, 2026-12-17, in session, chose the general wording for the $0 explainer''s steps (\"If the college has not yet ...\") over steps tailored per college, which would have published each college''s default-credit set-up state. His words on the choice were not recorded.','Measured that day (map_dash_student_totals_daily, latest load): of 17 eligible colleges with nothing applied, 15 had not set up default credit; LA City and Santa Barbara City had, and no student carried it.','Every college with $0 sees the same list of steps, so the page does not reveal how each college has set up MAP.',array['implementation-funding','funding-page'],'docs/cpl_funding_lessons.md (S833)','verified','Sam',now(),'SkyWrybillS833','2026-12-17'),\n('87c6640e-e546-5627-9ee5-4ab3dd0f2a78'::uuid,'f-feather-river-credit-zero-correct-s833','fact','cpl','Feather River''s $0 credit priority was correct','S833, 2026-12-17: Feather River''s credit priority read $0 correctly. 12 students and 586 units were eligible (pe) and none applied; MAP''s cr_unit held 227 rows on 47 exhibits for the college, all marked Needs Action. The JST star on its row is a different measure.','Read the measure the cell reads before calling a figure wrong. Lessons: docs/cpl_funding_lessons.md, S833.','Feather River had eligible credit but had not yet applied any of it to a student''s plan, so its credit funding was rightly $0.',array['implementation-funding','funding-page'],'docs/cpl_funding_lessons.md (S833)','proposed',null,null,'SkyWrybillS833','2026-12-17'),\n('c61d3621-2dec-50ec-80ff-f19ae0c1e923'::uuid,'q-nc-p2-count-attestation-day-filed-s833','question','cpl','Should NC Priority 2 dollars count an attestation the day it is filed?','Asked of Sam by S833, 2026-12-17, not answered: today a Priority 2 attestation''s dollars wait for the daily performance file. Feather River filed at 16:00Z and showed $4,933 only after the 18:30Z rebuild. The default until he answers: the daily file, as now.','The attestation counts when submitted (r-funding-p2-attestation-counts-when-submitted-sam-2026-12-15); only the timing of the dollars is asked.','A noncredit attestation shows its funding the next time the daily file rebuilds; the open question is whether it should show the same moment.',array['implementation-funding','funding-page','question'],'docs/reference/lanes/implementation-funding.md','proposed',null,null,'SkyWrybillS833','2026-12-17'),\n('187424f7-156e-5d31-98a6-062b78e6d517'::uuid,'p-hand-edit-of-exported-curation-json-reverted-s833','pitfall','cpl','A hand edit of kb/coci_curation.json is undone by the next export','S833, 2026-12-17: #5026 hand-edited kb/coci_curation.json so WELD M10NO merges into CNST M1181. The daily dashboard run (commit 1bd6ccc7, 18:28Z) exported kb_curation again through kb/_apply_curation.py, put back merge_into WELD M1073, and turned main red (tests/blueprint_rekey_m1073_test.py). Fix the table row, never the JSON.','Two fixes at the source: a guarded Rule 10 UPDATE of the kb_curation row for WELD M10NO with a before-value receipt, or an export that resolves merge_into through kb/alias_chain.py. Note: docs/kb-notes/methodology-a-generated-file-accepts-your-edit.md, second case.','Changing a file that is copied out of the database each day does not last; the change has to be made in the database.',array['mid-lifecycle','fixes-main','kb-curation'],'#5026; commit 1bd6ccc7; docs/kb-notes/methodology-a-generated-file-accepts-your-edit.md','proposed',null,null,'SkyWrybillS833','2026-12-17'),\n('f57299ca-9324-53f7-a6fe-6e8a5dd11051'::uuid,'p-migration-test-refuses-its-own-apply-pointer-s833','pitfall','cpl','A migration''s own test that refuses any apply pointer blocks its apply PR','S833, 2026-12-17: check M7 in tests/map_coordinator_summary_map_id_migration.test.js refused any kb/migrations/.apply pointer naming the file, so the apply PR #5028 failed its own test. #5031 lets M7 accept the pointer once the receipt reads POINTER SET or applied; #5029 did the same for check 4 of tests/subjects_dec16_rulings_test.py.','Write a not-applied guard so it keys on the receipt''s apply.status, not on the pointer''s presence.','A safety check written for a migration that is not yet applied must allow the step that applies it.',array['map-users-student-contact','migrations'],'#5028; #5029; #5031','proposed',null,null,'SkyWrybillS833','2026-12-17'),\n('e5aa065d-9428-5bf2-8b08-86f4eb28b0c8'::uuid,'f-hunt-rows-close-kind-s833','procedure','cpl','kb/hunt_rows.py closes a finished hunt row','S833, 2026-12-17 (#5027): kb/hunt_rows.py has a close kind. It logs the before-values of the row''s guarded fields, then removes the row. First use closed hunt-programs-i1read-fresno-price-refusals once Fresno City''s five programs were live (238 rows).','Use it when a hunt row''s work is done and live, in place of editing the hunt file by hand.','A finished item on the search list can now be closed with a record of what it held.',array['program-requirements-harvest','hunt-rows'],'#5027; docs/reference/lanes/program-requirements-harvest.md','proposed',null,null,'SkyWrybillS833','2026-12-17')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyWrybill (S833)', 'create', 'checkpoint auto-write for S833 (2026-12-17)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-funding-nc-attestation-card-no-squares-sam-2026-12-17','r-funding-college-name-plain-text-sam-2026-12-17','r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17','r-funding-why-zero-first-step-needs-action-sam-2026-12-17','r-funding-why-zero-third-step-all-crs-sam-2026-12-17','r-funding-nc-p2-link-explanation-sam-2026-12-17','r-funding-page-hold-for-malone-sam-2026-12-17','d-why-zero-steps-general-wording-sam-2026-12-17','f-feather-river-credit-zero-correct-s833','q-nc-p2-count-attestation-day-filed-s833','p-hand-edit-of-exported-curation-json-reverted-s833','p-migration-test-refuses-its-own-apply-pointer-s833','f-hunt-rows-close-kind-s833')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');",
+  "verify": "select m.slug, m.kind, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-funding-nc-attestation-card-no-squares-sam-2026-12-17','r-funding-college-name-plain-text-sam-2026-12-17','r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17','r-funding-why-zero-first-step-needs-action-sam-2026-12-17','r-funding-why-zero-third-step-all-crs-sam-2026-12-17','r-funding-nc-p2-link-explanation-sam-2026-12-17','r-funding-page-hold-for-malone-sam-2026-12-17','d-why-zero-steps-general-wording-sam-2026-12-17','f-feather-river-credit-zero-correct-s833','q-nc-p2-count-attestation-day-filed-s833','p-hand-edit-of-exported-curation-json-reverted-s833','p-migration-test-refuses-its-own-apply-pointer-s833','f-hunt-rows-close-kind-s833')\ngroup by m.slug, m.kind, m.status, m.verified_by, m.summary order by m.slug;",
+  "expect": "13 rows, each summary_len <= 400 and creates = 1.",
+  "rows": [
+    {
+      "slug": "r-funding-nc-attestation-card-no-squares-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The noncredit course attestation count card shows no four-part square",
+      "summary": "Sam, 2026-12-17, in session, on the public funding page: \"take off the 4 squares on the nc attestation count box\". Built in funding-model/simple_view.js on draft #5030, which is held for Malone's review.",
+      "detail": "The four-part mark comes off the noncredit course attestation count card only; the four-part square elsewhere on the page (#4659) stands. Draft #5030, head f9b09a24, COBIx No blockers on 2283caab.",
+      "plain": "The card that counts noncredit course attestations no longer shows the small four-square picture.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "#5030; docs/reference/lanes/implementation-funding.md",
+      "id": "a8c24ec3-fd20-5a89-a4e9-790950df3171",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-funding-college-name-plain-text-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The college name is plain text; the details row keeps the landing page link",
+      "summary": "Sam, 2026-12-17, in session: \"take off the link that opens the bottom bar on the College Name and make the college name the same regular black font\", then \"i still want the link to the landing page in the details row to work\". Built on draft #5030: the name is plain text with the row toggle, and the details row's link opens the landing page in a new tab.",
+      "detail": "cpl_funding.js on #5030: the name no longer opens the landing-page bottom bar; the row toggle is .cplfund-caret. The details row's CPL landing page link was verified in the mock to open the page in a new tab.",
+      "plain": "Clicking a college's name no longer opens a panel; the link to the college's CPL page in the row's details still works.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "#5030; docs/reference/lanes/implementation-funding.md",
+      "id": "35a59439-2bc7-5dbe-9ea5-75516376abbd",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17",
+      "kind": "decision",
+      "title": "Why are my qualified funds $0? shows only where an institution qualified for $0 in all",
+      "summary": "Sam, 2026-12-17, in session, asked that the $0 explanation link \"only show on colleges with $0 quald funds\". Built on draft #5030: the link sits beside How to maximize funding on each $0 priority row only when Funds Qualified So Far reads $0 for the institution. The mock's audit: 17 of 118 institutions, exactly those 17.",
+      "detail": "The 17 at the 2026-12-17 audit: Butte, Cosumnes River, Cuyamaca, Folsom Lake, Gavilan, Grossmont, Imperial Valley, LA City, Lake Tahoe, Marin, MiraCosta, Ohlone, Orange Coast, Palomar, Sacramento City, Siskiyous, Taft. The gate decides it on every render; the list is that day's data. COBIx asks for a test of the institution-level gate after it ships.",
+      "plain": "The explanation of a $0 amount appears only for colleges that have qualified for no funding yet.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "#5030; docs/cpl_funding_lessons.md (S833)",
+      "id": "ffb2f134-ec7f-5cd9-9ea8-cd9f500e8a85",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-funding-why-zero-first-step-needs-action-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The $0 explainer's first step: act on every articulated opportunity in MAP",
+      "summary": "Sam, 2026-12-17, in session: \"the first recommendation should be to take Action on all articulated opportunities on all student records in MAP\". Built in whyHtml (funding-model/maximize_bar.js, #5030): act on each CR marked Needs Action, MAP's own cpl_status_plan word; the others are In Process, Applied to CPL Plan and Not Applicable.",
+      "detail": "The panel defines applied credit as CPL added to a student's CPL Plan in MAP, not yet transcribed. The second step: if the college has not yet set up default credit for basic military training.",
+      "plain": "The first thing a college with $0 should do is act on every credit opportunity MAP already shows on its students' records.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "#5030; docs/reference/lanes/implementation-funding.md",
+      "id": "1b49c8fd-2798-5e39-9b69-c236f55954e2",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-funding-why-zero-third-step-all-crs-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The $0 explainer's third step covers every CR source, worded as consider articulating",
+      "summary": "Sam, 2026-12-17, in session: step 3 \"should not just focus on JST recs but all crs. MAP student intake shows a list of the most common crs that students at the college hold. these are the ones they should consider articulating.\" Then: revise it to \"consider articulating\" rather than \"articulate\". Built on #5030.",
+      "detail": "The step reads: if the college has not yet, consider articulating the CRs its students hold most often, all sources, which MAP Student Intake lists. The three steps open \"If the college has not yet ...\" where they depend on a college's state.",
+      "plain": "A college with $0 should look at the credit recommendations its students hold most often, from any source, and consider building articulations for them.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "#5030; docs/cpl_funding_lessons.md (S833)",
+      "id": "4493cca2-a7d6-575c-8616-8581b8d86f5b",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-funding-nc-p2-link-explanation-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The NC Priority 2 row's link reads Explanation of NC Priority 2",
+      "summary": "Sam, 2026-12-17, in session: \"the 'How to meet it' link should be 'Explanation of NC Priority 2'\". Built on draft #5030 (tests/funding_nc_p2_how_to_meet.test.js). It renames the link that r-funding-nc-p2-how-to-meet-it-sam-2026-12-15 records; that row is not superseded.",
+      "detail": "Noncredit rows also gain How to maximize funding on #5030. The 2026-12-15 row records the button and its three items; only the label changes.",
+      "plain": "The noncredit Priority 2 link now says what it opens: an explanation of that priority.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "#5030; docs/reference/lanes/implementation-funding.md",
+      "id": "0515c80e-497a-563e-941b-d624b9bf8317",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "r-funding-page-hold-for-malone-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The Dec 17 funding page changes wait for Malone's review",
+      "summary": "Sam, 2026-12-17, in session: \"don't ship until i run this by malone\" and \"I want to be very careful about changes to this page because the colleges are actively using it daily\". Draft #5030 stays a draft until he brings Malone's answer; COBIx's No blockers on 2283caab stands.",
+      "detail": "After it ships: COBIx's two follow-up tests (the older-attestation branch; the institution-level $0 gate). The funding figures colleges see wait for Sam under the branch policy as well.",
+      "plain": "Nothing changes on the public funding page until Malone has reviewed it, because colleges use the page every day.",
+      "tags": [
+        "implementation-funding",
+        "funding-page",
+        "hold"
+      ],
+      "source": "#5030; docs/reference/lanes/implementation-funding.md",
+      "id": "26eb6122-0ce7-5848-8bfe-63f0e82b239a",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "d-why-zero-steps-general-wording-sam-2026-12-17",
+      "kind": "decision",
+      "title": "The $0 steps stay general rather than tailored per college",
+      "summary": "Sam, 2026-12-17, in session, chose the general wording for the $0 explainer's steps (\"If the college has not yet ...\") over steps tailored per college, which would have published each college's default-credit set-up state. His words on the choice were not recorded.",
+      "detail": "Measured that day (map_dash_student_totals_daily, latest load): of 17 eligible colleges with nothing applied, 15 had not set up default credit; LA City and Santa Barbara City had, and no student carried it.",
+      "plain": "Every college with $0 sees the same list of steps, so the page does not reveal how each college has set up MAP.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "docs/cpl_funding_lessons.md (S833)",
+      "id": "6c64e04e-5a11-55b1-8139-ffad44884739",
+      "status": "verified",
+      "verified_by": "Sam"
+    },
+    {
+      "slug": "f-feather-river-credit-zero-correct-s833",
+      "kind": "fact",
+      "title": "Feather River's $0 credit priority was correct",
+      "summary": "S833, 2026-12-17: Feather River's credit priority read $0 correctly. 12 students and 586 units were eligible (pe) and none applied; MAP's cr_unit held 227 rows on 47 exhibits for the college, all marked Needs Action. The JST star on its row is a different measure.",
+      "detail": "Read the measure the cell reads before calling a figure wrong. Lessons: docs/cpl_funding_lessons.md, S833.",
+      "plain": "Feather River had eligible credit but had not yet applied any of it to a student's plan, so its credit funding was rightly $0.",
+      "tags": [
+        "implementation-funding",
+        "funding-page"
+      ],
+      "source": "docs/cpl_funding_lessons.md (S833)",
+      "id": "87c6640e-e546-5627-9ee5-4ab3dd0f2a78",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "q-nc-p2-count-attestation-day-filed-s833",
+      "kind": "question",
+      "title": "Should NC Priority 2 dollars count an attestation the day it is filed?",
+      "summary": "Asked of Sam by S833, 2026-12-17, not answered: today a Priority 2 attestation's dollars wait for the daily performance file. Feather River filed at 16:00Z and showed $4,933 only after the 18:30Z rebuild. The default until he answers: the daily file, as now.",
+      "detail": "The attestation counts when submitted (r-funding-p2-attestation-counts-when-submitted-sam-2026-12-15); only the timing of the dollars is asked.",
+      "plain": "A noncredit attestation shows its funding the next time the daily file rebuilds; the open question is whether it should show the same moment.",
+      "tags": [
+        "implementation-funding",
+        "funding-page",
+        "question"
+      ],
+      "source": "docs/reference/lanes/implementation-funding.md",
+      "id": "c61d3621-2dec-50ec-80ff-f19ae0c1e923",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "p-hand-edit-of-exported-curation-json-reverted-s833",
+      "kind": "pitfall",
+      "title": "A hand edit of kb/coci_curation.json is undone by the next export",
+      "summary": "S833, 2026-12-17: #5026 hand-edited kb/coci_curation.json so WELD M10NO merges into CNST M1181. The daily dashboard run (commit 1bd6ccc7, 18:28Z) exported kb_curation again through kb/_apply_curation.py, put back merge_into WELD M1073, and turned main red (tests/blueprint_rekey_m1073_test.py). Fix the table row, never the JSON.",
+      "detail": "Two fixes at the source: a guarded Rule 10 UPDATE of the kb_curation row for WELD M10NO with a before-value receipt, or an export that resolves merge_into through kb/alias_chain.py. Note: docs/kb-notes/methodology-a-generated-file-accepts-your-edit.md, second case.",
+      "plain": "Changing a file that is copied out of the database each day does not last; the change has to be made in the database.",
+      "tags": [
+        "mid-lifecycle",
+        "fixes-main",
+        "kb-curation"
+      ],
+      "source": "#5026; commit 1bd6ccc7; docs/kb-notes/methodology-a-generated-file-accepts-your-edit.md",
+      "id": "187424f7-156e-5d31-98a6-062b78e6d517",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "p-migration-test-refuses-its-own-apply-pointer-s833",
+      "kind": "pitfall",
+      "title": "A migration's own test that refuses any apply pointer blocks its apply PR",
+      "summary": "S833, 2026-12-17: check M7 in tests/map_coordinator_summary_map_id_migration.test.js refused any kb/migrations/.apply pointer naming the file, so the apply PR #5028 failed its own test. #5031 lets M7 accept the pointer once the receipt reads POINTER SET or applied; #5029 did the same for check 4 of tests/subjects_dec16_rulings_test.py.",
+      "detail": "Write a not-applied guard so it keys on the receipt's apply.status, not on the pointer's presence.",
+      "plain": "A safety check written for a migration that is not yet applied must allow the step that applies it.",
+      "tags": [
+        "map-users-student-contact",
+        "migrations"
+      ],
+      "source": "#5028; #5029; #5031",
+      "id": "f57299ca-9324-53f7-a6fe-6e8a5dd11051",
+      "status": "proposed",
+      "verified_by": null
+    },
+    {
+      "slug": "f-hunt-rows-close-kind-s833",
+      "kind": "procedure",
+      "title": "kb/hunt_rows.py closes a finished hunt row",
+      "summary": "S833, 2026-12-17 (#5027): kb/hunt_rows.py has a close kind. It logs the before-values of the row's guarded fields, then removes the row. First use closed hunt-programs-i1read-fresno-price-refusals once Fresno City's five programs were live (238 rows).",
+      "detail": "Use it when a hunt row's work is done and live, in place of editing the hunt file by hand.",
+      "plain": "A finished item on the search list can now be closed with a record of what it held.",
+      "tags": [
+        "program-requirements-harvest",
+        "hunt-rows"
+      ],
+      "source": "#5027; docs/reference/lanes/program-requirements-harvest.md",
+      "id": "e5aa065d-9428-5bf2-8b08-86f4eb28b0c8",
+      "status": "proposed",
+      "verified_by": null
+    }
+  ]
+}
