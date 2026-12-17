@@ -71,9 +71,9 @@
     "direction": "at_most",
     "threshold": 0,
     "counts_manual_grabs": false,
-    "n": 125,
+    "n": 122,
     "of": null,
-    "value": 125,
+    "value": 122,
     "measured": true,
     "met": false,
     "source": "kb/status/commons.json course facts to_confirm.batch1",
@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-17T18:07:26Z",
- "head": "ed0a659865bac100c6844e21156d89e6eb9deb9f",
+ "generated_at": "2026-12-17T18:46:03Z",
+ "head": "aa2f25d6e35e77473cf1a2b965f4e3344dc3a10a",
  "items": [
   {
    "id": "confirm",
@@ -245,17 +245,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "4,074 cards to confirm under 135 common subjects; 125 in batch 1 of the content remint, listed first; a confirm brings 3,847 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-18",
-   "n": 4074,
+   "metric": "4,069 cards to confirm under 135 common subjects; 122 in batch 1 of the content remint, listed first; a confirm brings 3,845 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-18",
+   "n": 4069,
    "list": "sam",
    "list_n": 1,
    "rank": {
     "unit": "M-ID",
-    "n": 4074,
+    "n": 4069,
     "weight": 5.59,
-    "courses": 22758,
+    "courses": 22729,
     "ready": 1,
-    "score": 22758,
+    "score": 22729,
     "pin": false
    },
    "order": {
@@ -283,14 +283,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 4,074 cards to confirm under 135 common subjects; 125 in batch 1 of the content remint, listed first; a confirm brings 3,847 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-18.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/reference/remint_batch1_mids.json.\nStart with: Common subject BUSI Business: 212 cards, 27 in batch 1; first card BUSI M1282.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 4,069 cards to confirm under 135 common subjects; 122 in batch 1 of the content remint, listed first; a confirm brings 3,845 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-18.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/reference/remint_batch1_mids.json.\nStart with: Common subject BUSI Business: 212 cards, 27 in batch 1; first card BUSI M1282.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "4292112d9d547b26788ca624a72309fcc2ccf25f58600401bdcaf50be93d81e2",
+   "state_hash": "1fa6da41fd391df3d111fdd4a4c1a6f20eab11a854bbdf46a6ebb3d6b0d68427",
    "live_overlay": null
   },
   {
@@ -2500,7 +2500,7 @@
     "weight": 5.59,
     "courses": 7541,
     "ready": 0.5,
-    "score": 3771,
+    "score": 3770,
     "pin": false
    },
    "order": {
@@ -3180,17 +3180,17 @@
     {
      "label": "Cards that score ready",
      "metric": "cards_ready",
-     "n": 9257,
-     "of": 15885,
-     "value": "9257 of 15885 cards",
+     "n": 9259,
+     "of": 15886,
+     "value": "9259 of 15886 cards",
      "met": false
     },
     {
      "label": "Cards waiting on a person",
      "metric": "cards_in_doubt",
-     "n": 4074,
+     "n": 4069,
      "of": null,
-     "value": "0 in doubt to rule on and 4074 with a discipline to confirm",
+     "value": "0 in doubt to rule on and 4069 with a discipline to confirm",
      "met": false
     },
     {
