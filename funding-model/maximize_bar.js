@@ -265,16 +265,18 @@
       // Sam, 2026-12-17: define applied credit ("basically approved articulated credit") and name the credit waiting
       // in MAP by MAP's own status, Needs Action (cpl_status_plan; MAP's others: In Process, Applied to CPL Plan, Not
       // Applicable). Most of a $0 college's eligible credit reads Needs Action; some colleges also hold In Process.
-      say = pr + " counts applied credit: CPL the college has approved and added to a student's record in MAP. " +
+      say = pr + " counts applied credit: CPL the college has approved and added to a student's CPL Plan in MAP. " +
+        "Applying credit does not transcribe it; it shows the credit the student could accept, if appropriate. " +
         "MAP shows no applied credit for " + who + " yet." + (m.eligible > 0 ? " It lists " +
         m.eligible.toLocaleString("en-US") + (m.eligible === 1 ? " student" : " students") +
         (m.eligibleUnits > 0 ? " with " + Math.round(m.eligibleUnits).toLocaleString("en-US") + " units of potential credit" : " with eligible CPL") +
         ", most of it marked Needs Action in MAP: waiting for the college's decision." : "");
       // Sam, 2026-12-17, on Feather River: "an easy step for them would be to set up their basic training default
       // credit and any easy (common crs) their jst holders have". Most eligible CPL waiting in MAP is military.
-      steps = ["In MAP, set up default credit for basic military training.",
-        "Articulate the common credit recommendations your students' JSTs carry, such as first aid and CPR or physical fitness.",
-        "Apply the credit to each student's record. This page counts it the next day."];
+      // Sam, 2026-12-17: the steps are general advice, so each reads "If the college has not yet ..., then ...".
+      steps = ["If the college has not yet set up default credit for basic military training, set it up in MAP.",
+        "If the college has not yet articulated the common credit recommendations its students' JSTs carry, such as first aid and CPR or physical fitness, articulate them.",
+        "Then apply the credit to each student's CPL Plan. This page counts it the next day."];
     } else if (m.milestone === "transcribed") {
       say = pr + " counts the CPL units posted to students' transcripts. MAP shows no transcribed units for " + who + " yet.";
       steps = ["Apply CPL units to students' records in MAP (Priority 1 counts these).",
