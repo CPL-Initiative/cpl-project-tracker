@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1741,
-    "bytes": 20844729,
+    "bytes": 20850003,
     "over_budget": 9,
     "handoff_max": 836,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 785,
-        "bytes": 6636118,
+        "bytes": 6641392,
         "over": 1
       }
     },
@@ -61,8 +61,8 @@
     },
     "vault": {
       "files": 35158,
-      "bytes": 2035721988,
-      "heavy_bytes": 1402206698,
+      "bytes": 2035828412,
+      "heavy_bytes": 1402295994,
       "heavy_share": 0.689,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -163,11 +163,11 @@
         "cpl-project-tracker/kb/remint_out/alias_map.json",
         "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-18.json.gz",
         "cpl-project-tracker/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
         "cpl-project-tracker/coci_programs_data.js",
         "cpl-project-tracker/kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
-        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-12.json.gz",
         "cpl-project-tracker/coci_lookup_desc_F.js",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/mpc_cor.csv",
@@ -369,10 +369,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24343578,
+        "bytes": 24348216,
         "kind": "dir"
       },
-      "message": "directory totals 24,343,578 B inside the vault"
+      "message": "directory totals 24,348,216 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1287,6 +1287,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/mid_outcomes_compare_2026-12-18.json.gz",
+      "detail": {
+        "bytes": 2452442,
+        "kind": "file"
+      },
+      "message": "2,452,442 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
       "detail": {
         "bytes": 2449609,
@@ -1323,16 +1333,6 @@
         "kind": "file"
       },
       "message": "2,402,831 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-12.json.gz",
-      "detail": {
-        "bytes": 2367784,
-        "kind": "file"
-      },
-      "message": "2,367,784 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
