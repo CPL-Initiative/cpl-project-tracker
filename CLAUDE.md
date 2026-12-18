@@ -177,11 +177,15 @@ already decided about files you read), **exhibit-canonicalization**
    `kb/_context_budget.py` reads the live context size in ~50 ms. Run it at session start, after
    every 10 PR wake-ups or merge sweeps, and before any "done". The hook that fires it:
    [`context_pressure_hook`](docs/reference/context_pressure_hook.md#moved-from-claudemd-s778-2026-12-07).
-   - **WARN — ≤110,000 tokens left.** Finish the thought you are on, then run a
+   - **Ride through ONE compact; hand off before the second (Sam, 2026-12-18, S839).** Before
+     the first compact (**c0**) keep working: no checkpoint, only commit and push what is in
+     flight at the emergency line. After it (**c1**) the lines below apply. Open every reply
+     with a tag such as `S839 · c0` or `S839 · c1`; the meter prints the pass.
+   - **WARN (c1) — ≤110,000 tokens left.** Finish the thought you are on, then run a
      FULL `/checkpoint`, never a light one. After it, finish only the merges and Ready
      lines the handoff names, start no new work, and **say the number to Sam**; he may
      want to spend the runway differently.
-   - **EMERGENCY — ≤50,000 tokens left.** Room for one checkpoint and nothing
+   - **EMERGENCY (c1) — ≤50,000 tokens left.** Room for one checkpoint and nothing
      else. **Do not ask permission** — a compaction mid-question loses the
      answer. Write only: **`docs/session_<N+1>_handoff.md`** (stating it was an
      emergency checkpoint and naming which of Rule 9's 12 artifacts were not
