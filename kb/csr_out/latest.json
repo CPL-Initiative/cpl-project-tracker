@@ -1,6 +1,6 @@
 {
  "_scanned_at": "2026-12-18",
- "_registry_synced_at": "2026-12-18T17:19:07Z",
+ "_registry_synced_at": "2026-12-18T21:33:22Z",
  "_disciplines": 247,
  "_official_ccn_prefixes": {
   "ANTH": 50,
@@ -30,13 +30,14 @@
   "SPAN": 0
  },
  "_mid_codes": {
-  "ids": 75519,
-  "codes": 253,
-  "canonical": 151,
+  "ids": 75543,
+  "codes": 255,
+  "canonical": 153,
   "umbrella": 31,
   "stray_codes": 71,
   "stray_ids": 158,
   "codes_seen": [
+   "ACCT",
    "AFXX",
    "AGAB",
    "AGAS",
@@ -253,6 +254,7 @@
    "READ",
    "REAL",
    "RECR",
+   "RLST",
    "RMGT",
    "ROBO",
    "RSPT",

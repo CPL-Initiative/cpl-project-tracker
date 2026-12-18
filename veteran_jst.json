@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-18T17:17:11.068514+00:00",
+  "scraped_at": "2026-12-18T21:31:06.533837+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34835,
-    "star_colleges": 86
+    "jst": 34973,
+    "star_colleges": 87
   },
-  "computed_star_colleges": 86,
+  "computed_star_colleges": 88,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -182,7 +182,7 @@
     },
     "College of the Canyons": {
       "vets": 413,
-      "jst": 540,
+      "jst": 541,
       "star": true
     },
     "East Los Angeles College": {
@@ -232,8 +232,8 @@
     },
     "Solano Community College": {
       "vets": 293,
-      "jst": 145,
-      "star": false
+      "jst": 270,
+      "star": true
     },
     "Cerro Coso Community College": {
       "vets": 158,
@@ -250,6 +250,11 @@
       "jst": 204,
       "star": true
     },
+    "Las Positas College": {
+      "vets": 234,
+      "jst": 175,
+      "star": false
+    },
     "Victor Valley College": {
       "vets": 74,
       "jst": 337,
@@ -259,11 +264,6 @@
       "vets": 227,
       "jst": 180,
       "star": true
-    },
-    "Las Positas College": {
-      "vets": 234,
-      "jst": 166,
-      "star": false
     },
     "Evergreen Valley College": {
       "vets": 92,
@@ -490,6 +490,11 @@
       "jst": 79,
       "star": true
     },
+    "California State University Los Angeles": {
+      "vets": 0,
+      "jst": 1,
+      "star": true
+    },
     "MiraCosta College": {
       "vets": 725,
       "jst": 3,
@@ -527,7 +532,7 @@
     },
     "Sacramento City College": {
       "vets": 233,
-      "jst": 126,
+      "jst": 128,
       "star": false
     },
     "Santa Barbara City College": {
@@ -565,23 +570,18 @@
       "jst": 1,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
-      "jst": 0,
-      "star": false
-    },
     "Folsom Lake College": {
       "vets": 80,
       "jst": 0,
       "star": false
     },
-    "California State University Los Angeles": {
-      "vets": 0,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     },

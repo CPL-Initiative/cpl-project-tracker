@@ -3,10 +3,10 @@
   "_generated_by": "kb/_build_orphan_parent_worklist.py",
   "_read_this_first": "`decidable` is the column that matters. A false there means the payload holds nothing to check a proposed discipline against — the members disagree, or every signal rests on a one or two character subject code, or the row carries an approved identifier. Filling those from the modal member would reproduce the `ES`-reads-Ethnic-Studies error in reverse. ⚠ And `members_say` is what the colleges typed, never a verdict on the parent: AUTD M1040 Medium and Heavy Truck Drivetrain Service is recorded Diesel Mechanics while its members read Automotive Technology, and Diesel Mechanics is arguably the better answer. A decidable row is one a curator can settle from what is here, whichever way they settle it.",
   "_counts": {
-    "orphan_parents": 117,
-    "decidable": 16,
-    "undecidable": 101,
-    "members_disagree": 99,
+    "orphan_parents": 114,
+    "decidable": 15,
+    "undecidable": 99,
+    "members_disagree": 97,
     "short_codes_only": 2,
     "carries_an_approved_identifier": 0
   },
@@ -31,28 +31,6 @@
       "decidable": true,
       "why": "every member that resolves on a code longer than 2 characters reads Automotive Technology (1 of them)",
       "members_say": "Automotive Technology"
-    },
-    {
-      "id": "DENT M1046",
-      "title": "Medical Assisting Externship: Administrative and Clinical",
-      "id_system": "M-ID",
-      "recorded_discipline": "Dental Technology",
-      "members": 9,
-      "subject_codes": [
-        "HTEC",
-        "MEDA",
-        "RC"
-      ],
-      "member_disciplines": {
-        "Health Care Ancillaries": 2,
-        "Respiratory Technologies": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Health Care Ancillaries": 2
-      },
-      "decidable": true,
-      "why": "every member that resolves on a code longer than 2 characters reads Health Care Ancillaries (2 of them)",
-      "members_say": "Health Care Ancillaries"
     },
     {
       "id": "PUBS M1011",
@@ -737,28 +715,6 @@
       "members_say": null
     },
     {
-      "id": "HUMA M1110",
-      "title": "World Religions",
-      "id_system": "M-ID",
-      "recorded_discipline": "Religious Studies",
-      "members": 10,
-      "subject_codes": [
-        "HUMAN",
-        "PHIL"
-      ],
-      "member_disciplines": {
-        "Humanities": 1,
-        "Philosophy": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Humanities": 1,
-        "Philosophy": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Humanities and Philosophy), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
       "id": "HVAC M1055",
       "title": "Introduction to Sheet Metal Fabrication",
       "id_system": "M-ID",
@@ -827,6 +783,28 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Electricity and Engineering and Physical Education), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "RLST M1110",
+      "title": "World Religions",
+      "id_system": "M-ID",
+      "recorded_discipline": "Religious Studies",
+      "members": 10,
+      "subject_codes": [
+        "HUMAN",
+        "PHIL"
+      ],
+      "member_disciplines": {
+        "Humanities": 1,
+        "Philosophy": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Humanities": 1,
+        "Philosophy": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Humanities and Philosophy), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
@@ -903,28 +881,6 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Health and Public Safety), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
-      "id": "CRIM M1106",
-      "title": "Civil Litigation Practice and Procedures",
-      "id_system": "M-ID",
-      "recorded_discipline": "Administration of Justice",
-      "members": 9,
-      "subject_codes": [
-        "LAW",
-        "PARA"
-      ],
-      "member_disciplines": {
-        "Law": 1,
-        "Legal Assisting": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Law": 1,
-        "Legal Assisting": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Law and Legal Assisting), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
@@ -1206,33 +1162,6 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Automotive Technology and Aviation), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
-      "id": "VOCE M1002",
-      "title": "Introduction to Spreadsheets - Using MS Excel",
-      "id_system": "M-ID",
-      "recorded_discipline": "Vocational",
-      "members": 8,
-      "subject_codes": [
-        "ACCT",
-        "BOT",
-        "BUSAD",
-        "BUSN",
-        "CIS"
-      ],
-      "member_disciplines": {
-        "Business": 3,
-        "Office Technologies": 1,
-        "Computer Information Systems": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Business": 3,
-        "Office Technologies": 1,
-        "Computer Information Systems": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Business and Computer Information Systems and Office Technologies), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {

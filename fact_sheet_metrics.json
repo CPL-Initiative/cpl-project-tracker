@@ -1,13 +1,13 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-18T17:17:10.773Z",
+ "_as_of": "2026-12-18T21:31:06.229Z",
  "credit_recommendations": {
-  "total": "366,011",
-  "ccc": "14,085",
-  "local": "351,926",
+  "total": "366,074",
+  "ccc": "14,117",
+  "local": "351,957",
   "by_type": [
-   "Standardized Assessment: 340,720",
-   "Industry Certification: 19,526",
+   "Standardized Assessment: 340,730",
+   "Industry Certification: 19,579",
    "Credit By Exam: 4,068",
    "Military: 898",
    "Portfolio Review: 683"
@@ -22,8 +22,8 @@
  "statewide_exhibits": {
   "total": "160",
   "program_areas": "12",
-  "distinct_credit_recs": "1,315",
-  "adoptions": "14,072",
+  "distinct_credit_recs": "1,317",
+  "adoptions": "14,104",
   "adopting_colleges": "69",
   "by_sector": [
    {
@@ -43,8 +43,8 @@
    {
     "sector": "Fire Technology",
     "exhibits": 16,
-    "credit_recs": 303,
-    "adoptions": 3415,
+    "credit_recs": 305,
+    "adoptions": 3447,
     "could_adopt": 61
    },
    {
@@ -129,7 +129,7 @@
   "adopting_ccc": "69"
  },
  "veteran_sprint": {
-  "star_colleges": "86",
-  "basic_training_colleges": "95 Colleges"
+  "star_colleges": "87",
+  "basic_training_colleges": "96 Colleges"
  }
 }

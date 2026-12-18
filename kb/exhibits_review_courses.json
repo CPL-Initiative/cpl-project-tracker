@@ -1,13 +1,9 @@
 {
  "schema": 1,
  "colleges": [
-  "American River College",
   "Bakersfield College",
   "City College of San Francisco",
   "College of the Desert",
-  "Cosumnes River College",
-  "Cuesta College",
-  "Diablo Valley College",
   "East Los Angeles College",
   "Feather River College",
   "Fresno City College",
@@ -16,16 +12,14 @@
   "Los Angeles Pierce College",
   "Los Angeles Trade Technical College",
   "MiraCosta College",
-  "Norco College",
   "Palo Verde College",
   "San Diego Mesa College",
-  "San Joaquin Delta College",
-  "Victor Valley College"
+  "San Joaquin Delta College"
  ],
  "courses": {
-  "ARCH M1107": {"0": [["CARPT 224", "Materials of Construction", 1.5]], "1": [["ARCH B6", "Materials of Construction", 3]], "3": [["ARCH 2", "Materials of Construction", 4]], "4": [["CMT 310", "Materials of Construction", 3]], "5": [["CTCH 250", "MATERIALS OF CONSTRUCTION", 3]], "6": [["CONST 144", "Materials of Construction", 3]], "7": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3]], "9": [["ARCH 21", "Materials of Construction", 3]], "11": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3]], "12": [["ARC 151", "Materials of Construction", 3]], "13": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3], ["CRPNTRY 117", "Construction Materials", 2]], "14": [["DESN 105", "Construction Materials", 3]], "15": [["CON 61", "Materials of Construction", 3]], "17": [["ARCH 130", "Materials of Construction", 3]], "18": [["ARCH 8", "Materials of Construction", 3]], "19": [["CT 106", "Materials of Construction", 3]]},
-  "CNST M1113": {"13": [["BLDGCTQ 102", "O.S.H.A Based Safety Standards: Construction & Industry", 2], ["OPMA AP 100", "O.S.H.A. Based Safety Standards & First Aid CPR & AED", 2]]},
-  "FIRE M10YC": {"8": [["ENVR 45", "SEASONAL FIRE FIGHTING BASIC", 2]]},
-  "GFCD M10GR": {"2": [["VMD 105", "Visual Media Digital Skills", 3]]}
+  "ARCH M1107": {"0": [["ARCH B6", "Materials of Construction", 3]], "2": [["ARCH 2", "Materials of Construction", 4]], "3": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3]], "5": [["ARCH 21", "Materials of Construction", 3]], "7": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3]], "8": [["ARC 151", "Materials of Construction", 3]], "9": [["ARC 151", "MATERIALS OF CONSTRUCTION", 3], ["CRPNTRY 117", "Construction Materials", 2]], "10": [["DESN 105", "Construction Materials", 3]], "12": [["ARCH 130", "Materials of Construction", 3]], "13": [["ARCH 8", "Materials of Construction", 3]]},
+  "CNST M1113": {"9": [["BLDGCTQ 102", "O.S.H.A Based Safety Standards: Construction & Industry", 2], ["OPMA AP 100", "O.S.H.A. Based Safety Standards & First Aid CPR & AED", 2]]},
+  "FIRE M10YC": {"4": [["ENVR 45", "SEASONAL FIRE FIGHTING BASIC", 2]]},
+  "GFCD M10GR": {"1": [["VMD 105", "Visual Media Digital Skills", 3]]}
  }
 }

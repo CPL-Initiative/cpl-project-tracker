@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-18 17:21",
+  "members": "unified_courses_members.js generated 2026-12-18 21:35",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -16,8 +16,8 @@
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-18.json.gz",
   "outcomes_compare_rows": 137720,
   "outcomes_reads_rows": 138471,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_current": false,
+  "outcomes_stale_mids": 1
  },
  "folds_not_applied": {
   "n": 3,
@@ -53,9 +53,9 @@
    "mids": 127,
    "ready": 74,
    "held": 53,
-   "members": 3078,
+   "members": 3076,
    "member_status": {
-    "settled": 2803,
+    "settled": 2801,
     "college not read": 35,
     "call below Confident": 18,
     "category has no common code": 24,
@@ -623,37 +623,6 @@
      "reasons": [],
      "held": []
     },
-    "ELEC M1045": {
-     "ready": false,
-     "members": 3,
-     "settled": 1,
-     "held_members": {
-      "call below Confident": 2
-     },
-     "codes": {
-      "VOCE": 1
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [
-      "2 call below Confident"
-     ],
-     "held": [
-      [
-       "American River College",
-       "IW 170",
-       "call below Confident"
-      ],
-      [
-       "San Jose City College",
-       "Ironworker Apprenticeship (IRON) 170",
-       "call below Confident"
-      ]
-     ]
-    },
     "ELEC M1046": {
      "ready": false,
      "members": 5,
@@ -682,14 +651,14 @@
     },
     "ELEC M1047": {
      "ready": false,
-     "members": 8,
-     "settled": 7,
+     "members": 6,
+     "settled": 5,
      "held_members": {
       "category has no common code": 1
      },
      "codes": {
-      "CNST": 3,
       "ELET": 3,
+      "CNST": 1,
       "VOCE": 1
      },
      "shape": "splits along code",
@@ -885,36 +854,6 @@
      "outcomes": null,
      "reasons": [],
      "held": []
-    },
-    "ELEC M9011": {
-     "ready": false,
-     "members": 5,
-     "settled": 3,
-     "held_members": {
-      "call below Confident": 1,
-      "no noncredit category": 1
-     },
-     "codes": {
-      "VOCE": 3
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "1 call below Confident",
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "AED 40.5",
-       "no noncredit category"
-      ],
-      [
-       "Cerritos College",
-       "IWAP 40.5",
-       "call below Confident"
-      ]
-     ]
     },
     "ELEC M9012": {
      "ready": true,
@@ -1290,29 +1229,6 @@
      },
      "reasons": [],
      "held": []
-    },
-    "ELEC M9046": {
-     "ready": false,
-     "members": 2,
-     "settled": 1,
-     "held_members": {
-      "call below Confident": 1
-     },
-     "codes": {
-      "VOCE": 1
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "1 call below Confident"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "IWAP 40.07",
-       "call below Confident"
-      ]
-     ]
     },
     "ELEC M9047": {
      "ready": false,
@@ -3306,6 +3222,88 @@
        "Cerritos College",
        "AED 14.08",
        "no noncredit category"
+      ]
+     ]
+    },
+    "WELD M1181": {
+     "ready": false,
+     "members": 3,
+     "settled": 1,
+     "held_members": {
+      "call below Confident": 2
+     },
+     "codes": {
+      "VOCE": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "2 call below Confident",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": [
+      [
+       "American River College",
+       "IW 170",
+       "call below Confident"
+      ],
+      [
+       "San Jose City College",
+       "Ironworker Apprenticeship (IRON) 170",
+       "call below Confident"
+      ]
+     ]
+    },
+    "WELD M9012": {
+     "ready": false,
+     "members": 5,
+     "settled": 3,
+     "held_members": {
+      "call below Confident": 1,
+      "no noncredit category": 1
+     },
+     "codes": {
+      "VOCE": 3
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 call below Confident",
+      "1 no noncredit category"
+     ],
+     "held": [
+      [
+       "Cerritos College",
+       "AED 40.5",
+       "no noncredit category"
+      ],
+      [
+       "Cerritos College",
+       "IWAP 40.5",
+       "call below Confident"
+      ]
+     ]
+    },
+    "WELD M9046": {
+     "ready": false,
+     "members": 2,
+     "settled": 1,
+     "held_members": {
+      "call below Confident": 1
+     },
+     "codes": {
+      "VOCE": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 call below Confident"
+     ],
+     "held": [
+      [
+       "Cerritos College",
+       "IWAP 40.07",
+       "call below Confident"
       ]
      ]
     }

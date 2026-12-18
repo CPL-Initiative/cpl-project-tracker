@@ -1,28 +1,28 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-18T17:19:07Z",
-  "count": 31220,
+  "_synced_at": "2026-12-18T21:33:22Z",
+  "count": 31304,
   "curations": {
     "ACCT M1110": {
-      "unified_title": "Introduction to Accounting: Bookkeeping Concepts",
+      "cross_listed_disciplines": "Business",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
       "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
+      "unified_title": "Introduction to Accounting: Bookkeeping Concepts"
     },
     "ACCT M1111": {
-      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
-      "cross_listed_disciplines": "Business"
+      "discipline": "Accounting"
     },
     "ACCT M1112": {
-      "unified_title": "Hospitality Managerial Accounting and Controls",
+      "cross_listed_disciplines": "Business",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
       "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
+      "unified_title": "Hospitality Managerial Accounting and Controls"
     },
     "ACCT M1113": {
       "discipline": "Accounting",
@@ -47,11 +47,11 @@
       "unified_title": "Accounting Information Systems (SAP)"
     },
     "ACCT M1117": {
-      "unified_title": "Accounting for QuickBooks for Certification",
+      "cross_listed_disciplines": "Business",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
       "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
+      "unified_title": "Accounting for QuickBooks for Certification"
     },
     "ACCT M1128": {
       "discipline": "Accounting",
@@ -59,11 +59,11 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "ACCT M1143": {
-      "unified_title": "Bookkeeping",
+      "cross_listed_disciplines": "Business",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
       "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
+      "unified_title": "Bookkeeping"
     },
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -24598,11 +24598,11 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "BSOT M1263": {
-      "unified_title": "Introduction to Spreadsheets - Using MS Excel",
+      "cross_listed_disciplines": "Computer Information Systems",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
       "discipline": "Office Technologies",
-      "cross_listed_disciplines": "Computer Information Systems"
+      "unified_title": "Introduction to Spreadsheets - Using MS Excel"
     },
     "BSOT M1289": {
       "unified_title": "Medical Billing and Coding 1",
@@ -25501,6 +25501,12 @@
       "unified_title": "Street Law, Personal Law",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BUSI M1098": {
+      "cross_listed_disciplines": "Marketing, Film and Media Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business"
     },
     "BUSI M1099": {
       "discipline": "Business",
@@ -26755,9 +26761,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1140": {
-      "unified_title": "Organizational Behavior",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Management, Communication Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business",
+      "unified_title": "Organizational Behavior"
     },
     "BUSI M1141": {
       "unified_title": "Introduction to Vietnamese Bilingual Interpreting",
@@ -26800,9 +26808,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1163": {
-      "unified_title": "English for Business",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Office Technologies, English, ESL",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Business",
+      "unified_title": "English for Business"
     },
     "BUSI M1165": {
       "unified_title": "The Business of Entertainment",
@@ -26825,6 +26835,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "BUSI M1181": {
+      "cross_listed_disciplines": "Management, Office Technologies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business"
+    },
     "BUSI M1185": {
       "discipline": "Business",
       "reviewed_by": "cobix@bot",
@@ -26844,6 +26860,12 @@
       "merge_into": "BUSI M1401",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1199": {
+      "cross_listed_disciplines": "Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "Business"
     },
     "BUSI M11AA": {
       "merge_into": "BUSI M1485",
@@ -27808,6 +27830,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "BUSI M1203": {
+      "cross_listed_disciplines": "Office Technologies, Computer Information Systems",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Business"
+    },
     "BUSI M1205": {
       "unified_title": "Launch Your Freelance Business",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -27860,9 +27888,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1228": {
-      "unified_title": "International Documentation and Supply Chain Management",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business",
+      "unified_title": "International Documentation and Supply Chain Management"
     },
     "BUSI M1229": {
       "unified_title": "Supply Chain Management: Transport Systems",
@@ -27876,9 +27906,11 @@
       "unified_title": "College Keyboarding and Document Processing"
     },
     "BUSI M1234": {
-      "unified_title": "Digital Commerce: Content and Services",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Marketing, Multimedia",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Business",
+      "unified_title": "Digital Commerce: Content and Services"
     },
     "BUSI M1235": {
       "merge_into": "BUSI M1234",
@@ -27956,14 +27988,21 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1282": {
-      "unified_title": "New World of Work Skills: Analysis and Solution Mindset",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Business",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "unified_title": "New World of Work Skills: Analysis and Solution Mindset"
     },
     "BUSI M1285": {
       "unified_title": "Entrepreneurship, Innovation, and New Enterprise Development",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1286": {
+      "cross_listed_disciplines": "Office Technologies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Business"
     },
     "BUSI M1291": {
       "unified_title": "Essentials of Facilities Management",
@@ -27991,9 +28030,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1298": {
-      "unified_title": "Fundamentals of Importing and Exporting",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Business",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "unified_title": "Fundamentals of Importing and Exporting"
     },
     "BUSI M1299": {
       "unified_title": "Computerized Bookkeeping and Accounting 2",
@@ -28025,6 +28065,12 @@
       "unified_title": "Personal Finance and Investments",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BUSI M1308": {
+      "cross_listed_disciplines": "Accounting, Economics, Counseling",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Business"
     },
     "BUSI M1312": {
       "unified_title": "Investments and Financial Management",
@@ -28066,10 +28112,18 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BUSI M1328": {
+      "cross_listed_disciplines": "Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Business"
+    },
     "BUSI M1329": {
-      "unified_title": "Management of Human Resources",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "Business",
+      "unified_title": "Management of Human Resources"
     },
     "BUSI M1330": {
       "discipline": "Business",
@@ -28078,9 +28132,11 @@
       "unified_title": "Human Relations in Organizations"
     },
     "BUSI M1331": {
-      "unified_title": "Human Relations in the Workplace",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Communication Studies, Computer Information Systems",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business",
+      "unified_title": "Human Relations in the Workplace"
     },
     "BUSI M1332": {
       "unified_title": "Tax Accounting 2 - Business Entities",
@@ -28163,14 +28219,22 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1368": {
-      "unified_title": "Introduction to Management",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business",
+      "unified_title": "Introduction to Management"
     },
     "BUSI M1369": {
       "merge_into": "BUSI M1374",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1370": {
+      "cross_listed_disciplines": "Marketing",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business"
     },
     "BUSI M1374": {
       "unified_title": "Warehouse Management and Material Handling",
@@ -28248,10 +28312,22 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BUSI M1403": {
+      "cross_listed_disciplines": "Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business"
+    },
     "BUSI M1404": {
       "merge_into": "BUSI M1432",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BUSI M1405": {
+      "cross_listed_disciplines": "Management, Computer Information Systems",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Business"
     },
     "BUSI M1406": {
       "merge_into": "BUSI M1401",
@@ -28294,9 +28370,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1420": {
-      "unified_title": "Principles of Marketing",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Marketing",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:44:35.245598+00:00",
+      "discipline": "Business",
+      "unified_title": "Principles of Marketing"
     },
     "BUSI M1424": {
       "unified_title": "Multimedia Presentations for the Internet 1",
@@ -28704,11 +28782,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1523": {
-      "unified_title": "Introduction to Project Management",
+      "cross_listed_disciplines": "Management, Computer Information Systems",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
       "discipline": "Business",
-      "cross_listed_disciplines": "Management, Computer Information Systems"
+      "unified_title": "Introduction to Project Management"
     },
     "BUSI M9003": {
       "discipline": "Business",
@@ -34467,6 +34545,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "CNST M1042": {
+      "discipline": "Construction Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00"
+    },
     "CNST M1047": {
       "unified_title": "Methods of Construction",
       "reviewed_by": "automerge-v1@bot",
@@ -35989,9 +36072,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COMM M1034": {
-      "unified_title": "Gender and Communication",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Women's Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "Communication Studies",
+      "unified_title": "Gender and Communication"
     },
     "COMM M1035": {
       "honors_of": "COMM M1034"
@@ -38912,9 +38997,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COUN M1045": {
-      "unified_title": "Career Exploration and Life Planning",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Counseling",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
+      "unified_title": "Career Exploration and Life Planning"
     },
     "COUN M1046": {
       "merge_into": "IDST M1064",
@@ -40520,9 +40606,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1016": {
-      "unified_title": "Substance Abuse: Law, Prevention, Treatment & Ethics",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Psychiatric Technician, Health",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Administration of Justice",
+      "unified_title": "Substance Abuse: Law, Prevention, Treatment & Ethics"
     },
     "CRIM M1022": {
       "unified_title": "Basic Peace Officer Academy Modular Format Level 1",
@@ -46289,9 +46377,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "CULN M1147": {
-      "unified_title": "Menu Planning for Child Nutrition",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Nutritional Science/Dietetics, Restaurant Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Culinary Arts/Food Technology",
+      "unified_title": "Menu Planning for Child Nutrition"
     },
     "CULN M1148": {
       "merge_into": "CULN M1147",
@@ -50495,6 +50585,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "DENT M1079": {
+      "discipline": "Dental Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00"
+    },
     "DENT M1080": {
       "unified_title": "Tooth Morphology, Oral Histology, and Oral Embryology",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -53374,6 +53469,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ECON M1007": {
+      "cross_listed_disciplines": "History",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "Economics"
+    },
     "ECON M1008": {
       "unified_title": "Economic History of the US",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -53394,10 +53495,17 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T21:46:46.221707+00:00"
     },
+    "ECON M1021": {
+      "discipline": "Economics",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00"
+    },
     "ECON M1026": {
-      "unified_title": "Global Issues in the Political Economy",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Geography",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "Economics",
+      "unified_title": "Global Issues in the Political Economy"
     },
     "ECON M1028": {
       "merge_into": "ECON M1026",
@@ -53619,6 +53727,12 @@
       "unified_title": "Teaching Students in the Contemporary Classroom",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "EDUC M1028": {
+      "cross_listed_disciplines": "Child Development/Early Childhood Education",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "Education"
     },
     "EDUC M1032": {
       "unified_title": "Personal Proficiency in Educational Technologies for Elementary Teachers",
@@ -54421,14 +54535,21 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M1002": {
-      "unified_title": "Alternating Current Circuits - Principles and Applications",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "discipline": "Electronic Technology",
+      "unified_title": "Alternating Current Circuits - Principles and Applications"
     },
     "ELCT M1003": {
       "merge_into": "ELET M1003",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELCT M1004": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELCT M1007": {
       "unified_title": "Introduction to DDC Hardware for Building Automation Systems",
@@ -54436,24 +54557,34 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M1010": {
-      "unified_title": "Fundamentals of Direct Current Electricity",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Fundamentals of Direct Current Electricity"
     },
     "ELCT M1011": {
-      "unified_title": "Foundations of Electronics-DC and AC Circuits",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Foundations of Electronics-DC and AC Circuits"
     },
     "ELCT M1012": {
-      "unified_title": "Analog Circuits and Semiconductor Devices",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "discipline": "Electronic Technology",
+      "unified_title": "Analog Circuits and Semiconductor Devices"
     },
     "ELCT M1014": {
-      "unified_title": "Green Technology High Efficiency Lighting",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Green Technology High Efficiency Lighting"
+    },
+    "ELCT M1016": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELCT M1018": {
       "unified_title": "A+ Operating Systems Technologies",
@@ -54461,9 +54592,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ELCT M1019": {
-      "unified_title": "Electronics 3: Analog Circuits and Practical Applications",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Electronics 3: Analog Circuits and Practical Applications"
     },
     "ELCT M1020": {
       "unified_title": "Advanced Topics in PLC Configuration and Programming",
@@ -54471,14 +54603,16 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M1021": {
-      "unified_title": "Applied Electrical Systems: Circuits, Conduit Bending, and Construction Drawings",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Applied Electrical Systems: Circuits, Conduit Bending, and Construction Drawings"
     },
     "ELCT M1022": {
-      "unified_title": "Data, Voice, and Video Cabling for Electricians",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Data, Voice, and Video Cabling for Electricians"
     },
     "ELCT M1023": {
       "unified_title": "Graphic Scientific Calculator",
@@ -54491,29 +54625,34 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M1025": {
-      "unified_title": "Technical Mathematics for Electricians",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Technical Mathematics for Electricians"
     },
     "ELCT M1026": {
-      "unified_title": "Fundamentals of Electronics",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Fundamentals of Electronics"
     },
     "ELCT M1055": {
-      "unified_title": "Introduction to Electrical Blueprints",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electricity",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Introduction to Electrical Blueprints"
     },
     "ELCT M1057": {
-      "unified_title": "Electrical Power Distribution Systems and Machinery",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Electrical Power Distribution Systems and Machinery"
     },
     "ELCT M1059": {
-      "unified_title": "State Electrician Trainee Topics",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electricity",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "State Electrician Trainee Topics"
     },
     "ELCT M1083": {
       "unified_title": "Substation-Electrician 7",
@@ -54676,15 +54815,46 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1002": {
-      "unified_title": "Advanced DC Circuit Concepts, Introduction to 3-Phase AC Circuits, Test Equipment, and National Electric Code Applications",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Advanced DC Circuit Concepts, Introduction to 3-Phase AC Circuits, Test Equipment, and National Electric Code Applications"
+    },
+    "ELEC M1003": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1004": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1006": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1007": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M1008": {
       "merge_into": "ELCT M1002",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Fundamentals of Alternating Current"
+    },
+    "ELEC M1009": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1010": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M1011": {
       "unified_title": "Electrical Lineman Apprentice Related Training 1",
@@ -54701,25 +54871,52 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELEC M1014": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELEC M1015": {
       "merge_into": "ELEC M1025",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1016": {
-      "discipline": "Electricity",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-05-22T16:42:00.670793+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "discipline": "Electricity"
+    },
+    "ELEC M1017": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1019": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M1020": {
       "merge_into": "ELET M1028",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "ELEC M1021": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELEC M1022": {
-      "unified_title": "Introduction to the Sound and Communication Trade Industry",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Introduction to the Sound and Communication Trade Industry"
+    },
+    "ELEC M1023": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M1024": {
       "merge_into": "ELET M1048",
@@ -54727,14 +54924,21 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1025": {
-      "unified_title": "Basic Programmable Logic Controls (PLC)",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Basic Programmable Logic Controls (PLC)"
+    },
+    "ELEC M1026": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M1027": {
-      "unified_title": "Introduction to Digital Electronics and Signaling Devices",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Introduction to Digital Electronics and Signaling Devices"
     },
     "ELEC M1028": {
       "unified_title": "Electric Lineman IA",
@@ -54747,29 +54951,63 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1034": {
-      "unified_title": "Electrical Motors, Generators, Transformers and AC Distribution",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Electrical Motors, Generators, Transformers and AC Distribution"
     },
     "ELEC M1035": {
-      "unified_title": "National Electrical Code for Electricians 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "National Electrical Code for Electricians 2"
+    },
+    "ELEC M1037": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M1039": {
       "merge_into": "ELEC M1047",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELEC M1040": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1041": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1042": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1043": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M1044": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELEC M1046": {
-      "unified_title": "Personal Development & Jobsite Management",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Personal Development & Jobsite Management"
     },
     "ELEC M1047": {
-      "unified_title": "Electrician Specialty Systems",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Electrician Specialty Systems"
     },
     "ELEC M1048": {
       "unified_title": "3RD Year Commercial Electrical Appr. 1",
@@ -54797,9 +55035,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1053": {
-      "unified_title": "Fire Alarm Systems, Emergency Communication Systems, Public Emergency Systems",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Fire Alarm Systems, Emergency Communication Systems, Public Emergency Systems"
     },
     "ELEC M1054": {
       "unified_title": "Apprentice Electricians Mathematics Review",
@@ -54807,9 +55046,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1055": {
-      "discipline": "Electricity",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "discipline": "Electricity"
     },
     "ELEC M1056": {
       "unified_title": "DC Circuits, Codeology, and Underground Installations",
@@ -54822,9 +55062,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M1088": {
-      "unified_title": "Advanced Motor Controls, Variable Frequency Drives, Programmable Logic Controls",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Advanced Motor Controls, Variable Frequency Drives, Programmable Logic Controls"
     },
     "ELEC M1097": {
       "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
@@ -55061,6 +55302,21 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELEC M10FD": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M10FF": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M10FG": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELEC M10FI": {
       "merge_into": "ELEC M1022",
       "reviewed_by": "automerge-v1@bot",
@@ -55096,6 +55352,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELEC M10GD": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELEC M10GF": {
       "merge_into": "ELCT M1059",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55116,6 +55377,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELEC M10GQ": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELEC M10GV": {
       "merge_into": "ELEC M1050",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55125,6 +55391,16 @@
       "merge_into": "DIES M1029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELEC M10GZ": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELEC M10HH": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M10HI": {
       "discipline": "Electricity",
@@ -55142,9 +55418,10 @@
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
     },
     "ELEC M10QP": {
-      "discipline": "Electricity",
-      "reviewed_by": "mismint-s113@bot",
-      "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "discipline": "Electricity"
     },
     "ELEC M10QZ": {
       "discipline": "Electricity",
@@ -55165,6 +55442,11 @@
       "unified_title": "High School Chemistry A",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T20:00:06.858256+00:00"
+    },
+    "ELEC M9029": {
+      "cross_listed_disciplines": "Electronics",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELEC M9047": {
       "unified_title": "GED Preparation - A",
@@ -55396,6 +55678,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M1026": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M1028": {
       "unified_title": "Electrical Codes & Ordinances (Nec)",
       "reviewed_by": "automerge-v1@bot",
@@ -55422,9 +55709,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ELET M1039": {
-      "unified_title": "Programmable Logic Controllers in Automated Manufacturing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electricity",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Programmable Logic Controllers in Automated Manufacturing"
     },
     "ELET M1040": {
       "unified_title": "Electric Motors and Controls",
@@ -55432,9 +55720,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ELET M1042": {
-      "unified_title": "Electrical and Instrumentation Motor Controls",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electricity",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Electrical and Instrumentation Motor Controls"
     },
     "ELET M1043": {
       "unified_title": "Customer Relations for the Technician",
@@ -55470,6 +55759,11 @@
       "unified_title": "Electronics for Engineering Technologists 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELET M1061": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELET M1067": {
       "unified_title": "Alternative Energy Systems, Cctv , Fiber Optics",
@@ -55661,6 +55955,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M10BU": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M10BY": {
       "merge_into": "ELET M1048",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55725,6 +56024,11 @@
       "merge_into": "ELET M1081",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELET M10DD": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELET M10DH": {
       "merge_into": "ELCT M1019",
@@ -55801,6 +56105,16 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "ELET M10EV": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M10EW": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M10EZ": {
       "merge_into": "ELET M1015",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55876,6 +56190,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M10HS": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M10HX": {
       "merge_into": "ELET M1029",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55916,6 +56235,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M10IK": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M10IM": {
       "merge_into": "ELET M1057",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55925,6 +56249,11 @@
       "merge_into": "ITIS M1257",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELET M10IR": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELET M10IV": {
       "merge_into": "PLMB M1012",
@@ -56166,6 +56495,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "ELET M9003": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M9004": {
       "unified_title": "Preparation for Analog Electronics Certification",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -56181,10 +56515,35 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M9012": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M9015": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M9018": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M9019": {
       "merge_into": "ELET M9008",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELET M9020": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M9022": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELET M9025": {
       "unified_title": "Electric Cable Termination IPC-620C",
@@ -56197,9 +56556,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M9027": {
-      "unified_title": "Engineering Project Prototyping",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
+      "unified_title": "Engineering Project Prototyping"
     },
     "ELET M90AA": {
       "merge_into": "ELET M9025",
@@ -56216,6 +56576,26 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M90AG": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M90AH": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M90AR": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M90AT": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M90AU": {
       "merge_into": "ELET M9026",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -56226,10 +56606,30 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M90BA": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
     "ELET M90BB": {
       "merge_into": "ELET M9026",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELET M90BC": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M90BD": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
+    },
+    "ELET M90BE": {
+      "cross_listed_disciplines": "Electronic Technology",
+      "reviewed_by": "content-remint-s839@bot",
+      "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
     "ELMT M10AB": {
       "merge_into": "ELEC M1053",
@@ -56355,6 +56755,12 @@
       "unified_title": "Emergency Medical Technician B (Basic)",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "EMST M1022": {
+      "cross_listed_disciplines": "Fire Technology, Health",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Emergency Medical Technologies"
     },
     "EMST M1023": {
       "merge_into": "EMST M1028",
@@ -57446,9 +57852,11 @@
       "reviewed_at": "2026-06-25T20:28:25.123982+00:00"
     },
     "ENGL M1053": {
-      "unified_title": "African American Literature - Honors",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-25T20:44:16.614685+00:00"
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "English",
+      "unified_title": "African American Literature - Honors"
     },
     "ENGL M1054": {
       "merge_into": "ENGL M1113",
@@ -57469,6 +57877,12 @@
     },
     "ENGL M1061": {
       "honors_of": "ENGL M1063"
+    },
+    "ENGL M1063": {
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "English"
     },
     "ENGL M1067": {
       "merge_into": "ENGL M1337",
@@ -58704,9 +59118,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1107": {
-      "unified_title": "Introduction to the Bible as Literature",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Humanities",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "English",
+      "unified_title": "Introduction to the Bible as Literature"
     },
     "ENGL M1108": {
       "merge_into": "HUMA M1103",
@@ -58731,9 +59147,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1113": {
-      "unified_title": "Introduction to African American Literature",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-25T20:46:44.884486+00:00"
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "English",
+      "unified_title": "Introduction to African American Literature"
     },
     "ENGL M1114": {
       "unified_title": "Bridge to English",
@@ -58772,9 +59190,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M1140": {
-      "unified_title": "Native American Mythology and Literature",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "English",
+      "unified_title": "Native American Mythology and Literature"
     },
     "ENGL M1143": {
       "merge_into": "ENGL 100",
@@ -60042,6 +60462,12 @@
       "unified_title": "Memoir Writing",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "ENGL M1357": {
+      "cross_listed_disciplines": "Humanities",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "English"
     },
     "ENGL M1358": {
       "merge_into": "ENGL M1140",
@@ -61652,9 +62078,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ENVR M1069": {
-      "unified_title": "Ecology and Use of Fire in Forest Ecosystems",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Agriculture",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Forestry/Natural Resources",
+      "unified_title": "Ecology and Use of Fire in Forest Ecosystems"
     },
     "ENVR M10AB": {
       "merge_into": "ENVR M1027",
@@ -75292,9 +75720,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHN M1018": {
-      "unified_title": "Introduction to Chicana and Chicano Studies",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
+      "discipline": "Chicano Studies",
+      "unified_title": "Introduction to Chicana and Chicano Studies"
     },
     "ETHN M1019": {
       "unified_title": "Introduction to Chicana/o Studies",
@@ -77537,9 +77967,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FASH M1080": {
-      "unified_title": "Fashion Promotion and Management",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Fashion and Related Technologies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "unified_title": "Fashion Promotion and Management"
     },
     "FASH M1081": {
       "unified_title": "Fashion Retailing and Production Technologies",
@@ -77587,9 +78018,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FASH M1094": {
-      "discipline": "Fashion and Related Technologies",
+      "cross_listed_disciplines": "Family and Consumer Studies",
       "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
+      "discipline": "Fashion and Related Technologies",
       "unified_title": "Home Staging and Visual Merchandising"
     },
     "FASH M1095": {
@@ -79558,9 +79990,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FDNT M1059": {
-      "unified_title": "Cultural Foods of the World",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Family and Consumer Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Nutritional Science/Dietetics",
+      "unified_title": "Cultural Foods of the World"
     },
     "FDNT M1060": {
       "merge_into": "FDNT M1059",
@@ -79568,9 +80002,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FDNT M1061": {
-      "unified_title": "The Culture of Food",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Culinary Arts/Food Technology, Health, Geography",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Nutritional Science/Dietetics",
+      "unified_title": "The Culture of Food"
     },
     "FDNT M1062": {
       "unified_title": "Introduction to Therapeutic Diets",
@@ -85271,6 +85707,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "FTVE M1053": {
+      "cross_listed_disciplines": "Multimedia, Graphic Arts",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Film and Media Studies"
+    },
     "FTVE M1054": {
       "unified_title": "Advanced Motion Picture Sound and Post Production Sound Design",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -85375,9 +85817,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FTVE M1095": {
-      "unified_title": "Screenwriting: Intermediate",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "English, Drama/Theater Arts",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Film and Media Studies",
+      "unified_title": "Screenwriting: Intermediate"
     },
     "FTVE M1096": {
       "unified_title": "Advanced Sound Recording - Mixing and Mastering",
@@ -88868,9 +89312,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HEIT M1019": {
-      "unified_title": "CPT (Current Procedural Terminology) Advanced Coding",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Medical Assisting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Health Information Technology",
+      "unified_title": "CPT (Current Procedural Terminology) Advanced Coding"
     },
     "HEIT M1020": {
       "merge_into": "HEIT M1019",
@@ -88958,11 +89404,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HEIT M1056": {
-      "unified_title": "Medical Billing (Medisoft)",
+      "cross_listed_disciplines": "Medical Assisting, Office Technologies",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
       "discipline": "Health Information Technology",
-      "cross_listed_disciplines": "Medical Assisting, Office Technologies"
+      "unified_title": "Medical Billing (Medisoft)"
     },
     "HEIT M1088": {
       "unified_title": "ICD (International Classification of Diseases)-10-CM (Clinical Modification) Advanced Coding",
@@ -89335,6 +89781,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "HIST M1077": {
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "History"
+    },
     "HIST M1081": {
       "unified_title": "The Asian American in the History of the United States",
       "reviewed_by": "automerge-v1@bot",
@@ -89362,9 +89814,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HIST M1093": {
-      "unified_title": "History of the Mexican American",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "History",
+      "unified_title": "History of the Mexican American"
     },
     "HIST M1094": {
       "merge_into": "ETHS M1111",
@@ -90967,9 +91421,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M1129": {
-      "discipline": "History",
+      "cross_listed_disciplines": "Ethnic Studies",
       "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
+      "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
+      "discipline": "History"
     },
     "HIST M1130": {
       "honors_of": "HIST M1129",
@@ -91073,9 +91528,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HIST M1191": {
-      "discipline": "History",
+      "cross_listed_disciplines": "Women's Studies",
       "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
+      "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
+      "discipline": "History"
     },
     "HIST M1196": {
       "unified_title": "History of World Civilization Since 1500",
@@ -93741,6 +94197,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "HORT M1036": {
+      "cross_listed_disciplines": "Agriculture, Architecture",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Ornamental Horticulture"
+    },
     "HORT M1039": {
       "unified_title": "Permaculture Design 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -96159,9 +96621,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HUMA M1088": {
-      "discipline": "Humanities",
+      "cross_listed_disciplines": "English",
       "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
+      "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
+      "discipline": "Humanities"
     },
     "HUMA M1091": {
       "unified_title": "People and Their World: Technology and the Humanities",
@@ -102691,9 +103154,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "INTD M1004": {
-      "unified_title": "History of Interior Architecture and Furnishings 1",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Interior Design",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
+      "unified_title": "History of Interior Architecture and Furnishings 1"
     },
     "INTD M1005": {
       "unified_title": "History of Architecture and Interiors 2",
@@ -106788,9 +107252,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1239": {
-      "unified_title": "Introduction to Microcomputer Hardware and Applications Software",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Electronics, Electricity, Electronic Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Computer Information Systems",
+      "unified_title": "Introduction to Microcomputer Hardware and Applications Software"
+    },
+    "ITIS M1252": {
+      "cross_listed_disciplines": "Computer Science, Business, Office Technologies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Computer Information Systems"
     },
     "ITIS M1254": {
       "unified_title": "CCNA 1 Routing and Switching - Introduction to Networks",
@@ -107655,9 +108127,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1324": {
-      "unified_title": "Web Development 1",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Computer Science, Multimedia",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Computer Information Systems",
+      "unified_title": "Web Development 1"
     },
     "ITIS M1325": {
       "merge_into": "COMP M1003",
@@ -107852,6 +108326,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ITIS M1414": {
+      "cross_listed_disciplines": "Computer Science",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Computer Information Systems"
+    },
     "ITIS M1416": {
       "merge_into": "ITIS M1050",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -107929,6 +108409,12 @@
       "unified_title": "Structured Query Language (SQL)",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "ITIS M1458": {
+      "cross_listed_disciplines": "Office Technologies, Business",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Computer Information Systems"
     },
     "ITIS M1466": {
       "unified_title": "Introduction to UNIX and Linux Operating Systems",
@@ -108331,9 +108817,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1578": {
-      "unified_title": "Introduction to Web Development Coding HTML and CSS",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Computer Science, Multimedia",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Computer Information Systems",
+      "unified_title": "Introduction to Web Development Coding HTML and CSS"
     },
     "ITIS M1579": {
       "unified_title": "Secure Coding in Java and .NET",
@@ -117579,6 +118067,11 @@
       "reviewed_at": "2026-11-28T15:28:16.418437+00:00",
       "unified_title": "Introduction to Sport and Recreation Management"
     },
+    "KINE M1764": {
+      "discipline": "Kinesiology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00"
+    },
     "KINE M1765": {
       "discipline": "Kinesiology",
       "reviewed_by": "slee@cccco.edu",
@@ -118964,9 +119457,11 @@
       "unified_title": "Wills, Trusts, and Estates"
     },
     "LEGL M1019": {
-      "unified_title": "Family Law (Divorce, Separation, Nullity, and Paternity)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Legal Assisting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Law",
+      "unified_title": "Family Law (Divorce, Separation, Nullity, and Paternity)"
     },
     "LEGL M1023": {
       "unified_title": "Legal Research and Writing 1",
@@ -118979,9 +119474,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "LEGL M1025": {
-      "unified_title": "Immigration Law",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Legal Assisting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Law",
+      "unified_title": "Immigration Law"
     },
     "LEGL M1026": {
       "merge_into": "LEGL M1025",
@@ -119875,9 +120372,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MACH M1063": {
-      "unified_title": "Advanced CNC Lathe Programming, Setup, and Operation",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Manufacturing Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Machine Tool Technology",
+      "unified_title": "Advanced CNC Lathe Programming, Setup, and Operation"
     },
     "MACH M1064": {
       "unified_title": "Advanced CNC Programming Using Mastercam",
@@ -120936,10 +121435,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MANU M1078": {
-      "discipline": "Manufacturing Technology",
+      "cross_listed_disciplines": "Engineering, Machine Tool Technology, Welding",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
-      "cross_listed_disciplines": "Engineering, Machine Tool Technology, Welding"
+      "discipline": "Manufacturing Technology"
     },
     "MANU M10AA": {
       "merge_into": "MANU M1066",
@@ -123265,9 +123764,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M1216": {
-      "unified_title": "Foundations of Data Science",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Computer Science, Computer Information Systems",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Mathematics",
+      "unified_title": "Foundations of Data Science"
+    },
+    "MATH M1217": {
+      "cross_listed_disciplines": "Computer Science, Computer Information Systems",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Mathematics"
     },
     "MATH M1219": {
       "unified_title": "Object-Oriented Programming and Design",
@@ -126403,11 +126910,11 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "MULT M1180": {
-      "unified_title": "History of Games and Play",
+      "cross_listed_disciplines": "Computer Science, Graphic Arts",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
       "discipline": "Multimedia",
-      "cross_listed_disciplines": "Computer Science, Graphic Arts"
+      "unified_title": "History of Games and Play"
     },
     "MULT M1312": {
       "discipline": "Multimedia",
@@ -126876,6 +127383,12 @@
       "unified_title": "Voice - Advanced",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "MUSI M1036": {
+      "cross_listed_disciplines": "Ethnic Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "Music"
     },
     "MUSI M1039": {
       "merge_into": "ARTS M1074",
@@ -132718,14 +133231,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M1178": {
-      "unified_title": "Perioperative Nursing and Client Education",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Nursing",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
+      "unified_title": "Perioperative Nursing and Client Education"
     },
     "NRSR M1179": {
-      "unified_title": "Pharmacology for Nursing",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Health",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Nursing",
+      "unified_title": "Pharmacology for Nursing"
     },
     "NRSR M1180": {
       "merge_into": "NRSR M1179",
@@ -132743,9 +133259,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M1186": {
-      "unified_title": "Psychiatric Nursing for Psychiatric Technicians Clinical",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Psychiatric Technician",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Nursing",
+      "unified_title": "Psychiatric Nursing for Psychiatric Technicians Clinical"
     },
     "NRSR M1187": {
       "unified_title": "Transition to Registered Nursing Practice",
@@ -135434,9 +135952,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PARA M1051": {
-      "unified_title": "Legal Research and Writing",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Law, Administration of Justice",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Legal Assisting",
+      "unified_title": "Legal Research and Writing"
     },
     "PARA M1054": {
       "unified_title": "Wills, Trusts, and Probate Administration",
@@ -135556,10 +136076,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M1084": {
-      "discipline": "Legal Assisting",
+      "cross_listed_disciplines": "Law, Administration of Justice",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
-      "cross_listed_disciplines": "Law, Administration of Justice"
+      "discipline": "Legal Assisting"
     },
     "PARA M10CX": {
       "merge_into": "PARA M1037",
@@ -136102,11 +136622,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M1106": {
-      "unified_title": "Civil Litigation Practice and Procedures",
+      "cross_listed_disciplines": "Law, Administration of Justice",
       "reviewed_by": "cobix@bot",
       "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
       "discipline": "Legal Assisting",
-      "cross_listed_disciplines": "Law, Administration of Justice"
+      "unified_title": "Civil Litigation Practice and Procedures"
     },
     "PARA M1183": {
       "discipline": "Legal Assisting",
@@ -136833,6 +137353,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "PHIL M1048": {
+      "cross_listed_disciplines": "Communication Studies, English, Special Education",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Philosophy"
+    },
     "PHIL M1050": {
       "merge_into": "ENGL C1001",
       "reviewed_by": "automerge-v1@bot",
@@ -136867,6 +137393,12 @@
       "reviewed_at": "2026-12-16T21:38:00+00:00",
       "discipline": "Philosophy",
       "unified_title": "Great Religions of the Eastern World"
+    },
+    "PHIL M1058": {
+      "cross_listed_disciplines": "Environmental Studies, Agriculture",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "Philosophy"
     },
     "PHIL M1069": {
       "unified_title": "Experimental Offering in Philosophy",
@@ -140356,6 +140888,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "PSYC M1058": {
+      "cross_listed_disciplines": "Counseling, Sociology, Human Services",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:45:42.491846+00:00",
+      "discipline": "Psychology"
+    },
     "PSYC M1059": {
       "unified_title": "Critical Thinking and Psychology",
       "reviewed_by": "automerge-v1@bot",
@@ -140392,6 +140930,12 @@
       "unified_title": "Forensic Psychology and Criminal Behavior",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PSYC M1087": {
+      "cross_listed_disciplines": "Women's Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "Psychology"
     },
     "PSYC M1094": {
       "unified_title": "Psychology of Interpersonal Relations 1",
@@ -140843,9 +141387,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PSYC M1120": {
-      "discipline": "Psychology",
+      "cross_listed_disciplines": "Human Services",
       "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
+      "discipline": "Psychology",
       "unified_title": "Introduction to Positive Psychology"
     },
     "PSYC M1122": {
@@ -145503,9 +146048,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "SLNA M1028": {
-      "unified_title": "American Sign Language I (Module A)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Sign Language, American",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
+      "unified_title": "American Sign Language I (Module A)"
     },
     "SLNA M1030": {
       "unified_title": "American Sign Language Interpreting 2",
@@ -146589,6 +147135,12 @@
       "merge_into": "ETHS M1237",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "SOCI M1028": {
+      "cross_listed_disciplines": "Humanities",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:36:11.680069+00:00",
+      "discipline": "Sociology"
     },
     "SOCI M1031": {
       "merge_into": "GERO M1004",
@@ -149194,9 +149746,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "THTR M1016": {
-      "unified_title": "Acting for the Camera",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Film and Media Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:42:57.878871+00:00",
+      "discipline": "Drama/Theater Arts",
+      "unified_title": "Acting for the Camera"
     },
     "THTR M1018": {
       "unified_title": "Styles of Acting: Classical",
@@ -153199,14 +153753,18 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M1049": {
-      "unified_title": "Gas Metal Arc Welding (GMAW)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Industrial Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "Welding",
+      "unified_title": "Gas Metal Arc Welding (GMAW)"
     },
     "WELD M1050": {
-      "unified_title": "Gas Tungsten Arc Welding (GTAW)",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T19:55:46.836684+00:00"
+      "cross_listed_disciplines": "Industrial Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:30:19.045967+00:00",
+      "discipline": "Welding",
+      "unified_title": "Gas Tungsten Arc Welding (GTAW)"
     },
     "WELD M1051": {
       "unified_title": "Arc and Gas Welding",
@@ -153244,9 +153802,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M1061": {
-      "discipline": "Welding",
+      "cross_listed_disciplines": "Industrial Technology",
       "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "reviewed_at": "2026-12-18T17:28:09.823457+00:00",
+      "discipline": "Welding",
       "unified_title": "Shielded Metal Arc Welding (Stick Electrode)"
     },
     "WELD M1062": {
@@ -154904,6 +155463,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "WELD M1109": {
+      "cross_listed_disciplines": "Manufacturing Technology, Construction Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:47:02.348822+00:00",
+      "discipline": "Welding"
+    },
     "WELD M1111": {
       "unified_title": "IW - Detailing/Reinforcing Iron",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -154920,9 +155485,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M1117": {
-      "unified_title": "Fundamentals of SMAW and GTAW in Pipe Welding and Tube Welding",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Welding",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:37:12.636995+00:00",
+      "unified_title": "Fundamentals of SMAW and GTAW in Pipe Welding and Tube Welding"
     },
     "WELD M1119": {
       "merge_into": "WELD M1074",
