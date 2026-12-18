@@ -1,4 +1,4 @@
-{"schema":1,"college":"College of the Siskiyous","slug":"college_of_the_siskiyous","basis":"live","census_at":"2026-12-17 16:25Z","correction_rules":false,"programs":[
+{"schema":1,"college":"College of the Siskiyous","slug":"college_of_the_siskiyous","basis":"live","census_at":"2026-12-18 07:04Z","correction_rules":false,"programs":[
 {"cn":"18964","title":"Music: Instrumental Performance","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"18963","title":"Music: Vocal Performance","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"19812","title":"Philosophy","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
