@@ -100,42 +100,6 @@
    "trial": true,
    "branch": "claude/s791-trial-sierra",
    "slugs": "sierra"
-  },
-  {
-   "path": "kb/course_outcomes/trial_50208672883/read.json",
-   "at": "2026-12-18T02:25:31Z",
-   "wanted": 806,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/slo-victor_valley",
-   "slugs": "victor_valley"
-  },
-  {
-   "path": "kb/course_outcomes/trial_50212866044/read.json",
-   "at": "2026-12-18T02:57:16Z",
-   "wanted": 806,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/slo-victor_valley",
-   "slugs": "victor_valley"
-  },
-  {
-   "path": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json",
-   "at": "2026-12-18T03:38:13Z",
-   "wanted": 806,
-   "slice": 403,
-   "trial": false,
-   "branch": "claude/slo-victor_valley",
-   "slugs": "victor_valley"
-  },
-  {
-   "path": "kb/course_outcomes/victorvalley/read_50213577983_p2of2.json",
-   "at": "2026-12-18T04:10:52Z",
-   "wanted": 806,
-   "slice": 403,
-   "trial": false,
-   "branch": "claude/slo-victor_valley",
-   "slugs": "victor_valley"
   }
  ],
  "skipped": []
