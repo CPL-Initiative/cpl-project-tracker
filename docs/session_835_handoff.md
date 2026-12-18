@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_836_handoff.md
+---
+
 # Session 835 handoff (from SkyDowitcher, S834) — EMERGENCY CHECKPOINT
 
 This was an **emergency checkpoint** at 95.7% context. Not refreshed (deferred to S835): the lane files, cpl_memory rows,

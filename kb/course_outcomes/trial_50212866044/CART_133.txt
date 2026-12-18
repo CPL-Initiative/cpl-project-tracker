@@ -1,0 +1,166 @@
+CC Approval:
+BOT Approval:
+State Approval:
+Activation Date: 07/29/2024
+Effective Term: 2024 Fall
+PRVC: CART 133
+Course Outline
+CART 133 - Digital Imaging
+1. Discipline
+CART Commercial Art
+2. Catalog/Schedule Description
+ 
+
+An introductory course that explores a graphic design approach to computer generated imaging using Adobe Photoshop.  CSU,UC,
+
+3. Title 5 Category
+CB22 Non-Credit Category
+Y - Not Applicable, Credit course
+4. Certificate and Degree Applicable
+Art History - Associate of Arts for Transfer (AA-T, ADT) (Active)
+Liberal Arts: Arts and Humanities Emphasis (18595) - AA Associate of Arts (Active)
+Studio Arts - Associate of Arts for Transfer (AA-T, ADT) (Active)
+VVC General Education Graduation Requirements - AA Associate of Arts (Active)
+5. Number of Units (Zero Units for non-credit courses)
+3.00
+6. Contact Hours per term
+Hour Type	Units	Contact Hours (Total Semester Hours - Min)	Contact Hours (Total Semester Hours - Max)	Min Outside-Of-Class Hours	Max Outside-Of-Class Hours	Min Total Hours	Max Total Hours
+Lecture Hours	2.00	32.00	36.00	64.00	72.00	96.00	108.00
+Lab Hours	1.00	48.00	54.00	0.00	0.00	48.00	54.00
+Other Hours	0.00	0.00	0.00	0.00	0.00	0.00	0.00
+Total Hours	3.00	80.00	90.00	64.00	72.00	144.00	162.00
+7. Maximum Class Size
+36
+8. TOP/CIP Code
+1030.00 - Graphic Art and Design*
+50.0409 - Graphic Design
+9. Special Topics
+  No
+10. Grading
+  Grade Option (student makes choice of letter grade or Pass/No Pass) (For Credit Courses Only)
+11. Repeatability
+This course is repeatable No
+  0X - No Repeats Allowed
+ 
+Software updates periodically
+13. Conditions of Enrollment
+Recommended Prep: ART 112 -
+Recommended Prep: ART 113 -
+15. Instructional Objectives
+Reproduce images from photographs and sketches using digital tools.
+Requires Critical Thinking Yes
+
+
+Demonstrate the ability to mimic traditional drawing/painting mediums using digital tools.
+Requires Critical Thinking Yes
+
+
+Identify digital tools to use to accomplish a particular project.
+Requires Critical Thinking Yes
+
+
+Apply principles of light, shading and color to digital images.
+Requires Critical Thinking Yes
+
+
+Illustrate the basic principles of perspective using digital tools.
+Requires Critical Thinking Yes
+
+
+Solve color correction problems related to digital photographs.
+Requires Critical Thinking Yes
+
+
+Develop and construct a digital thematic presentation.
+Requires Critical Thinking Yes
+16. Student Learning Outcomes
+Produce a thematic collection of digital work for presentation purposes.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Convert traditional drawing/painting techniques into digital form.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+17. Course Content
+Getting to know the most current software
+Overview of file formats
+Image Selection tools
+Masking and Channels
+Painting and retouching tools
+Filters and Special Effects
+Image Enhancement
+Layers
+Type
+Image size
+Photo Correction
+Working with Selections
+18. Course Lab/Activity Content
+The lab content and the course content is the same. Yes
+19. Assignments
+Required Reading Assignment
+Read about and study traditional methods of image creation, and apply those methods using digital tools.( 1, 2)
+Required Writing or Performance Assignment
+Analyze and evaluate trends in image creation.
+Required Out of Class Assignment
+1. Create images using software. 2. Create a composition using adjustment layers to correct visuals and add interest.
+20. Methods of Instruction
+Web Enhanced-full classroom w/online components
+Laboratory/Studio/Activity
+Lecture
+Distance Education
+21. Methods of Evaluation
+Methods of Evaluation
+Exams/Tests/Quizzes
+Research Projects
+Portfolios
+Written Assignments
+Oral Presentation
+Projects
+Class Participation
+Class Work
+Home Work
+Lab Activities
+Labor Market Information
+Other No
+22. Text and Other Materials
+Representative Textbook
+Author(s) Botello
+Title Adobe Photoshop Creative Cloud Reveale
+Edition 2nd Editio
+Publisher Cengage Learning NGL
+ISBN-13 9780357546048
+Year 2022
+Rationale for older textbook
+ (2022). d, 2nd Edition (2nd ed.). . https://bookshelf.vitalsource.com/books/9780357546048
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Redding, Elizabeth
+Title PhotoShop Revealed Standard Edition
+Edition latest
+Publisher Cengage
+Year 2011
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Course Software
+Title Adobe Photoshop
+Edition/Version 2023
+Publisher/Manufacturer Adobe
+Or Equivalent Yes
+23. Correspondence Education Addendum
+Does (or will) this course have a Correspondence Education component? No
+25. Library Resources
+The Library has sufficient resources presently available to support this course. Yes
+The Library resources are sufficient to offer this course but new materials should be added to improve and update the holdings in this subject area. No
+The Library’s resources are not presently adequate to support the teaching of this course. Accordingly, it is recommended that the items listed below be purchased prior to the first offering of this course. No
+26. Dates
+Board of Trustees: 04/16/2024
+Effective: 07/29/2024
+State Approval: 05/01/2024
+CC Approval: 03/11/2024
+27. Proposed Start Date
+  Fall 2024
+29. Need for Course
+ 
+
+Course  Review.
+
+32. Codes
+CB04: Credit Status D - Credit - Degree Applicable
+CB05: Transfer Status A - Transferable to both UC and CSU.

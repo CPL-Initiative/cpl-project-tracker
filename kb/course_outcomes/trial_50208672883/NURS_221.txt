@@ -1,0 +1,363 @@
+CC Approval: 02/27/2025
+BOT Approval: 03/11/2025
+State Approval: 03/20/2025
+Activation Date: 06/14/2025
+Effective Term: 2025 Summer
+PRVC: NURS 221
+Course Outline
+NURS 221 - Nursing Process 1
+1. Discipline
+NURS Nursing
+2. Catalog/Schedule Description
+ 
+
+An introduction to the Victor Valley College Associate Degree Nursing Program and the nursing profession. Emphasis is on the nursing process and fundamentals of nursing; including risk management, health promotion, psycho-social aspects, electrolyte and acid-base management, and the perioperative experience practiced in various clinical settings and the classroom laboratory. Prerequisites: CSU
+
+3. Title 5 Category
+CB22 Non-Credit Category
+Y - Not Applicable, Credit course
+4. Certificate and Degree Applicable
+Nursing (04955) - AS Associate of Science (Active)
+Nursing Licensure Certificate - Certificate of Achievement (Active)
+5. Number of Units (Zero Units for non-credit courses)
+12.00
+6. Contact Hours per term
+Hour Type	Units	Contact Hours (Total Semester Hours - Min)	Contact Hours (Total Semester Hours - Max)	Min Outside-Of-Class Hours	Max Outside-Of-Class Hours	Min Total Hours	Max Total Hours
+Lecture Hours	7.00	112.00	126.00	224.00	252.00	336.00	378.00
+Lab Hours	5.00	240.00	270.00	0.00	0.00	240.00	270.00
+Other Hours	0.00	0.00	0.00	0.00	0.00	0.00	0.00
+Total Hours	12.00	352.00	396.00	224.00	252.00	576.00	648.00
+7. Maximum Class Size
+36
+8. TOP/CIP Code
+1230.10 - Registered Nursing*
+51.3801 - Registered Nursing/Registered Nurse
+10. Grading
+  Letter Grade Only (For Credit Courses Only)
+11. Repeatability
+This course is repeatable No
+  0X - No Repeats Allowed
+ 
+This course is the beginning core course to the Associate Degree Nursing Program.
+14. Requisite Validation
+Does (or will) this course have Requisite Validation? Yes
+Content Review
+Attached File
+Health Assessment Care Plan Packet
+Disproportionate Impact Report Nursing.xlsx
+15. Instructional Objectives
+Describe the foundations of nursing practice through the following concepts: a. An Intro to the Nursing Profession b. Culture Ethnicity c. Health/Illness d.Human Needs e. Nursing theory/Research and Evidence-Based Practice f. Values, Ethics, and Advocacy g. Basic Legal components
+Requires Critical Thinking Yes
+
+
+Evaluate the settings in which healthcare is practiced and methods taken to ensure continuity of care for the patient a. Health Care Delivery System b. Continuity of Care c. Home Healthcare
+Requires Critical Thinking Yes
+
+
+Describe and utilize in professional practice the components of the nursing process: a. Assessing b. Diagnosing c. Planning d. Implementing e. Evaluation
+Requires Critical Thinking Yes
+
+
+Compare, contrast, and utilize theories of growth and development across the life span to enhance the patient-centered care plan: a. developmental concepts
+Requires Critical Thinking Yes
+
+
+Describe the roles basic to nursing care: a. Communicator b. Teacher/Counselor
+Requires Critical Thinking Yes
+
+
+Define and implement actions basic to nursing care: a. Measuring Vital Signs b. Asssessing Health c. Promoting Safety d. Maintaining Asepsis and Infection Control e. Incorporating Complementary and Alternative Therapies f. Safely administering medication therapy g. herbal and alternative medication therapies h. Caring for Surgical patients
+Requires Critical Thinking Yes
+
+
+Promote healthy physiologic responses in patients: a. Hygiene b. Skin integrity and Wound care c. Activity d. Rest/Sleep e. Comfort f. Nutrition g. Urinary and Bowel Elimination h. Oxygenation i. Fluid, Electrolyte, and Acid-Base Balance
+Requires Critical Thinking Yes
+
+
+Utilize a system's approach to health promotion and prevention:: a. Respiratory b. Infection c. Cardiac d. GastroIntestinal e. Urinary/Renal f. Sexuality g. Endocrine: Diabetes Mellitus h. Musculoskeletal i. Neuropsych
+Requires Critical Thinking Yes
+
+
+Develop plans of care to help patients meet basic psychosocial needs: a. Self-Concept b. Stress and Adaptation c. Loss, Grief, and Dying d. Spirituality e. Sensory Stimulation f. Sexuality
+Requires Critical Thinking Yes
+16. Student Learning Outcomes
+Utilize the nursing process as a problem-solving and critical thinking tool to deliver safe patient-centered care.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+Define and utilize therapeutic communication techniques in the delivery of safe patient-centered care.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+Describe and utilize basic nursing skills in the delivery of safe patient-centered care.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+17. Course Content
+Introduction to Nursing; Overview of Professional Nursing Concepts for Medical-Surgical Nursing 1. Describe the historical background of nursing; definitions of nursing include the scope of medical-surgical nursing, and the status of nursing as a profession and a discipline. 2. Explain the aims of nursing as they interrelate to facilitate maximal health and quality of life for patients. 3. Describe the various levels of educational preparation in nursing. 4. Discuss the effects on nursing practice of nursing organizations, standards of nursing practice, nurse practice acts, and the nursing process. 5. Identify current trends in nursing. 6. Explain the current priority focus on patient safety and quality of care. 7. Differentiate the six Quality and Safety Education for Nurses (QSEN) core competencies that health care professionals need to provide safe, patient-centered health care (Patient-centered Care, Teamwork and Collaboration, Evidence-Based Practice, Quality Improvement, Safety, and Informatics) including exemplars of the competencies. 8. Describe the importance of the Institution of Medicine The Institute of Medicine: Advising the Nation, Improving Health | Informing the Future: Critical Issues in Health, Fifth Edition |The National Academies Press 9. Basic Assessment: Gas Exchange: Basic Assessment; Perfusion: Basic Perfusion Assessment; Nutrition: Basic Nursing Assessment; Elimination: Basic Assessment; Elimination Basic GI/Urinary Assessment; Sensory Perception: Basic Assessment; Mobility: Basic Assessment; Comfort: Acute/Chronic Pain; Cognition CN: Basic Neuro Assessment; Vasobagal response.
+ Cultural Diversity; Care of Transgender Patients 1. Explain concepts of cultural diversity include how this relates to the QSEN competencies. 2. Describe influences that affect culturally competent health care. 3. Discuss examples of how diversity affects health and illness care, including culturally based traditional care using the following exemplars: African-American and Mexican/Hispanic Heritages; aging and the older adult; and the LGBTQ and Transgender populations. 4. Identify factors commonly included in a Transcultural assessment of health-related beliefs, religion and practice. 5. Practice cultural competence when assessing and providing nursing care for patients from diverse cultural groups. 6. Discuss factors in the health care system and in nursing that facilitate or impede culturally competent nursing care. 7. Discuss factors of social justice; diversity; inclusion; implicit bias; and accessibility (DEIA)
+Health, Wellness, and Health Disparities; Overview of Professional Nursing Concepts for Medical-Surgical Nursing; Overview of Health Concepts for Medical-Surgical Nursing; Common Health Problems of Older Adults 1. Describe concepts and models of health, wellness, and illness. 2. Compare acute and chronic illness. 3. Discuss factors that play a role in disparities in health care include identification of health disparities for the older-adult population. 4. Explain how the human dimensions, basic human needs, and self-concept influence health and illness. 5. Summarize the role of the nurse in promoting health, preventing illness, and addressing disparities in health care. 6. Explain the levels of health promotion and illness prevention. 7. Review the definitions and scope of selected physiologic and psychosocial health needs of adults.
+Health of the Individual, Family, and Community; Overview of Health Concepts for Medical-Surgical Nursing 1. Describe each level of Maslow’s hierarchy of basic human needs. 2. Explain nursing care necessary to meet needs in each level of Maslow’s hierarchy. 3. Discuss family concepts, including family roles, structures, functions, developmental stages, tasks, and health risk factors. 4. Identify aspects of the community that affect individual and family health. 5. Describe nursing interventions to promote and maintain health of the individual as a member of a family and as a member of a community. 6. Discuss the QSEN competencies as related to the delivery of health of individual, families, and communities.
+Hygiene 1. Identify factors affecting personal hygiene. 2. Utilize the nursing process (ADPIE) to determine the adequacy of hygiene practice and self- care behaviors. 3. Describe the priorities of scheduled hygiene care and agents commonly used on the skin and scalp, including any precautions necessary for their use. 4. Discuss nursing responsibilities involved in personal hygiene include nursing strategies to promote personal hygiene for age-related changes. 5. Discuss hygiene as related to the QSEN competencies.
+Activity 1. Define mobility/immobility. 2. Describe the role of the skeletal, muscular, and nervous systems in the physiology of movement. 3. Identify variables that influence body alignment and mobility. 4. Differentiate isotonic, isometric, and isokinetic exercise. 5. Describe the effects of exercise and immobility on major body systems. 6. Identify and utilize the principles of body mechanics. 7. Identify nursing responsibilities for safe patient handling and movement techniques when positioning, moving, lifting, and ambulating patients and how these relate to QSEN competencies.
+Theory, Research, and Evidence-Based Practice 1. Explain the sources of, types of, and historical influences of nursing knowledge. 2. Compare systems theory, adaptation theory, and developmental theory. 3. Explain the significance of the four concepts common to all nursing theories. 4. Discuss the evolution of nursing research and the role of the RN. 5. Define quantitative and qualitative research methods. 6. Describe Evidence-Based Practice and its rationale for use in the nursing profession include the QSEN competency definition for EBP. 7. Outline the steps in implementing evidenced-based practice include the PICO format. 8. Explain the significance of soft skills/professional communication. 9. Describe the steps for FDA-Progress of Medicine. Drugs | FDA  
+Values, Ethics, and Advocacy 1. Define the following terms: advocacy, autonomy, beneficence, fidelity, values, ethics and virtues. 2. Identify five common modes of value transmission. 3. Identify values essential for the nursing profession. 4. Compare the principle based and care-based approaches to bioethics. 5. Describe nursing practice that is consistent with the code of ethics for nursing. 6. Describe the purpose of the Bill of Rights for Registered Nurses. 7. Identify four functions of institutional ethics committees. 8. Describe three typical concerns for the nurse advocate. 9. Explain the impact of the QSEN competencies on ethics and advocacy.
+Legal Dimensions of Nursing Practice 1. Define law and describe sources of law. 2. Identify the professional and legal regulation of nursing practice. 3. Define credentialing, accreditation, licensure or registration, and certification. 4. Define intentional torts (assault and battery, defamation, invasion of privacy, false imprisonment, fraud) and unintentional torts (negligence). 5. Identify legal safeguards as well as laws that affect nursing practice. 6. Define incident report and its purpose.
+Health Care Delivery System 1. Identify elements of a well-functioning health care delivery system. 2. Describe strategies to increase access to affordable, high-quality care. 3. Compare health care delivery systems. 4. Evaluate four basic ways in which health care is paid for. 5. Compare settings and agencies that provide health care. 6. Describe the members of the interdisciplinary health care team. 7. Discuss selected trends and issues affecting health care delivery. 8. Describe the role of nursing in meeting the challenges of health care reform.
+ Collaborative Practice and Care Coordination Across settings 1. Describe the role of the nurse in ensuring continuity of care and coordinating care between and among health care settings and the home. 2. Describe the role of the nurse in community health, urgent care, SNF. 3. Describe the components of the home health care system. 4. Describe the qualities and roles of the home health care nurse. 5. Explain the essential components of the pre-entry and entry phases of the home visit. 6. Explain the importance of documentation in home care. 7. Discuss considerations for establishing an effective nurse—patient relationship when admitting a patient to a health care setting. 8. Compare admission of a patient to an ambulatory care setting and a hospital setting. 9. Discuss transfer of patients within and among health care settings. 10. Explain how nurses use the components of discharge planning to provide continuity of care.
+Developmental Concepts 1. Summarize the basic principles of growth and development. 2. Discuss the theories of Freud, Erikson, Piaget, Kohlberg, Gilligan, Havighurst, and Fowler. 3. Describe the importance of incorporating theories of growth and development in assessing and planning nursing care for individuals include concept of patient centered care (QSEN competency). 4. Explain implications for nursing practice based on an understanding of growth and development.
+Blended Competencies, Clinical Reasoning, and Processes of Person Centered-Care 1. Describe each element of thoughtful, person-centered practice. 2. Determine one’s capacity for competent, responsible, caring practice. 3. Contrast three approaches to problem solving. 4. Discuss and utilize the clinical reasoning model. 5. Describe the historic evolution of the nursing process. 6. Describe the nursing process and each of its five steps/clinical judgement. 7. List five characteristics of the nursing process. 8. List three patient benefits and three nursing benefits of using the nursing process correctly. 9. Identify personal strengths and weaknesses considering nursing’s essential knowledge, attitudes, and skills and use reflective practice as self-improvement. 10. Describe the steps in concept mapping care planning.
+Assessing 2. Explain the relationship between nursing assessment and medical assessment. 3. Differentiate between objective and subjective data. 4. Identify five sources of patient data useful to the nurse. 5. Describe the purpose of nursing observation, interview, and physical assessment. 6. Obtain a nursing history using effective interviewing techniques. 7. Identify assessment priorities and structure data to be collected. 8. Identify common problems encountered with data collection, noting their possible causes. 9. Explain when data needs to be validated and ways to accomplish validation. 10. Describe the importance of knowing when to report significant patient data and of proper documentation. 11. Obtain a basic assessment of the 10 body systems.  
+Diagnosing 1. Describe the term nursing diagnosis; distinguishing it from a collaborative problem and a medical diagnosis. 2. Describe the four steps involved in data interpretation and analysis. 3. Describe the purpose of nursing diagnosis, its components and guidelines for writing nursing diagnoses. 4. Identify five types of nursing diagnoses. 5. Describe the process of formulating and validating nursing diagnoses. 6. Describe the benefits and limitations of nursing diagnoses.
+Outcome Identification and Planning 1. Describe the purpose and benefits of outcome identification and planning. 2. Identify three elements of comprehensive planning. 3. Discuss prioritization of patient health problems and nursing responses. 4. Describe how patient goals (expected outcomes) and nursing orders are derived from nursing diagnoses. 5. Identify and formulate correctly written patient goals (expected outcomes) and related nursing interventions. 6. Differentiate nurse-initiated interventions, physician-initiated interventions, and collaborative interventions. 7. Identify criteria to evaluate planning skills. 8. Describe five common problems related to planning, their possible causes, and remedies. 9. Discuss the different formats used for plans of care. 10. Describe the rationale for standardized outcomes (NOC) and interventions (NIC) for nursing.
+Implementing 1. List advantages of having a standard classification of nursing interventions and outcomes. 2. Use cognitive, interpersonal, technical, ethical/legal, and QSEN competencies to implement a plan of nursing care. 3. Discuss and utilize eight guidelines for implementation. 4. Describe six variables that influence the way a plan of care is implemented. 5. Use ongoing data collection to determine how to safely and effectively implement a plan of care. 6. Explain why reassessment after nursing intervention is important. 7. Describe the risks and responsibilities of delegating nursing interventions.
+Evaluating 1. Describe evaluation, its purpose, and its relation to the other steps in the nursing process. 2. Evaluate the patient’s achievement of four types of outcomes specified in the plan of care. 3. Manipulate factors that contribute to success or failure in outcome achievement. 4. Use the patient’s response to the plan of care to modify the plan as needed. 5. Explain the relationship between quality assurance/quality improvement programs and excellence in health care. 6. Describe the AACN standards for establishing and sustaining healthy work environments and describe the seven crucial conversations in health care. 7. Value self-evaluation as a critical element in developing the ability to deliver quality, person- centered nursing care.
+Documenting, Reporting, Conferring, and Informatics 1. List guidelines for effective documentation include those of the American Nurse Association. 2. Identify measures to protect confidential patient information. 3. Identify approved abbreviations and symbols used for documentation and distinguish these from error-prone abbreviations and symbols. 4. Describe the purposes of patient records. 5. Compare different methods of documentation. 6. Describe the purpose and correct use of different formats for nursing documentation. 7. Identify and demonstrate properly documented nursing interventions to avoid legal problems. 8. Describe the nurse’s role in communicating with other health care professionals by reporting and conferring. 9. Describe nursing informatics and its contributions to nursing and health care. 10. Discuss the importance of Nursing informatics as it relates to the delivery of quality patient- centered care (QSEN competencies).
+Communication 1. Describe the communication process, identifying factors that influence communication. 2. List eight ways in which people communication nonverbally. 3. Discuss professional responsibilities when using electronic communication. 4. Describe the interrelation between communication and the nursing process. 5. Identify patient goals for each phase of the helping relationship. 6. Discuss and utilize effective communication techniques when interacting with patients from different cultures. 7. Discuss and utilize the standardized communication technique (SBAR) to communicate with physicians and transfer patient information to other nurses. 8. Evaluate yourself in terms of interpersonal competencies needed in nursing.  9. Describe how each type of ineffective communication hinders communication. 10. Describe strategies that counteract disruptive professional behaviors. 11. Establish therapeutic relationships with patients and describe effective interventions for patients with impaired verbal communication.
+Teaching and Counseling 1. Describe the teaching—learning process. 2. Describe the factors that should be assessed in the learning process. 3. Define and discuss strategies that improve health literacy and promote patient safety. 4. Describe the factors that influence patient compliance with the therapeutic plan. 5. Formulate diagnoses for identified learning needs. 6. Explain how to create and implement culturally competent and age-specific teaching plans for patients. 7. Discuss the role of a nurse coach in promoting behavior change. 8. Name three methods for evaluating learning. 9. Explain what should be included in the documentation of the teaching-learning process. 10. Discuss the nurse’s role as a counselor. 11. Summarize how the nursing process is used to help patients solve problems. 12. Describe how to use the counseling role to motivate a patient toward health promotion.
+Medications 1. Describe basic principles of pharmacology, including drug nomenclature and types of drug preparations. 2. Develop an understanding of basic principles of pharmacology, including mechanisms of drug action, adverse drug effects, and factors affecting drug action. 3. Discuss principles of medication administration, including an understanding of medication orders, dosage calculations, and medication safety measures. 4. Obtain patient information necessary to establish a medication history. 5. Describe principles used to prepare and administer medications safely by the oral, parenteral, topical, and inhalation routes. 6. Use the nursing process to safely administer medications. 7. Develop teaching plans to meet patient needs specific to medication administration. 8. Discuss how the QSEN competencies will be used in medication administration.
+Safety, Security, and Emergency Preparedness 1. Identify factors that affect safety in a person’s environment. 2. Identify patients at risk for injury and falls. 3. Describe specific safety risk factors for each developmental stage. 4. Discuss nursing diagnoses for patients in unsafe situations. 5. Describe health teaching interventions to promote safety for each developmental stage. 6. Describe strategies to decrease the risk for injury in the home. 7. Describe nursing interventions to prevent injury to patients in health care settings. 8. Identify alternatives to using restraints. 9. Explore resources for developing and evaluating an emergency management plan. 10. Evaluate the effectiveness of safety interventions. 11. Discuss safety, security, and emergency preparedness in the context of QSEN competencies. 12. Identify safety factors with the patient ID. 
+Asepsis and Infection Control; Overview of Health Concepts for Medical-Surgical Nursing; Principles of Inflammation and immunity; Care of Patients with Infection; Care of Patients with Infectious Respiratory Problems: Tuberculosis (TB) 1. Explain the infection cycle. 2. List stages of an infection. 3. Identify patients at risk for developing an infection. 4. Describe nursing interventions used to break the chain of infection. 5. Identify situations in which hand hygiene is indicated. 6. Identify multi-resistant organisms: MRSA, VRE, VRSA, VISA, and C-Difficile. 7. Discuss the pathophysiology of Tuberculosis including etiology, signs and symptoms, diagnostic testing, and treatments. 8. List nursing diagnoses for a patient who has or is at risk for an infection. 9. Describe strategies for implementing CDC guidelines for standard and Transmission-based precautions when caring for patients. 10. Discuss nursing interventions for management of the patient with an infection. 11. Implement recommended techniques for medical and surgical asepsis. 12. COVID Guidance for COVID-19 | CDC
+Perioperative Nursing; Care of Preoperative, Intraoperative, and Postoperative Patients 1. Describe the surgical experience, including perioperative phases, classifications of surgery, types of anesthesia, informed consent and advance directives, and outpatient/same-day surgery. 2. Conduct a preoperative nursing history and physical assessment to identify patient strengths as well as factors that increase risks for surgical and postoperative complications. 3. Identify how to prepare a patient physically and psychologically for surgery. 4. Identify assessment and interventions specific to the prevention of complications in the immediate and early postoperative phases. 5. Use the nursing process to develop an individualized plan of care for the surgical patient during each phase of the perioperative period. 6. Identify how the use of QSEN competencies improves surgical patient outcomes.
+ Comfort and Pain Management; Overview of Health Concepts for Medical-Surgical Nursing;  Assessment and Care of Patients with Pain 1. Define pain and comfort. 2. Describe specific elements in the pain experience include the pain process, Gate-Control Theory, and common responses to pain. 3. Compare acute and chronic pain including the nurse’s role as a patient advocate. 4. Identify factors that may affect an individual’s pain experience and present barriers to treatment include factors associated with African-American and Hispanic/Mexican-American cultures. 5. Discuss the attitudes and knowledge of patients and their families regarding pain assessment and management. 6. Explain the importance of collaborating with the health care team in developing pain management plans of care. 7. Identify components of a complete pain assessment (Provoking, Quality, Radiates, Severity, Timing) using appropriate interviewing and physical assessment skills and document per agency policy. 8. Describe special considerations for older adults related to pain assessment and management. 9. Discuss nursing diagnoses that correctly identify pain problems and demonstrate the relation between pain and other areas of human functioning. 10. Discuss the usage of nonpharmacological pain relief measures such as a TENS unit, distraction, relaxation, etc. 11. Discuss drug therapy used in pain management include the WHO step approach (multimodal approach) to pain management. 12. Develop teaching and counseling skills to empower patients to direct their own pain management programs.
+Overview of Health Concepts for Medical-Surgical Nursing; Assessment of the Skin, Hair and Nails 1. Define tissue integrity. 2. Apply knowledge of anatomy and physiology to perform a focused assessment of the skin, hair, and nails incorporating information about genetic risk and age-related changes affecting these structures. 3. Reduce the psychological impact for the patient and family regarding the assessment and testing of the integumentary system. 4. Protect hospitalized patients from skin injury and loss of tissue integrity. 5. Teach adults how to protect the skin from damage and cancer development include the ABCDE method for assessment.  
+Care of Patients with Skin Problems 1. Apply knowledge of anatomy and physiology to routinely perform a complete assessment of any skin changes, lesions, and open wounds, and document findings. 2. Implement principles of infection control to prevent transmission when caring for patients with skin infections. 3. Reduce the psychological impact for the patient and family regarding changes in appearance or function of any part of the integumentary system. 4. Collaborate with the interprofessional team to coordinate high-quality care for patients with skin problems. 5. Prioritize nursing care for the patient with skin problems. 6. Teach adults how to protect the skin from damage and cancer development.
+Skin Integrity and Wound Care 2. Identify factors that affect wound healing. 3. Identify patients at risk for pressure injury development. 4. Describe the method of staging pressure injury. 5. Accurately assess and document the condition of wounds. 6. Provide nursing interventions to prevent pressure injures. 7. Implement appropriate dressing changes for a variety type of wounds. 8. Identify and provide information to patients and caregivers for self-care of wounds at home. 9. Discuss the effective and safe application of heat and cold therapy.
+Rest and Sleep 1. Identify variables that influence rest and sleep. 2. Describe nursing implications that address age-related differences in the sleep cycle. 3. Perform a comprehensive sleep assessment using appropriate interview questions, a sleep diary when indicated and physical assessment skills. 4. Describe common sleep disorders noting key assessment criteria. 5. Develop nursing diagnoses that correctly identify sleep problems that may be treated through independent nursing interventions. 6. Describe nursing strategies to provide teaching and to promote rest and sleep based on scientific rationale. 7. Plan, implement, and evaluate nursing care related to select nursing diagnoses involving sleep problems.
+Overview of Health Concepts for Medical Surgical Nursing: Assessment of the Gastrointestinal System 1.Define nutrition. 2. Apply knowledge of anatomy, physiology, pathophysiology, genetic risk, age-related changes, and psychomotor skills to perform a focused assessment of the GI system. 3. Describe nutrition and elimination changes associated with aging as well as factors that place patients at risks for GI problems. 4. Discuss nursing responsibilities related to assessment of the GI system include diagnostic serum labs and testing.
+Nutrition 1. List the six classes of nutrients, explaining the significance of each; include examples of foods in the classes. 2. Identify risk factors for poor nutritional status. 3. Describe how nutrition influences growth and development throughout the life cycle. 4. Discuss the components of a nutritional assessment. 5. Discuss the Dietary Guidelines for Americans; include the My Plate Food Guide. 6. Develop nursing diagnoses that correctly identify nutritional problems that may be treated by independent nursing interventions. 7. Describe nursing interventions to help patients achieve their nutritional goals. 8. Plan, implement, and evaluate nursing care related to select nursing diagnoses that involve nutritional problems. 9. Identify nursing interventions to safely deliver enteral and parenteral nutrition.
+Care of Patients with Diabetes Mellitus 1. Apply knowledge of anatomy physiology, and pathophysiology to assess the adequacy of glucose regulation for the patients with diabetes. 2. Compare risk factors, age of onset, manifestations, and pathologic mechanisms of type 1 and type 2 diabetes mellitus. 3. Evaluate laboratory data and clinical manifestations to determine effectiveness of the prescribed dietary, drug and exercise therapies for diabetes. 4.Implement evidence-based interprofessional collaborative care to manage patients experiencing hypoglycemia, hyperglycemia, ketoacidosis, or hyperglycemic-hyperosmolar state. 5. Prioritize and implement evidence-based nursing interventions to improve glucose regulation and prevent its complications. 6. Collaborate with the interprofessional team to coordinate high-quality care and promote glucose regulation in patients who have diabetes mellitus. 7. Implement nursing interventions to help the patient and family cope with the psychological impact of diabetes mellitus and its complications. 8. Educate the patient and caregiver(s) about how impaired glucose regulation from DM and its complications affect home safety. 9. Educate the patient and family on prevention or delaying the development of type 2 diabetes as well as long-term complications associated with diabetes. 10. Educate the patient and caregiver(s) about common drugs and other therapies used to manage DM and its complications. 11. Educate the patient and family on how to self-manage diabetes including nutrition, foot care, exercise, “sick day rules”, and routine diagnostic requirements.
+Fluid, Electrolytes, and Acid-Base Balances: Overview of Health Concepts for Medical-Surgical Nursing: Assessment and Care of Patients with Fluid and Electrolyte Imbalances; Assessment and Care of Patients with Acid-Base Imbalances; Infusion Therapy 1. Define fluid, electrolyte, and acid-base balance and perfusion concepts. 2. Describe the location and function of body fluids, including factors that affect variations in fluid compartments. 3. Describe the functions, regulation, sources, and losses of the main electrolytes of the body. 4. Explain the principles of osmosis, diffusion, active transport, and filtration. 5. Describe how thirst and the organs of homeostasis (kidneys, heart and blood vessels, lungs, adrenal glands, pituitary gland, parathyroid gland) function to maintain fluid homeostasis. 6. Describe the role of the buffer systems and respiratory and renal mechanisms in achieving and maintaining acid-base balance. 7. Identify the etiologies, defining characteristics, and treatment modalities for common fluid, electrolyte, and acid-base imbalances. 8. Perform a fluid, electrolyte, and acid-base balance assessment. 9. Describe the role of dietary modification, fluid intake modification, medication administration, IV site assessment, electrolyte, and acid-base imbalances. 10. Assess. Plan, implement, and evaluate nursing care related to select nursing diagnoses involving fluid, electrolyte and acid-base imbalances.
+Assessment of the Cardiovascular System: Care of Patients with Cardiac Problems: CHF 1. Discuss the anatomy and physiology of the cardiovascular system include age-related changes. 2. Collaborate with the interprofessional team to perform a complete CV assessment including perfusion status and fluid/electrolyte balance. 3. Identify the CV assessment components that contribute to disparities in certain populations. 4. Differentiate modifiable and non-modifiable risk factors for CV disease. 5. Use clinical judgment to interpret assessment findings include serum and diagnostic test results. 6. Implement nursing interventions to decrease the psychosocial impact caused by a CV health problem. 7. Teach evidence-based ways for adults to decrease their risk for CV health problems. 8. Discuss pathophysiology, signs and symptoms, diagnostic testing, and common treatments of Heart Failure.
+Oxygenation and Perfusion: Overview of Health Concepts for Medical-Surgical Nursing; Assessment of the Respiratory System 1. Define gas exchange. 2.Discuss and apply knowledge of anatomy and physiology to perform an evidence-based assessment for the patient with a respiratory health problem include age-related changes. 3. Describe the function and role of the respiratory and cardiovascular systems in oxygenation. 4. Identify factors that influence respiratory and cardiovascular function. 5. Discuss the cardiopulmonary assessment including interviewing questions; clinical signs and symptoms and diagnostic testing findings. 6. Reduce the psychological impact for the patient and family regarding the assessment and testing of the respiratory system. 7. Coordinate appropriate care for patients after invasive and noninvasive testing of respiratory functioning. 8. Develop nursing diagnoses that correctly identify problems that may be treated by independent nursing interventions. 9. Describe nursing strategies to promote adequate oxygenation and identify their rationale. 10. Plan, implement, and evaluate nursing care related to select nursing diagnoses involving oxygenation problems.
+Care of Patients with Noninfectious Lower Respiratory Problems 1. Discuss the pathophysiology of Chronic Obstructive Pulmonary Disease (COPD) include etiology and risk factors, clinical signs and symptoms, and diagnostic testing and common treatments. 2. Utilize the nursing process in care of a patient with COPD. 3. Discuss home care and self-care management.
+Care of Patients with Infectious Respiratory Problems 1. Discuss the pathophysiology of influenza and pneumonia includes differentiation of the types of influenza and pneumonia, etiologies/risk factors, clinical signs and symptoms, diagnostic testing, and the modes of organism transmission as well as treatments. 2. Identify adults at highest risk for contracting influenza and pneumonia. 3. Identify the immunizations administered against communicable respiratory diseases. 4. Discuss independent and collaborative nursing interventions for the treatment of influenza and pneumonia including medications. 5. Discuss patient-centered education for influenza and pneumonia. 7. COVID Guidance for COVID-19 | CDC
+Urinary Elimination 1. Describe the anatomy and physiology of the urinary system include genetic and age-related changes affecting kidney and urinary function. 2. Identify variables that influence urination. 3. Assess urinary elimination, using appropriate interview questions and physical assessment skills. 4. Discuss and describe the following assessment techniques: measuring UO, collecting urine specimens, determine the presence of select abnormal urine constituents, determine urine specific gravity, and assist with diagnostic tests and procedures. 7. Develop nursing diagnoses that correctly identify urinary problems amenable to nursing therapy. 8. Demonstrate how to promote normal urination; facilitate use of the toilet, bedpan, urinal, and commode: perform a catheterization and assist with urinary diversions. 9. Describe nursing interventions that can be used to manage urinary incontinence effectively. 10. Describe nursing interventions that can prevent the development of urinary tract infections. 11. Plan, implement, and evaluate nursing care related to select nursing diagnoses associated with urinary problems.
+Bowel Elimination 1. Describe the physiology of bowel elimination. 2. Identify variables that influence bowel elimination. 3. Assess bowel elimination using appropriate interview questions and physical assessment skills. 4. Discuss stool collection for laboratory analysis and direct and indirect visualization studies of the gastrointestinal tract. 5. Develop nursing diagnoses that identify bowel elimination problems amenable to nursing therapy. 6. Identify appropriate nursing interventions to promote regular bowel habits. 7. Identify appropriate nursing interventions when administering cathartics, laxatives, and antidiarrheals. 8. Identify appropriate nursing interventions when administering enemas, rectal suppositories, rectal catheters, and digital removal of stool. 9. Discuss and implement bowel training programs. 10. Identify appropriate nursing interventions to use comfort measures to ease defecation. 11. Plan nursing care for a patient with an ostomy. 12. Plan, implement, and evaluate nursing care related to select nursing diagnoses that involve bowel problems.
+Stress and Adaptation 1. Summarize the mechanisms involved in maintaining physiologic and psychological homeostasis. 2. Explain the interdependent nature of stressors, stress, and adaptation. 3. Differentiate the physical and emotional responses to stress, including local adaptation syndrome, general adaptation syndrome, and mind—body interactions, anxiety, and coping and defense mechanisms. 4. Discuss the effects of short term and long-term stress on basic human needs, health and illness, and the family. 5. Compare developmental and situational stress, incorporating the concepts of physiologic and psychosocial stressors. 6. Explain factors that cause stress in the nursing professions. 7. Integrate knowledge of healthy lifestyle, support systems, stress management techniques, and crisis intervention into hospital based and community-based care.
+Self Concept 1. Identify three dimensions of self-concept: self-knowledge, self-expectations, and self- evaluation (self-esteem). 2. Describe major steps in the development of self-concept. 3. Differentiate positive and negative self-concept and high and low self-esteem. 4. Identify six variables that influence self-concept. 5. Use appropriate interview questions and observations to assess a patient’s self- concept. 6. Develop nursing diagnoses to identify disturbances in self-concept (body image, self-esteem, role performance, personal identity). 7. Describe nursing strategies that are effective in resolving self-concept problems. 8. Plan, implement, and evaluate nursing care related to select nursing diagnoses for disturbances in self-concept.
+Sensory Functioning 1. Describe the four conditions that must be met in each sensory experience. 2. Explain the role of the reticular activating system in sensory experiences. 3. Identify etiologies and perceptual, cognitive, and emotional responses to sensory deprivation and sensory overload. 4. Perform a comprehensive assessment of sensor functioning using appropriate interview questions and physical assessment skills. 5. Develop nursing diagnoses that correctly identify sensory/perceptual alterations that may be treated by independent nursing interventions. 6. Describe specific nursing interventions to prevent sensory alterations, stimulate the senses, promote health literacy, and assist patients with sensory difficulties. 7. Develop, implement, and evaluate a plan of nursing care to help patients meet individualized sensory/perceptual outcomes.
+Sexuality: Assessment of the Reproductive System 1. Describe male and female reproductive anatomy and physiology. 2. Contrast diverse types of sexual expressions. 3. Identify factors that affect an individual’s sexuality. 4. Perform a sexual assessment, using suggested interview questions and appropriate physical assessment skills. 5. Describe types of sexual dysfunctions and assessment priorities for each as well as STI and signs/symptoms of each. 6. Develop nursing diagnoses identifying a problem with sexuality that may be remedied by independent nursing actions. 7. Discuss plans of care for patients with sexuality problem include nursing interventions and evaluative criteria. 8. Discuss individual personal beliefs and values about human sexuality and how these may pose barriers to the delivery of patient-centered care. 9. Define sexual harassment and describe effective responses to sexual harassment.
+Loss, Grief, and Dying   1. Explain the concepts of loss and grieving, including types of loss and grief reactions. 2. Describe the signs of impending death. 3. Compare the five emotional stages of dying defined by Kübler-Ross. 4. Identify ethical and legal issues concerning end-of-life care, including advance directives, physician’s orders, and euthanasia. 5. Articulate and defend a personal response to a patient’s plea, “Please help me die.” 6. Explain six factors that affect loss, grief, and dying include cultural factors for African- Americans and Hispanic/Mexican-American cultures. 7. Describe physiologic, psychological, and spiritual care of a dying patient and family. 8. Use the nursing process to plan and implement care for dying patients and their families. 9. Identify nursing interventions when providing post-mortem care. 10. Discuss the role of the nurse in caring for the family of a dying patient.
+Spirituality 1. Identify three spiritual needs believed to be common to all people. 2. Describe the influences of spirituality on everyday living, health, and illness. 3. Differentiate life-affirming influences of religious beliefs from life-denying influences. 4. Distinguish the spiritual beliefs and practices of major religions practiced in the United States. 5. Identify five factors that influence spirituality includes cultural factors associated with African- American and Hispanic/Mexican-American cultures. 6. Perform a nursing assessment of spiritual health, using appropriate interview questions and observations skills. 7. Develop nursing diagnoses that correctly identify spiritual problems. 8. Describe nursing strategies to promote spiritual health, and state their rationale. 9. Plan, implement, and evaluate nursing care related to select nursing diagnoses involving spiritual problems.
+18. Course Lab/Activity Content
+General Orientation  Learning Objectives 1) Discuss the NP 1 syllabus and schedules: a. Course Description and Work Forms b. Theory Module c. Skills and Simulation Lab Module d. Skills/Sims Lab Calendars e. Clinical Module f. Health Assessment Care Plan Packet g. NP 1 Calendar 2) Discuss Student Handbook 3) Discuss Time Management: Individual Student Schedules  
+Learning Objectives: Health assessment Vital Signs equipment, I&O, BMI, falls/risks, ADLs PPE and Activity/Body Mechanics, ergonomics, a. Demonstrate correct manipulation of equipment to accurately attain vital signs b. Demonstrate proper body mechanics while engaged in activity with patients c. Demonstrate safe patient handling and movement d. Demonstrate sterile/surgical sepsis placement of indwelling catheter f. Demonstrate telemetry placement, AEDs, PQRST, PERRLA, Hearing, Taste, Touch    
+Health Assessment Care Plan Work Form Review; DAR/SBAR Documentation Learning Objectives 1) Discuss the Health Assessment Care Plan work forms. 2) Identify correlation between health assessment care plans to the nursing process (ADPIE). 3) Identify how culture affects the health assessment data collection process 4) Utilize the nursing process to guide the care plan. 5) Demonstrate DAR documentation 6) Demonstrate SBAR documentation 7) Demonstrate sterile/surgical asepsis during indwelling catheter placement 8). Maintain safe, patient centered care during indwelling catheter insertion and removal
+Focus on the development of assessment skills including obtaining a health history and performing a physical assessment of an adult client.  Basic Assessment 1.Gas Exchange:  Basic Assessment   2.Perfusion: Basic Perfusion Assessment  3.Nutrition:   Basic Nursing Assessment  5: Elimination Basic GI/Urinary Assessment  8 Sensory Perception   Basic Assessment  9. Mobility  Basic Assessment  10. Comfort  Acute/Chronic Pain  11. Cognition CN: Basic Neuro Assessment; Vasovagal response 
+Medication 1: Oral and Topical Medication Demonstration Learning Objectives 1) Discuss the Medication Administration process including medication reconciliation and the medication administration record/electronic medication administration record. 2) Discuss the three checks and eleven rights of medication administration. 3) Discuss the QSEN competencies as they relate to medication administration. 4) Discuss drug/medication information needed to successfully pass Medication Administration Return Demonstration. 5) Demonstrate correct basic assessment.
+Medication 2: Oral and Topical Medication Return Demonstration Skills (Testing) Learning Objectives 2) Demonstrate the three checks of medication administration. 3) List and demonstrate the eleven rights of medication administration. 4) Demonstrate safe and effective medication administration techniques. 5) Demonstrate proper and safe techniques for oral medication administration. 6) Demonstrate proper and safe techniques for topical medication administration. 7) Demonstrate knowledge of the listed medications: route, common dosage ranges, physiologic action, common adverse/side effects, and nursing implications (i.e. Labs, teaching, foods/herbals, etc.).
+Medication 3: Injectable Medication Demonstration Learning Objectives 2) Discuss the Medication Administration process including medication reconciliation and the medication administration record/electronic medication administration record. 3) Discuss the three checks and eleven rights of medication administration. 4) Discuss the QSEN competencies as they relate to medication administration. 5) Discuss drug/medication information needed to successfully pass Medication Administration Return Demonstration.
+Medication 4: Injectable Medication Return Demonstration Skills (Testing) Learning Objectives 8) Demonstrate the three checks of medication administration. 9) List and demonstrate the eleven rights of medication administration. 10) Demonstrate safe and effective medication administration techniques. 11) Demonstrate proper and safe techniques for parental medication administration. 12) Demonstrate proper and safe techniques for parental medication administration. 13) Demonstrate knowledge of the listed medications: route, common dosage ranges, physiologic action, common adverse/side effects, and nursing implications (i.e. Labs, teaching, foods/herbals, etc.).
+Intentional and Unintentional Wound Care/Pressure Ulcer Care Learning Objectives 1) Discuss intentional and unintentional wounds and therapies relevant to wound care. 2) Demonstrate proper techniques for cleaning a wound and applying a dry sterile dressing. 3) Demonstrate proper techniques for applying a saline-moistened dressing. 4) Demonstrate proper techniques for wound irrigation and collection of wound culture. 5) Demonstrate proper techniques for suture and staple removal and application of Steri strips. 6) Discuss assessment, staging, and prevention of pressure ulcers.
+Nutrition Management: Diet Therapies; Diabetes Management: Insulin and Oral Agent Administration Learning Objectives 1) Discuss the following diets: NPO, clear liquid, full liquid, mechanical or surgical soft, bland, and regular and the rationale for each. 2) Discuss the Choose My Plate and the New American Plate. 3) Discuss laboratory results relevant to nutrition. 4) Describe types of foods recommended for the Diabetic, Cardiac/CHF/HTN (DASH diet) and COPD patients. 5) Discuss nursing responsibilities when assisting a patient in eating. 6) Discuss nursing responsibilities when assessing a patient for nutrition management: TPN/gastric tubes. 7) Discuss and Demonstrate proper administration of diabetic medication. 8) Discuss proper documentation with diabetic medication.
+Fluid and Electrolytes Management Learning Objectives 1) Discuss and demonstrate changing IV solution container and administration set. 2) Discuss and demonstrate monitoring IV site and infusion. 3) Discuss and demonstrate capping for intermittent use and flushing a peripheral venous access device. 4) Demonstrate safe and effective techniques while using vascular access devices. 5) Demonstrate safe and precise calculations for fluid administration. 6) Discuss types of fluids: isotonic, hypotonic, and hypertonic.
+Oxygenation Management Learning Objectives 1) Discuss different modalities related to oxygen therapies. 2) Discuss proper technique for sputum specimen collection. 3) Demonstrate proper administration techniques of oxygen by nasal cannula and mask. 4) Demonstrate proper administration of medication via metered-dose inhaler and dry powder inhaler including the checks and rights of medication administration.
+ Skills Lab Final Review Learning Objective 1) Discuss the Skills Lab Review: Heart Failure (HF) patient scenario. 2) Practice essential skills to satisfactorily pass NP 1 Skills Lab Test: CHF patient scenario.  Skills Lab Review Learning Objectives 1) Discuss the Skills Lab Review: Chronic Obstructive Pulmonary Disease (COPD) patient scenario. 2) Practice essential skills to satisfactorily pass NP 1 Skills Lab Test: COPD patient scenario. Skills Lab Review Learning Objective 1) Discus the Skills Lab Review: Diabetes Mellitus (DM) Surgical patient scenario. 2) Practice essential skills to satisfactorily pass NP 1 Skills Lab Test: DM Surgical patient scenario. NP 1 Skills Lab Final Review Learning Objective 1) Discuss the Skills Lab Review: Gastrointestinal (GI) Bleed patient scenario. 2) Practice essential skills to satisfactorily pass NP 1 Skills Lab Test: GI Bleed patient scenario.
+NP 1 Skills Lab Test Learning Objective 1) Demonstration of NP 1 Skills Competency: Focused Assessment, Treatments, and Medication Administration.
+19. Assignments
+Required Reading Assignment
+Communication. It details the communication process, types of communication, therapeutic vs non-therapeutic communication and the use of open-ended vs closed ended questions during data collection as well as barrier to the communication process or factors that affect the communication process. Examples of barriers: culture and religious influences, age/developmental level, gender, health status, and previous interactions with health care personnel.
+Required Writing or Performance Assignment
+Memorize the concept of math/dosage calculation and be prepared for an examination which must be passed with 100%.
+Required Out of Class Assignment
+Write an evaluation on the settings in which healthcare is practiced and methods taken to ensure continuity of care for the patient.
+20. Methods of Instruction
+Web Enhanced-full classroom w/online components
+Laboratory/Studio/Activity
+Lecture
+Distance Education
+21. Methods of Evaluation
+Methods of Evaluation
+Exams/Tests/Quizzes
+Written Assignments
+Simulation
+Class Participation
+Class Work
+Home Work
+Lab Activities
+Standard instrument measuring student subjective opinion
+Standardized instrument objectively measuring student knowledge
+Student satisfaction with their educational experience
+Competency based written and practical tests which demonstrate the students ability to apply skills and concepts learned to minimum standards established by the instructor
+Other Yes
+  Skills Laboratory and Clinical evaluations which demonstrate the student’s cognitive, psychomotor, and affective abilities to provide safe and effective patient-centered nursing care for an adult patient in an acute care facility. Health Assessment Care plans to evaluate the comprehension of the nursing process as a tool for data collection, analysis and decision-making.
+22. Text and Other Materials
+Representative Textbook
+Author(s) Harding
+Title Clinical Reasoning Cases in Nursing
+Edition 8th
+Publisher Elsevier
+ISBN-13 9780323831765
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Curren
+Title Dimensional Analysis for Meds: Refocusing on Essential Metric Calculations
+Edition 6th
+Publisher Jones & Bartlett Learning
+ISBN-13 9781284248623
+Year 2022
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) McCuistion, Dimaggio, Winton, Yeager
+Title Pharmacology: A patient-centered nursing process approach
+Edition 11
+Publisher Elsevier
+ISBN-13 9780323793155
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Taylor, Lillis, LeMone, Lynn
+Title Fundamentals of Nursing Study Guide
+Edition 10
+Publisher Lippincott
+ISBN-13 9781975168209
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Taylor, Lillis, LeMone, Lynn
+Title Fundamentals of Nursing
+Edition 10
+Publisher Lippincott
+ISBN-13 9781975168155
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Lynn
+Title Taylor’s Clinical Nursing Skills
+Edition 6
+Publisher Lippincott
+ISBN-13 9781975168704
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Ignatavicius, Donna
+Title Medical Surgical Nursing: Concepts for Clinical Judgement and Collaborative Care: Single Volume
+Edition 11th
+Publisher Elsevier
+ISBN-13 9780323878265
+Year 2024
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Ignatavicius, Donna
+Title Clinical Companion for Medical Surgical Nursing: Concepts for Clinical Judgement and Collaborative Care
+Edition 11th
+Publisher Elsevier
+ISBN-13 9780323876995
+Year 2024
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Ignatavicius, D
+Title Study Guide for Medical-Surgical Nursing: Concepts for Clinical Judgement and Collaborative Care
+Edition 11th
+Publisher Elsevier
+ISBN-13 9780323681490
+Year 2024
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) silvestri, linda & silverstri, angela
+Title Saunders 2024- 2025 Clinical judgement and test taking strategies passing nursing school and the NCLEX exam
+Edition 8th
+Publisher Saunders
+ISBN-13 978-0323874250
+Year 2024
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Pagana
+Title Mosby's Diagnostic & Laboratory Test Reference
+Edition 16
+Publisher Elsevier
+ISBN-13 978-0323683555
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) DeCastillo
+Title Strategies, Techniques, and Approaches to Thinking: Case Studies in Critical Thinking
+Edition 7th
+Publisher Elsevier
+ISBN-13 9870323661263
+Year 2022
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) ackley, ladwig, makic, martinez-kratz, zanotti
+Title Nursing diagnosis handbook: An evidence-based guide to planning guide
+Edition 13
+Publisher Elsevier
+ISBN-13 9780323776837
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Kizior, R.
+Title Saunders Nursing Drug Handbook 2025
+Edition none
+Publisher Elsevier
+ISBN-13 9780443120480
+Year 2024
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Alfaro-LeFevre, R.
+Title Clinical Judgement in Nursing: A how to practice approach
+Edition 8
+Publisher Wolters Kluwer/Lippincott
+ISBN-13 9780323936255
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Wolters Kluwer
+Title Fluid and Electrolytes Made Incredibly Easy
+Edition 8
+Publisher Wolters Kluwer/LWW
+ISBN-13 9781975209315
+Year 2023
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Course Software
+Title ATI
+Edition/Version 2024
+Publisher/Manufacturer assessment technologies institute LLC
+Or Equivalent No
+23. Correspondence Education Addendum
+Does (or will) this course have a Correspondence Education component? Yes
+Course Prefix NURS
+Course Number 221
+Course Name Nursing Process 1
+Technology, including Reprographics (please describe):
+None
+Student Support Services (please describe):
+None
+24. Distance Education
+Does (or will) this course have a DE component? Yes
+Delivery Method(s) - Check all that apply
+PARTIALLY ONLINE (PO) (also known "hybrid") – Instruction involving regular and effective online interaction for -any portion of the approved contact hours that takes place synchronously or asynchronously and is supported by materials and activities delivered in person and online through the college's learning management system, and through the use of other required materials. Any portion of a class that is delivered online must follow a separate approval process. The approved online portion must meet the regular and effective contact regulation. The schedule of classes indicates dates, times and locations of the required in-person components. Yes
+25. Library Resources
+The Library has sufficient resources presently available to support this course. Yes
+The Library resources are sufficient to offer this course but new materials should be added to improve and update the holdings in this subject area. No
+The Library’s resources are not presently adequate to support the teaching of this course. Accordingly, it is recommended that the items listed below be purchased prior to the first offering of this course. No
+In order to maintain currency in the subject area(s) related to the proposed new course, please recommend current books or media sources (DO NOT include course text books) for purchase:
+Required by the BRN.
+26. Dates
+Board of Trustees: 03/11/2025
+Effective: 06/23/2025
+State Approval: 03/20/2025
+Last Outline Revision: 11/10/2022
+CC Approval: 02/27/2025
+Content Review: 11/10/2022
+27. Proposed Start Date
+  Summer 2025
+29. Need for Course
+ 
+
+Two year required update. 
+
+30. Attached Files
+Health Assessment Care Plan Packet
+Disproportionate Impact Report Nursing.xlsx
+32. Codes
+CB04: Credit Status D - Credit - Degree Applicable
+CB05: Transfer Status B - Transferable to CSU only.
