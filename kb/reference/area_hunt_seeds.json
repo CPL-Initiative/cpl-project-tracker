@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 231,
+  "rows": 230,
   "by_area": {
    "exhibits": 30,
    "subjects": 7,
    "common_crs": 2,
    "courses": 59,
-   "programs": 109,
+   "programs": 108,
    "skyview": 4,
    "library": 4,
    "credentials": 9,
@@ -6800,34 +6800,6 @@
    "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))"
   },
   {
-   "area": "programs",
-   "id": "hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n",
-   "key": "hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n",
-   "kind": "programs_tool_gap",
-   "college": null,
-   "source": "scripts/cobix_merge.py freshen(); PR #4895 (cobix/rulings-20261215), closed with a pointer to #4910",
-   "reason": "A low-risk PR whose `test` fails for its own reason is merged with main again after every commit main takes, and each new head fails the same check. #4895 changed the `updated:` date of docs/reference/sam_rulings.md and did not rebuild the docs index, so `fast` failed at 'docs index + catalogs STALE' on every head; the workflow merged main into it 17 times between 05:21Z and 08:08Z on Dec 16, one CI run each, while main took a bot commit about every ten minutes. freshen()'s docstring names the cost ('a real failure costs one CI run per main commit'). The S821n firing of 08:12Z ported the 15 rows with the two rebuilt index lines (#4910) and closed #4895. d-gate-fixes-fail-open-no-more-machinery-s794 stands, so the row asks for the smallest change: no second freshen when the head's failed `test` ran on a head that was itself a freshen merge and the failing check is the same.",
-   "examples": [
-    "#4895 head 6f530fce: job 153252694918, fast, docs index + catalogs STALE (docs/catalog/reference.md, docs/catalog/index.json)",
-    "#4895 heads c13a1fff (07:33Z), 3018f479 (07:44Z), 6f530fce (07:53Z), 04f09c42 (08:08Z): each a merge of main, each `test` failure",
-    "17 commits on the PR at 08:13Z, 16 of them merges of main"
-   ],
-   "found_on": "2026-12-16",
-   "owner": "Sky",
-   "recheck_on": "2026-12-19",
-   "frees": {
-    "n": 17,
-    "what": "CI runs spent on one failing PR in three hours"
-   },
-   "actions": [
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S821n night run, the 08:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-   "leaves_when": "the workflow stops freshening a PR whose failed check repeated on a freshened head, with a test; or COBIx rules the cost stands",
-   "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): it happened again on #5047 (merged with main at 07:36Z, 07:45Z and 07:57Z, each head failing fast on the stale docs index). #5059 (high-risk, the gate) stops a second merge of main when the same job failed before and after the first; on live data it reads True for #5047 at 63017ef4 and False for #4954. It waits on COBIx. #5047's rows are ported in #5057 with the index rebuilt. Close this row when #5059 merges. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
-  },
-  {
    "area": "courses",
    "id": "hunt-courses-orange-coast-outline-404s-s821n",
    "key": "hunt-courses-orange-coast-outline-404s-s821n",
@@ -7237,6 +7209,22 @@
     "owner": "the CPL queue"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n",
+   "kind": "close",
+   "reason": "#5059 merged at 08:37Z on 2026-12-18 on COBIx's No blockers (cd7efb15): scripts/cobix_merge.py leaves a PR alone when its head is a merge of main and a job that fails on it failed on the head before that merge (fails_on_its_own), and the sweep line says a push moves it. It fails open on any unread value. On live data at 08:18Z it read True for #5047 and False for #4954.",
+   "on": "2026-12-18",
+   "by": "S836n",
+   "before": {
+    "leaves_when": "the workflow stops freshening a PR whose failed check repeated on a freshened head, with a test; or COBIx rules the cost stands",
+    "frees": {
+     "n": 17,
+     "what": "CI runs spent on one failing PR in three hours"
+    },
+    "owner": "Sky"
+   },
+   "area": "programs"
   }
  ]
 }

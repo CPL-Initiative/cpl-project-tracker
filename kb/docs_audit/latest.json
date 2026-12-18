@@ -11,8 +11,8 @@
   },
   "summary": {
     "files": 1741,
-    "bytes": 20819788,
-    "over_budget": 7,
+    "bytes": 20838851,
+    "over_budget": 8,
     "handoff_max": 836,
     "always_loaded_files": 1,
     "always_loaded_bytes": 62218,
@@ -26,8 +26,8 @@
       },
       "other": {
         "files": 188,
-        "bytes": 7450426,
-        "over": 2
+        "bytes": 7468252,
+        "over": 3
       },
       "index": {
         "files": 1,
@@ -51,18 +51,18 @@
       },
       "handoff": {
         "files": 785,
-        "bytes": 6629391,
+        "bytes": 6630628,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 7,
+      "oversized_doc": 8,
       "vault_heavy_path": 118
     },
     "vault": {
-      "files": 35158,
-      "bytes": 2035389763,
-      "heavy_bytes": 1402199475,
+      "files": 35159,
+      "bytes": 2035420248,
+      "heavy_bytes": 1402205477,
       "heavy_share": 0.689,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -256,6 +256,19 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
+        "bytes": 166926,
+        "limit": 150000,
+        "lane": "other",
+        "over_by": 16926,
+        "ratio": 1.11
+      },
+      "message": "166,926 B is 1.1× the other budget (150,000 B) — candidate for compaction",
+      "path": "docs/reference/sam_rulings.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
         "bytes": 154778,
         "limit": 150000,
         "lane": "other",
@@ -343,10 +356,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24340372,
+        "bytes": 24342357,
         "kind": "dir"
       },
-      "message": "directory totals 24,340,372 B inside the vault"
+      "message": "directory totals 24,342,357 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -863,10 +876,10 @@
       "fixable": false,
       "path": "kb/it_ai_credential_catalog.json",
       "detail": {
-        "bytes": 5369882,
+        "bytes": 5373899,
         "kind": "file"
       },
-      "message": "5,369,882 B single file inside the vault"
+      "message": "5,373,899 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
