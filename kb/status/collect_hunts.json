@@ -3143,7 +3143,7 @@
         "CHIN M1022: 3 of its 6 outlines are not in the committed reads"
       ],
       "found_on": "2026-12-09",
-      "recheck_on": "2026-12-16",
+      "recheck_on": "2026-12-19",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 70,
@@ -3156,7 +3156,8 @@
         "No source"
       ],
       "pillar": "Curate",
-      "from": "S786, COBIx's review of #4444 (comment 7553842583)"
+      "from": "S786, COBIx's review of #4444 (comment 7553842583)",
+      "recheck_note": "S836n, the 12:12Z firing of 2026-12-18. Today's main counts 1,866 outlines in 1,100 M-IDs not in the pairs (kb/status/mapped_remint_readiness.json, compare of Dec 18). COBIx's fix (#4944: a partial reread no longer replaces the whole read before it; De Anza's committed outlines take the records' codes) is ported onto main as #5070, merged 12:36Z on COBIx's No blockers. Rebuilt locally with it: 0 outlines not in the pairs; ready 666 to 762, needs_text 901 to 678, held 1,055 to 1,182. This row leaves when main's next build of the readiness file reads 0 (commons-data-main.yml run 50296685989 was building it at 12:47Z; outcome not recorded)."
     },
     {
       "area": "credentials",
@@ -3614,7 +3615,7 @@
       "pillar": "Collect",
       "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
       "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
-      "recheck_note": "S836n, 11:12Z firing, Dec 18, measured with EXPLAIN (ANALYZE, BUFFERS) between 11:25Z and 11:45Z. The database's time for one statement swings, so no single timing says which read runs long on its own: one loaded_at day window (kb/_commons_data_live.py, RECORD_DAY_QS; Nov 13, 622 rows; a sequential scan of all 20,027 rows, 4,850 buffers) took 3,877 ms and then 15 ms; the census's last offset page of program_requirement_records (20,095 buffers) took 1,875 ms and then 164 ms; of coci_college_programs (8,971 buffers) 918 ms and then 1,472 ms. The anon timeout is 3 seconds. The harvest gap census is a third reader of these tables and failed with HTTP 500 on Dec 17 (runs 50162094954, 49976712356): #5067 reads both lists by key (65 and about 300 buffers a page) and asks a failed page again; its trial run 50286721341 matched main's 07:30Z census in every field but written_at. Still owed: the day windows (36 counts, 8 at a time, each a full scan; an index on loaded_at or one request at a time with a retry) and the Programs List's own reads in program_requirements.js, not measured."
+      "recheck_note": "S836n, 11:12Z firing, Dec 18, measured with EXPLAIN (ANALYZE, BUFFERS) between 11:25Z and 11:45Z. The database's time for one statement swings, so no single timing says which read runs long on its own: one loaded_at day window (kb/_commons_data_live.py, RECORD_DAY_QS; Nov 13, 622 rows; a sequential scan of all 20,027 rows, 4,850 buffers) took 3,877 ms and then 15 ms; the census's last offset page of program_requirement_records (20,095 buffers) took 1,875 ms and then 164 ms; of coci_college_programs (8,971 buffers) 918 ms and then 1,472 ms. The anon timeout is 3 seconds. The harvest gap census is a third reader of these tables and failed with HTTP 500 on Dec 17 (runs 50162094954, 49976712356): #5067 reads both lists by key (65 and about 300 buffers a page) and asks a failed page again; its trial run 50286721341 matched main's 07:30Z census in every field but written_at. Still owed: the day windows (36 counts, 8 at a time, each a full scan; an index on loaded_at or one request at a time with a retry) and the Programs List's own reads in program_requirements.js, not measured. S836n, the 12:12Z firing: #5071 writes the index on loaded_at as a migration (the table's only index is its primary key, read live from pg_indexes at about 12:22Z), cleared by COBIx at 12:25Z and waiting on its test (the merge workflow brought it up to main after #5073 fixed a test that pinned the apply pointer); it applies from main after the merge. Owed after the apply: one EXPLAIN of a day-window count showing the index in use, and a 24-hour read of edge_logs. The Programs List's own reads are still not measured."
     },
     {
       "id": "hunt-programs-s796n-lookup-found-unfiled-by-rule",
