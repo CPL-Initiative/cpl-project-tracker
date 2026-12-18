@@ -6865,9 +6865,13 @@
   var hero = { stories: null, i: 0, timer: null, paused: false, loading: false, failed: false };
   // The story view's caption (#college): the units and their note, then the college; with no unit count, the college.
   function storyCaption(p) {
-    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
-    return lead ? lead + " at " + p.college : p.college;
+    // The units as plain text right before the program or pathway (UI spec v8 item 11; library/story_hero.js caption).
+    var path = String(p.path || "").trim(), u = p.units ? p.units + " units" : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+    if (path) return u ? u + " in " + path : path;
+    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : u;
+    return lead ? lead + " at " + p.college : (p.college || "");
   }
+
   function parseStories(html) {
     var at = String(html || "").indexOf("var S=");
     if (at < 0) return null;
@@ -6883,6 +6887,10 @@
     if (!p) return;
     var set = function (id, v) { var x = document.getElementById(id); if (x) x.textContent = v; };
     set("lib-sig-name", p.name); set("lib-sig-cap", storyCaption(p)); set("lib-sig-head", p.head || "");
+    // The name opens the full story (UI spec v8, 2026-12-18, item 12), drawn by the shared hero's popup; the rotation
+    // pauses while it is open. Until library/story_hero.js has loaded, the name is plain text.
+    var SH = window.CPL_STORY_HERO, nmEl = document.getElementById("lib-sig-name");
+    if (SH && SH.nameButton && nmEl) SH.nameButton(nmEl, p, { dir: STORY_DIR, onopen: function () { hero.open = true; heroStop(); }, onclose: function () { hero.open = false; heroPlay(); } });
     // The college logo just after the headline; a story without one gets none, and a logo that fails removes itself.
     var hd = document.getElementById("lib-sig-head"), was = hd && hd.nextElementSibling;
     if (was && was.classList.contains("sh-logo")) was.parentNode.removeChild(was);
@@ -6904,7 +6912,7 @@
   function heroStop() { if (hero.timer) window.clearInterval(hero.timer); hero.timer = null; }
   function heroPlay() {
     heroStop();
-    if (hero.paused || heroReduced() || !hero.stories || hero.stories.length < 2) return;
+    if (hero.paused || hero.open || heroReduced() || !hero.stories || hero.stories.length < 2) return;
     hero.timer = window.setInterval(function () {
       if (!document.getElementById("lib-teamhero")) { heroStop(); return; }
       heroShow(hero.i + 1);
@@ -6951,7 +6959,15 @@
     heroShow(hero.i);
     heroPlay();
   }
+  function heroPopupJs() {
+    if (window.CPL_STORY_HERO || document.getElementById("lib-sh-js")) return;
+    var sc = document.createElement("script");
+    sc.id = "lib-sh-js"; sc.src = "library/story_hero.js"; sc.async = true;
+    sc.onload = function () { if (hero.stories) heroSign(hero.i); };
+    (document.head || document.body).appendChild(sc);
+  }
   function heroLoad() {
+    heroPopupJs();
     if (hero.stories || hero.loading || hero.failed) return;
     hero.loading = true;
     window.fetch(STORY_DIR + "index.html").then(function (res) { return res.ok ? res.text() : ""; }).then(function (html) {
