@@ -972,8 +972,8 @@
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": "2026-11-28",
-   "recheck_on": "2026-12-17",
-   "recheck_note": "Rechecked 2026-12-11 (S792 worker), with the recorded method: kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4 (local run id s792-calbright; walk kb/course_outcomes/elumen_walk_s792-calbright.json). The guest sign-in worked and the tenant lists 5 departments, but no course in any of them (listed 0, read 0). The shell holds no course to read yet; the row stays. Earlier: S794n, 2026-12-11 (the 09:12Z firing): the Dec 9 recheck (run 48709371888, as S793's handoff records it) found 5 departments and 0 courses in the guest view; nothing to load. Next recheck 2026-12-14. Calbright's 2026-27 catalog came in by hand-over instead (#4571). S808n, 2026-12-14 (the 13:12Z firing): rechecked with the recorded method (kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4, run locally). The guest sign-in worked; the tenant lists 5 departments and 0 courses (listed 0, read 0). Nothing to load; the row stays.",
+   "recheck_on": "2026-12-22",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): rechecked with the recorded method (kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4, run locally). The guest sign-in worked; the tenant lists 5 departments and 0 courses (listed 0, read 0). Nothing to load; the row stays.",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
@@ -1009,7 +1009,7 @@
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": null,
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-19",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
@@ -1034,7 +1034,8 @@
     "outline_source|Coalinga College (290)",
     "Calbright: check"
    ],
-   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
+   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): first recorded recheck. Guest trial run locally (--tenants westhillscoalinga --trial 4). The sign-in worked, 70 departments, 4 of 4 courses read (AOJ 001, 003, 004, 006), each printing 3 to 5 SLOs and 4 to 11 objectives. No full read sent: the UTC day's one full read was Victor Valley's (50213577983). Next: the full guest read (road guest, tenants westhillscoalinga), one tenant a night after Merced's and Glendale's, then its load. The Dec 9 recheck has no recorded outcome."
   },
   {
    "area": "courses",
@@ -1044,7 +1045,7 @@
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": null,
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-22",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
@@ -1069,7 +1070,8 @@
     "outline_source|Coalinga College (290)",
     "Calbright: check"
    ],
-   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
+   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): first recorded recheck, with the method on the Calbright row (--tenants compton --trial 4, run locally). The guest sign-in worked; the tenant lists 50 departments and 0 courses in any of them (listed 0, read 0). Nothing to load; the row stays. The Dec 9 recheck has no recorded outcome."
   },
   {
    "area": "courses",
@@ -1080,7 +1082,7 @@
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": null,
    "recheck_on": "2026-12-19",
-   "recheck_note": "S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded.",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): guest trial run locally (--tenants glendale --trial 4). The sign-in worked, 104 departments, 4 of 4 courses read (ABSE 10, 15, 18, 19), each printing 3 SLOs and 5 to 11 objectives. No full read sent: the UTC day's one full read was Victor Valley's (50213577983). Next: the full guest read (road guest, tenants glendale), one tenant a night after Merced's, then its load.",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
@@ -1116,7 +1118,7 @@
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": null,
    "recheck_on": "2026-12-19",
-   "recheck_note": "S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded.",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): guest trial run locally (--tenants mccd --trial 4, then --trial 60). The sign-in worked, 146 departments, 60 of 60 courses read, 59 print objectives and the first four print 3 SLOs each. The fix S792 asked for before any load is #5061: ACTG-04A files 'A. SLO A', 'B. SLO B' and 'C. SLO C' as objectives (1 course of 60) and 4 of 60 labeled lists are stored out of their printed order. No full read sent: the UTC day's one full read was Victor Valley's (50213577983). Next: after #5061 merges, the full guest read through course-outcomes-read.yml (road guest, tenants mccd), from 00:00Z Dec 19, then its load.",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
@@ -3080,7 +3082,7 @@
     "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-17",
+   "recheck_on": "2026-12-19",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 2,
@@ -3094,7 +3096,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-   "recheck_note": "S821n, 2026-12-16 (the 08:12Z firing): not rechecked: the night's one full read was Foothill's (07:12Z firing). The Dec 15 recheck has no recorded outcome."
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
   },
   {
    "area": "courses",
@@ -5029,7 +5031,7 @@
     "HLTH 406 (2021): no Course Outcomes heading, 9 objectives loaded"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-17",
+   "recheck_on": "2026-12-19",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 26,
@@ -5043,7 +5045,8 @@
    ],
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485 and the Sequoias load PR",
-   "leaves_when": "each of the 26 courses has SLOs loaded from a newer outline, or Sam resolves it"
+   "leaves_when": "each of the 26 courses has SLOs loaded from a newer outline, or Sam resolves it",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
   },
   {
    "area": "courses",
@@ -6784,7 +6787,7 @@
     "site? National Institute for Automotive Service Excellence (ASE), 22 credentials"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-17",
+   "recheck_on": "2026-12-19",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 1,
@@ -6797,7 +6800,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))"
+   "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
   },
   {
    "area": "courses",
@@ -7014,7 +7018,7 @@
     "Saddleback College: reads index_44887971233.json (1,676 courses) under #5008"
    ],
    "found_on": "2026-12-17",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-21",
    "owner": "The CPL queue (nightly)",
    "leaves_when": "A census run after #5008's merge shows Victor Valley and Berkeley City public, and the comparison with census 49204036771 is recorded.",
    "frees": {
@@ -7027,7 +7031,7 @@
    ],
    "pillar": "Collect",
    "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)",
-   "recheck_note": "S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
+   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): the first half is met: census 50003304807 (Dec 17 07:47Z, only= Victor Valley and Berkeley City) shows both rows public with an outline. No full census has run since #5008: the newest full one is 49204036771 (Dec 14). The workflow runs a full census on main each Sunday about 2 AM PT, so the comparison is owed after the Dec 20 run; no extra dispatch was sent (about 105 minutes over every host)."
   },
   {
    "area": "credentials",
