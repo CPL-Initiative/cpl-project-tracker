@@ -6,7 +6,7 @@
  "table": "public.kb_curation",
  "field": "subject_discipline_confirm",
  "cohort_reviewer_email": "subjects-s836n@bot",
- "status": "written, not applied",
+ "status": "applied 2026-12-18 by supabase-migrate run 50304266348 (success), after #5076 moved the pointer (S838)",
  "apply": "After the PR merges and no other apply is in flight, a session writes kb/migrations/.apply on its own branch: file=kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql, name=s836n_subject_filings_kin_art_chicano. It was left out of this PR because #5071 (the loaded_at index) holds the trigger.",
  "live_read_before": {
   "at": "2026-12-18T12:25Z",
@@ -31,6 +31,29 @@
  "rows_md5": "86f542fed1bb3c0e6d88c5934380fe74",
  "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
  "undo": "Apply kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano_rollback.sql through kb/migrations/.apply: it deletes the cohort's three rows (reviewer_email subjects-s836n@bot); a key a person saved since stays.",
- "live_check": null,
+ "live_check": {
+  "read_at": "2026-12-18T13:27Z",
+  "by": "S838",
+  "query": "select course_id, value, reviewer_email from kb_curation where course_id in ('_SUBJ_DISC::KIN','_SUBJ_DISC::ART','_SUBJ_DISC::CHICANO') and field='subject_discipline_confirm'",
+  "filings": 3,
+  "rows": [
+   [
+    "_SUBJ_DISC::ART",
+    "Art",
+    "subjects-s836n@bot"
+   ],
+   [
+    "_SUBJ_DISC::CHICANO",
+    "Ethnic Studies",
+    "subjects-s836n@bot"
+   ],
+   [
+    "_SUBJ_DISC::KIN",
+    "Kinesiology",
+    "subjects-s836n@bot"
+   ]
+  ],
+  "run": "50304266348"
+ },
  "after_apply": "One live SELECT (the read-back at the end of the forward file, expect filings 3) goes here with the run id; then kb/status/subject_decisions.json carries the three keys at its next build and kb/reference/subject_filings_owed.json reads settled."
 }
