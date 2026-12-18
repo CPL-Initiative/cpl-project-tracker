@@ -1,0 +1,25 @@
+{
+ "_readme": "S836n night run, 2026-12-18 (the 06:12Z firing). Sam's Connect rulings of 2026-12-16, item 2: Napa Valley College's course outlines are public as committee PDFs (711 of them, for 445 courses), while its CourseLeaf course inventory answers 401. The outline index takes a PDF-list page only from a host it knows (PDF_LIST_HOSTS, LINK_LIST_HOSTS), and www.napavalley.edu is in neither. This read prints the page's links so the host's entry can be written from what the page prints: whether the PDFs are linked from this one page or from subject pages under it, the path each PDF sits at, and what each link's text names. One page, no outline opened (hunt-courses-napa-valley-committee-pdfs-not-indexed-s828).",
+ "college": "Napa Valley College",
+ "questions": {
+  "index": "Does the Course Outlines of Record page link each outline PDF itself or a page per subject, at what path, and does a link's text or its file name carry the course code?"
+ },
+ "keywords": [
+  "Course Outline",
+  "\\.pdf",
+  "Subject|Discipline|Department",
+  "Last updated|Updated|Effective|Approved"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record/index.html",
+   "links": "\\.pdf|course-outlines-of-record/|outline|/cor/",
+   "links_cap": 900,
+   "expand": true,
+   "network": true
+  }
+ ]
+}

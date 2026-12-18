@@ -1,8 +1,8 @@
-run=2026-12-10T10:15Z S788n San Jose City College: the public curriQunet search, Active rows, and the outline report each row names (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
+run=2026-12-17T06:30Z S828 Victor Valley College: the public curriQunet search, Active rows, and the outline report each row names (Sam's Connect rulings of Dec 16, item 2; hunt outline_source|Victor Valley College)
 discover=
-index=https://sjcc.curriqunet.com/
+index=https://victorvalley.curriqunet.com/
 pdflist=
-slugs=san_jose_city
+slugs=victor_valley
 report=
 status=
 client=

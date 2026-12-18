@@ -324,6 +324,38 @@ check("9 outline_links keeps the outline addresses under the page's path, once e
 check("9 outline_links takes the discover URL with or without its trailing slash",
       idx.outline_links(cl_links, cl.rstrip("/")) == got9)
 
+# 10 Napa Valley College (S836n; college page read 50241451455, the links as the page printed them): one page links
+# every outline PDF, the code is the link's text, and a lettered course prints its letter after a space.
+NV = "https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record/"
+nv_links = [
+    {"text": "Skip to main content", "href": NV + "index.html#main"},
+    {"text": "ACCT 120 Introduction to Accounting", "href": NV + "courses/acct/ACCT-120_%20Introduction%20to%20Accounting.pdf"},
+    {"text": "DANS 128 A Salsa and Latin Social Dance I",
+     "href": NV + "courses/dans/DANS-128A_%20Salsa%20and%20Latin%20Social%20Dance%20I%20-%20Accessible.pdf"},
+    {"text": "DANS 128 B Salsa and Latin Social Dance II",
+     "href": NV + "courses/dans/DANS-128B_%20Salsa%20and%20Latin%20Social%20Dance%20II%20-%20Accessible.pdf"},
+    {"text": "DANS 136 Jazz Dance I", "href": NV + "courses/dans/DANS-136_%20Jazz%20Dance%20I%20-%20Accessible.pdf"},
+    {"text": "KINE 151 C Olympic Weight Training", "href": NV + "courses/kine/KINE%20151C%20COR%20FA20.pdf"},
+    {"text": "ENGL C1000 College Composition & Research", "href": NV + "courses/engl/ENGL-C1000_%20College%20Composition.pdf"},
+    {"text": "ENGL 95 Composition Support", "href": NV + "courses/engl/ENGL%2095%20COR%20FA25.pdf"},
+    {"text": "Curriculum Handbook", "href": NV + "handbook.pdf"},
+    {"text": "ACCT 120 Introduction to Accounting", "href": "https://example.org/courses/acct/ACCT-120.pdf"},
+]
+nv_index, nv_no_code = idx.link_list_index([{"url": NV + "index.html", "links": nv_links}], NV + "index.html")
+check("10 Napa Valley's one page gives a code per outline PDF under courses/<subj>/, and nothing else on the page",
+      sorted(nv_index) == ["ACCT 120", "DANS 128A", "DANS 128B", "DANS 136", "ENGL 95", "ENGL C1000", "KINE 151C"]
+      and not nv_no_code, (sorted(nv_index), nv_no_code))
+check("10 a lettered course keeps its own outline: DANS 128 B is not folded under DANS 128 A as also",
+      not any(v[0].get("also") for v in nv_index.values())
+      and nv_index["DANS 128B"][0]["reports"][0].endswith("DANS-128B_%20Salsa%20and%20Latin%20Social%20Dance%20II%20-%20Accessible.pdf"))
+check("10 the letter comes from the file name, never the title's first word",
+      idx.lettered_link_code("HIST 120 A History of California", NV + "courses/hist/HIST-120_%20A%20History.pdf") == "HIST 120"
+      and idx.lettered_link_code("HIST 120 A History of California", NV + "courses/hist/HIST-120A_%20History.pdf") == "HIST 120A"
+      and idx.lettered_link_code("KINE 151 C Olympic Weight Training", NV + "courses/kine/KINE%20151C%20COR%20FA20.pdf") == "KINE 151C")
+check("10 the letter rule is Napa Valley's alone: every other link-list host reads the link's text as before",
+      [h for h, sp in idx.LINK_LIST_HOSTS.items() if sp.get("letter_from_file")] == ["www.napavalley.edu"]
+      and idx.LINK_LIST_HOSTS["www.napavalley.edu"]["folder"] == "napa_valley")
+
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:
     print(("  ok   " if ok else "  FAIL ") + name + ("" if ok or not why else " — " + str(why)))
