@@ -2078,6 +2078,12 @@ jobs:
       - name: Common CR recommended units and common subject guard (D5, D6)
         if: matrix.shard == 3
         run: python3 tests/cr_units_subjects_test.py
+      # Sam's final rules (2026-12-18): one title form "Title (C-ID AJ 160) (3 units)", primary and secondary subjects
+      # from each confirmed row, the split line's four HIST exams, confirmed local codes over phrase families, and a
+      # live read of cr_reference_decisions that fails loudly instead of building an empty worklist.
+      - name: Common CR Reference final rules guard (titles, subjects, split, live read)
+        if: matrix.shard == 3
+        run: python3 tests/cr_reference_rules_test.py
       # D9 (Sam, 2026-12-16, "d9 yes"): the Review sheet's 837 groups accepted as recommended, ACE's text kept.
       - name: Common CRs Review sheet accepted (D9 counts, one group per wording, lookup)
         if: matrix.shard == 3

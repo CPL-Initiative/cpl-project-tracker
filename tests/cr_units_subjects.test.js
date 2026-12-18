@@ -32,8 +32,29 @@ const WORKLIST = { _stats: { distinct_strings: 4, total_rows: 120 }, groups: [
     rung_why: "", acts_automatically: false, screens_objecting: [], units_differ: false, wordings: 1, rows: 10, credentials: 1, colleges: 1,
     courses: [], subjects: ["ELEC"], recommended_units: "3 units", units_differ_share: 0,
     recommended_subject: { subject: "", confidence: 0, flag: "", candidates: [] },
-    members: [member("3 hours in Elective Course Credits", 10, 3, 3)] }
+    members: [member("3 hours in Elective Course Credits", 10, 3, 3)] },
+  // Sam, 2026-12-18: a confirmed row names primary and secondary subjects, and the build carries its name in the one
+  // title form beside the text it read (decision_canonical).
+  { key: "sheet metal welding i", canonical: "Sheet Metal Welding I (3.5 units)", canonical_source: "curator", rung: 5,
+    rung_why: "", acts_automatically: false, screens_objecting: [], units_differ: false, wordings: 1, rows: 4, credentials: 1,
+    colleges: 2, courses: [], subjects: ["CNST", "WELD"], recommended_units: "3.5 units", units_differ_share: 0,
+    decision: "confirmed", decision_canonical: "3.5 hours in Sheet Metal Welding I", primary_subject: "WELD",
+    secondary_subjects: ["CNST", "MACH"],
+    recommended_subject: { subject: "WELD", confidence: 100, flag: "", source: "curator", candidates: [{ subject: "WELD", rows: 4, share: 1 }] },
+    members: [member("3.5 hours in Sheet Metal Welding I", 4, 3.5, 3.5)] },
+  { key: "water treatment i", canonical: "Water Treatment I (3 units)", canonical_source: "curator", rung: 5,
+    rung_why: "", acts_automatically: false, screens_objecting: [], units_differ: false, wordings: 1, rows: 2, credentials: 1,
+    colleges: 1, courses: [], subjects: ["WWTR"], recommended_units: "3 units", units_differ_share: 0,
+    decision: "confirmed", decision_canonical: "3 hours in Water Treatment I", primary_subject: "ENVS", secondary_subjects: [],
+    recommended_subject: { subject: "ENVS", confidence: 100, flag: "", source: "curator", candidates: [] },
+    members: [member("3 hours in Water Treatment I", 2, 3, 3)] }
 ] };
+// The live rows: the welding name is the very text the build read; Water Treatment I was renamed on the tab since.
+const DECISIONS = [
+  { group_key: "sheet metal welding i", decision: "confirmed", canonical: "3.5 hours in Sheet Metal Welding I",
+    members: ["3.5 hours in Sheet Metal Welding I"], excluded: [], note: "" },
+  { group_key: "water treatment i", decision: "confirmed", canonical: "Water Treatment I, Renamed Today (3 units)",
+    members: ["3 hours in Water Treatment I"], excluded: [], note: "" }];
 
 function tab() {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-cr-reference" class="cpl-tab-pane"><div id="cr-reference-root"></div></div></body></html>',
@@ -44,7 +65,8 @@ function tab() {
     url = String(url);
     const ok = (o) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(o))) });
     if (url === "kb/cr_reference_worklist.json") return ok(WORKLIST);
-    if (/\/kb_curation\?select/.test(url) || /cr_reference_decisions\?select/.test(url)) return ok([]);
+    if (/cr_reference_decisions\?select/.test(url)) return ok(DECISIONS);
+    if (/\/kb_curation\?select/.test(url)) return ok([]);
     return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({}) });
   };
   w.CPL_SESSION = { ensureFresh: () => Promise.resolve({ access_token: "a.b.c", email: "sam@example.org" }) };
@@ -73,6 +95,14 @@ function rows(d) { return Array.from(d.querySelectorAll(".crl-table tbody tr:not
   check("(4) a recommended subject reads alone", cell(/Community Relations/, cs) === "CRIM" && cell(/Community Relations/, ru) === "3 units");
   check("(5) a group with no subject signal reads blank, never its local subject", ["", "—"].indexOf(cell(/Elective Course Credits/, cs)) >= 0,
     cell(/Elective Course Credits/, cs));
+
+  check("(6) a curator's secondary subjects read beside the primary",
+    cell(/Sheet Metal Welding I/, cs) === "WELD (secondary: CNST, MACH)", cell(/Sheet Metal Welding I/, cs));
+  const rf = col("Reference");
+  check("(7) a decision the build read shows in the one title form, never its hour-led text",
+    cell(/Sheet Metal Welding I/, rf) === "Sheet Metal Welding I (3.5 units)", cell(/Sheet Metal Welding I/, rf));
+  check("(8) a decision renamed since the build shows as saved",
+    cell(/Water Treatment I/, rf) === "Water Treatment I, Renamed Today (3 units)", cell(/Water Treatment I/, rf));
 
   let failed = 0;
   results.forEach(([n, ok, why]) => { if (!ok) failed++; console.log((ok ? "  ok  " : "  FAIL ") + n + (ok || why == null ? "" : "  — " + why)); });

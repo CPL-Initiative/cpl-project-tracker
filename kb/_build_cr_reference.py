@@ -65,16 +65,45 @@ string). None of them chains through pairwise similarity. Rung 5 — the only
 similarity signal — never groups at all; it is emitted as a suggestion hanging
 off a group for a curator to accept or ignore.
 
-Run from repo root:  python3 kb/_build_cr_reference.py
+THE CURATORS' DECISIONS ARE READ LIVE (Sam, 2026-12-18)
+-------------------------------------------------------
+Sam cleared the whole review queue in `public.cr_reference_decisions` (1,931
+confirmed rows and one split). Each build reads that table live, Range-paginated
+(Rule 10 b), and applies his final rules (cpl_memory
+`r-common-cr-reference-final-rules-sam-2026-12-18`):
+
+  1. One title form: "Community and the Justice System (C-ID AJ 160) (3 units)".
+     An hour lead ("3 hours in") moves to the end as units, 1:1, the way
+     unit_range_name() words it; a C-ID sits in parentheses after the title and
+     before the units; a literal "NULL" C-ID is no C-ID.
+  2. The same learning under several local departments is one CR with a
+     primary and secondary (cross-listed) subjects, as each confirmed row's
+     note records them. Different learning stays separate CRs. The split row
+     names the confirmed rows that replace it (four HIST exams).
+  3. A group whose local subject codes the confirmed decisions map 100% to one
+     common subject takes that subject, over the phrase families.
+
+No decision is baked into this file or the repo. A failed or empty read stops
+the build with an error and writes nothing, so a daily run never publishes a
+worklist that silently dropped the curators' work. For a local run, pass a
+snapshot taken through the Supabase MCP tool (never committed):
+
+    python3 kb/_build_cr_reference.py --decisions /path/to/snapshot.json
+
+Run from repo root:  python3 kb/_build_cr_reference.py   (SUPABASE_SERVICE_KEY set)
 Reads:  kb/peer_articulations_payload.json   (built by _build_peer_articulations.py)
         kb/credential_recs.json              (built by _build_credential_recs.py)
+        public.cr_reference_decisions        (live, or --decisions SNAPSHOT)
 Writes: kb/cr_reference_worklist.json
 """
 import json
 import os
 import re
 import sys
+import time
 import collections
+import urllib.parse
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PEERS = os.path.join(ROOT, "kb", "peer_articulations_payload.json")
@@ -323,6 +352,224 @@ def chosen_name(name, matched_title):
     return re.sub(r"\s*&\s*", " and ", name).strip()
 
 
+# ── Sam's final rules (2026-12-18): the title form, a NULL C-ID ─────────────
+# "Community and the Justice System (C-ID AJ 160) (3 units)": the title, any
+# C-ID in parentheses after it, then the units in parentheses at the end. An
+# hour lead moves to the end 1:1, the way unit_range_label() words a figure:
+# "(1 unit)", "(3 units)", "(1.5 units)", "(noncredit)". A "NULL" C-ID, which
+# the source data carries as a literal string, is no C-ID.
+def no_null(x):
+    """The id, or None for a blank or a literal "NULL"."""
+    x = (x or "").strip()
+    return None if not x or x.upper() == "NULL" else x
+
+
+# An official id as this data writes it: "AJ 160", "FIRE 120 X", "BIOT 101 B X",
+# "AG-AB 108", "ENGL C1000". Never "CSU GE E" (no number), which is a wording.
+OFFICIAL_ID = r"[A-Z]{2,5}(?:-[A-Z]{2,3})? C?\d{2,4}[A-Z]{0,2}(?: [A-Z0-9]{1,4})*"
+DASH_NAME_RE = re.compile(rf"^(?P<id>{OFFICIAL_ID}|NULL)\s+[—–-]\s+(?P<title>.+)$")
+UNITS_TAIL_RE = re.compile(r"\((?:noncredit|\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)? units?(?: or noncredit)?)\)\s*$")
+CID_PAREN_RE = re.compile(r"\s*\((?:C-ID|CCN)\s+NULL\)", re.I)
+
+
+def id_system(official_id):
+    """"CCN" for an AB 1111 Common Course Number, else "C-ID"."""
+    return "CCN" if (official_id or "").strip().upper() in CCN_TITLES else "C-ID"
+
+
+def official_name(title, official_id, system=None):
+    """"Title (C-ID AJ 160)": the title, then its id in parentheses."""
+    oid = no_null(official_id)
+    if not oid:
+        return title
+    return "%s (%s %s)" % (title.strip(), system or id_system(oid), oid)
+
+
+def format_title(name, members=()):
+    """One reference name in Sam's form (2026-12-18). `members` are the wordings
+    the name covers ({units_lo, units_hi} each); their range supplies the units
+    when the name states none of its own. Idempotent: a name already in the form
+    comes back unchanged."""
+    s = CID_PAREN_RE.sub("", (name or "").strip())
+    if not s:
+        return s
+    lo, hi, _, topic = parse_rec(s)
+    if lo is not None:
+        # "3 hours in 2D Design": the wording's own figure, unless the members
+        # join a wider range (units never split an identity).
+        units = unit_range_label(members) if members else None
+        units = units or unit_range_label([{"units_lo": lo, "units_hi": hi}])
+        s = topic
+    else:
+        units = None
+    m = DASH_NAME_RE.match(s)
+    if m:
+        s = official_name(m.group("title"), m.group("id"))
+    if UNITS_TAIL_RE.search(s):
+        return s
+    units = units or (unit_range_label(members) if members else None)
+    return "%s (%s)" % (s, units) if units else s
+
+
+def wording_units(rec):
+    """{units_lo, units_hi} of one wording, for format_title()'s members."""
+    lo, hi, _, _ = parse_rec(rec)
+    return {"units_lo": lo, "units_hi": hi}
+
+
+# ── The decisions, live (Sam, 2026-12-18) ─────────────────────────────────
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
+DECISIONS_TABLE = "cr_reference_decisions"
+DECISION_COLUMNS = "group_key,decision,canonical,members,excluded,note,updated_at"
+PAGE = 1000
+
+
+class DecisionsReadFailed(RuntimeError):
+    """The live read of cr_reference_decisions failed or came back empty. The
+    build stops: a worklist without the curators' decisions is never written."""
+
+
+def fetch_decisions_live(url=None, key=None, page=PAGE, opener=None):
+    """Every row of cr_reference_decisions, Range-paginated (Rule 10 b), with
+    two retries on a transient failure. Raises DecisionsReadFailed on a missing
+    key, a failed page, a non-list answer or an empty table: the queue was
+    cleared to 1,932 rows, so zero rows is a read RLS filtered, not a truth."""
+    url = (url or SUPABASE_URL).rstrip("/")
+    key = key if key is not None else os.environ.get("SUPABASE_SERVICE_KEY")
+    opener = opener or urllib.request.urlopen
+    if not key:
+        raise DecisionsReadFailed("SUPABASE_SERVICE_KEY is not set, so cr_reference_decisions cannot be read "
+                                  "(pass --decisions SNAPSHOT for a local run)")
+    out, start = [], 0
+    while True:
+        qs = urllib.parse.urlencode({"select": DECISION_COLUMNS, "order": "group_key"})
+        req = urllib.request.Request("%s/rest/v1/%s?%s" % (url, DECISIONS_TABLE, qs), headers={
+            "apikey": key, "Authorization": "Bearer " + key, "Accept": "application/json",
+            "Range-Unit": "items", "Range": "%d-%d" % (start, start + page - 1)})
+        for attempt in range(3):
+            try:
+                with opener(req, timeout=30) as r:
+                    rows = json.load(r)
+                break
+            except Exception as e:  # noqa: BLE001 — any failure is a failed read
+                if attempt == 2:
+                    raise DecisionsReadFailed("reading %s rows %d+ failed: %s" % (DECISIONS_TABLE, start, e)) from e
+                time.sleep(2 * (attempt + 1))
+        if not isinstance(rows, list):
+            raise DecisionsReadFailed("%s answered %r, not a list of rows" % (DECISIONS_TABLE, str(rows)[:200]))
+        out.extend(rows)
+        if len(rows) < page:
+            break
+        start += page
+    if not out:
+        raise DecisionsReadFailed("%s read returned 0 rows; refusing to build a worklist without the decisions"
+                                  % DECISIONS_TABLE)
+    return out
+
+
+def load_decisions(snapshot=None, **live):
+    """The decision rows: from a local snapshot ({"rows": [...]} or a list),
+    else live. Raises DecisionsReadFailed, never returns an empty list."""
+    if snapshot:
+        try:
+            with open(snapshot, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError) as e:
+            raise DecisionsReadFailed("cannot read the decisions snapshot %s: %s" % (snapshot, e)) from e
+        rows = d.get("rows") if isinstance(d, dict) else d
+        if not rows:
+            raise DecisionsReadFailed("the decisions snapshot %s holds no rows" % snapshot)
+        return rows
+    return fetch_decisions_live(**live)
+
+
+# ── Primary and secondary subjects, as each confirmed row's note records them
+# The notes are written by people and COBIx across three months, so the forms
+# vary; each is matched here and nowhere else. The latest " | " segment that
+# names a subject wins, since a later ruling is appended after an earlier one.
+# A labeled form ("Primary subject:", "Subject:", "subject confidence (",
+# "secondary", "cross-listed") is taken as written, since a person named it
+# (Human Services Seminar is HUMS). An unlabeled form, "(ARTH, 89%",
+# "— BIOL" or "confirmed AUTO", counts only when the code is a common subject the repo knows
+# (`known`), so a stray capitalized word never reads as a subject.
+_S4 = r"([A-Z]{4})"
+_LIST = r"([A-Z]{4}(?:\s*(?:,|/|&|\band\b)\s*[A-Z]{4})*)"
+NOTE_PRIMARY = re.compile(r"(?i:primary)(?:\s+(?i:subject))?\s*:?\s*" + _S4
+                          + r"(?:[^|]*?(?i:secondary)(?:\s+(?i:subjects?))?\s*:?\s*" + _LIST + ")?")
+NOTE_CROSS = re.compile(r"(?i:cross-listed)\s+" + _LIST)
+NOTE_SINGLE = [   # (pattern, labeled)
+    (re.compile(r"\b(?i:subject):\s*" + _S4 + r"\b"), True),
+    (re.compile(r"(?i:subject confidence)\s*\(" + _S4 + r"\b"), True),
+    (re.compile(r"\(" + _S4 + r",?\s+\d+%"), False),
+    (re.compile(r"— " + _S4 + r"\b"), False),
+    (re.compile(r"\b(?i:confirmed)\s+" + _S4 + r"\b"), False),
+]
+
+
+def _codes(text):
+    return re.findall(r"[A-Z]{4}", text or "")
+
+
+def note_subjects(note, known=None):
+    """{"primary": SUBJ4, "secondary": [SUBJ4, ...]} as the note records it, or
+    None when it names no subject. `known` (a set) gates the unlabeled forms;
+    None takes every four-letter code."""
+    def ok(c, labeled):
+        return labeled or known is None or c in known
+    for seg in reversed(re.split(r"\s+\|\s+", note or "")):
+        primary, secondary = None, []
+        for m in NOTE_PRIMARY.finditer(seg):
+            primary, secondary = m.group(1), _codes(m.group(2))
+        if not primary:
+            for rx, labeled in NOTE_SINGLE:
+                hits = [m.group(1) for m in rx.finditer(seg) if ok(m.group(1), labeled)]
+                if hits:
+                    primary = hits[-1]
+                    break
+        if not primary:
+            continue
+        for m in NOTE_CROSS.finditer(seg):
+            secondary += _codes(m.group(1))
+        secondary = [c for c in dict.fromkeys(secondary) if c != primary]
+        return {"primary": primary, "secondary": secondary}
+    return None
+
+
+def split_replacements(split_row, rows):
+    """The confirmed rows that replace a split row: each one's note says "Split
+    from" a wording the split row names (its members or its excluded). Sorted
+    by key, so the build is deterministic."""
+    named = [w for w in (split_row.get("members") or []) + (split_row.get("excluded") or []) if w]
+    out = []
+    for r in rows:
+        note = r.get("note") or ""
+        if r.get("decision") == "confirmed" and re.search(r"(?i)split from", note) \
+                and any(w.lower() in note.lower() for w in named):
+            out.append(r["group_key"])
+    return sorted(out)
+
+
+def confirmed_code_map(decided_primary, group_codes):
+    """{local subject code: common subject} for every local code the confirmed
+    decisions map 100% to one subject. `decided_primary` is {group key: primary
+    subject}; `group_codes` is {group key: the group's local codes}."""
+    seen = collections.defaultdict(set)
+    for k, s in decided_primary.items():
+        for c in group_codes.get(k) or ():
+            seen[c].add(s)
+    return {c: next(iter(v)) for c, v in seen.items() if len(v) == 1}
+
+
+def codes_subject(codes, code_map):
+    """The one common subject every one of a group's local codes is confirmed
+    to, or None (no codes, an unmapped code, or codes mapped to two)."""
+    codes = [c for c in codes if c]
+    if not codes or any(c not in code_map for c in codes):
+        return None
+    subs = {code_map[c] for c in codes}
+    return subs.pop() if len(subs) == 1 else None
+
+
 # ── The recommended units (D5, Sam, 2026-12-16: "d5 yes") ──────────────────
 # A group recommends its range when at least half of its articulations state a
 # figure other than the modal one, and the modal figure alone otherwise. A
@@ -479,7 +726,7 @@ def topic_families(keys):
     return fam
 
 
-def recommended_subject(signals, family_signals, unresolved=0):
+def recommended_subject(signals, family_signals, unresolved=0, confirmed_subject=None):
     """The group's recommended common subject.
 
     `signals` are the group's own SUBJ4 rows, `family_signals` those of every
@@ -492,11 +739,21 @@ def recommended_subject(signals, family_signals, unresolved=0):
     A subject occurs under a topic at ODD_MIN_ROWS rows and ODD_MIN_SHARE of
     the topic's rows: one stray articulation (AVIA beside AUTO's 118 on Engine
     Performance) lowers the confidence and stays a candidate, but does not
-    blank the subject."""
+    blank the subject.
+
+    `confirmed_subject` (Sam, 2026-12-18, rule 3): when the confirmed decisions
+    map every one of the group's local subject codes 100% to one common subject
+    (AUT and AUTO to AUTO), that subject stands at 100 over the phrase family.
+    "electrical systems" otherwise joins Auto Electrical Systems 1 to the AVIA
+    and INDT rows that share the words, and drags it to "check" at 65."""
     def ranked(c):
         tot = sum(c.values()) or 1
         return [{"subject": s, "rows": n, "share": round(n / tot, 3)}
                 for s, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
+    if confirmed_subject:
+        own = ranked(signals) if signals else [{"subject": confirmed_subject, "rows": 0, "share": 1.0}]
+        return {"subject": confirmed_subject, "confidence": 100, "flag": "", "candidates": own,
+                "source": "local_codes_confirmed"}
     if not signals:
         return {"subject": "", "confidence": 0, "flag": "", "candidates": []}
     fam = collections.Counter(family_signals)
@@ -522,7 +779,10 @@ def load(path, label):
         return json.load(fh)
 
 
-def build():
+def build(decisions=None):
+    """(groups, stats). `decisions` are the cr_reference_decisions rows
+    (load_decisions()); None builds the rule-only worklist, which main() never
+    writes."""
     global CID_TITLES, CCN_TITLES
     CID_TITLES, CCN_TITLES = load_official()
     peers = load(PEERS, "peer articulations payload")["peer_articulations"]
@@ -538,7 +798,7 @@ def build():
               "groups_subject_recommended", "groups_subject_no_signal", "subject_rows_unresolved"):
         stats[k] = 0
     cid_subjects, canon_subj4 = load_subject_tables()
-    signals = {}
+    signals, local_codes = {}, {}
 
     # ── The published statewide lines: rung 1, the authority ───────────────
     # These are MAP's own curated recommendations, already public on the Fact
@@ -558,11 +818,11 @@ def build():
             k = topic_key(topic)
             if not k:
                 continue
-            e = published.setdefault(k, {"credit": credit, "cid": r.get("cid"),
+            e = published.setdefault(k, {"credit": credit, "cid": no_null(r.get("cid")),
                                          "credentials": [], "lines": 0})
             e["lines"] += 1
-            if r.get("cid") and not e["cid"]:
-                e["cid"] = r.get("cid")
+            if no_null(r.get("cid")) and not e["cid"]:
+                e["cid"] = no_null(r.get("cid"))
             if c["unified_title"] not in e["credentials"]:
                 e["credentials"].append(c["unified_title"])
             published_exact[credit] = k
@@ -578,6 +838,10 @@ def build():
     # lines, reads non-cartesian, and Physical Training still merges into Intro
     # to Administration of Justice. Do not reintroduce it.
     cred_courses = collections.defaultdict(set)
+    # A literal "NULL" course id is no course (Sam, 2026-12-18): four groups
+    # read "C-ID NULL" before it was dropped here.
+    for r in peers:
+        r["course_id"] = no_null(r.get("course_id"))
     for r in peers:
         if r.get("course_id"):
             cred_courses[r["unified_title"]].add(r["course_id"])
@@ -743,7 +1007,7 @@ def build():
             official_applied = False
         elif official_title:
             official_applied = True
-            canonical = official_id + " — " + official_title
+            canonical = official_name(official_title, official_id, official_system)
             canonical_source = official_system
         elif official_system == "M-ID":
             official_applied = True
@@ -779,6 +1043,11 @@ def build():
             # group's, and 0 is the one figure that names noncredit.
             canonical = unit_range_name(canonical, members)
             stats["groups_named_noncredit"] += 1
+        # Every name in Sam's one form (2026-12-18): "3 hours in X" reads
+        # "X (3 units)", and an official title states its units too,
+        # "Community and the Justice System (C-ID AJ 160) (3 units)". That
+        # supersedes card 13's "an applied official title keeps its name".
+        canonical = format_title(canonical, members)
 
         # COLLAPSE VALUE — the ranking rule. (wordings − 1) × colleges touched.
         # The −1 is the real gain: collapsing N wordings removes N−1 of them.
@@ -834,8 +1103,63 @@ def build():
             } for m in members],
             "sample_credentials": sorted(creds_all)[:8],
         })
+        local_codes[id(groups[-1])] = sorted(subs_all)
         signals[id(groups[-1])] = subject_signals(
             sum((m["course_rows"] for m in members), collections.Counter()), cid_subjects, live_subj4)
+
+    # ── The curators' decisions (Sam, 2026-12-18) ──────────────────────────
+    # A confirmed row names its group (in the one title form) and records its
+    # primary and secondary subjects; a split row names the confirmed rows that
+    # replace it. The group's own wordings and local `subjects` never change
+    # here: the tab moves wordings between groups from the same live rows.
+    known = canon_subj4 | live_subj4
+    rows = [r for r in (decisions or []) if r.get("group_key")]
+    dec = {r["group_key"]: r for r in sorted(rows, key=lambda r: str(r.get("updated_at") or ""))}
+    stats["decision_rows"] = len(dec)
+    stats["decisions_confirmed"] = sum(1 for r in dec.values() if r.get("decision") == "confirmed")
+    stats["decisions_split"] = sum(1 for r in dec.values() if r.get("decision") == "split")
+    for k in ("groups_decided", "groups_named_by_curator", "groups_decision_only", "groups_with_secondary_subjects",
+              "groups_subject_by_decision", "groups_subject_by_confirmed_codes"):
+        stats[k] = 0
+    noted = {k: note_subjects(r.get("note"), known) for k, r in dec.items() if r.get("decision") == "confirmed"}
+    noted = {k: v for k, v in noted.items() if v}
+    by_key = {g["key"]: g for g in groups if g["key"]}
+
+    def decided_members(r):
+        ex = set(r.get("excluded") or [])
+        return [w for w in (r.get("members") or []) if w and w not in ex]
+
+    # A confirmed row whose key no MAP wording reaches yet (the four HIST
+    # exams that replace the split GE line) is a reference of its own.
+    replaced = {k: r for k, r in dec.items() if r.get("decision") == "split"}
+    replaces = {rk: k for k, r in replaced.items() for rk in split_replacements(r, rows)}
+    for k, r in sorted(dec.items()):
+        if r.get("decision") != "confirmed" or k in by_key:
+            continue
+        recs = decided_members(r)
+        mem = [{"rec": w, "topic": parse_rec(w)[3], "rows": 0, "screens": screen_profile(parse_rec(w)[3]),
+                "units_lo": parse_rec(w)[0], "units_hi": parse_rec(w)[1], "unit_word": parse_rec(w)[2],
+                "credentials": [], "credentials_n": 0, "colleges_n": 0, "courses": []} for w in recs]
+        g = {"key": k, "canonical": r.get("canonical") or "", "canonical_source": "curator",
+             "official_id": None, "official_title": None, "official_system": None, "title_divergent": False,
+             "official_applied": False, "modal_wording": recs[0] if recs else "", "cid": None, "rung": 5,
+             "rung_why": ("A curator's confirmed reference that no MAP wording reaches yet"
+                          + (", one of the references that replace " + repr(replaces[k]) if k in replaces else "")),
+             "acts_automatically": False, "screens_objecting": [],
+             "units_differ": len({(m["units_lo"], m["units_hi"]) for m in mem if m["units_lo"] is not None}) > 1,
+             "recommended_units": recommended_units(mem), "units_differ_share": units_differ_share(mem),
+             "wordings": len(mem), "rows": 0, "credentials": 0, "colleges": 0, "courses": [], "subjects": [],
+             "collapse_value": 0, "members": mem, "sample_credentials": []}
+        groups.append(g)
+        by_key[k] = g
+        signals[id(g)] = (collections.Counter(), 0)
+        local_codes[id(g)] = []
+        stats["groups_decision_only"] += 1
+
+    # Rule 3: a local code every confirmed decision maps to one subject.
+    code_map = confirmed_code_map({k: v["primary"] for k, v in noted.items()},
+                                  {g["key"]: local_codes[id(g)] for g in groups if g["key"]})
+    stats["local_codes_confirmed"] = len(code_map)
 
     # The recommended common subject (D6) reads every group sharing a topic,
     # so it is set once all groups exist.
@@ -846,8 +1170,39 @@ def build():
         fam = collections.Counter()
         for k in families.get(g["key"], ()):
             fam += sig_by_key[k]
-        g["recommended_subject"] = recommended_subject(sig, fam, unresolved)
-        rs = g["recommended_subject"]
+        d = dec.get(g["key"]) if g["key"] else None
+        ns = noted.get(g["key"]) if g["key"] else None
+        g["decision"] = (d or {}).get("decision") or None
+        g["primary_subject"] = ns["primary"] if ns else ""
+        g["secondary_subjects"] = ns["secondary"] if ns else []
+        if d:
+            stats["groups_decided"] += 1
+        if d and d.get("decision") == "confirmed":
+            recs = decided_members(d)
+            g["decision_canonical"] = d.get("canonical") or ""
+            g["decision_members"] = recs
+            if d.get("canonical") and g["canonical_source"] != "curator":
+                g["builder_canonical"] = g["canonical"]
+            if d.get("canonical"):
+                g["canonical"] = format_title(d["canonical"], [wording_units(w) for w in recs] or g["members"])
+                g["canonical_source"] = "curator"
+                stats["groups_named_by_curator"] += 1
+        if d and d.get("decision") == "split":
+            g["split_into"] = sorted(rk for rk, sk in replaces.items() if sk == g["key"])
+        if g["key"] in replaces:
+            g["replaces"] = replaces[g["key"]]
+        if ns:
+            rs = recommended_subject(sig, fam, unresolved, confirmed_subject=ns["primary"])
+            rs["source"] = "curator"
+            stats["groups_subject_by_decision"] += 1
+            if ns["secondary"]:
+                stats["groups_with_secondary_subjects"] += 1
+        else:
+            by_codes = codes_subject(local_codes[id(g)], code_map)
+            rs = recommended_subject(sig, fam, unresolved, confirmed_subject=by_codes)
+            if by_codes:
+                stats["groups_subject_by_confirmed_codes"] += 1
+        g["recommended_subject"] = rs
         if rs["flag"] == "check":
             stats["groups_subject_check"] += 1
         elif rs["subject"]:
@@ -882,8 +1237,21 @@ def build():
     return groups, dict(stats)
 
 
-def main():
-    groups, stats = build()
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="Build kb/cr_reference_worklist.json")
+    ap.add_argument("--decisions", default=os.environ.get("CR_DECISIONS_SNAPSHOT"),
+                    help="a local snapshot of cr_reference_decisions ({rows: [...]}) in place of the live read")
+    args = ap.parse_args(argv)
+    try:
+        decisions = load_decisions(args.decisions)
+    except DecisionsReadFailed as e:
+        # Loud, and nothing written: yesterday's worklist stays, never one
+        # that silently lost the curators' decisions.
+        print("::error title=Common CR Reference::%s" % e, file=sys.stderr)
+        sys.exit("✗ cr_reference_decisions could not be read: %s\n  %s was not written" % (e, OUT))
+    print("decisions: %d rows from %s" % (len(decisions), args.decisions or "the live table"))
+    groups, stats = build(decisions)
     payload = {
         "_generated_by": "kb/_build_cr_reference.py",
         "_scope": "global",   # Sam, 2026-08-13 — global vocabulary + split affordance
