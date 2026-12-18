@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 334,
+    "rows": 337,
     "frees": 29471,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 29471,
       "credentials": 884,
-      "other": 6313,
+      "other": 6357,
       "programs": 2509
     },
     "kinds": {
@@ -51,8 +51,8 @@
         "frees": 8099
       },
       "failed_read": {
-        "rows": 2,
-        "frees": 362
+        "rows": 3,
+        "frees": 404
       },
       "outline_verdict": {
         "rows": 1,
@@ -75,8 +75,8 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 5,
-        "frees": 314
+        "rows": 7,
+        "frees": 316
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -3586,6 +3586,34 @@
       "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
       "pillar": "Build",
       "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
+      "kind": "failed_read",
+      "college": "Statewide",
+      "source": "Supabase edge_logs and postgres_logs, the 24 hours before 10:24Z on 2026-12-18; kb/_commons_data_live.py (the loaded_at day windows); the Programs List's reads in program_requirements.js",
+      "reason": "PostgREST answered HTTP 500 to 42 anon reads of program_requirement_records in 24 hours, and to 4 of coci_college_programs, in three bursts. postgres_logs show 'canceling statement due to statement timeout' beside the 07:03Z burst; the anon role's statement timeout is 3 seconds. The same cause failed the MID outcomes compare for four days (#4734, fixed by #5063: page by id, count once). Nobody has measured which of these reads run long on their own and which only time out beside a load.",
+      "examples": [
+        "07:03Z Dec 18: eight reads at once, one per loaded_at day from Nov 13 to Nov 20 (kb/_commons_data_live.py), eight statement timeouts at 07:03:15Z",
+        "The 00:00Z hour of Dec 18: the Programs List's own reads failed twice each (the checked list, the list ordered by college and control_number, the newest build) and nine of its keyset pages once each",
+        "11:16Z Dec 17: program_requirement_records and coci_college_programs, the minute the nightly click-through opened the Programs List"
+      ],
+      "found_on": "2026-12-18",
+      "recheck_on": "2026-12-19",
+      "owner": "COBI (Programs)",
+      "leaves_when": "A 24-hour read of edge_logs shows no HTTP 500 on program_requirement_records or coci_college_programs, or each remaining one is explained on this row.",
+      "frees": {
+        "n": 42,
+        "what": "anon reads of program records that failed with HTTP 500 in 24 hours"
+      },
+      "actions": [
+        "Run EXPLAIN ANALYZE on each failing read's query as the examples spell it",
+        "Give kb/_commons_data_live.py's day windows one request at a time, or a retry, if they time out only together"
+      ],
+      "pillar": "Collect",
+      "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
+      "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n"
     },
     {
       "id": "hunt-programs-s796n-lookup-found-unfiled-by-rule",
@@ -9447,6 +9475,61 @@
       "pillar": "Connect",
       "what_is_unreachable": "Which college owns CCC000572195",
       "key": "coci_cn_collision|hunt-skyview-coci-collision-ccc000572195"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n",
+      "kind": "count_fix",
+      "college": "Statewide",
+      "source": "commons_front.js, cards_missing_membership (the Courses and M-IDs card); scripts/commons_clickthrough.json, #coci-lookup/list/nomid; click-through run 50276165585",
+      "reason": "The card's figure counts common courses missing from the published list of which local courses belong to each shared course. Its link opens the Courses List's Needs an M-ID filter, which counts local courses with no M-ID, C-ID or CCN. Sam's rule of 2026-11-05 is that a figure card opens what it counts, and a figure with no one place stays plain. The click-through rule now records the difference in words (#5064).",
+      "examples": [
+        "Run 50276165585: the card says 4,044 cards; the List's Needs an M-ID word says 1,881"
+      ],
+      "found_on": "2026-12-18",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (Courses)",
+      "leaves_when": "The 4,044 figure links a view that lists those cards, or stays plain.",
+      "frees": {
+        "n": 1,
+        "what": "figure whose link opens a different count"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Curate",
+      "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
+      "key": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n",
+      "examples_note": "one item"
+    },
+    {
+      "area": "exhibits",
+      "id": "hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n",
+      "kind": "count_fix",
+      "college": "Statewide",
+      "source": "The Exhibits List's No Common SUBJ filter word (exhibits.js, listSubj and loadCredOverlay); click-through run 50276165585; issue #3555",
+      "reason": "The Exhibits List draws its filter words before the stored subjects arrive from kb_curation (1,849 subj_override rows live on 2026-12-18). A person who opens the No Common SUBJ filter reads 1,556 for two to three seconds, then 20. The nightly click-through read the first figure and failed on Dec 16 and Dec 17; #5064 makes the check wait. The page itself is unchanged.",
+      "examples": [
+        "Run 50276165585, #commons > #exhibits/list/nosubj: first \"No Common SUBJ (1,556)\", last \"No Common SUBJ (20)\" after 2 seconds",
+        "The same run, #commons/details > #exhibits/list/nosubj: 1,556, then 20 after 3 seconds",
+        "Dec 17's nightly run 50039832724: the Commons says 19 and the List says 1556"
+      ],
+      "found_on": "2026-12-18",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (Exhibits)",
+      "leaves_when": "The Exhibits List shows no count on its No Common SUBJ word until the stored subjects have arrived, or says the count is still loading.",
+      "frees": {
+        "n": 1,
+        "what": "filter word that shows a count it has not finished reading"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Curate",
+      "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
+      "key": "hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n"
     },
     {
       "area": "exhibits",
