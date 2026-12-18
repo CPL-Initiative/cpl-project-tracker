@@ -1,0 +1,36 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql: three statewide subject filings Sam ruled and COBI owed (KIN under KINE Kinesiology, ART under ARTS Art, CHICANO under ETHN Ethnic Studies). 3 kb_curation INSERTs under one cohort.",
+ "migration": "kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql",
+ "rollback": "kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano_rollback.sql",
+ "source": "kb/reference/subject_filings_owed.json (Sam, 2026-12-16, 7:19 AM PT, relayed by COBIx on #4923; Sam, 2026-12-15, 4:46 PM PT, docs/reference/sam_rulings.md)",
+ "table": "public.kb_curation",
+ "field": "subject_discipline_confirm",
+ "cohort_reviewer_email": "subjects-s836n@bot",
+ "status": "written, not applied",
+ "apply": "After the PR merges and no other apply is in flight, a session writes kb/migrations/.apply on its own branch: file=kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql, name=s836n_subject_filings_kin_art_chicano. It was left out of this PR because #5071 (the loaded_at index) holds the trigger.",
+ "live_read_before": {
+  "at": "2026-12-18T12:25Z",
+  "query": "select course_id, field, value, reviewer_email from kb_curation where course_id in ('_SUBJ_DISC::KIN','_SUBJ_DISC::ART','_SUBJ_DISC::CHICANO','_SUBJ_DISC::KINE','_SUBJ_DISC::ARTS','_SUBJ_DISC::ETHN')",
+  "result": "no row for KIN, ART or CHICANO; KINE 'Kinesiology', ARTS 'Art' and ETHN 'Ethnic Studies', each a person's save of 2026-11-24"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 3 (exact: one INSERT per key)",
+ "rows": [
+  {
+   "course_id": "_SUBJ_DISC::ART",
+   "value": "Art"
+  },
+  {
+   "course_id": "_SUBJ_DISC::CHICANO",
+   "value": "Ethnic Studies"
+  },
+  {
+   "course_id": "_SUBJ_DISC::KIN",
+   "value": "Kinesiology"
+  }
+ ],
+ "rows_md5": "86f542fed1bb3c0e6d88c5934380fe74",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
+ "undo": "Apply kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano_rollback.sql through kb/migrations/.apply: it deletes the cohort's three rows (reviewer_email subjects-s836n@bot); a key a person saved since stays.",
+ "live_check": null,
+ "after_apply": "One live SELECT (the read-back at the end of the forward file, expect filings 3) goes here with the run id; then kb/status/subject_decisions.json carries the three keys at its next build and kb/reference/subject_filings_owed.json reads settled."
+}

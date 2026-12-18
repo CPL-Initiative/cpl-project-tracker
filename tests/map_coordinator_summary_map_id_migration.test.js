@@ -58,10 +58,12 @@ check("M6b: the id comes from map_colleges, a canonical name before a variant, o
   /from public\.map_colleges mc/.test(sel) && /unnest\(mc\.variants\)/.test(sel) &&
   /order by \(lower\(trim\(mc\.college_name\)\) = lower\(trim\(c\.college\)\)\) desc, mc\.college_id\s+limit 1/.test(sel));
 // The pointer may name this file once the receipt says so (S833, 2026-12-17: the apply PR sets both together);
-// before then the receipt reads NOT APPLIED and the pointer names another file.
+// before then the receipt reads NOT APPLIED and the pointer names another file. Once the receipt reads APPLIED the
+// pointer is free to move on to the next migration (S836n, 2026-12-18: #5071 moved it and this check failed, because
+// it read every pointer that names another file as "not applied yet").
 const POINTED = /coordinator_summary_map_id/.test(read("kb/migrations/.apply"));
 check("M7: the apply pointer names this file only when the receipt says it is set, and the receipt says what to read before it does",
-  (POINTED ? /^(POINTER SET|applied)/i.test(RECEIPT.apply.status) : /^NOT APPLIED/.test(RECEIPT.apply.status)) &&
+  (POINTED ? /^(POINTER SET|applied)/i.test(RECEIPT.apply.status) : /^(NOT APPLIED|APPLIED)/.test(RECEIPT.apply.status)) &&
   RECEIPT.after_selects.length >= 3 && /has_function_privilege/.test(RECEIPT.grants.live_check_before_apply) &&
   RECEIPT.writes_rows === 0);
 

@@ -359,6 +359,28 @@ check("13 a member whose title agrees with the M-ID's is a prefix, not flagged",
 check("13 the check never reads TOP", "top" not in moc.subject_outliers.__code__.co_names
       and '"top"' not in __import__("inspect").getsource(moc.subject_outliers))
 
+# 14. De Anza's committed read keeps eLumen's printed codes; the live table moved them to the records' codes by the
+# s781n rekey plan, so the committed outlines must pair under the records' codes too.
+import json as _json
+import tempfile as _tempfile
+_root = _tempfile.mkdtemp(prefix="moc_deanza_")
+os.makedirs(os.path.join(_root, "kb", "course_outcomes", "elumen_deanza"))
+_json.dump({"plan": [{"old_code": "ACCT D067.", "new_code": "ACCT 67"}, {"old_code": "ARTS D001C", "new_code": "ARTS 1C"}]},
+           open(os.path.join(_root, "kb", "course_outcomes", "elumen_deanza", "code_rekey_plan_s781n.json"), "w"))
+_rows = [{"college": "De Anza College", "course_code": "ACCT D067.", "kind": "slo"},
+         {"college": "De Anza College", "course_code": "ARTS D001C", "kind": "slo"},
+         {"college": "De Anza College", "course_code": "ZZZZ D999", "kind": "slo"}]
+_got = moc.de_anza_rekeyed(_rows, _root)
+check("14 a committed De Anza outline takes the records' code from the s781n plan",
+      [r["course_code"] for r in _got] == ["ACCT 67", "ARTS 1C", "ZZZZ D999"])
+check("14 a code the plan does not move stays as filed, and the input rows are not changed",
+      _got[2]["course_code"] == "ZZZZ D999" and _rows[0]["course_code"] == "ACCT D067.")
+check("14 without the plan the rows are left as they are",
+      moc.de_anza_rekeyed(_rows, _tempfile.mkdtemp(prefix="moc_noplan_")) == _rows)
+check("14 the committed reads are rekeyed for De Anza only",
+      'if host == "elumen_deanza":' in src and "got = de_anza_rekeyed(got, root)" in src)
+
+
 failed = [name for name, ok in results if not ok]
 for name, ok in results:
     print(("PASS " if ok else "FAIL ") + name)

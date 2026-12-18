@@ -467,6 +467,40 @@ def _():
     assert got == want, got
 
 
+@check("a partial later reread (new-only, or a few courses) adds to the whole read before it; a whole reread still replaces it")
+def _():
+    tmp = tempfile.mkdtemp(prefix="co_partial_")
+
+    def put(host, run, at, part, of, slugs, nrows, new_only=False):
+        os.makedirs(os.path.join(tmp, host), exist_ok=True)
+        d = {"at": at, "run": str(run), "part": part, "of": of, "slugs": slugs, "complete": True,
+             "rows": [{} for _ in range(nrows)]}
+        if new_only:
+            d["new_only"] = {"asked": nrows}
+        json.dump(d, open(os.path.join(tmp, host, "read_%d_p%dof%d.json" % (run, part, of)), "w"))
+
+    # a: a whole read in 2 parts, then a new-only reread of a few courses (Shasta's shape)
+    put("a", 100, "2026-11-12T07:00:00Z", 1, 2, "a", 40); put("a", 100, "2026-11-12T07:30:00Z", 2, 2, "a", 40)
+    put("a", 300, "2026-12-14T07:00:00Z", 1, 1, "a", 5, new_only=True)
+    # b: a whole read in 3 parts, then a targeted read of a few courses with no new_only mark (Citrus's shape)
+    for i in (1, 2, 3):
+        put("b", 100, "2026-12-08T14:00:00Z", i, 3, "b", 30)
+    put("b", 300, "2026-12-08T17:00:00Z", 1, 1, "b", 9)
+    # c: a whole read, then a whole reread: the reread replaces it
+    put("c", 100, "2026-11-20T14:00:00Z", 1, 2, "c", 30); put("c", 100, "2026-11-20T15:00:00Z", 2, 2, "c", 30)
+    for i in (1, 2, 3, 4):
+        put("c", 300, "2026-11-23T07:00:00Z", i, 4, "c", 15)
+    saved = load.OUT_DIR
+    load.OUT_DIR = tmp
+    try:
+        got = {h: sorted(os.path.basename(p) for p in load.read_files(h)) for h in "abc"}
+    finally:
+        load.OUT_DIR = saved
+    assert got["a"] == ["read_100_p1of2.json", "read_100_p2of2.json", "read_300_p1of1.json"], got["a"]
+    assert got["b"] == ["read_100_p1of3.json", "read_100_p2of3.json", "read_100_p3of3.json", "read_300_p1of1.json"], got["b"]
+    assert got["c"] == ["read_300_p1of4.json", "read_300_p2of4.json", "read_300_p3of4.json", "read_300_p4of4.json"], got["c"]
+
+
 def load_job_steps(wf: str) -> tuple[str, list[str]]:
     """The load job's header (its lines above steps:) and each of its steps as written, one block a step."""
     job = wf[wf.index("\n  load:\n"):]
