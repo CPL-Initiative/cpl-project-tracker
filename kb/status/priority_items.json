@@ -90,9 +90,9 @@
     "direction": "at_most",
     "threshold": 0.2,
     "counts_manual_grabs": false,
-    "n": 981,
+    "n": 982,
     "of": 2622,
-    "value": 0.3741,
+    "value": 0.3745,
     "measured": true,
     "met": false,
     "source": "kb/status/mapped_remint_readiness.json needs_text of pool",
@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-18T07:41:05Z",
- "head": "51a297065cc056aa2a73cf2d07cf35235dfde190",
+ "generated_at": "2026-12-18T07:57:17Z",
+ "head": "d934dd2cce26fcb20f6febfe35842bd080aee9c2",
  "items": [
   {
    "id": "confirm",
