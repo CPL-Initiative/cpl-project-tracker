@@ -375,6 +375,29 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
   .mx thead th, .mx thead th.ch button { height: 120px; }
   .panel { padding-left: 16px; }
 }
+/* Skills the issuer publishes, in the side panel (2026-12-16). Body size matches the panel; notes are small. */
+.panel .sk-sec { margin-top: 16px; padding: 12px 14px 10px; border: 1px solid var(--line); border-left: 4px solid #002F6D; border-radius: 10px; background: var(--page); }
+.panel .sk-sec h3 { margin-top: 0; }
+.panel .sk-sub { margin: 10px 0 2px; font-weight: 700; color: var(--heading); }
+.panel ul.sk-list { margin: 4px 0 0; padding-left: 20px; }
+.panel ul.sk-list li { margin: 3px 0; }
+.panel .sk-w { color: var(--muted); }
+.panel .sk-more { margin: 8px 0 0; }
+.panel .sk-more button, .panel .sk-src button.sk-open { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 2px 0; min-height: 24px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.panel .sk-src { margin: 10px 0 0; }
+.panel .sk-note, .sk-bar .sk-note { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+.sk-bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; height: min(62vh, 640px); display: none; flex-direction: column; background: var(--surface); border-top: 2px solid #002F6D; box-shadow: 0 -10px 30px var(--shadow); }
+.sk-bar.open { display: flex; }
+.sk-bar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.sk-bar-title { font-weight: 700; color: var(--heading); }
+.sk-bar-url { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: .84rem; user-select: all; }
+.sk-bar-top button.word { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 4px 2px; min-height: 28px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.sk-bar-top a { color: var(--link); }
+.sk-copied { color: var(--heading); font-size: .84rem; }
+.sk-bar-frame { flex: 1 1 auto; width: 100%; border: 0; background: #FFFFFF; }
+.sk-bar-foot { padding: 4px 16px 8px; margin: 0; }
+.sk-bar-pdf { padding: 24px 16px; margin: 0; max-width: 70ch; }
+@media (max-width: 560px) { .sk-bar { height: 70vh; } .panel .sk-sec { padding: 10px 10px 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -605,7 +628,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 16, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261216-202518Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 18, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261218-111701Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>
