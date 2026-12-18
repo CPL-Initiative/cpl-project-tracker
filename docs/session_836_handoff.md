@@ -228,10 +228,12 @@ Open PRs left as they are, each with its owner: #4954 and #4944 (COBIx's), #5045
 
 The 152 rows with a recheck date on or before Dec 18 were not worked this firing; each keeps the earlier firings' note or reads "outcome not recorded".
 
-**NEXT for the night:** read click-through run 50278791267 on `main` (dispatched after #5064's merge; a pass should close #3555). From 00:00Z Dec 19: Merced's full guest read as the full read and Napa Valley's index run (`pdflist=`, `slugs=napa_valley`) as the preparation run, as the 09:12Z firing wrote; then this handoff's list from item 3.
+The nightly click-through's own run on `main` (50279192066, started by its schedule at 10:46Z, which cancelled this firing's dispatch 50278791267) passed 14 of 14 with #5064, and this firing closed #3555; the workflow has no step that closes its issue on a pass.
+
+**NEXT for the night:** from 00:00Z Dec 19: Merced's full guest read as the full read and Napa Valley's index run (`pdflist=`, `slugs=napa_valley`) as the preparation run, as the 09:12Z firing wrote; then this handoff's list from item 3.
 
 Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`), the hunt rows, the `cpl_memory` rows `f-mid-compare-pages-by-id-count-once-s836n` and `p-anon-offset-paging-times-out-on-large-tables-s836n` (each logged), and the vault note `07-session-notes/2026-12-18-s836n-night-run-1012z.md`. Skipped: everything else in the full set; no lane's state moved; the holder of 836 writes handoff 837.
 
 Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
 
-Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 0 hunt rows worked of 152 due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 10:12-10:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#5063, #5064). Waiting on COBIx: none. Hunt rows added: 3.
+Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 0 hunt rows worked of 152 due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 10:12-10:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#5063, #5064). Waiting on COBIx: none. Hunt rows added: 3.
