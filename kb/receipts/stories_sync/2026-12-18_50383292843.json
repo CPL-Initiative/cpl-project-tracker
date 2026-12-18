@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-18T20:37:18Z",
+ "run_id": "50383292843",
+ "rows": 42,
+ "by_status": {
+  "Published": 36,
+  "Draft": 6
+ },
+ "before": 38,
+ "after": 38,
+ "changes": [
+  {
+   "k": "john-s",
+   "action": "updated",
+   "fields": [
+    "frame"
+   ],
+   "photo": null,
+   "logo": null,
+   "not_published": "Draft"
+  }
+ ],
+ "updated_not_published": [
+  {
+   "k": "john-s",
+   "status": "Draft"
+  }
+ ],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}

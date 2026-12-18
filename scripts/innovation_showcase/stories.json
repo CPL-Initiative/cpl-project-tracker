@@ -110,11 +110,21 @@
   "logo": "logos/san-bernardino-valley-college.png",
   "photoFrom": "stories/john-s-1797442156805.jpg",
   "frame": {
-   "x": 50,
-   "y": 90,
-   "py": 20,
-   "z": 100,
-   "fit": true
+   "x": 30,
+   "y": 69,
+   "py": 69,
+   "z": 225,
+   "fit": true,
+   "s": {
+    "story": {
+     "x": 30,
+     "y": 69,
+     "z": 231,
+     "fit": true,
+     "sx": 7,
+     "sy": -18
+    }
+   }
   }
  },
  {
