@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-18T08:31:28Z",
+ "written_at": "2026-12-18T12:56:22Z",
  "rows": [
   {
    "key": "requirements",
@@ -1666,7 +1666,7 @@
        "ruled_by": "Sam",
        "ruled_on": "2026-12-16",
        "filing_owed_by": "COBI",
-       "recheck_on": "2026-12-18",
+       "recheck_on": "2026-12-19",
        "settled": null,
        "cards": 695,
        "to_confirm": 174,
@@ -1679,7 +1679,7 @@
        "ruled_by": "Sam",
        "ruled_on": "2026-12-16",
        "filing_owed_by": "COBI",
-       "recheck_on": "2026-12-18",
+       "recheck_on": "2026-12-19",
        "settled": null,
        "cards": 634,
        "to_confirm": 539,
@@ -1692,7 +1692,7 @@
        "ruled_by": "Sam",
        "ruled_on": "2026-12-15",
        "filing_owed_by": "COBI",
-       "recheck_on": "2026-12-18",
+       "recheck_on": "2026-12-19",
        "settled": null,
        "cards": 21,
        "to_confirm": 18,
