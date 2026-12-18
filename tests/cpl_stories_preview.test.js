@@ -84,7 +84,7 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
   const m = load("#cpl-stories/story/brody");
   await m.M.activate(); await settle(); await settle();
   const tabs = Array.from(m.doc.querySelectorAll("#cst-panel [data-prev]")).map((b) => b.textContent);
-  check("2: the tabs name the real views", tabs.join("|") === "Team Library hero|Story slide show|Fact Sheet|MAP website|Sources and history", tabs.join("|"));
+  check("2: the tabs name the real views", tabs.join("|") === "Hero header|Story slide show|Fact Sheet|MAP website", tabs.join("|"));
   let f = frame(m);
   check("2: the hero opens at desktop width, 1440", !!f && f.getAttribute("width") === "1440" && f.parentNode.getAttribute("data-w") === "1440");
   const hero = new JSDOM(f ? f.getAttribute("srcdoc") : "").window.document;
