@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-18T07:34:56Z",
+ "written_at": "2026-12-18T07:35:20Z",
  "rows": [
   {
    "key": "requirements",
@@ -1992,9 +1992,9 @@
    ],
    "pair": [
     {
-     "n": 130188,
+     "n": 132541,
      "of": null,
-     "words": "outcomes read from 72,529 courses at 87 colleges",
+     "words": "outcomes read from 73,335 courses at 88 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2002,8 +2002,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 130188,
-    "courses": 72529,
+    "outcomes": 132541,
+    "courses": 73335,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2090,14 +2090,15 @@
      "sierra",
      "solano_community",
      "southwestern",
+     "victor_valley",
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 165
+    "reads": 167
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-17T03:30:09Z",
+    "at": "2026-12-18T04:10:52Z",
     "every_hours": null
    },
    "sources": [
