@@ -2,6 +2,8 @@
 title: "Session 836 handoff (from SkyMerlin, S835, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-836]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 836 handoff (from SkyMerlin, S835, Dec 17, 2026)

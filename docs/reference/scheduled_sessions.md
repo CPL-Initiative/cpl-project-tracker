@@ -15,6 +15,7 @@ appends `## Night run (S<N>n), <date>` to the newest handoff, claims no moniker 
 `docs/session_<N+1>_handoff.md`. When the newest handoff is over 50,000 bytes, the night run writes
 `docs/session_<N>n_<YYYY-MM-DD>.md` and puts one pointer line in the handoff; it never appends past 60,000 bytes
 (COBIx, issue #4310, 2026-12-07). A session reads the handoff's first 150 lines and the newest night section at start; while the holder is live, the firing ends in one line (*At the start*).
+**Night-section PRs (COBIx, issue #3055 items 4 and 18, 2026-12-18):** checkpoint and night-section PRs were 13 of 49 merges in 24 hours (27%), and S836n opened seven standalone night-section PRs, two for the 11:12Z firing (#5068, #5069). A night run folds its night-section update into its real PRs, or batches it into at most one night-section PR per night run, and never opens two for the same firing.
 **No session starts another session.** The schedule is Sam's; to stop the run he
 pauses the routine.
 

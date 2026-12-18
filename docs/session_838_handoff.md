@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_839_handoff.md
+---
+
 # Session 838 handoff (from SkyGannet, S837)
 
 A light checkpoint: S837 fixed and shipped, then handed the queue to the night run. Not refreshed here: INDEX

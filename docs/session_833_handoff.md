@@ -2,6 +2,8 @@
 title: "Session 833 handoff (from SkyGreenshank, S832, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-833]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 833 handoff (from SkyGreenshank, S832, Dec 17, 2026)

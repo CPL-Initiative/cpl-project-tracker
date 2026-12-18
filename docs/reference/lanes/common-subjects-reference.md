@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-16
+updated: 2026-12-18
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -35,9 +35,7 @@ umbrella has several
 
 ## Status
 
-**MERGED (#4923, S819, Dec 16): three subject rulings made, statewide filing owed.** Sam ruled yes on local subject KIN to common subject KINE Kinesiology and local subject ART to common subject ARTS Art (2026-12-16, 7:19 AM PT, relayed by COBIx on #4923), and local subject CHICANO to common subject ETHN Ethnic Studies (2026-12-15, 4:46 PM PT, [`sam_rulings`](../sam_rulings.md)). `kb/reference/subject_filings_owed.json` records each with the filing owed by COBI and recheck 2026-12-18; `kb/_disciplines_to_confirm.py` counts the cards and held remint groups under each (29, 63 and 2 of the 94 on #4893's plan), and the statewide filing for the local code in `kb/status/subject_decisions.json` settles a row. Until then its cards are held out of the bulk discipline confirm, and the Priority List shows the three under *COBI is working on*. **NEXT:** COBI files the three statewide decisions (recheck 2026-12-18). State: [`commons`](commons.md).
-
-**APPLIED (#4922, S819, Dec 16): the KINE M1152 Keep backfill** through `kb/migrations/.apply` (supabase-migrate run 49848811979); a live check at 16:46Z reads discipline Kinesiology under `keep-backfill-s819@bot`. `.apply` is free.
+**APPLIED (#5072, #5076, #5077; S836n and S838, Dec 18): the three statewide subject filings Sam ruled.** Local subject KIN under common subject KINE Kinesiology and local subject ART under common subject ARTS Art (Sam, 2026-12-16, 7:19 AM PT, relayed by COBIx on #4923), and local subject CHICANO under common subject ETHN Ethnic Studies (Sam, 2026-12-15, 4:46 PM PT, [`sam_rulings`](../sam_rulings.md)). #5072 wrote the migration (three INSERTs `_SUBJ_DISC::<CODE>`, `subject_discipline_confirm`, `ON CONFLICT DO NOTHING`, cohort `subjects-s836n@bot`, a rollback and a receipt); #5076 moved `kb/migrations/.apply` to it; supabase-migrate run 50304266348 applied it; #5077 recorded the apply on the receipt with the live read (3 rows under the cohort). Undo: the receipt's rollback (delete by the cohort). The held cards under the three codes (29, 63 and 2 of the 94 on #4893's plan, `kb/_disciplines_to_confirm.py`) leave the hold once `main` rebuilds `kb/status/subject_decisions.json`. **NEXT:** read the rebuilt subject decisions and the Priority List once `main` has run, and confirm `kb/reference/subject_filings_owed.json`'s three rows read settled. State: [`commons`](commons.md).
 
 **LIVE (#3726, S717; merged 2026-11-23): a Common SUBJ for every MQ discipline.** The reference was seeded from the
 M-IDs' disciplines, so 95 of the handbook's disciplines had no code and the statewide calls could pick only an
