@@ -267,6 +267,12 @@ try:
 finally:
     shutil.rmtree(tmp)
 
+# The live read by key (S836n): its own file, run here so the step that names this test runs both.
+import subprocess  # noqa: E402
+keyset = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                      "harvest_gap_census_keyset_test.py")])
+check(keyset.returncode == 0, "tests/harvest_gap_census_keyset_test.py passes")
+
 if failures:
     print("FAIL: harvest gap census (%d of %d)" % (len(failures), checks[0]))
     for f in failures:
