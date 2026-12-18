@@ -1,0 +1,11 @@
+-- An index on public.program_requirement_records (loaded_at) (S836n, 2026-12-18).
+--
+-- Why: the Commons data build (kb/_commons_data_live.py, RECORD_DAY_QS) asks 36 counts of this table, one per UTC day
+-- of loaded_at, 8 at a time, as the anon role. The table's only index is its primary key (college, control_number),
+-- so each count is a sequential scan of all 20,027 rows (4,850 buffers, measured with EXPLAIN (ANALYZE, BUFFERS) on
+-- 2026-12-18), and the anon role's statement timeout is 3 seconds. PostgREST answers a timeout with HTTP 500: the
+-- edge logs showed 42 such answers on this table in 24 hours (hunt row
+-- hunt-programs-anon-reads-of-program-records-time-out-s836n). With this index a day window reads only its own rows.
+--
+-- It adds no row and changes none: no declared-rows line. Undo: the _rollback.sql beside this file.
+create index if not exists program_requirement_records_loaded_at on public.program_requirement_records (loaded_at);
