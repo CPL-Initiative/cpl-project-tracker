@@ -176,3 +176,13 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   merges, confirm on a real story after the next Stories sync and tell Sam.
 
 **DECIDED (S814, 2026-12-15; `d-stories-sync-carries-edits-on-public-stories-s814`): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Corey's row held the new headline and short_story (saved 2026-12-14T23:06Z) and read *Needs a look*; the sync had left any story not Published as it stood. **LIVE: #4845 merged 14:52Z** (`scripts/stories_sync.py`) and **#4847 merged 15:16Z** (a blank headline or story on a row not yet Published keeps the page's words). The hint was reworded in #4851 (above).
+
+**S836 SkyKestrel / S837 SkyGannet (2026-12-18): the v8 UI spec, 13 items, on draft #5045.** Sam approved all 13. Draft
+until Sam tests the focal-point controls on real photos and says go (no public page before then). S837 fixed COBIx's
+blockers 1 and 2 (comment 7827454415): a surface reset to 0 under the Hero header's nudge now carries its 0
+(`pub_frame`, `pubFrame`), and the slide show and `library/my-cpl-story/` take fit from the merged frame.
+**DECIDED (S836, Sam's to revise):** framing is per surface (`frame.s.{story,fact,web}`), over the Hero header's
+values; the nudge is `sx/sy`, the left-edge safe zone sx 15. No data writes: Sam sets John's values in the editor.
+Live pages get the name popup, nudge and caption rule once merged; the full v8 header layout draws in the manager
+preview only. MAP website framing shows in the preview only (MAP's own page). The slide show's 2.7:1 frame comes from
+the preview iframe size alone.
