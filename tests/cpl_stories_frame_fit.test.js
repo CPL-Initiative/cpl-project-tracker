@@ -112,8 +112,8 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
       /\.cst-frame \.cst-frame-back\{display:none;[^}]*filter:blur\(16px\) brightness\(\.8\);\}/.test(SRC) && /\.cst-frame\.cst-fit \.cst-frame-back\{display:block;\}/.test(SRC));
     slide(m, "cst-fr-zoom", 300); slide(m, "cst-fr-dx", 40);
     check("A6: the photo keeps its position, and Zoom scales from it", /object-position:40% 70%;transform:scale\(3\);transform-origin:40% 70%/.test(styleOf(m)), styleOf(m));
-    check("A6: the note now says the pages take this framing, and that the slide show does not apply Zoom",
-      /take this framing after you save/.test(m.doc.getElementById("cst-frame-pub").textContent) && /Zoom does not apply there/.test(m.doc.getElementById("cst-frame-pub").textContent));
+    check("A6: the note now says the pages take this framing, Zoom included (v8 item 10)",
+      /take this framing after you save/.test(m.doc.getElementById("cst-frame-pub").textContent) && /under its own slow zoom/.test(m.doc.getElementById("cst-frame-pub").textContent));
     const pv = m.M.previewStory();
     check("A7: ⭐ the previews carry the frame as the pages will: x, y, py, z, fit",
       JSON.stringify(pv.frame) === JSON.stringify({ x: 40, y: 70, py: 22, z: 300, fit: true }), JSON.stringify(pv.frame));
@@ -136,7 +136,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     check("A10: an older frame is seeded from what the heroes draw: Valencia opens whole, at her hero scale",
       v.doc.getElementById("cst-fr-fit").checked && v.doc.getElementById("cst-fr-zoom").value === "120" && v.doc.getElementById("cst-frame").classList.contains("cst-fit"));
     check("A10: ⭐ and seeding marks nothing", JSON.stringify(v.M._state.draft.frame) === JSON.stringify(ROWS[1].frame) && !v.doc.querySelector('[data-act="undo"]'));
-    check("A11: the slide show preview says Zoom does not apply there", (click(v, '[data-pv="story"]') || true) && /keeps its own slow zoom, so Zoom does not apply here/.test(SRC));
+    check("A11: the slide show preview says it uses this surface's framing, Zoom included", (click(v, '[data-pv="story"]') || true) && /It uses this surface’s framing: the position, Zoom/.test(SRC));
   }
 
   // ── B. the heroes ──────────────────────────────────────────────────────────
@@ -194,8 +194,12 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     [["the template", T], ["the built page", P]].forEach(function (x) {
       check("D1: " + x[0] + " writes a frame's position to the photo, ahead of pos", x[1].indexOf('if(fr)im.style.objectPosition=fr.x+"% "+fr.y+"%";else if(p.pos)im.style.objectPosition=p.pos;') > 0);
       check("D2: " + x[0] + " takes fit from the frame when there is one", x[1].indexOf('(p.frame&&typeof p.frame==="object"?p.frame.fit:p.fit)?" fit":""') > 0);
-      check("D3: " + x[0] + " never applies the frame's zoom (the slow zoom owns the transform)", !/fr\.z|frame\.z/.test(x[1]));
-      check("E2: ⭐ " + x[0] + " sizes the slide show's logo by a box, about 2.4em by 9em", /\.college \.collogo\{height:auto;width:auto;max-height:2\.4em;max-width:9em;/.test(x[1]));
+      check("D3: ⭐ " + x[0] + " applies the zoom by the scale property and the nudge by translate, never by transform (the slow zoom owns it; v8 item 10)",
+        /im\.style\.scale=String\(zz\/100\)/.test(x[1]) && /im\.style\.translate=sx\+"% "\+sy\+"%"/.test(x[1]) && !/im\.style\.transform=/.test(x[1]));
+      check("D5: ⭐ " + x[0] + " reads the slide show's own frame (frame.s.story) over the Hero header's", /fr\.s&&typeof fr\.s\.story==="object"/.test(x[1]));
+      check("E2: ⭐ " + x[0] + " sizes the slide show's logo by a box, about 2.4em by 9em, below the quote (v8 item 6)",
+        /\.logorow \.collogo\{height:auto;width:auto;max-height:2\.4em;max-width:9em;/.test(x[1]) && /<p class="quote" id="quote"><\/p>\s*<p class="logorow" id="logorow"><\/p>/.test(x[1]) &&
+        /getElementById\("logorow"\)/.test(x[1]) && !/colEl\.appendChild\(lg\)/.test(x[1]));
     });
     check("D4: the build keeps an entry's frame on the page", /SHOWN = \([^)]*"frame"\)/.test(read("scripts/innovation_showcase/build.py")));
   }

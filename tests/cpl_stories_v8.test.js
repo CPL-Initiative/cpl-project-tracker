@@ -1,0 +1,185 @@
+// My CPL Stories, the v8 UI spec (Sam approved the 13 items, 2026-12-18). What fails without each guard:
+//
+//   H1-H4  the header: Add a story is the one filled button beside the summary cards, the cards are the filter, the
+//          order view and the deck reader sit outside View as (items 1 to 4).
+//   F1-F5  framing for each preview surface: a control changes the open surface only, a surface never framed takes the
+//          Hero header's, the safe zone moves the photo 15% right, and the save and the preview carry it (items 5, 10).
+//   W1-W3  the MAP website card: 315 by 208, a 104px photo band, no units chip, the surface's zoom and nudge (item 8).
+//   D1     Sources and history is gone; the Story details at the panel's foot keep Permission (item 9).
+//   L1     every preview tab links its live page in a new tab (item 13).
+//   S1-S6  the shared hero: the nudge over a blurred copy, the caption rule (item 11), the full-story popup from the
+//          name with Escape, a click outside and Close, focus back on the name, the rotation paused while open (12).
+//
+// Run from repo root: `node tests/cpl_stories_v8.test.js` (or `npm test`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+const read = (f) => fs.readFileSync(f, "utf8");
+const SRC = read("cpl_stories.js"), SH_JS = read("library/story_hero.js");
+const ROWS = [
+  { id: "33333333-3333-3333-3333-333333333333", story_key: "johnn", display_name: "John N.", college: "San Bernardino Valley College",
+    path: "Wastewater Professional → College Graduate", units: "15", headline: "His license counted.", story: "Long story.", full_story: "",
+    quote: "It all counted.", rating: 5, status: "Published", status_why: "On the MAP website", look: [], consent: "Given", consent_date: "2026-12-01",
+    release: {}, photo_path: null, photo_url: "https://map.rccd.edu/johnn.jpg", original_path: null, frame: {}, source: "MAP website",
+    web: { name: "John N.", path: "Wastewater Professional → College Graduate", quote: "It all counted.", college: "San Bernardino Valley College" },
+    updated_at: "2026-12-12T12:00:00Z" },
+  { id: "44444444-4444-4444-4444-444444444444", story_key: "ana", display_name: "Ana R.", college: "Norco College", path: "", units: "9",
+    headline: "", story: "", full_story: "", quote: "", rating: null, status: "Draft", look: [], consent: "", release: {}, photo_path: null,
+    photo_url: "", original_path: null, frame: {}, source: "", web: {}, updated_at: "2026-12-12T12:00:00Z" }
+];
+function response(status, body) {
+  return Promise.resolve({ ok: status >= 200 && status < 300, status: status, json: () => Promise.resolve(body),
+    text: () => Promise.resolve(typeof body === "string" ? body : JSON.stringify(body)), blob: () => Promise.resolve({}) });
+}
+const settle = () => new Promise((r) => setTimeout(r, 0)).then(() => new Promise((r) => setTimeout(r, 0)));
+function load(hash) {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-stories-root"></div></body></html>',
+    { url: "https://example.org/cpl-project-tracker/" + hash, runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, sent = [];
+  w.localStorage.setItem("cpl_team_pass", "the-phrase");
+  w.HTMLElement.prototype.scrollIntoView = function () {};
+  w.CPL_SESSION = { viewAddress: () => {},
+    arrival: (tab) => { const h = w.location.hash.replace(/^#/, ""); return h.indexOf(tab + "/") === 0 ? h.slice(tab.length + 1).split("/").map(decodeURIComponent) : null; } };
+  w.CPL_TABS = { current: () => "cpl-stories" };
+  w.fetch = function (url, init) {
+    url = String(url); init = init || {};
+    const method = init.method || "GET";
+    sent.push({ url, method, body: init.body });
+    if (/\/storage\/v1\/object\//.test(url)) return response(400, { error: "not_found" });
+    if (/my-cpl-story\/index\.html/.test(url)) return response(200, 'var S=[{"k":"johnn","name":"John","college":"San Bernardino Valley College","photo":"photos/johnn.jpg"}];\n');
+    if (method === "GET") return response(200, JSON.parse(JSON.stringify(ROWS.map((r) => Object.assign({ photos: [], show_logo: false }, r)))));
+    return response(201, [Object.assign({ updated_at: "2026-12-18T13:00:00Z" }, JSON.parse(init.body))]);
+  };
+  const sh = w.document.createElement("script"); sh.textContent = SH_JS; w.document.body.appendChild(sh);
+  const s = w.document.createElement("script"); s.textContent = SRC; w.document.body.appendChild(s);
+  return { w, doc: w.document, sent, M: w.CPL_STORIES_TAB };
+}
+function slide(m, id, v) { const el = m.doc.getElementById(id); el.value = String(v); el.dispatchEvent(new m.w.Event("input", { bubbles: true })); }
+function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEvent(new m.w.MouseEvent("click", { bubbles: true })); return !!b; }
+
+(async function () {
+  // ── H. the header ──────────────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories");
+    await m.M.activate(); await settle();
+    const head = m.doc.querySelector(".cst-head"), add = head && head.querySelector("button.cst-add");
+    check("H1: ⭐ + Add a story is the header's filled button, beside the summary cards", !!add && add.textContent === "+ Add a story" &&
+      add.parentNode.querySelector(".cst-cards") && /\.cst-add\{[^}]*background:var\(--cst-link\)[^}]*min-height:48px/.test(SRC));
+    const cards = Array.from(head.querySelectorAll(".cst-cards [data-filter]")).map((b) => b.querySelector("span").textContent + "=" + b.querySelector("b").textContent);
+    check("H2: ⭐ the cards are the seven filters with their counts, one pattern (no Show row, no separate counters)",
+      cards.join("|") === "All=2|Needs a look=0|Drafts=1|Waiting on permission=0|Published=1|On the MAP website=1|Hidden=0" &&
+      !m.doc.querySelector(".cst-counts") && !m.doc.querySelector('[aria-label="Show stories"] .cst-lbl'), cards.join("|"));
+    click(m, '.cst-cards [data-filter="draft"]'); await settle();
+    const names = Array.from(m.doc.querySelectorAll(".cst-t tbody [data-open]")).map((b) => b.textContent);
+    check("H3: a card filters the list and shows itself pressed", names.join() === "Ana R." &&
+      m.doc.querySelector('.cst-cards [data-filter="draft"]').getAttribute("aria-pressed") === "true", names.join());
+    const va = m.doc.querySelector('[aria-label="View as"]'), deck = m.doc.querySelector('[data-act="deck"]');
+    check("H4: ⭐ View as is List | Cards; Set order of appearance and Add stories or photos from a deck stand outside it",
+      Array.from(va.querySelectorAll("button")).map((b) => b.textContent).join("|") === "List|Cards" && !!deck &&
+      deck.textContent === "Add stories or photos from a deck" && !va.contains(deck) &&
+      m.doc.querySelector('[data-view="order"]').textContent === "Set order of appearance");
+  }
+
+  // ── F, W, D, L. the panel ──────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories/story/johnn");
+    await m.M.activate(); await settle(); await settle();
+    const d = () => m.M._state.draft;
+    check("F1: the framing controls say they frame the Hero header first", /Framing for: Hero header/.test(m.doc.getElementById("cst-frame-for").textContent) &&
+      m.doc.getElementById("cst-frame").getAttribute("style") === "aspect-ratio:2.5/1");
+    click(m, '[data-prev="web"]');
+    check("F2: opening the MAP website preview points the controls at that surface, in its photo's shape",
+      /Framing for: MAP website/.test(m.doc.getElementById("cst-frame-for").textContent) && /takes the Hero header’s framing/.test(m.doc.getElementById("cst-frame-for").textContent) &&
+      m.doc.getElementById("cst-frame").getAttribute("style") === "aspect-ratio:1/1");
+    slide(m, "cst-fr-zoom", 138); slide(m, "cst-fr-dx", 0); slide(m, "cst-fr-dy", 58); slide(m, "cst-fr-sx", 3);
+    check("F3: ⭐ a control changes the open surface only: frame.s.web holds John's zoom and focal point, the Hero header keeps its own",
+      d().frame.v === 2 && d().frame.s && d().frame.s.web.zoom === 138 && d().frame.s.web.dx === 0 && d().frame.s.web.dy === 58 && d().frame.s.web.sx === 3 &&
+      d().frame.zoom !== 138 && !d().frame.sx, JSON.stringify(d().frame));
+    const pv = m.M.previewStory();
+    check("F4: ⭐ the preview carries it as the pages read it: s.web over the top level", !!pv.frame && pv.frame.s && pv.frame.s.web.z === 138 &&
+      pv.frame.s.web.x === 0 && pv.frame.s.web.y === 58 && pv.frame.s.web.sx === 3 && pv.frame.z !== 138, JSON.stringify(pv.frame));
+    m.M.render();
+    const card = m.doc.querySelector(".cst-mapcard"), img = card && card.querySelector("img.cst-mapimg");
+    check("W1: ⭐ the MAP website card is the narrow live size, 315 by 208, with a 104px photo band",
+      !!card && /\.cst-mapcard\{width:315px;height:208px;/.test(SRC) && /\.cst-mapph\{[^}]*height:104px;/.test(SRC));
+    check("W2: ⭐ the photo takes the surface's zoom from its focal point and the nudge, over a blurred copy",
+      !!img && /object-position:0% 58%;transform:scale\(1\.38\);transform-origin:0% 58%;translate:3% 0%;/.test(img.getAttribute("style")) &&
+      !!card.querySelector("img.cst-mapback[aria-hidden='true']"), img && img.getAttribute("style"));
+    check("W3: ⭐ no units chip: the units read in plain words right before the path",
+      card.querySelector(".cst-mappath").textContent === "15 units in Wastewater Professional → College Graduate" && !card.querySelector(".kpi,.chip,.badge"));
+    const live = Array.from(m.doc.querySelectorAll("#cst-prev .cst-live a"));
+    check("L1: the MAP website tab opens map.rccd.edu/cplstories in a new tab", live.length === 1 && live[0].getAttribute("href") === "https://map.rccd.edu/cplstories" &&
+      live[0].getAttribute("target") === "_blank" && /opens in a new tab/.test(live[0].textContent));
+    click(m, '[data-prev="story"]');
+    const sl = Array.from(m.doc.querySelectorAll("#cst-prev .cst-live a"));
+    const f = m.doc.querySelector("#cst-prev iframe.cst-pvf");
+    check("L1: the slide show tab opens library/my-cpl-story/, and its preview is the shorter 2.7 to 1 frame (1440 by 533)",
+      sl.length === 1 && sl[0].getAttribute("href") === "library/my-cpl-story/" && f.getAttribute("width") === "1440" && f.getAttribute("height") === "533");
+    click(m, '[data-prev="fact"]');
+    const fl = Array.from(m.doc.querySelectorAll("#cst-prev .cst-live a"));
+    check("L1: the Fact Sheet tab opens the live Fact Sheet", fl.length === 1 && fl[0].getAttribute("href") === "fact-sheet/");
+    click(m, '[data-prev="hero"]');
+    click(m, '[data-act="safezone"]');
+    check("F5: ⭐ Left-edge safe zone moves the Hero header's photo 15% right (sx 15), and the box shows the blurred copy",
+      d().frame.sx === 15 && d().frame.v === 2 && m.doc.getElementById("cst-frame").classList.contains("cst-fit") &&
+      /translate:15% 0%/.test(m.doc.getElementById("cst-frame-img").getAttribute("style")), JSON.stringify(d().frame));
+    const heroDoc = new JSDOM(m.M._heroDoc(m.M.previewStory())).window.document, hs = heroDoc.querySelector(".shh-slide");
+    check("F5: the Hero header preview draws it: the photo moved inside the curve over a blurred copy of itself",
+      !!hs && hs.querySelectorAll("img").length === 2 && /translate:15% 0%/.test(hs.querySelector("img:not(.sh-back)").getAttribute("style")));
+    check("D1: ⭐ no Sources and history view; Story details at the panel's foot keep Permission",
+      !m.doc.querySelector('[data-prev="history"]') && /Permission: Agreed|Permission: Given/.test(m.doc.getElementById("cst-details").textContent) &&
+      m.doc.getElementById("cst-details").compareDocumentPosition(m.doc.getElementById("cst-prev")) & 2);
+    // The save writes the surfaces' framing as the sync reads it (scripts/stories_sync.py pub_frame).
+    click(m, '[data-act="save"]'); await settle();
+    const ws = m.sent.filter((x) => x.method !== "GET" && /cpl_stories/.test(x.url)), b = ws.length ? JSON.parse(ws[ws.length - 1].body) : {};
+    check("F5: the save writes the version 2 frame with s.web and the Hero header's nudge", b.frame && b.frame.v === 2 && b.frame.sx === 15 && b.frame.s.web.zoom === 138, JSON.stringify(b.frame));
+  }
+
+  // ── S. the shared hero ─────────────────────────────────────────────────────
+  {
+    const w = new JSDOM('<!doctype html><body><p id="nm"></p><p id="cp"></p><p id="hd"></p><div id="ph"></div><button id="pb"></button></body>', { runScripts: "outside-only", pretendToBeVisual: true }).window;
+    w.eval(SH_JS);
+    const SH = w.CPL_STORY_HERO;
+    const P = { k: "johnn", name: "John", college: "San Bernardino Valley College", path: "Wastewater Professional → College Graduate", units: "15",
+      head: "His license counted.", quote: "It all counted.", photo: "photos/johnn.jpg", logo: "logos/sbvc.png", frame: { x: 50, y: 55, z: 100, sx: 15 } };
+    const html = SH.slides([P], { slide: "hero-slide", on: "on", dir: "../my/" });
+    check("S1: ⭐ a nudged frame puts a blurred copy behind the photo and moves the photo by translate (no page rule needed)",
+      /<img class="sh-back"[^>]*style="position:absolute;inset:0;[^"]*filter:blur\(18px\)/.test(html) && /<img src="\.\.\/my\/photos\/johnn\.jpg" alt="" decoding="async" style="position:relative;translate:15% 0%">/.test(html), html);
+    check("S2: ⭐ the caption puts the units in plain words right before the path (item 11)", SH.caption(P) === "15 units in Wastewater Professional → College Graduate" &&
+      SH.caption({ units: "12", college: "Alpha College" }) === "12 units of CPL at Alpha College" && SH.caption({ path: "A → B", college: "X" }) === "A → B");
+    check("S3: the Hero header's frame is never under 2 to 1", /--shh-ratio:2"/.test(SH.header(P, { ratio: 1.2 })) && /--shh-ratio:2\.7"/.test(SH.header(P, { ratio: 2.7 })));
+    const api = SH.mount({ stories: [P, Object.assign({}, P, { k: "two", name: "Two" })], photo: "#ph", name: "#nm", cap: "#cp", head: "#hd", pause: "#pb", dir: "../my/" });
+    await api.ready;
+    const btn = w.document.querySelector("#nm button.sh-name");
+    check("S4: ⭐ the name is an underlined button that says it opens a dialog", !!btn && btn.textContent === "John" && btn.getAttribute("aria-haspopup") === "dialog" &&
+      /\.sh-name\{[^}]*text-decoration:underline/.test(w.document.getElementById("shm-css").textContent));
+    const live0 = api.state.live;
+    btn.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    const dlg = w.document.querySelector(".shm[role='dialog'][aria-modal='true']");
+    check("S5: ⭐ it opens the full story: photo, name, units before the path, quote and logo; the rotation pauses",
+      live0 === true && !!dlg && dlg.querySelector("h2").textContent === "John" && dlg.querySelector(".shm-cap").textContent === "15 units in Wastewater Professional → College Graduate" &&
+      dlg.querySelector(".shm-q").textContent === "\u201CIt all counted.\u201D" && dlg.querySelector("img.sh-logo").getAttribute("src") === "../my/logos/sbvc.png" &&
+      dlg.querySelector(".shm-photo img.shm-main").getAttribute("src") === "../my/photos/johnn.jpg" && api.state.live === false && w.document.activeElement === dlg.querySelector(".shm-close"));
+    w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    check("S6: ⭐ Escape closes it, focus returns to the name and the rotation starts again",
+      !w.document.querySelector(".shm-back") && w.document.activeElement === w.document.querySelector("#nm button.sh-name") && api.state.live === true);
+    w.document.querySelector("#nm button.sh-name").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    const back = w.document.querySelector(".shm-back");
+    back.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    const goneOutside = !w.document.querySelector(".shm-back");
+    w.document.querySelector("#nm button.sh-name").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    w.document.querySelector(".shm-close").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    check("S6: a click outside or Close dismisses it too", goneOutside && !w.document.querySelector(".shm-back"));
+    api.stop();
+  }
+  // The heroes that mount the shared component all get the popup; the Team Library loads it for its own hero.
+  check("S7: the Team Library hero makes its name the popup's button once the shared hero has loaded", /SH\.nameButton\(nmEl, p,/.test(read("library.js")) &&
+    /sc\.src = "library\/story_hero\.js"/.test(read("library.js")));
+
+  let bad = 0;
+  results.forEach(function (r) { if (!r[1]) { bad++; console.log("  FAIL  " + r[0] + (r[2] != null ? "  -- " + r[2] : "")); } });
+  console.log("\ncpl_stories_v8.test.js: " + (results.length - bad) + "/" + results.length + " checks passed");
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log("FAIL the test threw: " + (e && e.stack || e)); process.exit(1); });

@@ -180,8 +180,9 @@ check("web.closing false clears a cta the page had", "cta" not in S.from_row(row
 check("a row with no closing key keeps the page's cta", S.from_row(row("c3"), entry("c3", cta=True)).get("cta") is True)
 check("the table read selects web", "web" in S.COLUMNS)
 tpl = open(os.path.join(ROOT, "scripts", "innovation_showcase", "stories_template.html"), encoding="utf-8").read()
-check("the story page draws the logo after the college line, decorative, and drops it if it fails to load",
-      'lg.className="collogo"' in tpl and 'lg.alt=""' in tpl and "lg.onerror" in tpl and "colEl.appendChild(lg)" in tpl)
+check("the story page draws the logo below the quote (UI spec v8 item 6), decorative, and drops it if it fails to load",
+      'lg.className="collogo"' in tpl and 'lg.alt=""' in tpl and "lg.onerror" in tpl and "lgr.appendChild(lg)" in tpl
+      and "colEl.appendChild(lg)" not in tpl)
 try:
     from PIL import Image
     buf = io.BytesIO()

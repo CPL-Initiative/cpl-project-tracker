@@ -24,6 +24,18 @@
     return out;
   }
   function safeImg(u) { u = String(u || ''); return /^https:\/\//.test(u) ? u : ''; }
+  // The My CPL Stories manager's preview (UI spec v8, 2026-12-18, item 7) also hands over the story's own photo and
+  // logo from this site: a path under library/my-cpl-story/ or the browser's blob: of an upload. Nothing else passes.
+  function localImg(u) { u = String(u || ''); return /^library\/my-cpl-story\/[A-Za-z0-9_\/.-]+$/.test(u) || /^blob:https:\/\//.test(u) ? u : ''; }
+  function num(v, d, lo, hi) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
+  // A card's framing (the manager's dx/dy focal point, zoom and nudge; v8 items 7 and 10): the photo keeps the card's
+  // size and moves inside it, over a soft blurred copy where a nudge or Show the whole photo leaves room.
+  function photoStyle(f) {
+    if (!f || typeof f !== 'object') return '';
+    var x = num(f.x, 50, 0, 100), y = num(f.y, 50, 0, 100), z = num(f.z, 100, 100, 300) / 100, sx = num(f.sx, 0, -30, 40), sy = num(f.sy, 0, -40, 40);
+    return 'object-position:' + x + '% ' + y + '%;' + (z > 1 ? 'transform:scale(' + z + ');transform-origin:' + x + '% ' + y + '%;' : '') +
+      (sx || sy ? 'translate:' + sx + '% ' + sy + '%;' : '') + (f.fit ? 'object-fit:contain;' : '');
+  }
 
   function injectCss() {
     if (document.getElementById('cpl-stories-css')) return;
@@ -35,6 +47,10 @@
         + 'border-radius:10px;overflow:hidden;background:var(--surface);}'
       + '.cpl-story-photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;'
         + 'background:var(--surface-muted);}'
+      + '.cpl-story-ph{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--surface-muted);}'
+      + '.cpl-story-ph .cpl-story-photo{position:relative;height:100%;}'
+      + '.cpl-story-ph .cpl-story-back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);filter:blur(18px) brightness(.8);}'
+      + '.cpl-story-logo{display:block;max-height:36px;max-width:9rem;width:auto;height:auto;object-fit:contain;margin-top:2px;}'
       + '.cpl-story-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;}'
       + '.cpl-story-name{font-weight:700;font-size:.95rem;color:var(--ink);}'
       + '.cpl-story-path{font-size:.76rem;color:var(--muted);font-style:italic;}'
@@ -61,12 +77,18 @@
     pick(stories, PICK).forEach(function (s) {
       var card = document.createElement('div');
       card.className = 'cpl-story-card';
-      var img = safeImg(s.img), html = '';
-      if (img) html += '<img class="cpl-story-photo" loading="lazy" referrerpolicy="no-referrer" '
-        + 'alt="' + esc(s.name) + '" src="' + esc(img) + '" onerror="this.style.display=\'none\'">';
+      var img = safeImg(s.img) || localImg(s.img), html = '', st = photoStyle(s.frame), back = !!st && (/translate|contain/.test(st));
+      var tag = img ? '<img class="cpl-story-photo" loading="lazy" referrerpolicy="no-referrer" '
+        + 'alt="' + esc(s.name) + '" src="' + esc(img) + '"' + (st ? ' style="' + esc(st) + '"' : '') + ' onerror="this.style.display=\'none\'">' : '';
+      if (img && st) html += '<div class="cpl-story-ph">' + (back ? '<img class="cpl-story-back" src="' + esc(img) + '" alt="" aria-hidden="true">' : '') + tag + '</div>';
+      else html += tag;
       html += '<div class="cpl-story-body"><div class="cpl-story-name">' + esc(s.name) + '</div>';
-      if (s.pathway) html += '<div class="cpl-story-path">' + esc(trunc(s.pathway, 64)) + '</div>';
+      // The units as plain text right before the pathway, never a chip (v8 item 11), when the card carries them.
+      var units = String(s.units == null ? '' : s.units).trim();
+      if (s.pathway || units) html += '<div class="cpl-story-path">' + esc(trunc((units ? units + ' units' + (s.pathway ? ' in ' : '') : '') + (s.pathway || ''), 80)) + '</div>';
       if (s.quote) html += '<div class="cpl-story-quote">“' + esc(trunc(s.quote, 160)) + '”</div>';
+      var logo = safeImg(s.logo) || localImg(s.logo);
+      if (logo) html += '<img class="cpl-story-logo" src="' + esc(logo) + '" alt="' + esc((s.college || 'College') + ' logo') + '" onerror="this.remove()">';
       html += '</div>';
       card.innerHTML = html;
       grid.appendChild(card);
@@ -77,5 +99,5 @@
   else render();
 
   // Test/inspection surface.
-  window.CPL_STORIES_RENDER = { render: render, _pick: pick, _esc: esc, _trunc: trunc, _safeImg: safeImg };
+  window.CPL_STORIES_RENDER = { render: render, _pick: pick, _esc: esc, _trunc: trunc, _safeImg: safeImg, _localImg: localImg, _photoStyle: photoStyle };
 })();

@@ -1124,6 +1124,14 @@
       ".cst-frame .cst-frame-back{display:none;transform:scale(1.15);filter:blur(16px) brightness(.8);}",
       ".cst-frame.cst-fit .cst-frame-back{display:block;}",
       ".cst-frame.cst-fitc #cst-frame-img{object-fit:contain;}",
+      ".cst-live{margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;}.cst-live a{color:var(--cst-link);text-underline-offset:3px;}",
+      ".cst-mapcard{width:315px;height:208px;max-width:100%;box-sizing:border-box;overflow:hidden;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);display:flex;flex-direction:column;margin:6px 0;}",
+      ".cst-mapph{position:relative;flex:none;height:104px;overflow:hidden;background:var(--cst-ph-bg);}",
+      ".cst-mapph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}",
+      ".cst-mapph .cst-mapback{transform:scale(1.15);filter:blur(16px) brightness(.8);}",
+      ".cst-mapbody{padding:6px 10px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden;}",
+      ".cst-mapbody p{margin:0;}.cst-mapnm{font-weight:700;font-size:.95rem;color:var(--cst-heading);}.cst-mappath{font-size:.78rem;color:var(--cst-muted);}",
+      ".cst-mapq{font-size:.8rem;font-style:italic;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}.cst-mapcol{font-size:.76rem;color:var(--cst-muted);}",
       ".cst-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;font-size:.88rem;}.cst-dl dt{font-weight:600;color:var(--cst-muted);}.cst-dl dd{margin:0;}",
       ".cst-frame .cst-noimg{position:absolute;inset:0;}",
       ".cst-frame .cst-noimg .cst-ini{font-size:2.4rem;}",
@@ -1443,7 +1451,7 @@
   }
   // What the public pages will do with this frame, said under the framing controls.
   function framePubNote(fr) {
-    return fr.v === FRAME_V ? "The story heroes and the slide show take this framing after you save and the next Stories sync runs. The slide show uses the position and Show the whole photo; it keeps its own slow zoom, so Zoom does not apply there."
+    return fr.v === FRAME_V ? "The story heroes and the slide show take this framing after you save and the next Stories sync runs. Each preview surface uses the position, Zoom, the nudge and Show the whole photo; the slide show draws them under its own slow zoom."
       : "The public pages keep the framing they have today until you change a control here.";
   }
   // The frame in the shape the story view carries it (scripts/stories_sync.py pub_frame): x, y, py, z, fit.
@@ -1554,11 +1562,22 @@
     return lead ? lead + " at " + p.college : (p.college || "");
   }
 
-  // The Fact Sheet card, drawn by the Fact Sheet's own renderer and stylesheet. Its cards come from the MAP website's
-  // story cards, so the card reads the record's MAP website words first.
+  // One surface's public frame (x, y, z, fit, sx, sy): the Hero header's, with the surface's own on top (v8 item 10).
+  function surfPub(fr, name) {
+    if (!fr || typeof fr !== "object") return null;
+    var o = {}, k, own = fr.s && fr.s[name];
+    for (k in fr) if (k !== "s") o[k] = fr[k];
+    if (own) for (k in own) o[k] = own[k];
+    return o;
+  }
+  // The Fact Sheet card, drawn by the Fact Sheet's own renderer and stylesheet, at its own size. Its words come from
+  // the MAP website's story cards, so the card reads the record's MAP website words first. UI spec v8 item 7: it shows
+  // the story's photo (the published one, an upload, else the MAP website's), framed by the Fact Sheet's focal point
+  // (frame.s.fact over the Hero header's), the units in plain words before the path, the quote and the college logo.
   function factDoc(d) {
-    var w = webOf(d), card = { name: w.name || d.display_name || "", pathway: w.path || d.path || "", quote: w.quote || d.quote || "",
-      img: /^https:\/\//.test(d.photo_url || "") ? d.photo_url : "" };
+    var w = webOf(d), p = previewStory() || {}, ph = p.photo ? absPhoto(p.photo) : (/^https:\/\//.test(d.photo_url || "") ? d.photo_url : "");
+    var card = { name: w.name || d.display_name || "", pathway: w.path || d.path || "", quote: w.quote || d.quote || "", img: ph,
+      units: d.units == null ? "" : String(d.units), college: d.college || "", logo: p.logo ? absPhoto(p.logo) : "", frame: surfPub(p.frame, "fact") };
     var data = JSON.stringify({ stories: [card] }).replace(/</g, "\\u003c");
     return frameDoc('<link rel="stylesheet" href="fact-sheet/factsheet.css"><style>body{margin:0;padding:16px;}</style>',
       '<main class="wrap"><section><div class="cpl-stories-more"><h3 class="cpl-stories-h">More stories from across the system</h3>' +
@@ -1595,6 +1614,22 @@
       return '<button type="button" class="cst-w" data-pvw="' + x[0] + '" aria-pressed="' + (state.pvWidth === x[0]) + '">' + esc(x[1]) + "</button>";
     }).join("") + "</div>";
   }
+  // The MAP website card (UI spec v8 item 8): the live card's narrow pre-v6 size, 315 by 208 with a 104px photo band,
+  // no units chip; the units read in plain words before the path (item 11). The photo takes the MAP website surface's
+  // framing (frame.s.web over the Hero header's): zoom from the focal point and a nudge, over a blurred copy of itself,
+  // so the student sits in the band instead of small in a corner.
+  function webCard(d) {
+    var w = webOf(d), p = previewStory() || {}, f = surfPub(p.frame, "web") || {}, ph = p.photo ? absPhoto(p.photo) : "";
+    var x = f.x == null ? 50 : f.x, y = f.y == null ? 35 : f.y, z = (f.z || 100) / 100, sx = f.sx || 0, sy = f.sy || 0;
+    var st = "object-position:" + x + "% " + y + "%;transform:scale(" + z + ");transform-origin:" + x + "% " + y + "%;" + (sx || sy ? "translate:" + sx + "% " + sy + "%;" : "") + (f.fit ? "object-fit:contain;" : "");
+    var path = w.path || d.path || "", u = d.units ? d.units + " units" : "";
+    return '<div class="cst-mapcard" role="img" aria-label="' + esc("The MAP website card for " + (w.name || d.display_name || "this story")) + '">' +
+      '<div class="cst-mapph">' + (ph ? '<img class="cst-mapback" src="' + esc(ph) + '" alt="" aria-hidden="true"><img class="cst-mapimg" src="' + esc(ph) + '" alt="" style="' + esc(st) + '">' : "") + "</div>" +
+      '<div class="cst-mapbody"><p class="cst-mapnm">' + esc(w.name || d.display_name || "") + "</p>" +
+      ((u || path) ? '<p class="cst-mappath">' + esc(u ? u + (path ? " in " + path : "") : path) + "</p>" : "") +
+      ((w.quote || d.quote) ? '<p class="cst-mapq">\u201C' + esc(w.quote || d.quote) + "\u201D</p>" : "") +
+      '<p class="cst-mapcol">' + esc(w.college || d.college || "") + "</p></div></div>";
+  }
   // Open live view (UI spec v8 item 13): each preview links to the page it previews, in a new tab, so nobody leaves
   // the manager to check the real page. The Hero header links the public CPL Library and the other hero views.
   var LIVE = {
@@ -1617,15 +1652,16 @@
     loadPublished();
     switch (state.preview) {
       case "story":
-        return widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 810, "The story slide show with " + (p.name || "this story"),
+        // The slide show's preview in the shorter frame (v8 item 6): the page fills its window, so a 1440 by 533 frame
+        // (2.7 to 1) draws it that shape without changing the page.
+        return liveLinks("story") + widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 533, "The story slide show with " + (p.name || "this story"),
           'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"') +
-          '<p class="cst-dim">The story slide show (library/my-cpl-story), paused on this story. It shows the slide story, not the full story. It uses the photo’s position and Show the whole photo; it keeps its own slow zoom, so Zoom does not apply here.</p>' + SYNC_NOTE + logoNote;
+          '<p class="cst-dim">The story slide show (library/my-cpl-story), paused on this story. It shows the slide story, not the full story. It uses this surface’s framing: the position, Zoom, the nudge and Show the whole photo, under its own slow zoom. The college logo sits below the quote; the units read in plain words before the path.</p>' + SYNC_NOTE + logoNote;
       case "fact":
-        return framed("fact", phone ? 390 : 1000, 420, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"') +
-          '<p class="cst-dim">The Fact Sheet shows four of these cards at random. It reads them from the MAP website, so the card uses the MAP website card’s name, path and quote, and its photo.</p>';
-      case "web": var w = webOf(d);
-        return '<p class="cst-dim">On map.rccd.edu/cplstories today</p><p><strong>' + esc(w.name || "Not on the MAP website yet") + "</strong><br>" + esc(w.path) + "<br><em>" + esc(w.quote) + "</em><br>" + esc(w.college) + "</p>" +
-          '<p class="cst-dim">The same card from this record</p><p><strong>' + esc(d.display_name) + "</strong><br>" + esc(d.path) + "<br><em>" + esc(d.quote || d.headline) + "</em><br>" + esc(caption(d)) + "</p>";
+        return liveLinks("fact") + framed("fact", phone ? 390 : 1000, 460, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"') +
+          '<p class="cst-dim">The Fact Sheet shows four of these cards at random, at this size. It reads them from the MAP website, so the card uses the MAP website card’s name, path and quote; the photo, its framing, the units and the logo are this story’s.</p>';
+      case "web": return liveLinks("web") + webCard(d) +
+          '<p class="cst-dim">The MAP website’s story card at its own narrow size (315 by 208), drawn from the record’s MAP website words. The MAP website is MAP’s own page: it shows its own photo crop until MAP uses this framing.</p>';
       default:
         return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : Math.round(1464 / heroRatio()) + 40, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"') +
           '<p class="cst-dim">The Hero header, as it shows when this story’s turn comes. The name opens the full story.</p>' + SYNC_NOTE + logoNote;
