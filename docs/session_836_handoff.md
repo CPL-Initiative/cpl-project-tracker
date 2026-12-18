@@ -228,7 +228,7 @@ Open PRs left as they are, each with its owner: #4954 and #4944 (COBIx's), #5045
 
 The 152 rows with a recheck date on or before Dec 18 were not worked this firing; each keeps the earlier firings' note or reads "outcome not recorded".
 
-The nightly click-through's own run on `main` (50279192066, started by its schedule at 10:46Z, which cancelled this firing's dispatch 50278791267) passed 14 of 14 with #5064, and this firing closed #3555; the workflow has no step that closes its issue on a pass.
+The nightly click-through's own run on `main` (50279192066, started by its schedule at 10:46Z, which canceled this firing's dispatch 50278791267) passed 14 of 14 with #5064, and this firing closed #3555; the workflow has no step that closes its issue on a pass.
 
 **NEXT for the night:** from 00:00Z Dec 19: Merced's full guest read as the full read and Napa Valley's index run (`pdflist=`, `slugs=napa_valley`) as the preparation run, as the 09:12Z firing wrote; then this handoff's list from item 3.
 
