@@ -71,9 +71,9 @@
     "direction": "at_most",
     "threshold": 0,
     "counts_manual_grabs": false,
-    "n": 122,
+    "n": 93,
     "of": null,
-    "value": 122,
+    "value": 93,
     "measured": true,
     "met": false,
     "source": "kb/status/commons.json course facts to_confirm.batch1",
@@ -126,9 +126,9 @@
     "direction": "at_least",
     "threshold": 0.8,
     "counts_manual_grabs": false,
-    "n": 6153,
-    "of": 9427,
-    "value": 0.6527,
+    "n": 7922,
+    "of": 11478,
+    "value": 0.6902,
     "measured": true,
     "met": false,
     "source": "the card's own measure cr_rows_settled",
@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-18T13:58:04Z",
- "head": "a6cc8dbb3b8d867e939b55e798d07efe25950926",
+ "generated_at": "2026-12-18T17:42:46Z",
+ "head": "e40ecd1e41f2a8a4295e2fe976cb4368e4b61f6d",
  "items": [
   {
    "id": "confirm",
@@ -245,17 +245,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "4,069 cards to confirm under 135 common subjects; 122 in batch 1 of the content remint, listed first; a confirm brings 3,845 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-19",
-   "n": 4069,
+   "metric": "3,551 cards to confirm under 135 common subjects; 93 in batch 1 of the content remint, listed first; a confirm brings 3,355 to ready",
+   "n": 3551,
    "list": "sam",
    "list_n": 1,
    "rank": {
     "unit": "M-ID",
-    "n": 4069,
+    "n": 3551,
     "weight": 5.59,
-    "courses": 22730,
+    "courses": 19836,
     "ready": 1,
-    "score": 22730,
+    "score": 19836,
     "pin": false
    },
    "order": {
@@ -283,14 +283,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 4,069 cards to confirm under 135 common subjects; 122 in batch 1 of the content remint, listed first; a confirm brings 3,845 to ready; 730 wait on a statewide subject filing COBI owes, recheck 2026-12-19.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/reference/remint_batch1_mids.json.\nStart with: Common subject BUSI Business: 212 cards, 27 in batch 1; first card BUSI M1282.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,551 cards to confirm under 135 common subjects; 93 in batch 1 of the content remint, listed first; a confirm brings 3,355 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/reference/remint_batch1_mids.json.\nStart with: Common subject BUSI Business: 207 cards, 23 in batch 1; first card BUSI M1282.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "3fb7232ca40f7acaf28a7d5589885d651ade9007f9f9ce799d2bd569c1002b19",
+   "state_hash": "fa5ec7167c74f9f618a398040884798f416e2696ff6843186a0e886d768b54c4",
    "live_overlay": null
   },
   {
@@ -2485,67 +2485,6 @@
    "live_overlay": null
   },
   {
-   "id": "subjrule",
-   "name": "Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS, CHICANO to ETHN",
-   "pillar": "Curate",
-   "wave": false,
-   "card": "subjects",
-   "metric": "3 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 634 cards hold a course under it); local subject CHICANO to common subject ETHN Ethnic Studies (ruled 2026-12-15; 21 cards hold a course under it)",
-   "n": 3,
-   "list": "cobi",
-   "list_n": null,
-   "rank": {
-    "unit": "M-ID",
-    "n": 1350,
-    "weight": 5.59,
-    "courses": 7541,
-    "ready": 0.5,
-    "score": 3771,
-    "pin": false
-   },
-   "order": {
-    "card": "subjects",
-    "stage": 2,
-    "gate_job": true,
-    "gate_met": false,
-    "hopper": false,
-    "tier": "gate",
-    "stage_name": "Subjects and disciplines"
-   },
-   "to": "#commons/subjects/statewide",
-   "owner": "COBI",
-   "recheck": "2026-12-19",
-   "pillars": {
-    "Collect": "done",
-    "Curate": "COBI is working on it",
-    "Connect": "waits on Curate"
-   },
-   "next_need": "Curate: COBI is working on it; Connect: waits on Curate",
-   "needs_sam": {
-    "ruling": false,
-    "why": null
-   },
-   "parked": [
-    {
-     "k": "ruled",
-     "status": "ruled",
-     "reason": "Ruled; the work left is COBI's",
-     "n": 3,
-     "to": "#commons/subjects/statewide"
-    }
-   ],
-   "sam_acted": [],
-   "prompt": "COBI Subjects bot, sweep: Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS, CHICANO to ETHN on CPL Commons (Curate), under COBI is working on.\nNothing on this job awaits a ruling; the work left is yours.\nMetric: 3 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 634 cards hold a course under it); local subject CHICANO to common subject ETHN Ethnic Studies (ruled 2026-12-15; 21 cards hold a course under it).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/subjects/statewide\nOwner: COBI. Recheck Dec 19, 2026.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nHolds: A filing never changes a college's local subject code. Until a filing is saved, its cards stay out of the confirm by common subject action and its remint groups stay held.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Subjects bot, sweep: on CPL Commons (Curate), under COBI is working on: Subject rulings made, statewide filing owed: KIN to KINE, ART to ARTS, CHICANO to ETHN.\nState hash: a7677c97e0afbf3e0b6bf9eda8a987c9c514d29104287d09483d31cbc22f1f10. If kb/status/priority_items.json carries a different hash for job subjrule when you start, the job moved; read the new item first.\nMetric: 3 rulings made, statewide filing owed by COBI: local subject KIN to common subject KINE Kinesiology (ruled 2026-12-16; 695 cards hold a course under it); local subject ART to common subject ARTS Art (ruled 2026-12-16; 634 cards hold a course under it); local subject CHICANO to common subject ETHN Ethnic Studies (ruled 2026-12-15; 21 cards hold a course under it).\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/subjects/statewide\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"subjrule\", \"state_hash\": \"a7677c97e0afbf3e0b6bf9eda8a987c9c514d29104287d09483d31cbc22f1f10\", \"written\": <UTC time, Z>, \"bot\": \"Subjects\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
-   "owner_bot": {
-    "area": "Subjects",
-    "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
-   },
-   "assist_bots": [],
-   "state_hash": "a7677c97e0afbf3e0b6bf9eda8a987c9c514d29104287d09483d31cbc22f1f10",
-   "live_overlay": null
-  },
-  {
    "id": "topfix",
    "name": "Catalog reader: colleges the top fix reaches",
    "pillar": "Collect",
@@ -3159,14 +3098,8 @@
     "Common code at 90 or better",
     "Courses held for want of a code"
    ],
-   "jobs": [
-    "subjrule"
-   ],
-   "pillars": {
-    "Collect": "done",
-    "Curate": "COBI is working on it",
-    "Connect": "waits on Curate"
-   },
+   "jobs": [],
+   "pillars": null,
    "owner_bot": {
     "area": "Subjects",
     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2",
@@ -3180,17 +3113,17 @@
     {
      "label": "Cards that score ready",
      "metric": "cards_ready",
-     "n": 9259,
+     "n": 9688,
      "of": 15885,
-     "value": "9259 of 15885 cards",
+     "value": "9688 of 15885 cards",
      "met": false
     },
     {
      "label": "Cards waiting on a person",
      "metric": "cards_in_doubt",
-     "n": 4069,
+     "n": 3551,
      "of": null,
-     "value": "0 in doubt to rule on and 4069 with a discipline to confirm",
+     "value": "0 in doubt to rule on and 3551 with a discipline to confirm",
      "met": false
     },
     {
