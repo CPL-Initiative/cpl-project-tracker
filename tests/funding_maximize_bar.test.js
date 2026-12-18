@@ -14,6 +14,8 @@
 //       can do most of the work for you:)" below; applied credit's definition sits in parentheses, not after a colon;
 //       and the page carries a bold note near the top that it updates every 24 hours.
 //   W5  (Sam, 2026-12-17) credit P1/P2 How to maximize funding lists the $0 note's steps; the upload step adds Cx and JSTs.
+//   W6  (Sam, 2026-12-17: "only show on colleges with $0 quald funds") a $0 priority row of an institution that has
+//       qualified funds on another priority shows no Why are my qualified funds $0? (COBIx's follow-up on #5030).
 //   W3f (Sam, 2026-12-17) the noncredit attestation note's How to meet it closes it and opens Priority 2's How to meet it.
 //   W3e (Sam, 2026-12-17) NC Priority 2 counts the day it is filed: one instruction, no step heading or list, funds right away.
 //   W3d (Sam, 2026-12-17) the noncredit cards drop the separate check-back step and say "(tomorrow morning)".
@@ -230,5 +232,24 @@ const rowOf = (doc, name) => Array.from(doc.querySelectorAll("#cplFundTable tr.c
     check("W5" + "cd"[i] + ": its upload step names Credit by Exam (Cx), high school articulated courses (Cx) and JSTs for all enrolled military",
       /Credit by Exam \(Cx\) credit in the last two years, including high school articulated courses \(Cx\) and JSTs for all enrolled military\./.test(why[0]));
   });
+}
+{
+  // W6: Butte has applied units (Priority 1 qualifies) and nothing transcribed (Priority 2 reads $0).
+  const P = { Butte: { pe: 60, pe_u: 900, pa: 60, pa_u: 900, p3: 0, p3_u: 0 } };
+  const { w, doc, T } = page(P);
+  T._setShared({ participationDeadline: "2099-11-01", yearPriorities: { "1": {
+    "0": { strategies: STRATS, metric_src: "pa_u" }, "1": { metric_src: "p3_u" } } } });
+  T.render();
+  click(w, rowOf(doc, "Butte").querySelector(".cplfund-caret"));
+  const subs = Array.from(doc.querySelectorAll("#cplFundTable tr.cplfund-subrow")).filter((r) => {
+    let q = r.previousElementSibling; while (q && !q.classList.contains("cplfund-row")) q = q.previousElementSibling;
+    return q && q.querySelector(".cplfund-instname").textContent.trim() === "Butte"; });
+  const p2 = subs.filter((r) => /Priority 2 \(CR\)/.test(r.textContent))[0];
+  const p2Zero = !!p2 && Array.from(p2.querySelectorAll("td.c")).some((td) => /^\$0(\s|$)/.test(td.textContent.trim()));
+  const p1 = subs.filter((r) => /Priority 1 \(CR\)/.test(r.textContent))[0];
+  const p1Funded = !!p1 && Array.from(p1.querySelectorAll("td.c")).some((td) => /^\$[1-9]/.test(td.textContent.trim()));
+  check("W6a: the fixture has Priority 1 qualified and Priority 2 at $0 (" + p1Funded + "/" + p2Zero + ")", p1Funded && p2Zero);
+  check("W6b: that $0 Priority 2 row shows How to maximize funding and no Why are my qualified funds $0?",
+    !!p2 && !!p2.querySelector(".cf-maxbtn") && !p2.querySelector(".cf-whybtn") && !doc.querySelector("#cplFundTable .cf-whybtn"));
 }
 finish();
