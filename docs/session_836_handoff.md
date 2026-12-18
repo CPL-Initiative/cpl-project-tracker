@@ -119,4 +119,48 @@ Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`; it stamped handoff 83
 
 Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
 
+Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 7 hunt rows worked and 3 of them closed; 159 carried a recheck date before Dec 18 at the start). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 08:12-08:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5057, #5058, #5059), and #5055 from the earlier firing. Waiting on COBIx: none. Hunt rows added: 0.
 Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 1 outline host loaded, 1 prepared; 2 hunt rows worked of 171 due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 06:12-07:35 UTC. Collected: 1,611/0 rows; outline rows 1,611. Substantive PRs merged: 4 (#5052, #5051, #5053, #5054), with #5002 and #5055 ready on green. Waiting on COBIx: none. Hunt rows added: 2.
+
+### The 08:12Z firing (S836n)
+
+S836 had not worked since 04:39Z and the 06:12Z firing had released the lock, so this firing ran as S836n again: no moniker, no new handoff file. Lock `S836 2026-12-18T08:12Z`, taken clean and released at the end.
+
+Mode: one session (3 programs ready to read against a floor of 25, census of 07:30Z, with 30 more waiting on a reader change; no outline host with 400 pages due; the UTC day's one full outline read and one preparation run were already used by Victor Valley's read and Napa Valley's page read; Friday UTC is no rotation day, and tail mode sends no paid read under the floor).
+
+Landed or opened, in order:
+
+- **#5055** (the 06:12Z firing's credential watch) merged on its green `test`.
+- **#5057 (merged 08:26Z), Sam's Dec 17 rulings (20 rows), ported from COBIx's #5047** with the docs index rebuilt; #5047 is closed with a pointer. #5047 failed `fast` at "docs index + catalogs STALE" on every head since 02:35Z, and the merge workflow merged `main` into it at 07:36Z, 07:45Z and 07:57Z. The workflow merged `main` into it once more at 08:22Z. The rulings file is COBIx's, unchanged. Low-risk.
+- **#5058 (merged 08:39Z), the fast set runs the census of test files** when a pull request adds, edits or deletes a file directly under `tests/` (`scripts/ci_fast_select.py`). Replayed on #5049's diff, the census is selected; with a probe file it exits 1 and names it. This is the build item on `hunt-queue-new-test-file-passes-pr-test-then-reddens-main-s836n`. Low-risk; its own `test` is the full set.
+- **#5059 (merged 08:37Z on COBIx's No blockers of 08:21Z), the merge workflow stops at one merge of `main` for a failing PR** (`scripts/cobix_merge.py`, `fails_on_its_own()`): when the head is itself a merge of `main` and a job that fails on it failed on the head before that merge, the PR is left alone and the sweep line says a push moves it. It fails open on any doubt. On live data it read True for #5047 and False for #4954. High-risk (the gate).
+- **Handoff item 2 is closed, with no new test.** #5044 (merged 01:02Z) already pins the institution-level $0 gate as W6; the older-attestation branch left the page under Sam's "use just card 2 for all instances" (COBIx on #5030, 21:02Z Dec 17). The funding lane's NEXT line says so now.
+- **Clovis Community College's hunt row is closed.** Live read at 08:25Z: 428 SLO rows and 428 objective rows from read 49963280626, loaded by #4972 on Dec 17 with a receipt and its live SELECT. The collection-path registry's two Clovis course records still said the host was behind a sign-in; they now name the public host and the load.
+- **Victor Valley's leftovers are counted** (on the row): 7 of 806 courses file SLOs as one item holding a numbered list the page prints on one line, and 3 file objectives that way. They stay as printed (**DECIDED** `d-victor-valley-one-line-lists-stay-as-printed-s836n`, the session's, Sam's to revise). Of the 104 record codes the index holds no outline for, 3 are a records spelling with an indexed twin, 1 differs by a leading zero, 97 are a number the Active list does not hold, and 3 are under a subject the index does not hold.
+
+A finding for the next checked pass: 21 of the registry's 118 "course SLOs" records say the route is not loaded while the live count shows SLOs on that college's Active-program courses (American River 1,447 of 1,549, Santa Barbara City 1,269 of 1,397, Santa Rosa 1,069 of 1,540 among them). The Commons does not read those records for a college with live SLOs (`kb/_cor_source_found.py` stops counting it), so nothing on a page is wrong; the file is COBIx's Dec 9 draft and its course records are stale. Asked on issue #3358: whether COBIx regenerates it or a session derives those fields from the live count.
+
+Steps 6, 7 and 9, read live at 08:20Z and 08:27Z: the same Library requests as at 06:20Z (nothing to draft), no unbuilt Exhibits-tab rule, both re-analysis requests done, no to-do marked done since Dec 17. Step 10 ran at 06:12Z.
+
+Open PRs left as they are, each with its owner: #4954 and #4944 (COBIx's), #5045 (Stories v8, a draft until Sam tests the framing), #4893 (a draft; the CNST M1107 pointer waits on Sam), #4726 (S803n's draft, by its own note).
+
+#### Hunt rows (this firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-sjcc-clovis-outline-leads` (closed) | Clovis is live with its receipt; the registry names the public host | | |
+| `hunt-queue-new-test-file-passes-pr-test-then-reddens-main-s836n` (closed) | #5058 merged | | |
+| `hunt-queue-merge-workflow-freshens-a-real-failure-every-main-commit-s821n` (closed) | #5059 merged | | |
+| `hunt-courses-victor-valley-no-outline-and-one-line-lists-s836n` | Counted (above); the 123 named from the live count are still owed | Sky (Courses) | Dec 21 |
+| `hunt-courses-orange-coast-outline-404s-s821n`, `hunt-courses-coast-district-outline-404s-s821n` | No run sent: the UTC day's two outline slots were used. Outcome not recorded | The CPL queue | Dec 19 |
+| `hunt-programs-capture-waves-unlanded-s821n` | Fresno City's five are loaded (#5023); Santa Ana 32396, Norco 30056, Chaffey 36629 and 46302 wait on a filing capture | Sky (Programs) | Dec 21 |
+
+No row was added. 158 older rows still carry a recheck date before Dec 18; this firing did not work them, and the seven other rows due Dec 19 keep the 06:12Z firing's note.
+
+**NEXT for the night:** read `main`'s full run after #5058 and #5059 (runs 50258478405 and 50258710025 were in flight at 08:40Z); from 00:00Z Dec 19, Napa Valley's index run (`pdflist=`, `slugs=napa_valley`) as the preparation run and the Coast district's new-only reread as the full read; then this handoff's list from item 3.
+
+Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`), the funding lane's NEXT line, the hunt rows, the registry's two Clovis records, the `cpl_memory` rows `d-victor-valley-one-line-lists-stay-as-printed-s836n`, `f-fast-set-runs-test-census-on-tests-change-s836n`, `f-merge-workflow-one-freshen-then-stop-s836n` and `f-collection-path-registry-21-course-records-stale-s836n`, and the vault note `07-session-notes/2026-12-18-s836n-night-run-0812z.md`. Skipped: everything else in the full set; the holder of 836 writes handoff 837.
+
+Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
+
+Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 7 hunt rows worked and 3 of them closed; 159 carried a recheck date before Dec 18 at the start). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 08:12-08:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5057, #5058, #5059), and #5055 from the earlier firing. Waiting on COBIx: none. Hunt rows added: 0.
