@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql",
+ "name": "s836n_subject_filings_kin_art_chicano",
+ "version": "20261218132539",
+ "sha256": "17a0987af9dd9e595e38e0a924685e4558d7edd4a49b3155bb259ecec651e764",
+ "run": "50304266348",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 3
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261218132539"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"json_build_object\":{\"filings\":3}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
