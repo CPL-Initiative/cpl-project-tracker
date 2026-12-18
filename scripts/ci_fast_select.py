@@ -37,6 +37,11 @@ INDIRECT = ("kb/status/", "kb/reference/")
 DATA_SUFFIXES = (".json", ".jsonl", ".csv", ".tsv", ".sql", ".md", ".txt", ".gz", ".html", ".xml")
 CODE_SUFFIXES = (".py", ".js", ".mjs", ".html", ".css", ".sh", ".yml", ".yaml", ".sql")
 MIN_BASENAME = 8
+# A change to any file directly under tests/ (added, edited or deleted) also runs the census of test files (S836n,
+# 2026-12-18). #5049 added tests/victor_valley_numbered_outline_test.py with no pull-request step naming it; the fast
+# set ran the new file alone and passed, the census failed on main's full run, and main was red for 3 hours 43 minutes
+# (hunt-queue-new-test-file-passes-pr-test-then-reddens-main-s836n). #4925 failed the same way on Dec 17.
+CENSUS = "tests/every_test_runs_test.py"
 SHARED_FOLDERS = {"kb/status", "kb/reference", "kb/receipts", "kb/migrations", "kb/receipts/index"}
 
 
@@ -109,6 +114,8 @@ def select(paths: list[str], root: str = ".") -> dict:
         for name, text in T.items():
             if any(n in text for n in ns):
                 chosen.add(name)
+    if any(p.startswith("tests/") and p.count("/") == 1 for p in paths):
+        chosen.add(CENSUS)
     chosen = sorted(c for c in chosen if os.path.exists(os.path.join(root, c)))
     unread = [p for p in paths if p.startswith(INDIRECT) and not any(p in T[c] for c in chosen if c in T)]
     if unread:

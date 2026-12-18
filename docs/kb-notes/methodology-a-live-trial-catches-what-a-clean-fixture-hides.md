@@ -1,7 +1,7 @@
 ---
 title: A live five-record trial catches what a clean fixture hides
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [methodology, testing, fixtures, readers, course-outcomes]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -39,6 +39,10 @@ one, and the loader writes `course_title` from that field. The fix (#4582) went 
 
 Any reader or loader whose source is a live page or export. It does not replace the fixture test, which guards the
 parse against regressions; the trial guards against the fixture being wrong about the source.
+
+## A second case: a button that calls a deployed function (S838, 2026-12-18)
+
+My CPL Stories' Refresh now (#4877) shipped with a jsdom guard that proved the call. The deployed function held no dispatch token, so every press from Dec 15 to Dec 18 answered 503; nobody pressed it until Sam did. The fix (#5078) was one fallback token. The same rule holds: a control that calls a deployed function is not done until one live press returns 200 and the run it starts succeeds.
 
 ## See also
 

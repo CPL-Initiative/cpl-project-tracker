@@ -125,6 +125,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* ── the public header (the library's): the CPL Initiative lockup to the
    Chancellor's Office CPL page, and the way out to the public CPL pages ── */
+.mh-update{margin:10px 0 0; font-weight:700; color:var(--seal-blue)}
 .cplh{background:var(--surface-opaque); border-bottom:1px solid var(--header-line); color:var(--text-body); font-size:.95rem; line-height:1.4}
 .cplh-in{position:relative; min-height:76px; padding-block:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 32px}
 .cplh-logo{display:inline-flex; min-height:24px}
@@ -564,6 +565,8 @@ section[hidden], #contents[hidden]{display:none}
     <div class="mh-text">
       <h1 id="page-title">2026-2028 CPL Initiative Funding</h1>
       <div class="title-accent" aria-hidden="true"></div>
+      <!-- Sam, 2026-12-17: "on the main page near the top add a bold note that the system updates every 24 hours." -->
+      <p class="mh-update" id="updateNote">This page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately.</p>
       <!-- THE COUNT CARDS (Sam, 2026-11-24), in place of the gold rule wherever the
            Simple view package shows: simple_view.js paints them from the funding
            module's own condition logic (CPL_FUNDING_TAB.condCards). -->

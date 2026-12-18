@@ -49,7 +49,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [CPL executive presentations — lessons (BOG update + CBO budget workshop)](../cpl_presentations_lessons.md) | `cpl_presentations_lessons.md` | 2026-07-20 |  |
 | [CPL Fact Sheet — lessons](../fact_sheet_lessons.md) | `fact_sheet_lessons.md` | 2026-06-25 | 2026-08-21 |
 | [CPL Implementation Funding tab — archived lessons (2026-06-11 → 2026-08-03)](../cpl_funding_lessons_archive.md) | `cpl_funding_lessons_archive.md` | 2026-06-11 | 2026-10-25 |
-| [CPL Implementation Funding tab — workstream lessons](../cpl_funding_lessons.md) | `cpl_funding_lessons.md` | 2026-06-11 | 2026-12-15 |
+| [CPL Implementation Funding tab — workstream lessons](../cpl_funding_lessons.md) | `cpl_funding_lessons.md` | 2026-06-11 | 2026-12-17 |
 | [CPL News lane — lessons](../cpl_news_lessons.md) | `cpl_news_lessons.md` | 2026-06-21 |  |
 | [CPL Pathways tab — apprenticeship-to-baccalaureate course maps (lessons)](../cpl_pathways_lessons.md) | `cpl_pathways_lessons.md` | 2026-07-10 |  |
 | [CPL Student Portal "Credit for Being You" video — audio restoration & accessibility lessons](../cpl_portal_video_lessons.md) | `cpl_portal_video_lessons.md` | 2026-07-23 |  |
@@ -76,7 +76,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [MAP Custom Reports (3 new) — wiring, reconciliation & lessons](../map_custom_reports_lessons.md) | `map_custom_reports_lessons.md` | 2026-08-19 |  |
 | [MAP Users — lessons](../map_users_lessons.md) | `map_users_lessons.md` | 2026-08-05 |  |
 | [Mission Control + CO-Platform Strategy — lessons](../mission_control_lessons.md) | `mission_control_lessons.md` | 2026-06-29 |  |
-| [My CPL Stories — Decisions & Lessons](../my_cpl_stories_lessons.md) | `my_cpl_stories_lessons.md` | 2026-12-13 | 2026-12-16 |
+| [My CPL Stories — Decisions & Lessons](../my_cpl_stories_lessons.md) | `my_cpl_stories_lessons.md` | 2026-12-13 | 2026-12-18 |
 | [Noncredit & Learning-Partner CPL — workstream lessons](../noncredit_cpl_lessons.md) | `noncredit_cpl_lessons.md` | 2026-08-05 | 2026-12-05 |
 | [Obsidian vault hygiene — lessons](../obsidian_vault_hygiene_lessons.md) | `obsidian_vault_hygiene_lessons.md` | 2026-08-28 | 2026-08-28 |
 | [OpenClassrooms Digital Marketer → CCC CPL crosswalk — lessons](../openclassrooms_crosswalk_lessons.md) | `openclassrooms_crosswalk_lessons.md` | 2026-09-29 |  |

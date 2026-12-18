@@ -3170,7 +3170,7 @@
     }
 
     // Green = articulated (earning colleges across the identities); orange =
-    // potential adopters (adoption_leverage; over-merged already withheld upstream).
+    // potential adopters (adoption_leverage: every college teaching a course in the M-ID).
     var adopters = {};
     (r.articulations || []).forEach(function (a) {
       (a.local || []).forEach(function (lc) {

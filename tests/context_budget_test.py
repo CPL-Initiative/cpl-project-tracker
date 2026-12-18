@@ -165,9 +165,11 @@ try:
     # ---- (5) the hook: announce once, escalate once ----------------------
     home = os.path.join(tmp, "home")
     os.makedirs(os.path.join(home, ".claude"))
-    warn_t = transcript(os.path.join(tmp, "w.jsonl"), 700_000)
-    emerg_t = transcript(os.path.join(tmp, "x.jsonl"), 760_000)
-    ok_t = transcript(os.path.join(tmp, "o.jsonl"), 400_000)
+    # Pass c1 (one auto compact at the fallback ceiling): the hand-off pass.
+    C1 = [(786_077, "auto")]
+    warn_t = transcript(os.path.join(tmp, "w.jsonl"), 700_000, C1)
+    emerg_t = transcript(os.path.join(tmp, "x.jsonl"), 760_000, C1)
+    ok_t = transcript(os.path.join(tmp, "o.jsonl"), 400_000, C1)
 
     c1, e1 = run_hook(home, warn_t, "S")
     c2, _ = run_hook(home, warn_t, "S")
@@ -197,6 +199,27 @@ try:
                                cwd=ROOT)
     check("(5i) garbage input fails soft", r_garbage.returncode == 0,
           "a broken meter must never block a session")
+
+    # ---- (5c0) the first pass rides through one compact (Sam, S839) -----
+    # Before any compact (c0) the session keeps working: no warning, and at
+    # the emergency line only "push what is in flight". The checkpoint comes
+    # at c1's warning, so a session hands off before its SECOND compact.
+    w0 = transcript(os.path.join(tmp, "w0.jsonl"), 700_000)
+    e0 = transcript(os.path.join(tmp, "e0.jsonl"), 760_000)
+    d0, _ = run_hook(home, w0, "P")
+    d1, f1 = run_hook(home, e0, "P")
+    d2, _ = run_hook(home, e0, "P")
+    check("(5j) c0: the warning line is silent (ride through the compact)", d0 == 0)
+    check("(5k) c0: the emergency line says push, not checkpoint",
+          d1 == 2 and "c0" in f1 and "push" in f1 and "DEFERRED" not in f1, f1)
+    check("(5l) c0: the push note speaks once", d2 == 0)
+    d3, f3 = run_hook(home, warn_t, "P")
+    check("(5m) after the first compact the c1 warning still speaks",
+          d3 == 2 and "CONTEXT PRESSURE" in f3 and "c1" in f3,
+          "a c0 announcement must not mute the hand-off warning")
+    _, m0 = meter(w0)
+    _, m1 = meter(warn_t)
+    check("(5n) the meter names the pass", m0.get("pass") == "c0" and m1.get("pass") == "c1")
 
     # ---- (6) REGRESSION: the failure we actually had ---------------------
     # Real context values from session 29f0b5fd, 2026-08-29, which auto-

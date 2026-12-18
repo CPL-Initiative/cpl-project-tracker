@@ -120,7 +120,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A freehand catalog needs an authority file, not a vote](../kb-notes/methodology-a-freehand-catalog-needs-an-authority-file-not-a-vote.md) | methodology | published | 2026-09-16 | 2026-09-16 |
 | [A gate cannot protect the step that fills it](../kb-notes/methodology-a-gate-cannot-protect-the-step-that-fills-it.md) | methodology | published | 2026-08-19 | 2026-08-19 |
 | [A gateway error is not an answer](../kb-notes/methodology-a-gateway-error-is-not-an-answer.md) | methodology | published | 2026-10-02 | 2026-10-02 |
-| [A generated file accepts your edit, and that is what makes it dangerous](../kb-notes/methodology-a-generated-file-accepts-your-edit.md) | methodology | published | 2026-09-18 | 2026-09-18 |
+| [A generated file accepts your edit, and that is what makes it dangerous](../kb-notes/methodology-a-generated-file-accepts-your-edit.md) | methodology | published | 2026-09-18 | 2026-12-17 |
 | [A generated file is built with the runner's Python, because float sums round differently across versions](../kb-notes/methodology-a-generated-file-is-built-with-the-runners-python.md) | methodology | published | 2026-11-21 | 2026-11-21 |
 | [A generator committed behind its output is a trap, not a convenience](../kb-notes/methodology-a-generator-that-lags-its-output-is-a-trap.md) | methodology | published | 2026-09-05 | 2026-09-05 |
 | [A generator does not know what a comment is](../kb-notes/methodology-a-generator-does-not-know-what-a-comment-is.md) | methodology | published | 2026-09-18 | 2026-09-18 |
@@ -156,7 +156,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A letter holds roles, never addresses](../kb-notes/methodology-a-letter-holds-roles-never-addresses.md) | methodology | internal | 2026-10-23 | 2026-10-23 |
 | [A limit nobody can see eats work, and a limit enforced twice drifts](../kb-notes/methodology-a-silent-cap-eats-work-and-a-paired-cap-drifts.md) | methodology | published | 2026-08-12 | 2026-08-12 |
 | [A limit that bounds one side of a union lets the other side drown it](../kb-notes/methodology-bound-both-sides-of-a-union.md) | methodology | published | 2026-08-13 | 2026-08-13 |
-| [A live five-record trial catches what a clean fixture hides](../kb-notes/methodology-a-live-trial-catches-what-a-clean-fixture-hides.md) | methodology | published | 2026-12-11 | 2026-12-11 |
+| [A live five-record trial catches what a clean fixture hides](../kb-notes/methodology-a-live-trial-catches-what-a-clean-fixture-hides.md) | methodology | published | 2026-12-11 | 2026-12-18 |
 | [A live rename must be order-proof, because the database and the deploy cannot be simultaneous](../kb-notes/methodology-a-live-rename-must-be-order-proof.md) | methodology | published | 2026-08-15 | 2026-08-15 |
 | [A live-painted page still goes stale in its prose](../kb-notes/methodology-a-live-painted-page-still-goes-stale-in-its-prose.md) | methodology | published | 2026-09-01 | 2026-09-02 |
 | [A liveness set must be able to contain what it judges — or it condemns by construction](../kb-notes/methodology-a-liveness-set-must-be-able-to-contain-what-it-judges.md) | methodology | published | 2026-09-05 | 2026-10-05 |

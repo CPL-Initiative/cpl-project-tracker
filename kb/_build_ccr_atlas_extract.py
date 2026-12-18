@@ -94,7 +94,7 @@ def main():
 
     # ── discipline aggregates (the forest) ──────────────────────────────────
     agg = defaultdict(lambda: {"ids": 0, "members": 0, "flagged": 0,
-                               "reviewed": 0, "over_merged": 0, "decisions": 0})
+                               "reviewed": 0, "decisions": 0})
     for r in rows:
         d = r.get("disc") or BLANK
         a = agg[d]
@@ -106,8 +106,6 @@ def main():
         if any(v is True or (isinstance(v, str) and v)
                for k, v in fl.items() if k != "reviewed"):
             a["flagged"] += 1
-        if fl.get("over_merged"):
-            a["over_merged"] += 1
     # a component counts once against every named discipline it touches; a
     # component with NO named discipline lands in the triage pile, which is a
     # DIFFERENT job (assign a discipline) and must not be blended into the rest.

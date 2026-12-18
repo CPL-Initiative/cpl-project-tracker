@@ -19,6 +19,7 @@
   "use strict";
 
   var DATA_URL = "./adopt_data.json", MORE_URL = "./adopt_more.json", ALIGN_URL = "./adopt_align.json", AI_URL = "./adopt_ai.json";
+  var SKILLS_URL = "./credential_skills.json";  // skills the issuer publishes, keyed on issuer + credential name (kb/_build_credential_skills_panel.py)
   var SHARD_URL = "../../kb/cpl_ai/hosted/shards/";  // CPL-AI's whole recommendations, hosted frozen (kb/cpl_ai/hosted/)
   var TIER = { 1: "Strong evidence", 2: "Faculty interpretation", 3: "Limited evidence" };
   var MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses";  // map_links.js MAP_PAGE
@@ -68,7 +69,7 @@
       if (v.grp && typeof v.grp === "object") d.grp = v.grp; if (v.rv && typeof v.rv === "object") d.rv = v.rv; } } catch (e) { /* private window */ }
     return d;
   })();
-  var state = { view: "list", shown: PAGE, rows: [], cols: [], groups: [], flat: [], mxRows: [], sel: null, sc: null, other: {}, asks: {}, asksRead: false };
+  var state = { view: "list", shown: PAGE, rows: [], cols: [], groups: [], flat: [], mxRows: [], sel: null, sc: null, other: {}, asks: {}, asksRead: false, skillsOpen: {} };
   var pickers = {};
 
   function $(id) { return document.getElementById(id); }
@@ -879,7 +880,9 @@
       return html + '<p class="lines">' + (c.sk ? "The issuer’s " + plural(c.sk, "skill area is", "skill areas are") + " harvested; the course outcomes of the colleges that could carry it are next."
         : "The issuer’s skills are not harvested for this credential yet; the nightly watch adds a batch each run. Course outcomes are harvested for " + plural(cover.colleges || 0, "college", "colleges") + ", " + plural(cover.courses || 0, "course", "courses") + ", so far.") + "</p>";
     }
-    html += '<p class="lines">Skills the issuer publishes (' + esc(a.issuer_skills_kind || "skill areas") + (a.source ? ', <a href="' + esc(a.source) + '" target="_blank" rel="noopener">source</a>' : "") + ')</p><ul class="skl">'
+    var se = SK && SK[skillsKey(c)];
+    var dup = !!(se && (se.t === "A" || se.t === "B"));
+    if (!dup) html += '<p class="lines">Skills the issuer publishes (' + esc(a.issuer_skills_kind || "skill areas") + (a.source ? ', <a href="' + esc(a.source) + '" target="_blank" rel="noopener">source</a>' : "") + ')</p><ul class="skl">'
       + a.skills.map(function (s) { return "<li>" + esc(s.domain) + (s.weight ? ' <span class="w">' + esc(String(s.weight)) + (/%/.test(String(s.weight)) ? "" : "%") + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     if (!a.courses.length) {
       return html + '<p class="lines">Course outcomes are not harvested yet for the colleges that award it (the harvest covers ' + plural(cover.colleges || 0, "college", "colleges") + ", " + plural(cover.courses || 0, "course", "courses") + ").</p>";
@@ -900,7 +903,135 @@
     return html;
   }
 
-  function openPanel(ci, at, toReq, toSec) {
+  // ── Skills the issuer publishes (the Credentials team's sidebar dataset, rebuilt 2026-12-15) ──
+  // credential_skills.json is keyed on normalized issuer + credential name, the same normalization the dataset uses
+  // (lower case, & read as and, ® ™ © dropped, every other run of characters outside a-z 0-9 + # read as one space).
+  // The file is read once, when the first panel opens, so the list never waits on it.
+  var SK = null, SK_SHOW = 8;
+  function skillsKey(c) {
+    var n = function (x) {
+      return String(x || "").toLowerCase().replace(/&/g, "and").replace(/[\u00ae\u2122\u00a9]/g, "")
+        .replace(/[^a-z0-9+#]+/g, " ").trim().replace(/\s+/g, " ");
+    };
+    return n(c.i) + "|" + n(c.t);
+  }
+  function loadSkills(ci, at) {
+    if (state.skillsLoading || SK || state.skillsFailed) return;
+    state.skillsLoading = true;
+    fetch(SKILLS_URL, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && d.skills && typeof d.skills === "object") SK = d.skills; else state.skillsFailed = true; })
+      .catch(function () { state.skillsFailed = true; })
+      .then(function () {
+        state.skillsLoading = false;
+        var act = document.activeElement, wasWait = !!(act && act.id === "pn-skills-wait");
+        if ($("ad-panel").classList.contains("open") && state.open) openPanel(state.open[0], state.open[1], false, null, true);
+        if (wasWait && act && document.contains(act)) act.focus();
+      });
+  }
+  function isPdf(u) { return /\.pdf(\?|#|$)/i.test(String(u || "")); }
+  function sourceLabel(u) { return (isPdf(u) ? "the issuer\u2019s document (PDF) on " : "the issuer\u2019s page on ") + sourceHost(u); }
+  function sourceHost(u) { var m = String(u || "").match(/^https?:\/\/([^/]+)/); return m ? m[1].replace(/^www\./, "") : ""; }
+  function skillItems(list) {
+    return list.map(function (x) {
+      return "<li>" + esc(x[0]) + (x[2] ? ' <span class="sk-w">(' + esc(x[2]) + " of the exam)</span>" : "") + "</li>";
+    }).join("");
+  }
+  function skillsBlock(c) {
+    var key = skillsKey(c);
+    var html = '<section class="sk-sec" id="pn-skills" aria-labelledby="pn-skills-h"><h3 id="pn-skills-h">Skills the issuer publishes</h3>';
+    if (!SK) {
+      return html + '<p class="lines" id="pn-skills-wait">' + (state.skillsFailed
+        ? "The list of skills the issuer publishes could not be read right now."
+        : "Reading the skills the issuer publishes\u2026") + "</p></section>";
+    }
+    var e = SK[key];
+    if (!e || (e.t !== "A" && e.t !== "B" && e.t !== "C")) {
+      return html + '<p class="lines">No skills from the issuer have been found for this credential yet.</p></section>';
+    }
+    if (e.t === "C") {
+      var f = e.f || [];
+      return html + '<p class="lines">No skills from the issuer have been found for this credential yet. A competency model for this field, written by the U.S. Department of Labor, is linked below. The issuer does not link it.</p>'
+        + '<p class="sk-src"><button type="button" class="word sk-open" data-sk-src="' + esc(f[1]) + '">' + esc(f[0]) + "</button></p></section>";
+    }
+    var lines = e.s || [], stmts = lines.filter(function (x) { return x[1] === "statement"; }), doms = lines.filter(function (x) { return x[1] !== "statement"; });
+    var lead = stmts.length && doms.length ? "The issuer describes what a holder can do, and names the areas the exam covers."
+      : stmts.length ? "The issuer describes what a holder can do."
+      : "The issuer names the areas or topics this credential covers.";
+    html += '<p class="lines">' + lead + " Every line is quoted in the issuer\u2019s own words.</p>";
+    var open = !!state.skillsOpen[key];
+    var shown = 0;
+    [["What a holder can do", stmts], ["Areas the exam or credential covers", doms]].forEach(function (g) {
+      if (!g[1].length) return;
+      if (stmts.length && doms.length) html += '<p class="sk-sub">' + g[0] + "</p>";
+      var room = open ? g[1].length : Math.max(0, SK_SHOW - shown);
+      var part = g[1].slice(0, room);
+      shown += part.length;
+      if (part.length) html += '<ul class="sk-list">' + skillItems(part) + "</ul>";
+    });
+    if (lines.length > SK_SHOW) {
+      html += '<p class="sk-more"><button type="button" class="word" data-sk-more="' + esc(key) + '" aria-expanded="' + (open ? "true" : "false") + '">'
+        + (open ? "Show fewer" : "Show all " + lines.length + " lines") + "</button></p>";
+    }
+    if (e.u) {
+      html += '<p class="sk-src">Source: <button type="button" class="word sk-open" data-sk-src="' + esc(e.u) + '">' + esc(sourceLabel(e.u)) + "</button>"
+        + '<span class="sk-note">Opens in a bar at the bottom of this page, so your place here stays.</span></p>';
+    }
+    if (e.v === "some" || e.v === "unchecked") {
+      html += '<p class="sk-note">Some lines could not be matched word for word on the issuer\u2019s page at the last check (December 15, 2026); they come from the saved copy of the issuer\u2019s text.</p>';
+    }
+    return html + "</section>";
+  }
+  // A source opens in a bottom bar on this page (2026-12-02), with the address, a Copy link control and a plain
+  // link for a reader whose browser will not frame the issuer's site. A PDF source shows no frame: many browsers
+  // will not show a PDF inside another page.
+  function openSourceBar(u, back) {
+    var bar = $("sk-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Source page");
+      document.body.appendChild(bar);
+    }
+    state.skBack = back || null;
+    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">Source: ' + esc(sourceHost(u)) + '</span>'
+      + '<span class="sk-bar-url">' + esc(u) + '</span>'
+      + '<button type="button" class="word" id="sk-copy">Copy link</button><span class="sk-copied" id="sk-copied" role="status" aria-live="polite"></span>'
+      + '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open in a new tab</a>'
+      + '<button type="button" class="word" id="sk-bar-close">Close</button></div>'
+      + (isPdf(u) ? '<p class="sk-bar-pdf">This source is a PDF file, which many browsers will not show inside another page. Use Open in a new tab to read it, or Copy link to keep the address.</p>'
+        : '<iframe class="sk-bar-frame" title="Source page on ' + esc(sourceHost(u)) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
+        + '<p class="sk-note sk-bar-foot">If the issuer\u2019s page does not appear here, the issuer does not allow it to show inside another site. Use Open in a new tab.</p>');
+    bar.classList.add("open"); document.body.classList.add("sk-bar-open");
+    $("sk-copy").onclick = function () {
+      var done = function () { $("sk-copied").textContent = "Link copied to clipboard"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { $("sk-copied").textContent = "Copy did not work; select the address above."; });
+      else $("sk-copied").textContent = "Copy did not work; select the address above.";
+    };
+    $("sk-bar-close").onclick = closeSourceBar;
+    $("sk-bar-close").focus();
+  }
+  function closeSourceBar() {
+    var bar = $("sk-bar");
+    if (!bar || !bar.classList.contains("open")) return;
+    bar.classList.remove("open"); bar.innerHTML = ""; document.body.classList.remove("sk-bar-open");
+    if (state.skBack && document.contains(state.skBack)) state.skBack.focus();
+    state.skBack = null;
+  }
+  function wireSkills(p) {
+    Array.prototype.forEach.call(p.querySelectorAll("[data-sk-more]"), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-sk-more"); state.skillsOpen[k] = !state.skillsOpen[k];
+        if (state.open) openPanel(state.open[0], state.open[1], false, null, true);
+        var again = p.querySelector("[data-sk-more]"); if (again) again.focus();
+      };
+    });
+    Array.prototype.forEach.call(p.querySelectorAll("[data-sk-src]"), function (b) {
+      b.onclick = function () { openSourceBar(b.getAttribute("data-sk-src"), b); };
+    });
+  }
+
+  function openPanel(ci, at, toReq, toSec, keepScroll) {
+    var keepTop = keepScroll ? $("ad-panel").scrollTop : 0;
     var c = R[ci], sc = state.sc, p = $("ad-panel");
     state.sel = at != null ? [ci, at] : null;
     var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", ");
@@ -908,6 +1039,7 @@
       + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : c.std === "awarded" ? "here" : "std") + '">' + esc(STD[stdOf(c, sc)]) + "</span>" + badgeBtns(c, false) + "</div>"
       + (c.std !== "awarded" && evidence(c) ? '<p class="ev">' + esc(evidence(c)) + "</p>" : "")
       + (c.u ? '<p class="lines">' + issuerPage(c) + "</p>" : "");
+    html += skillsBlock(c);
     if (at != null) {
       var cell = cellOf(c, at), who = D.colleges[at][0];
       if (cell && cell.kind === "art") html += '<div class="focus"><b>' + esc(who) + "</b> awards <b>" + esc(units(cell.a[1])) + " units</b> for it." + (cell.a[2] ? '<div class="lines">' + esc(cell.a[2]) + "</div>" : "") + "</div>";
@@ -922,7 +1054,6 @@
         html += '<table><thead><tr><th scope="col">College</th><th scope="col" class="u">Units</th><th scope="col">Credit lines</th></tr></thead><tbody>'
           + a.map(function (r) { return '<tr><td><button type="button" class="word" data-pick="' + r[0] + '">' + esc(D.colleges[r[0]][1]) + '</button></td><td class="u">' + esc(units(r[1])) + '</td><td class="lines">' + esc(r[2] || "") + "</td></tr>"; }).join("") + "</tbody></table>";
       }
-      if (c.w) html += '<p class="lines">' + esc(plural(c.w, "more college teaches", "more colleges teach")) + " a course under a broader identity, not named here.</p>";
     }
     var could = (c.c || []).filter(function (x) { return !sc || sc[x[0]]; });
     if (could.length) html += "<h3>Already teach a matching course and could adopt</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
@@ -936,12 +1067,15 @@
     $("pn-kicker").textContent = at != null ? "Credential at " + D.colleges[at][1] : "Credential";
     $("pn-body").innerHTML = html;
     p.classList.add("open"); p.setAttribute("aria-hidden", "false"); document.body.classList.add("panel-open");
-    $("pn-close").focus();
+    if (!keepScroll) $("pn-close").focus();
     if (toReq) { var h = $("pn-req"); if (h) h.scrollIntoView(); }
     else if (toSec) { var h2 = $(toSec); if (h2) h2.scrollIntoView(); else p.scrollTop = 0; }
     else p.scrollTop = 0;
+    if (keepScroll) p.scrollTop = keepTop;
+    wireSkills(p);
     if (state.view === "matrix") drawWindow(true);
     if (!A && !state.alignFailed) loadAlign(ci, at, toReq, toSec);
+    if (!SK && !state.skillsFailed) loadSkills(ci, at);
     if (c.ai && !AI && !state.aiFailed) loadAI();
   }
   function quickAdoptFor(c, at) {
@@ -965,8 +1099,8 @@
       .catch(function () { state.alignFailed = true; })
       .then(function () {
         state.alignLoading = false;
-        var w = $("pn-align-wait");
-        if (w && $("ad-panel").classList.contains("open")) openPanel(state.sel ? state.sel[0] : ci, state.sel ? state.sel[1] : null, false, "pn-awards");
+        var w = $("pn-align-wait"), pTop = $("ad-panel").scrollTop;
+        if (w && $("ad-panel").classList.contains("open")) openPanel(state.sel ? state.sel[0] : ci, state.sel ? state.sel[1] : null, false, null, pTop > 0 ? true : false);  // keep a reader who scrolled; otherwise stay at the top, where the skills section is
       });
   }
 
@@ -1265,7 +1399,8 @@
       var b = e.target && e.target.closest ? e.target.closest("[data-add]") : null;
       if (b) { e.preventDefault(); openAdd(f.q); }
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("ad-panel").classList.contains("open")) closePanel(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("sk-bar") && $("sk-bar").classList.contains("open")) { closeSourceBar(); return; }
+    if (e.key === "Escape" && $("ad-panel").classList.contains("open")) closePanel(); });
     document.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("button") : null;
       if (!b) return;

@@ -128,11 +128,11 @@ STATEWIDE = {"generated_at": "2026-10-31T06:00:00", "cip_sectors": {"11": "Compu
 PRESCRIPTIVE = {
     "AP Computer Science A": {"colleges": [{"college": "Norco College", "courses": [{"subject": "CIS", "number": "5", "units": 4}]},
                                            {"college": "Los Angeles Pierce College", "courses": [{"subject": "CS", "number": "101", "units": 3}]}],
-                              "n_colleges": 2, "withheld": 0},
+                              "n_colleges": 2},
     "CompTIA Security+": {"colleges": [{"college": "CaÃ±ada College", "courses": [{"subject": "CIS", "number": "60", "units": 3},
                                                                                   {"subject": "CIS", "number": "60", "units": 3}]},
                                        {"college": "Norco College", "courses": [{"subject": "CIS", "number": "75", "units": 3}]}],
-                          "n_colleges": 2, "withheld": 3},
+                          "n_colleges": 2},
 }
 MEMBERS = {"colleges": ["Cabrillo College", "CaÃ±ada College", "Cypress College ", "Norco College"],
            "members": {"ARTS 250": [{"c": 0, "n": "DM 1", "t": "Intro to Digital Media", "u": 3},
@@ -273,7 +273,7 @@ check("a college in two cards: its distinct lines merge, units by EACR's rule (3
 check("each articulating college carries its own lines", by_name(sec.get("a")).get("Chabot College") == [2.0, [["CNT 69", "2 hours in Network Security"]]])
 check("could adopt: the prescriptive layer's courses, deduplicated, the articulating college left out, the name cleaned",
       by_name(sec.get("c")) == {"Cañada College": [["CIS 60", "", 3]]}, by_name(sec.get("c")))
-check("the over-merged colleges are counted, never named", sec.get("w") == 3)
+check("no withheld count is carried (the over-merge gate is gone, 2026-12-18)", "w" not in sec)
 check("potential_names reaches no could-adopt list", "Modesto Junior College" not in by_name(sec.get("c"))
       and "Cabrillo College" not in by_name(sec.get("c")))
 check("the exhibits, the first CIP sector a card names, and the peer median",

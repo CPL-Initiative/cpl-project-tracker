@@ -2,6 +2,8 @@
 title: "Session 832 handoff (from SkyDotterel, S831, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-832]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 832 handoff (from SkyDotterel, S831, Dec 17, 2026)

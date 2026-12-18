@@ -484,6 +484,30 @@ check("holds: labeled hold", not f(pr=PR(labels=[{"name": "hold"}]))[0])
 check("holds: a draft", not f(pr=PR(draft=True))[0])
 check("run() reads behind_by from the compare API, main...head",
       '"repos/%s/compare/main...%s" % (repo, head)' in _src0 and '.get("behind_by")' in _src0)
+# One freshen, then stop when it did not help (S836n; #4895 was brought up to main 17 times, each head failing `fast`).
+_K = lambda sha, *parents: {"sha": sha, "parents": [{"sha": p} for p in parents]}  # noqa: E731
+_hist = [_K("a1"), _K("m1", "a1", "mainA"), _K("m2", "m1", "mainB")]
+_own = lambda head, head_failed, parent, on_main=lambda s: s.startswith("main"), hist=_hist: \
+    M.fails_on_its_own(hist, head, set(head_failed), lambda p: parent[p], on_main)  # noqa: E731
+check("stops: the head merged main and the same job failed before that merge (#4895, #5047)",
+      _own("m2", {"fast"}, {"m1": {"fast"}}))
+check("freshens: the head is the author's own push (one parent), a first failure",
+      not _own("a1", {"fast"}, {}))
+check("freshens: the head merged main and the earlier head failed a different job",
+      not _own("m1", {"fast"}, {"a1": {"lints (4)"}}))
+check("freshens: the earlier head had not failed (green, cancelled or still running)",
+      not _own("m1", {"fast"}, {"a1": set()}))
+check("freshens: the head's second parent is not on main (a merge of another branch is the author's push)",
+      not _own("m2", {"fast"}, {"m1": {"fast"}}, on_main=lambda s: False))
+check("freshens: a doubt (the head is not in the commit list, or the parent's checks could not be read)",
+      not _own("zz", {"fast"}, {"m1": {"fast"}})
+      and not M.fails_on_its_own(_hist, "m2", {"fast"}, lambda p: (_ for _ in ()).throw(RuntimeError("502")),
+                                 lambda s: True))
+check("failed_jobs names the failed jobs and never `test` itself",
+      M.failed_jobs([{"name": "test", "conclusion": "failure"}, {"name": "fast", "conclusion": "failure"},
+                     {"name": "gate", "conclusion": "success"}]) == {"fast"})
+check("run() asks fails_on_its_own only after freshen() said yes, and before update-branch",
+      _src0.index("fresh, fwhy = freshen(") < _src0.index("if fails_on_its_own(") < _src0.index("update-branch\" % (repo, number)"))
 _src = open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
 check("it freshens through update-branch pinned to the head, never a merge of the PR",
       '"repos/%s/pulls/%d/update-branch"' in _src and '"expected_head_sha=" + head' in _src)

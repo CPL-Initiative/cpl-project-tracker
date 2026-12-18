@@ -1,16 +1,16 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-17T18:15:03.200Z",
+ "_as_of": "2026-12-18T17:17:10.773Z",
  "credit_recommendations": {
-  "total": "366,044",
-  "ccc": "14,041",
-  "local": "352,003",
+  "total": "366,011",
+  "ccc": "14,085",
+  "local": "351,926",
   "by_type": [
-   "Standardized Assessment: 340,791",
-   "Industry Certification: 19,481",
-   "Credit By Exam: 4,073",
+   "Standardized Assessment: 340,720",
+   "Industry Certification: 19,526",
+   "Credit By Exam: 4,068",
    "Military: 898",
-   "Portfolio Review: 685"
+   "Portfolio Review: 683"
   ]
  },
  "map_exhibits": {
@@ -22,8 +22,8 @@
  "statewide_exhibits": {
   "total": "160",
   "program_areas": "12",
-  "distinct_credit_recs": "1,314",
-  "adoptions": "14,028",
+  "distinct_credit_recs": "1,315",
+  "adoptions": "14,072",
   "adopting_colleges": "69",
   "by_sector": [
    {
@@ -38,21 +38,21 @@
     "exhibits": 26,
     "credit_recs": 217,
     "adoptions": 886,
-    "could_adopt": 21
+    "could_adopt": 37
    },
    {
     "sector": "Fire Technology",
     "exhibits": 16,
     "credit_recs": 303,
     "adoptions": 3415,
-    "could_adopt": 42
+    "could_adopt": 61
    },
    {
     "sector": "Computer Information Systems",
     "exhibits": 14,
     "credit_recs": 129,
     "adoptions": 1517,
-    "could_adopt": 74
+    "could_adopt": 91
    },
    {
     "sector": "Automotive Technology",
@@ -64,30 +64,30 @@
    {
     "sector": "Emergency Medical Services",
     "exhibits": 5,
-    "credit_recs": 68,
-    "adoptions": 909,
-    "could_adopt": 44
+    "credit_recs": 69,
+    "adoptions": 953,
+    "could_adopt": 82
    },
    {
     "sector": "Fire Technology - Wildland",
     "exhibits": 5,
     "credit_recs": 8,
     "adoptions": 27,
-    "could_adopt": 0
+    "could_adopt": 16
    },
    {
     "sector": "Corrections",
     "exhibits": 2,
     "credit_recs": 28,
     "adoptions": 396,
-    "could_adopt": 2
+    "could_adopt": 32
    },
    {
     "sector": "Real Estate",
     "exhibits": 2,
     "credit_recs": 32,
     "adoptions": 280,
-    "could_adopt": 12
+    "could_adopt": 73
    },
    {
     "sector": "World Languages",
@@ -101,24 +101,24 @@
     "exhibits": 1,
     "credit_recs": 117,
     "adoptions": 2904,
-    "could_adopt": 55
+    "could_adopt": 62
    },
    {
     "sector": "Kinesiology/Health",
     "exhibits": 1,
     "credit_recs": 34,
     "adoptions": 714,
-    "could_adopt": 49
+    "could_adopt": 104
    },
    {
     "sector": "Other Statewide",
     "exhibits": 21,
     "credit_recs": 55,
     "adoptions": 114,
-    "could_adopt": 0
+    "could_adopt": 68
    }
   ],
-  "could_adopt_total": 113,
+  "could_adopt_total": 119,
   "in_progress": [
    "HVAC — faculty currently meeting"
   ]

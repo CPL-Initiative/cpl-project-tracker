@@ -4,7 +4,7 @@
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
-"sha256":"c40e393985e2455428ab453d8bc4b50fffb59371abfc36050b51e8772ff0ac0e"
+"sha256":"aa2aa338f7d7a9011664e2801d550f1ac1784cdd03a07c62b98ec2866eb5d775"
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"06ae2a5bc15d0fa31f3a6739759b971d6a9eb513df6c7ab4a92f70518b4ac5cd"
+"sha256":"a998ebde67a3fc546fc120e768cfdf4542f76182770eb0c9b499be2591351355"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2448f770c173bca67ad262030d1fb841096f25190cd371d4b615b945f9f8cc16"
+"sha256":"53cca2688dda013e45a8a502da3e44203a86527820132ec376d6c5130731106a"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"4986379732e480ac107cdc6a07a07a65ea3f9f856e4cf6c0fad64006983f8741"
+"sha256":"5c4feb5b97f1c5803c820b8c232c26c4c7233b023d6990bfea13dc6e4ebdaba4"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",

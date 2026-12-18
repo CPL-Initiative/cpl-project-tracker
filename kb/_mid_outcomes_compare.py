@@ -31,7 +31,7 @@ Standing rules this file enforces (each has a test in tests/mid_outcomes_compare
 Sources:
   outcomes   kb/course_outcomes/<host>/read_*.json, the reads public.course_outcomes is loaded from, turned into rows
              by kb/_course_outcomes_load.py's own rows_from (one copy of that logic); or, with --source live, the table
-             itself through PostgREST, read-only and Range-paginated (Rule 10 b), with SUPABASE_ANON_KEY only (the
+             itself through PostgREST, read-only and paged in id order (Rule 10 b), with SUPABASE_ANON_KEY only (the
              table grants select to anon); a missing key or a short read stops the run, with no fallback.
   members    unified_courses_members.js and unified_courses_member_desc.js (rebuilt nightly, current-era keys).
   titles     unified_courses_index.js.
@@ -293,6 +293,8 @@ def outcome_rows_from_files(root=ROOT, stack_new_only=False, paths_out=None):
             newer, _skipped = load.rows_from(adds, host)
             have = {(r.get("college"), r.get("course_code"), r.get("kind")) for r in newer}
             got = [r for r in got if (r.get("college"), r.get("course_code"), r.get("kind")) not in have] + newer
+        if host == "elumen_deanza":
+            got = de_anza_rekeyed(got, root)
         if paths_out is not None:
             paths_out[host] = sorted(set(paths) | set(adds))
         rows.extend(got)
@@ -300,16 +302,47 @@ def outcome_rows_from_files(root=ROOT, stack_new_only=False, paths_out=None):
     return rows, hosts
 
 
-def _get_page(endpoint, key, start, page):
-    """One Range page and the table's exact total from Content-Range (Prefer: count=exact)."""
-    req = urllib.request.Request(endpoint, headers={
-        "apikey": key, "Authorization": "Bearer " + key, "Accept": "application/json",
-        "Prefer": "count=exact", "Range-Unit": "items", "Range": "%d-%d" % (start, start + page - 1)})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        got = json.load(r)
+def de_anza_rekeyed(rows, root=ROOT):
+    """De Anza's filed read keeps eLumen's printed codes ("ACCT D067.", "ARTS D001C"); the live table moved them to
+    the records' codes ("ACCT 67", "ARTS 1C") by kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql, row by
+    row in kb/course_outcomes/elumen_deanza/code_rekey_plan_s781n.json. The compare reads the live table, so its
+    outlines sit under the records' codes, while the committed reads pair under the printed ones and never join.
+    Apply the same plan here, so a committed De Anza outline pairs under the code the compare counts it by."""
+    path = os.path.join(root, "kb", "course_outcomes", "elumen_deanza", "code_rekey_plan_s781n.json")
+    if not os.path.exists(path):
+        return rows
+    with open(path, encoding="utf-8") as f:
+        plan = json.load(f).get("plan") or []
+    move = {p["old_code"]: p["new_code"] for p in plan if p.get("old_code") and p.get("new_code")}
+    out = []
+    for r in rows:
+        new_code = move.get(r.get("course_code"))
+        out.append(dict(r, course_code=new_code) if new_code else r)
+    return out
+
+
+def _open(endpoint, key, extra=None, method="GET"):
+    headers = {"apikey": key, "Authorization": "Bearer " + key, "Accept": "application/json"}
+    headers.update(extra or {})
+    return urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers, method=method), timeout=60)
+
+
+def _get_page(endpoint, key, after, page):
+    """One keyset page: the next `page` rows whose id is above `after`, in id order. No count rides on it: a count
+    on every page, with an offset that grew to 97,000 rows, ran past the anon role's statement timeout and PostgREST
+    answered HTTP 500 (#4734; postgres_logs at 2026-12-18T07:00Z to 07:03Z, run 50244341069)."""
+    with _open("%s&id=gt.%d&limit=%d" % (endpoint, after, page), key) as r:
+        return json.load(r) or []
+
+
+def _get_count(endpoint, key, after=None, page=None):
+    """The table's exact row count, asked once (HEAD, Prefer: count=exact), from Content-Range. None when the
+    answer carries no count. `after` and `page` are unused; they keep get_page_retrying's call shape."""
+    base = endpoint.split("?", 1)[0] + "?select=id"
+    with _open(base, key, {"Prefer": "count=exact", "Range-Unit": "items", "Range": "0-0"}, method="HEAD") as r:
         rng = r.headers.get("Content-Range") or ""
     total = rng.rsplit("/", 1)[-1] if "/" in rng else ""
-    return got or [], int(total) if total.isdigit() else None
+    return int(total) if total.isdigit() else None
 
 
 # A page retries on a 5xx or a timeout only (COBIx on #4069, S763: about half of the live reads on 2026-12-02 hit one
@@ -331,13 +364,14 @@ def get_page_retrying(get_page, endpoint, key, start, page, waits=RETRY_WAITS, s
         except Exception as err:  # noqa: BLE001 - re-raised below unless it is a transient fault
             if i == len(waits) or not _retryable(err):
                 raise
-            print("page at %d: %s; retry %d of %d in %ds" % (start, err, i + 1, len(waits), waits[i]), file=sys.stderr)
+            print("page after %d: %s; retry %d of %d in %ds" % (start, err, i + 1, len(waits), waits[i]), file=sys.stderr)
             sleep(waits[i])
 
 
-def outcome_rows_live(get_page=None, env=None, sleep=time.sleep):
+def outcome_rows_live(get_page=None, env=None, sleep=time.sleep, get_count=None):
     """course_outcomes through PostgREST with the anon key only (the table grants select to anon,
-    chatbox/supabase_course_outcomes.sql), Range-paginated; the newest read_run per college, code and kind.
+    chatbox/supabase_course_outcomes.sql), read in id order a page at a time (each page starts after the last id
+    read); the newest read_run per college, code and kind.
     A missing key or a read short of the table's exact count stops the run: it never falls back to the committed
     reads, and never reports on a truncated read (COBIx on #3165, 2026-11-12)."""
     env = os.environ if env is None else env
@@ -346,16 +380,19 @@ def outcome_rows_live(get_page=None, env=None, sleep=time.sleep):
         raise SystemExit("--source live needs SUPABASE_ANON_KEY (the public anon key; a read-only GET). "
                          "It does not fall back to the committed reads.")
     get_page = get_page or _get_page
-    endpoint = (URL + "/rest/v1/course_outcomes?select=college,course_code,course_title,kind,outcomes,read_run,loaded_at,"
-                "source_url&order=id.asc")
-    rows, start, page, total = [], 0, 1000, None
+    get_count = get_count or _get_count
+    endpoint = (URL + "/rest/v1/course_outcomes?select=id,college,course_code,course_title,kind,outcomes,read_run,"
+                "loaded_at,source_url&order=id.asc")
+    rows, after, page = [], 0, 1000
     while True:
-        got, n = get_page_retrying(get_page, endpoint, key, start, page, sleep=sleep)
-        total = n if n is not None else total
+        got = get_page_retrying(get_page, endpoint, key, after, page, sleep=sleep)
         rows.extend(got)
         if not got or len(got) < page:
             break
-        start += page
+        after = got[-1]["id"]
+    # The count is asked after the last page, so a row loaded during the read fails the check below rather than
+    # passing unseen.
+    total = get_page_retrying(get_count, endpoint, key, after, page, sleep=sleep)
     if total is None:
         raise SystemExit("course_outcomes sent no exact count (Content-Range); the read cannot be checked whole.")
     if len(rows) != total:

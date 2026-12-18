@@ -182,39 +182,47 @@ def raises(fn):
     return False
 
 
+def after_id(rows, after, page):
+    """The next page in id order: what PostgREST answers to id=gt.<after>&order=id.asc&limit=<page>."""
+    return [r for r in rows if r["id"] > after][:page]
+
+
 def pager(rows, total):
-    def get(endpoint, key, start, page):
-        return rows[start:start + page], total
-    return get
+    """The live read's two calls as one argument dict: keyset pages, and the exact count asked once."""
+    def get(endpoint, key, after, page):
+        return after_id(rows, after, page)
+    return {"get_page": get, "get_count": lambda endpoint, key, after=None, page=None: total}
 
 
-live_rows = [{"college": A, "course_code": "BIO %d" % i, "kind": "slo", "outcomes": ["x"], "read_run": "1"}
-             for i in range(2500)]
+# The ids have gaps, as the live table's do (137,960 rows under a highest id of 150,642 on 2026-12-18): a pager that
+# counted rows instead of following the last id would skip or repeat rows here.
+live_rows = [{"id": 3 * i + 7, "college": A, "course_code": "BIO %d" % i, "kind": "slo", "outcomes": ["x"],
+              "read_run": "1"} for i in range(2500)]
 check("9 a live read with no anon key stops the run",
-      raises(lambda: moc.outcome_rows_live(get_page=pager(live_rows, 2500), env={})))
+      raises(lambda: moc.outcome_rows_live(**pager(live_rows, 2500), env={})))
 check("9 the service key is not accepted in its place",
-      raises(lambda: moc.outcome_rows_live(get_page=pager(live_rows, 2500), env={"SUPABASE_SERVICE_KEY": "s"})))
+      raises(lambda: moc.outcome_rows_live(**pager(live_rows, 2500), env={"SUPABASE_SERVICE_KEY": "s"})))
 check("9 a read short of the exact count stops the run",
-      raises(lambda: moc.outcome_rows_live(get_page=pager(live_rows[:2000], 2500), env={"SUPABASE_ANON_KEY": "a"})))
+      raises(lambda: moc.outcome_rows_live(**pager(live_rows[:2000], 2500), env={"SUPABASE_ANON_KEY": "a"})))
 check("9 a read with no exact count stops the run",
-      raises(lambda: moc.outcome_rows_live(get_page=pager(live_rows, None), env={"SUPABASE_ANON_KEY": "a"})))
+      raises(lambda: moc.outcome_rows_live(**pager(live_rows, None), env={"SUPABASE_ANON_KEY": "a"})))
 check("9 a whole read across three pages returns every row",
-      len(moc.outcome_rows_live(get_page=pager(live_rows, 2500), env={"SUPABASE_ANON_KEY": "a"})) == 2500)
+      len(moc.outcome_rows_live(**pager(live_rows, 2500), env={"SUPABASE_ANON_KEY": "a"})) == 2500)
 check("9 a live read that returns zero rows stops the run (an empty count matches an empty read)",
-      raises(lambda: moc.outcome_rows_live(get_page=pager([], 0), env={"SUPABASE_ANON_KEY": "a"})))
+      raises(lambda: moc.outcome_rows_live(**pager([], 0), env={"SUPABASE_ANON_KEY": "a"})))
 import urllib.error  # noqa: E402
 
 
 def flaky(rows, total, fails, code=500):
-    """A pager whose page at offset 1000 raises HTTP <code> the first <fails> times it is asked."""
+    """A pager whose second page raises HTTP <code> the first <fails> times it is asked."""
     seen = {"n": 0}
 
-    def get(endpoint, key, start, page):
-        if start == 1000 and seen["n"] < fails:
+    def get(endpoint, key, after, page):
+        if after == rows[999]["id"] and seen["n"] < fails:
             seen["n"] += 1
             raise urllib.error.HTTPError(endpoint, code, "boom", {}, None)
-        return rows[start:start + page], total
-    return get
+        return after_id(rows, after, page)
+    return {"get_page": get, "get_count": lambda endpoint, key, after=None, page=None: total}
 
 
 def raises_http(fn):
@@ -227,29 +235,59 @@ def raises_http(fn):
 
 waits = []
 check("9 a page that fails once with a 500 is retried and the read is whole (COBIx on #4069)",
-      len(moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 1), env={"SUPABASE_ANON_KEY": "a"},
+      len(moc.outcome_rows_live(**flaky(live_rows, 2500, 1), env={"SUPABASE_ANON_KEY": "a"},
                                 sleep=waits.append)) == 2500 and waits == [5])
 check("9 a page that keeps failing stops the run after three retries",
-      raises_http(lambda: moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 9), env={"SUPABASE_ANON_KEY": "a"},
+      raises_http(lambda: moc.outcome_rows_live(**flaky(live_rows, 2500, 9), env={"SUPABASE_ANON_KEY": "a"},
                                            sleep=lambda s: None)))
 def flaky_timeout(rows, total):
     seen = {"n": 0}
 
-    def get(endpoint, key, start, page):
-        if start == 0 and not seen["n"]:
+    def get(endpoint, key, after, page):
+        if after == 0 and not seen["n"]:
             seen["n"] += 1
             raise TimeoutError("read timed out")
-        return rows[start:start + page], total
-    return get
+        return after_id(rows, after, page)
+    return {"get_page": get, "get_count": lambda endpoint, key, after=None, page=None: total}
 
 
 waits = []
 check("9 a page that times out once is retried and the read is whole",
-      len(moc.outcome_rows_live(get_page=flaky_timeout(live_rows, 2500), env={"SUPABASE_ANON_KEY": "a"},
+      len(moc.outcome_rows_live(**flaky_timeout(live_rows, 2500), env={"SUPABASE_ANON_KEY": "a"},
                                 sleep=waits.append)) == 2500 and waits == [5])
+# #4734: the read pages by id and asks the count once. The old pager sent Range and Prefer: count=exact on every page,
+# so each page paid a full count and an offset scan; at offset 97,000 that ran 6.6 seconds against anon's 3.
+asked = {"urls": [], "counts": 0}
+
+
+def recording_page(endpoint, key, after, page):
+    asked["urls"].append("%s&id=gt.%d&limit=%d" % (endpoint, after, page))
+    return after_id(live_rows, after, page)
+
+
+def recording_count(endpoint, key, after=None, page=None):
+    asked["counts"] += 1
+    return 2500
+
+
+got_live = moc.outcome_rows_live(get_page=recording_page, get_count=recording_count, env={"SUPABASE_ANON_KEY": "a"})
+check("9 the read follows the last id of each page and asks for no offset (#4734)",
+      [u.split("&id=gt.")[1] for u in asked["urls"]] == ["0&limit=1000", "%d&limit=1000" % live_rows[999]["id"],
+                                                          "%d&limit=1000" % live_rows[1999]["id"]]
+      and all("order=id.asc" in u and "offset" not in u for u in asked["urls"]))
+check("9 the exact count is asked once, after the last page (#4734)", asked["counts"] == 1 and len(got_live) == 2500)
+check("9 a count that keeps failing stops the run",
+      raises_http(lambda: moc.outcome_rows_live(
+          get_page=recording_page, env={"SUPABASE_ANON_KEY": "a"}, sleep=lambda s: None,
+          get_count=lambda e, k, after=None, page=None: (_ for _ in ()).throw(
+              urllib.error.HTTPError(e, 500, "boom", {}, None)))))
+moc_src = open(os.path.join(REPO, "kb", "_mid_outcomes_compare.py")).read()
+live_src = moc_src[moc_src.index("def _get_page("):moc_src.index("def _get_count(")]
+check("9 the page request itself carries no count and no Range (#4734)",
+      "count=exact" not in live_src.split('"""')[2] and "Range" not in live_src.split('"""')[2])
 waits = []
 check("9 a 4xx is not retried",
-      raises_http(lambda: moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 1, code=401), env={"SUPABASE_ANON_KEY": "a"},
+      raises_http(lambda: moc.outcome_rows_live(**flaky(live_rows, 2500, 1, code=401), env={"SUPABASE_ANON_KEY": "a"},
                                            sleep=waits.append)) and waits == [])
 wf = open(os.path.join(REPO, ".github", "workflows", "mid-outcomes-compare.yml")).read()
 check("9 the workflow names no service key", "SERVICE" not in wf and "secrets." not in wf)
@@ -320,6 +358,28 @@ check("13 a member whose title agrees with the M-ID's is a prefix, not flagged",
       "ALH 9" not in [o[1] for o in so["MATH 1"]["outliers"]])
 check("13 the check never reads TOP", "top" not in moc.subject_outliers.__code__.co_names
       and '"top"' not in __import__("inspect").getsource(moc.subject_outliers))
+
+# 14. De Anza's committed read keeps eLumen's printed codes; the live table moved them to the records' codes by the
+# s781n rekey plan, so the committed outlines must pair under the records' codes too.
+import json as _json
+import tempfile as _tempfile
+_root = _tempfile.mkdtemp(prefix="moc_deanza_")
+os.makedirs(os.path.join(_root, "kb", "course_outcomes", "elumen_deanza"))
+_json.dump({"plan": [{"old_code": "ACCT D067.", "new_code": "ACCT 67"}, {"old_code": "ARTS D001C", "new_code": "ARTS 1C"}]},
+           open(os.path.join(_root, "kb", "course_outcomes", "elumen_deanza", "code_rekey_plan_s781n.json"), "w"))
+_rows = [{"college": "De Anza College", "course_code": "ACCT D067.", "kind": "slo"},
+         {"college": "De Anza College", "course_code": "ARTS D001C", "kind": "slo"},
+         {"college": "De Anza College", "course_code": "ZZZZ D999", "kind": "slo"}]
+_got = moc.de_anza_rekeyed(_rows, _root)
+check("14 a committed De Anza outline takes the records' code from the s781n plan",
+      [r["course_code"] for r in _got] == ["ACCT 67", "ARTS 1C", "ZZZZ D999"])
+check("14 a code the plan does not move stays as filed, and the input rows are not changed",
+      _got[2]["course_code"] == "ZZZZ D999" and _rows[0]["course_code"] == "ACCT D067.")
+check("14 without the plan the rows are left as they are",
+      moc.de_anza_rekeyed(_rows, _tempfile.mkdtemp(prefix="moc_noplan_")) == _rows)
+check("14 the committed reads are rekeyed for De Anza only",
+      'if host == "elumen_deanza":' in src and "got = de_anza_rekeyed(got, root)" in src)
+
 
 failed = [name for name, ok in results if not ok]
 for name, ok in results:

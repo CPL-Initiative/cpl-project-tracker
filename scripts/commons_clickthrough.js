@@ -110,9 +110,26 @@ async function landing(page, tab, filter) {
 function listFigure(rule, L) {
   if (rule.compare === "doubt_description") return L.doubtDesc;
   if (rule.compare === "filter_label") return num(L.current);
+  // A rule that names no pattern has no figure to read: null, so the link fails with "wrote no figure to compare"
+  // rather than the click throwing (new RegExp(undefined) matches everything and has no first group; #3555, Dec 16).
+  if (!rule.pattern) return null;
   const re = new RegExp(rule.pattern);
   for (const t of L.meta) { const m = re.exec(t); if (m) return Number(m[1].replace(/,/g, "")); }
   return null;
+}
+
+/* How long a List's figure may take to settle after the click lands, and how often it is read again. */
+const SETTLE_MS = LIVE ? 45000 : 4000, SETTLE_STEP = 1500;
+
+/* The test a landing must pass for its figure to count as settled, or null when the rule compares no figure
+   (no rule, a link with no number, a written difference with nothing recorded yet). */
+function wanted(rule, n) {
+  if (!rule || n == null) return null;
+  if (rule.differs) {
+    if (rule.commons == null || rule.list == null) return null;
+    return (L) => (rule.list_pattern ? listFigure({ pattern: rule.list_pattern }, L) : num(L.current)) === rule.list;
+  }
+  return (L) => listFigure(rule, L) === n;
 }
 
 (async function main() {
@@ -144,7 +161,18 @@ function listFigure(rule, L) {
           .catch(() => page.evaluate((h) => document.querySelector('#tab-commons a[href="' + h + '"]').click(), link.href));
         await page.waitForFunction(([t, f]) => !!document.querySelector('#tab-' + t + ' [data-arrived="' + f + '"]'), [tab, filter], { timeout: 90000 }).catch(() => {});
         await page.waitForTimeout(400);
-        const L = await landing(page, tab, filter);
+        let L = await landing(page, tab, filter);
+        // A List that reads the live tables may draw its first count before those reads land. So a figure that does
+        // not match yet is read again until it does, or until SETTLE_MS has passed; the first and last words read
+        // print beside the link, so a count that never moves is told apart from one that arrived late (#3555).
+        const want = wanted((EXPECT.links || {})[link.href], num(link.text));
+        const first = L.current;
+        let waited = 0;
+        for (; want && !want(L) && waited < SETTLE_MS; waited += SETTLE_STEP) {
+          await page.waitForTimeout(SETTLE_STEP);
+          L = await landing(page, tab, filter);
+        }
+        const settle = waited ? "waited " + Math.round(waited / 1000) + "s for the List's figure: first \"" + first + "\", last \"" + L.current + "\"" : null;
         if (L.hash !== link.href) why.push("the address is " + L.hash + ", not " + link.href);
         if (!L.shown) why.push("the " + tab + " tab is not the one shown");
         if (!L.selected) why.push("the List does not have the " + filter + " filter selected");
@@ -181,7 +209,7 @@ function listFigure(rule, L) {
           }
         }
         if (rule && rule.unit && !(L.unit && new RegExp(rule.unit).test(L.unit))) why.push("the List does not say which unit its counts are in");
-        results.push({ href: link.href, view: link.view.hash, text: link.text, ok: !why.length, why, landed: { shown: L.shown, selected: L.selected, inView: L.inView, current: L.current }, compared });
+        results.push({ href: link.href, view: link.view.hash, text: link.text, ok: !why.length, why, landed: { shown: L.shown, selected: L.selected, inView: L.inView, current: L.current }, compared, settle });
       } catch (e) {
         results.push({ href: link.href, text: link.text, ok: false, why: ["the click failed: " + String(e && e.message || e).slice(0, 200)] });
       }
@@ -193,7 +221,7 @@ function listFigure(rule, L) {
   }
   const bad = results.filter((r) => !r.ok);
   results.forEach((r) => console.log((r.skipped ? "  skip " : r.ok ? "  ok   " : "  FAIL ") + (r.view ? r.view + " > " : "") + r.href + "  " + (r.text || "") + (r.skipped ? "  (" + r.skipped + ")" : r.ok ? "" : "\n         " + r.why.join("; ")) +
-    (r.compared && r.compared.record ? "\n         record: " + r.compared.record : "")));
+    (r.compared && r.compared.record ? "\n         record: " + r.compared.record : "") + (r.settle ? "\n         " + r.settle : "")));
   console.log("\n" + (results.length - bad.length) + "/" + results.length + " links land on their filter, counts as written");
   if (OUT) { fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true }); } if (OUT) fs.writeFileSync(OUT, JSON.stringify({ checked_at: new Date().toISOString(), results }, null, 1) + "\n");
   process.exit(bad.length ? 1 : 0);

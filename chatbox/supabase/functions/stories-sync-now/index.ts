@@ -18,10 +18,11 @@
 // alt-text-draft does) or a reviewer's session (Authorization: Bearer <user JWT>, rpc/is_allowed_reviewer, as
 // library-publish-now does). Anything else gets 401 and no dispatch; the public anon key alone never starts one.
 //
-// The GitHub key: STORIES_DISPATCH_TOKEN if set, else WORKPLAN_DISPATCH_TOKEN (the fine-grained token limited to
-// CPL-Initiative/cpl-project-tracker with Actions read and write that workplan-rebuild, docket-process and
-// library-publish-now already use). The browser never holds a GitHub token. Without either the function answers 503
-// "not_configured".
+// The GitHub key: STORIES_DISPATCH_TOKEN if set, else LIBRARY_DISPATCH_TOKEN, else WORKPLAN_DISPATCH_TOKEN (each a
+// fine-grained token limited to CPL-Initiative/cpl-project-tracker with Actions read and write). LIBRARY_DISPATCH_TOKEN
+// joined the chain in S838 (2026-12-18): every press from Dec 15 to Dec 18 answered 503 while library-publish-now,
+// which reads it, dispatched with 200 (edge logs). The browser never holds a GitHub token. Without any of them the
+// function answers 503 "not_configured".
 //
 // Rate: GitHub's own run list is the clock, so the function keeps no state of its own. A stories-sync.yml run on main
 // already queued, pending or waiting reads the table when it starts, so no second dispatch is made (the answer says
@@ -115,7 +116,8 @@ Deno.serve(async (req) => {
   const who = await callerMayEdit(req);
   if (!who) return reply(origin, 401, { ok: false, reason: "not_allowed" });
 
-  const token = Deno.env.get("STORIES_DISPATCH_TOKEN") || Deno.env.get("WORKPLAN_DISPATCH_TOKEN");
+  const token = Deno.env.get("STORIES_DISPATCH_TOKEN") || Deno.env.get("LIBRARY_DISPATCH_TOKEN") ||
+    Deno.env.get("WORKPLAN_DISPATCH_TOKEN");
   if (!token) return reply(origin, 503, { ok: false, reason: "not_configured" });
 
   // A sync already waiting reads the table when it starts, so it carries this save too. A queue the function cannot

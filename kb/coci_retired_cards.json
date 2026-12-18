@@ -4,11 +4,11 @@
 "_inputs":{
 "coci_courses":{
 "path":"coci_lookup_data.js",
-"sha256":"c3cdef2e49735e3ff17ec4c6a2db0f61cce012443ba585529163857e5af8aaf7"
+"sha256":"d8ae53922e9469663366957d36a2981583b39f1007130d03b7837e029542fe73"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2448f770c173bca67ad262030d1fb841096f25190cd371d4b615b945f9f8cc16"
+"sha256":"53cca2688dda013e45a8a502da3e44203a86527820132ec376d6c5130731106a"
 },
 "fall_2025":{
 "path":"kb/reference/cb_course_basic_fall2025.csv",

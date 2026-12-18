@@ -48,7 +48,7 @@
     },
     "#coci-lookup/list/nomid": {
       "unit": "local courses",
-      "note": "the CPL Commons front page's Courses and M-IDs card links the No M-ID filter with no count: the M-ID gap is not counted yet (#3533), so only the landing is checked"
+      "differs": "since Dec 16, 2026 the Courses and M-IDs card links this filter from a count of cards (common courses missing from the published list of which local courses belong to each shared course, kb/status/commons.json's membership figure); the Courses List's Needs an M-ID word counts local courses with no M-ID, C-ID or CCN. The two are different things, so only the landing is checked. The first nightly run prints both figures; write them here as commons and list if the rule should fail when either moves. The other links to this filter carry no count (#3533)."
     }
   }
 }

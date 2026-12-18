@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-17T18:16:32Z",
-  "count": 31212,
+  "_synced_at": "2026-12-18T17:19:07Z",
+  "count": 31222,
   "curations": {
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -1826,9 +1826,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M1067": {
-      "unified_title": "Landscape Construction: Irrigation and Carpentry",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Agriculture",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:52:28.291808+00:00",
+      "unified_title": "Landscape Construction: Irrigation and Carpentry"
     },
     "AGRI M1068": {
       "unified_title": "Ecological Restoration 1",
@@ -3670,14 +3671,18 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ARCH M1034": {
-      "unified_title": "Architectural Design 1",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Drafting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:52:28.291808+00:00",
+      "discipline": "Architecture",
+      "unified_title": "Architectural Design 1"
     },
     "ARCH M1035": {
-      "unified_title": "Architectural Design 2",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Drafting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:52:28.291808+00:00",
+      "discipline": "Architecture",
+      "unified_title": "Architectural Design 2"
     },
     "ARCH M1036": {
       "unified_title": "Architectural Design Studio 2",
@@ -14908,9 +14913,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M1025": {
-      "unified_title": "Advanced Engine Performance (L1)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Automotive Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:52:28.291808+00:00",
+      "unified_title": "Advanced Engine Performance (L1)"
     },
     "AUTO M1027": {
       "unified_title": "Enhanced Area Clean Air Car Course",
@@ -14989,9 +14995,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M1049": {
-      "unified_title": "Alternative Fuels (F1/H1)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Diesel Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:53:55.193629+00:00",
+      "discipline": "Automotive Technology",
+      "unified_title": "Alternative Fuels (F1/H1)"
     },
     "AUTO M1050": {
       "merge_into": "AUTO M1049",
@@ -16729,6 +16737,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "AUTO M1118": {
+      "discipline": "Automotive Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:53:55.193629+00:00"
+    },
     "AUTO M1119": {
       "unified_title": "Steering and Suspension Diagnosis and Repair Laboratory",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -16901,6 +16914,11 @@
       "unified_title": "Engine Performance Enhancements and Tuning",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "AUTO M1198": {
+      "discipline": "Automotive Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:53:55.193629+00:00"
     },
     "AUTO M11AC": {
       "merge_into": "AUTO M1317",
@@ -21528,9 +21546,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BIOL M1122": {
-      "unified_title": "Marine Biology with Laboratory",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Oceanography",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:53:55.193629+00:00",
+      "discipline": "Biological Sciences",
+      "unified_title": "Marine Biology with Laboratory"
     },
     "BIOL M1125": {
       "merge_into": "BIOL M1250",
@@ -21539,9 +21559,11 @@
       "unified_title": "Biology of Marine Mammals"
     },
     "BIOL M1126": {
-      "unified_title": "Marine Biology (Non-Laboratory)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Oceanography",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:53:55.193629+00:00",
+      "discipline": "Biological Sciences",
+      "unified_title": "Marine Biology (Non-Laboratory)"
     },
     "BIOL M1127": {
       "unified_title": "Majors' Biology: Cell and Molecular Biology",
@@ -21558,6 +21580,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "BIOL M1145": {
+      "cross_listed_disciplines": "Biotechnology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
+      "discipline": "Biological Sciences"
+    },
     "BIOL M1146": {
       "unified_title": "Introduction to the Biotechnology Lab",
       "reviewed_by": "automerge-v1@bot",
@@ -21569,9 +21597,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BIOL M1151": {
-      "unified_title": "Advanced Field Botany",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Biological Sciences",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
+      "unified_title": "Advanced Field Botany"
     },
     "BIOL M1155": {
       "merge_into": "BIOL M1169",
@@ -21623,6 +21652,12 @@
       "unified_title": "Tropical Ecology Field Studies",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BIOL M1178": {
+      "cross_listed_disciplines": "Environmental Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
+      "discipline": "Biological Sciences"
     },
     "BIOL M1189": {
       "merge_into": "BIOL M1259",
@@ -21718,9 +21753,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BIOL M1214": {
-      "unified_title": "General Microbiology and Public Health",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Biological Sciences",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
+      "unified_title": "General Microbiology and Public Health"
     },
     "BIOL M1218": {
       "unified_title": "Introduction to Human Genetics",
@@ -24347,6 +24383,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BSOT M1213": {
+      "cross_listed_disciplines": "Medical Assisting, Health Information Technology, Business",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T16:54:50.905624+00:00",
+      "discipline": "Office Technologies"
+    },
     "BSOT M1215": {
       "unified_title": "Microsoft Office (Word, Excel, PowerPoint)",
       "reviewed_by": "automerge-v1@bot",
@@ -26749,6 +26791,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "BUSI M1185": {
+      "discipline": "Business",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
+    },
     "BUSI M1187": {
       "unified_title": "International Law for Business",
       "reviewed_by": "automerge-v1@bot",
@@ -27991,9 +28038,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1330": {
-      "unified_title": "Human Relations in Organizations",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Business",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "unified_title": "Human Relations in Organizations"
     },
     "BUSI M1331": {
       "unified_title": "Human Relations in the Workplace",
@@ -32314,6 +32362,11 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T21:45:28.985201+00:00"
     },
+    "CHEM M1079": {
+      "discipline": "Chemistry",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
+    },
     "CHEM M1086": {
       "unified_title": "Topics in Chemistry",
       "reviewed_by": "map@rccd.edu",
@@ -36329,9 +36382,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COMP M1036": {
-      "unified_title": "C++ and Object-Oriented Programming",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Computer Science",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "unified_title": "C++ and Object-Oriented Programming"
     },
     "COMP M1049": {
       "merge_into": "ITIS M1231",
@@ -77519,9 +77573,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FASH M1094": {
-      "unified_title": "Home Staging and Visual Merchandising",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Fashion and Related Technologies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "unified_title": "Home Staging and Visual Merchandising"
     },
     "FASH M1095": {
       "unified_title": "Tech-Packs for Manufactured Apparel",
@@ -90890,6 +90945,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "HIST M1129": {
+      "discipline": "History",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
+    },
     "HIST M1130": {
       "honors_of": "HIST M1129",
       "unified_title": "History of California Honors",
@@ -90990,6 +91050,11 @@
       "unified_title": "History of Women in the U.S.",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "HIST M1191": {
+      "discipline": "History",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
     },
     "HIST M1196": {
       "unified_title": "History of World Civilization Since 1500",
@@ -96081,6 +96146,11 @@
       "merge_into": "HUMA M1004",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HUMA M1088": {
+      "discipline": "Humanities",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00"
     },
     "HUMA M1091": {
       "unified_title": "People and Their World: Technology and the Humanities",
@@ -140763,9 +140833,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PSYC M1120": {
-      "unified_title": "Introduction to Positive Psychology",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Psychology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "unified_title": "Introduction to Positive Psychology"
     },
     "PSYC M1122": {
       "unified_title": "Introduction to Psych as a Major and Profession",
@@ -153167,9 +153238,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M1061": {
-      "unified_title": "Shielded Metal Arc Welding (Stick Electrode)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Welding",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:13:42.647754+00:00",
+      "unified_title": "Shielded Metal Arc Welding (Stick Electrode)"
     },
     "WELD M1062": {
       "unified_title": "Introduction to Robotics and Automated Systems",

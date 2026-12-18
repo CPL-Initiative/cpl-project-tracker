@@ -11,8 +11,9 @@
    "ruled_at": "7:19 AM PT",
    "answer": "yes",
    "filing_owed_by": "COBI",
-   "recheck_on": "2026-12-18",
-   "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15)."
+   "recheck_on": "2026-12-19",
+   "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15).",
+   "recheck_note": "S836n, the 12:12Z firing of 2026-12-18: the filing is written as a migration (kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql, 3 INSERTs, cohort subjects-s836n@bot) and waits on its review and its apply; read live at 12:25Z, no row holds this key. Moved a day."
   },
   {
    "local_code": "ART",
@@ -23,8 +24,9 @@
    "ruled_at": "7:19 AM PT",
    "answer": "yes",
    "filing_owed_by": "COBI",
-   "recheck_on": "2026-12-18",
-   "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15)."
+   "recheck_on": "2026-12-19",
+   "source": "Sam, 2026-12-16: \"add KIN→KINE and ART→ARTS to the Subjects needs-you list as pending subject rulings (they hold 92 of the 94 held remint groups)\"; he ruled yes on both that day at 7:19 AM PT, relayed by COBIx on #4923. The content remint's batch rule holds every group with a member under KIN, ART or CHICANO (COBIx's remint spec, 2026-12-15).",
+   "recheck_note": "S836n, the 12:12Z firing of 2026-12-18: the filing is written as a migration (kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql, 3 INSERTs, cohort subjects-s836n@bot) and waits on its review and its apply; read live at 12:25Z, no row holds this key. Moved a day."
   },
   {
    "local_code": "CHICANO",
@@ -35,8 +37,9 @@
    "ruled_at": "4:46 PM PT",
    "answer": "Yes, ETHN",
    "filing_owed_by": "COBI",
-   "recheck_on": "2026-12-18",
-   "source": "Sam, 2026-12-15, 4:46 PM PT, decision card \"Subject refiles from the outcomes check\": \"Yes, ETHN\" (docs/reference/sam_rulings.md: CHICANO at 9 colleges, 101 courses, is filed under ETHN; common-subject filings only). Added here on his word of 2026-12-16: \"add CHICANO→ETHN to the filings owed, since it was ruled in the Dec 15 subject refiles, so all 94 held groups free up, not 92.\""
+   "recheck_on": "2026-12-19",
+   "source": "Sam, 2026-12-15, 4:46 PM PT, decision card \"Subject refiles from the outcomes check\": \"Yes, ETHN\" (docs/reference/sam_rulings.md: CHICANO at 9 colleges, 101 courses, is filed under ETHN; common-subject filings only). Added here on his word of 2026-12-16: \"add CHICANO→ETHN to the filings owed, since it was ruled in the Dec 15 subject refiles, so all 94 held groups free up, not 92.\"",
+   "recheck_note": "S836n, the 12:12Z firing of 2026-12-18: the filing is written as a migration (kb/migrations/2026-12-18_s836n_subject_filings_kin_art_chicano.sql, 3 INSERTs, cohort subjects-s836n@bot) and waits on its review and its apply; read live at 12:25Z, no row holds this key. Moved a day."
   }
  ]
 }

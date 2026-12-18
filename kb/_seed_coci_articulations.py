@@ -28,10 +28,10 @@ RESOLUTION (all identity layers):
 CREDENTIAL LINK: Exhibit Title -> unified_title via unified_titles.json, carrying
 its quality_flag (incl. suspect_course_as_exhibit); issuer from credentials.json.
 
-FLAG PROPAGATION: each record surfaces the identity's confidence, subject_spread,
-over_merged (subject_spread >= 8), and credit/top/noncredit *_mixed flags, so an
-adoption suggestion off a flagged over-merged cluster is never silent — a false
-merge yields a wrong adoption rec, worse than a gap.
+FLAG PROPAGATION: each record surfaces the identity's confidence, subject_spread
+(a plain number, for information only) and credit/top/noncredit *_mixed flags.
+Subject spread never gates adoption (Sam, 2026-12-18): could-adopt is every
+college teaching a course in the M-ID.
 
 ADOPTION LEVERAGE: colleges_offering for an identity = distinct colleges teaching
 any member course (View_CollegeCourses). adoption_leverage for an earned exhibit
@@ -55,7 +55,6 @@ OUT = os.path.join(HERE, "coci_articulations.json")
 
 GENERATED_AT = "2026-05-21"
 GENERATED_BY = "claude-opus-4-7 (articulation crosswalk draft)"
-OVER_MERGE_SPREAD = 8  # subject_spread >= this == flagged possible over-merge (matches minting)
 # Sandbox/demo college — excluded from everything (not a real college).
 EXCLUDE_COLLEGES = {"CA MAP INITIATIVE COLLEGE"}
 
@@ -111,7 +110,6 @@ def main():
             "discipline": v.get("discipline"),
             "confidence": v.get("confidence"),
             "subject_spread": v.get("subject_spread", 1),
-            "over_merged": (v.get("subject_spread", 1) or 1) >= OVER_MERGE_SPREAD,
             "is_singleton": is_singleton,
             "credit_status": v.get("credit_status"),
             "credit_status_mixed": bool(v.get("credit_status_mixed")),
@@ -212,7 +210,7 @@ def main():
             cid_id = cidn
             meta = {"identity_system": ref.get("id_system", "C-ID"), "title": ref.get("common_title"),
                     "discipline": ref.get("discipline"), "confidence": ref.get("confidence"),
-                    "subject_spread": None, "over_merged": False, "is_singleton": False,
+                    "subject_spread": None, "is_singleton": False,
                     "credit_status": None, "credit_status_mixed": False,
                     "top_code_mixed": False, "noncredit_category_mixed": False}
             res["routed-to-C-ID"] += 1
@@ -243,7 +241,7 @@ def main():
         if g is None:
             g = groups[(cid_id, ex_id)] = {
                 "course_id": cid_id, "identity_system": meta["identity_system"],
-                "over_merged": meta["over_merged"], "identity_confidence": meta["confidence"],
+                "identity_confidence": meta["confidence"],
                 "exhibit_id": ex_id, "exhibit_title": ex_title,
                 "unified_title": unified, "issuing_agency": issuer, "quality_flag": qflag,
                 "collaborative_type": str(r[aci["Collaborative Type"]]).strip(),
@@ -300,7 +298,7 @@ def main():
                     "row has a CID Number, else M-ID; multi-M-ID codes disambiguated by the local "
                     "Course Title (canonical match, never blind first-match). Exhibit Title-> "
                     "unified credential (+ quality_flag) via unified_titles.json. Identity "
-                    "confidence/over_merged/*_mixed flags surfaced on each record."),
+                    "confidence/subject_spread/*_mixed flags surfaced on each record."),
         "_follow_ons": [
             "disambiguate the residual title-mismatch rows (need richer course context)",
             "route GE-area articulations (course->GE area) in a separate crosswalk",

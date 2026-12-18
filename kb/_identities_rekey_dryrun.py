@@ -4,12 +4,12 @@ default; --apply needs the frozen receipt and Sam's ruling (Rule 7).
 
 kb/coci_articulations.json carries an `identities` map (2,346 entries on
 2026-09-04) keyed by course id: identity_system, title, discipline, confidence,
-over_merged, colleges_offering … The re-mint applies since May re-keyed the
+subject_spread, colleges_offering … The re-mint applies since May re-keyed the
 articulations' course_id values and the memberships, but the identities map was
 re-keyed by only some of them (the S110 class), so 1,597 of its keys (68%) name
 ids no longer in the catalog. Display is safe meanwhile — the generator reads the
 catalog record first and consults this map only for a LIVE member id
-(colleges_offering in rollup, over_merged) — so a ghost is inert for display
+(colleges_offering in rollup) — so a ghost is inert for display
 and exactly wrong for the one thing that still reads it by key.
 
 Measured 2026-09-04 (S225, reproduced by S226): resolving each ghost through

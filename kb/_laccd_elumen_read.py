@@ -869,10 +869,35 @@ def guest_slos(course: dict) -> list[str]:
     return out
 
 
-def guest_objectives(course: dict) -> list[str]:
+# Merced's guest view (S836n, 2026-12-18; trial of 60 courses, hunt-courses-elumen-guest-merced). Two things its
+# objective list does that the page a person reads does not. (1) An entry that only points at an SLO and says nothing:
+# ACTG-04A files "A. SLO A", "B. SLO B" and "C. SLO C" beside A1 to A7, B1 to B9, C1 and C2 (1 course of 60). It is
+# left out and the row carries SLO_POINTER_FLAG, so the drop is counted. (2) Entries stored out of their printed
+# order: ACTG-04A's run C, A, A1, B7, A4 by seq (4 courses of 60). When every entry carries a printed label (a letter,
+# then an optional number, then a period), the list takes the label's order; a list with any unlabeled entry keeps
+# eLumen's order.
+SLO_POINTER = re.compile(r"^[A-Z]\.\s*SLO\s+[A-Z]\.?$")
+SLO_POINTER_FLAG = "objective_slo_pointer_dropped"
+PRINTED_LABEL = re.compile(r"^([A-Z])(\d*)\.\s")
+
+
+def guest_objectives(course: dict, dropped: list | None = None) -> list[str]:
     ents = [e for e in course.get("courseObjectiveList") or [] if isinstance(e, dict)]
     ents.sort(key=lambda e: e.get("seq") if isinstance(e.get("seq"), (int, float)) else 10 ** 6)
-    return [t for t in (clean(e.get("name")) for e in ents) if t and LETTER.search(t)]
+    out = []
+    for t in (clean(e.get("name")) for e in ents):
+        if not t or not LETTER.search(t):
+            continue
+        if SLO_POINTER.match(t):
+            if dropped is not None:
+                dropped.append(t)
+            continue
+        out.append(t)
+    labels = [PRINTED_LABEL.match(t) for t in out]
+    if out and all(labels):
+        order = sorted(range(len(out)), key=lambda i: (labels[i].group(1), int(labels[i].group(2) or 0), i))
+        out = [out[i] for i in order]
+    return out
 
 
 def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: dict, url: str) -> dict:
@@ -884,14 +909,16 @@ def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: d
              "units": lo, "units_max": hi, "credit_status": _term(course.get("creditStatus")),
              "start_term": _term(course.get("startTerm")), "end_term": _term(course.get("endTerm")),
              "description": clean(course.get("description")) or None}
-    slos, objs = guest_slos(course), guest_objectives(course)
+    pointers: list = []
+    slos, objs = guest_slos(course), guest_objectives(course, pointers)
     row = {**ident, "code": code, "report": url, "status": 200, "source_kind": "course_outline",
            "heading": "Student Learning Outcomes" if slos else None, "lead": None, "outcomes": slos,
            "shape": ("list" if len(slos) > 1 else "paragraph") if slos else "none",
            "fingerprint": fingerprint(slos) if slos else None, "maps_to": None,
            "objectives": objs, "objectives_heading": "Course Objectives" if objs else None, "objectives_lead": None,
            "objectives_fingerprint": fingerprint(objs) if objs else None}
-    flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs)) if gone]
+    flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs),
+                               (SLO_POINTER_FLAG, bool(pointers))) if gone]
     why = None
     if not course:
         why = "empty record"

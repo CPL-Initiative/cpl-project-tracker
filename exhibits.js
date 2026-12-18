@@ -5604,7 +5604,7 @@
       }
       return li;
     })) : el2("p", { cls: "exh-muted exh-small", text: "No college articulates it yet." }));
-    if (could.length || (ad && ad.w) || state.cs.adoptErr) more.push(el2("h3", { cls: "exh-pn-q", text: "Who could adopt it" }));
+    if (could.length || state.cs.adoptErr) more.push(el2("h3", { cls: "exh-pn-q", text: "Who could adopt it" }));
     if (could.length) {
       var cmap = adoptMap(ad && ad.c);
       more.push(el2("ul", { cls: "exh-pn-ul" }, could.map(function (nm) {
@@ -5612,8 +5612,6 @@
         return el2("li", null, [el2("b", { text: nm }), cs ? " already teaches " + cs + "." : ""]);
       })));
     }
-    if (ad && ad.w) more.push(el2("p", { cls: "exh-small exh-muted", text: h.fmt(ad.w) + (ad.w === 1 ? " college teaches" : " colleges teach")
-      + " a course under an identity that joins too many courses to name them; curating the identity names them." }));
     if (state.cs.adoptErr) more.push(el2("p", { cls: "exh-small exh-muted", text: "Who could adopt it could not be read." }));
     // MAP's own line for the credential: its exhibits and the way to Request Quick Adopt (map_links.js).
     var ML = window.CPL_MAP_LINKS;

@@ -60,6 +60,8 @@ def trial_pages(system):
             # A host whose heading carries its lead-in (Clovis, S821n) files its objectives after the base parse,
             # as the read (settle_row) and a reparse do.
             got = read.host_objectives_inline_head({**got, "report": row.get("report")}, open(txt).read())
+            # A host that numbers its sections (Victor Valley, S837) reads its objectives in its own step after it.
+            got = read.host_numbered_outline(got, open(txt).read())
             out.append((os.path.basename(folder), row["code"], {**got, "report": row.get("report"), "text": open(txt).read()}))
     return out
 

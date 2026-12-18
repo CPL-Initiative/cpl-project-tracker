@@ -30,7 +30,7 @@
   "map_landing_contacts_has": "map_college_id, slug, college, contact_title"
  },
  "apply": {
-  "status": "NOT APPLIED. kb/migrations/.apply is not pointed at this file: another S819 migration holds the pointer.",
+  "status": "APPLIED 2026-12-17 20:13Z by supabase-migrate.yml run 50147359010 on main 8dbab857, after #5028 merged. S834 read the after_selects live at 20:28Z; results in after_select_results.",
   "step": "after this PR merges and the pointer is free, a one-line PR sets kb/migrations/.apply to file=kb/migrations/2026-12-16_s819_coordinator_summary_map_id.sql and name=s819_coordinator_summary_map_id; supabase-migrate.yml applies it from main",
   "merge_order": "safe either way: the page reads a row without map_college_id by name"
  },
@@ -53,5 +53,65 @@
   ]
  },
  "page_side": "PR #4924 (cpl_funding.js reads map_college_id first and the name as the fallback; tests/cpl_funding_map_row_landing.test.js). Either PR may merge first.",
- "schema_source": "map/supabase_map_contacts.sql declares the same ten-column function, body for body"
+ "schema_source": "map/supabase_map_contacts.sql declares the same ten-column function, body for body",
+ "after_select_results": {
+  "read_at": "2026-12-17T20:28Z",
+  "by": "S834",
+  "result_type": "TABLE(college text, has_coordinator boolean, has_primary_contact boolean, has_landing_page boolean, last_synced timestamp with time zone, has_cpl_assistant boolean, has_nc_cpl_lead boolean, nc_lead_title_near boolean, map_college_id integer, entity_kind text)",
+  "rows": [
+   [
+    "Calbright College Credit",
+    null,
+    null
+   ],
+   [
+    "Calbright College Non-Credit",
+    24,
+    "college"
+   ],
+   [
+    "Mt. San Antonio College",
+    86,
+    "college"
+   ],
+   [
+    "North Orange Continuing Education",
+    121,
+    "continuing_education"
+   ],
+   [
+    "North Orange Continuing Education Credit",
+    121,
+    "continuing_education"
+   ],
+   [
+    "San Diego College of Continuing Education",
+    119,
+    "continuing_education"
+   ],
+   [
+    "San Diego College of Continuing Education Credit",
+    119,
+    "continuing_education"
+   ]
+  ],
+  "rows_columns": [
+   "college",
+   "map_college_id",
+   "entity_kind"
+  ],
+  "no_id": 2,
+  "total_rows": 124,
+  "no_id_names": [
+   "Calbright College Credit",
+   "California State University Los Angeles"
+  ],
+  "execute": {
+   "anon": true,
+   "authenticated": true,
+   "service_role": true,
+   "public": false
+  },
+  "matches_expectation": true
+ }
 }

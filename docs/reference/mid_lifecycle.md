@@ -163,7 +163,9 @@ the locked decisions live in [`docs/session_26_handoff.md`](docs/session_26_hand
    a **prescriptive layer** giving each college a status (✅ articulated /
    🎯 potential-aligned-course / ○ potential-aligned-program) with a recommended
    local course — `adoption_leverage` already supplies ~**48k** "should-articulate"
-   opportunities (413 `over_merged` correctly withheld). Caveat: the M-ID layer is
+   opportunities (at the time, 413 flagged identities were withheld; that gate left on
+   2026-12-18 by Sam's ruling: could-adopt is every college teaching a course in the M-ID, subject
+   spread is a plain number for information, TOP/CIP never gate). Caveat: the M-ID layer is
    fragmented for single-college articulations (CompTIA A+ → 24 M-IDs), so group by
    `(title,units)` now + let EACR fragmentation feed the Suggested-merges worklist.
    **Rebuilds the per-college grid in the project dash as a playground** (Sam: MAP

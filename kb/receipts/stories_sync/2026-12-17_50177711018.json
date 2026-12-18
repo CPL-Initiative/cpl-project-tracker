@@ -1,0 +1,106 @@
+{
+ "at": "2026-12-17T22:55:54Z",
+ "run_id": "50177711018",
+ "rows": 42,
+ "by_status": {
+  "Published": 37,
+  "Draft": 5
+ },
+ "before": 38,
+ "after": 38,
+ "changes": [
+  {
+   "k": "julio",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "joey",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "darrell",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "mauricio",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "perry",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "johnr",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "jason",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "juan",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "harold",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "doron",
+   "action": "updated",
+   "fields": [
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}

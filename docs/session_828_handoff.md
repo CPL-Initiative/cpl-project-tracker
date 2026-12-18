@@ -2,6 +2,8 @@
 title: "Session 828 handoff (from SkyPlover, S827, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-828]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 828 handoff (from SkyPlover, S827, Dec 17, 2026)

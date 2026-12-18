@@ -1188,6 +1188,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/authority_recode_out/2026-09-03/seed_edits.json` | scripts: `kb/_authority_recode_dryrun.py`, `kb/_zband_retire_dryrun.py` | — |
 | `kb/authority_recode_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/blank_stray_remint_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
+| `kb/blueprint_rekey_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/budget_snapshot.json` | scripts: `kb/_load_budget.py` | scripts: `kb/_load_budget.py` · committed by: `daily-dashboard.yml` |
 | `kb/catalog_framing.json` | tabs: `program-requirements` | — |
 | `kb/ccr_cpl_funnel.json` | scripts: `kb/_build_ccr_cpl.py` | — |
@@ -1241,6 +1242,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/course_outcomes/*/read_*.json` | scripts: `kb/_build_commons_status.py` | — |
 | `kb/course_outcomes/ccsf_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/citrus_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
+| `kb/course_outcomes/elumen_deanza/code_rekey_plan_s781n.json` | scripts: `kb/_mid_outcomes_compare.py` | — |
 | `kb/course_outcomes/gavilan_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/grok_*` | none found | committed by: `cor-wave-intake.yml` |
 | `kb/course_outcomes/irvine_valley_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
@@ -1730,6 +1732,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `library/adopt/adopt_align.json` | scripts: `kb/_build_adopt_align.py` | committed by: `daily-dashboard.yml` |
 | `library/adopt/adopt_data.json` | tabs: `cpl-pathways`, `exhibits` · pages: `CPL_Dashboard.html`, `library/adopt/index.html` · scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py`, `kb/_build_cpl_ai_join.py`, `kb/_build_program_certs.py`, `kb/_build_roep_display.py` | committed by: `daily-dashboard.yml` |
 | `library/adopt/adopt_more.json` | scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py` | committed by: `daily-dashboard.yml` |
+| `library/adopt/credential_skills.json` | pages: `library/adopt/index.html` · scripts: `kb/_build_credential_skills_panel.py` | scripts: `kb/_build_credential_skills_panel.py` |
 | `library/adopt/index.html` | none found | committed by: `first-light-apply.yml` |
 | `library/adult-ed-cpl-starting-points/caep_core.json` | scripts: `kb/_build_adult_ed_noncredit_exam.py` | scripts: `kb/_build_adult_ed_noncredit_exam.py` |
 | `library/cpl-innovation-showcase` | none found | committed by: `stories-sync.yml` |
@@ -1937,6 +1940,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/bash_read_guard_test.py` | workflows: `js-tests.yml` | — |
 | `tests/blocked_catalogs_test.py` | workflows: `js-tests.yml` | — |
 | `tests/blocked_hosts_test.py` | workflows: `js-tests.yml` | — |
+| `tests/blueprint_rekey_m1073_test.py` | workflows: `js-tests.yml` | — |
 | `tests/browser_install_single_source_test.py` | workflows: `js-tests.yml` | — |
 | `tests/budget_ledger_structure_test.py` | workflows: `js-tests.yml` | — |
 | `tests/budget_section_first_light_test.py` | workflows: `js-tests.yml` | — |
@@ -2789,5 +2793,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1767 file
-datasets · 215 external services · 860 consumers · 88 workflows · 42 tabs.
+Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1771 file
+datasets · 215 external services · 861 consumers · 88 workflows · 42 tabs.

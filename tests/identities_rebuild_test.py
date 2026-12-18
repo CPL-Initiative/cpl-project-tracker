@@ -100,8 +100,21 @@ check("a filled entry's offering is the id's membership colleges",
       plan["fill"]["FIRE M1001"]["colleges_offering"] == ["Alpha College", "Beta College", "Delta College"])
 check("a singleton's offering is its own college", plan["fill"]["FIRE M1003"]["colleges_offering"] == ["Gamma College"]
       and plan["fill"]["FIRE M1003"]["is_singleton"] is True)
-check("over_merged is set at subject_spread 8 exactly", plan["fill"]["FIRE M1006"]["over_merged"] is True)
-check("over_merged is not set below 8", plan["fill"]["FIRE M1003"]["over_merged"] is False)
+check("a filled entry carries no over_merged flag (Sam, 2026-12-18)", "over_merged" not in plan["fill"]["FIRE M1006"])
+check("subject spread stays as a plain number", plan["fill"]["FIRE M1006"]["subject_spread"] == 8)
+_lev_doc = {"total_adoption_leverage": 0, "records_with_nonempty_leverage": 0,
+            "identities": {"FIRE M1001": {"colleges_offering": ["Alpha College", "Beta College", "Delta College"]}},
+            "articulations": [{"course_id": "FIRE M1001", "identity_system": "M-ID", "earned_by_colleges": ["Alpha College"],
+                               "adoption_leverage": ["Beta College"], "adoption_leverage_count": 1},
+                              {"course_id": "NULL", "identity_system": "C-ID", "earned_by_colleges": [],
+                               "adoption_leverage": ["Zeta College"], "adoption_leverage_count": 1}]}
+_lev = ib.refresh_leverage(_lev_doc, maps=[])
+check("refresh_leverage: a stale list becomes offering minus earned, totals follow",
+      _lev_doc["articulations"][0]["adoption_leverage"] == ["Beta College", "Delta College"]
+      and _lev_doc["articulations"][0]["adoption_leverage_count"] == 2
+      and _lev_doc["total_adoption_leverage"] == 3 and _lev_doc["records_with_nonempty_leverage"] == 2)
+check("refresh_leverage: a record with no entry is counted and left unchanged",
+      _lev["unresolved"] == ["NULL"] and _lev_doc["articulations"][1]["adoption_leverage"] == ["Zeta College"])
 check("stale entries are refreshed", set(plan["refresh"]) == {"FIRE M1002", "FIRE M1004", "FIRE M1005"})
 check("refresh reasons separate substance from numerals",
       plan["refresh_why"] == {"FIRE M1002": "offering differs from the membership",

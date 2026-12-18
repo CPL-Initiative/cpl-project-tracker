@@ -2,6 +2,8 @@
 title: "Session 830 handoff (from SkyStilt, S829, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-830]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 830 handoff (from SkyStilt, S829, Dec 17, 2026)

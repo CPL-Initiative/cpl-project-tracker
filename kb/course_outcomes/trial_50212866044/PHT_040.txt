@@ -1,0 +1,115 @@
+CC Approval:
+BOT Approval:
+State Approval:
+Activation Date: 07/29/2024
+Effective Term: 2024 Spring
+PRVC:
+Course Outline
+PHT 040 - Pharmacy Orientation & Pharmacy Calculations
+1. Discipline
+PHT Pharmacy Technician
+2. Catalog/Schedule Description
+ 
+
+This course will introduce students to the practice of pharmacy, state pharmacy technician licensure requirements and program expectations. Students will explore advancing and emerging opportunities for technicians now and in the future. Students will learn to perform pharmaceutical calculations used in pharmacy practice, dosage calculations, special medical and business math calculations. Students will practice apothecary, household and metric unit conversions commonly used in pharmacy.
+
+3. Title 5 Category
+Non-Credit Certificate
+Non-Credit Course
+CB22 Non-Credit Category
+I - Short-term Vocational: Includes programs with high employment potential
+4. Certificate and Degree Applicable
+Pharmacy Principles - CCN: Certificate of Completion (NC) (Active)
+5. Number of Units (Zero Units for non-credit courses)
+0.00
+6. Contact Hours per term
+Hour Type	Hours	Contact Hours (Total Semester Hours - Min)	Contact Hours (Total Semester Hours - Max)
+Lecture Hours	0.00	48.00	54.00
+Lab Hours	0.00	0.00	0.00
+Other Hours	0.00	0.00	0.00
+Max Other Hours	0.00	0.00	0.00
+Total Hours	0.00	48.00	54.00
+Total Max Hours	0.00	0.00	0.00
+7. Maximum Class Size
+24
+Maximum Enrollment Justification
+Other - do not use classroom seats as a reason.
+Explain
+This program is a cohort model. Some courses within the pharmacy technician program include a lab and max enrollment provides adequate supervision of students and equipment during labs. 
+8. TOP/CIP Code
+1221.00 - Pharmacy Technology*
+51.0805 - Pharmacy Technician/Assistant
+10. Grading
+  Satisfactory Progress, Pass and No Pass (For Noncredit Courses Only)
+11. Repeatability
+This course is repeatable Yes
+  99 - Non-Credit
+ 
+
+Non Credit 
+
+
+
+15. Instructional Objectives
+Demonstrate understanding of common pharmaceutical calculations by scoring at least 85% on written assesment  
+Requires Critical Thinking Yes
+16. Student Learning Outcomes
+Pass a sample pharmaceutical calculation assessment with a score of 85% or better.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+17. Course Content
+Pharmacy Technician Orientation  CA Board of Pharmacy requirements for licensure; Official HS Transcripts, Live Scan, drug testing and immunization requirements  PTCE testing opportunity and credentials  Program expectations Coursework and Externship expectations     
+Pharmacy Calculations  Convert between the metric and other measurement systems (ie. grams to milligrams, liters to milliliters, apothecary and metric) Convert percentages to and from fractions, ratios, and decimals  Calculations for community pharmacy settings; estimated days supply Perform dosage calculations for solids and liquids using ratio proportion formulas  Solve dosage calculations based on weight and body surface area  Practice calculations for institutional pharmacy settings; infusion rates and drip rates 
+19. Assignments
+Required Reading Assignment
+Read chapter 4 and summarize the steps required to calculate the "Estimate Days Supply" of liquid dosing.
+Required Writing or Performance Assignment
+Take a common cookie recipe and convert the ingredients from household measurements to apothecary measurements.
+Required Out of Class Assignment
+Search Indeed for 4 available pharmacy jobs within a 30-mile radius. List them as the most desirable first. Please include job location, description, salary, qualifications and required/preferred certifications.
+20. Methods of Instruction
+Lecture
+Distance Education
+21. Methods of Evaluation
+Methods of Evaluation
+Exams/Tests/Quizzes
+Written Assignments
+Projects
+Group Projects
+Class Participation
+Class Work
+Home Work
+Other No
+22. Text and Other Materials
+Representative Textbook
+Author(s) Ballington & McKennon
+Title Pharmacy Calculations for Technicians
+Edition Sixth edition
+Publisher Paradigm
+ISBN-13 9780763893033
+Year 2021
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+25. Library Resources
+The Library has sufficient resources presently available to support this course. Yes
+The Library resources are sufficient to offer this course but new materials should be added to improve and update the holdings in this subject area. No
+The Library’s resources are not presently adequate to support the teaching of this course. Accordingly, it is recommended that the items listed below be purchased prior to the first offering of this course. No
+26. Dates
+Board of Trustees: 04/16/2024
+Effective: 07/29/2024
+State Approval: 05/13/2024
+CC Approval: 05/07/2024
+27. Proposed Start Date
+  Spring 2024
+29. Need for Course
+ 
+
+The Pharmacy Technician certificate program will prepare a student to pass the Pharmacy Technician Certification Exam and for entry-level employment as a pharmacy technician. Career growth in the pharmacy technician industry is expected to be strong in the coming years as numerous pharmacies in the High Desert and surrounding areas expand their workforce to serve their growing population. 
+
+Entry-level Pharmacy Technicians earn approximately $18.35 per hour. Annual wages typically start around $36,340 and top out at nearly $75.000. According to Centers of Excellence data, pharmacy technicians earn an average yearly salary of $46,760. With the appropriate amount of training and experience, pharmacy technicians may be promoted to supervisory roles, may seek specialization (such as sterile compounding, insurance authorization specialist and medication reconciliation) or may pursue further education and training to become a pharmacist. 
+
+ 
+
+30. Attached Files
+IED_PR_Pharmacy-Technology_21-22[16835].pdf
+32. Codes
+CB04: Credit Status N - Non Credit

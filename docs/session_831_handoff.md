@@ -2,6 +2,8 @@
 title: "Session 831 handoff (from SkyRuff, S830, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-831]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 831 handoff (from SkyRuff, S830, Dec 17, 2026)
