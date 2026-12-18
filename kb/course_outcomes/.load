@@ -1,2 +1,2 @@
-host=clovis
-run=2026-12-17T04:00Z S827 Clovis Community College full reread after #4976 (read 49963280626, 2 parts, 428 courses from report 362; every course prints SLOs and objectives; dry run 856 rows, 428 SLO and 428 objective, 5,044 items, 0 skipped, 0 held back; insert-only, 856 max; live at 03:55Z: no rows for the college, 135,493 in the table)
+host=victorvalley
+run=2026-12-18T07:00Z S836n Victor Valley College full read 50213577983 (2 parts, 806 courses from report 270, after #5049 and #5051; trial 50212866044 read by eye by S836, 12 of 12 pages; dry run on main 7d48c062: 1,611 rows, 806 SLO and 805 objective, 8,088 items, 0 skipped, 0 held back; insert-only, 1,611 max; live at 06:54Z: no rows for the college, 136,349 in the table)
