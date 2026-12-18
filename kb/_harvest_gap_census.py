@@ -423,12 +423,14 @@ def read_committed(base: str = COLLEGE_DIR) -> dict:
 
 
 # ── the live reads ─────────────────────────────────────────────────────────
-# A page is read by key, never by offset. With limit and offset every page scans the table from its first row:
-# measured on the live tables on 2026-12-18, the last page of coci_college_programs (22,335 rows, offset 21,000)
-# took 918 ms and the last page of program_requirement_records (20,027 rows, offset 19,000) 1,875 ms, on a quiet
-# database, against the anon role's 3-second statement timeout. Beside a load the page ran past it, PostgREST
-# answered HTTP 500 and the census stopped (runs 50162094954 and 49976712356, Dec 17). The same pages by key took
-# 58 ms and 1 ms. The MID outcomes compare had the same fault (#4734, #5063).
+# A page is read by key, never by offset. With limit and offset every page scans the table from its first row.
+# Measured on the live tables on 2026-12-18 with EXPLAIN (ANALYZE, BUFFERS): the last offset page read 8,971
+# buffers of coci_college_programs (22,335 rows) and 20,095 of program_requirement_records (20,027 rows); a page by
+# key read 65 and about 300. The database's time for one statement swings: the same last offset page took 918 ms
+# and 1,472 ms on programs, 1,875 ms and 164 ms on records, minutes apart, against the anon role's 3-second
+# statement timeout. Past it PostgREST answers HTTP 500, and the census stopped (runs 50162094954 and 49976712356,
+# Dec 17). So a page does less work, and a page that still fails is asked again. The MID outcomes compare had the
+# same fault (#4734, #5063).
 RETRY_WAITS = (5, 20)     # seconds before the second and third try of a page that answered 5xx or timed out
 
 
