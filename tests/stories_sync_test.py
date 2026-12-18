@@ -245,7 +245,30 @@ _n = S.pub_frame({"v": 2, "dx": 50, "dy": 40, "zoom": 100, "s": {"web": {"sx": 0
 check("with no nudge on the Hero header a surface carries no sx or sy", "sx" not in _n["s"]["web"] and "sy" not in _n["s"]["web"], _n)
 check("the table read asks for frame", ",frame," in S.COLUMNS)
 bp = open(os.path.join(ROOT, "scripts", "innovation_showcase", "build.py"), encoding="utf-8").read()
-check("the page build keeps an entry's frame (SHOWN)", '"frame")' in bp.split("SHOWN = ")[1].split("\n")[0])
+_shown = bp.split("SHOWN = ")[1].split("\n")[0]
+check("the page build keeps an entry's frame, crops, focus and signature (SHOWN)",
+      all('"%s"' % k in _shown for k in ("frame", "crops", "focus", "sig")), _shown)
+
+# ── a crop for each view (S839, Sam, 2026-12-18): "could we just use a tradition crop method for each view?" ──────────
+# The row's crops ride on the entry with the focus point (frame dx, dy as fractions); a row with none carries neither,
+# so no page changes until a person crops a view. A signature placed on the true slide (sigV 2) rides as sig.
+CROPS = {"hero_desktop": {"x": 0.1, "y": 0.05, "w": 0.6, "h": 0.5}, "website_card": {"x": 0, "y": 0.2, "w": 0.9, "h": 0.3},
+         "nonsense": {"x": 0, "y": 0, "w": 1, "h": 1}, "fact_card": {"x": 0.5, "y": 0, "w": 0.6, "h": 0.5},
+         "story_phone": {"x": "a"}}
+cnew, cch = S.plan(fpage, [row("garet", frame=dict(V2, dx=45, dy=20), crops=CROPS)], photo_on_disk=lambda k: True)
+check("crops reach the entry for known views only, each inside the photo (a rectangle past the edge or of words drops)",
+      cnew[0].get("crops") == {"hero_desktop": {"x": 0.1, "y": 0.05, "w": 0.6, "h": 0.5}, "website_card": {"x": 0.0, "y": 0.2, "w": 0.9, "h": 0.3}},
+      cnew[0].get("crops"))
+check("a cropped story carries the focus point as fractions of the photo", cnew[0].get("focus") == {"x": 0.45, "y": 0.2}, cnew[0].get("focus"))
+check("crops and focus count as changed fields", len(cch) == 1 and {"crops", "focus"} <= set(cch[0]["fields"]), cch)
+nnew, nch = S.plan(fpage, [row("garet", crops={})], photo_on_disk=lambda k: True)
+check("a row with no crop carries no crops and no focus, and changes nothing", "crops" not in nnew[0] and "focus" not in nnew[0] and nch == [], (nnew[0], nch))
+check("a cropped story with no focus set takes the manager's default, 50% and 35%",
+      S.pub_focus({}) == {"x": 0.5, "y": 0.35} and S.pub_focus({"dx": "70%", "dy": 10}) == {"x": 0.7, "y": 0.1})
+check("the signature rides only when placed on the true slide (sigV 2), clamped to 0 to 90",
+      S.pub_sig(V2) is None and S.pub_sig(dict(V2, sigV=2, sigX=20, sigY=120)) == {"x": 20, "y": 90}, S.pub_sig(dict(V2, sigV=2, sigX=20, sigY=120)))
+check("the table read asks for crops after display_order, and drops the newest on a 400",
+      S.OPTIONAL_COLS == ("display_order", "crops") and "extra.pop()" in open(os.path.join(ROOT, "scripts", "stories_sync.py"), encoding="utf-8").read())
 
 # ── logos sized to their mark (S822): "many of the college logos come in too small" ─────────────────────────────────
 try:

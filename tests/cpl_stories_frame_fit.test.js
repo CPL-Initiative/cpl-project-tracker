@@ -216,7 +216,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
         /\.logorow \.collogo\{height:auto;width:auto;max-height:2\.4em;max-width:9em;/.test(x[1]) && /<p class="quote" id="quote"><\/p>\s*<p class="logorow" id="logorow"><\/p>/.test(x[1]) &&
         /getElementById\("logorow"\)/.test(x[1]) && !/colEl\.appendChild\(lg\)/.test(x[1]));
     });
-    check("D4: the build keeps an entry's frame on the page", /SHOWN = \([^)]*"frame"\)/.test(read("scripts/innovation_showcase/build.py")));
+    check("D4: the build keeps an entry's frame on the page", /SHOWN = \([^)]*"frame"[^)]*\)/.test(read("scripts/innovation_showcase/build.py")));
   }
 
   // ── E. the manager's logo ──────────────────────────────────────────────────

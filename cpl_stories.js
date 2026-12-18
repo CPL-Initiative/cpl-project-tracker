@@ -69,10 +69,10 @@
   var COLS = ["story_key", "display_name", "college", "path", "units", "units_label", "units_note", "headline", "short_story",
     "story", "full_story", "quote", "agency", "issuer", "transfer", "include_credential", "rating", "status", "status_why",
     "look", "consent", "consent_date", "release", "release_how", "photo_path", "photo_url", "original_path", "frame", "web", "source",
-    "photos", "show_logo", "display_order", "organization", "audiences"];
-  // S802's two columns, S809's display_order and S839's organization and audiences: sent only when the loaded rows
-  // carry them, so the tab can ship before the migration applies.
-  var LATE_COLS = ["photos", "show_logo", "display_order", "organization", "audiences"];
+    "photos", "show_logo", "display_order", "organization", "audiences", "crops"];
+  // S802's two columns, S809's display_order and S839's organization, audiences and crops: sent only when the loaded
+  // rows carry them, so the tab can ship before the migration applies (crops: the crop controls stay hidden until then).
+  var LATE_COLS = ["photos", "show_logo", "display_order", "organization", "audiences", "crops"];
   // The fields whose change makes a published story a draft again (the mock's rule): the words and the picture, not
   // the bookkeeping.
   var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "show_logo", "organization", "audiences", "display_order"];
@@ -118,6 +118,29 @@
   // 2.5 to 1 in the sidebar; item 6: 2.7 to 1), the Fact Sheet card's photo and the MAP website card's photo column.
   var FRAME_ASPECT = { hero: "2.5/1", story: "2.7/1", fact: "4/3", web: "1/1" };
   var WIDTHS = [["desktop", "Desktop"], ["phone", "Phone"]];
+  // A crop for each view (Sam, 2026-12-18, r-stories-per-view-crop-sam-2026-12-18): "i can't seem to find a position
+  // and size for the photo that works on all views", "another way would be for me to be able to position the pic in
+  // each preview", "could we just use a tradition crop method for each view?", and "keep the focus point so when people
+  // resize their screen the image tries to keep the focal point as much as possible". Each frame shape a preview tab
+  // shows has its own crop (cpl_stories.crops, keyed by view, fractions of the original photo), drawn in a crop box
+  // locked to that shape. The shapes, width over height, are library/story_hero.js VIEWS (a test fails on drift):
+  //   hero_desktop 1.55   the Hero header's photo box at desktop: 62% of a 2.5 to 1 header
+  //   hero_phone   1.83   the Hero header's photo band on a phone: the header's width (366px at 390) by 200px
+  //   story_desktop 0.9   the slide show's photo column on a 16 by 9 screen: 44vw by the hero's height
+  //   story_phone  1.79   the slide show's photo on a phone: the width by 56vw
+  //   fact_card    4/3    the Fact Sheet card's photo
+  //   website_card 3      the MAP website card's photo band, 315 by 104
+  // A view with no crop shows today's framing, so nothing public changes until a person crops that view. The focus
+  // point (the lens, frame dx and dy) starts each view's crop and keeps the face in the frame on public pages whose
+  // shape differs from the crop's.
+  var CROP_VIEWS = { hero_desktop: 1.55, hero_phone: 1.83, story_desktop: 0.9, story_phone: 1.79, fact_card: 4 / 3, website_card: 3 };
+  var CROP_NAME = { hero_desktop: "Hero header, desktop", hero_phone: "Hero header, phone", story_desktop: "Story slide show, desktop",
+    story_phone: "Story slide show, phone", fact_card: "Fact Sheet card", website_card: "MAP website card" };
+  var CROP_SURF = { hero_desktop: "hero", hero_phone: "hero", story_desktop: "story", story_phone: "story", fact_card: "fact", website_card: "web" };
+  var CROP_MIN = 0.05, CROP_STEP = 0.01, CROP_BIG = 0.05;
+  // The slide show's true proportions (decision 5): a 16 by 9 screen, drawn whole and scaled down, so the signature
+  // shows where it really lands. Before the crops column, the older 1440 by 533 frame stays.
+  var SLIDE_W = 1440, SLIDE_H = 810;
   var STORY_DIR = "library/my-cpl-story/";
   // The heroes' measured framing per story, copied from library.js (HERO_FRAME); a story a person framed here (version
   // 2) carries its own. tests/cpl_stories_preview.test.js fails the moment the copy differs from library.js. The Hero
@@ -203,7 +226,7 @@
     view: "list", filter: "all", sel: null, draft: null, saved: null, isNew: false,
     errs: {}, msg: "", msgErr: false, busy: false, preview: "hero", mail: false, copied: "",
     pending: null, addOpen: false, arriveKey: null, photos: {}, panelW: null, lookNew: "",
-    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false, moreFrame: false,
+    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false, moreFrame: false, cropOpen: false, aspect: {},
     logos: {}, deck: null, pvWidth: "desktop", pub: null, pubLoading: false,
     // The Order view (Sam, 2026-12-14): the story keys in the order being set, whether it differs from the saved one,
     // and a save on its way. Null until the view opens; a visit starts it fresh.
@@ -258,6 +281,7 @@
   function frameOf(r) {
     var f = (r && r.frame) || {}, o = {};
     for (var k in FRAME0) { var n = parseFloat(f[k]); o[k] = isFinite(n) ? n : FRAME0[k]; }  // the mock kept "50%"
+    if (f.sigV === 2) o.sigV = 2;  // the signature was placed on the true slide (moveSig): the slide show draws it there
     if (f.v === FRAME_V) { o.fit = !!f.fit; o.v = FRAME_V; if (f.s && typeof f.s === "object") o.s = copy(f.s); return o; }
     // An older frame opens showing what the heroes draw today: the whole photo where HERO_FRAME says contain, and its
     // scale as the zoom. Reading it marks nothing; the frame becomes version 2 when a person changes a control.
@@ -314,6 +338,138 @@
   }
   function lensLabel(fr) {
     return "Focal point: " + Math.round(fr.dx) + "% from the left, " + Math.round(fr.dy) + "% from the top. Drag the lens, or use the arrow keys.";
+  }
+  // ── the crop for each view ────────────────────────────────────────────────────────────────────────────────────────
+  // The view the open preview tab shows, at the width chosen (Desktop or Phone where the tab has both).
+  function cropView() {
+    var ph = state.pvWidth === "phone";
+    if (state.preview === "story") return ph ? "story_phone" : "story_desktop";
+    if (state.preview === "fact") return "fact_card";
+    if (state.preview === "web") return "website_card";
+    return ph ? "hero_phone" : "hero_desktop";
+  }
+  function crops() { return !!state.has.crops; }
+  function r4(n) { return Math.round(n * 10000) / 10000; }
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  // A saved crop, or null: four fractions inside the photo (library/story_hero.js cropOf, the same limits).
+  function cropOf(c) {
+    if (!c || typeof c !== "object") return null;
+    var x = parseFloat(c.x), y = parseFloat(c.y), w = parseFloat(c.w), h = parseFloat(c.h);
+    if (![x, y, w, h].every(isFinite) || w < 0.02 || h < 0.02 || x + w > 1.0001 || y + h > 1.0001 || x < -0.0001 || y < -0.0001) return null;
+    return { x: r4(clamp(x, 0, 1)), y: r4(clamp(y, 0, 1)), w: r4(clamp(w, 0, 1)), h: r4(clamp(h, 0, 1)) };
+  }
+  function savedCrop(d, v) { return crops() && d && d.crops && typeof d.crops === "object" ? cropOf(d.crops[v]) : null; }
+  function savedCrops(d) {
+    var o = {}, n = 0;
+    for (var v in CROP_VIEWS) { var c = savedCrop(d, v); if (c) { o[v] = c; n++; } }
+    return n ? o : null;
+  }
+  // The focus point as fractions of the photo: the lens (frame dx, dy), else its default (50%, 35%).
+  function focusFr(d) { var fr = frameOf(d); return { x: r4(clamp(fr.dx, 0, 100) / 100), y: r4(clamp(fr.dy, 0, 100) / 100) }; }
+  // The photo the views draw (the published one, else the upload, else the MAP website's): the crop is drawn on it, so
+  // its fractions land on the same picture on every page.
+  function cropSrc(d) { var p = previewStory() || {}; return p.photo ? absPhoto(p.photo) : photoSrc(d); }
+  // Today's framing as a rectangle (decision 4): the view's object-fit cover at the frame's focal point, its zoom from
+  // that point and its nudge, kept inside the photo. R is the photo's width over its height. Show the whole photo has
+  // no rectangle that fills the frame, so it starts from the cover rectangle.
+  function defaultCrop(d, v, R) {
+    var A = CROP_VIEWS[v], fr = frameView(d, CROP_SURF[v]), h = HERO_FRAME[d && d.story_key] || {};
+    var px = clamp(fr.dx, 0, 100) / 100, py = clamp(v === "hero_phone" ? fr.py : fr.dy, 0, 100) / 100, z = Math.max(1, (fr.zoom || 100) / 100);
+    var ofx = px, ofy = py;  // the zoom's origin, in the frame: the focal point, or HERO_FRAME's d0 for an older frame
+    if (fr.v !== FRAME_V && CROP_SURF[v] === "hero") {  // an older frame: the heroes draw HERO_FRAME's position
+      var hy = parseFloat(v === "hero_phone" ? (h.py || h.dy) : h.dy), d0 = String(h.d0 || "").split(/\s+/).map(parseFloat);
+      if (isFinite(hy)) py = ofy = hy / 100;
+      if (d0.length === 2 && isFinite(d0[0]) && isFinite(d0[1])) { ofx = d0[0] / 100; ofy = d0[1] / 100; }
+    }
+    var w0 = R > A ? A / R : 1, h0 = R > A ? 1 : R / A, x0 = (1 - w0) * px, y0 = (1 - h0) * py;
+    var ox = x0 + w0 * ofx, oy = y0 + h0 * ofy, w = w0 / z, hh = h0 / z;
+    var x = ox - (ox - x0) / z - w * (fr.sx || 0) / 100, y = oy - (oy - y0) / z - hh * (fr.sy || 0) / 100;
+    return { x: r4(clamp(x, 0, 1 - w)), y: r4(clamp(y, 0, 1 - hh)), w: r4(w), h: r4(hh) };
+  }
+  function shownCrop(d, v, R) { return savedCrop(d, v) || (R ? defaultCrop(d, v, R) : null); }
+  function setCrop(d, v, c) {
+    var o = d.crops && typeof d.crops === "object" ? copy(d.crops) : {};
+    o[v] = { x: r4(c.x), y: r4(c.y), w: r4(c.w), h: r4(c.h) };
+    d.crops = o;
+  }
+  // A crop belongs to its picture: a new photo starts every view from its default again.
+  function dropCrops(d) { if (d && d.crops && typeof d.crops === "object" && Object.keys(d.crops).length) d.crops = {}; }
+  // The signature placed on the slide show preview (decision 5): percent of the photo column from its left and from
+  // its foot, saved in the frame's sigX and sigY as before, with sigV 2 to say it was placed on the true slide.
+  function moveSig(x, y) {
+    var d = state.draft; if (!d || !crops()) return;
+    var fr = frameOf(d);
+    fr.sigX = Math.round(clamp(+x || 0, 0, 90) * 100) / 100; fr.sigY = Math.round(clamp(+y || 0, 0, 90) * 100) / 100; fr.sigV = 2;
+    d.frame = fr;
+    autosaveSoon(300);
+  }
+  // Move the box by dx, dy (fractions of the photo); it never leaves the photo.
+  function moveCrop(c, dx, dy) { return { x: r4(clamp(c.x + dx, 0, 1 - c.w)), y: r4(clamp(c.y + dy, 0, 1 - c.h)), w: c.w, h: c.h }; }
+  // Resize from a handle (n, s, e, w, ne, nw, se, sw) to the pointer at px, py (fractions of the photo). The box keeps
+  // its view's shape: h = w * R / A in fractions, R the photo's shape and A the view's. A corner keeps the opposite
+  // corner where it is; an edge keeps the opposite edge, and the other two edges grow evenly about the middle, shifted
+  // to stay inside the photo. The box never leaves the photo and never gets smaller than CROP_MIN.
+  function resizeCrop(c, hd, px, py, R, A) {
+    var k = R / A, E = hd.indexOf("e") >= 0, W = hd.indexOf("w") >= 0, N = hd.indexOf("n") >= 0, S = hd.indexOf("s") >= 0;
+    var minW = Math.max(CROP_MIN, CROP_MIN / k), w, h, ax, ay, maxW;
+    if ((E || W) && (N || S)) {
+      ax = E ? c.x : c.x + c.w; ay = S ? c.y : c.y + c.h;
+      w = Math.max(Math.abs(px - ax), Math.abs(py - ay) / k);
+      maxW = Math.min(E ? 1 - ax : ax, (S ? 1 - ay : ay) / k);
+      w = clamp(w, Math.min(minW, maxW), maxW); h = w * k;
+      return { x: r4(E ? ax : ax - w), y: r4(S ? ay : ay - h), w: r4(w), h: r4(h) };
+    }
+    if (E || W) {
+      ax = E ? c.x : c.x + c.w;
+      maxW = Math.min(E ? 1 - ax : ax, 1 / k);
+      w = clamp(Math.abs(px - ax), Math.min(minW, maxW), maxW); h = w * k;
+      return { x: r4(E ? ax : ax - w), y: r4(clamp(c.y + c.h / 2 - h / 2, 0, 1 - h)), w: r4(w), h: r4(h) };
+    }
+    ay = S ? c.y : c.y + c.h;
+    var maxH = Math.min(S ? 1 - ay : ay, k);
+    h = clamp(Math.abs(py - ay), Math.min(minW * k, maxH), maxH); w = h / k;
+    return { x: r4(clamp(c.x + c.w / 2 - w / 2, 0, 1 - w)), y: r4(S ? ay : ay - h), w: r4(w), h: r4(h) };
+  }
+  // Grow or shrink about the middle by dw (a fraction of the photo's width), the keyboard's Shift and an arrow.
+  function growCrop(c, dw, R, A) {
+    var k = R / A, w = clamp(c.w + dw, Math.max(CROP_MIN, CROP_MIN / k), Math.min(1, 1 / k)), h = w * k;
+    return { x: r4(clamp(c.x + c.w / 2 - w / 2, 0, 1 - w)), y: r4(clamp(c.y + c.h / 2 - h / 2, 0, 1 - h)), w: r4(w), h: r4(h) };
+  }
+  function cropLabel(v, c) {
+    return "Crop for the " + CROP_NAME[v] + ": " + Math.round(c.w * 100) + "% of the photo's width, starting " + Math.round(c.x * 100) + "% from the left and " +
+      Math.round(c.y * 100) + "% from the top. Drag it or use the arrow keys to move it; drag a handle or hold Shift with the arrow keys to resize it.";
+  }
+  function cropBoxStyle(c) { return "left:" + r4(c.x * 100) + "%;top:" + r4(c.y * 100) + "%;width:" + r4(c.w * 100) + "%;height:" + r4(c.h * 100) + "%"; }
+  // The photo with the focus point, and, while a view is being cropped, its crop box: the whole photo, the box over it
+  // locked to the view's shape, four corner and four edge handles, the outside dimmed.
+  function lensHtml(d, src, fr, v) {
+    var R = state.aspect[src], c = v && R ? shownCrop(d, v, R) : null;
+    return '<div class="cst-lensbox' + (v ? " cst-cropping" : "") + '" id="cst-lensbox">' + picture(d, src, "", "", "").replace("<img", '<img id="cst-lens-img"') +
+      (c ? '<div class="cst-cclip" aria-hidden="true"><div class="cst-cdim" id="cst-cdim" style="' + cropBoxStyle(c) + '"></div></div>' +
+        '<div class="cst-cbox" id="cst-cbox" tabindex="0" role="group" aria-roledescription="crop box" data-view="' + v + '" aria-label="' + esc(cropLabel(v, c)) + '" style="' + cropBoxStyle(c) + '">' +
+        ["nw", "n", "ne", "e", "se", "s", "sw", "w"].map(function (hd) { return '<span class="cst-ch cst-ch-' + hd + '" data-ch="' + hd + '" aria-hidden="true"></span>'; }).join("") + "</div>" : "") +
+      '<button type="button" class="cst-lens" id="cst-lens" style="left:' + fr.dx + '%;top:' + fr.dy + '%" aria-label="' + esc(lensLabel(fr)) + '"></button></div>';
+  }
+  // The crop pane under the preview's tabs: which view, whether it is cropped yet, the box, Reset and Done.
+  function cropPaneHtml(d) {
+    var v = cropView(), src = cropSrc(d), mine = !!savedCrop(d, v);
+    if (!src) return "";
+    if (!state.pub) { loadPublished(); return '<div class="cst-crop" id="cst-crop"><p class="cst-hint">Loading the photo…</p></div>'; }
+    return '<div class="cst-crop" id="cst-crop" role="region" aria-label="' + esc("Crop the " + CROP_NAME[v]) + '">' +
+      '<p class="cst-hint" id="cst-crop-state">' + esc(CROP_NAME[v] + ": " + (mine ? "cropped." : "today's framing. Move or resize the box to crop it.")) + "</p>" +
+      (state.aspect[src] ? "" : '<p class="cst-hint">Loading the photo…</p>') +
+      lensHtml(d, src, frameOf(d), v) +
+      '<div class="cst-acts"><button type="button" class="cst-w" data-act="cropreset"' + (mine ? "" : " disabled") + ">Reset</button>" +
+      '<button type="button" class="cst-w" data-act="crop" aria-controls="cst-crop" aria-expanded="true">Done</button></div></div>';
+  }
+  // Draw the box where the crop now is and redraw the previews (theirs wait for typing to stop, as fields do).
+  function showCrop(v, c) {
+    var b = document.getElementById("cst-cbox"), st = document.getElementById("cst-crop-state"), rs = document.querySelector('[data-act="cropreset"]');
+    if (b) { b.setAttribute("style", cropBoxStyle(c)); b.setAttribute("aria-label", cropLabel(v, c)); }
+    var dim = document.getElementById("cst-cdim"); if (dim) dim.setAttribute("style", cropBoxStyle(c));
+    if (st) st.textContent = CROP_NAME[v] + ": cropped.";
+    if (rs) rs.disabled = false;
+    refreshPreview(true);
   }
   function webOf(r) { var w = (r && r.web) || {}; return { name: w.name || "", path: w.path || "", quote: w.quote || "", college: w.college || "" }; }
   // The card words the Fact Sheet and MAP website previews draw (Sam, 2026-12-18, on #5045: "configured from the student's
@@ -929,6 +1085,7 @@
       d.photo_path = path;
       if (!d.original_path) d.original_path = path;
       d.frame = copy(FRAME0);
+      dropCrops(d);
       state.pending = null;
       say("The new photo is in place. Save to keep it with the story.");
       render();
@@ -1366,6 +1523,20 @@
         "background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cst-surface) 45%,transparent),color-mix(in srgb,var(--cst-surface) 12%,transparent) 60%);}",
       ".cst-lens:active{cursor:grabbing;}",
       ".cst-lens:focus-visible{outline:3px solid var(--cst-accent);outline-offset:3px;}",
+      // The crop box (S839, decision 2): the photo outside it dimmed, a solid edge, eight handles each with a 24px target
+      // (WCAG 2.2 target size), and the lens above it so the focus point still drags.
+      ".cst-crop{margin:6px 0 4px;}",
+      ".cst-lensbox.cst-cropping{overflow:visible;margin:14px 12px 12px;width:auto;}",
+      ".cst-cclip{position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none;}",
+      ".cst-cdim{position:absolute;box-shadow:0 0 0 9999px color-mix(in srgb,var(--cst-ink) 55%,transparent);}",
+      ".cst-cbox{position:absolute;box-sizing:border-box;border:2px solid var(--cst-surface);outline:1px solid var(--cst-strong);cursor:move;touch-action:none;z-index:1;}",
+      ".cst-cbox:focus-visible{outline:3px solid var(--cst-accent);outline-offset:2px;}",
+      ".cst-ch{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;touch-action:none;}",
+      ".cst-ch::after{content:'';position:absolute;left:6px;top:6px;width:12px;height:12px;box-sizing:border-box;background:var(--cst-surface);border:2px solid var(--cst-strong);border-radius:2px;}",
+      ".cst-ch-nw{left:0;top:0;cursor:nwse-resize;}.cst-ch-n{left:50%;top:0;cursor:ns-resize;}.cst-ch-ne{left:100%;top:0;cursor:nesw-resize;}",
+      ".cst-ch-e{left:100%;top:50%;cursor:ew-resize;}.cst-ch-se{left:100%;top:100%;cursor:nwse-resize;}.cst-ch-s{left:50%;top:100%;cursor:ns-resize;}",
+      ".cst-ch-sw{left:0;top:100%;cursor:nesw-resize;}.cst-ch-w{left:0;top:50%;cursor:ew-resize;}",
+      ".cst-cropping .cst-lens{z-index:2;}",
       ".cst-live{margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;}.cst-live a{color:var(--cst-link);text-underline-offset:3px;}",
       ".cst-mapcard{width:315px;height:208px;max-width:100%;box-sizing:border-box;overflow:hidden;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);display:flex;flex-direction:column;margin:6px 0;}",
       ".cst-mapph{position:relative;flex:none;height:104px;overflow:hidden;background:var(--cst-ph-bg);}",
@@ -1759,10 +1930,12 @@
     window.fetch(STORY_DIR + "index.html").then(function (res) { return res.ok ? res.text() : ""; }).then(function (html) {
       var at = String(html).indexOf("var S="), m = {};
       try { if (at >= 0) JSON.parse(html.slice(at + 6).split("\n")[0].replace(/;\s*$/, "")).forEach(function (p) { if (p && p.k) m[p.k] = p; }); } catch (e) { m = {}; }
-      state.pub = m; state.pubLoading = false; refreshPreview();
+      state.pub = m; state.pubLoading = false;
+      // The crop box and the focus point draw on the photo the pages show, which this read names: redraw them with it.
+      if (crops() && state.draft) render(); else refreshPreview();
       // The Order view opened before the page was read starts again from the page's own order, unless moved already.
       if (state.view === "order" && state.order && !state.order.dirty) { state.order = null; render(); }
-    }, function () { state.pub = {}; state.pubLoading = false; });
+    }, function () { state.pub = {}; state.pubLoading = false; if (crops() && state.draft) render(); });
   }
   // The name a public view shows: the first name, the last initial dropped (Matthew M. reads Matthew; Santiago Jr. stays).
   function shownName(n) { return String(n || "").trim().replace(/\s+[A-Z]\.$/, ""); }
@@ -1783,6 +1956,14 @@
     var fr = frameOf(d);
     if (fr.v === FRAME_V) p.frame = pubFrame(fr);
     else if (base.frame && !up) p.frame = base.frame;
+    // The crops a person drew here and the focus point, as the Stories sync carries them (crops, focus); the
+    // signature placed on the true slide (sig), and, once the crops column is live, the slide preview's handle for it.
+    if (crops()) {
+      var cs = savedCrops(d);
+      if (cs) { p.crops = cs; p.focus = focusFr(d); }
+      if (fr.sigV === 2) p.sig = { x: Math.round(clamp(fr.sigX, 0, 90) * 100) / 100, y: Math.round(clamp(fr.sigY, 0, 90) * 100) / 100 };
+      p.sigEdit = true;
+    }
     Object.keys(p).forEach(function (k) { if (p[k] === "") delete p[k]; });
     return p;
   }
@@ -1846,6 +2027,7 @@
     var w = cardOf(d), p = previewStory() || {}, ph = p.photo ? absPhoto(p.photo) : (/^https:\/\//.test(d.photo_url || "") ? d.photo_url : "");
     var card = { name: w.name, pathway: w.path, quote: w.quote, img: ph,
       units: d.units == null ? "" : String(d.units), college: d.college || "", logo: p.logo ? absPhoto(p.logo) : "", frame: surfPub(p.frame, "fact") };
+    var fc = savedCrop(d, "fact_card"); if (fc) card.crop = fc;  // the Fact Sheet card's own crop (cpl_stories_render.js cropStyle)
     var data = JSON.stringify({ stories: [card] }).replace(/</g, "\\u003c");
     return frameDoc('<link rel="stylesheet" href="fact-sheet/factsheet.css"><style>body{margin:0;padding:16px;}</style>',
       '<main class="wrap"><section><div class="cpl-stories-more"><h3 class="cpl-stories-h">More stories from across the system</h3>' +
@@ -1870,7 +2052,9 @@
   }
   function onFrameLoad(f) {
     var b = f.parentNode;
-    if (!b || !b.getAttribute || !f.hasAttribute("srcdoc")) { fitPreviews(); return; }
+    // A page drawn here (srcdoc) is measured; so is the slide show once crops are live (same site), so its phone page
+    // shows whole instead of cut at the frame's foot.
+    if (!b || !b.getAttribute || !(f.hasAttribute("srcdoc") || (crops() && b.getAttribute("data-pv") === "story"))) { fitPreviews(); return; }
     try {
       var dd = f.contentDocument, hh = dd && Math.max(dd.documentElement.scrollHeight, dd.body ? dd.body.scrollHeight : 0);
       if (hh > 40) b.setAttribute("data-h", String(hh));
@@ -1891,8 +2075,13 @@
     var x = f.x == null ? 50 : f.x, y = f.y == null ? 35 : f.y, z = (f.z || 100) / 100, sx = f.sx || 0, sy = f.sy || 0;
     var st = "object-position:" + x + "% " + y + "%;transform:scale(" + z + ");transform-origin:" + x + "% " + y + "%;" + (sx || sy ? "translate:" + sx + "% " + sy + "%;" : "") + (f.fit ? "object-fit:contain;" : "");
     var path = w.path, u = d.units ? d.units + " units" : "";
+    // Its own crop, once drawn, fills the band (library/story_hero.js cropLayer, the focus point holding the face when
+    // the panel narrows the card); without one, today's framing.
+    var wc = savedCrop(d, "website_card"), SH = window.CPL_STORY_HERO, inner = "";
+    if (ph && wc && SH && SH.cropLayer) { SH.cropCss(document); inner = SH.cropLayer(esc(ph), wc, focusFr(d), CROP_VIEWS.website_card, "", ""); }
+    else if (ph) inner = '<img class="cst-mapback" src="' + esc(ph) + '" alt="" aria-hidden="true"><img class="cst-mapimg" src="' + esc(ph) + '" alt="" style="' + esc(st) + '">';
     return '<div class="cst-mapcard" role="img" aria-label="' + esc("The MAP website card for " + (w.name || "this story")) + '">' +
-      '<div class="cst-mapph">' + (ph ? '<img class="cst-mapback" src="' + esc(ph) + '" alt="" aria-hidden="true"><img class="cst-mapimg" src="' + esc(ph) + '" alt="" style="' + esc(st) + '">' : "") + "</div>" +
+      '<div class="cst-mapph">' + inner + "</div>" +
       '<div class="cst-mapbody"><p class="cst-mapnm">' + esc(w.name) + "</p>" +
       ((u || path) ? '<p class="cst-mappath">' + esc(u ? u + (path ? " in " + path : "") : path) + "</p>" : "") +
       (w.quote ? '<p class="cst-mapq">\u201C' + esc(w.quote) + "\u201D</p>" : "") +
@@ -1921,7 +2110,9 @@
       case "story":
         // The slide show's preview in the shorter frame (v8 item 6): the page fills its window, so a 1440 by 533 frame
         // (2.7 to 1) draws it that shape without changing the page.
-        return liveLinks("story") + widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 533, "The story slide show with " + (p.name || "this story"),
+        // With the crops column live, the slide at its true proportions (16 by 9), measured and scaled whole, so nothing
+        // is clipped and the signature shows where it lands (decision 5); before it, the older 2.7 to 1 frame.
+        return liveLinks("story") + widthBar() + framed("story", phone ? 390 : SLIDE_W, phone ? 844 : (crops() ? SLIDE_H : 533), "The story slide show with " + (p.name || "this story"),
           'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"');
       case "fact":
         return liveLinks("fact") + framed("fact", phone ? 390 : 1000, 460, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"');
@@ -2016,10 +2207,25 @@
         hint: String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate." });
 
     var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
+    var cropping = crops() && state.cropOpen && !!cropSrc(d);
     h += '<h4 class="cst-sec">Preview</h4><div class="cst-bar" role="group" aria-label="Preview as">' + PREVIEWS.map(function (p) {
       return '<button type="button" class="cst-w" data-prev="' + p[0] + '" aria-pressed="' + (state.preview === p[0]) + '">' + esc(p[1]) + "</button>";
-    }).join("") + '</div><div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
+    }).join("") + "</div>" +
+      // Crop this view (decision 2): the open tab's view, at the width chosen, gets its own crop box right here, and the
+      // preview under it follows each move.
+      (crops() && cropSrc(d) ? (cropping ? cropPaneHtml(d) : '<div class="cst-acts"><button type="button" class="cst-w" data-act="crop" aria-expanded="false" aria-controls="cst-crop">Crop this view</button>' +
+        '<span class="cst-dim">' + esc(CROP_NAME[cropView()] + (savedCrop(d, cropView()) ? ": cropped" : ": today's framing")) + "</span></div>") : "") +
+      '<div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
 
+    if (crops()) {
+      // With a crop for each view (decision 4): the focus point stays (the lens, here or in the crop pane while a view
+      // is cropped); Zoom, the nudges, the left-edge safe zone, Show the whole photo and the framing box are gone, and
+      // the signature moves on the slide show preview. Each view fills its frame.
+      var lsrc = cropSrc(d);
+      h += '<h4 class="cst-sec">Photo</h4>' + (lsrc ? (cropping ? "" : lensHtml(d, lsrc, fr, "")) : placeholder(d, "", "No photo yet")) +
+        '<p class="cst-hint" id="cst-frame-pub">The focus point keeps the face in view when a page is wider or narrower than its crop. Crop each view from its preview; the signature moves on the Story slide show preview.</p>' +
+        '<div class="cst-acts"><button type="button" class="cst-w" data-act="sharpen" aria-expanded="' + !!state.sharpOpen + '" aria-controls="cst-sharp-box">Sharpen' + (sharp ? " (" + sharp + ")" : "") + "</button></div>";
+    } else
     h += '<h4 class="cst-sec">Photo</h4>' +
       (src ? '<div class="cst-lensbox" id="cst-lensbox">' + picture(d, src, "", "", "").replace("<img", '<img id="cst-lens-img"') +
         '<button type="button" class="cst-lens" id="cst-lens" style="left:' + fr.dx + '%;top:' + fr.dy + '%" aria-label="' + esc(lensLabel(fr)) + '"></button></div>' : "") +
@@ -2292,7 +2498,12 @@
       case "sigreset": var fr = frameOf(d); fr.sigX = 5; fr.sigY = 4; d.frame = fr; render(); return;
       case "safezone": setFrame(d, "sx", SAFE_SX); autosaveSoon(300); render(); return;
       case "nudgereset": setFrame(d, "sx", 0); setFrame(d, "sy", 0); autosaveSoon(300); render(); return;
-      case "original": d.photo_path = d.original_path; d.frame = copy(FRAME0); render(); return;
+      case "original": d.photo_path = d.original_path; d.frame = copy(FRAME0); dropCrops(d); render(); return;
+      case "crop": state.cropOpen = !state.cropOpen; render(); var cb = document.getElementById(state.cropOpen ? "cst-cbox" : "cst-prev"); if (!cb && !state.cropOpen) cb = document.querySelector('[data-act="crop"]'); if (cb && cb.focus) cb.focus(); return;
+      case "cropreset":
+        var rv = cropView();
+        if (d.crops && d.crops[rv]) { var oc = copy(d.crops); delete oc[rv]; d.crops = oc; autosaveSoon(300); }
+        render(); var cb2 = document.getElementById("cst-cbox"); if (cb2 && cb2.focus) cb2.focus(); return;
       case "usephoto": usePending(); return;
       case "moreframe": state.moreFrame = !state.moreFrame; render(); return;
       case "sharpen": state.sharpOpen = !state.sharpOpen; render(); var sl = document.getElementById("cst-fr-sharpen"); if (sl && state.sharpOpen) sl.focus(); return;
@@ -2340,7 +2551,7 @@
       }
       if (t.hasAttribute("data-usephoto")) {
         var ph = photosOf(state.draft)[parseInt(t.getAttribute("data-usephoto"), 10)];
-        if (ph) { state.draft.photo_path = ph.path; if (!state.draft.original_path) state.draft.original_path = ph.path; state.draft.frame = copy(FRAME0); say("This photo is the story’s photo now. Save to keep it."); render(); }
+        if (ph) { state.draft.photo_path = ph.path; if (!state.draft.original_path) state.draft.original_path = ph.path; state.draft.frame = copy(FRAME0); dropCrops(state.draft); say("This photo is the story’s photo now. Save to keep it."); render(); }
         return;
       }
       if (t.hasAttribute("data-rmphoto")) {
@@ -2388,7 +2599,16 @@
     });
     // A picture that fails to load says so instead of showing a broken image (the error event does not bubble).
     // A framed view measures its page once it loads (load does not bubble, so it is caught on the way down).
-    root.addEventListener("load", function (e) { var f = e.target; if (f && f.tagName === "IFRAME" && f.classList.contains("cst-pvf")) onFrameLoad(f); }, true);
+    root.addEventListener("load", function (e) {
+      var f = e.target;
+      if (f && f.tagName === "IFRAME" && f.classList.contains("cst-pvf")) onFrameLoad(f);
+      // The photo's shape (width over height) locks each crop box to its view's shape; the box waits for it.
+      if (f && f.id === "cst-lens-img" && f.naturalWidth > 0 && f.naturalHeight > 0) {
+        var src = f.getAttribute("src"), had = state.aspect[src];
+        state.aspect[src] = f.naturalWidth / f.naturalHeight;
+        if (!had && state.cropOpen) render();
+      }
+    }, true);
     window.addEventListener("resize", function () { fitPreviews(); });
     root.addEventListener("error", function (e) {
       var im = e.target;
@@ -2402,13 +2622,13 @@
     }, true);
     // Drop one or more pictures on the panel's photo: one asks first, as Upload does; several are all added.
     root.addEventListener("dragover", function (e) {
-      var fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      var fr = e.target && e.target.closest ? e.target.closest("#cst-frame,#cst-lensbox") : null;
       if (!fr) return;
       e.preventDefault(); fr.classList.add("cst-drop");
     });
-    root.addEventListener("dragleave", function (e) { var fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null; if (fr) fr.classList.remove("cst-drop"); });
+    root.addEventListener("dragleave", function (e) { var fr = e.target && e.target.closest ? e.target.closest("#cst-frame,#cst-lensbox") : null; if (fr) fr.classList.remove("cst-drop"); });
     root.addEventListener("drop", function (e) {
-      var fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      var fr = e.target && e.target.closest ? e.target.closest("#cst-frame,#cst-lensbox") : null;
       if (!fr) return;
       e.preventDefault(); fr.classList.remove("cst-drop");
       choosePhoto(e.dataTransfer && e.dataTransfer.files);
@@ -2422,6 +2642,16 @@
         e.preventDefault();
         moveLens(lf.dx + mv[0], lf.dy + mv[1]);
         autosaveSoon(AUTOSAVE_MS);
+        return;
+      }
+      if (e.target && e.target.id === "cst-cbox" && state.draft) {
+        var kv = e.target.getAttribute("data-view"), ksrc = cropSrc(state.draft), kR = state.aspect[ksrc], kc = kR && shownCrop(state.draft, kv, kR);
+        var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+        if (!dir || !kc) return;
+        e.preventDefault();
+        // Arrows move the box; Shift with an arrow resizes it about its middle (right or down grows, left or up shrinks).
+        var nc = e.shiftKey ? growCrop(kc, (dir[0] + dir[1]) * CROP_BIG / 2, kR, CROP_VIEWS[kv]) : moveCrop(kc, dir[0] * CROP_STEP, dir[1] * CROP_STEP);
+        setCrop(state.draft, kv, nc); showCrop(kv, nc); autosaveSoon(AUTOSAVE_MS);
         return;
       }
       if (e.target && e.target.id === "cst-grip") {
@@ -2438,6 +2668,27 @@
     root.addEventListener("pointerdown", function (e) {
       var g = e.target && e.target.id === "cst-grip" ? e.target : null;
       var lb = e.target && e.target.closest ? e.target.closest("#cst-lensbox") : null;
+      var cbox = e.target && e.target.closest && e.target.id !== "cst-lens" ? e.target.closest("#cst-cbox") : null;
+      // The crop box (decision 2): drag inside it to move it, drag a handle to resize it; the box keeps its view's shape
+      // and never leaves the photo. Pointer events cover a mouse, a pen and a finger alike.
+      if (cbox && lb && state.draft) {
+        e.preventDefault();
+        var cv = cbox.getAttribute("data-view"), csrc = cropSrc(state.draft), cR = state.aspect[csrc], c0 = cR && shownCrop(state.draft, cv, cR);
+        if (!c0) return;
+        var hd = e.target.getAttribute && e.target.getAttribute("data-ch"), x0 = e.clientX, y0 = e.clientY;
+        if (cbox.focus) cbox.focus();
+        var cmv = function (ev) {
+          var r = lb.getBoundingClientRect(), w = r.width || 1, hh = r.height || 1;
+          var nc = hd ? resizeCrop(c0, hd, (ev.clientX - r.left) / w, (ev.clientY - r.top) / hh, cR, CROP_VIEWS[cv])
+            : moveCrop(c0, (ev.clientX - x0) / w, (ev.clientY - y0) / hh);
+          setCrop(state.draft, cv, nc); showCrop(cv, nc);
+        };
+        var cup = function () { document.removeEventListener("pointermove", cmv); document.removeEventListener("pointerup", cup); document.removeEventListener("pointercancel", cup); autosaveSoon(300); };
+        document.addEventListener("pointermove", cmv); document.addEventListener("pointerup", cup); document.addEventListener("pointercancel", cup);
+        return;
+      }
+      // While a view is cropped, a press on the dimmed photo outside the box does nothing; the lens still drags.
+      if (lb && state.draft && lb.classList.contains("cst-cropping") && e.target && e.target.id !== "cst-lens") return;
       // The lens: grab it (or press anywhere on the photo) and drag; its center is the focal point for every surface.
       if (lb && state.draft) {
         e.preventDefault();
@@ -2468,7 +2719,7 @@
   function visit() {
     var a = arrivalParts() || [];
     state.filter = "all"; state.addOpen = false; state.msg = ""; state.syncSaid = "";
-    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false; state.moreFrame = false;
+    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false; state.moreFrame = false; state.cropOpen = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
     state.view = a[0] === "cards" ? "cards" : a[0] === "order" ? "order" : "list";
     // The organization opens on CPL Initiative and the gallery on every audience, unless the address names one.
@@ -2513,6 +2764,7 @@
     logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _collegeKey: collegeKey, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
     _sharpFilter: sharpFilter, _initials: initials, _syncUrl: SYNC_URL, _syncMs: SYNC_MS,
     // The story view reads the record being edited from here when it is opened as the preview (?preview=1).
-    previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroFrame: HERO_FRAME, _shownName: shownName
+    previewStory: previewStory, moveSig: moveSig, _heroDoc: heroDoc,
+    _cropViews: CROP_VIEWS, _resizeCrop: resizeCrop, _moveCrop: moveCrop, _growCrop: growCrop, _defaultCrop: defaultCrop, _cropView: cropView, _webCard: webCard, _factDoc: factDoc, _heroFrame: HERO_FRAME, _shownName: shownName
   };
 })();

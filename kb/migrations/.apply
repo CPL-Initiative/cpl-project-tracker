@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-18_s839_cpl_story_audiences_seed.sql
-name=s839_cpl_story_audiences_seed
+file=kb/migrations/2026-12-18_s839_cpl_stories_crops.sql
+name=s839_cpl_stories_crops

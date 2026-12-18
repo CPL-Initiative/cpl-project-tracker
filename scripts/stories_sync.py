@@ -67,6 +67,10 @@ COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,hea
 # The S809 column, read when the table has it: the sync keeps working in the window between the merge and the
 # migration's apply (supabase-migrate.yml applies only from main, after the merge).
 ORDER_COL = "display_order"
+# The S839 crops column (a crop for each view, Sam, 2026-12-18), read the same way: until its migration applies the
+# read falls back without it and no entry carries a crop.
+CROPS_COL = "crops"
+OPTIONAL_COLS = (ORDER_COL, CROPS_COL)
 OFF = {"status": {"Hidden"}, "consent": {"Declined", "Withdrawn"}}
 MAX_SIDE = 1600
 # The page's field <- the row's column; units and unitsLabel/unitsNote follow the page's own shape (None, or omitted).
@@ -116,6 +120,16 @@ def from_row(row, old=None):
     fr = pub_frame(row.get("frame"))
     if fr:
         new["frame"] = fr
+    # A crop for each view (S839, Sam, 2026-12-18): the rectangles a person drew, with the focus point that keeps the
+    # face in the frame when a window's shape differs from the crop's. A row with no crop carries neither.
+    crops = pub_crops(row.get(CROPS_COL))
+    if crops:
+        new["crops"] = crops
+        new["focus"] = pub_focus(row.get("frame"))
+    # The signature placed on the true slide in the manager's preview (frame.sigV 2); the slide show draws it there.
+    sig = pub_sig(row.get("frame"))
+    if sig:
+        new["sig"] = sig
     slug = logo_slug(row.get("college")) if row.get("show_logo") else ""
     if slug:
         new["logo"] = "logos/%s.png" % slug
@@ -176,6 +190,59 @@ def pub_frame(frame):
             if isinstance(own.get(k), dict):
                 out.setdefault("s", {})[k] = one(dict({kk: frame.get(kk) for kk in ("dx", "dy", "zoom", "fit", "sx", "sy")}, **own[k]), False, True)
     return out
+
+
+CROP_VIEWS = ("hero_desktop", "hero_phone", "story_desktop", "story_phone", "fact_card", "website_card")
+
+
+def _num(v):
+    try:
+        n = float(str(v).strip().rstrip("%"))
+    except (TypeError, ValueError):
+        return None
+    return n if n == n and n not in (float("inf"), float("-inf")) else None
+
+
+def pub_crops(crops):
+    """The page's crops for a row's `crops` json, or None: each known view's {x, y, w, h}, fractions of the photo
+    rounded to four places, kept only when the rectangle lies inside the photo and is at least 2% of it each way (the
+    manager's own limits). Mirrors cropOf() in library/story_hero.js."""
+    if not isinstance(crops, dict):
+        return None
+    out = {}
+    for view in CROP_VIEWS:
+        c = crops.get(view)
+        if not isinstance(c, dict):
+            continue
+        x, y, w, h = (_num(c.get(k)) for k in ("x", "y", "w", "h"))
+        if None in (x, y, w, h) or w < 0.02 or h < 0.02 or x < -0.0001 or y < -0.0001 or x + w > 1.0001 or y + h > 1.0001:
+            continue
+        r = lambda n: round(max(0.0, min(1.0, n)), 4)  # noqa: E731
+        out[view] = {"x": r(x), "y": r(y), "w": r(w), "h": r(h)}
+    return out or None
+
+
+def pub_focus(frame):
+    """The focus point for a cropped story: the frame's dx, dy (percent of the whole photo; the manager's focus circle)
+    as fractions, else the manager's default (50%, 35%)."""
+    f = frame if isinstance(frame, dict) else {}
+    x, y = _num(f.get("dx")), _num(f.get("dy"))
+    x = 50.0 if x is None else x
+    y = 35.0 if y is None else y
+    return {"x": round(max(0.0, min(100.0, x)) / 100, 4), "y": round(max(0.0, min(100.0, y)) / 100, 4)}
+
+
+def pub_sig(frame):
+    """The signature's place on the slide show, {x, y} (percent of the photo column from its left and from its foot),
+    or None. Only a place set on the true slide in the manager's preview (frame.sigV == 2) is carried: the older
+    sliders placed a chip in the framing box, not the signature."""
+    if not isinstance(frame, dict) or frame.get("sigV") != 2:
+        return None
+    x, y = _num(frame.get("sigX")), _num(frame.get("sigY"))
+    if x is None or y is None:
+        return None
+    r = lambda n: round(max(0.0, min(90.0, n)), 2)  # noqa: E731
+    return {"x": r(x), "y": r(y)}
 
 
 def logo_need(entry, logo_on_disk):
@@ -360,13 +427,17 @@ def _get(url, headers):
 
 def read_rows(key):
     h = {"Authorization": "Bearer " + key, "apikey": key, "Range-Unit": "items", "Range": "0-999"}
-    try:
-        rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + COLUMNS + "," + ORDER_COL + "&order=story_key", h))
-    except urllib.error.HTTPError as e:
-        if e.code != 400:
-            raise
-        print("display_order is not in the table yet; the page keeps its order")
-        rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + COLUMNS + "&order=story_key", h))
+    extra = list(OPTIONAL_COLS)
+    while True:
+        try:
+            rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + ",".join([COLUMNS] + extra) + "&order=story_key", h))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 400 or not extra:
+                raise
+            # The newest optional column first (crops, then display_order): each is read once its migration applies.
+            print("%s is not in the table yet; the pages keep %s" % (extra[-1], "their order" if extra[-1] == ORDER_COL else "today's framing"))
+            extra.pop()
     if len(rows) >= 1000:
         raise SystemExit("REFUSING: 1,000 or more story rows; paginate before syncing")
     return rows

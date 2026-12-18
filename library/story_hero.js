@@ -104,15 +104,108 @@
     if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0);
     return { cls: (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : ""), back: false, vars: v };
   }
+  // ── A crop for each view (Sam, 2026-12-18, r-stories-per-view-crop-sam-2026-12-18) ─────────────────────────────
+  // "another way would be for me to be able to position the pic in each preview", then "could we just use a tradition
+  // crop method for each view?", and "keep the focus point so when people resize their screen the image tries to keep
+  // the focal point as much as possible". The manager saves one rectangle per view (cpl_stories.crops, fractions of
+  // the original photo) and one focus point (frame dx, dy); the Stories sync carries them on the story's entry as
+  // crops {view: {x, y, w, h}} and focus {x, y}. VIEWS holds each view's frame shape (width over height): the crop box
+  // is locked to it. A view with no crop keeps today's framing (framing() above), so nothing changes until a person
+  // crops that view.
+  //
+  // Drawing a crop. The crop region, scaled to cover the frame, is a box of the crop's shape A: as wide as the frame or
+  // as tall, whichever covers it (container query units of the frame, .shc). When the frame has the crop's shape, the
+  // box is the frame and the view shows the rectangle exactly. When it does not (a resized window, a breakpoint, a card
+  // that stretches), the box is trimmed on the axis that overflows, and it sits the way object-position would place
+  // the focus point: the point at fraction p of the crop meets fraction p of the frame, so the trim comes off the side
+  // away from the focus point and the focus point never leaves the frame. cropWindow() is the same arithmetic in
+  // numbers (tests/cpl_stories_crop.test.js).
+  var VIEWS = { hero_desktop: 1.55, hero_phone: 1.83, story_desktop: 0.9, story_phone: 1.79, fact_card: 4 / 3, website_card: 3 };
+  function r4(n) { return Math.round(n * 10000) / 10000; }
+  // A saved crop, or null: four fractions, inside the photo, at least 2% of it each way.
+  function cropOf(c) {
+    if (!c || typeof c !== "object") return null;
+    var x = parseFloat(c.x), y = parseFloat(c.y), w = parseFloat(c.w), h = parseFloat(c.h);
+    if (![x, y, w, h].every(isFinite) || w < 0.02 || h < 0.02) return null;
+    x = Math.max(0, Math.min(1 - w, x)); y = Math.max(0, Math.min(1 - h, y));
+    if (x + w > 1.0001 || y + h > 1.0001) return null;
+    return { x: r4(x), y: r4(y), w: r4(Math.min(1, w)), h: r4(Math.min(1, h)) };
+  }
+  function focusOf(f) {
+    if (!f || typeof f !== "object") return null;
+    var x = parseFloat(f.x), y = parseFloat(f.y);
+    return isFinite(x) && isFinite(y) ? { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) } : null;
+  }
+  // Where the focus point sits inside the crop, 0 to 1 each way (the middle when there is none or it lies outside).
+  function inCrop(c, f) {
+    var cl = function (n) { return r4(Math.max(0, Math.min(1, n))); };
+    return f ? { px: cl((f.x - c.x) / c.w), py: cl((f.y - c.y) / c.h) } : { px: 0.5, py: 0.5 };
+  }
+  // The part of the photo a frame fw by fh shows for a crop of shape A: x, y, w, h as fractions of the photo.
+  function cropWindow(A, c, f, fw, fh) {
+    c = cropOf(c); if (!c || !(fw > 0) || !(fh > 0)) return null;
+    var bw = Math.max(fw, fh * A), bh = Math.max(fh, fw / A), p = inCrop(c, focusOf(f));
+    var u = (bw - fw) * p.px / bw, v = (bh - fh) * p.py / bh;
+    return { x: c.x + u * c.w, y: c.y + v * c.h, w: c.w * fw / bw, h: c.h * fh / bh };
+  }
+  // One crop layer: the frame-filling box and the photo inside it. cls places it (sh-d560 desktop only, and so on).
+  function cropLayer(src, c, f, A, cls, extra) {
+    var p = inCrop(c, f), fx = f ? r4(f.x * 100) : 50, fy = f ? r4(f.y * 100) : 50;
+    return '<div class="shc' + (cls ? " " + cls : "") + '" data-crop="' + [c.x, c.y, c.w, c.h].join(",") + '" style="--A:' + r4(A) + ";--x:" + c.x + ";--y:" + c.y +
+      ";--w:" + c.w + ";--h:" + c.h + ";--px:" + p.px + ";--py:" + p.py + ";--fx:" + fx + "%;--fy:" + fy + '%;--ds:1;--ps:1"><div class="shc-box">' +
+      '<img class="shc-img" src="' + src + '" alt="" decoding="async"' + (extra || "") + "></div></div>";
+  }
+  // The rules every page with a cropped photo needs (injected once by cropCss(doc), or inlined by a page that draws
+  // its own markup). The fallback size comes first: a browser without container query units shows the crop stretched
+  // to the frame instead of nothing. The photo's rules outrank each page's own (.shh-slide img, .hero-slide img), and
+  // its transform origin is the focus point, so a page's slow zoom grows from the face (transform alone is left
+  // unforced for that zoom; the layer sets --ds and --ps to 1 so a page's own scale rule draws it at 1).
+  var CROP_CSS = ".shc{position:absolute;inset:0;overflow:hidden;container-type:size;}" +
+    ".shc>.shc-box{position:absolute;left:0;top:0;width:100%;height:100%;" +
+      "width:max(100cqw,calc(100cqh*var(--A)));height:max(100cqh,calc(100cqw/var(--A)));" +
+      "left:calc((100cqw - max(100cqw,calc(100cqh*var(--A))))*var(--px));top:calc((100cqh - max(100cqh,calc(100cqw/var(--A))))*var(--py));}" +
+    ".shc>.shc-box>img.shc-img{position:absolute!important;display:block!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0;border:0;" +
+      "max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;" +
+      "width:calc(100%/var(--w))!important;height:calc(100%/var(--h))!important;left:calc(var(--x)/var(--w)*-100%)!important;top:calc(var(--y)/var(--h)*-100%)!important;" +
+      "object-fit:fill!important;object-position:0 0!important;transform:none;scale:none!important;translate:none!important;transform-origin:var(--fx) var(--fy)!important;clip-path:none!important;opacity:1;}" +
+    "@media (min-width:561px){.sh-p560{display:none!important;}}@media (max-width:560px){.sh-d560{display:none!important;}}" +
+    "@media (min-width:901px){.sh-p900{display:none!important;}}@media (max-width:900px){.sh-d900{display:none!important;}}";
+  function cropCss(doc) {
+    doc = doc || document;
+    if (!doc || doc.getElementById("shc-css")) return CROP_CSS;
+    var st = doc.createElement("style"); st.id = "shc-css"; st.textContent = CROP_CSS;
+    (doc.head || doc.documentElement).appendChild(st);
+    return CROP_CSS;
+  }
+  // A slide's photo for a pair of views (desktop, phone) split at bp pixels: each view with a crop draws it; a view
+  // without one draws old (today's markup, in a full-size layer shown at that width only). No crop at all: null, and
+  // the caller draws today's markup unchanged.
+  function cropped(p, src, dKey, pKey, bp, old, extra) {
+    var cs = (p && p.crops) || {}, d = cropOf(cs[dKey]), ph = cropOf(cs[pKey]), f = focusOf(p && p.focus);
+    if (!d && !ph) return null;
+    var lay = function (c, key, side) {
+      var cls = "sh-" + side + bp;
+      return c ? cropLayer(src, c, f, VIEWS[key], cls, extra) : '<div class="' + cls + '" style="position:absolute;inset:0">' + old + "</div>";
+    };
+    return lay(d, dKey, "d") + lay(ph, pKey, "p");
+  }
+  function oldPhoto(fr, src, lazy) {
+    return (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
+        (fr.nudge ? ' style="' + BACK + '"' : "") + ">" : "") +
+      '<img src="' + src + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + ">";
+  }
   function slides(stories, o) {
-    return stories.map(function (p, n) {
+    var any = false;
+    var out = stories.map(function (p, n) {
       var fr = framing(p), v = fr.vars, src = esc(o.dir + p.photo);
       if (o.vars) v = v.concat(o.vars(p) || []);
+      var old = oldPhoto(fr, src, n), crop = cropped(p, src, "hero_desktop", "hero_phone", 560, old, n ? ' loading="lazy"' : "");
+      if (crop) any = true;
       return '<div class="' + o.slide + fr.cls + (n ? "" : " " + o.on) + '" data-story="' + esc(p.k) + '"' +
-        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
-          (fr.nudge ? ' style="' + BACK + '"' : "") + ">" : "") +
-        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + "></div>";
+        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (crop || old) + "</div>";
     }).join("");
+    if (any) cropCss();
+    return out;
   }
   // mount(o) fills one hero. o.dir is the story view's folder (ending in /); o.photo the frame the slides go in (an
   // element or a selector); o.name, o.cap and o.head the elements the showing story's words go in; o.pause the Pause
@@ -211,14 +304,16 @@
       ".shh-sig .qt{font-size:15px;line-height:1.45;}" +
       ".shh-sig .sh-logo{display:inline-block;max-height:48px;max-width:14rem;width:auto;height:auto;object-fit:contain;margin-top:4px;padding:var(--logo-pad,0);border-radius:4px;background:var(--logo-plate,transparent);}" +
       "@media (max-width:560px){.shh{aspect-ratio:auto;}.shh-photo{position:relative;width:100%;height:200px;}.shh-slide{border-radius:0;}.shh-text{position:relative;padding:20px 16px;text-align:left;}" +
-        ".shh-hug{display:none;}.shh-title{margin-bottom:12px;}.shh-photo::before{display:none;}}";
+        ".shh-hug{display:none;}.shh-title{margin-bottom:12px;}.shh-photo::before{display:none;}}" + CROP_CSS;
   }
   function header(p, o) {
     o = o || {};
     var ratio = Math.max(2, num(o.ratio, 2.5, 2, 4)), dir = o.dir || "", fr = framing({ k: p.k, frame: surf(p.frame, "hero") }), src = p.photo ? esc((/^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : dir) + p.photo) : "";
-    var slide = src ? '<div class="shh-slide' + fr.cls + '"' + (fr.vars.length ? ' style="' + fr.vars.join(";") + '"' : "") + ">" +
-      (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true">' : "") +
-      '<img src="' + src + '" alt=""' + (fr.nudge ? ' style="' + fr.nudge + '"' : "") + "></div>" : "";
+    var old = (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true">' : "") +
+      '<img src="' + src + '" alt=""' + (fr.nudge ? ' style="' + fr.nudge + '"' : "") + ">";
+    // A crop for the Hero header's desktop or phone shape draws that rectangle (cropped(), above); the other keeps old.
+    var crop = src ? cropped(p, src, "hero_desktop", "hero_phone", 560, old, "") : null;
+    var slide = src ? '<div class="shh-slide' + fr.cls + '"' + (fr.vars.length ? ' style="' + fr.vars.join(";") + '"' : "") + ">" + (crop || old) + "</div>" : "";
     return '<header class="shh" style="--shh-ratio:' + ratio + '"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + ">" +
       '<div class="shh-photo" aria-hidden="true">' + slide + "</div>" +
       '<div class="shh-text"><span class="shh-hug" aria-hidden="true"></span>' +
@@ -341,5 +436,5 @@
     modalCss(doc);
     return b;
   }
-  window.CPL_STORY_HERO = { frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_GAP: HUG_GAP, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_GAP: HUG_GAP, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
 })();
