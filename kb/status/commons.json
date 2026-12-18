@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-18T21:58:40Z",
+ "written_at": "2026-12-18T23:54:11Z",
  "rows": [
   {
    "key": "requirements",
@@ -143,7 +143,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-18T21:33:26Z",
+    "at": "2026-12-18T23:44:43Z",
     "every_hours": 24
    },
    "facts": {
@@ -160,7 +160,7 @@
     "records": 3615,
     "records_stamped": 2795,
     "saved_at": "2026-12-16T03:16:30Z",
-    "fold_at": "2026-12-18T21:33:26Z",
+    "fold_at": "2026-12-18T23:44:43Z",
     "map_titles": 5903,
     "unclassified": 6,
     "left_map": 0,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-18T21:57:36+00:00",
+    "at": "2026-12-18T23:51:26+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1679,7 +1679,7 @@
    "pair": [
     {
      "n": 542,
-     "of": 2453,
+     "of": 2457,
      "words": "wordings resolve to a settled reference; 7,923 of 11,478 articulations",
      "open": "#cr-reference/list"
     }
@@ -1690,7 +1690,7 @@
    ],
    "issues": [
     {
-     "n": 1911,
+     "n": 1915,
      "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
      "owner": "a curator",
      "carry": "no_procedure",
@@ -1716,9 +1716,9 @@
     "every_hours": null
    },
    "facts": {
-    "groups": 2237,
+    "groups": 2241,
     "by_rule": 173,
-    "rung_5": 1991,
+    "rung_5": 1995,
     "rows": 11478,
     "decided": 66,
     "decisions_through": "Nov 19, 2026",
@@ -1726,7 +1726,7 @@
     "verdicts": 51,
     "reached": 1184,
     "receipts": 2,
-    "wordings": 2453,
+    "wordings": 2457,
     "settled": 542,
     "settled_rows": 7923,
     "rule_wordings": 462,
@@ -1737,7 +1737,7 @@
     "confirmed": 139,
     "confirmed_settled": 139,
     "curator_only_rows": 1266,
-    "unsettled": 1911,
+    "unsettled": 1915,
     "unsettled_rows": 3555,
     "head": {
      "50": {
@@ -1838,7 +1838,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-18T21:33:22Z",
+    "at": "2026-12-18T23:44:40Z",
     "every_hours": 24
    },
    "facts": {
@@ -2086,7 +2086,7 @@
      {
       "ref": "cr",
       "title": "Common CR Reference",
-      "n": 1911,
+      "n": 1915,
       "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
       "owner": "a curator",
       "open": "#cr-reference/open"
@@ -2540,7 +2540,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-18T21:35:54+00:00",
+  "at": "2026-12-18T23:47:04+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

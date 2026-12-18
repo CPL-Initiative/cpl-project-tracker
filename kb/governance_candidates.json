@@ -4,8 +4,8 @@
   "_counts": {
     "candidates": 22,
     "already_mapped": 50,
-    "dismissed": 19,
-    "scanned": 91
+    "dismissed": 20,
+    "scanned": 92
   },
   "candidates": [
     {
@@ -251,6 +251,14 @@
       "detail": "Written from CPL_Dashboard.html",
       "where": "first_light.js",
       "why": "A journaling surface whose audience is its own authors: written from the First Light page, read only by the weekly digest that goes back to the same team. No third party relies on it, nothing downstream publishes it, and burdening it with decision rights would discourage the writing it exists for. Reversible if the digest ever grows an outside audience. (Sam's ruling, 2026-08-30, the Fifteen Tables.)"
+    },
+    {
+      "key": "table:cpl_story_audiences",
+      "kind": "decision_right",
+      "label": "cpl_story_audiences",
+      "detail": "Written from cpl-stories",
+      "where": "cpl_stories.js",
+      "why": "The My CPL Stories audience list (S839, items F and G of Sam's testing on #5045, relayed by COBIx 2026-12-18; Sam in session: \"don't wait on #5045, start Stories F and G now\"). One row per audience a story can be tagged for (slug, label, sort, who added it, when), seeded with the eight Sam named; Sam adds more from the tab's Add audience, so the list grows without a migration. Read and added to only under the team phrase or a reviewer sign-in (team_pass_ok() or is_allowed_reviewer()), the same audience and the same browser write path as table:cpl_stories; no update or delete policy, update, delete and truncate revoked, so the tab can only add. The same migration adds cpl_stories.organization (one of the tab's five organizations, CPL Initiative by default) and cpl_stories.audiences (the story's audience slugs), changed through table:cpl_stories' existing policies and filed by its history trigger. It labels whom a story is meant for and which office keeps it; it adds no decision right over whether a story is shared (the student's permission, then the CPL team). Student data: none, an audience name with no email (a check refuses one). Reversible: the rollback drops the table and the two columns after copying their values to a receipt (Rule 10 a2)."
     },
     {
       "key": "table:first_light_apply_requests",

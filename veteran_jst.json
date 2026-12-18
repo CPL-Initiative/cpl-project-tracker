@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-18T21:31:06.533837+00:00",
+  "scraped_at": "2026-12-18T23:42:46.527898+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34973,
+    "jst": 34989,
     "star_colleges": 87
   },
   "computed_star_colleges": 88,
@@ -245,6 +245,11 @@
       "jst": 565,
       "star": true
     },
+    "San Jose City College": {
+      "vets": 153,
+      "jst": 119,
+      "star": true
+    },
     "Ventura College": {
       "vets": 238,
       "jst": 204,
@@ -303,11 +308,6 @@
     "Oxnard College": {
       "vets": 149,
       "jst": 170,
-      "star": true
-    },
-    "San Jose City College": {
-      "vets": 153,
-      "jst": 119,
       "star": true
     },
     "Cerritos College": {
@@ -532,7 +532,7 @@
     },
     "Sacramento City College": {
       "vets": 233,
-      "jst": 128,
+      "jst": 129,
       "star": false
     },
     "Santa Barbara City College": {
@@ -543,6 +543,11 @@
     "College of the Siskiyous": {
       "vets": 65,
       "jst": 19,
+      "star": false
+    },
+    "Lake Tahoe Community College": {
+      "vets": 57,
+      "jst": 15,
       "star": false
     },
     "Orange Coast College": {
@@ -575,18 +580,13 @@
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
-      "jst": 0,
-      "star": false
-    },
     "Cosumnes River College": {
       "vets": 138,
       "jst": 0,
       "star": false
     },
-    "Lake Tahoe Community College": {
-      "vets": 57,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     }

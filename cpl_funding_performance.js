@@ -8,22 +8,22 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 57480,
-  "pa": 49683,
+  "pe": 57635,
+  "pa": 49825,
   "ppa": 126,
-  "p2": 5513,
-  "p3": 21029,
+  "p2": 5535,
+  "p3": 21180,
   "pp": 7,
   "ppe": 138,
-  "pac": 9292,
-  "ptc": 8592,
-  "pe_u": 1776553.75,
-  "pa_u": 282660.7,
+  "pac": 9434,
+  "ptc": 8743,
+  "pe_u": 1777786.75,
+  "pa_u": 283241.7,
   "ppa_u": 805.0,
   "ppe_u": 7614.0,
-  "pac_u": 71702.2,
-  "ptc_u": 65235.45,
-  "p3_u": 119582.15,
+  "pac_u": 72283.2,
+  "ptc_u": 65843.45,
+  "p3_u": 120190.15,
   "pp_u": 78.5,
   "nc_exh": 547,
   "nc_course": 0,
@@ -1273,6 +1273,30 @@ window.CPL_FUNDING_PERF = {
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
+  "Lake Tahoe": {
+   "pe": 13,
+   "pe_u": 619.0,
+   "pa": 0,
+   "pa_u": 0.0,
+   "ppa": 0,
+   "ppa_u": 0.0,
+   "p2": 0,
+   "p3": 0,
+   "p3_u": 0.0,
+   "pp": 0,
+   "pp_u": 0.0,
+   "ppe": 0,
+   "ppe_u": 0.0,
+   "pac": 0,
+   "pac_u": 0.0,
+   "ptc": 0,
+   "ptc_u": 0.0,
+   "nc_exh": 0,
+   "nc_course": 0,
+   "nc_cdcp": 30,
+   "nc_transition": 0,
+   "nc_transition_coci": 0
+  },
   "Laney": {
    "pe": 82,
    "pe_u": 3439.0,
@@ -2023,8 +2047,8 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Sacramento City": {
-   "pe": 85,
-   "pe_u": 3497.0,
+   "pe": 86,
+   "pe_u": 3530.0,
    "pa": 0,
    "pa_u": 0.0,
    "ppa": 0,
@@ -2228,25 +2252,25 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "San Jose City": {
-   "pe": 117,
-   "pe_u": 6137.0,
-   "pa": 107,
-   "pa_u": 657.0,
+   "pe": 258,
+   "pe_u": 6718.0,
+   "pa": 249,
+   "pa_u": 1238.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
-   "p2": 0,
-   "p3": 0,
-   "p3_u": 0.0,
+   "p2": 22,
+   "p3": 142,
+   "p3_u": 581.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
    "ppe_u": 187.0,
-   "pac": 0,
-   "pac_u": 0.0,
-   "ptc": 0,
-   "ptc_u": 0.0,
+   "pac": 142,
+   "pac_u": 581.0,
+   "ptc": 142,
+   "ptc_u": 581.0,
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 12,
@@ -2287,16 +2311,16 @@ window.CPL_FUNDING_PERF = {
    "ppa": 12,
    "ppa_u": 47.0,
    "p2": 11,
-   "p3": 55,
-   "p3_u": 484.2,
+   "p3": 64,
+   "p3_u": 511.2,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": 12,
    "ppe_u": 94.0,
    "pac": 102,
    "pac_u": 644.2,
-   "ptc": 55,
-   "ptc_u": 484.2,
+   "ptc": 64,
+   "ptc_u": 511.2,
    "nc_exh": 29,
    "nc_course": 0,
    "nc_cdcp": 216,
@@ -2832,13 +2856,6 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 28,
-   "nc_transition": 0,
-   "nc_transition_coci": 0
-  },
-  "Lake Tahoe": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 30,
    "nc_transition": 0,
    "nc_transition_coci": 0
   },
@@ -3564,6 +3581,13 @@ window.CPL_FUNDING_PERF = {
     "pe_suppressed": true
    }
   },
+  "Lake Tahoe": {
+   "Military": {
+    "pe": 13,
+    "pa": 0,
+    "p3": 0
+   }
+  },
   "Laney": {
    "Military": {
     "pe": 82,
@@ -4198,7 +4222,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Sacramento City": {
    "Military": {
-    "pe": 85,
+    "pe": 86,
     "pa": 0,
     "p3": 0
    }
@@ -4428,10 +4452,49 @@ window.CPL_FUNDING_PERF = {
    }
   },
   "San Jose City": {
+   "Credit By Exam": {
+    "pe": 42,
+    "pa": 42,
+    "p3": 42
+   },
+   "Credit By Exam | Industry Certification": {
+    "pe": null,
+    "pe_suppressed": true,
+    "pa": null,
+    "pa_suppressed": true,
+    "p3": null,
+    "p3_suppressed": true
+   },
+   "Credit By Exam | Military": {
+    "pe": null,
+    "pe_suppressed": true,
+    "pa": null,
+    "pa_suppressed": true,
+    "p3": null,
+    "p3_suppressed": true
+   },
+   "Industry Certification": {
+    "pe": 74,
+    "pa": 74,
+    "p3": 74
+   },
    "Military": {
-    "pe": 117,
+    "pe": 116,
     "pa": 107,
     "p3": 0
+   },
+   "Portfolio Review": {
+    "pe": null,
+    "pe_suppressed": true,
+    "pa": null,
+    "pa_suppressed": true,
+    "p3": null,
+    "p3_suppressed": true
+   },
+   "Standardized Assessment": {
+    "pe": 20,
+    "pa": 20,
+    "p3": 20
    }
   },
   "San Mateo": {
@@ -4445,7 +4508,7 @@ window.CPL_FUNDING_PERF = {
    "Credit By Exam": {
     "pe": 147,
     "pa": 147,
-    "p3": 38
+    "p3": 47
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -4746,14 +4809,14 @@ window.CPL_FUNDING_PERF = {
  },
  "cpl_types_statewide": {
   "Credit By Exam": {
-   "pe": 14042,
-   "pa": 13689,
-   "p3": 13193
+   "pe": 14084,
+   "pa": 13731,
+   "p3": 13244
   },
   "Credit By Exam | Industry Certification": {
-   "pe": 52,
-   "pa": 50,
-   "p3": 30
+   "pe": 56,
+   "pa": 54,
+   "p3": 34
   },
   "Credit By Exam | Industry Certification | Military": {
    "pe": null,
@@ -4795,9 +4858,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Credit By Exam | Military": {
-   "pe": 33,
-   "pa": 33,
-   "p3": 26
+   "pe": 34,
+   "pa": 34,
+   "p3": 27
   },
   "Credit By Exam | Other": {
    "pe": null,
@@ -4829,9 +4892,9 @@ window.CPL_FUNDING_PERF = {
    "p3": 1189
   },
   "Industry Certification": {
-   "pe": 1545,
-   "pa": 1519,
-   "p3": 1281
+   "pe": 1619,
+   "pa": 1593,
+   "p3": 1355
   },
   "Industry Certification | Military": {
    "pe": 68,
@@ -4884,7 +4947,7 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33926,
+   "pe": 33939,
    "pa": 30146,
    "p3": 2954
   },
@@ -4918,9 +4981,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Portfolio Review": {
-   "pe": 586,
-   "pa": 580,
-   "p3": 122
+   "pe": 587,
+   "pa": 581,
+   "p3": 123
   },
   "Portfolio Review | Standardized Assessment": {
    "pe": null,
@@ -4931,9 +4994,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Standardized Assessment": {
-   "pe": 5908,
-   "pa": 2315,
-   "p3": 2142
+   "pe": 5928,
+   "pa": 2335,
+   "p3": 2162
   }
  },
  "cpl_types_note": "Distinct-student counts per college per `CPL Type Description`, for the funnel rungs pe/pa/p3. COUNTS ONLY — no unit sums, because each source row carries the student's TOTAL credits rather than that type's portion, so a per-type unit sum would attribute the whole total to every type a student carries. A student holding two types counts once under each, so the types do NOT sum to the college's undifferentiated count. Batch Cx/AP/IB uploads arrive already-transcribed by construction (students already in the college SIS, surfaced in MAP), so read p3 by type before treating a transcribed figure as lifecycle work.",
@@ -4941,14 +5004,14 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1776553.75,
-   "pa_u": 282660.7,
-   "p3_u": 119582.15
+   "pe_u": 1777786.75,
+   "pa_u": 283241.7,
+   "p3_u": 120190.15
   },
   "map": {
-   "pe_u": 1784167.75,
-   "pa_u": 283465.7,
-   "p3_u": 119660.65
+   "pe_u": 1785400.75,
+   "pa_u": 284046.7,
+   "p3_u": 120268.65
   },
   "ratio": {
    "pe_u": 1.0043,
@@ -5004,6 +5067,7 @@ window.CPL_FUNDING_PERF = {
   "Solano": true,
   "Cerro Coso": true,
   "Fullerton": true,
+  "San Jose City": true,
   "Ventura": true,
   "Las Positas": false,
   "Victor Valley": true,
@@ -5016,7 +5080,6 @@ window.CPL_FUNDING_PERF = {
   "West Hills Lemoore": false,
   "Rio Hondo": false,
   "Oxnard": true,
-  "San Jose City": true,
   "Cerritos": true,
   "LA Harbor": true,
   "Merritt": true,
@@ -5063,15 +5126,15 @@ window.CPL_FUNDING_PERF = {
   "Sacramento City": false,
   "Santa Barbara": true,
   "Siskiyous": false,
+  "Lake Tahoe": false,
   "Orange Coast": false,
   "Feather River": true,
   "Taft": false,
   "Imperial": false,
   "Marin": false,
   "Folsom Lake": false,
-  "Palomar": false,
   "Cosumnes River": false,
-  "Lake Tahoe": false
+  "Palomar": false
  },
  "vet_star_as_of": "2026-12-18",
  "vet_star_threshold": 0.75,
@@ -5312,6 +5375,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 565,
    "pct": 1.8464
   },
+  "San Jose City": {
+   "vets": 153,
+   "jst": 119,
+   "pct": 0.7778
+  },
   "Ventura": {
    "vets": 238,
    "jst": 204,
@@ -5371,11 +5439,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 149,
    "jst": 170,
    "pct": 1.1409
-  },
-  "San Jose City": {
-   "vets": 153,
-   "jst": 119,
-   "pct": 0.7778
   },
   "Cerritos": {
    "vets": 204,
@@ -5594,8 +5657,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Sacramento City": {
    "vets": 233,
-   "jst": 128,
-   "pct": 0.5494
+   "jst": 129,
+   "pct": 0.5536
   },
   "Santa Barbara": {
    "vets": 0,
@@ -5605,6 +5668,11 @@ window.CPL_FUNDING_PERF = {
    "vets": 65,
    "jst": 19,
    "pct": 0.2923
+  },
+  "Lake Tahoe": {
+   "vets": 57,
+   "jst": 15,
+   "pct": 0.2632
   },
   "Orange Coast": {
    "vets": 404,
@@ -5636,18 +5704,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
-   "jst": 0,
-   "pct": 0.0
-  },
   "Cosumnes River": {
    "vets": 138,
    "jst": 0,
    "pct": 0.0
   },
-  "Lake Tahoe": {
-   "vets": 57,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   }
