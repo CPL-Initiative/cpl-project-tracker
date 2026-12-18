@@ -1,0 +1,10 @@
+{
+  "_about": "The P3 fresh read behind the Batch-1 content remint's apply (Rule 10: a fresh live read at write time). fresh_read_p3.txt holds the rows, one a line, exactly as the database aggregated them; its md5 (the lines joined by a newline, no trailing newline) matched the database's own md5 of the same string at read time.",
+  "read_at": "2026-12-18T18:24:26Z",
+  "project": "hvuwhnbuahrtptokpqfh",
+  "through": "the Supabase tools, read only",
+  "rows": 164,
+  "md5": "07ff6fc6e2c45657d853953529f07cba",
+  "scope": "every kb_curation row on the 31 ids this pass moves or splits, and every merge_into row that points at one of them",
+  "sql": "select string_agg(course_id||'|'||field||'|'||value||'|'||reviewer_email, E'\\n' order by course_id, field) from public.kb_curation where course_id in (<the 31 ids>) or (field = 'merge_into' and value in (<the 31 ids>))"
+}

@@ -36,6 +36,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import alias_chain  # noqa: E402
 
 spec = importlib.util.spec_from_file_location(
     "gen", os.path.join(ROOT, "excel_to_dashboard.py"))
@@ -228,11 +230,22 @@ anchor_rk = {o: v["new_id"] for o, v in load("kb/anchor_rekey_out/2026-11-08/ali
 for r in receipt:
     r["new_id"] = anchor_rk.get(r["new_id"], r["new_id"])
 uncovered = [r for r in receipt if r["new_id"] not in real_by_anchor and r["new_id"] not in real_mi]
+# A later re-mint can send a receipt twin onto a different live course. That twin no longer names this anchor.
+_chain = alias_chain.load_maps(alias_chain.ALIAS_MAPS)
+
+def _rekeyed_off(twin, title):
+    now = alias_chain.resolve_id(twin, _chain)
+    if now == twin:
+        return False
+    got = gen._legacy_title_key(((real_cat.get(now) or {}).get("common_title")) or "")
+    return got != gen._legacy_title_key(title or "")
+
 explained = [r for r in uncovered
-             if any(cur_disc(t) and gen._legacy_disc_key(cur_disc(t), {}) != gen._legacy_disc_key(r["discipline"], {})
+             if any((cur_disc(t) and gen._legacy_disc_key(cur_disc(t), {}) != gen._legacy_disc_key(r["discipline"], {}))
+                    or _rekeyed_off(t, r["title"])
                     for t in r["catalog_twins"])]
 check("committed files: every receipt anchor (%d) has a group, already carries merge_into, or its twin was "
-      "re-disciplined by a curator since (%d uncovered, %d explained by a curated discipline)"
+      "re-disciplined or re-keyed onto another course since (%d uncovered, %d explained)"
       % (len(receipt), len(uncovered), len(explained)), len(uncovered) == len(explained))
 # An anchor that already carries merge_into has left the lane by design (it drains as merges
 # land; section 6 asserts the skip), so it counts against the receipt here as it does above.

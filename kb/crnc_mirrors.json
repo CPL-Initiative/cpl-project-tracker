@@ -271,13 +271,13 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "BUSI M1143": {
+  "ACCT M1143": {
    "class": "band_mix",
    "nc_total": 2,
    "nc_mirrored": 0,
    "pairs": []
   },
-  "BUSI M1027": {
+  "ACCT M1111": {
    "class": "partial_mirror",
    "nc_total": 3,
    "nc_mirrored": 1,
@@ -295,7 +295,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "BUSI M1032": {
+  "ACCT M1112": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -895,7 +895,7 @@
     ]
    ]
   },
-  "ELEC M9046": {
+  "WELD M9046": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -972,7 +972,7 @@
     ]
    ]
   },
-  "ELEC M9011": {
+  "WELD M9012": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -5284,7 +5284,7 @@
     ]
    ]
   },
-  "BUSI M1019": {
+  "ACCT M1110": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -6341,7 +6341,7 @@
     ]
    ]
   },
-  "ITIS M1417": {
+  "BUSI M1523": {
    "class": "band_mix",
    "nc_total": 4,
    "nc_mirrored": 0,
@@ -18058,7 +18058,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "ELEC M1045": {
+  "WELD M1181": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -19432,7 +19432,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "ETHA M1005": {
+  "HEIT M1056": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -23421,7 +23421,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "VOCE M1002": {
+  "BSOT M1263": {
    "class": "band_mix",
    "nc_total": 4,
    "nc_mirrored": 0,
@@ -24422,8 +24422,9 @@
   "kb/wexp_remint_out/2026-12-08/alias_map.json",
   "kb/mapped_remint_out/2026-12-09/alias_map.json",
   "kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
-  "kb/blueprint_rekey_out/2026-12-17/alias_map.json"
+  "kb/blueprint_rekey_out/2026-12-17/alias_map.json",
+  "kb/content_remint_out/2026-12-18/apply/alias_map.json"
  ],
- "_rekeyed_at": "2026-12-11",
+ "_rekeyed_at": "2026-12-18",
  "_rekeyed_by": "kb/_rekey_crnc_mirrors.py"
 }

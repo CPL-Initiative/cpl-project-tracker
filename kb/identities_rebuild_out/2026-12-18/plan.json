@@ -1,0 +1,88 @@
+{
+  "_status": "DRY-RUN 2026-12-18 — nothing applied",
+  "_generated_by": "kb/_identities_rebuild.py",
+  "_rule": "the 1b entry rule (kb/_remint_apply_articulations.py) on the current catalog, for every articulated M-ID; C-ID/CCN entries pass through; M-ID entries no record names are held for a ruling. Not recomputed: the records' identity_confidence (adoption_leverage and its count are refreshed from colleges_offering minus earned_by_colleges since 2026-12-18). Not covered: a merge member with no articulation record gets no entry, so its college never reaches its target's potential list",
+  "counts": {
+    "articulated_ids": 2321,
+    "entries_before": 2319,
+    "fill": 2,
+    "refresh": 9,
+    "refresh_substantive": 0,
+    "same": 2135,
+    "keep_cid": 172,
+    "cid_no_entry": 2,
+    "null_key": 1,
+    "no_record": 0,
+    "orphan_held": 3,
+    "cid_unarticulated_kept": 0,
+    "entries_after_apply": 2321,
+    "entries_after_apply_with_drop": 2318,
+    "merge_targets_with_articulated_members": 454,
+    "merge_targets_reached_by_a_member_without_entry": 0,
+    "merge_targets_whose_lists_change": 0
+  },
+  "refresh_why": {
+    "metadata only": 8,
+    "offering differs from the membership": 1
+  },
+  "public_figures": {
+    "could_adopt_total": [
+      119,
+      119
+    ],
+    "could_adopt_sectors_changed": {},
+    "prescriptive_credentials_changed": 3,
+    "prescriptive_sample": [
+      "Paramedic License",
+      "Registered Dental Assistant (RDA) License",
+      "Specialty Systems"
+    ]
+  },
+  "rows": null,
+  "orphan_rows": null,
+  "fill": [
+    "CNST M1188",
+    "DENT M1143"
+  ],
+  "refresh": {
+    "ACCT M1111": "metadata only",
+    "ACCT M1117": "metadata only",
+    "ACCT M1143": "metadata only",
+    "BUSI M1523": "metadata only",
+    "CARP M1107": "metadata only",
+    "EMST M1045": "offering differs from the membership",
+    "WELD M1181": "metadata only",
+    "WELD M9012": "metadata only",
+    "WELD M9046": "metadata only"
+  },
+  "orphan": [
+    "ARCH M1107",
+    "CNST M1107",
+    "ELEC M1047"
+  ],
+  "entry_hashes": {
+    "ACCT M1111": "de2fa7fcf5000a1b",
+    "ACCT M1117": "6ee9ae9c15a95d36",
+    "ACCT M1143": "af19674e663d5068",
+    "ARCH M1107": "a925ea7f9d1f4227",
+    "BUSI M1523": "26818526fa406764",
+    "CARP M1107": "d68b4428ca848f6f",
+    "CNST M1107": "d216d127258e66f7",
+    "CNST M1188": "63b5354b492ef581",
+    "DENT M1143": "3406eef5674fdbfc",
+    "ELEC M1047": "9b36967e24e9d7c4",
+    "EMST M1045": "931412015069d487",
+    "WELD M1181": "4f2ae174f279df49",
+    "WELD M9012": "43e5c5074c363e36",
+    "WELD M9046": "fd3b6cc50de56447"
+  },
+  "cid_no_entry": [
+    "AG-AB 108 108",
+    "AG-PS 128 128 L"
+  ],
+  "null_key": [
+    "NULL"
+  ],
+  "no_record": [],
+  "merge_targets": {}
+}

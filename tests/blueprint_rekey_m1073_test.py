@@ -55,11 +55,11 @@ check("moving that id again retires it",
       retired_ids([one, two, three]) == {"A M1001", "C M1001"})
 
 MAP = "kb/blueprint_rekey_out/2026-12-17/alias_map.json"
-check("the Blueprint Reading map is registered once, last",
-      ac.ALIAS_MAPS.count(MAP) == 1 and ac.ALIAS_MAPS[-1] == MAP)
-pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[-2])
+check("the Blueprint Reading map is registered once", ac.ALIAS_MAPS.count(MAP) == 1)
+prior = ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(MAP) - 1]
+pending, _ = ac.pending_maps(None, baseline_through=prior)
 check("from the previous era, WELD M1073 resolves to CNST M1181",
-      pending == [MAP] and ac.resolve_id("WELD M1073", ac.load_maps(pending)) == "CNST M1181")
+      MAP in pending and ac.resolve_id("WELD M1073", ac.load_maps(pending[:pending.index(MAP) + 1])) == "CNST M1181")
 check("the new id is not itself retired", "CNST M1181" not in retired_ids(ac.load_maps(ac.ALIAS_MAPS)))
 check("WELD M1073 is retired", "WELD M1073" in retired_ids(ac.load_maps(ac.ALIAS_MAPS)))
 

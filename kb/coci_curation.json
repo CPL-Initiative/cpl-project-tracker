@@ -2,8 +2,69 @@
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
   "_synced_at": "2026-12-18T17:19:07Z",
-  "count": 31222,
+  "count": 31220,
   "curations": {
+    "ACCT M1110": {
+      "unified_title": "Introduction to Accounting: Bookkeeping Concepts",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1111": {
+      "discipline": "Accounting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1112": {
+      "unified_title": "Hospitality Managerial Accounting and Controls",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1113": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ACCT M1114": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+      "unified_title": "Accounting for Government and Nonprofit Entities"
+    },
+    "ACCT M1115": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ACCT M1116": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+      "unified_title": "Accounting Information Systems (SAP)"
+    },
+    "ACCT M1117": {
+      "unified_title": "Accounting for QuickBooks for Certification",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1128": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ACCT M1143": {
+      "unified_title": "Bookkeeping",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
     "AF M10AA": {
       "merge_into": "AFXX M1001",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -19540,12 +19601,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AVIA M10EX": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AVIA M10EY": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -19795,7 +19856,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AVIA M10JB": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -20030,7 +20091,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AVIA M10NZ": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -20168,6 +20229,12 @@
       "merge_into": "AVIA M1094",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "AVIA M1129": {
+      "discipline": "Aviation",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "unified_title": "Reciprocating Powerplant Systems and Components Applications"
     },
     "AVIA M9002": {
       "unified_title": "Aircraft Powerplant - Written Test Review",
@@ -23463,7 +23530,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1051": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -23508,7 +23575,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BSOT M1081": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -23558,7 +23625,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M10AT": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -23803,7 +23870,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BSOT M10HC": {
-      "merge_into": "ETHA M1005",
+      "merge_into": "HEIT M1056",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24033,7 +24100,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M10LW": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24063,7 +24130,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M10MS": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24278,12 +24345,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1140": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1144": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24530,6 +24597,13 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
+    "BSOT M1263": {
+      "unified_title": "Introduction to Spreadsheets - Using MS Excel",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Office Technologies",
+      "cross_listed_disciplines": "Computer Information Systems"
+    },
     "BSOT M1289": {
       "unified_title": "Medical Billing and Coding 1",
       "reviewed_by": "automerge-v1@bot",
@@ -24549,6 +24623,13 @@
       "unified_title": "Refresher Math",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BSOT M1378": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "discipline": "Office Technologies",
+      "unified_title": "Microcomputer Keyboarding 2 and Document Processing"
     },
     "BSOT M1445": {
       "unified_title": "Medical Billing and Coding 2",
@@ -25236,7 +25317,7 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "BUSI M1014": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25245,18 +25326,13 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
-    "BUSI M1019": {
-      "unified_title": "Introduction to Accounting: Bookkeeping Concepts",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "BUSI M1020": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1021": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25283,22 +25359,17 @@
       "merge_into": "BUSI M1434"
     },
     "BUSI M1031": {
-      "merge_into": "BUSI M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BUSI M1032": {
-      "unified_title": "Hospitality Managerial Accounting and Controls",
+      "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1033": {
-      "merge_into": "BUSI M1032",
+      "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1034": {
-      "merge_into": "BUSI M1032",
+      "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25307,18 +25378,13 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "BUSI M1038": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
     "BUSI M1041": {
       "discipline": "Accounting",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "BUSI M1043": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25348,19 +25414,13 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Accounting for Government & Not-For-Profit"
     },
-    "BUSI M1056": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Accounting for Government and Nonprofit Entities"
-    },
     "BUSI M1057": {
       "unified_title": "Governmental and Non-Profit Accounting",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M1058": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25392,21 +25452,10 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
-    "BUSI M1069": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
     "BUSI M1074": {
       "discipline": "Accounting",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
-    "BUSI M1075": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Accounting Information Systems (SAP)"
     },
     "BUSI M1077": {
       "merge_into": "BSOT 127 X",
@@ -25438,11 +25487,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "BUSI M1088": {
-      "unified_title": "Accounting for QuickBooks for Certification",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "BUSI M1090": {
       "unified_title": "Keyboarding for Speed and Accuracy",
       "reviewed_by": "automerge-v1@bot",
@@ -25464,7 +25508,7 @@
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
     },
     "BUSI M10AA": {
-      "merge_into": "BUSI M1143",
+      "merge_into": "ACCT M1143",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T19:59:51.068236+00:00"
     },
@@ -25474,7 +25518,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10AC": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25484,7 +25528,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M10AG": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25539,12 +25583,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10CD": {
-      "merge_into": "BUSI M1032",
+      "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10CH": {
-      "merge_into": "BUSI M1032",
+      "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25554,7 +25598,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10CL": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25569,7 +25613,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10DB": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25594,7 +25638,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10DM": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25629,7 +25673,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10DY": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25664,7 +25708,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10EK": {
-      "merge_into": "BUSI M1032",
+      "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25699,12 +25743,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10ES": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10ET": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25729,7 +25773,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10EZ": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25745,17 +25789,17 @@
       "honors_of": "ACCT 110"
     },
     "BUSI M10FJ": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10FM": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10FQ": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25765,7 +25809,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M10FS": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25775,7 +25819,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10FV": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25790,7 +25834,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10GC": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25810,12 +25854,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M10GL": {
-      "merge_into": "BUSI M1075",
+      "merge_into": "ACCT M1116",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T19:59:42.374388+00:00"
     },
     "BUSI M10GU": {
-      "merge_into": "BUSI M1056",
+      "merge_into": "ACCT M1114",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -25845,7 +25889,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10HC": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26105,7 +26149,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10NY": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26115,7 +26159,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10OB": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26160,12 +26204,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M10OQ": {
-      "merge_into": "ETHA M1005",
+      "merge_into": "HEIT M1056",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10OR": {
-      "merge_into": "ETHA M1005",
+      "merge_into": "HEIT M1056",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -26180,7 +26224,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10OY": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26695,11 +26739,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "BUSI M1128": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
     "BUSI M1129": {
       "unified_title": "Analysis of Financial Statements",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -26726,14 +26765,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1142": {
-      "merge_into": "ETHA M1005",
+      "merge_into": "HEIT M1056",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BUSI M1143": {
-      "unified_title": "Bookkeeping",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T19:59:51.068236+00:00"
     },
     "BUSI M1144": {
       "unified_title": "Bookkeeping for Small Business",
@@ -26741,7 +26775,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1145": {
-      "merge_into": "BUSI M1019",
+      "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26962,12 +26996,12 @@
       "reviewed_at": "2026-06-12T21:45:17.187133+00:00"
     },
     "BUSI M11DY": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M11DZ": {
-      "merge_into": "BUSI M1378",
+      "merge_into": "BSOT M1378",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -27317,7 +27351,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M11KL": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28054,7 +28088,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M1334": {
-      "merge_into": "BUSI M1088",
+      "merge_into": "ACCT M1117",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -28157,13 +28191,6 @@
       "unified_title": "Computer Keyboarding: 10 Key",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BUSI M1378": {
-      "cross_listed_disciplines": "Business",
-      "reviewed_by": "sam-rulings-s822@bot",
-      "reviewed_at": "2026-12-16T21:38:00+00:00",
-      "discipline": "Office Technologies",
-      "unified_title": "Microcomputer Keyboarding 2 and Document Processing"
     },
     "BUSI M1382": {
       "merge_into": "BUSI M1384",
@@ -28675,6 +28702,13 @@
       "unified_title": "Success at Work",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BUSI M1523": {
+      "unified_title": "Introduction to Project Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Business",
+      "cross_listed_disciplines": "Management, Computer Information Systems"
     },
     "BUSI M9003": {
       "discipline": "Business",
@@ -34695,7 +34729,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10BQ": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -34705,12 +34739,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10BV": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10BW": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -34795,7 +34829,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10DQ": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -34955,7 +34989,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10GX": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -34965,12 +34999,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10GZ": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10HA": {
-      "merge_into": "CNST M1107",
+      "merge_into": "CNST M1189",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -35050,7 +35084,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10IF": {
-      "merge_into": "ELEC M1047",
+      "merge_into": "CNST M1188",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -36444,11 +36478,6 @@
     },
     "COMP M1084": {
       "unified_title": "Fundamentals of Scripting Languages",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "COMP M1085": {
-      "unified_title": "History of Games and Play",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -42216,11 +42245,6 @@
     },
     "CRIM M1102": {
       "unified_title": "Patrol Canine Handler Update",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "CRIM M1106": {
-      "unified_title": "Civil Litigation Practice and Procedures",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50296,17 +50320,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M1001": {
-      "merge_into": "DENT M1042",
+      "merge_into": "RADT M1087",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DENT M1002": {
-      "merge_into": "DENT M1043",
+      "merge_into": "RADT M1088",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DENT M1003": {
-      "merge_into": "PTAS M1011",
+      "merge_into": "RADT M1089",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -51133,12 +51157,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M10MD": {
-      "merge_into": "EMST M1045",
+      "merge_into": "DENT M1143",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M10ME": {
-      "merge_into": "EMST M1045",
+      "merge_into": "DENT M1143",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -51153,7 +51177,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DENT M10MH": {
-      "merge_into": "EMST M1045",
+      "merge_into": "DENT M1143",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -51318,7 +51342,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M10PS": {
-      "merge_into": "EMST M1045",
+      "merge_into": "DENT M1143",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55132,11 +55156,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELEC M9011": {
-      "unified_title": "IW Ironworker History Reinforcing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M9019": {
       "unified_title": "Launching a Small Business",
       "reviewed_by": "map@rccd.edu",
@@ -55318,7 +55337,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M90EA": {
-      "merge_into": "ELEC M9011",
+      "merge_into": "WELD M9012",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55328,7 +55347,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M90EE": {
-      "merge_into": "ELEC M9011",
+      "merge_into": "WELD M9012",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55338,7 +55357,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M90EH": {
-      "merge_into": "ELEC M9011",
+      "merge_into": "WELD M9012",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -75122,11 +75141,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "ETHA M1005": {
-      "unified_title": "Medical Billing (Medisoft)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "ETHA M1007": {
       "merge_into": "ANTH M1081",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -86042,7 +86056,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FTVE M10NK": {
-      "honors_of": "COMP M1085"
+      "honors_of": "MULT M1180"
     },
     "FTVE M10NM": {
       "merge_into": "FTVE M1150",
@@ -88476,7 +88490,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "GFCD M10HW": {
-      "merge_into": "ARCH M1137",
+      "merge_into": "ARTS M1668",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -88942,6 +88956,13 @@
       "unified_title": "Leadership and Strategic Management for Healthcare Professionals",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HEIT M1056": {
+      "unified_title": "Medical Billing (Medisoft)",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Health Information Technology",
+      "cross_listed_disciplines": "Medical Assisting, Office Technologies"
     },
     "HEIT M1088": {
       "unified_title": "ICD (International Classification of Diseases)-10-CM (Clinical Modification) Advanced Coding",
@@ -95110,7 +95131,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M1003": {
-      "merge_into": "DENT M1046",
+      "merge_into": "HTEC M1027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -95150,7 +95171,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M1016": {
-      "merge_into": "DENT M1046",
+      "merge_into": "HTEC M1027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -95163,11 +95184,6 @@
       "unified_title": "Clinical Medical Assisting 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "HTEC M1027": {
-      "merge_into": "DENT M1046",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M1028": {
       "unified_title": "Introduction to Medical Assisting",
@@ -95421,12 +95437,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M10AZ": {
-      "merge_into": "DENT M1046",
+      "merge_into": "HTEC M1027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M10BA": {
-      "merge_into": "DENT M1046",
+      "merge_into": "HTEC M1027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -95526,7 +95542,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M10DG": {
-      "merge_into": "DENT M1046",
+      "merge_into": "HTEC M1027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -95767,11 +95783,6 @@
     },
     "HTEC M10HW": {
       "merge_into": "HLTH M1108",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HTEC M10HX": {
-      "merge_into": "EMST M1045",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -96718,7 +96729,7 @@
       "honors_of": "HUMA M10OF"
     },
     "HUMA M10ME": {
-      "honors_of": "HUMA M1110",
+      "honors_of": "RLST M1110",
       "merge_dismissed": "HUMA M10ME|HUMA M10OI|HUMA M1110",
       "reviewed_by": "honors-s652@bot",
       "reviewed_at": "2026-11-14T15:21:04.075029+00:00"
@@ -96831,12 +96842,6 @@
       "merge_into": "HUMA M1107",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HUMA M1110": {
-      "discipline": "Religious Studies",
-      "reviewed_by": "honors-s652@bot",
-      "reviewed_at": "2026-11-14T18:44:02.349377+00:00",
-      "unified_title": "World Religions"
     },
     "HUMA M1111": {
       "unified_title": "E/W Culture/Civ from 1700",
@@ -101569,7 +101574,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10GD": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101604,7 +101609,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10GM": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101804,12 +101809,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10LQ": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10LR": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102104,7 +102109,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10SD": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102364,7 +102369,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10ZH": {
-      "merge_into": "INDT M1129",
+      "merge_into": "AVIA M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102477,12 +102482,6 @@
       "unified_title": "Metrology Systems and Application",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1129": {
-      "discipline": "Aviation",
-      "reviewed_by": "sam-rulings-s822@bot",
-      "reviewed_at": "2026-12-16T21:38:00+00:00",
-      "unified_title": "Reciprocating Powerplant Systems and Components Applications"
     },
     "INDT M1130": {
       "unified_title": "Nondestructive Testing and Materials Processes Applications",
@@ -106891,7 +106890,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M12AF": {
-      "merge_into": "VOCE M1002",
+      "merge_into": "BSOT M1263",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -107857,11 +107856,6 @@
       "merge_into": "ITIS M1050",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ITIS M1417": {
-      "unified_title": "Introduction to Project Management",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M1424": {
       "merge_into": "ITIS M1426",
@@ -120941,6 +120935,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "MANU M1078": {
+      "discipline": "Manufacturing Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "cross_listed_disciplines": "Engineering, Machine Tool Technology, Welding"
+    },
     "MANU M10AA": {
       "merge_into": "MANU M1066",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -125575,7 +125575,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MULT M10JW": {
-      "merge_into": "COMP M1085",
+      "merge_into": "MULT M1180",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125625,12 +125625,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M10LE": {
-      "merge_into": "COMP M1085",
+      "merge_into": "MULT M1180",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M10LF": {
-      "merge_into": "COMP M1085",
+      "merge_into": "MULT M1180",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -125920,7 +125920,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MULT M10TA": {
-      "merge_into": "COMP M1085",
+      "merge_into": "MULT M1180",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -126030,7 +126030,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MULT M10XB": {
-      "merge_into": "COMP M1085",
+      "merge_into": "MULT M1180",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -126165,7 +126165,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M1117": {
-      "merge_into": "COMP M1085",
+      "merge_into": "MULT M1180",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -126401,6 +126401,13 @@
       "discipline": "Multimedia",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "MULT M1180": {
+      "unified_title": "History of Games and Play",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Multimedia",
+      "cross_listed_disciplines": "Computer Science, Graphic Arts"
     },
     "MULT M1312": {
       "discipline": "Multimedia",
@@ -135326,7 +135333,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M1020": {
-      "merge_into": "CRIM M1106",
+      "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Civil Procedures and Litigation"
@@ -135527,7 +135534,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M1080": {
-      "merge_into": "CRIM M1106",
+      "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Civil Litigation 1"
@@ -135544,9 +135551,15 @@
       "unified_title": "Civil Litigation 2"
     },
     "PARA M1083": {
-      "merge_into": "CRIM M1106",
+      "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PARA M1084": {
+      "discipline": "Legal Assisting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "cross_listed_disciplines": "Law, Administration of Justice"
     },
     "PARA M10CX": {
       "merge_into": "PARA M1037",
@@ -135579,7 +135592,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M10DE": {
-      "merge_into": "CRIM M1106",
+      "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -136079,14 +136092,21 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M10KV": {
-      "merge_into": "CRIM M1106",
+      "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M10KW": {
-      "merge_into": "CRIM M1106",
+      "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PARA M1106": {
+      "unified_title": "Civil Litigation Practice and Procedures",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Legal Assisting",
+      "cross_listed_disciplines": "Law, Administration of Justice"
     },
     "PARA M1183": {
       "discipline": "Legal Assisting",
@@ -136876,7 +136896,7 @@
       "discipline": "Philosophy"
     },
     "PHIL M1094": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Introduction to the World Religions"
@@ -137161,7 +137181,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M10GO": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -137181,7 +137201,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PHIL M10GW": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -137196,7 +137216,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M10HH": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -137211,7 +137231,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M10HV": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -137241,12 +137261,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M10ID": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PHIL M1105": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -137282,7 +137302,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M1116": {
-      "merge_into": "HUMA M1110",
+      "merge_into": "RLST M1110",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -137367,11 +137387,6 @@
     },
     "PHMT M10AB": {
       "merge_into": "PHMT M1003",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "PHMT M10AC": {
-      "merge_into": "DENT M1046",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -139680,11 +139695,6 @@
     },
     "PLMB M10DP": {
       "merge_into": "PLMB M1030",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "PLMB M10DQ": {
-      "merge_into": "ELEC M1056",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -142190,7 +142200,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PUBS M10QE": {
-      "merge_into": "ITIS M1417",
+      "merge_into": "BUSI M1523",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -144168,6 +144178,12 @@
       "merge_into": "RECR M1009",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "RLST M1110": {
+      "discipline": "Religious Studies",
+      "reviewed_by": "honors-s652@bot",
+      "reviewed_at": "2026-11-14T18:44:02.349377+00:00",
+      "unified_title": "World Religions"
     },
     "RMGT M1001": {
       "unified_title": "Restaurant Operations: Cafeteria & Quick Service",
@@ -147270,11 +147286,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "SONO M1003": {
-      "merge_into": "DENT M1004",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "SONO M1004": {
       "merge_into": "NRSR M1068",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -147361,12 +147372,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "SONO M10AH": {
-      "merge_into": "DENT M1042",
+      "merge_into": "SONO M1042",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "SONO M10AK": {
-      "merge_into": "DENT M1043",
+      "merge_into": "SONO M1043",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -147386,7 +147397,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "SONO M10AQ": {
-      "merge_into": "PTAS M1011",
+      "merge_into": "SONO M1019",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -152551,11 +152562,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "VOCE M1002": {
-      "unified_title": "Introduction to Spreadsheets - Using MS Excel",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "VOCE M9007": {
       "merge_into": "NRSR M9004",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -155220,6 +155226,11 @@
     },
     "WELD M9002": {
       "unified_title": "Introduction to Shielded Metal Arc",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "WELD M9012": {
+      "unified_title": "IW Ironworker History Reinforcing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },

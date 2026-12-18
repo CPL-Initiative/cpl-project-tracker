@@ -1,6 +1,6 @@
 {
   "_about": "Every C-ID / CCN subject code in kb/reference, the disciplines its rows sit under in kb/promotions.json (evidence), and where it is attributed (basis: ruled | canonical | majority | name); dismissed pairs are item 17 of the 2026-09-03 rulings. Built by kb/_seed_authority_codes.py.",
-  "_built_at": "2026-11-28",
+  "_built_at": "2026-12-18",
   "_rules": {
     "majority_floor": 4,
     "dismissed_pairs": [
@@ -67,12 +67,13 @@
   },
   "counts": {
     "codes": 79,
-    "attributed": 74,
-    "unhomed": 5
+    "attributed": 73,
+    "unhomed": 6
   },
   "unhomed": [
     "c-id ADS",
     "c-id GLST",
+    "c-id KIN",
     "c-id MIS",
     "c-id SJS",
     "c-id SWHS"
@@ -1039,10 +1040,10 @@
       },
       "attributed": [
         {
-          "discipline": "Culinary Arts/Food Technology",
-          "basis": "majority",
-          "rows": 20,
-          "chip": true,
+          "discipline": "Hotel and Motel Services",
+          "basis": "canonical",
+          "rows": 3,
+          "chip": false,
           "chip_primary": true
         }
       ],
@@ -1101,23 +1102,15 @@
       "system": "c-id",
       "code": "KIN",
       "evidence": {
-        "Kinesiology": 4,
-        "Health": 3,
+        "Health": 4,
+        "Kinesiology": 3,
         "Administration of Justice": 1
       },
-      "attributed": [
-        {
-          "discipline": "Kinesiology",
-          "basis": "majority",
-          "rows": 4,
-          "chip": true,
-          "chip_primary": true
-        }
-      ],
+      "attributed": [],
       "dismissed": [
         {
           "discipline": "Health",
-          "rows": 3
+          "rows": 4
         }
       ],
       "name_home_reason": null
@@ -1222,9 +1215,9 @@
       "system": "c-id",
       "code": "PH",
       "evidence": {
-        "Health": 30,
-        "Kinesiology": 2,
+        "Health": 31,
         "Counseling": 1,
+        "Kinesiology": 1,
         "Psychology": 1,
         "Respiratory Technologies": 1
       },
@@ -1232,7 +1225,7 @@
         {
           "discipline": "Health",
           "basis": "majority",
-          "rows": 30,
+          "rows": 31,
           "chip": true,
           "chip_primary": true
         }
@@ -1240,7 +1233,7 @@
       "dismissed": [
         {
           "discipline": "Kinesiology",
-          "rows": 2
+          "rows": 1
         }
       ],
       "name_home_reason": null

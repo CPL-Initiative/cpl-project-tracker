@@ -727,8 +727,10 @@ check("to confirm: the batch 1 list names the commit and file it was copied from
 check("to confirm: batch 1 is read from the remint's own file when it is in the tree, else from the committed list, and the block says which",
       _tc.get("batch_source") == (DC.BATCH if os.path.exists(os.path.join(ROOT, DC.BATCH)) else DC.BATCH_LIST)
       and _tc.get("batch1") == len(_tc.get("batch1_ids") or []), _tc.get("batch_source"))
-check("to confirm: ⭐ batch 1 only is not empty on main's data: the builder reports its cards to confirm (132 of 443 when measured, 2026-12-16)",
-      (_tc.get("batch1") or 0) > 0 and 0 < _tc["batch1"] <= _tc["batch1_of"] <= _bl["count"], (_tc.get("batch1"), _tc.get("batch1_of"), _bl["count"]))
+check("to confirm: batch 1 is not empty, and its overlap fits the Dec 16 list only when that list is the source",
+      (_tc.get("batch1") or 0) > 0 and 0 < _tc["batch1"] <= _tc["batch1_of"]
+      and (_tc.get("batch_source") != DC.BATCH_LIST or _tc["batch1_of"] <= _bl["count"]),
+      (_tc.get("batch1"), _tc.get("batch1_of"), _bl["count"], _tc.get("batch_source")))
 check("to confirm: KIN to KINE, ART to ARTS and CHICANO to ETHN are rulings made with the statewide filing owed, each with its owner, its recheck date and its cards counted from the data",
       [(r["local_code"], r["common_code"], r["common_subject"]) for r in _tc.get("filings_owed") or []][:3] == [("KIN", "KINE", "Kinesiology"), ("ART", "ARTS", "Art"), ("CHICANO", "ETHN", "Ethnic Studies")]
       and all(isinstance(r["cards"], int) and r["cards"] >= r["to_confirm"] >= 0 for r in _tc["filings_owed"])

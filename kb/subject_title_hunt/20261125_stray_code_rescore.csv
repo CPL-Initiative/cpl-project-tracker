@@ -85,7 +85,7 @@ College of the Canyons,NC.PHOT,Photography,PHOT,PHOT,Photography,0,the title nam
 College of the Canyons,NC.THTR,Theatre,THTR,THTR,Drama/Theater Arts,0,the title names a credit discipline on a noncredit code: a person picks,,,2,"NCTH M9001, NCTH M90AA",Business of Acting; Auditioning Skills for Actors,"S733: title filed from COBIx (#3837, #3838)"
 College of the Canyons,NC.VOC,Vocational,VOCE,VOCE,Vocational (short-term): Noncredit,91,the title names the discipline,,,2,"NCVO M90AA, NCVO M90AD",Advanced Tools in Photoshop; Building on Photoshop Basics,"S733: title filed from COBIx (#3837, #3838)"
 Antelope Valley College,FTV,Film and Television,FTVE,FTVE,Film and Media Studies,100,"the filed common subject, with a title to check it by",FTVE,statewide_filing,2,TAFI M1007,"History of Film, 1950-Present; History of Film, Pre 1950","S733: title filed from COBIx (#3837, #3838)"
-American River College,TECCOM,,,ESOL,English as a Second Language,14,no title and no filing: a person picks,,,2,"TECC M10AA, TECC M10AC",Introduction to Technical/Professional Communication; Writing Technical Manuals,
+American River College,TECCOM,,,BUSI,English as a Second Language,16,no title and no filing: a person picks,,,2,"TECC M10AA, TECC M10AC",Introduction to Technical/Professional Communication; Writing Technical Manuals,
 Southwestern College,T&T,Travel and Tourism,,,,0,no title and no filing: a person picks,,,2,"TOUR M1002, TOUR M1004","Travel Destinations: Europe, Africa, and the Middle East; Travel Destinations: Western Hemisphere",
 College of the Redwoods,WORK,Work Experience/Workability,WEXP,WEXP,Work Experience,91,the title names the discipline,,,2,"WORK M90AN, WORK M90AO",Custodian: Basic Maintenance; Custodian Training,"S733: title filed from COBIx (#3837, #3838)"
 Mt. San Antonio College,AIRT,Air Traffic Control,,AVIA,Aviation,78,no title and no filing: a person picks,,,1,AIRT M10AE,Enroute Radar Laboratory,
@@ -98,19 +98,19 @@ San Joaquin Delta College,DMEDIA,Digital Media,,FTVE,Film and Media Studies,67,n
 Cosumnes River College,ENGWR,English - Writing,,ENGL,English,64,no title and no filing: a person picks,,,1,ENGW M10AQ,Introduction to Technical and Professional Writing,
 Sacramento City College,SURVY,Surveying,,BSOT,Office Technologies,12,no title and no filing: a person picks,,,1,FLTE M1002,Photogrammetry,
 Moorpark College,FTMA,Film Television Media Arts,FTVE,FTVE,Film and Media Studies,100,"the filed common subject, with a title to check it by",FTVE,statewide_filing,1,FTMA M10AD,Directors and Genres,"S733: title filed from COBIx (#3837, #3838)"
-Southwestern College,IDNM,,,FMED,Media Production,4,no title and no filing: a person picks,,,1,IDNM M10AB,TRENDS AND CAREERS IN NEW MEDIA,
+Southwestern College,IDNM,,,BUSI,Media Production,5,no title and no filing: a person picks,,,1,IDNM M10AB,TRENDS AND CAREERS IN NEW MEDIA,
 Las Positas College,JAMS,Journalism and Media Studies,,JOUR,Journalism,88,no title and no filing: a person picks,,,1,JAMS M10AG,Introduction to Media,
 Allan Hancock College,LBRY,Library Skills,,LIBR,Library Science,8,no title and no filing: a person picks,,,1,LBRY M10AA,Advanced Research,
 Madera College,LIBSKL,Library Skills,,LIBR,Library Science,100,no title and no filing: a person picks,,,1,LIBS M1002,Information and Computer Literacy,
 Sierra College,SKDV,Skill Development,,LSKL,Learning Assistance or Learning Skills,58,no title and no filing: a person picks,,,1,LIBS M1004,Information Literacy and Research Skills,
 Yuba College,LIBSC,Library Science,LIBR,LIBR,Library Science,91,the title names the discipline,,,1,LIBS M10AB,Basic Research Skills,"S733: title filed from COBIx (#3837, #3838)"
-Contra Costa College,LIBST,Library Studies,LIBR,LIBR,Library Science,55,"the title is near a discipline, not its name: a person picks",,,1,LIBS M10AD,Finding Information on Line and in Print,"S733: title filed from COBIx (#3837, #3838)"
+Contra Costa College,LIBST,Library Studies,LIBR,LIBR,Library Science,56,"the title is near a discipline, not its name: a person picks",,,1,LIBS M10AD,Finding Information on Line and in Print,"S733: title filed from COBIx (#3837, #3838)"
 Chabot College,LIBS,Library Studies,,LIBR,Library Science,43,no title and no filing: a person picks,,,1,LIBS M10AH,Library Research and Information Literacy Skills via Popular Culture,
 Los Angeles Valley College,LIB SCI,,,LIBR,Library Science,49,no title and no filing: a person picks,,,1,LIBS M10AI,MEDIA AND INFORMATION LITERACY: RESEARCH STRATEGIES AND BEYOND,
 Merced College,LRNR,Learning Resources,LSKL,LSKL,Learning Assistance or Learning Skills,0,"the title is near a discipline, not its name: a person picks",,,1,LRNR M10AF,Information Concepts and Research Skills,"S733: title filed from COBIx (#3837, #3838)"
 Palomar College,GCIP,Graphic Communications - Imaging and Publishing,,ARTS,Art,61,no title and no filing: a person picks,,,1,MART M1004,PAGE LAYOUT AND DESIGN I,
 Bakersfield College,OFFT,Office Technology,,VOCE,Vocational,18,no title and no filing: a person picks,,,1,OFFT M9004,Product Design,
-Santa Monica College,IXD,Interaction Design,,ARTS,Art,65,no title and no filing: a person picks,,,1,OFFT M9004,Product Design,
+Santa Monica College,IXD,Interaction Design,,ARTS,Art,69,no title and no filing: a person picks,,,1,OFFT M9004,Product Design,
 Rio Hondo College,RDIO,Radio,,COMM,Communication Studies,21,no title and no filing: a person picks,,,1,RDIO M10AB,Introduction to Radio News Writing,
 Grossmont College,TELE,,,ENGL,English,21,no title and no filing: a person picks,,,1,TELE M10AA,FILM ADAPTATIONS OF LITERATURE,
 Santiago Canyon College,VBUS,,,VOCE,Vocational,50,no title and no filing: a person picks,,,1,VBUS M90BF,Introduction to Mobile and Social Media Tools,

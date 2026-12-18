@@ -15,23 +15,23 @@
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
-"_ids_current_through":"kb/blueprint_rekey_out/2026-12-17/alias_map.json",
+"_ids_current_through":"kb/content_remint_out/2026-12-18/apply/alias_map.json",
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"f9b30e0cdd612aa907b1279fe0d88c9ee618350048252dbdc5dafd0542865faa"
+"sha256":"e077f35d3762f54de4bfc33022c1f9783110df5bc41e671477b86c137a2fd1c5"
 },
 "coci_courses":{
 "path":"coci_lookup_data.js",
-"sha256":"d8ae53922e9469663366957d36a2981583b39f1007130d03b7837e029542fe73"
+"sha256":"c5cfb3ca8916c1102023ae1101ff856779870f7ce835a50ad74d864c8005dda7"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"53cca2688dda013e45a8a502da3e44203a86527820132ec376d6c5130731106a"
+"sha256":"74b594e0c9f3a6748f6b8ac6d28b1d2e396e495ab0fd2d34d93e07fabd1a9845"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"5c4feb5b97f1c5803c820b8c232c26c4c7233b023d6990bfea13dc6e4ebdaba4"
+"sha256":"6ca3bd7a78d819a959c70b4753e010bfb474b1071f97245f755692da4093d587"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",

@@ -1259,6 +1259,10 @@ async function seedCociList(page, theme) {
   // card's facts and the sign-in box are measured.
   await page.waitForFunction(() => document.querySelector("#ccl-panel .ccl-cc-name") || /did not arrive|is not among/.test((document.getElementById("ccl-panel") || {}).textContent || ""), null, { timeout: 120000 });
   await page.evaluate(() => { document.querySelectorAll("#ccl-panel details.ccl-pn-fold, #ccl-panel details.ccl-cc-fold").forEach((d) => { d.open = true; d.dispatchEvent(new Event("toggle")); }); });
+  // The card's Evidence fold (S819), open: the content remint dry run's file arrives, or the fold says the course is
+  // outside the run, so its bars, source lines and receipts are measured.
+  await page.evaluate(() => { const d = document.querySelector("#ccl-panel details.ccl-ev"); if (d) d.open = true; });
+  await page.waitForFunction(() => !document.querySelector("#ccl-panel details.ccl-ev") || !/Reading the evidence file/.test(document.querySelector("#ccl-panel details.ccl-ev").textContent), null, { timeout: 60000 });
   await page.evaluate(() => {
     const band = Array.from(document.querySelectorAll("#coci-lookup-root .ccl-table tbody tr")).find((tr) => tr.classList.contains("ccl-band") && tr.querySelector("a"));
     let row = band && band.nextElementSibling;

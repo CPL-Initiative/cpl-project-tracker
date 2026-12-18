@@ -45,6 +45,8 @@ TESTS = os.path.join(REPO, "tests")
 UNRUN = {
     "coci_subject_folds_test.py":
         "run by tests/coci_campus_letter_test.py",
+    "content_remint_test.py":
+        "run by tests/course_card_evidence.test.js",
     "lattc_worklist_page_test.py":
         "drives a real Chromium through playwright; js-tests.yml skips the browser download, so a session runs it",
     "kb_curation_guarded_sql_proof.py":

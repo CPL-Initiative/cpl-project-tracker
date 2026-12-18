@@ -235,8 +235,47 @@ def nice_title(t):
 
 # ── Inputs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def outcome_rows_from_files(root=ROOT):
-    """Every row kb/_course_outcomes_load.py would post, from the committed reads (its own rows_from)."""
+def committed_read_paths(load, host):
+    """(whole, adds): the read files a host's committed rows come from. `whole` is what the loader would post
+    (read_files: the newest read of each slice). A new-only reread (its head carries "new_only": it asked only for the
+    courses no filed read held outcomes for, kb/_course_outcomes_read.py) holds part of a college, and the loader's
+    upsert leaves the whole read's rows in the table beneath it. So `whole` keeps the newest whole read of the same
+    colleges in the reread's place, and the reread's files come back as `adds` (the rule kb/_build_commons_status.py
+    building_outcomes counts by; COBIx on #4770). The read date ranks the reads (kb/_outcome_read_order.py)."""
+    posted = load.read_files(host)
+    heads = {}
+    for path in glob.glob(os.path.join(os.path.dirname(posted[0]), "read_*_p*of*.json")) if posted else []:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        heads[path] = {k: d.get(k) for k in ("run", "part", "of", "slugs", "complete", "at", "new_only") if k in d}
+    adds = [p for p in posted if "new_only" in heads[p]]
+    if not adds:
+        return posted, []
+    queue = os.path.join(os.path.dirname(os.path.dirname(posted[0])), "queue.json")
+    void = set()
+    if os.path.exists(queue):
+        with open(queue, encoding="utf-8") as f:
+            void = {str(k) for k in (json.load(f).get("never_load") or {})}
+    ranks = load.read_ranks([(p, h) for p, h in heads.items() if h.get("at")])
+    whole = [p for p in posted if p not in adds]
+    for sset in {load._slug_set(heads[p]) for p in adds}:
+        runs = defaultdict(list)
+        for p, h in heads.items():
+            if (load._slug_set(h) == sset and "new_only" not in h and h.get("complete") and str(h.get("run")) not in void
+                    and str(h.get("run")) in ranks):
+                runs[str(h["run"])].append(p)
+        if runs:
+            whole.extend(runs[max(runs, key=lambda r: ranks[r])])
+    return sorted(set(whole)), sorted(adds)
+
+
+def outcome_rows_from_files(root=ROOT, stack_new_only=False, paths_out=None):
+    """Every row kb/_course_outcomes_load.py would post, from the committed reads (its own rows_from).
+
+    stack_new_only (kb/_content_remint.py, S819): a host whose newest read is a new-only reread also gives the rows of
+    the whole read beneath it, the newest read of a college, course code and kind winning (the live read's own rule,
+    outcome_rows_live). Off by default, so the compare and the readiness count read what they read before.
+    paths_out: a dict that takes host -> the read files its rows came from."""
     load = _load("course_outcomes_load", "_course_outcomes_load.py")
     rows, hosts = [], []
     base = os.path.join(root, "kb", "course_outcomes")
@@ -246,9 +285,18 @@ def outcome_rows_from_files(root=ROOT):
         paths = load.read_files(host)
         if not paths:
             continue
+        adds = []
+        if stack_new_only:
+            paths, adds = committed_read_paths(load, host)
         got, _skipped = load.rows_from(paths, host)
+        if adds:
+            newer, _skipped = load.rows_from(adds, host)
+            have = {(r.get("college"), r.get("course_code"), r.get("kind")) for r in newer}
+            got = [r for r in got if (r.get("college"), r.get("course_code"), r.get("kind")) not in have] + newer
         if host == "elumen_deanza":
             got = de_anza_rekeyed(got, root)
+        if paths_out is not None:
+            paths_out[host] = sorted(set(paths) | set(adds))
         rows.extend(got)
         hosts.append(host)
     return rows, hosts

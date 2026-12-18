@@ -5,8 +5,8 @@
   "_supersedes": "kb/coci_articulations.json (live, old keys)",
   "identities_with_articulations": 2319,
   "articulation_records": 4591,
-  "records_with_nonempty_leverage": 2600,
-  "total_adoption_leverage": 51993,
+  "records_with_nonempty_leverage": 2598,
+  "total_adoption_leverage": 51963,
   "total_adoption_leverage_before_remint": 64732,
   "identities": {
     "ACCT 110": {
@@ -7573,10 +7573,10 @@
       "_superseded_rekeyed_from": "ACCT M1098",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "BUSI M1027": {
+    "ACCT M1111": {
       "identity_system": "M-ID",
       "title": "Computerized Accounting",
-      "discipline": "Business",
+      "discipline": "Accounting",
       "confidence": 0.72,
       "subject_spread": 6,
       "is_singleton": false,
@@ -7613,7 +7613,8 @@
         "Yuba College"
       ],
       "colleges_offering_count": 26,
-      "_identities_rekeyed_from": "ACCT M1024"
+      "_identities_rekeyed_from": "ACCT M1024",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "BUSI M1054": {
       "identity_system": "M-ID",
@@ -7748,10 +7749,10 @@
       "_identities_rekeyed_from": "ACCT M1086",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "BUSI M1088": {
+    "ACCT M1117": {
       "identity_system": "M-ID",
       "title": "QuickBooks Accounting",
-      "discipline": "Business",
+      "discipline": "Accounting",
       "confidence": 0.72,
       "subject_spread": 4,
       "is_singleton": false,
@@ -7776,7 +7777,7 @@
       ],
       "colleges_offering_count": 13,
       "_identities_rekeyed_from": "ACC M1006",
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "BUSI M10DF": {
       "identity_system": "M-ID",
@@ -7888,10 +7889,10 @@
       "_identities_rekeyed_from": "BUS M1010",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "BUSI M1143": {
+    "ACCT M1143": {
       "identity_system": "M-ID",
       "title": "Bookkeeping",
-      "discipline": "Business",
+      "discipline": "Accounting",
       "confidence": 0.72,
       "subject_spread": 5,
       "is_singleton": false,
@@ -7912,7 +7913,8 @@
         "San Joaquin Delta College"
       ],
       "colleges_offering_count": 10,
-      "_identities_rekeyed_from": "ACCT M1015"
+      "_identities_rekeyed_from": "ACCT M1015",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "BUSI M1166": {
       "identity_system": "M-ID",
@@ -16268,10 +16270,10 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "ELC M1024"
     },
-    "ELEC M1045": {
+    "WELD M1181": {
       "identity_system": "M-ID",
       "title": "Structural 1",
-      "discipline": "Electricity",
+      "discipline": "Welding",
       "confidence": 0.85,
       "subject_spread": 3,
       "is_singleton": false,
@@ -16286,7 +16288,7 @@
       ],
       "colleges_offering_count": 3,
       "_identities_rekeyed_from": "IW M1003",
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "ELEC M10EH": {
       "identity_system": "M-ID",
@@ -16375,10 +16377,10 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "ELTE M10AW"
     },
-    "ELEC M9011": {
+    "WELD M9012": {
       "identity_system": "M-ID",
       "title": "Iw-Mixed Base-Reinforcing",
-      "discipline": "Electricity",
+      "discipline": "Welding",
       "confidence": 0.68,
       "subject_spread": 2,
       "is_singleton": false,
@@ -16390,12 +16392,13 @@
         "Cerritos College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rekeyed_from": "AED M9025"
+      "_identities_rekeyed_from": "AED M9025",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
-    "ELEC M9046": {
+    "WELD M9046": {
       "identity_system": "M-ID",
       "title": "FIW - Orientation",
-      "discipline": "Electricity",
+      "discipline": "Welding",
       "confidence": 0.68,
       "subject_spread": 2,
       "is_singleton": false,
@@ -16407,7 +16410,8 @@
         "Cerritos College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rekeyed_from": "AED M9009"
+      "_identities_rekeyed_from": "AED M9009",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "ELET M1005": {
       "identity_system": "M-ID",
@@ -17215,23 +17219,21 @@
       "title": "Medical Emergencies",
       "discipline": "Emergency Medical Technologies",
       "confidence": 0.72,
-      "subject_spread": 6,
+      "subject_spread": 3,
       "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
-      "top_code_mixed": true,
+      "top_code_mixed": false,
       "noncredit_category_mixed": false,
       "colleges_offering": [
         "Antelope Valley College",
-        "Chabot College",
         "City College of San Francisco",
-        "El Camino College",
         "Glendale Community College",
-        "Moreno Valley College",
-        "West Los Angeles College"
+        "Moreno Valley College"
       ],
-      "colleges_offering_count": 7,
-      "_identities_rekeyed_from": "EMS M1019"
+      "colleges_offering_count": 4,
+      "_identities_rekeyed_from": "EMS M1019",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "EMST M1046": {
       "identity_system": "M-ID",
@@ -28130,10 +28132,10 @@
       "_identities_rekeyed_from": "CIS M1165",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "ITIS M1417": {
+    "BUSI M1523": {
       "identity_system": "M-ID",
       "title": "Introduction to Project Management",
-      "discipline": "Computer Information Systems",
+      "discipline": "Business",
       "confidence": 0.72,
       "subject_spread": 10,
       "is_singleton": false,
@@ -28159,7 +28161,8 @@
         "West Valley College"
       ],
       "colleges_offering_count": 15,
-      "_identities_rekeyed_from": "CIS M1156"
+      "_identities_rekeyed_from": "CIS M1156",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "ITIS M1419": {
       "identity_system": "M-ID",
@@ -39040,30 +39043,24 @@
       "title": "Materials of Construction",
       "discipline": "Architecture",
       "confidence": 0.72,
-      "subject_spread": 8,
+      "subject_spread": 2,
       "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
-      "top_code_mixed": true,
+      "top_code_mixed": false,
       "noncredit_category_mixed": false,
       "colleges_offering": [
-        "American River College",
         "Bakersfield College",
         "College of the Desert",
-        "Cosumnes River College",
-        "Cuesta College",
-        "Diablo Valley College",
         "East Los Angeles College",
         "Fresno City College",
         "Los Angeles Harbor College",
         "Los Angeles Pierce College",
         "Los Angeles Trade Technical College",
-        "Norco College",
         "San Diego Mesa College",
-        "San Joaquin Delta College",
-        "Victor Valley College"
+        "San Joaquin Delta College"
       ],
-      "colleges_offering_count": 15,
+      "colleges_offering_count": 9,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
     "ARCH M1139": {
@@ -52170,6 +52167,78 @@
       ],
       "colleges_offering_count": 6,
       "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
+    },
+    "CNST M1107": {
+      "identity_system": "M-ID",
+      "title": "Materials of Construction",
+      "discipline": "Architecture",
+      "confidence": 0.72,
+      "subject_spread": 5,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": true,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "Cosumnes River College",
+        "Cuesta College",
+        "Diablo Valley College",
+        "Norco College",
+        "Victor Valley College"
+      ],
+      "colleges_offering_count": 5
+    },
+    "CARP M1107": {
+      "identity_system": "M-ID",
+      "title": "Materials of Construction",
+      "discipline": "Architecture",
+      "confidence": 0.72,
+      "subject_spread": 1,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": false,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "American River College"
+      ],
+      "colleges_offering_count": 1,
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
+    },
+    "CNST M1188": {
+      "identity_system": "M-ID",
+      "title": "Specialty Systems",
+      "discipline": "Construction Technology",
+      "confidence": 0.72,
+      "subject_spread": 1,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": true,
+      "top_code_mixed": false,
+      "noncredit_category_mixed": true,
+      "colleges_offering": [
+        "American River College"
+      ],
+      "colleges_offering_count": 1,
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
+    },
+    "DENT M1143": {
+      "identity_system": "M-ID",
+      "title": "Medical Emergencies",
+      "discipline": "Dental Technology",
+      "confidence": 0.72,
+      "subject_spread": 2,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": true,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "Chabot College",
+        "West Los Angeles College"
+      ],
+      "colleges_offering_count": 2,
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     }
   },
   "articulations": [
@@ -53264,7 +53333,7 @@
       "_remint_from": "M-ID ACC 102"
     },
     {
-      "course_id": "BUSI M1088",
+      "course_id": "ACCT M1117",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-IQOC-1-001",
@@ -53962,7 +54031,7 @@
       "adoption_leverage_count": 71
     },
     {
-      "course_id": "BUSI M1143",
+      "course_id": "ACCT M1143",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCxS-BB0C-1-001",
@@ -54001,7 +54070,7 @@
       "_remint_from": "M-ID ACCT 130"
     },
     {
-      "course_id": "BUSI M1027",
+      "course_id": "ACCT M1111",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCXS-CBE-1-1-001",
@@ -54056,7 +54125,7 @@
       "_remint_from": "M-ID ACCT 146"
     },
     {
-      "course_id": "BUSI M1027",
+      "course_id": "ACCT M1111",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-ICQC-1-001",
@@ -57395,7 +57464,7 @@
       "adoption_leverage_count": 5
     },
     {
-      "course_id": "ELEC M9046",
+      "course_id": "WELD M9046",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXA-FO-1-001",
@@ -57424,7 +57493,7 @@
       "_remint_from": "M-ID AED 118"
     },
     {
-      "course_id": "ELEC M9011",
+      "course_id": "WELD M9012",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXA-IMB-1-001",
@@ -77405,7 +77474,7 @@
       "_remint_from": "M-ID ARCH 246"
     },
     {
-      "course_id": "ARCH M1107",
+      "course_id": "CARP M1107",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
@@ -77429,23 +77498,8 @@
           "title": "Materials of Construction"
         }
       ],
-      "adoption_leverage": [
-        "Bakersfield College",
-        "College of the Desert",
-        "Cosumnes River College",
-        "Cuesta College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "Fresno City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Pierce College",
-        "Los Angeles Trade Technical College",
-        "Norco College",
-        "San Diego Mesa College",
-        "San Joaquin Delta College",
-        "Victor Valley College"
-      ],
-      "adoption_leverage_count": 14,
+      "adoption_leverage": [],
+      "adoption_leverage_count": 0,
       "_remint_from": "M-ID ARCH 266"
     },
     {
@@ -104853,7 +104907,7 @@
       "_remint_from": "M-ID CARP 100"
     },
     {
-      "course_id": "ELEC M1047",
+      "course_id": "CNST M1188",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
@@ -104877,11 +104931,8 @@
           "title": "Specialty Systems"
         }
       ],
-      "adoption_leverage": [
-        "Cerritos College",
-        "Santa Barbara City College"
-      ],
-      "adoption_leverage_count": 2,
+      "adoption_leverage": [],
+      "adoption_leverage_count": 0,
       "_remint_from": "M-ID AED 176"
     },
     {
@@ -114788,7 +114839,7 @@
       "_remint_from": "M-ID CIS 444"
     },
     {
-      "course_id": "ITIS M1417",
+      "course_id": "BUSI M1523",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCXS-ITPM-1-001",
@@ -142934,13 +142985,10 @@
       ],
       "adoption_leverage": [
         "Antelope Valley College",
-        "Chabot College",
-        "El Camino College",
         "Glendale Community College",
-        "Moreno Valley College",
-        "West Los Angeles College"
+        "Moreno Valley College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 3,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -142970,13 +143018,10 @@
       ],
       "adoption_leverage": [
         "Antelope Valley College",
-        "Chabot College",
         "City College of San Francisco",
-        "El Camino College",
-        "Glendale Community College",
-        "West Los Angeles College"
+        "Glendale Community College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 3,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -143006,17 +143051,14 @@
       ],
       "adoption_leverage": [
         "Antelope Valley College",
-        "Chabot College",
         "City College of San Francisco",
-        "El Camino College",
-        "Glendale Community College",
-        "West Los Angeles College"
+        "Glendale Community College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 3,
       "_remint_from": "M-ID EMS 140"
     },
     {
-      "course_id": "EMST M1045",
+      "course_id": "DENT M1143",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-RDAL1-1-001",
@@ -143041,14 +143083,9 @@
         }
       ],
       "adoption_leverage": [
-        "Antelope Valley College",
-        "Chabot College",
-        "City College of San Francisco",
-        "El Camino College",
-        "Glendale Community College",
-        "Moreno Valley College"
+        "Chabot College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 1,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -186668,7 +186705,7 @@
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 102"
     },
     {
-      "course_id": "ELEC M1045",
+      "course_id": "WELD M1181",
       "identity_system": "M-ID",
       "identity_confidence": 0.85,
       "exhibit_id": "MAPICA-IWTC10-1-001",
@@ -242434,7 +242471,126 @@
       "fill": 1,
       "refresh": 7,
       "orphans_dropped": 0
+    },
+    {
+      "at": "2026-12-18T19:19:08Z",
+      "plan": "kb/identities_rebuild_out/2026-12-18/plan.json",
+      "fill": 2,
+      "refresh": 9,
+      "orphans_dropped": 0,
+      "leverage_refreshed": 5
     }
   ],
-  "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)"
+  "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)",
+  "_content_split_applied": [
+    {
+      "at": "2026-12-17",
+      "ruling": "Sam, 2026-12-17: three-way split of ARCH M1107, Materials of Construction. Primary discipline Architecture on ARCH M1107, CNST M1107 and CARP M1107 so Skyview keeps them on the Architecture island. Live kb_curation rows were already written and are not touched here. The machine cluster that held CNST M1107 (Advanced Blueprint Reading for Mill Cabinet) and its seven merge_into pointers moved to CNST M1189 on 2026-12-18 (S839), so CNST M1107 keeps the ruled title.",
+      "primary_discipline": "Architecture",
+      "parts": [
+        {
+          "mid": "ARCH M1107",
+          "keeps_id": true,
+          "colleges": 9,
+          "cross_listed_disciplines": "Construction Technology, Carpentry",
+          "controls": [
+            "CCC000241668",
+            "CCC000303372",
+            "CCC000631905",
+            "CCC000174650",
+            "CCC000618729",
+            "CCC000608443",
+            "CCC000271943",
+            "CCC000043836",
+            "CCC000352173"
+          ],
+          "merge_into_still_points_here": [
+            "CARP M1037"
+          ]
+        },
+        {
+          "mid": "CNST M1107",
+          "colleges": 5,
+          "cross_listed_disciplines": "Construction Technology",
+          "controls": [
+            "CCC000340758",
+            "CCC000295376",
+            "CCC000165768",
+            "CCC000519569",
+            "CCC000290754"
+          ],
+          "merge_into_still_points_here": [],
+          "note": "The seven merge_into pointers that named this id belong to the machine cluster Advanced Blueprint Reading for Mill Cabinet. They now name CNST M1189 (S839, 2026-12-18), in git and by a guarded kb_curation update in kb/migrations/2026-12-18_s839_content_remint_b1.sql.",
+          "cluster_moved_to": "CNST M1189"
+        },
+        {
+          "mid": "CARP M1107",
+          "new": true,
+          "colleges": 1,
+          "cross_listed_disciplines": "Carpentry",
+          "controls": [
+            "CCC000646806"
+          ],
+          "course": "American River College CARPT 224",
+          "merge_into_still_points_here": []
+        }
+      ],
+      "top_code_mixed": {
+        "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships. Set false on the split instruction for this PR. COBIx on #4893 found no separate ruling for the flag. The distribution on the course record is the strict count.",
+        "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
+        "CARP M1107": "false: 0952.10 only."
+      },
+      "outside_the_minted_membership": [
+        {
+          "college": "MiraCosta College",
+          "control": "CCC000346895",
+          "course": "DESN 105"
+        },
+        {
+          "college": "Los Angeles Trade Technical College",
+          "control": "CCC000027703",
+          "course": "CRPNTRY 117"
+        }
+      ],
+      "articulation_repointed": "MAPICA-CTCC10-1-001 (Carpenter's Training Center CTCNC CARP 860) names American River CARPT 224, so its course_id moved from ARCH M1107 to CARP M1107.",
+      "undo": {
+        "controls_back_to": {
+          "ARCH M1107": [
+            "CCC000340758",
+            "CCC000295376",
+            "CCC000165768",
+            "CCC000519569",
+            "CCC000290754",
+            "CCC000646806"
+          ]
+        },
+        "remove_ids": [
+          "CARP M1107",
+          "CNST M1189"
+        ],
+        "restore": {
+          "CNST M1107": {
+            "common_title": "Advanced Blueprint Reading for Mill Cabinet",
+            "discipline": "Construction Technology",
+            "typical_units": 1.5,
+            "top_code": "0952.10",
+            "subject": "CARPT"
+          }
+        },
+        "articulation_course_id": {
+          "MAPICA-CTCC10-1-001": "ARCH M1107"
+        },
+        "then": "Move those six control numbers back onto ARCH M1107 in kb/coci_minted_memberships.json and in the M-ID column of coci_lookup_data.js, drop CARP M1107, and rebuild kb/side_by_side.json.",
+        "pointers_back": {
+          "CNST M10BQ": "CNST M1107",
+          "CNST M10BV": "CNST M1107",
+          "CNST M10BW": "CNST M1107",
+          "CNST M10DQ": "CNST M1107",
+          "CNST M10GX": "CNST M1107",
+          "CNST M10GZ": "CNST M1107",
+          "CNST M10HA": "CNST M1107"
+        }
+      }
+    }
+  ]
 }

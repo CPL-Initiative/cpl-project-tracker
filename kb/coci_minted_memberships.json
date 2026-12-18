@@ -1,7 +1,7 @@
 {
   "_status": "PREVIEW — members carry College + CourseControlNumber (the re-key fix).",
   "_generated_at": "2026-05-22",
-  "count": 15537,
+  "count": 15561,
   "member_courses_total": 63852,
   "memberships": {
     "POLS M1007": [
@@ -3122,7 +3122,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1088": [
+    "ACCT M1117": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000400603",
@@ -3502,7 +3502,7 @@
         "top_code": "4930.32: Learning Skills, Learning Disabled"
       }
     ],
-    "BUSI M1038": [
+    "ACCT M1113": [
       {
         "college": "Cabrillo College",
         "control_number": "CCC000619095",
@@ -3758,7 +3758,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1075": [
+    "ACCT M1116": [
       {
         "college": "Cabrillo College",
         "control_number": "CCC000600265",
@@ -4040,7 +4040,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1128": [
+    "ACCT M1128": [
       {
         "college": "American River College",
         "control_number": "CCC000330284",
@@ -4336,7 +4336,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1143": [
+    "ACCT M1143": [
       {
         "college": "Antelope Valley College",
         "control_number": "CCC000335992",
@@ -4687,7 +4687,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1027": [
+    "ACCT M1111": [
       {
         "college": "American River College",
         "control_number": "CCC000600917",
@@ -5084,7 +5084,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1032": [
+    "ACCT M1112": [
       {
         "college": "American River College",
         "control_number": "CCC000311949",
@@ -6477,7 +6477,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1056": [
+    "ACCT M1114": [
       {
         "college": "American River College",
         "control_number": "CCC000339408",
@@ -7225,7 +7225,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1069": [
+    "ACCT M1115": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000597936",
@@ -17483,7 +17483,7 @@
         "top_code": "0837.00: Health Education"
       }
     ],
-    "ELEC M9046": [
+    "WELD M9046": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000384458",
@@ -17866,7 +17866,7 @@
         "top_code": "0952.20: Electrical"
       }
     ],
-    "ELEC M9011": [
+    "WELD M9012": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000420731",
@@ -41398,15 +41398,6 @@
     ],
     "ARCH M1107": [
       {
-        "college": "American River College",
-        "control_number": "CCC000646806",
-        "subject": "CARPT",
-        "course_number": "224",
-        "units": 1.5,
-        "credit_status": "Credit",
-        "top_code": "0952.10: Carpentry"
-      },
-      {
         "college": "Bakersfield College",
         "control_number": "CCC000241668",
         "subject": "ARCH",
@@ -41423,33 +41414,6 @@
         "units": 4.0,
         "credit_status": "Credit",
         "top_code": "0201.00: Architecture and Architectural Technology"
-      },
-      {
-        "college": "Cosumnes River College",
-        "control_number": "CCC000340758",
-        "subject": "CMT",
-        "course_number": "310",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0957.00: Civil and Construction Management Technology"
-      },
-      {
-        "college": "Cuesta College",
-        "control_number": "CCC000295376",
-        "subject": "CTCH",
-        "course_number": "250",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0952.00: Construction Crafts Technology"
-      },
-      {
-        "college": "Diablo Valley College",
-        "control_number": "CCC000165768",
-        "subject": "CONST",
-        "course_number": "144",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0957.00: Civil and Construction Management Technology"
       },
       {
         "college": "East Los Angeles College",
@@ -41497,15 +41461,6 @@
         "top_code": "0201.00: Architecture and Architectural Technology"
       },
       {
-        "college": "Norco College",
-        "control_number": "CCC000519569",
-        "subject": "CON",
-        "course_number": "61",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0952.00: Construction Crafts Technology"
-      },
-      {
         "college": "San Diego Mesa College",
         "control_number": "CCC000043836",
         "subject": "ARCH",
@@ -41522,15 +41477,6 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0201.00: Architecture and Architectural Technology"
-      },
-      {
-        "college": "Victor Valley College",
-        "control_number": "CCC000290754",
-        "subject": "CT",
-        "course_number": "106",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0952.00: Construction Crafts Technology"
       }
     ],
     "ARCH M1138": [
@@ -61083,51 +61029,6 @@
     ],
     "ARCH M1137": [
       {
-        "college": "Bakersfield College",
-        "control_number": "CCC000644388",
-        "subject": "ART",
-        "course_number": "B55",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1030.00: Graphic Art and Design"
-      },
-      {
-        "college": "Foothill College",
-        "control_number": "CCC000598367",
-        "subject": "GID",
-        "course_number": "61",
-        "units": 2.0,
-        "credit_status": "Credit",
-        "top_code": "1030.00: Graphic Art and Design"
-      },
-      {
-        "college": "Mt. San Antonio College",
-        "control_number": "CCC000524095",
-        "subject": "ARTC",
-        "course_number": "290",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1013.00: Commercial Art"
-      },
-      {
-        "college": "Santa Barbara City College",
-        "control_number": "CCC000594742",
-        "subject": "PHOT",
-        "course_number": "260",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1012.00: Applied Photography"
-      },
-      {
-        "college": "Santa Monica College",
-        "control_number": "CCC000395650",
-        "subject": "DESIGN",
-        "course_number": "87O",
-        "units": 2.0,
-        "credit_status": "Credit",
-        "top_code": "1002.00: Art"
-      },
-      {
         "college": "Santa Monica College",
         "control_number": "CCC000640804",
         "subject": "ARC",
@@ -61135,15 +61036,6 @@
         "units": 2.0,
         "credit_status": "Credit",
         "top_code": "0201.00: Architecture and Architectural Technology"
-      },
-      {
-        "college": "West Valley College",
-        "control_number": "CCC000634270",
-        "subject": "FDAT",
-        "course_number": "72",
-        "units": 1.0,
-        "credit_status": "Credit",
-        "top_code": "1303.10: Fashion Design"
       }
     ],
     "ARTS M1338": [
@@ -118499,7 +118391,7 @@
         "top_code": "1208.20: Administrative Medical Assisting"
       }
     ],
-    "BUSI M1378": [
+    "BSOT M1378": [
       {
         "college": "El Camino College",
         "control_number": "CCC000287476",
@@ -122461,7 +122353,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1019": [
+    "ACCT M1110": [
       {
         "college": "Mt. San Antonio College",
         "control_number": "CCC000395263",
@@ -128236,15 +128128,6 @@
       }
     ],
     "ELEC M1047": [
-      {
-        "college": "American River College",
-        "control_number": "CCC000646676",
-        "subject": "CARPT",
-        "course_number": "215",
-        "units": 1.0,
-        "credit_status": "Credit",
-        "top_code": "0952.10: Carpentry"
-      },
       {
         "college": "Cerritos College",
         "control_number": "CCC000658608",
@@ -151017,7 +150900,7 @@
         "top_code": "0706.00: Computer Science (Transfer)"
       }
     ],
-    "ITIS M1417": [
+    "BUSI M1523": [
       {
         "college": "Chaffey College",
         "control_number": "CCC000582604",
@@ -206535,7 +206418,7 @@
         "top_code": "0699.00: Other Media and Communications"
       }
     ],
-    "COMP M1085": [
+    "MULT M1180": [
       {
         "college": "College of the Desert",
         "control_number": "CCC000643611",
@@ -237080,29 +236963,11 @@
         "top_code": "1251.00: Paramedic"
       },
       {
-        "college": "Chabot College",
-        "control_number": "CCC000356477",
-        "subject": "DHYG",
-        "course_number": "75",
-        "units": 1.0,
-        "credit_status": "Credit",
-        "top_code": "1240.20: Dental Hygienist"
-      },
-      {
         "college": "City College of San Francisco",
         "control_number": "CCC000574974",
         "subject": "EMTP",
         "course_number": "127",
         "units": 5.5,
-        "credit_status": "Credit",
-        "top_code": "1251.00: Paramedic"
-      },
-      {
-        "college": "El Camino College",
-        "control_number": "CCC000642647",
-        "subject": "FTEC",
-        "course_number": "134",
-        "units": 4.0,
         "credit_status": "Credit",
         "top_code": "1251.00: Paramedic"
       },
@@ -237123,15 +236988,6 @@
         "units": 4.5,
         "credit_status": "Credit",
         "top_code": "1251.00: Paramedic"
-      },
-      {
-        "college": "West Los Angeles College",
-        "control_number": "CCC000564682",
-        "subject": "DEN AST",
-        "course_number": "9",
-        "units": 2.0,
-        "credit_status": "Credit",
-        "top_code": "1240.10: Dental Assistant"
       }
     ],
     "EMST M1030": [
@@ -259352,7 +259208,7 @@
         "top_code": "0114.00: Forestry"
       }
     ],
-    "ENGR M1070": [
+    "MANU M1078": [
       {
         "college": "City College of San Francisco",
         "control_number": "CCC000364174",
@@ -361980,7 +361836,7 @@
         "top_code": "1599.00: Other Humanities"
       }
     ],
-    "HUMA M1110": [
+    "RLST M1110": [
       {
         "college": "Berkeley City College",
         "control_number": "CCC000346503",
@@ -372220,7 +372076,7 @@
         "top_code": "0956.40: Sheet Metal and Structural Metal"
       }
     ],
-    "ELEC M1045": [
+    "WELD M1181": [
       {
         "college": "American River College",
         "control_number": "CCC000292837",
@@ -414044,7 +413900,7 @@
         "top_code": "1402.00: Paralegal"
       }
     ],
-    "LEGL M1034": [
+    "PARA M1084": [
       {
         "college": "American River College",
         "control_number": "CCC000222208",
@@ -436845,7 +436701,7 @@
         "top_code": "1701.00: Mathematics, General"
       }
     ],
-    "ETHA M1005": [
+    "HEIT M1056": [
       {
         "college": "Calbright College Credit",
         "control_number": "CCC000637319",
@@ -504281,24 +504137,6 @@
     ],
     "DENT M1042": [
       {
-        "college": "Cerritos College",
-        "control_number": "CCC000552439",
-        "subject": "SLP",
-        "course_number": "241",
-        "units": 2.5,
-        "credit_status": "Credit",
-        "top_code": "1220.00: Speech/Language Pathology and Audiology"
-      },
-      {
-        "college": "Cerritos College",
-        "control_number": "CCC000621433",
-        "subject": "PHAR",
-        "course_number": "90",
-        "units": 3.5,
-        "credit_status": "Credit",
-        "top_code": "1221.00: Pharmacy Technology"
-      },
-      {
         "college": "Chaffey College",
         "control_number": "CCC000597445",
         "subject": "DENTAL",
@@ -504306,42 +504144,6 @@
         "units": 2.0,
         "credit_status": "Credit",
         "top_code": "1240.10: Dental Assistant"
-      },
-      {
-        "college": "College of the Canyons",
-        "control_number": "CCC000644478",
-        "subject": "PTA",
-        "course_number": "250",
-        "units": 2.5,
-        "credit_status": "Credit",
-        "top_code": "1222.00: Physical Therapist Assistant"
-      },
-      {
-        "college": "Cosumnes River College",
-        "control_number": "CCC000561859",
-        "subject": "SONOG",
-        "course_number": "215",
-        "units": 7.0,
-        "credit_status": "Credit",
-        "top_code": "1227.00: Diagnostic Medical Sonography"
-      },
-      {
-        "college": "Merced College",
-        "control_number": "CCC000382826",
-        "subject": "SONO",
-        "course_number": "42B",
-        "units": 9.0,
-        "credit_status": "Credit",
-        "top_code": "1227.00: Diagnostic Medical Sonography"
-      },
-      {
-        "college": "Merritt College",
-        "control_number": "CCC000630487",
-        "subject": "RADSC",
-        "course_number": "009A",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "1225.00: Radiologic Technology"
       },
       {
         "college": "Pasadena City College",
@@ -504364,24 +504166,6 @@
     ],
     "DENT M1043": [
       {
-        "college": "Cerritos College",
-        "control_number": "CCC000408809",
-        "subject": "PHAR",
-        "course_number": "95",
-        "units": 5.0,
-        "credit_status": "Credit",
-        "top_code": "1221.00: Pharmacy Technology"
-      },
-      {
-        "college": "Cerritos College",
-        "control_number": "CCC000552437",
-        "subject": "SLP",
-        "course_number": "246",
-        "units": 2.5,
-        "credit_status": "Credit",
-        "top_code": "1220.00: Speech/Language Pathology and Audiology"
-      },
-      {
         "college": "Chaffey College",
         "control_number": "CCC000601410",
         "subject": "DENTAL",
@@ -504389,42 +504173,6 @@
         "units": 1.0,
         "credit_status": "Credit",
         "top_code": "1240.10: Dental Assistant"
-      },
-      {
-        "college": "College of the Canyons",
-        "control_number": "CCC000644479",
-        "subject": "PTA",
-        "course_number": "252",
-        "units": 3.5,
-        "credit_status": "Credit",
-        "top_code": "1222.00: Physical Therapist Assistant"
-      },
-      {
-        "college": "Cosumnes River College",
-        "control_number": "CCC000561858",
-        "subject": "SONOG",
-        "course_number": "225",
-        "units": 7.0,
-        "credit_status": "Credit",
-        "top_code": "1227.00: Diagnostic Medical Sonography"
-      },
-      {
-        "college": "Merced College",
-        "control_number": "CCC000380125",
-        "subject": "SONO",
-        "course_number": "44B",
-        "units": 4.5,
-        "credit_status": "Credit",
-        "top_code": "1227.00: Diagnostic Medical Sonography"
-      },
-      {
-        "college": "Merritt College",
-        "control_number": "CCC000378352",
-        "subject": "RADSC",
-        "course_number": "009B",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "1225.00: Radiologic Technology"
       },
       {
         "college": "Pasadena City College",
@@ -521129,7 +520877,7 @@
         "top_code": "2104.40: Alcohol and Controlled Substances"
       }
     ],
-    "CRIM M1106": [
+    "PARA M1106": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000517901",
@@ -534307,33 +534055,6 @@
         "units": 3.5,
         "credit_status": "Credit",
         "top_code": "1222.00: Physical Therapist Assistant"
-      },
-      {
-        "college": "Cosumnes River College",
-        "control_number": "CCC000561857",
-        "subject": "SONOG",
-        "course_number": "235",
-        "units": 9.0,
-        "credit_status": "Credit",
-        "top_code": "1227.00: Diagnostic Medical Sonography"
-      },
-      {
-        "college": "Merced College",
-        "control_number": "CCC000381431",
-        "subject": "SONO",
-        "course_number": "43B",
-        "units": 9.0,
-        "credit_status": "Credit",
-        "top_code": "1227.00: Diagnostic Medical Sonography"
-      },
-      {
-        "college": "Merritt College",
-        "control_number": "CCC000375281",
-        "subject": "RADSC",
-        "course_number": "009C",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "1225.00: Radiologic Technology"
       }
     ],
     "PTAS M1012": [
@@ -537255,15 +536976,6 @@
       }
     ],
     "DENT M1046": [
-      {
-        "college": "American River College",
-        "control_number": "CCC000074048",
-        "subject": "RC",
-        "course_number": "132",
-        "units": 6.0,
-        "credit_status": "Credit",
-        "top_code": "1210.00: Respiratory Care/Therapy"
-      },
       {
         "college": "Cypress College",
         "control_number": "CCC000533300",
@@ -545232,24 +544944,6 @@
     ],
     "DENT M1004": [
       {
-        "college": "El Camino College",
-        "control_number": "CCC000640780",
-        "subject": "RTEC",
-        "course_number": "217",
-        "units": 7.0,
-        "credit_status": "Credit",
-        "top_code": "1225.00: Radiologic Technology"
-      },
-      {
-        "college": "Mt. San Antonio College",
-        "control_number": "CCC000651580",
-        "subject": "RAD",
-        "course_number": "4",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "1225.00: Radiologic Technology"
-      },
-      {
         "college": "Orange Coast College",
         "control_number": "CCC000069272",
         "subject": "DA",
@@ -545257,24 +544951,6 @@
         "units": 1.0,
         "credit_status": "Credit",
         "top_code": "1240.10: Dental Assistant"
-      },
-      {
-        "college": "Orange Coast College",
-        "control_number": "CCC000646769",
-        "subject": "NDT",
-        "course_number": "A289",
-        "units": 3.5,
-        "credit_status": "Credit",
-        "top_code": "1212.00: Electro-Neurodiagnostic Technology"
-      },
-      {
-        "college": "Santa Rosa Junior College",
-        "control_number": "CCC000602244",
-        "subject": "RADT",
-        "course_number": "71D",
-        "units": 7.3,
-        "credit_status": "Credit",
-        "top_code": "1225.00: Radiologic Technology"
       }
     ],
     "RADT M1004": [
@@ -573731,7 +573407,7 @@
         "top_code": "1306.30: Culinary Arts"
       }
     ],
-    "VOCE M1002": [
+    "BSOT M1263": [
       {
         "college": "Coalinga College",
         "control_number": "CCC000317998",
@@ -605744,6 +605420,378 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0699.00: Other Media and Communications"
+      }
+    ],
+    "CNST M1107": [
+      {
+        "college": "Cosumnes River College",
+        "control_number": "CCC000340758",
+        "subject": "CMT",
+        "course_number": "310",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0957.00: Civil and Construction Management Technology"
+      },
+      {
+        "college": "Cuesta College",
+        "control_number": "CCC000295376",
+        "subject": "CTCH",
+        "course_number": "250",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0952.00: Construction Crafts Technology"
+      },
+      {
+        "college": "Diablo Valley College",
+        "control_number": "CCC000165768",
+        "subject": "CONST",
+        "course_number": "144",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0957.00: Civil and Construction Management Technology"
+      },
+      {
+        "college": "Norco College",
+        "control_number": "CCC000519569",
+        "subject": "CON",
+        "course_number": "61",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0952.00: Construction Crafts Technology"
+      },
+      {
+        "college": "Victor Valley College",
+        "control_number": "CCC000290754",
+        "subject": "CT",
+        "course_number": "106",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0952.00: Construction Crafts Technology"
+      }
+    ],
+    "CARP M1107": [
+      {
+        "college": "American River College",
+        "control_number": "CCC000646806",
+        "subject": "CARPT",
+        "course_number": "224",
+        "units": 1.5,
+        "credit_status": "Credit",
+        "top_code": "0952.10: Carpentry"
+      }
+    ],
+    "ARTS M1668": [
+      {
+        "college": "Bakersfield College",
+        "control_number": "CCC000644388",
+        "subject": "ART",
+        "course_number": "B55",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1030.00: Graphic Art and Design"
+      },
+      {
+        "college": "Foothill College",
+        "control_number": "CCC000598367",
+        "subject": "GID",
+        "course_number": "61",
+        "units": 2.0,
+        "credit_status": "Credit",
+        "top_code": "1030.00: Graphic Art and Design"
+      }
+    ],
+    "GFCD M1137": [
+      {
+        "college": "Mt. San Antonio College",
+        "control_number": "CCC000524095",
+        "subject": "ARTC",
+        "course_number": "290",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1013.00: Commercial Art"
+      },
+      {
+        "college": "Santa Monica College",
+        "control_number": "CCC000395650",
+        "subject": "DESIGN",
+        "course_number": "87O",
+        "units": 2.0,
+        "credit_status": "Credit",
+        "top_code": "1002.00: Art"
+      }
+    ],
+    "FASH M1137": [
+      {
+        "college": "West Valley College",
+        "control_number": "CCC000634270",
+        "subject": "FDAT",
+        "course_number": "72",
+        "units": 1.0,
+        "credit_status": "Credit",
+        "top_code": "1303.10: Fashion Design"
+      }
+    ],
+    "PHOT M1143": [
+      {
+        "college": "Santa Barbara City College",
+        "control_number": "CCC000594742",
+        "subject": "PHOT",
+        "course_number": "260",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1012.00: Applied Photography"
+      }
+    ],
+    "RADT M1086": [
+      {
+        "college": "El Camino College",
+        "control_number": "CCC000640780",
+        "subject": "RTEC",
+        "course_number": "217",
+        "units": 7.0,
+        "credit_status": "Credit",
+        "top_code": "1225.00: Radiologic Technology"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "control_number": "CCC000651580",
+        "subject": "RAD",
+        "course_number": "4",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1225.00: Radiologic Technology"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "control_number": "CCC000602244",
+        "subject": "RADT",
+        "course_number": "71D",
+        "units": 7.3,
+        "credit_status": "Credit",
+        "top_code": "1225.00: Radiologic Technology"
+      }
+    ],
+    "HLTH M1227": [
+      {
+        "college": "Orange Coast College",
+        "control_number": "CCC000646769",
+        "subject": "NDT",
+        "course_number": "A289",
+        "units": 3.5,
+        "credit_status": "Credit",
+        "top_code": "1212.00: Electro-Neurodiagnostic Technology"
+      }
+    ],
+    "RADT M1087": [
+      {
+        "college": "Merritt College",
+        "control_number": "CCC000630487",
+        "subject": "RADSC",
+        "course_number": "009A",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1225.00: Radiologic Technology"
+      }
+    ],
+    "SONO M1042": [
+      {
+        "college": "Cosumnes River College",
+        "control_number": "CCC000561859",
+        "subject": "SONOG",
+        "course_number": "215",
+        "units": 7.0,
+        "credit_status": "Credit",
+        "top_code": "1227.00: Diagnostic Medical Sonography"
+      },
+      {
+        "college": "Merced College",
+        "control_number": "CCC000382826",
+        "subject": "SONO",
+        "course_number": "42B",
+        "units": 9.0,
+        "credit_status": "Credit",
+        "top_code": "1227.00: Diagnostic Medical Sonography"
+      }
+    ],
+    "PHMT M1042": [
+      {
+        "college": "Cerritos College",
+        "control_number": "CCC000621433",
+        "subject": "PHAR",
+        "course_number": "90",
+        "units": 3.5,
+        "credit_status": "Credit",
+        "top_code": "1221.00: Pharmacy Technology"
+      }
+    ],
+    "PTAS M1042": [
+      {
+        "college": "College of the Canyons",
+        "control_number": "CCC000644478",
+        "subject": "PTA",
+        "course_number": "250",
+        "units": 2.5,
+        "credit_status": "Credit",
+        "top_code": "1222.00: Physical Therapist Assistant"
+      }
+    ],
+    "SLPA M1042": [
+      {
+        "college": "Cerritos College",
+        "control_number": "CCC000552439",
+        "subject": "SLP",
+        "course_number": "241",
+        "units": 2.5,
+        "credit_status": "Credit",
+        "top_code": "1220.00: Speech/Language Pathology and Audiology"
+      }
+    ],
+    "RADT M1088": [
+      {
+        "college": "Merritt College",
+        "control_number": "CCC000378352",
+        "subject": "RADSC",
+        "course_number": "009B",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1225.00: Radiologic Technology"
+      }
+    ],
+    "SONO M1043": [
+      {
+        "college": "Cosumnes River College",
+        "control_number": "CCC000561858",
+        "subject": "SONOG",
+        "course_number": "225",
+        "units": 7.0,
+        "credit_status": "Credit",
+        "top_code": "1227.00: Diagnostic Medical Sonography"
+      },
+      {
+        "college": "Merced College",
+        "control_number": "CCC000380125",
+        "subject": "SONO",
+        "course_number": "44B",
+        "units": 4.5,
+        "credit_status": "Credit",
+        "top_code": "1227.00: Diagnostic Medical Sonography"
+      }
+    ],
+    "PHMT M1043": [
+      {
+        "college": "Cerritos College",
+        "control_number": "CCC000408809",
+        "subject": "PHAR",
+        "course_number": "95",
+        "units": 5.0,
+        "credit_status": "Credit",
+        "top_code": "1221.00: Pharmacy Technology"
+      }
+    ],
+    "PTAS M1043": [
+      {
+        "college": "College of the Canyons",
+        "control_number": "CCC000644479",
+        "subject": "PTA",
+        "course_number": "252",
+        "units": 3.5,
+        "credit_status": "Credit",
+        "top_code": "1222.00: Physical Therapist Assistant"
+      }
+    ],
+    "SLPA M1043": [
+      {
+        "college": "Cerritos College",
+        "control_number": "CCC000552437",
+        "subject": "SLP",
+        "course_number": "246",
+        "units": 2.5,
+        "credit_status": "Credit",
+        "top_code": "1220.00: Speech/Language Pathology and Audiology"
+      }
+    ],
+    "RSPT M1076": [
+      {
+        "college": "American River College",
+        "control_number": "CCC000074048",
+        "subject": "RC",
+        "course_number": "132",
+        "units": 6.0,
+        "credit_status": "Credit",
+        "top_code": "1210.00: Respiratory Care/Therapy"
+      }
+    ],
+    "CNST M1188": [
+      {
+        "college": "American River College",
+        "control_number": "CCC000646676",
+        "subject": "CARPT",
+        "course_number": "215",
+        "units": 1.0,
+        "credit_status": "Credit",
+        "top_code": "0952.10: Carpentry"
+      }
+    ],
+    "DENT M1143": [
+      {
+        "college": "Chabot College",
+        "control_number": "CCC000356477",
+        "subject": "DHYG",
+        "course_number": "75",
+        "units": 1.0,
+        "credit_status": "Credit",
+        "top_code": "1240.20: Dental Hygienist"
+      },
+      {
+        "college": "West Los Angeles College",
+        "control_number": "CCC000564682",
+        "subject": "DEN AST",
+        "course_number": "9",
+        "units": 2.0,
+        "credit_status": "Credit",
+        "top_code": "1240.10: Dental Assistant"
+      }
+    ],
+    "FIRE M1479": [
+      {
+        "college": "El Camino College",
+        "control_number": "CCC000642647",
+        "subject": "FTEC",
+        "course_number": "134",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1251.00: Paramedic"
+      }
+    ],
+    "RADT M1089": [
+      {
+        "college": "Merritt College",
+        "control_number": "CCC000375281",
+        "subject": "RADSC",
+        "course_number": "009C",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1225.00: Radiologic Technology"
+      }
+    ],
+    "SONO M1019": [
+      {
+        "college": "Cosumnes River College",
+        "control_number": "CCC000561857",
+        "subject": "SONOG",
+        "course_number": "235",
+        "units": 9.0,
+        "credit_status": "Credit",
+        "top_code": "1227.00: Diagnostic Medical Sonography"
+      },
+      {
+        "college": "Merced College",
+        "control_number": "CCC000381431",
+        "subject": "SONO",
+        "course_number": "43B",
+        "units": 9.0,
+        "credit_status": "Credit",
+        "top_code": "1227.00: Diagnostic Medical Sonography"
       }
     ]
   },
