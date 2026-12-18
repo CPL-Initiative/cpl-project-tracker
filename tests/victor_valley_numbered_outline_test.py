@@ -70,22 +70,14 @@ other = {"code": "GEOG 101", "report": "https://rccd.curriqunet.com/x", "outcome
          "shape": "paragraph", "objectives": []}
 check("another host's row comes back as it was", read.host_numbered_outline(dict(other), TEXT) == other)
 check("a full read hands Victor Valley's page text over", read.needs_page_text(VVC))
-import subprocess  # noqa: E402
-base = subprocess.run(["git", "show", "origin/main:kb/_course_outcomes_read.py"], cwd=ROOT, capture_output=True, text=True)
-if base.returncode == 0:
-    tmp = os.path.join(ROOT, "kb", "_course_outcomes_read_base_tmp.py")
-    open(tmp, "w").write(base.stdout)
-    try:
-        bspec = importlib.util.spec_from_file_location("read_base", tmp)
-        old = importlib.util.module_from_spec(bspec)
-        bspec.loader.exec_module(old)
-        check("Victor Valley's parser fingerprint changes with the step",
-              read.parser_fingerprint(VVC) != old.parser_fingerprint(VVC))
-        same = [h for h in ("https://rccd.curriqunet.com/x", "https://sjcc.curriqunet.com/x", "https://clovis.curriqunet.com/x",
-                            "https://chabot.curriqunet.com/x") if read.parser_fingerprint(h) != old.parser_fingerprint(h)]
-        check("no other host's parser fingerprint moves", not same, same)
-    finally:
-        os.remove(tmp)
+# The fingerprint, measured against this file's own hosts and never against origin/main: a comparison with main passes
+# in the PR that adds the step and fails on main once it merges (main red, 2026-12-18T02:52Z, run 50212818979).
+base = read.parser_fingerprint("https://rccd.curriqunet.com/x")
+check("Victor Valley's parser fingerprint carries the step: it differs from a host without it",
+      read.parser_fingerprint(VVC) != base)
+same = [h for h in ("https://butte.curriqunet.com/x", "https://sbcc.curriqunet.com/x")
+        if read.parser_fingerprint(h) != base]
+check("a host without the step keeps the base fingerprint", not same, same)
 
 print("\nvictor_valley_numbered_outline_test.py: %d/%d checks passed" % (count[0] - len(fails), count[0]))
 sys.exit(1 if fails else 0)
