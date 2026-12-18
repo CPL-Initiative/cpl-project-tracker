@@ -7146,7 +7146,8 @@
    ],
    "pillar": "Collect",
    "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
-   "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n"
+   "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
+   "recheck_note": "S836n, 11:12Z firing, Dec 18, measured with EXPLAIN (ANALYZE, BUFFERS) between 11:25Z and 11:45Z. The database's time for one statement swings, so no single timing says which read runs long on its own: one loaded_at day window (kb/_commons_data_live.py, RECORD_DAY_QS; Nov 13, 622 rows; a sequential scan of all 20,027 rows, 4,850 buffers) took 3,877 ms and then 15 ms; the census's last offset page of program_requirement_records (20,095 buffers) took 1,875 ms and then 164 ms; of coci_college_programs (8,971 buffers) 918 ms and then 1,472 ms. The anon timeout is 3 seconds. The harvest gap census is a third reader of these tables and failed with HTTP 500 on Dec 17 (runs 50162094954, 49976712356): #5067 reads both lists by key (65 and about 300 buffers a page) and asks a failed page again; its trial run 50286721341 matched main's 07:30Z census in every field but written_at. Still owed: the day windows (36 counts, 8 at a time, each a full scan; an index on loaded_at or one request at a time with a retry) and the Programs List's own reads in program_requirements.js, not measured."
   },
   {
    "area": "exhibits",
