@@ -83,6 +83,10 @@ So the thresholds are a **sum**:
 
 - **WARN ≤ 110,000** — worst measured turn + full checkpoint + slack.
 - **EMERGENCY ≤ 50,000** — one checkpoint and nothing else.
+- **Both apply from the second pass (c1) on (Sam, 2026-12-18, S839).** A session rides through
+  its first compact (c0) and hands off before the second, which halves checkpoint PRs and still
+  avoids second-compact drift. At c0 the hook stays quiet at WARN and at EMERGENCY only says to
+  push what is in flight.
 
 A round multiple *looks* principled. Only a sum of measured costs actually is.
 

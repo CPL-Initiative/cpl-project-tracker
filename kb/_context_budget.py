@@ -185,6 +185,9 @@ def measure(path=None):
         "warn_below": warn_at,
         "emergency_below": emerg_at,
         "compactions_seen": len(boundaries),
+        # Sam, 2026-12-18 (S839): ride through ONE compact, hand off before the
+        # second. "c0" = before any compact, "c1" = after the first, and so on.
+        "pass": "c%d" % len(boundaries),
     }
 
 
@@ -197,7 +200,7 @@ BANNER = {
 def human(m):
     if m["status"] == UNKNOWN:
         return "context budget: unmeasurable (%s)" % m.get("reason", "?")
-    head = "context: {used:,} / {limit:,} ({pct}%) — {remaining:,} left, " \
+    head = "{pass} · context: {used:,} / {limit:,} ({pct}%) — {remaining:,} left, " \
            "{checkpoints_of_runway} checkpoint(s) of runway".format(**m)
     if m["status"] == OK:
         return head
@@ -234,6 +237,12 @@ Tell Sam you are doing this and why. Do not ask permission first; a compaction
 mid-question loses the answer."""
 
 
+C0_TEXT = """c0: FIRST PASS -- ride through this compact (Sam, 2026-12-18, S839).
+No checkpoint yet. Commit and push whatever is in flight so the compact cannot
+strand it, then keep working. The checkpoint and handoff come at the warning
+line of the NEXT pass (c1), before a second compact."""
+
+
 def state_path(session):
     """Announce-once state, keyed by session so a later session is not muted by
     an earlier one's warning."""
@@ -252,22 +261,33 @@ def run_hook(payload):
         if m["status"] not in (WARN, EMERGENCY):
             return 0
 
+        # First pass (no compact yet): ride through it. Warn is silent; the
+        # emergency line only says "push what is in flight". Keyed by pass so
+        # the c1 warning still speaks after a c0 announcement.
+        first_pass = m.get("compactions_seen", 0) == 0
+        if first_pass and m["status"] == WARN:
+            return 0
+        key = "c0-" + m["status"] if first_pass else m["status"]
+
         sp = state_path(payload.get("session_id"))
         try:
             prev = open(sp).read().strip()
         except OSError:
             prev = ""
         # Escalation speaks; a repeat, or a fall back to warn, stays quiet.
-        if prev == m["status"] or (prev == EMERGENCY and m["status"] == WARN):
+        if prev == key or (prev == EMERGENCY and m["status"] == WARN):
             return 0
         try:
             os.makedirs(os.path.dirname(sp), exist_ok=True)
             with open(sp, "w") as fh:
-                fh.write(m["status"])
+                fh.write(key)
         except OSError:
             pass  # unwritable state only costs us a repeat, never silence
 
-        body = EMERGENCY_TEXT if m["status"] == EMERGENCY else WARN_TEXT
+        if first_pass:
+            body = C0_TEXT
+        else:
+            body = EMERGENCY_TEXT if m["status"] == EMERGENCY else WARN_TEXT
         sys.stderr.write("%s\n\n%s\n" % (human(m), body))
         return 2
     except Exception:
