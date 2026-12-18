@@ -14,7 +14,7 @@
 //   C. ⭐ a body naming another workflow, ref or mode changes nothing;
 //   D. ⭐ a run queued, pending or waiting answers already and dispatches nothing; a run in progress does not block;
 //   E. ⭐ a dispatch under two minutes old answers 429 too_soon with the seconds left; an older one does not block;
-//   F. no token answers 503 not_configured; STORIES_DISPATCH_TOKEN wins over WORKPLAN_DISPATCH_TOKEN; a refused token
+//   F. no token answers 503 not_configured; STORIES_DISPATCH_TOKEN, then LIBRARY_DISPATCH_TOKEN, then WORKPLAN_DISPATCH_TOKEN; a refused token
 //      and an unread queue dispatch nothing; OPTIONS allows x-team-pass; GET is refused;
 //   G. the source: one workflow literal, one dispatch call, the body never read, no shared import, and the concurrency
 //      group stories-sync named by no other workflow (so group_queue's busy_behind check does not apply);
@@ -170,6 +170,15 @@ function oneDispatch(r) {
   {
     const r = await call({ env: { STORIES_DISPATCH_TOKEN: "st-token" } }, post(PHRASE));
     check("F STORIES_DISPATCH_TOKEN is used when set", r.dispatches.length === 1 && r.dispatches[0].headers.Authorization === "Bearer st-token" && r.gh.every((c) => c.headers.Authorization === "Bearer st-token"));
+  }
+  {
+    const r = await call({ unset: ["WORKPLAN_DISPATCH_TOKEN"], env: { LIBRARY_DISPATCH_TOKEN: "lib-token" } }, post(PHRASE));
+    check("F ⭐ LIBRARY_DISPATCH_TOKEN alone dispatches (S838: the Dec 15-18 presses all answered 503 without it)",
+      r.res.status === 200 && r.dispatches.length === 1 && r.gh.every((c) => c.headers.Authorization === "Bearer lib-token"), JSON.stringify(r.body));
+  }
+  {
+    const r = await call({ env: { LIBRARY_DISPATCH_TOKEN: "lib-token" } }, post(PHRASE));
+    check("F LIBRARY_DISPATCH_TOKEN wins over WORKPLAN_DISPATCH_TOKEN", r.dispatches.length === 1 && r.gh.every((c) => c.headers.Authorization === "Bearer lib-token"));
   }
   {
     const r = await call({ fail: { "status=queued": 403 } }, post(PHRASE));

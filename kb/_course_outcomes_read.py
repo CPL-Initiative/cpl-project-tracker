@@ -1088,10 +1088,26 @@ def file_trial_page(reader, out_dir: str, course: dict) -> list[str]:
         return []
     stem = page_stem(course)
     txt, html_gz = os.path.join(out_dir, stem + ".txt"), os.path.join(out_dir, stem + ".html.gz")
+    # A page still navigating (Victor Valley's ENGL 101 had no outline and moved on; run 50197345200) destroys the
+    # context the copy reads: wait for the load once and try again, and if it still fails, file no copy, say so and
+    # let the trial go on. The copy is for a person to read the parser against; the parsed row is already filed.
+    body = html = None
+    for attempt in (1, 2):
+        try:
+            body, html = reader.page.evaluate(FULL_BODY_JS) or "", reader.page.content()
+            break
+        except Exception as e:  # playwright's Error: "Execution context was destroyed", a closed page
+            if attempt == 2:
+                print("   skip the page copy for %s: %s" % (stem, str(e).splitlines()[0][:160]), flush=True)
+                return []
+            try:
+                reader.page.wait_for_load_state("load", timeout=15000)
+            except Exception:
+                pass
     with open(txt, "w") as f:
-        f.write(reader.page.evaluate(FULL_BODY_JS) or "")
+        f.write(body)
     with gzip.open(html_gz, "wt") as f:
-        f.write(reader.page.content())
+        f.write(html)
     return [txt, html_gz]
 
 
@@ -1544,7 +1560,13 @@ OBJ_END_PARTS = ("host_objectives_end",)
 # trial 48524033829 filed the lecture content, lab content and everything after as outcomes (IRON 100: 41 filed, 5
 # printed; PHOTO 009: 171 filed, 4 printed). Like the objectives cut, it runs on the parsed row, after read_one and in
 # reparse, never inside the base parse, and joins this host's fingerprint alone.
-SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I)}
+SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I),
+                   # Victor Valley's report 270 numbers its sections ("16. Student Learning Outcomes", "17. Course
+                   # Content"); the marker comes off the filed item, so "Course Content" ends the outcomes (trial
+                   # 50208672883: ENGL 101 57 filed, 4 printed; PHT 040 14 filed, 2 printed; S837).
+                   # An activity course prints "Course Lab/Activity Content" there instead (full read 50213577983:
+                   # APE 0160 filed its lab content, assignments and methods as outcomes, 1 of 806 rows).
+                   "victorvalley.curriqunet.com": re.compile(r"^course (?:lab/activity )?content:?$", re.I)}
 
 
 def host_outcomes_end(row: dict) -> dict:
@@ -1606,6 +1628,67 @@ def host_objectives_inline_head(row: dict, text: str) -> dict:
 OBJ_INLINE_HEAD_PARTS = ("host_objectives_inline_head",)
 
 
+# Victor Valley College's curriQunet report 270 (S837, trial 50208672883, 12 of 12 pages). Two things the base parse
+# and the cuts above do not do. (1) It numbers its objectives heading, "15. Instructional Objectives", which OBJ_TITLE
+# does not take, and prints "Requires Critical Thinking Yes" (or No) after each objective: the objectives filed on 0
+# of 12 pages. (2) Under "16. Student Learning Outcomes" it prints, after each course outcome, the college's six
+# institutional outcomes that outcome serves ("Communication: ...", "Computation: ..."): GEOG 101 filed 35 outcomes
+# for 5 printed. Those lines are the outcome's maps_to, as RCCD's nested list is, never outcomes of their own. Like the
+# cuts above, it runs on the parsed row with the page's text, after read_one and in reparse, never inside the base
+# parse, and joins this host's fingerprint alone. A row from any other host comes back as it was.
+NUMBERED_OUTLINE_HOSTS = {"victorvalley.curriqunet.com"}
+VVC_OBJ_HEAD = re.compile(r"^[ \t]*\d{1,2}\.[ \t]+(instructional objectives)[ \t]*:?[ \t]*$", re.I)
+VVC_OBJ_LABEL = re.compile(r"^requires critical thinking(?:[ \t]+(?:yes|no))?$", re.I)
+VVC_ILO = re.compile(r"^(communication|computation|creative, critical and analytical thinking|"
+                     r"social and personal responsibility|information competency|health and human flourishing):[ \t]+\S",
+                     re.I)
+
+
+def host_numbered_outline(row: dict, text: str) -> dict:
+    """The row with its host's numbered objectives section read (VVC_OBJ_HEAD, its field labels passed over) when it
+    files none, and each institutional-outcome line under an outcome moved to that outcome's maps_to, the shape and
+    fingerprint taken again. A row from any other host comes back as it was."""
+    if urllib.parse.urlparse(row.get("report") or "").netloc.lower() not in NUMBERED_OUTLINE_HOSTS:
+        return row
+    out = dict(row)
+    if not out.get("objectives"):
+        lines = (text or "").split("\n")
+        for i, line in enumerate(lines):
+            m = VVC_OBJ_HEAD.match(line)
+            if not m:
+                continue
+            items = []
+            for raw in lines[i + 1:i + 400]:
+                s = raw.strip()
+                if not s or VVC_OBJ_LABEL.match(s):
+                    continue
+                if _obj_ends(s):
+                    break
+                items.append(MARKER.sub("", s, count=1).strip())
+            items = [x for x in items if x]
+            if items:
+                out.update(objectives=items, objectives_heading=m.group(1).strip(), objectives_lead=None,
+                           objectives_fingerprint=fingerprint(items))
+            break
+    items = out.get("outcomes") or []
+    if any(VVC_ILO.match(x.strip()) for x in items):
+        own, maps = [], []
+        for x in items:
+            if VVC_ILO.match(x.strip()) and own:
+                maps[-1].append(x.strip())
+            elif not VVC_ILO.match(x.strip()):
+                own.append(x)
+                maps.append([])
+        out.update(outcomes=own, maps_to=maps if any(maps) else None,
+                   shape="list" if len(own) > 1 else ("paragraph" if own else "none"),
+                   fingerprint=fingerprint(own) if own else None)
+    return out
+
+
+NUMBERED_OUTLINE_PARTS = ("host_numbered_outline",)
+NUMBERED_OUTLINE_PATTERNS = ("VVC_OBJ_HEAD", "VVC_OBJ_LABEL", "VVC_ILO")
+
+
 def needs_page_text(report: str | None) -> bool:
     """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), or a
     host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
@@ -1613,7 +1696,8 @@ def needs_page_text(report: str | None) -> bool:
     after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text."""
     if not report or pdf_host(report):
         return False
-    return bool(outline_reader(report)) or urllib.parse.urlparse(report).netloc.lower() in OBJ_INLINE_HEAD_BY_HOST
+    netloc = urllib.parse.urlparse(report).netloc.lower()
+    return bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
 
 
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
@@ -2838,6 +2922,9 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in OBJ_INLINE_HEAD_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_INLINE_HEAD_PARTS]
         parts.append("OBJ_INLINE_HEAD=%r/%d" % (OBJ_INLINE_HEAD_BY_HOST[netloc].pattern, OBJ_INLINE_HEAD_BY_HOST[netloc].flags))
+    if netloc in NUMBERED_OUTLINE_HOSTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in NUMBERED_OUTLINE_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in NUMBERED_OUTLINE_PATTERNS]
     if netloc == CHAFFEY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in CHAFFEY_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in CHAFFEY_PATTERNS]
@@ -2981,8 +3068,8 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = outline_reader_parse(host_pdf_parse(host_outcomes_end(host_objectives_end(
-        host_objectives_inline_head(rows[-1], text))), text), text)
+    rows[-1] = outline_reader_parse(host_pdf_parse(host_numbered_outline(host_outcomes_end(host_objectives_end(
+        host_objectives_inline_head(rows[-1], text))), text), text), text)
     return text
 
 
@@ -3025,8 +3112,8 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = outline_reader_parse(host_outcomes_end(host_objectives_end(
-            host_objectives_inline_head(apply_sections(row, page_html), text))), text)
+        d["rows"][i] = outline_reader_parse(host_numbered_outline(host_outcomes_end(host_objectives_end(
+            host_objectives_inline_head(apply_sections(row, page_html), text))), text), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "

@@ -18201,7 +18201,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-10-04",
@@ -18332,8 +18332,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 785,
+   "count": 787,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 838,
+     "path": "docs/session_838_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 838 handoff (from SkyGannet, S837)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -18356,6 +18367,17 @@
       "session-836"
      ],
      "title": "Session 836 handoff (from SkyMerlin, S835, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "n": 835,
+     "path": "docs/session_835_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 835 handoff (from SkyDowitcher, S834) \u2014 EMERGENCY CHECKPOINT",
      "type": null,
      "updated": ""
     },
@@ -31036,5 +31058,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1721
+ "total": 1723
 }

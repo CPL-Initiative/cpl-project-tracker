@@ -2,22 +2,22 @@
  "_what": "The course outlines of record worth finding by hand, so kb/_mid_outcomes_compare.py can read the most-shared CTE M-IDs it cannot read today. Written by kb/_outline_hunt.py, read by the Commons SLOs and objectives view (commons_data.js). Sam's ask, 2026-11-23 (S711).",
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-17 18:18",
-  "compare": "kb/status/mid_outcomes_compare_2026-12-12.json.gz",
-  "compare_date": "2026-12-12",
+  "members": "unified_courses_members.js generated 2026-12-18 06:23",
+  "compare": "kb/status/mid_outcomes_compare_2026-12-18.json.gz",
+  "compare_date": "2026-12-18",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
   "listed": 50,
-  "mids": 49,
-  "candidate_mids": 90,
+  "mids": 50,
+  "candidate_mids": 72,
   "skipped": {
    "not an M-ID": 564,
-   "not CTE": 40322,
+   "not CTE": 40321,
    "not credit": 1325,
    "shell title": 14,
    "few districts": 5930,
-   "already comparable": 1069
+   "already comparable": 1087
   }
  },
  "courses": [
@@ -55,54 +55,6 @@
   },
   {
    "rank": 3,
-   "college": "Allan Hancock College",
-   "college_read": true,
-   "code": "WFT 307",
-   "course_title": "Introduction to Wildland Fire Behavior S-190",
-   "units": 0.5,
-   "mid": "FIRE M1020",
-   "mid_title": "Introduction to Wildland Fire Behavior S-190",
-   "discipline": "Fire Technology",
-   "districts": 11,
-   "members": 12,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 4,
-   "college": "Cabrillo College",
-   "college_read": true,
-   "code": "CEM 155",
-   "course_title": "Blueprint Reading",
-   "units": 3,
-   "mid": "CNST M1181",
-   "mid_title": "Blueprint Reading",
-   "discipline": "Construction Technology",
-   "districts": 18,
-   "members": 21,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 5,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "CNST 107",
-   "course_title": "Blueprint Reading",
-   "units": 3,
-   "mid": "CNST M1181",
-   "mid_title": "Blueprint Reading",
-   "discipline": "Construction Technology",
-   "districts": 18,
-   "members": 21,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 6,
    "college": "Chabot College",
    "college_read": true,
    "code": "GNST 1",
@@ -118,7 +70,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 7,
+   "rank": 4,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1507",
@@ -134,71 +86,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 8,
-   "college": "Gavilan College",
-   "college_read": true,
-   "code": "JFT 206",
-   "course_title": "Auto Extrication",
-   "units": 0.5,
-   "mid": "FIRE M1253",
-   "mid_title": "Auto Extrication",
-   "discipline": "Fire Technology",
-   "districts": 9,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 9,
-   "college": "Southwestern College",
-   "college_read": true,
-   "code": "ES/A 220",
-   "course_title": "Lifetime Fitness and Weight Management",
-   "units": 2,
-   "mid": "KINE M1962",
-   "mid_title": "Lifetime Fitness and Weight Management",
-   "discipline": "Kinesiology",
-   "districts": 9,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 10,
-   "college": "Cabrillo College",
-   "college_read": true,
-   "code": "FT 165",
-   "course_title": "Fire Investigation 1A",
-   "units": 2.5,
-   "mid": "FIRE M1036",
-   "mid_title": "Fire Investigation 1A",
-   "discipline": "Fire Technology",
-   "districts": 8,
-   "members": 8,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 11,
-   "college": "American River College",
-   "college_read": true,
-   "code": "FIRE 1675",
-   "course_title": "Fire Investigator 1B: Evidence and Documentation",
-   "units": 1.5,
-   "mid": "FIRE M1044",
-   "mid_title": "Fire Investigation 1B: Evidence and Documentation",
-   "discipline": "Fire Technology",
-   "districts": 8,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 12,
+   "rank": 5,
    "college": "Gavilan College",
    "college_read": true,
    "code": "COS 205",
@@ -214,7 +102,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 6,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 367",
@@ -230,7 +118,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 7,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 427",
@@ -246,7 +134,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 8,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "EMS 9060",
@@ -262,7 +150,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 9,
    "college": "San Bernardino Valley College",
    "college_read": true,
    "code": "WST 137",
@@ -278,23 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
-   "college": "Cabrillo College",
-   "college_read": true,
-   "code": "FT 166",
-   "course_title": "Fire Investigation 1B",
-   "units": 2.5,
-   "mid": "FIRE M1051",
-   "mid_title": "Fire Investigation 1B",
-   "discipline": "Fire Technology",
-   "districts": 7,
-   "members": 7,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 18,
+   "rank": 10,
    "college": "Las Positas College",
    "college_read": true,
    "code": "FST 165",
@@ -310,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 11,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1143",
@@ -326,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 12,
    "college": "El Camino College",
    "college_read": true,
    "code": "FTEC 113A",
@@ -342,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 13,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 125",
@@ -358,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 14,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "HEALTH 105",
@@ -374,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
+   "rank": 15,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "VOCE 7109",
@@ -390,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 24,
+   "rank": 16,
    "college": "Santa Barbara City College",
    "college_read": true,
    "code": "ECE 157E",
@@ -406,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 17,
    "college": "Grossmont College",
    "college_read": true,
    "code": "AOJ 249A",
@@ -422,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 18,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 357",
@@ -438,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 19,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 140",
@@ -454,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 20,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1562",
@@ -470,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 21,
    "college": "Cerro Coso Community College",
    "college_read": true,
    "code": "FFT C054",
@@ -486,7 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 30,
+   "rank": 22,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "NURS 416",
@@ -502,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 31,
+   "rank": 23,
    "college": "Grossmont College",
    "college_read": true,
    "code": "CSIS 111",
@@ -518,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 24,
    "college": "Foothill College",
    "college_read": true,
    "code": "C S 030A",
@@ -534,55 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
-   "college": "Fresno City College",
-   "college_read": true,
-   "code": "DS 40",
-   "course_title": "Introduction to R Programming for Data Science",
-   "units": 3,
-   "mid": "ITIS M1526",
-   "mid_title": "Programming R for Data Analysis and Machine Learning",
-   "discipline": "Computer Information Systems",
-   "districts": 6,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 34,
-   "college": "Laney College",
-   "college_read": true,
-   "code": "DANCFOLK 97",
-   "course_title": "Anatomy of Movement",
-   "units": 3,
-   "mid": "KINE M1151",
-   "mid_title": "Movement Anatomy",
-   "discipline": "Kinesiology",
-   "districts": 6,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 35,
-   "college": "Merritt College",
-   "college_read": true,
-   "code": "RLEST 13",
-   "course_title": "Real Estate Exchanges and Exchange Taxation",
-   "units": 3,
-   "mid": "REAL M1052",
-   "mid_title": "Real Estate Exchanges and Exchange Taxation",
-   "discipline": "Real Estate",
-   "districts": 6,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 36,
+   "rank": 25,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "AG 163",
@@ -598,7 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 37,
+   "rank": 26,
    "college": "Ventura College",
    "college_read": false,
    "code": "DM V40",
@@ -614,23 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 38,
-   "college": "College of Marin",
-   "college_read": true,
-   "code": "ACRT 177",
-   "course_title": "Maintenance and Detailing",
-   "units": 2,
-   "mid": "AUTO M1278",
-   "mid_title": "Automotive Reconditioning and Detailing",
-   "discipline": "Automotive Technology",
-   "districts": 5,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 39,
+   "rank": 27,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "RDIO 104",
@@ -646,23 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 40,
-   "college": "Folsom Lake College",
-   "college_read": true,
-   "code": "CISD 330",
-   "course_title": "Data Analytics with Tableau",
-   "units": 3,
-   "mid": "BSOT M1043",
-   "mid_title": "Data Analytics with Tableau",
-   "discipline": "Office Technologies",
-   "districts": 5,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 41,
+   "rank": 28,
    "college": "College of Marin",
    "college_read": true,
    "code": "BOS 114",
@@ -678,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 29,
    "college": "Cerritos College",
    "college_read": true,
    "code": "BCOT 81",
@@ -694,23 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
-   "college": "El Camino College",
-   "college_read": true,
-   "code": "BUS 165D",
-   "course_title": "Accounting Data Analytics",
-   "units": 2,
-   "mid": "BUSI M1008",
-   "mid_title": "Data Analytics for Accounting",
-   "discipline": "Business",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 44,
+   "rank": 30,
    "college": "Cuesta College",
    "college_read": true,
    "code": "PDS 175",
@@ -722,11 +498,11 @@
    "districts": 5,
    "members": 7,
    "districts_with_text": 1,
-   "class_now": "Not enough text",
+   "class_now": "Confirmed",
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
+   "rank": 31,
    "college": "Moorpark College",
    "college_read": false,
    "code": "CD M25",
@@ -742,7 +518,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 32,
    "college": "San Diego City College",
    "college_read": true,
    "code": "CHIL 153",
@@ -758,7 +534,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 33,
    "college": "El Camino College",
    "college_read": true,
    "code": "CDEV 103",
@@ -774,7 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
+   "rank": 34,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "CNST 130B",
@@ -790,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 49,
+   "rank": 35,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -806,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
+   "rank": 36,
    "college": "Golden West College",
    "college_read": true,
    "code": "CJ G080",
@@ -817,6 +593,230 @@
    "discipline": "Administration of Justice",
    "districts": 5,
    "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 37,
+   "college": "Gavilan College",
+   "college_read": true,
+   "code": "JLE 155S",
+   "course_title": "Officer Safety/Field Tactics",
+   "units": 0.5,
+   "mid": "CRIM M1232",
+   "mid_title": "Officer Safety/Field Tactics",
+   "discipline": "Administration of Justice",
+   "districts": 5,
+   "members": 6,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 38,
+   "college": "Gavilan College",
+   "college_read": true,
+   "code": "JLE 208",
+   "course_title": "Interview and Interrogation",
+   "units": 0.5,
+   "mid": "CRIM M1264",
+   "mid_title": "Interview and Interrogation",
+   "discipline": "Administration of Justice",
+   "districts": 5,
+   "members": 6,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 39,
+   "college": "Cerritos College",
+   "college_read": true,
+   "code": "DA 86",
+   "course_title": "Clinical Experience in A Specialty Practice",
+   "units": 0.5,
+   "mid": "DENT M1044",
+   "mid_title": "Clinical Experience in A Specialty Practice",
+   "discipline": "Dental Technology",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 40,
+   "college": "Chabot College",
+   "college_read": true,
+   "code": "DHYG 40",
+   "course_title": "Introduction to Dental Hygiene",
+   "units": 0,
+   "mid": "DENT M1066",
+   "mid_title": "Introduction to Dental Hygiene",
+   "discipline": "Dental Technology",
+   "districts": 5,
+   "members": 6,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 41,
+   "college": "El Camino College",
+   "college_read": true,
+   "code": "ETEC 18",
+   "course_title": "Engineering Design and Development",
+   "units": 3,
+   "mid": "ENGR M1033",
+   "mid_title": "Engineering Design and Development",
+   "discipline": "Engineering",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 42,
+   "college": "City College of San Francisco",
+   "college_read": true,
+   "code": "F SC 34A",
+   "course_title": "Fire Investigation 1A: Basic Fire Investigation",
+   "units": 2,
+   "mid": "FIRE M1027",
+   "mid_title": "Fire Investigation 1A: Basic Fire Investigation",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 6,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 43,
+   "college": "Gavilan College",
+   "college_read": true,
+   "code": "JFT 7B",
+   "course_title": "Fire Apparatus Driver, Operator 1B",
+   "units": 1,
+   "mid": "FIRE M1041",
+   "mid_title": "Fire Apparatus Driver/Operator 1B",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 6,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 44,
+   "college": "Crafton Hills College",
+   "college_read": true,
+   "code": "FIRET 31",
+   "course_title": "Training Instructor 1B",
+   "units": 2.5,
+   "mid": "FIRE M1053",
+   "mid_title": "Training Instructor 1B",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 45,
+   "college": "Allan Hancock College",
+   "college_read": true,
+   "code": "FT 332",
+   "course_title": "Fire Command 1C",
+   "units": 2,
+   "mid": "FIRE M1054",
+   "mid_title": "Fire Command 1C",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 46,
+   "college": "American River College",
+   "college_read": true,
+   "code": "FIRE 1150",
+   "course_title": "Executive Chief Fire Officer: Human Resource Management",
+   "units": 1,
+   "mid": "FIRE M1193",
+   "mid_title": "Executive Chief Fire Officer 4A: Human Resource Management for Executive Chief Fire Officers",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 47,
+   "college": "American River College",
+   "college_read": true,
+   "code": "FIRE 1152",
+   "course_title": "Executive Chief Fire Officer: Administration",
+   "units": 1.3,
+   "mid": "FIRE M1196",
+   "mid_title": "Executive Chief Fire Officer 4C: Administration for Executive Chief Fire Officers",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 12,
+   "districts_with_text": 1,
+   "class_now": "Split",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 48,
+   "college": "American River College",
+   "college_read": true,
+   "code": "FIRE 1153",
+   "course_title": "Executive Chief Fire Officer: Emergency Services Delivery",
+   "units": 2,
+   "mid": "FIRE M1197",
+   "mid_title": "Executive Chief Fire Officer 4D: Emergency Services Delivery for Executive Chief Fire Officers",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 12,
+   "districts_with_text": 1,
+   "class_now": "Confirmed",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 49,
+   "college": "American River College",
+   "college_read": true,
+   "code": "FIRE 1602",
+   "course_title": "Hazardous Materials Incident Commander",
+   "units": 0.5,
+   "mid": "FIRE M1285",
+   "mid_title": "Hazardous Materials Incident Commander",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "Crafton Hills College",
+   "college_read": true,
+   "code": "FIRET 205",
+   "course_title": "Ethical Leadership in Organizations",
+   "units": 3,
+   "mid": "FIRE M1317",
+   "mid_title": "Ethical Leadership in Organizations",
+   "discipline": "Fire Technology",
+   "districts": 5,
+   "members": 6,
    "districts_with_text": 1,
    "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"

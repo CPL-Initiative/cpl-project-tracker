@@ -56,7 +56,24 @@ with tempfile.TemporaryDirectory() as root:
     check("a record folder selects the test that globs it", r["py"] == ["tests/d_globs_outcomes_test.py"] and r["data_only"], r)
     r = sel(["tests/e_unrelated.test.js"])
     check("a changed test file is itself selected", r["js"] == ["tests/e_unrelated.test.js"], r)
-    # COBIx on #4043 (finding 3): every workflow, the merge and carry scripts and a migration's SQL run the full set.
+    # S836n (2026-12-18): #5049 added a test file no pull-request step named; its fast set passed and main went red.
+    r = sel(["tests/new_unlisted_test.py"])
+    check("with no census in the tree, a changed test file selects only what exists", r["py"] == [] and r["js"] == [], r)
+    open(os.path.join(root, "tests/every_test_runs_test.py"), "w").write("the census")
+    open(os.path.join(root, "tests/new_unlisted_test.py"), "w").write("a new test")
+    r = sel(["tests/new_unlisted_test.py"])
+    check("a test file added under tests/ also runs the census of test files",
+          r["py"] == ["tests/every_test_runs_test.py", "tests/new_unlisted_test.py"], r)
+    r = sel(["tests/gone_test.py"])
+    check("a test file deleted under tests/ runs the census too (its UNRUN line would go stale)",
+          r["py"] == ["tests/every_test_runs_test.py"], r)
+    r = sel(["tests/_helper.py"])
+    check("a helper changed under tests/ runs the census", "tests/every_test_runs_test.py" in r["py"], r)
+    r = sel(["tests/fixtures/x.json", "commons_front.js"])
+    check("a fixture in a subfolder, or a file outside tests/, does not add the census",
+          "tests/every_test_runs_test.py" not in r["py"], r)
+    os.remove(os.path.join(root, "tests/every_test_runs_test.py"))
+    os.remove(os.path.join(root, "tests/new_unlisted_test.py"))
     check("a workflow, the merge or carry script, or a migration's SQL runs full",
           all(S.mode([p]) == "full" for p in (".github/workflows/supabase-migrate.yml", ".github/pages_allowlist.txt",
                                                 "scripts/pr_change_same.py", "scripts/cobix_merge.py",

@@ -3542,40 +3542,59 @@
    "district": "State Center Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Clovis Community College: currIQunet behind a sign-in; outcomes page behind an AWS 403",
-   "source_url_or_location": "https://clovis.curriqunet.com/ redirects to a sign-in; https://www.cloviscollege.edu/faculty-and-staff/outcomes-assessment.html answered 403",
-   "method": "sign_in",
-   "reader_path": [],
-   "load_flag": null,
-   "confidence": null,
-   "last_run_date": null,
+   "source_system": "currIQunet public Course Outline report, report 362 (DynamicReports/AllFieldsReportByEntity); the host answers with no sign-in (index run 48544664327, 2026-12-10)",
+   "source_url_or_location": "https://clovis.curriqunet.com/ ; read files kb/course_outcomes/clovis/read_<run>_p*.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
+   "load_flag": "none on rows (live read 2026-12-18: flags and confidence are null on all 856 rows; the loader stamps source_kind=course_outline, source_system=curriqunet)",
+   "confidence": {
+    "score": null,
+    "basis": "the rows carry no per-row confidence (live read 2026-12-18)"
+   },
+   "last_run_date": "2026-12-17",
    "blockers": [
-    "www.cloviscollege.edu: HTTP 403 on robots.txt and the page (#4446 skip list)",
-    "curriQunet redirects to a sign-in"
+    "38 Active-program courses still without SLOs (kb/status/commons_data.json cor_needed, live count 2026-12-18T07:26Z)."
    ],
-   "robots_status": "unknown",
-   "robots_basis": "403 on robots.txt: no rule readable",
+   "robots_status": "allowed",
+   "robots_basis": "inferred: the census Reader asks robots.txt first and refuses a disallowed path; the read completed",
    "fields_given": [
-    "not recorded for this route: no read file or note lists what the route gives (nothing has been read from it yet)"
+    "course code",
+    "title as printed",
+    "course SLOs as printed (heading and lead-in kept)",
+    "course objectives (where the report prints them)",
+    "report URL and text fingerprints"
    ],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 437,
-   "collected": 0,
+   "collected": 399,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "git -C /workspace/lay/repo fetch --force origin; new branch claude/slo-clovis_community off main; read kb/course_outcomes/queue.json (verdict for clovis_community) and kb/reference/blocked_hosts.json (once #4446 lands).",
+    "If no kb/course_outline_index/index_*.json names clovis_community for https://clovis.curriqunet.com/, write kb/course_outline_index/.run (discover, then index) so the course-code to outline-report map exists.",
+    "Write kb/course_outcomes/.run: index=<newest index file for the host> slugs=clovis_community parts=ceil(wanted/400); push. course-outcomes-read.yml reads each outline with the polite Reader (robots first, delay between loads) and files kb/course_outcomes/clovis/read_<run>_p<i>of<n>.json.",
+    "Write kb/course_outcomes/.load (host=clovis, a run= line, plus kind=all) on a claude/slo-clovis_community branch; dry run first (--dry), then the load; the receipt lands at kb/receipts/course_outcomes_clovis_<run>.json (insert-only; its rollback delete is in the receipt).",
+    "Check the receipt live_select and the Active-program gap in kb/status/commons_data.json after the next 9:47 AM PT census."
    ],
    "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
+    "No schedule: a read starts only when a session pushes kb/course_outcomes/.run on a claude/slo-* branch. Move the nightly pick (scripts/next_slo_colleges.py --next) into a scheduled workflow that opens read and load PRs for the largest gap.",
+    "Re-read only courses whose outline fingerprint changed; a currIQunet data API would replace report scraping (none connected: commons_data apis)."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "/workspace/commons-bots/courses/no-system-trial.md",
-    "collect_hunts.json row outline_source|Clovis Community College (the census found no course outline system; found 2026-12-06; frees 456 courses; recheck 2026-12-13)"
+    "kb/course_outcomes/clovis (2 read files; read_49963280626_p1of2.json, read_49963280626_p2of2.json)",
+    "kb/receipts/course_outcomes_clovis_49970104380.json (inserted 856, kind all; live SELECT 2026-12-17T04:20Z)",
+    "live read 2026-12-18 (S836n): 428 SLO rows and 428 objective rows, read run 49963280626",
+    "kb/status/commons_data.json cor_needed: slo 399, obj 399 of 437 courses"
    ],
-   "notes": null
+   "notes": "Updated by S836n on 2026-12-18 from the load receipt and a live read. Before: method sign_in, path_state none_found, collected 0 (the Dec 9 draft recorded the host as behind a sign-in; #4972 loaded it on 2026-12-17)."
   },
   {
    "college": "Clovis Community College",
@@ -3584,40 +3603,55 @@
    "district": "State Center Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "Clovis Community College: currIQunet behind a sign-in; outcomes page behind an AWS 403",
-   "source_url_or_location": "https://clovis.curriqunet.com/ redirects to a sign-in; https://www.cloviscollege.edu/faculty-and-staff/outcomes-assessment.html answered 403",
-   "method": "sign_in",
-   "reader_path": [],
-   "load_flag": null,
-   "confidence": null,
-   "last_run_date": null,
+   "source_system": "currIQunet public Course Outline report, report 362 (DynamicReports/AllFieldsReportByEntity); the host answers with no sign-in (index run 48544664327, 2026-12-10)",
+   "source_url_or_location": "https://clovis.curriqunet.com/ ; read files kb/course_outcomes/clovis/read_<run>_p*.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
+   "load_flag": "none on rows (live read 2026-12-18: flags and confidence are null on all 856 rows; the loader stamps source_kind=course_outline, source_system=curriqunet)",
+   "confidence": {
+    "score": null,
+    "basis": "the rows carry no per-row confidence (live read 2026-12-18)"
+   },
+   "last_run_date": "2026-12-17",
    "blockers": [
-    "www.cloviscollege.edu: HTTP 403 on robots.txt and the page (#4446 skip list)",
-    "curriQunet redirects to a sign-in"
+    "38 Active-program courses still without SLOs (kb/status/commons_data.json cor_needed, live count 2026-12-18T07:26Z)."
    ],
-   "robots_status": "unknown",
-   "robots_basis": "403 on robots.txt: no rule readable",
+   "robots_status": "allowed",
+   "robots_basis": "inferred: the census Reader asks robots.txt first and refuses a disallowed path; the read completed",
    "fields_given": [
-    "course objectives (where printed)"
+    "course objectives, printed under 'Objectives: In the process of completing this course, students will:' (#4913)"
    ],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 437,
-   "collected": 0,
+   "collected": 399,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "git -C /workspace/lay/repo fetch --force origin; new branch claude/slo-clovis_community off main; read kb/course_outcomes/queue.json (verdict for clovis_community) and kb/reference/blocked_hosts.json (once #4446 lands).",
+    "If no kb/course_outline_index/index_*.json names clovis_community for https://clovis.curriqunet.com/, write kb/course_outline_index/.run (discover, then index) so the course-code to outline-report map exists.",
+    "Write kb/course_outcomes/.run: index=<newest index file for the host> slugs=clovis_community parts=ceil(wanted/400); push. course-outcomes-read.yml reads each outline with the polite Reader (robots first, delay between loads) and files kb/course_outcomes/clovis/read_<run>_p<i>of<n>.json.",
+    "Write kb/course_outcomes/.load (host=clovis, a run= line, plus kind=all) on a claude/slo-clovis_community branch; dry run first (--dry), then the load; the receipt lands at kb/receipts/course_outcomes_clovis_<run>.json (insert-only; its rollback delete is in the receipt).",
+    "Check the receipt live_select and the Active-program gap in kb/status/commons_data.json after the next 9:47 AM PT census."
    ],
    "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
+    "No schedule: a read starts only when a session pushes kb/course_outcomes/.run on a claude/slo-* branch. Move the nightly pick (scripts/next_slo_colleges.py --next) into a scheduled workflow that opens read and load PRs for the largest gap.",
+    "Re-read only courses whose outline fingerprint changed; a currIQunet data API would replace report scraping (none connected: commons_data apis)."
    ],
    "evidence": [
-    "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "/workspace/commons-bots/courses/no-system-trial.md",
-    "collect_hunts.json row outline_source|Clovis Community College (the census found no course outline system; found 2026-12-06; frees 456 courses; recheck 2026-12-13)"
+    "kb/course_outcomes/clovis (2 read files; read_49963280626_p1of2.json, read_49963280626_p2of2.json)",
+    "kb/receipts/course_outcomes_clovis_49970104380.json (inserted 856, kind all; live SELECT 2026-12-17T04:20Z)",
+    "live read 2026-12-18 (S836n): 428 SLO rows and 428 objective rows, read run 49963280626",
+    "kb/status/commons_data.json cor_needed: slo 399, obj 399 of 437 courses"
    ],
-   "notes": null
+   "notes": "Updated by S836n on 2026-12-18 from the load receipt and a live read. Before: method sign_in, path_state none_found, collected 0 (the Dec 9 draft recorded the host as behind a sign-in; #4972 loaded it on 2026-12-17)."
   },
   {
    "college": "Coalinga College",

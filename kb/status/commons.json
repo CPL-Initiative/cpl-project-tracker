@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-18T00:02:04Z",
+ "written_at": "2026-12-18T14:29:59Z",
  "rows": [
   {
    "key": "requirements",
@@ -143,7 +143,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-17T18:16:38Z",
+    "at": "2026-12-18T06:20:56Z",
     "every_hours": 24
    },
    "facts": {
@@ -160,7 +160,7 @@
     "records": 3615,
     "records_stamped": 2795,
     "saved_at": "2026-12-16T03:16:30Z",
-    "fold_at": "2026-12-17T18:16:38Z",
+    "fold_at": "2026-12-18T06:20:56Z",
     "map_titles": 5903,
     "unclassified": 6,
     "left_map": 0,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-17T19:45:58+00:00",
+    "at": "2026-12-18T06:46:11+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1666,7 +1666,7 @@
        "ruled_by": "Sam",
        "ruled_on": "2026-12-16",
        "filing_owed_by": "COBI",
-       "recheck_on": "2026-12-18",
+       "recheck_on": "2026-12-19",
        "settled": null,
        "cards": 695,
        "to_confirm": 174,
@@ -1679,7 +1679,7 @@
        "ruled_by": "Sam",
        "ruled_on": "2026-12-16",
        "filing_owed_by": "COBI",
-       "recheck_on": "2026-12-18",
+       "recheck_on": "2026-12-19",
        "settled": null,
        "cards": 634,
        "to_confirm": 539,
@@ -1692,7 +1692,7 @@
        "ruled_by": "Sam",
        "ruled_on": "2026-12-15",
        "filing_owed_by": "COBI",
-       "recheck_on": "2026-12-18",
+       "recheck_on": "2026-12-19",
        "settled": null,
        "cards": 21,
        "to_confirm": 18,
@@ -1784,7 +1784,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-17T18:28:46Z",
+    "at": "2026-12-18T06:33:04Z",
     "every_hours": null
    },
    "facts": {
@@ -1834,7 +1834,7 @@
     "named_by_range": 88,
     "named_noncredit": 7,
     "units_differ": 113,
-    "named_official": 297
+    "named_official": 298
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -1910,7 +1910,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-17T18:16:32Z",
+    "at": "2026-12-18T06:20:52Z",
     "every_hours": 24
    },
    "facts": {
@@ -1923,7 +1923,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-17",
+    "scanned_at": "2026-12-18",
     "procedures_on": 6
    },
    "sources": [
@@ -1946,7 +1946,7 @@
    ],
    "pair": [
     {
-     "n": 7494,
+     "n": 7498,
      "of": null,
      "words": "credentials from 1,502 issuers",
      "open": "#exhibits"
@@ -1956,7 +1956,7 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7494,
+    "credentials": 7498,
     "issuers": 1502,
     "in_map": 220,
     "articulated": 171,
@@ -1964,12 +1964,12 @@
     "in_map_with_issuer_skills": 36,
     "tech_giant": 570,
     "with_ctid": 51,
-    "with_issuer": 7494,
-    "with_cip": 4951,
+    "with_issuer": 7498,
+    "with_cip": 4955,
     "with_soc": 20,
     "in_map_with_ctid": 22,
     "exhibit_not_articulated": 49,
-    "not_in_map": 7274
+    "not_in_map": 7278
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -1992,9 +1992,9 @@
    ],
    "pair": [
     {
-     "n": 130188,
+     "n": 132541,
      "of": null,
-     "words": "outcomes read from 72,529 courses at 87 colleges",
+     "words": "outcomes read from 73,335 courses at 88 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2002,8 +2002,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 130188,
-    "courses": 72529,
+    "outcomes": 132541,
+    "courses": 73335,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2090,14 +2090,15 @@
      "sierra",
      "solano_community",
      "southwestern",
+     "victor_valley",
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 165
+    "reads": 167
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-17T03:30:09Z",
+    "at": "2026-12-18T04:10:52Z",
     "every_hours": null
    },
    "sources": [
@@ -2611,7 +2612,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-17T18:19:20+00:00",
+  "at": "2026-12-18T06:23:58+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_48544664327.json
-slugs=clovis_community
+index=kb/course_outline_index/index_49990609488.json
+slugs=victor_valley
 parts=2
-run=2026-12-17T03:00Z S826 Clovis Community College full reread after #4976 (the full read now hands the page text to the objectives step; read 49955150703 filed objectives on 2 of 428 and left the branch unloaded): report 362 for the 428 courses in two parts, loaded with both kinds after the standing test and a dry run
+run=2026-12-18T03:00Z S837 Victor Valley College full read after trial 50212866044 (12 of 12 pages parsed, every count matching the page by hand: outcomes, institution-wide outcomes as maps_to, objectives): report 270 for the 806 courses with an outline in two parts, loaded with both kinds after the standing test and a dry run

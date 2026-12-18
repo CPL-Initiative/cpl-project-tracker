@@ -38,8 +38,8 @@
    "name": "Privacy",
    "page": "privacy.html",
    "audience": "public",
-   "last": "2026-11-10",
-   "outcome": "S626: AA and WCAG 2.2 pass at nine widths, light and dark (npm run a11y, axe 4.10.2); no dataset to wire; tokens only, raw hex only in the :root token blocks; no glyph, plain links. Nothing to fix."
+   "last": "2026-12-18",
+   "outcome": "S836n, 2026-12-18: npm run a11y passes on privacy and privacy-dark (1 route, 9 widths each; axe-core 4.10.2, WCAG 2.2 AA tags); no finding, nothing changed. Wiring: the page reads 0 datasets."
   },
   {
    "id": "funding-model",

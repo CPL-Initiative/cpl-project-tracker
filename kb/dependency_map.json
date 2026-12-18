@@ -4,9 +4,9 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1769,
+  "file_datasets": 1771,
   "external_services": 215,
-  "consumers": 860,
+  "consumers": 861,
   "workflows": 88,
   "data_js_files": 73,
   "tabs": 42
@@ -471,7 +471,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 120
+     "line": 137
     },
     {
      "id": "module:scripts/commons_data_values_check.js",
@@ -1882,7 +1882,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 24,
+     "line": 25,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -2008,7 +2008,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1005,
+     "line": 1140,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -2044,7 +2044,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 28,
+     "line": 29,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -2955,7 +2955,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 27,
+     "line": 28,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -17779,7 +17779,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1129
+     "line": 1145
     }
    ],
    "served": false,
@@ -17792,7 +17792,20 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1142
+     "line": 1158
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/course_outcomes/elumen_deanza/code_rekey_plan_s781n.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_mid_outcomes_compare.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 263
     }
    ],
    "served": false,
@@ -17805,7 +17818,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1139
+     "line": 1155
     }
    ],
    "served": false,
@@ -17829,7 +17842,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1132
+     "line": 1148
     }
    ],
    "served": false,
@@ -17881,7 +17894,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1137
+     "line": 1153
     }
    ],
    "served": false,
@@ -17914,7 +17927,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1130
+     "line": 1146
     }
    ],
    "served": false,
@@ -17927,7 +17940,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1131
+     "line": 1147
     }
    ],
    "served": false,
@@ -17964,7 +17977,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3068
+     "line": 3155
     }
    ],
    "served": false,
@@ -20876,7 +20889,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 414
+     "line": 451
     },
     {
      "id": "script:kb/_sweep_exhibit_titles.py",
@@ -26414,7 +26427,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 492
+     "line": 529
     },
     {
      "id": "script:kb/_mid_readiness.py",
@@ -27505,7 +27518,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 94
+     "line": 98
     },
     {
      "id": "script:kb/_harvest_no_closed_list_diagnosis.py",
@@ -27559,7 +27572,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 95
+     "line": 99
     }
    ],
    "producers": [
@@ -30048,7 +30061,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 605
+     "line": 628
     }
    ],
    "served": true,
@@ -30213,6 +30226,36 @@
     "workflow:daily-dashboard.yml"
    ]
   },
+  "file:library/adopt/credential_skills.json": {
+   "consumers": [
+    {
+     "id": "module:library/adopt/adopt.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 22,
+     "pages": [
+      "library/adopt/index.html"
+     ]
+    },
+    {
+     "id": "script:kb/_build_credential_skills_panel.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 15
+    },
+    {
+     "id": "script:kb/_build_credential_skills_panel.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 15
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:library/adopt/index.html": {
    "consumers": [],
    "producers": [
@@ -30374,7 +30417,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 604
+     "line": 627
     },
     {
      "id": "page:library/index.html",
@@ -30733,7 +30776,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 296
+     "line": 300
     },
     {
      "id": "script:kb/_program_requirements_college.py",
@@ -33518,7 +33561,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 606
+     "line": 629
     },
     {
      "id": "page:library/adult-ed-cpl-starting-points/index.html",
@@ -42469,7 +42512,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 439
+     "line": 476
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -42860,7 +42903,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 403
+     "line": 440
     },
     {
      "id": "script:kb/_reclustering_s649.py",
@@ -42951,7 +42994,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 385
+     "line": 422
     },
     {
      "id": "script:kb/_row_audit.py",
@@ -43199,7 +43242,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 384
+     "line": 421
     },
     {
      "id": "script:kb/_pile_mint_dryrun.py",
@@ -44166,7 +44209,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 35,
+     "line": 36,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -44181,7 +44224,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 34,
+     "line": 35,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -44208,7 +44251,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 40,
+     "line": 41,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -44238,7 +44281,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 41,
+     "line": 42,
      "pages": [
       "library/adopt/index.html"
      ]
@@ -55392,7 +55435,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 301
+     "line": 336
     }
    ],
    "main_committers": []

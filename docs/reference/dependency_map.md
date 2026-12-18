@@ -1242,6 +1242,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/course_outcomes/*/read_*.json` | scripts: `kb/_build_commons_status.py` | — |
 | `kb/course_outcomes/ccsf_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/citrus_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
+| `kb/course_outcomes/elumen_deanza/code_rekey_plan_s781n.json` | scripts: `kb/_mid_outcomes_compare.py` | — |
 | `kb/course_outcomes/gavilan_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/grok_*` | none found | committed by: `cor-wave-intake.yml` |
 | `kb/course_outcomes/irvine_valley_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
@@ -1731,6 +1732,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `library/adopt/adopt_align.json` | scripts: `kb/_build_adopt_align.py` | committed by: `daily-dashboard.yml` |
 | `library/adopt/adopt_data.json` | tabs: `cpl-pathways`, `exhibits` · pages: `CPL_Dashboard.html`, `library/adopt/index.html` · scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py`, `kb/_build_cpl_ai_join.py`, `kb/_build_program_certs.py`, `kb/_build_roep_display.py` | committed by: `daily-dashboard.yml` |
 | `library/adopt/adopt_more.json` | scripts: `kb/_build_adopt_align.py`, `kb/_build_adopt_page.py` | committed by: `daily-dashboard.yml` |
+| `library/adopt/credential_skills.json` | pages: `library/adopt/index.html` · scripts: `kb/_build_credential_skills_panel.py` | scripts: `kb/_build_credential_skills_panel.py` |
 | `library/adopt/index.html` | none found | committed by: `first-light-apply.yml` |
 | `library/adult-ed-cpl-starting-points/caep_core.json` | scripts: `kb/_build_adult_ed_noncredit_exam.py` | scripts: `kb/_build_adult_ed_noncredit_exam.py` |
 | `library/cpl-innovation-showcase` | none found | committed by: `stories-sync.yml` |
@@ -2791,5 +2793,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1769 file
-datasets · 215 external services · 860 consumers · 88 workflows · 42 tabs.
+Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1771 file
+datasets · 215 external services · 861 consumers · 88 workflows · 42 tabs.

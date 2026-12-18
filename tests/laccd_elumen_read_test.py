@@ -489,6 +489,34 @@ def _():
     assert any(s.get("course_code") == "ART B1" for s in skipped), skipped
 
 
+@check("road 2 leaves out an objective that only points at an SLO, flags the row, and takes the printed order")
+def _():
+    # Merced ACTG-04A as the guest view stores it (trial of 2026-12-18): pointers among the entries, seq out of order.
+    names = ["C. SLO C", "A. SLO A", "A1. Examine the purpose of GAAP.", "B7. Distinguish capital expenditures.",
+             "A4. Distinguish cash-basis accounting.", "B. SLO B", "A10. Identify ethical implications.",
+             "A2. Evaluate the framework."]
+    course = {"courseObjectiveList": [{"name": n, "seq": i} for i, n in enumerate(names)]}
+    dropped = []
+    got = R.guest_objectives(course, dropped)
+    assert dropped == ["C. SLO C", "A. SLO A", "B. SLO B"], dropped
+    assert [g.split(".")[0] for g in got] == ["A1", "A2", "A4", "A10", "B7"], got
+    # A heading that says something stays, ahead of its own items (Merced ACTG-51).
+    kept = R.guest_objectives({"courseObjectiveList": [{"name": "A1. Basic financial statements.", "seq": 0},
+                                                       {"name": "A. Construct basic statements.", "seq": 1}]})
+    assert kept == ["A. Construct basic statements.", "A1. Basic financial statements."], kept
+    # One unlabeled entry and the list keeps eLumen's order; an SLO named in a sentence is no pointer.
+    mixed = [{"name": "B. Use a ledger.", "seq": 0}, {"name": "Name organelles.", "seq": 1},
+             {"name": "A. Assess SLO A against the rubric.", "seq": 2}]
+    assert R.guest_objectives({"courseObjectiveList": mixed}) == [m["name"] for m in mixed]
+    fake, rd, courses, meta = guest_walk()
+    bio = dict([c for c, _ in courses if c.get("code") == "BIOL B3A"][0])
+    bio["courseObjectiveList"] = list(bio["courseObjectiveList"]) + [{"name": "A. SLO A", "seq": 99}]
+    row = R.guest_rows([(bio, "u")], "bakersfield", G_COLLEGE, G_ACTIVE, G_COCI)[0]
+    assert R.SLO_POINTER_FLAG in row["flags"] and "A. SLO A" not in row["objectives"], row
+    plain = [r for r in R.guest_rows(courses, "bakersfield", G_COLLEGE, G_ACTIVE, G_COCI) if r["code"] == "BIOL B3A"][0]
+    assert R.SLO_POINTER_FLAG not in plain["flags"], plain["flags"]
+
+
 @check("road 2 calls only the public view's own paths at api-prod, and every guest tenant has program records")
 def _():
     rd = R.GuestReader(1000, opener=lambda *a, **k: (200, b"{}"), sleep=lambda s: None)

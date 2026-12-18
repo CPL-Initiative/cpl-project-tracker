@@ -112,6 +112,33 @@ with tempfile.TemporaryDirectory() as tmp:
     check("3 another host's trial still files the page's text and HTML", len(wrote) == 2
           and all(os.path.exists(p) for p in wrote))
 
+# 3b. A page still navigating when the copy is read (Victor Valley ENGL 101, run 50197345200) files no copy and lets the
+# trial go on; a page that settles on the retry is filed.
+class _Moving:
+    def __init__(self, fails):
+        self.fails = fails
+        self.page = self
+
+    def evaluate(self, js):
+        if self.fails > 0:
+            self.fails -= 1
+            raise RuntimeError("Page.evaluate: Execution context was destroyed, most likely because of a navigation")
+        return TEXT
+
+    def content(self):
+        return "<html><body>%s</body></html>" % TEXT
+
+    def wait_for_load_state(self, *a, **k):
+        return None
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    vv = {**COURSE, "report": "https://vvc.curriqunet.com/outline/1"}
+    check("3b a page that keeps navigating files no copy and raises nothing", read.file_trial_page(_Moving(5), tmp, vv) == []
+          and os.listdir(tmp) == [])
+    again = read.file_trial_page(_Moving(1), tmp, vv)
+    check("3b a page that settles on the retry is filed", len(again) == 2 and all(os.path.exists(p) for p in again))
+
 # 4. The workflow's guard: page files in a CCSF read folder are removed, another host's kept.
 with tempfile.TemporaryDirectory() as tmp:
     ccsf, rccd = os.path.join(tmp, "trial_9"), os.path.join(tmp, "trial_8")

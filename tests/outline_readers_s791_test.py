@@ -267,9 +267,12 @@ for slug, idx in (("cuyamaca", index), ("sierra", si_index), ("college_of_san_ma
     check("%s: the index's codes are spelled as the loaded records spell them (%d shared)" % (slug, len(hit)),
           len(hit) >= 5, hit[:5])
 check("the three hosts are Step 2c hosts filed under their own folders, and --pdf-list takes them",
-      {h: v["folder"] for h, v in IDX.LINK_LIST_HOSTS.items()} == {"www.cuyamaca.edu": "cuyamaca",
-                                                                     "www.collegeofsanmateo.edu": "san_mateo",
-                                                                     "catalog.sierracollege.edu": "sierra"})
+      # A later host joins the list with its own folder (Napa Valley, S836n); these three keep theirs.
+      {h: IDX.LINK_LIST_HOSTS.get(h, {}).get("folder") for h in ("www.cuyamaca.edu", "www.collegeofsanmateo.edu",
+                                                                "catalog.sierracollege.edu")}
+      == {"www.cuyamaca.edu": "cuyamaca", "www.collegeofsanmateo.edu": "san_mateo",
+          "catalog.sierracollege.edu": "sierra"}
+      and len(set(v["folder"] for v in IDX.LINK_LIST_HOSTS.values())) == len(IDX.LINK_LIST_HOSTS))
 
 # 7. The load: each sample row reaches course_outcomes with its flag and confidence; an empty frame is a counted skip.
 import tempfile
