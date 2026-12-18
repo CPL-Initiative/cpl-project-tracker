@@ -2,8 +2,69 @@
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
   "_synced_at": "2026-12-18T17:19:07Z",
-  "count": 31225,
+  "count": 31220,
   "curations": {
+    "ACCT M1110": {
+      "unified_title": "Introduction to Accounting: Bookkeeping Concepts",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1111": {
+      "discipline": "Accounting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1112": {
+      "unified_title": "Hospitality Managerial Accounting and Controls",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1113": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ACCT M1114": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+      "unified_title": "Accounting for Government and Nonprofit Entities"
+    },
+    "ACCT M1115": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ACCT M1116": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+      "unified_title": "Accounting Information Systems (SAP)"
+    },
+    "ACCT M1117": {
+      "unified_title": "Accounting for QuickBooks for Certification",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
+    "ACCT M1128": {
+      "discipline": "Accounting",
+      "reviewed_by": "trailcrew-ccr3-s112@bot",
+      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ACCT M1143": {
+      "unified_title": "Bookkeeping",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
+      "discipline": "Accounting",
+      "cross_listed_disciplines": "Business"
+    },
     "AF M10AA": {
       "merge_into": "AFXX M1001",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -20169,6 +20230,12 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "AVIA M1129": {
+      "discipline": "Aviation",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "unified_title": "Reciprocating Powerplant Systems and Components Applications"
+    },
     "AVIA M9002": {
       "unified_title": "Aircraft Powerplant - Written Test Review",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -24530,6 +24597,13 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
+    "BSOT M1263": {
+      "unified_title": "Introduction to Spreadsheets - Using MS Excel",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Office Technologies",
+      "cross_listed_disciplines": "Computer Information Systems"
+    },
     "BSOT M1289": {
       "unified_title": "Medical Billing and Coding 1",
       "reviewed_by": "automerge-v1@bot",
@@ -24549,6 +24623,13 @@
       "unified_title": "Refresher Math",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BSOT M1378": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "sam-rulings-s822@bot",
+      "reviewed_at": "2026-12-16T21:38:00+00:00",
+      "discipline": "Office Technologies",
+      "unified_title": "Microcomputer Keyboarding 2 and Document Processing"
     },
     "BSOT M1445": {
       "unified_title": "Medical Billing and Coding 2",
@@ -25245,13 +25326,6 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
-    "ACCT M1110": {
-      "unified_title": "Introduction to Accounting: Bookkeeping Concepts",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
-      "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
-    },
     "BUSI M1020": {
       "merge_into": "ACCT M1110",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -25273,12 +25347,6 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
-    "ACCT M1111": {
-      "discipline": "Accounting",
-      "cross_listed_disciplines": "Business",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:50:19.163026+00:00"
-    },
     "BUSI M1028": {
       "merge_into": "BUSI M1082",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -25295,13 +25363,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ACCT M1112": {
-      "unified_title": "Hospitality Managerial Accounting and Controls",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
-      "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
-    },
     "BUSI M1033": {
       "merge_into": "ACCT M1112",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -25316,11 +25377,6 @@
       "unified_title": "Accounting for Entrepreneurs and Business Managers",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ACCT M1113": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "BUSI M1041": {
       "discipline": "Accounting",
@@ -25357,12 +25413,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Accounting for Government & Not-For-Profit"
-    },
-    "ACCT M1114": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Accounting for Government and Nonprofit Entities"
     },
     "BUSI M1057": {
       "unified_title": "Governmental and Non-Profit Accounting",
@@ -25402,21 +25452,10 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
-    "ACCT M1115": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
     "BUSI M1074": {
       "discipline": "Accounting",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
-    "ACCT M1116": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
-      "unified_title": "Accounting Information Systems (SAP)"
     },
     "BUSI M1077": {
       "merge_into": "BSOT 127 X",
@@ -25447,13 +25486,6 @@
       "merge_into": "BUSI M1434",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ACCT M1117": {
-      "unified_title": "Accounting for QuickBooks for Certification",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
-      "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
     },
     "BUSI M1090": {
       "unified_title": "Keyboarding for Speed and Accuracy",
@@ -26707,11 +26739,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ACCT M1128": {
-      "discipline": "Accounting",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
     "BUSI M1129": {
       "unified_title": "Analysis of Financial Statements",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -26741,13 +26768,6 @@
       "merge_into": "HEIT M1056",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ACCT M1143": {
-      "unified_title": "Bookkeeping",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
-      "discipline": "Accounting",
-      "cross_listed_disciplines": "Business"
     },
     "BUSI M1144": {
       "unified_title": "Bookkeeping for Small Business",
@@ -28172,13 +28192,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "BSOT M1378": {
-      "cross_listed_disciplines": "Business",
-      "reviewed_by": "sam-rulings-s822@bot",
-      "reviewed_at": "2026-12-16T21:38:00+00:00",
-      "discipline": "Office Technologies",
-      "unified_title": "Microcomputer Keyboarding 2 and Document Processing"
-    },
     "BUSI M1382": {
       "merge_into": "BUSI M1384",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -28689,6 +28702,13 @@
       "unified_title": "Success at Work",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BUSI M1523": {
+      "unified_title": "Introduction to Project Management",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Business",
+      "cross_listed_disciplines": "Management, Computer Information Systems"
     },
     "BUSI M9003": {
       "discipline": "Business",
@@ -36461,13 +36481,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "MULT M1180": {
-      "unified_title": "History of Games and Play",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
-      "discipline": "Multimedia",
-      "cross_listed_disciplines": "Computer Science, Graphic Arts"
-    },
     "COMP M1087": {
       "unified_title": "Introduction to Motion Graphics (RVPA)",
       "reviewed_by": "automerge-v1@bot",
@@ -42234,13 +42247,6 @@
       "unified_title": "Patrol Canine Handler Update",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "PARA M1106": {
-      "unified_title": "Civil Litigation Practice and Procedures",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
-      "discipline": "Legal Assisting",
-      "cross_listed_disciplines": "Law, Administration of Justice"
     },
     "CRIM M1107": {
       "unified_title": "Fingerprint Classification and Investigation",
@@ -55150,11 +55156,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WELD M9012": {
-      "unified_title": "IW Ironworker History Reinforcing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M9019": {
       "unified_title": "Launching a Small Business",
       "reviewed_by": "map@rccd.edu",
@@ -60652,12 +60653,6 @@
       "merge_into": "ENGR M1065",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MANU M1078": {
-      "discipline": "Manufacturing Technology",
-      "cross_listed_disciplines": "Engineering, Machine Tool Technology, Welding",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:52:41.787397+00:00"
     },
     "ENGR M1081": {
       "unified_title": "Essential Engr Graphics &3D CAD Drafting",
@@ -75146,13 +75141,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "HEIT M1056": {
-      "unified_title": "Medical Billing (Medisoft)",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
-      "discipline": "Health Information Technology",
-      "cross_listed_disciplines": "Medical Assisting, Office Technologies"
-    },
     "ETHA M1007": {
       "merge_into": "ANTH M1081",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -88969,6 +88957,13 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "HEIT M1056": {
+      "unified_title": "Medical Billing (Medisoft)",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Health Information Technology",
+      "cross_listed_disciplines": "Medical Assisting, Office Technologies"
+    },
     "HEIT M1088": {
       "unified_title": "ICD (International Classification of Diseases)-10-CM (Clinical Modification) Advanced Coding",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -96848,12 +96843,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "RLST M1110": {
-      "discipline": "Religious Studies",
-      "reviewed_by": "honors-s652@bot",
-      "reviewed_at": "2026-11-14T18:44:02.349377+00:00",
-      "unified_title": "World Religions"
-    },
     "HUMA M1111": {
       "unified_title": "E/W Culture/Civ from 1700",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -102494,12 +102483,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "AVIA M1129": {
-      "discipline": "Aviation",
-      "reviewed_by": "sam-rulings-s822@bot",
-      "reviewed_at": "2026-12-16T21:38:00+00:00",
-      "unified_title": "Reciprocating Powerplant Systems and Components Applications"
-    },
     "INDT M1130": {
       "unified_title": "Nondestructive Testing and Materials Processes Applications",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -107873,13 +107856,6 @@
       "merge_into": "ITIS M1050",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BUSI M1523": {
-      "unified_title": "Introduction to Project Management",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
-      "discipline": "Business",
-      "cross_listed_disciplines": "Management, Computer Information Systems"
     },
     "ITIS M1424": {
       "merge_into": "ITIS M1426",
@@ -119032,12 +119008,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "PARA M1084": {
-      "discipline": "Legal Assisting",
-      "cross_listed_disciplines": "Law, Administration of Justice",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:52:41.787397+00:00"
-    },
     "LEGL M1037": {
       "unified_title": "Mock Trial A",
       "reviewed_by": "automerge-v1@bot",
@@ -120964,6 +120934,12 @@
       "unified_title": "Introduction to Industrial Hydraulics and Pneumatics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MANU M1078": {
+      "discipline": "Manufacturing Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "cross_listed_disciplines": "Engineering, Machine Tool Technology, Welding"
     },
     "MANU M10AA": {
       "merge_into": "MANU M1066",
@@ -126425,6 +126401,13 @@
       "discipline": "Multimedia",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "MULT M1180": {
+      "unified_title": "History of Games and Play",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:53:56.106085+00:00",
+      "discipline": "Multimedia",
+      "cross_listed_disciplines": "Computer Science, Graphic Arts"
     },
     "MULT M1312": {
       "discipline": "Multimedia",
@@ -135572,6 +135555,12 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "PARA M1084": {
+      "discipline": "Legal Assisting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "cross_listed_disciplines": "Law, Administration of Justice"
+    },
     "PARA M10CX": {
       "merge_into": "PARA M1037",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -136111,6 +136100,13 @@
       "merge_into": "PARA M1106",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PARA M1106": {
+      "unified_title": "Civil Litigation Practice and Procedures",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
+      "discipline": "Legal Assisting",
+      "cross_listed_disciplines": "Law, Administration of Justice"
     },
     "PARA M1183": {
       "discipline": "Legal Assisting",
@@ -144182,6 +144178,12 @@
       "merge_into": "RECR M1009",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "RLST M1110": {
+      "discipline": "Religious Studies",
+      "reviewed_by": "honors-s652@bot",
+      "reviewed_at": "2026-11-14T18:44:02.349377+00:00",
+      "unified_title": "World Religions"
     },
     "RMGT M1001": {
       "unified_title": "Restaurant Operations: Cafeteria & Quick Service",
@@ -152560,13 +152562,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "BSOT M1263": {
-      "unified_title": "Introduction to Spreadsheets - Using MS Excel",
-      "reviewed_by": "cobix@bot",
-      "reviewed_at": "2026-12-18T17:52:41.787397+00:00",
-      "discipline": "Office Technologies",
-      "cross_listed_disciplines": "Computer Information Systems"
-    },
     "VOCE M9007": {
       "merge_into": "NRSR M9004",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -155231,6 +155226,11 @@
     },
     "WELD M9002": {
       "unified_title": "Introduction to Shielded Metal Arc",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "WELD M9012": {
+      "unified_title": "IW Ironworker History Reinforcing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
