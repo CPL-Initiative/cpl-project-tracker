@@ -23,10 +23,12 @@ call 3), for the sub-causes that ask whether a filed record passes. places_none 
 (_program_requirements_load.py writes coverage and invented as booleans, arithmetic as a status) are
 handed to the scorer as they are, or put back in the score's shape for passes_live.
 
-READS. On a runner, anon REST through the college script's own fetch_all (limit and offset, a page
-of PAGE_SIZE at a time): coci_college_programs, program_requirement_records (college, control
-number, checks), program_source_registry (catalog_url), and coci_program_courses only for the
-programs a capture filed with no closed list. In a sandbox or a test, --from FILE reads the same
+READS. On a runner, anon REST, a page of PAGE_SIZE at a time. The two large lists are read by key,
+each page starting after the last row of the one before (keyset_pages): coci_college_programs in
+id order, program_requirement_records (college, control number, checks) in the order of its
+primary key. The two small reads keep the college script's own fetch_all (limit and offset):
+program_source_registry (catalog_url), and coci_program_courses only for the programs a capture
+filed with no closed list. In a sandbox or a test, --from FILE reads the same
 four lists from a JSON export ({"programs", "records", "registry", "program_courses"}). With
 neither, --committed-only gives the view the committed files alone can show: the universe becomes
 the programs the captures listed, and the causes that need the live table cannot be told apart.
@@ -78,6 +80,8 @@ import re
 import os
 import statistics
 import sys
+import time
+import urllib.error
 import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -419,12 +423,83 @@ def read_committed(base: str = COLLEGE_DIR) -> dict:
 
 
 # ── the live reads ─────────────────────────────────────────────────────────
-def read_live() -> dict:
-    """The four lists by anon REST, through the college script's own pager."""
-    programs = C.fetch_all("coci_college_programs?select=college,control_number,status,program_title"
-                           "&or=(status.like.Active*,status.eq.Approved)&order=college,control_number")
-    records = C.fetch_all("program_requirement_records?select=college,control_number,checks"
-                          "&order=college,control_number")
+# A page is read by key, never by offset. With limit and offset every page scans the table from its first row:
+# measured on the live tables on 2026-12-18, the last page of coci_college_programs (22,335 rows, offset 21,000)
+# took 918 ms and the last page of program_requirement_records (20,027 rows, offset 19,000) 1,875 ms, on a quiet
+# database, against the anon role's 3-second statement timeout. Beside a load the page ran past it, PostgREST
+# answered HTTP 500 and the census stopped (runs 50162094954 and 49976712356, Dec 17). The same pages by key took
+# 58 ms and 1 ms. The MID outcomes compare had the same fault (#4734, #5063).
+RETRY_WAITS = (5, 20)     # seconds before the second and third try of a page that answered 5xx or timed out
+
+
+def _retryable(err) -> bool:
+    """A 5xx answer, a timeout or a dropped connection. A 4xx is the request's own fault and is never tried again."""
+    code = getattr(err, "code", None)
+    if isinstance(code, int):
+        return code >= 500
+    return isinstance(err, (TimeoutError, urllib.error.URLError, ConnectionError))
+
+
+def get_retrying(get, path_qs: str, waits=RETRY_WAITS, sleep=time.sleep) -> list[dict]:
+    """One page. A 5xx or a timeout is tried again after each wait; a 4xx, or the last try's fault, stops the run."""
+    for i in range(len(waits) + 1):
+        try:
+            return get(path_qs)
+        except Exception as err:  # noqa: BLE001 - re-raised below unless it is a transient fault
+            if i == len(waits) or not _retryable(err):
+                raise
+            print("census read: %s; try %d of %d in %ds" % (err, i + 2, len(waits) + 1, waits[i]), file=sys.stderr)
+            sleep(waits[i])
+
+
+def _quoted(v) -> str:
+    """A value as PostgREST reads it inside or=(...): double-quoted, so a space, a comma, a dot or a parenthesis
+    in a college's name is part of the value, then percent-encoded (live_closed_lists quotes in.(...) the same way)."""
+    return urllib.parse.quote('"%s"' % str(v).replace("\\", "\\\\").replace('"', '\\"'), safe="")
+
+
+def after_id(last: dict) -> str:
+    return "&id=gt.%d" % int(last["id"])
+
+
+def after_college_control(last: dict) -> str:
+    """The rows after (college, control_number), in that order. `college >= X` is the range the primary key's
+    index reads; within it, a later college or a later control number at the same college."""
+    c, n = _quoted(last["college"]), _quoted(last["control_number"])
+    # Outside or=(...) PostgREST takes a value as written, quotes included, so the range filter is unquoted,
+    # as college=eq. is everywhere else in these scripts.
+    return "&college=gte.%s&or=(college.gt.%s,control_number.gt.%s)" % (C.P.q(last["college"]), c, n)
+
+
+def keyset_pages(path_qs: str, order: str, after, get=None, page: int | None = None, sleep=time.sleep) -> list[dict]:
+    """Every row of a PostgREST read in `order`, a page at a time, each page asking for the rows after the last
+    one read (`after(last row)` is that filter). `order` must be unique per row, or a row sharing its key with a
+    page's last row would be skipped. A page that does not move past the one before stops the run."""
+    get = get or C.P._get
+    page = page or C.PAGE_SIZE
+    out, tail = [], ""
+    while True:
+        rows = get_retrying(get, "%s&order=%s&limit=%d%s" % (path_qs, order, page, tail), sleep=sleep)
+        out.extend(rows)
+        if len(rows) < page:
+            return out
+        nxt = after(rows[-1])
+        if nxt == tail:
+            raise SystemExit("census read: the page after %r did not move on; stopping (order=%s)" % (tail, order))
+        tail = nxt
+
+
+def read_live(get=None, sleep=time.sleep) -> dict:
+    """The three lists by anon REST. Programs come in id order and are put in (college, control_number) order
+    here, the order the offset read gave: (college, control_number) carries no unique constraint on that table,
+    so it is no safe key to page by. Records page on their primary key."""
+    programs = keyset_pages("coci_college_programs?select=id,college,control_number,status,program_title"
+                            "&or=(status.like.Active*,status.eq.Approved)", "id", after_id, get, sleep=sleep)
+    programs.sort(key=lambda p: (p.get("college") or "", p.get("control_number") or "", p["id"]))
+    for p in programs:
+        del p["id"]
+    records = keyset_pages("program_requirement_records?select=college,control_number,checks",
+                           "college,control_number", after_college_control, get, sleep=sleep)
     registry = C.fetch_all("program_source_registry?select=college,catalog_url&order=college")
     return {"programs": programs, "records": records, "registry": registry, "program_courses": None}
 
