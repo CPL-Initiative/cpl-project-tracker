@@ -39,7 +39,7 @@
 //   * Additional photos live in photos (jsonb array of {path, source, added}); show_logo puts the college's logo
 //     (stories/logos/<college-slug>.<ext> in the same bucket) below the story text. Both columns arrive in
 //     kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql; until it applies, the tab neither shows nor sends them.
-//   * "Add photos from the deck" reads the story deck (.pptx) in the browser: each slide's words name a story, and
+//   * "Add stories or photos from a deck" (named "Add photos from the deck" before the v8 spec) reads the story deck (.pptx) in the browser: each slide's words name a story, and
 //     each picture on it is taken as stored in the deck, before the slide's crop zoomed it.
 // Tests: tests/cpl_stories_tab.test.js; the Stories sync asked for after a save, tests/cpl_stories_sync_now.test.js.
 (function () {
@@ -1043,9 +1043,17 @@
       "#" + ROOT_ID + " .cst-head h2{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);" +
         "font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
       ".cst-sub{margin:4px 0 0;color:var(--cst-muted);font-size:.9rem;max-width:var(--cpl-measure,none);}",
-      ".cst-counts{display:flex;flex-wrap:wrap;gap:20px;margin:0;padding:0;list-style:none;}",
-      ".cst-counts li{font-size:.85rem;color:var(--cst-muted);}",
-      ".cst-counts b{display:block;font-size:1.4rem;color:var(--cst-heading);}",
+      ".cst-headr{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:stretch;}",
+      // Add a story: the next step, the view's one filled button (Sam, 2026-12-13: typical buttons for the next step).
+      ".cst-add{font:inherit;font-size:1.05rem;font-weight:700;color:var(--cst-surface);background:var(--cst-link);border:1px solid var(--cst-link);border-radius:8px;padding:0 22px;min-height:48px;cursor:pointer;align-self:center;}",
+      ".cst-add:hover{background:var(--cst-link-on);border-color:var(--cst-link-on);}",
+      ".cst-cards{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;}",
+      ".cst-card{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:88px;min-height:56px;padding:6px 10px;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);color:var(--cst-muted);cursor:pointer;text-align:left;}",
+      ".cst-card b{font-size:1.4rem;line-height:1.1;color:var(--cst-heading);}",
+      ".cst-card span{font-size:.8rem;text-decoration:underline;text-underline-offset:3px;}",
+      ".cst-card[aria-pressed='true']{border:2px solid var(--cst-link);color:var(--cst-link-on);}",
+      ".cst-card[aria-pressed='true'] span{font-weight:700;}",
+      "@media (max-width:560px){.cst-headr{width:100%;}.cst-add{width:100%;}.cst-card{flex:1 1 40%;}}",
       ".cst-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 0;}",
       ".cst-find{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;padding:12px 0 6px;}",
       ".cst-find label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--cst-muted);}",
@@ -1223,13 +1231,19 @@
     var src = photoSrc(r), fr = frameOf(r);
     return picture(r, src, cls, "object-position:" + fr.dx + "% " + fr.dy + "%;" + sharpFilter(sharpAmount(r)), "");
   }
+  // The header (Sam's My CPL Stories UI spec, v8, 2026-12-18, items 1 and 4): Add a story is the one filled button,
+  // beside the summary cards; the cards are the filter (a figure card opens what it counts), so the separate Show row
+  // and the counters above it are one pattern. A card's count follows the search and the College filter.
   function headHtml(rows) {
-    var c = rows ? counts(rows) : null;
+    var pool = rows ? found(rows) : null;
     return '<a class="cst-skip" href="#cst-list">Skip to the stories</a>' +
       '<div class="cst-head"><div><h2>My CPL Stories</h2>' +
       '<p class="cst-sub">Every student story in one place: edit the words once and see the story as a reader will. Owner: CPL curator. Team only.</p></div>' +
-      (c ? '<ul class="cst-counts"><li><b>' + c.total + "</b>stories</li><li><b>" + c.web + "</b>on the MAP website</li><li><b>" +
-        c.look + "</b>need a look</li><li><b>" + c.draft + "</b>drafts</li></ul>" : "") + "</div>";
+      (pool ? '<div class="cst-headr"><button type="button" class="cst-add" data-act="add" aria-expanded="' + !!state.addOpen + '">+ Add a story</button>' +
+        '<div class="cst-cards" role="group" aria-label="Show stories">' + FILTERS.map(function (f) {
+          return '<button type="button" class="cst-card" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '"><b>' +
+            pool.filter(f[2]).length + "</b><span>" + esc(f[1]) + "</span></button>";
+        }).join("") + "</div></div>" : "") + "</div>";
   }
   // One key per college: a story written "Barstow College" is the crosswalk's "Barstow Community College", so the
   // filter shows it once (lane my-cpl-stories, S807). No two of the 118 names differ only by "Community".
@@ -1261,18 +1275,13 @@
       '<span class="cst-dim" id="cst-q-hint">Searches names, colleges, paths, headlines and the stories. Enter opens the first match.</span></div>';
   }
   function toolbar(rows) {
-    var pool = found(rows);
-    var h = findHtml(rows) + '<div class="cst-bar" role="group" aria-label="Show stories"><span class="cst-lbl">Show</span>';
-    FILTERS.forEach(function (f) {
-      h += '<button type="button" class="cst-w" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '">' +
-        esc(f[1]) + " (" + pool.filter(f[2]).length + ")</button>";
-    });
-    h += '</div><div class="cst-bar"><span class="cst-lbl">View as</span>' +
+    // Item 4: View as holds List and Cards only. Items 2 and 3: the order view and the deck reader are actions of
+    // their own, on the row beside the public pages' Refresh now.
+    var h = findHtml(rows) + '<div class="cst-bar" role="group" aria-label="View as"><span class="cst-lbl">View as</span>' +
       '<button type="button" class="cst-w" data-view="list" aria-pressed="' + (state.view === "list") + '">List</button>' +
-      '<button type="button" class="cst-w" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button>' +
-      '<button type="button" class="cst-w" data-view="order" aria-pressed="' + (state.view === "order") + '">Order</button>' +
-      '<button type="button" class="cst-w" data-act="add" aria-expanded="' + state.addOpen + '">Add a story</button>' +
-      '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add photos from the deck</button>' +
+      '<button type="button" class="cst-w" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button></div>' +
+      '<div class="cst-bar" role="group" aria-label="Arrange and add"><button type="button" class="cst-w" data-view="order" aria-pressed="' + (state.view === "order") + '">Set order of appearance</button>' +
+      '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add stories or photos from a deck</button>' +
       '<input type="file" id="cst-deck-file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></div>' +
       // Refresh now: the public pages take the saved stories without waiting for the minute after a save or the hour.
       '<div class="cst-bar" role="group" aria-label="Public pages"><span class="cst-lbl">Public pages</span>' +
