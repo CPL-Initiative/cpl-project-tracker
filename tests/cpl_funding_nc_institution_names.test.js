@@ -14,7 +14,7 @@
 // What fails without the fix:
 //   1. NOCE's Noncredit CPL Lead in MAP and its landing page do not reach its row; SD Cont. Ed's page does not.
 //   2. A "Credit" twin row that holds nothing erases or pre-empts the main row's answer, in one order or the other.
-//   3. The row reads "NOCE" or "SD Cont. Ed", or its name is not the landing-page link the other rows carry.
+//   3. The row reads "NOCE" or "SD Cont. Ed", or its name is not the row toggle the other rows carry.
 //   4. An "NC only" chip is on the page.
 //   5. Calbright or Mt. San Antonio lose what they had.
 //   6. A max award moves because a name changed.
@@ -97,7 +97,7 @@ const totals = {};
 
 Object.keys(ORDERS).forEach((order) => {
   const o = ORDERS[order];
-  // The public page: the name is the landing-page link there.
+  // The public page.
   const { window, doc, T } = make({ pub: true, rows: o.rows, contacts: o.contacts });
   const tag = " (" + order + ")";
 
@@ -123,17 +123,16 @@ Object.keys(ORDERS).forEach((order) => {
 
   // 3. the names, as the other rows carry theirs
   const nameOf = (k) => row(doc, k).querySelector(".cplfund-instname").textContent;
-  const link = (k) => row(doc, k).querySelector("button.cf-lpname");
+  // Sam, 2026-12-17: no name opens the landing page bar any longer; each is the row toggle, built as a college's is.
+  const link = (k) => row(doc, k).querySelector("button.cplfund-caret");
   const peer = link("Mt San Antonio");
   check("3a: the rows read North Orange Continuing Ed. and San Diego Continuing Ed." + tag,
     nameOf("NOCE") === "North Orange Continuing Ed." && nameOf("SD Cont. Ed") === "San Diego Continuing Ed.");
-  check("3b: each name is the landing-page link, built as a college's is" + tag,
-    !!peer && peer.getAttribute("data-lp-url") === U.mtsac &&
+  check("3b: each name is the row toggle, built as a college's is, and no name is a landing-page link" + tag,
+    !!peer && !doc.querySelector(".cf-lpname") &&
     ["NOCE", "SD Cont. Ed", "Calbright"].every((k) => !!link(k) && link(k).className === peer.className &&
-      link(k).getAttribute("title") === peer.getAttribute("title")) &&
-    link("NOCE").getAttribute("data-lp-url") === U.noce && link("SD Cont. Ed").getAttribute("data-lp-url") === U.sd &&
-    link("Calbright").getAttribute("data-lp-url") === U.cal &&
-    link("NOCE").getAttribute("aria-label") === "North Orange Continuing Ed.: open its CPL landing page");
+      link(k).hasAttribute("aria-expanded")) &&
+    link("NOCE").getAttribute("aria-label") === "North Orange Continuing Ed., per-priority detail");
   const seen = shown(doc);
   check("3c: no row key is shown or spoken anywhere on the page" + tag, !/\bNOCE\b|SD Cont\. Ed|SDCCE/.test(seen));
   check("3d: the CSV names them the same way" + tag,

@@ -780,3 +780,22 @@ Superseded by the S795 change (#4618: the noncredit attestation now serves Prior
 - Sam held the whole change (#5030, draft) for Malone's review: "I want to be very careful about changes to this page
   because the colleges are actively using it daily." A held draft keeps COBIx's verdict; mark it ready only after the
   review.
+
+## S835 SkyMerlin (2026-12-17): a mock is only as true as its config, and a generated copy follows its source
+
+- **Mock off the live config, never the built-in one.** Three of Sam's catches were the mock, not the page: count cards
+  at 0 and TBA, a blank veteran JST box, and Base chips back on rows. The page reads `cpl_funding_config` (Simple view,
+  the extra conditions) and the eligibility feeds at load; a mock that serves none of them shows the built-in defaults.
+  Fix: serve the live config row and the feeds (coordinator summary, participation, contacts, attestations,
+  transitions) from one file the mock routes, and retake every image. Live then read 69/118 all conditions, 98/118
+  participation, 99/115 coordinator, 86/115 JST, 81/111 NC Lead, 19/111 noncredit course attestation.
+- **A blank box can be right.** The three noncredit-only institutions (Calbright, North Orange Continuing Ed., San Diego
+  Continuing Ed.) leave the coordinator and JST boxes blank by design (Scenario 4's condition list).
+- **Same-day counting is a page-side rule.** NC Priority 2 now earns on the page the day an attestation is on file
+  (`earnFraction` reads `ncTransReported` when both feeds loaded), so the $0 note became one plain instruction with a
+  How to meet it link (`howToOpen("nc_p2", …)`). The daily file then agrees.
+- **The FAQ has a generated twin.** Changing an answer in `cpl_funding.js` needs `node scripts/build_funding_faq.js`
+  (Sierra reads `funding-model/faq.json`); `tests/sierra_funding_faq.test.js` catches the miss, but only in CI's fast
+  shard, after COBIx had cleared the head. Rebuild the twin in the same commit.
+- **Browser caching on the review artifact.** Reusing an image file name showed Sam the old picture; give every retake a
+  new name.
