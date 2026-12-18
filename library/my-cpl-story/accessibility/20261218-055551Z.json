@@ -1,0 +1,10 @@
+{
+  "check_id": "13db03a0-6580-408a-bf86-5c5173a3ea8c",
+  "library_id": "b3ef3d84-be20-4b44-af28-116418910315",
+  "version_key": "version:1",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/",
+  "result": "fail",
+  "sha256": "612cdba8a8083c0e02849ef29408e631b1db55e1be971d9da902fc29a0a199f7",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/accessibility/20261218-055551Z.txt",
+  "_about": "The page this check saw: sha256 of library/my-cpl-story/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}
