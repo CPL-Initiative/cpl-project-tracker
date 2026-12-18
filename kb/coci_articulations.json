@@ -53937,10 +53937,10 @@
       "colleges_offering_count": 2,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "WELD M1073": {
+    "CNST M1181": {
       "identity_system": "M-ID",
       "title": "Blueprint Reading",
-      "discipline": "Welding",
+      "discipline": "Construction Technology",
       "confidence": 0.72,
       "subject_spread": 13,
       "over_merged": true,
@@ -238113,7 +238113,7 @@
       "_remint_from": "M-ID WELD 136"
     },
     {
-      "course_id": "WELD M1073",
+      "course_id": "CNST M1181",
       "identity_system": "M-ID",
       "over_merged": true,
       "identity_confidence": 0.72,
@@ -238162,7 +238162,7 @@
       "_remint_from": "M-ID WELD 142"
     },
     {
-      "course_id": "WELD M1073",
+      "course_id": "CNST M1181",
       "identity_system": "M-ID",
       "over_merged": true,
       "identity_confidence": 0.72,
@@ -238211,7 +238211,7 @@
       "_remint_from": "M-ID WELD 142"
     },
     {
-      "course_id": "WELD M1073",
+      "course_id": "CNST M1181",
       "identity_system": "M-ID",
       "over_merged": true,
       "identity_confidence": 0.72,

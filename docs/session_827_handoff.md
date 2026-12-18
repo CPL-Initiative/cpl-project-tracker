@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_829_handoff.md
+---
+
 # Session 827 handoff (EMERGENCY checkpoint by SkyGrebe, S826, 2026-12-17)
 
 This was an EMERGENCY checkpoint: context ran out. These Rule 9 artifacts were NOT refreshed: docs audit, INDEX rebuild, To-Do feed, pipeline tab, kb/README, root README, lessons doc, KB notes, lane files, cpl_memory rows, vault session note, decision sheet. SkyNext (S827) owns them.

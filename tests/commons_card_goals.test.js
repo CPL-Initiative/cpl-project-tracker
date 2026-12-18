@@ -251,11 +251,14 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   check("(G12) ⭐ the figure is computed from the file: a new count moves it",
     /^24,122 of 30,560 MAP pairs/.test(txt(goalLine(moved, "cr", "cr_pairs_matched").querySelector(".cmf-goal-v"))), txt(goalLine(moved, "cr", "cr_pairs_matched")));
   const nofile = load({ [PAIRS]: null }), bad = load({ [PAIRS]: Object.assign(clone(PMX), { matched: 99999 }) });
-  await nofile.M.boot(); await bad.M.boot(); await settle();
+  const short = load({ [PAIRS]: Object.assign(clone(PMX), { differs: 5000 }) });
+  await nofile.M.boot(); await bad.M.boot(); await short.M.boot(); await settle();
   const tv = (w, m) => txt(goalLine(w, "cr", m) && goalLine(w, "cr", m).querySelector(".cmf-goal-v"));
   check("(G12) ⭐ with no file, both pair lines read TBA, never a typed-in number",
     tv(nofile, "cr_pairs_matched") === "TBA" && tv(nofile, "cr_pairs_open") === "TBA", tv(nofile, "cr_pairs_matched") + " | " + tv(nofile, "cr_pairs_open"));
   check("(G12) a file whose matched is not exact + typographic reads TBA", tv(bad, "cr_pairs_matched") === "TBA", tv(bad, "cr_pairs_matched"));
+  check("(G12) a file whose buckets do not add up to map_pairs reads TBA",
+    tv(short, "cr_pairs_matched") === "TBA" && tv(short, "cr_pairs_open") === "TBA", tv(short, "cr_pairs_matched"));
   check("(G12) commons_front.js types in none of the pair-match counts", !/24,?0[45]8|30,?5[36]0|24,?157|30,?534/.test(FRONT), (FRONT.match(/24,?0[45]8|30,?5[36]0|24,?157|30,?534/) || [""])[0]);
 
   const failed = results.filter((r) => !r[1]);

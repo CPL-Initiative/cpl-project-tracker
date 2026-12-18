@@ -360,6 +360,11 @@ jobs:
       - name: Migration declared rows (literal counts against the header)
         if: matrix.shard == 6
         run: python3 tests/migration_declared_rows_test.py
+      # A migration file holds no BEGIN, COMMIT or ROLLBACK of its own: supabase-migrate applies each file in one
+      # transaction, and a file that ends it early leaves the rest outside the rollback (#4925).
+      - name: Migrations carry no transaction control of their own
+        if: matrix.shard == 6
+        run: python3 tests/migration_no_transaction_control_test.py
       # A cpl_memory INSERT in kb/migrations/ fits the live CHECK caps (summary 1-400, detail 4000, source 500,
       # scope 120, and the kind/status lists), so an over-long row fails here and not in supabase-migrate (#4550).
       - name: cpl_memory inserts fit the live caps
@@ -1131,6 +1136,11 @@ jobs:
         run: |
           pip install --quiet pyyaml
           python3 tests/program_requirements_wave_test.py
+      # S831: a capture files each listed page that did not answer with its address, access and status
+      # (College of San Mateo's 36 of 277, runs of Dec 13 and Dec 17). Pure stdlib.
+      - name: Program requirements capture names its unanswered pages (S831)
+        if: matrix.shard == 1
+        run: python3 tests/program_requirements_unanswered_pages_s831_test.py
       # S653: every extraction is priced before a model call, fresh or restaged ($40 a college a run), and a
       # workflow step that runs the college extraction without its price step's go, or with an empty hard
       # stop, fails here. Python with PyYAML (installed above).
@@ -1652,6 +1662,11 @@ jobs:
       - name: Site pins, the plural reading (S742, Coastline 43057 and the statewide self-recall)
         if: matrix.shard == 2
         run: python3 tests/program_requirements_pin_plural_s742_test.py
+      # S830: a pinned page's heading that prints a renamed program's new name and its old one after "Formerly"
+      # (Fresno City's five) is read under each name; rule A still decides each reading. Pure stdlib.
+      - name: Site pins, a heading with a Formerly clause (S830, Fresno City's five)
+        if: matrix.shard == 2
+        run: python3 tests/program_requirements_formerly_heading_s830_test.py
       # S748: where a college opts in, the capture files the catalog lookup's found page as a no-closed-list
       # program's source (off for every college today), with its self-recall against each passing record's page.
       - name: Found pages of no-closed-list programs (S748, off by default, the statewide self-recall)
@@ -3197,6 +3212,11 @@ jobs:
       - name: Alias chain single source (kb/alias_chain.py)
         if: matrix.shard == 1
         run: python3 tests/alias_chain_single_source_test.py
+      # A merge_into the daily export reads raw. A target a rekey map retired,
+      # and that no later map emitted again, would rebuild as a ghost card.
+      - name: Blueprint Reading rekey leaves no retired merge target
+        if: matrix.shard == 1
+        run: python3 tests/blueprint_rekey_m1073_test.py
       # SkyView is BUILT (2026-09-18). prototype/skyview.html is assembled from
       # prototype/ccr_atlas_v1.html and prototype/ccr_universe.js by
       # prototype/build_ccr_atlas.py, and step 4d2 of daily-dashboard.yml re-runs

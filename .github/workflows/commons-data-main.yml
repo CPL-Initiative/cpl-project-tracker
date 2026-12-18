@@ -243,7 +243,7 @@ jobs:
           }
           # The CR card's pair-match counts (Sam, 2026-12-16, D11): the newest cr-pair-match artifact of a successful
           # MAP Custom Report load on main, which commits nothing itself. Only a file of counts with matched equal to
-          # exact + typographic is taken. None found, or a failed download, keeps main's copy with a notice; never a stop.
+          # exact + typographic, and buckets adding up to map_pairs, is taken. None found, or a failed download, keeps main's copy with a notice; never a stop.
           pair_match() {
             local d ids id
             d="${RUNNER_TEMP:-/tmp}/cr-pair-match"
@@ -253,7 +253,7 @@ jobs:
               rm -rf "$d"
               if gh run download "$id" -R "$GITHUB_REPOSITORY" -n cr-pair-match -D "$d" >/dev/null 2>&1 \
                   && [ -f "$d/cr_pair_match.json" ] \
-                  && python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); ks=("map_pairs","exact","typographic","differs","ace_missing","no_exhibit","matched"); assert all(type(d.get(k)) is int and d[k] >= 0 for k in ks) and d["matched"] == d["exact"] + d["typographic"] and d.get("measured_at")' "$d/cr_pair_match.json"; then
+                  && python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); ks=("map_pairs","exact","typographic","differs","ace_missing","no_exhibit","matched"); assert all(type(d.get(k)) is int and d[k] >= 0 for k in ks) and d["matched"] == d["exact"] + d["typographic"] and d["matched"] + d["differs"] + d["ace_missing"] == d["map_pairs"] and d.get("measured_at")' "$d/cr_pair_match.json"; then
                 cp "$d/cr_pair_match.json" kb/status/cr_pair_match.json
                 git add kb/status/cr_pair_match.json
                 echo "The CR pair-match counts come from MAP Custom Report load run $id."

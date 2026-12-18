@@ -2068,7 +2068,9 @@
      "governs": [
       "tests/skyview_built_from_source_test.py",
       "scripts/check_generated.sh",
-      "prototype/build_ccr_atlas.py"
+      "prototype/build_ccr_atlas.py",
+      "kb/_apply_curation.py",
+      "tests/blueprint_rekey_m1073_test.py"
      ],
      "path": "docs/kb-notes/methodology-a-generated-file-accepts-your-edit.md",
      "status": "published",
@@ -2080,7 +2082,7 @@
      ],
      "title": "A generated file accepts your edit, and that is what makes it dangerous",
      "type": "methodology",
-     "updated": "2026-09-18"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-11-21",
@@ -13302,7 +13304,7 @@
      ],
      "title": "CPL Implementation Funding tab \u2014 workstream lessons",
      "type": null,
-     "updated": "2026-12-15"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-06-21",
@@ -17435,7 +17437,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-10-23",
@@ -17506,7 +17508,7 @@
      ],
      "title": "MAP Users / student contact \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-17"
     },
     {
      "created": "2026-08-28",
@@ -18330,8 +18332,106 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 777,
+   "count": 784,
    "docs": [
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 836,
+     "path": "docs/session_836_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-836"
+     ],
+     "title": "Session 836 handoff (from SkyMerlin, S835, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 834,
+     "path": "docs/session_834_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-834"
+     ],
+     "title": "Session 834 handoff (from SkyWrybill, S833, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 833,
+     "path": "docs/session_833_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-833"
+     ],
+     "title": "Session 833 handoff (from SkyGreenshank, S832, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 832,
+     "path": "docs/session_832_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-832"
+     ],
+     "title": "Session 832 handoff (from SkyDotterel, S831, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 831,
+     "path": "docs/session_831_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-831"
+     ],
+     "title": "Session 831 handoff (from SkyRuff, S830, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 830,
+     "path": "docs/session_830_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-830"
+     ],
+     "title": "Session 830 handoff (from SkyStilt, S829, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-17",
+     "governs": [],
+     "n": 829,
+     "path": "docs/session_829_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-829"
+     ],
+     "title": "Session 829 handoff (from SkyWrybill, S828, Dec 17, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-17",
      "governs": [],
@@ -30925,5 +31025,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1713
+ "total": 1720
 }

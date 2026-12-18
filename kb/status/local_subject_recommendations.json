@@ -4,14 +4,14 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2034,
-    "asked": 4191,
+    "right": 2033,
+    "asked": 4190,
     "share": 0.485,
     "score": 49
    },
    "most courses agree": {
-    "right": 3982,
-    "asked": 4544,
+    "right": 3981,
+    "asked": 4543,
     "share": 0.876,
     "score": 88
    }
@@ -38,50 +38,50 @@
   },
   "other_colleges": {
    "all agree": {
-    "right": 1698,
-    "asked": 1807,
-    "share": 0.94,
+    "right": 1723,
+    "asked": 1831,
+    "share": 0.941,
     "score": 94
    },
    "mixed": {
-    "right": 4818,
-    "asked": 5508,
-    "share": 0.875,
+    "right": 4793,
+    "asked": 5483,
+    "share": 0.874,
     "score": 87
    },
    "one college": {
-    "right": 478,
-    "asked": 678,
-    "share": 0.705,
-    "score": 71
+    "right": 476,
+    "asked": 676,
+    "share": 0.704,
+    "score": 70
    }
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1092,
-    "asked": 1937,
-    "share": 0.564,
+    "right": 1090,
+    "asked": 1936,
+    "share": 0.563,
     "score": 56
    },
    "several agree": {
-    "right": 744,
-    "asked": 1162,
-    "share": 0.64,
+    "right": 746,
+    "asked": 1163,
+    "share": 0.641,
     "score": 64
    }
   },
   "sibling": {
    "one letter apart": {
-    "right": 529,
-    "asked": 696,
-    "share": 0.76,
+    "right": 527,
+    "asked": 694,
+    "share": 0.759,
     "score": 76
    },
    "same letters": {
-    "right": 16,
-    "asked": 20,
-    "share": 0.8,
-    "score": 80
+    "right": 14,
+    "asked": 18,
+    "share": 0.778,
+    "score": 59
    }
   }
  },
@@ -22214,7 +22214,7 @@
        },
        {
         "title": "Police Academy",
-        "confidence": 71,
+        "confidence": 70,
         "from": [
          "other_colleges"
         ],

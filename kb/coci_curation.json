@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-17T05:18:18Z",
-  "count": 31211,
+  "_synced_at": "2026-12-17T18:16:32Z",
+  "count": 31212,
   "curations": {
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -2356,9 +2356,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ANTH M1042": {
-      "unified_title": "Introduction to Forensic Anthropology and Archaeology",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Administration of Justice",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T15:46:25.767444+00:00",
+      "discipline": "Anthropology",
+      "unified_title": "Introduction to Forensic Anthropology and Archaeology"
     },
     "ANTH M1043": {
       "merge_into": "ANTH M1042",
@@ -3212,9 +3214,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ANTH M1101": {
-      "unified_title": "Magic, Witchcraft, and Religion",
-      "reviewed_by": "map@rccd.edu",
-      "reviewed_at": "2026-06-12T19:55:59.429615+00:00"
+      "cross_listed_disciplines": "Religious Studies",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T15:48:30.013213+00:00",
+      "discipline": "Anthropology",
+      "unified_title": "Magic, Witchcraft, and Religion"
     },
     "ANTH M1102": {
       "unified_title": "World Prehistory in an Archaeological Perspective",
@@ -4345,9 +4349,11 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ARCH M1107": {
-      "unified_title": "Materials of Construction",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Construction Technology, Carpentry",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T16:02:52.247485+00:00",
+      "discipline": "Architecture",
+      "unified_title": "Materials of Construction"
     },
     "ARCH M1108": {
       "unified_title": "Materials and Methods of Construction",
@@ -29638,6 +29644,13 @@
       "reviewed_by": "trailcrew-ccr1-s111@bot",
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00"
     },
+    "CARP M1107": {
+      "cross_listed_disciplines": "Carpentry",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T16:02:52.247485+00:00",
+      "discipline": "Architecture",
+      "unified_title": "Materials of Construction"
+    },
     "CARP M9001": {
       "unified_title": "Introduction to Carpentry and Construction Fundamentals",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -35519,9 +35532,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M1107": {
-      "unified_title": "Advanced Blueprint Reading for Mill Cabinet",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Construction Technology",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T16:02:52.247485+00:00",
+      "discipline": "Architecture",
+      "unified_title": "Materials of Construction"
     },
     "CNST M1108": {
       "unified_title": "Advanced Project Furniture Making",
@@ -35688,6 +35703,13 @@
       "discipline": "Construction Technology",
       "reviewed_by": "trailcrew-ccr1-s111@bot",
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00"
+    },
+    "CNST M1181": {
+      "cross_listed_disciplines": "Welding, Machine Tool Technology, Manufacturing Technology, Electricity, Plumbing, Drafting",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T16:16:18.335154+00:00",
+      "discipline": "Construction Technology",
+      "unified_title": "Blueprint Reading (Metal Trades)"
     },
     "CNST M9001": {
       "merge_into": "CNST M9027",
@@ -153179,11 +153201,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "WELD M1073": {
-      "unified_title": "Blueprint Reading (Metal Trades)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "WELD M1074": {
       "unified_title": "Blueprint Reading for Welders and Machinists",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -154210,9 +154227,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10NO": {
-      "merge_into": "WELD M1073",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "merge_into": "CNST M1181",
+      "reviewed_by": "cobix@bot",
+      "reviewed_at": "2026-12-17T19:11:12.996026+00:00"
     },
     "WELD M10NQ": {
       "merge_into": "WELD M1074",

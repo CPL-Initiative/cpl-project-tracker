@@ -1088,10 +1088,26 @@ def file_trial_page(reader, out_dir: str, course: dict) -> list[str]:
         return []
     stem = page_stem(course)
     txt, html_gz = os.path.join(out_dir, stem + ".txt"), os.path.join(out_dir, stem + ".html.gz")
+    # A page still navigating (Victor Valley's ENGL 101 had no outline and moved on; run 50197345200) destroys the
+    # context the copy reads: wait for the load once and try again, and if it still fails, file no copy, say so and
+    # let the trial go on. The copy is for a person to read the parser against; the parsed row is already filed.
+    body = html = None
+    for attempt in (1, 2):
+        try:
+            body, html = reader.page.evaluate(FULL_BODY_JS) or "", reader.page.content()
+            break
+        except Exception as e:  # playwright's Error: "Execution context was destroyed", a closed page
+            if attempt == 2:
+                print("   skip the page copy for %s: %s" % (stem, str(e).splitlines()[0][:160]), flush=True)
+                return []
+            try:
+                reader.page.wait_for_load_state("load", timeout=15000)
+            except Exception:
+                pass
     with open(txt, "w") as f:
-        f.write(reader.page.evaluate(FULL_BODY_JS) or "")
+        f.write(body)
     with gzip.open(html_gz, "wt") as f:
-        f.write(reader.page.content())
+        f.write(html)
     return [txt, html_gz]
 
 

@@ -146,8 +146,46 @@ check("(4) the rollback puts back each titled save's prior title_generated inste
       len(undo) == 3 and all(c in F.PRIOR_TITLE_GENERATED and g == F.prior_gen_sql(c) for c, g in undo)
       and "|| jsonb_build_object('title_generated', v.prior_gen::jsonb)" in rb, undo)
 trig = M.parse_trigger(text("kb/migrations/.apply"))
-check("(4) kb/migrations/.apply names this file, or a later migration",
-      trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD, trig)
+
+
+def _not_yet_applied(path):
+    """A migration filed before this one but applied after it (S833, #5028: #5013's Dec 16 file went to the pointer
+    on Dec 17, after this file). Its receipt beside it says it is not applied; a file name alone cannot tell."""
+    rec = (path or "")[:-len(".sql")] + "_receipt.json" if (path or "").endswith(".sql") else ""
+    try:
+        r = json.loads(text(rec))
+    except Exception:
+        return False
+    status = str((r.get("apply") or {}).get("status") or r.get("status") or "")
+    return bool(status) and not status.lower().startswith("applied")
+
+
+def _applied_at(path):
+    """When a migration's receipt says it applied ("applied": {"at": ...} or a status "APPLIED YYYY-MM-DD HH:MMZ"),
+    as a sortable "YYYY-MM-DDTHH:MM" string, or "" when the receipt does not say."""
+    rec = (path or "")[:-len(".sql")] + "_receipt.json" if (path or "").endswith(".sql") else ""
+    try:
+        r = json.loads(text(rec))
+    except Exception:
+        return ""
+    at = str((r.get("applied") or {}).get("at") or "") if isinstance(r.get("applied"), dict) else ""
+    if not at:
+        st = str((r.get("apply") or {}).get("status") or r.get("status") or "")
+        m = re.match(r"\s*APPLIED\s+(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})", st, re.I)
+        at = (m.group(1) + "T" + m.group(2)) if m else ""
+    return at.replace(" ", "T")[:16]
+
+
+def _applied_after_forward(path):
+    """An earlier-dated migration applied after this one (S835: #5035 applied the Dec 16 coordinator file at
+    2026-12-17 20:13Z, after this file's 04:16Z, and the pointer still names it). Both receipts carry the time."""
+    a, f = _applied_at(path), _applied_at(F.FORWARD)
+    return bool(a and f and a > f)
+
+
+check("(4) kb/migrations/.apply names this file, a later migration, or an earlier one not yet applied or applied after it",
+      trig.get("file") == F.FORWARD or (trig.get("file") or "") > F.FORWARD or _not_yet_applied(trig.get("file"))
+      or _applied_after_forward(trig.get("file")), trig)
 
 # ── (5) the build reads a folded code's save ──────────────────────────────────
 canon_doc = json.loads(text(F.CANONICAL))
@@ -186,9 +224,14 @@ want = {("allan_hancock", "HUMAN"): ("COUN", None, "HUSV"),
         ("los_angeles_trade_technical", "DIESEL"): ("DIES", "Diesel and Related Technology", "DIESLTK"),
         ("los_angeles_trade_technical", "HLTHHOC"): ("HTEC", "Health Occupations", "HLTHOCC"),
         ("glendale_community", "AD ST"): ("COUN", "Addiction Studies", "ADST")}
-miss = [k for k, (cm, t, to) in want.items()
-        if not rows.get(k) or rows[k][ic] != cm or (t and rows[k][iname] != t)
-        or (rows[k][idec] or {}).get("folded_to") != to]
+# A folded-from code whose courses the COCI Lookup now files wholly under the target (Hancock HUMAN under HUSV, the
+# S835 lookup refresh) has no row of its own; then the target row must read the same common subject.
+def _off(k, cm, t, to):
+    if not rows.get(k):
+        tgt = rows.get((k[0], to))
+        return not tgt or tgt[ic] != cm
+    return rows[k][ic] != cm or (t and rows[k][iname] != t) or (rows[k][idec] or {}).get("folded_to") != to
+miss = [k for k, (cm, t, to) in want.items() if _off(k, cm, t, to)]
 check("(6) the folded-from rows read their own saves (HUMAN is COUN, not HUMA)", not miss, miss)
 
 # ── (7) D2: the shell titles stay held ────────────────────────────────────────

@@ -1,7 +1,7 @@
 ---
 title: A generated file accepts your edit, and that is what makes it dangerous
 created: 2026-09-18
-updated: 2026-09-18
+updated: 2026-12-17
 tags: [methodology, generated-artifacts, ci, skyview]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -11,6 +11,8 @@ artifacts:
   - tests/skyview_built_from_source_test.py
   - scripts/check_generated.sh
   - prototype/build_ccr_atlas.py
+  - kb/_apply_curation.py
+  - tests/blueprint_rekey_m1073_test.py
 ---
 
 # A generated file accepts your edit, and that is what makes it dangerous
@@ -93,11 +95,27 @@ The comparison check is also the wrong tool where a generator is
 non-deterministic — timestamps, ordering, machine-dependent output. Fix the
 determinism first, or compare only the regions that are stable.
 
+## A second case: the export of a table (S833, 2026-12-17)
+
+The generator's input can be a database row instead of a source file. `kb/coci_curation.json`
+is the export of Supabase `kb_curation`, written by `kb/_apply_curation.py` in the daily
+dashboard run. PR `#5026` (2026-12-17) rekeyed Blueprint Reading by editing the JSON: WELD
+M10NO now merged into CNST M1181. The next daily run (commit `1bd6ccc7`, 18:28Z) exported the
+table again, and the table still held WELD M10NO merging into WELD M1073 (a 2026-06-12
+automerge row), so the file went back and `tests/blueprint_rekey_m1073_test.py` turned `main`
+red. The test is this note's comparison check doing its job.
+
+A second hand edit would fail the same way. The fix lives where the value lives: a guarded
+Rule 10 UPDATE of the table row with a before-value receipt, or an export that resolves
+`merge_into` through `kb/alias_chain.py`. Before editing a committed JSON, find what writes
+it, and when that writer reads a table, change the table.
+
 ## See also
 
 - `[[docs/ccr_atlas_lessons]]` — the SkyView workstream, 2026-09-18
 - PR `#1618` — the change that shipped into the artifact
 - PR `#1617` — the unrelated PR whose rebuild reverted it
+- PR `#5026` and daily commit `1bd6ccc7` — the export that put a hand-edited merge target back, 2026-12-17
 - PR `#1619` — the port to the sources, the guard, and the inventory fix
 - `CLAUDE.md` Rule 1 — the same rule for `excel_to_dashboard.py` and the dashboard
 

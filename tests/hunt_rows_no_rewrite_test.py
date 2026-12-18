@@ -11,7 +11,7 @@ WHAT THIS GUARDS:
       (no reason, the wrong field, the wrong value before, an entry main already had), and the fold and replace records;
   (3) the writer (kb/hunt_rows.py) on a temporary copy: `add` refuses an id that is already a row, `add --replaces`
       leaves the old row as it was, `fold` keeps what the row was waiting for, `correct` writes the entry (1) asks for,
-      `recheck` needs none, and what each writes passes (1) and tests/area_hunt_seeds_totals_test.py's counts;
+      `close` takes a finished row off with its record, `recheck` needs none, and what each writes passes (1) and tests/area_hunt_seeds_totals_test.py's counts;
   (4) where git has the commit: the merge COBIx named on #4707 (d3d8ea23, the merritt-columbia rotation row replaced
       in place) fails this check against its parent.
 
@@ -194,6 +194,21 @@ with tempfile.TemporaryDirectory() as tmp:
     check("recheck: date and note change, no entry is needed or written",
           d["rows"][0]["recheck_on"] == "2027-01-05" and d["rows"][0]["recheck_note"] == "looked again"
           and len(d["_row_edits"]) == n_before and h.violations(BASE, d) == [])
+    check("close: a reason is a sentence", "sentence" in (run("close", "hunt-x-3", "--reason", "done", "--by", "S833") or ""))
+    check("close: refuses a row that is not on the list", "no such row" in (run("close", "hunt-x-9", "--reason",
+          "the five are read and loaded", "--by", "S833") or ""))
+    prev = copy.deepcopy(d)  # a close PR is compared with main as it stood just before it
+    keep = copy.deepcopy([r for r in d["rows"] if r["id"] == "hunt-x-3"][0])
+    check("close: runs", run("close", "hunt-x-3", "--reason", "the five are read, loaded and live", "--by", "S833") is None)
+    d = now()
+    e = d["_row_edits"][-1]
+    check("close: the row leaves and _row_edits keeps what it was waiting for and why it is done",
+          [r["id"] for r in d["rows"]] == ["hunt-x-1"] and e["kind"] == "close" and e["id"] == "hunt-x-3"
+          and e["before"] == {f: keep[f] for f in h.GUARDED if f in keep} and e["reason"].startswith("the five"))
+    check("close: totals recounted and the rule passes", d["totals"]["rows"] == 1 and h.violations(prev, d) == [],
+          h.violations(prev, d))
+    bad = copy.deepcopy(d); bad["rows"].append(keep)
+    check("a close whose row is still on the list fails", len(h.violations(prev, bad)) == 1, h.violations(prev, bad))
     with open(path, encoding="utf-8") as f:
         check("the file is written the way it is kept", f.read() == h.dump(d))
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "area_hunt_seeds_totals_test.py"), path],
@@ -229,6 +244,23 @@ else:
     check("#4707's merge fails against its parent on the merritt-columbia rotation row's leaves_when and frees",
           any("hunt-programs-rotation-captures-merritt-columbia-s803n: leaves_when" in x for x in v)
           and any("hunt-programs-rotation-captures-merritt-columbia-s803n: frees" in x for x in v), v)
+
+# A new row's examples are a list of up to three strings (#5009: three rows carried one string each, and the Commons
+# build's row test failed on the handoff PR).
+def _refused(row):
+    try:
+        h._need(dict(row), {"rows": []})
+    except SystemExit:
+        return True
+    return False
+
+
+_ROW = {"id": "hunt-x", "area": "programs", "reason": "r", "owner": "The CPL queue (nightly)",
+        "recheck_on": "2026-12-18", "found_on": "2026-12-17", "leaves_when": "w"}
+check("add refuses examples given as one string", _refused(dict(_ROW, examples="a; b; c")))
+check("add refuses four examples", _refused(dict(_ROW, examples=["a", "b", "c", "d"])))
+check("add takes a list of up to three examples, or none",
+      not _refused(dict(_ROW, examples=["a", "b", "c"])) and not _refused(_ROW))
 
 if FAILS:
     print("%d of %d FAILED" % (len(FAILS), N[0]))

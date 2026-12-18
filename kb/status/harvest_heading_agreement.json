@@ -1,16 +1,16 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "c171007ae05430cdcfbd88329679a10122d4eb09",
+  "sha": "25ae6a72d1dfc856bb2855cc95277c37a2c2b39c",
   "date": "2026-12-17"
  },
- "as_of": "2026-12-13",
+ "as_of": "2026-12-17",
  "read_from": [
   "main"
  ],
  "totals": {
-  "records": 20076,
-  "agree": 16484,
+  "records": 20081,
+  "agree": 16489,
   "disagree": 204,
   "cannot_tell": 3388,
   "heading_absent": 252,
@@ -2753,9 +2753,9 @@
    "college": "Fresno City College",
    "read_from": "main",
    "platform": "curriqunet",
-   "records": 233,
+   "records": 238,
    "pdf_records": 0,
-   "agree": 212,
+   "agree": 217,
    "disagree": 17,
    "cannot_tell": 4,
    "heading_absent": 0,

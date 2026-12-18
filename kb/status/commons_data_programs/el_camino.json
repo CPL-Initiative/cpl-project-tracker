@@ -1,4 +1,4 @@
-{"schema":1,"college":"El Camino College","slug":"el_camino","basis":"live","census_at":"2026-12-17 04:49Z","correction_rules":true,"programs":[
+{"schema":1,"college":"El Camino College","slug":"el_camino","basis":"live","census_at":"2026-12-17 16:25Z","correction_rules":true,"programs":[
 {"cn":"08029","title":"Astronomy","award":"A.S. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"15255","title":"Digital Arts: Digital Photography","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
 {"cn":"15253","title":"Digital Arts: Illustration","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"reader_title_lookup","url":null,"not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
