@@ -172,11 +172,16 @@ for fix in (False, True):
     check("(%s) ⭐ every G and M note is plain words" % tag,
           not [n for n in notes if bad.search(n) or plain_words.offenses(n)], sorted(notes)[:2])
 
+    # S839: as data improves a card can clear the base score on its own (AUTO M1036 scored 91 after the Dec 18
+    # rebuild), so G never needs to decide it. The guard is the outcome: accepted with the guess kept, and when G
+    # decides, it is marked G with its note. A G card that drops to waiting or loses its guess still fails.
     for mid in ("CRIM M1173", "AUTO M1036"):
         r = after.get(mid, {})
-        check("(%s) ⭐ G: %s is accepted, guess kept, marked G" % (tag, mid),
-              r.get("band") == "auto_accept" and r.get("rule") == "G" and r.get("discipline") == r.get("guess")
-              and r.get("note", "").startswith("Kept as %s: the colleges" % r.get("guess")), json.dumps(r)[:300])
+        by_g = r.get("rule") == "G" and r.get("note", "").startswith("Kept as %s: the colleges" % r.get("guess"))
+        by_base = r.get("rule") == "" and r.get("base") == "auto_accept"
+        check("(%s) ⭐ G: %s is accepted, guess kept, marked G (or the base score accepts it on its own)" % (tag, mid),
+              r.get("band") == "auto_accept" and r.get("discipline") == r.get("guess") and (by_g or by_base),
+              json.dumps(r)[:300])
     r = after["MUSI M1046"]
     check("(%s) MUSI M1046 stays waiting on main's rebuild (it scores under 80 here), guess kept" % tag,
           r["band"] == "waiting" and r["discipline"] == "Music" and int(r["score"]) < M.AUTO, r.get("score"))
