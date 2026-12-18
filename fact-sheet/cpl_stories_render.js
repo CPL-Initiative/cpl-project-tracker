@@ -37,6 +37,21 @@
       (sx || sy ? 'translate:' + sx + '% ' + sy + '%;' : '') + (f.fit ? 'object-fit:contain;' : '');
   }
 
+  // A crop for the Fact Sheet card (Sam, 2026-12-18, r-stories-per-view-crop-sam-2026-12-18: "could we just use a
+  // tradition crop method for each view?"): {x, y, w, h}, fractions of the photo, drawn to fill the card's 4 by 3 photo
+  // box exactly (the manager locks the rectangle to that shape). A card without one keeps photoStyle() above.
+  function cropOf(c) {
+    if (!c || typeof c !== 'object') return null;
+    var x = parseFloat(c.x), y = parseFloat(c.y), w = parseFloat(c.w), h = parseFloat(c.h);
+    if (![x, y, w, h].every(isFinite) || w < 0.02 || h < 0.02 || x < 0 || y < 0 || x + w > 1.0001 || y + h > 1.0001) return null;
+    return { x: x, y: y, w: w, h: h };
+  }
+  function cropStyle(c) {
+    var r = function (n) { return Math.round(n * 10000) / 100; };
+    return 'position:absolute;max-width:none;aspect-ratio:auto;object-fit:fill;width:' + r(1 / c.w) + '%;height:' + r(1 / c.h) + '%;left:' +
+      r(-c.x / c.w) + '%;top:' + r(-c.y / c.h) + '%;';
+  }
+
   function injectCss() {
     if (document.getElementById('cpl-stories-css')) return;
     var css = ''
@@ -77,10 +92,11 @@
     pick(stories, PICK).forEach(function (s) {
       var card = document.createElement('div');
       card.className = 'cpl-story-card';
-      var img = safeImg(s.img) || localImg(s.img), html = '', st = photoStyle(s.frame), back = !!st && (/translate|contain/.test(st));
+      var img = safeImg(s.img) || localImg(s.img), html = '', crop = cropOf(s.crop), st = crop ? cropStyle(crop) : photoStyle(s.frame),
+        back = !crop && !!st && (/translate|contain/.test(st));
       var tag = img ? '<img class="cpl-story-photo" loading="lazy" referrerpolicy="no-referrer" '
         + 'alt="' + esc(s.name) + '" src="' + esc(img) + '"' + (st ? ' style="' + esc(st) + '"' : '') + ' onerror="this.style.display=\'none\'">' : '';
-      if (img && st) html += '<div class="cpl-story-ph">' + (back ? '<img class="cpl-story-back" src="' + esc(img) + '" alt="" aria-hidden="true">' : '') + tag + '</div>';
+      if (img && st) html += '<div class="cpl-story-ph"' + (crop ? ' data-crop="' + [crop.x, crop.y, crop.w, crop.h].join(',') + '"' : '') + '>' + (back ? '<img class="cpl-story-back" src="' + esc(img) + '" alt="" aria-hidden="true">' : '') + tag + '</div>';
       else html += tag;
       html += '<div class="cpl-story-body"><div class="cpl-story-name">' + esc(s.name) + '</div>';
       // The units as plain text right before the pathway, never a chip (v8 item 11), when the card carries them.
@@ -99,5 +115,5 @@
   else render();
 
   // Test/inspection surface.
-  window.CPL_STORIES_RENDER = { render: render, _pick: pick, _esc: esc, _trunc: trunc, _safeImg: safeImg, _localImg: localImg, _photoStyle: photoStyle };
+  window.CPL_STORIES_RENDER = { render: render, _pick: pick, _esc: esc, _trunc: trunc, _safeImg: safeImg, _localImg: localImg, _photoStyle: photoStyle, _cropStyle: cropStyle };
 })();

@@ -1903,7 +1903,8 @@ async function seedCommsRegister(page, theme) {
 
 // My CPL Stories with the team phrase (S801, 2026-12-12): two seeded stories in the List and one open in the editing
 // sidebar, with its held fields drawn disabled. The unseeded route reaches only the sign-in gate. S802 (2026-12-13): the
-// rows carry photos and show_logo, so the additional photos, the logo choice and Sharpen are measured.
+// rows carry photos and show_logo, so the additional photos, the logo choice and Sharpen are measured. S839
+// (2026-12-18): they carry crops too, and the first has a photo, so the crop box (Crop this view) is measured open.
 async function seedCplStories(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "cpl-stories") location.hash = "cpl-stories"; });
   await page.waitForFunction(() => !!window.CPL_STORIES_TAB, null, { timeout: 20000 });
@@ -1919,10 +1920,11 @@ async function seedCplStories(page, theme) {
       { id: "s1", story_key: "seed-one", display_name: "Seed O.", college: "Seed College", path: "Seed training → Seed degree", units: "12",
         headline: "Seed headline.", short_story: "A short seed story.", story: "A long seed story.", full_story: "A full seed story.", rating: 4,
         status: "Published", status_why: "", look: [], consent: "Not recorded", release: {}, frame: {}, web: { name: "Seed" }, updated_at: "2026-12-12T12:00:00Z",
-        photos: [], show_logo: true },
+        photos: [], show_logo: true, crops: {},
+        photo_url: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='600' height='800' fill='gray'/></svg>") },
       { id: "s2", story_key: "seed-two", display_name: "Seed T.", college: "Seed College", path: "Seed work → Seed certificate", units: null,
         headline: "Another seed.", short_story: "", story: "", full_story: "", rating: null, status: "Needs a look", look: ["Check the units"],
-        consent: "Asked", release: {}, frame: {}, web: {}, updated_at: "2026-12-11T12:00:00Z", photos: [], show_logo: false },
+        consent: "Asked", release: {}, frame: {}, web: {}, updated_at: "2026-12-11T12:00:00Z", photos: [], show_logo: false, crops: {} },
     ];
     const real = window.fetch;
     window.fetch = function (url) {
@@ -1938,7 +1940,9 @@ async function seedCplStories(page, theme) {
   await page.evaluate(() => {
     const s = document.querySelector('#cpl-stories-root [data-act="sharpen"]'); if (s) s.click();
     const d = document.querySelector('#cpl-stories-root [data-act="deck"]'); if (d) d.click();
+    const c = document.querySelector('#cpl-stories-root [data-act="crop"]'); if (c) c.click();
   });
+  await page.waitForFunction(() => !!document.getElementById("cst-cbox"), null, { timeout: 20000 });
   await page.waitForTimeout(300);
 }
 

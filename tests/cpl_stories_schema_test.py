@@ -112,6 +112,17 @@ def main():
           and "insert into" not in s839_sql.lower()
           and os.path.exists(os.path.join(os.path.dirname(s839), "2026-12-18_s839_cpl_story_audiences_seed_rollback.sql")))
     check("23: the S839 migration has its rollback", os.path.exists(s839.replace(".sql", "_rollback.sql")))
+    # S839 (Sam, 2026-12-18, r-stories-per-view-crop-sam-2026-12-18): a crop for each view, an object keyed by view,
+    # added re-runnably with a constant default; nothing dropped.
+    crops = os.path.join(ROOT, "kb", "migrations", "2026-12-18_s839_cpl_stories_crops.sql")
+    crops_sql = open(crops, encoding="utf-8").read() if os.path.exists(crops) else ""
+    check("24: crops is added re-runnably as a jsonb object, '{}' by default",
+          "alter table public.cpl_stories add column if not exists crops jsonb not null default '{}'::jsonb;" in crops_sql
+          and "check (jsonb_typeof(crops) = 'object')" in crops_sql)
+    check("25: the crops object holds no email address", "crops::text !~*" in crops_sql)
+    check("26: the crops migration drops nothing and writes no row",
+          not re.search(r"^\s*(drop (column|table)|insert|update|delete)\b", crops_sql, re.I | re.M))
+    check("27: the crops migration has its rollback", os.path.exists(crops.replace(".sql", "_rollback.sql")))
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)
 

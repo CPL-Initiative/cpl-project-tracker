@@ -6939,15 +6939,25 @@
     if (f.d0) v.push("--do:" + f.d0);
     return { cls: (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : ""), back: false, vars: v };
   }
+  // A crop for each view (Sam, 2026-12-18, r-stories-per-view-crop-sam-2026-12-18): a story whose entry carries a Hero
+  // header crop (crops.hero_desktop, crops.hero_phone) draws it through library/story_hero.js cropped(), the one copy
+  // every hero shares; until that script has loaded, and for a story with no crop, the framing below draws as before.
   function heroSlides() {
-    return hero.stories.map(function (p, n) {
+    var SH = window.CPL_STORY_HERO, any = false;
+    var out = hero.stories.map(function (p, n) {
       var fr = heroFraming(p), vars = fr.vars, src = esc(STORY_DIR + p.photo);
-      return '<div class="lib-slide' + fr.cls + (n === hero.i ? " on" : "") + '"' +
-        (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
+      var old = (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
           (fr.nudge ? ' style="' + HERO_BACK + '"' : "") + ">" : "") +
-        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + "></div>";
+        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + ">";
+      var crop = SH && SH.cropped ? SH.cropped(p, src, "hero_desktop", "hero_phone", 560, old, n ? ' loading="lazy"' : "") : null;
+      if (crop) any = true;
+      return '<div class="lib-slide' + fr.cls + (n === hero.i ? " on" : "") + '"' +
+        (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" + (crop || old) + "</div>";
     }).join("");
+    if (any) SH.cropCss();
+    return out;
   }
+  function heroHasCrops() { return (hero.stories || []).some(function (p) { return p && p.crops && typeof p.crops === "object" && (p.crops.hero_desktop || p.crops.hero_phone); }); }
   var HERO_BACK = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8)";
   function heroFill() {
     var ph = document.getElementById("lib-hero-photo");
@@ -6963,7 +6973,17 @@
     if (window.CPL_STORY_HERO || document.getElementById("lib-sh-js")) return;
     var sc = document.createElement("script");
     sc.id = "lib-sh-js"; sc.src = "library/story_hero.js"; sc.async = true;
-    sc.onload = function () { if (hero.stories) heroSign(hero.i); };
+    sc.onload = function () {
+      if (!hero.stories) return;
+      // The hero was filled before the shared script arrived: a story with a crop is drawn again, now with its crop.
+      var ph = document.getElementById("lib-hero-photo");
+      if (ph && ph.getAttribute("data-filled") && heroHasCrops()) {
+        Array.prototype.forEach.call(ph.querySelectorAll(".lib-slide"), function (el) { el.parentNode.removeChild(el); });
+        ph.insertAdjacentHTML("afterbegin", heroSlides());
+        heroShow(hero.i);
+      }
+      heroSign(hero.i);
+    };
     (document.head || document.body).appendChild(sc);
   }
   function heroLoad() {

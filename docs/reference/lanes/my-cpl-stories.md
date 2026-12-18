@@ -216,3 +216,20 @@ working GitHub key. #5078 (merged on COBIx's No blockers) falls back to `LIBRARY
 started `stories-sync.yml` run 50320352350 (`workflow_dispatch`). The save-triggered sync uses the same function.
 
 **DECIDED (S838, 2026-12-18): Refresh now shows a progress popup (on #5045).** Sam: *"would be better to have a progress bar like the team library uses when drafting a document"* and *"popup progress bar that disappears when the process has completed successfully"*. A fixed popup (`cst-refresh-pop`) follows the Stories sync, then the site deploy, from GitHub's public API (no key, a read every 20 s; the deploy's bar and its 90 s wait start when the page sees the sync done, COBIx on #5045), and closes itself when the deploy succeeds, or 90 s after a sync with nothing to deploy. A failed run keeps it up with the run's link. If GitHub can't be read, it runs on time and closes at 5 min; it gives up at 15 min. `tests/cpl_stories_refresh_now.test.js` check 8.
+
+**IN REVIEW (S839, 2026-12-18): a crop for each view (`r-stories-per-view-crop-sam-2026-12-18`).** Sam: *"i can't seem
+to find a position and size for the photo that works on all views"*, *"could we just use a tradition crop method for
+each view?"* and *"keep the focus point so when people resize their screen the image tries to keep the focal point as
+much as possible"*. Column `cpl_stories.crops` (jsonb, keyed by view, fractions of the photo; migration
+`2026-12-18_s839_cpl_stories_crops.sql`, add only). Six views with their shapes in `library/story_hero.js` `VIEWS`:
+Hero header desktop 1.55 and phone 1.83, slide show desktop 0.9 and phone 1.79, Fact Sheet card 4:3, MAP website card
+3:1. *Crop this view* under the preview tabs opens a crop box locked to the view's shape (eight handles, the outside
+dimmed, arrows move, Shift and an arrow resize, Reset, Done); the focus point (lens) stays and starts every view's
+default crop, which is today's framing as a rectangle. Zoom, the nudges, the safe zone, Show the whole photo, the
+framing box and the signature sliders leave the panel once the column is live. The slide preview is a true 16:9,
+measured whole; the signature drags on it (frame `sigX`/`sigY`, `sigV: 2`) and the slide show draws it there. The
+sync carries `crops`, `focus` and `sig`; the heroes, the slide show and the Fact Sheet card draw a crop, keeping the
+focus point in view when a frame's shape differs (`cropWindow`). Guard `tests/cpl_stories_crop.test.js`.
+**DECIDED (S839, Sam's to revise):** the slide show's true shape is 16:9 (1440 by 810); the public Fact Sheet's cards
+still come from the MAP website (`tools/source_cpl_stories.mjs`), so the Fact Sheet crop shows in the preview only, as
+does the MAP website card's (MAP's own page).

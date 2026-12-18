@@ -196,6 +196,7 @@
     "cpl_pathways_together_alternatives.test.js": 7,
     "cpl_session.test.js": 73,
     "cpl_session_return_tab.test.js": 26,
+    "cpl_stories_crop.test.js": 35,
     "cpl_stories_frame_fit.test.js": 68,
     "cpl_stories_org_audience.test.js": 24,
     "cpl_stories_tab.test.js": 45,
