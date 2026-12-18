@@ -79,9 +79,14 @@ function load() {
   const inView = (STORY.slice(STORY.indexOf("var S=")).split("\n")[0].match(/"photo":\s*"[^"]+"/g) || []).filter(function (x) { return !/_cta\./.test(x); }).length;
   check("⭐ every My CPL Story photo is read from the story view (no copy), the call to action left out",
     !!parsed && parsed.length === inView && parsed.length === SRC_COUNT && parsed.every(function (p) { return !/_cta/.test(p.photo); }), parsed && parsed.length);
-  const slides = doc.querySelectorAll("#lib-teamhero .lib-slide img");
+  // Count slides, not images: a story framed with Show the whole photo draws its photo over a blurred copy
+  // (`img.sh-back`), so one slide can hold two images (S839: the live sync set `fit`, and 38 stories drew 39).
+  const slides = doc.querySelectorAll("#lib-teamhero .lib-slide");
+  const photos = doc.querySelectorAll("#lib-teamhero .lib-slide img:not(.sh-back)");
   check("⭐ the hero holds one slide per story, each photo from the story view's folder",
-    slides.length === parsed.length && Array.prototype.every.call(slides, function (i) { return /^library\/my-cpl-story\/photos\//.test(i.getAttribute("src")); }), slides.length);
+    slides.length === parsed.length && photos.length === parsed.length &&
+    Array.prototype.every.call(doc.querySelectorAll("#lib-teamhero .lib-slide img"), function (i) { return /^library\/my-cpl-story\/photos\//.test(i.getAttribute("src")); }),
+    slides.length + " slides, " + photos.length + " photos");
   // The 37 seeded stories were framed by hand in code. A story a person adds in the manager (john-s, 2026-12-16) has no
   // entry here and never will: its framing is its own `frame` from the manager, else the default. So the guard is on
   // the seeded keys (read from the seed, never typed), and a person's new story cannot fail it.
