@@ -109,7 +109,8 @@ def main():
           len(re.findall(r"^  \('[a-z0-9-]+', '[^']+', \d+, 'cpl-stories-s839@bot'\)", seed_sql, re.M)) == 8
           and "on conflict (slug) do nothing;" in seed_sql
           and "-- declared-rows: public.cpl_story_audiences 8" in seed_sql
-          and "insert into" not in s839_sql.lower())
+          and "insert into" not in s839_sql.lower()
+          and os.path.exists(os.path.join(os.path.dirname(s839), "2026-12-18_s839_cpl_story_audiences_seed_rollback.sql")))
     check("23: the S839 migration has its rollback", os.path.exists(s839.replace(".sql", "_rollback.sql")))
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)

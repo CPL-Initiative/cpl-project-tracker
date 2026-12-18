@@ -3,7 +3,7 @@
 -- declared-rows: public.cpl_story_audiences 8
 -- Applied through supabase-migrate.yml (kb/migrations/.apply) after 2026-12-18_s839_cpl_stories_org_audience.sql has
 -- created the table. INSERT-only, ON CONFLICT (slug) DO NOTHING, cohort added_by 'cpl-stories-s839@bot' (Rule 10 a).
--- Rollback: delete from public.cpl_story_audiences where added_by = 'cpl-stories-s839@bot'; (removes only this cohort;
+-- Rollback: kb/migrations/2026-12-18_s839_cpl_story_audiences_seed_rollback.sql (removes only this cohort;
 -- an audience Sam added from the tab carries his own added_by and stays).
 -- Source: COBIx on #5045 (2026-12-18T13:28Z), item G's initial options, from Sam's testing.
 -- ============================================================================
