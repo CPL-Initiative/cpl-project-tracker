@@ -164,3 +164,41 @@ Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`), the funding lane's N
 Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
 
 Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 7 hunt rows worked and 3 of them closed; 159 carried a recheck date before Dec 18 at the start). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 08:12-08:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5057, #5058, #5059), and #5055 from the earlier firing. Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 09:12Z firing (S836n)
+
+S836 had not worked since 04:39Z and the 08:12Z firing had released the lock, so this firing ran as S836n again: no moniker, no new handoff file. Lock `S836n 2026-12-18T09:12Z`, taken clean and released at the end.
+
+Mode: one session (3 programs ready to read against a floor of 25, census of 07:30Z; no outline host with 400 pages due; the UTC day's one full outline read and one preparation run were used by Victor Valley's read and Napa Valley's page read; Friday UTC is no rotation day, and tail mode sends no paid read under the floor).
+
+`main`'s full run after #5058 and #5059 is green (JS tests 50260530098 on 12a9bfab; 50258478405 on #5059's merge). COBIx posted nothing after 08:21Z.
+
+Done, in order:
+
+- **The five eLumen guest shells, rechecked with the row's recorded method** (`kb/_laccd_elumen_read.py --road guest --tenants <tenant> --trial 4`, run locally at 09:15Z). The guest sign-in worked at all five. **Merced** (146 departments), **Glendale** (104) and **Coalinga** (70) each read 4 of 4 courses, every one printing SLOs and objectives. **Calbright** (5 departments) and **Compton** (50) list 0 courses. Coalinga's and Compton's rows had no recorded recheck before tonight. No full read was sent: the UTC day's one full read was Victor Valley's.
+- **#5061 (low-risk, ready), the fix S792 asked for before any Merced load.** A second local trial of 60 Merced courses: ACTG-04A files "A. SLO A", "B. SLO B" and "C. SLO C" as objectives (1 course of 60), and 4 labeled lists are stored out of their printed order (C, A, A1, B7, A4 by `seq`). The guest reader leaves a pointer out and flags the row `objective_slo_pointer_dropped`; a list whose every entry carries a printed label takes the label's order; a list with any unlabeled entry keeps eLumen's order. Against the nine guest reads already committed (9,786 courses with objectives): 0 pointers and 1 list that would reorder (West Hills Lemoore). `tests/laccd_elumen_read_test.py` 21 of 21. The trial files were not committed.
+- **The census after #5008:** the first half of its hunt row is met (census 50003304807, Dec 17, shows Victor Valley and Berkeley City public). No full census has run since #5008; the workflow's Sunday run on `main` (Dec 20) is the next, and the comparison with 49204036771 follows it. No extra dispatch was sent.
+- Steps 6, 7 and 9, read live at 09:22Z: the same seven Library requests as at 08:20Z (nothing to draft), no unbuilt Exhibits-tab rule, no open re-analysis request, no to-do marked done since Dec 17. Step 10 ran at 06:12Z. Live counts at 09:22Z: `course_outcomes` 137,960 and `program_requirement_records` 20,027.
+
+Open PRs left as they are, each with its owner: #4954 (COBIx's; `test` fails on its head 5212ac8e) and #4944 (COBIx's; `test` green, a conflict with `main`), #5045 (Stories v8, a draft until Sam tests the framing), #4893 (a draft; the CNST M1107 pointer waits on Sam), #4726 (S803n's draft, by its own note).
+
+#### Hunt rows (this firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-elumen-guest-merced` | Trial of 60 read; #5061 first, then the full guest read (`road=guest`, `tenants=mccd`) and its load | Sky, as Sam's eLumen delegate | Dec 19 |
+| `hunt-courses-elumen-guest-glendale` | 4 of 4 read with SLOs; the full guest read the night after Merced's | Sky, as Sam's eLumen delegate | Dec 19 |
+| `hunt-courses-elumen-guest-coalinga` | 4 of 4 read with SLOs; the full guest read after Glendale's | Sky, as Sam's eLumen delegate | Dec 19 |
+| `hunt-courses-elumen-guest-calbright`, `hunt-courses-elumen-guest-compton` | Sign-in works, 0 courses listed; nothing to load | Sky, as Sam's eLumen delegate | Dec 22 |
+| `hunt-courses-census-after-5008-not-run-s829` | Half met; the comparison follows Sunday's full census | The CPL queue | Dec 21 |
+| `hunt-courses-santiago-canyon-outline-host`, `hunt-courses-sequoias-older-outlines-no-slos`, `hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n` | Not worked this firing; the Dec 17 recheck has no recorded outcome | as on each row | Dec 19 |
+
+No row was added. The older rows with a recheck date before Dec 18 were not worked beyond these, and the other rows due Dec 19 keep the earlier firings' notes.
+
+**NEXT for the night:** #5061 merges on its green `test`. From 00:00Z Dec 19: Merced's full guest read as the full read (the Coast district's new-only reread moves a night), and Napa Valley's index run (`pdflist=`, `slugs=napa_valley`) as the preparation run; Glendale's and Coalinga's full reads on the nights after; then this handoff's list from item 3.
+
+Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`), the harvest lane's NEXT, the hunt rows, the `cpl_memory` rows `f-merced-guest-objectives-slo-pointers-and-order-s836n` and `m-elumen-guest-shells-rechecked-dec18-s836n` (each logged), and the vault note `07-session-notes/2026-12-18-s836n-night-run-0912z.md`. Skipped: everything else in the full set; the holder of 836 writes handoff 837.
+
+Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
+
+Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 9 hunt rows worked, none closed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 09:12-09:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (#5061 ready on green). Waiting on COBIx: none. Hunt rows added: 0.
