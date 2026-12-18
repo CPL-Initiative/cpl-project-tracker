@@ -202,3 +202,38 @@ Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`), the harvest lane's N
 Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
 
 Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 9 hunt rows worked, none closed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 09:12-09:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (#5061 ready on green). Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 10:12Z firing (S836n)
+
+S836 had not worked since 04:39Z and the 09:12Z firing had released the lock, so this firing ran as S836n again: no moniker, no new handoff file. Lock `S836n 2026-12-18T10:12Z`, taken clean and released at the end.
+
+Mode: one session (3 programs ready to read against a floor of 25, census of 07:30Z, with 30 more waiting on a reader change; no outline host with 400 pages due; the UTC day's one full outline read and one preparation run were used by Victor Valley's read and Napa Valley's page read; Friday UTC is no rotation day, and tail mode sends no paid read under the floor). With no collection step open, the firing took item 6 of COBIx's brief: the scheduled workflows that fail on `main`.
+
+Done, in order:
+
+- **#5063 (merged 10:30Z, low-risk), the MID outcomes compare reads again** (#4734; its last pass was run 49023368764 on Dec 12, and #5063's own text says Dec 14, the oldest failure this firing had listed). The reader asked for each page by offset and asked the exact count on every page. Measured on the live table (137,960 rows; the anon role's statement timeout is 3 seconds): the page at offset 97,000 took 6,655 ms, the same 1,000 rows by `id > 97000` took 131 ms, and the count alone took 46 ms. `postgres_logs` show statement timeouts at 07:00Z to 07:03Z, the minutes run 50244341069 failed. The reader now pages by id and asks the count once, after the last page. `tests/mid_outcomes_compare_test.py` 55 of 55. Dispatched on `main` after the merge, run 50276902845 succeeded and landed the Dec 18 report (commit 5d9b0604), the first since Dec 12. #4734 is closed (the pull request's own words closed it at the merge, three minutes before the run could; the run then passed).
+- **#5064 (merged 10:41Z, low-risk), the Commons click-through passes again** (#3555, failing since Dec 16). Two causes, both in the check. The Courses and M-IDs card now links the Needs an M-ID filter from a count, and the rule named no pattern, so the script threw; a rule with no pattern now reads no figure, and the rule says why the two counts differ. The Exhibits List draws its No Common SUBJ word before its stored subjects arrive; the check now reads a figure again until it settles. Dispatched on the branch with the live tables (run 50276165585): 14 of 14 links, against 11 of 14 on Dec 17.
+- **A finding from the logs:** PostgREST answered HTTP 500 to 42 anon reads of `program_requirement_records` in the 24 hours before 10:24Z, in three bursts, the same timeout as #4734. A hunt row names the reads.
+- Steps 6, 7 and 9, read live at 10:22Z: the same seven Library requests as at 09:22Z (nothing to draft), no unbuilt Exhibits-tab rule, no open re-analysis request, no to-do marked done since Dec 17. Step 10 ran at 06:12Z. Live counts at 10:22Z: `course_outcomes` 137,960 and `program_requirement_records` 20,027.
+
+Open PRs left as they are, each with its owner: #4954 and #4944 (COBIx's), #5045 (Stories v8, a draft until Sam tests the framing), #4893 (a draft; the CNST M1107 pointer waits on Sam), #4726 (S803n's draft, by its own note).
+
+#### Hunt rows (this firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-anon-reads-of-program-records-time-out-s836n` (new) | 42 anon reads of program records answered HTTP 500 in 24 hours: the Commons data build's eight day windows at 07:03Z, the Programs List's own reads in the 00:00Z hour, the click-through's minute on Dec 17 | Sky (Programs) | Dec 19 |
+| `hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n` (new) | The Exhibits List shows "No Common SUBJ (1,556)" for two to three seconds, then 20 | Sky (Exhibits) | Dec 21 |
+| `hunt-courses-membership-count-links-needs-an-mid-filter-s836n` (new) | The card's 4,044 cards link a filter that counts 1,881 local courses | Sky (Courses) | Dec 21 |
+
+The 152 rows with a recheck date on or before Dec 18 were not worked this firing; each keeps the earlier firings' note or reads "outcome not recorded".
+
+The nightly click-through's own run on `main` (50279192066, started by its schedule at 10:46Z, which canceled this firing's dispatch 50278791267) passed 14 of 14 with #5064, and this firing closed #3555; the workflow has no step that closes its issue on a pass.
+
+**NEXT for the night:** from 00:00Z Dec 19: Merced's full guest read as the full read and Napa Valley's index run (`pdflist=`, `slugs=napa_valley`) as the preparation run, as the 09:12Z firing wrote; then this handoff's list from item 3.
+
+Light checkpoint: the lint (`kb/docs_audit/2026-12-18.md`), the hunt rows, the `cpl_memory` rows `f-mid-compare-pages-by-id-count-once-s836n` and `p-anon-offset-paging-times-out-on-large-tables-s836n` (each logged), and the vault note `07-session-notes/2026-12-18-s836n-night-run-1012z.md`. Skipped: everything else in the full set; no lane's state moved; the holder of 836 writes handoff 837.
+
+Let go: no PR subscription, check-in or artifact watch was made this firing. The queue lock is released.
+
+Mode: single (3 programs ready, floor 25; 0 found pages to read; 0 lookup candidates worked; 0 outline hosts read, the UTC day's two slots used; 0 hunt rows worked of 152 due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model estimate not available + $0 paid reads; 10:12-10:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#5063, #5064). Waiting on COBIx: none. Hunt rows added: 3.
