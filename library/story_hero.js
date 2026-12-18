@@ -66,11 +66,29 @@
   // the horizontal position, --do and --po the scale's origin on desktop and phone, and "fit" to show the whole photo
   // over a soft blurred copy of itself (sh-back, decorative). An entry without one is framed exactly as before.
   function num(v, d, lo, hi) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
+  // One surface's frame (UI spec v8, 2026-12-18, item 10): the Hero header's values (the entry's top level), with the
+  // surface's own (frame.s.story, .fact, .web) on top where a person framed it on its own. surf() of "hero" is the top.
+  function surf(e, name) {
+    if (!e || typeof e !== "object") return null;
+    var o = {}, k, own = name && name !== "hero" && e.s && typeof e.s === "object" ? e.s[name] : null;
+    for (k in e) if (k !== "s") o[k] = e[k];
+    if (own && typeof own === "object") for (k in own) o[k] = own[k];
+    return o;
+  }
+  // The nudge (sx, sy: percent of the photo box, right and down) moves the photo inside its box, and a soft blurred
+  // copy of the same photo fills what it uncovers: the left-edge safe zone (sx 15, item 5) and a raised face (zoom with
+  // a negative sy, item 10). It rides on the individual translate property, so each page's own transform (its scale or
+  // slow zoom) is untouched, and the backdrop's look is inline, so a page needs no rule for it.
+  var BACK = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8)";
+  function nudge(e) {
+    var sx = num(e && e.sx, 0, -30, 40), sy = num(e && e.sy, 0, -40, 40);
+    return sx || sy ? "translate:" + sx + "% " + sy + "%" : "";
+  }
   function framing(p) {
     var e = p && p.frame;
     if (e && typeof e === "object") {
-      var x = num(e.x, 50, 0, 100), y = num(e.y, 35, 0, 100), py = num(e.py, y, 0, 100), z = num(e.z, 100, 100, 300) / 100;
-      return { cls: e.fit ? " fit" : "", back: !!e.fit,
+      var x = num(e.x, 50, 0, 100), y = num(e.y, 35, 0, 100), py = num(e.py, y, 0, 100), z = num(e.z, 100, 100, 300) / 100, nd = nudge(e);
+      return { cls: e.fit ? " fit" : "", back: !!e.fit || !!nd, nudge: nd,
         vars: ["--dx:" + x + "%", "--dy:" + y + "%", "--py:" + py + "%", "--ds:" + z, "--ps:" + z, "--do:" + x + "% " + y + "%", "--po:" + x + "% " + py + "%"] };
     }
     var f = FRAME[p.k] || {}, v = [];
@@ -83,8 +101,9 @@
       var fr = framing(p), v = fr.vars, src = esc(o.dir + p.photo);
       if (o.vars) v = v.concat(o.vars(p) || []);
       return '<div class="' + o.slide + fr.cls + (n ? "" : " " + o.on) + '" data-story="' + esc(p.k) + '"' +
-        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy">' : "") +
-        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
+        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
+          (fr.nudge ? ' style="' + BACK + '"' : "") + ">" : "") +
+        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + "></div>";
     }).join("");
   }
   // mount(o) fills one hero. o.dir is the story view's folder (ending in /); o.photo the frame the slides go in (an
@@ -149,5 +168,5 @@
       .then(function (h) { return build(parse(h)); }, function () { return fail(); });
     return api;
   }
-  window.CPL_STORY_HERO = { frame: FRAME, framing: framing, slides: slides, parse: parse, caption: caption, logo: logo, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, logo: logo, mount: mount, MS: MS };
 })();

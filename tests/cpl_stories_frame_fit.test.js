@@ -104,7 +104,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const fr = m.doc.getElementById("cst-frame"), back = fr.querySelector("img.cst-frame-back");
     check("A5: ⭐ checking the box marks the frame version 2 with fit on", d().frame.v === 2 && d().frame.fit === true, JSON.stringify(d().frame));
     check("A5: ⭐ the frame draws the photo whole: the fit class, whose rule is object-fit:contain on the photo",
-      fr.classList.contains("cst-fit") && /\.cst-frame\.cst-fit #cst-frame-img\{object-fit:contain;\}/.test(SRC));
+      fr.classList.contains("cst-fitc") && /\.cst-frame\.cst-fitc #cst-frame-img\{object-fit:contain;\}/.test(SRC));
     check("A5: ⭐ a blurred, dimmed copy of the same photo sits behind it, decorative",
       !!back && back.getAttribute("src") === m.doc.getElementById("cst-frame-img").getAttribute("src") && back.getAttribute("alt") === "" &&
       back.getAttribute("aria-hidden") === "true" && !!(back.compareDocumentPosition(m.doc.getElementById("cst-frame-img")) & 4) &&

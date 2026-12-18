@@ -126,28 +126,52 @@ def from_row(row, old=None):
 
 FRAME_V = 2
 ZOOM_MAX = 300
+NUDGE_SX, NUDGE_SY = (-30, 40), (-40, 40)
+FRAME_SURFACES = ("story", "fact", "web")
 
 
 def pub_frame(frame):
     """The page's frame for a row's `frame` json, or None. Only a version 2 frame (set by a person with the manager's
     framing controls: drag, a slider, Show the whole photo) is carried: {"x","y","py","z","fit"}, the photo's position
     left to right and top to bottom (desktop, then the phone band), the zoom in percent and whether the whole photo
-    shows. The heroes (library/story_hero.js) and the slide show read it from the story view's S array."""
+    shows; sx and sy when the photo is nudged, and s.<surface> for a surface framed on its own (UI spec v8). The heroes (library/story_hero.js) and the slide show read it from the story view's S array."""
     if not isinstance(frame, dict) or frame.get("v") != FRAME_V:
         return None
 
-    def num(key, default, lo, hi):
-        try:
-            v = float(str(frame.get(key)).strip().rstrip("%"))
-        except (TypeError, ValueError):
-            v = default
-        if v != v:  # NaN
-            v = default
-        v = round(max(lo, min(hi, v)), 1)
-        return int(v) if v == int(v) else v
-    y = num("dy", 35, 0, 100)
-    return {"x": num("dx", 50, 0, 100), "y": y, "py": num("py", y, 0, 100), "z": num("zoom", 100, 100, ZOOM_MAX),
-            "fit": frame.get("fit") is True}
+    def one(src, with_py):
+        def n(key, default, lo, hi):
+            try:
+                v = float(str(src.get(key)).strip().rstrip("%"))
+            except (TypeError, ValueError):
+                v = default
+            if v != v:  # NaN
+                v = default
+            v = round(max(lo, min(hi, v)), 1)
+            return int(v) if v == int(v) else v
+        y = n("dy", 35, 0, 100)
+        out = {"x": n("dx", 50, 0, 100), "y": y}
+        if with_py:
+            out["py"] = n("py", y, 0, 100)
+        out["z"] = n("zoom", 100, 100, ZOOM_MAX)
+        out["fit"] = src.get("fit") is True
+        # The nudge (UI spec v8, 2026-12-18): the photo moved inside its box, percent right and down, over a blurred
+        # copy of itself; carried only when set, so an entry without one reads as before.
+        sx, sy = n("sx", 0, NUDGE_SX[0], NUDGE_SX[1]), n("sy", 0, NUDGE_SY[0], NUDGE_SY[1])
+        if sx:
+            out["sx"] = sx
+        if sy:
+            out["sy"] = sy
+        return out
+
+    out = one(frame, True)
+    # A surface framed on its own (the slide show, the Fact Sheet card, the MAP website card) keeps its values under
+    # s.<surface>, each over the Hero header's; the manager writes them, the pages read them.
+    own = frame.get("s")
+    if isinstance(own, dict):
+        for k in FRAME_SURFACES:
+            if isinstance(own.get(k), dict):
+                out.setdefault("s", {})[k] = one(dict({kk: frame.get(kk) for kk in ("dx", "dy", "zoom", "fit", "sx", "sy")}, **own[k]), False)
+    return out
 
 
 def logo_need(entry, logo_on_disk):

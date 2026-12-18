@@ -93,8 +93,13 @@
   // (library/my-cpl-story/ opened with ?preview=1, which reads previewStory() from this tab), and the Fact Sheet card
   // (fact-sheet/cpl_stories_render.js with the Fact Sheet's own stylesheet). The MAP website lives off this site, so its
   // tab compares the words; Sources and history is the record's provenance.
-  var PREVIEWS = [["hero", "Team Library hero"], ["story", "Story slide show"], ["fact", "Fact Sheet"],
-    ["web", "MAP website"], ["history", "Sources and history"]];
+  // UI spec v8 (Sam, 2026-12-18): the first is the Hero header (item 5), the hero every COBI hero view shares; the
+  // Sources and history view is gone (item 9), its facts stay in the Story details at the panel's foot.
+  var PREVIEWS = [["hero", "Hero header"], ["story", "Story slide show"], ["fact", "Fact Sheet"], ["web", "MAP website"]];
+  var PV_NAME = { hero: "Hero header", story: "Story slide show", fact: "Fact Sheet", web: "MAP website" };
+  // The framing box takes the surface's photo shape: the Hero header and the slide show's shorter frames (item 5:
+  // 2.5 to 1 in the sidebar; item 6: 2.7 to 1), the Fact Sheet card's photo and the MAP website card's photo column.
+  var FRAME_ASPECT = { hero: "2.5/1", story: "2.7/1", fact: "4/3", web: "1/1" };
   var WIDTHS = [["desktop", "Desktop"], ["phone", "Phone"]];
   var STORY_DIR = "library/my-cpl-story/";
   // The Team Library hero's rules and per-story framing, copied from library.js (HERO_CSS, HERO_FRAME) so the preview
@@ -157,12 +162,20 @@
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
     doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
-  var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4, sharpen: 0 };
+  var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4, sharpen: 0, sx: 0, sy: 0 };
+  // Framing for each preview surface (Sam's UI spec v8, 2026-12-18, item 10: the editor's position, zoom and Show the
+  // whole photo on all four surfaces). The top-level frame is the Hero header's; a surface a person framed on its own
+  // keeps its values under frame.s.<surface>, and one never framed takes the Hero header's. sx and sy nudge the photo
+  // inside its box (percent of the box, right and down; up is negative), over a soft blurred copy of itself that fills
+  // what the nudge uncovers: the left-edge safe zone (item 5) is sx 15, and a subject at the photo's bottom edge rises
+  // with zoom and a negative sy, past the edge a plain pan stops at.
+  var SURFACES = ["hero", "story", "fact", "web"], SURF_KEYS = { dx: 1, dy: 1, zoom: 1, fit: 1, sx: 1, sy: 1 };
+  var NUDGE = { sx: [-30, 40], sy: [-40, 40] }, SAFE_SX = 15;
   // Frame version 2 (S822, Sam, 2026-12-16: "they come in zoomed with no room to crop (or zoom out)"). A frame a person
   // set with one of these controls carries v: 2 and "fit" (Show the whole photo); only such a frame reaches the public
   // pages (scripts/stories_sync.py carries it on the story's entry, and the heroes and the slide show read it there).
   // A frame without v: 2 changes nothing public: the heroes keep their own measured framing (HERO_FRAME).
-  var FRAME_V = 2, FRAME_PUBLIC = { dx: 1, dy: 1, py: 1, zoom: 1, fit: 1 }, ZOOM_MAX = 300;
+  var FRAME_V = 2, FRAME_PUBLIC = { dx: 1, dy: 1, py: 1, zoom: 1, fit: 1, sx: 1, sy: 1 }, ZOOM_MAX = 300;
   var PHOTO_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
   var VIEW_MIN = 360, PANEL_MIN = 360, PANEL_STEP = 40;
   var LOGO_EXTS = ["png", "jpg", "webp", "svg"];
@@ -266,13 +279,36 @@
   function frameOf(r) {
     var f = (r && r.frame) || {}, o = {};
     for (var k in FRAME0) { var n = parseFloat(f[k]); o[k] = isFinite(n) ? n : FRAME0[k]; }  // the mock kept "50%"
-    if (f.v === FRAME_V) { o.fit = !!f.fit; o.v = FRAME_V; return o; }
+    if (f.v === FRAME_V) { o.fit = !!f.fit; o.v = FRAME_V; if (f.s && typeof f.s === "object") o.s = copy(f.s); return o; }
     // An older frame opens showing what the heroes draw today: the whole photo where HERO_FRAME says contain, and its
     // scale as the zoom. Reading it marks nothing; the frame becomes version 2 when a person changes a control.
     var h = HERO_FRAME[r && r.story_key] || {}, ds = Math.round(parseFloat(h.ds) * 100);
     o.fit = typeof f.fit === "boolean" ? f.fit : !!h.contain;
     if (o.zoom === FRAME0.zoom && isFinite(ds) && ds > 100) o.zoom = Math.min(ZOOM_MAX, ds);
     return o;
+  }
+  // The surface the framing controls set: the preview showing (the Hero header unless another is open).
+  function frameTarget() { return SURFACES.indexOf(state.preview) > 0 ? state.preview : "hero"; }
+  // The frame as the controls show it for one surface: the Hero header's values, with that surface's own on top.
+  function frameView(r, surf) {
+    var o = frameOf(r), own = surf && surf !== "hero" && o.s && o.s[surf];
+    if (own) for (var k in SURF_KEYS) if (own[k] != null) o[k] = k === "fit" ? !!own[k] : (isFinite(parseFloat(own[k])) ? parseFloat(own[k]) : o[k]);
+    o.own = !!own; o.surf = surf || "hero";
+    return o;
+  }
+  // One control's value, written where the showing surface keeps it; any framing a person sets makes the frame
+  // version 2. The first change on a surface other than the Hero header copies the Hero header's values there.
+  function setFrame(d, k, v, surf) {
+    var fr = frameOf(d);
+    surf = surf || frameTarget();
+    if (surf !== "hero" && SURF_KEYS[k]) {
+      fr.s = fr.s || {};
+      if (!fr.s[surf]) { var seed = {}; for (var j in SURF_KEYS) seed[j] = fr[j]; fr.s[surf] = seed; }
+      fr.s[surf][k] = v;
+    } else fr[k] = v;
+    if (FRAME_PUBLIC[k]) fr.v = FRAME_V;
+    d.frame = fr;
+    return frameView(d, surf);
   }
   function webOf(r) { var w = (r && r.web) || {}; return { name: w.name || "", path: w.path || "", quote: w.quote || "", college: w.college || "" }; }
   function relOf(r) { var x = (r && r.release) || {}; return { name: !!x.name, photo: !!x.photo, story: !!x.story, video: !!x.video }; }
@@ -1130,7 +1166,8 @@
       // Show the whole photo: the photo whole in the frame, over a soft blurred, dimmed copy of itself (decorative).
       ".cst-frame .cst-frame-back{display:none;transform:scale(1.15);filter:blur(16px) brightness(.8);}",
       ".cst-frame.cst-fit .cst-frame-back{display:block;}",
-      ".cst-frame.cst-fit #cst-frame-img{object-fit:contain;}",
+      ".cst-frame.cst-fitc #cst-frame-img{object-fit:contain;}",
+      ".cst-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;font-size:.88rem;}.cst-dl dt{font-weight:600;color:var(--cst-muted);}.cst-dl dd{margin:0;}",
       ".cst-frame .cst-noimg{position:absolute;inset:0;}",
       ".cst-frame .cst-noimg .cst-ini{font-size:2.4rem;}",
       ".cst-frame.cst-drop{outline:3px dashed var(--cst-accent);outline-offset:-3px;}",
@@ -1455,10 +1492,23 @@
   // The frame in the shape the story view carries it (scripts/stories_sync.py pub_frame): x, y, py, z, fit.
   function pubFrame(fr) {
     var n = function (v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v * 10) / 10)); };
-    return { x: n(fr.dx, 0, 100), y: n(fr.dy, 0, 100), py: n(fr.py, 0, 100), z: n(fr.zoom, 100, ZOOM_MAX), fit: !!fr.fit };
+    var one = function (f, withPy) {
+      var o = { x: n(+f.dx, 0, 100), y: n(+f.dy, 0, 100) };
+      if (withPy) o.py = n(+f.py, 0, 100);
+      o.z = n(+f.zoom, 100, ZOOM_MAX); o.fit = !!f.fit;
+      var sx = n(+f.sx || 0, NUDGE.sx[0], NUDGE.sx[1]), sy = n(+f.sy || 0, NUDGE.sy[0], NUDGE.sy[1]);
+      if (sx) o.sx = sx; if (sy) o.sy = sy;
+      return o;
+    };
+    var out = one(fr, true);
+    if (fr.s && typeof fr.s === "object") SURFACES.slice(1).forEach(function (k) {
+      if (fr.s[k] && typeof fr.s[k] === "object") { out.s = out.s || {}; out.s[k] = one(frameView({ frame: fr, story_key: "" }, k), false); }
+    });
+    return out;
   }
   function frameStyle(fr) {
     return "object-position:" + fr.dx + "% " + fr.dy + "%;transform:scale(" + fr.zoom / 100 + ");transform-origin:" + fr.dx + "% " + fr.dy + "%;" +
+      (fr.sx || fr.sy ? "translate:" + (fr.sx || 0) + "% " + (fr.sy || 0) + "%;" : "") +
       sharpFilter(Math.max(0, Math.min(100, Math.round(fr.sharpen || 0))));
   }
   // The college's logo below the story text (Sam, 2026-12-13: "a checkbox to add or not the smallish college logo").
@@ -1608,9 +1658,6 @@
       case "web": var w = webOf(d);
         return '<p class="cst-dim">On map.rccd.edu/cplstories today</p><p><strong>' + esc(w.name || "Not on the MAP website yet") + "</strong><br>" + esc(w.path) + "<br><em>" + esc(w.quote) + "</em><br>" + esc(w.college) + "</p>" +
           '<p class="cst-dim">The same card from this record</p><p><strong>' + esc(d.display_name) + "</strong><br>" + esc(d.path) + "<br><em>" + esc(d.quote || d.headline) + "</em><br>" + esc(caption(d)) + "</p>";
-      case "history": return "<p><strong>Where the words came from.</strong> " + esc(d.source || "Not recorded") + "</p><p><strong>Status.</strong> " + esc(d.status) + ": " + esc(d.status_why || "no reason given") + "</p>" +
-        "<p><strong>Permission.</strong> " + esc(consentWord(d.consent)) + (d.consent_date ? ", " + esc(d.consent_date) : "") + "</p><p><strong>Last saved.</strong> " + esc(stamp(d.updated_at) || "not saved yet") + (d.updated_by ? " by " + esc(d.updated_by) : "") +
-        '. Each save files the record as it was in the story’s history table.</p>';
       default:
         return widthBar() + framed("hero", phone ? 390 : 1440, phone ? 560 : 480, "The Team Library hero with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"') +
           '<p class="cst-dim">The Team Library hero, as it shows when this story’s turn comes. The funding page’s hero is the same.</p>' + SYNC_NOTE + logoNote;
@@ -1640,7 +1687,7 @@
   function panelHtml() {
     var d = state.draft;
     if (!d) return "";
-    var fr = frameOf(d), rel = relOf(d), w = webOf(d), src = photoSrc(d);
+    var fr = frameView(d, frameTarget()), rel = relOf(d), w = webOf(d), src = photoSrc(d);
     var dirty = JSON.stringify(d) !== JSON.stringify(state.saved || blank());
     var h = '<aside class="cst-panel" id="cst-panel" aria-label="Edit story"><span class="cst-pgrip" id="cst-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the story panel"' +
       ' aria-valuemin="' + PANEL_MIN + '" aria-valuenow="' + (state.panelW || 480) + '"></span><div class="cst-pin" id="cst-pin">' +
@@ -1688,14 +1735,21 @@
 
     var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
     h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders. To see the whole photo with nothing cut off, check Show the whole photo; Zoom then crops in from there. Drop one or more pictures on it to add them. The original stays as uploaded.</p>' +
-      '<div class="cst-frame' + (fr.fit ? " cst-fit" : "") + '" id="cst-frame">' +
+      '<p class="cst-hint" id="cst-frame-for"><strong>Framing for: ' + esc(PV_NAME[fr.surf]) + ".</strong> " +
+        (fr.surf === "hero" ? "Open another preview below to frame that surface on its own; one you never frame takes this framing."
+          : fr.own ? "This surface has its own framing." : "This surface takes the Hero header’s framing until you change a control.") + "</p>" +
+      '<div class="cst-frame' + (fr.fit || fr.sx || fr.sy ? " cst-fit" : "") + (fr.fit ? " cst-fitc" : "") + '" id="cst-frame" style="aspect-ratio:' + FRAME_ASPECT[fr.surf] + '">' +
       (src && !state.failed[src] ? '<img class="cst-frame-back" src="' + esc(src) + '" alt="" aria-hidden="true">' : "") +
       (src ? picture(d, src, "", frameStyle(fr), "").replace("<img", '<img id="cst-frame-img"') : placeholder(d, "", "No photo yet")) +
       '<span class="cst-sig" id="cst-sig" aria-hidden="true" style="left:' + fr.sigX + "%;bottom:" + fr.sigY + '%">My CPL Story</span></div>' +
       '<label class="cst-chk"><input type="checkbox" id="cst-fr-fit" data-f="frame.fit"' + (fr.fit ? " checked" : "") + "> Show the whole photo</label>" +
       '<p class="cst-hint">Nothing is cut off; the space around the photo shows a soft blurred copy of it. Zoom then crops in from the whole photo.</p>' +
       range("Left to right", "dx", fr.dx, 0, 100) + range("Top to bottom, desktop hero and cards", "dy", fr.dy, 0, 100) +
-      range("Top to bottom, phone band", "py", fr.py, 0, 100) + range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
+      (fr.surf === "hero" ? range("Top to bottom, phone band", "py", fr.py, 0, 100) : "") + range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
+      range("Nudge right (left is negative)", "sx", fr.sx || 0, NUDGE.sx[0], NUDGE.sx[1]) + range("Nudge down (up is negative)", "sy", fr.sy || 0, NUDGE.sy[0], NUDGE.sy[1]) +
+      '<div class="cst-acts"><button type="button" class="cst-w" data-act="safezone">Left-edge safe zone: move the photo ' + SAFE_SX + '% right</button>' +
+      '<button type="button" class="cst-w" data-act="nudgereset">Clear the nudge</button></div>' +
+      '<p class="cst-hint">A nudge moves the photo inside its box over a soft blurred copy of it. Use the safe zone when the student sits against the photo’s left edge, so the curve does not cut off a head or an ear; pair Zoom with a negative nudge down to raise a face that sits at the bottom edge.</p>' +
       '<p class="cst-hint" id="cst-frame-pub">' + esc(framePubNote(fr)) + "</p>" +
       range("Signature from the left", "sigX", fr.sigX, 0, 56) + range("Signature from the bottom", "sigY", fr.sigY, 0, 85) +
       '<div class="cst-acts"><button type="button" class="cst-w" data-act="sigreset">Put the signature back in the corner</button>' +
@@ -1772,6 +1826,10 @@
     h += '<h4 class="cst-sec">MAP website card</h4>' + field("Name on the card", "web.name", w.name) + field("Path on the card", "web.path", w.path) +
       field("Quote on the card", "web.quote", w.quote) + field("College on the card", "web.college", w.college);
     h += '<h4 class="cst-sec">Source</h4>' + field("Where the words came from (the MAP website, the story deck slide)", "source", d.source);
+    // Story details (UI spec v8 item 9): what the Sources and history view said, at the panel's foot.
+    h += '<h4 class="cst-sec">Story details</h4><dl class="cst-dl" id="cst-details"><dt>Status</dt><dd>' + esc(d.status) + ": " + esc(d.status_why || "no reason given") +
+      "</dd><dt>Permission</dt><dd>Permission: " + esc(consentWord(d.consent)) + (d.consent_date ? ", " + esc(d.consent_date) : "") + "</dd><dt>Last saved</dt><dd>" +
+      esc(stamp(d.updated_at) || "not saved yet") + (d.updated_by ? " by " + esc(d.updated_by) : "") + ". Each save files the record as it was in the story’s history table.</dd></dl>";
 
     h += actsHtml("bottom") + '<p class="cst-hint">Hide keeps the story and takes it off every view; nothing here deletes a story.</p></div></aside>';
     return h;
@@ -1904,7 +1962,7 @@
     if (!d || !f) return;
     var v = el.type === "checkbox" ? !!el.checked : el.type === "range" ? parseInt(el.value, 10) : el.value;
     if (f.indexOf("release.") === 0) { var rel = relOf(d); rel[f.slice(8)] = v; d.release = rel; }
-    else if (f.indexOf("frame.") === 0) { var fr = frameOf(d); fr[f.slice(6)] = v; if (FRAME_PUBLIC[f.slice(6)]) fr.v = FRAME_V; d.frame = fr; }
+    else if (f.indexOf("frame.") === 0) setFrame(d, f.slice(6), v);
     else setPath(d, f, v);
     if (f === "display_name" && state.isNew) {
       var auto = slugFor(v);
@@ -1919,11 +1977,11 @@
   function refreshLive(f) {
     var d = state.draft;
     if (f.indexOf("frame.") === 0) {
-      var fr = frameOf(d), img = document.getElementById("cst-frame-img"), sig = document.getElementById("cst-sig"), lab = document.querySelector('[data-live="' + f + '"]');
+      var fr = frameView(d, frameTarget()), img = document.getElementById("cst-frame-img"), sig = document.getElementById("cst-sig"), lab = document.querySelector('[data-live="' + f + '"]');
       if (img) img.setAttribute("style", frameStyle(fr));
-      var box = document.getElementById("cst-frame"); if (box) box.classList.toggle("cst-fit", !!fr.fit);
+      var box = document.getElementById("cst-frame"); if (box) { box.classList.toggle("cst-fit", !!fr.fit || !!fr.sx || !!fr.sy); box.classList.toggle("cst-fitc", !!fr.fit); }
       if (sig) { sig.style.left = fr.sigX + "%"; sig.style.bottom = fr.sigY + "%"; }
-      if (lab) lab.textContent = Math.round(fr[f.slice(6)]) + (f === "frame.sharpen" ? "" : "%");
+      if (lab && f !== "frame.fit") lab.textContent = Math.round(fr[f.slice(6)]) + (f === "frame.sharpen" ? "" : "%");
       var note = document.getElementById("cst-frame-pub"); if (note) note.textContent = framePubNote(fr);
     }
     if (f === "full_story") { var h = document.querySelector('[data-live="full_story"]'); if (h) h.textContent = words(d.full_story) + " of 250 words" + (words(d.full_story) > 250 ? ". Over the limit: trim it before generating." : "."); }
@@ -1947,6 +2005,8 @@
         d.story = condense(d); d.status = "Draft"; d.status_why = "Long story generated from the full story on " + stamp(new Date().toISOString()) + ". Read it before publishing.";
         render(); return;
       case "sigreset": var fr = frameOf(d); fr.sigX = 5; fr.sigY = 4; d.frame = fr; render(); return;
+      case "safezone": setFrame(d, "sx", SAFE_SX); autosaveSoon(300); render(); return;
+      case "nudgereset": setFrame(d, "sx", 0); setFrame(d, "sy", 0); autosaveSoon(300); render(); return;
       case "original": d.photo_path = d.original_path; d.frame = copy(FRAME0); render(); return;
       case "usephoto": usePending(); return;
       case "sharpen": state.sharpOpen = !state.sharpOpen; render(); var sl = document.getElementById("cst-fr-sharpen"); if (sl && state.sharpOpen) sl.focus(); return;
@@ -2082,11 +2142,12 @@
         return;
       }
       if (fr && state.draft) {
-        var f0 = frameOf(state.draft), x0 = e.clientX, y0 = e.clientY, wd = fr.clientWidth || 1, ht = fr.clientHeight || 1;
+        var tg = frameTarget(), f0 = frameView(state.draft, tg), x0 = e.clientX, y0 = e.clientY, wd = fr.clientWidth || 1, ht = fr.clientHeight || 1;
         var clamp = function (n) { return Math.max(0, Math.min(100, Math.round(n))); };
         var mv = function (ev) {
-          var f = frameOf(state.draft); f.dx = clamp(f0.dx - (ev.clientX - x0) / wd * 100); f.dy = clamp(f0.dy - (ev.clientY - y0) / ht * 100);
-          f.v = FRAME_V; state.draft.frame = f; refreshLive("frame.dx"); refreshLive("frame.dy");
+          setFrame(state.draft, "dx", clamp(f0.dx - (ev.clientX - x0) / wd * 100), tg);
+          var f = setFrame(state.draft, "dy", clamp(f0.dy - (ev.clientY - y0) / ht * 100), tg);
+          refreshLive("frame.dx"); refreshLive("frame.dy");
           var a = document.getElementById("cst-fr-dx"), b = document.getElementById("cst-fr-dy"); if (a) a.value = f.dx; if (b) b.value = f.dy;
         };
         var upf = function () { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", upf); };

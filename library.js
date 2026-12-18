@@ -6918,7 +6918,9 @@
     var e = p && p.frame;
     if (e && typeof e === "object") {
       var x = heroNum(e.x, 50, 0, 100), y = heroNum(e.y, 35, 0, 100), py = heroNum(e.py, y, 0, 100), z = heroNum(e.z, 100, 100, 300) / 100;
-      return { cls: e.fit ? " fit" : "", back: !!e.fit,
+      // The nudge (UI spec v8): sx, sy move the photo inside its box over a blurred copy (story_hero.js nudge()).
+      var sx = heroNum(e.sx, 0, -30, 40), sy = heroNum(e.sy, 0, -40, 40), nd = sx || sy ? "translate:" + sx + "% " + sy + "%" : "";
+      return { cls: e.fit ? " fit" : "", back: !!e.fit || !!nd, nudge: nd,
         vars: ["--dx:" + x + "%", "--dy:" + y + "%", "--py:" + py + "%", "--ds:" + z, "--ps:" + z, "--do:" + x + "% " + y + "%", "--po:" + x + "% " + py + "%"] };
     }
     var f = HERO_FRAME[p.k] || {}, v = [];
@@ -6933,10 +6935,12 @@
     return hero.stories.map(function (p, n) {
       var fr = heroFraming(p), vars = fr.vars, src = esc(STORY_DIR + p.photo);
       return '<div class="lib-slide' + fr.cls + (n === hero.i ? " on" : "") + '"' +
-        (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy">' : "") +
-        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
+        (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
+          (fr.nudge ? ' style="' + HERO_BACK + '"' : "") + ">" : "") +
+        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + "></div>";
     }).join("");
   }
+  var HERO_BACK = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8)";
   function heroFill() {
     var ph = document.getElementById("lib-hero-photo");
     if (!ph || !hero.stories || ph.getAttribute("data-filled")) return;
