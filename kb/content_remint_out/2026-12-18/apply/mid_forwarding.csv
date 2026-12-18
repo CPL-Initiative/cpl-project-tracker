@@ -1,0 +1,46 @@
+old_mid,new_mid,reason,date
+BUSI M1019,ACCT M1110,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1027,ACCT M1111,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1032,ACCT M1112,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1038,ACCT M1113,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1056,ACCT M1114,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1069,ACCT M1115,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1075,ACCT M1116,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1088,ACCT M1117,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1128,ACCT M1128,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1143,ACCT M1143,content-remint-b1: BUSI -> ACCT,2026-12-18
+BUSI M1378,BSOT M1378,content-remint-b1: BUSI -> BSOT,2026-12-18
+COMP M1085,MULT M1180,content-remint-b1: COMP -> MULT,2026-12-18
+CRIM M1106,PARA M1106,content-remint-b1: CRIM -> PARA,2026-12-18
+ELEC M1045,WELD M1181,content-remint-b1: ELEC -> WELD,2026-12-18
+ELEC M9011,WELD M9012,content-remint-b1: ELEC -> WELD,2026-12-18
+ELEC M9046,WELD M9046,content-remint-b1: ELEC -> WELD,2026-12-18
+ENGR M1070,MANU M1078,content-remint-b1: ENGR -> MANU,2026-12-18
+ETHA M1005,HEIT M1056,content-remint-b1: ETHA -> HEIT,2026-12-18
+HUMA M1110,RLST M1110,content-remint-b1: HUMA -> RLST,2026-12-18
+INDT M1129,AVIA M1129,content-remint-b1: INDT -> AVIA,2026-12-18
+ITIS M1417,BUSI M1523,content-remint-b1: ITIS -> BUSI,2026-12-18
+LEGL M1034,PARA M1084,content-remint-b1: LEGL -> PARA,2026-12-18
+VOCE M1002,BSOT M1263,content-remint-b1: VOCE -> BSOT,2026-12-18
+ARCH M1137,ARTS M1668,"content-remint-b1: split, the Art part",2026-12-18
+ARCH M1137,GFCD M1137,"content-remint-b1: split, the Graphic Arts part",2026-12-18
+ARCH M1137,FASH M1137,"content-remint-b1: split, the Fashion and Related Technologies part",2026-12-18
+ARCH M1137,PHOT M1143,"content-remint-b1: split, the Photography part",2026-12-18
+DENT M1004,RADT M1086,"content-remint-b1: split, the Radiological Technology part",2026-12-18
+DENT M1004,HLTH M1227,"content-remint-b1: split, the Health part",2026-12-18
+DENT M1042,RADT M1087,"content-remint-b1: split, the Radiological Technology part",2026-12-18
+DENT M1042,SONO M1042,"content-remint-b1: split, the Diagnostic Medical Technology part",2026-12-18
+DENT M1042,PHMT M1042,"content-remint-b1: split, the Pharmacy Technology part",2026-12-18
+DENT M1042,PTAS M1042,"content-remint-b1: split, the Physical Therapy Assisting part",2026-12-18
+DENT M1042,SLPA M1042,"content-remint-b1: split, the Speech Language Pathology part",2026-12-18
+DENT M1043,RADT M1088,"content-remint-b1: split, the Radiological Technology part",2026-12-18
+DENT M1043,SONO M1043,"content-remint-b1: split, the Diagnostic Medical Technology part",2026-12-18
+DENT M1043,PHMT M1043,"content-remint-b1: split, the Pharmacy Technology part",2026-12-18
+DENT M1043,PTAS M1043,"content-remint-b1: split, the Physical Therapy Assisting part",2026-12-18
+DENT M1043,SLPA M1043,"content-remint-b1: split, the Speech Language Pathology part",2026-12-18
+DENT M1046,RSPT M1076,"content-remint-b1: split, the Respiratory Technologies part",2026-12-18
+ELEC M1047,CNST M1188,"content-remint-b1: split, the Construction Technology part",2026-12-18
+EMST M1045,DENT M1143,"content-remint-b1: split, the Dental Technology part",2026-12-18
+EMST M1045,FIRE M1479,"content-remint-b1: split, the Fire Technology part",2026-12-18
+PTAS M1011,RADT M1089,"content-remint-b1: split, the Radiological Technology part",2026-12-18
+PTAS M1011,SONO M1019,"content-remint-b1: split, the Diagnostic Medical Technology part",2026-12-18

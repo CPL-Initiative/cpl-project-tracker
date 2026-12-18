@@ -1,0 +1,532 @@
+{
+  "_status": "Batch-1 content remint (S839) old->new alias (receipt + rollback inverse) - APPLIED",
+  "_at": "2026-12-18",
+  "_scope": [
+    "content-remint-b1"
+  ],
+  "_go": "COBIx, 2026-12-18, relayed by Sam in session S839: the Batch-1 discipline gate is cleared, the remint runs with the live disciplines, the seven splits by discipline and the Electricity/Electronics cross-list rule",
+  "_count": 31,
+  "_note": "A re-key maps old -> new and keeps the number where free. A split id maps to itself (the part in its own discipline keeps it); its other parts ride in `splits`, so a stored id resolves to the kept part through kb/alias_chain.py and kb/_rekey_kb_curation_supabase.py moves no pair for it.",
+  "_applied_at": "2026-12-18",
+  "aliases": {
+    "BUSI M1019": {
+      "new_id": "ACCT M1110",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1027": {
+      "new_id": "ACCT M1111",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1032": {
+      "new_id": "ACCT M1112",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1038": {
+      "new_id": "ACCT M1113",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1056": {
+      "new_id": "ACCT M1114",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1069": {
+      "new_id": "ACCT M1115",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1075": {
+      "new_id": "ACCT M1116",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1088": {
+      "new_id": "ACCT M1117",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1128": {
+      "new_id": "ACCT M1128",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1143": {
+      "new_id": "ACCT M1143",
+      "route": "ACCT",
+      "discipline": "Accounting"
+    },
+    "BUSI M1378": {
+      "new_id": "BSOT M1378",
+      "route": "BSOT",
+      "discipline": "Office Technologies"
+    },
+    "COMP M1085": {
+      "new_id": "MULT M1180",
+      "route": "MULT",
+      "discipline": "Multimedia"
+    },
+    "CRIM M1106": {
+      "new_id": "PARA M1106",
+      "route": "PARA",
+      "discipline": "Legal Assisting"
+    },
+    "ELEC M1045": {
+      "new_id": "WELD M1181",
+      "route": "WELD",
+      "discipline": "Welding"
+    },
+    "ELEC M9011": {
+      "new_id": "WELD M9012",
+      "route": "WELD",
+      "discipline": "Welding"
+    },
+    "ELEC M9046": {
+      "new_id": "WELD M9046",
+      "route": "WELD",
+      "discipline": "Welding"
+    },
+    "ENGR M1070": {
+      "new_id": "MANU M1078",
+      "route": "MANU",
+      "discipline": "Manufacturing Technology"
+    },
+    "ETHA M1005": {
+      "new_id": "HEIT M1056",
+      "route": "HEIT",
+      "discipline": "Health Information Technology"
+    },
+    "HUMA M1110": {
+      "new_id": "RLST M1110",
+      "route": "RLST",
+      "discipline": "Religious Studies"
+    },
+    "INDT M1129": {
+      "new_id": "AVIA M1129",
+      "route": "AVIA",
+      "discipline": "Aviation"
+    },
+    "ITIS M1417": {
+      "new_id": "BUSI M1523",
+      "route": "BUSI",
+      "discipline": "Business"
+    },
+    "LEGL M1034": {
+      "new_id": "PARA M1084",
+      "route": "PARA",
+      "discipline": "Legal Assisting"
+    },
+    "VOCE M1002": {
+      "new_id": "BSOT M1263",
+      "route": "BSOT",
+      "discipline": "Office Technologies"
+    },
+    "ARCH M1137": {
+      "new_id": "ARCH M1137",
+      "kept_part": "Architecture",
+      "route": "ARCH",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Architecture",
+          "new_id": "ARCH M1137",
+          "is_plurality": true,
+          "route": "ARCH",
+          "discipline": "Architecture",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Art",
+          "new_id": "ARTS M1668",
+          "is_plurality": false,
+          "route": "ARTS",
+          "discipline": "Art",
+          "members": 2,
+          "cards_merged_in": [
+            "GFCD M10HW"
+          ]
+        },
+        {
+          "part": "Graphic Arts",
+          "new_id": "GFCD M1137",
+          "is_plurality": false,
+          "route": "GFCD",
+          "discipline": "Graphic Arts",
+          "members": 2,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Fashion and Related Technologies",
+          "new_id": "FASH M1137",
+          "is_plurality": false,
+          "route": "FASH",
+          "discipline": "Fashion and Related Technologies",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Photography",
+          "new_id": "PHOT M1143",
+          "is_plurality": false,
+          "route": "PHOT",
+          "discipline": "Photography",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "DENT M1004": {
+      "new_id": "DENT M1004",
+      "kept_part": "Dental Technology",
+      "route": "DENT",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Dental Technology",
+          "new_id": "DENT M1004",
+          "is_plurality": true,
+          "route": "DENT",
+          "discipline": "Dental Technology",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Diagnostic Medical Technology",
+          "new_id": "SONO M1003",
+          "is_plurality": false,
+          "route": "SONO",
+          "discipline": "Diagnostic Medical Technology",
+          "members": 0,
+          "cards_merged_in": [
+            "SONO M1003"
+          ]
+        },
+        {
+          "part": "Radiological Technology",
+          "new_id": "RADT M1086",
+          "is_plurality": false,
+          "route": "RADT",
+          "discipline": "Radiological Technology",
+          "members": 3,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Health",
+          "new_id": "HLTH M1227",
+          "is_plurality": false,
+          "route": "HLTH",
+          "discipline": "Health",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "DENT M1042": {
+      "new_id": "DENT M1042",
+      "kept_part": "Dental Technology",
+      "route": "DENT",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Dental Technology",
+          "new_id": "DENT M1042",
+          "is_plurality": true,
+          "route": "DENT",
+          "discipline": "Dental Technology",
+          "members": 3,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Radiological Technology",
+          "new_id": "RADT M1087",
+          "is_plurality": false,
+          "route": "RADT",
+          "discipline": "Radiological Technology",
+          "members": 1,
+          "cards_merged_in": [
+            "DENT M1001"
+          ]
+        },
+        {
+          "part": "Diagnostic Medical Technology",
+          "new_id": "SONO M1042",
+          "is_plurality": false,
+          "route": "SONO",
+          "discipline": "Diagnostic Medical Technology",
+          "members": 2,
+          "cards_merged_in": [
+            "SONO M10AH"
+          ]
+        },
+        {
+          "part": "Pharmacy Technology",
+          "new_id": "PHMT M1042",
+          "is_plurality": false,
+          "route": "PHMT",
+          "discipline": "Pharmacy Technology",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Physical Therapy Assisting",
+          "new_id": "PTAS M1042",
+          "is_plurality": false,
+          "route": "PTAS",
+          "discipline": "Physical Therapy Assisting",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Speech Language Pathology",
+          "new_id": "SLPA M1042",
+          "is_plurality": false,
+          "route": "SLPA",
+          "discipline": "Speech Language Pathology",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "DENT M1043": {
+      "new_id": "DENT M1043",
+      "kept_part": "Dental Technology",
+      "route": "DENT",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Dental Technology",
+          "new_id": "DENT M1043",
+          "is_plurality": true,
+          "route": "DENT",
+          "discipline": "Dental Technology",
+          "members": 3,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Radiological Technology",
+          "new_id": "RADT M1088",
+          "is_plurality": false,
+          "route": "RADT",
+          "discipline": "Radiological Technology",
+          "members": 1,
+          "cards_merged_in": [
+            "DENT M1002"
+          ]
+        },
+        {
+          "part": "Diagnostic Medical Technology",
+          "new_id": "SONO M1043",
+          "is_plurality": false,
+          "route": "SONO",
+          "discipline": "Diagnostic Medical Technology",
+          "members": 2,
+          "cards_merged_in": [
+            "SONO M10AK"
+          ]
+        },
+        {
+          "part": "Pharmacy Technology",
+          "new_id": "PHMT M1043",
+          "is_plurality": false,
+          "route": "PHMT",
+          "discipline": "Pharmacy Technology",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Physical Therapy Assisting",
+          "new_id": "PTAS M1043",
+          "is_plurality": false,
+          "route": "PTAS",
+          "discipline": "Physical Therapy Assisting",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Speech Language Pathology",
+          "new_id": "SLPA M1043",
+          "is_plurality": false,
+          "route": "SLPA",
+          "discipline": "Speech Language Pathology",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "DENT M1046": {
+      "new_id": "DENT M1046",
+      "kept_part": "Dental Technology",
+      "route": "DENT",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Dental Technology",
+          "new_id": "DENT M1046",
+          "is_plurality": true,
+          "route": "DENT",
+          "discipline": "Dental Technology",
+          "members": 1,
+          "cards_merged_in": [
+            "DENT M10AS"
+          ]
+        },
+        {
+          "part": "Health Care Ancillaries",
+          "new_id": "HTEC M1027",
+          "is_plurality": false,
+          "route": "HTEC",
+          "discipline": "Health Care Ancillaries",
+          "members": 0,
+          "cards_merged_in": [
+            "HTEC M1003",
+            "HTEC M1016",
+            "HTEC M1027",
+            "HTEC M10AZ",
+            "HTEC M10BA",
+            "HTEC M10DG"
+          ]
+        },
+        {
+          "part": "Pharmacy Technology",
+          "new_id": "PHMT M10AC",
+          "is_plurality": false,
+          "route": "PHMT",
+          "discipline": "Pharmacy Technology",
+          "members": 0,
+          "cards_merged_in": [
+            "PHMT M10AC"
+          ]
+        },
+        {
+          "part": "Respiratory Technologies",
+          "new_id": "RSPT M1076",
+          "is_plurality": false,
+          "route": "RSPT",
+          "discipline": "Respiratory Technologies",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "ELEC M1047": {
+      "new_id": "ELEC M1047",
+      "kept_part": "Electricity",
+      "route": "ELEC",
+      "source": "r-electricity-electronics-cross-list-sam-2026-12-18: an apprenticeship row leaves Electricity",
+      "splits": [
+        {
+          "part": "Electricity",
+          "new_id": "ELEC M1047",
+          "is_plurality": true,
+          "route": "ELEC",
+          "discipline": "Electricity",
+          "members": 3,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Construction Technology",
+          "new_id": "CNST M1188",
+          "is_plurality": false,
+          "route": "CNST",
+          "discipline": "Construction Technology",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "EMST M1045": {
+      "new_id": "EMST M1045",
+      "kept_part": "Emergency Medical Technologies",
+      "route": "EMST",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Emergency Medical Technologies",
+          "new_id": "EMST M1045",
+          "is_plurality": true,
+          "route": "EMST",
+          "discipline": "Emergency Medical Technologies",
+          "members": 4,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Dental Technology",
+          "new_id": "DENT M1143",
+          "is_plurality": false,
+          "route": "DENT",
+          "discipline": "Dental Technology",
+          "members": 2,
+          "cards_merged_in": [
+            "DENT M10MD",
+            "DENT M10ME",
+            "DENT M10MH",
+            "DENT M10PS"
+          ]
+        },
+        {
+          "part": "Fire Technology",
+          "new_id": "FIRE M1479",
+          "is_plurality": false,
+          "route": "FIRE",
+          "discipline": "Fire Technology",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Health Care Ancillaries",
+          "new_id": "HTEC M10HX",
+          "is_plurality": false,
+          "route": "HTEC",
+          "discipline": "Health Care Ancillaries",
+          "members": 0,
+          "cards_merged_in": [
+            "HTEC M10HX"
+          ]
+        }
+      ]
+    },
+    "PTAS M1011": {
+      "new_id": "PTAS M1011",
+      "kept_part": "Physical Therapy Assisting",
+      "route": "PTAS",
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "splits": [
+        {
+          "part": "Physical Therapy Assisting",
+          "new_id": "PTAS M1011",
+          "is_plurality": true,
+          "route": "PTAS",
+          "discipline": "Physical Therapy Assisting",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Radiological Technology",
+          "new_id": "RADT M1089",
+          "is_plurality": false,
+          "route": "RADT",
+          "discipline": "Radiological Technology",
+          "members": 1,
+          "cards_merged_in": [
+            "DENT M1003"
+          ]
+        },
+        {
+          "part": "Diagnostic Medical Technology",
+          "new_id": "SONO M1019",
+          "is_plurality": false,
+          "route": "SONO",
+          "discipline": "Diagnostic Medical Technology",
+          "members": 2,
+          "cards_merged_in": [
+            "SONO M10AQ"
+          ]
+        }
+      ]
+    }
+  }
+}

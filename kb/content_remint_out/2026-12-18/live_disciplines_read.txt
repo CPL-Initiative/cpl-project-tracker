@@ -1,0 +1,242 @@
+# The fresh read of public.kb_curation behind the Batch-1 remint (Rule 10: read live at build time).
+# read_at 2026-12-18T18:10:16Z, project hvuwhnbuahrtptokpqfh, through the Supabase tools (read only).
+# SQL: select course_id, field, value, reviewer_email, reviewed_at from kb_curation
+#      where field in ('discipline','cross_listed_disciplines') and course_id in (<the 443 batch-1 ids>)
+# One row per line: course_id|field (d = discipline, c = cross_listed_disciplines)|value|reviewer (local part; map is map@rccd.edu, every other is @bot)|reviewed_at (UTC, MMDDTHHMM, 2026)
+# Counts on the read: discipline 137 rows (cobix 118, trailcrew-ccr3-s112 10, sam-rulings-s822 6, map 2, mismint-s113 1); cross_listed_disciplines 99 (cobix 94, sam-rulings-s822 5).
+AGRI M1067|d|Agriculture|cobix|1218T1652
+ANTH M1042|c|Administration of Justice|cobix|1217T1546
+ANTH M1042|d|Anthropology|cobix|1217T1546
+ANTH M1101|c|Religious Studies|cobix|1217T1548
+ANTH M1101|d|Anthropology|cobix|1217T1548
+ARCH M1034|c|Drafting|cobix|1218T1652
+ARCH M1034|d|Architecture|cobix|1218T1652
+ARCH M1035|c|Drafting|cobix|1218T1652
+ARCH M1035|d|Architecture|cobix|1218T1652
+ARCH M1107|c|Construction Technology, Carpentry|cobix|1217T1602
+ARCH M1107|d|Architecture|cobix|1217T1602
+AUTO M1025|d|Automotive Technology|cobix|1218T1652
+AUTO M1049|c|Diesel Technology|cobix|1218T1653
+AUTO M1049|d|Automotive Technology|cobix|1218T1653
+AUTO M1118|d|Automotive Technology|cobix|1218T1653
+AUTO M1198|d|Automotive Technology|cobix|1218T1653
+BIOL M1122|c|Oceanography|cobix|1218T1653
+BIOL M1122|d|Biological Sciences|cobix|1218T1653
+BIOL M1126|c|Oceanography|cobix|1218T1653
+BIOL M1126|d|Biological Sciences|cobix|1218T1653
+BIOL M1145|c|Biotechnology|cobix|1218T1654
+BIOL M1145|d|Biological Sciences|cobix|1218T1654
+BIOL M1151|d|Biological Sciences|cobix|1218T1654
+BIOL M1178|c|Environmental Studies|cobix|1218T1654
+BIOL M1178|d|Biological Sciences|cobix|1218T1654
+BIOL M1214|d|Biological Sciences|cobix|1218T1654
+BSOT M1213|c|Medical Assisting, Health Information Technology, Business|cobix|1218T1654
+BSOT M1213|d|Office Technologies|cobix|1218T1654
+BUSI M1019|c|Business|cobix|1218T1750
+BUSI M1019|d|Accounting|cobix|1218T1750
+BUSI M1027|c|Business|cobix|1218T1750
+BUSI M1027|d|Accounting|cobix|1218T1750
+BUSI M1032|c|Business|cobix|1218T1750
+BUSI M1032|d|Accounting|cobix|1218T1750
+BUSI M1038|d|Accounting|trailcrew-ccr3-s112|0712T2117
+BUSI M1056|d|Accounting|trailcrew-ccr3-s112|0712T2117
+BUSI M1069|d|Accounting|trailcrew-ccr3-s112|0712T2117
+BUSI M1075|d|Accounting|trailcrew-ccr3-s112|0712T2117
+BUSI M1088|c|Business|cobix|1218T1750
+BUSI M1088|d|Accounting|cobix|1218T1750
+BUSI M1098|c|Marketing, Film and Media Studies|cobix|1218T1744
+BUSI M1098|d|Business|cobix|1218T1744
+BUSI M1128|d|Accounting|trailcrew-ccr3-s112|0712T2117
+BUSI M1140|c|Management, Communication Studies|cobix|1218T1744
+BUSI M1140|d|Business|cobix|1218T1744
+BUSI M1143|c|Business|cobix|1218T1750
+BUSI M1143|d|Accounting|cobix|1218T1750
+BUSI M1163|c|Office Technologies, English, ESL|cobix|1218T1747
+BUSI M1163|d|Business|cobix|1218T1747
+BUSI M1181|c|Management, Office Technologies|cobix|1218T1744
+BUSI M1181|d|Business|cobix|1218T1744
+BUSI M1185|d|Business|cobix|1218T1713
+BUSI M1199|c|Management|cobix|1218T1730
+BUSI M1199|d|Business|cobix|1218T1730
+BUSI M1203|c|Office Technologies, Computer Information Systems|cobix|1218T1747
+BUSI M1203|d|Business|cobix|1218T1747
+BUSI M1228|c|Management|cobix|1218T1744
+BUSI M1228|d|Business|cobix|1218T1744
+BUSI M1234|c|Marketing, Multimedia|cobix|1218T1753
+BUSI M1234|d|Business|cobix|1218T1753
+BUSI M1282|d|Business|cobix|1218T1744
+BUSI M1286|c|Office Technologies|cobix|1218T1745
+BUSI M1286|d|Business|cobix|1218T1745
+BUSI M1298|d|Business|cobix|1218T1730
+BUSI M1308|c|Accounting, Economics, Counseling|cobix|1218T1745
+BUSI M1308|d|Business|cobix|1218T1745
+BUSI M1328|c|Management|cobix|1218T1742
+BUSI M1328|d|Business|cobix|1218T1742
+BUSI M1329|c|Management|cobix|1218T1730
+BUSI M1329|d|Business|cobix|1218T1730
+BUSI M1330|d|Business|cobix|1218T1713
+BUSI M1331|c|Communication Studies, Computer Information Systems|cobix|1218T1744
+BUSI M1331|d|Business|cobix|1218T1744
+BUSI M1368|c|Management|cobix|1218T1744
+BUSI M1368|d|Business|cobix|1218T1744
+BUSI M1370|c|Marketing|cobix|1218T1744
+BUSI M1370|d|Business|cobix|1218T1744
+BUSI M1378|c|Business|sam-rulings-s822|1216T2138
+BUSI M1378|d|Office Technologies|sam-rulings-s822|1216T2138
+BUSI M1403|c|Management|cobix|1218T1744
+BUSI M1403|d|Business|cobix|1218T1744
+BUSI M1405|c|Management, Computer Information Systems|cobix|1218T1752
+BUSI M1405|d|Business|cobix|1218T1752
+BUSI M1420|c|Marketing|cobix|1218T1744
+BUSI M1420|d|Business|cobix|1218T1744
+CHEM M1079|d|Chemistry|cobix|1218T1713
+CNSM M1106|d|Construction Management|trailcrew-ccr3-s112|0712T2117
+CNST M1042|d|Construction Technology|cobix|1218T1737
+COMM M1034|c|Women's Studies|cobix|1218T1730
+COMM M1034|d|Communication Studies|cobix|1218T1730
+COMP M1036|d|Computer Science|cobix|1218T1713
+COMP M1085|c|Computer Science, Graphic Arts|cobix|1218T1753
+COMP M1085|d|Multimedia|cobix|1218T1753
+COUN M1045|d|Counseling|cobix|1218T1737
+CRIM M1016|c|Psychiatric Technician, Health|cobix|1218T1753
+CRIM M1016|d|Administration of Justice|cobix|1218T1753
+CRIM M1106|c|Law, Administration of Justice|cobix|1218T1752
+CRIM M1106|d|Legal Assisting|cobix|1218T1752
+CRIM M1213|c|Public Safety|sam-rulings-s822|1216T2138
+CRIM M1213|d|Administration of Justice|sam-rulings-s822|1216T2138
+CULN M1147|c|Nutritional Science/Dietetics, Restaurant Management|cobix|1218T1747
+CULN M1147|d|Culinary Arts/Food Technology|cobix|1218T1747
+DENT M1079|d|Dental Technology|cobix|1218T1737
+DIES M1042|d|Diesel Mechanics|mismint-s113|0713T2002
+ECON M1007|c|History|cobix|1218T1736
+ECON M1007|d|Economics|cobix|1218T1736
+ECON M1021|d|Economics|cobix|1218T1745
+ECON M1026|c|Geography|cobix|1218T1736
+ECON M1026|d|Economics|cobix|1218T1736
+EDUC M1028|c|Child Development/Early Childhood Education|cobix|1218T1736
+EDUC M1028|d|Education|cobix|1218T1736
+ELCT M1002|d|Electronic Technology|cobix|1218T1737
+ELCT M1012|d|Electronic Technology|cobix|1218T1737
+EMST M1022|c|Fire Technology, Health|cobix|1218T1745
+EMST M1022|d|Emergency Medical Technologies|cobix|1218T1745
+ENGL M1053|c|Ethnic Studies|cobix|1218T1736
+ENGL M1053|d|English|cobix|1218T1736
+ENGL M1063|c|Ethnic Studies|cobix|1218T1736
+ENGL M1063|d|English|cobix|1218T1736
+ENGL M1107|c|Humanities|cobix|1218T1745
+ENGL M1107|d|English|cobix|1218T1745
+ENGL M1113|c|Ethnic Studies|cobix|1218T1742
+ENGL M1113|d|English|cobix|1218T1742
+ENGL M1140|c|Religious Studies|cobix|1218T1730
+ENGL M1140|d|English|cobix|1218T1730
+ENGL M1330|d|English|map|0529T2041
+ENGL M1357|c|Humanities|cobix|1218T1736
+ENGL M1357|d|English|cobix|1218T1736
+ENGR M1070|c|Engineering, Machine Tool Technology, Welding|cobix|1218T1752
+ENGR M1070|d|Manufacturing Technology|cobix|1218T1752
+ENVR M1069|c|Agriculture|cobix|1218T1742
+ENVR M1069|d|Forestry/Natural Resources|cobix|1218T1742
+ETHA M1005|c|Medical Assisting, Office Technologies|cobix|1218T1753
+ETHA M1005|d|Health Information Technology|cobix|1218T1753
+ETHN M1018|c|Ethnic Studies|cobix|1218T1737
+ETHN M1018|d|Chicano Studies|cobix|1218T1737
+FASH M1080|d|Fashion and Related Technologies|cobix|1218T1730
+FASH M1094|c|Family and Consumer Studies|cobix|1218T1728
+FASH M1094|d|Fashion and Related Technologies|cobix|1218T1713
+FDNT M1059|c|Family and Consumer Studies|cobix|1218T1742
+FDNT M1059|d|Nutritional Science/Dietetics|cobix|1218T1742
+FDNT M1061|c|Culinary Arts/Food Technology, Health, Geography|cobix|1218T1747
+FDNT M1061|d|Nutritional Science/Dietetics|cobix|1218T1747
+FTVE M1053|c|Multimedia, Graphic Arts|cobix|1218T1745
+FTVE M1053|d|Film and Media Studies|cobix|1218T1745
+FTVE M1095|c|English, Drama/Theater Arts|cobix|1218T1745
+FTVE M1095|d|Film and Media Studies|cobix|1218T1745
+GEOL M1087|d|Earth Science|trailcrew-ccr3-s112|0712T2117
+HEIT M1019|c|Medical Assisting|cobix|1218T1742
+HEIT M1019|d|Health Information Technology|cobix|1218T1742
+HIST M1077|c|Ethnic Studies|cobix|1218T1742
+HIST M1077|d|History|cobix|1218T1742
+HIST M1093|c|Ethnic Studies|cobix|1218T1736
+HIST M1093|d|History|cobix|1218T1736
+HIST M1129|c|Ethnic Studies|cobix|1218T1728
+HIST M1129|d|History|cobix|1218T1713
+HIST M1191|c|Women's Studies|cobix|1218T1728
+HIST M1191|d|History|cobix|1218T1713
+HORT M1036|c|Agriculture, Architecture|cobix|1218T1742
+HORT M1036|d|Ornamental Horticulture|cobix|1218T1742
+HUMA M1088|c|English|cobix|1218T1728
+HUMA M1088|d|Humanities|cobix|1218T1713
+HUMA M1110|d|Religious Studies|trailcrew-ccr3-s112|0712T2117
+INDT M1129|d|Aviation|sam-rulings-s822|1216T2138
+INTD M1004|d|Interior Design|cobix|1218T1737
+ITIS M1239|c|Electronics, Electricity, Electronic Technology|cobix|1218T1752
+ITIS M1239|d|Computer Information Systems|cobix|1218T1752
+ITIS M1252|c|Computer Science, Business, Office Technologies|cobix|1218T1747
+ITIS M1252|d|Computer Information Systems|cobix|1218T1747
+ITIS M1324|c|Computer Science, Multimedia|cobix|1218T1745
+ITIS M1324|d|Computer Information Systems|cobix|1218T1745
+ITIS M1414|c|Computer Science|cobix|1218T1745
+ITIS M1414|d|Computer Information Systems|cobix|1218T1745
+ITIS M1417|c|Management, Computer Information Systems|cobix|1218T1752
+ITIS M1417|d|Business|cobix|1218T1752
+ITIS M1458|c|Office Technologies, Business|cobix|1218T1752
+ITIS M1458|d|Computer Information Systems|cobix|1218T1752
+ITIS M1578|c|Computer Science, Multimedia|cobix|1218T1753
+ITIS M1578|d|Computer Information Systems|cobix|1218T1753
+KINE M1764|d|Kinesiology|cobix|1218T1730
+LEGL M1019|c|Legal Assisting|cobix|1218T1747
+LEGL M1019|d|Law|cobix|1218T1747
+LEGL M1025|c|Legal Assisting|cobix|1218T1747
+LEGL M1025|d|Law|cobix|1218T1747
+LEGL M1034|c|Law, Administration of Justice|cobix|1218T1752
+LEGL M1034|d|Legal Assisting|cobix|1218T1752
+MACH M1063|c|Manufacturing Technology|cobix|1218T1753
+MACH M1063|d|Machine Tool Technology|cobix|1218T1753
+MATH M1216|c|Computer Science, Computer Information Systems|cobix|1218T1752
+MATH M1216|d|Mathematics|cobix|1218T1752
+MATH M1217|c|Computer Science, Computer Information Systems|cobix|1218T1752
+MATH M1217|d|Mathematics|cobix|1218T1752
+MUSC M1081|d|Commercial Music|trailcrew-ccr3-s112|0712T2117
+MUSI M1036|c|Ethnic Studies|cobix|1218T1736
+MUSI M1036|d|Music|cobix|1218T1736
+NRSR M1178|d|Nursing|cobix|1218T1737
+NRSR M1179|c|Health|cobix|1218T1742
+NRSR M1179|d|Nursing|cobix|1218T1742
+NRSR M1186|c|Psychiatric Technician|cobix|1218T1742
+NRSR M1186|d|Nursing|cobix|1218T1742
+PARA M1051|c|Law, Administration of Justice|cobix|1218T1747
+PARA M1051|d|Legal Assisting|cobix|1218T1747
+PHIL M1029|c|Religious Studies|sam-rulings-s822|1216T2152
+PHIL M1029|d|Philosophy|sam-rulings-s822|1216T2152
+PHIL M1048|c|Communication Studies, English, Special Education|cobix|1218T1747
+PHIL M1048|d|Philosophy|cobix|1218T1747
+PHIL M1056|c|Religious Studies|sam-rulings-s822|1216T2138
+PHIL M1056|d|Philosophy|sam-rulings-s822|1216T2138
+PHIL M1058|c|Environmental Studies, Agriculture|cobix|1218T1736
+PHIL M1058|d|Philosophy|cobix|1218T1736
+PHIL M1109|c|Religious Studies|sam-rulings-s822|1216T2152
+PHIL M1109|d|Philosophy|sam-rulings-s822|1216T2152
+PSYC M1058|c|Counseling, Sociology, Human Services|cobix|1218T1745
+PSYC M1058|d|Psychology|cobix|1218T1745
+PSYC M1087|c|Women's Studies|cobix|1218T1730
+PSYC M1087|d|Psychology|cobix|1218T1730
+PSYC M1120|c|Human Services|cobix|1218T1728
+PSYC M1120|d|Psychology|cobix|1218T1713
+REAL M1014|d|Real Estate|map|0529T2043
+REAL M1288|d|Real Estate|trailcrew-ccr3-s112|0712T2117
+SLNA M1028|d|Sign Language, American|cobix|1218T1737
+SOCI M1028|c|Humanities|cobix|1218T1736
+SOCI M1028|d|Sociology|cobix|1218T1736
+THTR M1016|c|Film and Media Studies|cobix|1218T1742
+THTR M1016|d|Drama/Theater Arts|cobix|1218T1742
+VOCE M1002|c|Computer Information Systems|cobix|1218T1752
+VOCE M1002|d|Office Technologies|cobix|1218T1752
+WELD M1049|c|Industrial Technology|cobix|1218T1730
+WELD M1049|d|Welding|cobix|1218T1730
+WELD M1050|c|Industrial Technology|cobix|1218T1730
+WELD M1050|d|Welding|cobix|1218T1730
+WELD M1061|c|Industrial Technology|cobix|1218T1728
+WELD M1061|d|Welding|cobix|1218T1713
+WELD M1109|c|Manufacturing Technology, Construction Technology|cobix|1218T1747
+WELD M1109|d|Welding|cobix|1218T1747
+WELD M1117|d|Welding|cobix|1218T1737

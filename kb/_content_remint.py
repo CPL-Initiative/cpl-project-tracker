@@ -564,7 +564,40 @@ def load_rulings(root, ac):
                 out[ac.resolve_id(new, later)].append(
                     {"by_role": ROLE_LEAD, "at": at, "scope": "grouping", "file": rel, "line_or_id": where,
                      "what": "the %s part of the ruled split of %s" % (part, old)})
+    for cid, rows in load_live_disciplines(root, ac).items():
+        out[cid].extend(rows)
     return out
+
+
+LIVE_DISCIPLINES = "kb/content_remint_out/*/live_disciplines_read.txt"
+
+
+def load_live_disciplines(root, ac):
+    """M-ID -> [ruling] from the newest committed live read of kb_curation's discipline and cross-list rows
+    (`course_id|d or c|value|reviewer|MMDDTHHMM`, written at build time by the apply's fresh read, Rule 10). The
+    read's ids are live keys of its own date, so they pass the maps registered after that date through
+    kb/alias_chain.py. A lead-cleared row (a ruling cohort, or the 2026-12-18 discipline gate) reads as the project
+    lead's; another bot's row reads as a curation pass. Role words only."""
+    paths = sorted(glob.glob(os.path.join(root, LIVE_DISCIPLINES)))
+    if not paths:
+        return {}
+    path = paths[-1]
+    rel = os.path.relpath(path, root).replace(os.sep, "/")
+    at = os.path.basename(os.path.dirname(path))
+    later = ac.load_maps([m for m in ac.ALIAS_MAPS if _map_date(m) > at])
+    out = defaultdict(list)
+    with open(path, encoding="utf-8") as f:
+        for i, line in enumerate(f, 1):
+            bits = line.rstrip("\n").split("|")
+            if len(bits) != 5 or bits[1] not in ("d", "c"):
+                continue
+            cid, kind, value, who, when = bits
+            lead = who.startswith("sam-rulings") or who == "cobix"
+            out[ac.resolve_id(cid, later)].append(
+                {"by_role": ROLE_LEAD if lead else "curation pass", "at": at, "scope": "discipline", "file": rel,
+                 "line_or_id": "line %d" % i,
+                 "what": ("the discipline is %s" if kind == "d" else "cross-listed with %s") % value})
+    return dict(out)
 
 
 def _map_date(path):
@@ -959,6 +992,10 @@ def build(root=ROOT, date=None, credit_weight_ai=CREDIT_WEIGHT_AI, reads="stacke
     for r in rows:
         if r["mid"] in approved:
             r["approved_split"] = {k: v for k, v in approved[r["mid"]].items() if k != "report_md"}
+            if approved[r["mid"]].get("route") == "cleared":
+                # A split cleared outside the split rule (the 2026-12-18 discipline gate) leaves the review queue;
+                # its evidence keeps the rule's own verdict beside it.
+                r["route"] = "cleared"
     unread_by = Counter(x for r in rows for x in r.pop("_unread_colleges"))
     by_action = Counter(r["action"] for r in rows)
     handoff = _read_json(c.root, HANDOFF_IDS.replace(os.sep, "/")) or {}

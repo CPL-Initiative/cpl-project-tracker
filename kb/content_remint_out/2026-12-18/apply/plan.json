@@ -1,0 +1,3977 @@
+{
+  "date": "2026-12-18",
+  "scope": "content-remint-b1",
+  "go": "COBIx, 2026-12-18, relayed by Sam in session S839: the Batch-1 discipline gate is cleared, the remint runs with the live disciplines, the seven splits by discipline and the Electricity/Electronics cross-list rule",
+  "moves": {
+    "BUSI M1019": {
+      "old_id": "BUSI M1019",
+      "title": "Bookkeeping-Accounting",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1750"
+      },
+      "cross_listed_disciplines": "Business",
+      "why": "the live discipline row (cobix@bot, 1218T1750) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1110",
+      "how": "gap-filled"
+    },
+    "BUSI M1027": {
+      "old_id": "BUSI M1027",
+      "title": "Computerized Accounting",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1750"
+      },
+      "cross_listed_disciplines": "Business",
+      "why": "the live discipline row (cobix@bot, 1218T1750) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1111",
+      "how": "gap-filled"
+    },
+    "BUSI M1032": {
+      "old_id": "BUSI M1032",
+      "title": "Cost Accounting",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1750"
+      },
+      "cross_listed_disciplines": "Business",
+      "why": "the live discipline row (cobix@bot, 1218T1750) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1112",
+      "how": "gap-filled"
+    },
+    "BUSI M1038": {
+      "old_id": "BUSI M1038",
+      "title": "Accounting Ethics",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1113",
+      "how": "gap-filled"
+    },
+    "BUSI M1056": {
+      "old_id": "BUSI M1056",
+      "title": "Governmental Accounting",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1114",
+      "how": "gap-filled"
+    },
+    "BUSI M1069": {
+      "old_id": "BUSI M1069",
+      "title": "Intermediate Accounting 2",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1115",
+      "how": "gap-filled"
+    },
+    "BUSI M1075": {
+      "old_id": "BUSI M1075",
+      "title": "Accounting Information Systems",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1116",
+      "how": "gap-filled"
+    },
+    "BUSI M1088": {
+      "old_id": "BUSI M1088",
+      "title": "QuickBooks Accounting",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1750"
+      },
+      "cross_listed_disciplines": "Business",
+      "why": "the live discipline row (cobix@bot, 1218T1750) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1117",
+      "how": "gap-filled"
+    },
+    "BUSI M1128": {
+      "old_id": "BUSI M1128",
+      "title": "Auditing",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1128",
+      "how": "kept number"
+    },
+    "BUSI M1143": {
+      "old_id": "BUSI M1143",
+      "title": "Bookkeeping",
+      "discipline": "Accounting",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Accounting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1750"
+      },
+      "cross_listed_disciplines": "Business",
+      "why": "the live discipline row (cobix@bot, 1218T1750) names Accounting; the record says Business",
+      "route": "ACCT",
+      "new_id": "ACCT M1143",
+      "how": "kept number"
+    },
+    "BUSI M1378": {
+      "old_id": "BUSI M1378",
+      "title": "Microcomputer Keyboarding",
+      "discipline": "Office Technologies",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Office Technologies",
+        "reviewer_email": "sam-rulings-s822@bot",
+        "at": "1216T2138"
+      },
+      "cross_listed_disciplines": "Business",
+      "why": "the live discipline row (sam-rulings-s822@bot, 1216T2138) names Office Technologies; the record says Business",
+      "route": "BSOT",
+      "new_id": "BSOT M1378",
+      "how": "kept number"
+    },
+    "COMP M1085": {
+      "old_id": "COMP M1085",
+      "title": "History of Games",
+      "discipline": "Multimedia",
+      "discipline_before": "Computer Science",
+      "source": "minted",
+      "live_row": {
+        "value": "Multimedia",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1753"
+      },
+      "cross_listed_disciplines": "Computer Science, Graphic Arts",
+      "why": "the live discipline row (cobix@bot, 1218T1753) names Multimedia; the record says Computer Science",
+      "route": "MULT",
+      "new_id": "MULT M1180",
+      "how": "gap-filled"
+    },
+    "CRIM M1106": {
+      "old_id": "CRIM M1106",
+      "title": "Civil Litigation",
+      "discipline": "Legal Assisting",
+      "discipline_before": "Administration of Justice",
+      "source": "minted",
+      "live_row": {
+        "value": "Legal Assisting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1752"
+      },
+      "cross_listed_disciplines": "Law, Administration of Justice",
+      "why": "the live discipline row (cobix@bot, 1218T1752) names Legal Assisting; the record says Administration of Justice",
+      "route": "PARA",
+      "new_id": "PARA M1106",
+      "how": "kept number"
+    },
+    "ENGR M1070": {
+      "old_id": "ENGR M1070",
+      "title": "Manufacturing Processes",
+      "discipline": "Manufacturing Technology",
+      "discipline_before": "Engineering",
+      "source": "minted",
+      "live_row": {
+        "value": "Manufacturing Technology",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1752"
+      },
+      "cross_listed_disciplines": "Engineering, Machine Tool Technology, Welding",
+      "why": "the live discipline row (cobix@bot, 1218T1752) names Manufacturing Technology; the record says Engineering",
+      "route": "MANU",
+      "new_id": "MANU M1078",
+      "how": "gap-filled"
+    },
+    "ETHA M1005": {
+      "old_id": "ETHA M1005",
+      "title": "Medical Billing",
+      "discipline": "Health Information Technology",
+      "discipline_before": "Native American/American Indian Studies",
+      "source": "minted",
+      "live_row": {
+        "value": "Health Information Technology",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1753"
+      },
+      "cross_listed_disciplines": "Medical Assisting, Office Technologies",
+      "why": "the live discipline row (cobix@bot, 1218T1753) names Health Information Technology; the record says Native American/American Indian Studies",
+      "route": "HEIT",
+      "new_id": "HEIT M1056",
+      "how": "gap-filled"
+    },
+    "HUMA M1110": {
+      "old_id": "HUMA M1110",
+      "title": "Religions of the World",
+      "discipline": "Religious Studies",
+      "discipline_before": "Humanities",
+      "source": "minted",
+      "live_row": {
+        "value": "Religious Studies",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Religious Studies; the record says Humanities",
+      "route": "RLST",
+      "new_id": "RLST M1110",
+      "how": "kept number"
+    },
+    "INDT M1129": {
+      "old_id": "INDT M1129",
+      "title": "Reciprocating Powerplant Systems and Components Applications",
+      "discipline": "Aviation",
+      "discipline_before": "Industrial Technology",
+      "source": "minted",
+      "live_row": {
+        "value": "Aviation",
+        "reviewer_email": "sam-rulings-s822@bot",
+        "at": "1216T2138"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (sam-rulings-s822@bot, 1216T2138) names Aviation; the record says Industrial Technology",
+      "route": "AVIA",
+      "new_id": "AVIA M1129",
+      "how": "kept number"
+    },
+    "ITIS M1417": {
+      "old_id": "ITIS M1417",
+      "title": "Introduction to Project Management",
+      "discipline": "Business",
+      "discipline_before": "Computer Information Systems",
+      "source": "minted",
+      "live_row": {
+        "value": "Business",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1752"
+      },
+      "cross_listed_disciplines": "Management, Computer Information Systems",
+      "why": "the live discipline row (cobix@bot, 1218T1752) names Business; the record says Computer Information Systems",
+      "route": "BUSI",
+      "new_id": "BUSI M1523",
+      "how": "gap-filled"
+    },
+    "LEGL M1034": {
+      "old_id": "LEGL M1034",
+      "title": "Legal Research",
+      "discipline": "Legal Assisting",
+      "discipline_before": "Law",
+      "source": "minted",
+      "live_row": {
+        "value": "Legal Assisting",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1752"
+      },
+      "cross_listed_disciplines": "Law, Administration of Justice",
+      "why": "the live discipline row (cobix@bot, 1218T1752) names Legal Assisting; the record says Law",
+      "route": "PARA",
+      "new_id": "PARA M1084",
+      "how": "gap-filled"
+    },
+    "VOCE M1002": {
+      "old_id": "VOCE M1002",
+      "title": "Introduction to Spreadsheets",
+      "discipline": "Office Technologies",
+      "discipline_before": "Vocational",
+      "source": "minted",
+      "live_row": {
+        "value": "Office Technologies",
+        "reviewer_email": "cobix@bot",
+        "at": "1218T1752"
+      },
+      "cross_listed_disciplines": "Computer Information Systems",
+      "why": "the live discipline row (cobix@bot, 1218T1752) names Office Technologies; the record says Vocational",
+      "route": "BSOT",
+      "new_id": "BSOT M1263",
+      "how": "gap-filled"
+    },
+    "ELEC M1045": {
+      "old_id": "ELEC M1045",
+      "title": "Structural 1",
+      "discipline": "Welding",
+      "route": "WELD",
+      "discipline_before": "Electricity",
+      "source": "minted",
+      "why": "every course is another trade's apprenticeship: its local subject and its TOP both name Welding (r-electricity-electronics-cross-list-sam-2026-12-18)",
+      "new_id": "WELD M1181",
+      "how": "gap-filled"
+    },
+    "ELEC M9011": {
+      "old_id": "ELEC M9011",
+      "title": "Iw-Mixed Base-Reinforcing",
+      "discipline": "Welding",
+      "route": "WELD",
+      "discipline_before": "Electricity",
+      "source": "minted",
+      "why": "every course is another trade's apprenticeship: its local subject and its TOP both name Welding (r-electricity-electronics-cross-list-sam-2026-12-18)",
+      "new_id": "WELD M9012",
+      "how": "gap-filled"
+    },
+    "ELEC M9046": {
+      "old_id": "ELEC M9046",
+      "title": "FIW - Orientation",
+      "discipline": "Welding",
+      "route": "WELD",
+      "discipline_before": "Electricity",
+      "source": "minted",
+      "why": "every course is another trade's apprenticeship: its local subject and its TOP both name Welding (r-electricity-electronics-cross-list-sam-2026-12-18)",
+      "new_id": "WELD M9046",
+      "how": "kept number"
+    }
+  },
+  "updates": {
+    "CNSM M1106": {
+      "old_id": "CNSM M1106",
+      "title": "Construction Estimating",
+      "discipline": "Construction Management",
+      "discipline_before": "Architecture",
+      "source": "minted",
+      "live_row": {
+        "value": "Construction Management",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Construction Management; the record says Architecture",
+      "route": "CNSM"
+    },
+    "DIES M1042": {
+      "old_id": "DIES M1042",
+      "title": "Transit Vehicle Heating, Ventilation, Air Conditioning",
+      "discipline": "Diesel Mechanics",
+      "discipline_before": "Air Conditioning, Refrigeration, Heating",
+      "source": "minted",
+      "live_row": {
+        "value": "Diesel Mechanics",
+        "reviewer_email": "mismint-s113@bot",
+        "at": "0713T2002"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (mismint-s113@bot, 0713T2002) names Diesel Mechanics; the record says Air Conditioning, Refrigeration, Heating",
+      "route": "DIES"
+    },
+    "GEOL M1087": {
+      "old_id": "GEOL M1087",
+      "title": "Oceanography Laboratory",
+      "discipline": "Earth Science",
+      "discipline_before": "Physical Sciences",
+      "source": "minted",
+      "live_row": {
+        "value": "Earth Science",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Earth Science; the record says Physical Sciences",
+      "route": "GEOL"
+    },
+    "MUSC M1081": {
+      "old_id": "MUSC M1081",
+      "title": "Recording Arts 2",
+      "discipline": "Commercial Music",
+      "discipline_before": "Music",
+      "source": "minted",
+      "live_row": {
+        "value": "Commercial Music",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Commercial Music; the record says Music",
+      "route": "MUSC"
+    },
+    "REAL M1288": {
+      "old_id": "REAL M1288",
+      "title": "Escrow Procedures 1",
+      "discipline": "Real Estate",
+      "discipline_before": "Business",
+      "source": "minted",
+      "live_row": {
+        "value": "Real Estate",
+        "reviewer_email": "trailcrew-ccr3-s112@bot",
+        "at": "0712T2117"
+      },
+      "cross_listed_disciplines": null,
+      "why": "the live discipline row (trailcrew-ccr3-s112@bot, 0712T2117) names Real Estate; the record says Business",
+      "route": "REAL"
+    }
+  },
+  "held": [],
+  "alias": {
+    "BUSI M1019": "ACCT M1110",
+    "BUSI M1027": "ACCT M1111",
+    "BUSI M1032": "ACCT M1112",
+    "BUSI M1038": "ACCT M1113",
+    "BUSI M1056": "ACCT M1114",
+    "BUSI M1069": "ACCT M1115",
+    "BUSI M1075": "ACCT M1116",
+    "BUSI M1088": "ACCT M1117",
+    "BUSI M1128": "ACCT M1128",
+    "BUSI M1143": "ACCT M1143",
+    "BUSI M1378": "BSOT M1378",
+    "COMP M1085": "MULT M1180",
+    "CRIM M1106": "PARA M1106",
+    "ENGR M1070": "MANU M1078",
+    "ETHA M1005": "HEIT M1056",
+    "HUMA M1110": "RLST M1110",
+    "INDT M1129": "AVIA M1129",
+    "ITIS M1417": "BUSI M1523",
+    "LEGL M1034": "PARA M1084",
+    "VOCE M1002": "BSOT M1263",
+    "ELEC M1045": "WELD M1181",
+    "ELEC M9011": "WELD M9012",
+    "ELEC M9046": "WELD M9046"
+  },
+  "splits": {
+    "ARCH M1137": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Architecture",
+      "parts": [
+        {
+          "discipline": "Architecture",
+          "code": "ARCH",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Santa Monica College",
+              "code": "ARC 70",
+              "control_number": "CCC000640804",
+              "top_code": "0201.00",
+              "discipline": "Architecture",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::ARC",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "ARCH M1137",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Art",
+          "code": "ARTS",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Bakersfield College",
+              "code": "ART B55",
+              "control_number": "CCC000644388",
+              "top_code": "1030.00",
+              "discipline": "Art",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:bakersfield|ART|credit",
+              "unresolved": false
+            },
+            {
+              "college": "Foothill College",
+              "code": "GID 61",
+              "control_number": "CCC000598367",
+              "top_code": "1030.00",
+              "discipline": "Art",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::GID",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "GFCD M10HW": [
+              "ARTG 148A (San Diego City College)"
+            ]
+          },
+          "new_id": "ARTS M1668",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Graphic Arts",
+          "code": "GFCD",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Mt. San Antonio College",
+              "code": "ARTC 290",
+              "control_number": "CCC000524095",
+              "top_code": "1013.00",
+              "discipline": "Graphic Arts",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:mt_san_antonio|ARTC|credit",
+              "unresolved": false
+            },
+            {
+              "college": "Santa Monica College",
+              "code": "DESIGN 87O",
+              "control_number": "CCC000395650",
+              "top_code": "1002.00",
+              "discipline": "Graphic Arts",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:santa_monica|DESIGN|credit",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "GFCD M1137",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Fashion and Related Technologies",
+          "code": "FASH",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "West Valley College",
+              "code": "FDAT 72",
+              "control_number": "CCC000634270",
+              "top_code": "1303.10",
+              "discipline": "Fashion and Related Technologies",
+              "from": "cobi_pick",
+              "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate1.csv:268",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "FASH M1137",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Photography",
+          "code": "PHOT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Santa Barbara City College",
+              "code": "PHOT 260",
+              "control_number": "CCC000594742",
+              "top_code": "1012.00",
+              "discipline": "Photography",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::PHOT",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "PHOT M1143",
+          "how": "gap-filled"
+        }
+      ]
+    },
+    "DENT M1004": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Dental Technology",
+      "parts": [
+        {
+          "discipline": "Dental Technology",
+          "code": "DENT",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Orange Coast College",
+              "code": "DA A168",
+              "control_number": "CCC000069272",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DA",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "DENT M1004",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Diagnostic Medical Technology",
+          "code": "SONO",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "SONO M1003": [
+              "SONOG 255 (Cosumnes River College)",
+              "SONO 45B (Merced College)",
+              "RADSC 009D (Merritt College)",
+              "DMS 136 (Mt. San Jacinto College)"
+            ]
+          },
+          "new_id": "SONO M1003",
+          "how": "the largest card merged in becomes the home"
+        },
+        {
+          "discipline": "Radiological Technology",
+          "code": "RADT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "El Camino College",
+              "code": "RTEC 217",
+              "control_number": "CCC000640780",
+              "top_code": "1225.00",
+              "discipline": "Radiological Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RTEC",
+              "unresolved": false
+            },
+            {
+              "college": "Mt. San Antonio College",
+              "code": "RAD 4",
+              "control_number": "CCC000651580",
+              "top_code": "1225.00",
+              "discipline": "Radiological Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RAD",
+              "unresolved": false
+            },
+            {
+              "college": "Santa Rosa Junior College",
+              "code": "RADT 71D",
+              "control_number": "CCC000602244",
+              "top_code": "1225.00",
+              "discipline": "Radiological Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RADT",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "RADT M1086",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Health",
+          "code": "HLTH",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Orange Coast College",
+              "code": "NDT A289",
+              "control_number": "CCC000646769",
+              "top_code": "1212.00",
+              "discipline": "Health",
+              "from": "cobi_pick",
+              "subject_key": "kb/subject_title_hunt/20261128_common_picks_tail.csv:363",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "HLTH M1227",
+          "how": "gap-filled"
+        }
+      ]
+    },
+    "DENT M1042": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Dental Technology",
+      "parts": [
+        {
+          "discipline": "Dental Technology",
+          "code": "DENT",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Chaffey College",
+              "code": "DENTAL 460",
+              "control_number": "CCC000597445",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DENTAL",
+              "unresolved": false
+            },
+            {
+              "college": "Pasadena City College",
+              "code": "DA 125",
+              "control_number": "CCC000653654",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DA",
+              "unresolved": false
+            },
+            {
+              "college": "Sacramento City College",
+              "code": "DAST 119",
+              "control_number": "CCC000548308",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DAST",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "DENT M1042",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Radiological Technology",
+          "code": "RADT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Merritt College",
+              "code": "RADSC 009A",
+              "control_number": "CCC000630487",
+              "top_code": "1225.00",
+              "discipline": "Radiological Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RADSC",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "DENT M1001": [
+              "RTEC 106 (El Camino College)",
+              "DA A160 (Orange Coast College)",
+              "NDT A116 (Orange Coast College)",
+              "RADT 71A (Santa Rosa Junior College)"
+            ]
+          },
+          "new_id": "RADT M1087",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Diagnostic Medical Technology",
+          "code": "SONO",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cosumnes River College",
+              "code": "SONOG 215",
+              "control_number": "CCC000561859",
+              "top_code": "1227.00",
+              "discipline": "Diagnostic Medical Technology",
+              "from": "cobi_pick",
+              "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate2.csv:53",
+              "unresolved": false
+            },
+            {
+              "college": "Merced College",
+              "code": "SONO 42B",
+              "control_number": "CCC000382826",
+              "top_code": "1227.00",
+              "discipline": "Diagnostic Medical Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::SONO",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "SONO M10AH": [
+              "DMS 514 (Mt. San Jacinto College)"
+            ]
+          },
+          "new_id": "SONO M1042",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Pharmacy Technology",
+          "code": "PHMT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "PHAR 90",
+              "control_number": "CCC000621433",
+              "top_code": "1221.00",
+              "discipline": "Pharmacy Technology",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:cerritos|PHAR|credit",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "PHMT M1042",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Physical Therapy Assisting",
+          "code": "PTAS",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "College of the Canyons",
+              "code": "PTA 250",
+              "control_number": "CCC000644478",
+              "top_code": "1222.00",
+              "discipline": "Physical Therapy Assisting",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::PTA",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "PTAS M1042",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Speech Language Pathology",
+          "code": "SLPA",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "SLP 241",
+              "control_number": "CCC000552439",
+              "top_code": "1220.00",
+              "discipline": "Speech Language Pathology",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:cerritos|SLP|credit",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "SLPA M1042",
+          "how": "kept number"
+        }
+      ]
+    },
+    "DENT M1043": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Dental Technology",
+      "parts": [
+        {
+          "discipline": "Dental Technology",
+          "code": "DENT",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Chaffey College",
+              "code": "DENTAL 465",
+              "control_number": "CCC000601410",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DENTAL",
+              "unresolved": false
+            },
+            {
+              "college": "Pasadena City College",
+              "code": "DA 127",
+              "control_number": "CCC000636011",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DA",
+              "unresolved": false
+            },
+            {
+              "college": "Sacramento City College",
+              "code": "DAST 129",
+              "control_number": "CCC000534334",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DAST",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "DENT M1043",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Radiological Technology",
+          "code": "RADT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Merritt College",
+              "code": "RADSC 009B",
+              "control_number": "CCC000378352",
+              "top_code": "1225.00",
+              "discipline": "Radiological Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RADSC",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "DENT M1002": [
+              "RTEC 107 (El Camino College)",
+              "DA A163 (Orange Coast College)",
+              "NDT A117 (Orange Coast College)",
+              "RADT 71B (Santa Rosa Junior College)"
+            ]
+          },
+          "new_id": "RADT M1088",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Diagnostic Medical Technology",
+          "code": "SONO",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cosumnes River College",
+              "code": "SONOG 225",
+              "control_number": "CCC000561858",
+              "top_code": "1227.00",
+              "discipline": "Diagnostic Medical Technology",
+              "from": "cobi_pick",
+              "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate2.csv:53",
+              "unresolved": false
+            },
+            {
+              "college": "Merced College",
+              "code": "SONO 44B",
+              "control_number": "CCC000380125",
+              "top_code": "1227.00",
+              "discipline": "Diagnostic Medical Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::SONO",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "SONO M10AK": [
+              "DMS 524 (Mt. San Jacinto College)"
+            ]
+          },
+          "new_id": "SONO M1043",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Pharmacy Technology",
+          "code": "PHMT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "PHAR 95",
+              "control_number": "CCC000408809",
+              "top_code": "1221.00",
+              "discipline": "Pharmacy Technology",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:cerritos|PHAR|credit",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "PHMT M1043",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Physical Therapy Assisting",
+          "code": "PTAS",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "College of the Canyons",
+              "code": "PTA 252",
+              "control_number": "CCC000644479",
+              "top_code": "1222.00",
+              "discipline": "Physical Therapy Assisting",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::PTA",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "PTAS M1043",
+          "how": "kept number"
+        },
+        {
+          "discipline": "Speech Language Pathology",
+          "code": "SLPA",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "SLP 246",
+              "control_number": "CCC000552437",
+              "top_code": "1220.00",
+              "discipline": "Speech Language Pathology",
+              "from": "subject_decision",
+              "subject_key": "SUBJ:cerritos|SLP|credit",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "SLPA M1043",
+          "how": "kept number"
+        }
+      ]
+    },
+    "DENT M1046": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Dental Technology",
+      "parts": [
+        {
+          "discipline": "Dental Technology",
+          "code": "DENT",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Cypress College",
+              "code": "DA 059 C",
+              "control_number": "CCC000533300",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DA",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "DENT M10AS": [
+              "Dental Assisting (DENT) 172 (San Jose City College)"
+            ]
+          },
+          "new_id": "DENT M1046",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Health Care Ancillaries",
+          "code": "HTEC",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "HTEC M1003": [
+              "HCRS C142 (Cerro Coso Community College)",
+              "MEDA 701 (Taft College)"
+            ],
+            "HTEC M1016": [
+              "MEDS B59 (Bakersfield College)",
+              "HCRSC 143 (Cerro Coso Community College)",
+              "MEDA 801 (Taft College)"
+            ],
+            "HTEC M1027": [
+              "MA 101 (Cabrillo College)",
+              "HS 086X (Coalinga College)",
+              "HTEC 095A (De Anza College)",
+              "HTEC 096A (De Anza College)",
+              "MEDA 130 (Monterey Peninsula College)",
+              "MDA 100 (Moreno Valley College)"
+            ],
+            "HTEC M10AZ": [
+              "MEDA 174LC (College of Marin)"
+            ],
+            "HTEC M10BA": [
+              "MEDA 174LA (College of Marin)"
+            ],
+            "HTEC M10DG": [
+              "MEDA 174LB (College of Marin)"
+            ]
+          },
+          "new_id": "HTEC M1027",
+          "how": "the largest card merged in becomes the home"
+        },
+        {
+          "discipline": "Pharmacy Technology",
+          "code": "PHMT",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "PHMT M10AC": [
+              "PHT 154B (Santa Rosa Junior College)"
+            ]
+          },
+          "new_id": "PHMT M10AC",
+          "how": "the largest card merged in becomes the home"
+        },
+        {
+          "discipline": "Respiratory Technologies",
+          "code": "RSPT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "American River College",
+              "code": "RC 132",
+              "control_number": "CCC000074048",
+              "top_code": "1210.00",
+              "discipline": "Respiratory Technologies",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RC",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "RSPT M1076",
+          "how": "gap-filled"
+        }
+      ]
+    },
+    "ELEC M1047": {
+      "source": "r-electricity-electronics-cross-list-sam-2026-12-18: an apprenticeship row leaves Electricity",
+      "kept_discipline": "Electricity",
+      "parts": [
+        {
+          "discipline": "Electricity",
+          "code": "ELEC",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "AED 90.21",
+              "control_number": "CCC000658608",
+              "top_code": "0952.20",
+              "discipline": null,
+              "from": null,
+              "subject_key": null,
+              "unresolved": true
+            },
+            {
+              "college": "Santa Barbara City College",
+              "code": "CT 137",
+              "control_number": "CCC000558315",
+              "top_code": "0952.20",
+              "discipline": "Construction Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::CT",
+              "unresolved": false
+            },
+            {
+              "college": "Santa Barbara City College",
+              "code": "CTV NC137",
+              "control_number": "CCC000580026",
+              "top_code": "0952.00",
+              "discipline": null,
+              "from": null,
+              "subject_key": null,
+              "unresolved": true
+            }
+          ],
+          "children": {},
+          "new_id": "ELEC M1047",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Construction Technology",
+          "code": "CNST",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "American River College",
+              "code": "CARPT 215",
+              "control_number": "CCC000646676",
+              "top_code": "0952.10",
+              "discipline": "Construction Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::CARPT",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "CNST M1188",
+          "how": "gap-filled"
+        }
+      ]
+    },
+    "EMST M1045": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Emergency Medical Technologies",
+      "parts": [
+        {
+          "discipline": "Emergency Medical Technologies",
+          "code": "EMST",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Antelope Valley College",
+              "code": "EMT 127",
+              "control_number": "CCC000640791",
+              "top_code": "1251.00",
+              "discipline": "Emergency Medical Technologies",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::EMT",
+              "unresolved": false
+            },
+            {
+              "college": "City College of San Francisco",
+              "code": "EMTP 127",
+              "control_number": "CCC000574974",
+              "top_code": "1251.00",
+              "discipline": "Emergency Medical Technologies",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::EMTP",
+              "unresolved": false
+            },
+            {
+              "college": "Glendale Community College",
+              "code": "EMS 244",
+              "control_number": "CCC000642893",
+              "top_code": "1251.00",
+              "discipline": "Emergency Medical Technologies",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::EMS",
+              "unresolved": false
+            },
+            {
+              "college": "Moreno Valley College",
+              "code": "EMS 80",
+              "control_number": "CCC000520392",
+              "top_code": "1251.00",
+              "discipline": "Emergency Medical Technologies",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::EMS",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "EMST M1045",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Dental Technology",
+          "code": "DENT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Chabot College",
+              "code": "DHYG 75",
+              "control_number": "CCC000356477",
+              "top_code": "1240.20",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DHYG",
+              "unresolved": false
+            },
+            {
+              "college": "West Los Angeles College",
+              "code": "DEN AST 9",
+              "control_number": "CCC000564682",
+              "top_code": "1240.10",
+              "discipline": "Dental Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::DENAST",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "DENT M10MD": [
+              "DEH 25 (Moreno Valley College)"
+            ],
+            "DENT M10ME": [
+              "DH 6A (Fresno City College)"
+            ],
+            "DENT M10MH": [
+              "DEN HY 410 (West Los Angeles College)"
+            ],
+            "DENT M10PS": [
+              "DH 307 C (Cypress College)"
+            ]
+          },
+          "new_id": "DENT M1143",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Fire Technology",
+          "code": "FIRE",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "El Camino College",
+              "code": "FTEC 134",
+              "control_number": "CCC000642647",
+              "top_code": "1251.00",
+              "discipline": "Fire Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::FTEC",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "FIRE M1479",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Health Care Ancillaries",
+          "code": "HTEC",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "HTEC M10HX": [
+              "Medical Assisting (MA) 5 (San Jose City College)"
+            ]
+          },
+          "new_id": "HTEC M10HX",
+          "how": "the largest card merged in becomes the home"
+        }
+      ]
+    },
+    "PTAS M1011": {
+      "source": "COBIx, 2026-12-18 (cleared; not routed to the split review queue)",
+      "kept_discipline": "Physical Therapy Assisting",
+      "parts": [
+        {
+          "discipline": "Physical Therapy Assisting",
+          "code": "PTAS",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "College of the Canyons",
+              "code": "PTA 254",
+              "control_number": "CCC000644480",
+              "top_code": "1222.00",
+              "discipline": "Physical Therapy Assisting",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::PTA",
+              "unresolved": false
+            }
+          ],
+          "children": {},
+          "new_id": "PTAS M1011",
+          "how": "keeps the id"
+        },
+        {
+          "discipline": "Radiological Technology",
+          "code": "RADT",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Merritt College",
+              "code": "RADSC 009C",
+              "control_number": "CCC000375281",
+              "top_code": "1225.00",
+              "discipline": "Radiological Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::RADSC",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "DENT M1003": [
+              "RTEC 109 (El Camino College)",
+              "DA A165 (Orange Coast College)",
+              "NDT A286 (Orange Coast College)",
+              "RADT 71C (Santa Rosa Junior College)"
+            ]
+          },
+          "new_id": "RADT M1089",
+          "how": "gap-filled"
+        },
+        {
+          "discipline": "Diagnostic Medical Technology",
+          "code": "SONO",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Cosumnes River College",
+              "code": "SONOG 235",
+              "control_number": "CCC000561857",
+              "top_code": "1227.00",
+              "discipline": "Diagnostic Medical Technology",
+              "from": "cobi_pick",
+              "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate2.csv:53",
+              "unresolved": false
+            },
+            {
+              "college": "Merced College",
+              "code": "SONO 43B",
+              "control_number": "CCC000381431",
+              "top_code": "1227.00",
+              "discipline": "Diagnostic Medical Technology",
+              "from": "local_subjects_list",
+              "subject_key": "_SUBJ_DISC::SONO",
+              "unresolved": false
+            }
+          ],
+          "children": {
+            "SONO M10AQ": [
+              "DMS 534 (Mt. San Jacinto College)"
+            ]
+          },
+          "new_id": "SONO M1019",
+          "how": "gap-filled"
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "ARCH M1137": [
+      {
+        "college": "Santa Monica College",
+        "code": "ARC 70",
+        "control_number": "CCC000640804",
+        "top_code": "0201.00",
+        "discipline": "Architecture",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::ARC",
+        "unresolved": false,
+        "part": "Architecture",
+        "new_id": "ARCH M1137"
+      },
+      {
+        "college": "Bakersfield College",
+        "code": "ART B55",
+        "control_number": "CCC000644388",
+        "top_code": "1030.00",
+        "discipline": "Art",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:bakersfield|ART|credit",
+        "unresolved": false,
+        "part": "Art",
+        "new_id": "ARTS M1668"
+      },
+      {
+        "college": "Foothill College",
+        "code": "GID 61",
+        "control_number": "CCC000598367",
+        "top_code": "1030.00",
+        "discipline": "Art",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::GID",
+        "unresolved": false,
+        "part": "Art",
+        "new_id": "ARTS M1668"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "code": "ARTC 290",
+        "control_number": "CCC000524095",
+        "top_code": "1013.00",
+        "discipline": "Graphic Arts",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:mt_san_antonio|ARTC|credit",
+        "unresolved": false,
+        "part": "Graphic Arts",
+        "new_id": "GFCD M1137"
+      },
+      {
+        "college": "Santa Monica College",
+        "code": "DESIGN 87O",
+        "control_number": "CCC000395650",
+        "top_code": "1002.00",
+        "discipline": "Graphic Arts",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:santa_monica|DESIGN|credit",
+        "unresolved": false,
+        "part": "Graphic Arts",
+        "new_id": "GFCD M1137"
+      },
+      {
+        "college": "West Valley College",
+        "code": "FDAT 72",
+        "control_number": "CCC000634270",
+        "top_code": "1303.10",
+        "discipline": "Fashion and Related Technologies",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate1.csv:268",
+        "unresolved": false,
+        "part": "Fashion and Related Technologies",
+        "new_id": "FASH M1137"
+      },
+      {
+        "college": "Santa Barbara City College",
+        "code": "PHOT 260",
+        "control_number": "CCC000594742",
+        "top_code": "1012.00",
+        "discipline": "Photography",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::PHOT",
+        "unresolved": false,
+        "part": "Photography",
+        "new_id": "PHOT M1143"
+      }
+    ],
+    "DENT M1004": [
+      {
+        "college": "Orange Coast College",
+        "code": "DA A168",
+        "control_number": "CCC000069272",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DA",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1004"
+      },
+      {
+        "college": "El Camino College",
+        "code": "RTEC 217",
+        "control_number": "CCC000640780",
+        "top_code": "1225.00",
+        "discipline": "Radiological Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RTEC",
+        "unresolved": false,
+        "part": "Radiological Technology",
+        "new_id": "RADT M1086"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "code": "RAD 4",
+        "control_number": "CCC000651580",
+        "top_code": "1225.00",
+        "discipline": "Radiological Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RAD",
+        "unresolved": false,
+        "part": "Radiological Technology",
+        "new_id": "RADT M1086"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "code": "RADT 71D",
+        "control_number": "CCC000602244",
+        "top_code": "1225.00",
+        "discipline": "Radiological Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RADT",
+        "unresolved": false,
+        "part": "Radiological Technology",
+        "new_id": "RADT M1086"
+      },
+      {
+        "college": "Orange Coast College",
+        "code": "NDT A289",
+        "control_number": "CCC000646769",
+        "top_code": "1212.00",
+        "discipline": "Health",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_tail.csv:363",
+        "unresolved": false,
+        "part": "Health",
+        "new_id": "HLTH M1227"
+      }
+    ],
+    "DENT M1042": [
+      {
+        "college": "Chaffey College",
+        "code": "DENTAL 460",
+        "control_number": "CCC000597445",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DENTAL",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1042"
+      },
+      {
+        "college": "Pasadena City College",
+        "code": "DA 125",
+        "control_number": "CCC000653654",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DA",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1042"
+      },
+      {
+        "college": "Sacramento City College",
+        "code": "DAST 119",
+        "control_number": "CCC000548308",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DAST",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1042"
+      },
+      {
+        "college": "Merritt College",
+        "code": "RADSC 009A",
+        "control_number": "CCC000630487",
+        "top_code": "1225.00",
+        "discipline": "Radiological Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RADSC",
+        "unresolved": false,
+        "part": "Radiological Technology",
+        "new_id": "RADT M1087"
+      },
+      {
+        "college": "Cosumnes River College",
+        "code": "SONOG 215",
+        "control_number": "CCC000561859",
+        "top_code": "1227.00",
+        "discipline": "Diagnostic Medical Technology",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate2.csv:53",
+        "unresolved": false,
+        "part": "Diagnostic Medical Technology",
+        "new_id": "SONO M1042"
+      },
+      {
+        "college": "Merced College",
+        "code": "SONO 42B",
+        "control_number": "CCC000382826",
+        "top_code": "1227.00",
+        "discipline": "Diagnostic Medical Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::SONO",
+        "unresolved": false,
+        "part": "Diagnostic Medical Technology",
+        "new_id": "SONO M1042"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "PHAR 90",
+        "control_number": "CCC000621433",
+        "top_code": "1221.00",
+        "discipline": "Pharmacy Technology",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:cerritos|PHAR|credit",
+        "unresolved": false,
+        "part": "Pharmacy Technology",
+        "new_id": "PHMT M1042"
+      },
+      {
+        "college": "College of the Canyons",
+        "code": "PTA 250",
+        "control_number": "CCC000644478",
+        "top_code": "1222.00",
+        "discipline": "Physical Therapy Assisting",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::PTA",
+        "unresolved": false,
+        "part": "Physical Therapy Assisting",
+        "new_id": "PTAS M1042"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "SLP 241",
+        "control_number": "CCC000552439",
+        "top_code": "1220.00",
+        "discipline": "Speech Language Pathology",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:cerritos|SLP|credit",
+        "unresolved": false,
+        "part": "Speech Language Pathology",
+        "new_id": "SLPA M1042"
+      }
+    ],
+    "DENT M1043": [
+      {
+        "college": "Chaffey College",
+        "code": "DENTAL 465",
+        "control_number": "CCC000601410",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DENTAL",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1043"
+      },
+      {
+        "college": "Pasadena City College",
+        "code": "DA 127",
+        "control_number": "CCC000636011",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DA",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1043"
+      },
+      {
+        "college": "Sacramento City College",
+        "code": "DAST 129",
+        "control_number": "CCC000534334",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DAST",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1043"
+      },
+      {
+        "college": "Merritt College",
+        "code": "RADSC 009B",
+        "control_number": "CCC000378352",
+        "top_code": "1225.00",
+        "discipline": "Radiological Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RADSC",
+        "unresolved": false,
+        "part": "Radiological Technology",
+        "new_id": "RADT M1088"
+      },
+      {
+        "college": "Cosumnes River College",
+        "code": "SONOG 225",
+        "control_number": "CCC000561858",
+        "top_code": "1227.00",
+        "discipline": "Diagnostic Medical Technology",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate2.csv:53",
+        "unresolved": false,
+        "part": "Diagnostic Medical Technology",
+        "new_id": "SONO M1043"
+      },
+      {
+        "college": "Merced College",
+        "code": "SONO 44B",
+        "control_number": "CCC000380125",
+        "top_code": "1227.00",
+        "discipline": "Diagnostic Medical Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::SONO",
+        "unresolved": false,
+        "part": "Diagnostic Medical Technology",
+        "new_id": "SONO M1043"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "PHAR 95",
+        "control_number": "CCC000408809",
+        "top_code": "1221.00",
+        "discipline": "Pharmacy Technology",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:cerritos|PHAR|credit",
+        "unresolved": false,
+        "part": "Pharmacy Technology",
+        "new_id": "PHMT M1043"
+      },
+      {
+        "college": "College of the Canyons",
+        "code": "PTA 252",
+        "control_number": "CCC000644479",
+        "top_code": "1222.00",
+        "discipline": "Physical Therapy Assisting",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::PTA",
+        "unresolved": false,
+        "part": "Physical Therapy Assisting",
+        "new_id": "PTAS M1043"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "SLP 246",
+        "control_number": "CCC000552437",
+        "top_code": "1220.00",
+        "discipline": "Speech Language Pathology",
+        "from": "subject_decision",
+        "subject_key": "SUBJ:cerritos|SLP|credit",
+        "unresolved": false,
+        "part": "Speech Language Pathology",
+        "new_id": "SLPA M1043"
+      }
+    ],
+    "DENT M1046": [
+      {
+        "college": "Cypress College",
+        "code": "DA 059 C",
+        "control_number": "CCC000533300",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DA",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1046"
+      },
+      {
+        "college": "American River College",
+        "code": "RC 132",
+        "control_number": "CCC000074048",
+        "top_code": "1210.00",
+        "discipline": "Respiratory Technologies",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RC",
+        "unresolved": false,
+        "part": "Respiratory Technologies",
+        "new_id": "RSPT M1076"
+      }
+    ],
+    "ELEC M1047": [
+      {
+        "college": "Cerritos College",
+        "code": "AED 90.21",
+        "control_number": "CCC000658608",
+        "top_code": "0952.20",
+        "discipline": null,
+        "from": null,
+        "subject_key": null,
+        "unresolved": true,
+        "part": "Electricity",
+        "new_id": "ELEC M1047"
+      },
+      {
+        "college": "Santa Barbara City College",
+        "code": "CT 137",
+        "control_number": "CCC000558315",
+        "top_code": "0952.20",
+        "discipline": "Construction Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::CT",
+        "unresolved": false,
+        "part": "Electricity",
+        "new_id": "ELEC M1047"
+      },
+      {
+        "college": "Santa Barbara City College",
+        "code": "CTV NC137",
+        "control_number": "CCC000580026",
+        "top_code": "0952.00",
+        "discipline": null,
+        "from": null,
+        "subject_key": null,
+        "unresolved": true,
+        "part": "Electricity",
+        "new_id": "ELEC M1047"
+      },
+      {
+        "college": "American River College",
+        "code": "CARPT 215",
+        "control_number": "CCC000646676",
+        "top_code": "0952.10",
+        "discipline": "Construction Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::CARPT",
+        "unresolved": false,
+        "part": "Construction Technology",
+        "new_id": "CNST M1188"
+      }
+    ],
+    "EMST M1045": [
+      {
+        "college": "Antelope Valley College",
+        "code": "EMT 127",
+        "control_number": "CCC000640791",
+        "top_code": "1251.00",
+        "discipline": "Emergency Medical Technologies",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::EMT",
+        "unresolved": false,
+        "part": "Emergency Medical Technologies",
+        "new_id": "EMST M1045"
+      },
+      {
+        "college": "City College of San Francisco",
+        "code": "EMTP 127",
+        "control_number": "CCC000574974",
+        "top_code": "1251.00",
+        "discipline": "Emergency Medical Technologies",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::EMTP",
+        "unresolved": false,
+        "part": "Emergency Medical Technologies",
+        "new_id": "EMST M1045"
+      },
+      {
+        "college": "Glendale Community College",
+        "code": "EMS 244",
+        "control_number": "CCC000642893",
+        "top_code": "1251.00",
+        "discipline": "Emergency Medical Technologies",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::EMS",
+        "unresolved": false,
+        "part": "Emergency Medical Technologies",
+        "new_id": "EMST M1045"
+      },
+      {
+        "college": "Moreno Valley College",
+        "code": "EMS 80",
+        "control_number": "CCC000520392",
+        "top_code": "1251.00",
+        "discipline": "Emergency Medical Technologies",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::EMS",
+        "unresolved": false,
+        "part": "Emergency Medical Technologies",
+        "new_id": "EMST M1045"
+      },
+      {
+        "college": "Chabot College",
+        "code": "DHYG 75",
+        "control_number": "CCC000356477",
+        "top_code": "1240.20",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DHYG",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1143"
+      },
+      {
+        "college": "West Los Angeles College",
+        "code": "DEN AST 9",
+        "control_number": "CCC000564682",
+        "top_code": "1240.10",
+        "discipline": "Dental Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::DENAST",
+        "unresolved": false,
+        "part": "Dental Technology",
+        "new_id": "DENT M1143"
+      },
+      {
+        "college": "El Camino College",
+        "code": "FTEC 134",
+        "control_number": "CCC000642647",
+        "top_code": "1251.00",
+        "discipline": "Fire Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::FTEC",
+        "unresolved": false,
+        "part": "Fire Technology",
+        "new_id": "FIRE M1479"
+      }
+    ],
+    "PTAS M1011": [
+      {
+        "college": "College of the Canyons",
+        "code": "PTA 254",
+        "control_number": "CCC000644480",
+        "top_code": "1222.00",
+        "discipline": "Physical Therapy Assisting",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::PTA",
+        "unresolved": false,
+        "part": "Physical Therapy Assisting",
+        "new_id": "PTAS M1011"
+      },
+      {
+        "college": "Merritt College",
+        "code": "RADSC 009C",
+        "control_number": "CCC000375281",
+        "top_code": "1225.00",
+        "discipline": "Radiological Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::RADSC",
+        "unresolved": false,
+        "part": "Radiological Technology",
+        "new_id": "RADT M1089"
+      },
+      {
+        "college": "Cosumnes River College",
+        "code": "SONOG 235",
+        "control_number": "CCC000561857",
+        "top_code": "1227.00",
+        "discipline": "Diagnostic Medical Technology",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_slate2.csv:53",
+        "unresolved": false,
+        "part": "Diagnostic Medical Technology",
+        "new_id": "SONO M1019"
+      },
+      {
+        "college": "Merced College",
+        "code": "SONO 43B",
+        "control_number": "CCC000381431",
+        "top_code": "1227.00",
+        "discipline": "Diagnostic Medical Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::SONO",
+        "unresolved": false,
+        "part": "Diagnostic Medical Technology",
+        "new_id": "SONO M1019"
+      }
+    ]
+  },
+  "pointers": [
+    {
+      "course_id": "GFCD M10HW",
+      "op": "update",
+      "before": "ARCH M1137",
+      "after": "ARTS M1668",
+      "card": "ARCH M1137",
+      "discipline": "Art",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "SONO M1003",
+      "op": "delete",
+      "before": "DENT M1004",
+      "after": null,
+      "card": "DENT M1004",
+      "discipline": "Diagnostic Medical Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "DENT M1001",
+      "op": "update",
+      "before": "DENT M1042",
+      "after": "RADT M1087",
+      "card": "DENT M1042",
+      "discipline": "Radiological Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "SONO M10AH",
+      "op": "update",
+      "before": "DENT M1042",
+      "after": "SONO M1042",
+      "card": "DENT M1042",
+      "discipline": "Diagnostic Medical Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "DENT M1002",
+      "op": "update",
+      "before": "DENT M1043",
+      "after": "RADT M1088",
+      "card": "DENT M1043",
+      "discipline": "Radiological Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "SONO M10AK",
+      "op": "update",
+      "before": "DENT M1043",
+      "after": "SONO M1043",
+      "card": "DENT M1043",
+      "discipline": "Diagnostic Medical Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "HTEC M1003",
+      "op": "update",
+      "before": "DENT M1046",
+      "after": "HTEC M1027",
+      "card": "DENT M1046",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HTEC M1016",
+      "op": "update",
+      "before": "DENT M1046",
+      "after": "HTEC M1027",
+      "card": "DENT M1046",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HTEC M1027",
+      "op": "delete",
+      "before": "DENT M1046",
+      "after": null,
+      "card": "DENT M1046",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HTEC M10AZ",
+      "op": "update",
+      "before": "DENT M1046",
+      "after": "HTEC M1027",
+      "card": "DENT M1046",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HTEC M10BA",
+      "op": "update",
+      "before": "DENT M1046",
+      "after": "HTEC M1027",
+      "card": "DENT M1046",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HTEC M10DG",
+      "op": "update",
+      "before": "DENT M1046",
+      "after": "HTEC M1027",
+      "card": "DENT M1046",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "PHMT M10AC",
+      "op": "delete",
+      "before": "DENT M1046",
+      "after": null,
+      "card": "DENT M1046",
+      "discipline": "Pharmacy Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DENT M10MD",
+      "op": "update",
+      "before": "EMST M1045",
+      "after": "DENT M1143",
+      "card": "EMST M1045",
+      "discipline": "Dental Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DENT M10ME",
+      "op": "update",
+      "before": "EMST M1045",
+      "after": "DENT M1143",
+      "card": "EMST M1045",
+      "discipline": "Dental Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DENT M10MH",
+      "op": "update",
+      "before": "EMST M1045",
+      "after": "DENT M1143",
+      "card": "EMST M1045",
+      "discipline": "Dental Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DENT M10PS",
+      "op": "update",
+      "before": "EMST M1045",
+      "after": "DENT M1143",
+      "card": "EMST M1045",
+      "discipline": "Dental Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HTEC M10HX",
+      "op": "delete",
+      "before": "EMST M1045",
+      "after": null,
+      "card": "EMST M1045",
+      "discipline": "Health Care Ancillaries",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DENT M1003",
+      "op": "update",
+      "before": "PTAS M1011",
+      "after": "RADT M1089",
+      "card": "PTAS M1011",
+      "discipline": "Radiological Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "SONO M10AQ",
+      "op": "update",
+      "before": "PTAS M1011",
+      "after": "SONO M1019",
+      "card": "PTAS M1011",
+      "discipline": "Diagnostic Medical Technology",
+      "reviewer_email": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    {
+      "course_id": "CNST M10IF",
+      "op": "update",
+      "before": "ELEC M1047",
+      "after": "CNST M1188",
+      "card": "ELEC M1047",
+      "discipline": "Construction Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
+      "why": "r-electricity-electronics-cross-list-sam-2026-12-18"
+    },
+    {
+      "course_id": "PLMB M10DQ",
+      "op": "delete",
+      "before": "ELEC M1056",
+      "after": null,
+      "card": "ELEC M1056",
+      "discipline": "Plumbing",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
+      "why": "r-electricity-electronics-cross-list-sam-2026-12-18"
+    }
+  ],
+  "held_pointers": [],
+  "cross_lists": [
+    {
+      "course_id": "ELCT M1002",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1004",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1010",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1011",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1012",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1014",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1016",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1019",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1021",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1022",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1025",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1026",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1055",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electricity",
+        "Electronic Technology"
+      ],
+      "add": [
+        "Electricity"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electricity"
+    },
+    {
+      "course_id": "ELCT M1057",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELCT M1059",
+      "discipline": "Electronic Technology",
+      "holds": [
+        "Electricity",
+        "Electronic Technology"
+      ],
+      "add": [
+        "Electricity"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electricity"
+    },
+    {
+      "course_id": "ELEC M1002",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1003",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1004",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1006",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1007",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1009",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1010",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1014",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1016",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1017",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1019",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1021",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1022",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1023",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1025",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1026",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1027",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1034",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1035",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1037",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1040",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1041",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1042",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1043",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1044",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1046",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1047",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1053",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1055",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M1088",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10FD",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10FF",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10FG",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10GD",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10GQ",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10GZ",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10HH",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M10QP",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELEC M9029",
+      "discipline": "Electricity",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electronics"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronics"
+    },
+    {
+      "course_id": "ELET M1026",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M1039",
+      "discipline": "Electronics",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electricity"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electricity"
+    },
+    {
+      "course_id": "ELET M1042",
+      "discipline": "Electronics",
+      "holds": [
+        "Electricity",
+        "Electronics"
+      ],
+      "add": [
+        "Electricity"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electricity"
+    },
+    {
+      "course_id": "ELET M1061",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10BU",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10DD",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10EV",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10EW",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10HS",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10IK",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M10IR",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9003",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9012",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9015",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9018",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9020",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9022",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M9027",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90AG",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90AH",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90AR",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90AT",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90BA",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90BC",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90BD",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    },
+    {
+      "course_id": "ELET M90BE",
+      "discipline": "Electronics",
+      "holds": [
+        "Electronic Technology",
+        "Electronics"
+      ],
+      "add": [
+        "Electronic Technology"
+      ],
+      "live_row": null,
+      "overlay": null,
+      "op": "insert",
+      "value": "Electronic Technology"
+    }
+  ],
+  "elec": {
+    "strays": [
+      {
+        "college": "American River College",
+        "code": "IW 170",
+        "control_number": "CCC000292837",
+        "top_code": "0956.40",
+        "discipline": "Welding",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_tail.csv:22",
+        "card": "ELEC M1045",
+        "via": "member"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "AED 40.21",
+        "control_number": "CCC000419227",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M1045",
+        "via": "member"
+      },
+      {
+        "college": "San Jose City College",
+        "code": "Ironworker Apprenticeship (IRON) 170",
+        "control_number": "CCC000561576",
+        "top_code": "0956.40",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M1045",
+        "via": "member"
+      },
+      {
+        "college": "American River College",
+        "code": "CARPT 215",
+        "control_number": "CCC000646676",
+        "top_code": "0952.10",
+        "discipline": "Construction Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::CARPT",
+        "card": "ELEC M1047",
+        "via": "member"
+      },
+      {
+        "college": "American River College",
+        "code": "CARPT 145",
+        "control_number": "CCC000573332",
+        "top_code": "0952.10",
+        "discipline": "Construction Technology",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::CARPT",
+        "card": "ELEC M1047",
+        "via": "CNST M10IF"
+      },
+      {
+        "college": "Rio Hondo College",
+        "code": "PLMB 040J",
+        "control_number": "CCC000653790",
+        "top_code": "0952.30",
+        "discipline": "Plumbing",
+        "from": "local_subjects_list",
+        "subject_key": "_SUBJ_DISC::PLMB",
+        "card": "ELEC M1056",
+        "via": "PLMB M10DQ"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "IWAP 40.5",
+        "control_number": "CCC000584530",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_tail.csv:53",
+        "card": "ELEC M9011",
+        "via": "member"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "AED 40.5",
+        "control_number": "CCC000420731",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M9011",
+        "via": "member"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "AED 40.56",
+        "control_number": "CCC000415427",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M9011",
+        "via": "ELEC M90EA"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "AED 41.03",
+        "control_number": "CCC000386227",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M9011",
+        "via": "ELEC M90EE"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "AED 40.11",
+        "control_number": "CCC000425899",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M9011",
+        "via": "ELEC M90EH"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "IWAP 40.07",
+        "control_number": "CCC000644363",
+        "top_code": "0956.40",
+        "discipline": "Welding",
+        "from": "cobi_pick",
+        "subject_key": "kb/subject_title_hunt/20261128_common_picks_tail.csv:53",
+        "card": "ELEC M9046",
+        "via": "member"
+      },
+      {
+        "college": "Cerritos College",
+        "code": "AED 40.07",
+        "control_number": "CCC000384458",
+        "top_code": "0956.50",
+        "discipline": "Welding",
+        "from": null,
+        "subject_key": null,
+        "joined": "its TOP names Welding and the card holds no Electricity evidence",
+        "card": "ELEC M9046",
+        "via": "member"
+      }
+    ],
+    "whole": {
+      "ELEC M1045": "Welding",
+      "ELEC M9011": "Welding",
+      "ELEC M9046": "Welding"
+    },
+    "other_trade_cards": [
+      {
+        "course_id": "CNST M1029",
+        "discipline": "Construction Technology",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "DIES M1029",
+        "discipline": "Diesel Mechanics",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "ENGT M1015",
+        "discipline": "Engineering Technology",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "ENVS M1040",
+        "discipline": "Environmental Technologies",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "IMNT M1006",
+        "discipline": "Industrial Maintenance",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "INDT M1060",
+        "discipline": "Industrial Technology",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "MANU M1007",
+        "discipline": "Manufacturing Technology",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      },
+      {
+        "course_id": "WEXP M1001",
+        "discipline": "Work Experience Instructors",
+        "holds": [
+          "Electricity",
+          "Electronics"
+        ]
+      }
+    ]
+  },
+  "retire": {
+    "ITIS M1578": {
+      "minted_members": 0,
+      "list_courses_after": 9,
+      "retire": false,
+      "why": "9 courses reach it through the cards merged into it, so it stays"
+    },
+    "MACH M1063": {
+      "minted_members": 0,
+      "list_courses_after": 10,
+      "retire": false,
+      "why": "10 courses reach it through the cards merged into it, so it stays"
+    }
+  },
+  "gapfilled": [
+    {
+      "old_id": "BUSI M1019",
+      "wanted": "ACCT M1019",
+      "new_id": "ACCT M1110",
+      "why": "BUSI M1019 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1027",
+      "wanted": "ACCT M1027",
+      "new_id": "ACCT M1111",
+      "why": "BUSI M1027 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1032",
+      "wanted": "ACCT M1032",
+      "new_id": "ACCT M1112",
+      "why": "BUSI M1032 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1038",
+      "wanted": "ACCT M1038",
+      "new_id": "ACCT M1113",
+      "why": "BUSI M1038 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1056",
+      "wanted": "ACCT M1056",
+      "new_id": "ACCT M1114",
+      "why": "BUSI M1056 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1069",
+      "wanted": "ACCT M1069",
+      "new_id": "ACCT M1115",
+      "why": "BUSI M1069 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1075",
+      "wanted": "ACCT M1075",
+      "new_id": "ACCT M1116",
+      "why": "BUSI M1075 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "BUSI M1088",
+      "wanted": "ACCT M1088",
+      "new_id": "ACCT M1117",
+      "why": "BUSI M1088 -> ACCT (content-remint-b1)"
+    },
+    {
+      "old_id": "COMP M1085",
+      "wanted": "MULT M1085",
+      "new_id": "MULT M1180",
+      "why": "COMP M1085 -> MULT (content-remint-b1)"
+    },
+    {
+      "old_id": "ELEC M1045",
+      "wanted": "WELD M1045",
+      "new_id": "WELD M1181",
+      "why": "ELEC M1045 -> WELD (content-remint-b1)"
+    },
+    {
+      "old_id": "ELEC M9011",
+      "wanted": "WELD M9011",
+      "new_id": "WELD M9012",
+      "why": "ELEC M9011 -> WELD (content-remint-b1)"
+    },
+    {
+      "old_id": "ENGR M1070",
+      "wanted": "MANU M1070",
+      "new_id": "MANU M1078",
+      "why": "ENGR M1070 -> MANU (content-remint-b1)"
+    },
+    {
+      "old_id": "ETHA M1005",
+      "wanted": "HEIT M1005",
+      "new_id": "HEIT M1056",
+      "why": "ETHA M1005 -> HEIT (content-remint-b1)"
+    },
+    {
+      "old_id": "ITIS M1417",
+      "wanted": "BUSI M1417",
+      "new_id": "BUSI M1523",
+      "why": "ITIS M1417 -> BUSI (content-remint-b1)"
+    },
+    {
+      "old_id": "LEGL M1034",
+      "wanted": "PARA M1034",
+      "new_id": "PARA M1084",
+      "why": "LEGL M1034 -> PARA (content-remint-b1)"
+    },
+    {
+      "old_id": "VOCE M1002",
+      "wanted": "BSOT M1002",
+      "new_id": "BSOT M1263",
+      "why": "VOCE M1002 -> BSOT (content-remint-b1)"
+    },
+    {
+      "old_id": "ARCH M1137",
+      "wanted": "ARTS M1137",
+      "new_id": "ARTS M1668",
+      "why": "ARCH M1137 [Art] (content-remint-b1)"
+    },
+    {
+      "old_id": "ARCH M1137",
+      "wanted": "PHOT M1137",
+      "new_id": "PHOT M1143",
+      "why": "ARCH M1137 [Photography] (content-remint-b1)"
+    },
+    {
+      "old_id": "DENT M1004",
+      "wanted": "RADT M1004",
+      "new_id": "RADT M1086",
+      "why": "DENT M1004 [Radiological Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "DENT M1004",
+      "wanted": "HLTH M1004",
+      "new_id": "HLTH M1227",
+      "why": "DENT M1004 [Health] (content-remint-b1)"
+    },
+    {
+      "old_id": "DENT M1042",
+      "wanted": "RADT M1042",
+      "new_id": "RADT M1087",
+      "why": "DENT M1042 [Radiological Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "DENT M1043",
+      "wanted": "RADT M1043",
+      "new_id": "RADT M1088",
+      "why": "DENT M1043 [Radiological Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "DENT M1046",
+      "wanted": "RSPT M1046",
+      "new_id": "RSPT M1076",
+      "why": "DENT M1046 [Respiratory Technologies] (content-remint-b1)"
+    },
+    {
+      "old_id": "ELEC M1047",
+      "wanted": "CNST M1047",
+      "new_id": "CNST M1188",
+      "why": "ELEC M1047 [Construction Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "EMST M1045",
+      "wanted": "DENT M1045",
+      "new_id": "DENT M1143",
+      "why": "EMST M1045 [Dental Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "EMST M1045",
+      "wanted": "FIRE M1045",
+      "new_id": "FIRE M1479",
+      "why": "EMST M1045 [Fire Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "PTAS M1011",
+      "wanted": "RADT M1011",
+      "new_id": "RADT M1089",
+      "why": "PTAS M1011 [Radiological Technology] (content-remint-b1)"
+    },
+    {
+      "old_id": "PTAS M1011",
+      "wanted": "SONO M1011",
+      "new_id": "SONO M1019",
+      "why": "PTAS M1011 [Diagnostic Medical Technology] (content-remint-b1)"
+    }
+  ],
+  "validation": {
+    "V0_split_cards_stand": {
+      "pass": true,
+      "problems": []
+    },
+    "P0_not_applied": {
+      "pass": true,
+      "stamped_from": []
+    },
+    "V1_each_member_in_one_part": {
+      "pass": true,
+      "by_card": {
+        "ARCH M1137": true,
+        "DENT M1004": true,
+        "DENT M1042": true,
+        "DENT M1043": true,
+        "DENT M1046": true,
+        "ELEC M1047": true,
+        "EMST M1045": true,
+        "PTAS M1011": true
+      }
+    },
+    "V1b_one_discipline_per_part": {
+      "pass": true
+    },
+    "V2_new_ids_unique_and_free": {
+      "pass": true,
+      "new_ids": [
+        "ACCT M1110",
+        "ACCT M1111",
+        "ACCT M1112",
+        "ACCT M1113",
+        "ACCT M1114",
+        "ACCT M1115",
+        "ACCT M1116",
+        "ACCT M1117",
+        "ACCT M1128",
+        "ACCT M1143",
+        "ARTS M1668",
+        "AVIA M1129",
+        "BSOT M1263",
+        "BSOT M1378",
+        "BUSI M1523",
+        "CNST M1188",
+        "DENT M1143",
+        "FASH M1137",
+        "FIRE M1479",
+        "GFCD M1137",
+        "HEIT M1056",
+        "HLTH M1227",
+        "MANU M1078",
+        "MULT M1180",
+        "PARA M1084",
+        "PARA M1106",
+        "PHMT M1042",
+        "PHMT M1043",
+        "PHOT M1143",
+        "PTAS M1042",
+        "PTAS M1043",
+        "RADT M1086",
+        "RADT M1087",
+        "RADT M1088",
+        "RADT M1089",
+        "RLST M1110",
+        "RSPT M1076",
+        "SLPA M1042",
+        "SLPA M1043",
+        "SONO M1019",
+        "SONO M1042",
+        "SONO M1043",
+        "WELD M1181",
+        "WELD M9012",
+        "WELD M9046"
+      ]
+    },
+    "V3_code_follows_discipline": {
+      "pass": true
+    },
+    "V6_no_elec_family_dropped": {
+      "pass": true
+    },
+    "P1_matches_receipt": {
+      "pass": true
+    },
+    "P3_fresh_read": {
+      "pass": true,
+      "entries": 137,
+      "missing_live": [],
+      "live_only": [],
+      "differ": []
+    },
+    "A1_member_rows_conserved": {
+      "pass": true,
+      "before": 63852,
+      "after": 63852
+    },
+    "A2_records_added": {
+      "pass": true,
+      "added": 22
+    },
+    "A3_nothing_left_on_an_old_id": {
+      "pass": true,
+      "left": []
+    },
+    "A4_discipline_follows_the_code": {
+      "pass": true
+    }
+  },
+  "applied": {
+    "at": "2026-12-18",
+    "counts": {
+      "discipline_updates": 5,
+      "records_added": 22,
+      "members_moved": 30,
+      "articulations_moved": 2,
+      "pointers_update": 17,
+      "pointers_delete": 5,
+      "courses": 23,
+      "articulations": 8,
+      "identities": 7,
+      "pointers": 86,
+      "curation_keys": 21
+    }
+  }
+}

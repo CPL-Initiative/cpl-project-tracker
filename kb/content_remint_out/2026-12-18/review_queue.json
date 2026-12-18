@@ -1,0 +1,4245 @@
+{
+ "_about": "B, D and E rows for a person, 6 at a time, most student reach first (the compare's exhibit reach), then most eligible courses.",
+ "date": "2026-12-18",
+ "dry_run": true,
+ "rows": 403,
+ "groups": [
+  [
+   {
+    "mid": "BUSI M1286",
+    "title": "Introduction to Entrepreneurship",
+    "action": "D",
+    "reach": 3,
+    "eligible": 30,
+    "confidence": 22.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1198",
+    "title": "Engine Performance",
+    "action": "D",
+    "reach": 2,
+    "eligible": 24,
+    "confidence": 29.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1228",
+    "title": "International Documentation and Supply Chain Management",
+    "action": "B",
+    "reach": 2,
+    "eligible": 22,
+    "confidence": 33.6,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "FIRE M1297",
+    "title": "Wildland Fire Control",
+    "action": "B",
+    "reach": 2,
+    "eligible": 17,
+    "confidence": 30.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1118",
+    "title": "Introduction to Automotive Technology",
+    "action": "E",
+    "reach": 2,
+    "eligible": 14,
+    "confidence": 30.6,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
+   },
+   {
+    "mid": "SLNA M1017",
+    "title": "Elementary American Sign Language 1",
+    "action": "D",
+    "reach": 2,
+    "eligible": 10,
+    "confidence": 30.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "SLNA M1018",
+    "title": "Elementary American Sign Language 2",
+    "action": "D",
+    "reach": 2,
+    "eligible": 9,
+    "confidence": 30.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "REAL M1038",
+    "title": "Real Estate Practice",
+    "action": "B",
+    "reach": 1,
+    "eligible": 49,
+    "confidence": 35.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JAPN M1017",
+    "title": "Elementary Japanese 1",
+    "action": "D",
+    "reach": 1,
+    "eligible": 44,
+    "confidence": 31.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1308",
+    "title": "Personal Finance",
+    "action": "E",
+    "reach": 1,
+    "eligible": 42,
+    "confidence": 28.6,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "BUSI M1403",
+    "title": "Principles of Management",
+    "action": "D",
+    "reach": 1,
+    "eligible": 37,
+    "confidence": 29.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1126",
+    "title": "Beginning Guitar",
+    "action": "B",
+    "reach": 1,
+    "eligible": 32,
+    "confidence": 24.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "CRIM M1296",
+    "title": "Probation, Parole, and Intermediate Sanctions",
+    "action": "B",
+    "reach": 1,
+    "eligible": 29,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1094",
+    "title": "General Biology",
+    "action": "D",
+    "reach": 1,
+    "eligible": 28,
+    "confidence": 29.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1417",
+    "title": "Marketing",
+    "action": "D",
+    "reach": 1,
+    "eligible": 25,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MATH M1291",
+    "title": "Precalculus",
+    "action": "B",
+    "reach": 1,
+    "eligible": 22,
+    "confidence": 36.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CNST M1181",
+    "title": "Blueprint Reading (Metal Trades)",
+    "action": "D",
+    "reach": 1,
+    "eligible": 21,
+    "confidence": 20.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MATH M1217",
+    "title": "Introduction to Data Science",
+    "action": "D",
+    "reach": 1,
+    "eligible": 20,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "WELD M1109",
+    "title": "Introduction to Welding",
+    "action": "E",
+    "reach": 1,
+    "eligible": 20,
+    "confidence": 32.4,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.30)"
+   },
+   {
+    "mid": "HORT M1036",
+    "title": "Landscape Design",
+    "action": "D",
+    "reach": 1,
+    "eligible": 19,
+    "confidence": 31.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ARCH M1107",
+    "title": "Materials of Construction",
+    "action": "D",
+    "reach": 1,
+    "eligible": 17,
+    "confidence": 23.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-17",
+     "scope": "grouping",
+     "title": "Materials of Construction",
+     "primary_discipline": "Architecture",
+     "why": "Three-way split so Skyview keeps ARCH M1107, CNST M1107 and CARP M1107 on the Architecture island. The dry-run compare's 7 outline parts stay in this file as evidence; they are not the approved membership.",
+     "parts": [
+      {
+       "mid": "ARCH M1107",
+       "keeps_id": true,
+       "colleges": 9,
+       "cross_listed_disciplines": "Construction Technology, Carpentry",
+       "controls": [
+        "CCC000241668",
+        "CCC000303372",
+        "CCC000631905",
+        "CCC000174650",
+        "CCC000618729",
+        "CCC000608443",
+        "CCC000271943",
+        "CCC000043836",
+        "CCC000352173"
+       ]
+      },
+      {
+       "mid": "CNST M1107",
+       "merge_into_still_points_here": [
+        "CNST M10BQ",
+        "CNST M10BV",
+        "CNST M10BW",
+        "CNST M10DQ",
+        "CNST M10GX",
+        "CNST M10GZ",
+        "CNST M10HA"
+       ],
+       "note": "Seven merge_into pointers still name this id.",
+       "colleges": 5,
+       "cross_listed_disciplines": "Construction Technology",
+       "controls": [
+        "CCC000340758",
+        "CCC000295376",
+        "CCC000165768",
+        "CCC000519569",
+        "CCC000290754"
+       ]
+      },
+      {
+       "mid": "CARP M1107",
+       "new": true,
+       "colleges": 1,
+       "cross_listed_disciplines": "Carpentry",
+       "controls": [
+        "CCC000646806"
+       ],
+       "course": "American River College CARPT 224"
+      }
+     ],
+     "top_code_mixed": {
+      "ARCH M1107": "false per the ruling. A strict count of member TOP codes is true: Fresno City ARCH 21 is 0953.10 and the other eight architecture courses are 0201.00. No committed test recomputes the flag from memberships.",
+      "CNST M1107": "true: 0952.00 on three courses and 0957.00 on two.",
+      "CARP M1107": "false: 0952.10 only."
+     },
+     "outside_the_minted_membership": [
+      {
+       "college": "MiraCosta College",
+       "control": "CCC000346895",
+       "course": "DESN 105"
+      },
+      {
+       "college": "Los Angeles Trade Technical College",
+       "control": "CCC000027703",
+       "course": "CRPNTRY 117"
+      }
+     ]
+    }
+   },
+   {
+    "mid": "ASTR M1038",
+    "title": "Introduction to Astronomy: Stars and the Universe",
+    "action": "B",
+    "reach": 1,
+    "eligible": 17,
+    "confidence": 31.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1113",
+    "title": "Mental Health Nursing",
+    "action": "D",
+    "reach": 1,
+    "eligible": 16,
+    "confidence": 30.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "WELD M1012",
+    "title": "Advanced Gas Tungsten Arc Welding (TIG)",
+    "action": "B",
+    "reach": 1,
+    "eligible": 15,
+    "confidence": 29.6,
+    "why": "outcomes and the titles say the groups differ; the descriptions do not"
+   }
+  ],
+  [
+   {
+    "mid": "AUTO M1213",
+    "title": "Automotive Automatic Transmissions and Transaxles",
+    "action": "D",
+    "reach": 1,
+    "eligible": 14,
+    "confidence": 28.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1476",
+    "title": "Intermediate Piano",
+    "action": "D",
+    "reach": 1,
+    "eligible": 14,
+    "confidence": 21.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1201",
+    "title": "Engine Repair",
+    "action": "D",
+    "reach": 1,
+    "eligible": 13,
+    "confidence": 32.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1417",
+    "title": "Introduction to Project Management",
+    "action": "B",
+    "reach": 1,
+    "eligible": 13,
+    "confidence": 29.0,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "INTD M1022",
+    "title": "Introduction to Interior Design",
+    "action": "D",
+    "reach": 1,
+    "eligible": 12,
+    "confidence": 33.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1016",
+    "title": "Substance Abuse: Law, Prevention, Treatment & Ethics",
+    "action": "D",
+    "reach": 1,
+    "eligible": 11,
+    "confidence": 20.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "WELD M1061",
+    "title": "Shielded Metal Arc Welding (Stick Electrode)",
+    "action": "B",
+    "reach": 1,
+    "eligible": 10,
+    "confidence": 33.5,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "BIOL M1145",
+    "title": "Introduction to Biotechnology",
+    "action": "D",
+    "reach": 1,
+    "eligible": 9,
+    "confidence": 33.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1143",
+    "title": "Bookkeeping",
+    "action": "B",
+    "reach": 1,
+    "eligible": 9,
+    "confidence": 36.9,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "MATH M1295",
+    "title": "Precalculus with Trigonometry A",
+    "action": "B",
+    "reach": 1,
+    "eligible": 8,
+    "confidence": 35.4,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "WELD M1033",
+    "title": "Beginning Shielded Metal Arc Welding (Stick 7018/ 6010 Basic)",
+    "action": "D",
+    "reach": 1,
+    "eligible": 8,
+    "confidence": 32.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FASH M1016",
+    "title": "Apparel Construction 1",
+    "action": "E",
+    "reach": 1,
+    "eligible": 7,
+    "confidence": 29.5,
+    "why": "outcomes agree (mean 0.32)"
+   }
+  ],
+  [
+   {
+    "mid": "HLTH M1081",
+    "title": "Introduction to Community Health Work (CHW)",
+    "action": "D",
+    "reach": 1,
+    "eligible": 5,
+    "confidence": 24.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1113",
+    "title": "Introduction to African American Literature",
+    "action": "D",
+    "reach": 0,
+    "eligible": 90,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1129",
+    "title": "History of California",
+    "action": "D",
+    "reach": 0,
+    "eligible": 76,
+    "confidence": 30.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FREN M1035",
+    "title": "Elementary French 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 65,
+    "confidence": 30.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ETHS M1065",
+    "title": "Introduction to African History",
+    "action": "D",
+    "reach": 0,
+    "eligible": 63,
+    "confidence": 26.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ANTH M1101",
+    "title": "Magic, Witchcraft, and Religion",
+    "action": "B",
+    "reach": 0,
+    "eligible": 62,
+    "confidence": 32.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "SLNA M1028",
+    "title": "American Sign Language I (Module A)",
+    "action": "E",
+    "reach": 0,
+    "eligible": 61,
+    "confidence": 30.9,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   },
+   {
+    "mid": "HUMA M1110",
+    "title": "World Religions",
+    "action": "D",
+    "reach": 0,
+    "eligible": 60,
+    "confidence": 27.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "SLNA M1033",
+    "title": "American Sign Language 2 (Module A)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 58,
+    "confidence": 29.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1214",
+    "title": "General Microbiology and Public Health",
+    "action": "D",
+    "reach": 0,
+    "eligible": 55,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "REAL M1012",
+    "title": "Appraisal 2: Residential Real Estate Appraisal",
+    "action": "B",
+    "reach": 0,
+    "eligible": 52,
+    "confidence": 34.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1298",
+    "title": "Creative Writing: Introduction to Poetry",
+    "action": "D",
+    "reach": 0,
+    "eligible": 49,
+    "confidence": 24.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "PHIL M1109",
+    "title": "Philosophy of Religion",
+    "action": "E",
+    "reach": 0,
+    "eligible": 48,
+    "confidence": 30.7,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   },
+   {
+    "mid": "SLNA M1036",
+    "title": "American Sign Language 3 (Module A)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 46,
+    "confidence": 28.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1254",
+    "title": "Microbiology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 45,
+    "confidence": 28.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1032",
+    "title": "Hospitality Managerial Accounting and Controls",
+    "action": "B",
+    "reach": 0,
+    "eligible": 45,
+    "confidence": 35.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1330",
+    "title": "Introduction to Shakespeare (The Drama)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 45,
+    "confidence": 31.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GEOL M1057",
+    "title": "Introduction to Physical Oceanography",
+    "action": "B",
+    "reach": 0,
+    "eligible": 45,
+    "confidence": 30.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENGL M1353",
+    "title": "Women in Literature",
+    "action": "D",
+    "reach": 0,
+    "eligible": 41,
+    "confidence": 29.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1366",
+    "title": "Shakespeare",
+    "action": "D",
+    "reach": 0,
+    "eligible": 41,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "SLNA M1041",
+    "title": "American Sign Language 4 (Module A)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 41,
+    "confidence": 29.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1140",
+    "title": "Native American Mythology and Literature",
+    "action": "D",
+    "reach": 0,
+    "eligible": 39,
+    "confidence": 23.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1163",
+    "title": "English for Business",
+    "action": "D",
+    "reach": 0,
+    "eligible": 37,
+    "confidence": 27.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1107",
+    "title": "Introduction to the Bible as Literature",
+    "action": "B",
+    "reach": 0,
+    "eligible": 37,
+    "confidence": 27.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENGL M1258",
+    "title": "Introduction to Fiction",
+    "action": "D",
+    "reach": 0,
+    "eligible": 36,
+    "confidence": 25.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FREN M1036",
+    "title": "Elementary French 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 35,
+    "confidence": 29.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1522",
+    "title": "Music of the World",
+    "action": "D",
+    "reach": 0,
+    "eligible": 34,
+    "confidence": 23.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "THTR M1016",
+    "title": "Acting for the Camera",
+    "action": "D",
+    "reach": 0,
+    "eligible": 33,
+    "confidence": 29.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ANTH M1017",
+    "title": "Native American Cultures of North America",
+    "action": "E",
+    "reach": 0,
+    "eligible": 32,
+    "confidence": 30.4,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
+   },
+   {
+    "mid": "FREN M1045",
+    "title": "Intermediate French (Fourth Semester)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 31,
+    "confidence": 29.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BUSI M1329",
+    "title": "Management of Human Resources",
+    "action": "D",
+    "reach": 0,
+    "eligible": 30,
+    "confidence": 30.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "RUSS M1002",
+    "title": "Russian (Beg)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 30,
+    "confidence": 23.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1181",
+    "title": "Human Relations in Business",
+    "action": "D",
+    "reach": 0,
+    "eligible": 29,
+    "confidence": 24.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "LEGL M1019",
+    "title": "Family Law (Divorce, Separation, Nullity, and Paternity)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 29,
+    "confidence": 30.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ARAB M1005",
+    "title": "Elementary Modern Standard Arabic 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 27,
+    "confidence": 31.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1309",
+    "title": "Report Writing for Public Safety Personnel",
+    "action": "D",
+    "reach": 0,
+    "eligible": 27,
+    "confidence": 23.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "HIST M1107",
+    "title": "History of the Americas 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 27,
+    "confidence": 24.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1197",
+    "title": "Introduction to Cloud Computing",
+    "action": "D",
+    "reach": 0,
+    "eligible": 27,
+    "confidence": 29.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PSYC M1099",
+    "title": "Psychology of Personality: Personal, Social, Cultural Differences",
+    "action": "D",
+    "reach": 0,
+    "eligible": 27,
+    "confidence": 28.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1368",
+    "title": "Introduction to Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 26,
+    "confidence": 27.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ECON M1026",
+    "title": "Global Issues in the Political Economy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 26,
+    "confidence": 24.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GEOL M1087",
+    "title": "Introductory Physical Oceanography Laboratory",
+    "action": "D",
+    "reach": 0,
+    "eligible": 26,
+    "confidence": 28.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "REAL M1043",
+    "title": "Introduction to Property Management",
+    "action": "E",
+    "reach": 0,
+    "eligible": 26,
+    "confidence": 32.9,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.25)"
+   },
+   {
+    "mid": "ASTR M1004",
+    "title": "Descriptive Introduction to Astronomy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 19.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1140",
+    "title": "Organizational Behavior",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 27.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1263",
+    "title": "Literature and Film",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 28.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1369",
+    "title": "American Literature: The Short Story",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 28.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GERM M1015",
+    "title": "Elementary German 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 33.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "HUMA M1088",
+    "title": "Introduction to the Humanities",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 23.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "SPAN M1067",
+    "title": "Conversational Spanish",
+    "action": "D",
+    "reach": 0,
+    "eligible": 25,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1098",
+    "title": "Advertising",
+    "action": "B",
+    "reach": 0,
+    "eligible": 24,
+    "confidence": 31.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COMM M1034",
+    "title": "Gender and Communication",
+    "action": "D",
+    "reach": 0,
+    "eligible": 24,
+    "confidence": 32.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DENT M1083",
+    "title": "Beginning Radiology for Dental Assisting",
+    "action": "B",
+    "reach": 0,
+    "eligible": 24,
+    "confidence": 25.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DRAF M1040",
+    "title": "Geometric Dimensioning and Tolerancing (GD&T)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 24,
+    "confidence": 28.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ITIS M1050",
+    "title": "Fundamental Unix/Linux System Administration",
+    "action": "D",
+    "reach": 0,
+    "eligible": 24,
+    "confidence": 21.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHIL M1048",
+    "title": "Critical Thinking",
+    "action": "D",
+    "reach": 0,
+    "eligible": 24,
+    "confidence": 29.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1401",
+    "title": "Principles of Management and Organization",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 21.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1418",
+    "title": "Marketing and Social Media",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 26.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COMP M1036",
+    "title": "C++ and Object-Oriented Programming",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 26.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1150",
+    "title": "Interviewing and Counseling",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 28.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ETHS M1008",
+    "title": "African American Perspective History of the US After 1865",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 27.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FREN M1003",
+    "title": "Intermediate French 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 29.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GFCD M1001",
+    "title": "Web Programming: JavaScript",
+    "action": "B",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 31.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JAPN M1018",
+    "title": "Elementary Japanese 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 28.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "LEGL M1025",
+    "title": "Immigration Law",
+    "action": "D",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 31.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "LEGL M1032",
+    "title": "Personal Injury and the Law of Torts",
+    "action": "B",
+    "reach": 0,
+    "eligible": 23,
+    "confidence": 34.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BUSI M1088",
+    "title": "Accounting for QuickBooks for Certification",
+    "action": "B",
+    "reach": 0,
+    "eligible": 22,
+    "confidence": 35.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHEM M1079",
+    "title": "Organic Chemistry",
+    "action": "E",
+    "reach": 0,
+    "eligible": 22,
+    "confidence": 29.7,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.26)"
+   },
+   {
+    "mid": "MUSI M1478",
+    "title": "Voice - Intermediate",
+    "action": "D",
+    "reach": 0,
+    "eligible": 22,
+    "confidence": 22.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ASTR M1021",
+    "title": "Astronomy Laboratory",
+    "action": "D",
+    "reach": 0,
+    "eligible": 21,
+    "confidence": 27.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CDEV M1167",
+    "title": "Children with Special Needs",
+    "action": "E",
+    "reach": 0,
+    "eligible": 21,
+    "confidence": 31.3,
+    "why": "outcomes agree (mean 0.30)"
+   },
+   {
+    "mid": "ENGL M1196",
+    "title": "Creative Writing Nonfiction (Adv)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 21,
+    "confidence": 28.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENGL M1250",
+    "title": "Creative Writing Fiction (Int)",
+    "action": "E",
+    "reach": 0,
+    "eligible": 21,
+    "confidence": 26.9,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.30)"
+   },
+   {
+    "mid": "NRSR M1057",
+    "title": "Maternal Child Nursing A",
+    "action": "D",
+    "reach": 0,
+    "eligible": 21,
+    "confidence": 22.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHIN M1012",
+    "title": "Elementary Chinese 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 31.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1106",
+    "title": "Civil Litigation Practice and Procedures",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 30.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CULN M1135",
+    "title": "Art Garde Manger (Preparation and Presentation of Garnished Foods)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 26.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DENT M1082",
+    "title": "Introduction to Dental Radiography 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 24.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENGL M1290",
+    "title": "Introduction to the American Novel",
+    "action": "E",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 25.3,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   },
+   {
+    "mid": "FREN M1006",
+    "title": "Intermediate French 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 29.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FTVE M1069",
+    "title": "Documentary Production Fundamentals 2",
+    "action": "E",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 26.5,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   },
+   {
+    "mid": "MATH M1216",
+    "title": "Foundations of Data Science",
+    "action": "E",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 28.4,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
+   },
+   {
+    "mid": "PHIL M1029",
+    "title": "Religions of the Middle East & the West",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 26.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHYS M1022",
+    "title": "Conceptual Physics: A Hands-On Approach",
+    "action": "D",
+    "reach": 0,
+    "eligible": 20,
+    "confidence": 27.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ASTR M1002",
+    "title": "Introduction to Astrobiology and the Search for Life in the Universe",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 30.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CARP M1009",
+    "title": "Tool/Equipment Applications - Emergency Response Procedures",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 18.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DENT M1079",
+    "title": "Dental Materials",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 29.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ETHS M1237",
+    "title": "The Latinx Experience in the United States",
+    "action": "B",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 27.1,
+    "why": "outcomes, descriptions and titles say the groups differ, but each college sits in one group, so different wording of one course is not ruled out"
+   },
+   {
+    "mid": "ITAL M1020",
+    "title": "Elementary Italian 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 29.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JAPN M1028",
+    "title": "Intermediate Japanese (Fourth Semester)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 29.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "LEGL M1030",
+    "title": "Real Property Law and Procedures",
+    "action": "B",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 34.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1148",
+    "title": "Voice - Beginning",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 22.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1186",
+    "title": "Psychiatric Nursing for Psychiatric Technicians Clinical",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 22.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PARA M1054",
+    "title": "Wills, Trusts, and Probate Administration",
+    "action": "D",
+    "reach": 0,
+    "eligible": 19,
+    "confidence": 31.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DENT M1046",
+    "title": "Medical Assisting Externship: Administrative and Clinical",
+    "action": "B",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 25.5,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-18",
+     "scope": "grouping",
+     "route": "cleared",
+     "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+     "title": "Clinical Externship 2",
+     "primary_discipline": "Dental Technology",
+     "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+     "parts": [
+      {
+       "mid": "DENT M1046",
+       "discipline": "Dental Technology",
+       "keeps_id": true,
+       "how": "keeps the id",
+       "members": [
+        "Cypress College DA 059 C"
+       ],
+       "cards_merged_in": [
+        "DENT M10AS"
+       ]
+      },
+      {
+       "mid": "HTEC M1027",
+       "discipline": "Health Care Ancillaries",
+       "keeps_id": false,
+       "how": "the largest card merged in becomes the home",
+       "members": [],
+       "cards_merged_in": [
+        "HTEC M1003",
+        "HTEC M1016",
+        "HTEC M1027",
+        "HTEC M10AZ",
+        "HTEC M10BA",
+        "HTEC M10DG"
+       ]
+      },
+      {
+       "mid": "PHMT M10AC",
+       "discipline": "Pharmacy Technology",
+       "keeps_id": false,
+       "how": "the largest card merged in becomes the home",
+       "members": [],
+       "cards_merged_in": [
+        "PHMT M10AC"
+       ]
+      },
+      {
+       "mid": "RSPT M1076",
+       "discipline": "Respiratory Technologies",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "American River College RC 132"
+       ],
+       "cards_merged_in": []
+      }
+     ]
+    }
+   },
+   {
+    "mid": "DENT M1094",
+    "title": "Contemporary Dental Materials for the Dental Hygienist",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 30.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "FLKO M1001",
+    "title": "Elementary Korean (Second Quarter)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 22.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1042",
+    "title": "African American History 1877 to Present",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 29.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITAL M1022",
+    "title": "Elementary Italian 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 28.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1436",
+    "title": "Introduction to SQL Programming",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 27.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PSYC M1129",
+    "title": "The Psychology of Women",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 31.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "RADT M1009",
+    "title": "Sectional Anatomy and Radiographic Pathology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 18,
+    "confidence": 25.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "CNST M1065",
+    "title": "Construction Field Practice: Exterior and Interior Finish",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 27.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COMM M1060",
+    "title": "Introduction to Organizational Communication",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 34.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ECON M1007",
+    "title": "Economic History of the United States",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 27.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "EMST M1022",
+    "title": "Emergency Medical Technician - Basic",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 27.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ETHS M1093",
+    "title": "Culture and History of the North American Indian",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 26.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HUMA M1107",
+    "title": "Creative Writing: A Workshop in Poetry",
+    "action": "B",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 28.8,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   }
+  ],
+  [
+   {
+    "mid": "ITAL M1024",
+    "title": "Elementary Italian (Second Semester)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 31.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MGMT M1005",
+    "title": "Entrepreneurship and Small Business",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 25.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1133",
+    "title": "Medical Surgical Nursing 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PARA M1037",
+    "title": "Introduction to Civil Procedure and Litigation Practice",
+    "action": "B",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 31.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHYS M1056",
+    "title": "Introductory Physics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 26.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "SPAN M1039",
+    "title": "Hispanic Culture and Civilization for Spanish Speakers",
+    "action": "D",
+    "reach": 0,
+    "eligible": 17,
+    "confidence": 25.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ASTR M1012",
+    "title": "Introduction to Astronomy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 30.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BSOT M1213",
+    "title": "Medical Office Procedures",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1378",
+    "title": "Microcomputer Keyboarding 2 and Document Processing",
+    "action": "E",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 23.8,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "BUSI M1405",
+    "title": "Project Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 26.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CDEV M1109",
+    "title": "Child Development and Guidance for Family Child Care",
+    "action": "E",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 29.6,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
+   },
+   {
+    "mid": "DRAF M1053",
+    "title": "Introduction to Mechanical Design with SolidWorks",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 28.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENVR M1069",
+    "title": "Ecology and Use of Fire in Forest Ecosystems",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 27.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GEOG M1016",
+    "title": "Advanced Geospatial Technology & Spatial Analysis",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 29.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HEIT M1019",
+    "title": "CPT (Current Procedural Terminology) Advanced Coding",
+    "action": "B",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 27.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HTEC M1077",
+    "title": "Principles of Medical Billing, Insurance and Coding",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 25.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "INTD M1037",
+    "title": "Interior Environment and Space Planning",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 28.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1125",
+    "title": "Medical Surgical Nursing 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 27.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "NRSR M1140",
+    "title": "Medical-Surgical Nursing 3",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 24.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHIL M1058",
+    "title": "Environmental Ethics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 16,
+    "confidence": 28.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1282",
+    "title": "New World of Work Skills: Analysis and Solution Mindset",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 25.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COMP M1016",
+    "title": "Advanced Data Structures & Algorithms in Python",
+    "action": "E",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 25.0,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "COUN M1015",
+    "title": "Introduction to Addiction Studies: Intervention, Treatment & Recovery",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 24.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1076",
+    "title": "Legal Aspects of Corrections",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 30.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "CRIM M1135",
+    "title": "Control and Supervision in Corrections",
+    "action": "B",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 32.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CULN M1115",
+    "title": "Working the Room: Dining Room Service and Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 23.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ELCT M1012",
+    "title": "Analog Circuits and Semiconductor Devices",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 25.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1126",
+    "title": "Short Story and Novel from the Twentieth Century to the Present",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 17.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1348",
+    "title": "Introduction to Queer Literature",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 27.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENVR M1016",
+    "title": "Current Issues in Forestry and Natural Resources",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 30.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "FTVE M1053",
+    "title": "Cinematography",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 24.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1026",
+    "title": "History of African Civilizations Since 1800",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 27.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1077",
+    "title": "Advanced Programming with Python",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 29.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1147",
+    "title": "Programming with Visual BASIC",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 28.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MULT M1012",
+    "title": "Introduction to 3D Computer Animation: Character Motion",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 26.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MULT M1042",
+    "title": "History of Animation (1900-Present)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 29.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "MUSI M1416",
+    "title": "Piano: Intermediate 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 20.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1136",
+    "title": "Pharmacology 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 26.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHOT M1114",
+    "title": "Fashion, Wedding, and Portrait Photography",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 27.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "WELD M1015",
+    "title": "Advanced Shielded Metal Arc Welding",
+    "action": "D",
+    "reach": 0,
+    "eligible": 15,
+    "confidence": 26.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1200",
+    "title": "Upper End Engine Rebuilding and Machining",
+    "action": "E",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 28.0,
+    "why": "outcomes agree (mean 0.31)"
+   },
+   {
+    "mid": "BUSI M1186",
+    "title": "Introduction to International Business",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 25.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BUSI M1367",
+    "title": "Contemporary Issues in Global Trade & Logistics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 23.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHEM M1028",
+    "title": "Strategies for Problem Solving in General, Organic and Biological Chemistry",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 29.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHIN M1022",
+    "title": "Intermediate Mandarin (Second Quarter)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 23.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CULN M1006",
+    "title": "Fundamentals of Professional Baking and Pastry Techniques",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 26.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DENT M1042",
+    "title": "Clinical Experience 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 16.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-18",
+     "scope": "grouping",
+     "route": "cleared",
+     "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+     "title": "Clinical Experience 1",
+     "primary_discipline": "Dental Technology",
+     "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+     "parts": [
+      {
+       "mid": "DENT M1042",
+       "discipline": "Dental Technology",
+       "keeps_id": true,
+       "how": "keeps the id",
+       "members": [
+        "Chaffey College DENTAL 460",
+        "Pasadena City College DA 125",
+        "Sacramento City College DAST 119"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "RADT M1087",
+       "discipline": "Radiological Technology",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "Merritt College RADSC 009A"
+       ],
+       "cards_merged_in": [
+        "DENT M1001"
+       ]
+      },
+      {
+       "mid": "SONO M1042",
+       "discipline": "Diagnostic Medical Technology",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Cosumnes River College SONOG 215",
+        "Merced College SONO 42B"
+       ],
+       "cards_merged_in": [
+        "SONO M10AH"
+       ]
+      },
+      {
+       "mid": "PHMT M1042",
+       "discipline": "Pharmacy Technology",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Cerritos College PHAR 90"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "PTAS M1042",
+       "discipline": "Physical Therapy Assisting",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "College of the Canyons PTA 250"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "SLPA M1042",
+       "discipline": "Speech Language Pathology",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Cerritos College SLP 241"
+       ],
+       "cards_merged_in": []
+      }
+     ]
+    }
+   },
+   {
+    "mid": "DENT M1043",
+    "title": "Clinical Experience 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 16.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-18",
+     "scope": "grouping",
+     "route": "cleared",
+     "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+     "title": "Clinical Experience 2",
+     "primary_discipline": "Dental Technology",
+     "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+     "parts": [
+      {
+       "mid": "DENT M1043",
+       "discipline": "Dental Technology",
+       "keeps_id": true,
+       "how": "keeps the id",
+       "members": [
+        "Chaffey College DENTAL 465",
+        "Pasadena City College DA 127",
+        "Sacramento City College DAST 129"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "RADT M1088",
+       "discipline": "Radiological Technology",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "Merritt College RADSC 009B"
+       ],
+       "cards_merged_in": [
+        "DENT M1002"
+       ]
+      },
+      {
+       "mid": "SONO M1043",
+       "discipline": "Diagnostic Medical Technology",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Cosumnes River College SONOG 225",
+        "Merced College SONO 44B"
+       ],
+       "cards_merged_in": [
+        "SONO M10AK"
+       ]
+      },
+      {
+       "mid": "PHMT M1043",
+       "discipline": "Pharmacy Technology",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Cerritos College PHAR 95"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "PTAS M1043",
+       "discipline": "Physical Therapy Assisting",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "College of the Canyons PTA 252"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "SLPA M1043",
+       "discipline": "Speech Language Pathology",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Cerritos College SLP 246"
+       ],
+       "cards_merged_in": []
+      }
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "mid": "ECON M1021",
+    "title": "Introduction to Economics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 31.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGR M1070",
+    "title": "Manufacturing Processes",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 25.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FDNT M1059",
+    "title": "Cultural Foods of the World",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 30.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GEOG M1004",
+    "title": "Geographic Information Systems (GIS): Advanced Project Development",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 24.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1093",
+    "title": "History of the Mexican American",
+    "action": "E",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 29.3,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
+   },
+   {
+    "mid": "HIST M1153",
+    "title": "History of the Middle East",
+    "action": "B",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 34.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "HORT M1033",
+    "title": "Irrigation Systems Design and Management",
+    "action": "E",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 26.2,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.30)"
+   },
+   {
+    "mid": "ITIS M1209",
+    "title": "Amazon Web Services (AWS) Academy: Introduction to the Cloud",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 23.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JAPN M1023",
+    "title": "Intermediate Japanese 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 29.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "LEGL M1034",
+    "title": "Legal Research",
+    "action": "D",
+    "reach": 0,
+    "eligible": 14,
+    "confidence": 32.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ARCH M1034",
+    "title": "Architectural Design 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 26.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1025",
+    "title": "Advanced Engine Performance (L1)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 29.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BIOL M1223",
+    "title": "Human Heredity, Evolution, and Society",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1384",
+    "title": "Leadership in Action: Organizational Learning",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 22.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CDEV M1108",
+    "title": "Adaptive Curriculum for Children with Exceptional Needs",
+    "action": "E",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 25.9,
+    "why": "outcomes agree (mean 0.31)"
+   },
+   {
+    "mid": "COMP M1116",
+    "title": "C# Programming",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 100.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1163",
+    "title": "Organized Crime and Criminal Enterprise in America",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 32.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1337",
+    "title": "Latino Literature",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 22.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ETHS M1187",
+    "title": "Peace, Nonviolence and Conflict Resolution",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 17.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1077",
+    "title": "Asian American History",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 28.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HTEC M1081",
+    "title": "Basic Medical Office Insurance Billing",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 25.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1239",
+    "title": "Introduction to Microcomputer Hardware and Applications Software",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 23.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1252",
+    "title": "Computer Literacy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 23.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1414",
+    "title": "Introduction to Machine Learning",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "JAPN M1021",
+    "title": "Intermediate Japanese 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 27.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MGMT M1017",
+    "title": "Elements of Supervision",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1048",
+    "title": "Acute Medical/Surgical and Nursing of the Childbearing Family",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 29.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1128",
+    "title": "Pharmacology 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 30.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1177",
+    "title": "Maternal, Newborn, and Reproductive Health Nursing",
+    "action": "E",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 26.3,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.26)"
+   },
+   {
+    "mid": "PARA M1051",
+    "title": "Legal Research and Writing",
+    "action": "E",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 32.2,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   }
+  ],
+  [
+   {
+    "mid": "PHIL M1019",
+    "title": "Asian Philosophy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 27.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHYS M1054",
+    "title": "Introduction to Physics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 27.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "VOCE M1002",
+    "title": "Introduction to Spreadsheets - Using MS Excel",
+    "action": "E",
+    "reach": 0,
+    "eligible": 13,
+    "confidence": 25.1,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.24)"
+   },
+   {
+    "mid": "AUTO M1131",
+    "title": "Automotive Steering and Suspension",
+    "action": "B",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 36.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1070",
+    "title": "Natural History, Ecology and Conservation",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 26.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1122",
+    "title": "Marine Biology with Laboratory",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 31.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BUSI M1296",
+    "title": "Essentials of Import/Export Procedures",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 18.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1415",
+    "title": "Introduction to Transportation Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 31.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHIN M1014",
+    "title": "Elementary Chinese 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 27.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CNSM M1018",
+    "title": "Computer Applications in Construction Procedures in Scheduling",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 30.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CULN M1055",
+    "title": "Food & Beverage Production Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 21.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ELCT M1002",
+    "title": "Alternating Current Circuits - Principles and Applications",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 25.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "EMST M1028",
+    "title": "Emergency Medical Responder (EMR) / Healthcare Provider CPR",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 23.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "EMST M1042",
+    "title": "Anatomy and Physiology for Health Care Providers",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 15.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "EMST M1045",
+    "title": "Medical Emergencies in the Dental Office",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 20.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-18",
+     "scope": "grouping",
+     "route": "cleared",
+     "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+     "title": "Medical Emergencies",
+     "primary_discipline": "Emergency Medical Technologies",
+     "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+     "parts": [
+      {
+       "mid": "EMST M1045",
+       "discipline": "Emergency Medical Technologies",
+       "keeps_id": true,
+       "how": "keeps the id",
+       "members": [
+        "Antelope Valley College EMT 127",
+        "City College of San Francisco EMTP 127",
+        "Glendale Community College EMS 244",
+        "Moreno Valley College EMS 80"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "DENT M1143",
+       "discipline": "Dental Technology",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "Chabot College DHYG 75",
+        "West Los Angeles College DEN AST 9"
+       ],
+       "cards_merged_in": [
+        "DENT M10MD",
+        "DENT M10ME",
+        "DENT M10MH",
+        "DENT M10PS"
+       ]
+      },
+      {
+       "mid": "FIRE M1479",
+       "discipline": "Fire Technology",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "El Camino College FTEC 134"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "HTEC M10HX",
+       "discipline": "Health Care Ancillaries",
+       "keeps_id": false,
+       "how": "the largest card merged in becomes the home",
+       "members": [],
+       "cards_merged_in": [
+        "HTEC M10HX"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "mid": "ENGL M1357",
+    "title": "Mythology",
+    "action": "E",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 25.1,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "ETHS M1166",
+    "title": "La Chicana: Mexican-American Women in Contemporary Society",
+    "action": "B",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 24.4,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "FCSH M1026",
+    "title": "Fashion Event Planning and Production",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 21.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "FIRE M1213",
+    "title": "Fire Fighter I Academy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 27.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GERM M1022",
+    "title": "Intermediate German (Third Semester)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 31.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1172",
+    "title": "Intro to Asian American Studies: Southeast Asian American Experiences",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 20.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITAL M1026",
+    "title": "Intermediate Italian 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 29.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1144",
+    "title": "Application Development and Programming Using Visual Basic.Net",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 23.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1407",
+    "title": "Internetworking with TCP/IP",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 23.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "LEGL M1027",
+    "title": "Law Office Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 30.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MANU M1048",
+    "title": "Rail Vehicle Pneumatic & Hydraulic Controls, HVAC & Car Body",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 19.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MRKT M1006",
+    "title": "Ebusiness 1: PRINCIPLES OF ELECTRONIC COMMERCE",
+    "action": "B",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 27.3,
+    "why": "outcomes and the titles say the groups differ; the descriptions do not"
+   },
+   {
+    "mid": "MUSI M1217",
+    "title": "Classical Guitar 1",
+    "action": "B",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 27.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PTAS M1017",
+    "title": "Therapeutic Exercise - Exercise Programs, Protocols and Procedures",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "RADT M1046",
+    "title": "Radiation Physics and Medical Imaging Systems",
+    "action": "E",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 26.8,
+    "why": "outcomes agree (mean 0.31)"
+   }
+  ],
+  [
+   {
+    "mid": "RTV M1001",
+    "title": "Broadcast Media Announcing and Performance",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 21.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "THTR M1292",
+    "title": "Intermediate Character Development and Scene Study",
+    "action": "D",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 19.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "WELD M1117",
+    "title": "Fundamentals of SMAW and GTAW in Pipe Welding and Tube Welding",
+    "action": "E",
+    "reach": 0,
+    "eligible": 12,
+    "confidence": 28.6,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "ARCH M1035",
+    "title": "Architectural Design 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 28.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ARCH M1131",
+    "title": "Residential Architecture Using Revit and 3D Software",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 24.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1053",
+    "title": "Applications of Automotive Principles - Chassis Systems",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 21.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "AUTO M1101",
+    "title": "Engine Performance I Ignition and Fuel Systems Assessment Test Out",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 23.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1139",
+    "title": "Manual Transmission and Drivetrain Systems",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 29.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1185",
+    "title": "International Business",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 25.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1283",
+    "title": "Entrepreneurship",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 23.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1377",
+    "title": "Computer Keyboarding: 10 Key",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 27.8,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "CDEV M1113",
+    "title": "Supporting Family Relationships and Parenting",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 23.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "COMP M1038",
+    "title": "Programming in C++",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 100.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COUN M1027",
+    "title": "Anger Management and Effective Communication",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 19.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COUN M1045",
+    "title": "Career Exploration and Life Planning",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 29.5,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.27)"
+   },
+   {
+    "mid": "CULN M1124",
+    "title": "Food and Wine Pairing",
+    "action": "B",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 29.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DRAF M1020",
+    "title": "Computer Aided Drafting (CAD)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 26.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1285",
+    "title": "Shakespeare Honors",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 22.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENGL M1355",
+    "title": "Memoir Writing",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 24.2,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.26)"
+   },
+   {
+    "mid": "ETHN M1018",
+    "title": "Introduction to Chicana and Chicano Studies",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 27.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FREN M1014",
+    "title": "Beginning French",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 30.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FTVE M1074",
+    "title": "Film and Television Genres for Writers",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 32.4,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   },
+   {
+    "mid": "HEIT M1005",
+    "title": "Introduction to Anatomy and Physiology for Allied Health",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 17.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HTEC M1028",
+    "title": "Introduction to Medical Assisting",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 28.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "HVAC M1055",
+    "title": "Introduction to Sheet Metal Fabrication",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 18.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "INDT M1100",
+    "title": "Introduction to Robotics and Mechatronics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 19.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1217",
+    "title": "Word Processing: Comprehensive Microsoft Word",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 17.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JOUR M1016",
+    "title": "Introduction to Screen, Media, and Broadcast Writing",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 21.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MACH M1004",
+    "title": "Advanced Manufacturing Using CAD/CAM",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 22.8,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.28)"
+   },
+   {
+    "mid": "MUSI M1231",
+    "title": "Commercial Arranging and Composition",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 17.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "MUSI M1484",
+    "title": "American Popular Music: Blues and Jazz to Rock 'N' Roll",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 22.0,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.29)"
+   },
+   {
+    "mid": "PHIL M1056",
+    "title": "Great Religions of the Eastern World",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 25.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PSYC M1020",
+    "title": "Psychological/Social Aspects of Aging,Death,and Dying",
+    "action": "E",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 28.5,
+    "why": "the members connect only through a chain of agreeing pairs (mean 0.26)"
+   },
+   {
+    "mid": "REAL M1016",
+    "title": "Mortgage Brokering/Lending in California",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 33.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "SLNA M1037",
+    "title": "Intermediate American Sign Language",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 28.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "THTR M1079",
+    "title": "Fundamentals of Stage Direction - Beginning",
+    "action": "D",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 25.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "WELD M1041",
+    "title": "Flux Cored Arc Welding (FCAW)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 11,
+    "confidence": 30.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ASTR M1022",
+    "title": "Practice in Observational Astronomy",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1061",
+    "title": "Automotive Automatic Transmission and Transaxle Systems",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 34.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1151",
+    "title": "Advanced Field Botany",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1172",
+    "title": "Ecology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 24.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1037",
+    "title": "Accounting for Entrepreneurs and Business Managers",
+    "action": "B",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BUSI M1298",
+    "title": "Fundamentals of Importing and Exporting",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 20.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1396",
+    "title": "Principles of Money Management for Success",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CDEV M1290",
+    "title": "Infant/Toddler Growth and Development (DS4)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 31.9,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "CHIN M1025",
+    "title": "Intermediate Chinese (Mandarin)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 31.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CNSM M1106",
+    "title": "Construction Estimating",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CULN M1108",
+    "title": "Culinary Safety and Sanitation",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 25.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "DIES M1027",
+    "title": "Manual and Automatic Transmissions, Transaxles and Drive Trains",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 22.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DRAF M1001",
+    "title": "Computer Aided Design SolidWorks 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 25.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1249",
+    "title": "Fiction Writing (Adv)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 25.6,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "ENGL M1338",
+    "title": "Mexican American/Latinx Literature of the U.S.",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 21.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ETHS M1238",
+    "title": "Introduction to Environmental Studies: Environmental Change and Sustainability",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 23.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FCSH M1039",
+    "title": "Life Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "FDNT M1061",
+    "title": "The Culture of Food",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 27.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "GEOG M1002",
+    "title": "Data Acquisition and Management in Geographic Information Systems (GIS)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 35.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HLTH M1073",
+    "title": "Clinical Microbiology Lecture",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 29.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HMDT M1005",
+    "title": "Introduction to Medium and Heavy Truck Maintenance and Inspection",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 23.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HORT M1029",
+    "title": "ROP---Plant Identification for Floral Design",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 24.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HUMA M1010",
+    "title": "Western Humanities: Arts, Ideas, and Values",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 23.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "INDT M1014",
+    "title": "Airframe Hydraulics and Landing Gear - FAA",
+    "action": "E",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 25.3,
+    "why": "outcomes agree (mean 0.30)"
+   },
+   {
+    "mid": "INDT M1109",
+    "title": "Construction Blueprints, Specifications, Measurements, and Codes",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 17.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "INDT M1129",
+    "title": "Reciprocating Powerplant Systems and Components Applications",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 23.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1462",
+    "title": "Network Security",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1477",
+    "title": "Python Programming",
+    "action": "B",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 31.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MACH M1063",
+    "title": "Advanced CNC Lathe Programming, Setup, and Operation",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 26.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "MULT M1052",
+    "title": "Introduction to Interactive Media Arts and Design",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 22.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1030",
+    "title": "Advanced Piano",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 22.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1487",
+    "title": "Introduction to World Music",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 21.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1601",
+    "title": "Jazz Voice: BeBop and Improvisation",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 17.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHSC M1003",
+    "title": "Astronomy the Solar System",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 32.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PSYC M1015",
+    "title": "Developmental Psychology: Child and Adolescent Psychology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 34.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "RSPT M1035",
+    "title": "Case Management Issues in Respiratory Care Management",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 24.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "SOCI M1028",
+    "title": "Popular Culture",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 25.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "THTR M1045",
+    "title": "Voice and Movement for the Actor 2 - Intermediate",
+    "action": "D",
+    "reach": 0,
+    "eligible": 10,
+    "confidence": 26.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ANTH M1040",
+    "title": "Medical Anthropology: Medicine, Healthcare, and Healing",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 26.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1104",
+    "title": "Automotive Engine Performance",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 28.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AVIA M1011",
+    "title": "Small Unmanned Aircraft Systems Procedures and Regulations",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 13.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "BIOL M1250",
+    "title": "Introductory Biology: Marine Mammals",
+    "action": "B",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 30.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1252",
+    "title": "Introduction to Medical Microbiology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 26.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1259",
+    "title": "Plants and People",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 29.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1075",
+    "title": "Accounting Information Systems (SAP)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 32.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHEM M1008",
+    "title": "Quantitative and Instrumental Analysis",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 25.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CHEM M1021",
+    "title": "Introductory Organic Chemistry and Biochemistry for Health Occupations",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 30.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "DENT M1004",
+    "title": "Clinical Experience 4",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 18.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-18",
+     "scope": "grouping",
+     "route": "cleared",
+     "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+     "title": "Clinical Experience 4",
+     "primary_discipline": "Dental Technology",
+     "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+     "parts": [
+      {
+       "mid": "DENT M1004",
+       "discipline": "Dental Technology",
+       "keeps_id": true,
+       "how": "keeps the id",
+       "members": [
+        "Orange Coast College DA A168"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "SONO M1003",
+       "discipline": "Diagnostic Medical Technology",
+       "keeps_id": false,
+       "how": "the largest card merged in becomes the home",
+       "members": [],
+       "cards_merged_in": [
+        "SONO M1003"
+       ]
+      },
+      {
+       "mid": "RADT M1086",
+       "discipline": "Radiological Technology",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "El Camino College RTEC 217",
+        "Mt. San Antonio College RAD 4",
+        "Santa Rosa Junior College RADT 71D"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "HLTH M1227",
+       "discipline": "Health",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "Orange Coast College NDT A289"
+       ],
+       "cards_merged_in": []
+      }
+     ]
+    }
+   },
+   {
+    "mid": "DENT M1037",
+    "title": "Clinical Dental Hygiene #3",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 31.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DRAF M1052",
+    "title": "SolidWorks 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 24.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HVAC M1004",
+    "title": "Advanced Building Automation Networks and Programming",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 20.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1084",
+    "title": "Advanced Website Development Using JavaScript and Ajax",
+    "action": "B",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 24.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1578",
+    "title": "Introduction to Web Development Coding HTML and CSS",
+    "action": "B",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 22.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "LEGL M1007",
+    "title": "California and Federal Civil Procedure Legal Forms",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 25.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1069",
+    "title": "Film Music Appreciation",
+    "action": "B",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1292",
+    "title": "Elementary Voice",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 26.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSI M1293",
+    "title": "Guitar Ensemble",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 23.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1150",
+    "title": "Introduction to Nursing",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 24.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PARA M1183",
+    "title": "Criminal Law and Procedure",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 30.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "WELD M1046",
+    "title": "Intermediate Gas Tungsten Arc Welding (GTAW)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 32.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "WELD M1050",
+    "title": "Gas Tungsten Arc Welding (GTAW)",
+    "action": "D",
+    "reach": 0,
+    "eligible": 9,
+    "confidence": 30.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AGEH M1121",
+    "title": "Fundamentals of Nursery Management and Plant Production",
+    "action": "E",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 29.1,
+    "why": "outcomes agree (mean 0.32)"
+   },
+   {
+    "mid": "ARCH M1108",
+    "title": "Materials and Methods of Construction",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 23.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ARCH M1137",
+    "title": "Portfolio A",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 23.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own",
+    "approved_split": {
+     "by_role": "project lead",
+     "at": "2026-12-18",
+     "scope": "grouping",
+     "route": "cleared",
+     "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+     "title": "Portfolio",
+     "primary_discipline": "Architecture",
+     "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+     "parts": [
+      {
+       "mid": "ARCH M1137",
+       "discipline": "Architecture",
+       "keeps_id": true,
+       "how": "keeps the id",
+       "members": [
+        "Santa Monica College ARC 70"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "ARTS M1668",
+       "discipline": "Art",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "Bakersfield College ART B55",
+        "Foothill College GID 61"
+       ],
+       "cards_merged_in": [
+        "GFCD M10HW"
+       ]
+      },
+      {
+       "mid": "GFCD M1137",
+       "discipline": "Graphic Arts",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "Mt. San Antonio College ARTC 290",
+        "Santa Monica College DESIGN 87O"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "FASH M1137",
+       "discipline": "Fashion and Related Technologies",
+       "keeps_id": false,
+       "how": "kept number",
+       "members": [
+        "West Valley College FDAT 72"
+       ],
+       "cards_merged_in": []
+      },
+      {
+       "mid": "PHOT M1143",
+       "discipline": "Photography",
+       "keeps_id": false,
+       "how": "gap-filled",
+       "members": [
+        "Santa Barbara City College PHOT 260"
+       ],
+       "cards_merged_in": []
+      }
+     ]
+    }
+   },
+   {
+    "mid": "AUTO M1055",
+    "title": "Arc & Oxyacetylene Welding Practice Level 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 26.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "AUTO M1076",
+    "title": "Automotive Braking Systems Service and Repair",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 22.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1178",
+    "title": "Human Ecology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 22.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BIOL M1258",
+    "title": "Pathophysiology",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 22.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "COUN M1166",
+    "title": "Intro to Addiction Studies: Addiction and the Community",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 24.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CULN M1111",
+    "title": "Plated Desserts: Presentations & Techniques",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 30.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "DENT M1052",
+    "title": "Community Dental Health 1",
+    "action": "B",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 37.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "ENVS M1083",
+    "title": "Theory, Operation, and Maintenance of Industrial Pumps",
+    "action": "B",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 31.9,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "ETHA M1005",
+    "title": "Medical Billing (Medisoft)",
+    "action": "B",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 29.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FASH M1072",
+    "title": "Fashion Illustration",
+    "action": "B",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 33.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FASH M1082",
+    "title": "Fashion Analysis and Clothing Selection",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 29.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1052",
+    "title": "The African-American Experience in U.S. History Through the Civil War",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 18.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HVAC M1107",
+    "title": "Residential HVACR System Components",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 20.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "INDT M1093",
+    "title": "Plane Surveying 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 27.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "LEGL M1013",
+    "title": "Computer Application and E-Discovery for Paralegals",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 24.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "LIBR M1028",
+    "title": "Introduction to Libraries and Information Services",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 29.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MATH M1282",
+    "title": "Technical Mathematics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 24.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1110",
+    "title": "Health and Illness 3",
+    "action": "B",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 37.7,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "NRSR M1170",
+    "title": "Medical-Surgical Nursing A",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 23.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "SLPA M1003",
+    "title": "Speech, Language, and Hearing Development: Childhood Through Adulthood",
+    "action": "D",
+    "reach": 0,
+    "eligible": 8,
+    "confidence": 30.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "BUSI M1203",
+    "title": "Social Media for Business",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 25.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CRIM M1213",
+    "title": "Introduction to Emergency Management",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 29.1,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "CRIM M1302",
+    "title": "Criminal Justice Report Writing and Courtroom Procedures",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 28.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ELEC M1088",
+    "title": "Advanced Motor Controls, Variable Frequency Drives, Programmable Logic Controls",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 22.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENGL M1266",
+    "title": "Mythology and Folklore",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 29.6,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "FASH M1067",
+    "title": "Trend Forecasting for Fashion & Interiors",
+    "action": "E",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 29.4,
+    "why": "outcomes agree (mean 0.31)"
+   },
+   {
+    "mid": "HLTH M1108",
+    "title": "The Electronic Health Record",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 28.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HTEC M1069",
+    "title": "Electronic Health Records",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 29.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JAPN M1024",
+    "title": "Japanese 2",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 32.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "JAPN M1032",
+    "title": "Beginning Japanese",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 28.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MANU M1069",
+    "title": "Adv Manual CNC Mill & Microcomputer Assisted Programming",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 29.0,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   }
+  ],
+  [
+   {
+    "mid": "NRSR M1076",
+    "title": "Nursing Health and Illness Concepts 1",
+    "action": "B",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 37.7,
+    "why": "outcomes and the descriptions say the groups differ; the titles do not"
+   },
+   {
+    "mid": "PARA M1033",
+    "title": "Paralegal/Legal Assistant Professional Responsibility, Communications, and Ethics",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 26.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "PHIL M1028",
+    "title": "Religion: Philosophical and Comparative Inquiry",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 21.0,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "THTR M1270",
+    "title": "Stage Movement",
+    "action": "D",
+    "reach": 0,
+    "eligible": 7,
+    "confidence": 30.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ARCH M1060",
+    "title": "Introduction to Architecture and Environmental Design",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 28.3,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "AUTO M1112",
+    "title": "Automotive Fundamentals",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 27.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "AVIA M1038",
+    "title": "Instrument Pilot/Instructor Ground School",
+    "action": "B",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 25.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "CDEV M1107",
+    "title": "Guidance and Discipline in Child Development Settings",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 26.8,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ENVS M1036",
+    "title": "Water Conservation Practitioner",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 33.2,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "HIST M1062",
+    "title": "A Survey of the History of Africa",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 33.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "ITIS M1324",
+    "title": "Web Development 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 29.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "MUSC M1081",
+    "title": "Recording Arts 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 27.7,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "MUSI M1439",
+    "title": "Jazz Improvisation 3",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 22.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "NRSR M1082",
+    "title": "Mental Health Concepts",
+    "action": "B",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 44.1,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "RSPT M1012",
+    "title": "Case Management in Pulmonary Emergency Medicine",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 22.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "RSPT M1032",
+    "title": "Pharmacology for Respiratory Care",
+    "action": "D",
+    "reach": 0,
+    "eligible": 6,
+    "confidence": 32.9,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FREN M1039",
+    "title": "French 1",
+    "action": "D",
+    "reach": 0,
+    "eligible": 5,
+    "confidence": 29.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   },
+   {
+    "mid": "FREN M1041",
+    "title": "French 2",
+    "action": "D",
+    "reach": 0,
+    "eligible": 5,
+    "confidence": 31.4,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ],
+  [
+   {
+    "mid": "NRSR M1253",
+    "title": "Nursing Process: Maternal-Child",
+    "action": "D",
+    "reach": 0,
+    "eligible": 5,
+    "confidence": 20.5,
+    "why": "only the outcomes say the groups differ: a flag for a person, never a split on its own"
+   }
+  ]
+ ]
+}

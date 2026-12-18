@@ -1,0 +1,164 @@
+ARCH M1137|unified_title|Portfolio A|automerge-v1@bot
+AVIA M10EX|merge_into|INDT M1129|automerge-titlelane-v1@bot
+AVIA M10EY|merge_into|INDT M1129|automerge-titlelane-v1@bot
+AVIA M10JB|merge_into|INDT M1129|automerge-titlelane-v1@bot
+AVIA M10NZ|merge_into|INDT M1129|automerge-titlelane-v1@bot
+BSOT M1051|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BSOT M1081|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BSOT M10AT|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BSOT M10HC|merge_into|ETHA M1005|automerge-titlelane-v1@bot
+BSOT M10LW|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BSOT M10MS|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+BSOT M1140|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BSOT M1144|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BUSI M1014|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M1019|cross_listed_disciplines|Business|cobix@bot
+BUSI M1019|discipline|Accounting|cobix@bot
+BUSI M1019|unified_title|Introduction to Accounting: Bookkeeping Concepts|automerge-titlelane-v1@bot
+BUSI M1020|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M1021|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M1027|cross_listed_disciplines|Business|cobix@bot
+BUSI M1027|discipline|Accounting|cobix@bot
+BUSI M1031|merge_into|BUSI M1032|automerge-titlelane-v1@bot
+BUSI M1032|cross_listed_disciplines|Business|cobix@bot
+BUSI M1032|discipline|Accounting|cobix@bot
+BUSI M1032|unified_title|Hospitality Managerial Accounting and Controls|automerge-titlelane-v1@bot
+BUSI M1033|merge_into|BUSI M1032|automerge-titlelane-v1@bot
+BUSI M1034|merge_into|BUSI M1032|automerge-titlelane-v1@bot
+BUSI M1038|discipline|Accounting|trailcrew-ccr3-s112@bot
+BUSI M1043|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+BUSI M1056|discipline|Accounting|trailcrew-ccr3-s112@bot
+BUSI M1056|unified_title|Accounting for Government and Nonprofit Entities|automerge-titlelane-v1@bot
+BUSI M1058|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M1069|discipline|Accounting|trailcrew-ccr3-s112@bot
+BUSI M1075|discipline|Accounting|trailcrew-ccr3-s112@bot
+BUSI M1075|unified_title|Accounting Information Systems (SAP)|map@rccd.edu
+BUSI M1088|cross_listed_disciplines|Business|cobix@bot
+BUSI M1088|discipline|Accounting|cobix@bot
+BUSI M1088|unified_title|Accounting for QuickBooks for Certification|automerge-titlelane-v1@bot
+BUSI M10AA|merge_into|BUSI M1143|map@rccd.edu
+BUSI M10AC|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M10AG|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M10CD|merge_into|BUSI M1032|automerge-titlelane-v1@bot
+BUSI M10CH|merge_into|BUSI M1032|automerge-titlelane-v1@bot
+BUSI M10CL|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M10DB|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M10DM|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M10DY|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M10EK|merge_into|BUSI M1032|automerge-titlelane-v1@bot
+BUSI M10ES|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M10ET|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M10EZ|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M10FJ|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+BUSI M10FM|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M10FQ|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M10FS|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M10FV|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M10GC|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M10GL|merge_into|BUSI M1075|map@rccd.edu
+BUSI M10GU|merge_into|BUSI M1056|automerge-titlelane-v1@bot
+BUSI M10HC|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+BUSI M10NY|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+BUSI M10OB|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+BUSI M10OQ|merge_into|ETHA M1005|automerge-titlelane-v1@bot
+BUSI M10OR|merge_into|ETHA M1005|automerge-v1@bot
+BUSI M10OY|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M1128|discipline|Accounting|trailcrew-ccr3-s112@bot
+BUSI M1142|merge_into|ETHA M1005|automerge-titlelane-v1@bot
+BUSI M1143|cross_listed_disciplines|Business|cobix@bot
+BUSI M1143|discipline|Accounting|cobix@bot
+BUSI M1143|unified_title|Bookkeeping|map@rccd.edu
+BUSI M1145|merge_into|BUSI M1019|automerge-titlelane-v1@bot
+BUSI M11DY|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BUSI M11DZ|merge_into|BUSI M1378|automerge-titlelane-v1@bot
+BUSI M11KL|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M1334|merge_into|BUSI M1088|automerge-titlelane-v1@bot
+BUSI M1378|cross_listed_disciplines|Business|sam-rulings-s822@bot
+BUSI M1378|discipline|Office Technologies|sam-rulings-s822@bot
+BUSI M1378|unified_title|Microcomputer Keyboarding 2 and Document Processing|automerge-titlelane-v1@bot
+CNST M10IF|merge_into|ELEC M1047|automerge-titlelane-v1@bot
+COMP M1085|cross_listed_disciplines|Computer Science, Graphic Arts|cobix@bot
+COMP M1085|discipline|Multimedia|cobix@bot
+COMP M1085|unified_title|History of Games and Play|automerge-titlelane-v1@bot
+CRIM M1106|cross_listed_disciplines|Law, Administration of Justice|cobix@bot
+CRIM M1106|discipline|Legal Assisting|cobix@bot
+CRIM M1106|unified_title|Civil Litigation Practice and Procedures|automerge-titlelane-v1@bot
+DENT M1001|merge_into|DENT M1042|automerge-v1@bot
+DENT M1002|merge_into|DENT M1043|automerge-v1@bot
+DENT M1003|merge_into|PTAS M1011|automerge-v1@bot
+DENT M1004|unified_title|Clinical Experience 4|automerge-v1@bot
+DENT M1042|unified_title|Clinical Experience 1|automerge-v1@bot
+DENT M1043|unified_title|Clinical Experience 2|automerge-v1@bot
+DENT M1046|unified_title|Medical Assisting Externship: Administrative and Clinical|automerge-titlelane-v1@bot
+DENT M10AS|merge_into|DENT M1046|automerge-titlelane-v1@bot
+DENT M10MD|merge_into|EMST M1045|automerge-titlelane-v1@bot
+DENT M10ME|merge_into|EMST M1045|automerge-titlelane-v1@bot
+DENT M10MH|merge_into|EMST M1045|automerge-titlelane-v1@bot
+DENT M10PS|merge_into|EMST M1045|automerge-titlelane-v1@bot
+ELEC M1039|merge_into|ELEC M1047|automerge-titlelane-v1@bot
+ELEC M1047|unified_title|Electrician Specialty Systems|automerge-titlelane-v1@bot
+ELEC M9011|unified_title|IW Ironworker History Reinforcing|automerge-titlelane-v1@bot
+ELEC M90EA|merge_into|ELEC M9011|automerge-titlelane-v1@bot
+ELEC M90EE|merge_into|ELEC M9011|automerge-titlelane-v1@bot
+ELEC M90EH|merge_into|ELEC M9011|automerge-titlelane-v1@bot
+EMST M1045|unified_title|Medical Emergencies in the Dental Office|automerge-titlelane-v1@bot
+ENGR M1070|cross_listed_disciplines|Engineering, Machine Tool Technology, Welding|cobix@bot
+ENGR M1070|discipline|Manufacturing Technology|cobix@bot
+ENGT M10EK|merge_into|ELEC M1047|automerge-titlelane-v1@bot
+ETHA M1005|cross_listed_disciplines|Medical Assisting, Office Technologies|cobix@bot
+ETHA M1005|discipline|Health Information Technology|cobix@bot
+ETHA M1005|unified_title|Medical Billing (Medisoft)|automerge-v1@bot
+GFCD M10HW|merge_into|ARCH M1137|automerge-v1@bot
+HTEC M1003|merge_into|DENT M1046|automerge-titlelane-v1@bot
+HTEC M1016|merge_into|DENT M1046|automerge-titlelane-v1@bot
+HTEC M1027|merge_into|DENT M1046|automerge-titlelane-v1@bot
+HTEC M10AZ|merge_into|DENT M1046|automerge-titlelane-v1@bot
+HTEC M10BA|merge_into|DENT M1046|automerge-titlelane-v1@bot
+HTEC M10DG|merge_into|DENT M1046|automerge-titlelane-v1@bot
+HTEC M10HX|merge_into|EMST M1045|automerge-titlelane-v1@bot
+HUMA M1110|discipline|Religious Studies|trailcrew-ccr3-s112@bot
+HUMA M1110|unified_title|World Religions|honors-s652@bot
+INDT M10GD|merge_into|INDT M1129|automerge-titlelane-v1@bot
+INDT M10GM|merge_into|INDT M1129|automerge-titlelane-v1@bot
+INDT M10LQ|merge_into|INDT M1129|automerge-titlelane-v1@bot
+INDT M10LR|merge_into|INDT M1129|automerge-titlelane-v1@bot
+INDT M10SD|merge_into|INDT M1129|automerge-titlelane-v1@bot
+INDT M10ZH|merge_into|INDT M1129|automerge-titlelane-v1@bot
+INDT M1129|discipline|Aviation|sam-rulings-s822@bot
+INDT M1129|unified_title|Reciprocating Powerplant Systems and Components Applications|automerge-titlelane-v1@bot
+ITIS M12AF|merge_into|VOCE M1002|automerge-titlelane-v1@bot
+ITIS M1417|cross_listed_disciplines|Management, Computer Information Systems|cobix@bot
+ITIS M1417|discipline|Business|cobix@bot
+ITIS M1417|unified_title|Introduction to Project Management|automerge-v1@bot
+LEGL M1034|cross_listed_disciplines|Law, Administration of Justice|cobix@bot
+LEGL M1034|discipline|Legal Assisting|cobix@bot
+MULT M10JW|merge_into|COMP M1085|automerge-titlelane-v1@bot
+MULT M10LE|merge_into|COMP M1085|automerge-titlelane-v1@bot
+MULT M10LF|merge_into|COMP M1085|automerge-titlelane-v1@bot
+MULT M10TA|merge_into|COMP M1085|automerge-titlelane-v1@bot
+MULT M10XB|merge_into|COMP M1085|automerge-titlelane-v1@bot
+MULT M1117|merge_into|COMP M1085|automerge-titlelane-v1@bot
+PARA M1020|merge_into|CRIM M1106|automerge-titlelane-v1@bot
+PARA M1080|merge_into|CRIM M1106|automerge-titlelane-v1@bot
+PARA M1083|merge_into|CRIM M1106|automerge-titlelane-v1@bot
+PARA M10DE|merge_into|CRIM M1106|automerge-titlelane-v1@bot
+PARA M10KV|merge_into|CRIM M1106|automerge-titlelane-v1@bot
+PARA M10KW|merge_into|CRIM M1106|automerge-titlelane-v1@bot
+PHIL M1094|merge_into|HUMA M1110|automerge-titlelane-v1@bot
+PHIL M10GO|merge_into|HUMA M1110|automerge-titlelane-v1@bot
+PHIL M10GW|merge_into|HUMA M1110|automerge-titlelane-v1@bot
+PHIL M10HH|merge_into|HUMA M1110|automerge-titlelane-v1@bot
+PHIL M10HV|merge_into|HUMA M1110|automerge-titlelane-v1@bot
+PHIL M10ID|merge_into|HUMA M1110|automerge-v1@bot
+PHIL M1105|merge_into|HUMA M1110|automerge-titlelane-v1@bot
+PHIL M1116|merge_into|HUMA M1110|automerge-v1@bot
+PHMT M10AC|merge_into|DENT M1046|automerge-titlelane-v1@bot
+PTAS M1011|unified_title|Clinical Experience 3|automerge-v1@bot
+PUBS M10QE|merge_into|ITIS M1417|automerge-v1@bot
+SONO M1003|merge_into|DENT M1004|automerge-v1@bot
+SONO M10AH|merge_into|DENT M1042|automerge-v1@bot
+SONO M10AK|merge_into|DENT M1043|automerge-v1@bot
+SONO M10AQ|merge_into|PTAS M1011|automerge-v1@bot
+VOCE M1002|cross_listed_disciplines|Computer Information Systems|cobix@bot
+VOCE M1002|discipline|Office Technologies|cobix@bot
+VOCE M1002|unified_title|Introduction to Spreadsheets - Using MS Excel|automerge-titlelane-v1@bot

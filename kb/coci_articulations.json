@@ -7573,7 +7573,7 @@
       "_superseded_rekeyed_from": "ACCT M1098",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "BUSI M1027": {
+    "ACCT M1111": {
       "identity_system": "M-ID",
       "title": "Computerized Accounting",
       "discipline": "Business",
@@ -7748,7 +7748,7 @@
       "_identities_rekeyed_from": "ACCT M1086",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "BUSI M1088": {
+    "ACCT M1117": {
       "identity_system": "M-ID",
       "title": "QuickBooks Accounting",
       "discipline": "Business",
@@ -7888,7 +7888,7 @@
       "_identities_rekeyed_from": "BUS M1010",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "BUSI M1143": {
+    "ACCT M1143": {
       "identity_system": "M-ID",
       "title": "Bookkeeping",
       "discipline": "Business",
@@ -16268,7 +16268,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "ELC M1024"
     },
-    "ELEC M1045": {
+    "WELD M1181": {
       "identity_system": "M-ID",
       "title": "Structural 1",
       "discipline": "Electricity",
@@ -16375,7 +16375,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "ELTE M10AW"
     },
-    "ELEC M9011": {
+    "WELD M9012": {
       "identity_system": "M-ID",
       "title": "Iw-Mixed Base-Reinforcing",
       "discipline": "Electricity",
@@ -16392,7 +16392,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "AED M9025"
     },
-    "ELEC M9046": {
+    "WELD M9046": {
       "identity_system": "M-ID",
       "title": "FIW - Orientation",
       "discipline": "Electricity",
@@ -28130,7 +28130,7 @@
       "_identities_rekeyed_from": "CIS M1165",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "ITIS M1417": {
+    "BUSI M1523": {
       "identity_system": "M-ID",
       "title": "Introduction to Project Management",
       "discipline": "Computer Information Systems",
@@ -53297,7 +53297,7 @@
       "_remint_from": "M-ID ACC 102"
     },
     {
-      "course_id": "BUSI M1088",
+      "course_id": "ACCT M1117",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-IQOC-1-001",
@@ -53995,7 +53995,7 @@
       "adoption_leverage_count": 71
     },
     {
-      "course_id": "BUSI M1143",
+      "course_id": "ACCT M1143",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCxS-BB0C-1-001",
@@ -54034,7 +54034,7 @@
       "_remint_from": "M-ID ACCT 130"
     },
     {
-      "course_id": "BUSI M1027",
+      "course_id": "ACCT M1111",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCXS-CBE-1-1-001",
@@ -54089,7 +54089,7 @@
       "_remint_from": "M-ID ACCT 146"
     },
     {
-      "course_id": "BUSI M1027",
+      "course_id": "ACCT M1111",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-ICQC-1-001",
@@ -57428,7 +57428,7 @@
       "adoption_leverage_count": 5
     },
     {
-      "course_id": "ELEC M9046",
+      "course_id": "WELD M9046",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXA-FO-1-001",
@@ -57457,7 +57457,7 @@
       "_remint_from": "M-ID AED 118"
     },
     {
-      "course_id": "ELEC M9011",
+      "course_id": "WELD M9012",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXA-IMB-1-001",
@@ -104887,7 +104887,7 @@
       "_remint_from": "M-ID CARP 100"
     },
     {
-      "course_id": "ELEC M1047",
+      "course_id": "CNST M1188",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
@@ -114822,7 +114822,7 @@
       "_remint_from": "M-ID CIS 444"
     },
     {
-      "course_id": "ITIS M1417",
+      "course_id": "BUSI M1523",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCXS-ITPM-1-001",
@@ -143050,7 +143050,7 @@
       "_remint_from": "M-ID EMS 140"
     },
     {
-      "course_id": "EMST M1045",
+      "course_id": "DENT M1143",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-RDAL1-1-001",
@@ -186702,7 +186702,7 @@
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 102"
     },
     {
-      "course_id": "ELEC M1045",
+      "course_id": "WELD M1181",
       "identity_system": "M-ID",
       "identity_confidence": 0.85,
       "exhibit_id": "MAPICA-IWTC10-1-001",

@@ -77,6 +77,451 @@
     }
    ],
    "report_md": "## Approved split of ARCH M1107 (Sam, 2026-12-17)\n\nThe compare above still holds its 7-part outline reading of 17 eligible courses. That reading is evidence. The approved membership is a three-way split of the 15 minted courses, with Architecture as the primary discipline on every id so Skyview keeps them on the Architecture island.\n\n- `ARCH M1107` keeps the id. Materials of Construction. 9 Architecture courses. Cross-listed Construction Technology and Carpentry. `over_merged` and `top_code_mixed` are false. A strict count of member TOP codes would be true: Fresno City `ARCH 21` is TOP `0953.10` and the other eight are `0201.00`. No committed test recomputes the flag from memberships, so the flag follows the ruling.\n- `CNST M1107` still has seven merge_into pointers. Materials of Construction. 5 Construction Technology courses. Cross-listed Construction Technology. `top_code_mixed` is true (`0952.00` on three courses, `0957.00` on two).\n- `CARP M1107` is new. Materials of Construction. American River College `CARPT 224` (Millwright Apprenticeship, CTCNC 860). Cross-listed Carpentry.\n\nMiraCosta `DESN 105` (`CCC000346895`) and Los Angeles Trade Technical `CRPNTRY 117` (`CCC000027703`) are in the List and in the 17-course compare. They are not in the minted membership and they are not part of this split. The exhibit `MAPICA-CTCC10-1-001` names American River `CARPT 224`, so its course id is now `CARP M1107`."
+  },
+  "ARCH M1137": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Portfolio",
+   "primary_discipline": "Architecture",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "ARCH M1137",
+     "discipline": "Architecture",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "Santa Monica College ARC 70"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "ARTS M1668",
+     "discipline": "Art",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Bakersfield College ART B55",
+      "Foothill College GID 61"
+     ],
+     "cards_merged_in": [
+      "GFCD M10HW"
+     ]
+    },
+    {
+     "mid": "GFCD M1137",
+     "discipline": "Graphic Arts",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Mt. San Antonio College ARTC 290",
+      "Santa Monica College DESIGN 87O"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "FASH M1137",
+     "discipline": "Fashion and Related Technologies",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "West Valley College FDAT 72"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "PHOT M1143",
+     "discipline": "Photography",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Santa Barbara City College PHOT 260"
+     ],
+     "cards_merged_in": []
+    }
+   ]
+  },
+  "DENT M1004": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Clinical Experience 4",
+   "primary_discipline": "Dental Technology",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "DENT M1004",
+     "discipline": "Dental Technology",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "Orange Coast College DA A168"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "SONO M1003",
+     "discipline": "Diagnostic Medical Technology",
+     "keeps_id": false,
+     "how": "the largest card merged in becomes the home",
+     "members": [],
+     "cards_merged_in": [
+      "SONO M1003"
+     ]
+    },
+    {
+     "mid": "RADT M1086",
+     "discipline": "Radiological Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "El Camino College RTEC 217",
+      "Mt. San Antonio College RAD 4",
+      "Santa Rosa Junior College RADT 71D"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "HLTH M1227",
+     "discipline": "Health",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Orange Coast College NDT A289"
+     ],
+     "cards_merged_in": []
+    }
+   ]
+  },
+  "DENT M1042": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Clinical Experience 1",
+   "primary_discipline": "Dental Technology",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "DENT M1042",
+     "discipline": "Dental Technology",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "Chaffey College DENTAL 460",
+      "Pasadena City College DA 125",
+      "Sacramento City College DAST 119"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "RADT M1087",
+     "discipline": "Radiological Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Merritt College RADSC 009A"
+     ],
+     "cards_merged_in": [
+      "DENT M1001"
+     ]
+    },
+    {
+     "mid": "SONO M1042",
+     "discipline": "Diagnostic Medical Technology",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Cosumnes River College SONOG 215",
+      "Merced College SONO 42B"
+     ],
+     "cards_merged_in": [
+      "SONO M10AH"
+     ]
+    },
+    {
+     "mid": "PHMT M1042",
+     "discipline": "Pharmacy Technology",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Cerritos College PHAR 90"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "PTAS M1042",
+     "discipline": "Physical Therapy Assisting",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "College of the Canyons PTA 250"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "SLPA M1042",
+     "discipline": "Speech Language Pathology",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Cerritos College SLP 241"
+     ],
+     "cards_merged_in": []
+    }
+   ]
+  },
+  "DENT M1043": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Clinical Experience 2",
+   "primary_discipline": "Dental Technology",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "DENT M1043",
+     "discipline": "Dental Technology",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "Chaffey College DENTAL 465",
+      "Pasadena City College DA 127",
+      "Sacramento City College DAST 129"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "RADT M1088",
+     "discipline": "Radiological Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Merritt College RADSC 009B"
+     ],
+     "cards_merged_in": [
+      "DENT M1002"
+     ]
+    },
+    {
+     "mid": "SONO M1043",
+     "discipline": "Diagnostic Medical Technology",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Cosumnes River College SONOG 225",
+      "Merced College SONO 44B"
+     ],
+     "cards_merged_in": [
+      "SONO M10AK"
+     ]
+    },
+    {
+     "mid": "PHMT M1043",
+     "discipline": "Pharmacy Technology",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Cerritos College PHAR 95"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "PTAS M1043",
+     "discipline": "Physical Therapy Assisting",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "College of the Canyons PTA 252"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "SLPA M1043",
+     "discipline": "Speech Language Pathology",
+     "keeps_id": false,
+     "how": "kept number",
+     "members": [
+      "Cerritos College SLP 246"
+     ],
+     "cards_merged_in": []
+    }
+   ]
+  },
+  "DENT M1046": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Clinical Externship 2",
+   "primary_discipline": "Dental Technology",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "DENT M1046",
+     "discipline": "Dental Technology",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "Cypress College DA 059 C"
+     ],
+     "cards_merged_in": [
+      "DENT M10AS"
+     ]
+    },
+    {
+     "mid": "HTEC M1027",
+     "discipline": "Health Care Ancillaries",
+     "keeps_id": false,
+     "how": "the largest card merged in becomes the home",
+     "members": [],
+     "cards_merged_in": [
+      "HTEC M1003",
+      "HTEC M1016",
+      "HTEC M1027",
+      "HTEC M10AZ",
+      "HTEC M10BA",
+      "HTEC M10DG"
+     ]
+    },
+    {
+     "mid": "PHMT M10AC",
+     "discipline": "Pharmacy Technology",
+     "keeps_id": false,
+     "how": "the largest card merged in becomes the home",
+     "members": [],
+     "cards_merged_in": [
+      "PHMT M10AC"
+     ]
+    },
+    {
+     "mid": "RSPT M1076",
+     "discipline": "Respiratory Technologies",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "American River College RC 132"
+     ],
+     "cards_merged_in": []
+    }
+   ]
+  },
+  "PTAS M1011": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Clinical Experience 3",
+   "primary_discipline": "Physical Therapy Assisting",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "PTAS M1011",
+     "discipline": "Physical Therapy Assisting",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "College of the Canyons PTA 254"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "RADT M1089",
+     "discipline": "Radiological Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Merritt College RADSC 009C"
+     ],
+     "cards_merged_in": [
+      "DENT M1003"
+     ]
+    },
+    {
+     "mid": "SONO M1019",
+     "discipline": "Diagnostic Medical Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Cosumnes River College SONOG 235",
+      "Merced College SONO 43B"
+     ],
+     "cards_merged_in": [
+      "SONO M10AQ"
+     ]
+    }
+   ]
+  },
+  "EMST M1045": {
+   "by_role": "project lead",
+   "at": "2026-12-18",
+   "scope": "grouping",
+   "route": "cleared",
+   "source": "COBIx 2026-12-18, relayed by the project lead (the Batch-1 discipline gate); not routed to the split review queue",
+   "title": "Medical Emergencies",
+   "primary_discipline": "Emergency Medical Technologies",
+   "why": "Split by discipline so each course lands in its own discipline's lane; each course goes by its own local subject (kb/subject_decisions.py), never by TOP alone, and units never split a part. Plan: kb/content_remint_out/2026-12-18/apply/plan.json.",
+   "parts": [
+    {
+     "mid": "EMST M1045",
+     "discipline": "Emergency Medical Technologies",
+     "keeps_id": true,
+     "how": "keeps the id",
+     "members": [
+      "Antelope Valley College EMT 127",
+      "City College of San Francisco EMTP 127",
+      "Glendale Community College EMS 244",
+      "Moreno Valley College EMS 80"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "DENT M1143",
+     "discipline": "Dental Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "Chabot College DHYG 75",
+      "West Los Angeles College DEN AST 9"
+     ],
+     "cards_merged_in": [
+      "DENT M10MD",
+      "DENT M10ME",
+      "DENT M10MH",
+      "DENT M10PS"
+     ]
+    },
+    {
+     "mid": "FIRE M1479",
+     "discipline": "Fire Technology",
+     "keeps_id": false,
+     "how": "gap-filled",
+     "members": [
+      "El Camino College FTEC 134"
+     ],
+     "cards_merged_in": []
+    },
+    {
+     "mid": "HTEC M10HX",
+     "discipline": "Health Care Ancillaries",
+     "keeps_id": false,
+     "how": "the largest card merged in becomes the home",
+     "members": [],
+     "cards_merged_in": [
+      "HTEC M10HX"
+     ]
+    }
+   ]
   }
  }
 }

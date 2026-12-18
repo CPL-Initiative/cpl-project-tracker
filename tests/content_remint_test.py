@@ -633,5 +633,136 @@ for split in art.get("_content_split_applied") or []:
         check("(15) %s is not called an empty stub" % mid, "empty" not in said, said[:180])
         check("(15) every merge_into still pointing at %s is listed" % mid, live == listed, (live, listed))
 
+# ── (16) The Batch-1 apply (kb/_content_remint_apply.py, S839): the three inputs COBIx cleared on 2026-12-18 ──────────
+# Each guard runs on the committed apply and is proven to fail on a mutated copy, so a guard that cannot fail is caught.
+import alias_chain as ac  # noqa: E402  (the one resolver; never a copy)
+
+capply_spec = importlib.util.spec_from_file_location("content_remint_apply", os.path.join(ROOT, "kb", "_content_remint_apply.py"))
+capply = importlib.util.module_from_spec(capply_spec)
+capply_spec.loader.exec_module(capply)
+AP = os.path.join(ROOT, "kb", "content_remint_out", capply.DATE, "apply")
+if os.path.exists(os.path.join(AP, "plan.json")):
+    plan = json.load(open(os.path.join(AP, "plan.json"), encoding="utf-8"))
+    applied = bool(plan.get("applied"))
+    receipt = os.path.join("kb", "content_remint_out", capply.DATE, "apply", "alias_map.json")
+    later = ac.load_maps([m for m in ac.ALIAS_MAPS if capply.map_date(m) > capply.LIST_DATE])
+    courses = json.load(open(os.path.join(ROOT, "kb", "coci_minted_courses.json"), encoding="utf-8"))["courses"]
+    singles = json.load(open(os.path.join(ROOT, "kb", "coci_minted_singletons.json"), encoding="utf-8"))["courses"]
+    mships = json.load(open(os.path.join(ROOT, "kb", "coci_minted_memberships.json"), encoding="utf-8"))["memberships"]
+    cards = dict(singles, **courses)
+    batch = json.load(open(os.path.join(ROOT, cr.HANDOFF_IDS), encoding="utf-8"))["batch1"]
+    check("(16) the apply is landed and its receipt is in kb/alias_chain.py's chain", applied and receipt in ac.ALIAS_MAPS,
+          (applied, receipt in ac.ALIAS_MAPS))
+
+    # (16a) a live discipline row is never ignored: every live `discipline` row on a Batch-1 id holds on the card the
+    # id resolves to through the chain.
+    live = [line.rstrip("\n").split("|") for line in open(os.path.join(ROOT, "kb", "content_remint_out", capply.DATE,
+                                                                       "live_disciplines_read.txt"), encoding="utf-8")
+            if not line.startswith("#") and line.count("|") == 4]
+    def ignored_live(cards_after):
+        out = []
+        for cid, kind, value, who, _ in live:
+            if kind != "d" or cid not in batch:
+                continue
+            now = ac.resolve_id(cid, later)
+            if (cards_after.get(now) or {}).get("discipline") != value:
+                out.append((cid, now, value, (cards_after.get(now) or {}).get("discipline")))
+        return out
+    miss = ignored_live(cards)
+    check("(16a) every live discipline row on a Batch-1 card holds after the apply", not miss, miss[:5])
+    probe = [r for r in live if r[1] == "d" and r[0] in batch]
+    if probe:
+        mut = dict(cards)
+        k = ac.resolve_id(probe[0][0], later)
+        mut[k] = dict(mut.get(k) or {}, discipline="Business" if probe[0][2] != "Business" else "Accounting")
+        check("(16a) the guard fails when one live row is ignored", bool(ignored_live(mut)))
+
+    # (16b) a split card never keeps members of two disciplines in one part: every member whose own subject resolves
+    # sits in that discipline's part (the seven COBIx-cleared cards), and every part names one discipline.
+    def mixed_parts(splits):
+        bad = []
+        for cid in capply.SPLIT_CARDS:
+            for p in (splits.get(cid) or {}).get("parts") or []:
+                ds = {m["discipline"] for m in p["members"] if m.get("discipline")}
+                if ds - {p["discipline"]}:
+                    bad.append((cid, p["discipline"], sorted(ds)))
+        return bad
+    check("(16b) the seven splits: all seven are in the plan, each with two or more parts",
+          all(len((plan["splits"].get(c) or {}).get("parts") or []) >= 2 for c in capply.SPLIT_CARDS))
+    check("(16b) no split part holds members of two disciplines", not mixed_parts(plan["splits"]), mixed_parts(plan["splits"]))
+    mut = json.loads(json.dumps(plan["splits"]))
+    parts = mut["DENT M1042"]["parts"]
+    donor = next(p for p in parts if not p["keeps_id"] and p["members"])
+    parts[0]["members"].append(donor["members"][0])
+    check("(16b) the guard fails when a member of one discipline joins another's part", bool(mixed_parts(mut)))
+    if applied:
+        placed = {}
+        for p in plan["splits"]["DENT M1042"]["parts"]:
+            for m in p["members"]:
+                placed[(m["college"], m["code"])] = p["new_id"]
+        wrong = []
+        for (col, code), nid in placed.items():
+            on = [k for k, ms in mships.items() if any(mr.get("college") == col and capply.mr.code_of(mr) == code for mr in ms)]
+            if nid not in on:
+                wrong.append((col, code, nid, on))
+        check("(16b) after the apply each DENT M1042 member sits on its part's card", not wrong, wrong[:4])
+
+    # (16c) Electricity, Electronics and Electronic Technology: none is dropped. Every card of the three that holds two
+    # or more of them lists the others, and no card of the three moves to another of the three.
+    def dropped(cross_rows, moves):
+        bad = [(c["course_id"], c["value"]) for c in cross_rows
+               if c["op"] in ("insert", "update") and not set(c["holds"]) - {c["discipline"]} <= set(capply.split_list(c["value"]))]
+        bad += [(k, v["discipline"]) for k, v in moves.items()
+                if v.get("discipline_before") in capply.ELEC and v["discipline"] in capply.ELEC and v["discipline"] != v["discipline_before"]]
+        return bad
+    check("(16c) the plan cross-lists the three across overlapping cards", len(plan["cross_lists"]) > 0 and not dropped(plan["cross_lists"], plan["moves"]),
+          dropped(plan["cross_lists"], plan["moves"])[:5])
+    mut = json.loads(json.dumps(plan["cross_lists"]))
+    two = next(c for c in mut if len(set(c["holds"]) - {c["discipline"]}) >= 1)
+    two["value"] = ""
+    check("(16c) the guard fails when a cross-list drops one of the three", bool(dropped(mut, plan["moves"])))
+    sql = open(os.path.join(ROOT, "kb", "migrations", capply.MIGRATION_STEM + ".sql"), encoding="utf-8").read()
+    check("(16c) every planned cross-list is in the migration", all(("'%s', 'cross_listed_disciplines', '%s'" % (c["course_id"], c["value"])) in sql
+                                                                 for c in plan["cross_lists"] if c["op"] == "insert"))
+
+    # (16d) American River's CARPT 215 and IW 170 leave Electricity.
+    def in_elec(ms, cs):
+        out = []
+        for k, rows in ms.items():
+            for m in rows:
+                if m.get("college", "").startswith("American River") and capply.mr.code_of(m) in ("CARPT 215", "IW 170"):
+                    if (cs.get(k) or {}).get("discipline") == "Electricity":
+                        out.append((k, capply.mr.code_of(m)))
+        return out
+    if applied:
+        check("(16d) CARPT 215 and IW 170 sit on no Electricity card", not in_elec(mships, cards), in_elec(mships, cards))
+        found = {capply.mr.code_of(m) for rows in mships.values() for m in rows if m.get("college", "").startswith("American River")
+                 and capply.mr.code_of(m) in ("CARPT 215", "IW 170")}
+        check("(16d) both courses are still on a card (moved, not dropped)", found == {"CARPT 215", "IW 170"}, found)
+        mut = dict(mships)
+        mut["ELEC M1047"] = list(mships.get("ELEC M1047") or []) + [m for rows in mships.values() for m in rows
+                                                                    if capply.mr.code_of(m) == "CARPT 215" and m.get("college", "").startswith("American River")][:1]
+        check("(16d) the guard fails when CARPT 215 is back on an Electricity card", bool(in_elec(mut, cards)))
+    strays = {(s["college"], s["code"]) for s in plan["elec"]["strays"]}
+    check("(16d) the plan names both strays", {("American River College", "CARPT 215"), ("American River College", "IW 170")} <= strays, sorted(strays)[:6])
+
+    # (16e) an id is compared only after kb/alias_chain.py resolves it: the Dec-15 list meets the live cards through the
+    # chain; read directly, the ids this pass moved read as dead, so a direct compare would report live cards as gone.
+    alive = set(cards) | {k for k, v in json.load(open(os.path.join(ROOT, "kb", "coci_curation.json"), encoding="utf-8"))["curations"].items()
+                          if isinstance(v, dict) and v.get("merge_into")}
+    dead_chain = [i for i in batch if ac.resolve_id(i, later) not in alive]
+    dead_direct = [i for i in batch if i not in alive]
+    if applied:
+        check("(16e) through the chain every Batch-1 id meets a live card", not dead_chain, dead_chain[:5])
+        check("(16e) read directly, the moved ids read dead (the guard can fail)", set(plan["alias"]) & set(batch) <= set(dead_direct),
+              sorted(set(plan["alias"]) & set(batch) - set(dead_direct))[:5])
+    src = open(os.path.join(ROOT, "kb", "_content_remint_apply.py"), encoding="utf-8").read()
+    check("(16e) the apply imports kb/alias_chain.py and defines no resolver of its own",
+          "import alias_chain as ac" in src and "def resolve(" not in src and "def resolve_id(" not in src)
+
+    # The retire check: a card retires only with no member and no card merged into it.
+    for k, x in plan["retire"].items():
+        check("(16) %s retires only when nothing reaches it" % k, (not x["retire"]) or x["list_courses_after"] == 0, x)
+
 print("\n%d FAILED" % len(FAILS) if FAILS else "\nALL PASS")
 sys.exit(1 if FAILS else 0)
