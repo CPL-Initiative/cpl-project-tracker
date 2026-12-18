@@ -261,9 +261,13 @@ const errs = (m) => m.doc.querySelectorAll(".cst-msg.err, [role=alert]").length;
     check("7: a reviewer's ask carries the reviewer's token and no phrase",
       a.length === 1 && a[0].headers.Authorization === "Bearer tok.en.x" && !("x-team-pass" in a[0].headers) && a[0].body === undefined);
   }
-  // ── the page names the function, never a workflow file or a GitHub address ──
-  check("the page names the function and no workflow file or GitHub token",
-    /functions\/v1\/stories-sync-now/.test(SRC) && !/["']stories-sync\.yml|api\.github\.com|DISPATCH_TOKEN/.test(SRC));
+  // ── the page starts a run only through the function, and holds no GitHub key ──
+  // Since 2026-12-18 the Refresh now popup reads the runs' status from GitHub's public API (no key, GETs only), so the
+  // guard is narrowed to what it protects: no dispatch from the page, no token, no Authorization sent to GitHub.
+  const ghFetch = SRC.slice(SRC.indexOf("var GH_RUNS"), SRC.indexOf("function refreshPhase("));
+  check("the page starts runs only through the function, with no GitHub key or dispatch of its own",
+    /functions\/v1\/stories-sync-now/.test(SRC) && !/DISPATCH_TOKEN|\/dispatches|workflow_dispatch/.test(SRC) &&
+    /api\.github\.com/.test(ghFetch) && !/Authorization|method:\s*"POST"/.test(ghFetch));
 
   let fail = 0;
   for (const [name, ok, why] of results) { console.log((ok ? "PASS " : "FAIL ") + name + (ok || why === undefined ? "" : "  -- " + why)); if (!ok) fail++; }

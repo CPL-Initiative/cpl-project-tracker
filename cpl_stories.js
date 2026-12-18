@@ -194,7 +194,9 @@
     // The one line that says the Stories sync was asked for after a save (syncSoon below); a visit starts it empty.
     syncSaid: "",
     // Refresh now is waiting on its answer (or on the two-minute hold); the word is off until then.
-    syncBusy: false
+    syncBusy: false,
+    // The popup after a press of Refresh now (refreshPopDraw): the runs it follows. It outlives a visit while it runs.
+    refreshJob: null
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -570,7 +572,7 @@
   var SYNC_URL = SUPABASE_URL + "/functions/v1/stories-sync-now";
   var SYNC_MS = 60000;
   var SYNC_SAID = "The public pages update in a few minutes.";
-  var sync = { timer: null, owed: false, refresh: null };
+  var sync = { timer: null, owed: false, refresh: null, tick: null };
   function syncSoon() {
     sync.owed = true;
     if (sync.timer) clearTimeout(sync.timer);
@@ -604,6 +606,115 @@
   // on its minute, so that ask is dropped. A too_soon answer says when this one starts and starts it then, once.
   var REFRESH = "Refresh now";
   function refreshSay(text, busy) { state.syncSaid = text; state.syncBusy = !!busy; render(); }
+  // The progress popup after a press (Sam, 2026-12-18: "would be better to have a progress bar like the team library
+  // uses when drafting a document" and "popup progress bar that disappears when the process has completed
+  // successfully"). The tracker repo is public, so the page reads the two runs from GitHub's API with no key: the
+  // Stories sync started after the press, then the site deploy that sync starts. The popup closes itself once the
+  // deploy succeeds, or once the sync succeeds with nothing to deploy; a failure stays up with its run's link. Between
+  // reads the bar moves on time, at what a refresh measured on 2026-12-18 over a dozen runs: about two minutes for
+  // the sync and three for the deploy. If GitHub cannot be read, the bar runs on time and closes at five minutes.
+  var GH_RUNS = "https://api.github.com/repos/CPL-Initiative/cpl-project-tracker/actions/workflows/";
+  var REFRESH_SYNC_S = 120, REFRESH_S = 300, REFRESH_POLL_MS = 20000, REFRESH_NODEPLOY_S = 90, REFRESH_GIVEUP_S = 900;
+  var POP_ID = "cst-refresh-pop";
+  function aboutTime(sec) {
+    if (sec < 60) return "under a minute";
+    var m = Math.round(sec / 60);
+    return "about " + m + " minute" + (m === 1 ? "" : "s");
+  }
+  function ghRun(file, since) {
+    return window.fetch(GH_RUNS + file + "/runs?per_page=5", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (res) { if (!res.ok) throw new Error("gh " + res.status); return res.json(); })
+      .then(function (j) {
+        var runs = (j && j.workflow_runs) || [];
+        return runs.filter(function (r) { return Date.parse(r.created_at) >= since; })
+          .sort(function (x, y) { return Date.parse(y.created_at) - Date.parse(x.created_at); })[0] || null;
+      });
+  }
+  function refreshPhase(job) {
+    var t = (Date.now() - job.started) / 1000;
+    if (job.phase === "failed") return { label: job.failWhat, pct: 100, note: "", fail: true };
+    if (job.phase === "deploy") {
+      var d = job.deployFrom ? (Date.now() - job.deployFrom) / 1000 : 0;
+      var left = Math.max(10, REFRESH_S - REFRESH_SYNC_S - d);
+      return { label: "Deploying the public pages", pct: Math.min(95, 40 + Math.round(d / (REFRESH_S - REFRESH_SYNC_S) * 55)), note: aboutTime(left) + " left" };
+    }
+    if (job.blind) return { label: t < REFRESH_SYNC_S ? "Running the Stories sync" : "Deploying the public pages",
+      pct: Math.max(3, Math.min(99, Math.round(t / REFRESH_S * 100))), note: aboutTime(Math.max(10, REFRESH_S - t)) + " left, estimated" };
+    return { label: job.syncSeen ? "Running the Stories sync" : "Starting the Stories sync",
+      pct: Math.max(3, Math.min(38, Math.round(t / REFRESH_SYNC_S * 38))), note: aboutTime(Math.max(10, REFRESH_S - t)) + " left" };
+  }
+  function refreshPopHtml(job) {
+    var ph = refreshPhase(job);
+    return '<p class="cst-jobstep">' + esc(ph.label) + "</p>" +
+      '<div class="cst-meter' + (ph.fail ? " fail" : "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + ph.pct +
+      '" aria-label="Refresh, ' + esc(ph.label) + '"><span style="width:' + ph.pct + '%"></span></div>' +
+      (ph.fail ? "<p>Saved changes still reach the public pages at the hourly Stories sync." +
+        (job.failUrl ? ' <a href="' + esc(job.failUrl) + '" target="_blank" rel="noopener">See the run</a>' : "") + "</p>"
+        : "<p>" + ph.pct + "%. " + esc(ph.note) + ". This closes when the public pages are updated.</p>") +
+      '<button type="button" class="cst-w" data-pop="hide">Hide</button>';
+  }
+  function refreshPopDraw() {
+    var job = state.refreshJob, el = document.getElementById(POP_ID);
+    if (!job) { if (el) el.parentNode.removeChild(el); return; }
+    if (!el) {
+      el = document.createElement("div"); el.id = POP_ID; el.className = "cst-pop"; el.setAttribute("role", "status");
+      el.addEventListener("click", function (e) { if (e.target.closest('[data-pop="hide"]')) refreshEnd(); });
+      document.body.appendChild(el);
+    }
+    el.innerHTML = refreshPopHtml(job);
+  }
+  function refreshEnd() {
+    if (sync.tick) { clearTimeout(sync.tick); sync.tick = null; }
+    state.refreshJob = null; state.syncBusy = false;
+    refreshPopDraw();
+    var b = document.querySelector('[data-act="refresh"]'); if (b) b.disabled = false;
+  }
+  function refreshFail(what, url) {
+    var job = state.refreshJob; if (!job) return;
+    job.phase = "failed"; job.failWhat = what; job.failUrl = url || null;
+    if (sync.tick) { clearTimeout(sync.tick); sync.tick = null; }
+    state.syncBusy = false; refreshPopDraw();
+    var b = document.querySelector('[data-act="refresh"]'); if (b) b.disabled = false;
+  }
+  function refreshPoll() {
+    var job = state.refreshJob; if (!job || job.polling || job.phase === "failed") return;
+    job.polling = true; job.lastPoll = Date.now();
+    var p = job.phase === "deploy" ? ghRun("pages.yml", job.deployFrom - 30000) : ghRun("stories-sync.yml", job.started - 60000);
+    p.then(function (r) {
+      job.polling = false;
+      if (state.refreshJob !== job) return;
+      if (job.phase === "deploy") {
+        if (!r) { if ((Date.now() - job.deployFrom) / 1000 >= REFRESH_NODEPLOY_S && !job.deploySeen) refreshEnd(); return; }
+        job.deploySeen = true;
+        if (r.status !== "completed") return;
+        if (r.conclusion === "success") refreshEnd(); else refreshFail("The site deploy did not finish", r.html_url);
+        return;
+      }
+      if (!r) return;
+      job.syncSeen = true;
+      if (r.status !== "completed") return;
+      if (r.conclusion !== "success") { refreshFail("The Stories sync did not finish", r.html_url); return; }
+      job.phase = "deploy"; job.deployFrom = Date.parse(r.run_started_at || r.created_at) || Date.now();
+      refreshPopDraw(); refreshPoll();
+    }, function () { job.polling = false; job.blind = true; });
+  }
+  // One tick a second redraws the popup alone, never the page, so typing and focus are left alone.
+  function refreshTick() {
+    sync.tick = null;
+    var job = state.refreshJob; if (!job || job.phase === "failed") return;
+    var t = (Date.now() - job.started) / 1000;
+    if ((job.blind && t >= REFRESH_S) || t >= REFRESH_GIVEUP_S) return refreshEnd();
+    if (!job.blind && Date.now() - (job.lastPoll || 0) >= REFRESH_POLL_MS) refreshPoll();
+    refreshPopDraw();
+    sync.tick = setTimeout(refreshTick, 1000);
+  }
+  function refreshStarted() {
+    if (sync.tick) clearTimeout(sync.tick);
+    state.refreshJob = { started: Date.now(), phase: "sync", lastPoll: Date.now() };
+    state.syncSaid = ""; state.syncBusy = true;
+    render(); refreshPopDraw();
+    sync.tick = setTimeout(refreshTick, 1000);
+  }
   function refreshNow(retry) {
     if (state.syncBusy && !retry) return;
     if (!unlocked()) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock from the About menu in the header."); return; }
@@ -617,8 +728,7 @@
       if (!res) { refreshSay(failed); return; }
       return res.json().then(function (j) { return j; }, function () { return null; }).then(function (j) {
         if (res.ok && j && j.ok && j.queued) {
-          refreshSay(j.already ? "A refresh is already waiting to run. The public pages update in a few minutes."
-            : "Refresh started. The Stories sync is running and the site deploys after it; the public pages update in a few minutes.");
+          refreshStarted();
           return;
         }
         if (res.status === 429 && j && j.reason === "too_soon") {
@@ -1093,6 +1203,11 @@
       ".cst-w:disabled{color:var(--cst-muted);cursor:not-allowed;}",
       "#" + ROOT_ID + " :focus-visible{outline:3px solid var(--cst-accent);outline-offset:2px;}",
       ".cst-msg{margin:6px 0;font-size:.92rem;}",
+      ".cst-pop{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px;" +
+        "font-size:.92rem;color:var(--cst-ink);background:var(--cst-surface);border:1px solid var(--cst-line);border-radius:8px;box-shadow:0 4px 16px color-mix(in srgb,var(--cst-ink) 18%,transparent);}",
+      ".cst-pop p{margin:4px 0;}", ".cst-jobstep{font-weight:600;color:var(--cst-heading);}",
+      ".cst-meter{height:8px;border:1px solid var(--cst-line);border-radius:4px;overflow:hidden;background:var(--cst-surface);}",
+      ".cst-meter > span{display:block;height:100%;background:var(--cst-accent);transition:width .15s linear;}", ".cst-meter.fail > span{background:var(--cst-muted);}",
       ".cst-msg.err,.cst-err{color:var(--danger-text);}",
       ".cst-err{display:block;margin:3px 0 0;font-size:.85rem;}",
       ".cst-box{margin:0 0 14px;padding:14px 16px;border:1px solid var(--cst-line);border-radius:10px;background:var(--cst-surface);}",
@@ -1217,7 +1332,7 @@
         ".cst-t thead,.cst-t thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;}.cst-t th{display:block;border:0;padding:6px 8px;}" +
         ".cst-t tbody tr{border-bottom:1px solid var(--cst-line);padding:8px 0;}.cst-t td{border:0;padding:2px 10px;}" +
         ".cst-t th.cst-nosort{display:none;}}",
-      "@media (prefers-reduced-motion:reduce){.cst-main{transition:none;}}"
+      "@media (prefers-reduced-motion:reduce){.cst-main,.cst-meter > span{transition:none;}}"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -1726,7 +1841,9 @@
         "\n\nIf you agree, reply to say which of these we may use: your name as shown, your photo, your story and words, and a video or audio recording. You may withdraw at any time.\n\nThank you,\nThe CPL Initiative team" };
   }
   // The Stories sync's one line: in the panel while a story is open, else above the list.
-  function syncLine() { return state.syncSaid ? '<p class="cst-msg" id="cst-sync-said" role="status">' + esc(state.syncSaid) + "</p>" : ""; }
+  function syncLine() {
+    return state.syncSaid ? '<p class="cst-msg" id="cst-sync-said" role="status">' + esc(state.syncSaid) + "</p>" : "";
+  }
   function panelHtml() {
     var d = state.draft;
     if (!d) return "";
