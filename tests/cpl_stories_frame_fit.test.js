@@ -193,7 +193,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const T = read("scripts/innovation_showcase/stories_template.html"), P = read("library/my-cpl-story/index.html");
     [["the template", T], ["the built page", P]].forEach(function (x) {
       check("D1: " + x[0] + " writes a frame's position to the photo, ahead of pos", x[1].indexOf('if(fr)im.style.objectPosition=fr.x+"% "+fr.y+"%";else if(p.pos)im.style.objectPosition=p.pos;') > 0);
-      check("D2: " + x[0] + " takes fit from the frame when there is one", x[1].indexOf('(p.frame&&typeof p.frame==="object"?p.frame.fit:p.fit)?" fit":""') > 0);
+      check("D2: ⭐ " + x[0] + " takes fit from the merged frame (the slide show's own s.story over the top; COBIx, #5045)", x[1].indexOf('(fr?fr.fit:p.fit)?" fit":""') > 0 && x[1].indexOf('p.frame.fit:p.fit') < 0);
       check("D3: ⭐ " + x[0] + " applies the zoom by the scale property and the nudge by translate, never by transform (the slow zoom owns it; v8 item 10)",
         /im\.style\.scale=String\(zz\/100\)/.test(x[1]) && /im\.style\.translate=sx\+"% "\+sy\+"%"/.test(x[1]) && !/im\.style\.transform=/.test(x[1]));
       check("D5: ⭐ " + x[0] + " reads the slide show's own frame (frame.s.story) over the Hero header's", /fr\.s&&typeof fr\.s\.story==="object"/.test(x[1]));

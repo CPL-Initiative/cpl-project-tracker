@@ -135,6 +135,10 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
     click(m, '[data-act="save"]'); await settle();
     const ws = m.sent.filter((x) => x.method !== "GET" && /cpl_stories/.test(x.url)), b = ws.length ? JSON.parse(ws[ws.length - 1].body) : {};
     check("F5: the save writes the version 2 frame with s.web and the Hero header's nudge", b.frame && b.frame.v === 2 && b.frame.sx === 15 && b.frame.s.web.zoom === 138, JSON.stringify(b.frame));
+    // A surface reset to 0 under the nudged Hero header carries its 0, so the safe zone does not leak onto it (COBIx, #5045).
+    d().frame.s.web.sx = 0;
+    const pz = m.M.previewStory().frame;
+    check("F6: ⭐ a surface reset to 0 under the Hero header's sx 15 carries sx 0 to the pages", pz.sx === 15 && pz.s.web.sx === 0, JSON.stringify(pz));
   }
 
   // ── S. the shared hero ─────────────────────────────────────────────────────
