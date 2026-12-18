@@ -59,6 +59,8 @@ UNRUN = {
         "run by tests/program_piles_s739_arc_test.py",
     "chaffey_outline_reader_test.py":
         "run by tests/sjcc_outline_slo_end_test.py",
+    "victor_valley_numbered_outline_test.py":
+        "run by tests/sjcc_outline_slo_end_test.py",
 }
 
 RUN_LINE = re.compile(r"\b(?:python3?|node)\s+(?:-\S+\s+)*tests/([\w.\-]+\.(?:py|js))\b")
