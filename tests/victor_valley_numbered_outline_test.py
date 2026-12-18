@@ -66,6 +66,15 @@ check("15. Instructional Objectives is read, its Requires Critical Thinking labe
       got["objectives"] == ["Identify and define basic geographic concepts.", "Describe weather and climate."]
       and got["objectives_heading"] == "Instructional Objectives", got.get("objectives"))
 
+ape = read.host_outcomes_end({"report": VVC, "outcomes": ["GSLO: Demonstrate improvement in strength.",
+                                                        "Employ basic safety techniques in the weight room.",
+                                                        "Course Lab/Activity Content",
+                                                        "The lab content and the course content is the same. Yes",
+                                                        "Assignments"], "shape": "list"})
+check("an activity course's outcomes end at Course Lab/Activity Content (APE 0160, full read 50213577983)",
+      ape["outcomes"] == ["GSLO: Demonstrate improvement in strength.", "Employ basic safety techniques in the weight room."],
+      ape["outcomes"])
+
 other = {"code": "GEOG 101", "report": "https://rccd.curriqunet.com/x", "outcomes": ["Communication: read."],
          "shape": "paragraph", "objectives": []}
 check("another host's row comes back as it was", read.host_numbered_outline(dict(other), TEXT) == other)
