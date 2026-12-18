@@ -18,7 +18,8 @@
 //     "team phrase" when the phrase was used.
 //   * Photos go to the private cpl-library bucket at stories/<story_key>-<epoch>.<ext> and show through an
 //     authenticated fetch to a blob URL; photo_url (a picture already public on the MAP website) shows directly.
-//   * Every view has an address: #cpl-stories, #cpl-stories/cards, #cpl-stories/story/<story_key>. The filter lasts
+//   * Every view has an address: #cpl-stories, #cpl-stories/cards, #cpl-stories/cards/<audience> (S839),
+//     #cpl-stories/story/<story_key>. The filters (the organization and the audience too) last
 //     the visit only (tabs never remember a filter).
 //
 // Sam, 2026-12-13 (S802), eight asks: "make the columns sortable / reformat to new style white to blue background and
@@ -41,7 +42,8 @@
 //     kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql; until it applies, the tab neither shows nor sends them.
 //   * "Add stories or photos from a deck" (named "Add photos from the deck" before the v8 spec) reads the story deck (.pptx) in the browser: each slide's words name a story, and
 //     each picture on it is taken as stored in the deck, before the slide's crop zoomed it.
-// Tests: tests/cpl_stories_tab.test.js; the Stories sync asked for after a save, tests/cpl_stories_sync_now.test.js.
+// Tests: tests/cpl_stories_tab.test.js; the Stories sync asked for after a save, tests/cpl_stories_sync_now.test.js;
+// the Organization selector and the Audience multi-select (F and G), tests/cpl_stories_org_audience.test.js.
 (function () {
   "use strict";
 
@@ -67,13 +69,28 @@
   var COLS = ["story_key", "display_name", "college", "path", "units", "units_label", "units_note", "headline", "short_story",
     "story", "full_story", "quote", "agency", "issuer", "transfer", "include_credential", "rating", "status", "status_why",
     "look", "consent", "consent_date", "release", "release_how", "photo_path", "photo_url", "original_path", "frame", "web", "source",
-    "photos", "show_logo", "display_order"];
-  // S802's two columns and S809's display_order: sent only when the loaded rows carry them, so the tab can ship before
-  // the migration applies.
-  var LATE_COLS = ["photos", "show_logo", "display_order"];
+    "photos", "show_logo", "display_order", "organization", "audiences"];
+  // S802's two columns, S809's display_order and S839's organization and audiences: sent only when the loaded rows
+  // carry them, so the tab can ship before the migration applies.
+  var LATE_COLS = ["photos", "show_logo", "display_order", "organization", "audiences"];
   // The fields whose change makes a published story a draft again (the mock's rule): the words and the picture, not
   // the bookkeeping.
-  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "show_logo", "display_order"];
+  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "show_logo", "organization", "audiences", "display_order"];
+  // Organization and Audience (Sam's testing on #5045, items F and G, 2026-12-18; S839). A story belongs to one
+  // organization; the list opens on CPL Initiative, and a record with none reads as CPL Initiative. The five are a fixed
+  // list here (Sam named them and did not ask to add more; cobi_orgs.js's sites are a different set). Audiences are a
+  // list Sam grows himself: the table cpl_story_audiences (kb/migrations/2026-12-18_s839_cpl_stories_org_audience.sql)
+  // seeded with these eight, which also stand in until the table answers. A story carries the slugs of its audiences,
+  // and the Cards gallery shows one audience at #cpl-stories/cards/<slug>.
+  var ORGS = ["CPL Initiative", "Finance", "Communications", "Academic Affairs", "Chancellor's Office"], ORG0 = ORGS[0];
+  var AUD_URL = SUPABASE_URL + "/rest/v1/cpl_story_audiences";
+  var AUD_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
+  var AUDIENCES0 = [
+    ["prospective-cpl-students", "Prospective CPL students"], ["current-cpl-students", "Current CPL students"],
+    ["faculty-counselors", "Faculty and counselors"], ["college-administrators", "College administrators"],
+    ["general-public", "General public"], ["adult-ed-noncredit", "Adult ed / non-credit"],
+    ["apprenticeship-journeyworker", "Apprenticeship and journey worker"], ["high-school", "High school"]
+  ].map(function (a, i) { return { slug: a[0], label: a[1], sort: (i + 1) * 10 }; });
   var STATUSES = ["Published", "Draft", "Needs a look", "Waiting on permission", "Hidden"];
   var CONSENTS = [["Not recorded", "Not recorded"], ["Asked", "Asked, waiting"], ["Given", "Agreed"], ["Declined", "Declined"], ["Withdrawn", "Withdrawn"]];
   var RELS = [["name", "Name as shown"], ["photo", "Photo"], ["story", "Story and words"], ["video", "Video or audio"]];
@@ -196,7 +213,10 @@
     // Refresh now is waiting on its answer (or on the two-minute hold); the word is off until then.
     syncBusy: false,
     // The popup after a press of Refresh now (refreshPopDraw): the runs it follows. It outlives a visit while it runs.
-    refreshJob: null
+    refreshJob: null,
+    // Organization and Audience (F and G): the organization the list shows (CPL Initiative each visit), the audience the
+    // Cards gallery shows ("" is every audience), the audience list as loaded, and the Add audience box.
+    org: ORG0, aud: "", audiences: AUDIENCES0.map(function (a) { return Object.assign({}, a); }), audTable: null, audNew: ""
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -343,7 +363,8 @@
       short_story: "", story: "", full_story: "", quote: "", agency: "", issuer: "", transfer: "", include_credential: false,
       rating: null, status: "Draft", status_why: "", look: [], consent: "Not recorded", consent_date: null,
       release: { name: false, photo: false, story: false, video: false }, release_how: "", photo_path: null, photo_url: null,
-      original_path: null, frame: copy(FRAME0), web: {}, source: "", photos: [], show_logo: false };
+      original_path: null, frame: copy(FRAME0), web: {}, source: "", photos: [], show_logo: false,
+      organization: state.org || ORG0, audiences: [] };
   }
   // The name's initials for the no-photo placeholder: "Valencia P." reads VP, "Santiago V., Jr." reads SV.
   function initials(name) {
@@ -456,7 +477,8 @@
   }
   function address() {
     if (state.sel && !state.isNew) return TAB + "/story/" + encodeURIComponent(state.sel);
-    return state.view === "cards" ? TAB + "/cards" : state.view === "order" ? TAB + "/order" : TAB;
+    if (state.view === "cards") return TAB + "/cards" + (state.aud ? "/" + encodeURIComponent(state.aud) : "");
+    return state.view === "order" ? TAB + "/order" : TAB;
   }
   function writeAddress() {
     try {
@@ -470,6 +492,7 @@
   function load() {
     if (!unlocked()) { state.rows = null; state.error = null; state.missing = false; render(); return Promise.resolve(); }
     state.loading = true; state.error = null; state.missing = false; render();
+    loadAudiences();
     return window.fetch(TABLE_URL + "?select=*&order=rating.desc.nullslast,display_name.asc", { headers: headers() }).then(function (res) {
       if (res.ok) return res.json();
       return res.text().then(function (t) {
@@ -489,6 +512,55 @@
       render();
     });
   }
+  // The audience list (G): the table's rows in their order; the eight stand in when the table is not there or holds
+  // nothing readable, so the picker and the gallery never come up empty. A failure here never stops the stories.
+  function loadAudiences() {
+    return window.fetch(AUD_URL + "?select=slug,label,sort&order=sort.asc,label.asc", { headers: headers() }).then(function (res) {
+      if (!res.ok) return res.text().then(function (t) { state.audTable = isMissing(res.status, t) ? false : null; return null; });
+      state.audTable = true;
+      return res.json();
+    }).then(function (rows) {
+      var got = (Array.isArray(rows) ? rows : []).filter(function (a) {
+        return a && AUD_RE.test(String(a.slug || "")) && typeof a.label === "string" && a.label.trim();
+      }).map(function (a) { return { slug: a.slug, label: a.label.trim(), sort: Number(a.sort) || 0 }; });
+      if (got.length) { state.audiences = got; render(); }
+    }).catch(function () { /* the eight stand in */ });
+  }
+  function audLabel(slug) { var a = state.audiences.filter(function (x) { return x.slug === slug; })[0]; return a ? a.label : slug; }
+  function audSlug(label) { return fold(label).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, ""); }
+  // Add audience (G): Sam names a new audience; it joins the table (insert only, under the tab's own sign-in) and the
+  // open story is tagged with it. A name already on the list is ticked instead of added twice.
+  function addAudience() {
+    var inp = document.getElementById("cst-aud-new"), label = String(inp ? inp.value : state.audNew).trim().replace(/\s+/g, " ");
+    state.audNew = label;
+    if (!label) { say("Type the audience's name first.", true); render(); return Promise.resolve(); }
+    if (label.length > 80 || EMAIL_RE.test(label)) { say("An audience is a short name of up to 80 characters, with no email address.", true); render(); return Promise.resolve(); }
+    var slug = audSlug(label), have = state.audiences.filter(function (a) { return a.slug === slug || fold(a.label) === fold(label); })[0];
+    var tag = function (s) {
+      var d = state.draft;
+      if (d && state.has.audiences && (d.audiences || []).indexOf(s) < 0) { d.audiences = sortAud((d.audiences || []).concat([s])); autosaveSoon(300); }
+    };
+    if (have) { tag(have.slug); state.audNew = ""; say("“" + have.label + "” is already on the list."); render(); return Promise.resolve(); }
+    if (!AUD_RE.test(slug)) { say("An audience's name needs a letter or a digit.", true); render(); return Promise.resolve(); }
+    if (state.audTable === false) { say("The audience list is not set up in the database yet, so a new audience cannot be kept.", true); render(); return Promise.resolve(); }
+    var sort = state.audiences.reduce(function (m, a) { return Math.max(m, a.sort || 0); }, 0) + 10;
+    var body = { slug: slug, label: label, sort: sort, added_by: whoWrites() };
+    return window.fetch(AUD_URL, {
+      method: "POST", headers: headers({ "Content-Type": "application/json", Prefer: "return=representation" }), body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) return res.text().then(function (t) { throw new Error("the database answered " + res.status + " " + String(t).slice(0, 120)); });
+      state.audiences = state.audiences.concat([{ slug: slug, label: label, sort: sort }]);
+      tag(slug); state.audNew = "";
+      say("Added the audience “" + label + "”."); render();
+    }).catch(function (e) { say("The audience was not added: " + (e && e.message ? e.message : "unknown") + ".", true); render(); });
+  }
+  // A story's audiences in the list's order, each once.
+  function sortAud(list) {
+    var at = {}; state.audiences.forEach(function (a, i) { at[a.slug] = i; });
+    return list.filter(function (s, i) { return AUD_RE.test(String(s)) && list.indexOf(s) === i; })
+      .sort(function (a, b) { return (at[a] == null ? 1e6 : at[a]) - (at[b] == null ? 1e6 : at[b]) || String(a).localeCompare(String(b)); });
+  }
+  function orgOf(r) { return (r && r.organization) || ORG0; }
   function openArrival() {
     var key = state.arriveKey;
     if (!key || !state.rows) return;
@@ -1200,6 +1272,14 @@
       ".cst-find input{width:min(360px,80vw);}",
       ".cst-find select{max-width:min(360px,80vw);}",
       ".cst-lbl{font-size:.85rem;color:var(--cst-muted);}",
+      ".cst-org{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px;}",
+      ".cst-org label{font-size:.85rem;font-weight:600;color:var(--cst-muted);}",
+      ".cst-org select{min-height:36px;box-sizing:border-box;max-width:min(360px,90vw);border:1px solid var(--cst-field);border-radius:6px;padding:6px 9px;font-size:.92rem;color:var(--cst-strong);background:var(--cst-surface);}",
+      ".cst-audbar{padding-top:0;}",
+      ".cst-gaud{margin:6px 0 0;}",
+      ".cst-auds{border:0;padding:0;margin:10px 0 0;}",
+      ".cst-auds legend{font-size:.8rem;font-weight:600;color:var(--cst-muted);padding:0;}",
+      ".cst-audgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:0 16px;}",
       ".cst-w{font:inherit;font-size:.92rem;color:var(--cst-link);background:none;border:0;padding:0 2px;min-height:24px;line-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
       ".cst-w:hover{color:var(--cst-link-on);}",
       ".cst-w[aria-pressed='true']{color:var(--cst-link-on);font-weight:700;text-decoration-thickness:2px;}",
@@ -1351,6 +1431,7 @@
   // The College filter and the search narrow every count and the list; the status buttons narrow the list.
   var SEARCH_FIELDS = ["display_name", "college", "path", "headline", "short_story", "story", "quote", "agency", "issuer", "story_key"];
   function matchesFind(r) {
+    if (orgOf(r) !== (state.org || ORG0)) return false;
     if (state.college && collegeKey(r.college) !== collegeKey(state.college)) return false;
     var q = fold(state.q);
     if (!q) return true;
@@ -1358,6 +1439,8 @@
     return q.split(" ").every(function (w) { return hay.indexOf(w) >= 0; });
   }
   function found(rows) { return rows.filter(matchesFind); }
+  // The audience gallery (G): in the Cards view, the chosen audience narrows the gallery to the stories tagged with it.
+  function inAud(r) { return state.view !== "cards" || !state.aud || (r.audiences || []).indexOf(state.aud) >= 0; }
   function sortRows(list) {
     var s = state.sort;
     if (!s || !SORTS[s.key]) {
@@ -1377,7 +1460,7 @@
   }
   function shown(rows) {
     var f = FILTERS.filter(function (x) { return x[0] === state.filter; })[0] || FILTERS[0];
-    return sortRows(found(rows).filter(f[2]));
+    return sortRows(found(rows).filter(f[2]).filter(inAud));
   }
   // A story with no picture shows its initials and the words, never a blank (Sam, 2026-12-13: "valencia and a few
   // other photos are not showing"); a picture that fails to load says so.
@@ -1400,7 +1483,7 @@
   // and the counters above it are one pattern. A card's count follows the search and the College filter.
   function headHtml(rows) {
     var pool = rows ? found(rows) : null;
-    return '<a class="cst-skip" href="#cst-list">Skip to the stories</a>' +
+    return '<a class="cst-skip" href="#cst-list">Skip to the stories</a>' + (pool ? orgHtml() : "") +
       '<div class="cst-head"><div><h2>My CPL Stories</h2>' +
       '<p class="cst-sub">Every student story in one place: edit the words once and see the story as a reader will. Owner: CPL curator. Team only.</p></div>' +
       (pool ? '<div class="cst-headr"><button type="button" class="cst-add" data-act="add" aria-expanded="' + !!state.addOpen + '">+ Add a story</button>' +
@@ -1408,6 +1491,24 @@
           return '<button type="button" class="cst-card" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '"><b>' +
             pool.filter(f[2]).length + "</b><span>" + esc(f[1]) + "</span></button>";
         }).join("") + "</div></div>" : "") + "</div>";
+  }
+  // Choose your Organization (F), above the list as on the Team Library: CPL Initiative each visit; the counts, the
+  // list and the gallery follow it.
+  function orgHtml() {
+    return '<div class="cst-org"><label for="cst-org">Organization</label><select id="cst-org">' + ORGS.map(function (o) {
+      return '<option value="' + esc(o) + '"' + (o === state.org ? " selected" : "") + ">" + esc(o) + "</option>";
+    }).join("") + "</select></div>";
+  }
+  // The audience gallery's picker (G), above the cards: every audience, with how many of the organization's stories
+  // (after the search and the college) carry it.
+  function audBarHtml(rows) {
+    var pool = found(rows), n = function (slug) { return pool.filter(function (r) { return (r.audiences || []).indexOf(slug) >= 0; }).length; };
+    var list = state.audiences.slice();
+    if (state.aud && !list.some(function (a) { return a.slug === state.aud; })) list.push({ slug: state.aud, label: state.aud });
+    return '<div class="cst-find cst-audbar"><label for="cst-aud">Audience gallery<select id="cst-aud"><option value=""' + (state.aud ? "" : " selected") + ">All audiences</option>" +
+      list.map(function (a) {
+        return '<option value="' + esc(a.slug) + '"' + (a.slug === state.aud ? " selected" : "") + ">" + esc(a.label) + " (" + n(a.slug) + ")</option>";
+      }).join("") + '</select></label><span class="cst-dim">Shows the stories tagged for one audience. Tag a story in its Audience boxes.</span></div>';
   }
   // One key per college: a story written "Barstow College" is the crosswalk's "Barstow Community College", so the
   // filter shows it once (lane my-cpl-stories, S807). No two of the 118 names differ only by "Community".
@@ -1490,7 +1591,8 @@
     rows.forEach(function (r) {
       h += '<li class="cst-gcard"' + (state.sel === r.story_key ? ' aria-current="true"' : "") + ">" + thumb(r, "") +
         '<div><button type="button" class="cst-w" data-open="' + esc(r.story_key) + '">' + esc(r.display_name) + '</button> <span class="cst-dim">' + esc(r.college) + "</span>" +
-        '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-pill">' + esc(r.status) + '</span> <span class="cst-dim">Feature ' + (r.rating ? esc(r.rating) : "not rated") + "</span></div></li>";
+        '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-pill">' + esc(r.status) + '</span> <span class="cst-dim">Feature ' + (r.rating ? esc(r.rating) : "not rated") + "</span>" +
+        ((r.audiences || []).length ? '<p class="cst-dim cst-gaud">For: ' + r.audiences.map(function (a) { return esc(audLabel(a)); }).join(", ") + "</p>" : "") + "</div></li>";
     });
     return h + "</ul>";
   }
@@ -1844,6 +1946,26 @@
         "\n\nIf you agree, reply to say which of these we may use: your name as shown, your photo, your story and words, and a video or audio recording. You may withdraw at any time.\n\nThank you,\nThe CPL Initiative team" };
   }
   // The Stories sync's one line: in the panel while a story is open, else above the list.
+  // Organization and Audience in the story panel (F and G): shown once the table has the columns (the migration).
+  function filingHtml(d) {
+    if (!state.has.organization && !state.has.audiences) return "";
+    var h = '<h4 class="cst-sec">Organization and audience</h4>';
+    if (state.has.organization) {
+      var cur = orgOf(d), opts = ORGS.indexOf(cur) >= 0 ? ORGS : ORGS.concat([cur]);
+      h += select("Organization", "organization", cur, opts);
+    }
+    if (state.has.audiences) {
+      var on = d.audiences || [];
+      h += '<fieldset class="cst-f cst-auds"><legend>Audience (tick every one that fits)</legend><div class="cst-audgrid">' +
+        state.audiences.map(function (a, i) {
+          return '<label class="cst-chk"><input type="checkbox" id="cst-aud-' + i + '" data-aud="' + esc(a.slug) + '"' + (on.indexOf(a.slug) >= 0 ? " checked" : "") + "> " + esc(a.label) + "</label>";
+        }).join("") + "</div>" +
+        '<label class="cst-f" for="cst-aud-new"><span>Add audience</span><input type="text" id="cst-aud-new" maxlength="80" value="' + esc(state.audNew) + '" aria-describedby="cst-aud-new-h"></label>' +
+        '<span class="cst-hint" id="cst-aud-new-h">A new audience joins the list for every story and the Cards gallery, and this story is tagged with it.</span>' +
+        '<div class="cst-acts"><button type="button" class="cst-w" data-act="audadd">Add audience</button></div></fieldset>';
+    }
+    return h;
+  }
   function syncLine() {
     return state.syncSaid ? '<p class="cst-msg" id="cst-sync-said" role="status">' + esc(state.syncSaid) + "</p>" : "";
   }
@@ -1869,6 +1991,7 @@
         return '<button type="button" data-rate="' + n + '" aria-pressed="' + (d.rating === n) + '" aria-label="Feature rating ' + n + ' of 5">' + n + "</button>";
       }).join("") + '</div><button type="button" class="cst-w" data-rate="0">Clear the rating</button></div>';
 
+    h += filingHtml(d);
     h += '<h4 class="cst-sec">Student</h4>' + heldField("Full name (kept in the record, never shown)", "cst-held-legal") +
       field("Name as shown (spelled as on the MAP website first, then the story deck)", "display_name", d.display_name, { hint: "First name and last initial, as published (Matthew M.)." }) +
       (state.isNew ? field("Story key (lower-case, used in the link)", "story_key", d.story_key) : "") +
@@ -2032,7 +2155,7 @@
     root.innerHTML = '<div class="cst-main">' + headHtml(rows) + toolbar(rows) +
       (state.msg && !state.draft ? '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>" : "") +
       (state.draft ? "" : syncLine()) +
-      (state.view === "order" ? orderHtml(rows) : state.view === "cards" ? cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
+      (state.view === "order" ? orderHtml(rows) : state.view === "cards" ? audBarHtml(rows) + cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
     layout(root);
     fitPreviews();
     var p2 = document.getElementById("cst-pin");
@@ -2190,6 +2313,7 @@
         try { if (window.navigator.clipboard) window.navigator.clipboard.writeText(text); } catch (e) { /* the text stays on screen */ }
         state.copied = "Copied. Paste it into your email."; render(); return;
       case "ordersave": saveOrder(); return;
+      case "audadd": addAudience(); return;
       case "orderundo": state.order = null; say(""); render(); return;
       case "asked":
         d.consent = "Asked"; d.consent_date = today(); d.status = "Waiting on permission";
@@ -2237,6 +2361,7 @@
     root.addEventListener("input", function (e) {
       var el = e.target;
       if (el && el.id === "cst-look-new") { state.lookNew = el.value; return; }
+      if (el && el.id === "cst-aud-new") { state.audNew = el.value; return; }
       if (el && el.id === "cst-q") { state.q = el.value; render(); onFind(false); return; }
       if (el && el.hasAttribute && el.hasAttribute("data-f") && el.type !== "checkbox" && el.tagName !== "SELECT") onField(el, true);
     });
@@ -2245,6 +2370,13 @@
       if (!el) return;
       if (el.id === "cst-file") { choosePhoto(el.files); return; }
       if (el.id === "cst-college") { state.college = el.value; render(); return; }
+      if (el.id === "cst-org") { state.org = ORGS.indexOf(el.value) >= 0 ? el.value : ORG0; render(); return; }
+      if (el.id === "cst-aud") { state.aud = AUD_RE.test(el.value) ? el.value : ""; writeAddress(); render(); return; }
+      if (el.hasAttribute && el.hasAttribute("data-aud") && state.draft) {
+        var sl = el.getAttribute("data-aud"), cur = (state.draft.audiences || []).filter(function (x) { return x !== sl; });
+        state.draft.audiences = sortAud(el.checked ? cur.concat([sl]) : cur);
+        autosaveSoon(300); render(); return;
+      }
       if (el.id === "cst-deck-file") { openDeck(el.files && el.files[0]); return; }
       if (el.id === "cst-logo-file") { uploadLogo(el.files && el.files[0]); return; }
       if (el.hasAttribute && el.hasAttribute("data-deckpick")) {
@@ -2339,6 +2471,9 @@
     state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false; state.moreFrame = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
     state.view = a[0] === "cards" ? "cards" : a[0] === "order" ? "order" : "list";
+    // The organization opens on CPL Initiative and the gallery on every audience, unless the address names one.
+    state.org = ORG0; state.audNew = "";
+    state.aud = state.view === "cards" && a[1] && AUD_RE.test(a[1]) ? a[1] : "";
     state.order = null;
     if (state.view === "order") loadPublished();
     state.arriveKey = a[0] === "story" && a[1] ? a[1] : null;
