@@ -24,3 +24,8 @@ the my-cpl-stories lane file. Next session: refresh them, and record the DECIDED
 - The slide show's 2.7:1 frame comes from the preview iframe size alone.
 
 Next moniker: SkyGannet.
+
+## Late note (01:49Z)
+- Victor Valley trial run 50197345200 ended in **failure**. Not yet read: open its log, find the cause, then act per
+  scheduled_sessions step 11 (a host failure goes to the hunt rules; a code failure gets a fix first).
+- #5045 is still subscribed in this session; the next session should take over the subscription or drop it.
