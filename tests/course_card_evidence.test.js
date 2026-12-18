@@ -36,7 +36,7 @@ const COMMONS_SRC = fs.readFileSync("commons.js", "utf8");
 const FILE = "kb/status/remint_evidence.json";
 const COMMITTED = JSON.parse(fs.readFileSync(FILE, "utf8"));
 const SOURCES = ["description", "slo", "objective", "title_code", "top_cip", "units_hours", "program_outcomes", "human_ruling"];
-const ROLES = ["project lead", "reviewer"];
+const ROLES = ["project lead", "reviewer", "curation pass"];
 
 // ── The validator: what a row lacks. [] when its block, and every part's, is whole. ──
 function lacks(mid, row, files) {

@@ -129,7 +129,7 @@ ACTIONS = {
     "D": "Limited split, outcomes alone: evidence only, review queue",
     "E": "Held, and the outcomes confirm: evidence only, re-read",
 }
-ROLE_LEAD, ROLE_REVIEWER = "project lead", "reviewer"   # role words only: no person is named in any output
+ROLE_LEAD, ROLE_REVIEWER, ROLE_CURATION = "project lead", "reviewer", "curation pass"   # role words only: no person is named in any output
 
 
 def _load(name, file):
@@ -594,7 +594,7 @@ def load_live_disciplines(root, ac):
             cid, kind, value, who, when = bits
             lead = who.startswith("sam-rulings") or who == "cobix"
             out[ac.resolve_id(cid, later)].append(
-                {"by_role": ROLE_LEAD if lead else "curation pass", "at": at, "scope": "discipline", "file": rel,
+                {"by_role": ROLE_LEAD if lead else ROLE_CURATION, "at": at, "scope": "discipline", "file": rel,
                  "line_or_id": "line %d" % i,
                  "what": ("the discipline is %s" if kind == "d" else "cross-listed with %s") % value})
     return dict(out)
@@ -1261,6 +1261,50 @@ def render(plan, approved=None):
     return "\n".join(L).rstrip("\n") + "\n"
 
 
+# Restatements of the score. They stay on the in-memory block the fixture checks read. The published plan and the
+# card file leave them out: 2,170 blocks of them put both files over the 5 MB limit.
+PUBLISH_OMIT = ("pairs", "link_share", "districts", "title_overlap", "level_agreement", "share", "distinct_tops",
+                "share_within_1_unit", "modal_top_in_table", "programs")
+
+
+def publish_evidence(ev):
+    """The evidence block as the file holds it: the score, the state, the receipt, the counts and the split rule.
+    composed_from and the rule sentence restate the sources and the settings formula, so they are not written."""
+    if not isinstance(ev, dict):
+        return ev
+    ev = dict(ev)
+    cf = ev.get("confidence")
+    if isinstance(cf, dict):
+        ev["confidence"] = {k: v for k, v in cf.items() if k not in ("composed_from", "rule")}
+    sources = ev.get("sources")
+    if isinstance(sources, dict):
+        ev["sources"] = {name: ({k: v for k, v in src.items() if k not in PUBLISH_OMIT} if isinstance(src, dict) else src)
+                         for name, src in sources.items()}
+    return ev
+
+
+def publish_row(row):
+    """One plan or card row with its evidence, and each part's, in the published form."""
+    if not isinstance(row, dict):
+        return row
+    row = dict(row)
+    if isinstance(row.get("evidence"), dict):
+        row["evidence"] = publish_evidence(row["evidence"])
+    parts = row.get("parts")
+    if isinstance(parts, list):
+        out = []
+        for part in parts:
+            if not isinstance(part, dict):
+                out.append(part)
+                continue
+            part = dict(part)
+            if isinstance(part.get("evidence"), dict):
+                part["evidence"] = publish_evidence(part["evidence"])
+            out.append(part)
+        row["parts"] = out
+    return row
+
+
 def dump(doc):
     return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
@@ -1277,6 +1321,10 @@ def dump_rows(doc, key):
 
 def outputs(root, date, built):
     plan, ev, rehearsal, queue, md, splitq = built
+    plan = dict(plan)
+    plan["groups"] = {k: publish_row(v) for k, v in plan["groups"].items()}
+    ev = dict(ev)
+    ev["mids"] = {k: publish_row(v) for k, v in ev["mids"].items()}
     d = os.path.join(root, OUT_ROOT, date)
     return {os.path.join(d, "plan.json"): dump_rows(plan, "groups"), os.path.join(d, "report.md"): md,
             os.path.join(d, "split_rehearsal.json"): dump(rehearsal), os.path.join(d, "review_queue.json"): dump(queue),

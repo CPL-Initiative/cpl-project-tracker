@@ -1,8 +1,6 @@
 -- The rollback of kb/migrations/2026-12-18_s839_content_remint_b1.sql: every pointer back to its card, every cross-list
 -- row back to its before-value, every inserted row removed by its cohort.
 
-begin;
-
 update public.kb_curation set value = 'ARCH M1137' where course_id = 'GFCD M10HW' and field = 'merge_into' and value = 'ARTS M1668';
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('SONO M1003', 'merge_into', 'DENT M1004', 'automerge-v1@bot', '2026-06-12T22:47:01.69179+00:00'::timestamptz) on conflict do nothing;
 update public.kb_curation set value = 'DENT M1042' where course_id = 'DENT M1001' and field = 'merge_into' and value = 'RADT M1087';
@@ -26,5 +24,3 @@ update public.kb_curation set value = 'PTAS M1011' where course_id = 'SONO M10AQ
 update public.kb_curation set value = 'ELEC M1047' where course_id = 'CNST M10IF' and field = 'merge_into' and value = 'CNST M1188';
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('PLMB M10DQ', 'merge_into', 'ELEC M1056', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00'::timestamptz) on conflict do nothing;
 delete from public.kb_curation where reviewer_email = 'content-remint-s839@bot' and field = 'cross_listed_disciplines';
-
-commit;

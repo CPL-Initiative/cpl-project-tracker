@@ -501,8 +501,12 @@ if path:
     check("(1) committed: every one of the %d plan rows and every split part has its whole evidence block" % len(G), not lack, lack[:5])
     lack = [x for m, r in E["mids"].items() for x in cr.missing_evidence(dict(r, mid=m))]
     check("(1) committed: every row of kb/status/remint_evidence.json has it too", not lack and set(E["mids"]) == set(G), lack[:5])
-    bad = [m for m, r in G.items() for e in [r["evidence"]] + [p["evidence"] for p in r["parts"]]
-           if e["confidence"] != cr.compose(e["sources"], P["settings"]["weights"], P["settings"]["credit_weight_ai"])]
+    def published_ok(ev):
+        got, full = ev["confidence"], cr.compose(ev["sources"], P["settings"]["weights"], P["settings"]["credit_weight_ai"])
+        return (got.get("value") == full["value"] and got.get("credit_weight_ai") == full["credit_weight_ai"]
+                and got.get("corroborators_counted") == full["corroborators_counted"]
+                and "composed_from" not in got and "rule" not in got)
+    bad = [m for m, r in G.items() for e in [r["evidence"]] + [p["evidence"] for p in r["parts"]] if not published_ok(e)]
     check("(2) committed: every confidence recomputes from its sources and the plan's settings", not bad, bad[:5])
     check("(11) committed: a dry run, nothing applied", P["dry_run"] is True and P["applied"] is False and E["dry_run"] is True)
     check("(7) committed: no D row passes the apply rule; no A, B or E row carries a pass",
@@ -524,12 +528,17 @@ if path:
         with open(os.path.join(os.path.dirname(path), "split_review_queue.json"), encoding="utf-8") as f:
             Q = json.load(f)
         cards = [c_ for b in Q["batches"] for c_ in b["cards"]]
-        want = sorted((r for r in S if r["evidence"]["split_rule"]["route"] == "review"),
+        # A split cleared outside the rule (r["route"] == "cleared") leaves the queue. Its evidence keeps the rule's verdict.
+        want = sorted((r for r in S if r.get("route") == "review"),
                       key=lambda r: (-r["reach"], -r["evidence"]["counts"]["eligible"], r["mid"]))
-        n_auto = sum(1 for r in S if r["evidence"]["split_rule"]["route"] == "automatic")
+        n_auto = sum(1 for r in S if r.get("route") == "automatic")
+        cleared = [r for r in S if r.get("route") == "cleared"]
         check("(13) committed: the review queue holds every split to review once, in the stable order, and no automatic one",
-              [c_["id"] for c_ in cards] == [r["mid"] for r in want] and Q["automatic"] == sorted(r["mid"] for r in S if r["evidence"]["split_rule"]["route"] == "automatic"),
-              [len(cards), len(want)])
+              [c_["id"] for c_ in cards] == [r["mid"] for r in want]
+              and Q["automatic"] == sorted(r["mid"] for r in S if r.get("route") == "automatic")
+              and not set(r["mid"] for r in cleared) & {c_["id"] for c_ in cards}
+              and all(r["evidence"]["split_rule"]["route"] in ("automatic", "review") for r in cleared),
+              [len(cards), len(want), len(cleared)])
         check("(13) committed: batches of 6, the last one the remainder",
               all(b["n"] == len(b["cards"]) == 6 for b in Q["batches"][:-1]) and (not Q["batches"] or 1 <= len(Q["batches"][-1]["cards"]) <= 6)
               and [b["batch"] for b in Q["batches"]] == list(range(1, len(Q["batches"]) + 1)), [len(b["cards"]) for b in Q["batches"]][-3:])
@@ -555,7 +564,7 @@ if path:
     text = json.dumps(P) + json.dumps(E)
     import re
     check("(11) committed: no email address and only role words in by_role", not re.search(r"[A-Za-z0-9._-]+@[A-Za-z0-9-]+\.[a-z]{2,}", text)
-          and set(re.findall(r'"by_role": "([^"]*)"', text)) <= {cr.ROLE_LEAD, cr.ROLE_REVIEWER})
+          and set(re.findall(r'"by_role": "([^"]*)"', text)) <= {cr.ROLE_LEAD, cr.ROLE_REVIEWER, cr.ROLE_CURATION})
     rule = P["batch_rule"]
     hl = rule["handoff_list"]
     stamp = P["inputs"]["members_generated_at"]

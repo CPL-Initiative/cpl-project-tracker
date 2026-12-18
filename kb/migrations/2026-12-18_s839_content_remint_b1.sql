@@ -11,8 +11,6 @@
 -- Privacy (Rule 10 a3): course ids, pointers and discipline names only.
 -- ROLLBACK: kb/migrations/2026-12-18_s839_content_remint_b1_rollback.sql
 
-begin;
-
 do $$ begin update public.kb_curation set value = 'ARTS M1668' where course_id = 'GFCD M10HW' and field = 'merge_into' and value = 'ARCH M1137' and reviewer_email = 'automerge-v1@bot'; if not found then raise exception 'stale pointer GFCD M10HW'; end if; end $$;
 do $$ begin delete from public.kb_curation where course_id = 'SONO M1003' and field = 'merge_into' and value = 'DENT M1004' and reviewer_email = 'automerge-v1@bot'; if not found then raise exception 'stale pointer SONO M1003'; end if; end $$;
 do $$ begin update public.kb_curation set value = 'RADT M1087' where course_id = 'DENT M1001' and field = 'merge_into' and value = 'DENT M1042' and reviewer_email = 'automerge-v1@bot'; if not found then raise exception 'stale pointer DENT M1001'; end if; end $$;
@@ -116,8 +114,6 @@ insert into public.kb_curation (course_id, field, value, reviewer_email, reviewe
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('ELET M90BC', 'cross_listed_disciplines', 'Electronic Technology', 'content-remint-s839@bot', now()) on conflict do nothing;
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('ELET M90BD', 'cross_listed_disciplines', 'Electronic Technology', 'content-remint-s839@bot', now()) on conflict do nothing;
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('ELET M90BE', 'cross_listed_disciplines', 'Electronic Technology', 'content-remint-s839@bot', now()) on conflict do nothing;
-
-commit;
 
 -- Read back: expect 80 rows under the cohort and 0 pointers left on their old card:
 --   select count(*) from public.kb_curation where reviewer_email = 'content-remint-s839@bot';

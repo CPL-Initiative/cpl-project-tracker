@@ -760,9 +760,9 @@ def migrations(plan):
          "-- Cross-lists (%s): an INSERT under %s where a card has no row, or a guarded" % (ELEC_RULE, COHORT),
          "-- UPDATE of a bot row that lacks one of Electricity, Electronics, Electronic Technology.",
          "-- Privacy (Rule 10 a3): course ids, pointers and discipline names only.",
-         "-- ROLLBACK: kb/migrations/%s_rollback.sql" % MIGRATION_STEM, "", "begin;", ""]
+         "-- ROLLBACK: kb/migrations/%s_rollback.sql" % MIGRATION_STEM, ""]
     R = ["-- The rollback of kb/migrations/%s.sql: every pointer back to its card, every cross-list" % MIGRATION_STEM,
-         "-- row back to its before-value, every inserted row removed by its cohort.", "", "begin;", ""]
+         "-- row back to its before-value, every inserted row removed by its cohort.", ""]
     for p in ptr:
         g = ("course_id = %s and field = 'merge_into' and value = %s and reviewer_email = %s"
              % (sql_str(p["course_id"]), sql_str(p["before"]), sql_str(p["reviewer_email"])))
@@ -793,10 +793,9 @@ def migrations(plan):
             R.append("update public.kb_curation set value = %s where course_id = %s and field = 'cross_listed_disciplines' "
                      "and value = %s;" % (sql_str(c["before"]), sql_str(c["course_id"]), sql_str(c["value"])))
     R.append("delete from public.kb_curation where reviewer_email = %s and field = 'cross_listed_disciplines';" % sql_str(COHORT))
-    A += ["", "commit;", "",
+    A += ["",
           "-- Read back: expect %d rows under the cohort and 0 pointers left on their old card:" % sum(1 for c in cross if c["op"] == "insert"),
           "--   select count(*) from public.kb_curation where reviewer_email = %s;" % sql_str(COHORT)]
-    R += ["", "commit;"]
     return "\n".join(A) + "\n", "\n".join(R) + "\n"
 
 
@@ -967,12 +966,16 @@ def main(argv=None):
     plan["validation"].update(gates)
     if not all(g["pass"] for g in gates.values()):
         sys.exit("APPLY BLOCKED - the post gates: " + json.dumps(gates)[:800])
-    er.dump(os.path.join(d, "rollback.json"), {
-        "_about": "The before-values of every entry the Batch-1 content remint changed in the five identity files, "
-                  "keyed by file, section and entry (null: the entry did not exist). `python3 "
-                  "kb/_content_remint_apply.py --rollback` restores their content (a restored entry may sit at a new place in its "
-                  "section); git history holds the files byte for byte.",
-        "docs": {name: delta_of(before[name], after[name]) for name in er.FILES}})
+    # Compact: the before-values include a changed list, and indent=2 puts the file over the 5 MB limit.
+    with open(os.path.join(d, "rollback.json"), "w", encoding="utf-8") as f:
+        json.dump({
+            "_about": "The before-values of every entry the Batch-1 content remint changed in the five identity files, "
+                      "keyed by file, section and entry (null: the entry did not exist). `python3 "
+                      "kb/_content_remint_apply.py --rollback` restores their content (a restored entry may sit at a new place in its "
+                      "section); git history holds the files byte for byte.",
+            "docs": {name: delta_of(before[name], after[name]) for name in er.FILES},
+        }, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
     for name in er.FILES:
         er.dump(os.path.join(HERE, er.FILES[name]), after[name])
     plan["applied"] = {"at": DATE, "counts": dict(counts)}

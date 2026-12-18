@@ -2242,34 +2242,14 @@ def _render_md(payload):
                          f"{c['faculty_trust_score']:.2f} | {split} | {title} |")
         lines.append("")
 
-    # ── Unified-merge-target spotlight (always small population) ──────────
+    # The Unified population is no longer small (thousands of cards). The full inventory lives in latest.json.
+    # Writing every card here put the dated note over the 5 MB file limit.
     clusters = [c for c in payload["rows"] if c["row_kind"] == "Unified"]
     if clusters:
-        lines.append("## All Unified merge targets (full inventory)")
+        lines.append("## Unified merge targets")
         lines.append("")
-        for c in clusters:
-            lines.append(f"### `{c['row_id']}` — {c.get('title') or '(no title)'}")
-            lines.append(f"- Members: {c['leverage'].get('members')} "
-                         f"({c['leverage'].get('members_dropped', 0)} dropped)")
-            lines.append(f"- Faculty trust: **{c['faculty_trust_score']:.2f}** "
-                         f"({c['faculty_readiness']})")
-            lines.append(f"- Tags: " + (", ".join(f"`{t}`" for t in c["tags"]) or "—"))
-            lines.append("- Faculty fields:")
-            for k, v in c["faculty_fields"].items():
-                val = v.get("value")
-                state = v.get("state")
-                extra = ""
-                if v.get("spread"):
-                    extra = f"  ←spread={v['spread']}"
-                elif v.get("note"):
-                    extra = f"  ←{v['note']}"
-                lines.append(f"  - `{k}`: state=`{state}`, value=`{val}`{extra}")
-            if c.get("suggested_fix"):
-                lines.append("- Suggested fix (Phase 1b will consume this):")
-                lines.append(f"  ```json")
-                lines.append(f"  {json.dumps(c['suggested_fix'], ensure_ascii=False)}")
-                lines.append(f"  ```")
-            lines.append("")
+        lines.append(f"{len(clusters)} Unified merge targets. Each card is in `kb/row_audit/latest.json`.")
+        lines.append("")
     return "\n".join(lines) + "\n"
 
 
