@@ -2777,7 +2777,7 @@
      ],
      "title": "A live five-record trial catches what a clean fixture hides",
      "type": "methodology",
-     "updated": "2026-12-11"
+     "updated": "2026-12-18"
     },
     {
      "created": "2026-08-15",
@@ -13965,7 +13965,7 @@
      ],
      "title": "My CPL Stories \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-18"
     },
     {
      "created": "2026-08-05",
@@ -17285,7 +17285,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-18"
     },
     {
      "created": "2026-08-28",
@@ -17562,7 +17562,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-18"
     },
     {
      "created": "2026-08-28",
@@ -17627,7 +17627,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-17"
+     "updated": "2026-12-18"
     },
     {
      "created": "2026-08-28",
@@ -18332,8 +18332,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 786,
+   "count": 787,
    "docs": [
+    {
+     "created": "2026-12-18",
+     "governs": [],
+     "n": 839,
+     "path": "docs/session_839_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-839"
+     ],
+     "title": "Session 839 handoff (from SkyPetrel, S838, Dec 18, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31047,5 +31061,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1722
+ "total": 1723
 }

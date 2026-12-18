@@ -1,7 +1,7 @@
 ---
 title: My CPL Stories — Decisions & Lessons
 date: 2026-12-13
-updated: 2026-12-16
+updated: 2026-12-18
 prs: [4693, 4696, 4697, 4699, 4700, 4716, 4721, 4728, 4729]
 tags: [lessons, my-cpl-stories, library, sierra, workflows, testing]
 artifacts:
@@ -193,3 +193,22 @@ pressed on the deployed site.
   since the source files carry wide blank borders.
 - **The MAP site's photo host** (`staging2.map.rccd.edu`) is blocked from a cloud session, so the four new photos come
   through the manager.
+
+## S838 SkyPetrel (2026-12-18): a button that was never pressed was broken for three days
+
+- **Refresh now answered 503 on every press from Dec 15 to Dec 18.** S818 shipped it with a jsdom guard and "not yet
+  pressed on the deployed site"; the deployed `stories-sync-now` held no dispatch token, so the first real press
+  failed. #5078 falls back to `LIBRARY_DISPATCH_TOKEN`, deployed on Sam's go (cpl-chat-deploy run 50319356294); Sam's
+  press at 14:54Z answered 200 and stories-sync run 50320352350 succeeded. Lesson: a button that calls a deployed
+  function is not done until one live press returns 200; a jsdom test proves the call, not the token behind it.
+- **Progress the reader can see (#5045, draft):** Sam asked for *"popup progress bar that disappears when the process
+  has completed successfully"*. The popup follows the Stories sync run, then the deploy, through GitHub's public API and
+  closes when the deploy succeeds. COBIx caught a timing blocker (fixed in 3954551b): the popup must find the run the
+  press started, not the newest run before it.
+- **One focal point for four surfaces (#5045, A6 DECIDED by Sam, "Use that plan"):** a fixed-size draggable glass lens
+  replaces Left-to-right and both Top-to-bottom sliders; Zoom and Show the whole photo stay; nudges sit in a "More
+  framing" fold. The MAP website card's own fields and Source are gone; card previews read the story fields
+  (display_name, path, college, quote or short_story). No data was deleted. COBIx's `.cst-cards` class collision was
+  fixed by renaming the gallery `.cst-gallery` / `.cst-gcard`.
+- **NEXT:** Sam tests #5045 on real photos; then F and G (the Organization selector, the Audience multi-select with
+  per-audience views) as their own PR after #5045 merges (COBIx; Sam said the newer decision stands).

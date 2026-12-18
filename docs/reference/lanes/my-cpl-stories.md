@@ -1,7 +1,7 @@
 ---
 title: "My CPL Stories / the team's story manager — lane state"
 created: 2026-12-12
-updated: 2026-12-16
+updated: 2026-12-18
 tags: [reference, roadmap-lane, library, my-cpl-stories]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -71,8 +71,10 @@ the closing panel shows Valencia since a person's save in the manager marked her
   workflow commits and starts the deploy); no Edge Function or workflow change. A press inside two minutes of the last
   one waits and retries once on its own timer. Guard `tests/cpl_stories_refresh_now.test.js`; a11y pass on
   `cpl-stories` and `cpl-stories-dark`. Lessons: [`my_cpl_stories_lessons`](../../my_cpl_stories_lessons.md), *S818*.
-- **NEXT:** one live press of Refresh now on the deployed site and the `stories-sync.yml` run it starts (or the one Sam's
-  next save starts); a look at Santiago's hero upright on the funding page (#4873 merged).
+- **LIVE (S838, #5078):** every press since Dec 15 had answered 503 (the function held no dispatch token);
+  `stories-sync-now` now falls back to `LIBRARY_DISPATCH_TOKEN`, deployed on Sam's go (cpl-chat-deploy run
+  50319356294). Sam pressed it at 14:54Z: 200, and stories-sync run 50320352350 succeeded. By hand on GitHub: Actions,
+  Stories sync, Run workflow. **NEXT:** a look at Santiago's hero upright on the funding page (#4873 merged).
 
 **S835 SkyMerlin (2026-12-17): ten stories' logos switched on (#5038, merged).** Sam: *"the college logos aren't showing on the hero stories"*. Ten published rows had `show_logo` false with the college's logo on file, all saved in the same second Dec 16 (a batch load, not a person's choice); a guarded UPDATE set them true, receipt `kb/receipts/stories_show_logo/2026-12-17_s835.json` with before-values and the undo line. A story Sam wants without its logo is unticked in the manager.
 

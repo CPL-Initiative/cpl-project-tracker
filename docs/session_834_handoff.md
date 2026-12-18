@@ -2,6 +2,8 @@
 title: "Session 834 handoff (from SkyWrybill, S833, Dec 17, 2026)"
 date: 2026-12-17
 tags: [handoff, session-834]
+superseded: true
+superseded_by: session_839_handoff.md
 ---
 
 # Session 834 handoff (from SkyWrybill, S833, Dec 17, 2026)

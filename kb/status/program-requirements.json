@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-17T23:43:42Z",
-  "session": 835,
-  "moniker": "SkyMerlin",
+  "written_at": "2026-12-18T16:09:33Z",
+  "session": 838,
+  "moniker": "SkyPetrel",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_836_handoff.md",
+  "handoff": "docs/session_839_handoff.md",
   "next_step": {
-    "title": "Read Victor Valley's course outlines",
-    "text": "Run Victor Valley's twelve-page trial on Dec 18, then its full read and load; Monday Dec 21's rotation then captures Palo Verde, Reedley, Santa Barbara City, Cypress and Chabot, and College of San Mateo's unanswered pages are read or each takes a recorded reason."
+    "title": "Read Merced's course outlines",
+    "text": "From Dec 19, run Merced's full guest read, then Glendale's and Coalinga's, one a night; run Napa Valley's index of its outline files and then a trial of its PDF reader; count Victor Valley's leftover courses."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-18T14:30Z",
+      "text": "Session 838 put the night run's index on the program records' load date into use, so the Commons build's day-by-day counts read the index instead of the whole table (pull request 5071)."
+    },
     {
       "at": "2026-12-17T17:59Z",
       "text": "Session 833 closed the Fresno City search row: its five programs are read and live, and the search list gained a close step that keeps the row's earlier values (pull request 5027)."
@@ -1704,10 +1708,10 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-18T06:12:00Z"
+    "at": "2026-12-19T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-17",
+    "day": "2026-12-18",
     "gaps": 2890,
     "parts": {
       "links": {
@@ -1729,21 +1733,21 @@
         20282
       ],
       "coci": [
-        18431,
+        18436,
         20282
       ],
       "outcomes": {
         "slo": [
-          59953,
+          60672,
           88736
         ],
         "plo": [
-          18431,
+          18436,
           20282
         ]
       },
       "careers": [
-        17457,
+        17462,
         20282
       ]
     }
