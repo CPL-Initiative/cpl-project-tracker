@@ -100,6 +100,15 @@
    "trial": true,
    "branch": "claude/s791-trial-sierra",
    "slugs": "sierra"
+  },
+  {
+   "path": "kb/course_outcomes/trial_50208672883/read.json",
+   "at": "2026-12-18T02:25:31Z",
+   "wanted": 806,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/slo-victor_valley",
+   "slugs": "victor_valley"
   }
  ],
  "skipped": []
