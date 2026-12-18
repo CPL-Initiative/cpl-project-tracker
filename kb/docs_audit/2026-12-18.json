@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1741,
-    "bytes": 20856724,
+    "bytes": 20857005,
     "over_budget": 9,
     "handoff_max": 836,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 785,
-        "bytes": 6648113,
+        "bytes": 6648394,
         "over": 1
       }
     },
@@ -60,9 +60,9 @@
       "vault_heavy_path": 118
     },
     "vault": {
-      "files": 35159,
-      "bytes": 2035852872,
-      "heavy_bytes": 1402295994,
+      "files": 35164,
+      "bytes": 2036139541,
+      "heavy_bytes": 1402316523,
       "heavy_share": 0.689,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -369,10 +369,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24348216,
+        "bytes": 24368694,
         "kind": "dir"
       },
-      "message": "directory totals 24,348,216 B inside the vault"
+      "message": "directory totals 24,368,694 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1289,10 +1289,10 @@
       "fixable": false,
       "path": "kb/status/mid_outcomes_compare_2026-12-18.json.gz",
       "detail": {
-        "bytes": 2452442,
+        "bytes": 2452493,
         "kind": "file"
       },
-      "message": "2,452,442 B single file inside the vault"
+      "message": "2,452,493 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
