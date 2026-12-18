@@ -58,6 +58,7 @@ function load(hash) {
     if (method === "GET") return response(200, JSON.parse(JSON.stringify(ROWS.map((r) => Object.assign({ photos: [], show_logo: false }, r)))));
     return response(201, [Object.assign({ updated_at: "2026-12-16T13:00:00Z" }, JSON.parse(init.body))]);
   };
+  const sh = w.document.createElement("script"); sh.textContent = read("library/story_hero.js"); w.document.body.appendChild(sh);
   const s = w.document.createElement("script"); s.textContent = SRC; w.document.body.appendChild(s);
   return { w, doc: w.document, sent, M: w.CPL_STORIES_TAB };
 }
@@ -116,7 +117,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const pv = m.M.previewStory();
     check("A7: ⭐ the previews carry the frame as the pages will: x, y, py, z, fit",
       JSON.stringify(pv.frame) === JSON.stringify({ x: 40, y: 70, py: 22, z: 300, fit: true }), JSON.stringify(pv.frame));
-    const hero = new JSDOM(m.M._heroDoc(pv)).window.document, sl = hero.querySelector(".lib-slide");
+    const hero = new JSDOM(m.M._heroDoc(pv)).window.document, sl = hero.querySelector(".shh-slide");
     check("A7: the hero preview draws the frame: fit, the backdrop, and the frame's variables in place of FRAME's",
       sl.classList.contains("fit") && !sl.classList.contains("contain") && sl.querySelectorAll("img").length === 2 && sl.querySelector("img.sh-back").getAttribute("aria-hidden") === "true" &&
       sl.getAttribute("style") === "--dx:40%;--dy:70%;--py:22%;--ds:3;--ps:3;--do:40% 70%;--po:40% 22%", sl.outerHTML);
@@ -169,7 +170,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
   {
     const flat = (s) => s.replace(/\s+/g, "");
     const COPIES = { "library/index.html": [".hero-slide", read("library/index.html")], "library/adopt/index.html": [".hero-slide", read("library/adopt/index.html")],
-      "library.js": ["#lib-teamhero.lib-slide", read("library.js")], "cpl_stories.js": ["#lib-teamhero.lib-slide", SRC],
+      "library.js": ["#lib-teamhero.lib-slide", read("library.js")],
       "funding-model/story_hero.js": [".fh-slide", read("funding-model/story_hero.js")] };
     Object.keys(COPIES).forEach(function (f) {
       const sel = COPIES[f][0], css = flat(COPIES[f][1]);
@@ -181,12 +182,6 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
       check("C5: " + f + " still pins the older contain to the top right", css.indexOf(sel + ".containimg{object-fit:contain;object-position:100%0%;}") >= 0 || css.indexOf(sel + ".containimg{object-fit:contain;object-position:100%0%}") >= 0);
       check("E1: ⭐ " + f + " sizes the logo by a box: height auto, a max-height and a max-width", /\.sh-logo\{[^}]*height:auto;width:auto;max-height:clamp\(40px,2rem\+1\.4vw,56px\);max-width:min\(16rem,100%\)/.test(css));
     });
-    check("C6: the manager's hero rules equal library.js's, line for line", (function () {
-      const lw = new JSDOM('<!doctype html><body></body>', { url: "https://example.org/x/", runScripts: "outside-only" }).window;
-      lw.eval(read("library.js"));
-      const m = load("#cpl-stories");
-      return JSON.stringify(lw.CPL_LIBRARY._hero.css) === JSON.stringify(m.M._heroCss);
-    })());
     const fj = flat(read("funding-model/story_hero.js"));
     check("E4: ⭐ the funding page's phone band fits the bigger logo: the logo up to 40px high, the band 228px (measured at 390px)",
       fj.indexOf(".fh-sig.sh-logo{justify-self:start;max-height:40px}") >= 0 && fj.indexOf(".fh-hero.fh-logos.head{grid-template-rows:auto228px}.fh-logos.fh-photo{min-height:228px}") >= 0);

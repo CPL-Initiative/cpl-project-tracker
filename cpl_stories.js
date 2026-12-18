@@ -102,52 +102,9 @@
   var FRAME_ASPECT = { hero: "2.5/1", story: "2.7/1", fact: "4/3", web: "1/1" };
   var WIDTHS = [["desktop", "Desktop"], ["phone", "Phone"]];
   var STORY_DIR = "library/my-cpl-story/";
-  // The Team Library hero's rules and per-story framing, copied from library.js (HERO_CSS, HERO_FRAME) so the preview
-  // draws the same hero without loading the Library tab's module. tests/cpl_stories_preview.test.js fails the moment a
-  // copy differs from library.js.
-  var HERO_CSS = [
-    "#lib-teamhero{position:relative;display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
-      "min-height:clamp(380px,30vw,520px);margin:0 0 18px;border-radius:8px;z-index:1;" +
-      "background:radial-gradient(circle at 54% 55%,var(--lib-glow),var(--lib-glow-0) 32%),linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);}",
-    "#lib-teamhero .lib-hero-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end;}",
-    "#lib-teamhero .lib-hero-title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
-    "#lib-teamhero .lib-hero-photo{grid-area:photo;position:relative;min-height:100%;}",
-    // The hero clips nothing (Sam, 2026-12-12: "Signature is cutoff on bottom--either move it up or have it overlay the
-    // section below"): the mark hangs past the hero's lower edge over the section below, and the hero stacks above
-    // that section. Each photo keeps the hero's rounded right corners on its own clip.
-    "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
-    "#lib-teamhero .lib-slide.on{opacity:1;}",
-    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
-    "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
-    // A story framed in the manager with Show the whole photo (S822): the photo whole, over a soft blurred copy of itself.
-    "#lib-teamhero .lib-slide.fit img{position:relative;object-fit:contain;}",
-    "#lib-teamhero .lib-slide.fit img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8);}",
-    "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
-    "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
-    "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
-      "font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
-    "#lib-teamhero .lib-hero-pause:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
-    "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
-      "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:Georgia,'Times New Roman',serif;}",
-    "#lib-teamhero .lib-sig p{margin:0;}",
-    "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
-    "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
-    "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
-    // A story's college logo below the headline (2026-12-15), the rule library/story_hero.js holds for the public heroes.
-    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:auto;width:auto;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);" +
-      "object-fit:contain;margin-top:4px;padding:var(--lib-logo-pad);border-radius:4px;background:var(--lib-logo-plate);}",
-    // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
-    "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
-      "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
-    "#lib-teamhero .lib-mark{display:block;width:clamp(200px,19vw,280px);aspect-ratio:1600/484;background:var(--lib-sig-mark);" +
-      "-webkit-mask:var(--sigmask) no-repeat center/contain;mask:var(--sigmask) no-repeat center/contain;transform:rotate(-2deg);}",
-    "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
-      "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
-      "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
-      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}#lib-teamhero .lib-sig .sh-logo{justify-self:start;}" +
-      "#lib-teamhero .lib-slide img{object-position:var(--dx,50%) var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));transform-origin:var(--po,var(--do,50% 50%));}}",
-    "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
-  ];
+  // The heroes' measured framing per story, copied from library.js (HERO_FRAME); a story a person framed here (version
+  // 2) carries its own. tests/cpl_stories_preview.test.js fails the moment the copy differs from library.js. The Hero
+  // header preview is drawn by library/story_hero.js (header, headerCss, wireHeader), the one copy every hero shares.
   var HERO_FRAME = {
     valencia: { contain: true, ds: "1.2", d0: "100% 0%", bg: "black" },
     ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
@@ -1568,40 +1525,35 @@
   function frameDoc(head, body) {
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="' + esc(document.baseURI || "") + '">' + head + "</head><body>" + body + "</body></html>";
   }
-  // The Team Library hero with this one story, built as library.js builds it (ensureHero, heroSlides, heroSign).
+  // The Hero header with this one story (UI spec v8 item 5), drawn by library/story_hero.js header() in COBI's light
+  // hero tokens. A story's measured framing (HERO_FRAME) belongs to its published photo, so another photo (an upload)
+  // takes the default framing; a frame set here (version 2) wins either way. ratio is the frame's shape: 2.5 to 1 in
+  // the sidebar, 2.7 to 1 when the panel is as wide as a large card. The frame loads story_hero.js itself, so the name
+  // opens the full story and the words settle at the foot, against the curve.
+  var HERO_TOKENS = "--surface:var(--lib-wash-top);--page:var(--lib-page);--hero-end:var(--lib-hero-end);--glow:var(--lib-glow);--glow-0:var(--lib-glow-0);" +
+    "--title:var(--lib-hero-title);--heading:var(--lib-sig-head);--ink:var(--lib-sig-head);--logo-plate:var(--lib-logo-plate);--logo-pad:var(--lib-logo-pad);" +
+    "--ring:var(--lib-wash-top);--wash:rgba(255,255,255,.42);--wash-0:rgba(255,255,255,0);--link:var(--cobalt);--accent:var(--cobalt);";
+  function heroRatio() { return (state.panelW || 480) >= 720 ? 2.7 : 2.5; }
   function heroDoc(p) {
-    // A story's framing was measured on its published photo; another photo takes the hero's default framing. A frame
-    // on the story (set in the manager, version 2) wins, as it does in library.js heroFraming().
-    var f = (p.photo && !/^(blob:|data:|https?:|\/)/.test(p.photo) && HERO_FRAME[p.k]) || {}, vars = [], e = p.frame, cls, back = false;
-    if (e && typeof e === "object") {
-      var z = e.z / 100;
-      vars = ["--dx:" + e.x + "%", "--dy:" + e.y + "%", "--py:" + e.py + "%", "--ds:" + z, "--ps:" + z, "--do:" + e.x + "% " + e.y + "%", "--po:" + e.x + "% " + e.py + "%"];
-      cls = e.fit ? " fit" : ""; back = !!e.fit;
-    } else {
-      if (f.dy) vars.push("--dy:" + f.dy);
-      if (f.py) vars.push("--py:" + f.py);
-      if (f.ds) vars.push("--ds:" + f.ds);
-      if (f.ps) vars.push("--ps:" + f.ps);
-      if (f.d0) vars.push("--do:" + f.d0);
-      cls = (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "");
-    }
-    var css = HERO_CSS.join("\n"), page = "body{margin:0;padding:0 0 28px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;" +
-      "background:linear-gradient(180deg,var(--lib-wash-top) 0,var(--lib-page) 38rem,var(--lib-page-end) 100%);}";
-    var slide = p.photo ? '<div class="lib-slide on' + cls + '"' + (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" +
-      (back ? '<img class="sh-back" src="' + esc(absPhoto(p.photo)) + '" alt="" aria-hidden="true">' : "") +
-      '<img src="' + esc(absPhoto(p.photo)) + '" alt=""></div>' : "";
-    return frameDoc("<style>:root{" + rootTokens(css + page) + "}" + page + css + "</style>",
-      '<header class="lib-teamhero" id="lib-teamhero" style="--sigmask:url(' + STORY_DIR + 'assets/sam_signature.png)">' +
-      '<div class="lib-hero-text"><h2 class="lib-hero-title">Team Library</h2></div>' +
-      '<div class="lib-hero-photo">' + slide + '<span class="lib-markwrap" aria-hidden="true"><span class="lib-mark"></span></span>' +
-      '<button type="button" class="lib-hero-pause">Pause photos</button></div>' +
-      '<div class="lib-sig"><p class="nm">' + esc(p.name || "") + '</p><p class="cap">' + esc(storyCaption(p)) + '</p><p class="hd">' + esc(p.head || "") + "</p></div></header>");
+    var SH = window.CPL_STORY_HERO;
+    if (!SH || !SH.header) return frameDoc("", '<p style="font-family:sans-serif;padding:16px">Loading the Hero header…</p>');
+    var q = Object.assign({}, p, { k: p.photo && /^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : p.k });
+    var tok = rootTokens(HERO_TOKENS);
+    var page = "body{margin:0;padding:12px 12px 28px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:var(--lib-page);}";
+    var data = JSON.stringify(q).replace(/</g, "\\u003c");
+    return frameDoc("<style>:root{" + tok + ";" + HERO_TOKENS + "}" + page + SH.headerCss() + "</style>",
+      SH.header(q, { dir: STORY_DIR, ratio: heroRatio(), title: "CPL Library", id: "cst-hh" }) +
+      '<script src="' + SH_SRC + '"><\/script><script>(function(){var H=window.CPL_STORY_HERO;if(H)H.wireHeader(document.getElementById("cst-hh"),' + data + ',{dir:"' + STORY_DIR + '"});})();<\/script>');
   }
   // The caption the story view and the hero print under the name (library.js storyCaption).
   function storyCaption(p) {
-    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+    // The units as plain text right before the program or pathway (UI spec v8 item 11; library/story_hero.js caption).
+    var path = String(p.path || "").trim(), u = p.units ? p.units + " units" : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+    if (path) return u ? u + " in " + path : path;
+    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : u;
     return lead ? lead + " at " + p.college : (p.college || "");
   }
+
   // The Fact Sheet card, drawn by the Fact Sheet's own renderer and stylesheet. Its cards come from the MAP website's
   // story cards, so the card reads the record's MAP website words first.
   function factDoc(d) {
@@ -1643,6 +1595,22 @@
       return '<button type="button" class="cst-w" data-pvw="' + x[0] + '" aria-pressed="' + (state.pvWidth === x[0]) + '">' + esc(x[1]) + "</button>";
     }).join("") + "</div>";
   }
+  // Open live view (UI spec v8 item 13): each preview links to the page it previews, in a new tab, so nobody leaves
+  // the manager to check the real page. The Hero header links the public CPL Library and the other hero views.
+  var LIVE = {
+    hero: [["library/", "Open live view"], ["library/adopt/", "Credential Catalog"], ["funding-model/", "Funding page"], ["#library", "Team Library"]],
+    story: [["library/my-cpl-story/", "Open live view"]],
+    fact: [["fact-sheet/", "Open live view"]],
+    web: [["https://map.rccd.edu/cplstories", "Open live view"]]
+  };
+  function liveLinks(kind) {
+    var l = LIVE[kind] || [];
+    return '<p class="cst-live">' + l.map(function (x, n) {
+      var internal = x[0].charAt(0) === "#";
+      return (n === 1 ? '<span class="cst-dim">Also: </span>' : "") + '<a href="' + esc(x[0]) + '"' + (internal ? "" : ' target="_blank" rel="noopener"') + ">" + esc(x[1]) +
+        (n === 0 ? ' <span aria-hidden="true">\u2197</span>' : "") + (internal ? "" : '<span class="cst-vh"> (opens in a new tab)</span>') + "</a>";
+    }).join(" ") + "</p>";
+  }
   function previewHtml(d) {
     var phone = state.pvWidth === "phone", p = previewStory() || {};
     var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the story heroes (the Team Library, the CPL Library, the Credential Catalog and the funding page) draw it just below the headline; the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
@@ -1659,8 +1627,8 @@
         return '<p class="cst-dim">On map.rccd.edu/cplstories today</p><p><strong>' + esc(w.name || "Not on the MAP website yet") + "</strong><br>" + esc(w.path) + "<br><em>" + esc(w.quote) + "</em><br>" + esc(w.college) + "</p>" +
           '<p class="cst-dim">The same card from this record</p><p><strong>' + esc(d.display_name) + "</strong><br>" + esc(d.path) + "<br><em>" + esc(d.quote || d.headline) + "</em><br>" + esc(caption(d)) + "</p>";
       default:
-        return widthBar() + framed("hero", phone ? 390 : 1440, phone ? 560 : 480, "The Team Library hero with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"') +
-          '<p class="cst-dim">The Team Library hero, as it shows when this story’s turn comes. The funding page’s hero is the same.</p>' + SYNC_NOTE + logoNote;
+        return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : Math.round(1464 / heroRatio()) + 40, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"') +
+          '<p class="cst-dim">The Hero header, as it shows when this story’s turn comes. The name opens the full story.</p>' + SYNC_NOTE + logoNote;
     }
   }
   // Typing refreshes a framed view once the typing stops, so the frame is not reloaded on every key.
@@ -2168,9 +2136,20 @@
     if (state.view === "order") loadPublished();
     state.arriveKey = a[0] === "story" && a[1] ? a[1] : null;
   }
+  // The shared hero (library/story_hero.js): the Hero header preview, the full-story popup and the framing every
+  // surface reads. Loaded once, the first time the tab opens; the preview redraws when it arrives.
+  var SH_SRC = "library/story_hero.js";
+  function needHero() {
+    if (window.CPL_STORY_HERO || document.getElementById("cst-sh-js")) return;
+    var sc = document.createElement("script");
+    sc.id = "cst-sh-js"; sc.src = SH_SRC; sc.async = true;
+    sc.onload = function () { if (state.draft) refreshPreview(false); };
+    (document.head || document.body).appendChild(sc);
+  }
   function activate() {
     var root = document.getElementById(ROOT_ID);
     if (!root) return Promise.resolve();
+    needHero();
     wire(root);
     visit();
     return load();
@@ -2192,6 +2171,6 @@
     logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _collegeKey: collegeKey, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
     _sharpFilter: sharpFilter, _initials: initials, _syncUrl: SYNC_URL, _syncMs: SYNC_MS,
     // The story view reads the record being edited from here when it is opened as the preview (?preview=1).
-    previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroCss: HERO_CSS, _heroFrame: HERO_FRAME, _shownName: shownName
+    previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroFrame: HERO_FRAME, _shownName: shownName
   };
 })();
