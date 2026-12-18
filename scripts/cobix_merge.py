@@ -367,7 +367,8 @@ def freshen(pr: dict, test_failed: bool, comments: list[dict], files: list, main
     A PR that is behind main (`behind_by` > 0) and whose `test` failed is freshened by GitHub's update-branch (a merge of main, pinned
     to the head) when everything else in decide() would merge it: green main, the clearance on the head or carried,
     no hold. The new head only merged main, so the clearance carries (pr_change_same.py) and it merges once `test`
-    goes green. A real failure costs one CI run per main commit, never a merge: decide() still needs a green `test`.
+    goes green. A real failure costs one CI run, never a merge: decide() still needs a green `test`, and run() stops
+    at fails_on_its_own() when the same job failed before and after a merge of main (S836n).
     The worked case is #4552 (57 behind; the receipt gate, commons status build and exhibit pairs checks read a main
     it no longer matched)."""
     # `behind_by` is the compare API's count of main commits the head lacks. GitHub reports `mergeable_state`
@@ -386,6 +387,32 @@ def freshen(pr: dict, test_failed: bool, comments: list[dict], files: list, main
     if not ok:
         return False, why
     return True, why
+
+
+def failed_jobs(check_runs: list[dict]) -> set:
+    """The names of the head's failed jobs, `test` aside (it fails whenever any of them does)."""
+    return {c.get("name") for c in check_runs if c.get("conclusion") == "failure" and c.get("name") != "test"}
+
+
+def fails_on_its_own(commits: list[dict], head: str, head_failed: set, parent_failed, on_main) -> bool:
+    """The head is itself a merge of main, and a job that fails on it failed on the head before that merge too, so
+    another merge of main would only fail again (S836n, 2026-12-18; hunt-queue-merge-workflow-freshens-a-real-
+    failure-every-main-commit-s821n). #4895 changed a doc's `updated:` date without rebuilding the docs index and was
+    brought up to main 17 times in three hours on Dec 16, each head failing `fast`; #5047 did the same on Dec 18.
+    `commits` are pulls/N/commits entries in order; `parent_failed(sha)` gives the failed job names on a commit;
+    `on_main(sha)` says a commit is on main. A first failure, a head the author pushed, or a merge whose earlier head
+    failed a different job is not this case: the PR is brought up to main once, and stops when that did not help.
+    A doubt (an unread parent, a head not in the list) reads as not this case, so the freshen stays as it was."""
+    c = next((c for c in commits if c.get("sha") == head), None)
+    parents = [p.get("sha") for p in (c or {}).get("parents") or []]
+    if len(parents) != 2 or not head_failed:
+        return False
+    try:
+        if not on_main(parents[1]):
+            return False
+        return bool(head_failed & set(parent_failed(parents[0]) or ()))
+    except RuntimeError:
+        return False
 
 
 def only_main_merges(commits: list[dict], sha: str, on_main, files_of) -> bool:
@@ -486,6 +513,12 @@ def run(repo: str, number: int, dry: bool, sleep=time.sleep) -> str:
             behind_by = None                                          # unread: never freshen
         fresh, fwhy = freshen(pr, test_failed, comments, files, red, carried, reviews, commits, behind_by)
         if fresh:
+            parent_failed = lambda p: failed_jobs([c for c in (gh("repos/%s/commits/%s/check-runs?per_page=100" % (repo, p))  # noqa: E731
+                                                   or {}).get("check_runs", []) if (c.get("app") or {}).get("slug") == "github-actions"])
+            if fails_on_its_own(full, head, failed_jobs(ours), parent_failed, on_main):
+                return ("#%d left alone: `test` failed on %s before and after a merge of main (%s): the failure is "
+                        "its own, and a push to the PR is what moves it%s"
+                        % (number, head[:8], ", ".join(sorted(failed_jobs(ours))), note))
             if dry:
                 return "#%d would be brought up to main: %s%s" % (number, fwhy, note)
             gh("-X", "PUT", "repos/%s/pulls/%d/update-branch" % (repo, number), "-f", "expected_head_sha=" + head)
