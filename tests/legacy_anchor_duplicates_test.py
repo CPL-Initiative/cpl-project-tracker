@@ -221,31 +221,25 @@ receipt = load("kb/zband_retire_out/2026-09-03/duplicates.json")["rows"]
 # discipline the CCR tab DISPLAYS (the curated overlay wins), so the one
 # legitimate way a receipt anchor can be absent is a twin whose curated
 # discipline no longer agrees with the anchor's — a real signal, not a miss.
-# Receipt twins are pre-fold ids: resolve them through the fold's alias map.
-fold = {o: v["new_id"] for o, v in load("kb/prefix_fold_out/2026-09-03/alias_map.json")["aliases"].items()}
+# Receipt twins are pre-fold catalog ids of 2026-09-03: resolve them through kb/alias_chain.py from the prefix fold on,
+# never through a hand-picked map and never through a map older than the receipt (Rule 7; an older map moves the row
+# that held the slot before, the telescoping alias_chain.py forbids: 84 of the 130 twins land elsewhere through the
+# whole chain). The fold alone read BUSI M1027 as uncurated once the Batch-1 content remint (S839, 2026-12-18) moved it
+# to ACCT M1111, Computerized Accounting in Accounting; through the chain its discipline explains BUSI M11TR.
+TWIN_MAPS = alias_chain.load_maps(
+    alias_chain.ALIAS_MAPS[alias_chain.ALIAS_MAPS.index("kb/prefix_fold_out/2026-09-03/alias_map.json"):])
 def cur_disc(i):
-    return (real_cur.get(fold.get(i, i)) or {}).get("discipline")
+    return (real_cur.get(alias_chain.resolve_id(i, TWIN_MAPS)) or {}).get("discipline")
 # Receipt anchors are 2026-09-03 anchor keys: the S612 anchor re-key moved 20 of them onto their Common SUBJ.
 anchor_rk = {o: v["new_id"] for o, v in load("kb/anchor_rekey_out/2026-11-08/alias_map.json")["aliases"].items()}
 for r in receipt:
     r["new_id"] = anchor_rk.get(r["new_id"], r["new_id"])
 uncovered = [r for r in receipt if r["new_id"] not in real_by_anchor and r["new_id"] not in real_mi]
-# A later re-mint can send a receipt twin onto a different live course. That twin no longer names this anchor.
-_chain = alias_chain.load_maps(alias_chain.ALIAS_MAPS)
-
-def _rekeyed_off(twin, title):
-    now = alias_chain.resolve_id(twin, _chain)
-    if now == twin:
-        return False
-    got = gen._legacy_title_key(((real_cat.get(now) or {}).get("common_title")) or "")
-    return got != gen._legacy_title_key(title or "")
-
 explained = [r for r in uncovered
-             if any((cur_disc(t) and gen._legacy_disc_key(cur_disc(t), {}) != gen._legacy_disc_key(r["discipline"], {}))
-                    or _rekeyed_off(t, r["title"])
+             if any(cur_disc(t) and gen._legacy_disc_key(cur_disc(t), {}) != gen._legacy_disc_key(r["discipline"], {})
                     for t in r["catalog_twins"])]
 check("committed files: every receipt anchor (%d) has a group, already carries merge_into, or its twin was "
-      "re-disciplined or re-keyed onto another course since (%d uncovered, %d explained)"
+      "re-disciplined by a curator since (%d uncovered, %d explained by a curated discipline)"
       % (len(receipt), len(uncovered), len(explained)), len(uncovered) == len(explained))
 # An anchor that already carries merge_into has left the lane by design (it drains as merges
 # land; section 6 asserts the skip), so it counts against the receipt here as it does above.

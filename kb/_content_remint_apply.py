@@ -637,6 +637,11 @@ def apply_plan(docs, plan):
     finally:
         er.STAMP = saved
     counts.update(c2)
+    # The overlay leaves the apply as kb/_apply_curation.py's fold writes it (overlay_doc): keys in sorted order and
+    # `count` the entries held. The re-key keeps each moved key at its old place and the pointer deletes drop entries,
+    # so without this the committed overlay is not the fold's bytes (tests/honors_of_test.py, byte-identical).
+    d["curation"]["curations"] = dict(sorted(d["curation"]["curations"].items()))
+    d["curation"]["count"] = len(d["curation"]["curations"])
     d["courses"]["count"] = len(d["courses"]["courses"])
     d["singletons"]["count"] = len(d["singletons"]["courses"])
     d["memberships"]["count"] = len(d["memberships"]["memberships"])
