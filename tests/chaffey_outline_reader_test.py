@@ -114,7 +114,7 @@ check("the reader joins Chaffey's fingerprint alone: every other host keeps its 
                                                         "https://sdccd.curriqunet.com/", None)))
 check("the shared parser's records are as they were (no Chaffey entry in any shared part)",
       sorted(R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES) == ["ccsf.curricunet.com/28", "frc.curriqunet.com/485"]
-      and set(R.SLO_END_BY_HOST) == {"sjcc.curriqunet.com"} and set(R.OBJ_END_BY_HOST) == {"catalog.citruscollege.edu"}
+      and set(R.SLO_END_BY_HOST) == {"sjcc.curriqunet.com", "victorvalley.curriqunet.com"} and set(R.OBJ_END_BY_HOST) == {"catalog.citruscollege.edu"}
       and not any(n.startswith("chaffey") for n in R.PARSER_PARTS + R.OUTLINE_PARTS + R.SECTION_PARTS)
       and R.CHAFFEY_HOST not in R.OUTLINE_READERS and "chaffey" not in R.STOP.pattern.lower())
 
