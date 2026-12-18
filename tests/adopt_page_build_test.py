@@ -50,7 +50,7 @@ def fixture(root):
         "colleges": ["Alpha College", "Beta College", "California State University Los Angeles", "Gamma College"],
         "credentials": {
             "Person Stamped": {"a": {"0": [3.0, [["CIS 1", "3 hours in Security"]]], "2": [3.0, [["X 1", "3 hours"]]]},
-                               "c": {"1": [["CIS 75", "", 3.0]], "0": [["CIS 9", "", 3.0]]}, "s": "11", "p": 3.0, "w": 2},
+                               "c": {"1": [["CIS 75", "", 3.0]], "0": [["CIS 9", "", 3.0]]}, "s": "11", "p": 3.0},
             "Rule Stamped": {"a": {"1": [4.0, [["EMS 1", "4 hours in EMT"]]]}, "s": "51", "p": 4.0},
             "Classifier Only": {"a": {"3": [2.0, [["ABC 1", "2 hours"]]]}, "s": "11", "p": 2.0},
         },
@@ -144,7 +144,7 @@ with tempfile.TemporaryDirectory() as root:
     check("an articulating college is never also could-adopt", "Alpha College" not in could)
     check("could adopt never reads the reference's TOP and C-ID overlap", "Gamma College" not in could)
     check("issuer and types come from the reference", ps["i"] == "CompTIA" and [d["types"][i] for i in ps["y"]] == ["Credit By Exam", "Industry Certification"])
-    check("the withheld count travels", ps.get("w") == 2)
+    check("no withheld count travels (the over-merge gate is gone, 2026-12-18)", "w" not in ps)
     check("Request Quick Adopt IDs carry their builder", ps["m"] == [["MAP-1", at["Alpha College"], ""], ["MAP-2", -1, "Delta University"]])
     check("only sectors in use are listed", set(d["sectors"]) == {"11", "51", "52"})
     text = json.dumps(d)

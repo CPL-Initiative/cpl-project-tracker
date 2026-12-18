@@ -99,7 +99,6 @@ def build():
             "identity_system": r.get("identity_system") or "",
             "collaborative_type": r.get("collaborative_type") or "",
             "issuing_agency": r.get("issuing_agency") or "",
-            "over_merged": bool(r.get("over_merged")),
         })
 
     # ── 2. per-course colleges from the CER, with the attribution verdict ──────
@@ -120,11 +119,6 @@ def build():
                 stats["articulations_with_no_rec"] += 1
                 continue
             meta = meta_by_key.get(key, {})
-            if meta.get("over_merged"):
-                # Never surface a peer route off a conflated identity cluster —
-                # the same guardrail the prescriptive layer applies (§6a).
-                stats["skipped_over_merged"] += 1
-                continue
 
             college_sets = {tuple(sorted(l.get("colleges") or [])) for l in locs}
             group_wide = len(locs) > 1 and len(college_sets) == 1

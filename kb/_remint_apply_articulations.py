@@ -17,7 +17,7 @@ identity: a C-ID/CCN when the MAP row carried a CID Number, else an M-ID. So:
     `adoption_leverage` = offering - earned is recomputed per record.
 This realizes the 2,083 splits: a split M-ID's offering shrinks to its true
 remnant colleges (the official-bearing members are no longer over-counted), so
-inflated leverage deflates. over_merged / subject_spread / credit flags are
+inflated leverage deflates. subject_spread / credit flags are
 refreshed from the re-keyed catalog so records stay consistent with step 1a.
 """
 import json
@@ -26,7 +26,6 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "remint_out")
-OVER_MERGE_SPREAD = 8
 
 
 def load(p):
@@ -49,12 +48,10 @@ def main():
 
     def new_meta(nid):
         r = cat.get(nid) or sing.get(nid) or {}
-        spread = r.get("subject_spread", 1) or 1
         return {
             "identity_system": "M-ID", "title": r.get("common_title"),
             "discipline": r.get("discipline"), "confidence": r.get("confidence"),
             "subject_spread": r.get("subject_spread", 1),
-            "over_merged": spread >= OVER_MERGE_SPREAD,
             "is_singleton": nid in sing,
             "credit_status": r.get("credit_status"),
             "credit_status_mixed": bool(r.get("credit_status_mixed")),
@@ -87,7 +84,6 @@ def main():
             g["course_id"] = nid
             g["_remint_from"] = oid
             m = identities[nid]
-            g["over_merged"] = m["over_merged"]
             g["identity_confidence"] = m["confidence"]
             offering = set(m["colleges_offering"])
         else:

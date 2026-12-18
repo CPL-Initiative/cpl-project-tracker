@@ -93,5 +93,6 @@ reference layers are one system with two doors.
 - Never auto-apply: chips fill inputs; the curator's click saves (the standing
   worklist pattern).
 - The M-ID tier stays gated until the layer is declared stable (Rule 5c).
-- Never emit a suggestion from an `over_merged`-flagged identity.
+- Subject spread never withholds a suggestion (Sam, 2026-12-18): could-adopt is every college teaching a
+  course in the M-ID; subject spread is a plain number for information, and TOP/CIP never gate.
 - Artifact policy: code-only PRs; the cron publishes regenerated JSON.

@@ -131,7 +131,7 @@ def tables_for(students):
         "top_exhibits": [dict(title="AP Biology", credit_recs=30, courses=2, colleges=2, cpl_type="Standardized Assessment", discipline="Biology")],
         "articulations_by_course": [dict(title="Statistics", course_id="MATH 110", id_system="cid", discipline="Mathematics",
                                          colleges_earned=2, credit_rec="4 hours", credential="AP Statistics",
-                                         credential_count=1, leverage=5, over_merged=False)],
+                                         credential_count=1, leverage=5)],
     }
     if students:
         t["students"] = students
