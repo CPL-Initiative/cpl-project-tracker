@@ -25,7 +25,7 @@
    "paragraph": 20
   },
   "status_not_200": 0,
-  "outcomes": 1195
+  "outcomes": 1184
  },
  "rows": [
   {
@@ -1451,18 +1451,7 @@
    "outcomes": [
     "GSLO: Demonstrate improvement or maintenance in strength, endurance, and flexibility.",
     "Employ basic safety techniques in the weight room.",
-    "Develop fundamental skills of weight training including proper breathing, proper stretching, range of motion, treadmill usage, Sci-Fit stationary cycle usage.",
-    "Course Lab/Activity Content",
-    "The lab content and the course content is the same. Yes",
-    "Assignments",
-    "Required Reading Assignment",
-    "Training Heart Rate Calculation Worksheet",
-    "Required Writing or Performance Assignment",
-    "Individualized Exercise Program-Students will create, modify and perform exercises listed in their IEP",
-    "Required Out of Class Assignment",
-    "Exercise submission to an individualized exercise plan. Students will perform and share exercises that they chose to partake in when the class session is on a break.",
-    "Methods of Instruction",
-    "Laboratory/Studio/Activity"
+    "Develop fundamental skills of weight training including proper breathing, proper stretching, range of motion, treadmill usage, Sci-Fit stationary cycle usage."
    ],
    "maps_to": [
     [
@@ -1487,7 +1476,7 @@
     []
    ],
    "parsed_from": "text",
-   "fingerprint": "e03ff652e8a10fcf53c037e5363d472a",
+   "fingerprint": "db21e0f9a915b708192cdbb7100540b5",
    "objectives": [
     "Perform individualized specific weight training/aerobic exercises to the level determined by assessment.",
     "Improve cardiovascular circulation and organic function through use of equipment designed for cardiovascular exercise.",
@@ -20809,5 +20798,8 @@
    "objectives_lead": null,
    "objectives_fingerprint": "cfcf67cff955903961983e013aaf1e17"
   }
+ ],
+ "notes": [
+  "S837: APE 0160's outcomes cut at Course Lab/Activity Content by host_outcomes_end (the rule fixed in claude/vvc-lab-content-end), applied to the filed row; 1 row changed."
  ]
 }
