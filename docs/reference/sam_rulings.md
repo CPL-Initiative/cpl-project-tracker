@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -37,6 +37,26 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 | Date | Sam's words | Where | Governs | `cpl_memory` | Replaced by |
 |---|---|---|---|---|---|
+| 2026-12-17 | "ok, let's go with this, i'm worn out:)" | Grok Bot chat with COBIx, 4:59 PM PT, after the v8 mockup and the 13-item spec | Accepts the My CPL Stories v8 mockup and its 13-item UI spec as the design to build: [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a); draft [#5045](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5045) |  |  |
+| 2026-12-17 | "SC: i couldn't find a way to open any of these views directly from the story manager so had to click out and go the the public library to see them" | Grok Bot chat with COBIx, 4:57 PM PT, on the v8 mockup | Each of the four preview tabs in the Story Manager gets a direct link that opens its live view in a new tab (spec item 13): [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a) |  |  |
+| 2026-12-17 | "the fact sheet has the closest to the whole width. maybe make the hero box shorter" | Grok Bot chat with COBIx, 4:45 PM PT, on the v7 mockup, after his note that the uploaded photo still cut off John's right side | The Hero header and Story slide show are made shorter so the photo box is wider than tall, closer to the Fact Sheet: [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a) |  |  |
+| 2026-12-17 | "Should clicking the student's name in the Hero header open a full-story popup?, Yes, open a full-story popup on click" | Decision card, Grok Bot chat with COBIx, 4:40 PM PT, after he asked "does the underlined name in the mock open up a popup with the full story? looks like it should" (4:39 PM PT) | Clicking the underlined student name in the Hero header opens a popup with the full story: [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a) |  |  |
+| 2026-12-17 | "all of them should have the units before the program name--not a chip, just the text, "19 units in Wastewater..."" | Grok Bot chat with COBIx, 4:37 PM PT, on the v6 mockup | All four story surfaces show the units as plain text before the program name, with no chip: [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a) |  |  |
+| 2026-12-17 | "1. MAP webisite was correct be before at the narrow aspect ratio 2. for the hero header have the mini story, quote and logo hub the circle edge--not too close--same distance as the distance between the N in Jon and the acutaal pic" | Grok Bot chat with COBIx, 4:35 PM PT, reviewing the v6 mockup | The MAP website card keeps its earlier narrow aspect ratio; in the Hero header the mini story, quote and logo hug the curved photo edge at an even gap: [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a) |  |  |
+| 2026-12-17 | "make sure i can align johns pic so he isn't cut off in the editor" | Grok Bot chat with COBIx, 4:19 PM PT, on the v4 mockup | The Story Manager editor lets Sam align a story photo so the person is not cut off in any view: [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a) |  |  |
+| 2026-12-17 | "the college logos aren't showing on the hero stories" | In session, S835 (time not stated) | Ten published stories whose logo was switched off had it switched back on, [#5038](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5038): [my-cpl-stories](lanes/my-cpl-stories.md) |  |  |
+| 2026-12-17 | "use just card 2 for all instances by only showing the date done when there is one. on card 1 the step 1 is not correct--they don't choose one of the options, they just attest that they meet the commitment." | In session, S835 (time not stated) | Noncredit Priority 2's "Why are my qualified funds $0?" panel uses one wording: step 1 attests the college meets the commitment, and "(done <date>)" shows only when there is an attestation; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [cpl_funding_lessons_archive_5](../cpl_funding_lessons_archive_5.md), *Moved from the lane (S835)*; `r-funding-nc-p2-zero-panel-one-wording-sam-2026-12-17` | r-funding-nc-p2-zero-panel-one-wording-sam-2026-12-17 |  |
+| 2026-12-17 | "let's clean that up. should say every 24 hrs except for the nc attestation which is immediate" | Grok Bot chat with COBIx, 1:55 PM PT, answering COBIx's offer to align "every 24 hours" with "once a day" on [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030) | The funding page's top note, credit panels and FAQ say the page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [implementation-funding](lanes/implementation-funding.md) |  |  |
+| 2026-12-17 | "ok, he's been using baked configs all day so let's keep an eye on those" | Grok Bot chat with COBIx, 1:53 PM PT | COBIx watches Sky's PRs for baked or hardcoded configs and flags any that do not read live data |  |  |
+| 2026-12-17 | "yes, I told him to do it same day since no reason to wait" | Grok Bot chat with COBIx, 1:52 PM PT, on Sky's change to show noncredit Priority 2 dollars the same day an attestation is filed | Noncredit Priority 2 counts on the day the college attests: the page adds the funds as soon as an attestation is on file, without waiting for the overnight update; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [implementation-funding](lanes/implementation-funding.md) |  |  |
+| 2026-12-17 | "How do you want to handle the red main tests on WELD M10NO?, Fix live row + open fixes-main PR now (Recommended)" | Decision card "Unstick main (WELD M10NO)", Grok Bot chat with COBIx, 11:10 AM PT | COBIx updates the live WELD M10NO merge_into row to CNST M1181 and opens a fixes-main PR so main turns green without waiting for SkyDowitcher: [#5033](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5033) |  |  |
+| 2026-12-17 | "don't ship until i run this by malone"; "I want to be very careful about changes to this page because the colleges are actively using it daily." | In session, S833 (time not stated); recorded in the [session 834 handoff](../session_834_handoff.md) | The Dec 17 funding page changes wait for Malone's review; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030) stayed a draft until then: [implementation-funding](lanes/implementation-funding.md); `r-funding-page-hold-for-malone-sam-2026-12-17` | r-funding-page-hold-for-malone-sam-2026-12-17 |  |
+| 2026-12-17 | "the 'How to meet it' link should be 'Explanation of NC Priority 2'" | In session, S833 (time not stated); recorded in the [session 834 handoff](../session_834_handoff.md) | The noncredit Priority 2 row's link reads "Explanation of NC Priority 2"; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [implementation-funding](lanes/implementation-funding.md); `r-funding-nc-p2-link-explanation-sam-2026-12-17` | r-funding-nc-p2-link-explanation-sam-2026-12-17 |  |
+| 2026-12-17 | "should not just focus on JST recs but all crs. MAP student intake shows a list of the most common crs that students at the college hold. these are the ones they should consider articulating." Then: revise it to "consider articulating" rather than "articulate". | In session, S833 (time not stated), on step 3 of the $0 explainer; recorded in `kb/receipts/cpl_memory/2026-12-17_s833.json` | Step 3 of the $0 explainer covers the CRs students hold most often from all sources, as MAP Student Intake lists them, worded "consider articulating"; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030); `r-funding-why-zero-third-step-all-crs-sam-2026-12-17` | r-funding-why-zero-third-step-all-crs-sam-2026-12-17 |  |
+| 2026-12-17 | "the first recommendation should be to take Action on all articulated opportunities on all student records in MAP" | In session, S833 (time not stated); recorded in the [session 834 handoff](../session_834_handoff.md) | The $0 explainer's first step is to act on each CR marked Needs Action on students' records in MAP; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030); `r-funding-why-zero-first-step-needs-action-sam-2026-12-17` | r-funding-why-zero-first-step-needs-action-sam-2026-12-17 |  |
+| 2026-12-17 | "only show on colleges with $0 quald funds" | In session, S833 (time not stated); recorded in the [session 834 handoff](../session_834_handoff.md) | "Why are my qualified funds $0?" shows only for an institution whose Funds Qualified So Far reads $0 (17 of 118 at the Dec 17 audit); [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [implementation-funding](lanes/implementation-funding.md); `r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17` | r-funding-why-zero-only-at-zero-qualified-sam-2026-12-17 |  |
+| 2026-12-17 | "take off the link that opens the bottom bar on the College Name and make the college name the same regular black font"; "i still want the link to the landing page in the details row to work" | In session, S833 (time not stated); recorded in the [session 834 handoff](../session_834_handoff.md) | The college name on the funding page is plain text in the regular font with the row toggle; the details row's CPL landing page link still opens the page in a new tab; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [implementation-funding](lanes/implementation-funding.md); `r-funding-college-name-plain-text-sam-2026-12-17` | r-funding-college-name-plain-text-sam-2026-12-17 |  |
+| 2026-12-17 | "take off the 4 squares on the nc attestation count box" | In session, S833 (time not stated); recorded in the [session 834 handoff](../session_834_handoff.md) | The noncredit course attestation count card loses its four squares; the four-part square elsewhere on the page stands; [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030): [implementation-funding](lanes/implementation-funding.md); `r-funding-nc-attestation-card-no-squares-sam-2026-12-17` | r-funding-nc-attestation-card-no-squares-sam-2026-12-17 |  |
 | 2026-12-16 | "yes to all S" | Grok Bot chat with COBIx, 4:44 PM PT, answering the 16 "Subject titles to check" (S1–S16) on Decisions for Sam, each with its recommended pick first | All 16 subject titles as recommended, including applying the 4 unapplied Dec 3 saves (S4–S6 LATTC DEISLTK/DIESEL/HLTHHOC, S14 Glendale AD ST) and S10 Hancock HUMAN ("Human Services", COUN); local subject codes unchanged: [Decisions for Sam](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/8ebb8344-37b8-4096-819b-c4ca65eb3a90) |  | |
 | 2026-12-16 | "d13 yes" | Grok Bot chat with COBIx, 4:02 PM PT, answering D13 on Decisions for Sam | The nightly stamp marks May-classified exhibit titles at 0.9+ confidence as reviewed (1,073 titles), counted as AI-checked partial credit (0.75), with human override and undo: [Decisions for Sam](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/8ebb8344-37b8-4096-819b-c4ca65eb3a90) |  | |
 | 2026-12-16 | "d12 yes" | Grok Bot chat with COBIx, 4:02 PM PT, answering D12 on Decisions for Sam ("Resume human curation of the 1,853 open CR wordings?"). COBIx then asked whether he meant yes to the recommended No; he did not answer that check | Resume human curation of the 1,853 open CR wordings, as his words read; the recommended pick had been No. Still flagged for a confirm: [Decisions for Sam](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/8ebb8344-37b8-4096-819b-c4ca65eb3a90) |  | |
@@ -313,6 +333,80 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 Each rule below is Sam's by its dated source, which holds no words of his for it. Copy his words into a row above once a
 committed file records them.
+
+- **Dec 17, 2026, rulings given on voice calls** (the chat holds the voice assistant's relay of each ruling, not
+  Sam's own words; newest first):
+  - **2026-12-17, 8:21 AM PT, voice call with COBIx, relayed by the voice assistant:** scope a six-way split of
+    DENT M1042 (Clinical Experience 1), keeping DENT M1042 for the 3 Dental Assistant courses, with each split-off
+    taking the next open M-number in its own field's prefix. Proposed only, nothing written.
+  - **2026-12-17, 8:15 AM PT, voice call with COBIx, relayed by the voice assistant:** Blueprint Reading is rekeyed
+    from WELD M1073 to CNST M1181, following his principle that an M-ID's prefix matches its primary discipline;
+    primary discipline Construction Technology, cross-listed Welding, Machine Tool Technology, Manufacturing
+    Technology, Electricity, Plumbing, Drafting; unified title "Blueprint Reading (Metal Trades)":
+    [#5026](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5026).
+  - **2026-12-17, 8:02 AM PT, voice call with COBIx, relayed by the voice assistant:** ARCH M1107 (Materials of
+    Construction) splits three ways, with Architecture as the primary discipline on all three M-IDs for Skyview
+    clustering: ARCH M1107 keeps the 9 Architecture courses (cross-list Construction Technology, Carpentry); CNST
+    M1107, the reused empty stub, takes the 5 Construction Technology courses; CARP M1107 takes American River
+    CARPT 224 (Millwright Apprenticeship): draft
+    [#4893](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4893). Earlier the same morning (7:50 and
+    7:53 AM PT) he had confirmed ARCH M1107 as Architecture, cross-listed Construction Technology, with American
+    River CARPT 224 cross-listed Carpentry.
+  - **2026-12-17, 7:46 and 7:48 AM PT, voice call with COBIx, relayed by the voice assistant:** ANTH M1042 (Forensic
+    Anthropology) is Anthropology, cross-listed Administration of Justice for Ventura College CJ V36; ANTH M1101
+    (Magic, Witchcraft, and Religion) is Anthropology, cross-listed Religious Studies for Crafton Hills College
+    RELIG 110.
+  - **2026-12-17, 7:15 and 7:20 AM PT, voice call with COBIx, relayed by the voice assistant:** SPAN 110 is
+    consolidated under the published group "elementary spanish ii" as "Elementary Spanish II (C-ID SPAN 110)
+    (4–5 units)"; Common CR Reference Batch 4 item #54 is saved as "Aviation Maintenance Procedures (4 units)",
+    subject AVIA.
+  - **2026-12-17, 6:42 AM PT, voice call with COBIx, relayed by the voice assistant:** "Introduction to Criminology"
+    credit recommendations are reclassified to C-ID SOCI 160, "Introduction to Crime (C-ID SOCI 160) (3 units)",
+    and AJ 110 "Introduction to Criminal Justice" stays separate.
+  - **2026-12-17, 6:23 AM PT, voice call with COBIx, relayed by the voice assistant:** a design note for
+    `kb/_build_cr_reference.py`: once a local subject code is confirmed as mapped to one canonical subject,
+    confidence scoring should follow that mapping over phrase matches from unrelated sibling groups.
+  - **2026-12-17, 6:13 to 7:11 AM PT, voice call with COBIx, relayed by the voice assistant:** Sam confirmed the
+    Common CR Reference open-queue items in Batches 1 to 4 as proposed, with the standing title rules applied
+    (Batches 1 and 2 finished by 6:28 AM PT, Batch 3 by 7:07 AM PT, Batch 4 by 7:11 AM PT).
+  - **2026-12-17, 6:06 to 6:08 AM PT, voice call with COBIx, relayed by the voice assistant:** standing Common CR
+    Reference title rules: a C-ID goes in parentheses after the title, as in "Community and the Justice System
+    (C-ID AJ 160)"; an hour-count prefix ("3 hours in") moves into parentheses after the title as semester units,
+    as in "Criminal Court Process (3 units)".
+  - **2026-12-17, 5:53 AM PT, voice call with COBIx, relayed by the voice assistant:** D12 confirmed: resume human
+    curation of the 1,853 open CR wordings, not the recommended No (the 2026-12-16 row "d12 yes" above):
+    [Decisions for Sam](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/8ebb8344-37b8-4096-819b-c4ca65eb3a90).
+  - **2026-12-17, 5:51 and 5:52 AM PT, voice call with COBIx, relayed by the voice assistant:** all 19 credential
+    subject-code items C1–C19 ruled: C1 INSR; C2 EMST (not NRSR); C3 HEIT; C4 MALT; C5 ITIS; C6 AUTO; C7 AUTO/BSOT; C8
+    MDTC; C9 BSOT; C10 MDTC; C11–C13 NSCP; C14 Health; C15 ENBS; C16 and C17 IMNT; C18
+    (Uniforms/Cafina) yes; C19 COMP:
+    [Decisions for Sam](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/8ebb8344-37b8-4096-819b-c4ca65eb3a90).
+  - **2026-12-17, 5:36 to 5:55 AM PT, voice call with COBIx, relayed by the voice assistant:** held exhibit titles
+    E1–E6: E1 "Incident Commander- Cal OES" kept as is; E2 named "Computer Networking Training Portfolio"; E3 named
+    "Materials of Construction Portfolio"; E4 named "OSHA-Based Safety Standards: Construction and Industry
+    Portfolio" (his final ruling, after first keeping it as is and then accepting the recommendation); E5 named
+    "Visual Media Design Skills Portfolio"; E6 "Wildland Fire Basic Training S-130, S-190, L-180, IS-100, IS-700"
+    kept as is:
+    [Decisions for Sam](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/8ebb8344-37b8-4096-819b-c4ca65eb3a90).
+  - **2026-12-17, 2:49 to 4:27 PM PT, voice call with COBIx, relayed by the voice assistant:** My CPL Stories UI
+    decisions: rename "Order" to "Set order of appearance"; a large "Add a story" button next to the metric cards;
+    rename "Add photos from the deck" to "Add stories or photos from a deck" (relayed as his exact wording); remove
+    the redundant details-and-history sidebar view; a college logo shows in the preview wherever it shows live; the
+    hero label reads "hero header", with the curved leading edge restored; the Hero header and slideshow at least
+    2:1, with focal-point centering:
+    [My CPL Stories UI Spec](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/435f1455-daa3-48a6-b9e9-f772b0a75b6a).
+- **Dec 17, 2026, 5:23 PM PT, relayed by the Cobi bot:** Sam asked to dial back COBIx's "Backstop: Sky PRs the push
+  wake missed" routine; it now runs every 3 hours on weekdays, 8 AM to 8 PM PT.
+- **The $0 explainer steps stay general** (Sam, 2026-12-17, in session S833; his words on the choice were not
+  recorded): every college sees the same "If the college has not yet ..." steps rather than steps tailored per
+  college: [implementation-funding](lanes/implementation-funding.md);
+  `d-why-zero-steps-general-wording-sam-2026-12-17`.
+- **Four more funding panel and page changes** (Sam, 2026-12-17, in session S835; the committed record quotes the
+  page copy, not his words): credit Priorities 1 and 2 lead with the AP, IB, CLEP and Credit by Exam upload step;
+  panels introduce Office Hours with "The easiest step:"; applied credit's definition sits in parentheses;
+  [#5030](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5030):
+  [cpl_funding_lessons_archive_5](../cpl_funding_lessons_archive_5.md), *Moved from the lane (S835)*;
+  `r-funding-panels-easiest-step-and-upload-first-sam-2026-12-17`.
 
 - **eLumen guest sign-in, Sky as Sam's delegate** (2026-11-29, 6:10 AM PT; scope text drafted by COBIx and relayed by
   Sam in session S755; `r-elumen-guest-access-as-delegate-sam-2026-11-29`): Sky, and only Sky, may read eLumen

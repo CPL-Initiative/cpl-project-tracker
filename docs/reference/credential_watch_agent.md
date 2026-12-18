@@ -115,6 +115,8 @@ covers what only reading can.
 5. Run `python3 kb/_build_it_ai_credential_catalog.py`,
    `python3 kb/_diff_credential_watch.py --out kb/credential_watch_out/<date>.md` and
    `python3 kb/_build_exhibit_cert_links.py` (the exhibit-to-cert link reads the catalog's ids).
+   When the catalog's row count moved, also run `python3 kb/_build_commons_status.py`: the Commons credentials card's
+   counts are checked against the catalog (`tests/commons_credentials_card.test.js`, C7; #5055 failed `test` without it).
 6. **No change** (the report says so and no skills were added): commit the watch
    file's `_issuers_read` dates and any `_issuers_unread` entries alone, on
    `claude/credential-watch-<date>`, in a PR titled *no change*, and end the run.
