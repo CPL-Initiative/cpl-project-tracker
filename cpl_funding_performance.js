@@ -8,22 +8,22 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 57457,
-  "pa": 49664,
+  "pe": 57469,
+  "pa": 49675,
   "ppa": 126,
   "p2": 5431,
-  "p3": 20918,
+  "p3": 20921,
   "pp": 6,
   "ppe": 138,
   "pac": 9241,
-  "ptc": 8480,
-  "pe_u": 1775609.25,
-  "pa_u": 282526.2,
+  "ptc": 8483,
+  "pe_u": 1776110.25,
+  "pa_u": 282617.2,
   "ppa_u": 805.0,
   "ppe_u": 7614.0,
   "pac_u": 71435.2,
-  "ptc_u": 64608.45,
-  "p3_u": 118961.15,
+  "ptc_u": 64617.45,
+  "p3_u": 118970.15,
   "pp_u": 72.5,
   "nc_exh": 547,
   "nc_course": 0,
@@ -636,8 +636,8 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Cuyamaca": {
-   "pe": 156,
-   "pe_u": 10542.0,
+   "pe": 157,
+   "pe_u": 10566.0,
    "pa": 0,
    "pa_u": 0.0,
    "ppa": 0,
@@ -1997,10 +1997,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Riverside": {
-   "pe": 1159,
-   "pe_u": 50661.0,
-   "pa": 1128,
-   "pa_u": 5818.0,
+   "pe": 1162,
+   "pe_u": 50770.0,
+   "pa": 1131,
+   "pa_u": 5845.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 23,
@@ -2286,16 +2286,16 @@ window.CPL_FUNDING_PERF = {
    "ppa": 12,
    "ppa_u": 47.0,
    "p2": 11,
-   "p3": 47,
-   "p3_u": 460.2,
+   "p3": 50,
+   "p3_u": 469.2,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": 12,
    "ppe_u": 94.0,
    "pac": 96,
    "pac_u": 626.2,
-   "ptc": 47,
-   "ptc_u": 460.2,
+   "ptc": 50,
+   "ptc_u": 469.2,
    "nc_exh": 29,
    "nc_course": 0,
    "nc_cdcp": 216,
@@ -2327,10 +2327,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Santa Monica": {
-   "pe": 503,
-   "pe_u": 22286.0,
-   "pa": 503,
-   "pa_u": 4032.0,
+   "pe": 511,
+   "pe_u": 22654.0,
+   "pa": 511,
+   "pa_u": 4096.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 32.0,
@@ -3251,7 +3251,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Cuyamaca": {
    "Military": {
-    "pe": 156,
+    "pe": 157,
     "pa": 0,
     "p3": 0
    }
@@ -4186,8 +4186,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1135,
-    "pa": 1104,
+    "pe": 1138,
+    "pa": 1107,
     "p3": 971
    }
   },
@@ -4440,7 +4440,7 @@ window.CPL_FUNDING_PERF = {
    "Credit By Exam": {
     "pe": 147,
     "pa": 147,
-    "p3": 30
+    "p3": 33
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -4521,8 +4521,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 498,
-    "pa": 498,
+    "pe": 506,
+    "pa": 506,
     "p3": 0
    }
   },
@@ -4742,7 +4742,7 @@ window.CPL_FUNDING_PERF = {
   "Credit By Exam": {
    "pe": 14042,
    "pa": 13689,
-   "p3": 13185
+   "p3": 13188
   },
   "Credit By Exam | Industry Certification": {
    "pe": 52,
@@ -4878,8 +4878,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33903,
-   "pa": 30127,
+   "pe": 33915,
+   "pa": 30138,
    "p3": 2851
   },
   "Military | Other": {
@@ -4935,14 +4935,14 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1775609.25,
-   "pa_u": 282526.2,
-   "p3_u": 118961.15
+   "pe_u": 1776110.25,
+   "pa_u": 282617.2,
+   "p3_u": 118970.15
   },
   "map": {
-   "pe_u": 1783223.25,
-   "pa_u": 283331.2,
-   "p3_u": 119033.65
+   "pe_u": 1783724.25,
+   "pa_u": 283422.2,
+   "p3_u": 119042.65
   },
   "ratio": {
    "pe_u": 1.0043,
@@ -5062,8 +5062,8 @@ window.CPL_FUNDING_PERF = {
   "Taft": false,
   "Imperial": false,
   "Marin": false,
-  "Folsom Lake": false,
   "Cosumnes River": false,
+  "Folsom Lake": false,
   "Palomar": false,
   "Lake Tahoe": false
  },
@@ -5133,8 +5133,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Riverside": {
    "vets": 1508,
-   "jst": 1138,
-   "pct": 0.7546
+   "jst": 1141,
+   "pct": 0.7566
   },
   "Long Beach": {
    "vets": 880,
@@ -5153,8 +5153,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Santa Monica": {
    "vets": 631,
-   "jst": 514,
-   "pct": 0.8146
+   "jst": 522,
+   "pct": 0.8273
   },
   "Coastline": {
    "vets": 188,
@@ -5578,8 +5578,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Cuyamaca": {
    "vets": 144,
-   "jst": 158,
-   "pct": 1.0972
+   "jst": 159,
+   "pct": 1.1042
   },
   "Ohlone": {
    "vets": 56,
@@ -5625,13 +5625,13 @@ window.CPL_FUNDING_PERF = {
    "jst": null,
    "jst_suppressed": true
   },
-  "Folsom Lake": {
-   "vets": 80,
+  "Cosumnes River": {
+   "vets": 138,
    "jst": 0,
    "pct": 0.0
   },
-  "Cosumnes River": {
-   "vets": 138,
+  "Folsom Lake": {
+   "vets": 80,
    "jst": 0,
    "pct": 0.0
   },

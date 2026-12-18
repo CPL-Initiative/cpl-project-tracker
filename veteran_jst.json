@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-18T06:19:10.227178+00:00",
+  "scraped_at": "2026-12-18T17:17:11.068514+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34823,
+    "jst": 34835,
     "star_colleges": 86
   },
   "computed_star_colleges": 86,
@@ -72,7 +72,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 1138,
+      "jst": 1141,
       "star": true
     },
     "Long Beach City College": {
@@ -92,7 +92,7 @@
     },
     "Santa Monica College": {
       "vets": 631,
-      "jst": 514,
+      "jst": 522,
       "star": true
     },
     "Coastline Community College": {
@@ -517,7 +517,7 @@
     },
     "Cuyamaca College": {
       "vets": 144,
-      "jst": 158,
+      "jst": 159,
       "star": true
     },
     "Ohlone College": {
@@ -565,23 +565,23 @@
       "jst": 1,
       "star": false
     },
-    "Folsom Lake College": {
-      "vets": 80,
-      "jst": 0,
-      "star": false
-    },
     "Cosumnes River College": {
       "vets": 138,
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Folsom Lake College": {
+      "vets": 80,
       "jst": 0,
       "star": false
     },
     "California State University Los Angeles": {
       "vets": 0,
+      "jst": 0,
+      "star": false
+    },
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },

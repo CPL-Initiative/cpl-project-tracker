@@ -19,7 +19,7 @@
    "whole": 6
   },
   "colleges": 101,
-  "statewide": 1378,
+  "statewide": 1381,
   "courses": 9,
   "unreadable": 0
  },
@@ -8935,6 +8935,13 @@
    "at": "2026-11-24T12:46:43."
   },
   {
+   "key": "_SUBJ_DISC::ART",
+   "code": "ART",
+   "discipline": "Art",
+   "who": "subjects-s836n@bot",
+   "at": "2026-12-18T13:25:40."
+  },
+  {
    "key": "_SUBJ_DISC::ARTART",
    "code": "ARTART",
    "discipline": "Art",
@@ -10242,6 +10249,13 @@
    "discipline": "Chicano Studies",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:40."
+  },
+  {
+   "key": "_SUBJ_DISC::CHICANO",
+   "code": "CHICANO",
+   "discipline": "Ethnic Studies",
+   "who": "subjects-s836n@bot",
+   "at": "2026-12-18T13:25:40."
   },
   {
    "key": "_SUBJ_DISC::CHIL",
@@ -14155,6 +14169,13 @@
    "discipline": "Kinesiology",
    "who": "a reviewer",
    "at": "2026-11-24T12:46:42."
+  },
+  {
+   "key": "_SUBJ_DISC::KIN",
+   "code": "KIN",
+   "discipline": "Kinesiology",
+   "who": "subjects-s836n@bot",
+   "at": "2026-12-18T13:25:40."
   },
   {
    "key": "_SUBJ_DISC::KINA",
