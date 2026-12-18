@@ -208,3 +208,7 @@ box below the lens shows the crop only: a drag there no longer sets a position p
 cards and stacked them; the gallery is `.cst-gallery`/`.cst-gcard` now (check C1).
 **NEXT, after #5045 merges, as its own PR (COBIx, 2026-12-18):** Points F and G, an Organization selector and an
 extensible Audience multi-select with per-audience views.
+**LIVE (S838, 2026-12-18): Refresh now works.** Every press from Dec 15 to 18 had answered 503: the function held no
+working GitHub key. #5078 (merged on COBIx's No blockers) falls back to `LIBRARY_DISPATCH_TOKEN`; deployed on Sam's go
+(`cpl-chat-deploy` run 50319356294, function version 2). Sam pressed it at 14:54Z: the function answered 200 and
+started `stories-sync.yml` run 50320352350 (`workflow_dispatch`). The save-triggered sync uses the same function.
