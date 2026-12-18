@@ -805,6 +805,14 @@ LINK_LIST_HOSTS = {
                                   "outline": re.compile(r"^/articulation/courseoutlines/[^/]+/[^/]+\.pdf$", re.I)},
     "catalog.sierracollege.edu": {"folder": "sierra", "subject": None,
                                   "outline": re.compile(r"^/course-outlines/[a-z]+-[0-9a-z]+/?$", re.I)},
+    # Napa Valley College (S836n, Sam's Connect rulings of 2026-12-16, item 2; college page read 50241451455): the
+    # committee's one page links every outline PDF at courses/<subj>/<file>.pdf, each link's text naming its course
+    # ("ACCT 120 Introduction to Accounting"). A lettered course prints its letter after a space ("DANS 128 A Salsa
+    # and Latin Social Dance I", "DANS 128 B ...", file DANS-128A_...pdf), so the letter is taken only where the file
+    # name carries it too (letter_from_file); without it DANS 128 B and C fold under DANS 128 as "also", never read.
+    "www.napavalley.edu": {"folder": "napa_valley", "subject": None, "letter_from_file": True,
+                           "outline": re.compile(r"^/programs-and-academics/academic-affairs/academic-senate/committees/"
+                                                 r"course-outlines-of-record/courses/[^/]+/[^/]+\.pdf$", re.I)},
 }
 LINK_LIST_MAX_PAGES = 120
 REFUSED = (401, 403, 429)
@@ -824,6 +832,24 @@ def link_code(text: str) -> str | None:
     """The course a link's text names: norm_code once a no-break space is a space and a subject's dots are gone."""
     t = re.sub(r"[\u00a0\u202f\u2007]", " ", text or "")
     return norm_code(LINK_SUBJECT_DOTS.sub(lambda m: m.group(1).replace(".", ""), t, count=1))
+
+
+# "DANS 128 A Salsa and Latin Social Dance I": a subject, a number, then one capital letter standing alone.
+SPACED_LETTER = re.compile(r"^\s*([A-Za-z]{2,8})[ -](\d{1,4})\s+([A-Z])\s+\S")
+
+
+def lettered_link_code(text: str, href: str) -> str | None:
+    """link_code, with a letter the text prints after a space joined to the number when the file name prints the same
+    subject, number and letter together (DANS-128A_..., "KINE 151C COR FA20.pdf"). A title that starts with the word
+    "A" ("HIST 120 A History of ...", file HIST-120_...) keeps the bare code: the file name carries no letter."""
+    t = re.sub(r"[\u00a0\u202f\u2007]", " ", text or "")
+    m = SPACED_LETTER.match(t)
+    if m:
+        name = urllib.parse.unquote(urllib.parse.urlparse(href or "").path.rsplit("/", 1)[-1])
+        joined = re.compile(r"^%s[-_ ]?%s%s(?![A-Za-z0-9])" % (re.escape(m.group(1)), m.group(2), m.group(3)), re.I)
+        if joined.match(name):
+            return norm_code("%s %s%s" % (m.group(1), m.group(2), m.group(3)))
+    return link_code(text)
 
 
 def index_key(code: str, index: dict, url: str | None) -> str:
@@ -869,7 +895,7 @@ def link_list_index(pages: list[dict], base: str) -> tuple[dict, list[dict]]:
     no_code = []
     for page in pages:
         for ln in link_list_links(page.get("links") or [], page.get("url") or base, spec["outline"]):
-            code = link_code(ln["text"])
+            code = lettered_link_code(ln["text"], ln["href"]) if spec.get("letter_from_file") else link_code(ln["text"])
             if not code:
                 no_code.append({"text": ln["text"], "href": ln["href"], "page": page.get("url")})
                 continue
