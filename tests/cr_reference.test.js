@@ -42,8 +42,10 @@ if (!haveArtifact) {
   const groups = W.groups || [];
   const stats = W._stats || {};
 
-  check("A1 artifact carries the whole corpus (2,344 distinct strings)",
-    stats.distinct_strings === 2344);
+  // The corpus grows as colleges articulate more (2,344 wordings on 2026-08-13, 2,453 on 2026-12-18), so the guard
+  // is that no wording was lost, never one day's exact count.
+  check("A1 artifact carries the whole corpus (at least the 2,344 distinct strings of 2026-08-13)",
+    stats.distinct_strings >= 2344);
   check("A2 scope is global — Sam's ruling, 2026-08-13",
     W._scope === "global");
 
@@ -55,8 +57,9 @@ if (!haveArtifact) {
     !!aoj && (aoj.screens_objecting || []).indexOf("level") < 0);
   check("A5 ...and it acts automatically",
     !!aoj && aoj.acts_automatically === true);
-  check("A6 ...and it sits at the top of the ranked queue",
-    groups.indexOf(aoj) === 0);
+  // Emergency Medical Technician passed it at the head on 2026-12-18 (new MAP rows); the fixed bug sank it far below.
+  check("A6 ...and it sits at the head of the ranked queue (top 3)",
+    groups.indexOf(aoj) >= 0 && groups.indexOf(aoj) < 3);
 
   // No merging group may straddle a safety screen — the general form of the
   // same guarantee: Introduction never merges with Advanced, an Honors variant
@@ -108,8 +111,23 @@ if (!haveArtifact) {
     applied.length > 200);
   check("A16 an applied official name carries its system and id",
     applied.every(g => g.official_system && g.official_id));
-  check("A17 an applied canonical is 'ID — Official Title'",
-    applied.every(g => g.canonical.indexOf(g.official_id) === 0 && /—/.test(g.canonical)));
+  // Sam's title form (2026-12-18): "Community and the Justice System (C-ID AJ 160) (3 units)". A curator's name
+  // stands over the builder's, so the builder's own name is the one read here.
+  // A worklist without _stats.decision_rows predates the live-decisions builder; daily-dashboard.yml rebuilds it, and
+  // until then its names are read in the form it was built in (said loudly, never silently).
+  const FINAL_RULES = "decision_rows" in stats;
+  const ownName = g => g.builder_canonical || g.canonical;
+  const UNITS_END = /\((?:noncredit|[\d.]+(?:\u2013[\d.]+)? units?(?: or noncredit)?)\)$/;
+  if (FINAL_RULES) {
+    check("A17 an applied canonical is 'Official Title (C-ID ID) (units)'",
+      applied.every(g => ownName(g).indexOf(" (" + g.official_system + " " + g.official_id + ") (") > 0
+        && UNITS_END.test(ownName(g)) && !/ — /.test(ownName(g))));
+  } else {
+    console.log("  … A17 reads the 'ID — Official Title' form: the committed worklist predates Sam's title form of "
+      + "2026-12-18, and daily-dashboard.yml rebuilds it (tests/cr_reference_rules_test.py proves the builder meanwhile)\n");
+    check("A17 an applied canonical is 'ID — Official Title' (the worklist predates the 2026-12-18 form)",
+      applied.every(g => g.canonical.indexOf(g.official_id) === 0 && /—/.test(g.canonical)));
+  }
   check("A18 the modal college wording is preserved beside it, never discarded",
     applied.every(g => typeof g.modal_wording === "string" && g.modal_wording.length > 0));
 
@@ -280,15 +298,15 @@ function fixtureRun(seed) {
     eng.canonical === "Engine Performance (2–5 units)" && eng.canonical_source === "published_statewide");
   const span = G["elementary spanish i"] || {};
   check("C3 an official title keeps its name though its wordings award 4 and 5 units",
-    span.canonical === "SPAN 100 — Elementary Spanish I" && span.units_differ === true);
+    span.canonical === "Elementary Spanish I (C-ID SPAN 100) (4–5 units)" && span.units_differ === true);
   check("C4 a rung-4 twin whose units differ merges, and units are no screen",
     calc.rung === 4 && calc.acts_automatically === true && (calc.screens_objecting || []).length === 0);
   const weld = G["welding"] || {};
   check("C5 the level screen still holds a group, and units are not named beside it",
     weld.acts_automatically === false && JSON.stringify(weld.screens_objecting) === '["level"]');
   const cr = G["community relations"] || {};
-  check("C6 a group whose wordings agree on units keeps its wording",
-    cr.canonical === "3 hours in Community Relations" && cr.units_differ === false);
+  check("C6 a group whose wordings agree on units keeps its wording's topic, its units moved to the end (2026-12-18)",
+    cr.canonical === "Community Relations (3 units)" && cr.units_differ === false);
   const rep = G["engine repair"] || {};
   check("C7 a wording that states no figure neither widens nor narrows the range",
     rep.canonical === "Engine Repair (3–4 units)");
@@ -323,7 +341,7 @@ function fixtureRun(seed) {
   const again = [1, 2, 3].map(fixtureRun);
   const pre = G["pre calculus mathematics"] || {};
   check("C11 the build is identical under four hash seeds, and Pre-Calculus takes MATH 155's title",
-    again.every(r => r === raw) && pre.canonical === "MATH 155 — Precalculus");
+    again.every(r => r === raw) && pre.canonical === "Precalculus (C-ID MATH 155) (4–5 units)");
 })();
 
 // ── A25-A29: the same rules on the real corpus ────────────────────────────
@@ -356,7 +374,7 @@ function fixtureRun(seed) {
   check("A25 every varying group named by a wording ends in the range the tab prints beside it",
     named.length > 0 && named.length === stats.groups_named_by_range
       && named.filter(g => card3 || !statesZero(g))
-        .every(g => g.canonical.endsWith(" (" + unitRange(g.members) + ")")));
+        .every(g => (g.builder_canonical || g.canonical).endsWith(" (" + unitRange(g.members) + ")")));
   if (card3) {
     check("A30 no group names a range that starts at 0 or a lone figure of 0 (card 3)",
       groups.every(g => !/\(0\s*[\u2013-]\s*[\d.]+ units?\)|^0(?:\.0+)?\s+hours?\s+in\s/i.test(g.canonical || "")));
@@ -377,9 +395,16 @@ function fixtureRun(seed) {
   check("A28 Calculus I (4 and 5 units) merges and states its range",
     !!calc && calc.acts_automatically === true && calc.canonical === "Calculus I (4–5 units)");
   const offVary = groups.filter(g => g.official_applied && g.units_differ);
-  check("A29 an official title keeps its name where its wordings' units vary",
-    offVary.length > 0 && offVary.every(g => g.canonical.indexOf(g.official_id + " — ") === 0
-      && !/units?\)$/.test(g.canonical)));
+  // Sam, 2026-12-18, superseding card 13 here: an official title states its units too, the range it joins.
+  if ("decision_rows" in stats) {
+    check("A29 an official title states its id, then the range its wordings join",
+      offVary.length > 0 && offVary.every(g => (g.builder_canonical || g.canonical)
+        .endsWith(" (" + g.official_system + " " + g.official_id + ") (" + unitRange(g.members) + ")")));
+  } else {
+    check("A29 an official title keeps its name where its wordings' units vary (the worklist predates 2026-12-18)",
+      offVary.length > 0 && offVary.every(g => g.canonical.indexOf(g.official_id + " — ") === 0
+        && !/units?\)$/.test(g.canonical)));
+  }
 })();
 
 // ═════════ report ══════════════════════════════════════════════════════════

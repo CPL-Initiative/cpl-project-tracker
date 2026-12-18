@@ -233,26 +233,29 @@ STEP
 
 # ── Step 4a0b: Common CR Reference worklist ────────────────────
 # Regenerates kb/cr_reference_worklist.json — the ranked curation queue
-# over the ~2,344 distinct credit-recommendation wordings colleges typed.
+# over the distinct credit-recommendation wordings colleges typed.
 #
-# The chain is three PURE LOCAL transforms over committed inputs
+# The first two builders are PURE LOCAL transforms over committed inputs
 # (kb/coci_articulations.json, credential_reference_data.js,
-# statewide_data.js) — no Supabase, no secrets, no network. The first two
-# payloads are gitignored intermediates that credential-catalog-sync.yml
-# also builds for its own Supabase push; rebuilding them here costs
-# seconds and removes a cross-workflow ordering dependency.
+# statewide_data.js). Their payloads are gitignored intermediates that
+# credential-catalog-sync.yml also builds for its own Supabase push;
+# rebuilding them here costs seconds and removes a cross-workflow ordering
+# dependency.
 #
-# ⚠️ The worklist is a PROPOSAL surface. Curator decisions live in the
-# gated Supabase table cr_reference_decisions and are keyed on group_key,
-# so regenerating this file can never overwrite a judgement — the same
-# separation governance_owners uses.
+# The third READS the curators' decisions live from cr_reference_decisions
+# (Sam, 2026-12-18: the queue is cleared, and the worklist names each group,
+# its title form and its primary and secondary subjects from them). It only
+# reads (a Range-paginated SELECT); every write to that table stays the tab's.
+# A failed or empty read writes nothing: yesterday's worklist stays and the
+# run shows an error annotation, never a worklist that lost the decisions.
 #
-# `|| true` for the same reason as 4a0: a curation nice-to-have must never
-# be what breaks the daily dashboard.
-step "Rebuild Common CR Reference worklist" <<'STEP'
+# Non-fatal for the same reason as 4a0: a curation nice-to-have must never be
+# what breaks the daily dashboard.
+step "Rebuild Common CR Reference worklist" SUPABASE_SERVICE_KEY <<'STEP'
 python kb/_build_peer_articulations.py \
   && python kb/_build_credential_recs.py \
-  && python kb/_build_cr_reference.py || true
+  && python kb/_build_cr_reference.py \
+  || echo "::error title=Common CR Reference::the worklist was not rebuilt; yesterday's kb/cr_reference_worklist.json stays (non-fatal)"
 STEP
 
 # ── Step 4a1: CPL Pathways — Common Course Reference enrichment ─

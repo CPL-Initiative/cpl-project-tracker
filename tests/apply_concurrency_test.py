@@ -214,6 +214,7 @@ SECRETS_BY_STEP = {
     "Fetch the MAP dashboard feed": ["SUPABASE_SERVICE_KEY"],   # 2026-12-06, dash source fix 1: map_dashboard_feed_daily
     "Sync curation overlay from Supabase": ["SUPABASE_SERVICE_KEY"],
     "Run dashboard pipeline": ["SUPABASE_SERVICE_KEY"],
+    "Rebuild Common CR Reference worklist": ["SUPABASE_SERVICE_KEY"],   # S839, 2026-12-18: reads cr_reference_decisions
     "Refresh Sierra's exhibit list": ["SUPABASE_SERVICE_KEY"],   # 2026-11-12, #3185: writes chatbox_exhibits
     "Build funding priority-metric actuals": ["SUPABASE_SERVICE_KEY"],
     "Build the Exhibits List's Outcomes match hints": ["SUPABASE_SERVICE_KEY"],

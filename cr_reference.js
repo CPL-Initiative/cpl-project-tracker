@@ -113,8 +113,11 @@
   }
   // A topic that occurs under several common subjects reads "check" at its confidence with the subjects it reaches,
   // most articulations first; the local subjects never change.
-  function commonSubjectWords(rs) {
+  // A curator's confirmed row can name secondary (cross-listed) subjects beside the primary (Sam, 2026-12-18): one CR
+  // under WELD that CNST and MACH also teach reads "WELD (secondary: CNST, MACH)".
+  function commonSubjectWords(rs, secondary) {
     if (!rs) return "";
+    if (rs.subject && secondary && secondary.length) return rs.subject + " (secondary: " + secondary.join(", ") + ")";
     if (rs.flag === "check") {
       var c = (rs.candidates || []).map(function (x) { return x.subject; }).join(", ");
       return "check (" + rs.confidence + ")" + (c ? ": " + c : "");
@@ -424,7 +427,13 @@
     listRowsCache = out;
     return out;
   }
-  function refOf(g) { var d = state.decisions[g.key]; return (d && d.canonical) || g.canonical; }
+  // The live decision names the group. When it is the very text the build read, the build's copy of it in Sam's one
+  // title form (2026-12-18, "Title (C-ID AJ 160) (3 units)") stands; an edit saved since then shows as saved.
+  function refOf(g) {
+    var d = state.decisions[g.key];
+    if (!(d && d.canonical)) return g.canonical;
+    return (g.decision_canonical === d.canonical && g.canonical) || d.canonical;
+  }
   function decisionOf(g) { var d = decidedState(g); return d ? (DECISION_WORDS[d.decision] != null ? DECISION_WORDS[d.decision] : d.decision) : ""; }
   function listCols() {
     return [
@@ -441,7 +450,7 @@
       { h: "Units", w: 5, v: function (r) { return unitRange([r.m]); } },
       // D5 and D6 (Sam, 2026-12-16): the group's recommended units and common subject, as the builder writes them.
       { h: "Recommended units", w: 5, v: function (r) { return r.g.recommended_units || ""; } },
-      { h: "Common subject", w: 7, v: function (r) { return commonSubjectWords(r.g.recommended_subject); } },
+      { h: "Common subject", w: 7, v: function (r) { return commonSubjectWords(r.g.recommended_subject, r.g.secondary_subjects); } },
       { h: "Credentials", w: 6, v: function (r) { return (r.m.credentials || []).join("; "); } },
       { h: "Courses", w: 5, v: function (r) { return (r.m.courses || []).join(", "); } },
       { h: "In group", w: 4, n: true, v: function (r) { return r.g.wordings; } }

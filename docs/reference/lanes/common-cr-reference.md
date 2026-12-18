@@ -1,7 +1,7 @@
 ---
 title: "Common CR Reference — lane state"
 created: 2026-08-28
-updated: 2026-11-18
+updated: 2026-12-18
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -16,6 +16,23 @@ related:
 > When a finding contradicts it, DELETE the superseded text.
 
 ## Status
+
+✅ **DECIDED: the queue is cleared, and the final rules (Sam, 2026-12-18; cpl_memory
+`r-common-cr-reference-final-rules-sam-2026-12-18`).** Sam cleared every group live in `cr_reference_decisions`: 1,931
+`confirmed` rows and 1 `split`. `kb/_build_cr_reference.py` now reads that table live each daily run (Range-paginated
+PostgREST under `SUPABASE_SERVICE_KEY`, in the `Rebuild Common CR Reference worklist` block of `scripts/daily_build.sh`;
+`--decisions SNAPSHOT` for a local run) and stops with an error, writing nothing, when the read fails or comes back
+empty. The rules it applies: (1) one title form, *Community and the Justice System (C-ID AJ 160) (3 units)*: an hour
+lead moves to the end as units 1:1, a C-ID sits in parentheses before the units, a literal `NULL` C-ID is none; this
+supersedes card 13's "an official title keeps its name". (2) The same learning under several local departments is one
+CR with `primary_subject` and `secondary_subjects` from the confirmed row's note (*Sheet Metal Welding I*: WELD, with
+CNST); different learning stays separate CRs (Fire safety apart from Construction OSHA safety); the split
+*Humanities or Social and Behavioral Sciences* carries `split_into` the four HIST exam rows (AP European, AP United
+States, AP World, IB History HL, 3 units each), emitted as references no MAP wording reaches yet. (3) A group whose
+local subject codes the confirmed rows map 100% to one subject takes it at 100 (`source: local_codes_confirmed`) over
+the phrase families, so *Auto Electrical Systems 1* (AUT, AUTO) reads AUTO at 100, not "check" at 65 beside the AVIA
+and INDT *electrical systems* rows. Guards: `tests/cr_reference_rules_test.py`, `tests/cr_units_subjects.test.js`
+(6)-(8). The tab shows the build's formatted name while the live decision still holds the text the build read.
 
 ✅ **DECIDED: the Review sheet accepted as recommended (D9; Sam, 2026-12-16, 4:02 PM PT, in a chat with COBIx: *"d9
 yes"*).** The Common CRs bot's Review sheet (`ace-cr-side-by-side-2026-12-04.xlsx`, from `map_ace_catalog_cr`) holds
