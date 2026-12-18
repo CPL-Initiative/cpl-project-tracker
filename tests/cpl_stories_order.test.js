@@ -6,7 +6,7 @@
 // (tests/stories_sync_test.py guards that half).
 //
 // Guards:
-//   1. ⭐ View as offers Order beside List and Cards, pressed by aria-pressed, and the address is #cpl-stories/order both ways;
+//   1. ⭐ Set order of appearance sits outside View as, which offers List and Cards only (UI spec v8 items 2 and 4), pressed by aria-pressed, and the address is #cpl-stories/order both ways;
 //   2. ⭐ the order opens as it stands: saved places first, then the public page's own order, then the rest by name;
 //      a Hidden story is not listed;
 //   3. ⭐ Move up, Move down and Move to top are words that move one story, the first's Up and Top and the last's Down
@@ -78,8 +78,10 @@ const btn = (m, how, k) => m.doc.getElementById("cst-ord-" + how + "-" + k);
     const m = load("#cpl-stories");
     await m.M.activate(); await settle();
     const ob = m.doc.querySelector('[data-view="order"]');
-    check("1: ⭐ View as offers Order beside List and Cards", !!ob && ob.textContent === "Order" && ob.getAttribute("aria-pressed") === "false" &&
-      !!m.doc.querySelector('[data-view="list"]') && !!m.doc.querySelector('[data-view="cards"]'));
+    const va = m.doc.querySelector('[aria-label="View as"]');
+    check("1: ⭐ Set order of appearance sits outside View as, which offers List and Cards only", !!ob && ob.textContent === "Set order of appearance" &&
+      ob.getAttribute("aria-pressed") === "false" && !!va && !va.contains(ob) && va.querySelectorAll("[data-view]").length === 2 &&
+      !!va.querySelector('[data-view="list"]') && !!va.querySelector('[data-view="cards"]'));
     click(m, '[data-view="order"]'); await settle();
     check("1: pressing it shows the Order view, pressed", !!m.doc.querySelector(".cst-ord") && m.doc.querySelector('[data-view="order"]').getAttribute("aria-pressed") === "true");
     check("1: ⭐ the view reports #cpl-stories/order", m.reporters["cpl-stories"]() === "cpl-stories/order", m.reporters["cpl-stories"]());

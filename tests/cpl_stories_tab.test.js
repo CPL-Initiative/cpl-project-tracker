@@ -295,7 +295,7 @@ function bodyClean(b) {
     sel.value = "Cabrillo College"; sel.dispatchEvent(new m.w.Event("change", { bubbles: true }));
     const shownNames = Array.from(m.doc.querySelectorAll(".cst-t tbody [data-open]")).map((b) => b.textContent);
     check("9: ⭐ it filters the list", shownNames.join() === "Perry", shownNames.join());
-    check("9: the counts on Show follow it", /All \(1\)/.test(m.doc.querySelector('[data-filter="all"]').textContent));
+    check("9: the summary cards' counts follow it (v8 item 4: the cards are the filter)", /^1All$/.test(m.doc.querySelector('[data-filter="all"]').textContent));
     m.w.dispatchEvent(new m.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-stories" } })); await settle();
     check("9: the college lasts the visit only", m.M._state.college === "" && m.doc.getElementById("cst-college").value === "");
   }
