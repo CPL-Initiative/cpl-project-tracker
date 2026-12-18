@@ -186,7 +186,7 @@
     view: "list", filter: "all", sel: null, draft: null, saved: null, isNew: false,
     errs: {}, msg: "", msgErr: false, busy: false, preview: "hero", mail: false, copied: "",
     pending: null, addOpen: false, arriveKey: null, photos: {}, panelW: null, lookNew: "",
-    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false,
+    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false, moreFrame: false,
     logos: {}, deck: null, pvWidth: "desktop", pub: null, pubLoading: false,
     // The Order view (Sam, 2026-12-14): the story keys in the order being set, whether it differs from the saved one,
     // and a save on its way. Null until the view opens; a visit starts it fresh.
@@ -1119,13 +1119,15 @@
       ".cst-thumb.cst-noimg{width:48px;height:auto;min-height:48px;border-radius:8px;padding:4px 2px;box-sizing:border-box;}",
       ".cst-pill{display:inline-block;background:var(--cst-pill-bg);color:var(--cst-pill-fg);border-radius:999px;padding:2px 9px;font-size:.78rem;}",
       ".cst-dim{color:var(--cst-muted);font-size:.85rem;}",
-      ".cst-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none;}",
-      ".cst-card{border:1px solid var(--cst-line);border-radius:12px;overflow:hidden;background:var(--cst-surface);}",
-      ".cst-card[aria-current='true']{background:var(--cst-sel);border-color:var(--cst-accent);}",
-      ".cst-card img,.cst-card .cst-noimg{width:100%;height:170px;object-fit:cover;display:flex;}",
-      ".cst-card .cst-noimg .cst-ini{font-size:2rem;}",
-      ".cst-card .cst-noimg .cst-nowd{font-size:.85rem;}",
-      ".cst-card>div{padding:10px 12px 12px;}",
+      // The Cards gallery has its own class names: under .cst-cards and .cst-card its grid rule overrode the header's
+      // summary cards and stacked them (COBIx, 2026-12-18, on PR 5045).
+      ".cst-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none;}",
+      ".cst-gcard{border:1px solid var(--cst-line);border-radius:12px;overflow:hidden;background:var(--cst-surface);}",
+      ".cst-gcard[aria-current='true']{background:var(--cst-sel);border-color:var(--cst-accent);}",
+      ".cst-gcard img,.cst-gcard .cst-noimg{width:100%;height:170px;object-fit:cover;display:flex;}",
+      ".cst-gcard .cst-noimg .cst-ini{font-size:2rem;}",
+      ".cst-gcard .cst-noimg .cst-nowd{font-size:.85rem;}",
+      ".cst-gcard>div{padding:10px 12px 12px;}",
       ".cst-main{transition:margin-right .15s ease;}",
       "@media (min-width:900px){#" + ROOT_ID + ".cst-beside .cst-main{margin-right:var(--cst-panel-w,480px);}}",
       ".cst-panel{position:fixed;right:0;bottom:0;z-index:1000;display:flex;width:min(480px,calc(100vw - 24px));background:var(--cst-surface);border-left:1px solid var(--cst-line);color:var(--cst-ink);}",
@@ -1151,7 +1153,7 @@
       ".cst-rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}",
       ".cst-rate button{min-width:36px;min-height:36px;font-size:.92rem;border:1px solid var(--cst-field);border-radius:6px;background:var(--cst-surface);color:var(--cst-strong);cursor:pointer;}",
       ".cst-rate button[aria-pressed='true']{background:var(--cst-link);border-color:var(--cst-link);color:var(--cst-surface);font-weight:700;}",
-      ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--cst-ph-bg);cursor:grab;touch-action:none;margin-top:6px;}",
+      ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--cst-ph-bg);margin-top:6px;}",
       ".cst-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}",
       // Show the whole photo: the photo whole in the frame, over a soft blurred, dimmed copy of itself (decorative).
       ".cst-frame .cst-frame-back{display:none;transform:scale(1.15);filter:blur(16px) brightness(.8);}",
@@ -1366,9 +1368,9 @@
   }
   function cardsHtml(rows) {
     if (!rows.length) return '<p class="cst-msg" id="cst-list" tabindex="-1">No story matches this filter.</p>';
-    var h = '<ul class="cst-cards" id="cst-list" aria-label="Stories">';
+    var h = '<ul class="cst-gallery" id="cst-list" aria-label="Stories">';
     rows.forEach(function (r) {
-      h += '<li class="cst-card"' + (state.sel === r.story_key ? ' aria-current="true"' : "") + ">" + thumb(r, "") +
+      h += '<li class="cst-gcard"' + (state.sel === r.story_key ? ' aria-current="true"' : "") + ">" + thumb(r, "") +
         '<div><button type="button" class="cst-w" data-open="' + esc(r.story_key) + '">' + esc(r.display_name) + '</button> <span class="cst-dim">' + esc(r.college) + "</span>" +
         '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-pill">' + esc(r.status) + '</span> <span class="cst-dim">Feature ' + (r.rating ? esc(r.rating) : "not rated") + "</span></div></li>";
     });
@@ -1784,12 +1786,15 @@
       '<span class="cst-sig" id="cst-sig" aria-hidden="true" style="left:' + fr.sigX + "%;bottom:" + fr.sigY + '%">My CPL Story</span></div>' +
       '<label class="cst-chk"><input type="checkbox" id="cst-fr-fit" data-f="frame.fit"' + (fr.fit ? " checked" : "") + "> Show the whole photo</label>" +
       '<p class="cst-hint">Nothing is cut off; the space around the photo shows a soft blurred copy of it. Zoom then crops in from the whole photo.</p>' +
-      range("Left to right", "dx", fr.dx, 0, 100) + range("Top to bottom, desktop hero and cards", "dy", fr.dy, 0, 100) +
-      (fr.surf === "hero" ? range("Top to bottom, phone band", "py", fr.py, 0, 100) : "") + range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
-      range("Nudge right (left is negative)", "sx", fr.sx || 0, NUDGE.sx[0], NUDGE.sx[1]) + range("Nudge down (up is negative)", "sy", fr.sy || 0, NUDGE.sy[0], NUDGE.sy[1]) +
-      '<div class="cst-acts"><button type="button" class="cst-w" data-act="safezone">Left-edge safe zone: move the photo ' + SAFE_SX + '% right</button>' +
-      '<button type="button" class="cst-w" data-act="nudgereset">Clear the nudge</button></div>' +
-      '<p class="cst-hint">A nudge moves the photo inside its box over a soft blurred copy of it. Use the safe zone when the student sits against the photo’s left edge, so the curve does not cut off a head or an ear; pair Zoom with a negative nudge down to raise a face that sits at the bottom edge.</p>' +
+      // The lens sets the position (Sam, 2026-12-18, A6: the lens replaces Left to right and both Top to bottom); Zoom stays
+      // in sight, and the nudges and the safe zone sit behind More framing for a face at the photo's very edge.
+      range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
+      '<div class="cst-acts"><button type="button" class="cst-w" data-act="moreframe" aria-expanded="' + !!state.moreFrame + '" aria-controls="cst-more-frame">More framing' + (fr.sx || fr.sy ? " (nudged)" : "") + '</button></div>' +
+      (state.moreFrame ? '<div id="cst-more-frame">' +
+        range("Nudge right (left is negative)", "sx", fr.sx || 0, NUDGE.sx[0], NUDGE.sx[1]) + range("Nudge down (up is negative)", "sy", fr.sy || 0, NUDGE.sy[0], NUDGE.sy[1]) +
+        '<div class="cst-acts"><button type="button" class="cst-w" data-act="safezone">Left-edge safe zone: move the photo ' + SAFE_SX + '% right</button>' +
+        '<button type="button" class="cst-w" data-act="nudgereset">Clear the nudge</button></div>' +
+        '<p class="cst-hint">A nudge moves the photo inside its box over a soft blurred copy of it. Use the safe zone when the student sits against the photo’s left edge, so the curve does not cut off a head or an ear; pair Zoom with a negative nudge down to raise a face that sits at the bottom edge.</p>' + '</div>' : "") +
       '<p class="cst-hint" id="cst-frame-pub">' + esc(framePubNote(fr)) + "</p>" +
       range("Signature from the left", "sigX", fr.sigX, 0, 56) + range("Signature from the bottom", "sigY", fr.sigY, 0, 85) +
       '<div class="cst-acts"><button type="button" class="cst-w" data-act="sigreset">Put the signature back in the corner</button>' +
@@ -2046,6 +2051,7 @@
       case "nudgereset": setFrame(d, "sx", 0); setFrame(d, "sy", 0); autosaveSoon(300); render(); return;
       case "original": d.photo_path = d.original_path; d.frame = copy(FRAME0); render(); return;
       case "usephoto": usePending(); return;
+      case "moreframe": state.moreFrame = !state.moreFrame; render(); return;
       case "sharpen": state.sharpOpen = !state.sharpOpen; render(); var sl = document.getElementById("cst-fr-sharpen"); if (sl && state.sharpOpen) sl.focus(); return;
       case "logo": var lf = document.getElementById("cst-logo-file"); if (lf) lf.click(); return;
       case "deck": if (state.deck) { state.deck = null; render(); return; } state.deck = {}; render(); return;
@@ -2178,7 +2184,7 @@
       if (e.key === "Escape" && state.draft && document.getElementById("cst-panel") && document.getElementById("cst-panel").contains(e.target)) closePanel();
     });
     root.addEventListener("pointerdown", function (e) {
-      var g = e.target && e.target.id === "cst-grip" ? e.target : null, fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      var g = e.target && e.target.id === "cst-grip" ? e.target : null;
       var lb = e.target && e.target.closest ? e.target.closest("#cst-lensbox") : null;
       // The lens: grab it (or press anywhere on the photo) and drag; its center is the focal point for every surface.
       if (lb && state.draft) {
@@ -2202,18 +2208,6 @@
         document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
         return;
       }
-      if (fr && state.draft) {
-        var tg = frameTarget(), f0 = frameView(state.draft, tg), x0 = e.clientX, y0 = e.clientY, wd = fr.clientWidth || 1, ht = fr.clientHeight || 1;
-        var clamp = function (n) { return Math.max(0, Math.min(100, Math.round(n))); };
-        var mv = function (ev) {
-          setFrame(state.draft, "dx", clamp(f0.dx - (ev.clientX - x0) / wd * 100), tg);
-          var f = setFrame(state.draft, "dy", clamp(f0.dy - (ev.clientY - y0) / ht * 100), tg);
-          refreshLive("frame.dx"); refreshLive("frame.dy");
-          var a = document.getElementById("cst-fr-dx"), b = document.getElementById("cst-fr-dy"); if (a) a.value = f.dx; if (b) b.value = f.dy;
-        };
-        var upf = function () { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", upf); };
-        document.addEventListener("pointermove", mv); document.addEventListener("pointerup", upf);
-      }
     });
     window.addEventListener("resize", function () { var r = document.getElementById(ROOT_ID); if (r && state.draft) layout(r); });
   }
@@ -2222,7 +2216,7 @@
   function visit() {
     var a = arrivalParts() || [];
     state.filter = "all"; state.addOpen = false; state.msg = ""; state.syncSaid = "";
-    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false;
+    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false; state.moreFrame = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
     state.view = a[0] === "cards" ? "cards" : a[0] === "order" ? "order" : "list";
     state.order = null;

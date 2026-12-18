@@ -82,6 +82,11 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
       m.doc.querySelector('[data-view="order"]').textContent === "Set order of appearance");
   }
 
+  // ── C. the header's summary cards and the Cards gallery do not share class names (COBIx, 2026-12-18) ──
+  check("C1: ⭐ the gallery's grid rule is its own: .cst-gallery/.cst-gcard, and .cst-cards stays the header's flex row",
+    /\.cst-gallery\{display:grid;/.test(SRC) && !/\.cst-cards\{display:grid/.test(SRC) && /\.cst-cards\{display:flex;flex-wrap:wrap;/.test(SRC) &&
+    /<ul class="cst-gallery" id="cst-list"/.test(SRC) && /<li class="cst-gcard"/.test(SRC) && !/\.cst-card\{border:1px solid var\(--cst-line\);border-radius:12px/.test(SRC));
+
   // ── K. the lens, and the panel's order and words (Sam, 2026-12-18, on #5045, items A to E) ──
   {
     const m = load("#cpl-stories/story/johnn");
@@ -146,10 +151,15 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
     click(m, '[data-prev="web"]');
     check("F2: opening the MAP website preview points the controls at that surface, in its photo's shape",
       m.doc.getElementById("cst-frame").getAttribute("style") === "aspect-ratio:1/1");
-    slide(m, "cst-fr-zoom", 138); slide(m, "cst-fr-dx", 0); slide(m, "cst-fr-dy", 58); slide(m, "cst-fr-sx", 3);
-    check("F3: ⭐ a control changes the open surface only: frame.s.web holds John's zoom and focal point, the Hero header keeps its own",
-      d().frame.v === 2 && d().frame.s && d().frame.s.web.zoom === 138 && d().frame.s.web.dx === 0 && d().frame.s.web.dy === 58 && d().frame.s.web.sx === 3 &&
-      d().frame.zoom !== 138 && !d().frame.sx, JSON.stringify(d().frame));
+    // Zoom and the nudge stay per surface; the lens sets the one focal point (Sam, 2026-12-18, A6).
+    slide(m, "cst-fr-zoom", 138); click(m, '[data-act="moreframe"]'); slide(m, "cst-fr-sx", 3);
+    const lb = m.doc.getElementById("cst-lensbox");
+    lb.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+    lb.dispatchEvent(new m.w.MouseEvent("pointerdown", { bubbles: true, clientX: 0, clientY: 58 }));
+    m.doc.dispatchEvent(new m.w.MouseEvent("pointerup", { bubbles: true }));
+    check("F3: ⭐ Zoom and the nudge change the open surface only; the lens sets the one focal point at the top level",
+      d().frame.v === 2 && d().frame.s && d().frame.s.web.zoom === 138 && d().frame.s.web.sx === 3 && d().frame.s.web.dx === undefined &&
+      d().frame.dx === 0 && d().frame.dy === 58 && d().frame.zoom !== 138 && !d().frame.sx, JSON.stringify(d().frame));
     const pv = m.M.previewStory();
     check("F4: ⭐ the preview carries it as the pages read it: s.web over the top level", !!pv.frame && pv.frame.s && pv.frame.s.web.z === 138 &&
       pv.frame.s.web.x === 0 && pv.frame.s.web.y === 58 && pv.frame.s.web.sx === 3 && pv.frame.z !== 138, JSON.stringify(pv.frame));
@@ -174,6 +184,7 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
     const fl = Array.from(m.doc.querySelectorAll("#cst-prev .cst-live a"));
     check("L1: the Fact Sheet tab opens the live Fact Sheet", fl.length === 1 && fl[0].getAttribute("href") === "fact-sheet/");
     click(m, '[data-prev="hero"]');
+    if (!m.doc.querySelector('[data-act="safezone"]')) click(m, '[data-act="moreframe"]');
     click(m, '[data-act="safezone"]');
     check("F5: ⭐ Left-edge safe zone moves the Hero header's photo 15% right (sx 15), and the box shows the blurred copy",
       d().frame.sx === 15 && d().frame.v === 2 && m.doc.getElementById("cst-frame").classList.contains("cst-fit") &&

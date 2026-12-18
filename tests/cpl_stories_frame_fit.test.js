@@ -64,6 +64,11 @@ function load(hash) {
 }
 function slide(m, id, v) { const el = m.doc.getElementById(id); el.value = String(v); el.dispatchEvent(new m.w.Event("input", { bubbles: true })); }
 function tick(m, id, on) { const el = m.doc.getElementById(id); el.checked = on; el.dispatchEvent(new m.w.Event("change", { bubbles: true })); }
+// The lens (Sam, 2026-12-18, A6): the one position control now; an arrow key moves it 2, or 10 with Shift.
+function lensKey(m, key, n, shift) {
+  const l = m.doc.getElementById("cst-lens");
+  for (let i = 0; i < n; i++) l.dispatchEvent(new m.w.KeyboardEvent("keydown", { key, shiftKey: !!shift, bubbles: true }));
+}
 function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEvent(new m.w.MouseEvent("click", { bubbles: true })); return !!b; }
 const writes = (m) => m.sent.filter((x) => x.method !== "GET" && /cpl_stories/.test(x.url));
 const styleOf = (m) => m.doc.getElementById("cst-frame-img").getAttribute("style");
@@ -82,8 +87,9 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const m = load("#cpl-stories/story/garet");
     await m.M.activate(); await settle();
     const d = () => m.M._state.draft;
-    check("A1: the seeded frame's strings read as numbers on the sliders",
-      m.doc.getElementById("cst-fr-dy").value === "70" && m.doc.getElementById("cst-fr-py").value === "22" && m.doc.getElementById("cst-fr-dx").value === "50");
+    check("A1: the seeded frame's strings read as numbers on the lens, and no position slider is left (Sam, 2026-12-18, A6)",
+      /Focal point: 50% from the left, 70% from the top/.test(m.doc.getElementById("cst-lens").getAttribute("aria-label")) &&
+      !m.doc.getElementById("cst-fr-dx") && !m.doc.getElementById("cst-fr-dy") && !m.doc.getElementById("cst-fr-py"));
     check("A1: ⭐ opening a story marks nothing: the frame is as stored, with no version, and the draft is clean",
       JSON.stringify(d().frame) === JSON.stringify(ROWS[0].frame) && !m.doc.querySelector('[data-act="undo"]'), JSON.stringify(d().frame));
     check("A1: the note says the public pages keep today's framing until a control changes",
@@ -92,9 +98,16 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const zoom = m.doc.getElementById("cst-fr-zoom");
     check("A2: ⭐ Zoom runs 100 to 300", zoom.min === "100" && zoom.max === "300", zoom.min + " to " + zoom.max);
     const box = m.doc.getElementById("cst-fr-fit");
-    check("A3: Show the whole photo is a labeled checkbox above the sliders, off for a cropped photo",
+    check("A3: Show the whole photo is a labeled checkbox above Zoom, off for a cropped photo",
       !!box && box.type === "checkbox" && !box.checked && /Show the whole photo/.test(box.closest("label").textContent) &&
-      !!(box.compareDocumentPosition(m.doc.getElementById("cst-fr-dx")) & 4));
+      !!(box.compareDocumentPosition(m.doc.getElementById("cst-fr-zoom")) & 4));
+    check("A3: ⭐ the nudges, the safe zone and Clear the nudge sit behind More framing, closed until pressed (A6)",
+      !m.doc.getElementById("cst-fr-sx") && !m.doc.querySelector('[data-act="safezone"]') &&
+      m.doc.querySelector('[data-act="moreframe"]').getAttribute("aria-expanded") === "false" && (click(m, '[data-act="moreframe"]') || true) &&
+      !!m.doc.getElementById("cst-fr-sx") && !!m.doc.getElementById("cst-fr-sy") && !!m.doc.querySelector('[data-act="safezone"]') &&
+      !!m.doc.querySelector('[data-act="nudgereset"]') && m.doc.querySelector('[data-act="moreframe"]').getAttribute("aria-expanded") === "true" &&
+      (click(m, '[data-act="moreframe"]') || true) && !m.doc.getElementById("cst-fr-sx"));
+    check("A3: the framing box only shows the crop now: no drag cursor on it", !/\.cst-frame\{[^}]*cursor:grab/.test(SRC));
     // Sam, 2026-12-18 (on #5045): no helper text under the Photo heading; the checkbox's own label says it.
     check("A3: no helper text under the Photo heading, and the checkbox's label names the whole photo",
       !/Drag the photo to move it/.test(m.doc.getElementById("cst-panel").textContent) && /Show the whole photo/.test(box.closest("label").textContent));
@@ -111,27 +124,27 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
       !!back && back.getAttribute("src") === m.doc.getElementById("cst-frame-img").getAttribute("src") && back.getAttribute("alt") === "" &&
       back.getAttribute("aria-hidden") === "true" && !!(back.compareDocumentPosition(m.doc.getElementById("cst-frame-img")) & 4) &&
       /\.cst-frame \.cst-frame-back\{display:none;[^}]*filter:blur\(16px\) brightness\(\.8\);\}/.test(SRC) && /\.cst-frame\.cst-fit \.cst-frame-back\{display:block;\}/.test(SRC));
-    slide(m, "cst-fr-zoom", 300); slide(m, "cst-fr-dx", 40);
+    slide(m, "cst-fr-zoom", 300); lensKey(m, "ArrowLeft", 5);
     check("A6: the photo keeps its position, and Zoom scales from it", /object-position:40% 70%;transform:scale\(3\);transform-origin:40% 70%/.test(styleOf(m)), styleOf(m));
     check("A6: the note now says the pages take this framing, Zoom included (v8 item 10)",
       /take this framing after you save/.test(m.doc.getElementById("cst-frame-pub").textContent) && /under its own slow zoom/.test(m.doc.getElementById("cst-frame-pub").textContent));
     const pv = m.M.previewStory();
     check("A7: ⭐ the previews carry the frame as the pages will: x, y, py, z, fit",
-      JSON.stringify(pv.frame) === JSON.stringify({ x: 40, y: 70, py: 22, z: 300, fit: true }), JSON.stringify(pv.frame));
+      JSON.stringify(pv.frame) === JSON.stringify({ x: 40, y: 70, py: 70, z: 300, fit: true }), JSON.stringify(pv.frame));
     const hero = new JSDOM(m.M._heroDoc(pv)).window.document, sl = hero.querySelector(".shh-slide");
     check("A7: the hero preview draws the frame: fit, the backdrop, and the frame's variables in place of FRAME's",
       sl.classList.contains("fit") && !sl.classList.contains("contain") && sl.querySelectorAll("img").length === 2 && sl.querySelector("img.sh-back").getAttribute("aria-hidden") === "true" &&
-      sl.getAttribute("style") === "--dx:40%;--dy:70%;--py:22%;--ds:3;--ps:3;--do:40% 70%;--po:40% 22%", sl.outerHTML);
+      sl.getAttribute("style") === "--dx:40%;--dy:70%;--py:70%;--ds:3;--ps:3;--do:40% 70%;--po:40% 70%", sl.outerHTML);
     click(m, '[data-act="save"]'); await settle();
     const b = JSON.parse(writes(m)[writes(m).length - 1].body);
-    check("A8: ⭐ the save writes the version 2 frame as numbers", b.frame.v === 2 && b.frame.fit === true && b.frame.zoom === 300 && b.frame.dx === 40 && b.frame.dy === 70 && b.frame.py === 22, JSON.stringify(b.frame));
+    check("A8: ⭐ the save writes the version 2 frame as numbers", b.frame.v === 2 && b.frame.fit === true && b.frame.zoom === 300 && b.frame.dx === 40 && b.frame.dy === 70 && b.frame.py === 70, JSON.stringify(b.frame));
   }
   {
     // A slider alone marks it too; and a photo the heroes show whole today opens with the box checked.
     const m = load("#cpl-stories/story/garet");
     await m.M.activate(); await settle();
-    slide(m, "cst-fr-dy", 40);
-    check("A9: ⭐ changing a framing slider marks version 2 (fit stays off)", m.M._state.draft.frame.v === 2 && m.M._state.draft.frame.fit === false && m.M._state.draft.frame.dy === 40);
+    lensKey(m, "ArrowUp", 3, true);
+    check("A9: ⭐ moving the lens marks version 2 (fit stays off)", m.M._state.draft.frame.v === 2 && m.M._state.draft.frame.fit === false && m.M._state.draft.frame.dy === 40);
     const v = load("#cpl-stories/story/valencia");
     await v.M.activate(); await settle();
     check("A10: an older frame is seeded from what the heroes draw: Valencia opens whole, at her hero scale",

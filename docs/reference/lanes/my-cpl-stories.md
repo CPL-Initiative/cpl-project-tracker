@@ -201,6 +201,12 @@ checks K1-K11 in `tests/cpl_stories_v8.test.js`. Still a draft until Sam tests t
 `dx`/`dy` from every `frame.s.<surface>`; each surface keeps its own Zoom, Show the whole photo and nudge. The card
 previews read `display_name`, `path`, `college`, and `quote`, else `short_story`. The live Fact Sheet still reads the
 MAP website's own words through `tools/source_cpl_stories.mjs`; only the manager's previews changed.
-**PROPOSED (A6), sliders unchanged until Sam answers:** the lens replaces Left to right and both Top to bottom
-sliders; Zoom and Show the whole photo stay in sight; the two nudges, the left-edge safe zone and Clear the nudge move
-behind a *More framing* fold, since a nudge moves a subject past the photo's edge, which a focal point cannot.
+**DECIDED (A6; Sam, 2026-12-18: *"Use that plan"*, COBIx agreeing the same hour):** the lens replaces Left to
+right and both Top to bottom sliders; Zoom and Show the whole photo stay in sight; the two nudges, the left-edge safe
+zone and Clear the nudge sit behind a *More framing* fold (closed each visit; its word reads *More framing (nudged)*
+while a nudge is set), since a nudge moves a subject past the photo's edge, which a focal point cannot. The framing
+box below the lens shows the crop only: a drag there no longer sets a position per surface.
+**Fixed (COBIx, 2026-12-18):** the Cards gallery's `.cst-cards`/`.cst-card` grid rule overrode the header's summary
+cards and stacked them; the gallery is `.cst-gallery`/`.cst-gcard` now (check C1).
+**NEXT, after #5045 merges, as its own PR (COBIx, 2026-12-18):** Points F and G, an Organization selector and an
+extensible Audience multi-select with per-audience views.
