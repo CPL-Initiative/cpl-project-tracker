@@ -1564,7 +1564,9 @@ SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?
                    # Victor Valley's report 270 numbers its sections ("16. Student Learning Outcomes", "17. Course
                    # Content"); the marker comes off the filed item, so "Course Content" ends the outcomes (trial
                    # 50208672883: ENGL 101 57 filed, 4 printed; PHT 040 14 filed, 2 printed; S837).
-                   "victorvalley.curriqunet.com": re.compile(r"^course content:?$", re.I)}
+                   # An activity course prints "Course Lab/Activity Content" there instead (full read 50213577983:
+                   # APE 0160 filed its lab content, assignments and methods as outcomes, 1 of 806 rows).
+                   "victorvalley.curriqunet.com": re.compile(r"^course (?:lab/activity )?content:?$", re.I)}
 
 
 def host_outcomes_end(row: dict) -> dict:

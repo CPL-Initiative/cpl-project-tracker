@@ -88,6 +88,9 @@ check("the full read and the reparse both apply the cut, outside the base parser
 import subprocess  # noqa: E402
 chaffey = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "chaffey_outline_reader_test.py")])
 check("tests/chaffey_outline_reader_test.py passes", chaffey.returncode == 0, chaffey.returncode)
+# Victor Valley's numbered outline (#5049) runs here the same way: it merged with no step naming it and turned main red.
+vvc = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "victor_valley_numbered_outline_test.py")])
+check("tests/victor_valley_numbered_outline_test.py passes", vvc.returncode == 0, vvc.returncode)
 
 print("\nsjcc_outline_slo_end_test: %s" % ("all passed" if not fails else "%d FAILED" % len(fails)))
 sys.exit(1 if fails else 0)
