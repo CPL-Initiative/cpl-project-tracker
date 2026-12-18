@@ -390,17 +390,26 @@ def cluster_fixtures_score(drop=()):
 LABEL_ERA = "kb/anchor_rekey_out/2026-11-08/alias_map.json"   # the last applied map when the labels were written
 
 
-def label_maps():
+def _map_date(path):
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", path or "")
+    return m.group(1) if m else ""
+
+
+def label_maps(through=None):
+    """Maps pending after the labels were written. A dated plan is scored in its own era: a map dated after the
+    plan renamed ids the plan still holds, so it is not applied (HUMA M1110 -> RLST M1110 on 2026-12-18)."""
     import alias_chain
     pending, _ = alias_chain.pending_maps(None, baseline_through=LABEL_ERA)
+    if through:
+        pending = [p for p in pending if _map_date(p) <= through]
     return alias_chain.load_maps(pending)
 
 
-def clusters_score(plan, maps=None):
+def clusters_score(plan, maps=None, through=None):
     """CLUSTER_LABELS against the plan. Each label id resolves through kb/alias_chain.py's pending maps (the plan's
     own era) and fails when it is not in the plan's pairs: a label never passes with no rows behind it."""
     import alias_chain
-    pmaps = label_maps() if maps is None else maps
+    pmaps = label_maps(through) if maps is None else maps
     by = {(p["honors_id"], p["base_id"]): p for p in plan}
     out = []
     for h, b, want, why in CLUSTER_LABELS:
@@ -439,7 +448,7 @@ def mutation():
     return res
 
 
-def measure(members, members_dir=None, plan=None):
+def measure(members, members_dir=None, plan=None, through=None):
     import _honors_pairs_second as second
     m, s = matcher_pairs(members), second.derive(members)
     both = set(m) & set(s)
@@ -465,7 +474,7 @@ def measure(members, members_dir=None, plan=None):
         cur = dr.jload(os.path.join(HERE, "coci_curation.json"))["curations"]
         plan = dr.plan_pairs(w, rows, members_dir, cur, second.derive(w.members))
     if plan is not None:
-        cl = clusters_score(plan)
+        cl = clusters_score(plan, through=through)
         fx = res["cluster_fixtures"]
         res["clusters"] = {"labels": cl["labels"] + fx["labels"], "right": cl["right"] + fx["right"],
                            "wrong": cl["wrong"] + fx["wrong"], "wrong_labels": cl["wrong_labels"] + fx["wrong_labels"],
@@ -480,11 +489,13 @@ def main():
     (kb/_honors_of_s653_dryrun.py), where it belongs (#3315's anchors review)."""
     import _mid_outcomes_compare as cmp
     members, gen = cmp.load_members(ROOT)
-    plan = None
+    plan, through = None, None
     if "--plan-file" in sys.argv:
-        with open(sys.argv[sys.argv.index("--plan-file") + 1], encoding="utf-8") as f:
+        plan_path = sys.argv[sys.argv.index("--plan-file") + 1]
+        with open(plan_path, encoding="utf-8") as f:
             plan = json.load(f)["pairs"]
-    res = measure(members, ROOT, plan)
+        through = _map_date(plan_path)
+    res = measure(members, ROOT, plan, through)
     res["members_generated_at"] = gen
     if "--json" in sys.argv:
         print(json.dumps(res))
