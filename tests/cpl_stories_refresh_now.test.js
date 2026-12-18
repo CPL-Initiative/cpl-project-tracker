@@ -89,11 +89,11 @@ function load(hash, opts) {
       return response(a.status, a.body);
     }
     if (/api\.github\.com/.test(url)) {
-      const g = gh(c.now());
+      const t = c.now(), g = gh(t);
       if (g === "down") return response(403, { message: "rate limited" });
       const r = /stories-sync\.yml/.test(url) ? g.sync : g.pages;
       const runs = r ? [{ status: r.status, conclusion: r.conclusion || null, html_url: "https://github.com/run/" + (r.id || 1),
-        created_at: iso(r.at), run_started_at: iso(r.at) }] : [];
+        created_at: iso(r.at), run_started_at: iso(r.at), updated_at: iso(r.end != null && t >= r.end ? r.end : t) }] : [];
       runs.push({ status: "completed", conclusion: "success", html_url: "https://github.com/run/old", created_at: iso(-3600000), run_started_at: iso(-3600000) });
       return response(200, { workflow_runs: runs });
     }
@@ -230,6 +230,24 @@ const errs = (m) => m.doc.querySelectorAll(".cst-msg.err, [role=alert]").length;
     check("8: ⭐ it closes itself when the deploy succeeds, and the word is on again", !pop(m) && btn(m).disabled === false);
     const n = ghAsks(m).length; await m.c.advance(10 * 60000);
     check("8: and reads GitHub no more after", ghAsks(m).length === n);
+  }
+  {
+    // COBIx on #5045: a two-minute sync, then the deploy listed 10 s after the sync ends. The bar must not jump, and the
+    // popup must not close on the first deploy read for want of a pages run.
+    const m = load("#cpl-stories", { gh: (t) => ({
+      // The sync runs 134 s and ends at 135 s; the page's 140 s read sees it done; GitHub lists the deploy at 145 s, 10 s
+      // after the sync ends and after that read, so the first deploy read finds none (the old code closed here).
+      sync: { at: 1000, end: 135000, status: t < 135000 ? "in_progress" : "completed", conclusion: t < 135000 ? null : "success", id: 11 },
+      pages: t < 145000 ? null : { at: 145000, status: t < 300000 ? "in_progress" : "completed", conclusion: t < 300000 ? null : "success", id: 12 } }) });
+    await m.M.activate(); await settle();
+    click(m, '[data-act="refresh"]'); await settle();
+    await m.c.advance(145000);
+    const p1 = pop(m), v1 = p1 && Number(p1.querySelector('[role="progressbar"]').getAttribute("aria-valuenow"));
+    check("8: ⭐ a two-minute sync: the deploy step opens near the start of its share, not at the end", !!p1 && /Deploying/.test(p1.textContent) && v1 >= 40 && v1 < 50 && /about 3 minutes left/.test(p1.textContent), p1 && p1.textContent);
+    await m.c.advance(15000);
+    check("8: ⭐ it stays open while GitHub has not yet listed the deploy", !!pop(m), "closed early");
+    await m.c.advance(150000);
+    check("8: and closes when that deploy succeeds", !pop(m) && btn(m).disabled === false);
   }
   {
     // a sync with nothing to commit starts no deploy: the popup closes ninety seconds after the sync started.

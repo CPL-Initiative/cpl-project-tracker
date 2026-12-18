@@ -209,8 +209,8 @@ cards and stacked them; the gallery is `.cst-gallery`/`.cst-gcard` now (check C1
 **NEXT, after #5045 merges, as its own PR (COBIx, 2026-12-18):** Points F and G, an Organization selector and an
 extensible Audience multi-select with per-audience views.
 **LIVE (S838, 2026-12-18): Refresh now works.** Every press from Dec 15 to 18 had answered 503: the function held no
-
-**DECIDED (S838, 2026-12-18): Refresh now shows a progress popup (on #5045).** Sam: *"would be better to have a progress bar like the team library uses when drafting a document"* and *"popup progress bar that disappears when the process has completed successfully"*. A fixed popup (`cst-refresh-pop`) follows the Stories sync, then the site deploy, from GitHub's public API (no key, a read every 20 s), and closes itself when the deploy succeeds, or 90 s after a sync with nothing to deploy. A failed run keeps it up with the run's link. If GitHub can't be read, it runs on time and closes at 5 min; it gives up at 15 min. `tests/cpl_stories_refresh_now.test.js` check 8.
 working GitHub key. #5078 (merged on COBIx's No blockers) falls back to `LIBRARY_DISPATCH_TOKEN`; deployed on Sam's go
 (`cpl-chat-deploy` run 50319356294, function version 2). Sam pressed it at 14:54Z: the function answered 200 and
 started `stories-sync.yml` run 50320352350 (`workflow_dispatch`). The save-triggered sync uses the same function.
+
+**DECIDED (S838, 2026-12-18): Refresh now shows a progress popup (on #5045).** Sam: *"would be better to have a progress bar like the team library uses when drafting a document"* and *"popup progress bar that disappears when the process has completed successfully"*. A fixed popup (`cst-refresh-pop`) follows the Stories sync, then the site deploy, from GitHub's public API (no key, a read every 20 s; the deploy's bar and its 90 s wait start when the page sees the sync done, COBIx on #5045), and closes itself when the deploy succeeds, or 90 s after a sync with nothing to deploy. A failed run keeps it up with the run's link. If GitHub can't be read, it runs on time and closes at 5 min; it gives up at 15 min. `tests/cpl_stories_refresh_now.test.js` check 8.
