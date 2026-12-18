@@ -1,0 +1,628 @@
+{
+ "run": "50212866044",
+ "index": "kb/course_outline_index/index_49990609488.json",
+ "host": "https://victorvalley.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "victor_valley",
+ "part": 1,
+ "of": 1,
+ "wanted": 806,
+ "slice": 12,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "f6906569fa08f364ee70d4c9fafeb39b",
+ "not_read": [],
+ "at": "2026-12-18T02:57:16Z",
+ "complete": true,
+ "summary": {
+  "read": 12,
+  "shapes": {
+   "list": 11,
+   "paragraph": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 33
+ },
+ "rows": [
+  {
+   "code": "AGNR 100",
+   "title": "General Animal Science",
+   "course_id": 6177,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6177?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6177?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7450,
+   "text_cut": false,
+   "html_chars": 670907,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Utilize the scientific method to collect data, calculate production parameters and make scientifically-based management decisions.",
+    "Apply knowledge of animal nutrition, health and physiology to livestock production."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e80898c49f5aaec92612bffc485e7dcb",
+   "objectives": [
+    "Evaluate animal contributions to the development of human civilizations",
+    "Compare and contrast economically significant breeds of beef cattle, sheep, and swine and their unique adaptations",
+    "Evaluate livestock body conformation and how it relates to function of the major body systems.",
+    "Evaluate differences in reproductive cycles of livestock and biotechnological principles of animal reproduction",
+    "Evaluate basic nutritional needs and feeding practices of scientific livestock production.",
+    "Develop marketing strategies and market classification of livestock.",
+    "Discuss animal behavior as it relates to animal domestication, health and performance",
+    "Discuss current issues affecting animal agriculture, such as animal welfare, food safety and the environment",
+    "Collect and evaluate data used to ensure scientifically-based management decisions",
+    "Discuss career opportunities and requirements for successful employment",
+    "Analyze genetic change through artificial and natural selection",
+    "Select strategies for disease control, prevention and management."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "3eacb52f50eb670cc4f5d4a5ebba22a8"
+  },
+  {
+   "code": "ART 103",
+   "title": "The Art of American Cinema",
+   "course_id": 6516,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6516?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6516?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5001,
+   "text_cut": false,
+   "html_chars": 668402,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify the basic elements of art used in the creation of a film.",
+    "Analyze the components of American filmmaking such as themes, story structure, editing and meaning in how they are used creatively."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "26861633eb891219c667b10721e505cc",
+   "objectives": [
+    "Study and understand the historical, artistic and technical context of American cinema.",
+    "Examine the significant filmakers, writers and players and their contributions to American film history.",
+    "Study the primary American film genres, the important films of each and the impact they have had on film.",
+    "Analyze the impact of American film on the visual media industry worldwide.",
+    "Demonstrate knowledge of the impact American film has had on worldwide culture."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c22703eadaa449352678ea1ef8683e1d"
+  },
+  {
+   "code": "AVA 50",
+   "title": "Aviation Technology Survey",
+   "course_id": 7096,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7096?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7096?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12942,
+   "text_cut": false,
+   "html_chars": 684060,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and responsibly perform aviation repairs while minimizing the impact on the environment and meeting FAA standards",
+    "Determine necessary repairs to bring the aircraft body into industry and FAA compliance for safety and dependability."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6cc06a0080a5d43ade508b18fc04c718",
+   "objectives": [
+    "Basic Electricity - Understand the relationship between voltages, current, resistance, power, capacitance and inductance in an electrical circuit. Be able to read and interpret electrical circuit diagrams, and understand the chemistry of both lead-acid and nickel-cadmium aircraft batteries.",
+    "Mathematics - Raise numbers to a given power, to extract roots, solve problems involving ratio & proportion. Find the area and volume of geometric shapes; perform mathematical functions involving positive & negative numbers.",
+    "Weight and Balance - Compute the center of gravity of an aircraft. Explain the procedure for weighting an aircraft. Properly record this information in the aircraft records.",
+    "Fluid Lines and Fittings - Select the proper components for fluid line installation; fabricate the line with the proper fittings, and install it on an aircraft.",
+    "Basic Physics - Understand concepts about sound, light, heat, temperature, the gas law, fluid mechanics, aircraft structure and theory of flight.",
+    "Sheet Metal and Nonmetallic Structures - Inspect sheet-metal structure, access damage, design an airworthy repair,lay out and form sheet-metal components. Identify various types of composite structure components.",
+    "Aircraft Finishes - Differentiate finishing systems and compatibility of the various system components. Properly apply the various finishing materials and identify the causes of defects in a cured finish.",
+    "Reciprocating Engines - Operating principle of gasoline fueled aircraft reciprocating engines. Install an engine in an aircraft, properly rig the controls, and conduct an airworthiness inspection of the engine installation.",
+    "Turbine Engines - Operating principles of a turbine engine and the differences between turbojet, turbofan, turboprop, and turboshaft engines. Inspect, remove and replace a turbine engine, and adjust the controls to trim the engine after installation."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "02022ea73755b66e5584d535e635bf35"
+  },
+  {
+   "code": "CART 133",
+   "title": "Digital Imaging",
+   "course_id": 7965,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7965?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7965?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6273,
+   "text_cut": false,
+   "html_chars": 675456,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Produce a thematic collection of digital work for presentation purposes.",
+    "Convert traditional drawing/painting techniques into digital form."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "9973f8a3087a0dbf530c78cc01c63668",
+   "objectives": [
+    "Reproduce images from photographs and sketches using digital tools.",
+    "Demonstrate the ability to mimic traditional drawing/painting mediums using digital tools.",
+    "Identify digital tools to use to accomplish a particular project.",
+    "Apply principles of light, shading and color to digital images.",
+    "Illustrate the basic principles of perspective using digital tools.",
+    "Solve color correction problems related to digital photographs.",
+    "Develop and construct a digital thematic presentation."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "16d8c123e81fa67356740c1636a54121"
+  },
+  {
+   "code": "CMST 104",
+   "title": "Argumentation and Oral Debate",
+   "course_id": 7821,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7821?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7821?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 14402,
+   "text_cut": false,
+   "html_chars": 686060,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Examine the role of argumentation in historical and contemporary society in order to identify substantial social and political issues and construct appropriate factual, value, and policy claims associated with those issues.",
+    "Build sound and effective arguments and develop proficiency with a variety of debate and discussion formats including both oral and written forms while utilizing multiple approaches to reasoning to discriminate between valid and fallacious argument types.",
+    "Research and evaluate evidence from a variety of sources bearing on relevant claims to formulate constructive and rebuttal speeches for debate and critically analyze and evaluate (orally and in writing) the differences between sound and unsound arguments."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "8fbb4e76d849a6f0d326be5051919589",
+   "objectives": [
+    "Examine the role of argumentation in historical and contemporary society.",
+    "Identify substantial social and political issues and construct appropriate factual, value, and policy claims associated with those issues.",
+    "Research and evaluate evidence from a variety of sources bearing on relevant claims to formulate constructive and rebuttal speeches for debate.",
+    "Discriminate between valid and fallacious argument types.",
+    "Critically analyze and evaluate (orally and in writing) the differences between sound and unsound arguments.",
+    "Build sound and effective arguments and develop proficiency with a variety of debate and discussion formats including both oral and written forms."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d8cf9e0838b38587d14490943f105413"
+  },
+  {
+   "code": "ECON 100",
+   "title": "Introduction to Economics",
+   "course_id": 6473,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6473?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6473?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5801,
+   "text_cut": false,
+   "html_chars": 669636,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe an explain economic theories as related to production of goods and services, wage determinations, and income distributions within the economy.",
+    "List and calculate national income measures for domestic and international countries.",
+    "Analyze and formulate economic critiques of health care, inflation rate, and environmental issues impacting the society."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "50230ca46e2d982200c60545853b5cbd",
+   "objectives": [
+    "Explain why having more goods and services requires economic trade-offs.",
+    "Explain how the financial crisis and health pandemics impact the distribution of goods and services.",
+    "Identify how an economy's total economic surplus is affected by policies that prevent markets from reaching equilibrium.",
+    "Define negative and positive externalities and analyze the effect on resource allocation.",
+    "Explain how economist define and calculate an economy's output and income within domestic and international countries.",
+    "Discuss and explain important trends that have impacted markets in industrialized world in the past few decades.",
+    "Differentiate among the various types of unemployment defined by economist and cost associated with each."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cf2edc3a44ac802d5cad8f262c04d1c4"
+  },
+  {
+   "code": "ENGL 101",
+   "title": "English Composition and Reading",
+   "course_id": 6622,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6622?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6622?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 15654,
+   "text_cut": false,
+   "html_chars": 698607,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Research sources using the library's catalog, databases, and the Internet to develop information competency skills.",
+    "Compose a researched argument which analyzes sources and incorporates appropriate research material.",
+    "Format, document, and integrate sources according to the MLA style manual.",
+    "Compose independent clauses and integrate prepositional phrases, dependent clauses, and parallel verbs to develop content of sentences."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "95e4648e9e0289e520dd0f33432eb3fd",
+   "objectives": [
+    "Write college level essays of various modes to include, for example, narration, comparison/contrast, persuasion, and critical analysis, choosing the appropriate methods of development for the writing project.",
+    "Summarize, paraphrase, quote and synthesize sources appropriately and in accordance with the MLA style guide.",
+    "Revise compositions for clarity, organization, and mechanical and grammatical correctness.",
+    "Demonstrate information competency skills using the VVC Library catalog, online databases, and the Internet to locate, retrieve, analyze and evaluate information sources.",
+    "Write a documented research essay which supports a thesis by using primary and secondary resources and which follows MLA format and documentation.",
+    "Build sentences using various grammatical structures, including prepositional phrases, dependent clauses, parallel verbs and other methods."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5a4b8d53a08fbacf7b4bc34ae4bb1e4e"
+  },
+  {
+   "code": "GEOG 101",
+   "title": "Introduction to Physical Geography",
+   "course_id": 9691,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9691?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9691?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 22020,
+   "text_cut": false,
+   "html_chars": 705263,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify and define basic geographic concepts and tools for study, such as maps and GIS.",
+    "Identify and define earth-sun relationships such as rotation, revolution, angle of inclination, parallelism and sphericity and analyze how these relate to global seasonal patterns.",
+    "Describe the ingredients and variables that influence weather and climate and analyze how these affect global patterns of hydrology, soils, vegetation, agriculture and human settlement patterns.",
+    "Describe the earth's geologic cycle including the tectonic processes of folding, faulting and volcanism that build up the land and analyze how these affect the resulting geomorphology of a region.",
+    "Identify earth's external weathering processes such as fluvial, eolian and glacial erosion, transportation and deposition and analyze how these affect the resulting geomorphology in humid and in arid regions."
+   ],
+   "maps_to": [
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "bc543bfca6f7c1b914a2b88c1affc21b",
+   "objectives": [
+    "Locate places on earth using the global grid of latitude and longitude.",
+    "Describe and explain earth's revolution, rotation, axial tilt, axial parallelism and sphericity and identify how these affect earth's seasonal patterns.",
+    "Explain and give examples of what factors control the variation of solar radiation and temperature and explain how these affect a location's atmopheric conditions.",
+    "Describe and identify different global climates, where they occur and the factors pertaining to their associated vegetation and soils.",
+    "Describe the rock cycle and recognize the three types of rocks produced on earth by their origin.",
+    "Identify the types of tectonic plate movement along boundary regions and recognize the forces involved, such as earthquakes and volcanism.",
+    "Describe the types of physical and chemical weathering, types of mass wasting and the resulting landforms.",
+    "Analyze the hydrologic cycle of an area, how this affects groundwater systems and identify human impact.",
+    "Describe the processes of fluvial erosion, transportation and deposition and identify landforms created these processes.",
+    "Describe the processes of erosion, transportation and deposition involved in coastal development and identify associated landforms.",
+    "Describe the processes of erosion, transportation and deposition by wind and water in desert environments and their associated landforms.",
+    "Describe the processes of erosion, transportation and deposition in the formation of glacial environments and identify the associated landforms."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "acdbf47e8bc7f40938179ed7761be0bd"
+  },
+  {
+   "code": "HMSV 110",
+   "title": "Introduction to Social Work and Human Services",
+   "course_id": 8309,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8309?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8309?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7391,
+   "text_cut": false,
+   "html_chars": 675405,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Explain and discuss the historical, legal, legislative, and ethical issues of human services.",
+    "Observe and document current practices in the human services field."
+   ],
+   "maps_to": [
+    [
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "efa988715d1159e5941be2b0a1f79e19",
+   "objectives": [
+    "Discuss the historical evolution of social welfare and human services in the United States and explain services provided by local social welfare agencies.",
+    "Explain the current service delivery system environment in which social work and human service clients’ needs are addressed.",
+    "Identify and be able to uphold the legal, ethical, and professional practice responsibilities of working with social work and human service organizations with attention to cultural humility and oppressed groups."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8d37620793807130aad663059d59e413"
+  },
+  {
+   "code": "NURS 221",
+   "title": "Nursing Process 1",
+   "course_id": 9741,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9741?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9741?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 64701,
+   "text_cut": false,
+   "html_chars": 778617,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Utilize the nursing process as a problem-solving and critical thinking tool to deliver safe patient-centered care.",
+    "Define and utilize therapeutic communication techniques in the delivery of safe patient-centered care.",
+    "Describe and utilize basic nursing skills in the delivery of safe patient-centered care."
+   ],
+   "maps_to": [
+    [
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ],
+    [
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.",
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+     "Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+     "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "7e2dea176f9d3d7a86310e0640b18ca4",
+   "objectives": [
+    "Describe the foundations of nursing practice through the following concepts: a. An Intro to the Nursing Profession b. Culture Ethnicity c. Health/Illness d.Human Needs e. Nursing theory/Research and Evidence-Based Practice f. Values, Ethics, and Advocacy g. Basic Legal components",
+    "Evaluate the settings in which healthcare is practiced and methods taken to ensure continuity of care for the patient a. Health Care Delivery System b. Continuity of Care c. Home Healthcare",
+    "Describe and utilize in professional practice the components of the nursing process: a. Assessing b. Diagnosing c. Planning d. Implementing e. Evaluation",
+    "Compare, contrast, and utilize theories of growth and development across the life span to enhance the patient-centered care plan: a. developmental concepts",
+    "Describe the roles basic to nursing care: a. Communicator b. Teacher/Counselor",
+    "Define and implement actions basic to nursing care: a. Measuring Vital Signs b. Asssessing Health c. Promoting Safety d. Maintaining Asepsis and Infection Control e. Incorporating Complementary and Alternative Therapies f. Safely administering medication therapy g. herbal and alternative medication therapies h. Caring for Surgical patients",
+    "Promote healthy physiologic responses in patients: a. Hygiene b. Skin integrity and Wound care c. Activity d. Rest/Sleep e. Comfort f. Nutrition g. Urinary and Bowel Elimination h. Oxygenation i. Fluid, Electrolyte, and Acid-Base Balance",
+    "Utilize a system's approach to health promotion and prevention:: a. Respiratory b. Infection c. Cardiac d. GastroIntestinal e. Urinary/Renal f. Sexuality g. Endocrine: Diabetes Mellitus h. Musculoskeletal i. Neuropsych",
+    "Develop plans of care to help patients meet basic psychosocial needs: a. Self-Concept b. Stress and Adaptation c. Loss, Grief, and Dying d. Spirituality e. Sensory Stimulation f. Sexuality"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "58c0abb59a4ec4412b6d0bd7f7146839"
+  },
+  {
+   "code": "PHT 040",
+   "title": "Pharmacy Orientation & Pharmacy Calculations ",
+   "course_id": 7717,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7717?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7717?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6007,
+   "text_cut": false,
+   "html_chars": 667766,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Pass a sample pharmaceutical calculation assessment with a score of 85% or better."
+   ],
+   "maps_to": [
+    [
+     "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "f59f9ebd07e23dc537f5f0a0b5970119",
+   "objectives": [
+    "Demonstrate understanding of common pharmaceutical calculations by scoring at least 85% on written assesment"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "44c2c5d80ec1e6040f7724629072ced1"
+  },
+  {
+   "code": "RLST 101",
+   "title": "Introduction to Religious Studies",
+   "course_id": 6642,
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6642?entityType=Course&reportId=270",
+   "named_by": [
+    "victor_valley"
+   ],
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6642?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12121,
+   "text_cut": false,
+   "html_chars": 684338,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the multidisciplinary methodology and goals of the academic study of religion.",
+    "Compare and contrast common forms of religious experience and expression, patterns of religious ritual; religious moral beliefs and practices; and concepts of the sacred, holy, and profane.",
+    "Distinguish and evaluate contrasting religious approaches to the philosophical and theological constructs of theodicy and soteriology.",
+    "Discuss contemporary challenges to traditional religious belief and practice and evaluate religious responses to these challenges."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8b77d2fa0815c78e3860ee82c9ded291",
+   "objectives": [
+    "(a). Evaluate definitions of religion using standard criteria for an acceptable academic definition. (b). Describe primary goals of academic religious studies including description, interpretation, explanation, and evaluation. (c). Identify, compare, and contrast academic methods used in the modern study of religion, including history, the social and behavioral sciences, philosophy and phenomenology. (d). Compare and contrast the broad patterns of belief and practice that characterize the major historical and modern religious cultures.",
+    "(a). Define and illustrate representative forms of religious experience, including shamanism and introversive/extroversive mysticism. (b). Distinguish among such primary categories of myth as the eschatological and the cosmogonic and apply contrasting interpretive theories of myth, including the rationalistic, symbolic, functionalist, and structuralist. (c). Define \"scripture\" and identify contrasting uses of and interpretive approaches to scripture within religious traditions such as Islam and Buddhism. (d). Compare and contrast religious uses of art, including architectural forms such as the stupa and masjid and visual forms such as calligraphy and the mandala.",
+    "(a). Identify the defining features of such ceremonial types as life-cycle, seasonal, and sacrificial rites and correctly classify such examples as the Ganesh Chaturthi and the Hajj. (b). Define \"magic\" and \"divination\" and identify examples of each from the history of both tribal and literary traditions. (c). Compare, contrast, and illustrate with specific examples the types of religious organization and leadership, including ethnic/voluntary groups, Church/Sect/Cult-type groups, and legal-rational/charismatic leadership. (d). Distinguish and discuss such patterns of religious change as sectarian protest, reform, revitalization, schism, and syncretization.",
+    "(a). Compare, contrast, and illustrate concepts of the sacred, including animism, polytheism, monotheism, pantheism, dualism, and monism. (b). Compare and contrast traditional and modern cosmogonic models, including emanation, procreation, demiurge, ex nihilo, intelligent design, and physical science. (c). Discuss examples of religiously founded agnosticism and atheism, as well as rejection or indifference to cosmogonic and cosmological speculation.",
+    "(a). Distinguish among religious and naturalistic explanations of anomic events based on participation, eschatology, dualism, and karma. (b). Compare and contrast theistic theodicies, including arguments based on contrast, virtue, freedom, and privation. (c). Discuss widespread religious approaches to moral norms and moral authority, including such representative concepts as the Confucian junzi, the shari'a of Islam, and the Jain virtue of ahimsa.",
+    "(a). Summarize contrasting views of human nature and of the problematic character of human life, including such concepts as the Buddhist anatta and tanha as well as the Christian imago dei and sin. (b). Compare and contrast specific soteriological methods based on such principles as merit, insight, ceremony, and grace and exemplified in the teaching of religious figures such Patanjali, Shinran, and Zhuangzi. (c). Discuss contrasting soteriological goals, including resurrection, immortality, nirvana, samadhi, and moksha.",
+    "(a). Describe the ways in which secularization and evolving attitudes toward gender challenge traditional religious teaching regarding the nature of the sacred, ethics, and salvation. (b). Define \"fundamentalism\" and discuss fundamentalist responses to the challenges of modernity in at least three religious traditions. (c). Define \"globalization\" as a modern challenge to religion and discuss and evaluate such responses to this challenge as exclusivism, inclusivism, and pluralism."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f31a7f73025bcb834a5e67d281958c87"
+  }
+ ]
+}

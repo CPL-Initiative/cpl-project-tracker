@@ -1,0 +1,268 @@
+CC Approval: 12/12/2024
+BOT Approval: 01/14/2025
+State Approval: 03/03/2025
+Activation Date: 06/16/2025
+Effective Term: 2025 Summer
+PRVC: GEOG 101
+Course Outline
+GEOG 101 - Introduction to Physical Geography
+1. Discipline
+GEOG Geography
+2. Catalog/Schedule Description
+  An introduction to the fundamental concepts of geography with emphasis on the physical world, its components and interrelationships. Topics include earth/sun relationships, atmospheric elements and weather, climate and seasons, earthquakes and volcanoes, rocks and minerals, oceans and coastlines, glaciers, and landform distribution. Also included are introductory methods of map reading and interpretation. Current environmental issues relating to these topics are emphasized. CSU, UC.
+3. Title 5 Category
+CB22 Non-Credit Category
+Y - Not Applicable, Credit course
+4. Certificate and Degree Applicable
+Athletics - Certificate of Achievement (Active)
+Full Cal-GETC Certification - CA: Certificate of Achievement (Active)
+Geography - Associate of Science for Transfer (AS-T, ADT) (Active)
+Global Studies - Associate of Arts for Transfer (AA-T, ADT) (Active)
+Liberal Arts: Math/Science Emphasis (18594) - AA Associate of Arts (Active)
+Liberal Arts: Social/Behavioral Science Emphasis (18596) - AA Associate of Arts (Active)
+Math/Science Major (4976) - AS Associate of Science (Active)
+VVC General Education Graduation Requirements - AA Associate of Arts (Active)
+5. Number of Units (Zero Units for non-credit courses)
+3.00
+6. Contact Hours per term
+Hour Type	Units	Contact Hours (Total Semester Hours - Min)	Contact Hours (Total Semester Hours - Max)	Min Outside-Of-Class Hours	Max Outside-Of-Class Hours	Min Total Hours	Max Total Hours
+Lecture Hours	3.00	48.00	54.00	96.00	108.00	144.00	162.00
+Lab Hours	0.00	0.00	0.00	0.00	0.00	0.00	0.00
+Other Hours	0.00	0.00	0.00	0.00	0.00	0.00	0.00
+Total Hours	3.00	48.00	54.00	96.00	108.00	144.00	162.00
+8. TOP/CIP Code
+2206.00 - Geography
+45.0701 - Geography
+10. Grading
+  Letter Grade Only (For Credit Courses Only)
+11. Repeatability
+This course is repeatable No
+  0X - No Repeats Allowed
+15. Instructional Objectives
+1. Locate places on earth using the global grid of latitude and longitude. 
+Requires Critical Thinking Yes
+
+
+2. Describe and explain earth's revolution, rotation, axial tilt, axial parallelism and sphericity and identify how these affect earth's seasonal patterns. 
+Requires Critical Thinking Yes
+
+
+3. Explain and give examples of what factors control the variation of solar radiation and temperature and explain how these affect a location's atmopheric conditions. 
+Requires Critical Thinking Yes
+
+
+4. Describe and identify different global climates, where they occur and the factors pertaining to their associated vegetation and soils. 
+Requires Critical Thinking Yes
+
+
+5. Describe the rock cycle and recognize the three types of rocks produced on earth by their origin. 
+Requires Critical Thinking Yes
+
+
+6. Identify the types of tectonic plate movement along boundary regions and recognize the forces involved, such as earthquakes and volcanism. 
+Requires Critical Thinking Yes
+
+
+7. Describe the types of physical and chemical weathering, types of mass wasting and the resulting landforms. 
+Requires Critical Thinking Yes
+
+
+8. Analyze the hydrologic cycle of an area, how this affects groundwater systems and identify human impact. 
+Requires Critical Thinking Yes
+
+
+9. Describe the processes of fluvial erosion, transportation and deposition and identify landforms created these processes. 
+Requires Critical Thinking Yes
+
+
+10. Describe the processes of erosion, transportation and deposition involved in coastal development and identify associated landforms. 
+Requires Critical Thinking Yes
+
+
+11. Describe the processes of erosion, transportation and deposition by wind and water in desert environments and their associated landforms. 
+Requires Critical Thinking Yes
+
+
+12. Describe the processes of erosion, transportation and deposition in the formation of glacial environments and identify the associated landforms.
+Requires Critical Thinking Yes
+16. Student Learning Outcomes
+Identify and define basic geographic concepts and tools for study, such as maps and GIS.
+Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+Identify and define earth-sun relationships such as rotation, revolution, angle of inclination, parallelism and sphericity and analyze how these relate to global seasonal patterns.
+Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+Describe the ingredients and variables that influence weather and climate and analyze how these affect global patterns of hydrology, soils, vegetation, agriculture and human settlement patterns.
+Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+Describe the earth's geologic cycle including the tectonic processes of folding, faulting and volcanism that build up the land and analyze how these affect the resulting geomorphology of a region.
+Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+Identify earth's external weathering processes such as fluvial, eolian and glacial erosion, transportation and deposition and analyze how these affect the resulting geomorphology in humid and in arid regions.
+Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.
+Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.
+Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly.
+Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.
+Information Competency: Demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.
+Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.
+17. Course Content
+The Earth in Space
+The Earth System
+The earth as a Planet
+The Global Grid
+Time
+Maps
+Solar Insolation and Seasons
+Atmospheric Elements and Controls
+Solar Energy and Temperature
+Atmospheric Elements and Weather
+Pressure and Wind
+Arid
+Water/Hydrologic Cycle
+Air Masses and Fronts
+Atmospheric Disturbances
+World Climates and Koppen Classification
+Humid Tropical
+Arid
+Humid Mesothermal
+Humid Microthermal
+Polar
+Highlands
+Soil Components and Characteristics
+Vegetation
+Climate Change
+Tectonic Forces and Landforms
+Earth Structure
+Rocks and Minerals
+Continental Drift and Plate Tectonics
+Faulting and Earthquakes
+Magmatic Processes
+Volcanism
+Gradational Processes and Landforms
+Gradation and Weathering
+Mass Movement
+Underground Water
+Stream Systems
+Landforms of Desert Regions/Wind and Water
+Glacial Systems
+The Global Ocean
+Coastal Landforms/Processes
+18. Course Lab/Activity Content
+No lab, although students are encouraged to take the lab either during the same semester or the semester immediatelly following taking the seated course.
+19. Assignments
+Required Reading Assignment
+SLO #1-Sample reading assignment and related Student Learning Outcome Sample Reading Assignment-After reading Chapter One on Basic Geographic Concepts the student should be able to- *Write an accurate essay defining and giving examples of each of the basic themes in geography; such as location, place, region, earth-environment and movement. Essay will be graded on a numerical scale and to be successful the student must get at least 70% of the points possible. *Answer a multiple choice quiz related to recent innovations in Geographic technology with at least 70% accuracy.
+Required Writing or Performance Assignment
+SLO #3 - Describe the ingredients and variables that influence weather and climate and analyze how these affect global patterns of hydrology, soils, vegetation, agriculture and human settlement patterns. Indicate on a diagram and map the major pressure belts of the globe. Please describe global patterns that produce similar climate zones in different parts of the world. Course objective #4
+Required Out of Class Assignment
+-SLO #5- Identify earth's external weathering processes such as fluvial, eolian and glacial erosion, transportation and deposition and analyze how these affect the resulting geomorphology in humid and in arid regions. •Research Paper-Cause and Effect or Interpretive research on a topic relating to Physical Geography. Ex. 'Why is The Mojave Desert a Desert?' or 'What Makes Deserts Unique. This assignment is evaluated using a point system related to the following criteria: Quality of references used, specificity of topic coverage, thoroughness of topic covered, causal relationship substantiated, proper citations, correct grammar and spelling. Students must earn at least 70% of the points possible to be successful on this assignment.
+20. Methods of Instruction
+Web Enhanced-full classroom w/online components
+Lecture
+Distance Education
+21. Methods of Evaluation
+Methods of Evaluation
+Exams/Tests/Quizzes
+Research Projects
+Portfolios
+Written Assignments
+Oral Presentation
+Projects
+Field Trips
+Group Projects
+Class Participation
+Class Work
+Home Work
+Standardized instrument objectively measuring student knowledge
+Competency based written and practical tests which demonstrate the students ability to apply skills and concepts learned to minimum standards established by the instructor
+Other Yes
+  Map Identification Assignments
+22. Text and Other Materials
+Representative Textbook
+Author(s) Hess, Tasa
+Title Standalone Access Card for McKnight's Physical Geography: A Landscape Appreciation
+Publisher Pearson
+ISBN-13 9780134326
+Year 2019
+Rationale for older textbook
+Modified MasteringGeography without Pearson eText -- Standalone Access Card for McKnight's Physical
+Geography: A Landscape Appreciation, (12 th Edition) can purchase code online via our Canvas site ($45.95). ISBN:
+9780134326160
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Ritter, Michael E.
+Title The Physical Environment: An Introduction to Physical Geography
+Publisher Earth Online Media
+Year 2019
+Rationale for older textbook
+The Physical Environment: An Introduction to Physical Geography by Michael E. Ritter – FREE via
+http://www.earthonlinemedia.com/ebooks/tpe_3e/
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+Author(s) Dastrup, Adam
+Title Physical Geography
+Publisher Creative Commons
+Year 2019
+Rationale for older textbook
+Physical Geography by Adam Dastrup – © 2019 by Adam Dastrup & Creative Commons. FREE via
+http://physicalgeog.pressbooks.com
+This textbook has no equivalent substitution. No
+This textbook is a Classic Text No
+OER / Other Learning Materials
+Other
+Dastrup, Adam
+Physical Geography
+Creative Commons
+2019
+Physical Geography by Adam Dastrup – © 2019 by Adam Dastrup & Creative Commons. FREE via http://physicalgeog.pressbooks.com
+
+23. Correspondence Education Addendum
+Does (or will) this course have a Correspondence Education component? Yes
+Course Prefix GEOG
+Course Number 101
+Course Name Introduction to Physical Geography
+Technology, including Reprographics (please describe):
+None
+Student Support Services (please describe):
+None
+24. Distance Education
+Does (or will) this course have a DE component? Yes
+Delivery Method(s) - Check all that apply
+FULLY ONLINE (FO) (also known as "100% online") – Instruction involving regular and effective online interaction that takes place synchronously or asynchronously and is supported by online materials and activities delivered through the college's learning management system, and through the use of other required materials. All approved instructional contact hours are delivered through these online interactions. Fully online classes do not require in-person assessments or activities. If synchronous online activities are required, the schedule of classes indicates dates and times. Yes
+PARTIALLY ONLINE (PO) (also known "hybrid") – Instruction involving regular and effective online interaction for -any portion of the approved contact hours that takes place synchronously or asynchronously and is supported by materials and activities delivered in person and online through the college's learning management system, and through the use of other required materials. Any portion of a class that is delivered online must follow a separate approval process. The approved online portion must meet the regular and effective contact regulation. The schedule of classes indicates dates, times and locations of the required in-person components. Yes
+25. Library Resources
+The Library has sufficient resources presently available to support this course. Yes
+The Library resources are sufficient to offer this course but new materials should be added to improve and update the holdings in this subject area. No
+The Library’s resources are not presently adequate to support the teaching of this course. Accordingly, it is recommended that the items listed below be purchased prior to the first offering of this course. No
+26. Dates
+Board of Trustees: 01/14/2025
+Effective: 06/23/2025
+State Approval: 03/03/2025
+Last Outline Revision: 05/25/2023
+Last Outline Revision: 05/25/2023
+CC Approval: 12/12/2024
+Content Review: 12/12/2024
+Submitted to State: 02/25/2025
+27. Proposed Start Date
+  Summer 2025
+30. Attached Files
+GEOG 101 workflow history.png
+32. Codes
+CB04: Credit Status D - Credit - Degree Applicable
+CB05: Transfer Status A - Transferable to both UC and CSU.
