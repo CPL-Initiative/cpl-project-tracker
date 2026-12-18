@@ -1,0 +1,13 @@
+Accessibility check of a CPL Library page
+
+Piece: Credential Catalog — Credit for Prior Learning Initiative
+Page: https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/
+Version: page
+Standard: WCAG 2.1 AA and Section 508
+Reviewer or tool: axe-core automated check
+Engine: scripts/a11y.js, the same check npm run a11y runs: contrast of every painted pair, target size, headings, focus, reduced motion and sideways scroll at 320, 360, 390, 430, 560, 561, 768, 1024, 1440 px in Light and at 390 and 1280 px in Dark; and axe-core 4.10.2 with the rules tagged wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa.
+Checked: 2026-12-18 11:17 UTC
+Result: Passed
+Findings: 0
+Recorded by: scripts/library_a11y_line.py, which runs the same engine for a Library folder the check run does not plan; this check has no cpl_library_checks row.
+Page content sha256 (the accessibility line taken out): 451e1aacac64269fbe634edf8d79e9db22e3df5f7ccb32bdd9bbdcb6f6771b01
