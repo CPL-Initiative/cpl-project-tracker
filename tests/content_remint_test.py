@@ -769,6 +769,41 @@ if os.path.exists(os.path.join(AP, "plan.json")):
     check("(16e) the apply imports kb/alias_chain.py and defines no resolver of its own",
           "import alias_chain as ac" in src and "def resolve(" not in src and "def resolve_id(" not in src)
 
+    # (16f) The overlay after the apply. It is the fold's bytes (kb/_apply_curation.py overlay_doc): keys sorted and
+    # `count` the entries held. Before the fix the re-key kept each moved key at its old place and the five pointer
+    # deletes left `count` at 31225 over 31220 entries, so tests/honors_of_test.py's byte-identical check went red.
+    ov_doc = json.load(open(os.path.join(ROOT, "kb", "coci_curation.json"), encoding="utf-8"))
+    def overlay_faults(doc):
+        keys = list(doc["curations"])
+        return ([] if keys == sorted(keys) else ["keys out of order"]) + \
+               ([] if doc.get("count") == len(keys) else ["count %s over %d entries" % (doc.get("count"), len(keys))])
+    if applied:
+        check("(16f) the overlay is in the fold's key order and its count is its entries", not overlay_faults(ov_doc),
+              overlay_faults(ov_doc))
+        mut = dict(ov_doc, count=ov_doc["count"] + 5)
+        check("(16f) the guard fails on a stale count", bool(overlay_faults(mut)))
+        mut = dict(ov_doc, curations=dict(sorted(ov_doc["curations"].items(), reverse=True)))
+        check("(16f) the guard fails on keys out of order", bool(overlay_faults(mut)))
+    src_apply = open(os.path.join(ROOT, "kb", "_content_remint_apply.py"), encoding="utf-8").read()
+    check("(16f) apply_plan writes the overlay sorted with its count",
+          'd["curation"]["curations"] = dict(sorted(d["curation"]["curations"].items()))' in src_apply
+          and 'd["curation"]["count"] = len(d["curation"]["curations"])' in src_apply)
+
+    # (16g) Every Honors pair follows its base (docs/reference/honors_of_design.md): no honors_of key or value is left
+    # on an id this receipt moved. HUMA M10ME's base HUMA M1110 (step 1, 2026-11-14) reads RLST M1110, and FTVE M10NK's
+    # base COMP M1085 reads MULT M1180; the live re-key (supabase-rekey.yml) moves the rows the same way.
+    moved = {k: ac.step(v) for k, v in ac.load_alias(receipt).items() if ac.step(v) and ac.step(v) != k}
+    def stale_honors(curs):
+        return sorted((k, v["honors_of"]) for k, v in curs.items()
+                      if isinstance(v, dict) and v.get("honors_of") and (k in moved or v["honors_of"] in moved))
+    if applied:
+        check("(16g) no Honors pair names an id the remint moved", not stale_honors(ov_doc["curations"]),
+              stale_honors(ov_doc["curations"])[:5])
+        check("(16g) HUMA M10ME's base follows to RLST M1110",
+              (ov_doc["curations"].get("HUMA M10ME") or {}).get("honors_of") == "RLST M1110")
+        mut = dict(ov_doc["curations"], **{"HUMA M10ME": dict(ov_doc["curations"]["HUMA M10ME"], honors_of="HUMA M1110")})
+        check("(16g) the guard fails when a pair keeps its old base", bool(stale_honors(mut)))
+
     # The retire check: a card retires only with no member and no card merged into it.
     for k, x in plan["retire"].items():
         check("(16) %s retires only when nothing reaches it" % k, (not x["retire"]) or x["list_courses_after"] == 0, x)
