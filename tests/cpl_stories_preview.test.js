@@ -125,7 +125,8 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
 
   // ── 7. the logo ──────────────────────────────────────────────────────────────
   const prevText = m.doc.getElementById("cst-prev").textContent;
-  check("7: a checked logo box says which view draws the logo (S807: the story slide show)", /The story slide show draws the college logo/.test(prevText));
+  // Sam, 2026-12-18 (on #5045): no explanatory text on the preview tabs, the logo note included.
+  check("7: the preview carries no logo explainer (Sam, 2026-12-18: no explanatory text on the previews)", !/draws the college logo/.test(prevText));
 
   // ── 4. the story slide show ──────────────────────────────────────────────────
   click(m, '[data-pvw="desktop"]'); click(m, '[data-prev="story"]');
@@ -143,17 +144,20 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
   const factSrc = f ? f.getAttribute("srcdoc") : "";
   check("6: ⭐ the Fact Sheet tab loads the Fact Sheet's stylesheet and its renderer", /href="fact-sheet\/factsheet\.css"/.test(factSrc) && /src="fact-sheet\/cpl_stories_render\.js"/.test(factSrc));
   const data = JSON.parse(factSrc.match(/window\.CPL_STORIES=(\{.*?\});<\/script>/)[1]);
-  check("6: ⭐ the card reads the MAP website card's words first, and the story's own published photo (v8 item 7)",
-    data.stories.length === 1 && data.stories[0].name === "Brody G." && data.stories[0].pathway === "Student → Graduate" &&
-    data.stories[0].quote === "From the MAP website." && data.stories[0].img === "library/my-cpl-story/photos/brody.jpg", JSON.stringify(data.stories[0]));
+  // Sam, 2026-12-18 (on #5045): the card draws from the story's own fields; the MAP website card words are no longer read.
+  check("6: ⭐ the card reads the story's own name, path and words, and the story's own published photo (v8 item 7; Sam, 2026-12-18)",
+    data.stories.length === 1 && data.stories[0].name === m.M._state.draft.display_name && data.stories[0].pathway === (m.M._state.draft.path || "") &&
+    data.stories[0].quote === (m.M._state.draft.quote || m.M._state.draft.short_story || "") && data.stories[0].quote !== "From the MAP website." &&
+    data.stories[0].img === "library/my-cpl-story/photos/brody.jpg", JSON.stringify(data.stories[0]));
   // The Fact Sheet's own renderer draws that card.
   const fsd = new JSDOM('<!doctype html><div class="cpl-stories-more"><div id="cpl-stories-grid"></div></div>', { runScripts: "outside-only" });
   fsd.window.CPL_STORIES = data;
   fsd.window.eval(fs.readFileSync("fact-sheet/cpl_stories_render.js", "utf8"));
   await wait(20);  // the renderer waits for DOMContentLoaded, as on the Fact Sheet
   const card = fsd.window.document.querySelector(".cpl-story-card");
-  check("6: ⭐ the Fact Sheet's renderer draws one card from that shape", !!card && card.querySelector(".cpl-story-name").textContent === "Brody G." &&
-    /From the MAP website\./.test(card.querySelector(".cpl-story-quote").textContent) && card.querySelector("img.cpl-story-photo").getAttribute("src") === "library/my-cpl-story/photos/brody.jpg");
+  check("6: ⭐ the Fact Sheet's renderer draws one card from that shape", !!card && card.querySelector(".cpl-story-name").textContent === data.stories[0].name &&
+    (!data.stories[0].quote || card.querySelector(".cpl-story-quote").textContent.indexOf(data.stories[0].quote.slice(0, 20)) >= 0) &&
+    card.querySelector("img.cpl-story-photo").getAttribute("src") === "library/my-cpl-story/photos/brody.jpg");
   // The Fact Sheet card with framing, units and a logo (v8 items 7, 10, 11), as the renderer draws it.
   const fx = new JSDOM('<!doctype html><div class="cpl-stories-more"><div id="cpl-stories-grid"></div></div>', { runScripts: "outside-only" });
   fx.window.CPL_STORIES = { stories: [{ name: "John N.", pathway: "Wastewater Professional → College Graduate", quote: "It counted.", units: "15",

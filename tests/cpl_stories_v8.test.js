@@ -82,16 +82,69 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
       m.doc.querySelector('[data-view="order"]').textContent === "Set order of appearance");
   }
 
+  // ── K. the lens, and the panel's order and words (Sam, 2026-12-18, on #5045, items A to E) ──
+  {
+    const m = load("#cpl-stories/story/johnn");
+    await m.M.activate(); await settle(); await settle();
+    const d = () => m.M._state.draft;
+    const secs = Array.from(m.doc.querySelectorAll("#cst-panel h4.cst-sec")).map((h) => h.textContent);
+    const at = (t) => secs.indexOf(t);
+    check("K1: ⭐ the preview sits below Student and Story and right above Photo (item B)",
+      at("Student") < at("Story") && at("Story") < at("Preview") && at("Preview") + 1 === at("Photo"), secs.join(" | "));
+    check("K2: ⭐ no MAP website card fields and no Source field in the panel (item E)",
+      at("MAP website card") < 0 && at("Source") < 0 && !m.doc.querySelector('[data-f^="web.name"],[data-f="web.path"],[data-f="web.quote"],[data-f="web.college"],[data-f="source"]'));
+    const ph = m.doc.querySelector("#cst-panel h4.cst-sec:nth-of-type(1)") && Array.from(m.doc.querySelectorAll("#cst-panel h4.cst-sec")).filter((h) => h.textContent === "Photo")[0];
+    const after = ph && ph.nextElementSibling;
+    check("K3: ⭐ nothing explains itself under Photo: the lens box comes straight after the heading (item D)",
+      !!after && after.id === "cst-lensbox" && !/Drag the photo/.test(m.doc.getElementById("cst-panel").textContent));
+    check("K4: ⭐ no explainer copy under any preview, only the preview and its live links (item C)", ["hero", "story", "fact", "web"].every((k) => {
+      click(m, '[data-prev="' + k + '"]');
+      const pv = m.doc.getElementById("cst-prev");
+      return pv && !pv.querySelector("p.cst-dim:not(.cst-live)") && !/as it shows when|The Fact Sheet shows four|narrow size|published copy/.test(pv.textContent);
+    }));
+    click(m, '[data-prev="hero"]');
+    const lens = m.doc.getElementById("cst-lens"), box = m.doc.getElementById("cst-lensbox");
+    check("K5: ⭐ a lens button sits on the whole photo at the focal point and says where it is (item A)",
+      !!lens && lens.tagName === "BUTTON" && /^Focal point: \d+% from the left, \d+% from the top\./.test(lens.getAttribute("aria-label")) &&
+      !!box.querySelector("img#cst-lens-img") && /left:\d+%;top:\d+%/.test(lens.getAttribute("style")));
+    // A surface already framed on its own: the lens takes its position away so one focal point drives every surface.
+    d().frame = { v: 2, dx: 50, dy: 35, py: 20, zoom: 120, fit: false, s: { web: { dx: 0, dy: 58, zoom: 138 }, story: { dx: 10, dy: 10 } } };
+    box.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+    box.dispatchEvent(new m.w.MouseEvent("pointerdown", { bubbles: true, clientX: 60, clientY: 30 }));
+    m.doc.dispatchEvent(new m.w.MouseEvent("pointermove", { bubbles: true, clientX: 140, clientY: 40 }));
+    m.doc.dispatchEvent(new m.w.MouseEvent("pointerup", { bubbles: true }));
+    const f = d().frame;
+    check("K6: ⭐ dragging the lens sets one focal point: dx, dy and the phone band, and every surface drops its own position",
+      f.v === 2 && f.dx === 70 && f.dy === 40 && f.py === 40 && f.zoom === 120 && f.s.web.dx === undefined && f.s.web.dy === undefined && f.s.web.zoom === 138 &&
+      f.s.story.dx === undefined, JSON.stringify(f));
+    check("K7: the lens stays where it was dropped, the same fixed size, and stays editable",
+      lens.style.left === "70%" && lens.style.top === "40%" && /Focal point: 70% from the left, 40% from the top/.test(lens.getAttribute("aria-label")));
+    const pv = m.M.previewStory();
+    check("K8: ⭐ the pages get it: x 70 and y 40 at the top level, and each surface reads them too",
+      pv.frame && pv.frame.x === 70 && pv.frame.y === 40 && pv.frame.py === 40 && pv.frame.s.web.x === 70 && pv.frame.s.web.y === 40 && pv.frame.s.web.z === 138, JSON.stringify(pv.frame));
+    lens.dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    lens.dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "ArrowUp", shiftKey: true, bubbles: true }));
+    check("K9: the arrow keys move the lens (2 a press, 10 with Shift)", d().frame.dx === 72 && d().frame.dy === 30, JSON.stringify(d().frame));
+    d().quote = ""; d().short_story = "A short story about John."; d().display_name = "John N."; d().path = "Wastewater Professional → College Graduate";
+    d().web = { name: "Old card name", path: "Old path", quote: "Old quote", college: "Old college", closing: true };
+    click(m, '[data-prev="web"]');
+    const card = m.doc.querySelector(".cst-mapcard");
+    check("K10: ⭐ the MAP website preview reads the story fields, the short story when there are no own words, never the old card words (item E)",
+      !!card && card.querySelector(".cst-mapnm").textContent === "John N." && /Wastewater Professional/.test(card.querySelector(".cst-mappath").textContent) &&
+      card.querySelector(".cst-mapq").textContent === "\u201CA short story about John.\u201D" && !/Old /.test(card.textContent));
+    check("K11: the record's older card words and the closing-panel mark stay in the record (no data drop)",
+      d().web.name === "Old card name" && d().web.closing === true);
+  }
+
   // ── F, W, D, L. the panel ──────────────────────────────────────────────────
   {
     const m = load("#cpl-stories/story/johnn");
     await m.M.activate(); await settle(); await settle();
     const d = () => m.M._state.draft;
-    check("F1: the framing controls say they frame the Hero header first", /Framing for: Hero header/.test(m.doc.getElementById("cst-frame-for").textContent) &&
-      m.doc.getElementById("cst-frame").getAttribute("style") === "aspect-ratio:2.5/1");
+    check("F1: the framing box takes the Hero header's shape, with no Framing for explainer under Photo (Sam, 2026-12-18)",
+      !m.doc.getElementById("cst-frame-for") && m.doc.getElementById("cst-frame").getAttribute("style") === "aspect-ratio:2.5/1");
     click(m, '[data-prev="web"]');
     check("F2: opening the MAP website preview points the controls at that surface, in its photo's shape",
-      /Framing for: MAP website/.test(m.doc.getElementById("cst-frame-for").textContent) && /takes the Hero header’s framing/.test(m.doc.getElementById("cst-frame-for").textContent) &&
       m.doc.getElementById("cst-frame").getAttribute("style") === "aspect-ratio:1/1");
     slide(m, "cst-fr-zoom", 138); slide(m, "cst-fr-dx", 0); slide(m, "cst-fr-dy", 58); slide(m, "cst-fr-sx", 3);
     check("F3: ⭐ a control changes the open surface only: frame.s.web holds John's zoom and focal point, the Hero header keeps its own",

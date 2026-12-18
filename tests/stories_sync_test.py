@@ -305,8 +305,10 @@ if HAVE_PIL:
     check("every logo on the page is already trimmed (one on disk is not fetched again)", not loose, loose)
 
     tab = open(os.path.join(ROOT, "cpl_stories.js"), encoding="utf-8").read()
-    check("the manager's hero caption says what the sync does (S814): saved changes after the next sync, new once Published",
-          "A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off." in tab
+    # Sam, 2026-12-18 (on #5045): no explanatory text on the previews; the panel's top line says what the sync does.
+    check("the manager's top line says what the sync does (S814; the preview note went on Sam's 2026-12-18 ask)",
+          "Publish, Hide and edits to a story already public reach the public pages at the next Stories sync." in tab
+          and "A story already on the pages shows its saved changes after the next sync." not in tab
           and "A story set to Published reaches them" not in tab)
 
     wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()

@@ -267,7 +267,40 @@
     d.frame = fr;
     return frameView(d, surf);
   }
+  // The lens (Sam, 2026-12-18, on #5045): one focal point for every surface. Its center, in percent of the whole photo,
+  // becomes the Hero header's position (desktop and the phone band alike), and each surface framed on its own drops its
+  // own position so it takes this one; a surface's own Zoom, Show the whole photo and nudge stay as they were.
+  function setFocus(d, x, y) {
+    var fr = frameOf(d), c = function (n) { return Math.max(0, Math.min(100, Math.round(n))); };
+    fr.dx = c(x); fr.dy = c(y); fr.py = c(y);
+    if (fr.s) for (var k in fr.s) if (fr.s[k] && typeof fr.s[k] === "object") { delete fr.s[k].dx; delete fr.s[k].dy; }
+    fr.v = FRAME_V;
+    d.frame = fr;
+    return fr;
+  }
+  // Moves the lens and everything that shows the focal point: the lens, the framing box, the sliders and the preview.
+  function moveLens(x, y) {
+    var d = state.draft; if (!d) return;
+    var fr = setFocus(d, x, y), lens = document.getElementById("cst-lens");
+    if (lens) { lens.style.left = fr.dx + "%"; lens.style.top = fr.dy + "%"; lens.setAttribute("aria-label", lensLabel(fr)); }
+    ["dx", "dy", "py"].forEach(function (k) {
+      var el = document.getElementById("cst-fr-" + k), lab = document.querySelector('[data-live="frame.' + k + '"]');
+      if (el) el.value = fr[k];
+      if (lab) lab.textContent = Math.round(fr[k]) + "%";
+    });
+    refreshLive("frame.dx");
+  }
+  function lensLabel(fr) {
+    return "Focal point: " + Math.round(fr.dx) + "% from the left, " + Math.round(fr.dy) + "% from the top. Drag the lens, or use the arrow keys.";
+  }
   function webOf(r) { var w = (r && r.web) || {}; return { name: w.name || "", path: w.path || "", quote: w.quote || "", college: w.college || "" }; }
+  // The card words the Fact Sheet and MAP website previews draw (Sam, 2026-12-18, on #5045: "configured from the student's
+  // existing story fields"): the name as shown, the From-to path, the college, and the student's own words, else the
+  // short story. The record's older web.name/path/quote/college and source stay in cpl_stories, unread here.
+  function cardOf(r) {
+    r = r || {};
+    return { name: r.display_name || "", path: r.path || "", college: r.college || "", quote: r.quote || r.short_story || "" };
+  }
   function relOf(r) { var x = (r && r.release) || {}; return { name: !!x.name, photo: !!x.photo, story: !!x.story, video: !!x.video }; }
   function consentWord(v) { var m = CONSENTS.filter(function (c) { return c[0] === v; })[0]; return m ? m[1] : (v || "Not recorded"); }
   function slugFor(name) {
@@ -1124,6 +1157,15 @@
       ".cst-frame .cst-frame-back{display:none;transform:scale(1.15);filter:blur(16px) brightness(.8);}",
       ".cst-frame.cst-fit .cst-frame-back{display:block;}",
       ".cst-frame.cst-fitc #cst-frame-img{object-fit:contain;}",
+      // The lens (Sam, 2026-12-18): the whole photo with a fixed-size glass circle over the focal point. Two rings (the
+      // surface color inside the strong one) keep it visible on a light or a dark photo.
+      ".cst-lensbox{position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--cst-ph-bg);margin-top:6px;touch-action:none;}",
+      ".cst-lensbox img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;}",
+      ".cst-lens{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;padding:0;border-radius:50%;cursor:grab;touch-action:none;" +
+        "border:2px solid var(--cst-surface);box-shadow:0 0 0 1px var(--cst-strong),inset 0 0 0 1px var(--cst-strong),0 2px 8px color-mix(in srgb,var(--cst-strong) 35%,transparent);" +
+        "background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cst-surface) 45%,transparent),color-mix(in srgb,var(--cst-surface) 12%,transparent) 60%);}",
+      ".cst-lens:active{cursor:grabbing;}",
+      ".cst-lens:focus-visible{outline:3px solid var(--cst-accent);outline-offset:3px;}",
       ".cst-live{margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;}.cst-live a{color:var(--cst-link);text-underline-offset:3px;}",
       ".cst-mapcard{width:315px;height:208px;max-width:100%;box-sizing:border-box;overflow:hidden;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);display:flex;flex-direction:column;margin:6px 0;}",
       ".cst-mapph{position:relative;flex:none;height:104px;overflow:hidden;background:var(--cst-ph-bg);}",
@@ -1579,8 +1621,8 @@
   // the story's photo (the published one, an upload, else the MAP website's), framed by the Fact Sheet's focal point
   // (frame.s.fact over the Hero header's), the units in plain words before the path, the quote and the college logo.
   function factDoc(d) {
-    var w = webOf(d), p = previewStory() || {}, ph = p.photo ? absPhoto(p.photo) : (/^https:\/\//.test(d.photo_url || "") ? d.photo_url : "");
-    var card = { name: w.name || d.display_name || "", pathway: w.path || d.path || "", quote: w.quote || d.quote || "", img: ph,
+    var w = cardOf(d), p = previewStory() || {}, ph = p.photo ? absPhoto(p.photo) : (/^https:\/\//.test(d.photo_url || "") ? d.photo_url : "");
+    var card = { name: w.name, pathway: w.path, quote: w.quote, img: ph,
       units: d.units == null ? "" : String(d.units), college: d.college || "", logo: p.logo ? absPhoto(p.logo) : "", frame: surfPub(p.frame, "fact") };
     var data = JSON.stringify({ stories: [card] }).replace(/</g, "\\u003c");
     return frameDoc('<link rel="stylesheet" href="fact-sheet/factsheet.css"><style>body{margin:0;padding:16px;}</style>',
@@ -1623,16 +1665,16 @@
   // framing (frame.s.web over the Hero header's): zoom from the focal point and a nudge, over a blurred copy of itself,
   // so the student sits in the band instead of small in a corner.
   function webCard(d) {
-    var w = webOf(d), p = previewStory() || {}, f = surfPub(p.frame, "web") || {}, ph = p.photo ? absPhoto(p.photo) : "";
+    var w = cardOf(d), p = previewStory() || {}, f = surfPub(p.frame, "web") || {}, ph = p.photo ? absPhoto(p.photo) : "";
     var x = f.x == null ? 50 : f.x, y = f.y == null ? 35 : f.y, z = (f.z || 100) / 100, sx = f.sx || 0, sy = f.sy || 0;
     var st = "object-position:" + x + "% " + y + "%;transform:scale(" + z + ");transform-origin:" + x + "% " + y + "%;" + (sx || sy ? "translate:" + sx + "% " + sy + "%;" : "") + (f.fit ? "object-fit:contain;" : "");
-    var path = w.path || d.path || "", u = d.units ? d.units + " units" : "";
-    return '<div class="cst-mapcard" role="img" aria-label="' + esc("The MAP website card for " + (w.name || d.display_name || "this story")) + '">' +
+    var path = w.path, u = d.units ? d.units + " units" : "";
+    return '<div class="cst-mapcard" role="img" aria-label="' + esc("The MAP website card for " + (w.name || "this story")) + '">' +
       '<div class="cst-mapph">' + (ph ? '<img class="cst-mapback" src="' + esc(ph) + '" alt="" aria-hidden="true"><img class="cst-mapimg" src="' + esc(ph) + '" alt="" style="' + esc(st) + '">' : "") + "</div>" +
-      '<div class="cst-mapbody"><p class="cst-mapnm">' + esc(w.name || d.display_name || "") + "</p>" +
+      '<div class="cst-mapbody"><p class="cst-mapnm">' + esc(w.name) + "</p>" +
       ((u || path) ? '<p class="cst-mappath">' + esc(u ? u + (path ? " in " + path : "") : path) + "</p>" : "") +
-      ((w.quote || d.quote) ? '<p class="cst-mapq">\u201C' + esc(w.quote || d.quote) + "\u201D</p>" : "") +
-      '<p class="cst-mapcol">' + esc(w.college || d.college || "") + "</p></div></div>";
+      (w.quote ? '<p class="cst-mapq">\u201C' + esc(w.quote) + "\u201D</p>" : "") +
+      '<p class="cst-mapcol">' + esc(w.college) + "</p></div></div>";
   }
   // Open live view (UI spec v8 item 13): each preview links to the page it previews, in a new tab, so nobody leaves
   // the manager to check the real page. The Hero header links the public CPL Library and the other hero views.
@@ -1652,31 +1694,22 @@
   }
   function previewHtml(d) {
     var phone = state.pvWidth === "phone", p = previewStory() || {};
-    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the story heroes (the Team Library, the CPL Library, the Credential Catalog and the funding page) draw it just below the headline; the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
     loadPublished();
     switch (state.preview) {
       case "story":
         // The slide show's preview in the shorter frame (v8 item 6): the page fills its window, so a 1440 by 533 frame
         // (2.7 to 1) draws it that shape without changing the page.
         return liveLinks("story") + widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 533, "The story slide show with " + (p.name || "this story"),
-          'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"') +
-          '<p class="cst-dim">The story slide show (library/my-cpl-story), paused on this story. It shows the slide story, not the full story. It uses this surface’s framing: the position, Zoom, the nudge and Show the whole photo, under its own slow zoom. The college logo sits below the quote; the units read in plain words before the path.</p>' + SYNC_NOTE + logoNote;
+          'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"');
       case "fact":
-        return liveLinks("fact") + framed("fact", phone ? 390 : 1000, 460, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"') +
-          '<p class="cst-dim">The Fact Sheet shows four of these cards at random, at this size. It reads them from the MAP website, so the card uses the MAP website card’s name, path and quote; the photo, its framing, the units and the logo are this story’s.</p>';
-      case "web": return liveLinks("web") + webCard(d) +
-          '<p class="cst-dim">The MAP website’s story card at its own narrow size (315 by 208), drawn from the record’s MAP website words. The MAP website is MAP’s own page: it shows its own photo crop until MAP uses this framing.</p>';
+        return liveLinks("fact") + framed("fact", phone ? 390 : 1000, 460, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"');
+      case "web": return liveLinks("web") + webCard(d);
       default:
-        return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : Math.round(1464 / heroRatio()) + 40, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"') +
-          '<p class="cst-dim">The Hero header, as it shows when this story’s turn comes. The name opens the full story.</p>' + SYNC_NOTE + logoNote;
+        return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : Math.round(1464 / heroRatio()) + 40, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"');
     }
   }
   // Typing refreshes a framed view once the typing stops, so the frame is not reloaded on every key.
   var pvTimer = null;
-  // The pages read their own published copy of the stories (scripts/innovation_showcase/stories.json). The Stories sync
-  // workflow (scripts/stories_sync.py, S804) carries a story already there whatever its status (S814), and a new one once
-  // it is Published; until it runs, a save changes the record only.
-  var SYNC_NOTE = '<p class="cst-dim">These pages read their own published copy of the stories, refreshed by the Stories sync every hour. A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off.</p>';
   function refreshPreview(later) {
     if (pvTimer) { window.clearTimeout(pvTimer); pvTimer = null; }
     var go = function () { var el = document.getElementById("cst-prev"); if (el && state.draft) { el.innerHTML = previewHtml(state.draft); fitPreviews(); } };
@@ -1714,10 +1747,6 @@
         return '<button type="button" data-rate="' + n + '" aria-pressed="' + (d.rating === n) + '" aria-label="Feature rating ' + n + ' of 5">' + n + "</button>";
       }).join("") + '</div><button type="button" class="cst-w" data-rate="0">Clear the rating</button></div>';
 
-    h += '<h4 class="cst-sec">Preview</h4><div class="cst-bar" role="group" aria-label="Preview as">' + PREVIEWS.map(function (p) {
-      return '<button type="button" class="cst-w" data-prev="' + p[0] + '" aria-pressed="' + (state.preview === p[0]) + '">' + esc(p[1]) + "</button>";
-    }).join("") + '</div><div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
-
     h += '<h4 class="cst-sec">Student</h4>' + heldField("Full name (kept in the record, never shown)", "cst-held-legal") +
       field("Name as shown (spelled as on the MAP website first, then the story deck)", "display_name", d.display_name, { hint: "First name and last initial, as published (Matthew M.)." }) +
       (state.isNew ? field("Story key (lower-case, used in the link)", "story_key", d.story_key) : "") +
@@ -1742,10 +1771,13 @@
         hint: String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate." });
 
     var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
-    h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders. To see the whole photo with nothing cut off, check Show the whole photo; Zoom then crops in from there. Drop one or more pictures on it to add them. The original stays as uploaded.</p>' +
-      '<p class="cst-hint" id="cst-frame-for"><strong>Framing for: ' + esc(PV_NAME[fr.surf]) + ".</strong> " +
-        (fr.surf === "hero" ? "Open another preview below to frame that surface on its own; one you never frame takes this framing."
-          : fr.own ? "This surface has its own framing." : "This surface takes the Hero header’s framing until you change a control.") + "</p>" +
+    h += '<h4 class="cst-sec">Preview</h4><div class="cst-bar" role="group" aria-label="Preview as">' + PREVIEWS.map(function (p) {
+      return '<button type="button" class="cst-w" data-prev="' + p[0] + '" aria-pressed="' + (state.preview === p[0]) + '">' + esc(p[1]) + "</button>";
+    }).join("") + '</div><div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
+
+    h += '<h4 class="cst-sec">Photo</h4>' +
+      (src ? '<div class="cst-lensbox" id="cst-lensbox">' + picture(d, src, "", "", "").replace("<img", '<img id="cst-lens-img"') +
+        '<button type="button" class="cst-lens" id="cst-lens" style="left:' + fr.dx + '%;top:' + fr.dy + '%" aria-label="' + esc(lensLabel(fr)) + '"></button></div>' : "") +
       '<div class="cst-frame' + (fr.fit || fr.sx || fr.sy ? " cst-fit" : "") + (fr.fit ? " cst-fitc" : "") + '" id="cst-frame" style="aspect-ratio:' + FRAME_ASPECT[fr.surf] + '">' +
       (src && !state.failed[src] ? '<img class="cst-frame-back" src="' + esc(src) + '" alt="" aria-hidden="true">' : "") +
       (src ? picture(d, src, "", frameStyle(fr), "").replace("<img", '<img id="cst-frame-img"') : placeholder(d, "", "No photo yet")) +
@@ -1831,9 +1863,6 @@
         (state.copied ? '<span role="status">' + esc(state.copied) + "</span>" : "") + "</div></div>";
     }
 
-    h += '<h4 class="cst-sec">MAP website card</h4>' + field("Name on the card", "web.name", w.name) + field("Path on the card", "web.path", w.path) +
-      field("Quote on the card", "web.quote", w.quote) + field("College on the card", "web.college", w.college);
-    h += '<h4 class="cst-sec">Source</h4>' + field("Where the words came from (the MAP website, the story deck slide)", "source", d.source);
     // Story details (UI spec v8 item 9): what the Sources and history view said, at the panel's foot.
     h += '<h4 class="cst-sec">Story details</h4><dl class="cst-dl" id="cst-details"><dt>Status</dt><dd>' + esc(d.status) + ": " + esc(d.status_why || "no reason given") +
       "</dd><dt>Permission</dt><dd>Permission: " + esc(consentWord(d.consent)) + (d.consent_date ? ", " + esc(d.consent_date) : "") + "</dd><dt>Last saved</dt><dd>" +
@@ -2128,6 +2157,15 @@
     });
     root.addEventListener("keydown", function (e) {
       if (e.target && e.target.id === "cst-q" && e.key === "Enter") { e.preventDefault(); onFind(true); return; }
+      if (e.target && e.target.id === "cst-lens" && state.draft) {
+        var lf = frameOf(state.draft), st = e.shiftKey ? 10 : 2;
+        var mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
+        if (!mv) return;
+        e.preventDefault();
+        moveLens(lf.dx + mv[0], lf.dy + mv[1]);
+        autosaveSoon(AUTOSAVE_MS);
+        return;
+      }
       if (e.target && e.target.id === "cst-grip") {
         var now = state.panelW || 480;
         if (e.key === "ArrowLeft") setWidth(now + PANEL_STEP);
@@ -2141,6 +2179,21 @@
     });
     root.addEventListener("pointerdown", function (e) {
       var g = e.target && e.target.id === "cst-grip" ? e.target : null, fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      var lb = e.target && e.target.closest ? e.target.closest("#cst-lensbox") : null;
+      // The lens: grab it (or press anywhere on the photo) and drag; its center is the focal point for every surface.
+      if (lb && state.draft) {
+        e.preventDefault();
+        var at = function (ev) {
+          var r = lb.getBoundingClientRect(), w = r.width || 1, hh = r.height || 1;
+          moveLens((ev.clientX - r.left) / w * 100, (ev.clientY - r.top) / hh * 100);
+        };
+        var lens = document.getElementById("cst-lens"); if (lens && lens.focus) lens.focus();
+        at(e);
+        var lmv = function (ev) { at(ev); };
+        var lup = function () { document.removeEventListener("pointermove", lmv); document.removeEventListener("pointerup", lup); autosaveSoon(300); };
+        document.addEventListener("pointermove", lmv); document.addEventListener("pointerup", lup);
+        return;
+      }
       if (g) {
         e.preventDefault();
         var sx = e.clientX, sw = state.panelW || g.parentNode.getBoundingClientRect().width || 480;
