@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-18_s839_cpl_story_audiences_seed.sql",
+ "name": "s839_cpl_story_audiences_seed",
+ "version": "20261218193153",
+ "sha256": "654a0d946f86ad4b25b0fc7f02d553941ecaa4525a3e46b14bd6e8f52d82e13e",
+ "run": "50371859734",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_story_audiences": 8
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_story_audiences": "public.cpl_story_audiences_backup_m20261218193153"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
