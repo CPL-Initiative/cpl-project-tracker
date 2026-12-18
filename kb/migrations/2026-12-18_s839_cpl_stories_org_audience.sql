@@ -14,8 +14,8 @@
 --     public.cpl_story_audiences   the audience list, one row per audience, seeded with the eight Sam named. Sam adds
 --                   to it from the tab (Add audience), so the list grows without a migration. Insert only from the tab.
 --   Adding the two columns with constant defaults rewrites no row (Postgres 11 and later store the default), so the
---   file writes no cpl_stories row and needs no declared-rows header. The eight seed rows go into a table this file
---   creates, which the runner's nets do not count; a re-run inserts nothing (ON CONFLICT DO NOTHING).
+--   file writes no cpl_stories row and needs no declared-rows header. The eight seed rows load in their own file
+--   (..._cpl_story_audiences_seed.sql), applied next; this file writes no row.
 --
 -- HISTORY: cpl_stories_history files the whole prior row as jsonb (to_jsonb(old)), so each change of organization
 --   or audience is recorded with no change of its own. An audience row is never updated or deleted from the tab.
@@ -45,16 +45,8 @@ create table if not exists public.cpl_story_audiences (
   added_at  timestamptz not null default now()
 );
 
-insert into public.cpl_story_audiences (slug, label, sort, added_by) values
-  ('prospective-cpl-students', 'Prospective CPL students', 10, 'cpl-stories-s839@bot'),
-  ('current-cpl-students', 'Current CPL students', 20, 'cpl-stories-s839@bot'),
-  ('faculty-counselors', 'Faculty and counselors', 30, 'cpl-stories-s839@bot'),
-  ('college-administrators', 'College administrators', 40, 'cpl-stories-s839@bot'),
-  ('general-public', 'General public', 50, 'cpl-stories-s839@bot'),
-  ('adult-ed-noncredit', 'Adult ed / non-credit', 60, 'cpl-stories-s839@bot'),
-  ('apprenticeship-journeyworker', 'Apprenticeship and journey worker', 70, 'cpl-stories-s839@bot'),
-  ('high-school', 'High school', 80, 'cpl-stories-s839@bot')
-on conflict (slug) do nothing;
+-- The eight starting audiences load in the next file, 2026-12-18_s839_cpl_story_audiences_seed.sql, once this table
+-- is live: a file that creates a table does not also write to it (the runner's nets; S801's stories table did the same).
 
 -- RLS: the team phrase or a reviewer sign-in, as cpl_stories.
 alter table public.cpl_story_audiences enable row level security;
