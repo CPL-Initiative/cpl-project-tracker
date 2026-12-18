@@ -25,7 +25,7 @@ Across the pool of 2622 M-IDs, 0 outlines the compare counts have no committed r
 
 With the states in the readiness file on main (reads not refreshed) the same groups read A 167, B 63, C 76, D 303, E 37.
 
-231 of the 646 are pinned as mapped and 230 read ready on the refreshed reads. A person's ruling on the grouping stands on 2.
+220 of the 646 are pinned as mapped and 230 read ready on the refreshed reads. A person's ruling on the grouping stands on 2.
 
 ## Confidence
 
@@ -124,18 +124,18 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (2 of 3
 ### BSOT M1209, Introduction to Electronic Health Records
 Compare: Split partial. Split confidence None. Apply rule: does not pass (3 of 4 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Records Management: 30 courses, outline text from 13 districts, confidence 33.8, rehearsal id BSOT M1209 (keeps the id)
-- part 2, Electronic Medical Records: 1 courses, outline text from 1 districts, confidence None, rehearsal id BSOT M1263 (gap-filled)
-- part 3, Electronic Medical Records: 1 courses, outline text from 1 districts, confidence None, rehearsal id BSOT M1264 (gap-filled)
-- part 4, Introduction to Electronic Health Records: 1 courses, outline text from 1 districts, confidence None, rehearsal id BSOT M1265 (gap-filled)
+- part 2, Electronic Medical Records: 1 courses, outline text from 1 districts, confidence None, rehearsal id BSOT M1264 (gap-filled)
+- part 3, Electronic Medical Records: 1 courses, outline text from 1 districts, confidence None, rehearsal id BSOT M1265 (gap-filled)
+- part 4, Introduction to Electronic Health Records: 1 courses, outline text from 1 districts, confidence None, rehearsal id BSOT M1266 (gap-filled)
 
 ### BUSI M1330, Human Relations in Organizations
 Compare: Split partial. Split confidence None. Apply rule: does not pass (6 of 6 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Human Relations in Organizations: 4 courses, outline text from 1 districts, confidence 40.3, rehearsal id BUSI M1330 (keeps the id)
-- part 2, Human Relations in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1523 (gap-filled)
-- part 3, Human Relations in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1524 (gap-filled)
-- part 4, Human Relations in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1525 (gap-filled)
-- part 5, Human Relations In Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1526 (gap-filled)
-- part 6, Human Behavior in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1527 (gap-filled)
+- part 2, Human Relations in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1524 (gap-filled)
+- part 3, Human Relations in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1525 (gap-filled)
+- part 4, Human Relations in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1526 (gap-filled)
+- part 5, Human Relations In Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1527 (gap-filled)
+- part 6, Human Behavior in Organizations: 1 courses, outline text from 1 districts, confidence None, rehearsal id BUSI M1528 (gap-filled)
 
 ### CDEV M1180, Care of Infants and Toddlers: Curriculum and Environments
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
@@ -165,14 +165,14 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (3 of 4
 ### CNST M1042, Introduction to Construction
 Compare: Split partial. Split confidence None. Apply rule: does not pass (3 of 4 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Introduction to Construction: 3 courses, outline text from 2 districts, confidence 12.5, rehearsal id CNST M1042 (keeps the id)
-- part 2, Introduction to Construction: 1 courses, outline text from 1 districts, confidence None, rehearsal id CNST M1188 (gap-filled)
-- part 3, Introduction to Construction: 1 courses, outline text from 1 districts, confidence None, rehearsal id CNST M1189 (gap-filled)
-- part 4, Introduction to Construction: 1 courses, outline text from 1 districts, confidence None, rehearsal id CNST M1190 (gap-filled)
+- part 2, Introduction to Construction: 1 courses, outline text from 1 districts, confidence None, rehearsal id CNST M1190 (gap-filled)
+- part 3, Introduction to Construction: 1 courses, outline text from 1 districts, confidence None, rehearsal id CNST M1191 (gap-filled)
+- part 4, Introduction to Construction: 1 courses, outline text from 1 districts, confidence None, rehearsal id CNST M1192 (gap-filled)
 
 ### CNST M1072, Stair Building and Framing
 Compare: Split strong. Split confidence 21.0. Apply rule: does not pass (the split's confidence is 21.0, under 85).
 - part 1, Roof Framing: 12 courses, outline text from 5 districts, confidence 33.6, rehearsal id CNST M1072 (keeps the id)
-- part 2, Stair Building: 3 courses, outline text from 3 districts, confidence 21.0, rehearsal id CNST M1191 (gap-filled)
+- part 2, Stair Building: 3 courses, outline text from 3 districts, confidence 21.0, rehearsal id CNST M1193 (gap-filled)
 
 ### COMM M1072, Voice and Diction for Effective Communication
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
@@ -206,14 +206,14 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (2 of 3
 ### DENT M1023, Introduction to Dental Assisting and Chairside Assisting
 Compare: Split partial. Split confidence None. Apply rule: does not pass (2 of 4 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Chairside Assisting II: 6 courses, outline text from 2 districts, confidence 18.5, rehearsal id DENT M1023 (keeps the id)
-- part 2, Dental Assisting Chairside Skills: 2 courses, outline text from 2 districts, confidence 0.0, rehearsal id DENT M1143 (gap-filled)
-- part 3, Advance Chairside Assisting: 1 courses, outline text from 1 districts, confidence None, rehearsal id DENT M1144 (gap-filled)
-- part 4, Intermediate Chairside Dental Assisting: 1 courses, outline text from 1 districts, confidence None, rehearsal id DENT M1145 (gap-filled)
+- part 2, Dental Assisting Chairside Skills: 2 courses, outline text from 2 districts, confidence 0.0, rehearsal id DENT M1144 (gap-filled)
+- part 3, Advance Chairside Assisting: 1 courses, outline text from 1 districts, confidence None, rehearsal id DENT M1145 (gap-filled)
+- part 4, Intermediate Chairside Dental Assisting: 1 courses, outline text from 1 districts, confidence None, rehearsal id DENT M1146 (gap-filled)
 
 ### DENT M1036, Clinical Dental Hygiene #2
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Clinical Dental Hygiene II: 8 courses, outline text from 5 districts, confidence 33.0, rehearsal id DENT M1036 (keeps the id)
-- part 2, Clinical Dental Hygiene II: 1 courses, outline text from 1 districts, confidence None, rehearsal id DENT M1146 (gap-filled)
+- part 2, Clinical Dental Hygiene II: 1 courses, outline text from 1 districts, confidence None, rehearsal id DENT M1147 (gap-filled)
 
 ### DIES M1020, Medium/Heavy Duty Manual Drive Train Service
 Compare: Split partial. Split confidence None. Apply rule: does not pass (2 of 4 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
@@ -296,17 +296,17 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2
 ### FASH M1060, Clothing Design and Flat Pattern 2
 Compare: Split partial. Split confidence 0.0. Apply rule: does not pass (the split's confidence is 0.0, under 85).
 - part 1, Flat Pattern Drafting: 11 courses, outline text from 5 districts, confidence 24.3, rehearsal id FASH M1060 (keeps the id)
-- part 2, Millinery Design: 2 courses, outline text from 2 districts, confidence 0.0, rehearsal id FASH M1137 (gap-filled)
+- part 2, Millinery Design: 2 courses, outline text from 2 districts, confidence 0.0, rehearsal id FASH M1138 (gap-filled)
 
 ### FIRE M1089, Basic Air Operations (S-270)
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Basic Air Operations (S-270): 7 courses, outline text from 5 districts, confidence 38.1, rehearsal id FIRE M1089 (keeps the id)
-- part 2, Basic Air Operations: 1 courses, outline text from 1 districts, confidence None, rehearsal id FIRE M1479 (gap-filled)
+- part 2, Basic Air Operations: 1 courses, outline text from 1 districts, confidence None, rehearsal id FIRE M1480 (gap-filled)
 
 ### FIRE M1135, Fire Marshal Certification: Company Officer 2E - Wildland Fire Operations
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Fire Company Officer 2E: 12 courses, outline text from 6 districts, confidence 41.8, rehearsal id FIRE M1135 (keeps the id)
-- part 2, Fire Marshal Certification: Fire Management 2E: 1 courses, outline text from 1 districts, confidence None, rehearsal id FIRE M1480 (gap-filled)
+- part 2, Fire Marshal Certification: Fire Management 2E: 1 courses, outline text from 1 districts, confidence None, rehearsal id FIRE M1481 (gap-filled)
 
 ### FTVE M1013, Screenwriting: Advanced
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
@@ -400,10 +400,10 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2
 ### MULT M1084, Interaction Design (UX/UI)
 Compare: Split partial. Split confidence None. Apply rule: does not pass (4 of 5 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Interaction Design: 8 courses, outline text from 2 districts, confidence 14.0, rehearsal id MULT M1084 (keeps the id)
-- part 2, 2D Game Art and Interaction: 2 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1180 (gap-filled)
-- part 3, Interaction Design (UX/UI): 1 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1181 (gap-filled)
-- part 4, Interaction Design for Mobile: 1 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1182 (gap-filled)
-- part 5, Interaction Design for Web Products: 1 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1183 (gap-filled)
+- part 2, 2D Game Art and Interaction: 2 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1181 (gap-filled)
+- part 3, Interaction Design (UX/UI): 1 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1182 (gap-filled)
+- part 4, Interaction Design for Mobile: 1 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1183 (gap-filled)
+- part 5, Interaction Design for Web Products: 1 courses, outline text from 1 districts, confidence None, rehearsal id MULT M1184 (gap-filled)
 
 ### MUSC M1027, Introduction to Live Sound Systems
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
@@ -503,13 +503,13 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 3
 ### WELD M1074, Blueprint Reading for Welders and Machinists
 Compare: Split partial. Split confidence None. Apply rule: does not pass (2 of 3 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Blueprint Reading for Welders: 10 courses, outline text from 7 districts, confidence 31.5, rehearsal id WELD M1074 (keeps the id)
-- part 2, Welding Symbol & Blueprint Applications: 1 courses, outline text from 1 districts, confidence None, rehearsal id WELD M1181 (gap-filled)
-- part 3, Math & Layout for Welders: 1 courses, outline text from 1 districts, confidence None, rehearsal id WELD M1182 (gap-filled)
+- part 2, Welding Symbol & Blueprint Applications: 1 courses, outline text from 1 districts, confidence None, rehearsal id WELD M1182 (gap-filled)
+- part 3, Math & Layout for Welders: 1 courses, outline text from 1 districts, confidence None, rehearsal id WELD M1183 (gap-filled)
 
 ### WELD M1120, Heavy Plate, Structural Steel and Welding Certification
 Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2 parts hold outline text from fewer than 2 districts; the split's confidence is not scored, under 85).
 - part 1, Structural Steel Welding Certification: 10 courses, outline text from 5 districts, confidence 25.1, rehearsal id WELD M1120 (keeps the id)
-- part 2, Structural Steel Metal Fabrication: 1 courses, outline text from 1 districts, confidence None, rehearsal id WELD M1183 (gap-filled)
+- part 2, Structural Steel Metal Fabrication: 1 courses, outline text from 1 districts, confidence None, rehearsal id WELD M1184 (gap-filled)
 
 
 ## Approved split of ARCH M1107 (Sam, 2026-12-17)
@@ -517,7 +517,7 @@ Compare: Split partial. Split confidence None. Apply rule: does not pass (1 of 2
 The compare above still holds its 7-part outline reading of 17 eligible courses. That reading is evidence. The approved membership is a three-way split of the 15 minted courses, with Architecture as the primary discipline on every id so Skyview keeps them on the Architecture island.
 
 - `ARCH M1107` keeps the id. Materials of Construction. 9 Architecture courses. Cross-listed Construction Technology and Carpentry. `over_merged` and `top_code_mixed` are false. A strict count of member TOP codes would be true: Fresno City `ARCH 21` is TOP `0953.10` and the other eight are `0201.00`. No committed test recomputes the flag from memberships, so the flag follows the ruling.
-- `CNST M1107` still has seven merge_into pointers. Materials of Construction. 5 Construction Technology courses. Cross-listed Construction Technology. `top_code_mixed` is true (`0952.00` on three courses, `0957.00` on two).
+- `CNST M1107`. Materials of Construction. 5 Construction Technology courses. Cross-listed Construction Technology. `top_code_mixed` is true (`0952.00` on three courses, `0957.00` on two). The machine cluster that held this id, Advanced Blueprint Reading for Mill Cabinet, and its seven merge_into pointers moved to `CNST M1189` on 2026-12-18.
 - `CARP M1107` is new. Materials of Construction. American River College `CARPT 224` (Millwright Apprenticeship, CTCNC 860). Cross-listed Carpentry.
 
 MiraCosta `DESN 105` (`CCC000346895`) and Los Angeles Trade Technical `CRPNTRY 117` (`CCC000027703`) are in the List and in the 17-course compare. They are not in the minted membership and they are not part of this split. The exhibit `MAPICA-CTCC10-1-001` names American River `CARPT 224`, so its course id is now `CARP M1107`.

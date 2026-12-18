@@ -1,4 +1,4 @@
--- declared-rows: public.kb_curation 102
+-- declared-rows: public.kb_curation 109
 -- The Batch-1 content remint (S839): the kb_curation writes of content-remint-b1.
 -- COBIx, 2026-12-18, relayed by Sam in session S839: the Batch-1 discipline gate is cleared, the remint runs with the live disciplines, the seven splits by discipline and the Electricity/Electronics cross-list rule.
 -- Applied after the merge (supabase-migrate.yml from kb/migrations/.apply), in the same cron window as
@@ -8,6 +8,9 @@
 -- value and reviewer, and raises when the row differs, so nothing is written from a stale read.
 -- Cross-lists (r-electricity-electronics-cross-list-sam-2026-12-18): an INSERT under content-remint-s839@bot where a card has no row, or a guarded
 -- UPDATE of a bot row that lacks one of Electricity, Electronics, Electronic Technology.
+-- CNST M1107 (COBIx's blocker on #4893): the machine cluster Advanced Blueprint Reading for Mill Cabinet held that id,
+-- so its seven merge_into pointers move to the fresh id CNST M1189 and CNST M1107 keeps Materials of Construction,
+-- the project lead's 2026-12-17 split. Guarded the same way.
 -- Privacy (Rule 10 a3): course ids, pointers and discipline names only.
 -- ROLLBACK: kb/migrations/2026-12-18_s839_content_remint_b1_rollback.sql
 
@@ -114,6 +117,15 @@ insert into public.kb_curation (course_id, field, value, reviewer_email, reviewe
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('ELET M90BC', 'cross_listed_disciplines', 'Electronic Technology', 'content-remint-s839@bot', now()) on conflict do nothing;
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('ELET M90BD', 'cross_listed_disciplines', 'Electronic Technology', 'content-remint-s839@bot', now()) on conflict do nothing;
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('ELET M90BE', 'cross_listed_disciplines', 'Electronic Technology', 'content-remint-s839@bot', now()) on conflict do nothing;
+
+-- The Mill Cabinet cluster leaves CNST M1107 for CNST M1189.
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10BQ' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10BQ'; end if; end $$;
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10BV' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10BV'; end if; end $$;
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10BW' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10BW'; end if; end $$;
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10DQ' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10DQ'; end if; end $$;
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10GX' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10GX'; end if; end $$;
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10GZ' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10GZ'; end if; end $$;
+do $$ begin update public.kb_curation set value = 'CNST M1189' where course_id = 'CNST M10HA' and field = 'merge_into' and value = 'CNST M1107' and reviewer_email = 'automerge-titlelane-v1@bot'; if not found then raise exception 'stale pointer CNST M10HA'; end if; end $$;
 
 -- Read back: expect 80 rows under the cohort and 0 pointers left on their old card:
 --   select count(*) from public.kb_curation where reviewer_email = 'content-remint-s839@bot';

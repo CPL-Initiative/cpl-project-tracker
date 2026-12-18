@@ -5,8 +5,8 @@
   "_supersedes": "kb/coci_articulations.json (live, old keys)",
   "identities_with_articulations": 2319,
   "articulation_records": 4591,
-  "records_with_nonempty_leverage": 2599,
-  "total_adoption_leverage": 51979,
+  "records_with_nonempty_leverage": 2598,
+  "total_adoption_leverage": 51963,
   "total_adoption_leverage_before_remint": 64732,
   "identities": {
     "ACCT 110": {
@@ -7576,7 +7576,7 @@
     "ACCT M1111": {
       "identity_system": "M-ID",
       "title": "Computerized Accounting",
-      "discipline": "Business",
+      "discipline": "Accounting",
       "confidence": 0.72,
       "subject_spread": 6,
       "is_singleton": false,
@@ -7613,7 +7613,8 @@
         "Yuba College"
       ],
       "colleges_offering_count": 26,
-      "_identities_rekeyed_from": "ACCT M1024"
+      "_identities_rekeyed_from": "ACCT M1024",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "BUSI M1054": {
       "identity_system": "M-ID",
@@ -7751,7 +7752,7 @@
     "ACCT M1117": {
       "identity_system": "M-ID",
       "title": "QuickBooks Accounting",
-      "discipline": "Business",
+      "discipline": "Accounting",
       "confidence": 0.72,
       "subject_spread": 4,
       "is_singleton": false,
@@ -7776,7 +7777,7 @@
       ],
       "colleges_offering_count": 13,
       "_identities_rekeyed_from": "ACC M1006",
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "BUSI M10DF": {
       "identity_system": "M-ID",
@@ -7891,7 +7892,7 @@
     "ACCT M1143": {
       "identity_system": "M-ID",
       "title": "Bookkeeping",
-      "discipline": "Business",
+      "discipline": "Accounting",
       "confidence": 0.72,
       "subject_spread": 5,
       "is_singleton": false,
@@ -7912,7 +7913,8 @@
         "San Joaquin Delta College"
       ],
       "colleges_offering_count": 10,
-      "_identities_rekeyed_from": "ACCT M1015"
+      "_identities_rekeyed_from": "ACCT M1015",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "BUSI M1166": {
       "identity_system": "M-ID",
@@ -16271,7 +16273,7 @@
     "WELD M1181": {
       "identity_system": "M-ID",
       "title": "Structural 1",
-      "discipline": "Electricity",
+      "discipline": "Welding",
       "confidence": 0.85,
       "subject_spread": 3,
       "is_singleton": false,
@@ -16286,7 +16288,7 @@
       ],
       "colleges_offering_count": 3,
       "_identities_rekeyed_from": "IW M1003",
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "ELEC M10EH": {
       "identity_system": "M-ID",
@@ -16378,7 +16380,7 @@
     "WELD M9012": {
       "identity_system": "M-ID",
       "title": "Iw-Mixed Base-Reinforcing",
-      "discipline": "Electricity",
+      "discipline": "Welding",
       "confidence": 0.68,
       "subject_spread": 2,
       "is_singleton": false,
@@ -16390,12 +16392,13 @@
         "Cerritos College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rekeyed_from": "AED M9025"
+      "_identities_rekeyed_from": "AED M9025",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "WELD M9046": {
       "identity_system": "M-ID",
       "title": "FIW - Orientation",
-      "discipline": "Electricity",
+      "discipline": "Welding",
       "confidence": 0.68,
       "subject_spread": 2,
       "is_singleton": false,
@@ -16407,7 +16410,8 @@
         "Cerritos College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rekeyed_from": "AED M9009"
+      "_identities_rekeyed_from": "AED M9009",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "ELET M1005": {
       "identity_system": "M-ID",
@@ -17215,23 +17219,21 @@
       "title": "Medical Emergencies",
       "discipline": "Emergency Medical Technologies",
       "confidence": 0.72,
-      "subject_spread": 6,
+      "subject_spread": 3,
       "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
-      "top_code_mixed": true,
+      "top_code_mixed": false,
       "noncredit_category_mixed": false,
       "colleges_offering": [
         "Antelope Valley College",
-        "Chabot College",
         "City College of San Francisco",
-        "El Camino College",
         "Glendale Community College",
-        "Moreno Valley College",
-        "West Los Angeles College"
+        "Moreno Valley College"
       ],
-      "colleges_offering_count": 7,
-      "_identities_rekeyed_from": "EMS M1019"
+      "colleges_offering_count": 4,
+      "_identities_rekeyed_from": "EMS M1019",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "EMST M1046": {
       "identity_system": "M-ID",
@@ -28133,7 +28135,7 @@
     "BUSI M1523": {
       "identity_system": "M-ID",
       "title": "Introduction to Project Management",
-      "discipline": "Computer Information Systems",
+      "discipline": "Business",
       "confidence": 0.72,
       "subject_spread": 10,
       "is_singleton": false,
@@ -28159,7 +28161,8 @@
         "West Valley College"
       ],
       "colleges_offering_count": 15,
-      "_identities_rekeyed_from": "CIS M1156"
+      "_identities_rekeyed_from": "CIS M1156",
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
     "ITIS M1419": {
       "identity_system": "M-ID",
@@ -52191,7 +52194,7 @@
       "discipline": "Architecture",
       "confidence": 0.72,
       "subject_spread": 1,
-      "is_singleton": true,
+      "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
       "top_code_mixed": false,
@@ -52199,7 +52202,43 @@
       "colleges_offering": [
         "American River College"
       ],
-      "colleges_offering_count": 1
+      "colleges_offering_count": 1,
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
+    },
+    "CNST M1188": {
+      "identity_system": "M-ID",
+      "title": "Specialty Systems",
+      "discipline": "Construction Technology",
+      "confidence": 0.72,
+      "subject_spread": 1,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": true,
+      "top_code_mixed": false,
+      "noncredit_category_mixed": true,
+      "colleges_offering": [
+        "American River College"
+      ],
+      "colleges_offering_count": 1,
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
+    },
+    "DENT M1143": {
+      "identity_system": "M-ID",
+      "title": "Medical Emergencies",
+      "discipline": "Dental Technology",
+      "confidence": 0.72,
+      "subject_spread": 2,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": true,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "Chabot College",
+        "West Los Angeles College"
+      ],
+      "colleges_offering_count": 2,
+      "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     }
   },
   "articulations": [
@@ -104892,11 +104931,8 @@
           "title": "Specialty Systems"
         }
       ],
-      "adoption_leverage": [
-        "Cerritos College",
-        "Santa Barbara City College"
-      ],
-      "adoption_leverage_count": 2,
+      "adoption_leverage": [],
+      "adoption_leverage_count": 0,
       "_remint_from": "M-ID AED 176"
     },
     {
@@ -142949,13 +142985,10 @@
       ],
       "adoption_leverage": [
         "Antelope Valley College",
-        "Chabot College",
-        "El Camino College",
         "Glendale Community College",
-        "Moreno Valley College",
-        "West Los Angeles College"
+        "Moreno Valley College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 3,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -142985,13 +143018,10 @@
       ],
       "adoption_leverage": [
         "Antelope Valley College",
-        "Chabot College",
         "City College of San Francisco",
-        "El Camino College",
-        "Glendale Community College",
-        "West Los Angeles College"
+        "Glendale Community College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 3,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -143021,13 +143051,10 @@
       ],
       "adoption_leverage": [
         "Antelope Valley College",
-        "Chabot College",
         "City College of San Francisco",
-        "El Camino College",
-        "Glendale Community College",
-        "West Los Angeles College"
+        "Glendale Community College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 3,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -143056,14 +143083,9 @@
         }
       ],
       "adoption_leverage": [
-        "Antelope Valley College",
-        "Chabot College",
-        "City College of San Francisco",
-        "El Camino College",
-        "Glendale Community College",
-        "Moreno Valley College"
+        "Chabot College"
       ],
-      "adoption_leverage_count": 6,
+      "adoption_leverage_count": 1,
       "_remint_from": "M-ID EMS 140"
     },
     {
@@ -242449,13 +242471,21 @@
       "fill": 1,
       "refresh": 7,
       "orphans_dropped": 0
+    },
+    {
+      "at": "2026-12-18T19:19:08Z",
+      "plan": "kb/identities_rebuild_out/2026-12-18/plan.json",
+      "fill": 2,
+      "refresh": 9,
+      "orphans_dropped": 0,
+      "leverage_refreshed": 5
     }
   ],
   "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)",
   "_content_split_applied": [
     {
       "at": "2026-12-17",
-      "ruling": "Sam, 2026-12-17: three-way split of ARCH M1107, Materials of Construction. Primary discipline Architecture on ARCH M1107, CNST M1107 and CARP M1107 so Skyview keeps them on the Architecture island. Live kb_curation rows were already written and are not touched here. CNST M1107 still has seven merge_into pointers. No live write in this PR. Sam chooses which side gets a fresh CNST id.",
+      "ruling": "Sam, 2026-12-17: three-way split of ARCH M1107, Materials of Construction. Primary discipline Architecture on ARCH M1107, CNST M1107 and CARP M1107 so Skyview keeps them on the Architecture island. Live kb_curation rows were already written and are not touched here. The machine cluster that held CNST M1107 (Advanced Blueprint Reading for Mill Cabinet) and its seven merge_into pointers moved to CNST M1189 on 2026-12-18 (S839), so CNST M1107 keeps the ruled title.",
       "primary_discipline": "Architecture",
       "parts": [
         {
@@ -242489,16 +242519,9 @@
             "CCC000519569",
             "CCC000290754"
           ],
-          "merge_into_still_points_here": [
-            "CNST M10BQ",
-            "CNST M10BV",
-            "CNST M10BW",
-            "CNST M10DQ",
-            "CNST M10GX",
-            "CNST M10GZ",
-            "CNST M10HA"
-          ],
-          "note": "Seven merge_into pointers in kb/coci_curation.json still name this id, and the List still shows those Mill Cabinet courses here. Sam chooses which side gets a fresh CNST id before any live write. Until then the five Construction Technology courses sit on the scorer membership beside that hold."
+          "merge_into_still_points_here": [],
+          "note": "The seven merge_into pointers that named this id belong to the machine cluster Advanced Blueprint Reading for Mill Cabinet. They now name CNST M1189 (S839, 2026-12-18), in git and by a guarded kb_curation update in kb/migrations/2026-12-18_s839_content_remint_b1.sql.",
+          "cluster_moved_to": "CNST M1189"
         },
         {
           "mid": "CARP M1107",
@@ -242542,7 +242565,8 @@
           ]
         },
         "remove_ids": [
-          "CARP M1107"
+          "CARP M1107",
+          "CNST M1189"
         ],
         "restore": {
           "CNST M1107": {
@@ -242556,7 +242580,16 @@
         "articulation_course_id": {
           "MAPICA-CTCC10-1-001": "ARCH M1107"
         },
-        "then": "Move those six control numbers back onto ARCH M1107 in kb/coci_minted_memberships.json and in the M-ID column of coci_lookup_data.js, drop CARP M1107, and rebuild kb/side_by_side.json."
+        "then": "Move those six control numbers back onto ARCH M1107 in kb/coci_minted_memberships.json and in the M-ID column of coci_lookup_data.js, drop CARP M1107, and rebuild kb/side_by_side.json.",
+        "pointers_back": {
+          "CNST M10BQ": "CNST M1107",
+          "CNST M10BV": "CNST M1107",
+          "CNST M10BW": "CNST M1107",
+          "CNST M10DQ": "CNST M1107",
+          "CNST M10GX": "CNST M1107",
+          "CNST M10GZ": "CNST M1107",
+          "CNST M10HA": "CNST M1107"
+        }
       }
     }
   ]

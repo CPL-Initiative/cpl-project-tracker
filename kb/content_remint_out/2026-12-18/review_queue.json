@@ -226,16 +226,7 @@
       },
       {
        "mid": "CNST M1107",
-       "merge_into_still_points_here": [
-        "CNST M10BQ",
-        "CNST M10BV",
-        "CNST M10BW",
-        "CNST M10DQ",
-        "CNST M10GX",
-        "CNST M10GZ",
-        "CNST M10HA"
-       ],
-       "note": "Seven merge_into pointers still name this id.",
+       "note": "The machine cluster that held this id (Advanced Blueprint Reading for Mill Cabinet) and its seven merge_into pointers moved to CNST M1189 on 2026-12-18.",
        "colleges": 5,
        "cross_listed_disciplines": "Construction Technology",
        "controls": [
@@ -244,7 +235,8 @@
         "CCC000165768",
         "CCC000519569",
         "CCC000290754"
-       ]
+       ],
+       "cluster_moved_to": "CNST M1189"
       },
       {
        "mid": "CARP M1107",

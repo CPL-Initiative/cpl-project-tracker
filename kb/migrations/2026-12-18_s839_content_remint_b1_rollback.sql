@@ -24,3 +24,10 @@ update public.kb_curation set value = 'PTAS M1011' where course_id = 'SONO M10AQ
 update public.kb_curation set value = 'ELEC M1047' where course_id = 'CNST M10IF' and field = 'merge_into' and value = 'CNST M1188';
 insert into public.kb_curation (course_id, field, value, reviewer_email, reviewed_at) values ('PLMB M10DQ', 'merge_into', 'ELEC M1056', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00'::timestamptz) on conflict do nothing;
 delete from public.kb_curation where reviewer_email = 'content-remint-s839@bot' and field = 'cross_listed_disciplines';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10BQ' and field = 'merge_into' and value = 'CNST M1189';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10BV' and field = 'merge_into' and value = 'CNST M1189';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10BW' and field = 'merge_into' and value = 'CNST M1189';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10DQ' and field = 'merge_into' and value = 'CNST M1189';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10GX' and field = 'merge_into' and value = 'CNST M1189';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10GZ' and field = 'merge_into' and value = 'CNST M1189';
+update public.kb_curation set value = 'CNST M1107' where course_id = 'CNST M10HA' and field = 'merge_into' and value = 'CNST M1189';

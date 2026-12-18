@@ -1,0 +1,29 @@
+{
+  "_status": "DRY-RUN 2026-12-18 — held; nothing dropped",
+  "_generated_by": "kb/_identities_rebuild.py",
+  "_rule": "Sam's ruling 5, 2026-09-05: a removed set is a worklist, never a silent drop.",
+  "count": 3,
+  "rows": [
+    {
+      "identity": "ARCH M1107",
+      "entry_title": "Materials of Construction",
+      "colleges_offering": 9,
+      "rekeyed_from": null,
+      "why": "no articulation record names this id, so the export's rollup reads an entry with nothing to adopt"
+    },
+    {
+      "identity": "CNST M1107",
+      "entry_title": "Materials of Construction",
+      "colleges_offering": 5,
+      "rekeyed_from": null,
+      "why": "no articulation record names this id, so the export's rollup reads an entry with nothing to adopt"
+    },
+    {
+      "identity": "ELEC M1047",
+      "entry_title": "Specialty Systems",
+      "colleges_offering": 3,
+      "rekeyed_from": null,
+      "why": "no articulation record names this id, so the export's rollup reads an entry with nothing to adopt"
+    }
+  ]
+}
