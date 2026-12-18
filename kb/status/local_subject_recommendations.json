@@ -224,7 +224,7 @@
   "counts": {
    "art-family": {
     "already": 29,
-    "courses_flags": 381,
+    "courses_flags": 380,
     "fill": 1,
     "matched": 74,
     "replace": 44
@@ -9743,18 +9743,6 @@
      "subject"
     ],
     [
-     "ca_ada",
-     "MART",
-     "442",
-     "History of Video Games",
-     "C",
-     "COMP M1085",
-     "COMP",
-     "art-family",
-     "MULT",
-     "subject"
-    ],
-    [
      "cerro_coso_community",
      "DMA",
      "C102",
@@ -17296,8 +17284,8 @@
      "51",
      "HISTORY OF GAMES",
      "C",
-     "COMP M1085",
-     "COMP",
+     "MULT M1180",
+     "MULT",
      "art-family",
      "GFCD",
      "subject"
@@ -17464,8 +17452,8 @@
      "148A",
      "Portfolio A",
      "C",
-     "ARCH M1137",
-     "ARCH",
+     "ARTS M1668",
+     "ARTS",
      "art-family",
      "GFCD",
      "subject"

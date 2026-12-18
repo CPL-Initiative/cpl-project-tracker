@@ -11,8 +11,9 @@
 The asks' cases were measured on the Courses bot's version 5 scorer, which never reached the repo; main's scorer is
 a rebuild (#3467), so a case whose signals differ here is pinned to what main measures, and the rule's logic is
 pinned on the ask's own figures with a unit case:
-  - MUSI M1046 scores 79 on main (its subject codes land split between Music and Commercial Music in practice), under
-    G's bar of 80; with version 5's figures (95) G accepts it.
+  - MUSI M1046 scored 79 on main (its subject codes landed split between Music and Commercial Music in practice), under
+    G's bar of 80; with version 5's figures (95) G accepts it. Since the Batch-1 content remint (S839) it scores 87 on
+    main and G accepts it there too, Music kept; the data check takes either side of the bar.
   - ARTS M1002 is already auto-accepted by main's base scorer; the past-rulings guard is pinned on version 5's
     figures and on every card main's run holds back with it.
   - MUSI M1226 "College Symphony Orchestra" is out of M's scope on main: no signal names Commercial Music (the
@@ -182,9 +183,15 @@ for fix in (False, True):
         check("(%s) ⭐ G: %s is accepted, guess kept, marked G (or the base score accepts it on its own)" % (tag, mid),
               r.get("band") == "auto_accept" and r.get("discipline") == r.get("guess") and (by_g or by_base),
               json.dumps(r)[:300])
+    # S839: the Batch-1 content remint (#4893) cross-listed MUSI M1036 with a person-reviewed Music row, so the MUSIC
+    # code now lands as Music in practice (5 of 8) and MUSI M1046 lost the split penalty: 79 -> 87, over G's bar. The
+    # guard is the rule's outcome either side of the bar: under 80 it waits; at 80 or more G accepts it, Music kept.
     r = after["MUSI M1046"]
-    check("(%s) MUSI M1046 stays waiting on main's rebuild (it scores under 80 here), guess kept" % tag,
-          r["band"] == "waiting" and r["discipline"] == "Music" and int(r["score"]) < M.AUTO, r.get("score"))
+    waits = int(r["score"]) < M.AUTO and r["band"] == "waiting" and r["rule"] == ""
+    by_g = (int(r["score"]) >= M.AUTO and r["band"] == "auto_accept" and r["rule"] == "G" and r["base"] == "waiting"
+            and r.get("note", "").startswith("Kept as Music: the colleges"))
+    check("(%s) MUSI M1046 stays Music: waiting under 80, or accepted by G at 80 or more, guess kept" % tag,
+          r["discipline"] == r["guess"] == "Music" and (waits or by_g), json.dumps(r)[:300])
     r = after["ARTS M1002"]
     check("(%s) ARTS M1002 is not decided by G and stays Art" % tag, r["rule"] != "G" and r["discipline"] == "Art")
     r = after["MATH M9037"]
