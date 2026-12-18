@@ -392,7 +392,10 @@ function bodyClean(b) {
     check("13: ⭐ ticking the logo box leaves a published story Published", JSON.parse(writes(m)[0].body).status === "Published" && !/Edited after it was published/.test(writes(m)[0].body), JSON.parse(writes(m)[0].body).status);
     const g = load("#cpl-stories/story/valencia", { cols: { valencia: { show_logo: true } }, logo: true });
     await g.M.activate(); await settle(); await settle(); await settle();
-    check("13: with a logo and the box on, the preview draws it below the story", !!g.doc.querySelector('#cst-prev img.cst-logo[alt="Chaffey College logo"]'));
+    // Sam, 2026-12-18 (on #5045): no explanatory text on the previews, so the logo note under them went; the logo on
+    // file shows in the panel's College logo section, and the heroes draw it from the published story.
+    check("13: with a logo and the box on, the panel shows the logo on file", !!g.doc.querySelector('#cst-panel img.cst-logo[alt="Chaffey College logo"]') &&
+      !g.doc.querySelector('#cst-prev p.cst-dim'));
   }
 
   // ── 14. the deck ───────────────────────────────────────────────────────────

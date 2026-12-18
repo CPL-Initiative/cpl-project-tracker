@@ -95,8 +95,9 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     check("A3: Show the whole photo is a labeled checkbox above the sliders, off for a cropped photo",
       !!box && box.type === "checkbox" && !box.checked && /Show the whole photo/.test(box.closest("label").textContent) &&
       !!(box.compareDocumentPosition(m.doc.getElementById("cst-fr-dx")) & 4));
-    check("A3: the hint says in plain words how to get the whole photo", /check Show the whole photo/.test(m.doc.getElementById("cst-panel").textContent) &&
-      !/zoom crops in\./.test(m.doc.getElementById("cst-panel").textContent));
+    // Sam, 2026-12-18 (on #5045): no helper text under the Photo heading; the checkbox's own label says it.
+    check("A3: no helper text under the Photo heading, and the checkbox's label names the whole photo",
+      !/Drag the photo to move it/.test(m.doc.getElementById("cst-panel").textContent) && /Show the whole photo/.test(box.closest("label").textContent));
     check("A3: off, the frame crops (no fit class)", !m.doc.getElementById("cst-frame").classList.contains("cst-fit"));
     // The signature and Sharpen are not framing the public pages read: they never mark version 2.
     slide(m, "cst-fr-sigX", 20);
@@ -136,7 +137,8 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     check("A10: an older frame is seeded from what the heroes draw: Valencia opens whole, at her hero scale",
       v.doc.getElementById("cst-fr-fit").checked && v.doc.getElementById("cst-fr-zoom").value === "120" && v.doc.getElementById("cst-frame").classList.contains("cst-fit"));
     check("A10: ⭐ and seeding marks nothing", JSON.stringify(v.M._state.draft.frame) === JSON.stringify(ROWS[1].frame) && !v.doc.querySelector('[data-act="undo"]'));
-    check("A11: the slide show preview says it uses this surface's framing, Zoom included", (click(v, '[data-pv="story"]') || true) && /It uses this surface’s framing: the position, Zoom/.test(SRC));
+    // Sam, 2026-12-18 (on #5045): the slide show preview carries no explainer; it still frames with this surface's values.
+    check("A11: the slide show preview carries no explainer copy", (click(v, '[data-pv="story"]') || true) && !/It uses this surface’s framing/.test(SRC));
   }
 
   // ── B. the heroes ──────────────────────────────────────────────────────────

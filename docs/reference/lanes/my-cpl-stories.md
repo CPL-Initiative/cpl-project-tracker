@@ -186,3 +186,19 @@ values; the nudge is `sx/sy`, the left-edge safe zone sx 15. No data writes: Sam
 Live pages get the name popup, nudge and caption rule once merged; the full v8 header layout draws in the manager
 preview only. MAP website framing shows in the preview only (MAP's own page). The slide show's 2.7:1 frame comes from
 the preview iframe size alone.
+
+**S838 SkyPetrel (2026-12-18): Sam's five updates after testing the framing on John (A to E), on draft #5045.** Sam,
+in session: (A) *"Replace the focal-point sliders with a fixed-size draggable lens control"*: a thin ring with a glass
+tint, always repositionable, one focal point for all four surfaces; (B) the preview moves below Student and Story,
+right above Photo; (C) no explanatory text on any preview tab, only the preview and Open live view; (D) none under the
+Photo heading; (E) *"Remove the entire MAP website card block"* and Source, the previews drawing from the story's own
+fields, with `web` and `source` left in `cpl_stories` (no drops, no deletes). Built: `setFocus`/`moveLens` in
+`cpl_stories.js` (drag, press-to-place, arrow keys, 2 a press, 10 with Shift); `cardOf` for the two card previews;
+checks K1-K11 in `tests/cpl_stories_v8.test.js`. Still a draft until Sam tests these.
+**DECIDED (S838, Sam's to revise):** the lens writes `dx`, `dy` and the phone band `py` at the top level and clears
+`dx`/`dy` from every `frame.s.<surface>`; each surface keeps its own Zoom, Show the whole photo and nudge. The card
+previews read `display_name`, `path`, `college`, and `quote`, else `short_story`. The live Fact Sheet still reads the
+MAP website's own words through `tools/source_cpl_stories.mjs`; only the manager's previews changed.
+**PROPOSED (A6), sliders unchanged until Sam answers:** the lens replaces Left to right and both Top to bottom
+sliders; Zoom and Show the whole photo stay in sight; the two nudges, the left-edge safe zone and Clear the nudge move
+behind a *More framing* fold, since a nudge moves a subject past the photo's edge, which a focal point cannot.
