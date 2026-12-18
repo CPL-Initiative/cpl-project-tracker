@@ -23,10 +23,13 @@ test reads them as live).
 
 An M-ID entry is purely a function of the catalog, so it is regenerated, never
 re-keyed: the records' course_id is the authority for which ids need one. What
-this builder does NOT recompute: the records' own `adoption_leverage`,
-`adoption_leverage_count`, `over_merged` and `identity_confidence` (1b
-recomputed those too). They feed public figures, so they wait for a measured
-follow-up. Also not covered: a merge member with no articulation record gets
+this builder also recomputes: each record's `adoption_leverage` and
+`adoption_leverage_count` (= its identity's `colleges_offering` minus the
+record's `earned_by_colleges`, a record whose course_id is not a live key
+resolved through kb/alias_chain.py) and the file's `records_with_nonempty_leverage`
+and `total_adoption_leverage`, on every --apply and with --refresh-leverage alone
+(Sam, 2026-12-18: the over-merge gate left, so a fold's colleges must reach
+could-adopt). It still does not recompute `identity_confidence`. Also not covered: a merge member with no articulation record gets
 no entry (for example FIRE M10CH at Mt. San Jacinto), so its college never
 reaches its target's potential list.
 
@@ -73,7 +76,6 @@ from _authority_recode_apply import _atomic_dump, _trailing_nl  # noqa: E402
 
 KB = os.environ.get("IDENTITIES_REBUILD_KB") or HERE
 OUT_DIR = os.environ.get("IDENTITIES_REBUILD_OUT") or os.path.join(HERE, "identities_rebuild_out")
-OVER_MERGE_SPREAD = 8  # the 1b entry rule and the seed's (subject_spread >= 8 is over-merged)
 REKEY_STAMP = "_identities_rekeyed_from"
 SUPERSEDED_STAMP = "_superseded_rekeyed_from"
 REBUILT_STAMP = "_identities_rebuilt_at"
@@ -82,8 +84,8 @@ ERA = "_identities_rebuilt"
 GENERATED_BY = "kb/_identities_rebuild.py"
 RULE = ("the 1b entry rule (kb/_remint_apply_articulations.py) on the current catalog, for every articulated "
         "M-ID; C-ID/CCN entries pass through; M-ID entries no record names are held for a ruling. Not "
-        "recomputed: the records' adoption_leverage, adoption_leverage_count, over_merged and "
-        "identity_confidence. Not covered: a merge member with no articulation record gets no entry, so its "
+        "recomputed: the records' identity_confidence (adoption_leverage and its count are refreshed "
+        "from colleges_offering minus earned_by_colleges since 2026-12-18). Not covered: a merge member with no articulation record gets no entry, so its "
         "college never reaches its target's potential list")
 
 
@@ -122,7 +124,6 @@ def derive_entry(cid, cat, sg, mem):
         offering = {r["college"]} if r.get("college") else set()
     else:
         offering = {m["college"] for m in mem.get(cid, []) if m.get("college")}
-    spread = r.get("subject_spread", 1) or 1
     off = sorted(offering)
     return {
         "identity_system": "M-ID",
@@ -130,7 +131,6 @@ def derive_entry(cid, cat, sg, mem):
         "discipline": r.get("discipline"),
         "confidence": r.get("confidence"),
         "subject_spread": r.get("subject_spread", 1),
-        "over_merged": spread >= OVER_MERGE_SPREAD,
         "is_singleton": single,
         "credit_status": r.get("credit_status"),
         "credit_status_mixed": bool(r.get("credit_status_mixed")),
@@ -253,6 +253,53 @@ def missing_entries(identities, records, cat, sg):
                   and _mid_branch(k, systems, identities) and (k in cat or k in sg))
 
 
+# ── could-adopt: each record's leverage from its identity's offering ─────────
+
+def _alias_maps():
+    """The one chain (kb/alias_chain.py), loaded lazily; [] when a receipt is absent
+    (a test farm)."""
+    import alias_chain
+    try:
+        return alias_chain.load_maps(alias_chain.ALIAS_MAPS)
+    except OSError:
+        return []
+
+
+def refresh_leverage(art, maps=None):
+    """Pure on `art` (mutates it). Every record whose identity entry carries
+    colleges_offering gets adoption_leverage = sorted(offering - earned_by_colleges)
+    and its count; a course_id that is not a live key resolves through the alias
+    chain first. A record with no entry is counted and left unchanged. Refreshes
+    the file's records_with_nonempty_leverage and total_adoption_leverage when
+    present. Returns {"changed": [(index, {the two fields as they were, absent ones left out})], "unresolved": [course_id],
+    "by_system": Counter of changed records per identity_system}."""
+    import alias_chain
+    identities = art.get("identities") or {}
+    records = art.get("articulations") or []
+    changed, unresolved, by_system = [], [], Counter()
+    for i, r in enumerate(records):
+        cid = r.get("course_id")
+        ent = identities.get(cid)
+        if ent is None and cid:
+            if maps is None:
+                maps = _alias_maps()
+            ent = identities.get(alias_chain.resolve_id(cid, maps))
+        if ent is None or not isinstance(ent.get("colleges_offering"), list):
+            unresolved.append(cid)
+            continue
+        new = sorted(set(ent["colleges_offering"]) - set(r.get("earned_by_colleges") or []))
+        if r.get("adoption_leverage") != new or r.get("adoption_leverage_count") != len(new):
+            changed.append((i, {k: r[k] for k in ("adoption_leverage", "adoption_leverage_count") if k in r}))
+            by_system[r.get("identity_system") or ""] += 1
+            r["adoption_leverage"] = new
+            r["adoption_leverage_count"] = len(new)
+    if "records_with_nonempty_leverage" in art:
+        art["records_with_nonempty_leverage"] = sum(1 for r in records if r.get("adoption_leverage_count"))
+    if "total_adoption_leverage" in art:
+        art["total_adoption_leverage"] = sum(r.get("adoption_leverage_count") or 0 for r in records)
+    return {"changed": changed, "unresolved": unresolved, "by_system": by_system}
+
+
 def apply_gates(identities, new_ident, records, cat, sg, mem):
     """The apply's gates. Each is checked by tests/identities_rebuild_test.py
     on a map that breaks it, so removing one fails the test."""
@@ -304,13 +351,17 @@ def merge_view(identities, new_ident, records, curation, cat, sg, cid_ref):
 
 
 def public_figures(art, new_ident):
-    """The public figures that read the map's over_merged flag, before and after:
-    the Fact Sheet's "Could adopt" per sector (fact_sheet_metrics.json) and the
+    """The public figures computed beside the map, before and after: the Fact
+    Sheet's "Could adopt" per sector (fact_sheet_metrics.json) and the
     credentials of statewide_prescriptive.js. Computed by the generator's own
-    functions on the planned map."""
+    functions on the planned map, the records' leverage refreshed from it as
+    --apply refreshes it (refresh_leverage)."""
+    import copy
     import excel_to_dashboard as e
     after_doc = dict(art)
     after_doc["identities"] = new_ident
+    after_doc["articulations"] = copy.deepcopy(art.get("articulations") or [])
+    refresh_leverage(after_doc)
     cb, tb = e._statewide_could_adopt_by_sector(art)
     ca, ta = e._statewide_could_adopt_by_sector(after_doc)
     pb = e._build_statewide_prescriptive(art) or {}
@@ -438,12 +489,6 @@ def write_receipt(plan, view, figures, rows, orphan_rows, identities, out, today
                or v["potential"][0] != v["potential"][1]}
     reached = {t: v for t, v in view.items() if v["members_without_entry_before"]}
     why = Counter(plan["refresh_why"].values())
-    flips = Counter()
-    for k, new in plan["refresh"].items():
-        o = bool(identities[k].get("over_merged"))
-        if o != new["over_merged"]:
-            flips["true to false" if o else "false to true"] += 1
-    fill_over = sum(1 for e in plan["fill"].values() if e["over_merged"])
     counts = {"articulated_ids": plan["articulated_ids"], "entries_before": plan["entries_before"],
               "fill": len(plan["fill"]), "refresh": len(plan["refresh"]),
               "refresh_substantive": why.get("title differs in substance", 0),
@@ -457,8 +502,7 @@ def write_receipt(plan, view, figures, rows, orphan_rows, identities, out, today
               "merge_targets_reached_by_a_member_without_entry": len(reached),
               "merge_targets_whose_lists_change": len(changed)}
     doc = {"_status": f"DRY-RUN {today} — nothing applied", "_generated_by": GENERATED_BY, "_rule": RULE,
-           "counts": counts, "refresh_why": dict(why), "over_merged_flips_on_refresh": dict(flips),
-           "fills_over_merged": fill_over, "public_figures": figures, "rows": rows,
+           "counts": counts, "refresh_why": dict(why), "public_figures": figures, "rows": rows,
            "orphan_rows": orphan_rows,
            "fill": sorted(plan["fill"]), "refresh": {k: plan["refresh_why"][k] for k in sorted(plan["refresh"])},
            "orphan": plan["orphan"], "entry_hashes": dict(sorted(entry_hashes(plan).items())),
@@ -497,9 +541,7 @@ def write_receipt(plan, view, figures, rows, orphan_rows, identities, out, today
          f"C-ID/CCN entries with no record, kept: {len(plan['cid_unarticulated']):,}",
          f"- entries after --apply: {counts['entries_after_apply']:,}; with --drop-orphans: "
          f"{counts['entries_after_apply_with_drop']:,}", "",
-         "## Public figures (the generator's own functions on the planned map)", "",
-         "- over_merged flips on refresh: " + ("; ".join(f"{k} {v}" for k, v in sorted(flips.items())) or "none")
-         + f"; fills born over-merged: {fill_over}"]
+         "## Public figures (the generator's own functions on the planned map)", ""]
     if figures:
         t = figures["could_adopt_total"]
         L += [f"- Fact Sheet \"Could adopt\" total: {t[0]} to {t[1]}",
@@ -554,7 +596,7 @@ def write_receipt(plan, view, figures, rows, orphan_rows, identities, out, today
 def plan_drift(plan, expected):
     """{what: sample of keys} where the recomputed plan differs from the reviewed
     plan.json: a fill, refresh or orphan key set, or ("content") an entry whose
-    hash moved since the dry run (a title, an offering, an over_merged flag).
+    hash moved since the dry run (a title, an offering, a subject spread).
     Empty means apply."""
     out = {}
     for name in ("fill", "refresh", "orphan"):
@@ -683,13 +725,18 @@ def do_apply(args, art, art_path, identities, records, cat, sg, mem, plan):
     if args.ruling:
         era["ruling"] = args.ruling.strip()
     before_bytes = open(art_path, "rb").read()
+    totals_before = {k: art[k] for k in ("records_with_nonempty_leverage", "total_adoption_leverage") if k in art}
     art["identities"] = new_ident
+    lev = refresh_leverage(art)
+    era["leverage_refreshed"] = len(lev["changed"])
     art.setdefault(ERA, []).append(era)
     after_bytes = _map_bytes(art, _trailing_nl(art_path))
     receipt = {"_status": f"PENDING {now}: written before the map; settled by the next run if interrupted",
                "_generated_by": GENERATED_BY, "_rule": RULE, "state": "pending_apply",
                "applied_at": now, "era": era, "map_sha_before": _sha(before_bytes),
-               "map_sha_after": _sha(after_bytes), "key_order_before": list(identities), "entries": entries}
+               "map_sha_after": _sha(after_bytes), "key_order_before": list(identities), "entries": entries,
+               "leverage_before": [[i, art["articulations"][i].get("course_id"), b] for i, b in lev["changed"]],
+               "totals_before": totals_before}
     _write_receipt(receipt_path, receipt)        # 1. pending: names both map states
     _write_map(art_path, after_bytes)            # 2. the map
     receipt.update(state="applied", _status=f"APPLIED {now}")
@@ -736,6 +783,17 @@ def do_undo(path, art_path):
     except ValueError as err:
         sys.exit(f"ABORT: {err}")
     art["identities"] = restored
+    # The records' leverage the apply refreshed goes back where the record still
+    # holds what the apply wrote (an older receipt has none to restore).
+    recs = art.get("articulations") or []
+    for i, cid, b in receipt.get("leverage_before") or []:
+        if i < len(recs) and recs[i].get("course_id") == cid:
+            for k in ("adoption_leverage", "adoption_leverage_count"):
+                if k in b:
+                    recs[i][k] = b[k]
+                else:
+                    recs[i].pop(k, None)
+    art.update(receipt.get("totals_before") or {})
     era = [e for e in art.get(ERA, []) if e.get("at") != receipt["applied_at"]]
     if era:
         art[ERA] = era
@@ -763,6 +821,8 @@ def main():
     ap.add_argument("--ruling")
     ap.add_argument("--undo")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--refresh-leverage", action="store_true",
+                    help="recompute every record's adoption_leverage from its identity's offering and write the map")
     ap.add_argument("--rows", action="store_true", help="dry run: also run the export twice and count changed rows")
     ap.add_argument("--out")
     args = ap.parse_args()
@@ -777,6 +837,13 @@ def main():
     records = art.get("articulations") or []
     cat = _load("coci_minted_courses.json")["courses"]
     sg = _load("coci_minted_singletons.json")["courses"]
+    if args.refresh_leverage:
+        lev = refresh_leverage(art)
+        _write_map(art_path, _map_bytes(art, _trailing_nl(art_path)))
+        print(f"leverage refreshed on {len(lev['changed']):,} records ({dict(lev['by_system'])}); "
+              f"no identity entry, left unchanged: {len(lev['unresolved'])} {lev['unresolved']}; total "
+              f"{art.get('total_adoption_leverage')}")
+        return 0
     if args.check:
         miss = missing_entries(identities, records, cat, sg)
         print(f"articulated live M-IDs with no identities entry: {len(miss)}"

@@ -134,7 +134,7 @@ const ADOPTION = { schema: 1, written_at: "2026-10-31T08:00:00Z", cip_sectors: {
     "CompTIA Security+": { a: { [A("Cabrillo College")]: [3, [["CIS 75", "3 hours in Introduction Information Systems Security"]]],
       [A("Chabot College")]: [2, [["CNT 69", "2 hours in Network Security"]]] },
       c: { [A("Cañada College")]: [["CIS 60", "", 3]], [A("Cabrillo College")]: [["CIS 75", "", 3]], [A("De Anza College")]: [["CIS 108", "", 4.5]] },
-      w: 4, s: "11", p: 3,
+      s: "11", p: 3,
       x: [["MAPCBEN-SF(-1-001", "Security Fund. (Security+)", 3], ["MAPCXI-CS-1-001", "CompTIA Security+", 3], ["MAPCXN-SCP1-1-001", "Security+ Prep", 2], ["MAPCxS-CSS/-1-001", "CS 004", 3]] },
     "IBEW Electrician Apprenticeship — Year 1": { a: { [A("Norco College")]: [3.5, [["ELC 401", "3.5 hours in Introduction to Electrical Theory"]]], [A("Bakersfield College")]: [0, []] },
       s: "46", p: 3.5, x: [["MAPAPP-IBEW-1-001", "IBEW Year 1", 3.5]] }
@@ -703,7 +703,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   const could = Array.from(fold(t.d, "more").querySelectorAll(".exh-pn-ul")).pop();
   check("Could adopt lists the teaching colleges, the articulating one left out", /Cañada College already teaches CIS 60 \(3 units\)/.test(txt(could))
     && /De Anza College already teaches CIS 108 \(4\.5 units\)/.test(txt(could)) && !/Cabrillo/.test(txt(could)), txt(could));
-  check("the over-merged colleges are counted, never named", /4 colleges teach a course under an identity that joins too many courses to name them/.test(txt(cp)));
+  check("no withheld line: the over-merge gate is gone (Sam, 2026-12-18)", !/joins too many courses/.test(txt(cp)));
   check("an adopter MAP records beyond the reference is named with its line", /Chabot College\s*, 2 units: CNT 69, 2 hours in Network Security/.test(txt(cp)), txt(cp));
   check("the four exhibits are the members", cp.querySelectorAll(".exh-l-pn-table tbody tr").length === 4);
   check("an articulating college's verified exhibit links MAP; an unverified one never shows", /Cabrillo College, 3 units.*Its exhibit in MAP: MAPCXI-CS-1-001/.test(txt(cp)) && !/NOT-VERIFIED/.test(txt(cp))

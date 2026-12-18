@@ -21,7 +21,7 @@ What it joins, all committed files:
                                       identity, and how many colleges hold each identity
   unified_courses_data.js             the C-ID, CCN and M-ID titles in each card's subject area (Same subject)
   statewide_prescriptive.js           the colleges that already teach a course mapped to a credential's
-                                      M-ID identity, and the courses (over-merged identities withheld):
+                                      M-ID identity, and the courses (every college teaching one):
                                       Exhibit Adoption's could-adopt since Sam's ruling of 2026-09-24
   kb/unified_titles.json              the local titles already under the proposed title
   kb/credentials.json                 whether the proposed title is a credential yet, its training site
@@ -444,7 +444,7 @@ def adoption_file(statewide, prescriptive):
             if row[0] and row[0] not in [k[0] for k in rec["records"]]:
                 rec["records"].append(row)
     for ut, p in (prescriptive or {}).items():
-        if ut in by or (p or {}).get("n_colleges") or (p or {}).get("withheld"):
+        if ut in by or (p or {}).get("n_colleges"):
             by.setdefault(ut, {"art": {}, "records": [], "cip": ""})
     out = {}
     for ut in sorted(by):
@@ -455,9 +455,6 @@ def adoption_file(statewide, prescriptive):
         entry = {"a": {c: [units.get(c, 0.0), lines] for c, lines in art.items()}}
         if could:
             entry["c"] = could
-        held_back = ((prescriptive or {}).get(ut) or {}).get("withheld") or 0
-        if held_back:
-            entry["w"] = held_back
         if rec["records"]:
             entry["x"] = sorted(rec["records"])
         if rec["cip"]:
@@ -478,8 +475,8 @@ def adoption_file(statewide, prescriptive):
                   "Exhibit Adoption's per-credential view. Per canonical credential: a = college index -> "
                   "[units, [[course, credit recommendation]]] for each college that articulated it; c = college "
                   "index -> [[course, \"\", units]] for each college that already teaches a course mapped to its "
-                  "M-ID identity (statewide_prescriptive.js; never the TOP or C-ID program overlap); w = colleges "
-                  "withheld because the identity is over-merged; x = [[exhibit id, MAP title, units]]; s = the "
+                  "M-ID identity (statewide_prescriptive.js; never the TOP or C-ID program overlap); "
+                  "x = [[exhibit id, MAP title, units]]; s = the "
                   "CIP sector; p = the median articulating college's units (the peer benchmark).",
         "written_at": iso_now(),
         "sources": {"statewide": statewide.get("generated_at")},

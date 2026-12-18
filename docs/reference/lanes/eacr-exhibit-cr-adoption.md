@@ -28,6 +28,8 @@ ruling travels with the fold: no could-adopt list on any screen comes from `pote
 
 **The Exhibits work of S647 (#3233 `d2d51532`, 2026-11-13).** The per-credential view lives in the Exhibits tab, so the fixes Sam asked for that afternoon land there: Review's side panel shows the aligned local course first and opens each MAP source id as a summary; Another look and the rename batch stop returning decided titles; a proposal takes an official credential name only on the industry-certification path and a course title only for credit by exam and noncredit (`d-exhibits-course-title-gate-s647`). S648 tightened the issuer-word test, coded an "or" between two tests as written, kept CompTIA exam series as aliases and added each proposal's name source; the Las Positas cards wait for Sam: state, decisions and NEXT in [`cer-procedures`](cer-procedures.md), *The #3223 and #3228 follow-ups*.
 
+**DECIDED (S838, 2026-12-18): the over_merged gate is gone (Sam).** Could-adopt is every college teaching a course in the M-ID; subject spread stays as a plain number for information; TOP/CIP never gate. The outcome-based check in `kb/_mid_mapped_readiness.py` (same college split across outline groups) is the replacement during the SLO/PLO remint. The same PR recomputes every M-ID record's `adoption_leverage` from `colleges_offering` minus `earned_by_colleges`, and `kb/_identities_rebuild.py` now refreshes it on every rebuild.
+
 ## Status
 
 ✅ **SAM'S TEN TWEAKS OF 2026-09-24 ARE LIVE** ([#1681](https://github.com/CPL-Initiative/cpl-project-tracker/pull/1681); the data

@@ -461,7 +461,7 @@ ALGO_DESCRIPTIONS = {
         "source":      "Articulation columns: kb/coci_articulations.json — earned MAP articulations (View_ArticulatedMAPExhibits) resolved to the unified course-identity layer. Student columns: not on file yet (see the card notes).",
         "formula":     "Group earned articulations by unified course identity (C-ID/CCN when the row carries a CID Number, else a minted M-ID; multi-M-ID rows disambiguated by local Course Title). Per identity: count colleges that earned it, the modal credit recommendation, linked credential(s), and adoption leverage = peer colleges teaching the same identity that have not yet earned the articulation.",
         "assumptions": "One identity = one common course across colleges. Adoption leverage is a candidate list, not a guarantee — title-consistent membership only.",
-        "caveats":     "GE-area articulations are excluded (routed separately). Adoption leverage is suppressed (shown as flagged) for identities marked over_merged, since the cluster may conflate distinct courses and would yield bogus adoption targets.",
+        "caveats":     "GE-area articulations are excluded (routed separately). Adoption leverage counts every college teaching a course in the identity; subject spread is shown for information only and never withholds a college (ruled 2026-12-18).",
         "last_modified": "2026-05-22",
     },
 
@@ -6171,7 +6171,9 @@ def _statewide_could_adopt_by_sector(art=None):
     adoption_leverage → the statewide program-area via
     kb/statewide_exhibit_categories.json (matched on the unified credential
     title). M-ID leverage only (mirrors _build_statewide_prescriptive; C-ID
-    leverage deferred), over_merged withheld. Returns ({sector: n}, n_total) or
+    leverage deferred). Every leverage college counts: could-adopt is every
+    college teaching a course in the M-ID, with no subject-spread gate (Sam,
+    2026-12-18). Returns ({sector: n}, n_total) or
     ({}, 0) when inputs are absent. ``art`` replaces the committed
     coci_articulations.json (kb/_identities_rebuild.py measures a planned map)."""
     art_path = os.path.join(SCRIPT_DIR, "kb", "coci_articulations.json")
@@ -6195,9 +6197,6 @@ def _statewide_could_adopt_by_sector(art=None):
             continue
         lev = r.get("adoption_leverage")
         if not isinstance(lev, list) or not lev:
-            continue
-        cid = r.get("course_id")
-        if bool(r.get("over_merged")) or bool((ids.get(cid) or {}).get("over_merged")):
             continue
         # Exact statewide-exhibit title match only (titles are pre-casefolded by
         # _load_statewide_categories) — NOT the fallback bucket, so non-statewide
@@ -7922,10 +7921,8 @@ def _build_articulations_by_course():
     per-identity dicts (ranked by adoption leverage), or None if the file is
     absent.
 
-    Over-merge guardrail: adoption leverage on identities flagged `over_merged`
-    is NOT presented as actionable (the cluster may conflate distinct courses);
-    such rows carry over_merged=True so the renderer can suppress/badge the
-    number rather than suggest a bogus cross-college adoption.
+    Leverage is always the real leverage: could-adopt is every college teaching
+    a course in the identity, with no subject-spread gate (Sam, 2026-12-18).
     """
     from collections import Counter, defaultdict
 
@@ -7945,7 +7942,7 @@ def _build_articulations_by_course():
 
     agg = defaultdict(lambda: {
         "earned": set(), "creds": Counter(), "credit_recs": Counter(),
-        "titles": Counter(), "leverage": 0, "over_merged": False, "flagged": False,
+        "titles": Counter(), "leverage": 0, "flagged": False,
     })
     for r in records:
         cid = r.get("course_id")
@@ -7961,15 +7958,12 @@ def _build_articulations_by_course():
             if lc.get("title"):
                 a["titles"][lc["title"]] += 1
         a["leverage"] = max(a["leverage"], r.get("adoption_leverage_count", 0) or 0)
-        if r.get("over_merged"):
-            a["over_merged"] = True
         if r.get("quality_flag"):
             a["flagged"] = True
 
     out = []
     for cid, a in agg.items():
         ident = idents.get(cid, {})
-        over = a["over_merged"] or bool(ident.get("over_merged"))
         title = ident.get("title") or (a["titles"].most_common(1)[0][0] if a["titles"] else "")
         cred = a["creds"].most_common(1)[0][0] if a["creds"] else ""
         n_cred = len(a["creds"])
@@ -7985,14 +7979,12 @@ def _build_articulations_by_course():
             "credential": cred,
             "credential_count": n_cred,
             # Leverage = peer colleges teaching the same identity that have NOT yet
-            # earned this articulation. Zeroed-out for over-merged clusters so the
-            # number is never read as an actionable adoption target.
-            "leverage": 0 if over else a["leverage"],
-            "over_merged": over,
+            # earned this articulation.
+            "leverage": a["leverage"],
             "flagged": a["flagged"],
         })
-    # Clean, high-leverage identities first; over-merged rows sink to the bottom.
-    out.sort(key=lambda x: (x["over_merged"], -x["leverage"], -x["colleges_earned"]))
+    # High-leverage identities first.
+    out.sort(key=lambda x: (-x["leverage"], -x["colleges_earned"]))
     return out
 
 
@@ -8205,7 +8197,7 @@ def _build_statewide_prescriptive(art_doc=None):
     """Per-credential prescriptive adoption layer for the EACR "Credential view".
 
     Returns ``unified_title -> {colleges:[{college, courses:[{subject,number,
-    units}]}], n_colleges, withheld}`` (or None if the inputs are absent).
+    units}]}], n_colleges}`` (or None if the inputs are absent).
 
     For each credential, names the specific local course a *potential adopter*
     college already teaches that maps to the credential's M-ID identity — turning
@@ -8223,10 +8215,9 @@ def _build_statewide_prescriptive(art_doc=None):
     (CompTIA A+ → ~24), so the per-college recommendations union across them.
 
     Guardrails:
-      - Over-merge (§6a): leverage on ``over_merged`` course_ids is WITHHELD
-        (counted, never emitted) so a conflated cluster never yields a bogus
-        target. A college still surfaces if a CLEAN M-ID for the same credential
-        lists it; ``withheld`` counts only colleges with no clean source.
+      - No subject-spread gate (Sam, 2026-12-18): could-adopt is a clean
+        articulation bridge, so every leverage college of every M-ID record is
+        emitted. TOP/CIP never gate it.
       - The (subject, number) membership key is lossy → recs are "likely".
       - M-ID leverage only (resolves ~100% from committed JSON). C-ID leverage is
         deferred — its per-college courses are keyed by CIDNumber in the 24 MB raw
@@ -8256,7 +8247,6 @@ def _build_statewide_prescriptive(art_doc=None):
     memberships = mem_doc.get("memberships", {}) or {}
 
     acc = {}        # unified_title -> college -> set[(subject, number, units)]
-    withheld = {}   # unified_title -> set[colleges withheld via over_merged ids]
 
     for r in records:
         if r.get("identity_system") != "M-ID":
@@ -8268,14 +8258,6 @@ def _build_statewide_prescriptive(art_doc=None):
         if not ut:
             continue
         cid = r.get("course_id")
-        over = bool(r.get("over_merged")) or bool((identities.get(cid) or {}).get("over_merged"))
-        if over:
-            w = withheld.setdefault(ut, set())
-            for c in lev:
-                c = (c or "").strip()
-                if c:
-                    w.add(c)
-            continue
         by_college = {}
         for m in (memberships.get(cid) or []):
             by_college.setdefault((m.get("college") or "").strip(), []).append(m)
@@ -8303,15 +8285,7 @@ def _build_statewide_prescriptive(art_doc=None):
                 "courses": [{"subject": s, "number": n, "units": u} for (s, n, u) in cs[:4]],
             })
         rows.sort(key=lambda x: x["college"])
-        clean = {r["college"] for r in rows}
-        w_only = withheld.get(ut, set()) - clean
-        out[ut] = {"colleges": rows, "n_colleges": len(rows), "withheld": len(w_only)}
-    # Credentials whose every M-ID leverage record was over_merged still surface
-    # the withheld count so the card stays honest ("N flagged, withheld") even
-    # with zero clean recommendations.
-    for ut, w in withheld.items():
-        if ut not in out and w:
-            out[ut] = {"colleges": [], "n_colleges": 0, "withheld": len(w)}
+        out[ut] = {"colleges": rows, "n_colleges": len(rows)}
     return out
 
 
@@ -9144,9 +9118,8 @@ def export_credential_reference():
                     if is_ccc:
                         ccc_recs[cr] += 1
             adopter_cols.update(c for c in (a.get("earned_by_colleges") or []) if c)
-            # Over-merge guardrail (§6a): never surface leverage off a conflated cluster.
-            if not a.get("over_merged"):
-                potential_cols.update(c for c in (a.get("adoption_leverage") or []) if c)
+            # Could-adopt is every college teaching a course in the M-ID (Sam, 2026-12-18).
+            potential_cols.update(c for c in (a.get("adoption_leverage") or []) if c)
             m = course_meta.get(cid) or {}
             if m.get("discipline"):
                 disc_counter[m["discipline"]] += 1
@@ -10111,7 +10084,9 @@ def export_unified_courses():
         _cm = crnc_mirror.get(cid)
         mirror = {"mirror": "mirror", "partial_mirror": "partial"}.get((_cm or {}).get("class"), "")
         return {
-            "over_merged": bool(use_spread and sp >= 8),
+            # How many local subject codes the member courses use: a plain
+            # number for information only; it never gates (Sam, 2026-12-18).
+            "subject_spread": sp if use_spread else None,
             "credit_mixed": bool(v.get("credit_status_mixed")),
             "crnc_mirror": mirror,
             "top_mixed": bool(v.get("top_code_mixed")),
@@ -10179,7 +10154,7 @@ def export_unified_courses():
                      "subj": [v["subject"]] if v.get("subject") else [],
                      "members": v.get("source_college_count"), "conf": v.get("confidence"),
                      "id_system": v.get("id_system"), "locked": True,
-                     "flags": {"over_merged": False, "credit_mixed": False, "top_mixed": False,
+                     "flags": {"subject_spread": None, "credit_mixed": False, "top_mixed": False,
                                "ncc_mixed": False, "reviewed": True},
                      "reviewed_by": _public_reviewer(v.get("reviewed_by")), "reviewed_at": (v.get("reviewed_at") or "")[:10],
                      "adopted": [cidx(c) for c in ad], "potential": [cidx(c) for c in pot]})
@@ -10206,7 +10181,7 @@ def export_unified_courses():
                      "subj": [c["subject"]] if c.get("subject") else [],
                      "members": None, "conf": None,
                      "id_system": "CCN-ID", "locked": True,
-                     "flags": {"over_merged": False, "credit_mixed": False, "top_mixed": False,
+                     "flags": {"subject_spread": None, "credit_mixed": False, "top_mixed": False,
                                "ncc_mixed": False, "reviewed": True},
                      "reviewed_by": None, "reviewed_at": "",
                      "adopted": [], "potential": []})
@@ -10363,7 +10338,7 @@ def export_unified_courses():
                      "subj": subs, "members": len(all_members),
                      "conf": cur.get("confidence_override") if cur.get("confidence_override") is not None else c_conf,
                      "id_system": t_idsys, "locked": False, "title_variants": variants,
-                     "flags": {"over_merged": False,
+                     "flags": {"subject_spread": None,
                                "credit_mixed": credit_mixed and not cur.get("credit_status"),
                                "top_mixed":    top_mixed    and not cur.get("top_code"),
                                "ncc_mixed": False, "reviewed": _verified},
@@ -10876,7 +10851,7 @@ def export_unified_courses():
             target = anchor or {
                 "kind": "Course", "id": oid, "id_system": g["sys"], "locked": False,
                 "credit": None, "units": None, "top": None, "conf": None,
-                "flags": {"over_merged": False, "credit_mixed": False,
+                "flags": {"subject_spread": None, "credit_mixed": False,
                           "top_mixed": False, "ncc_mixed": False, "reviewed": False},
                 "reviewed_by": None, "reviewed_at": "",
             }
@@ -10937,7 +10912,7 @@ def export_unified_courses():
                              "top": None, "conf": None,
                              "subj": [oid.split()[0]] if " " in oid else [],
                              "members": ncol,
-                             "flags": {"over_merged": False, "credit_mixed": False,
+                             "flags": {"subject_spread": None, "credit_mixed": False,
                                        "top_mixed": False, "ncc_mixed": False,
                                        "reviewed": False},
                              "reviewed_by": None, "reviewed_at": "",
@@ -11990,7 +11965,7 @@ def export_unified_courses():
 
     # ---- full xlsx export (Course + Cluster + Singleton, incl. college name lists) ----
     headers = ["Kind", "ID", "Title", "Discipline", "Credit Status", "Units", "TOP Code",
-               "Subject(s)", "Members", "Confidence", "Over-merged", "Credit mixed", "TOP mixed",
+               "Subject(s)", "Members", "Confidence", "Subject spread", "Credit mixed", "TOP mixed",
                "Noncredit mixed", "Reviewed", "Curated by", "Curated on", "Adopted (count)",
                "Adopted colleges", "Adoptable (count)", "Adoptable colleges"]
     xrows = []
@@ -12012,7 +11987,8 @@ def export_unified_courses():
         ad, pot = rollup(mids)
         xrows.append([kind, cid, title, disc, credit, units, top, "; ".join(subj or []),
                       members, ("" if conf is None else conf),
-                      *["Y" if fl[k] else "" for k in ("over_merged", "credit_mixed", "top_mixed", "ncc_mixed", "reviewed")],
+                      ("" if fl.get("subject_spread") is None else fl["subject_spread"]),
+                      *["Y" if fl[k] else "" for k in ("credit_mixed", "top_mixed", "ncc_mixed", "reviewed")],
                       reviewed_by_of(cid) or "", reviewed_at_of(cid),
                       len(ad), "; ".join(ad), len(pot), "; ".join(pot)])
 
@@ -12587,12 +12563,9 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
     if abc_all:
         abc_top = abc_all[:50]
         n_ident = len(abc_all)
-        n_over = sum(1 for r in abc_all if r["over_merged"])
         n_multi = sum(1 for r in abc_all if r["colleges_earned"] > 1)
 
         def _abc_lev(r):
-            if r["over_merged"]:
-                return '<span class="exhibit-cell-num" title="Over-merged cluster — leverage withheld">&#9888; flagged</span>'
             return f'<span class="exhibit-cell-num">{fmt(r["leverage"])}</span>'
 
         def _abc_course(r):
@@ -12626,14 +12599,13 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                             "50 is not on file yet."], lead=2) if stu else None),
             footer=(f'Earned articulations grouped by unified course identity. '
                     f'Adoption leverage = peer colleges teaching the same course that have not yet earned it. '
-                    f'{fmt(n_over)} over-merged identities show leverage as &#9888; flagged (withheld). '
                     f'Full set ({fmt(n_ident)} identities) in the Excel export.'),
             xlsx_rows=[
                 [i + 1,
                  f'{r["title"]} ({r["course_id"]} · {id_sys_label(r["id_system"])})' if r["title"] else f'{r["course_id"]} · {id_sys_label(r["id_system"])}',
                  r["discipline"], r["colleges_earned"], r["credit_rec"],
                  r["credential"] + (f' (+{r["credential_count"]-1})' if r["credential_count"] > 1 else ""),
-                 "over-merged (withheld)" if r["over_merged"] else r["leverage"]]
+                 r["leverage"]]
                 for i, r in enumerate(abc_all)
             ],
         )
@@ -15035,8 +15007,8 @@ def main():
     # ── Write the EACR prescriptive adoption layer (PR-4) ──
     # Lazy companion to statewide_data.js, keyed by unified_title: per credential,
     # the colleges that could adopt it and the likely local course each already
-    # teaches (M-ID adoption_leverage ⨝ minted memberships; over-merged withheld,
-    # §6a). Consumed by the EACR v2 "Credential view". Always written (empty global
+    # teaches (M-ID adoption_leverage ⨝ minted memberships; every college teaching
+    # a course in the M-ID, no subject-spread gate, Sam 2026-12-18). Consumed by the EACR v2 "Credential view". Always written (empty global
     # if inputs are absent) so the consumer lookup is defined and a stale prior
     # file never lingers.
     pres_js_path = os.path.join(SCRIPT_DIR, "statewide_prescriptive.js")
@@ -15047,20 +15019,19 @@ def main():
         print(f"  Prescriptive layer build failed ({e}); writing empty global")
     if prescriptive:
         n_recs = sum(p["n_colleges"] for p in prescriptive.values())
-        n_withheld = sum(p["withheld"] for p in prescriptive.values())
         pres_js = (
             "/* EACR prescriptive adoption layer — auto-generated. DO NOT EDIT.\n"
             "   unified_title -> {colleges:[{college, courses:[{subject,number,units}]}],\n"
-            "                     n_colleges, withheld}\n"
-            "   M-ID adoption_leverage joined to minted memberships; over-merged\n"
-            "   leverage is withheld (CLAUDE.md §6a). Recs are 'likely' (lossy key). */\n"
+            "                     n_colleges}\n"
+            "   M-ID adoption_leverage joined to minted memberships: every college\n"
+            "   teaching a course in the M-ID. Recs are 'likely' (lossy key). */\n"
             "window.CPL_STATEWIDE_PRESCRIPTIVE = "
             + json.dumps(prescriptive, ensure_ascii=False) + ";\n"
         )
         with open(pres_js_path, "w", encoding="utf-8") as f:
             f.write(pres_js)
         print(f"  Exported prescriptive layer to {pres_js_path} "
-              f"({len(prescriptive)} credentials, {n_recs} college recs, {n_withheld} withheld)")
+              f"({len(prescriptive)} credentials, {n_recs} college recs)")
     else:
         with open(pres_js_path, "w", encoding="utf-8") as f:
             f.write("/* prescriptive inputs absent — empty global */\n"

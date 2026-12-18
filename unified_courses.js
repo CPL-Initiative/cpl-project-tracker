@@ -3826,7 +3826,7 @@
     function rowFlagged(r) {
       var f = r.flags || {};
       var creditMixWarn = f.credit_mixed && f.crnc_mirror !== "mirror";
-      return !!(f.over_merged || creditMixWarn || f.top_mixed || f.ncc_mixed);
+      return !!(creditMixWarn || f.top_mixed || f.ncc_mixed);
     }
     function passes(r) {
       if (r._mergedAway) return false;
@@ -3883,7 +3883,15 @@
     function flagBadges(r) {
       var f = r.flags || {}, out = el("span", {});
       function b(on, txt, cls, tip) { if (on) out.appendChild(el("span", { class: "uc-badge " + cls, title: tip }, [txt])); }
-      b(f.over_merged, "over-merge", "warn", "subject_spread ≥ 8 — possible over-merge; review");
+      // Subject spread: how many local subject codes the member courses use. A
+      // plain number for information only (Sam, 2026-12-18): it never gates
+      // could-adopt and is not a warning. Shown from 2 up; 1 says nothing.
+      if (typeof f.subject_spread === "number" && f.subject_spread > 1) {
+        out.appendChild(el("span", { class: "uc-spread",
+          title: "How many local subject codes the member courses use; for information only",
+          style: "font-size:.72rem;color:var(--text-muted);margin:1px 6px 1px 0;white-space:nowrap;" },
+          ["Subject spread " + f.subject_spread]));
+      }
       // #6 (Sam, S69): the row's PRIMARY credit status is already in the Credit
       // column, so credit_mixed surfaces the OTHER status the row ALSO carries —
       // a "+ NC" / "+ CR" addition (abbrev per Sam), not a redundant status word.
@@ -4650,9 +4658,6 @@
         if (r.eu == null) { euTd.appendChild(document.createTextNode("—")); }
         else {
           euTd.appendChild(document.createTextNode(r.eu.toLocaleString()));
-          if (r.flags && r.flags.over_merged) euTd.appendChild(el("span",
-            { title: "Over-merged cluster — high-impact split candidate (the eligible-units may span conflated courses).",
-              style: "margin-left:4px;color:var(--mustard-text);cursor:help;" }, ["⚠"]));
         }
         tr.appendChild(euTd);
         tr.appendChild(el("td", {}, [r.st == null ? "—" : r.st.toLocaleString()]));

@@ -2598,6 +2598,13 @@ jobs:
       - name: Identities map rebuild guard (kb/_identities_rebuild.py)
         if: matrix.shard == 4
         run: python3 tests/identities_rebuild_test.py
+      # The over-merge gate is gone (Sam, 2026-12-18): could-adopt is every college
+      # teaching a course in the M-ID, every record's leverage is its identity's
+      # offering minus its earners, and no code reads the old flag. Imports the
+      # generator; no network.
+      - name: Over-merge gate removed (could-adopt, no subject-spread gate)
+        if: matrix.shard == 4
+        run: python3 tests/over_merged_gate_removed_test.py
       # SkyView's CPL payload (Session 238) — the join the CPL face and the
       # articulations light stand on. Guards that the join reaches exactly the
       # points carrying `ar`, that the coverage line's two numbers share one

@@ -453,7 +453,7 @@ folded in):
 Caveat: collapsing local-subject *variants* of the same course (MTH/MAT→MATH,
 MEDS/ALH→NURS) is the intended win. A few folds are looser (e.g. PSYC into CHDEV)
 — that is the **pre-existing title-grouping over-merge**, already carried on the
-identity as `subject_spread` / `over_merged` for reviewer triage; the re-mint
+identity as `subject_spread` (a plain number, for information only); the re-mint
 neither introduces nor worsens it (same title key as today's mint).
 
 ## Confirmation (b) — the granularity increase IS the over-merge fix

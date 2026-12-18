@@ -496,8 +496,6 @@ def build(root):
             rec["p"] = e["p"]
         if could:
             rec["c"] = sorted(could)
-        if e.get("w"):
-            rec["w"] = e["w"]
         if ids:
             rec["m"] = ids
         if recs.get(ut):
@@ -568,7 +566,7 @@ def build(root):
                   "y = CPL type indexes, s = CIP sector, p = the median articulating college's units, a = [[college, "
                   "units, credit lines]] for each college that articulated it, c = [[college, courses]] for each "
                   "college that already teaches a course mapped to its identity (never the TOP or C-ID overlap), "
-                  "w = colleges withheld because the identity is over-merged, m = [[exhibit id, building college "
+                  "m = [[exhibit id, building college "
                   "index or -1, building college's name when it has no column]] for Request Quick Adopt. review = Worth "
                   "a faculty review, Credential Engine's most-referenced credentials MAP has no exhibit for: t, i, "
                   "k = CTID, o = occupations (on more), n = industries (nn more), f = field (CIP), s = CIP sector, "

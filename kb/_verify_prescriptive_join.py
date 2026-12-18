@@ -15,7 +15,7 @@ matching). It lives in two committed KB files, joined on the M-ID `course_id`:
 
 This script builds the same `unified_title -> {colleges:[…]}` map the producer
 emits and validates it: the documented CNST M1029 spot-check, coverage stats,
-the over-merge guardrail, the CompTIA-A+ multi-M-ID aggregation, and the payload
+that every could-adopt pair is emitted (no subject-spread gate), the CompTIA-A+ multi-M-ID aggregation, and the payload
 size. It is the in-session test for a change whose full regen ISN'T testable here
 (the raw CustomReport isn't in the container). Run: `python3 kb/_verify_prescriptive_join.py`.
 
@@ -31,11 +31,12 @@ KB = os.path.dirname(os.path.abspath(__file__))
 
 def build_prescriptive(art_doc, mem_doc):
     """unified_title -> {colleges:[{college, courses:[{subject,number,units}], n_ids}],
-                         n_colleges, withheld}.
+                         n_colleges}.
 
-    M-ID leverage only (resolves 100% from committed JSON). Over-merged course_ids
-    are WITHHELD (counted, not emitted) per the §6a guardrail. The (subject,number)
-    membership key is lossy, so recommendations are "likely", not certain.
+    M-ID leverage only (resolves 100% from committed JSON). Every leverage college
+    is emitted: could-adopt is every college teaching a course in the M-ID, with
+    no subject-spread gate (Sam, 2026-12-18). The (subject,number) membership key
+    is lossy, so recommendations are "likely", not certain.
     """
     identities = art_doc.get("identities", {}) or {}
     records = art_doc.get("articulations", []) or []
@@ -43,9 +44,8 @@ def build_prescriptive(art_doc, mem_doc):
 
     # unified_title -> college -> {courses: set[(subject,number,units)], ids: set[cid]}
     acc = {}
-    withheld = {}   # unified_title -> set(colleges withheld via over_merged ids)
     stats = {"slots_total": 0, "slots_resolved": 0, "slots_unresolved": 0,
-             "records_mid": 0, "records_over_merged": 0, "cid_missing_membership": 0}
+             "records_mid": 0, "cid_missing_membership": 0}
 
     for r in records:
         if r.get("identity_system") != "M-ID":
@@ -57,16 +57,8 @@ def build_prescriptive(art_doc, mem_doc):
         if not ut:
             continue
         cid = r.get("course_id")
-        over = bool(r.get("over_merged")) or bool((identities.get(cid) or {}).get("over_merged"))
         stats["records_mid"] += 1
         stats["slots_total"] += len(lev)
-
-        if over:
-            stats["records_over_merged"] += 1
-            w = withheld.setdefault(ut, set())
-            for c in lev:
-                w.add(c)
-            continue
 
         members = memberships.get(cid)
         if not members:
@@ -106,16 +98,7 @@ def build_prescriptive(art_doc, mem_doc):
                 "courses": [{"subject": s, "number": n, "units": u} for (s, n, u) in courses[:4]],
             })
         rows.sort(key=lambda x: x["college"])
-        w = withheld.get(ut, set())
-        # Don't double-count a college that also has a clean recommendation.
-        clean = {r["college"] for r in rows}
-        w_only = sorted(w - clean)
-        out[ut] = {"colleges": rows, "n_colleges": len(rows), "withheld": len(w_only)}
-    # Fold in titles that were ENTIRELY withheld (all their ids over_merged).
-    for ut, w in withheld.items():
-        if ut not in out:
-            clean = set()
-            out[ut] = {"colleges": [], "n_colleges": 0, "withheld": len(w)}
+        out[ut] = {"colleges": rows, "n_colleges": len(rows)}
     return out, stats
 
 
@@ -142,7 +125,13 @@ def main():
 
     print("\n=== SPOT-CHECK: CNST M1029 (Carpenters Apprenticeship — Drywall/Lather) ===")
     # The articulation record's unified_title:
-    cnst = [r for r in art["articulations"] if r.get("course_id") == "CNST M1029"]
+    # The spot-check id was minted as CNST M1029; later re-mints moved it, so it
+    # resolves through the one alias chain (Rule 7), never a direct lookup.
+    sys.path.insert(0, KB)
+    import alias_chain
+    cnst_id = alias_chain.resolve_id("CNST M1029", alias_chain.load_maps(alias_chain.ALIAS_MAPS))
+    print(f"  CNST M1029 resolves to {cnst_id}")
+    cnst = [r for r in art["articulations"] if r.get("course_id") == cnst_id]
     ut = cnst[0]["unified_title"] if cnst else None
     print(f"  unified_title: {ut!r} | leverage: {cnst[0].get('adoption_leverage') if cnst else None}")
     entry = pres.get(ut, {})
@@ -157,13 +146,11 @@ def main():
             print(f"    {cn} -> {txt or '(course not resolved)'}")
             check(f"{cn} resolves to a named local course", bool(crs))
 
-    print("\n=== OVER-MERGE GUARDRAIL ===")
-    # The guarantee (§6a): a college is never recommended SOLELY because of an
-    # over_merged cluster. A college may still legitimately appear if a *clean*
-    # (non-over-merged) M-ID for the same unified_title also lists it. So the
-    # real invariant is: every emitted (title, college) recommendation has a
-    # clean source. Recompute the clean / over-merged-only pair sets independently.
-    clean_pairs, overmerged_pairs = set(), set()
+    print("\n=== EVERY COULD-ADOPT PAIR IS EMITTED (no subject-spread gate) ===")
+    # Sam, 2026-12-18: could-adopt is a clean articulation bridge. Every
+    # (title, college) pair in an M-ID record's adoption_leverage is emitted,
+    # whatever the identity's subject spread.
+    all_pairs = set()
     for r in art["articulations"]:
         if r.get("identity_system") != "M-ID":
             continue
@@ -171,23 +158,23 @@ def main():
         if not isinstance(lev, list) or not lev:
             continue
         ut = r.get("unified_title") or ""
-        cid = r.get("course_id")
-        over = bool(r.get("over_merged")) or bool((art["identities"].get(cid) or {}).get("over_merged"))
+        if not ut:
+            continue
         for c in lev:
-            pair = (ut, (c or "").strip())
-            (overmerged_pairs if over else clean_pairs).add(pair)
+            c = (c or "").strip()
+            if c:
+                all_pairs.add((ut, c))
     emitted_pairs = {(ut, c["college"]) for ut, p in pres.items() for c in p["colleges"]}
-    over_merged_only = overmerged_pairs - clean_pairs
-    print(f"  clean (title,college) pairs: {len(clean_pairs):,} | "
-          f"over-merged-only pairs (must NOT be emitted): {len(over_merged_only):,}")
-    check("every emitted recommendation has a clean (non-over-merged) source",
-          emitted_pairs <= clean_pairs)
-    check("no over-merged-ONLY pair leaked into the output",
-          not (emitted_pairs & over_merged_only))
-    total_withheld = sum(p["withheld"] for p in pres.values())
-    check("the over-merge guardrail actually fired somewhere (withheld > 0)",
-          total_withheld > 0)
-    print(f"  total colleges withheld (over-merged, no clean source): {total_withheld:,}")
+    print(f"  leverage (title,college) pairs: {len(all_pairs):,} | emitted: {len(emitted_pairs):,}")
+    check("every leverage pair is emitted, and nothing else", emitted_pairs == all_pairs)
+    sys.path.insert(0, os.path.dirname(KB))
+    try:
+        import excel_to_dashboard as e
+        prod = e._build_statewide_prescriptive(art)
+        check("the generator's _build_statewide_prescriptive matches this reference",
+              prod == pres)
+    except ImportError as ex:
+        print(f"  (generator not importable here: {ex})")
 
     print("\n=== CompTIA A+ multi-M-ID aggregation ===")
     aplus = [r for r in art["articulations"]
@@ -196,7 +183,7 @@ def main():
     print(f"  CompTIA A+ M-ID articulation records: {len(aplus)} across unified_titles: {uts}")
     for u in uts:
         if u in pres:
-            print(f"    {u!r}: {pres[u]['n_colleges']} colleges, {pres[u]['withheld']} withheld")
+            print(f"    {u!r}: {pres[u]['n_colleges']} colleges")
 
     print("\n" + ("ALL CHECKS PASSED" if not failures else f"{len(failures)} CHECK(S) FAILED"))
     return 1 if failures else 0
