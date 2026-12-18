@@ -5,8 +5,8 @@
   "_supersedes": "kb/coci_articulations.json (live, old keys)",
   "identities_with_articulations": 2319,
   "articulation_records": 4591,
-  "records_with_nonempty_leverage": 2600,
-  "total_adoption_leverage": 51993,
+  "records_with_nonempty_leverage": 2599,
+  "total_adoption_leverage": 51979,
   "total_adoption_leverage_before_remint": 64732,
   "identities": {
     "ACCT 110": {
@@ -39041,7 +39041,6 @@
       "discipline": "Architecture",
       "confidence": 0.72,
       "subject_spread": 2,
-      "over_merged": false,
       "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
@@ -52172,7 +52171,6 @@
       "discipline": "Architecture",
       "confidence": 0.72,
       "subject_spread": 5,
-      "over_merged": false,
       "is_singleton": false,
       "credit_status": "Credit",
       "credit_status_mixed": false,
@@ -52193,7 +52191,6 @@
       "discipline": "Architecture",
       "confidence": 0.72,
       "subject_spread": 1,
-      "over_merged": false,
       "is_singleton": true,
       "credit_status": "Credit",
       "credit_status_mixed": false,
@@ -77440,7 +77437,6 @@
     {
       "course_id": "CARP M1107",
       "identity_system": "M-ID",
-      "over_merged": false,
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
       "exhibit_title": "Carpenter’s Training Center CTCNC CARP 860",
@@ -77463,23 +77459,8 @@
           "title": "Materials of Construction"
         }
       ],
-      "adoption_leverage": [
-        "Bakersfield College",
-        "College of the Desert",
-        "Cosumnes River College",
-        "Cuesta College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "Fresno City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Pierce College",
-        "Los Angeles Trade Technical College",
-        "Norco College",
-        "San Diego Mesa College",
-        "San Joaquin Delta College",
-        "Victor Valley College"
-      ],
-      "adoption_leverage_count": 14,
+      "adoption_leverage": [],
+      "adoption_leverage_count": 0,
       "_remint_from": "M-ID ARCH 266"
     },
     {

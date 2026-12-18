@@ -7,15 +7,15 @@ The 48 local subjects behind the stray M-ID codes whose common subject scores un
 | 88 | Las Positas College | JAMS | Journalism and Media Studies | 1 | Introduction to Media | JOUR Journalism |
 | 88 | Santa Ana College | JAMS | Journalism and Media Studies | 4 | Advanced Intermediate Multimedia News Production; Advanced Multimedia News Production; Vis | JOUR Journalism |
 | 78 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
+| 69 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
 | 67 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
-| 65 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
 | 64 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
 | 63 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 63 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 61 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
 | 58 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 58 | Sierra College | SKDV | Skill Development | 1 | Information Literacy and Research Skills | LSKL Learning Assistance or Learning Skills |
-| 55 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
+| 56 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
 | 50 | Cerro Coso Community College | ARTC | (none) | 1 | Survey of Western Art from Renaissance to Contemporary Honors | ARTS Art |
 | 50 | City College of San Francisco | TICU | Custodial | 3 | Custodial Training; Custodial Training; Custodial Training for Healthcare Workers | VOCE Vocational |
 | 50 | Los Angeles Valley College | MEDIART | (none) | 1 | MYTHOLOGY, SPIRITUALITY, AND THE ART OF STORY | FTVE Film and Media Studies |
@@ -34,15 +34,15 @@ The 48 local subjects behind the stray M-ID codes whose common subject scores un
 | 21 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | COMM Communication Studies |
 | 18 | Bakersfield College | OFFT | Office Technology | 1 | Product Design | VOCE Vocational |
 | 17 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
-| 14 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | ESOL English as a Second Language |
+| 16 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | BUSI English as a Second Language |
 | 12 | Sacramento City College | SURVY | Surveying | 1 | Photogrammetry | BSOT Office Technologies |
 | 12 | Saddleback College | TOUR | Travel and Tourism | 8 | ADVANCED AIRLINE COMPUTER TRAINING; AIRLINE COMPUTER TRAINING; WORLD DESTINATIONS-PACIFIC, | TRVL History |
 | 8 | Allan Hancock College | LBRY | Library Skills | 1 | Advanced Research | LIBR Library Science |
 | 7 | Mt. San Antonio College | ARTZ | Art: Special Studio Arts | 1 | Specialized Studio-Art Studies | ARTS Art |
 | 7 | San Jose City College | Broadcasting (BROAD) | Broadcasting | 1 | Intermediate Radio Production | FTVE Film and Media Studies |
 | 6 | Citrus College | ESTH | Esthetician | 2 | Salon Success - Full-time; Salon Success Part I - Part-time | COSM Cosmetology |
+| 5 | Southwestern College | IDNM | (none) | 1 | TRENDS AND CAREERS IN NEW MEDIA | BUSI Media Production |
 | 4 | Ohlone College | AF | (none) | 2 | Evolution of the U.S. Air Force Air and Space Power; Foundations of the U.S. Air Force | FIRE Fire Technology |
-| 4 | Southwestern College | IDNM | (none) | 1 | TRENDS AND CAREERS IN NEW MEDIA | FMED Media Production |
 | 3 | North Orange Continuing Education Credit | COSY | (none) | 2 | MANICURIST/PEDICURIST; NEW CONCEPTS IN HAIR DESIGN | HORT Architecture |
 | 0 | College of the Canyons | NC.COMM | Communications Studies | 3 | Public Speaking for Interviews; Public Speaking for Social Media; Strategies and Tactics o | COMM Communication Studies (Speech Communication) |
 | 0 | College of the Canyons | NC.PHOT | Photography | 2 | Fundamentals of Digital Camera Equipment; Lab Practices for the Digital Darkroom | PHOT Photography |
