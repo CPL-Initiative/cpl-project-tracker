@@ -1457,17 +1457,21 @@
   // The frame in the shape the story view carries it (scripts/stories_sync.py pub_frame): x, y, py, z, fit.
   function pubFrame(fr) {
     var n = function (v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v * 10) / 10)); };
-    var one = function (f, withPy) {
+    var top = {};
+    var one = function (f, withPy, keepZero) {
       var o = { x: n(+f.dx, 0, 100), y: n(+f.dy, 0, 100) };
       if (withPy) o.py = n(+f.py, 0, 100);
       o.z = n(+f.zoom, 100, ZOOM_MAX); o.fit = !!f.fit;
       var sx = n(+f.sx || 0, NUDGE.sx[0], NUDGE.sx[1]), sy = n(+f.sy || 0, NUDGE.sy[0], NUDGE.sy[1]);
-      if (sx) o.sx = sx; if (sy) o.sy = sy;
+      // A surface under a nudged Hero header writes its 0 out, so the header's nudge does not leak onto it (COBIx, #5045).
+      if (sx || (keepZero && "sx" in top)) o.sx = sx;
+      if (sy || (keepZero && "sy" in top)) o.sy = sy;
       return o;
     };
     var out = one(fr, true);
+    top = out;
     if (fr.s && typeof fr.s === "object") SURFACES.slice(1).forEach(function (k) {
-      if (fr.s[k] && typeof fr.s[k] === "object") { out.s = out.s || {}; out.s[k] = one(frameView({ frame: fr, story_key: "" }, k), false); }
+      if (fr.s[k] && typeof fr.s[k] === "object") { out.s = out.s || {}; out.s[k] = one(frameView({ frame: fr, story_key: "" }, k), false, true); }
     });
     return out;
   }

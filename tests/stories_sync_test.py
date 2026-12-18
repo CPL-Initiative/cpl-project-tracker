@@ -238,6 +238,11 @@ check("an unchanged version 2 frame makes no change", c4 == [] and n4[0]["frame"
 check("a frame out of range is clamped; a blank value takes the default; fit is on only when true",
       S.pub_frame({"v": 2, "dx": 400, "dy": "x", "zoom": 5, "fit": "yes"}) == {"x": 100, "y": 35, "py": 35, "z": 100, "fit": False},
       S.pub_frame({"v": 2, "dx": 400, "dy": "x", "zoom": 5, "fit": "yes"}))
+_z = S.pub_frame({"v": 2, "dx": 50, "dy": 40, "zoom": 100, "sx": 15, "s": {"web": {"sx": 0}, "fact": {"zoom": 120}}})
+check("a surface reset to 0 under a nudged Hero header writes its 0, so the safe zone does not leak onto it (COBIx, #5045)",
+      _z["sx"] == 15 and _z["s"]["web"].get("sx") == 0 and _z["s"]["fact"].get("sx") == 15 and "sy" not in _z["s"]["web"], _z)
+_n = S.pub_frame({"v": 2, "dx": 50, "dy": 40, "zoom": 100, "s": {"web": {"sx": 0}}})
+check("with no nudge on the Hero header a surface carries no sx or sy", "sx" not in _n["s"]["web"] and "sy" not in _n["s"]["web"], _n)
 check("the table read asks for frame", ",frame," in S.COLUMNS)
 bp = open(os.path.join(ROOT, "scripts", "innovation_showcase", "build.py"), encoding="utf-8").read()
 check("the page build keeps an entry's frame (SHOWN)", '"frame")' in bp.split("SHOWN = ")[1].split("\n")[0])

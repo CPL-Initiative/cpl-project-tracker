@@ -138,7 +138,7 @@ def pub_frame(frame):
     if not isinstance(frame, dict) or frame.get("v") != FRAME_V:
         return None
 
-    def one(src, with_py):
+    def one(src, with_py, keep_zero=False):
         def n(key, default, lo, hi):
             try:
                 v = float(str(src.get(key)).strip().rstrip("%"))
@@ -157,20 +157,24 @@ def pub_frame(frame):
         # The nudge (UI spec v8, 2026-12-18): the photo moved inside its box, percent right and down, over a blurred
         # copy of itself; carried only when set, so an entry without one reads as before.
         sx, sy = n("sx", 0, NUDGE_SX[0], NUDGE_SX[1]), n("sy", 0, NUDGE_SY[0], NUDGE_SY[1])
-        if sx:
+        # A surface under a nudged Hero header writes its 0 out, so the header's nudge (the safe zone, sx 15) does not
+        # leak onto a surface reset to 0 when a page lays s.<surface> over the top level (COBIx, #5045).
+        if sx or (keep_zero and "sx" in out_top):
             out["sx"] = sx
-        if sy:
+        if sy or (keep_zero and "sy" in out_top):
             out["sy"] = sy
         return out
 
+    out_top = {}
     out = one(frame, True)
+    out_top.update(out)
     # A surface framed on its own (the slide show, the Fact Sheet card, the MAP website card) keeps its values under
     # s.<surface>, each over the Hero header's; the manager writes them, the pages read them.
     own = frame.get("s")
     if isinstance(own, dict):
         for k in FRAME_SURFACES:
             if isinstance(own.get(k), dict):
-                out.setdefault("s", {})[k] = one(dict({kk: frame.get(kk) for kk in ("dx", "dy", "zoom", "fit", "sx", "sy")}, **own[k]), False)
+                out.setdefault("s", {})[k] = one(dict({kk: frame.get(kk) for kk in ("dx", "dy", "zoom", "fit", "sx", "sy")}, **own[k]), False, True)
     return out
 
 
