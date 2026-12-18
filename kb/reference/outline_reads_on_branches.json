@@ -109,6 +109,15 @@
    "trial": true,
    "branch": "claude/slo-victor_valley",
    "slugs": "victor_valley"
+  },
+  {
+   "path": "kb/course_outcomes/trial_50212866044/read.json",
+   "at": "2026-12-18T02:57:16Z",
+   "wanted": 806,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/slo-victor_valley",
+   "slugs": "victor_valley"
   }
  ],
  "skipped": []
