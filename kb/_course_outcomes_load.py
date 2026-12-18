@@ -297,7 +297,51 @@ def read_files(host: str, slugs: list[str] | None = None) -> list[str]:
         if sset not in newest_of or rank > newest_of[sset][0]:
             newest_of[sset] = (rank, of)
     best = {k: v for k, v in best.items() if k[2] == newest_of[k[0]][1]}
-    return [p for _, p in sorted(best.values(), key=lambda x: x[1])]
+    chosen = [p for _, p in sorted(best.values(), key=lambda x: x[1])]
+    return _with_reads_a_partial_reread_superseded(host, chosen, void, ranks)
+
+
+def _with_reads_a_partial_reread_superseded(host, chosen, void, ranks):
+    """A partial later read adds to the whole read before it and never replaces it, the rule
+    kb/_build_commons_status.py already applies to the outcomes card (COBIx on #4770).
+
+    A new-only reread (its head carries "new_only") asked only for the courses no filed read held SLOs for, and a
+    targeted read of a few courses (Citrus College's 29 common course numbers, read 48120213385, after the full read
+    48075657356 of 1,029) holds part of the college too. Picked as the newest read, either one dropped every course
+    of the whole read before it from the committed reads: 7 new-only rereads (Shasta, Allan Hancock, Cuesta, City
+    College of San Francisco, Long Beach City College, Diablo Valley, Foothill) and Citrus. Here the newest earlier
+    whole read of the same colleges is read beside such a partial read, its own parts only. A whole reread still
+    replaces the read before it."""
+    if not chosen:
+        return chosen
+    heads = []
+    for path, d in _heads(host):
+        if d.get("complete") and str(d.get("run")) not in void:
+            heads.append((path, json.load(open(path))))
+    by_set: dict[frozenset, list] = {}
+    for path in chosen:
+        d = json.load(open(path))
+        by_set.setdefault(_slug_set(d), []).append((path, d))
+    extra = []
+    for sset, docs in by_set.items():
+        top = max(ranks[str(d["run"])] for _, d in docs)
+        rows_now = sum(len(d.get("rows") or []) for _, d in docs)
+        runs: dict[str, list] = {}
+        for path, d in heads:
+            if _slug_set(d) != sset or d.get("new_only") or ranks[str(d["run"])] >= top:
+                continue
+            runs.setdefault(str(d["run"]), []).append((path, d))
+        if not runs:
+            continue
+        prev = max(runs, key=lambda r: ranks[r])
+        rows_prev = sum(len(d.get("rows") or []) for _, d in runs[prev])
+        partial = any(d.get("new_only") for _, d in docs) or rows_now * 2 < rows_prev
+        if not partial:
+            continue
+        # the earlier read's own split: its newest part count, as the newest read's split counts above
+        ofs = [d["of"] for _, d in runs[prev]]
+        extra.extend(path for path, d in runs[prev] if d["of"] == ofs[0])
+    return sorted(set(chosen) | set(extra))
 
 
 def _heads(host: str) -> list[tuple[str, dict]]:
