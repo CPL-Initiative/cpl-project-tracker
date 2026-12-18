@@ -22,6 +22,7 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 const SRC = fs.readFileSync("cpl_stories.js", "utf8");
+const SH_JS = fs.readFileSync("library/story_hero.js", "utf8");
 const LIB = fs.readFileSync("library.js", "utf8");
 const PAGE = fs.readFileSync("library/my-cpl-story/index.html", "utf8");
 const TEMPLATE = fs.readFileSync("scripts/innovation_showcase/stories_template.html", "utf8");
@@ -66,6 +67,8 @@ function load(hash) {
     return response(201, [JSON.parse(init.body)]);
   };
   w.URL.createObjectURL = () => "blob:https://example.org/logo";
+  // COBI loads library/story_hero.js when the tab opens (needHero); the test hands it over the same way, first.
+  const sh = w.document.createElement("script"); sh.textContent = SH_JS; w.document.body.appendChild(sh);
   const s = w.document.createElement("script"); s.textContent = SRC; w.document.body.appendChild(s);
   return { w, doc: w.document, M: w.CPL_STORIES_TAB };
 }
@@ -73,31 +76,39 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
 const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
 
 (async function () {
-  // ── 1. the hero's rules are library.js's ─────────────────────────────────────
-  const libCss = literal(LIB, "HERO_CSS", "[", "]"), tabCss = literal(SRC, "HERO_CSS", "[", "]");
+  // ── 1. the Hero header is the shared one; the framing copy is library.js's ────
   const libFrame = literal(LIB, "HERO_FRAME", "{", "}"), tabFrame = literal(SRC, "HERO_FRAME", "{", "}");
-  check("1: ⭐ library.js names its hero rules (HERO_CSS) and draws the hero from them", Array.isArray(libCss) && libCss.length > 20 && /HERO_CSS\.join\("\\n"\)/.test(LIB));
-  check("1: ⭐ cpl_stories.js's HERO_CSS is library.js's, rule for rule", JSON.stringify(libCss) === JSON.stringify(tabCss), (tabCss || []).length + " vs " + (libCss || []).length);
+  check("1: ⭐ the Hero header preview is drawn by library/story_hero.js (no copy of a hero's rules in the manager)",
+    /SH\.header\(/.test(SRC) && /SH\.headerCss\(\)/.test(SRC) && !/var HERO_CSS = \[/.test(SRC));
   check("1: ⭐ cpl_stories.js's HERO_FRAME is library.js's", JSON.stringify(libFrame) === JSON.stringify(tabFrame) && !!libFrame && !!libFrame.brody);
 
   // ── 2-4, 7. the panel's previews ─────────────────────────────────────────────
   const m = load("#cpl-stories/story/brody");
   await m.M.activate(); await settle(); await settle();
   const tabs = Array.from(m.doc.querySelectorAll("#cst-panel [data-prev]")).map((b) => b.textContent);
-  check("2: the tabs name the real views", tabs.join("|") === "Team Library hero|Story slide show|Fact Sheet|MAP website|Sources and history", tabs.join("|"));
+  check("2: the tabs name the real views", tabs.join("|") === "Hero header|Story slide show|Fact Sheet|MAP website", tabs.join("|"));
   let f = frame(m);
   check("2: the hero opens at desktop width, 1440", !!f && f.getAttribute("width") === "1440" && f.parentNode.getAttribute("data-w") === "1440");
   const hero = new JSDOM(f ? f.getAttribute("srcdoc") : "").window.document;
-  check("3: ⭐ the hero frame draws library.js's hero: the title Team Library, the photo's curve, the mark",
-    !!hero.querySelector("#lib-teamhero .lib-hero-title") && hero.querySelector(".lib-hero-title").textContent === "Team Library" &&
-    !!hero.querySelector(".lib-slide.on img") && !!hero.querySelector(".lib-markwrap .lib-mark"));
-  check("3: ⭐ the story reads as the hero shows it: first name, caption, headline",
-    hero.querySelector(".lib-sig .nm").textContent === "Brody" && hero.querySelector(".lib-sig .cap").textContent === "Chaffey College" &&
-    hero.querySelector(".lib-sig .hd").textContent === "An associate degree in one year.");
+  const css = hero.querySelector("style") ? hero.querySelector("style").textContent : "";
+  check("3: ⭐ the frame draws the Hero header: its title, the photo on the curve, the 18px ring and the left-edge wash (v8 item 5)",
+    !!hero.querySelector("header.shh .shh-title") && hero.querySelector(".shh-title").textContent === "CPL Library" && !!hero.querySelector(".shh-slide img") &&
+    /\.shh-slide\{[^}]*clip-path:ellipse\(67% 60% at 75% 50%\)/.test(css) && /ellipse\(calc\(67% \+ 18px\) calc\(60% \+ 18px\) at 75% 50%\)/.test(css) &&
+    /\.shh-photo::after\{[^}]*linear-gradient\(90deg/.test(css));
+  check("3: ⭐ the words hug the curve: a float shaped by the same ellipse, grown by the ring and the gap",
+    /\.shh-hug\{float:right;[^}]*shape-outside:ellipse\(calc\(67% \+ 38px\) calc\(60% \+ 38px\) at 75% 50%\)/.test(css) && !!hero.querySelector(".shh-text > .shh-hug"));
+  check("3: ⭐ the frame is shorter than tall-ish: 2.5 to 1 in the sidebar", /--shh-ratio:2\.5/.test(hero.querySelector("header.shh").getAttribute("style")));
+  check("3: ⭐ the story reads as the hero shows it: name, the path (no unit count), headline, quote (v8 item 11)",
+    hero.querySelector(".shh-sig .nm").textContent === "Brody" && hero.querySelector(".shh-sig .cap").textContent === "High school → Associate degree" &&
+    hero.querySelector(".shh-sig .hd").textContent === "An associate degree in one year." && hero.querySelector(".shh-sig .qt").textContent === "\u201CYou don’t know until you try.\u201D");
   check("3: ⭐ a published story keeps its own photo and its framing in the hero",
-    /library\/my-cpl-story\/photos\/brody\.jpg$/.test(hero.querySelector(".lib-slide img").getAttribute("src")) &&
-    /--dy:27%/.test(hero.querySelector(".lib-slide").getAttribute("style")) && /--py:29%/.test(hero.querySelector(".lib-slide").getAttribute("style")));
-  check("3: the hero's rules ride in the frame with the page's own token values", hero.querySelector("style") && hero.querySelector("style").textContent.indexOf(libCss[0]) >= 0);
+    /library\/my-cpl-story\/photos\/brody\.jpg$/.test(hero.querySelector(".shh-slide img").getAttribute("src")) &&
+    /--dy:27%/.test(hero.querySelector(".shh-slide").getAttribute("style")) && /--py:29%/.test(hero.querySelector(".shh-slide").getAttribute("style")));
+  check("3: the frame loads the shared hero to wire the name and the words' place", /<script src="library\/story_hero\.js"><\/script>/.test(f.getAttribute("srcdoc")) && /wireHeader\(/.test(f.getAttribute("srcdoc")));
+  const live = Array.from(m.doc.querySelectorAll("#cst-prev .cst-live a"));
+  check("13: ⭐ the Hero header tab opens the public CPL Library in a new tab, and links the other hero views (v8 item 13)",
+    live.length === 4 && live[0].getAttribute("href") === "library/" && live[0].getAttribute("target") === "_blank" && /^Open live view/.test(live[0].textContent) &&
+    live.some((a) => a.getAttribute("href") === "funding-model/") && live.some((a) => a.getAttribute("href") === "library/adopt/"));
 
   // An edit reaches the hero once typing stops (no reload per key).
   const head = m.doc.getElementById("cst-f-headline");
@@ -105,7 +116,7 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
   const sameFrame = frame(m) === f;
   await wait(450);
   const after = new JSDOM(frame(m).getAttribute("srcdoc")).window.document;
-  check("3: an edit waits for typing to stop, then reaches the hero", sameFrame && after.querySelector(".lib-sig .hd").textContent === "One year, one degree.");
+  check("3: an edit waits for typing to stop, then reaches the hero", sameFrame && after.querySelector(".shh-sig .hd").textContent === "One year, one degree.");
 
   click(m, '[data-pvw="phone"]');
   f = frame(m);
@@ -114,7 +125,8 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
 
   // ── 7. the logo ──────────────────────────────────────────────────────────────
   const prevText = m.doc.getElementById("cst-prev").textContent;
-  check("7: a checked logo box says which view draws the logo (S807: the story slide show)", /The story slide show draws the college logo/.test(prevText));
+  // Sam, 2026-12-18 (on #5045): no explanatory text on the preview tabs, the logo note included.
+  check("7: the preview carries no logo explainer (Sam, 2026-12-18: no explanatory text on the previews)", !/draws the college logo/.test(prevText));
 
   // ── 4. the story slide show ──────────────────────────────────────────────────
   click(m, '[data-pvw="desktop"]'); click(m, '[data-prev="story"]');
@@ -132,25 +144,44 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
   const factSrc = f ? f.getAttribute("srcdoc") : "";
   check("6: ⭐ the Fact Sheet tab loads the Fact Sheet's stylesheet and its renderer", /href="fact-sheet\/factsheet\.css"/.test(factSrc) && /src="fact-sheet\/cpl_stories_render\.js"/.test(factSrc));
   const data = JSON.parse(factSrc.match(/window\.CPL_STORIES=(\{.*?\});<\/script>/)[1]);
-  check("6: ⭐ the card reads the MAP website card's words first, and its https photo",
-    data.stories.length === 1 && data.stories[0].name === "Brody G." && data.stories[0].pathway === "Student → Graduate" &&
-    data.stories[0].quote === "From the MAP website." && data.stories[0].img === ROW.photo_url);
+  // Sam, 2026-12-18 (on #5045): the card draws from the story's own fields; the MAP website card words are no longer read.
+  check("6: ⭐ the card reads the story's own name, path and words, and the story's own published photo (v8 item 7; Sam, 2026-12-18)",
+    data.stories.length === 1 && data.stories[0].name === m.M._state.draft.display_name && data.stories[0].pathway === (m.M._state.draft.path || "") &&
+    data.stories[0].quote === (m.M._state.draft.quote || m.M._state.draft.short_story || "") && data.stories[0].quote !== "From the MAP website." &&
+    data.stories[0].img === "library/my-cpl-story/photos/brody.jpg", JSON.stringify(data.stories[0]));
   // The Fact Sheet's own renderer draws that card.
   const fsd = new JSDOM('<!doctype html><div class="cpl-stories-more"><div id="cpl-stories-grid"></div></div>', { runScripts: "outside-only" });
   fsd.window.CPL_STORIES = data;
   fsd.window.eval(fs.readFileSync("fact-sheet/cpl_stories_render.js", "utf8"));
   await wait(20);  // the renderer waits for DOMContentLoaded, as on the Fact Sheet
   const card = fsd.window.document.querySelector(".cpl-story-card");
-  check("6: ⭐ the Fact Sheet's renderer draws one card from that shape", !!card && card.querySelector(".cpl-story-name").textContent === "Brody G." &&
-    /From the MAP website\./.test(card.querySelector(".cpl-story-quote").textContent) && card.querySelector("img").getAttribute("src") === ROW.photo_url);
+  check("6: ⭐ the Fact Sheet's renderer draws one card from that shape", !!card && card.querySelector(".cpl-story-name").textContent === data.stories[0].name &&
+    (!data.stories[0].quote || card.querySelector(".cpl-story-quote").textContent.indexOf(data.stories[0].quote.slice(0, 20)) >= 0) &&
+    card.querySelector("img.cpl-story-photo").getAttribute("src") === "library/my-cpl-story/photos/brody.jpg");
+  // The Fact Sheet card with framing, units and a logo (v8 items 7, 10, 11), as the renderer draws it.
+  const fx = new JSDOM('<!doctype html><div class="cpl-stories-more"><div id="cpl-stories-grid"></div></div>', { runScripts: "outside-only" });
+  fx.window.CPL_STORIES = { stories: [{ name: "John N.", pathway: "Wastewater Professional → College Graduate", quote: "It counted.", units: "15",
+    img: "library/my-cpl-story/photos/johnn.jpg", logo: "library/my-cpl-story/logos/sbvc.png", college: "San Bernardino Valley College", frame: { x: 50, y: 72, z: 100 } },
+    { name: "Off-site", img: "http://example.org/x.jpg", logo: "javascript:alert(1)" }] };
+  fx.window.Math.random = () => 0;
+  fx.window.eval(fs.readFileSync("fact-sheet/cpl_stories_render.js", "utf8"));
+  await wait(20);
+  const cards = Array.from(fx.window.document.querySelectorAll(".cpl-story-card"));
+  const jc = cards.filter((c) => c.querySelector(".cpl-story-name").textContent === "John N.")[0], oc = cards.filter((c) => c !== jc)[0];
+  check("7: ⭐ the Fact Sheet card shows the photo at John's focal point, 50% 72%, at its own size",
+    !!jc && /object-position:50% 72%/.test(jc.querySelector("img.cpl-story-photo").getAttribute("style")) && !!jc.querySelector(".cpl-story-ph"));
+  check("7: ⭐ units in plain words right before the path, then the quote and the college logo",
+    jc.querySelector(".cpl-story-path").textContent === "15 units in Wastewater Professional → College Graduate" && !jc.querySelector(".chip,.badge") &&
+    jc.querySelector("img.cpl-story-logo").getAttribute("src") === "library/my-cpl-story/logos/sbvc.png" && /San Bernardino Valley College logo/.test(jc.querySelector("img.cpl-story-logo").alt));
+  check("7: a photo or logo from anywhere else is not drawn (only https, or this site's story folder)", !!oc && !oc.querySelector("img"));
 
   // A story not yet published: no folder photo, the default framing, the caption with units.
   const m2 = load("#cpl-stories/story/newstudent");
   await m2.M.activate(); await settle(); await settle();
   const h2 = new JSDOM(frame(m2).getAttribute("srcdoc")).window.document;
-  check("3: a new story shows its name and units caption, and says no photo rather than a broken one",
-    h2.querySelector(".lib-sig .nm").textContent === "Ana" && h2.querySelector(".lib-sig .cap").textContent === "9 units of CPL for 3 courses at Norco College" &&
-    !h2.querySelector(".lib-slide"));
+  check("3: a new story shows its name and the units as plain text before the path (v8 item 11), and says no photo rather than a broken one",
+    h2.querySelector(".shh-sig .nm").textContent === "Ana" && h2.querySelector(".shh-sig .cap").textContent === "9 units in High school → Associate degree" &&
+    !h2.querySelector(".shh-slide"));
 
   // ── 5. the story page reads the preview only when asked ─────────────────────
   const HOOK = /try\{if\(\/\[\?&\]preview=1\/\.test\(location\.search\)&&window\.parent!==window&&window\.parent\.CPL_STORIES_TAB&&window\.parent\.CPL_STORIES_TAB\.previewStory\)\{var PV=window\.parent\.CPL_STORIES_TAB\.previewStory\(\);if\(PV\)S=\[PV\];\}\}catch\(e\)\{\}/;

@@ -58,11 +58,17 @@ function load(hash) {
     if (method === "GET") return response(200, JSON.parse(JSON.stringify(ROWS.map((r) => Object.assign({ photos: [], show_logo: false }, r)))));
     return response(201, [Object.assign({ updated_at: "2026-12-16T13:00:00Z" }, JSON.parse(init.body))]);
   };
+  const sh = w.document.createElement("script"); sh.textContent = read("library/story_hero.js"); w.document.body.appendChild(sh);
   const s = w.document.createElement("script"); s.textContent = SRC; w.document.body.appendChild(s);
   return { w, doc: w.document, sent, M: w.CPL_STORIES_TAB };
 }
 function slide(m, id, v) { const el = m.doc.getElementById(id); el.value = String(v); el.dispatchEvent(new m.w.Event("input", { bubbles: true })); }
 function tick(m, id, on) { const el = m.doc.getElementById(id); el.checked = on; el.dispatchEvent(new m.w.Event("change", { bubbles: true })); }
+// The lens (Sam, 2026-12-18, A6): the one position control now; an arrow key moves it 2, or 10 with Shift.
+function lensKey(m, key, n, shift) {
+  const l = m.doc.getElementById("cst-lens");
+  for (let i = 0; i < n; i++) l.dispatchEvent(new m.w.KeyboardEvent("keydown", { key, shiftKey: !!shift, bubbles: true }));
+}
 function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEvent(new m.w.MouseEvent("click", { bubbles: true })); return !!b; }
 const writes = (m) => m.sent.filter((x) => x.method !== "GET" && /cpl_stories/.test(x.url));
 const styleOf = (m) => m.doc.getElementById("cst-frame-img").getAttribute("style");
@@ -81,8 +87,9 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const m = load("#cpl-stories/story/garet");
     await m.M.activate(); await settle();
     const d = () => m.M._state.draft;
-    check("A1: the seeded frame's strings read as numbers on the sliders",
-      m.doc.getElementById("cst-fr-dy").value === "70" && m.doc.getElementById("cst-fr-py").value === "22" && m.doc.getElementById("cst-fr-dx").value === "50");
+    check("A1: the seeded frame's strings read as numbers on the lens, and no position slider is left (Sam, 2026-12-18, A6)",
+      /Focal point: 50% from the left, 70% from the top/.test(m.doc.getElementById("cst-lens").getAttribute("aria-label")) &&
+      !m.doc.getElementById("cst-fr-dx") && !m.doc.getElementById("cst-fr-dy") && !m.doc.getElementById("cst-fr-py"));
     check("A1: ⭐ opening a story marks nothing: the frame is as stored, with no version, and the draft is clean",
       JSON.stringify(d().frame) === JSON.stringify(ROWS[0].frame) && !m.doc.querySelector('[data-act="undo"]'), JSON.stringify(d().frame));
     check("A1: the note says the public pages keep today's framing until a control changes",
@@ -91,11 +98,19 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const zoom = m.doc.getElementById("cst-fr-zoom");
     check("A2: ⭐ Zoom runs 100 to 300", zoom.min === "100" && zoom.max === "300", zoom.min + " to " + zoom.max);
     const box = m.doc.getElementById("cst-fr-fit");
-    check("A3: Show the whole photo is a labeled checkbox above the sliders, off for a cropped photo",
+    check("A3: Show the whole photo is a labeled checkbox above Zoom, off for a cropped photo",
       !!box && box.type === "checkbox" && !box.checked && /Show the whole photo/.test(box.closest("label").textContent) &&
-      !!(box.compareDocumentPosition(m.doc.getElementById("cst-fr-dx")) & 4));
-    check("A3: the hint says in plain words how to get the whole photo", /check Show the whole photo/.test(m.doc.getElementById("cst-panel").textContent) &&
-      !/zoom crops in\./.test(m.doc.getElementById("cst-panel").textContent));
+      !!(box.compareDocumentPosition(m.doc.getElementById("cst-fr-zoom")) & 4));
+    check("A3: ⭐ the nudges, the safe zone and Clear the nudge sit behind More framing, closed until pressed (A6)",
+      !m.doc.getElementById("cst-fr-sx") && !m.doc.querySelector('[data-act="safezone"]') &&
+      m.doc.querySelector('[data-act="moreframe"]').getAttribute("aria-expanded") === "false" && (click(m, '[data-act="moreframe"]') || true) &&
+      !!m.doc.getElementById("cst-fr-sx") && !!m.doc.getElementById("cst-fr-sy") && !!m.doc.querySelector('[data-act="safezone"]') &&
+      !!m.doc.querySelector('[data-act="nudgereset"]') && m.doc.querySelector('[data-act="moreframe"]').getAttribute("aria-expanded") === "true" &&
+      (click(m, '[data-act="moreframe"]') || true) && !m.doc.getElementById("cst-fr-sx"));
+    check("A3: the framing box only shows the crop now: no drag cursor on it", !/\.cst-frame\{[^}]*cursor:grab/.test(SRC));
+    // Sam, 2026-12-18 (on #5045): no helper text under the Photo heading; the checkbox's own label says it.
+    check("A3: no helper text under the Photo heading, and the checkbox's label names the whole photo",
+      !/Drag the photo to move it/.test(m.doc.getElementById("cst-panel").textContent) && /Show the whole photo/.test(box.closest("label").textContent));
     check("A3: off, the frame crops (no fit class)", !m.doc.getElementById("cst-frame").classList.contains("cst-fit"));
     // The signature and Sharpen are not framing the public pages read: they never mark version 2.
     slide(m, "cst-fr-sigX", 20);
@@ -104,38 +119,39 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const fr = m.doc.getElementById("cst-frame"), back = fr.querySelector("img.cst-frame-back");
     check("A5: ⭐ checking the box marks the frame version 2 with fit on", d().frame.v === 2 && d().frame.fit === true, JSON.stringify(d().frame));
     check("A5: ⭐ the frame draws the photo whole: the fit class, whose rule is object-fit:contain on the photo",
-      fr.classList.contains("cst-fit") && /\.cst-frame\.cst-fit #cst-frame-img\{object-fit:contain;\}/.test(SRC));
+      fr.classList.contains("cst-fitc") && /\.cst-frame\.cst-fitc #cst-frame-img\{object-fit:contain;\}/.test(SRC));
     check("A5: ⭐ a blurred, dimmed copy of the same photo sits behind it, decorative",
       !!back && back.getAttribute("src") === m.doc.getElementById("cst-frame-img").getAttribute("src") && back.getAttribute("alt") === "" &&
       back.getAttribute("aria-hidden") === "true" && !!(back.compareDocumentPosition(m.doc.getElementById("cst-frame-img")) & 4) &&
       /\.cst-frame \.cst-frame-back\{display:none;[^}]*filter:blur\(16px\) brightness\(\.8\);\}/.test(SRC) && /\.cst-frame\.cst-fit \.cst-frame-back\{display:block;\}/.test(SRC));
-    slide(m, "cst-fr-zoom", 300); slide(m, "cst-fr-dx", 40);
+    slide(m, "cst-fr-zoom", 300); lensKey(m, "ArrowLeft", 5);
     check("A6: the photo keeps its position, and Zoom scales from it", /object-position:40% 70%;transform:scale\(3\);transform-origin:40% 70%/.test(styleOf(m)), styleOf(m));
-    check("A6: the note now says the pages take this framing, and that the slide show does not apply Zoom",
-      /take this framing after you save/.test(m.doc.getElementById("cst-frame-pub").textContent) && /Zoom does not apply there/.test(m.doc.getElementById("cst-frame-pub").textContent));
+    check("A6: the note now says the pages take this framing, Zoom included (v8 item 10)",
+      /take this framing after you save/.test(m.doc.getElementById("cst-frame-pub").textContent) && /under its own slow zoom/.test(m.doc.getElementById("cst-frame-pub").textContent));
     const pv = m.M.previewStory();
     check("A7: ⭐ the previews carry the frame as the pages will: x, y, py, z, fit",
-      JSON.stringify(pv.frame) === JSON.stringify({ x: 40, y: 70, py: 22, z: 300, fit: true }), JSON.stringify(pv.frame));
-    const hero = new JSDOM(m.M._heroDoc(pv)).window.document, sl = hero.querySelector(".lib-slide");
+      JSON.stringify(pv.frame) === JSON.stringify({ x: 40, y: 70, py: 70, z: 300, fit: true }), JSON.stringify(pv.frame));
+    const hero = new JSDOM(m.M._heroDoc(pv)).window.document, sl = hero.querySelector(".shh-slide");
     check("A7: the hero preview draws the frame: fit, the backdrop, and the frame's variables in place of FRAME's",
       sl.classList.contains("fit") && !sl.classList.contains("contain") && sl.querySelectorAll("img").length === 2 && sl.querySelector("img.sh-back").getAttribute("aria-hidden") === "true" &&
-      sl.getAttribute("style") === "--dx:40%;--dy:70%;--py:22%;--ds:3;--ps:3;--do:40% 70%;--po:40% 22%", sl.outerHTML);
+      sl.getAttribute("style") === "--dx:40%;--dy:70%;--py:70%;--ds:3;--ps:3;--do:40% 70%;--po:40% 70%", sl.outerHTML);
     click(m, '[data-act="save"]'); await settle();
     const b = JSON.parse(writes(m)[writes(m).length - 1].body);
-    check("A8: ⭐ the save writes the version 2 frame as numbers", b.frame.v === 2 && b.frame.fit === true && b.frame.zoom === 300 && b.frame.dx === 40 && b.frame.dy === 70 && b.frame.py === 22, JSON.stringify(b.frame));
+    check("A8: ⭐ the save writes the version 2 frame as numbers", b.frame.v === 2 && b.frame.fit === true && b.frame.zoom === 300 && b.frame.dx === 40 && b.frame.dy === 70 && b.frame.py === 70, JSON.stringify(b.frame));
   }
   {
     // A slider alone marks it too; and a photo the heroes show whole today opens with the box checked.
     const m = load("#cpl-stories/story/garet");
     await m.M.activate(); await settle();
-    slide(m, "cst-fr-dy", 40);
-    check("A9: ⭐ changing a framing slider marks version 2 (fit stays off)", m.M._state.draft.frame.v === 2 && m.M._state.draft.frame.fit === false && m.M._state.draft.frame.dy === 40);
+    lensKey(m, "ArrowUp", 3, true);
+    check("A9: ⭐ moving the lens marks version 2 (fit stays off)", m.M._state.draft.frame.v === 2 && m.M._state.draft.frame.fit === false && m.M._state.draft.frame.dy === 40);
     const v = load("#cpl-stories/story/valencia");
     await v.M.activate(); await settle();
     check("A10: an older frame is seeded from what the heroes draw: Valencia opens whole, at her hero scale",
       v.doc.getElementById("cst-fr-fit").checked && v.doc.getElementById("cst-fr-zoom").value === "120" && v.doc.getElementById("cst-frame").classList.contains("cst-fit"));
     check("A10: ⭐ and seeding marks nothing", JSON.stringify(v.M._state.draft.frame) === JSON.stringify(ROWS[1].frame) && !v.doc.querySelector('[data-act="undo"]'));
-    check("A11: the slide show preview says Zoom does not apply there", (click(v, '[data-pv="story"]') || true) && /keeps its own slow zoom, so Zoom does not apply here/.test(SRC));
+    // Sam, 2026-12-18 (on #5045): the slide show preview carries no explainer; it still frames with this surface's values.
+    check("A11: the slide show preview carries no explainer copy", (click(v, '[data-pv="story"]') || true) && !/It uses this surface’s framing/.test(SRC));
   }
 
   // ── B. the heroes ──────────────────────────────────────────────────────────
@@ -169,7 +185,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
   {
     const flat = (s) => s.replace(/\s+/g, "");
     const COPIES = { "library/index.html": [".hero-slide", read("library/index.html")], "library/adopt/index.html": [".hero-slide", read("library/adopt/index.html")],
-      "library.js": ["#lib-teamhero.lib-slide", read("library.js")], "cpl_stories.js": ["#lib-teamhero.lib-slide", SRC],
+      "library.js": ["#lib-teamhero.lib-slide", read("library.js")],
       "funding-model/story_hero.js": [".fh-slide", read("funding-model/story_hero.js")] };
     Object.keys(COPIES).forEach(function (f) {
       const sel = COPIES[f][0], css = flat(COPIES[f][1]);
@@ -181,12 +197,6 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
       check("C5: " + f + " still pins the older contain to the top right", css.indexOf(sel + ".containimg{object-fit:contain;object-position:100%0%;}") >= 0 || css.indexOf(sel + ".containimg{object-fit:contain;object-position:100%0%}") >= 0);
       check("E1: ⭐ " + f + " sizes the logo by a box: height auto, a max-height and a max-width", /\.sh-logo\{[^}]*height:auto;width:auto;max-height:clamp\(40px,2rem\+1\.4vw,56px\);max-width:min\(16rem,100%\)/.test(css));
     });
-    check("C6: the manager's hero rules equal library.js's, line for line", (function () {
-      const lw = new JSDOM('<!doctype html><body></body>', { url: "https://example.org/x/", runScripts: "outside-only" }).window;
-      lw.eval(read("library.js"));
-      const m = load("#cpl-stories");
-      return JSON.stringify(lw.CPL_LIBRARY._hero.css) === JSON.stringify(m.M._heroCss);
-    })());
     const fj = flat(read("funding-model/story_hero.js"));
     check("E4: ⭐ the funding page's phone band fits the bigger logo: the logo up to 40px high, the band 228px (measured at 390px)",
       fj.indexOf(".fh-sig.sh-logo{justify-self:start;max-height:40px}") >= 0 && fj.indexOf(".fh-hero.fh-logos.head{grid-template-rows:auto228px}.fh-logos.fh-photo{min-height:228px}") >= 0);
@@ -198,9 +208,13 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
     const T = read("scripts/innovation_showcase/stories_template.html"), P = read("library/my-cpl-story/index.html");
     [["the template", T], ["the built page", P]].forEach(function (x) {
       check("D1: " + x[0] + " writes a frame's position to the photo, ahead of pos", x[1].indexOf('if(fr)im.style.objectPosition=fr.x+"% "+fr.y+"%";else if(p.pos)im.style.objectPosition=p.pos;') > 0);
-      check("D2: " + x[0] + " takes fit from the frame when there is one", x[1].indexOf('(p.frame&&typeof p.frame==="object"?p.frame.fit:p.fit)?" fit":""') > 0);
-      check("D3: " + x[0] + " never applies the frame's zoom (the slow zoom owns the transform)", !/fr\.z|frame\.z/.test(x[1]));
-      check("E2: ⭐ " + x[0] + " sizes the slide show's logo by a box, about 2.4em by 9em", /\.college \.collogo\{height:auto;width:auto;max-height:2\.4em;max-width:9em;/.test(x[1]));
+      check("D2: ⭐ " + x[0] + " takes fit from the merged frame (the slide show's own s.story over the top; COBIx, #5045)", x[1].indexOf('(fr?fr.fit:p.fit)?" fit":""') > 0 && x[1].indexOf('p.frame.fit:p.fit') < 0);
+      check("D3: ⭐ " + x[0] + " applies the zoom by the scale property and the nudge by translate, never by transform (the slow zoom owns it; v8 item 10)",
+        /im\.style\.scale=String\(zz\/100\)/.test(x[1]) && /im\.style\.translate=sx\+"% "\+sy\+"%"/.test(x[1]) && !/im\.style\.transform=/.test(x[1]));
+      check("D5: ⭐ " + x[0] + " reads the slide show's own frame (frame.s.story) over the Hero header's", /fr\.s&&typeof fr\.s\.story==="object"/.test(x[1]));
+      check("E2: ⭐ " + x[0] + " sizes the slide show's logo by a box, about 2.4em by 9em, below the quote (v8 item 6)",
+        /\.logorow \.collogo\{height:auto;width:auto;max-height:2\.4em;max-width:9em;/.test(x[1]) && /<p class="quote" id="quote"><\/p>\s*<p class="logorow" id="logorow"><\/p>/.test(x[1]) &&
+        /getElementById\("logorow"\)/.test(x[1]) && !/colEl\.appendChild\(lg\)/.test(x[1]));
     });
     check("D4: the build keeps an entry's frame on the page", /SHOWN = \([^)]*"frame"\)/.test(read("scripts/innovation_showcase/build.py")));
   }

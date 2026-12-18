@@ -30,10 +30,18 @@
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
     doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
-  // The story view's caption (#college): the units and their note, then the college; with no unit count, the college.
+  // The caption under the name (UI spec v8, 2026-12-18, item 11, a standing rule on every surface): the units as plain
+  // text right before the program or pathway, never a chip ("15 units in Wastewater Professional → College Graduate").
+  // With no path it reads as it did before the rule (the units of CPL, their note, then the college); with no unit
+  // count, the path, else the college.
+  function units(p) {
+    return p.units ? p.units + " units" : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+  }
   function caption(p) {
-    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
-    return lead ? lead + " at " + p.college : p.college;
+    var u = units(p), path = String(p.path || "").trim();
+    if (path) return u ? u + " in " + path : path;
+    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : u;
+    return lead ? lead + " at " + p.college : (p.college || "");
   }
   // The stories, in the story view's order, less any without a key or a photo and the closing call-to-action card.
   function parse(html) {
@@ -66,11 +74,29 @@
   // the horizontal position, --do and --po the scale's origin on desktop and phone, and "fit" to show the whole photo
   // over a soft blurred copy of itself (sh-back, decorative). An entry without one is framed exactly as before.
   function num(v, d, lo, hi) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
+  // One surface's frame (UI spec v8, 2026-12-18, item 10): the Hero header's values (the entry's top level), with the
+  // surface's own (frame.s.story, .fact, .web) on top where a person framed it on its own. surf() of "hero" is the top.
+  function surf(e, name) {
+    if (!e || typeof e !== "object") return null;
+    var o = {}, k, own = name && name !== "hero" && e.s && typeof e.s === "object" ? e.s[name] : null;
+    for (k in e) if (k !== "s") o[k] = e[k];
+    if (own && typeof own === "object") for (k in own) o[k] = own[k];
+    return o;
+  }
+  // The nudge (sx, sy: percent of the photo box, right and down) moves the photo inside its box, and a soft blurred
+  // copy of the same photo fills what it uncovers: the left-edge safe zone (sx 15, item 5) and a raised face (zoom with
+  // a negative sy, item 10). It rides on the individual translate property, so each page's own transform (its scale or
+  // slow zoom) is untouched, and the backdrop's look is inline, so a page needs no rule for it.
+  var BACK = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8)";
+  function nudge(e) {
+    var sx = num(e && e.sx, 0, -30, 40), sy = num(e && e.sy, 0, -40, 40);
+    return sx || sy ? "translate:" + sx + "% " + sy + "%" : "";
+  }
   function framing(p) {
     var e = p && p.frame;
     if (e && typeof e === "object") {
-      var x = num(e.x, 50, 0, 100), y = num(e.y, 35, 0, 100), py = num(e.py, y, 0, 100), z = num(e.z, 100, 100, 300) / 100;
-      return { cls: e.fit ? " fit" : "", back: !!e.fit,
+      var x = num(e.x, 50, 0, 100), y = num(e.y, 35, 0, 100), py = num(e.py, y, 0, 100), z = num(e.z, 100, 100, 300) / 100, nd = nudge(e);
+      return { cls: e.fit ? " fit" : "", back: !!e.fit || !!nd, nudge: nd,
         vars: ["--dx:" + x + "%", "--dy:" + y + "%", "--py:" + py + "%", "--ds:" + z, "--ps:" + z, "--do:" + x + "% " + y + "%", "--po:" + x + "% " + py + "%"] };
     }
     var f = FRAME[p.k] || {}, v = [];
@@ -83,8 +109,9 @@
       var fr = framing(p), v = fr.vars, src = esc(o.dir + p.photo);
       if (o.vars) v = v.concat(o.vars(p) || []);
       return '<div class="' + o.slide + fr.cls + (n ? "" : " " + o.on) + '" data-story="' + esc(p.k) + '"' +
-        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy">' : "") +
-        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
+        (v.length ? ' style="' + v.join(";") + '"' : "") + ">" + (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true" decoding="async" loading="lazy"' +
+          (fr.nudge ? ' style="' + BACK + '"' : "") + ">" : "") +
+        '<img src="' + src + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + (fr.nudge ? ' style="position:relative;' + fr.nudge + '"' : "") + "></div>";
     }).join("");
   }
   // mount(o) fills one hero. o.dir is the story view's folder (ending in /); o.photo the frame the slides go in (an
@@ -101,7 +128,9 @@
     var clips = [], pb = null;
     function sign(n) {
       var p = st.stories[n], set = function (x, t) { x = el(x); if (x) x.textContent = t; };
-      set(o.name, p.name || ""); set(o.cap, caption(p)); set(o.head, p.head || "");
+      set(o.cap, caption(p)); set(o.head, p.head || "");
+      // The name opens the full story (item 12); the rotation pauses while it is open and picks up after.
+      if (el(o.name)) nameButton(el(o.name), p, { dir: o.dir, onopen: function () { st.open = true; stop(); }, onclose: function () { st.open = false; play(); } });
       var h = el(o.head), was = h && h.nextElementSibling, img;
       if (was && was.classList.contains("sh-logo")) was.parentNode.removeChild(was);
       if (h && (img = logo(p, o.dir))) h.insertAdjacentElement("afterend", img);
@@ -115,7 +144,7 @@
     function stop() { if (st.timer) window.clearInterval(st.timer); st.timer = null; st.live = false; }
     function play() {
       stop();
-      if (st.paused || reduce.matches || clips.length < 2) return;
+      if (st.paused || st.open || reduce.matches || clips.length < 2) return;
       st.timer = window.setInterval(function () { show(st.i + 1); }, MS);
       st.live = true;
     }
@@ -149,5 +178,168 @@
       .then(function (h) { return build(parse(h)); }, function () { return fail(); });
     return api;
   }
-  window.CPL_STORY_HERO = { frame: FRAME, framing: framing, slides: slides, parse: parse, caption: caption, logo: logo, mount: mount, MS: MS };
+
+  // ── The Hero header (UI spec v8, 2026-12-18, item 5) ──────────────────────────────────────────────────────────
+  // One drawing of the hero every COBI hero view shares, for the My CPL Stories preview and any page that wants it
+  // whole: the light COBI hero wash, the photo on the live curved leading edge (clip ellipse(67% 60% at 75% 50%)) inside
+  // an 18px white ring with the left-edge wash, and a shorter frame (o.ratio, 2.5 to 1 in the sidebar and 2.7 to 1 on
+  // a large card, never under 2 to 1) so the photo box is wider than tall. The name, caption, mini story, quote and
+  // logo sit against the curve, each line ending on it at one gap (HUG_GAP), not on one flat edge: a float shaped by
+  // the same ellipse, grown by the ring and the gap, holds the words off the photo. The logo sits below the headline. A frame's nudge (sx, the left-edge
+  // safe zone) moves the photo inside the clip over a blurred copy of itself. headerCss() is the rules; header(p, o)
+  // the markup; wireHeader(root, p, o) sets the words at the foot and makes the name open the full story.
+  var HUG_GAP = 20, RING = 18;
+  function headerCss() {
+    return ".shh{position:relative;display:block;width:100%;aspect-ratio:var(--shh-ratio,2.5);min-height:0;overflow:visible;border-radius:8px;" +
+        "background:radial-gradient(circle at 54% 55%,var(--glow,rgba(205,226,245,.45)),var(--glow-0,rgba(205,226,245,0)) 32%),linear-gradient(90deg,var(--surface,#fff) 0%,var(--surface,#fff) 51%,var(--page,#F5FAFF) 72%,var(--hero-end,#EAF4FB) 100%);" +
+        "font-family:Georgia,'Times New Roman',serif;color:var(--heading,#082B61);}" +
+      ".shh-photo{position:absolute;top:0;right:0;bottom:0;width:62%;}" +
+      ".shh-photo::before{content:'';position:absolute;inset:0;background:var(--ring,#fff);clip-path:ellipse(calc(67% + " + RING + "px) calc(60% + " + RING + "px) at 75% 50%);}" +
+      ".shh-photo::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--wash,rgba(255,255,255,.42)) 0%,var(--wash-0,rgba(255,255,255,0)) 38%);clip-path:ellipse(67% 60% at 75% 50%);}" +
+      ".shh-slide{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(67% 60% at 75% 50%);border-radius:0 8px 8px 0;}" +
+      ".shh-slide img{position:relative;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}" +
+      ".shh-slide.fit img{object-fit:contain;}" +
+      ".shh-slide img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8);}" +
+      ".shh-text{position:absolute;inset:0;display:flow-root;padding:clamp(18px,3vw,40px) 0 0 clamp(16px,3vw,40px);text-align:right;}" +
+      ".shh-hug{float:right;width:62%;height:100%;shape-outside:ellipse(calc(67% + " + (RING + HUG_GAP) + "px) calc(60% + " + (RING + HUG_GAP) + "px) at 75% 50%);}" +
+      ".shh-title{margin:0;text-align:left;font-weight:700;color:var(--title,#072C66);font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem);line-height:.98;letter-spacing:-.035em;}" +
+      ".shh-sig{display:block;}" +
+      ".shh-sig p{margin:0 0 4px;}" +
+      ".shh-sig .nm{font-size:clamp(1.5rem,1.1rem + 1.1vw,2.2rem);font-weight:700;line-height:1.05;color:var(--title,#072C66);}" +
+      ".shh-sig .cap{font-family:var(--sans,Inter,ui-sans-serif,system-ui,sans-serif);font-size:15px;color:var(--heading,#082B61);}" +
+      ".shh-sig .hd{font-size:17px;font-style:italic;}" +
+      ".shh-sig .qt{font-size:15px;line-height:1.45;}" +
+      ".shh-sig .sh-logo{display:inline-block;max-height:48px;max-width:14rem;width:auto;height:auto;object-fit:contain;margin-top:4px;padding:var(--logo-pad,0);border-radius:4px;background:var(--logo-plate,transparent);}" +
+      "@media (max-width:560px){.shh{aspect-ratio:auto;}.shh-photo{position:relative;width:100%;height:200px;}.shh-slide{border-radius:0;}.shh-text{position:relative;padding:20px 16px;text-align:left;}" +
+        ".shh-hug{display:none;}.shh-title{margin-bottom:12px;}.shh-photo::before{display:none;}}";
+  }
+  function header(p, o) {
+    o = o || {};
+    var ratio = Math.max(2, num(o.ratio, 2.5, 2, 4)), dir = o.dir || "", fr = framing({ k: p.k, frame: surf(p.frame, "hero") }), src = p.photo ? esc((/^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : dir) + p.photo) : "";
+    var slide = src ? '<div class="shh-slide' + fr.cls + '"' + (fr.vars.length ? ' style="' + fr.vars.join(";") + '"' : "") + ">" +
+      (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true">' : "") +
+      '<img src="' + src + '" alt=""' + (fr.nudge ? ' style="' + fr.nudge + '"' : "") + "></div>" : "";
+    return '<header class="shh" style="--shh-ratio:' + ratio + '"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + ">" +
+      '<div class="shh-photo" aria-hidden="true">' + slide + "</div>" +
+      '<div class="shh-text"><span class="shh-hug" aria-hidden="true"></span>' +
+      (o.title ? '<h2 class="shh-title">' + esc(o.title) + "</h2>" : "") +
+      '<div class="shh-sig"><p class="nm">' + esc(p.name || "") + "</p>" +
+      (caption(p) ? '<p class="cap">' + esc(caption(p)) + "</p>" : "") +
+      (p.head ? '<p class="hd">' + esc(p.head) + "</p>" : "") +
+      (p.quote ? '<p class="qt">\u201C' + esc(p.quote) + "\u201D</p>" : "") +
+      "</div></div></header>";
+  }
+  // The words sit at the header's foot: the block's top is pushed down until its last line clears the bottom padding
+  // (twice, since the curve gives each height its own line lengths), and the name becomes the button that opens the
+  // full story.
+  function wireHeader(root, p, o) {
+    root = typeof root === "string" ? document.querySelector(root) : root;
+    if (!root) return null;
+    o = o || {};
+    var sig = root.querySelector(".shh-sig"), nm = root.querySelector(".shh-sig .nm");
+    // The logo just below the headline (the standing rule of 2026-12-15: a preview shows the logo wherever the page does).
+    var lg = logo(p, o.dir), hd = sig && sig.querySelector(".hd");
+    if (lg && sig) { var wrap = root.ownerDocument.createElement("p"); wrap.className = "lg"; wrap.appendChild(lg); if (hd) hd.insertAdjacentElement("afterend", wrap); else sig.appendChild(wrap); }
+    var btn = nm ? nameButton(nm, p, o) : null;
+    function place() {
+      if (!sig) return;
+      var win = root.ownerDocument.defaultView;
+      if (win && win.matchMedia && win.matchMedia("(max-width:560px)").matches) { sig.style.marginTop = ""; return; }
+      for (var k = 0; k < 2; k++) {
+        var t = root.querySelector(".shh-text"), tb = t.getBoundingClientRect(), sb = sig.getBoundingClientRect();
+        var cur = parseFloat(sig.style.marginTop) || 0, room = tb.bottom - 28 - sb.bottom;
+        sig.style.marginTop = Math.max(0, cur + room) + "px";
+      }
+    }
+    place();
+    var imgs = root.querySelectorAll("img");
+    Array.prototype.forEach.call(imgs, function (i) { if (!i.complete) i.addEventListener("load", place); });
+    return { button: btn, place: place };
+  }
+
+  // ── The full story, from the student's name (UI spec v8, item 12) ──────────────────────────────────────────────
+  // On every Hero header the name is an underlined button; it opens a clean popup with the photo, the name, the units
+  // before the program or pathway, the full quote and the college logo. Escape, a click outside or Close dismisses it
+  // and focus returns to the name; the hero's rotation pauses while it is open. Its rules are its own (injected once),
+  // in the hero's tokens with light fallbacks, so every page draws the same popup.
+  var MODAL_CSS = ".shm-back{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,25,51,.55);}" +
+    ".shm{position:relative;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:12px;" +
+      "background:var(--surface,#fff);color:var(--ink,#17243B);box-shadow:0 18px 48px rgba(0,0,0,.28);font-family:var(--sans,Inter,ui-sans-serif,system-ui,sans-serif);}" +
+    ".shm-photo{position:relative;min-height:260px;overflow:hidden;background:#0b0b0b;border-radius:12px 0 0 12px;}" +
+    ".shm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}" +
+    ".shm-photo img.sh-back{transform:scale(1.15);filter:blur(18px) brightness(.8);}" +
+    ".shm-photo img.shm-main{object-fit:contain;}" +
+    ".shm-text{display:grid;align-content:start;gap:10px;padding:28px 28px 24px;}" +
+    ".shm-text h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.2rem);line-height:1.05;color:var(--title,#072C66);}" +
+    ".shm-cap{margin:0;font-size:1rem;color:var(--heading,#082B61);}" +
+    ".shm-hd{margin:0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.1rem;color:var(--heading,#082B61);}" +
+    ".shm-q{margin:0;font-size:1rem;line-height:1.5;}" +
+    ".shm-text .sh-logo{display:block;max-height:52px;max-width:14rem;width:auto;height:auto;object-fit:contain;padding:4px;border-radius:4px;background:#fff;}" +
+    ".shm-close{position:absolute;top:10px;right:12px;z-index:2;font:inherit;font-size:.95rem;min-height:28px;padding:2px 10px;border:0;border-radius:999px;background:var(--surface,#fff);" +
+      "color:var(--link,#0D5BC6);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
+    ".shm-close:focus-visible,.sh-name:focus-visible{outline:3px solid var(--accent,#1671D9);outline-offset:2px;}" +
+    ".sh-name{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em;}" +
+    "@media (max-width:620px){.shm{grid-template-columns:minmax(0,1fr);}.shm-photo{min-height:220px;border-radius:12px 12px 0 0;}}" +
+    "@media (prefers-reduced-motion:reduce){.shm-back{transition:none;}}";
+  function modalCss(doc) {
+    doc = doc || document;
+    if (doc.getElementById("shm-css")) return;
+    var st = doc.createElement("style"); st.id = "shm-css"; st.textContent = MODAL_CSS;
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+  // story(p, o): opens the popup for one story. o.dir is the story view's folder, o.doc the document, o.from the
+  // control focus returns to, o.onopen and o.onclose the hero's pause and resume. Returns { close }.
+  function story(p, o) {
+    o = o || {};
+    var doc = o.doc || document, dir = o.dir || "";
+    modalCss(doc);
+    var was = doc.querySelector(".shm-back"); if (was) was.parentNode.removeChild(was);
+    var back = doc.createElement("div"); back.className = "shm-back";
+    var id = "shm-t-" + String(p.k || "s").replace(/[^a-z0-9]/gi, "");
+    var src = p.photo ? (/^(blob:|data:|https?:|\/)/.test(p.photo) ? p.photo : dir + p.photo) : "";
+    back.innerHTML = '<div class="shm" role="dialog" aria-modal="true" aria-labelledby="' + id + '">' +
+      '<button type="button" class="shm-close">Close</button>' +
+      (src ? '<div class="shm-photo"><img class="sh-back" src="' + esc(src) + '" alt="" aria-hidden="true"><img class="shm-main" src="' + esc(src) + '" alt="' + esc((p.name || "The student") + ", " + (p.college || "")) + '"></div>' : "") +
+      '<div class="shm-text"><h2 id="' + id + '">' + esc(p.name || "") + "</h2>" +
+      (caption(p) ? '<p class="shm-cap">' + esc(caption(p)) + "</p>" : "") +
+      (p.head ? '<p class="shm-hd">' + esc(p.head) + "</p>" : "") +
+      (p.quote ? '<p class="shm-q">\u201C' + esc(p.quote) + "\u201D</p>" : "") + "</div></div>";
+    var lg = logo(p, dir); if (lg) back.querySelector(".shm-text").appendChild(lg);
+    (doc.body || doc.documentElement).appendChild(back);
+    var dlg = back.querySelector(".shm"), closeBtn = back.querySelector(".shm-close"), done = false;
+    function key(e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key === "Tab") {  // focus stays in the popup
+        var f = dlg.querySelectorAll("button,a[href]"), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && doc.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && doc.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    }
+    function close() {
+      if (done) return; done = true;
+      doc.removeEventListener("keydown", key, true);
+      if (back.parentNode) back.parentNode.removeChild(back);
+      if (o.from && o.from.focus) o.from.focus();
+      if (o.onclose) o.onclose();
+    }
+    back.addEventListener("click", function (e) { if (e.target === back) close(); });
+    closeBtn.addEventListener("click", close);
+    doc.addEventListener("keydown", key, true);
+    if (o.onopen) o.onopen();
+    closeBtn.focus();
+    return { close: close, el: back };
+  }
+  // The name as the underlined button that opens the story (item 12). el is the name's element; returns the button.
+  function nameButton(el, p, o) {
+    el = typeof el === "string" ? document.querySelector(el) : el;
+    if (!el) return null;
+    var doc = el.ownerDocument || document, b = doc.createElement("button");
+    b.type = "button"; b.className = "sh-name"; b.textContent = p.name || "";
+    b.setAttribute("aria-haspopup", "dialog");
+    b.addEventListener("click", function () { story(p, { dir: o && o.dir, doc: doc, from: b, onopen: o && o.onopen, onclose: o && o.onclose }); });
+    el.textContent = ""; el.appendChild(b);
+    modalCss(doc);
+    return b;
+  }
+  window.CPL_STORY_HERO = { frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_GAP: HUG_GAP, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
 })();

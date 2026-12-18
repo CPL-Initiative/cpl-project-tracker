@@ -180,8 +180,9 @@ check("web.closing false clears a cta the page had", "cta" not in S.from_row(row
 check("a row with no closing key keeps the page's cta", S.from_row(row("c3"), entry("c3", cta=True)).get("cta") is True)
 check("the table read selects web", "web" in S.COLUMNS)
 tpl = open(os.path.join(ROOT, "scripts", "innovation_showcase", "stories_template.html"), encoding="utf-8").read()
-check("the story page draws the logo after the college line, decorative, and drops it if it fails to load",
-      'lg.className="collogo"' in tpl and 'lg.alt=""' in tpl and "lg.onerror" in tpl and "colEl.appendChild(lg)" in tpl)
+check("the story page draws the logo below the quote (UI spec v8 item 6), decorative, and drops it if it fails to load",
+      'lg.className="collogo"' in tpl and 'lg.alt=""' in tpl and "lg.onerror" in tpl and "lgr.appendChild(lg)" in tpl
+      and "colEl.appendChild(lg)" not in tpl)
 try:
     from PIL import Image
     buf = io.BytesIO()
@@ -237,6 +238,11 @@ check("an unchanged version 2 frame makes no change", c4 == [] and n4[0]["frame"
 check("a frame out of range is clamped; a blank value takes the default; fit is on only when true",
       S.pub_frame({"v": 2, "dx": 400, "dy": "x", "zoom": 5, "fit": "yes"}) == {"x": 100, "y": 35, "py": 35, "z": 100, "fit": False},
       S.pub_frame({"v": 2, "dx": 400, "dy": "x", "zoom": 5, "fit": "yes"}))
+_z = S.pub_frame({"v": 2, "dx": 50, "dy": 40, "zoom": 100, "sx": 15, "s": {"web": {"sx": 0}, "fact": {"zoom": 120}}})
+check("a surface reset to 0 under a nudged Hero header writes its 0, so the safe zone does not leak onto it (COBIx, #5045)",
+      _z["sx"] == 15 and _z["s"]["web"].get("sx") == 0 and _z["s"]["fact"].get("sx") == 15 and "sy" not in _z["s"]["web"], _z)
+_n = S.pub_frame({"v": 2, "dx": 50, "dy": 40, "zoom": 100, "s": {"web": {"sx": 0}}})
+check("with no nudge on the Hero header a surface carries no sx or sy", "sx" not in _n["s"]["web"] and "sy" not in _n["s"]["web"], _n)
 check("the table read asks for frame", ",frame," in S.COLUMNS)
 bp = open(os.path.join(ROOT, "scripts", "innovation_showcase", "build.py"), encoding="utf-8").read()
 check("the page build keeps an entry's frame (SHOWN)", '"frame")' in bp.split("SHOWN = ")[1].split("\n")[0])
@@ -299,8 +305,10 @@ if HAVE_PIL:
     check("every logo on the page is already trimmed (one on disk is not fetched again)", not loose, loose)
 
     tab = open(os.path.join(ROOT, "cpl_stories.js"), encoding="utf-8").read()
-    check("the manager's hero caption says what the sync does (S814): saved changes after the next sync, new once Published",
-          "A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off." in tab
+    # Sam, 2026-12-18 (on #5045): no explanatory text on the previews; the panel's top line says what the sync does.
+    check("the manager's top line says what the sync does (S814; the preview note went on Sam's 2026-12-18 ask)",
+          "Publish, Hide and edits to a story already public reach the public pages at the next Stories sync." in tab
+          and "A story already on the pages shows its saved changes after the next sync." not in tab
           and "A story set to Published reaches them" not in tab)
 
     wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()

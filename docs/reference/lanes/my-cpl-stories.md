@@ -178,3 +178,41 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   merges, confirm on a real story after the next Stories sync and tell Sam.
 
 **DECIDED (S814, 2026-12-15; `d-stories-sync-carries-edits-on-public-stories-s814`): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Corey's row held the new headline and short_story (saved 2026-12-14T23:06Z) and read *Needs a look*; the sync had left any story not Published as it stood. **LIVE: #4845 merged 14:52Z** (`scripts/stories_sync.py`) and **#4847 merged 15:16Z** (a blank headline or story on a row not yet Published keeps the page's words). The hint was reworded in #4851 (above).
+
+**S836 SkyKestrel / S837 SkyGannet (2026-12-18): the v8 UI spec, 13 items, on draft #5045.** Sam approved all 13. Draft
+until Sam tests the focal-point controls on real photos and says go (no public page before then). S837 fixed COBIx's
+blockers 1 and 2 (comment 7827454415): a surface reset to 0 under the Hero header's nudge now carries its 0
+(`pub_frame`, `pubFrame`), and the slide show and `library/my-cpl-story/` take fit from the merged frame.
+**DECIDED (S836, Sam's to revise):** framing is per surface (`frame.s.{story,fact,web}`), over the Hero header's
+values; the nudge is `sx/sy`, the left-edge safe zone sx 15. No data writes: Sam sets John's values in the editor.
+Live pages get the name popup, nudge and caption rule once merged; the full v8 header layout draws in the manager
+preview only. MAP website framing shows in the preview only (MAP's own page). The slide show's 2.7:1 frame comes from
+the preview iframe size alone.
+
+**S838 SkyPetrel (2026-12-18): Sam's five updates after testing the framing on John (A to E), on draft #5045.** Sam,
+in session: (A) *"Replace the focal-point sliders with a fixed-size draggable lens control"*: a thin ring with a glass
+tint, always repositionable, one focal point for all four surfaces; (B) the preview moves below Student and Story,
+right above Photo; (C) no explanatory text on any preview tab, only the preview and Open live view; (D) none under the
+Photo heading; (E) *"Remove the entire MAP website card block"* and Source, the previews drawing from the story's own
+fields, with `web` and `source` left in `cpl_stories` (no drops, no deletes). Built: `setFocus`/`moveLens` in
+`cpl_stories.js` (drag, press-to-place, arrow keys, 2 a press, 10 with Shift); `cardOf` for the two card previews;
+checks K1-K11 in `tests/cpl_stories_v8.test.js`. Still a draft until Sam tests these.
+**DECIDED (S838, Sam's to revise):** the lens writes `dx`, `dy` and the phone band `py` at the top level and clears
+`dx`/`dy` from every `frame.s.<surface>`; each surface keeps its own Zoom, Show the whole photo and nudge. The card
+previews read `display_name`, `path`, `college`, and `quote`, else `short_story`. The live Fact Sheet still reads the
+MAP website's own words through `tools/source_cpl_stories.mjs`; only the manager's previews changed.
+**DECIDED (A6; Sam, 2026-12-18: *"Use that plan"*, COBIx agreeing the same hour):** the lens replaces Left to
+right and both Top to bottom sliders; Zoom and Show the whole photo stay in sight; the two nudges, the left-edge safe
+zone and Clear the nudge sit behind a *More framing* fold (closed each visit; its word reads *More framing (nudged)*
+while a nudge is set), since a nudge moves a subject past the photo's edge, which a focal point cannot. The framing
+box below the lens shows the crop only: a drag there no longer sets a position per surface.
+**Fixed (COBIx, 2026-12-18):** the Cards gallery's `.cst-cards`/`.cst-card` grid rule overrode the header's summary
+cards and stacked them; the gallery is `.cst-gallery`/`.cst-gcard` now (check C1).
+**NEXT, after #5045 merges, as its own PR (COBIx, 2026-12-18):** Points F and G, an Organization selector and an
+extensible Audience multi-select with per-audience views.
+**LIVE (S838, 2026-12-18): Refresh now works.** Every press from Dec 15 to 18 had answered 503: the function held no
+working GitHub key. #5078 (merged on COBIx's No blockers) falls back to `LIBRARY_DISPATCH_TOKEN`; deployed on Sam's go
+(`cpl-chat-deploy` run 50319356294, function version 2). Sam pressed it at 14:54Z: the function answered 200 and
+started `stories-sync.yml` run 50320352350 (`workflow_dispatch`). The save-triggered sync uses the same function.
+
+**DECIDED (S838, 2026-12-18): Refresh now shows a progress popup (on #5045).** Sam: *"would be better to have a progress bar like the team library uses when drafting a document"* and *"popup progress bar that disappears when the process has completed successfully"*. A fixed popup (`cst-refresh-pop`) follows the Stories sync, then the site deploy, from GitHub's public API (no key, a read every 20 s; the deploy's bar and its 90 s wait start when the page sees the sync done, COBIx on #5045), and closes itself when the deploy succeeds, or 90 s after a sync with nothing to deploy. A failed run keeps it up with the run's link. If GitHub can't be read, it runs on time and closes at 5 min; it gives up at 15 min. `tests/cpl_stories_refresh_now.test.js` check 8.

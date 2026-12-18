@@ -72,6 +72,12 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   // A piece's draft (Sam, 2026-12-12, S801 item 4): #library/piece/<id>/draft opens its newest draft in the section and
   // reports itself; the round trip is in tests/library_s801_fixes.test.js.
   check("(E) ⭐ library/piece/<id>/draft opens from its address", /state\.arriveDraft = draftFromHash\(\);/.test(LIB) && /function draftHash\(r\) \{ return pieceHash\(r\) \+ "\/draft"; \}/.test(LIB));
+  // (E) a My CPL Stories audience gallery (S839, item G): #cpl-stories/cards/<audience> opens the Cards gallery on that
+  // audience and reports itself while it shows; the round trip is in tests/cpl_stories_org_audience.test.js.
+  const STORIES = fs.readFileSync("cpl_stories.js", "utf8");
+  check("(E) ⭐ cpl-stories/cards/<audience> opens from its address and reports itself",
+    /state\.aud = state\.view === "cards" && a\[1\] && AUD_RE\.test\(a\[1\]\) \? a\[1\] : "";/.test(STORIES) &&
+    /return TAB \+ "\/cards" \+ \(state\.aud \? "\/" \+ encodeURIComponent\(state\.aud\) : ""\);/.test(STORIES));
   // (E) the Commons' sub-views (#commons/ase, #collect, #3215): commons.js opens each from its arrival and
   // reports its address; the round trip itself is in tests/commons_ase.test.js and tests/commons_data.test.js.
   const COMMONS = fs.readFileSync("commons.js", "utf8");

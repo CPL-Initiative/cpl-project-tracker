@@ -10,7 +10,8 @@ changes with it.
 
 S802 (2026-12-13) adds two columns, photos (additional photos: bucket paths and where each came from) and show_logo
 (the college logo below the story); checks 11-14 hold their shape. S809 (2026-12-14) adds display_order (the order
-the stories appear in); checks 15-17.
+the stories appear in); checks 15-17. S839 (2026-12-18) adds organization, audiences and the audience list
+cpl_story_audiences (items F and G); checks 18-23.
 """
 import glob
 import os
@@ -88,6 +89,29 @@ def main():
     check("16: display_order is a positive whole number or none",
           "check (display_order is null or display_order > 0)" in s809_sql)
     check("17: the S809 migration has its rollback", os.path.exists(s809.replace(".sql", "_rollback.sql")))
+    # S839 (items F and G, 2026-12-18): one organization per story, CPL Initiative by default; several audiences; the
+    # audience list Sam grows, read and added to under the same gate, never updated or deleted from the tab.
+    s839 = os.path.join(ROOT, "kb", "migrations", "2026-12-18_s839_cpl_stories_org_audience.sql")
+    s839_sql = open(s839, encoding="utf-8").read() if os.path.exists(s839) else ""
+    check("18: organization is added re-runnably, not null, defaulting to CPL Initiative",
+          "alter table public.cpl_stories add column if not exists organization text not null default 'CPL Initiative';" in s839_sql)
+    check("19: audiences is added re-runnably as a text array defaulting to empty",
+          "alter table public.cpl_stories add column if not exists audiences text[] not null default '{}';" in s839_sql)
+    check("20: the audience list takes the team phrase or a reviewer sign-in to read and to add",
+          all(re.search(r"create policy " + p + r" on public\.cpl_story_audiences for \w+\s*\n\s*(?:using|with check) \(" +
+                        re.escape(gate), s839_sql) for p in ("cpl_story_audiences_read", "cpl_story_audiences_insert")))
+    check("21: no update or delete policy on the audience list, and both revoked",
+          not re.search(r"create policy \w+ on public\.cpl_story_audiences for (update|delete|all)", s839_sql)
+          and "revoke update, delete on public.cpl_story_audiences from anon, authenticated;" in s839_sql)
+    # The seed is its own file: a file that creates a table does not also write to it (the runner's nets).
+    seed_sql = open(os.path.join(os.path.dirname(s839), "2026-12-18_s839_cpl_story_audiences_seed.sql")).read()
+    check("22: the eight audiences are seeded add-only, in their own declared file",
+          len(re.findall(r"^  \('[a-z0-9-]+', '[^']+', \d+, 'cpl-stories-s839@bot'\)", seed_sql, re.M)) == 8
+          and "on conflict (slug) do nothing;" in seed_sql
+          and "-- declared-rows: public.cpl_story_audiences 8" in seed_sql
+          and "insert into" not in s839_sql.lower()
+          and os.path.exists(os.path.join(os.path.dirname(s839), "2026-12-18_s839_cpl_story_audiences_seed_rollback.sql")))
+    check("23: the S839 migration has its rollback", os.path.exists(s839.replace(".sql", "_rollback.sql")))
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)
 

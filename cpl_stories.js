@@ -18,7 +18,8 @@
 //     "team phrase" when the phrase was used.
 //   * Photos go to the private cpl-library bucket at stories/<story_key>-<epoch>.<ext> and show through an
 //     authenticated fetch to a blob URL; photo_url (a picture already public on the MAP website) shows directly.
-//   * Every view has an address: #cpl-stories, #cpl-stories/cards, #cpl-stories/story/<story_key>. The filter lasts
+//   * Every view has an address: #cpl-stories, #cpl-stories/cards, #cpl-stories/cards/<audience> (S839),
+//     #cpl-stories/story/<story_key>. The filters (the organization and the audience too) last
 //     the visit only (tabs never remember a filter).
 //
 // Sam, 2026-12-13 (S802), eight asks: "make the columns sortable / reformat to new style white to blue background and
@@ -39,9 +40,10 @@
 //   * Additional photos live in photos (jsonb array of {path, source, added}); show_logo puts the college's logo
 //     (stories/logos/<college-slug>.<ext> in the same bucket) below the story text. Both columns arrive in
 //     kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql; until it applies, the tab neither shows nor sends them.
-//   * "Add photos from the deck" reads the story deck (.pptx) in the browser: each slide's words name a story, and
+//   * "Add stories or photos from a deck" (named "Add photos from the deck" before the v8 spec) reads the story deck (.pptx) in the browser: each slide's words name a story, and
 //     each picture on it is taken as stored in the deck, before the slide's crop zoomed it.
-// Tests: tests/cpl_stories_tab.test.js; the Stories sync asked for after a save, tests/cpl_stories_sync_now.test.js.
+// Tests: tests/cpl_stories_tab.test.js; the Stories sync asked for after a save, tests/cpl_stories_sync_now.test.js;
+// the Organization selector and the Audience multi-select (F and G), tests/cpl_stories_org_audience.test.js.
 (function () {
   "use strict";
 
@@ -67,13 +69,28 @@
   var COLS = ["story_key", "display_name", "college", "path", "units", "units_label", "units_note", "headline", "short_story",
     "story", "full_story", "quote", "agency", "issuer", "transfer", "include_credential", "rating", "status", "status_why",
     "look", "consent", "consent_date", "release", "release_how", "photo_path", "photo_url", "original_path", "frame", "web", "source",
-    "photos", "show_logo", "display_order"];
-  // S802's two columns and S809's display_order: sent only when the loaded rows carry them, so the tab can ship before
-  // the migration applies.
-  var LATE_COLS = ["photos", "show_logo", "display_order"];
+    "photos", "show_logo", "display_order", "organization", "audiences"];
+  // S802's two columns, S809's display_order and S839's organization and audiences: sent only when the loaded rows
+  // carry them, so the tab can ship before the migration applies.
+  var LATE_COLS = ["photos", "show_logo", "display_order", "organization", "audiences"];
   // The fields whose change makes a published story a draft again (the mock's rule): the words and the picture, not
   // the bookkeeping.
-  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "show_logo", "display_order"];
+  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "show_logo", "organization", "audiences", "display_order"];
+  // Organization and Audience (Sam's testing on #5045, items F and G, 2026-12-18; S839). A story belongs to one
+  // organization; the list opens on CPL Initiative, and a record with none reads as CPL Initiative. The five are a fixed
+  // list here (Sam named them and did not ask to add more; cobi_orgs.js's sites are a different set). Audiences are a
+  // list Sam grows himself: the table cpl_story_audiences (kb/migrations/2026-12-18_s839_cpl_stories_org_audience.sql)
+  // seeded with these eight, which also stand in until the table answers. A story carries the slugs of its audiences,
+  // and the Cards gallery shows one audience at #cpl-stories/cards/<slug>.
+  var ORGS = ["CPL Initiative", "Finance", "Communications", "Academic Affairs", "Chancellor's Office"], ORG0 = ORGS[0];
+  var AUD_URL = SUPABASE_URL + "/rest/v1/cpl_story_audiences";
+  var AUD_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
+  var AUDIENCES0 = [
+    ["prospective-cpl-students", "Prospective CPL students"], ["current-cpl-students", "Current CPL students"],
+    ["faculty-counselors", "Faculty and counselors"], ["college-administrators", "College administrators"],
+    ["general-public", "General public"], ["adult-ed-noncredit", "Adult ed / non-credit"],
+    ["apprenticeship-journeyworker", "Apprenticeship and journey worker"], ["high-school", "High school"]
+  ].map(function (a, i) { return { slug: a[0], label: a[1], sort: (i + 1) * 10 }; });
   var STATUSES = ["Published", "Draft", "Needs a look", "Waiting on permission", "Hidden"];
   var CONSENTS = [["Not recorded", "Not recorded"], ["Asked", "Asked, waiting"], ["Given", "Agreed"], ["Declined", "Declined"], ["Withdrawn", "Withdrawn"]];
   var RELS = [["name", "Name as shown"], ["photo", "Photo"], ["story", "Story and words"], ["video", "Video or audio"]];
@@ -93,56 +110,18 @@
   // (library/my-cpl-story/ opened with ?preview=1, which reads previewStory() from this tab), and the Fact Sheet card
   // (fact-sheet/cpl_stories_render.js with the Fact Sheet's own stylesheet). The MAP website lives off this site, so its
   // tab compares the words; Sources and history is the record's provenance.
-  var PREVIEWS = [["hero", "Team Library hero"], ["story", "Story slide show"], ["fact", "Fact Sheet"],
-    ["web", "MAP website"], ["history", "Sources and history"]];
+  // UI spec v8 (Sam, 2026-12-18): the first is the Hero header (item 5), the hero every COBI hero view shares; the
+  // Sources and history view is gone (item 9), its facts stay in the Story details at the panel's foot.
+  var PREVIEWS = [["hero", "Hero header"], ["story", "Story slide show"], ["fact", "Fact Sheet"], ["web", "MAP website"]];
+  var PV_NAME = { hero: "Hero header", story: "Story slide show", fact: "Fact Sheet", web: "MAP website" };
+  // The framing box takes the surface's photo shape: the Hero header and the slide show's shorter frames (item 5:
+  // 2.5 to 1 in the sidebar; item 6: 2.7 to 1), the Fact Sheet card's photo and the MAP website card's photo column.
+  var FRAME_ASPECT = { hero: "2.5/1", story: "2.7/1", fact: "4/3", web: "1/1" };
   var WIDTHS = [["desktop", "Desktop"], ["phone", "Phone"]];
   var STORY_DIR = "library/my-cpl-story/";
-  // The Team Library hero's rules and per-story framing, copied from library.js (HERO_CSS, HERO_FRAME) so the preview
-  // draws the same hero without loading the Library tab's module. tests/cpl_stories_preview.test.js fails the moment a
-  // copy differs from library.js.
-  var HERO_CSS = [
-    "#lib-teamhero{position:relative;display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
-      "min-height:clamp(380px,30vw,520px);margin:0 0 18px;border-radius:8px;z-index:1;" +
-      "background:radial-gradient(circle at 54% 55%,var(--lib-glow),var(--lib-glow-0) 32%),linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);}",
-    "#lib-teamhero .lib-hero-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end;}",
-    "#lib-teamhero .lib-hero-title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
-    "#lib-teamhero .lib-hero-photo{grid-area:photo;position:relative;min-height:100%;}",
-    // The hero clips nothing (Sam, 2026-12-12: "Signature is cutoff on bottom--either move it up or have it overlay the
-    // section below"): the mark hangs past the hero's lower edge over the section below, and the hero stacks above
-    // that section. Each photo keeps the hero's rounded right corners on its own clip.
-    "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
-    "#lib-teamhero .lib-slide.on{opacity:1;}",
-    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
-    "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
-    // A story framed in the manager with Show the whole photo (S822): the photo whole, over a soft blurred copy of itself.
-    "#lib-teamhero .lib-slide.fit img{position:relative;object-fit:contain;}",
-    "#lib-teamhero .lib-slide.fit img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8);}",
-    "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
-    "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
-    "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
-      "font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
-    "#lib-teamhero .lib-hero-pause:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
-    "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
-      "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:Georgia,'Times New Roman',serif;}",
-    "#lib-teamhero .lib-sig p{margin:0;}",
-    "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
-    "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
-    "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
-    // A story's college logo below the headline (2026-12-15), the rule library/story_hero.js holds for the public heroes.
-    "#lib-teamhero .lib-sig .sh-logo{display:block;justify-self:end;height:auto;width:auto;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);" +
-      "object-fit:contain;margin-top:4px;padding:var(--lib-logo-pad);border-radius:4px;background:var(--lib-logo-plate);}",
-    // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
-    "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
-      "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
-    "#lib-teamhero .lib-mark{display:block;width:clamp(200px,19vw,280px);aspect-ratio:1600/484;background:var(--lib-sig-mark);" +
-      "-webkit-mask:var(--sigmask) no-repeat center/contain;mask:var(--sigmask) no-repeat center/contain;transform:rotate(-2deg);}",
-    "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
-      "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
-      "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
-      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}#lib-teamhero .lib-sig .sh-logo{justify-self:start;}" +
-      "#lib-teamhero .lib-slide img{object-position:var(--dx,50%) var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));transform-origin:var(--po,var(--do,50% 50%));}}",
-    "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
-  ];
+  // The heroes' measured framing per story, copied from library.js (HERO_FRAME); a story a person framed here (version
+  // 2) carries its own. tests/cpl_stories_preview.test.js fails the moment the copy differs from library.js. The Hero
+  // header preview is drawn by library/story_hero.js (header, headerCss, wireHeader), the one copy every hero shares.
   var HERO_FRAME = {
     valencia: { contain: true, ds: "1.2", d0: "100% 0%", bg: "black" },
     ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
@@ -157,12 +136,20 @@
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
     doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
-  var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4, sharpen: 0 };
+  var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4, sharpen: 0, sx: 0, sy: 0 };
+  // Framing for each preview surface (Sam's UI spec v8, 2026-12-18, item 10: the editor's position, zoom and Show the
+  // whole photo on all four surfaces). The top-level frame is the Hero header's; a surface a person framed on its own
+  // keeps its values under frame.s.<surface>, and one never framed takes the Hero header's. sx and sy nudge the photo
+  // inside its box (percent of the box, right and down; up is negative), over a soft blurred copy of itself that fills
+  // what the nudge uncovers: the left-edge safe zone (item 5) is sx 15, and a subject at the photo's bottom edge rises
+  // with zoom and a negative sy, past the edge a plain pan stops at.
+  var SURFACES = ["hero", "story", "fact", "web"], SURF_KEYS = { dx: 1, dy: 1, zoom: 1, fit: 1, sx: 1, sy: 1 };
+  var NUDGE = { sx: [-30, 40], sy: [-40, 40] }, SAFE_SX = 15;
   // Frame version 2 (S822, Sam, 2026-12-16: "they come in zoomed with no room to crop (or zoom out)"). A frame a person
   // set with one of these controls carries v: 2 and "fit" (Show the whole photo); only such a frame reaches the public
   // pages (scripts/stories_sync.py carries it on the story's entry, and the heroes and the slide show read it there).
   // A frame without v: 2 changes nothing public: the heroes keep their own measured framing (HERO_FRAME).
-  var FRAME_V = 2, FRAME_PUBLIC = { dx: 1, dy: 1, py: 1, zoom: 1, fit: 1 }, ZOOM_MAX = 300;
+  var FRAME_V = 2, FRAME_PUBLIC = { dx: 1, dy: 1, py: 1, zoom: 1, fit: 1, sx: 1, sy: 1 }, ZOOM_MAX = 300;
   var PHOTO_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
   var VIEW_MIN = 360, PANEL_MIN = 360, PANEL_STEP = 40;
   var LOGO_EXTS = ["png", "jpg", "webp", "svg"];
@@ -216,7 +203,7 @@
     view: "list", filter: "all", sel: null, draft: null, saved: null, isNew: false,
     errs: {}, msg: "", msgErr: false, busy: false, preview: "hero", mail: false, copied: "",
     pending: null, addOpen: false, arriveKey: null, photos: {}, panelW: null, lookNew: "",
-    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false,
+    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false, moreFrame: false,
     logos: {}, deck: null, pvWidth: "desktop", pub: null, pubLoading: false,
     // The Order view (Sam, 2026-12-14): the story keys in the order being set, whether it differs from the saved one,
     // and a save on its way. Null until the view opens; a visit starts it fresh.
@@ -224,7 +211,12 @@
     // The one line that says the Stories sync was asked for after a save (syncSoon below); a visit starts it empty.
     syncSaid: "",
     // Refresh now is waiting on its answer (or on the two-minute hold); the word is off until then.
-    syncBusy: false
+    syncBusy: false,
+    // The popup after a press of Refresh now (refreshPopDraw): the runs it follows. It outlives a visit while it runs.
+    refreshJob: null,
+    // Organization and Audience (F and G): the organization the list shows (CPL Initiative each visit), the audience the
+    // Cards gallery shows ("" is every audience), the audience list as loaded, and the Add audience box.
+    org: ORG0, aud: "", audiences: AUDIENCES0.map(function (a) { return Object.assign({}, a); }), audTable: null, audNew: ""
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -266,7 +258,7 @@
   function frameOf(r) {
     var f = (r && r.frame) || {}, o = {};
     for (var k in FRAME0) { var n = parseFloat(f[k]); o[k] = isFinite(n) ? n : FRAME0[k]; }  // the mock kept "50%"
-    if (f.v === FRAME_V) { o.fit = !!f.fit; o.v = FRAME_V; return o; }
+    if (f.v === FRAME_V) { o.fit = !!f.fit; o.v = FRAME_V; if (f.s && typeof f.s === "object") o.s = copy(f.s); return o; }
     // An older frame opens showing what the heroes draw today: the whole photo where HERO_FRAME says contain, and its
     // scale as the zoom. Reading it marks nothing; the frame becomes version 2 when a person changes a control.
     var h = HERO_FRAME[r && r.story_key] || {}, ds = Math.round(parseFloat(h.ds) * 100);
@@ -274,7 +266,63 @@
     if (o.zoom === FRAME0.zoom && isFinite(ds) && ds > 100) o.zoom = Math.min(ZOOM_MAX, ds);
     return o;
   }
+  // The surface the framing controls set: the preview showing (the Hero header unless another is open).
+  function frameTarget() { return SURFACES.indexOf(state.preview) > 0 ? state.preview : "hero"; }
+  // The frame as the controls show it for one surface: the Hero header's values, with that surface's own on top.
+  function frameView(r, surf) {
+    var o = frameOf(r), own = surf && surf !== "hero" && o.s && o.s[surf];
+    if (own) for (var k in SURF_KEYS) if (own[k] != null) o[k] = k === "fit" ? !!own[k] : (isFinite(parseFloat(own[k])) ? parseFloat(own[k]) : o[k]);
+    o.own = !!own; o.surf = surf || "hero";
+    return o;
+  }
+  // One control's value, written where the showing surface keeps it; any framing a person sets makes the frame
+  // version 2. The first change on a surface other than the Hero header copies the Hero header's values there.
+  function setFrame(d, k, v, surf) {
+    var fr = frameOf(d);
+    surf = surf || frameTarget();
+    if (surf !== "hero" && SURF_KEYS[k]) {
+      fr.s = fr.s || {};
+      if (!fr.s[surf]) { var seed = {}; for (var j in SURF_KEYS) seed[j] = fr[j]; fr.s[surf] = seed; }
+      fr.s[surf][k] = v;
+    } else fr[k] = v;
+    if (FRAME_PUBLIC[k]) fr.v = FRAME_V;
+    d.frame = fr;
+    return frameView(d, surf);
+  }
+  // The lens (Sam, 2026-12-18, on #5045): one focal point for every surface. Its center, in percent of the whole photo,
+  // becomes the Hero header's position (desktop and the phone band alike), and each surface framed on its own drops its
+  // own position so it takes this one; a surface's own Zoom, Show the whole photo and nudge stay as they were.
+  function setFocus(d, x, y) {
+    var fr = frameOf(d), c = function (n) { return Math.max(0, Math.min(100, Math.round(n))); };
+    fr.dx = c(x); fr.dy = c(y); fr.py = c(y);
+    if (fr.s) for (var k in fr.s) if (fr.s[k] && typeof fr.s[k] === "object") { delete fr.s[k].dx; delete fr.s[k].dy; }
+    fr.v = FRAME_V;
+    d.frame = fr;
+    return fr;
+  }
+  // Moves the lens and everything that shows the focal point: the lens, the framing box, the sliders and the preview.
+  function moveLens(x, y) {
+    var d = state.draft; if (!d) return;
+    var fr = setFocus(d, x, y), lens = document.getElementById("cst-lens");
+    if (lens) { lens.style.left = fr.dx + "%"; lens.style.top = fr.dy + "%"; lens.setAttribute("aria-label", lensLabel(fr)); }
+    ["dx", "dy", "py"].forEach(function (k) {
+      var el = document.getElementById("cst-fr-" + k), lab = document.querySelector('[data-live="frame.' + k + '"]');
+      if (el) el.value = fr[k];
+      if (lab) lab.textContent = Math.round(fr[k]) + "%";
+    });
+    refreshLive("frame.dx");
+  }
+  function lensLabel(fr) {
+    return "Focal point: " + Math.round(fr.dx) + "% from the left, " + Math.round(fr.dy) + "% from the top. Drag the lens, or use the arrow keys.";
+  }
   function webOf(r) { var w = (r && r.web) || {}; return { name: w.name || "", path: w.path || "", quote: w.quote || "", college: w.college || "" }; }
+  // The card words the Fact Sheet and MAP website previews draw (Sam, 2026-12-18, on #5045: "configured from the student's
+  // existing story fields"): the name as shown, the From-to path, the college, and the student's own words, else the
+  // short story. The record's older web.name/path/quote/college and source stay in cpl_stories, unread here.
+  function cardOf(r) {
+    r = r || {};
+    return { name: r.display_name || "", path: r.path || "", college: r.college || "", quote: r.quote || r.short_story || "" };
+  }
   function relOf(r) { var x = (r && r.release) || {}; return { name: !!x.name, photo: !!x.photo, story: !!x.story, video: !!x.video }; }
   function consentWord(v) { var m = CONSENTS.filter(function (c) { return c[0] === v; })[0]; return m ? m[1] : (v || "Not recorded"); }
   function slugFor(name) {
@@ -315,7 +363,8 @@
       short_story: "", story: "", full_story: "", quote: "", agency: "", issuer: "", transfer: "", include_credential: false,
       rating: null, status: "Draft", status_why: "", look: [], consent: "Not recorded", consent_date: null,
       release: { name: false, photo: false, story: false, video: false }, release_how: "", photo_path: null, photo_url: null,
-      original_path: null, frame: copy(FRAME0), web: {}, source: "", photos: [], show_logo: false };
+      original_path: null, frame: copy(FRAME0), web: {}, source: "", photos: [], show_logo: false,
+      organization: state.org || ORG0, audiences: [] };
   }
   // The name's initials for the no-photo placeholder: "Valencia P." reads VP, "Santiago V., Jr." reads SV.
   function initials(name) {
@@ -428,7 +477,8 @@
   }
   function address() {
     if (state.sel && !state.isNew) return TAB + "/story/" + encodeURIComponent(state.sel);
-    return state.view === "cards" ? TAB + "/cards" : state.view === "order" ? TAB + "/order" : TAB;
+    if (state.view === "cards") return TAB + "/cards" + (state.aud ? "/" + encodeURIComponent(state.aud) : "");
+    return state.view === "order" ? TAB + "/order" : TAB;
   }
   function writeAddress() {
     try {
@@ -442,6 +492,7 @@
   function load() {
     if (!unlocked()) { state.rows = null; state.error = null; state.missing = false; render(); return Promise.resolve(); }
     state.loading = true; state.error = null; state.missing = false; render();
+    loadAudiences();
     return window.fetch(TABLE_URL + "?select=*&order=rating.desc.nullslast,display_name.asc", { headers: headers() }).then(function (res) {
       if (res.ok) return res.json();
       return res.text().then(function (t) {
@@ -461,6 +512,55 @@
       render();
     });
   }
+  // The audience list (G): the table's rows in their order; the eight stand in when the table is not there or holds
+  // nothing readable, so the picker and the gallery never come up empty. A failure here never stops the stories.
+  function loadAudiences() {
+    return window.fetch(AUD_URL + "?select=slug,label,sort&order=sort.asc,label.asc", { headers: headers() }).then(function (res) {
+      if (!res.ok) return res.text().then(function (t) { state.audTable = isMissing(res.status, t) ? false : null; return null; });
+      state.audTable = true;
+      return res.json();
+    }).then(function (rows) {
+      var got = (Array.isArray(rows) ? rows : []).filter(function (a) {
+        return a && AUD_RE.test(String(a.slug || "")) && typeof a.label === "string" && a.label.trim();
+      }).map(function (a) { return { slug: a.slug, label: a.label.trim(), sort: Number(a.sort) || 0 }; });
+      if (got.length) { state.audiences = got; render(); }
+    }).catch(function () { /* the eight stand in */ });
+  }
+  function audLabel(slug) { var a = state.audiences.filter(function (x) { return x.slug === slug; })[0]; return a ? a.label : slug; }
+  function audSlug(label) { return fold(label).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, ""); }
+  // Add audience (G): Sam names a new audience; it joins the table (insert only, under the tab's own sign-in) and the
+  // open story is tagged with it. A name already on the list is ticked instead of added twice.
+  function addAudience() {
+    var inp = document.getElementById("cst-aud-new"), label = String(inp ? inp.value : state.audNew).trim().replace(/\s+/g, " ");
+    state.audNew = label;
+    if (!label) { say("Type the audience's name first.", true); render(); return Promise.resolve(); }
+    if (label.length > 80 || EMAIL_RE.test(label)) { say("An audience is a short name of up to 80 characters, with no email address.", true); render(); return Promise.resolve(); }
+    var slug = audSlug(label), have = state.audiences.filter(function (a) { return a.slug === slug || fold(a.label) === fold(label); })[0];
+    var tag = function (s) {
+      var d = state.draft;
+      if (d && state.has.audiences && (d.audiences || []).indexOf(s) < 0) { d.audiences = sortAud((d.audiences || []).concat([s])); autosaveSoon(300); }
+    };
+    if (have) { tag(have.slug); state.audNew = ""; say("“" + have.label + "” is already on the list."); render(); return Promise.resolve(); }
+    if (!AUD_RE.test(slug)) { say("An audience's name needs a letter or a digit.", true); render(); return Promise.resolve(); }
+    if (state.audTable === false) { say("The audience list is not set up in the database yet, so a new audience cannot be kept.", true); render(); return Promise.resolve(); }
+    var sort = state.audiences.reduce(function (m, a) { return Math.max(m, a.sort || 0); }, 0) + 10;
+    var body = { slug: slug, label: label, sort: sort, added_by: whoWrites() };
+    return window.fetch(AUD_URL, {
+      method: "POST", headers: headers({ "Content-Type": "application/json", Prefer: "return=representation" }), body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) return res.text().then(function (t) { throw new Error("the database answered " + res.status + " " + String(t).slice(0, 120)); });
+      state.audiences = state.audiences.concat([{ slug: slug, label: label, sort: sort }]);
+      tag(slug); state.audNew = "";
+      say("Added the audience “" + label + "”."); render();
+    }).catch(function (e) { say("The audience was not added: " + (e && e.message ? e.message : "unknown") + ".", true); render(); });
+  }
+  // A story's audiences in the list's order, each once.
+  function sortAud(list) {
+    var at = {}; state.audiences.forEach(function (a, i) { at[a.slug] = i; });
+    return list.filter(function (s, i) { return AUD_RE.test(String(s)) && list.indexOf(s) === i; })
+      .sort(function (a, b) { return (at[a] == null ? 1e6 : at[a]) - (at[b] == null ? 1e6 : at[b]) || String(a).localeCompare(String(b)); });
+  }
+  function orgOf(r) { return (r && r.organization) || ORG0; }
   function openArrival() {
     var key = state.arriveKey;
     if (!key || !state.rows) return;
@@ -544,7 +644,7 @@
   var SYNC_URL = SUPABASE_URL + "/functions/v1/stories-sync-now";
   var SYNC_MS = 60000;
   var SYNC_SAID = "The public pages update in a few minutes.";
-  var sync = { timer: null, owed: false, refresh: null };
+  var sync = { timer: null, owed: false, refresh: null, tick: null };
   function syncSoon() {
     sync.owed = true;
     if (sync.timer) clearTimeout(sync.timer);
@@ -578,6 +678,118 @@
   // on its minute, so that ask is dropped. A too_soon answer says when this one starts and starts it then, once.
   var REFRESH = "Refresh now";
   function refreshSay(text, busy) { state.syncSaid = text; state.syncBusy = !!busy; render(); }
+  // The progress popup after a press (Sam, 2026-12-18: "would be better to have a progress bar like the team library
+  // uses when drafting a document" and "popup progress bar that disappears when the process has completed
+  // successfully"). The tracker repo is public, so the page reads the two runs from GitHub's API with no key: the
+  // Stories sync started after the press, then the site deploy that sync starts. The popup closes itself once the
+  // deploy succeeds, or once the sync succeeds with nothing to deploy; a failure stays up with its run's link. Between
+  // reads the bar moves on time, at what a refresh measured on 2026-12-18 over a dozen runs: about two minutes for
+  // the sync and three for the deploy. If GitHub cannot be read, the bar runs on time and closes at five minutes.
+  var GH_RUNS = "https://api.github.com/repos/CPL-Initiative/cpl-project-tracker/actions/workflows/";
+  var REFRESH_SYNC_S = 120, REFRESH_S = 300, REFRESH_POLL_MS = 20000, REFRESH_NODEPLOY_S = 90, REFRESH_GIVEUP_S = 900;
+  var POP_ID = "cst-refresh-pop";
+  function aboutTime(sec) {
+    if (sec < 60) return "under a minute";
+    var m = Math.round(sec / 60);
+    return "about " + m + " minute" + (m === 1 ? "" : "s");
+  }
+  function ghRun(file, since) {
+    return window.fetch(GH_RUNS + file + "/runs?per_page=5", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (res) { if (!res.ok) throw new Error("gh " + res.status); return res.json(); })
+      .then(function (j) {
+        var runs = (j && j.workflow_runs) || [];
+        return runs.filter(function (r) { return Date.parse(r.created_at) >= since; })
+          .sort(function (x, y) { return Date.parse(y.created_at) - Date.parse(x.created_at); })[0] || null;
+      });
+  }
+  function refreshPhase(job) {
+    var t = (Date.now() - job.started) / 1000;
+    if (job.phase === "failed") return { label: job.failWhat, pct: 100, note: "", fail: true };
+    if (job.phase === "deploy") {
+      var d = job.deployAt ? (Date.now() - job.deployAt) / 1000 : 0;
+      var left = Math.max(10, REFRESH_S - REFRESH_SYNC_S - d);
+      return { label: "Deploying the public pages", pct: Math.min(95, 40 + Math.round(d / (REFRESH_S - REFRESH_SYNC_S) * 55)), note: aboutTime(left) + " left" };
+    }
+    if (job.blind) return { label: t < REFRESH_SYNC_S ? "Running the Stories sync" : "Deploying the public pages",
+      pct: Math.max(3, Math.min(99, Math.round(t / REFRESH_S * 100))), note: aboutTime(Math.max(10, REFRESH_S - t)) + " left, estimated" };
+    return { label: job.syncSeen ? "Running the Stories sync" : "Starting the Stories sync",
+      pct: Math.max(3, Math.min(38, Math.round(t / REFRESH_SYNC_S * 38))), note: aboutTime(Math.max(10, REFRESH_S - t)) + " left" };
+  }
+  function refreshPopHtml(job) {
+    var ph = refreshPhase(job);
+    return '<p class="cst-jobstep">' + esc(ph.label) + "</p>" +
+      '<div class="cst-meter' + (ph.fail ? " fail" : "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + ph.pct +
+      '" aria-label="Refresh, ' + esc(ph.label) + '"><span style="width:' + ph.pct + '%"></span></div>' +
+      (ph.fail ? "<p>Saved changes still reach the public pages at the hourly Stories sync." +
+        (job.failUrl ? ' <a href="' + esc(job.failUrl) + '" target="_blank" rel="noopener">See the run</a>' : "") + "</p>"
+        : "<p>" + ph.pct + "%. " + esc(ph.note) + ". This closes when the public pages are updated.</p>") +
+      '<button type="button" class="cst-w" data-pop="hide">Hide</button>';
+  }
+  function refreshPopDraw() {
+    var job = state.refreshJob, el = document.getElementById(POP_ID);
+    if (!job) { if (el) el.parentNode.removeChild(el); return; }
+    if (!el) {
+      el = document.createElement("div"); el.id = POP_ID; el.className = "cst-pop"; el.setAttribute("role", "status");
+      el.addEventListener("click", function (e) { if (e.target.closest('[data-pop="hide"]')) refreshEnd(); });
+      document.body.appendChild(el);
+    }
+    el.innerHTML = refreshPopHtml(job);
+  }
+  function refreshEnd() {
+    if (sync.tick) { clearTimeout(sync.tick); sync.tick = null; }
+    state.refreshJob = null; state.syncBusy = false;
+    refreshPopDraw();
+    var b = document.querySelector('[data-act="refresh"]'); if (b) b.disabled = false;
+  }
+  function refreshFail(what, url) {
+    var job = state.refreshJob; if (!job) return;
+    job.phase = "failed"; job.failWhat = what; job.failUrl = url || null;
+    if (sync.tick) { clearTimeout(sync.tick); sync.tick = null; }
+    state.syncBusy = false; refreshPopDraw();
+    var b = document.querySelector('[data-act="refresh"]'); if (b) b.disabled = false;
+  }
+  function refreshPoll() {
+    var job = state.refreshJob; if (!job || job.polling || job.phase === "failed") return;
+    job.polling = true; job.lastPoll = Date.now();
+    var p = job.phase === "deploy" ? ghRun("pages.yml", job.deployFrom - 30000) : ghRun("stories-sync.yml", job.started - 60000);
+    p.then(function (r) {
+      job.polling = false;
+      if (state.refreshJob !== job) return;
+      if (job.phase === "deploy") {
+        if (!r) { if ((Date.now() - job.deployAt) / 1000 >= REFRESH_NODEPLOY_S && !job.deploySeen) refreshEnd(); return; }
+        job.deploySeen = true;
+        if (r.status !== "completed") return;
+        if (r.conclusion === "success") refreshEnd(); else refreshFail("The site deploy did not finish", r.html_url);
+        return;
+      }
+      if (!r) return;
+      job.syncSeen = true;
+      if (r.status !== "completed") return;
+      if (r.conclusion !== "success") { refreshFail("The Stories sync did not finish", r.html_url); return; }
+      // deployFrom (the sync's end, from GitHub) only picks the deploy run; deployAt (this page's clock, when the sync
+      // was seen done) times the bar and the no-deploy wait, so a two-minute sync does not count against the deploy.
+      job.phase = "deploy"; job.deployAt = Date.now();
+      job.deployFrom = Date.parse(r.updated_at || r.run_started_at || r.created_at) || job.deployAt;
+      refreshPopDraw(); refreshPoll();
+    }, function () { job.polling = false; job.blind = true; });
+  }
+  // One tick a second redraws the popup alone, never the page, so typing and focus are left alone.
+  function refreshTick() {
+    sync.tick = null;
+    var job = state.refreshJob; if (!job || job.phase === "failed") return;
+    var t = (Date.now() - job.started) / 1000;
+    if ((job.blind && t >= REFRESH_S) || t >= REFRESH_GIVEUP_S) return refreshEnd();
+    if (!job.blind && Date.now() - (job.lastPoll || 0) >= REFRESH_POLL_MS) refreshPoll();
+    refreshPopDraw();
+    sync.tick = setTimeout(refreshTick, 1000);
+  }
+  function refreshStarted() {
+    if (sync.tick) clearTimeout(sync.tick);
+    state.refreshJob = { started: Date.now(), phase: "sync", lastPoll: Date.now() };
+    state.syncSaid = ""; state.syncBusy = true;
+    render(); refreshPopDraw();
+    sync.tick = setTimeout(refreshTick, 1000);
+  }
   function refreshNow(retry) {
     if (state.syncBusy && !retry) return;
     if (!unlocked()) { refreshSay("Refresh needs the team phrase or a reviewer sign-in. Unlock from the About menu in the header."); return; }
@@ -591,8 +803,7 @@
       if (!res) { refreshSay(failed); return; }
       return res.json().then(function (j) { return j; }, function () { return null; }).then(function (j) {
         if (res.ok && j && j.ok && j.queued) {
-          refreshSay(j.already ? "A refresh is already waiting to run. The public pages update in a few minutes."
-            : "Refresh started. The Stories sync is running and the site deploys after it; the public pages update in a few minutes.");
+          refreshStarted();
           return;
         }
         if (res.status === 429 && j && j.reason === "too_soon") {
@@ -1043,9 +1254,17 @@
       "#" + ROOT_ID + " .cst-head h2{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);" +
         "font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
       ".cst-sub{margin:4px 0 0;color:var(--cst-muted);font-size:.9rem;max-width:var(--cpl-measure,none);}",
-      ".cst-counts{display:flex;flex-wrap:wrap;gap:20px;margin:0;padding:0;list-style:none;}",
-      ".cst-counts li{font-size:.85rem;color:var(--cst-muted);}",
-      ".cst-counts b{display:block;font-size:1.4rem;color:var(--cst-heading);}",
+      ".cst-headr{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:stretch;}",
+      // Add a story: the next step, the view's one filled button (Sam, 2026-12-13: typical buttons for the next step).
+      ".cst-add{font:inherit;font-size:1.05rem;font-weight:700;color:var(--cst-surface);background:var(--cst-link);border:1px solid var(--cst-link);border-radius:8px;padding:0 22px;min-height:48px;cursor:pointer;align-self:center;}",
+      ".cst-add:hover{background:var(--cst-link-on);border-color:var(--cst-link-on);}",
+      ".cst-cards{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;}",
+      ".cst-card{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:88px;min-height:56px;padding:6px 10px;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);color:var(--cst-muted);cursor:pointer;text-align:left;}",
+      ".cst-card b{font-size:1.4rem;line-height:1.1;color:var(--cst-heading);}",
+      ".cst-card span{font-size:.8rem;text-decoration:underline;text-underline-offset:3px;}",
+      ".cst-card[aria-pressed='true']{border:2px solid var(--cst-link);color:var(--cst-link-on);}",
+      ".cst-card[aria-pressed='true'] span{font-weight:700;}",
+      "@media (max-width:560px){.cst-headr{width:100%;}.cst-add{width:100%;}.cst-card{flex:1 1 40%;}}",
       ".cst-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 0;}",
       ".cst-find{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;padding:12px 0 6px;}",
       ".cst-find label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--cst-muted);}",
@@ -1053,12 +1272,25 @@
       ".cst-find input{width:min(360px,80vw);}",
       ".cst-find select{max-width:min(360px,80vw);}",
       ".cst-lbl{font-size:.85rem;color:var(--cst-muted);}",
+      ".cst-org{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px;}",
+      ".cst-org label{font-size:.85rem;font-weight:600;color:var(--cst-muted);}",
+      ".cst-org select{min-height:36px;box-sizing:border-box;max-width:min(360px,90vw);border:1px solid var(--cst-field);border-radius:6px;padding:6px 9px;font-size:.92rem;color:var(--cst-strong);background:var(--cst-surface);}",
+      ".cst-audbar{padding-top:0;}",
+      ".cst-gaud{margin:6px 0 0;}",
+      ".cst-auds{border:0;padding:0;margin:10px 0 0;}",
+      ".cst-auds legend{font-size:.8rem;font-weight:600;color:var(--cst-muted);padding:0;}",
+      ".cst-audgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:0 16px;}",
       ".cst-w{font:inherit;font-size:.92rem;color:var(--cst-link);background:none;border:0;padding:0 2px;min-height:24px;line-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
       ".cst-w:hover{color:var(--cst-link-on);}",
       ".cst-w[aria-pressed='true']{color:var(--cst-link-on);font-weight:700;text-decoration-thickness:2px;}",
       ".cst-w:disabled{color:var(--cst-muted);cursor:not-allowed;}",
       "#" + ROOT_ID + " :focus-visible{outline:3px solid var(--cst-accent);outline-offset:2px;}",
       ".cst-msg{margin:6px 0;font-size:.92rem;}",
+      ".cst-pop{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px;" +
+        "font-size:.92rem;color:var(--cst-ink);background:var(--cst-surface);border:1px solid var(--cst-line);border-radius:8px;box-shadow:0 4px 16px color-mix(in srgb,var(--cst-ink) 18%,transparent);}",
+      ".cst-pop p{margin:4px 0;}", ".cst-jobstep{font-weight:600;color:var(--cst-heading);}",
+      ".cst-meter{height:8px;border:1px solid var(--cst-line);border-radius:4px;overflow:hidden;background:var(--cst-surface);}",
+      ".cst-meter > span{display:block;height:100%;background:var(--cst-accent);transition:width .15s linear;}", ".cst-meter.fail > span{background:var(--cst-muted);}",
       ".cst-msg.err,.cst-err{color:var(--danger-text);}",
       ".cst-err{display:block;margin:3px 0 0;font-size:.85rem;}",
       ".cst-box{margin:0 0 14px;padding:14px 16px;border:1px solid var(--cst-line);border-radius:10px;background:var(--cst-surface);}",
@@ -1085,13 +1317,15 @@
       ".cst-thumb.cst-noimg{width:48px;height:auto;min-height:48px;border-radius:8px;padding:4px 2px;box-sizing:border-box;}",
       ".cst-pill{display:inline-block;background:var(--cst-pill-bg);color:var(--cst-pill-fg);border-radius:999px;padding:2px 9px;font-size:.78rem;}",
       ".cst-dim{color:var(--cst-muted);font-size:.85rem;}",
-      ".cst-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none;}",
-      ".cst-card{border:1px solid var(--cst-line);border-radius:12px;overflow:hidden;background:var(--cst-surface);}",
-      ".cst-card[aria-current='true']{background:var(--cst-sel);border-color:var(--cst-accent);}",
-      ".cst-card img,.cst-card .cst-noimg{width:100%;height:170px;object-fit:cover;display:flex;}",
-      ".cst-card .cst-noimg .cst-ini{font-size:2rem;}",
-      ".cst-card .cst-noimg .cst-nowd{font-size:.85rem;}",
-      ".cst-card>div{padding:10px 12px 12px;}",
+      // The Cards gallery has its own class names: under .cst-cards and .cst-card its grid rule overrode the header's
+      // summary cards and stacked them (COBIx, 2026-12-18, on PR 5045).
+      ".cst-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none;}",
+      ".cst-gcard{border:1px solid var(--cst-line);border-radius:12px;overflow:hidden;background:var(--cst-surface);}",
+      ".cst-gcard[aria-current='true']{background:var(--cst-sel);border-color:var(--cst-accent);}",
+      ".cst-gcard img,.cst-gcard .cst-noimg{width:100%;height:170px;object-fit:cover;display:flex;}",
+      ".cst-gcard .cst-noimg .cst-ini{font-size:2rem;}",
+      ".cst-gcard .cst-noimg .cst-nowd{font-size:.85rem;}",
+      ".cst-gcard>div{padding:10px 12px 12px;}",
       ".cst-main{transition:margin-right .15s ease;}",
       "@media (min-width:900px){#" + ROOT_ID + ".cst-beside .cst-main{margin-right:var(--cst-panel-w,480px);}}",
       ".cst-panel{position:fixed;right:0;bottom:0;z-index:1000;display:flex;width:min(480px,calc(100vw - 24px));background:var(--cst-surface);border-left:1px solid var(--cst-line);color:var(--cst-ink);}",
@@ -1117,12 +1351,30 @@
       ".cst-rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}",
       ".cst-rate button{min-width:36px;min-height:36px;font-size:.92rem;border:1px solid var(--cst-field);border-radius:6px;background:var(--cst-surface);color:var(--cst-strong);cursor:pointer;}",
       ".cst-rate button[aria-pressed='true']{background:var(--cst-link);border-color:var(--cst-link);color:var(--cst-surface);font-weight:700;}",
-      ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--cst-ph-bg);cursor:grab;touch-action:none;margin-top:6px;}",
+      ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--cst-ph-bg);margin-top:6px;}",
       ".cst-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}",
       // Show the whole photo: the photo whole in the frame, over a soft blurred, dimmed copy of itself (decorative).
       ".cst-frame .cst-frame-back{display:none;transform:scale(1.15);filter:blur(16px) brightness(.8);}",
       ".cst-frame.cst-fit .cst-frame-back{display:block;}",
-      ".cst-frame.cst-fit #cst-frame-img{object-fit:contain;}",
+      ".cst-frame.cst-fitc #cst-frame-img{object-fit:contain;}",
+      // The lens (Sam, 2026-12-18): the whole photo with a fixed-size glass circle over the focal point. Two rings (the
+      // surface color inside the strong one) keep it visible on a light or a dark photo.
+      ".cst-lensbox{position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--cst-ph-bg);margin-top:6px;touch-action:none;}",
+      ".cst-lensbox img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;}",
+      ".cst-lens{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;padding:0;border-radius:50%;cursor:grab;touch-action:none;" +
+        "border:2px solid var(--cst-surface);box-shadow:0 0 0 1px var(--cst-strong),inset 0 0 0 1px var(--cst-strong),0 2px 8px color-mix(in srgb,var(--cst-strong) 35%,transparent);" +
+        "background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cst-surface) 45%,transparent),color-mix(in srgb,var(--cst-surface) 12%,transparent) 60%);}",
+      ".cst-lens:active{cursor:grabbing;}",
+      ".cst-lens:focus-visible{outline:3px solid var(--cst-accent);outline-offset:3px;}",
+      ".cst-live{margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;}.cst-live a{color:var(--cst-link);text-underline-offset:3px;}",
+      ".cst-mapcard{width:315px;height:208px;max-width:100%;box-sizing:border-box;overflow:hidden;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);display:flex;flex-direction:column;margin:6px 0;}",
+      ".cst-mapph{position:relative;flex:none;height:104px;overflow:hidden;background:var(--cst-ph-bg);}",
+      ".cst-mapph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}",
+      ".cst-mapph .cst-mapback{transform:scale(1.15);filter:blur(16px) brightness(.8);}",
+      ".cst-mapbody{padding:6px 10px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden;}",
+      ".cst-mapbody p{margin:0;}.cst-mapnm{font-weight:700;font-size:.95rem;color:var(--cst-heading);}.cst-mappath{font-size:.78rem;color:var(--cst-muted);}",
+      ".cst-mapq{font-size:.8rem;font-style:italic;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}.cst-mapcol{font-size:.76rem;color:var(--cst-muted);}",
+      ".cst-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;font-size:.88rem;}.cst-dl dt{font-weight:600;color:var(--cst-muted);}.cst-dl dd{margin:0;}",
       ".cst-frame .cst-noimg{position:absolute;inset:0;}",
       ".cst-frame .cst-noimg .cst-ini{font-size:2.4rem;}",
       ".cst-frame.cst-drop{outline:3px dashed var(--cst-accent);outline-offset:-3px;}",
@@ -1163,7 +1415,7 @@
         ".cst-t thead,.cst-t thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;}.cst-t th{display:block;border:0;padding:6px 8px;}" +
         ".cst-t tbody tr{border-bottom:1px solid var(--cst-line);padding:8px 0;}.cst-t td{border:0;padding:2px 10px;}" +
         ".cst-t th.cst-nosort{display:none;}}",
-      "@media (prefers-reduced-motion:reduce){.cst-main{transition:none;}}"
+      "@media (prefers-reduced-motion:reduce){.cst-main,.cst-meter > span{transition:none;}}"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -1179,6 +1431,7 @@
   // The College filter and the search narrow every count and the list; the status buttons narrow the list.
   var SEARCH_FIELDS = ["display_name", "college", "path", "headline", "short_story", "story", "quote", "agency", "issuer", "story_key"];
   function matchesFind(r) {
+    if (orgOf(r) !== (state.org || ORG0)) return false;
     if (state.college && collegeKey(r.college) !== collegeKey(state.college)) return false;
     var q = fold(state.q);
     if (!q) return true;
@@ -1186,6 +1439,8 @@
     return q.split(" ").every(function (w) { return hay.indexOf(w) >= 0; });
   }
   function found(rows) { return rows.filter(matchesFind); }
+  // The audience gallery (G): in the Cards view, the chosen audience narrows the gallery to the stories tagged with it.
+  function inAud(r) { return state.view !== "cards" || !state.aud || (r.audiences || []).indexOf(state.aud) >= 0; }
   function sortRows(list) {
     var s = state.sort;
     if (!s || !SORTS[s.key]) {
@@ -1205,7 +1460,7 @@
   }
   function shown(rows) {
     var f = FILTERS.filter(function (x) { return x[0] === state.filter; })[0] || FILTERS[0];
-    return sortRows(found(rows).filter(f[2]));
+    return sortRows(found(rows).filter(f[2]).filter(inAud));
   }
   // A story with no picture shows its initials and the words, never a blank (Sam, 2026-12-13: "valencia and a few
   // other photos are not showing"); a picture that fails to load says so.
@@ -1223,13 +1478,37 @@
     var src = photoSrc(r), fr = frameOf(r);
     return picture(r, src, cls, "object-position:" + fr.dx + "% " + fr.dy + "%;" + sharpFilter(sharpAmount(r)), "");
   }
+  // The header (Sam's My CPL Stories UI spec, v8, 2026-12-18, items 1 and 4): Add a story is the one filled button,
+  // beside the summary cards; the cards are the filter (a figure card opens what it counts), so the separate Show row
+  // and the counters above it are one pattern. A card's count follows the search and the College filter.
   function headHtml(rows) {
-    var c = rows ? counts(rows) : null;
-    return '<a class="cst-skip" href="#cst-list">Skip to the stories</a>' +
+    var pool = rows ? found(rows) : null;
+    return '<a class="cst-skip" href="#cst-list">Skip to the stories</a>' + (pool ? orgHtml() : "") +
       '<div class="cst-head"><div><h2>My CPL Stories</h2>' +
       '<p class="cst-sub">Every student story in one place: edit the words once and see the story as a reader will. Owner: CPL curator. Team only.</p></div>' +
-      (c ? '<ul class="cst-counts"><li><b>' + c.total + "</b>stories</li><li><b>" + c.web + "</b>on the MAP website</li><li><b>" +
-        c.look + "</b>need a look</li><li><b>" + c.draft + "</b>drafts</li></ul>" : "") + "</div>";
+      (pool ? '<div class="cst-headr"><button type="button" class="cst-add" data-act="add" aria-expanded="' + !!state.addOpen + '">+ Add a story</button>' +
+        '<div class="cst-cards" role="group" aria-label="Show stories">' + FILTERS.map(function (f) {
+          return '<button type="button" class="cst-card" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '"><b>' +
+            pool.filter(f[2]).length + "</b><span>" + esc(f[1]) + "</span></button>";
+        }).join("") + "</div></div>" : "") + "</div>";
+  }
+  // Choose your Organization (F), above the list as on the Team Library: CPL Initiative each visit; the counts, the
+  // list and the gallery follow it.
+  function orgHtml() {
+    return '<div class="cst-org"><label for="cst-org">Organization</label><select id="cst-org">' + ORGS.map(function (o) {
+      return '<option value="' + esc(o) + '"' + (o === state.org ? " selected" : "") + ">" + esc(o) + "</option>";
+    }).join("") + "</select></div>";
+  }
+  // The audience gallery's picker (G), above the cards: every audience, with how many of the organization's stories
+  // (after the search and the college) carry it.
+  function audBarHtml(rows) {
+    var pool = found(rows), n = function (slug) { return pool.filter(function (r) { return (r.audiences || []).indexOf(slug) >= 0; }).length; };
+    var list = state.audiences.slice();
+    if (state.aud && !list.some(function (a) { return a.slug === state.aud; })) list.push({ slug: state.aud, label: state.aud });
+    return '<div class="cst-find cst-audbar"><label for="cst-aud">Audience gallery<select id="cst-aud"><option value=""' + (state.aud ? "" : " selected") + ">All audiences</option>" +
+      list.map(function (a) {
+        return '<option value="' + esc(a.slug) + '"' + (a.slug === state.aud ? " selected" : "") + ">" + esc(a.label) + " (" + n(a.slug) + ")</option>";
+      }).join("") + '</select></label><span class="cst-dim">Shows the stories tagged for one audience. Tag a story in its Audience boxes.</span></div>';
   }
   // One key per college: a story written "Barstow College" is the crosswalk's "Barstow Community College", so the
   // filter shows it once (lane my-cpl-stories, S807). No two of the 118 names differ only by "Community".
@@ -1261,18 +1540,13 @@
       '<span class="cst-dim" id="cst-q-hint">Searches names, colleges, paths, headlines and the stories. Enter opens the first match.</span></div>';
   }
   function toolbar(rows) {
-    var pool = found(rows);
-    var h = findHtml(rows) + '<div class="cst-bar" role="group" aria-label="Show stories"><span class="cst-lbl">Show</span>';
-    FILTERS.forEach(function (f) {
-      h += '<button type="button" class="cst-w" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '">' +
-        esc(f[1]) + " (" + pool.filter(f[2]).length + ")</button>";
-    });
-    h += '</div><div class="cst-bar"><span class="cst-lbl">View as</span>' +
+    // Item 4: View as holds List and Cards only. Items 2 and 3: the order view and the deck reader are actions of
+    // their own, on the row beside the public pages' Refresh now.
+    var h = findHtml(rows) + '<div class="cst-bar" role="group" aria-label="View as"><span class="cst-lbl">View as</span>' +
       '<button type="button" class="cst-w" data-view="list" aria-pressed="' + (state.view === "list") + '">List</button>' +
-      '<button type="button" class="cst-w" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button>' +
-      '<button type="button" class="cst-w" data-view="order" aria-pressed="' + (state.view === "order") + '">Order</button>' +
-      '<button type="button" class="cst-w" data-act="add" aria-expanded="' + state.addOpen + '">Add a story</button>' +
-      '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add photos from the deck</button>' +
+      '<button type="button" class="cst-w" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button></div>' +
+      '<div class="cst-bar" role="group" aria-label="Arrange and add"><button type="button" class="cst-w" data-view="order" aria-pressed="' + (state.view === "order") + '">Set order of appearance</button>' +
+      '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add stories or photos from a deck</button>' +
       '<input type="file" id="cst-deck-file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></div>' +
       // Refresh now: the public pages take the saved stories without waiting for the minute after a save or the hour.
       '<div class="cst-bar" role="group" aria-label="Public pages"><span class="cst-lbl">Public pages</span>' +
@@ -1313,11 +1587,12 @@
   }
   function cardsHtml(rows) {
     if (!rows.length) return '<p class="cst-msg" id="cst-list" tabindex="-1">No story matches this filter.</p>';
-    var h = '<ul class="cst-cards" id="cst-list" aria-label="Stories">';
+    var h = '<ul class="cst-gallery" id="cst-list" aria-label="Stories">';
     rows.forEach(function (r) {
-      h += '<li class="cst-card"' + (state.sel === r.story_key ? ' aria-current="true"' : "") + ">" + thumb(r, "") +
+      h += '<li class="cst-gcard"' + (state.sel === r.story_key ? ' aria-current="true"' : "") + ">" + thumb(r, "") +
         '<div><button type="button" class="cst-w" data-open="' + esc(r.story_key) + '">' + esc(r.display_name) + '</button> <span class="cst-dim">' + esc(r.college) + "</span>" +
-        '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-pill">' + esc(r.status) + '</span> <span class="cst-dim">Feature ' + (r.rating ? esc(r.rating) : "not rated") + "</span></div></li>";
+        '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-pill">' + esc(r.status) + '</span> <span class="cst-dim">Feature ' + (r.rating ? esc(r.rating) : "not rated") + "</span>" +
+        ((r.audiences || []).length ? '<p class="cst-dim cst-gaud">For: ' + r.audiences.map(function (a) { return esc(audLabel(a)); }).join(", ") + "</p>" : "") + "</div></li>";
     });
     return h + "</ul>";
   }
@@ -1440,16 +1715,33 @@
   }
   // What the public pages will do with this frame, said under the framing controls.
   function framePubNote(fr) {
-    return fr.v === FRAME_V ? "The story heroes and the slide show take this framing after you save and the next Stories sync runs. The slide show uses the position and Show the whole photo; it keeps its own slow zoom, so Zoom does not apply there."
+    return fr.v === FRAME_V ? "The story heroes and the slide show take this framing after you save and the next Stories sync runs. Each preview surface uses the position, Zoom, the nudge and Show the whole photo; the slide show draws them under its own slow zoom."
       : "The public pages keep the framing they have today until you change a control here.";
   }
   // The frame in the shape the story view carries it (scripts/stories_sync.py pub_frame): x, y, py, z, fit.
   function pubFrame(fr) {
     var n = function (v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v * 10) / 10)); };
-    return { x: n(fr.dx, 0, 100), y: n(fr.dy, 0, 100), py: n(fr.py, 0, 100), z: n(fr.zoom, 100, ZOOM_MAX), fit: !!fr.fit };
+    var top = {};
+    var one = function (f, withPy, keepZero) {
+      var o = { x: n(+f.dx, 0, 100), y: n(+f.dy, 0, 100) };
+      if (withPy) o.py = n(+f.py, 0, 100);
+      o.z = n(+f.zoom, 100, ZOOM_MAX); o.fit = !!f.fit;
+      var sx = n(+f.sx || 0, NUDGE.sx[0], NUDGE.sx[1]), sy = n(+f.sy || 0, NUDGE.sy[0], NUDGE.sy[1]);
+      // A surface under a nudged Hero header writes its 0 out, so the header's nudge does not leak onto it (COBIx, #5045).
+      if (sx || (keepZero && "sx" in top)) o.sx = sx;
+      if (sy || (keepZero && "sy" in top)) o.sy = sy;
+      return o;
+    };
+    var out = one(fr, true);
+    top = out;
+    if (fr.s && typeof fr.s === "object") SURFACES.slice(1).forEach(function (k) {
+      if (fr.s[k] && typeof fr.s[k] === "object") { out.s = out.s || {}; out.s[k] = one(frameView({ frame: fr, story_key: "" }, k), false, true); }
+    });
+    return out;
   }
   function frameStyle(fr) {
     return "object-position:" + fr.dx + "% " + fr.dy + "%;transform:scale(" + fr.zoom / 100 + ");transform-origin:" + fr.dx + "% " + fr.dy + "%;" +
+      (fr.sx || fr.sy ? "translate:" + (fr.sx || 0) + "% " + (fr.sy || 0) + "%;" : "") +
       sharpFilter(Math.max(0, Math.min(100, Math.round(fr.sharpen || 0))));
   }
   // The college's logo below the story text (Sam, 2026-12-13: "a checkbox to add or not the smallish college logo").
@@ -1509,45 +1801,51 @@
   function frameDoc(head, body) {
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="' + esc(document.baseURI || "") + '">' + head + "</head><body>" + body + "</body></html>";
   }
-  // The Team Library hero with this one story, built as library.js builds it (ensureHero, heroSlides, heroSign).
+  // The Hero header with this one story (UI spec v8 item 5), drawn by library/story_hero.js header() in COBI's light
+  // hero tokens. A story's measured framing (HERO_FRAME) belongs to its published photo, so another photo (an upload)
+  // takes the default framing; a frame set here (version 2) wins either way. ratio is the frame's shape: 2.5 to 1 in
+  // the sidebar, 2.7 to 1 when the panel is as wide as a large card. The frame loads story_hero.js itself, so the name
+  // opens the full story and the words settle at the foot, against the curve.
+  var HERO_TOKENS = "--surface:var(--lib-wash-top);--page:var(--lib-page);--hero-end:var(--lib-hero-end);--glow:var(--lib-glow);--glow-0:var(--lib-glow-0);" +
+    "--title:var(--lib-hero-title);--heading:var(--lib-sig-head);--ink:var(--lib-sig-head);--logo-plate:var(--lib-logo-plate);--logo-pad:var(--lib-logo-pad);" +
+    "--ring:var(--lib-wash-top);--wash:rgba(255,255,255,.42);--wash-0:rgba(255,255,255,0);--link:var(--cobalt);--accent:var(--cobalt);";
+  function heroRatio() { return (state.panelW || 480) >= 720 ? 2.7 : 2.5; }
   function heroDoc(p) {
-    // A story's framing was measured on its published photo; another photo takes the hero's default framing. A frame
-    // on the story (set in the manager, version 2) wins, as it does in library.js heroFraming().
-    var f = (p.photo && !/^(blob:|data:|https?:|\/)/.test(p.photo) && HERO_FRAME[p.k]) || {}, vars = [], e = p.frame, cls, back = false;
-    if (e && typeof e === "object") {
-      var z = e.z / 100;
-      vars = ["--dx:" + e.x + "%", "--dy:" + e.y + "%", "--py:" + e.py + "%", "--ds:" + z, "--ps:" + z, "--do:" + e.x + "% " + e.y + "%", "--po:" + e.x + "% " + e.py + "%"];
-      cls = e.fit ? " fit" : ""; back = !!e.fit;
-    } else {
-      if (f.dy) vars.push("--dy:" + f.dy);
-      if (f.py) vars.push("--py:" + f.py);
-      if (f.ds) vars.push("--ds:" + f.ds);
-      if (f.ps) vars.push("--ps:" + f.ps);
-      if (f.d0) vars.push("--do:" + f.d0);
-      cls = (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "");
-    }
-    var css = HERO_CSS.join("\n"), page = "body{margin:0;padding:0 0 28px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;" +
-      "background:linear-gradient(180deg,var(--lib-wash-top) 0,var(--lib-page) 38rem,var(--lib-page-end) 100%);}";
-    var slide = p.photo ? '<div class="lib-slide on' + cls + '"' + (vars.length ? ' style="' + vars.join(";") + '"' : "") + ">" +
-      (back ? '<img class="sh-back" src="' + esc(absPhoto(p.photo)) + '" alt="" aria-hidden="true">' : "") +
-      '<img src="' + esc(absPhoto(p.photo)) + '" alt=""></div>' : "";
-    return frameDoc("<style>:root{" + rootTokens(css + page) + "}" + page + css + "</style>",
-      '<header class="lib-teamhero" id="lib-teamhero" style="--sigmask:url(' + STORY_DIR + 'assets/sam_signature.png)">' +
-      '<div class="lib-hero-text"><h2 class="lib-hero-title">Team Library</h2></div>' +
-      '<div class="lib-hero-photo">' + slide + '<span class="lib-markwrap" aria-hidden="true"><span class="lib-mark"></span></span>' +
-      '<button type="button" class="lib-hero-pause">Pause photos</button></div>' +
-      '<div class="lib-sig"><p class="nm">' + esc(p.name || "") + '</p><p class="cap">' + esc(storyCaption(p)) + '</p><p class="hd">' + esc(p.head || "") + "</p></div></header>");
+    var SH = window.CPL_STORY_HERO;
+    if (!SH || !SH.header) return frameDoc("", '<p style="font-family:sans-serif;padding:16px">Loading the Hero header…</p>');
+    var q = Object.assign({}, p, { k: p.photo && /^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : p.k });
+    var tok = rootTokens(HERO_TOKENS);
+    var page = "body{margin:0;padding:12px 12px 28px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:var(--lib-page);}";
+    var data = JSON.stringify(q).replace(/</g, "\\u003c");
+    return frameDoc("<style>:root{" + tok + ";" + HERO_TOKENS + "}" + page + SH.headerCss() + "</style>",
+      SH.header(q, { dir: STORY_DIR, ratio: heroRatio(), title: "CPL Library", id: "cst-hh" }) +
+      '<script src="' + SH_SRC + '"><\/script><script>(function(){var H=window.CPL_STORY_HERO;if(H)H.wireHeader(document.getElementById("cst-hh"),' + data + ',{dir:"' + STORY_DIR + '"});})();<\/script>');
   }
   // The caption the story view and the hero print under the name (library.js storyCaption).
   function storyCaption(p) {
-    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+    // The units as plain text right before the program or pathway (UI spec v8 item 11; library/story_hero.js caption).
+    var path = String(p.path || "").trim(), u = p.units ? p.units + " units" : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+    if (path) return u ? u + " in " + path : path;
+    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : u;
     return lead ? lead + " at " + p.college : (p.college || "");
   }
-  // The Fact Sheet card, drawn by the Fact Sheet's own renderer and stylesheet. Its cards come from the MAP website's
-  // story cards, so the card reads the record's MAP website words first.
+
+  // One surface's public frame (x, y, z, fit, sx, sy): the Hero header's, with the surface's own on top (v8 item 10).
+  function surfPub(fr, name) {
+    if (!fr || typeof fr !== "object") return null;
+    var o = {}, k, own = fr.s && fr.s[name];
+    for (k in fr) if (k !== "s") o[k] = fr[k];
+    if (own) for (k in own) o[k] = own[k];
+    return o;
+  }
+  // The Fact Sheet card, drawn by the Fact Sheet's own renderer and stylesheet, at its own size. Its words come from
+  // the MAP website's story cards, so the card reads the record's MAP website words first. UI spec v8 item 7: it shows
+  // the story's photo (the published one, an upload, else the MAP website's), framed by the Fact Sheet's focal point
+  // (frame.s.fact over the Hero header's), the units in plain words before the path, the quote and the college logo.
   function factDoc(d) {
-    var w = webOf(d), card = { name: w.name || d.display_name || "", pathway: w.path || d.path || "", quote: w.quote || d.quote || "",
-      img: /^https:\/\//.test(d.photo_url || "") ? d.photo_url : "" };
+    var w = cardOf(d), p = previewStory() || {}, ph = p.photo ? absPhoto(p.photo) : (/^https:\/\//.test(d.photo_url || "") ? d.photo_url : "");
+    var card = { name: w.name, pathway: w.path, quote: w.quote, img: ph,
+      units: d.units == null ? "" : String(d.units), college: d.college || "", logo: p.logo ? absPhoto(p.logo) : "", frame: surfPub(p.frame, "fact") };
     var data = JSON.stringify({ stories: [card] }).replace(/</g, "\\u003c");
     return frameDoc('<link rel="stylesheet" href="fact-sheet/factsheet.css"><style>body{margin:0;padding:16px;}</style>',
       '<main class="wrap"><section><div class="cpl-stories-more"><h3 class="cpl-stories-h">More stories from across the system</h3>' +
@@ -1584,35 +1882,56 @@
       return '<button type="button" class="cst-w" data-pvw="' + x[0] + '" aria-pressed="' + (state.pvWidth === x[0]) + '">' + esc(x[1]) + "</button>";
     }).join("") + "</div>";
   }
+  // The MAP website card (UI spec v8 item 8): the live card's narrow pre-v6 size, 315 by 208 with a 104px photo band,
+  // no units chip; the units read in plain words before the path (item 11). The photo takes the MAP website surface's
+  // framing (frame.s.web over the Hero header's): zoom from the focal point and a nudge, over a blurred copy of itself,
+  // so the student sits in the band instead of small in a corner.
+  function webCard(d) {
+    var w = cardOf(d), p = previewStory() || {}, f = surfPub(p.frame, "web") || {}, ph = p.photo ? absPhoto(p.photo) : "";
+    var x = f.x == null ? 50 : f.x, y = f.y == null ? 35 : f.y, z = (f.z || 100) / 100, sx = f.sx || 0, sy = f.sy || 0;
+    var st = "object-position:" + x + "% " + y + "%;transform:scale(" + z + ");transform-origin:" + x + "% " + y + "%;" + (sx || sy ? "translate:" + sx + "% " + sy + "%;" : "") + (f.fit ? "object-fit:contain;" : "");
+    var path = w.path, u = d.units ? d.units + " units" : "";
+    return '<div class="cst-mapcard" role="img" aria-label="' + esc("The MAP website card for " + (w.name || "this story")) + '">' +
+      '<div class="cst-mapph">' + (ph ? '<img class="cst-mapback" src="' + esc(ph) + '" alt="" aria-hidden="true"><img class="cst-mapimg" src="' + esc(ph) + '" alt="" style="' + esc(st) + '">' : "") + "</div>" +
+      '<div class="cst-mapbody"><p class="cst-mapnm">' + esc(w.name) + "</p>" +
+      ((u || path) ? '<p class="cst-mappath">' + esc(u ? u + (path ? " in " + path : "") : path) + "</p>" : "") +
+      (w.quote ? '<p class="cst-mapq">\u201C' + esc(w.quote) + "\u201D</p>" : "") +
+      '<p class="cst-mapcol">' + esc(w.college) + "</p></div></div>";
+  }
+  // Open live view (UI spec v8 item 13): each preview links to the page it previews, in a new tab, so nobody leaves
+  // the manager to check the real page. The Hero header links the public CPL Library and the other hero views.
+  var LIVE = {
+    hero: [["library/", "Open live view"], ["library/adopt/", "Credential Catalog"], ["funding-model/", "Funding page"], ["#library", "Team Library"]],
+    story: [["library/my-cpl-story/", "Open live view"]],
+    fact: [["fact-sheet/", "Open live view"]],
+    web: [["https://map.rccd.edu/cplstories", "Open live view"]]
+  };
+  function liveLinks(kind) {
+    var l = LIVE[kind] || [];
+    return '<p class="cst-live">' + l.map(function (x, n) {
+      var internal = x[0].charAt(0) === "#";
+      return (n === 1 ? '<span class="cst-dim">Also: </span>' : "") + '<a href="' + esc(x[0]) + '"' + (internal ? "" : ' target="_blank" rel="noopener"') + ">" + esc(x[1]) +
+        (n === 0 ? ' <span aria-hidden="true">\u2197</span>' : "") + (internal ? "" : '<span class="cst-vh"> (opens in a new tab)</span>') + "</a>";
+    }).join(" ") + "</p>";
+  }
   function previewHtml(d) {
     var phone = state.pvWidth === "phone", p = previewStory() || {};
-    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the story heroes (the Team Library, the CPL Library, the Credential Catalog and the funding page) draw it just below the headline; the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
     loadPublished();
     switch (state.preview) {
       case "story":
-        return widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 810, "The story slide show with " + (p.name || "this story"),
-          'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"') +
-          '<p class="cst-dim">The story slide show (library/my-cpl-story), paused on this story. It shows the slide story, not the full story. It uses the photo’s position and Show the whole photo; it keeps its own slow zoom, so Zoom does not apply here.</p>' + SYNC_NOTE + logoNote;
+        // The slide show's preview in the shorter frame (v8 item 6): the page fills its window, so a 1440 by 533 frame
+        // (2.7 to 1) draws it that shape without changing the page.
+        return liveLinks("story") + widthBar() + framed("story", phone ? 390 : 1440, phone ? 844 : 533, "The story slide show with " + (p.name || "this story"),
+          'src="' + STORY_DIR + "index.html?preview=1&amp;still=1" + '"');
       case "fact":
-        return framed("fact", phone ? 390 : 1000, 420, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"') +
-          '<p class="cst-dim">The Fact Sheet shows four of these cards at random. It reads them from the MAP website, so the card uses the MAP website card’s name, path and quote, and its photo.</p>';
-      case "web": var w = webOf(d);
-        return '<p class="cst-dim">On map.rccd.edu/cplstories today</p><p><strong>' + esc(w.name || "Not on the MAP website yet") + "</strong><br>" + esc(w.path) + "<br><em>" + esc(w.quote) + "</em><br>" + esc(w.college) + "</p>" +
-          '<p class="cst-dim">The same card from this record</p><p><strong>' + esc(d.display_name) + "</strong><br>" + esc(d.path) + "<br><em>" + esc(d.quote || d.headline) + "</em><br>" + esc(caption(d)) + "</p>";
-      case "history": return "<p><strong>Where the words came from.</strong> " + esc(d.source || "Not recorded") + "</p><p><strong>Status.</strong> " + esc(d.status) + ": " + esc(d.status_why || "no reason given") + "</p>" +
-        "<p><strong>Permission.</strong> " + esc(consentWord(d.consent)) + (d.consent_date ? ", " + esc(d.consent_date) : "") + "</p><p><strong>Last saved.</strong> " + esc(stamp(d.updated_at) || "not saved yet") + (d.updated_by ? " by " + esc(d.updated_by) : "") +
-        '. Each save files the record as it was in the story’s history table.</p>';
+        return liveLinks("fact") + framed("fact", phone ? 390 : 1000, 460, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"');
+      case "web": return liveLinks("web") + webCard(d);
       default:
-        return widthBar() + framed("hero", phone ? 390 : 1440, phone ? 560 : 480, "The Team Library hero with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"') +
-          '<p class="cst-dim">The Team Library hero, as it shows when this story’s turn comes. The funding page’s hero is the same.</p>' + SYNC_NOTE + logoNote;
+        return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : Math.round(1464 / heroRatio()) + 40, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"');
     }
   }
   // Typing refreshes a framed view once the typing stops, so the frame is not reloaded on every key.
   var pvTimer = null;
-  // The pages read their own published copy of the stories (scripts/innovation_showcase/stories.json). The Stories sync
-  // workflow (scripts/stories_sync.py, S804) carries a story already there whatever its status (S814), and a new one once
-  // it is Published; until it runs, a save changes the record only.
-  var SYNC_NOTE = '<p class="cst-dim">These pages read their own published copy of the stories, refreshed by the Stories sync every hour. A story already on the pages shows its saved changes after the next sync. A new story appears once it is set to Published. Hidden takes a story off.</p>';
   function refreshPreview(later) {
     if (pvTimer) { window.clearTimeout(pvTimer); pvTimer = null; }
     var go = function () { var el = document.getElementById("cst-prev"); if (el && state.draft) { el.innerHTML = previewHtml(state.draft); fitPreviews(); } };
@@ -1627,11 +1946,33 @@
         "\n\nIf you agree, reply to say which of these we may use: your name as shown, your photo, your story and words, and a video or audio recording. You may withdraw at any time.\n\nThank you,\nThe CPL Initiative team" };
   }
   // The Stories sync's one line: in the panel while a story is open, else above the list.
-  function syncLine() { return state.syncSaid ? '<p class="cst-msg" id="cst-sync-said" role="status">' + esc(state.syncSaid) + "</p>" : ""; }
+  // Organization and Audience in the story panel (F and G): shown once the table has the columns (the migration).
+  function filingHtml(d) {
+    if (!state.has.organization && !state.has.audiences) return "";
+    var h = '<h4 class="cst-sec">Organization and audience</h4>';
+    if (state.has.organization) {
+      var cur = orgOf(d), opts = ORGS.indexOf(cur) >= 0 ? ORGS : ORGS.concat([cur]);
+      h += select("Organization", "organization", cur, opts);
+    }
+    if (state.has.audiences) {
+      var on = d.audiences || [];
+      h += '<fieldset class="cst-f cst-auds"><legend>Audience (tick every one that fits)</legend><div class="cst-audgrid">' +
+        state.audiences.map(function (a, i) {
+          return '<label class="cst-chk"><input type="checkbox" id="cst-aud-' + i + '" data-aud="' + esc(a.slug) + '"' + (on.indexOf(a.slug) >= 0 ? " checked" : "") + "> " + esc(a.label) + "</label>";
+        }).join("") + "</div>" +
+        '<label class="cst-f" for="cst-aud-new"><span>Add audience</span><input type="text" id="cst-aud-new" maxlength="80" value="' + esc(state.audNew) + '" aria-describedby="cst-aud-new-h"></label>' +
+        '<span class="cst-hint" id="cst-aud-new-h">A new audience joins the list for every story and the Cards gallery, and this story is tagged with it.</span>' +
+        '<div class="cst-acts"><button type="button" class="cst-w" data-act="audadd">Add audience</button></div></fieldset>';
+    }
+    return h;
+  }
+  function syncLine() {
+    return state.syncSaid ? '<p class="cst-msg" id="cst-sync-said" role="status">' + esc(state.syncSaid) + "</p>" : "";
+  }
   function panelHtml() {
     var d = state.draft;
     if (!d) return "";
-    var fr = frameOf(d), rel = relOf(d), w = webOf(d), src = photoSrc(d);
+    var fr = frameView(d, frameTarget()), rel = relOf(d), w = webOf(d), src = photoSrc(d);
     var dirty = JSON.stringify(d) !== JSON.stringify(state.saved || blank());
     var h = '<aside class="cst-panel" id="cst-panel" aria-label="Edit story"><span class="cst-pgrip" id="cst-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the story panel"' +
       ' aria-valuemin="' + PANEL_MIN + '" aria-valuenow="' + (state.panelW || 480) + '"></span><div class="cst-pin" id="cst-pin">' +
@@ -1650,10 +1991,7 @@
         return '<button type="button" data-rate="' + n + '" aria-pressed="' + (d.rating === n) + '" aria-label="Feature rating ' + n + ' of 5">' + n + "</button>";
       }).join("") + '</div><button type="button" class="cst-w" data-rate="0">Clear the rating</button></div>';
 
-    h += '<h4 class="cst-sec">Preview</h4><div class="cst-bar" role="group" aria-label="Preview as">' + PREVIEWS.map(function (p) {
-      return '<button type="button" class="cst-w" data-prev="' + p[0] + '" aria-pressed="' + (state.preview === p[0]) + '">' + esc(p[1]) + "</button>";
-    }).join("") + '</div><div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
-
+    h += filingHtml(d);
     h += '<h4 class="cst-sec">Student</h4>' + heldField("Full name (kept in the record, never shown)", "cst-held-legal") +
       field("Name as shown (spelled as on the MAP website first, then the story deck)", "display_name", d.display_name, { hint: "First name and last initial, as published (Matthew M.)." }) +
       (state.isNew ? field("Story key (lower-case, used in the link)", "story_key", d.story_key) : "") +
@@ -1678,15 +2016,28 @@
         hint: String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate." });
 
     var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
-    h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders. To see the whole photo with nothing cut off, check Show the whole photo; Zoom then crops in from there. Drop one or more pictures on it to add them. The original stays as uploaded.</p>' +
-      '<div class="cst-frame' + (fr.fit ? " cst-fit" : "") + '" id="cst-frame">' +
+    h += '<h4 class="cst-sec">Preview</h4><div class="cst-bar" role="group" aria-label="Preview as">' + PREVIEWS.map(function (p) {
+      return '<button type="button" class="cst-w" data-prev="' + p[0] + '" aria-pressed="' + (state.preview === p[0]) + '">' + esc(p[1]) + "</button>";
+    }).join("") + '</div><div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
+
+    h += '<h4 class="cst-sec">Photo</h4>' +
+      (src ? '<div class="cst-lensbox" id="cst-lensbox">' + picture(d, src, "", "", "").replace("<img", '<img id="cst-lens-img"') +
+        '<button type="button" class="cst-lens" id="cst-lens" style="left:' + fr.dx + '%;top:' + fr.dy + '%" aria-label="' + esc(lensLabel(fr)) + '"></button></div>' : "") +
+      '<div class="cst-frame' + (fr.fit || fr.sx || fr.sy ? " cst-fit" : "") + (fr.fit ? " cst-fitc" : "") + '" id="cst-frame" style="aspect-ratio:' + FRAME_ASPECT[fr.surf] + '">' +
       (src && !state.failed[src] ? '<img class="cst-frame-back" src="' + esc(src) + '" alt="" aria-hidden="true">' : "") +
       (src ? picture(d, src, "", frameStyle(fr), "").replace("<img", '<img id="cst-frame-img"') : placeholder(d, "", "No photo yet")) +
       '<span class="cst-sig" id="cst-sig" aria-hidden="true" style="left:' + fr.sigX + "%;bottom:" + fr.sigY + '%">My CPL Story</span></div>' +
       '<label class="cst-chk"><input type="checkbox" id="cst-fr-fit" data-f="frame.fit"' + (fr.fit ? " checked" : "") + "> Show the whole photo</label>" +
       '<p class="cst-hint">Nothing is cut off; the space around the photo shows a soft blurred copy of it. Zoom then crops in from the whole photo.</p>' +
-      range("Left to right", "dx", fr.dx, 0, 100) + range("Top to bottom, desktop hero and cards", "dy", fr.dy, 0, 100) +
-      range("Top to bottom, phone band", "py", fr.py, 0, 100) + range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
+      // The lens sets the position (Sam, 2026-12-18, A6: the lens replaces Left to right and both Top to bottom); Zoom stays
+      // in sight, and the nudges and the safe zone sit behind More framing for a face at the photo's very edge.
+      range("Zoom (crop)", "zoom", fr.zoom, 100, ZOOM_MAX) +
+      '<div class="cst-acts"><button type="button" class="cst-w" data-act="moreframe" aria-expanded="' + !!state.moreFrame + '" aria-controls="cst-more-frame">More framing' + (fr.sx || fr.sy ? " (nudged)" : "") + '</button></div>' +
+      (state.moreFrame ? '<div id="cst-more-frame">' +
+        range("Nudge right (left is negative)", "sx", fr.sx || 0, NUDGE.sx[0], NUDGE.sx[1]) + range("Nudge down (up is negative)", "sy", fr.sy || 0, NUDGE.sy[0], NUDGE.sy[1]) +
+        '<div class="cst-acts"><button type="button" class="cst-w" data-act="safezone">Left-edge safe zone: move the photo ' + SAFE_SX + '% right</button>' +
+        '<button type="button" class="cst-w" data-act="nudgereset">Clear the nudge</button></div>' +
+        '<p class="cst-hint">A nudge moves the photo inside its box over a soft blurred copy of it. Use the safe zone when the student sits against the photo’s left edge, so the curve does not cut off a head or an ear; pair Zoom with a negative nudge down to raise a face that sits at the bottom edge.</p>' + '</div>' : "") +
       '<p class="cst-hint" id="cst-frame-pub">' + esc(framePubNote(fr)) + "</p>" +
       range("Signature from the left", "sigX", fr.sigX, 0, 56) + range("Signature from the bottom", "sigY", fr.sigY, 0, 85) +
       '<div class="cst-acts"><button type="button" class="cst-w" data-act="sigreset">Put the signature back in the corner</button>' +
@@ -1760,9 +2111,10 @@
         (state.copied ? '<span role="status">' + esc(state.copied) + "</span>" : "") + "</div></div>";
     }
 
-    h += '<h4 class="cst-sec">MAP website card</h4>' + field("Name on the card", "web.name", w.name) + field("Path on the card", "web.path", w.path) +
-      field("Quote on the card", "web.quote", w.quote) + field("College on the card", "web.college", w.college);
-    h += '<h4 class="cst-sec">Source</h4>' + field("Where the words came from (the MAP website, the story deck slide)", "source", d.source);
+    // Story details (UI spec v8 item 9): what the Sources and history view said, at the panel's foot.
+    h += '<h4 class="cst-sec">Story details</h4><dl class="cst-dl" id="cst-details"><dt>Status</dt><dd>' + esc(d.status) + ": " + esc(d.status_why || "no reason given") +
+      "</dd><dt>Permission</dt><dd>Permission: " + esc(consentWord(d.consent)) + (d.consent_date ? ", " + esc(d.consent_date) : "") + "</dd><dt>Last saved</dt><dd>" +
+      esc(stamp(d.updated_at) || "not saved yet") + (d.updated_by ? " by " + esc(d.updated_by) : "") + ". Each save files the record as it was in the story’s history table.</dd></dl>";
 
     h += actsHtml("bottom") + '<p class="cst-hint">Hide keeps the story and takes it off every view; nothing here deletes a story.</p></div></aside>';
     return h;
@@ -1803,7 +2155,7 @@
     root.innerHTML = '<div class="cst-main">' + headHtml(rows) + toolbar(rows) +
       (state.msg && !state.draft ? '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>" : "") +
       (state.draft ? "" : syncLine()) +
-      (state.view === "order" ? orderHtml(rows) : state.view === "cards" ? cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
+      (state.view === "order" ? orderHtml(rows) : state.view === "cards" ? audBarHtml(rows) + cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
     layout(root);
     fitPreviews();
     var p2 = document.getElementById("cst-pin");
@@ -1895,7 +2247,7 @@
     if (!d || !f) return;
     var v = el.type === "checkbox" ? !!el.checked : el.type === "range" ? parseInt(el.value, 10) : el.value;
     if (f.indexOf("release.") === 0) { var rel = relOf(d); rel[f.slice(8)] = v; d.release = rel; }
-    else if (f.indexOf("frame.") === 0) { var fr = frameOf(d); fr[f.slice(6)] = v; if (FRAME_PUBLIC[f.slice(6)]) fr.v = FRAME_V; d.frame = fr; }
+    else if (f.indexOf("frame.") === 0) setFrame(d, f.slice(6), v);
     else setPath(d, f, v);
     if (f === "display_name" && state.isNew) {
       var auto = slugFor(v);
@@ -1910,11 +2262,11 @@
   function refreshLive(f) {
     var d = state.draft;
     if (f.indexOf("frame.") === 0) {
-      var fr = frameOf(d), img = document.getElementById("cst-frame-img"), sig = document.getElementById("cst-sig"), lab = document.querySelector('[data-live="' + f + '"]');
+      var fr = frameView(d, frameTarget()), img = document.getElementById("cst-frame-img"), sig = document.getElementById("cst-sig"), lab = document.querySelector('[data-live="' + f + '"]');
       if (img) img.setAttribute("style", frameStyle(fr));
-      var box = document.getElementById("cst-frame"); if (box) box.classList.toggle("cst-fit", !!fr.fit);
+      var box = document.getElementById("cst-frame"); if (box) { box.classList.toggle("cst-fit", !!fr.fit || !!fr.sx || !!fr.sy); box.classList.toggle("cst-fitc", !!fr.fit); }
       if (sig) { sig.style.left = fr.sigX + "%"; sig.style.bottom = fr.sigY + "%"; }
-      if (lab) lab.textContent = Math.round(fr[f.slice(6)]) + (f === "frame.sharpen" ? "" : "%");
+      if (lab && f !== "frame.fit") lab.textContent = Math.round(fr[f.slice(6)]) + (f === "frame.sharpen" ? "" : "%");
       var note = document.getElementById("cst-frame-pub"); if (note) note.textContent = framePubNote(fr);
     }
     if (f === "full_story") { var h = document.querySelector('[data-live="full_story"]'); if (h) h.textContent = words(d.full_story) + " of 250 words" + (words(d.full_story) > 250 ? ". Over the limit: trim it before generating." : "."); }
@@ -1938,8 +2290,11 @@
         d.story = condense(d); d.status = "Draft"; d.status_why = "Long story generated from the full story on " + stamp(new Date().toISOString()) + ". Read it before publishing.";
         render(); return;
       case "sigreset": var fr = frameOf(d); fr.sigX = 5; fr.sigY = 4; d.frame = fr; render(); return;
+      case "safezone": setFrame(d, "sx", SAFE_SX); autosaveSoon(300); render(); return;
+      case "nudgereset": setFrame(d, "sx", 0); setFrame(d, "sy", 0); autosaveSoon(300); render(); return;
       case "original": d.photo_path = d.original_path; d.frame = copy(FRAME0); render(); return;
       case "usephoto": usePending(); return;
+      case "moreframe": state.moreFrame = !state.moreFrame; render(); return;
       case "sharpen": state.sharpOpen = !state.sharpOpen; render(); var sl = document.getElementById("cst-fr-sharpen"); if (sl && state.sharpOpen) sl.focus(); return;
       case "logo": var lf = document.getElementById("cst-logo-file"); if (lf) lf.click(); return;
       case "deck": if (state.deck) { state.deck = null; render(); return; } state.deck = {}; render(); return;
@@ -1958,6 +2313,7 @@
         try { if (window.navigator.clipboard) window.navigator.clipboard.writeText(text); } catch (e) { /* the text stays on screen */ }
         state.copied = "Copied. Paste it into your email."; render(); return;
       case "ordersave": saveOrder(); return;
+      case "audadd": addAudience(); return;
       case "orderundo": state.order = null; say(""); render(); return;
       case "asked":
         d.consent = "Asked"; d.consent_date = today(); d.status = "Waiting on permission";
@@ -2005,6 +2361,7 @@
     root.addEventListener("input", function (e) {
       var el = e.target;
       if (el && el.id === "cst-look-new") { state.lookNew = el.value; return; }
+      if (el && el.id === "cst-aud-new") { state.audNew = el.value; return; }
       if (el && el.id === "cst-q") { state.q = el.value; render(); onFind(false); return; }
       if (el && el.hasAttribute && el.hasAttribute("data-f") && el.type !== "checkbox" && el.tagName !== "SELECT") onField(el, true);
     });
@@ -2013,6 +2370,13 @@
       if (!el) return;
       if (el.id === "cst-file") { choosePhoto(el.files); return; }
       if (el.id === "cst-college") { state.college = el.value; render(); return; }
+      if (el.id === "cst-org") { state.org = ORGS.indexOf(el.value) >= 0 ? el.value : ORG0; render(); return; }
+      if (el.id === "cst-aud") { state.aud = AUD_RE.test(el.value) ? el.value : ""; writeAddress(); render(); return; }
+      if (el.hasAttribute && el.hasAttribute("data-aud") && state.draft) {
+        var sl = el.getAttribute("data-aud"), cur = (state.draft.audiences || []).filter(function (x) { return x !== sl; });
+        state.draft.audiences = sortAud(el.checked ? cur.concat([sl]) : cur);
+        autosaveSoon(300); render(); return;
+      }
       if (el.id === "cst-deck-file") { openDeck(el.files && el.files[0]); return; }
       if (el.id === "cst-logo-file") { uploadLogo(el.files && el.files[0]); return; }
       if (el.hasAttribute && el.hasAttribute("data-deckpick")) {
@@ -2051,6 +2415,15 @@
     });
     root.addEventListener("keydown", function (e) {
       if (e.target && e.target.id === "cst-q" && e.key === "Enter") { e.preventDefault(); onFind(true); return; }
+      if (e.target && e.target.id === "cst-lens" && state.draft) {
+        var lf = frameOf(state.draft), st = e.shiftKey ? 10 : 2;
+        var mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
+        if (!mv) return;
+        e.preventDefault();
+        moveLens(lf.dx + mv[0], lf.dy + mv[1]);
+        autosaveSoon(AUTOSAVE_MS);
+        return;
+      }
       if (e.target && e.target.id === "cst-grip") {
         var now = state.panelW || 480;
         if (e.key === "ArrowLeft") setWidth(now + PANEL_STEP);
@@ -2063,7 +2436,22 @@
       if (e.key === "Escape" && state.draft && document.getElementById("cst-panel") && document.getElementById("cst-panel").contains(e.target)) closePanel();
     });
     root.addEventListener("pointerdown", function (e) {
-      var g = e.target && e.target.id === "cst-grip" ? e.target : null, fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      var g = e.target && e.target.id === "cst-grip" ? e.target : null;
+      var lb = e.target && e.target.closest ? e.target.closest("#cst-lensbox") : null;
+      // The lens: grab it (or press anywhere on the photo) and drag; its center is the focal point for every surface.
+      if (lb && state.draft) {
+        e.preventDefault();
+        var at = function (ev) {
+          var r = lb.getBoundingClientRect(), w = r.width || 1, hh = r.height || 1;
+          moveLens((ev.clientX - r.left) / w * 100, (ev.clientY - r.top) / hh * 100);
+        };
+        var lens = document.getElementById("cst-lens"); if (lens && lens.focus) lens.focus();
+        at(e);
+        var lmv = function (ev) { at(ev); };
+        var lup = function () { document.removeEventListener("pointermove", lmv); document.removeEventListener("pointerup", lup); autosaveSoon(300); };
+        document.addEventListener("pointermove", lmv); document.addEventListener("pointerup", lup);
+        return;
+      }
       if (g) {
         e.preventDefault();
         var sx = e.clientX, sw = state.panelW || g.parentNode.getBoundingClientRect().width || 480;
@@ -2071,17 +2459,6 @@
         var up = function () { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); };
         document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
         return;
-      }
-      if (fr && state.draft) {
-        var f0 = frameOf(state.draft), x0 = e.clientX, y0 = e.clientY, wd = fr.clientWidth || 1, ht = fr.clientHeight || 1;
-        var clamp = function (n) { return Math.max(0, Math.min(100, Math.round(n))); };
-        var mv = function (ev) {
-          var f = frameOf(state.draft); f.dx = clamp(f0.dx - (ev.clientX - x0) / wd * 100); f.dy = clamp(f0.dy - (ev.clientY - y0) / ht * 100);
-          f.v = FRAME_V; state.draft.frame = f; refreshLive("frame.dx"); refreshLive("frame.dy");
-          var a = document.getElementById("cst-fr-dx"), b = document.getElementById("cst-fr-dy"); if (a) a.value = f.dx; if (b) b.value = f.dy;
-        };
-        var upf = function () { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", upf); };
-        document.addEventListener("pointermove", mv); document.addEventListener("pointerup", upf);
       }
     });
     window.addEventListener("resize", function () { var r = document.getElementById(ROOT_ID); if (r && state.draft) layout(r); });
@@ -2091,16 +2468,30 @@
   function visit() {
     var a = arrivalParts() || [];
     state.filter = "all"; state.addOpen = false; state.msg = ""; state.syncSaid = "";
-    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false;
+    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false; state.moreFrame = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
     state.view = a[0] === "cards" ? "cards" : a[0] === "order" ? "order" : "list";
+    // The organization opens on CPL Initiative and the gallery on every audience, unless the address names one.
+    state.org = ORG0; state.audNew = "";
+    state.aud = state.view === "cards" && a[1] && AUD_RE.test(a[1]) ? a[1] : "";
     state.order = null;
     if (state.view === "order") loadPublished();
     state.arriveKey = a[0] === "story" && a[1] ? a[1] : null;
   }
+  // The shared hero (library/story_hero.js): the Hero header preview, the full-story popup and the framing every
+  // surface reads. Loaded once, the first time the tab opens; the preview redraws when it arrives.
+  var SH_SRC = "library/story_hero.js";
+  function needHero() {
+    if (window.CPL_STORY_HERO || document.getElementById("cst-sh-js")) return;
+    var sc = document.createElement("script");
+    sc.id = "cst-sh-js"; sc.src = SH_SRC; sc.async = true;
+    sc.onload = function () { if (state.draft) refreshPreview(false); };
+    (document.head || document.body).appendChild(sc);
+  }
   function activate() {
     var root = document.getElementById(ROOT_ID);
     if (!root) return Promise.resolve();
+    needHero();
     wire(root);
     visit();
     return load();
@@ -2122,6 +2513,6 @@
     logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _collegeKey: collegeKey, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
     _sharpFilter: sharpFilter, _initials: initials, _syncUrl: SYNC_URL, _syncMs: SYNC_MS,
     // The story view reads the record being edited from here when it is opened as the preview (?preview=1).
-    previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroCss: HERO_CSS, _heroFrame: HERO_FRAME, _shownName: shownName
+    previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroFrame: HERO_FRAME, _shownName: shownName
   };
 })();

@@ -18332,7 +18332,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 787,
+   "count": 788,
    "docs": [
     {
      "created": "2026-12-18",
@@ -18356,6 +18356,17 @@
      "status": null,
      "tags": [],
      "title": "Session 838 handoff (from SkyGannet, S837)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "n": 837,
+     "path": "docs/session_837_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 837 handoff (from SkyKestrel, S836) \u2014 EMERGENCY CHECKPOINT",
      "type": null,
      "updated": ""
     },
@@ -31061,5 +31072,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1723
+ "total": 1724
 }
