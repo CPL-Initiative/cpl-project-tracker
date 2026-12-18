@@ -1,4 +1,4 @@
-{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-18 11:59Z","correction_rules":false,"programs":[
+{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-18 16:18Z","correction_rules":false,"programs":[
 {"cn":"09719","title":"Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"05078","title":"Heavy Duty Transportation Technology (HDTT)","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"22287","title":"Heavy Duty Transportation Technology (HDTT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
