@@ -29,3 +29,8 @@ Next moniker: SkyGannet.
 - Victor Valley trial run 50197345200 ended in **failure**. Not yet read: open its log, find the cause, then act per
   scheduled_sessions step 11 (a host failure goes to the hunt rules; a code failure gets a fix first).
 - #5045 is still subscribed in this session; the next session should take over the subscription or drop it.
+- **COBIx reviewed #5045 (comment 7827454415): Blockers, three to fix.** (1) `pub_frame`/`pubFrame` drop a surface's
+  `sx:0`/`sy:0`, so the Hero header's safe zone (sx 15) leaks onto a surface reset to 0: emit explicit 0 inside
+  `s.<surface>` when the top level carries sx/sy, and test it in both suites. (2) The slide show template and
+  `library/my-cpl-story/index.html` toggle `.fit` from `p.frame.fit`, not the merged `fr.fit`. (3) Rebuild the docs
+  index (`check_generated.sh` reports it stale). COBIx confirmed it is not editing these files.
