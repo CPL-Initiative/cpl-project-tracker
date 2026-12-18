@@ -634,7 +634,7 @@
     var t = (Date.now() - job.started) / 1000;
     if (job.phase === "failed") return { label: job.failWhat, pct: 100, note: "", fail: true };
     if (job.phase === "deploy") {
-      var d = job.deployFrom ? (Date.now() - job.deployFrom) / 1000 : 0;
+      var d = job.deployAt ? (Date.now() - job.deployAt) / 1000 : 0;
       var left = Math.max(10, REFRESH_S - REFRESH_SYNC_S - d);
       return { label: "Deploying the public pages", pct: Math.min(95, 40 + Math.round(d / (REFRESH_S - REFRESH_SYNC_S) * 55)), note: aboutTime(left) + " left" };
     }
@@ -684,7 +684,7 @@
       job.polling = false;
       if (state.refreshJob !== job) return;
       if (job.phase === "deploy") {
-        if (!r) { if ((Date.now() - job.deployFrom) / 1000 >= REFRESH_NODEPLOY_S && !job.deploySeen) refreshEnd(); return; }
+        if (!r) { if ((Date.now() - job.deployAt) / 1000 >= REFRESH_NODEPLOY_S && !job.deploySeen) refreshEnd(); return; }
         job.deploySeen = true;
         if (r.status !== "completed") return;
         if (r.conclusion === "success") refreshEnd(); else refreshFail("The site deploy did not finish", r.html_url);
@@ -694,7 +694,10 @@
       job.syncSeen = true;
       if (r.status !== "completed") return;
       if (r.conclusion !== "success") { refreshFail("The Stories sync did not finish", r.html_url); return; }
-      job.phase = "deploy"; job.deployFrom = Date.parse(r.run_started_at || r.created_at) || Date.now();
+      // deployFrom (the sync's end, from GitHub) only picks the deploy run; deployAt (this page's clock, when the sync
+      // was seen done) times the bar and the no-deploy wait, so a two-minute sync does not count against the deploy.
+      job.phase = "deploy"; job.deployAt = Date.now();
+      job.deployFrom = Date.parse(r.updated_at || r.run_started_at || r.created_at) || job.deployAt;
       refreshPopDraw(); refreshPoll();
     }, function () { job.polling = false; job.blind = true; });
   }
