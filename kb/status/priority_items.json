@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-18T00:02:07Z",
- "head": "58d3513de6e0393b9343620c35f1e6be55cac062",
+ "generated_at": "2026-12-18T02:29:22Z",
+ "head": "9cec303f2b9baf6e140d99cca298ca5cd75f93c7",
  "items": [
   {
    "id": "confirm",
@@ -411,17 +411,17 @@
    "pillar": "Collect",
    "wave": false,
    "card": "colleges",
-   "metric": "4 await your call; 26 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 30 colleges with no SLOs and no objectives on any course on a program active in COCI; 29 of them stuck, with no read that can run (16 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 2 the read has no reader for coursedog; 7 other reasons)",
-   "n": 4,
+   "metric": "3 await your call; 27 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 30 colleges with no SLOs and no objectives on any course on a program active in COCI; 29 of them stuck, with no read that can run (16 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 2 the read has no reader for coursedog; 7 other reasons)",
+   "n": 3,
    "list": "sam",
    "list_n": 4,
    "rank": {
     "unit": "college",
-    "n": 4,
+    "n": 3,
     "weight": 752,
-    "courses": 3008,
+    "courses": 2256,
     "ready": 1,
-    "score": 3008,
+    "score": 2256,
     "pin": false
    },
    "order": {
@@ -451,10 +451,11 @@
      "k": "load",
      "status": "cobi",
      "reason": "A read is on file; queued on COBI to load",
-     "n": 2,
+     "n": 3,
      "names": [
       "Glendale Community College",
-      "Merced College"
+      "Merced College",
+      "Victor Valley College"
      ],
      "to": "#commons/bar/outlines"
     },
@@ -520,8 +521,8 @@
     }
    ],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 4 of 11 (stuck) on CPL Commons (Collect).\nJob: Colleges with no course outlines loaded.\nMetric: 4 await your call; 26 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 30 colleges with no SLOs and no objectives on any course on a program active in COCI; 29 of them stuck, with no read that can run (16 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 2 the read has no reader for coursedog; 7 other reasons).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nHow it was counted: College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run).\nStart with: Imperial Valley College (COR source found, not loaded), Madera College (COR source known, no course SLOs on Active-program courses), Napa Valley College (Behind a sign-in, refused, or unreachable), and 1 more on the view.\nI can rule on: Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).\nHolds: A college leaves once its outlines load.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 4 of 11 on CPL Commons (Collect), Colleges with no course outlines loaded.\nState hash: 8d719cb537f5def4c8458922175cef19ba4f7ffb09ed23ad7063b9c8e4677761. If kb/status/priority_items.json carries a different hash for job stuck when you start, the job moved; read the new item first.\nMetric: 4 await your call; 26 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 30 colleges with no SLOs and no objectives on any course on a program active in COCI; 29 of them stuck, with no read that can run (16 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 2 the read has no reader for coursedog; 7 other reasons).\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"stuck\", \"state_hash\": \"8d719cb537f5def4c8458922175cef19ba4f7ffb09ed23ad7063b9c8e4677761\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 4 of 11 (stuck) on CPL Commons (Collect).\nJob: Colleges with no course outlines loaded.\nMetric: 3 await your call; 27 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 30 colleges with no SLOs and no objectives on any course on a program active in COCI; 29 of them stuck, with no read that can run (16 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 2 the read has no reader for coursedog; 7 other reasons).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nHow it was counted: College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run).\nStart with: Imperial Valley College (COR source found, not loaded), Madera College (COR source known, no course SLOs on Active-program courses), Napa Valley College (Behind a sign-in, refused, or unreachable).\nI can rule on: Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).\nHolds: A college leaves once its outlines load.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 4 of 11 on CPL Commons (Collect), Colleges with no course outlines loaded.\nState hash: 443bd0382698a1d17bec39824eb53d25a4c4689aa367b74221ccab34b07a7e64. If kb/status/priority_items.json carries a different hash for job stuck when you start, the job moved; read the new item first.\nMetric: 3 await your call; 27 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 30 colleges with no SLOs and no objectives on any course on a program active in COCI; 29 of them stuck, with no read that can run (16 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 2 the read has no reader for coursedog; 7 other reasons).\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"stuck\", \"state_hash\": \"443bd0382698a1d17bec39824eb53d25a4c4689aa367b74221ccab34b07a7e64\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -532,7 +533,7 @@
      "id": "445013ca-40b6-4029-b430-82a2336a24ea"
     }
    ],
-   "state_hash": "8d719cb537f5def4c8458922175cef19ba4f7ffb09ed23ad7063b9c8e4677761",
+   "state_hash": "443bd0382698a1d17bec39824eb53d25a4c4689aa367b74221ccab34b07a7e64",
    "live_overlay": null
   },
   {
