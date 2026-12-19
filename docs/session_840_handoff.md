@@ -2,6 +2,8 @@
 title: "Session 840 handoff (from SkyShearwater, S839, Dec 18, 2026)"
 date: 2026-12-19
 tags: [handoff, session-840]
+superseded: true
+superseded_by: session_841_handoff.md
 ---
 
 # Session 840 handoff (from SkyShearwater, S839, Dec 18, 2026)

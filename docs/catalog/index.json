@@ -18354,8 +18354,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 789,
+   "count": 790,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 841,
+     "path": "docs/session_841_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 841 handoff (SkyAlbatross, S840 \u2192 SkyCormorant)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-19",
      "governs": [],
@@ -31108,5 +31119,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1726
+ "total": 1727
 }
