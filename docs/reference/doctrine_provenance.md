@@ -259,3 +259,155 @@ Critical Rule 6, its second sentence, verbatim:
 > Two schedulers racing to push to `main` caused the messy commit chain on 2026-04-19.
 
 The decision-sheet bullet's parenthetical, verbatim: Mechanics (the reply-chip injector, `capabilities: {db: {}}`, the `replies` collection, where the file lives, the worked example) are PULL, in the vault.
+
+## Moved from CLAUDE.md (S840, 2026-12-19)
+
+`CLAUDE.md` was 62,589 bytes against its 60,000 budget (`always_loaded` in `kb/_docs_audit.py`). These passages are
+PULL: Sam's verbatim words behind rules that stay in `CLAUDE.md`, and mechanics a session reads only once it is already
+building a sheet, writing a checkpoint or starting a night run. Each is verbatim, and `CLAUDE.md` keeps the rule or a
+pointer here.
+
+### Decide, carry out, record: Sam's 2026-11-10 words
+
+> *"These decision should be made by you without needing my confirmation and
+> just stored as decisions either of us or cobix can look up if needed. you
+> could always confer with cobix on them, but we should not slow down with all
+> these decision sheets which are generally pro-forma approved by me."* Make
+
+### the sheet as the record: Sam's words
+
+> open and revise (*"a record of your decisions that i can access when needed
+> and revise if needed"*). **The ask test
+
+### the ask test: Sam's words (2026-11-16, relayed by COBIx on #3358)
+
+> *"it's better for sky
+> with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
+> looks when I can see it in action."* File
+
+### Pick a lane: Sam's words (S652, 2026-11-14)
+
+> *"stop being so cautious and pick a lane and go with it. I will see
+> the results on the commons and if there is a problem, I can address it based on the reality I'm seeing rather
+> than vague choices."* A choice
+
+### An unanswered card holds only itself: Sam's words (2026-11-02)
+
+> **An unanswered card holds only itself (Sam, 2026-11-02):** *"Let's keep building even when there is a
+> decision sheet unanswered. Just build all that you can apart from the issue raised by the sheet. I don't
+> want to hold up the bus for outliers."*
+
+### the sheet builder's mechanics
+
+> The builder in `CPLBrain/decision-sheets/` **refuses to build** when a lane
+> carries a NEEDS-SAM marker that no item covers and no `NO_OPEN_ASK` reason
+> dismisses. Add the ask to a lane and the sheet breaks until it is asked.
+> Rebuild it at every checkpoint and hand over the link. A sheet whose cards
+> changed is published under a fresh `SHEET_ID` and artifact, because its replies
+> are keyed to card position (same doc).
+
+### Rule 9's session-narrative budget
+
+> **Session-narrative budget:** a session's §11
+> subsection is ≤ ~10 lines, **at most 2** kept inline; move older ones verbatim
+> to `docs/roadmap_archive.md`.
+
+### Rule 9a's night-run and start-of-session reading lines
+
+> - **Night runs:** if the newest handoff is over 50,000 bytes, write
+> `docs/session_<N>n_<YYYY-MM-DD>.md` and put one pointer line in the handoff. Never
+> append past 60,000 bytes.
+> - **At start,** read the handoff's first 150 lines and the newest night section, not
+> the whole file.
+
+### Moved by S841 (2026-12-19), the same way
+
+#### Don't lock in: Sam's words (2026-09-11)
+
+> *"I really don't like how you can get
+> locked in a long process (30-60 mins or more) without a way to interrupt and
+> get you a note--escape doesn't work when you're locked in on something."*
+> When
+
+#### RUN the checkpoint: Sam's words (2026-09-09)
+
+> *"you don't need
+> permission to checkpoint. Just run it when needed and we can refresh it if we
+> stay in the session for more work."* Fire
+
+#### Hand over the whole paste: Sam's words (2026-09-20)
+
+> *"I doubt I'll remember this habit"* — the session remembers.
+
+#### Ask COBIx directly: Sam's words (2026-12-10)
+
+> *"you always have my permission and expectation that
+> you will ask directly without delay."* Need
+
+#### Record a data source: Sam's words (2026-11-04)
+
+> *"document them when they are discovered, see how
+> they could be plugged in and how we might get the connections made."* Its
+
+#### Capture unplanned substance: Sam's words (2026-08-30)
+
+> *"just comes out of our interactions and I don't
+> think to say specifically braindump."* When
+
+#### Plain words, not glyphs: Sam's words (2026-08-29)
+
+> *"I think they are mostly noise… I prefer to eliminate
+> every visual that doesn't prove its worth."* **The
+
+#### Confidence is one bar: Sam's words (2026-11-24)
+
+> *"a simple bar from 0-100 is the most recognizable and quickly
+> understood indicator--better that high, medium, low or others."* One
+
+#### Tabs never remember a filter: Sam's words (2026-10-21)
+
+> *"It would be best if tabs didn't remember the previously filtered objects."* A pick
+
+#### The next step is a filled button: Sam's words (2026-12-13)
+
+> *"I want to use typical buttons for the action items that need the
+> real focus to take the next step"*: that
+
+#### Sign off: Sam's words (2026-08-13)
+
+> *"I just copy and paste the whole thing in the new session. If I
+> need to change direction, I just add the new direction to the opening note"* —
+> so the line
+
+#### Let go in the same turn: Sam's words (2026-10-05)
+
+> *"I need to stay out of the way of
+> the automation"*
+
+#### First Light, always: Sam's words (2026-08-19)
+
+> *"Make sure it is based on our First Light design and make it always accessible
+> and mobile friendly."* **Do not
+
+#### npm run a11y: Sam's words (2026-09-04)
+
+> *"the simplest approach
+> that sets us up for continued long term use on all projects"*
+
+#### A figure card opens what it counts: Sam's words (2026-11-05)
+
+> *"this should be a rule for all visuals"*
+
+#### Every sidebar resizes: Sam's words (2026-11-22)
+
+> *"this is a rule to apply to all side
+> bars"*
+
+#### A sidebar opens beside the view: Sam's words (2026-11-23)
+
+> *"this is a rule for all sidebars"*
+
+#### Say what each PR does: Sam's words (2026-12-16)
+
+> *"add just a bit on what the prs do so i know what's landing beyond
+> the pr numbers"*: in a status
