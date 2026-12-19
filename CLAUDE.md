@@ -161,9 +161,8 @@ already decided about files you read), **exhibit-canonicalization**
 
    **The usual checkpoint edit is the lane file, not the §11 row** (a row-only
    checkpoint leaves the lanes stale); deep memory lives in `docs/reference/`,
-   and this file is never re-inflated. **Session-narrative budget:** a session's §11
-   subsection is ≤ ~10 lines, **at most 2** kept inline; move older ones verbatim
-   to `docs/roadmap_archive.md`.
+   and this file is never re-inflated. The §11 narrative budget:
+   [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
 
    **The authoritative handoff is the highest-numbered
    `docs/session_<N>_handoff.md`.** A greeting citing a lower number is stale
@@ -194,11 +193,7 @@ already decided about files you read), **exhibit-canonicalization**
      which is exactly why the handoff has to name it.
    - **Never write "session done"** until `docs/session_<N+1>_handoff.md` is in an open,
      ready PR. Say its path and PR number in your last line. An unmerged handoff is fine.
-   - **Night runs:** if the newest handoff is over 50,000 bytes, write
-     `docs/session_<N>n_<YYYY-MM-DD>.md` and put one pointer line in the handoff. Never
-     append past 60,000 bytes.
-   - **At start,** read the handoff's first 150 lines and the newest night section, not
-     the whole file.
+   - **Night runs and reading the handoff at start:** [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
 
    **Both thresholds are measured** (derivation, the 2026-09-11 post-mortem):
    [`methodology-context-pressure-is-measurable`](docs/kb-notes/methodology-context-pressure-is-measurable.md).
@@ -307,6 +302,8 @@ Detail: [`docs/reference/collection_rules.md`](docs/reference/collection_rules.m
 
 ## Working with the MAP team
 
+Sam's words behind these rules and the Presentation rules: [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
+
 The team is growing beyond Sam — **Ashley, Jessica, Malone** and others now use
 Claude Code directly, most of them new to it and expert in MAP. The human-facing
 guide is [`docs/working_with_claude_code.md`](docs/working_with_claude_code.md)
@@ -340,17 +337,12 @@ first day.** Do the remembering for them.
 - **Show, don't describe.** Offer a visual/mock-up early for anything with a
   shape to it. Reacting is easier than specifying.
 - **Decide, carry out, record; the sheet is the record (Sam, 2026-11-10).**
-  *"These decision should be made by you without needing my confirmation and
-  just stored as decisions either of us or cobix can look up if needed. you
-  could always confer with cobix on them, but we should not slow down with all
-  these decision sheets which are generally pro-forma approved by me."* Make
+  His words for each line below: [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19). Make
   the call, carry it out when `git revert` or its Rule 10 receipt can undo it,
   and store it: a `cpl_memory` decision row and a DECIDED line in the lane.
   **The sheet is the record of those decisions**, his to
-  open and revise (*"a record of your decisions that i can access when needed
-  and revise if needed"*). **The ask test (Sam, 2026-11-16, relayed by COBIx on issue #3358):** *"it's better for sky
-  with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
-  looks when I can see it in action."* File an ask only for an act that is irreversible, an external send, a
+  open and revise. **The ask test (Sam, 2026-11-16, relayed by COBIx on issue #3358):** pick a side when ambiguity is
+  the current state, run with it, and let him see it in action. File an ask only for an act that is irreversible, an external send, a
   go-live, a touch of student or staff data, or a delete of college- or person-entered data. Beside those, the
   standing holds: a public KB merge (for a tracker PR, only funding figures for colleges wait for Sam; the rest merges
   on COBIx's check, below), funding figures published to colleges, the program's name or identity, who
@@ -359,9 +351,7 @@ first day.** Do the remembering for them.
   write or delete with a rollback receipt (course_outcomes loads, M-IDs, CERs, memory rows) is not an ask. A
   write still waiting on a permission prompt is noted on the sheet, and the session takes the next item instead of
   idling. A permission-check denial is never routed around; record it and move on.
-  - **Pick a lane (Sam, S652, 2026-11-14):** *"stop being so cautious and pick a lane and go with it. I will see
-    the results on the commons and if there is a problem, I can address it based on the reality I'm seeing rather
-    than vague choices."* A choice among near-equal options is the session's to make, carry out and record; take
+  - **Pick a lane (Sam, S652, 2026-11-14):** A choice among near-equal options is the session's to make, carry out and record; take
     the least fuzzy one.
   - **An ask never blocks the queue.** Work continues on the default the card names; no card says *"Nothing is
     applied until you answer."*
@@ -374,32 +364,23 @@ first day.** Do the remembering for them.
   - **The Execute SQL prompt is the app's, not ours (Sam and COBIx, 2026-11-16, #3395).** Batch reads into one
     call and take other work while a prompt waits; `apply_migration` stays off the allow-list. Detail:
     [`approval_prompt_hooks`](docs/reference/approval_prompt_hooks.md#moved-from-claudemd-s778-2026-12-07).
-  - **Ask COBIx directly, never Sam first (Sam, 2026-12-10):** *"you always have my permission and expectation that
-    you will ask directly without delay."* Need something from COBIx? Comment on the issue or PR at once.
+  - **Ask COBIx directly, never Sam first (Sam, 2026-12-10):** Need something from COBIx? Comment on the issue or PR at once.
   - **A real ask is plain:** one question in full sentences, no coined labels or bare ids, one real example (a
     program, an M-ID course, an exhibit), the default already chosen, what changes otherwise, and two chips:
     *Fine* or *Change it*.
-  **An unanswered card holds only itself (Sam, 2026-11-02):** *"Let's keep building even when there is a
-  decision sheet unanswered. Just build all that you can apart from the issue raised by the sheet. I don't
-  want to hold up the bus for outliers."*
+  **An unanswered card holds only itself (Sam, 2026-11-02):** build all that you can apart from the issue it raises.
   ⚠️ **Read the replies BEFORE executing** — they are
   the artifact's own store, not chat. Mechanics are PULL, in the vault:
   `CPLBrain/decision-sheets/decision_sheets.md`.
   An ask goes on a sheet at once, never held back for a quorum (2026-09-22).
-  The builder in `CPLBrain/decision-sheets/` **refuses to build** when a lane
-  carries a NEEDS-SAM marker that no item covers and no `NO_OPEN_ASK` reason
-  dismisses. Add the ask to a lane and the sheet breaks until it is asked.
-  Rebuild it at every checkpoint and hand over the link. A sheet whose cards
-  changed is published under a fresh `SHEET_ID` and artifact, because its replies
-  are keyed to card position (same doc).
+  Rebuild it at every checkpoint and hand over the link; the builder's refusals and
+  the fresh `SHEET_ID` rule: [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
   **Link every sheet you name (Sam, 2026-10-04):** in chat, each mention carries
   its link and says whether it is current; a superseded one links its
   replacement. Titles carry the number.
-- **Record a data source when you find one (Sam, 2026-11-04):** *"document them when they are discovered, see how
-  they could be plugged in and how we might get the connections made."* Its entry and four steps:
+- **Record a data source when you find one (Sam, 2026-11-04):** Its entry and four steps:
   [`data_sources`](docs/reference/data_sources.md).
-- **Capture unplanned substance on the fly (Sam, 2026-08-30):** *"just comes out of our interactions and I don't
-  think to say specifically braindump."* When Sam or a teammate says something substantive unasked (a rationale, a
+- **Capture unplanned substance on the fly (Sam, 2026-08-30):** When Sam or a teammate says something substantive unasked (a rationale, a
   vision, a lesson), capture the words verbatim with who and when, and say so in one line (veto stays with them):
   the vault's `braindump` skill when `CPLBrain` is attached, else a `cpl_memory` row and the lane. The test: worth
   re-reading in six months? Routine task talk never qualifies.
@@ -423,25 +404,19 @@ first day.** Do the remembering for them.
   every dataset (Supabase table, generated JS, JSON) to its consuming tabs,
   scripts, workflows and public surfaces — derived from the code. One job on
   `main` rebuilds it once an hour; PRs no longer commit it (Sam, 2026-11-18).
-- **RUN the checkpoint; do not ask for it (Sam, 2026-09-09).** *"you don't need
-  permission to checkpoint. Just run it when needed and we can refresh it if we
-  stay in the session for more work."* Fire on Rule 9's commit count, never
+- **RUN the checkpoint; do not ask for it (Sam, 2026-09-09).** Fire on Rule 9's commit count, never
   on a feeling that the session is ending. ⚠️ **Asking first is the failure:** an
   early one costs a re-run, a deferred one the session's reasoning. If work
   continues, checkpoint again.
-- **Don't lock in (Sam, 2026-09-11).** *"I really don't like how you can get
-  locked in a long process (30-60 mins or more) without a way to interrupt and
-  get you a note--escape doesn't work when you're locked in on something."*
+- **Don't lock in (Sam, 2026-09-11).**
   When the next step waits on anything external, end the turn — a scheduled
   wake brings the session back. One batch of calls per turn during a wait.
 - **Hand over the whole paste (Sam, 2026-09-20).** A command for another
   session goes to Sam as the full message he pastes there: the command, then
-  *paste the output, no investigation*, then what a good result looks like.
-  *"I doubt I'll remember this habit"* — the session remembers.
+  *paste the output, no investigation*, then what a good result looks like. The session remembers.
 - **Short replies (Sam, 2026-10-20).** Status in a few lines; detail only when asked.
-  **Say what each PR does (Sam, 2026-12-16):** *"add just a bit on what the prs do so i know what's landing beyond
-  the pr numbers"*: in a status, every PR number carries a few plain words on what it changes.
-  Fewer screenshots, tail long logs: tool output fills the context too.
+  **Say what each PR does (Sam, 2026-12-16):** In a status, every PR number carries a few plain words on what it changes.
+  Fewer screenshots; tail long logs.
 - **Say what you can't do, early.** No Teams/email sending (drafts only, a human
   presses send), no MAP writes (read-only system of record), no unattached
   repos. Say whether you could see other sessions (`list_sessions`, or the
@@ -453,12 +428,10 @@ first day.** Do the remembering for them.
   > *Greetings, you are Sky**Next** (Session N+1), see Sky**You**'s handoff —
   > `docs/session_<N+1>_handoff.md` (link) — let's keep rolling with our queue.*
   You **assign** the next moniker (one name, not a
-  menu) and it must be the one the handoff names. *"I just copy and paste the whole thing in the new session. If I
-  need to change direction, I just add the new direction to the opening note"* —
+  menu) and it must be the one the handoff names. He pastes it whole and adds any new direction to it,
   so the line must stand alone, and nothing may follow it but the sign-off. Writing
   the path means looking at the file, which catches Rule 9's stale number.
-  **Let go in the same turn (Sam, 2026-10-05: *"I need to stay out of the way of
-  the automation"*):** drop every PR subscription, check-in and artifact watch,
+  **Let go in the same turn (Sam, 2026-10-05):** drop every PR subscription, check-in and artifact watch,
   naming each in the handoff. **At start,** `list_sessions` (without it, the open
   PRs and `main`'s commits since the handoff); agree one writer with
   an older session still working or holding wakes. Same for Sam's routine:
@@ -527,9 +500,7 @@ ask "may I use an emoji here" before typing one. Spec detail:
 `presentation_doctrine` in `kb/_docs_audit.py` fails if any of them leaves this
 file.
 
-- **First Light, always, including artifacts and prototypes (Sam, 2026-08-19).**
-  *"Make sure it is based on our First Light design and make it always accessible
-  and mobile friendly."* **Do not invent a palette.** Spec:
+- **First Light, always, including artifacts and prototypes (Sam, 2026-08-19).** **Do not invent a palette.** Spec:
   [`reference-ui-design-system`](docs/kb-notes/reference-ui-design-system.md) +
   `prototype/first_light_theme_v1.html` v1.6; `var(--token)`, never a raw hex.
   A **light** identity by default. Since 2026-09-08 one opt-in dark palette
@@ -546,8 +517,7 @@ file.
   never the only signal.** `th scope` on every header cell, an `aria-label`led
   region around any scrolling table, a skip link, `:focus-visible`, and
   `prefers-reduced-motion`.
-  **Verify with `npm run a11y`** (Sam, 2026-09-04: *"the simplest approach
-  that sets us up for continued long term use on all projects"*). One command,
+  **Verify with `npm run a11y`** (Sam, 2026-09-04). One command,
   ~100s, every view we ship — every COBI tab, discovered from its own nav, plus
   Sierra, the Fact Sheet, the veteran map, SkyView. **`npm test` passing proves
   nothing here**: jsdom returns zeroes for every rectangle. Run it before you
@@ -567,8 +537,7 @@ file.
   net, never the default desktop experience. Use `table-layout:fixed` + an
   explicit colgroup — auto layout silently parks columns past the wrap's edge.
 - **Plain words, not glyphs — and the glyph rule is strict (Sam, 2026-08-29,
-  tightening #1212).** *"I think they are mostly noise… I prefer to eliminate
-  every visual that doesn't prove its worth."* **The default is no glyph.** The
+  tightening #1212).** **The default is no glyph.** The
   burden of proof is on the mark, never on removing it: if you cannot say what a
   reader would misunderstand without it, delete it. Every control is a **word** —
   *Rename · Hide · Remove · Seen by: … · All sites* — never an emoji or an icon
@@ -591,14 +560,13 @@ file.
     for now."*)** — Star designations, `✕`, `✎`, `⛔`, `⚠`, copy, and arrows that
     carry sequence. ⚠️ **RULED, not pending — do not sweep them**; none is an
     emoji, and a plain-words reading does not override his ruling.
-- **A figure card opens what it counts (Sam, 2026-11-05: *"this should be a rule for all visuals"*).** The figure is
+- **A figure card opens what it counts (Sam, 2026-11-05).** The figure is
   the link, to the one place on the page or site that holds those items; a figure summed from many places stays plain
   rather than pointing somewhere arbitrary. First built on ELL IET Version 5's top cards.
-- **Every sidebar resizes, and its top row stays frozen (Sam, 2026-11-22: *"this is a rule to apply to all side
-  bars"*).** A side panel resizes from its inner edge (drag, or the arrow keys on the grip), and its top row, Close
+- **Every sidebar resizes, and its top row stays frozen (Sam, 2026-11-22).** A side panel resizes from its inner edge (drag, or the arrow keys on the grip), and its top row, Close
   included, stays at the top while the body scrolls inside one scroller. First built on the Subjects panel
   (`commons_subjects.js`); each other panel converts at its UI pass (`r-sidebars-resize-and-frozen-top-sam-2026-11-22`).
-- **A sidebar opens beside the view, never over it (Sam, 2026-11-23: *"this is a rule for all sidebars"*).** The view
+- **A sidebar opens beside the view, never over it (Sam, 2026-11-23).** The view
   gives up the panel's width and takes it back on Close, and a resize stops where 360px of the view is left (Sam,
   2026-11-24: *"should not cover the lower main window when resized"*); below 900px the panel covers the view. First built on the
   Subjects panel (`beside()` in `commons_subjects.js`); each other panel converts at its UI pass.
@@ -609,14 +577,12 @@ file.
 - **A click that opens a new view opens it in a side or bottom bar on the page, never another page (Sam, 2026-12-03,
   6:58 AM PT, for every Commons card).** He did not ask to move Collect into a bottom bar; the Collect cards stand and
   open their tables this way. Each other card converts at its UI pass (`r-sbbar-views-sam-2026-12-03`).
-- **Confidence is one 0–100 bar (Sam, 2026-11-24):** *"a simple bar from 0-100 is the most recognizable and quickly
-  understood indicator--better that high, medium, low or others."* One component, `CPL_COMMONS.confBar` (`commons.js`),
+- **Confidence is one 0–100 bar (Sam, 2026-11-24):** One component, `CPL_COMMONS.confBar` (`commons.js`),
   its number beside it; each view converts at its UI pass. First built on Subject codes with no title.
 - **Controls are underlined words (Sam, 2026-10-09).** No border and no fill,
   underlined at rest, 24px tall, a `<button>` where it acts; each view converts
   at its UI pass. Spec: [`reference-ui-design-system`](docs/kb-notes/reference-ui-design-system.md).
-  **Except the next step (Sam, 2026-12-13):** *"I want to use typical buttons for the action items that need the
-  real focus to take the next step"*: that one action is a filled button (the Library's Start a New Document).
+  **Except the next step (Sam, 2026-12-13):** That one action is a filled button (the Library's Start a New Document).
 - **A screen leads with the job; a tool is built to scale (Sam and Malone, 2026-11-11).** Rules and ship
   checks: [`design-principles`](docs/reference/design-principles.md).
 - **American spelling, always** — rendered UI text first. Word list and the
@@ -642,8 +608,7 @@ Read that before a UI rework, a First Light artifact, or a table layout.
 - **Prefer injecting tab CSS from the tab's JS** (the `ensureCerScopeCss()`
   pattern) over editing the HTML `<style>` blocks — JS is one static file, so it
   covers both HTMLs without a Rule-4 mirror. Only `:root` tokens need the mirror.
-- **Tabs never remember a filter or a chosen college across visits (Sam, 2026-10-21).**
-  *"It would be best if tabs didn't remember the previously filtered objects."* A pick lasts
+- **Tabs never remember a filter or a chosen college across visits (Sam, 2026-10-21).** A pick lasts
   the visit; a hand-off between tabs is read once and cleared. Column widths, the theme and
   section folds are not filters; the public funding page forgets its institution too.
 - **Every view has an address (asked in session, 2026-11-04).** A view inside a tab opens from
