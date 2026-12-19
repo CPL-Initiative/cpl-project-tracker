@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""kb/_misfile_remint_dryrun.py on fixtures (S842, 2026-12-19). Each check goes red if its guard is removed: a person's
+row is held and never moved, a target with no four-letter code or with split codes is held, a weak flag never enters
+the plan, a kept number that is taken gap-fills under the new code, and every planned id is unique and free."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kb"))
+import _misfile_remint_dryrun as mr  # noqa: E402
+
+fails = []
+
+
+def check(ok, msg):
+    print(("ok   " if ok else "FAIL ") + msg)
+    if not ok:
+        fails.append(msg)
+
+
+SEED = {"Dance": {"canonical_subj4": "DANC", "top_modal_4digit": "1008", "top_category_2digit": "10"},
+        "Dental Technology": {"canonical_subj4": "DENT"},
+        "Kinesiology": {"canonical_subj4": "KINE", "umbrella_codes": ["KINE", "KINX"]},
+        "Upholstering": {"canonical_subj4": None}}
+COURSES = {"DENT M1009": {"discipline": "Dental Technology", "top_code": "1008.00"},
+           "DENT M1027": {"discipline": "Dental Technology", "top_code": "1008.00"},
+           "DENT M1030": {"discipline": "Dental Technology", "top_code": "1240.00"},
+           "DENT M1031": {"discipline": "Dental Technology"},
+           "DENT M1032": {"discipline": "Dental Technology"},
+           "DANC M1027": {"discipline": "Dance"}}
+
+
+def flag(mid, to, conf=95):
+    return {"mid": mid, "title": mid, "belongs_in": to, "confidence": conf, "why": "w"}
+
+
+FLAGS = [flag("DENT M1009", "Dance"), flag("DENT M1027", "Dance"), flag("DENT M1030", "Dance", 60),
+         flag("DENT M1031", "Kinesiology"), flag("DENT M1032", "Upholstering"), flag("DENT M1099", "Dance")]
+CUR = {"DENT M1009": {"reviewed_by": "map@rccd.edu", "discipline": "Dental Technology"}}
+
+p = mr.compute_plan(COURSES, {}, CUR, SEED, FLAGS, {})
+m = p["moves"]
+check(m["DENT M1009"]["status"] == "held_person" and "DENT M1009" not in p["alias"], "a person's row is held")
+check("DENT M1030" not in m, "a flag under 85 never enters the plan")
+check(m["DENT M1031"]["status"] == "held_no_code", "an umbrella target with split codes is held")
+check(m["DENT M1032"]["status"] == "held_no_code", "a target with no four-letter code is held")
+check(m["DENT M1099"]["status"] == "held_gone", "an id no longer live is held")
+check(p["alias"].get("DENT M1027", "").startswith("DANC M1") and p["alias"]["DENT M1027"] != "DANC M1027",
+      "a taken kept number gap-fills under the new code")
+check(m["DENT M1027"]["top_fit"] == "same TOP code", "the TOP corroborator reads the target's modal TOP")
+check(all(v["pass"] for v in p["validation"].values()), "the checks pass on the fixture")
+
+p2 = mr.compute_plan(COURSES, {}, {}, SEED, [flag("DENT M1009", "Dance")], {})
+check(p2["alias"] == {"DENT M1009": "DANC M1009"}, "a free kept number is kept")
+
+import json  # noqa: E402
+import tempfile  # noqa: E402
+import _pile_mint_dryrun as pm  # noqa: E402
+with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+    json.dump({"flags": [flag("DENT M1009", "Dance", 85), flag("DENT M1030", "Dance", 84)]}, f)
+check(pm.misfiled_mids(f.name) == {"DENT M1009"}, "the mint leaves out the strong flags only, from 85")
+check("hlist" in open(pm.__file__).read() and "misfiled_left_out.add(mid)" in open(pm.__file__).read(),
+      "the mint's holder list skips a misfiled M-ID")
+os.unlink(f.name)
+if fails:
+    sys.exit(1)
