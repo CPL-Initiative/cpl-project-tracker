@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_840_handoff.md
+---
+
 # Session 837 handoff (from SkyKestrel, S836) — EMERGENCY CHECKPOINT
 
 Context ran out. This was an EMERGENCY checkpoint. Not refreshed: INDEX rebuild, To-Do feed, pipeline tab,

@@ -756,3 +756,17 @@ hold a ruling.
 `note` reason column) and `kb_curation` are the only decision/curation tables in
 the database. Each other center needs one before its first sheet, routed through
 Governance under Rule 10(a3).
+
+## S839 SkyShearwater (2026-12-18): the build reads the decisions live, and Sam's final rules
+
+- **Read the decisions where the curator writes them.** Sam cleared the queue live in `cr_reference_decisions` (1,931
+  confirmed, 1 split); a build reading a committed snapshot would have shown none of it. `kb/_build_cr_reference.py`
+  now reads the table each daily run and stops, writing nothing, when the read fails or is empty (#5097).
+- **The rules** (`r-common-cr-reference-final-rules-sam-2026-12-18`): hours move to the end as units; a C-ID sits in
+  parentheses before the units; a literal `NULL` C-ID is none; the same learning under several departments is one CR
+  with a primary and secondary subjects; the humanities or social sciences split becomes AP European, AP US, AP World
+  History and IB History HL (3 units each, HIST); a local code confirmed 100% to one subject decides the subject.
+- **Verified on `main`, not on the branch:** after daily run 50411792170, 2,241 groups, 0 names leading with hours, 0
+  *ID —* names, 71 with secondary subjects, 24 subject checks.
+- **Open:** 28 decided groups point at an M-ID whose prefix matches neither subject, which is a re-mint lead, not a CR
+  error; `kb/status/cr_decisions_live.json` is not written yet.

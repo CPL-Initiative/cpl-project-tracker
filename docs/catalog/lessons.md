@@ -15,7 +15,7 @@ related:
 
 Workstream scratchpads. A dated section is appended at every checkpoint.
 
-97 document(s).
+98 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -108,6 +108,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [The Commons — lessons](../commons_lessons.md) | `commons_lessons.md` | 2026-10-18 | 2026-12-16 |
 | [The Commons — lessons archive (S433 and S437 onward)](../commons_lessons_archive.md) | `commons_lessons_archive.md` | 2026-11-14 | 2026-11-14 |
 | [The communications register and the writer module — lessons](../communications_lessons.md) | `communications_lessons.md` | 2026-10-24 |  |
+| [The content re-mint — lessons and state](../content_remint_lessons.md) | `content_remint_lessons.md` | 2026-12-19 |  |
 | [The Library and its filer — archived lessons (2026-10-06 to 2026-10-23)](../library_lessons_archive.md) | `library_lessons_archive.md` | 2026-11-03 |  |
 | [The Library and its filer — lessons](../library_lessons.md) | `library_lessons.md` | 2026-10-06 |  |
 | [Title 5 §55050 — conforming the regulation to Ed. Code Article 9 (lessons)](../t5_55050_lessons.md) | `t5_55050_lessons.md` | 2026-08-26 | 2026-08-26 |

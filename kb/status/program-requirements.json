@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-18T16:09:33Z",
-  "session": 838,
-  "moniker": "SkyPetrel",
+  "written_at": "2026-12-19T00:27:36Z",
+  "session": 839,
+  "moniker": "SkyShearwater",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_839_handoff.md",
+  "handoff": "docs/session_840_handoff.md",
   "next_step": {
     "title": "Read Merced's course outlines",
     "text": "From Dec 19, run Merced's full guest read, then Glendale's and Coalinga's, one a night; run Napa Valley's index of its outline files and then a trial of its PDF reader; count Victor Valley's leftover courses."
@@ -1703,6 +1703,16 @@
       "set_aside": 479,
       "duplicate_in_coci": 18,
       "tail": 1124
+    },
+    {
+      "day": "2026-12-19",
+      "active": 20282,
+      "complete": 15829,
+      "colleges": 118,
+      "gaps_noted": 2850,
+      "set_aside": 479,
+      "duplicate_in_coci": 18,
+      "tail": 1124
     }
   ],
   "next_run": {
@@ -1711,7 +1721,7 @@
     "at": "2026-12-19T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-18",
+    "day": "2026-12-19",
     "gaps": 2890,
     "parts": {
       "links": {

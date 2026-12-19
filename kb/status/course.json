@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 822,
-  "moniker": "SkyDunlin",
+  "session": 839,
+  "moniker": "SkyShearwater",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_823_handoff.md",
+  "handoff": "docs/session_840_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-16T21:49:09Z",
+  "written_at": "2026-12-19T00:27:36Z",
   "project": "course",
   "next_step": {
-    "title": "Read the scores after the discipline rulings",
-    "text": "The four flagged batch-1 cards are ruled, and ten more Philosophy cards about religion list Religious Studies as a second subject. Next, the daily audit re-scores those cards and the count of disciplines to confirm, and one held card waits on a guarded update."
+    "title": "Place the new split courses on SkyView",
+    "text": "The Batch-1 content re-mint is applied. Next, give the new split course ids (DENT M1143, CNST M1188 and CNST M1189) their layout points on SkyView, and reorder the daily build so the subject recommendations are built after the cards are rewritten."
   },
   "changes": [
+    {
+      "at": "2026-12-18T18:30:00Z",
+      "text": "Session 839 applied the Batch-1 content re-mint: 23 course ids re-keyed, 7 held cards split plus ELEC M1047, 80 cross-lists, three Electricity cards moved to Welding and none retired; 109 guarded curation rows written and read back live (pull requests 4893, 5091 and 5093). Electricity, Electronics and their technology discipline stay separate and cross-list, by the Dec 18 ruling."
+    },
     {
       "at": "2026-12-16T21:52:00Z",
       "text": "Session 822 filed the rulings on four batch-1 cards: Philosophy M1056 and Administration of Justice M1213 keep their discipline, M1378 moves to Office Technologies and M1129 to Aviation, and ten more Philosophy cards about religion also list Religious Studies (41 curation rows, pull request 4945)."

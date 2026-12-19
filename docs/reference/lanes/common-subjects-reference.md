@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -35,22 +35,24 @@ umbrella has several
 
 ## Status
 
-**APPLIED (#5072, #5076, #5077; S836n and S838, Dec 18): the three statewide subject filings Sam ruled.** Local subject KIN under common subject KINE Kinesiology and local subject ART under common subject ARTS Art (Sam, 2026-12-16, 7:19 AM PT, relayed by COBIx on #4923), and local subject CHICANO under common subject ETHN Ethnic Studies (Sam, 2026-12-15, 4:46 PM PT, [`sam_rulings`](../sam_rulings.md)). #5072 wrote the migration (three INSERTs `_SUBJ_DISC::<CODE>`, `subject_discipline_confirm`, `ON CONFLICT DO NOTHING`, cohort `subjects-s836n@bot`, a rollback and a receipt); #5076 moved `kb/migrations/.apply` to it; supabase-migrate run 50304266348 applied it; #5077 recorded the apply on the receipt with the live read (3 rows under the cohort). Undo: the receipt's rollback (delete by the cohort). The held cards under the three codes (29, 63 and 2 of the 94 on #4893's plan, `kb/_disciplines_to_confirm.py`) leave the hold once `main` rebuilds `kb/status/subject_decisions.json`. **NEXT:** read the rebuilt subject decisions and the Priority List once `main` has run, and confirm `kb/reference/subject_filings_owed.json`'s three rows read settled. State: [`commons`](commons.md).
+**APPLIED (S839, Dec 18): the Batch-1 content re-mint** (#4893 the plan, #5091 the `kb_curation` apply, #5093 the
+follow-up). COBIx cleared the discipline gate (`d-batch-1-remint-discipline-gate-cleared-2026-12-18`). 20 re-keys and
+5 discipline-only moves (BUSI M1019 to ACCT M1110, ITIS M1417 to BUSI M1523), the 7 held cards split plus ELEC M1047,
+80 cross-lists, ELEC M1045, M9011 and M9046 to Welding, no retirements (ITIS M1578 and MACH M1063 kept). **RULED (Sam,
+2026-12-18):** ELEC, ELET and ELCT stay separate MQ disciplines and cross-list
+(`r-electricity-electronics-cross-list-sam-2026-12-18`). Re-key run 50388866495 (23 ids); supabase-migrate run
+50391427200 (109 guarded rows, receipt `kb/receipts/migration_s839_content_remint_b1_50391427200.json`); live read on
+#5091: cross_lists 80, CNST M1189 pointers 7, BUSI M1019 rows 0, ACCT M1110 rows 3; Honors pairs 381. #5093 resolves
+the twin-courses test through `kb/alias_chain.py`. The record: [`mid_lifecycle`](../mid_lifecycle.md), *the content
+re-mint, batch 1*. **Pitfall** (`p-daily-build-subject-recs-lag-after-remint-s839`): `scripts/daily_build.sh` builds
+`local_subject_recommendations.json` before `_statewide_subject_codes.py` rewrites the cards, so it lags a day after
+any re-mint; that turned `main` red until #5095 rebuilt it (MUSI M1046 now 87 through the cross-list). **NEXT:** SkyView
+layout points for the new split ids (DENT M1143, CNST M1188, CNST M1189); reorder the two steps in `daily_build.sh`.
+The three statewide filings (KIN, ART, CHICANO; #5072, #5076, #5077) are verbatim in
+[`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*;
+**NEXT** there: confirm `kb/reference/subject_filings_owed.json`'s three rows read settled.
 
-**LIVE (#3726, S717; merged 2026-11-23): a Common SUBJ for every MQ discipline.** The reference was seeded from the
-M-IDs' disciplines, so 95 of the handbook's disciplines had no code and the statewide calls could pick only an
-existing one (`f-csr-seeded-from-mids-left-95-mq-disciplines-uncoded-s717`;
-[`methodology-a-reference-seeded-from-its-consumers-cannot-see-what-they-never-reached`](../../kb-notes/methodology-a-reference-seeded-from-its-consumers-cannot-see-what-they-never-reached.md)).
-`kb/_csr_propose_codes.py` proposes one for each and `kb/_csr_assign_codes.py --apply` wrote all 95 into
-`kb/discipline_canonical_subj4.json` (source `assigned`, reviewer `csr-s717@bot`, confidence, level, basis; receipt
-`kb/receipts/csr_assigned_codes_s717.json`, undone by `git revert`): 2 from C-ID (ACCT, HOSP), 18 from codes colleges
-use (LING at 24 colleges, AERO, FINA from FINANCE, ADST from C-ID's ADS), 75 minted and read for connotation (CRMT,
-DSCS, MDVT, SANI, RSPC). FLTA (Foreign Languages: Filipino) and ESTI (Esthetics' M-IDs) were taken: Flight Attendant
-Training is FLTR (Sam's pick, formerly FATR), Estimating ESTG (**DECIDED** `d-estimating-keeps-estg-s718`: ESTI is
-the local Esthetics code at 4 cosmetology and barbering colleges; #3730 made the proposer, the note and the receipt's
-`_corrected` line agree with the reference). Of the 251 disciplines, 156 read a person's pick and 95
-an assigned code (8 Confident, 84 Likely, 3 Leaning: ECOL, HOSP, UASY); no M-ID sits under an assigned code yet.
-`statewide_subject_codes.json` and `local_subject_recommendations.json` were rebuilt, since both read the code list.
+**LIVE (#3726, S717): a Common SUBJ for every MQ discipline** (95 assigned codes in `kb/discipline_canonical_subj4.json`, receipt `kb/receipts/csr_assigned_codes_s717.json`): verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*.
 
 **LIVE: the 20th edition and the MQ view's data (#3726; the MQ view `#commons/subjects/mq`, #3745):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S771 checkpoint)*.
 
