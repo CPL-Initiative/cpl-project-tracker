@@ -155,6 +155,19 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(glossary) Common SUBJ has a hover definition", !!d.querySelector(".ccl-term[data-tip]"));
   check("(sidebar) procedures stay at the bottom of the details", /Procedures that rely on this/.test(d.querySelector(".ccl-side").textContent));
   check("(curate) the Curate button sits with the status words", /Curate \(/.test(d.querySelector(".ccl-curate").textContent));
+  const heads = () => Array.from(d.querySelectorAll(".ccl-table thead th")).map(txt).join("|");
+  const colBtn = (re) => Array.from(d.querySelectorAll(".ccl-cols button")).find((b) => re.test(txt(b)));
+  check("(columns) Subjects opens with Proposed title hidden (Sam, 2026-12-19)", !/Proposed title/.test(heads()) && /Status/.test(heads()));
+  check("(columns) the body rows match the header", d.querySelector(".ccl-table tbody tr").children.length === d.querySelectorAll(".ccl-table thead th").length);
+  colBtn(/^Show Proposed title$/).click();
+  check("(columns) Show Proposed title brings the column back", /Proposed title/.test(heads()));
+  colBtn(/^Hide Status$/).click();
+  check("(columns) Status can be hidden too, and the rows follow", !/Status/.test(heads()) && d.querySelector(".ccl-table tbody tr").children.length === d.querySelectorAll(".ccl-table thead th").length);
+  colBtn(/^Show Status$/).click();
+  colBtn(/^Hide Proposed title$/).click();
+  const itemGrip = d.querySelector('.ccl-grip[aria-label="Resize the item column"]');
+  for (let i = 0; i < 40; i++) itemGrip.dispatchEvent(new d.defaultView.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  check("(columns) a column resizes down to a sliver, not a 150px floor", /width:\s*24px/.test(d.querySelector(".ccl-table col").getAttribute("style")));
   d.querySelector(".ccl-curate").click();
   check("(curate) the panel names the list, not cards", /Curate · Subjects/.test(d.querySelector(".ccl-side").textContent) && !/\bcards\b/i.test(d.querySelector(".ccl-side-h").textContent));
 
