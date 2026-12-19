@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_50453950194.json
 slugs=napa_valley
-trial=12
-run=2026-12-19T07:00Z S841 Napa Valley College PDF reader trial, second (host now in PDF_HOSTS; first trial 50454430312 read the PDFs as HTML): 12 committee outline PDFs from index 50453950194 (483 of 494 wanted courses with an outline), to see whether the reader parses SLOs and objectives from these PDFs before any full read
+parts=1
+run=2026-12-19T07:20Z S841 Napa Valley College full read: the 483 courses with a committee outline PDF in index 50453950194, after trial 50455553413 reparsed with napa_pdf_parse (12 of 12 read, 28 SLOs, every count matching the filed page text by eye; tests/napa_pdf_outline_test.py)

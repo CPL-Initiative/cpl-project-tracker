@@ -14,17 +14,17 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "00de06c58815ad653e39c5f66dec2486",
+ "parser_fingerprint": "765117c9c67c9c2733d40176f1ff5cbc",
  "not_read": [],
  "at": "2026-12-19T06:43:41Z",
  "complete": true,
  "summary": {
   "read": 12,
   "shapes": {
-   "none": 12
+   "list": 12
   },
   "status_not_200": 0,
-  "outcomes": 0
+  "outcomes": 28
  },
  "rows": [
   {
@@ -47,17 +47,36 @@
    "pdf_bytes": 40910,
    "pdf_pages": 2,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Record accounting transactions and prepare ﬁnancial reports in accordance with generally accepted accounting principles.",
+    "Demonstrate knowledge of the adjustment process and the accounting cycle."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "e13e8997b14df3308ae1603d1b6ffff9",
+   "objectives": [
+    "Analyze business transactions and record in debit/credit format their effect on appropriate accounts.",
+    "Post from journals to the general ledger and prepare a trial balance.",
+    "Prepare adjusting entries to the trial balance based on the application of revenue and matching principles.",
+    "Prepare the income statement and balance sheet from the adjusted trial balance on an accounting worksheet.",
+    "Close the appropriate accounts to complete the accounting cycle at the end of a period.",
+    "Prepare basic ﬁnancial ratios and trends.",
+    "Perform and basic ﬁnancial statement analysis.",
+    "Recognize the inherent limitations of ﬁnancial statements.",
+    "Understand the ethical issues related to the recording and reporting of ﬁnancial transactions.",
+    "Recognize and evaluate the relevant aspects of recording ﬁnancial transactions that involve international entities."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "ab104a716a93295e49a1efbc7a1d1fea",
+   "code_printed": "ACCT 120",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "ARTS 100",
@@ -79,17 +98,30 @@
    "pdf_bytes": 323670,
    "pdf_pages": 6,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Assess and describe the development of the materials, history, theories, and cultural functions of the studio arts.",
+    "Critically analyze individual works of art and design."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "b88c04ba06ac88e342c52ddf0e56cac5",
+   "objectives": [
+    "Identify key deﬁnitions and concepts relative to the studio arts.",
+    "Demonstrate through written and oral analysis a working knowledge of: The history, terminology, formal properties and application of artists' materials and techniques for 2D, 3D, and 4D media. Cultural roles of artists. The functions of art in historical and contemporary societies. Vocabulary speciﬁc to the studio arts. Formal properties of 2-D, 3-D and 4-D visual art including: line, shape, mass, space and perspective, value or tone, color, texture, composition, time and motion.",
+    "Identify and critique individual works of art and design from various cultures and eras, including an emphasis on historically marginalized and/or oppressed groups.",
+    "Analyze and evaluate the relationship between art, society, and power structures with an emphasis on historical and contemporary struggles for social justice in the United States."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "8bfd54dcda04d3c4b7ae6480f7a11142",
+   "code_printed": "ARTS 100",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "CFS 121",
@@ -111,17 +143,35 @@
    "pdf_bytes": 328313,
    "pdf_pages": 6,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Describe strategies used to promote the health, safety, and nutrition of children and adults in care and education settings.",
+    "Evaluate environments for both positive and negative impacts on children’s and adults’ health and safety.",
+    "Identify regulations, standards, policies, and procedures related to health, safety, and nutrition in care and education settings."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "e4d4067848d7013b53c097b770c14f9f",
+   "objectives": [
+    "Deﬁne the broad concepts and practices of health, safety, and nutrition.",
+    "Identify laws and regulations related to health, safety, and nutrition.",
+    "Identify health and safety risks and prevention strategies in care and education settings.",
+    "Describe a caregiver’s role and responsibility in modeling good health, safety, and nutrition habits.",
+    "Describe culturally responsive strategies for partnering with families and the community in support of a healthy and safe environment for children.",
+    "Explore community resources available to support children and families.",
+    "Apply the recommendations for children’s nutrition to the development of healthy and economical meals and snacks based on the age and individual needs of children.",
+    "Plan developmentally appropriate, culturally responsive learning experiences and environments that support the topics of health, safety, and nutrition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "a4cd99df7dc6daf2164fd2a519b68316",
+   "code_printed": "CFS 121",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "DANS 128A",
@@ -143,17 +193,29 @@
    "pdf_bytes": 236083,
    "pdf_pages": 5,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Demonstrate beginning Latin dance techniques.",
+    "Understand beginning Latin dance terminology."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "8a5f85af5835f80d3ccbf887d7b1a114",
+   "objectives": [
+    "Discuss the basic social etiquette of partner dancing.",
+    "Perform basic Latin partner dance steps from various dances including but not limited to: Salsa, Cha Cha, Merenge and Rumba.",
+    "Recognize various rhythmic qualities of Salsa, Mambo, Cha Cha and Rumba."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "b015293309d4afaf1a241d14e584d2c6",
+   "code_printed": "DANS 128A",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "EDUC 100",
@@ -175,17 +237,38 @@
    "pdf_bytes": 68741,
    "pdf_pages": 5,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Identify and explain the critical issues that impact the educational system.",
+    "Describe the expectations of a new teacher."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "487420f3e40cebd6ea5d1f3f0a0d460f",
+   "objectives": [
+    "Identify personal meanings related to teaching, reflecting upon why they want to become a teacher, examining personal characteristics, assumptions and beliefs, subject matter knowledge, experiences and goals which could affect their development as a teacher.",
+    "Articulate basic purposes of schooling and trace the history of their development.",
+    "Describe the multiple roles and functions of teachers and other school personnel in meeting the diverse needs of students.",
+    "Demonstrate knowledge of professional standards, ethics, and professionalism in classroom and school visits.",
+    "Demonstrate an understanding of educational issues in a global context.",
+    "Demonstrate knowledge of the impact of cultural contexts on learning.",
+    "Analyze ecological challenges outside the classroom that impact student learning and identify school and community resources that address these challenges.",
+    "Demonstrate skill in implementing established protocols for visiting schools and classrooms.",
+    "Demonstrate skill in implementing observation protocols.",
+    "Relate course content to real classrooms through satisfactory completion of a minimum of 45 hours of approved ﬁeldwork including structured assignments, observations, and reflections that demonstrate the observer's ability to recognize and describe examples of teaching events that implement some elements of the CSTP and TPEs.",
+    "Observe the use of state adopted academic content and performance standards; Compare and contrast classroom environments.",
+    "Recognize and describe individual differences among students and identify strategies and accommodations used to address these differences."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "0775ab0b5aef515bb9776dbff3f65cd7",
+   "code_printed": "EDUC 100",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "ETHS 100",
@@ -207,17 +290,35 @@
    "pdf_bytes": 523652,
    "pdf_pages": 7,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Critically assess the signiﬁcant influence of Native American, African American, Chicanx/Latinx American, and Asian Paciﬁc Islander American communities on the development of the United States from the 1500's to the 1800s.",
+    "Analyze core concepts of Ethnic Studies including but not limited to: race, ethnicity, racialization, oppression, equity, white supremacy, eurocentrism, decolonization, liberation, intersectionality, self-determination, and agency.",
+    "Interpret how resistance, social justice, and civil rights as experienced by Native American, African American, Chicanx/Latinx American, and Asian Paciﬁc Islander American communities are connected to current issues and experiences.",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American, African American, Chicanx/Latinx American, and Asian Paciﬁc Islander American communities."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "d216579b9f2911ef7a4bc9f3f335537a",
+   "objectives": [
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, indigeneity, sovereignty, imperialism, settler colonialism, and anti-racism as understood within Native American Studies, African American Studies, Asian Paciﬁc Islander American Studies, and Chicanx/Latinx American Studies.",
+    "Apply theory and knowledge produced by Native American, African American, Asian Paciﬁc Islander American, and Chicanx/Latinx American communities to describe the critical events, histories, cultures, intellectual traditions, contributions (i.e. artistic, philosophical, religious, literary, social, and scientiﬁc contributions), lived-experiences, and social struggles of those groups with a particular emphasis on agency and group-afﬁrmation.",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American, African American, Chicanx/Latinx American, and Asian Paciﬁc Islander American communities.",
+    "Critically review how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced and enacted by Native American, African American, Chicanx/Latinx American, and Asian Paciﬁc Islander American communitie are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, and settler-colonialism.",
+    "Identify and demonstrate methods of engagement with anti-racist issues, anti-colonial issues, and the practices and movements in Native American, African American, Chicanx/Latinx American, and Asian Paciﬁc Islander American communities; and engage in transformative opportunities for growth of community, collectivity, and connection to build an equitable society within and beyond the classroom.",
+    "Examine and demonstrate an understanding of the signiﬁcance of Native American, African American, Asian Paciﬁc Islander American, and Chicanx/Latinx American racial and ethnic identity in artistic expression (i.e. visual, performing, and literary), having an emphasis on resistance, acts of solidarity, and liberation and evaluating their impact in the United States.",
+    "Demonstrate an understanding of precolonial belief systems, values, practices, languages, philosophies, and epistemologies of various the ethnic groups above and evaluate their impact on the experiences of these communities and their cultural production."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "e1094e17b54f9a6a5dbf0c4507d96866",
+   "code_printed": "ETHS 100",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "HCTM 100",
@@ -239,17 +340,33 @@
    "pdf_bytes": 81664,
    "pdf_pages": 5,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Demonstrate understanding in the importance of personal hygiene, when working in a food-service establishment.",
+    "Recognize and identify high risk populations that are more susceptible to foodborne illnesses.",
+    "Demonstrate the ability to describe the temperature danger zone and how this effects foodborne illness."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "93a60a8984e44e45869dd1261234cc24",
+   "objectives": [
+    "Identify food or carrier sources of major foodborne illnesses, bacteria, viruses, fungi and parasites and list four symptoms of each.",
+    "Deﬁne the reasons an establishment must have a Hazard Analysis Critical Control Points (HACCP) plan.",
+    "Explain the role of the health department sanitarian and evaluate a sanitation report.",
+    "Explain the roles of the food service worker and manager in the prevention of foodborne illnesses.",
+    "Identify basic safety and accident prevention techniques.",
+    "Explain responsible alcohol service."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "20b20d4a90c42dddc6a5548fea16a95d",
+   "code_printed": "HCTM 100",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "HUMA 125",
@@ -271,17 +388,32 @@
    "pdf_bytes": 328305,
    "pdf_pages": 7,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Critically assess the influence of the intersection of cultures, ethnicities, and races on the moral and aesthetic development of Latin America.",
+    "Develop a recognition of the achievements of Latin American cultures and an ability to relate contemporary events to their origins and processes."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "5297bd2af35ea61f2d93520ef8f3ddf9",
+   "objectives": [
+    "Demonstrate cultural competency through the study of diverse cultures and ethnicities of Latin America.",
+    "Identify and evaluate the historical and contemporary influences that countries within Europe, Africa, the Americas, and Asia have had or continue to have on the cultural development of Latin America.",
+    "Demonstrate a greater understanding of Pre-Columbian, indigenous contributions and achievements through art, philosophy, religion, literature, and other cultural expressions.",
+    "Attain geographical and historical literacy throughout Latin America. a. Identify the locations and the basic chronological framework of the cultures studied.",
+    "Assess the influence that the diversity and the intersection of culture, ethnicity, race, social class, sexual orientation, and gender have had on the historical development of Latin America through recognizing the artistic, literary, religious, philosophical, and social achievements of Latin American cultures.",
+    "Assess the relationship of Latin American and Caribbean communities in the United States with their countries/ regions of origin."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "dec20315217e7a9bf659c5b8f38d2da9",
+   "code_printed": "HUMA 125",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "LGBTNC 30",
@@ -303,17 +435,32 @@
    "pdf_bytes": 59720,
    "pdf_pages": 4,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Understand identities related to sexual orientation and gender identity.",
+    "Identify best practices for supporting and serving individuals and families in the LGBT community."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "284311a96201087af9e124829700b780",
+   "objectives": [
+    "Identify terms of identity used by members of the LGBT community.",
+    "Discuss challenges commonly encountered by various age groups within the LGBT community.",
+    "Understand historical events that shape attitudes, stereotypes, and beliefs about individuals and families in the LGBT community.",
+    "Identify strategies and \"best practices\" for supporting and serving individuals and families in the LGBT community.",
+    "Understanding LBGT identities in the workplace and best practices for supporting the LBGT community in the workplace.",
+    "Identify local, state, and federal laws related to employment protection for LGBT people."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "dd9683d1ed3ad36fe56d9c5c5e442a42",
+   "code_printed": "LGBTNC 30",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "PHIL 120",
@@ -335,17 +482,35 @@
    "pdf_bytes": 69182,
    "pdf_pages": 5,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Examine and evaluate the major philosophical systems of the Western world from the Presocratic to St. Thomas Aquinas.",
+    "Critically analyze philosophical systems applying analytic a priori propositions and synthetic a posteriori propositions to the logical analysis."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "446fb25d80a30f98e86d3c31a6ea4742",
+   "objectives": [
+    "Deﬁne, identify and give examples of deductive and inductive reasoning; syllogisms; the major logical fallacies; metaphor; logical relatedness; cognitive and emotive meanings; extended arguments; authoritative, substantive and motivational warrants; classiﬁcation and analogy; ambiguity and equivocation; analytic a priori and synthetic a posteriori propositions.",
+    "Demonstrate an understanding of the development of critical, logical and philosophical thought.",
+    "Read and interpret original philosophical texts.",
+    "Articulate how judgments are advanced based on critical and logical exposition and how they are subjected to critical argument.",
+    "Develop his/her own judgments on the basis of a critical-thinking approach to the issues of metaphysics, ethics, philosophy of religion, social philosophy, epistemology and morality.",
+    "Find materials from which to construct guidelines for his/her own life as a communicative individual and as a member of society.",
+    "List and identify the major philosophers and briefly state their respective positions.",
+    "List, deﬁne and identify the various disciplines in philosophy (metaphysics, aesthetics, philosophy of religion, linguistics, ethics, epistemology, social philosophy, political philosophy, ontology and deontology).",
+    "Create, identify and critique logical exposition using critical thinking skills presented in class."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "80035587591f3e3d9c67776ab276b8d7",
+   "code_printed": "PHIL 120",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "PSYC 123",
@@ -367,17 +532,33 @@
    "pdf_bytes": 288368,
    "pdf_pages": 6,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Analyze human behavior through the theoretical perspectives of social cognition, social interaction, and social influence.",
+    "Demonstrate an understanding of terminology, concepts, and research in social psychology."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "36adf4f75556ce08be82b0e199d372ae",
+   "objectives": [
+    "Analyze elements of a scientiﬁc approach to understanding human behavior in a psycho-social context.",
+    "Identify biological and cultural influences on social behavior.",
+    "Discriminate between individual differences and sociocultural influences.",
+    "Explain the major scientiﬁc studies which form the basis for current theories of social psychology.",
+    "Describe the ways in which principles gleaned from social psychological research apply to real world problems and issues.",
+    "Apply models of intervention into social behavior designed to address social problems (e.g., those based on gender, ethnic, racial, or cultural differences and those based on disability).",
+    "Compare basic concepts and theories across the areas of social psychology."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "3704ef998b6659e3b8a4cd7e0ada6460",
+   "code_printed": "PSYC 123",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   },
   {
    "code": "TECH 107",
@@ -399,17 +580,34 @@
    "pdf_bytes": 102703,
    "pdf_pages": 6,
    "extractor": "pypdf",
-   "shape": "none",
-   "heading": null,
-   "lead": null,
-   "outcomes": [],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Solve advanced technical problems involving geometry, trigonometry, and graphing relevant to trade and industrial work.",
+    "Apply formulas for solids, stress analysis, and unit factoring to calculate dimensions, surface areas, and volumes in technical contexts."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null
+   "fingerprint": "f64c1ab98c89b093f5e1cede4d802565",
+   "objectives": [
+    "Identify and differentiate mathematical symbols.",
+    "Solve problems using geometric formula.",
+    "Solve problems using trigonometric formula.",
+    "Use graphs in the course of their technical/trade work.",
+    "Apply advanced unit factoring to drill press/lathe/machining work.",
+    "Perform and/or use arithmetic processes, algebra and/or geometry to ﬁnd solutions for technical and trade problems."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "62d1e8a68424e2e722c500b9aa24180b",
+   "code_printed": "TECH 107",
+   "confidence": 85,
+   "flags": [
+    "source_napa_valley_outline_pdf"
+   ]
   }
- ]
+ ],
+ "reparsed_at": "2026-12-19T06:53:01Z",
+ "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }
