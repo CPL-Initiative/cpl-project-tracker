@@ -25,6 +25,15 @@ HELD, never moved, and listed:
   held_honors   an Honors id, which moves with its base
   held_gone     the id is no longer live (a later re-mint moved it; resolve and re-sweep)
   held_same     the sweep's target is the discipline the row already carries
+  held_mixed    the member check (S843) read the members course by course and found two or more disciplines: a
+                whole move would misfile some of them, so the M-ID waits for a split
+  held_wrong_target  the member check found the members fit neither the current subject nor the sweep's target
+  held_unchecked     a strong flag with no member-check verdict (a new flag waits for its read)
+
+THE MEMBER CHECK (Sam, S843, 2026-12-19: "Build with the check"). The sweep judged each M-ID by its title and
+description. kb/remint_dryrun/s843_member_check.json records a read of every member course (code, title, TOP) of every
+planned move; only a move whose verdict is `agree` stays planned. A held move keeps its id, so its slot stays taken and
+the allocator never hands it to another move.
 
 The flag is a model reader's judgment. The course's own TOP code is shown beside each move as a corroborator only
 (Rule 7: TOP never decides); a move whose TOP disagrees with the target is marked so a reviewer looks twice.
@@ -48,13 +57,16 @@ from _flags import is_person  # noqa: E402
 from curation_pointers import POINTER_FIELDS  # noqa: E402
 
 ASK_DATE = "2026-12-19"
-ASK = "Sam, S842, typed in session: 'Build the fix and the renumbering plan' (the strong flags, 85 or higher)"
+ASK = ("Sam, S842, typed in session: 'Build the fix and the renumbering plan' (the strong flags, 85 or higher); "
+       "Sam, S843: 'Build with the check' (every member course read first)")
 MIN_CONFIDENCE = 85
 SWEEP = os.path.join(HERE, "remint_dryrun", "s842_misfile_sweep.json")
 SEED = os.path.join(HERE, "discipline_canonical_subj4.json")
 OUT_DIR = os.path.join(HERE, "remint_dryrun")
 PLAN = os.path.join(OUT_DIR, "s842_misfile_plan.json")
 REPORT = os.path.join(OUT_DIR, "s842_misfile_report.md")
+MEMBER_CHECK = os.path.join(OUT_DIR, "s843_member_check.json")
+CHECK_STATUS = {"mixed": "held_mixed", "wrong_target": "held_wrong_target"}
 
 
 def load(path):
@@ -102,8 +114,10 @@ def person_marks(curations):
     return on
 
 
-def compute_plan(courses, singletons, curations, seed, flags, reservations, vacated=frozenset(), drawn=frozenset()):
-    """Pure. -> the plan the report and the tests read."""
+def compute_plan(courses, singletons, curations, seed, flags, reservations, vacated=frozenset(), drawn=frozenset(),
+                 checks=None):
+    """Pure. -> the plan the report and the tests read. `checks` is the member check's {mid: {verdict}}; when given, a
+    planned move needs `agree` (None skips the check, the S842 plan's shape)."""
     rows = {**courses, **singletons}
     person_on = person_marks(curations)
     moves = {}
@@ -135,6 +149,11 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
                 m["status"] = "held_same"
             elif not entry.get("canonical_subj4") or entry.get("umbrella_codes"):
                 m["status"] = "held_no_code"
+            elif checks is not None:
+                verdict = (checks.get(cid) or {}).get("verdict")
+                m["member_check"] = (checks.get(cid) or {}).get("note")
+                if verdict != "agree":
+                    m["status"] = CHECK_STATUS.get(verdict, "held_unchecked")
         moves[cid] = m
     planned = {k: v for k, v in moves.items() if v["status"] == "planned"}
     real = set(rows) | {k for k in curations if rec.parse_id(k)[4]}
@@ -163,6 +182,8 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
             "pass": all(v["discipline_after"] in seed for v in moves.values()),
             "unknown": sorted({v["discipline_after"] for v in moves.values() if v["discipline_after"] not in seed})},
     }
+    validation["V5_member_check_agrees"] = {
+        "pass": checks is None or all((checks.get(k) or {}).get("verdict") == "agree" for k in planned)}
     return {"ask": ASK, "date": ASK_DATE, "min_confidence": MIN_CONFIDENCE, "moves": moves, "alias": alias,
             "validation": validation, "gapfilled": sum(1 for v in planned.values() if v["how"] == "gap-filled")}
 
@@ -172,11 +193,11 @@ def build():
     sweep = load(SWEEP)
     return compute_plan(docs["courses"]["courses"], docs["singletons"]["courses"], docs["curation"]["curations"],
                         load(SEED)["disciplines"], sweep["flags"], rec.load_id_reservations(),
-                        vacated=er.ever_minted_ids(), drawn=er.skyview_ids())
+                        vacated=er.ever_minted_ids(), drawn=er.skyview_ids(), checks=load(MEMBER_CHECK)["checks"])
 
 
 def plan_doc(plan):
-    return {"_status": "DRY RUN, not applied (S842). The strong misfile flags and where each M-ID would move.",
+    return {"_status": "DRY RUN, not applied (S842; member check S843). The strong misfile flags and where each M-ID would move.",
             "_generated_by": "kb/_misfile_remint_dryrun.py",
             **{k: plan[k] for k in ("ask", "date", "min_confidence", "validation", "alias", "moves")}}
 
@@ -210,6 +231,8 @@ def render_report(plan):
         out += ["", "## Held", "", "| M-ID | Title | Target | Why held |", "|---|---|---|---|"]
         for k, v in sorted(held.items()):
             why = "; ".join(v["person"]) if v["person"] else v["status"]
+            if v.get("member_check") and v["status"] != "planned":
+                why += ": " + v["member_check"]
             out.append(f"| {k} | {v['title']} | {v['discipline_after']} | {why} |")
     out += ["", "## At the apply", "",
             "The apply follows the playbook (`docs/coursecontrolnumber_remint.md`): a fresh live read of kb_curation, "
@@ -237,6 +260,10 @@ def main(argv=None):
             print(f"misfile re-mint dry run: STALE {stale} FAIL {bad} - rerun python3 kb/_misfile_remint_dryrun.py")
             return 1
         print(f"misfile re-mint dry run: current ({len(plan['alias'])} planned moves)")
+        return 0
+    applied = os.path.join(HERE, "misfile_remint_out", "2026-12-19", "apply", "alias_map.json")
+    if os.path.exists(applied) and load(applied).get("_applied_at"):
+        print("misfile re-mint dry run: the plan is APPLIED (kb/misfile_remint_out/2026-12-19/apply/); not rewritten")
         return 0
     os.makedirs(OUT_DIR, exist_ok=True)
     er.dump(PLAN, plan_doc(plan))

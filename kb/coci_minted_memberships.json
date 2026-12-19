@@ -9726,7 +9726,7 @@
         "top_code": "0946.10: Energy Systems Technology"
       }
     ],
-    "HVAC M1018": [
+    "THAR M1018": [
       {
         "college": "San Bernardino Valley College",
         "control_number": "CCC000636016",
@@ -9746,7 +9746,7 @@
         "top_code": "0949.10: Upholstery Repair - Automotive"
       }
     ],
-    "HVAC M1025": [
+    "AUTB M1041": [
       {
         "college": "San Bernardino Valley College",
         "control_number": "CCC000636018",
@@ -9766,7 +9766,7 @@
         "top_code": "0949.00: Automotive Collision Repair"
       }
     ],
-    "HVAC M1026": [
+    "AUTB M1042": [
       {
         "college": "San Bernardino Valley College",
         "control_number": "CCC000636019",
@@ -10062,7 +10062,7 @@
         "top_code": "0946.00: Environmental Control Technology"
       }
     ],
-    "HVAC M1027": [
+    "AUTB M1047": [
       {
         "college": "San Bernardino Valley College",
         "control_number": "CCC000524314",
@@ -10687,7 +10687,7 @@
         "top_code": "0949.00: Automotive Collision Repair"
       }
     ],
-    "AUTO M1296": [
+    "AUTB M1296": [
       {
         "college": "College of Marin",
         "control_number": "CCC000559892",
@@ -10914,7 +10914,7 @@
         "top_code": "0949.00: Automotive Collision Repair"
       }
     ],
-    "AUTO M9027": [
+    "AUTB M9027": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000409877",
@@ -11134,7 +11134,7 @@
         "top_code": "0948.00: Automotive Technology"
       }
     ],
-    "AUTO M9014": [
+    "AUTB M9014": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000383368",
@@ -11975,7 +11975,7 @@
         "top_code": "1303.10: Fashion Design"
       }
     ],
-    "DRAF M1044": [
+    "FASH M1138": [
       {
         "college": "College of Alameda",
         "control_number": "CCC000640202",
@@ -17387,7 +17387,7 @@
         "top_code": "0952.20: Electrical"
       }
     ],
-    "ELEC M9030": [
+    "ENGL M9052": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000418318",
@@ -17601,7 +17601,7 @@
         "top_code": "0952.00: Construction Crafts Technology"
       }
     ],
-    "ELEC M9004": [
+    "MBSK M9004": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649930",
@@ -17621,7 +17621,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9009": [
+    "ARTS M9040": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649935",
@@ -17690,7 +17690,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9002": [
+    "MBSK M9002": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649926",
@@ -17710,7 +17710,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9006": [
+    "MBSK M9006": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649931",
@@ -17926,7 +17926,7 @@
         "top_code": "4930.60: Elementary Education (Grades 1-8)"
       }
     ],
-    "ELEC M9015": [
+    "ESLN M9039": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000497815",
@@ -18064,7 +18064,7 @@
         "top_code": "0946.10: Energy Systems Technology"
       }
     ],
-    "ELEC M9045": [
+    "ESLN M9045": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000395988",
@@ -28873,7 +28873,7 @@
         "top_code": "0950.10: Aviation Airframe Mechanics"
       }
     ],
-    "AVIA M1024": [
+    "AUTO M1052": [
       {
         "college": "Cosumnes River College",
         "control_number": "CCC000341551",
@@ -28913,7 +28913,7 @@
         "top_code": "0950.00: Aeronautical and Aviation Technology"
       }
     ],
-    "AVIA M1025": [
+    "AUTO M1267": [
       {
         "college": "Cosumnes River College",
         "control_number": "CCC000269264",
@@ -37198,7 +37198,7 @@
         "top_code": "0949.00: Automotive Collision Repair"
       }
     ],
-    "AUTB M1041": [
+    "DIES M1049": [
       {
         "college": "College of Alameda",
         "control_number": "CCC000354181",
@@ -37227,7 +37227,7 @@
         "top_code": "0947.00: Diesel Technology"
       }
     ],
-    "AUTB M1042": [
+    "DIES M1050": [
       {
         "college": "College of Alameda",
         "control_number": "CCC000369183",
@@ -54036,7 +54036,7 @@
         "top_code": "0614.10: Multimedia"
       }
     ],
-    "ARTS M1318": [
+    "INTD M1318": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000043974",
@@ -54074,7 +54074,7 @@
         "top_code": "1302.00: Interior Design and Merchandising"
       }
     ],
-    "ARTS M1275": [
+    "INTD M1275": [
       {
         "college": "Ohlone College",
         "control_number": "CCC000185925",
@@ -61979,7 +61979,7 @@
         "top_code": "1002.00: Art"
       }
     ],
-    "ARTS M1319": [
+    "INTD M1319": [
       {
         "college": "Ohlone College",
         "control_number": "CCC000112196",
@@ -66612,7 +66612,7 @@
         "top_code": "1399.00: Other Family and Consumer Sciences"
       }
     ],
-    "EDUC M9013": [
+    "ARTS M9038": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000404100",
@@ -66632,7 +66632,7 @@
         "top_code": "0899.00: Other Education"
       }
     ],
-    "FCSH M9055": [
+    "ARTS M9055": [
       {
         "college": "Foothill College",
         "control_number": "CCC000629936",
@@ -66661,7 +66661,7 @@
         "top_code": "1399.00: Other Family and Consumer Sciences"
       }
     ],
-    "EDUC M9014": [
+    "ARTS M9039": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000423389",
@@ -66701,7 +66701,7 @@
         "top_code": "0899.00: Other Education"
       }
     ],
-    "EDUC M9003": [
+    "FASH M9030": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000426078",
@@ -77264,7 +77264,7 @@
         "top_code": "0924.00: Engineering Technology, General (requires Trigonometry)"
       }
     ],
-    "AUTO M1052": [
+    "HTEC M1109": [
       {
         "college": "Pasadena City College",
         "control_number": "CCC000636172",
@@ -89300,7 +89300,7 @@
         "top_code": "0948.00: Automotive Technology"
       }
     ],
-    "AUTO M9024": [
+    "AUTB M9024": [
       {
         "college": "San Diego College of Continuing Education",
         "control_number": "CCC000233603",
@@ -89320,7 +89320,7 @@
         "top_code": "0949.00: Automotive Collision Repair"
       }
     ],
-    "AUTO M9025": [
+    "AUTB M9025": [
       {
         "college": "San Diego College of Continuing Education",
         "control_number": "CCC000448983",
@@ -125495,7 +125495,7 @@
         "top_code": "1306.30: Culinary Arts"
       }
     ],
-    "RMGT M1006": [
+    "BSOT M1150": [
       {
         "college": "Antelope Valley College",
         "control_number": "CCC000333879",
@@ -161183,7 +161183,7 @@
         "top_code": "2105.00: Administration of Justice"
       }
     ],
-    "HUMA M1081": [
+    "BSOT M1103": [
       {
         "college": "Gavilan College",
         "control_number": "CCC000352290",
@@ -161677,7 +161677,7 @@
         "top_code": "0708.00: Computer Infrastructure and Support"
       }
     ],
-    "ITIS M1024": [
+    "ELET M1094": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000291041",
@@ -178082,7 +178082,7 @@
         "top_code": "4930.10: Career Guidance and Orientation"
       }
     ],
-    "BUSI M1105": [
+    "CTRP M1105": [
       {
         "college": "College of Marin",
         "control_number": "CCC000381543",
@@ -178298,7 +178298,7 @@
         "top_code": "1002.00: Art"
       }
     ],
-    "FCSH M9054": [
+    "ARTS M9054": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000415158",
@@ -178398,7 +178398,7 @@
         "top_code": "1399.00: Other Family and Consumer Sciences"
       }
     ],
-    "FCSH M9018": [
+    "ARTS M9041": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000421948",
@@ -178474,7 +178474,7 @@
         "top_code": "1002.00: Art"
       }
     ],
-    "FCSH M9056": [
+    "ARTS M9056": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000409390",
@@ -178494,7 +178494,7 @@
         "top_code": "1399.00: Other Family and Consumer Sciences"
       }
     ],
-    "FCSH M9074": [
+    "ARTS M9074": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000384565",
@@ -178612,7 +178612,7 @@
         "top_code": "1303.00: Fashion"
       }
     ],
-    "FCSH M9071": [
+    "ARTS M9071": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000390490",
@@ -178632,7 +178632,7 @@
         "top_code": "1399.00: Other Family and Consumer Sciences"
       }
     ],
-    "FCSH M9079": [
+    "ARTS M9079": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000397055",
@@ -183311,7 +183311,7 @@
         "top_code": "0701.00: Information Technology, General"
       }
     ],
-    "COMP M1045": [
+    "HLTH M1228": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000425844",
@@ -188892,7 +188892,7 @@
         "top_code": "1306.00: Nutrition, Foods and Culinary Arts"
       }
     ],
-    "FCSH M9036": [
+    "BREW M9036": [
       {
         "college": "Shasta College",
         "control_number": "CCC000456775",
@@ -189533,7 +189533,7 @@
         "top_code": "1240.10: Dental Assistant"
       }
     ],
-    "DENT M1009": [
+    "DANC M1514": [
       {
         "college": "Antelope Valley College",
         "control_number": "CCC000135513",
@@ -189986,7 +189986,7 @@
         "top_code": "1240.10: Dental Assistant"
       }
     ],
-    "DENT M1027": [
+    "DANC M1515": [
       {
         "college": "Antelope Valley College",
         "control_number": "CCC000648545",
@@ -216903,7 +216903,7 @@
         "top_code": "0799.00: Other Information Technology"
       }
     ],
-    "BUSI M9059": [
+    "TRNS M9059": [
       {
         "college": "San Diego College of Continuing Education",
         "control_number": "CCC000180241",
@@ -225624,7 +225624,7 @@
         "top_code": "2204.00: Economics"
       }
     ],
-    "ECOL M9001": [
+    "MUSI M9061": [
       {
         "college": "Cuesta College",
         "control_number": "CCC000444869",
@@ -264882,7 +264882,7 @@
         "top_code": "2203.00: Ethnic Studies"
       }
     ],
-    "COMP M1042": [
+    "ETHN M1070": [
       {
         "college": "Chabot College",
         "control_number": "CCC000589862",
@@ -264911,7 +264911,7 @@
         "top_code": "2203.00: Ethnic Studies"
       }
     ],
-    "COMP M1043": [
+    "ETHN M1071": [
       {
         "college": "Chabot College",
         "control_number": "CCC000589938",
@@ -288747,7 +288747,7 @@
         "top_code": "2203.00: Ethnic Studies"
       }
     ],
-    "ETHS M1125": [
+    "THTR M1378": [
       {
         "college": "Mt. San Antonio College",
         "control_number": "CCC000626898",
@@ -316026,7 +316026,7 @@
         "top_code": "0114.00: Forestry"
       }
     ],
-    "BSOT M1150": [
+    "ENVR M1150": [
       {
         "college": "Reedley College",
         "control_number": "CCC000566480",
@@ -319572,7 +319572,7 @@
         "top_code": "2133.10: Wildland Fire Technology"
       }
     ],
-    "FIRE M1343": [
+    "FTVE M1343": [
       {
         "college": "Santa Barbara City College",
         "control_number": "CCC000460612",
@@ -322494,7 +322494,7 @@
         "top_code": "1306.30: Culinary Arts"
       }
     ],
-    "FIRE M9006": [
+    "CULN M9053": [
       {
         "college": "Long Beach City College",
         "control_number": "CCC000424661",
@@ -335648,7 +335648,7 @@
         "top_code": "4930.60: Elementary Education (Grades 1-8)"
       }
     ],
-    "IDST M9256": [
+    "GEOG M9256": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000411745",
@@ -336418,7 +336418,7 @@
         "top_code": "4930.31: Living Skills, Handicapped"
       }
     ],
-    "MACH M1006": [
+    "GSMI M1021": [
       {
         "college": "Lassen College",
         "control_number": "CCC000309887",
@@ -336817,7 +336817,7 @@
         "top_code": "4930.13: Academic Guidance"
       }
     ],
-    "INDT M9001": [
+    "GSMI M9001": [
       {
         "college": "North Orange Continuing Education",
         "control_number": "CCC000386505",
@@ -362093,7 +362093,7 @@
         "top_code": "2201.10: Women's Studies"
       }
     ],
-    "HLTH M9045": [
+    "THTR M9045": [
       {
         "college": "Santa Monica College",
         "control_number": "CCC000403103",
@@ -366377,7 +366377,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9017": [
+    "BIOL M9017": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649932",
@@ -366678,7 +366678,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9001": [
+    "ENGL M9049": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649936",
@@ -366725,7 +366725,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9005": [
+    "ENGL M9051": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649938",
@@ -367342,7 +367342,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9050": [
+    "HIST M9050": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649928",
@@ -370357,7 +370357,7 @@
         "top_code": "0701.00: Information Technology, General"
       }
     ],
-    "CBIT M9001": [
+    "BSOT M9130": [
       {
         "college": "Cerro Coso Community College",
         "control_number": "CCC000643155",
@@ -421878,7 +421878,7 @@
         "top_code": "1701.00: Mathematics, General"
       }
     ],
-    "MATH M1277": [
+    "MRKT M1277": [
       {
         "college": "Santa Barbara City College",
         "control_number": "CCC000504847",
@@ -431030,7 +431030,7 @@
         "top_code": "1701.00: Mathematics, General"
       }
     ],
-    "MATH M1219": [
+    "COMP M1219": [
       {
         "college": "East Los Angeles College",
         "control_number": "CCC000551786",
@@ -437472,7 +437472,7 @@
         "top_code": "0952.30: Plumbing, Pipefitting and Steamfitting"
       }
     ],
-    "AUTB M9001": [
+    "HVAC M9011": [
       {
         "college": "City College of San Francisco",
         "control_number": "CCC000649087",
@@ -443355,7 +443355,7 @@
         "top_code": "2203.00: Ethnic Studies"
       }
     ],
-    "COMP M1041": [
+    "ETHN M1069": [
       {
         "college": "Berkeley City College",
         "control_number": "CCC000587997",
@@ -472913,7 +472913,7 @@
         "top_code": "0115.00: Natural Resources"
       }
     ],
-    "BSOT M1103": [
+    "BIOL M1274": [
       {
         "college": "American River College",
         "control_number": "CCC000651680",
@@ -475920,7 +475920,7 @@
         "top_code": "1306.00: Nutrition, Foods and Culinary Arts"
       }
     ],
-    "SOCS M9002": [
+    "UASY M9002": [
       {
         "college": "Palomar College",
         "control_number": "CCC000648700",
@@ -490159,7 +490159,7 @@
         "top_code": "1402.00: Paralegal"
       }
     ],
-    "POLS M1077": [
+    "PARA M1085": [
       {
         "college": "Victor Valley College",
         "control_number": "CCC000338380",
@@ -521752,7 +521752,7 @@
         "top_code": "0103.00: Plant Science"
       }
     ],
-    "FDNT M1018": [
+    "HORT M1116": [
       {
         "college": "Fullerton College",
         "control_number": "CCC000281357",
@@ -525841,7 +525841,7 @@
         "top_code": "2207.00: Political Science"
       }
     ],
-    "POLS M9001": [
+    "CRIM M9006": [
       {
         "college": "Ventura College",
         "control_number": "CCC000572740",
@@ -558263,7 +558263,7 @@
         "top_code": "4930.30: Learning Skills, Handicapped"
       }
     ],
-    "CNSM M1007": [
+    "TRNS M1015": [
       {
         "college": "Los Angeles Trade Technical College",
         "control_number": "CCC000466457",
@@ -575822,7 +575822,7 @@
         "top_code": "1230.20: Licensed Vocational Nursing"
       }
     ],
-    "VOCE M1001": [
+    "VNRS M1033": [
       {
         "college": "Los Medanos College",
         "control_number": "CCC000526936",
@@ -583929,7 +583929,7 @@
         "top_code": "0958.00: Water and Wastewater Technology"
       }
     ],
-    "WMST M1002": [
+    "ENVS M1119": [
       {
         "college": "Santa Barbara City College",
         "control_number": "CCC000396172",
@@ -583949,7 +583949,7 @@
         "top_code": "0958.00: Water and Wastewater Technology"
       }
     ],
-    "WMST M1001": [
+    "ENVS M1118": [
       {
         "college": "Santa Barbara City College",
         "control_number": "CCC000385266",

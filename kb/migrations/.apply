@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-19_s841n_programs_list_read_indexes.sql
-name=s841n_programs_list_read_indexes
+file=kb/migrations/2026-12-19_s843_misfile_remint_discipline.sql
+name=s843_misfile_remint_discipline

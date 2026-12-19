@@ -99,6 +99,7 @@ ALIAS_MAPS = [
     "kb/subject_unfold_out/2026-12-11/musc/alias_map.json",  # 2026-12-11 (the MUSC unfold, S793, dry run #4572 — stamps: _subject_unfold_from, awaiting_remint; r-unfold-awaiting-remint-sam-2026-12-11: 9 whole moves MUSI/FMED -> MUSC, 13 splits each mapping to itself with its MUSC part in `splits`; Sam, in session S793, 2026-12-11)
     "kb/blueprint_rekey_out/2026-12-17/alias_map.json",  # 2026-12-17 (Blueprint Reading, WELD M1073 -> CNST M1181 — stamps: _cnst_rekey_from; Sam confirmed, saved live in kb_curation 2026-12-17: Construction Technology, cross-listed Welding, Machine Tool Technology, Manufacturing Technology, Electricity, Plumbing, Drafting)
     "kb/content_remint_out/2026-12-18/apply/alias_map.json",  # 2026-12-18 (the Batch-1 content remint, S839 — stamps: _content_remint_b1_from, _content_remint_b1_split_from; COBIx's discipline gate of 2026-12-18 relayed by Sam: 23 re-keys on the live disciplines and r-electricity-electronics-cross-list-sam-2026-12-18, 10 splits each mapping to itself with its other parts in `splits`)
+    "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",  # 2026-12-19 (the misfiled-subject re-mint, S842 dry run #5132, applied S843 SkyKittiwake — stamps: _misfile_remint_from; 123 whole moves of M-IDs the June 12 fold filed by a code's statewide meaning (DENT M1009 Advanced Tap Dance -> DANC), each member course read first; Sam, in session S842 "Build the fix and the renumbering plan" and S843 "Build with the check")
 ]
 
 

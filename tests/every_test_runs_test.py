@@ -45,6 +45,8 @@ TESTS = os.path.join(REPO, "tests")
 UNRUN = {
     "misfile_remint_dryrun_test.py":
         "run by tests/pile_mint_dryrun_test.py",
+    "misfile_remint_apply_test.py":
+        "run by tests/pile_mint_dryrun_test.py",
     "coci_subject_folds_test.py":
         "run by tests/coci_campus_letter_test.py",
     "content_remint_test.py":

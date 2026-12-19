@@ -4913,7 +4913,7 @@
       "_identities_rekeyed_from": "FLGH M1001",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "AVIA M1024": {
+    "AUTO M1052": {
       "identity_system": "M-ID",
       "title": "Automotive Computerized Controls",
       "discipline": "Aviation",
@@ -10935,7 +10935,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "BIT M10AC"
     },
-    "CBIT M9001": {
+    "BSOT M9130": {
       "identity_system": "M-ID",
       "title": "Introduction to Microsoft Outlook",
       "discipline": "Building Codes and Regulations",
@@ -35670,7 +35670,7 @@
       ],
       "colleges_offering_count": 63
     },
-    "POLS M9001": {
+    "CRIM M9006": {
       "identity_system": "M-ID",
       "title": "Orientation for P.O.S.T. Regular and Modular Academy",
       "discipline": "Political Science",
@@ -73497,7 +73497,7 @@
       "_remint_from": "M-ID ALDHTH 124"
     },
     {
-      "course_id": "AVIA M1024",
+      "course_id": "AUTO M1052",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "CPLICI-ASEL-1-001",
@@ -185644,7 +185644,7 @@
       "_remint_from": "M-ID IS 134"
     },
     {
-      "course_id": "CBIT M9001",
+      "course_id": "BSOT M9130",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICI-O3(T-1-001",
@@ -217210,7 +217210,7 @@
       "_remint_from": "M-ID PORT 104"
     },
     {
-      "course_id": "POLS M9001",
+      "course_id": "CRIM M9006",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXS-CBEI-1-001",

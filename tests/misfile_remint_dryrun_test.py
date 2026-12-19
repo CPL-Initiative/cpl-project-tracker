@@ -53,6 +53,21 @@ check(all(v["pass"] for v in p["validation"].values()), "the checks pass on the 
 p2 = mr.compute_plan(COURSES, {}, {}, SEED, [flag("DENT M1009", "Dance")], {})
 check(p2["alias"] == {"DENT M1009": "DANC M1009"}, "a free kept number is kept")
 
+# The member check (S843): only `agree` stays planned, and a held move keeps its slot taken.
+C3 = {"DENT M1009": {"discipline": "Dental Technology"}, "DENT M1027": {"discipline": "Dental Technology"},
+      "DENT M1031": {"discipline": "Dental Technology"}, "DANC M1027": {"discipline": "Dance"}}
+F3 = [flag("DENT M1009", "Dance"), flag("DENT M1027", "Dance"), flag("DENT M1031", "Dance")]
+p3 = mr.compute_plan(C3, {}, {}, SEED, F3, {}, checks={"DENT M1009": {"verdict": "mixed", "note": "n"},
+                                                       "DENT M1027": {"verdict": "agree"}})
+check(p3["moves"]["DENT M1009"]["status"] == "held_mixed" and "DENT M1009" not in p3["alias"],
+      "a mixed group is held on its id")
+check(p3["moves"]["DENT M1031"]["status"] == "held_unchecked", "a flag with no member-check verdict is held")
+check(list(p3["alias"]) == ["DENT M1027"] and "DENT M1009" not in p3["alias"].values(),
+      "only an agreeing group moves, and never onto a held group's slot")
+p4 = mr.compute_plan(C3, {}, {}, SEED, F3, {}, checks={"DENT M1009": {"verdict": "wrong_target"}})
+check(p4["moves"]["DENT M1009"]["status"] == "held_wrong_target", "a wrong target is held")
+check(all(v["pass"] for v in p3["validation"].values()), "the checks pass with the member check")
+
 import json  # noqa: E402
 import tempfile  # noqa: E402
 import _pile_mint_dryrun as pm  # noqa: E402

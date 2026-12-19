@@ -69,7 +69,8 @@ function withHunt(change) {
     box && new RegExp("^" + HUNT.still_taught_open + " courses still taught at " + hunted.length + " colleges need their course outline from a person\\.").test(line(box)), box && txt(box));
   check("(1) the hunt lists 12 courses and they are the 12 the file counts", HUNT.still_taught_total === 12 && HUNT.courses.length === 12 && HUNT.still_taught_open === 12);
   check("(1) ⭐ no typed-in figure is left: the source has no outlinesBlocked, and the page prints no \"140 cards\" or \"13 current\"",
-    !/outlinesBlocked/.test(SRC) && !/140 cards|13 current/.test(txt(x.d.querySelector("#commons-root"))));
+    !/outlinesBlocked/.test(SRC) && !/(^|[^\d,.])(140 cards|13 current)/.test(txt(x.d.querySelector("#commons-root"))));
+  // Digit-bounded (S844): a computed figure such as "9,140 cards score higher" is not the old typed-in "140 cards".
   /* S756: the Jobs list holds one job for the outlines a person must find, counted, opening its view in one click. */
   const job = needs.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), jobA = job && job.querySelector(".cmf-job-t");
   check("(1) ⭐ the Priority List holds one job for the hunted outlines, its count the card's, its view named and opened in place by Detailed View",

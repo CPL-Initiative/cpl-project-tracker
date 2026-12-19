@@ -16,8 +16,8 @@
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-19.json.gz",
   "outcomes_compare_rows": 140503,
   "outcomes_reads_rows": 141254,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_current": false,
+  "outcomes_stale_mids": 6
  },
  "folds_not_applied": {
   "n": 3,
@@ -51,8 +51,8 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 127,
-   "ready": 74,
-   "held": 53,
+   "ready": 69,
+   "held": 58,
    "members": 3076,
    "member_status": {
     "settled": 2801,
@@ -609,6 +609,34 @@
     }
    ],
    "by_mid": {
+    "ARTS M9040": {
+     "ready": false,
+     "members": 3,
+     "settled": 3,
+     "held_members": {},
+     "codes": {
+      "BSKL": 3
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
+    "BIOL M9017": {
+     "ready": true,
+     "members": 5,
+     "settled": 5,
+     "held_members": {},
+     "codes": {
+      "BSKL": 5
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
     "ELEC M1018": {
      "ready": true,
      "members": 2,
@@ -677,45 +705,6 @@
       ]
      ]
     },
-    "ELEC M9001": {
-     "ready": true,
-     "members": 5,
-     "settled": 5,
-     "held_members": {},
-     "codes": {
-      "BSKL": 5
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9002": {
-     "ready": false,
-     "members": 2,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 1
-     },
-     "codes": {
-      "BSKL": 1
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "AED CR1",
-       "no noncredit category"
-      ]
-     ]
-    },
     "ELEC M9003": {
      "ready": true,
      "members": 3,
@@ -731,71 +720,6 @@
      },
      "reasons": [],
      "held": []
-    },
-    "ELEC M9004": {
-     "ready": false,
-     "members": 2,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 1
-     },
-     "codes": {
-      "BSKL": 1
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "AED CR13",
-       "no noncredit category"
-      ]
-     ]
-    },
-    "ELEC M9005": {
-     "ready": true,
-     "members": 5,
-     "settled": 5,
-     "held_members": {},
-     "codes": {
-      "BSKL": 5
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9006": {
-     "ready": false,
-     "members": 2,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 1
-     },
-     "codes": {
-      "BSKL": 1
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "AED CR2",
-       "no noncredit category"
-      ]
-     ]
     },
     "ELEC M9007": {
      "ready": true,
@@ -823,22 +747,6 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9009": {
-     "ready": true,
-     "members": 3,
-     "settled": 3,
-     "held_members": {},
-     "codes": {
-      "BSKL": 3
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
      "reasons": [],
      "held": []
     },
@@ -895,32 +803,6 @@
        "category has no common code"
       ]
      ]
-    },
-    "ELEC M9015": {
-     "ready": true,
-     "members": 2,
-     "settled": 2,
-     "held_members": {},
-     "codes": {
-      "ESLN": 2
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9017": {
-     "ready": true,
-     "members": 5,
-     "settled": 5,
-     "held_members": {},
-     "codes": {
-      "BSKL": 5
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
     },
     "ELEC M9019": {
      "ready": false,
@@ -1057,19 +939,6 @@
        "category has no common code"
       ]
      ]
-    },
-    "ELEC M9030": {
-     "ready": true,
-     "members": 2,
-     "settled": 2,
-     "held_members": {},
-     "codes": {
-      "OLAD": 2
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
     },
     "ELEC M9031": {
      "ready": false,
@@ -1214,22 +1083,6 @@
      "reasons": [],
      "held": []
     },
-    "ELEC M9045": {
-     "ready": true,
-     "members": 2,
-     "settled": 2,
-     "held_members": {},
-     "codes": {
-      "ESLN": 2
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
-     "held": []
-    },
     "ELEC M9047": {
      "ready": false,
      "members": 6,
@@ -1311,19 +1164,6 @@
        "category has no common code"
       ]
      ]
-    },
-    "ELEC M9050": {
-     "ready": true,
-     "members": 5,
-     "settled": 5,
-     "held_members": {},
-     "codes": {
-      "BSKL": 5
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
     },
     "ELEC M9051": {
      "ready": true,
@@ -1478,45 +1318,6 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9061": {
-     "ready": false,
-     "members": 2,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 1
-     },
-     "codes": {
-      "BSKL": 1
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "AED 42.23",
-       "no noncredit category"
-      ]
-     ]
-    },
-    "ELEC M9062": {
-     "ready": true,
-     "members": 2,
-     "settled": 2,
-     "held_members": {},
-     "codes": {
-      "ESLN": 2
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
      "reasons": [],
      "held": []
     },
@@ -2622,6 +2423,92 @@
      "reasons": [],
      "held": []
     },
+    "ENGL M9049": {
+     "ready": false,
+     "members": 5,
+     "settled": 5,
+     "held_members": {},
+     "codes": {
+      "BSKL": 5
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
+    "ENGL M9051": {
+     "ready": false,
+     "members": 5,
+     "settled": 5,
+     "held_members": {},
+     "codes": {
+      "BSKL": 5
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
+    "ENGL M9052": {
+     "ready": true,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "OLAD": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
+    "ESLN M9039": {
+     "ready": true,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "ESLN": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
+    "ESLN M9045": {
+     "ready": false,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "ESLN": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
+    "ESLN M9062": {
+     "ready": false,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "ESLN": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
     "ESOL M9168": {
      "ready": false,
      "members": 1780,
@@ -3100,6 +2987,19 @@
      "reasons": [],
      "held": []
     },
+    "HIST M9050": {
+     "ready": true,
+     "members": 5,
+     "settled": 5,
+     "held_members": {},
+     "codes": {
+      "BSKL": 5
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
     "IDST M9053": {
      "ready": true,
      "members": 5,
@@ -3196,6 +3096,99 @@
        "Fullerton College",
        "TUT N01 F",
        "college not read"
+      ]
+     ]
+    },
+    "MBSK M9002": {
+     "ready": false,
+     "members": 2,
+     "settled": 1,
+     "held_members": {
+      "no noncredit category": 1
+     },
+     "codes": {
+      "BSKL": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 no noncredit category"
+     ],
+     "held": [
+      [
+       "Cerritos College",
+       "AED CR1",
+       "no noncredit category"
+      ]
+     ]
+    },
+    "MBSK M9004": {
+     "ready": false,
+     "members": 2,
+     "settled": 1,
+     "held_members": {
+      "no noncredit category": 1
+     },
+     "codes": {
+      "BSKL": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": [
+      [
+       "Cerritos College",
+       "AED CR13",
+       "no noncredit category"
+      ]
+     ]
+    },
+    "MBSK M9006": {
+     "ready": false,
+     "members": 2,
+     "settled": 1,
+     "held_members": {
+      "no noncredit category": 1
+     },
+     "codes": {
+      "BSKL": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 no noncredit category"
+     ],
+     "held": [
+      [
+       "Cerritos College",
+       "AED CR2",
+       "no noncredit category"
+      ]
+     ]
+    },
+    "MBSK M9061": {
+     "ready": false,
+     "members": 2,
+     "settled": 1,
+     "held_members": {
+      "no noncredit category": 1
+     },
+     "codes": {
+      "BSKL": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 no noncredit category"
+     ],
+     "held": [
+      [
+       "Cerritos College",
+       "AED 42.23",
+       "no noncredit category"
       ]
      ]
     },

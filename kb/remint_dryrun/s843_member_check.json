@@ -1,0 +1,732 @@
+{
+  "_about": "The member check (S843, 2026-12-19): each of the 144 planned moves, read course by course from unified_courses_members.js (code, title, TOP) before any id moves. agree = every member course fits the target discipline, so the whole M-ID moves; mixed = the members fall in two or more disciplines, so a whole move would misfile some of them (a split, for Sam); wrong_target = the members fit neither the current nor the target discipline. Read by kb/_misfile_remint_dryrun.py: a planned move needs agree.",
+  "_ask": "Sam, S843, typed in session: 'Build with the check'",
+  "_read_by": "SkyKittiwake (S843), every member row of every planned M-ID",
+  "counts": {
+    "agree": 123,
+    "mixed": 19,
+    "wrong_target": 2
+  },
+  "checks": {
+    "ARTD M1652": {
+      "verdict": "agree",
+      "target": "Jewelry",
+      "note": "every member course fits Jewelry"
+    },
+    "ARTH M1035": {
+      "verdict": "mixed",
+      "target": "Dance",
+      "note": "African Art and the Diaspora (art history) beside Dances of the African Diaspora (dance)"
+    },
+    "ARTH M1620": {
+      "verdict": "mixed",
+      "target": "Music",
+      "note": "three Chicanx art history courses beside one Chicanx/Latinx music course"
+    },
+    "ARTS M1011": {
+      "verdict": "mixed",
+      "target": "Music",
+      "note": "20th-century courses in art history, dance, music, photography and theater"
+    },
+    "ARTS M1075": {
+      "verdict": "mixed",
+      "target": "Music",
+      "note": "Race and Ethnicity in American Art, in American Music, and in Performance"
+    },
+    "ARTS M1275": {
+      "verdict": "agree",
+      "target": "Interior Design",
+      "note": "every member course fits Interior Design"
+    },
+    "ARTS M1318": {
+      "verdict": "agree",
+      "target": "Interior Design",
+      "note": "every member course fits Interior Design"
+    },
+    "ARTS M1319": {
+      "verdict": "agree",
+      "target": "Interior Design",
+      "note": "every member course fits Interior Design"
+    },
+    "ARTS M1520": {
+      "verdict": "mixed",
+      "target": "Drama/Theater Arts",
+      "note": "18th-Century French Art beside History of Theatre"
+    },
+    "ARTS M1604": {
+      "verdict": "mixed",
+      "target": "Dance",
+      "note": "Late Twentieth Century Art beside Dance History"
+    },
+    "AUTB M1041": {
+      "verdict": "agree",
+      "target": "Diesel Mechanics",
+      "note": "every member course fits Diesel Mechanics"
+    },
+    "AUTB M1042": {
+      "verdict": "agree",
+      "target": "Diesel Mechanics",
+      "note": "every member course fits Diesel Mechanics"
+    },
+    "AUTB M1047": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1049": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1050": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1051": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1052": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1053": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1054": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1055": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1056": {
+      "verdict": "agree",
+      "target": "Sheet Metal",
+      "note": "every member course fits Sheet Metal"
+    },
+    "AUTB M1057": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1058": {
+      "verdict": "agree",
+      "target": "Electricity",
+      "note": "every member course fits Electricity"
+    },
+    "AUTB M1076": {
+      "verdict": "agree",
+      "target": "Sheet Metal",
+      "note": "every member course fits Sheet Metal"
+    },
+    "AUTB M9001": {
+      "verdict": "agree",
+      "target": "Air Conditioning, Refrigeration, Heating",
+      "note": "every member course fits Air Conditioning, Refrigeration, Heating"
+    },
+    "AUTO M1052": {
+      "verdict": "agree",
+      "target": "Health Care Ancillaries",
+      "note": "every member course fits Health Care Ancillaries"
+    },
+    "AUTO M1267": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M1296": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M1299": {
+      "verdict": "agree",
+      "target": "Supply Chain Technology",
+      "note": "every member course fits Supply Chain Technology"
+    },
+    "AUTO M1316": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M1320": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M9014": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M9024": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M9025": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AUTO M9027": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "AVIA M1024": {
+      "verdict": "agree",
+      "target": "Automotive Technology",
+      "note": "every member course fits Automotive Technology"
+    },
+    "AVIA M1025": {
+      "verdict": "agree",
+      "target": "Automotive Technology",
+      "note": "every member course fits Automotive Technology"
+    },
+    "AVIA M1085": {
+      "verdict": "agree",
+      "target": "Automotive Technology",
+      "note": "every member course fits Automotive Technology"
+    },
+    "BIOL M1274": {
+      "verdict": "agree",
+      "target": "Radiological Technology",
+      "note": "every member course fits Radiological Technology"
+    },
+    "BIOL M9004": {
+      "verdict": "agree",
+      "target": "Commercial Art",
+      "note": "every member course fits Commercial Art"
+    },
+    "BSOT M1103": {
+      "verdict": "agree",
+      "target": "Biological Sciences",
+      "note": "every member course fits Biological Sciences"
+    },
+    "BSOT M1150": {
+      "verdict": "agree",
+      "target": "Forestry/Natural Resources",
+      "note": "every member course fits Forestry/Natural Resources"
+    },
+    "BSOT M1252": {
+      "verdict": "agree",
+      "target": "Diesel Mechanics",
+      "note": "every member course fits Diesel Mechanics"
+    },
+    "BUSI M1105": {
+      "verdict": "agree",
+      "target": "Court Reporting",
+      "note": "every member course fits Court Reporting"
+    },
+    "BUSI M1447": {
+      "verdict": "agree",
+      "target": "Court Reporting",
+      "note": "every member course fits Court Reporting"
+    },
+    "BUSI M1465": {
+      "verdict": "agree",
+      "target": "Geography",
+      "note": "every member course fits Geography"
+    },
+    "BUSI M1496": {
+      "verdict": "agree",
+      "target": "Court Reporting",
+      "note": "every member course fits Court Reporting"
+    },
+    "BUSI M9059": {
+      "verdict": "agree",
+      "target": "Transportation",
+      "note": "every member course fits Transportation"
+    },
+    "BUSI M9161": {
+      "verdict": "agree",
+      "target": "Court Reporting",
+      "note": "every member course fits Court Reporting"
+    },
+    "BUSI M9162": {
+      "verdict": "agree",
+      "target": "Court Reporting",
+      "note": "every member course fits Court Reporting"
+    },
+    "CBIT M9001": {
+      "verdict": "agree",
+      "target": "Office Technologies",
+      "note": "every member course fits Office Technologies"
+    },
+    "CHEM M1088": {
+      "verdict": "mixed",
+      "target": "Physics/Astronomy",
+      "note": "three Essential Math Skills for Engineers and Scientists courses beside four physics courses"
+    },
+    "CNSM M1007": {
+      "verdict": "agree",
+      "target": "Transportation",
+      "note": "every member course fits Transportation"
+    },
+    "CNST M1123": {
+      "verdict": "agree",
+      "target": "Musical Instrument Repair",
+      "note": "every member course fits Musical Instrument Repair"
+    },
+    "CNST M9035": {
+      "verdict": "agree",
+      "target": "Adapted Computer Technology: Disabled Students Programs and Services",
+      "note": "every member course fits Adapted Computer Technology: Disabled Students Programs and Services"
+    },
+    "COMP M1041": {
+      "verdict": "agree",
+      "target": "Chicano Studies",
+      "note": "every member course fits Chicano Studies"
+    },
+    "COMP M1042": {
+      "verdict": "agree",
+      "target": "Chicano Studies",
+      "note": "every member course fits Chicano Studies"
+    },
+    "COMP M1043": {
+      "verdict": "agree",
+      "target": "Chicano Studies",
+      "note": "every member course fits Chicano Studies"
+    },
+    "COMP M1045": {
+      "verdict": "agree",
+      "target": "Health",
+      "note": "every member course fits Health"
+    },
+    "DENT M1009": {
+      "verdict": "agree",
+      "target": "Dance",
+      "note": "every member course fits Dance"
+    },
+    "DENT M1027": {
+      "verdict": "agree",
+      "target": "Dance",
+      "note": "every member course fits Dance"
+    },
+    "DRAF M1044": {
+      "verdict": "agree",
+      "target": "Fashion and Related Technologies",
+      "note": "every member course fits Fashion and Related Technologies"
+    },
+    "ECOL M9001": {
+      "verdict": "agree",
+      "target": "Music",
+      "note": "every member course fits Music"
+    },
+    "EDUC M1053": {
+      "verdict": "mixed",
+      "target": "Physical Education Disabled Students",
+      "note": "Recreational Activities Skills beside Adapted Weight Training"
+    },
+    "EDUC M1060": {
+      "verdict": "agree",
+      "target": "Coaching",
+      "note": "every member course fits Coaching"
+    },
+    "EDUC M9003": {
+      "verdict": "agree",
+      "target": "Fashion and Related Technologies",
+      "note": "every member course fits Fashion and Related Technologies"
+    },
+    "EDUC M9013": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "EDUC M9014": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "EDUC M9037": {
+      "verdict": "agree",
+      "target": "Drama/Theater Arts",
+      "note": "every member course fits Drama/Theater Arts"
+    },
+    "ELEC M1097": {
+      "verdict": "mixed",
+      "target": "Plumbing",
+      "note": "Apprentice Electricians beside Apprentice Plumbers"
+    },
+    "ELEC M1098": {
+      "verdict": "mixed",
+      "target": "Plumbing",
+      "note": "three Apprentice Electricians courses beside six Apprentice Plumbers courses"
+    },
+    "ELEC M1099": {
+      "verdict": "mixed",
+      "target": "Plumbing",
+      "note": "Apprentice Electricians beside Apprentice Plumbers"
+    },
+    "ELEC M9001": {
+      "verdict": "agree",
+      "target": "English",
+      "note": "every member course fits English"
+    },
+    "ELEC M9002": {
+      "verdict": "agree",
+      "target": "Mathematics-Basic Skills: Noncredit",
+      "note": "every member course fits Mathematics-Basic Skills: Noncredit"
+    },
+    "ELEC M9004": {
+      "verdict": "agree",
+      "target": "Mathematics-Basic Skills: Noncredit",
+      "note": "every member course fits Mathematics-Basic Skills: Noncredit"
+    },
+    "ELEC M9005": {
+      "verdict": "agree",
+      "target": "English",
+      "note": "every member course fits English"
+    },
+    "ELEC M9006": {
+      "verdict": "agree",
+      "target": "Mathematics-Basic Skills: Noncredit",
+      "note": "every member course fits Mathematics-Basic Skills: Noncredit"
+    },
+    "ELEC M9009": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "ELEC M9015": {
+      "verdict": "agree",
+      "target": "English as a Second Language (ESL): Noncredit",
+      "note": "every member course fits English as a Second Language (ESL): Noncredit"
+    },
+    "ELEC M9017": {
+      "verdict": "agree",
+      "target": "Biological Sciences",
+      "note": "every member course fits Biological Sciences"
+    },
+    "ELEC M9030": {
+      "verdict": "agree",
+      "target": "English",
+      "note": "every member course fits English"
+    },
+    "ELEC M9045": {
+      "verdict": "agree",
+      "target": "English as a Second Language (ESL): Noncredit",
+      "note": "every member course fits English as a Second Language (ESL): Noncredit"
+    },
+    "ELEC M9050": {
+      "verdict": "agree",
+      "target": "History",
+      "note": "every member course fits History"
+    },
+    "ELEC M9054": {
+      "verdict": "mixed",
+      "target": "English as a Second Language (ESL): Noncredit",
+      "note": "two ESL courses beside two high school English and two Spanish courses"
+    },
+    "ELEC M9058": {
+      "verdict": "mixed",
+      "target": "English",
+      "note": "two CAHSEE Math preparation courses beside one CAHSEE English preparation course"
+    },
+    "ELEC M9061": {
+      "verdict": "agree",
+      "target": "Mathematics-Basic Skills: Noncredit",
+      "note": "every member course fits Mathematics-Basic Skills: Noncredit"
+    },
+    "ELEC M9062": {
+      "verdict": "agree",
+      "target": "English as a Second Language (ESL): Noncredit",
+      "note": "every member course fits English as a Second Language (ESL): Noncredit"
+    },
+    "EMST M1077": {
+      "verdict": "agree",
+      "target": "Fire Technology",
+      "note": "every member course fits Fire Technology"
+    },
+    "EMST M1079": {
+      "verdict": "agree",
+      "target": "Health Care Ancillaries",
+      "note": "every member course fits Health Care Ancillaries"
+    },
+    "EMST M1080": {
+      "verdict": "agree",
+      "target": "Fire Technology",
+      "note": "every member course fits Fire Technology"
+    },
+    "EMST M1081": {
+      "verdict": "agree",
+      "target": "Fire Technology",
+      "note": "every member course fits Fire Technology"
+    },
+    "ENGL M9049": {
+      "verdict": "agree",
+      "target": "English as a Second Language (ESL): Noncredit",
+      "note": "every member course fits English as a Second Language (ESL): Noncredit"
+    },
+    "ENGL M9051": {
+      "verdict": "agree",
+      "target": "English as a Second Language (ESL): Noncredit",
+      "note": "every member course fits English as a Second Language (ESL): Noncredit"
+    },
+    "ETHS M1125": {
+      "verdict": "agree",
+      "target": "Drama/Theater Arts",
+      "note": "every member course fits Drama/Theater Arts"
+    },
+    "ETHS M1277": {
+      "verdict": "agree",
+      "target": "Environmental Technologies",
+      "note": "every member course fits Environmental Technologies"
+    },
+    "FASH M1136": {
+      "verdict": "mixed",
+      "target": "Culinary Arts/Food Technology",
+      "note": "Career Opportunities in Fashion beside The Food System and Career Opportunities"
+    },
+    "FCSH M9018": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FCSH M9036": {
+      "verdict": "agree",
+      "target": "Brewing,Fermentation and Distillery Sciences",
+      "note": "every member course fits Brewing,Fermentation and Distillery Sciences"
+    },
+    "FCSH M9054": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FCSH M9055": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FCSH M9056": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FCSH M9071": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FCSH M9074": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FCSH M9079": {
+      "verdict": "agree",
+      "target": "Art",
+      "note": "every member course fits Art"
+    },
+    "FDNT M1018": {
+      "verdict": "agree",
+      "target": "Ornamental Horticulture",
+      "note": "every member course fits Ornamental Horticulture"
+    },
+    "FIRE M1343": {
+      "verdict": "agree",
+      "target": "Film and Media Studies",
+      "note": "every member course fits Film and Media Studies"
+    },
+    "FIRE M1453": {
+      "verdict": "agree",
+      "target": "Film and Media Studies",
+      "note": "every member course fits Film and Media Studies"
+    },
+    "FIRE M9006": {
+      "verdict": "agree",
+      "target": "Culinary Arts/Food Technology",
+      "note": "every member course fits Culinary Arts/Food Technology"
+    },
+    "HIST M1128": {
+      "verdict": "mixed",
+      "target": "Geography",
+      "note": "two History and Geography of California courses beside Field Geography"
+    },
+    "HLTH M9045": {
+      "verdict": "agree",
+      "target": "Drama/Theater Arts",
+      "note": "every member course fits Drama/Theater Arts"
+    },
+    "HUMA M1081": {
+      "verdict": "agree",
+      "target": "Office Technologies",
+      "note": "every member course fits Office Technologies"
+    },
+    "HVAC M1002": {
+      "verdict": "mixed",
+      "target": "Auto Body Technology",
+      "note": "custom auto interiors (upholstery) courses beside custom painting courses"
+    },
+    "HVAC M1018": {
+      "verdict": "agree",
+      "target": "Upholstering",
+      "note": "every member course fits Upholstering"
+    },
+    "HVAC M1025": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "HVAC M1026": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "HVAC M1027": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "HVAC M1095": {
+      "verdict": "agree",
+      "target": "Auto Body Technology",
+      "note": "every member course fits Auto Body Technology"
+    },
+    "HVAC M1108": {
+      "verdict": "agree",
+      "target": "Computer Service Technology",
+      "note": "every member course fits Computer Service Technology"
+    },
+    "IDST M9256": {
+      "verdict": "agree",
+      "target": "Geography",
+      "note": "every member course fits Geography"
+    },
+    "INDT M9001": {
+      "verdict": "agree",
+      "target": "Gunsmithing",
+      "note": "every member course fits Gunsmithing"
+    },
+    "ITIS M1024": {
+      "verdict": "agree",
+      "target": "Electronics",
+      "note": "every member course fits Electronics"
+    },
+    "ITIS M1609": {
+      "verdict": "agree",
+      "target": "Culinary Arts/Food Technology",
+      "note": "every member course fits Culinary Arts/Food Technology"
+    },
+    "MACH M1006": {
+      "verdict": "agree",
+      "target": "Gunsmithing",
+      "note": "every member course fits Gunsmithing"
+    },
+    "MANU M1016": {
+      "verdict": "mixed",
+      "target": "Air Conditioning, Refrigeration, Heating",
+      "note": "Air Conditioning under an automotive TOP beside two building air conditioning courses"
+    },
+    "MATH M1219": {
+      "verdict": "agree",
+      "target": "Computer Science",
+      "note": "every member course fits Computer Science"
+    },
+    "MATH M1277": {
+      "verdict": "agree",
+      "target": "Marketing",
+      "note": "every member course fits Marketing"
+    },
+    "MATH M1350": {
+      "verdict": "mixed",
+      "target": "Multimedia",
+      "note": "Gaming and Visual Culture (film studies) beside Visual Effects (multimedia)"
+    },
+    "MUSI M1586": {
+      "verdict": "mixed",
+      "target": "Dance",
+      "note": "two dance masterclasses beside three music masterclasses"
+    },
+    "MUSI M1592": {
+      "verdict": "agree",
+      "target": "Dance",
+      "note": "every member course fits Dance"
+    },
+    "NRSR M1235": {
+      "verdict": "agree",
+      "target": "Registered Veterinary Technician",
+      "note": "every member course fits Registered Veterinary Technician"
+    },
+    "NRSR M1236": {
+      "verdict": "agree",
+      "target": "Registered Veterinary Technician",
+      "note": "every member course fits Registered Veterinary Technician"
+    },
+    "POLS M1077": {
+      "verdict": "agree",
+      "target": "Legal Assisting",
+      "note": "every member course fits Legal Assisting"
+    },
+    "POLS M9001": {
+      "verdict": "agree",
+      "target": "Administration of Justice",
+      "note": "every member course fits Administration of Justice"
+    },
+    "REAL M9005": {
+      "verdict": "agree",
+      "target": "Insurance",
+      "note": "every member course fits Insurance"
+    },
+    "RMGT M1006": {
+      "verdict": "agree",
+      "target": "Office Technologies",
+      "note": "every member course fits Office Technologies"
+    },
+    "SLPA M1042": {
+      "verdict": "wrong_target",
+      "target": "Dental Technology",
+      "note": "SLP 241 Clinical Experience I is a speech-language pathology assistant course (TOP 1220), not dental"
+    },
+    "SLPA M1043": {
+      "verdict": "wrong_target",
+      "target": "Dental Technology",
+      "note": "SLP 246 Clinical Experience II is a speech-language pathology assistant course (TOP 1220), not dental"
+    },
+    "SOCS M9002": {
+      "verdict": "agree",
+      "target": "Uncrewed Aircraft System (UAS) Technology",
+      "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+    },
+    "SURG M1005": {
+      "verdict": "agree",
+      "target": "Licensed Vocational Nursing",
+      "note": "every member course fits Licensed Vocational Nursing"
+    },
+    "SURG M1006": {
+      "verdict": "agree",
+      "target": "Licensed Vocational Nursing",
+      "note": "every member course fits Licensed Vocational Nursing"
+    },
+    "VOCE M1001": {
+      "verdict": "agree",
+      "target": "Licensed Vocational Nursing",
+      "note": "every member course fits Licensed Vocational Nursing"
+    },
+    "WELD M1169": {
+      "verdict": "agree",
+      "target": "Recreation Administration",
+      "note": "every member course fits Recreation Administration"
+    },
+    "WMST M1001": {
+      "verdict": "agree",
+      "target": "Environmental Technologies",
+      "note": "every member course fits Environmental Technologies"
+    },
+    "WMST M1002": {
+      "verdict": "agree",
+      "target": "Environmental Technologies",
+      "note": "every member course fits Environmental Technologies"
+    }
+  }
+}

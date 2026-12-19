@@ -1,7 +1,7 @@
 {
-  "_status": "DRY RUN, not applied (S842). The strong misfile flags and where each M-ID would move.",
+  "_status": "DRY RUN, not applied (S842; member check S843). The strong misfile flags and where each M-ID would move.",
   "_generated_by": "kb/_misfile_remint_dryrun.py",
-  "ask": "Sam, S842, typed in session: 'Build the fix and the renumbering plan' (the strong flags, 85 or higher)",
+  "ask": "Sam, S842, typed in session: 'Build the fix and the renumbering plan' (the strong flags, 85 or higher); Sam, S843: 'Build with the check' (every member course read first)",
   "date": "2026-12-19",
   "min_confidence": 85,
   "validation": {
@@ -19,32 +19,29 @@
     "V4_target_is_a_known_discipline": {
       "pass": true,
       "unknown": []
+    },
+    "V5_member_check_agrees": {
+      "pass": true
     }
   },
   "alias": {
     "ARTD M1652": "JEWL M1652",
-    "ARTH M1035": "DANC M1514",
-    "ARTH M1620": "MUSI M1586",
-    "ARTS M1011": "MUSI M1592",
-    "ARTS M1075": "MUSI M1652",
     "ARTS M1275": "INTD M1275",
     "ARTS M1318": "INTD M1318",
     "ARTS M1319": "INTD M1319",
-    "ARTS M1520": "THTR M1520",
-    "ARTS M1604": "DANC M1604",
     "AUTB M1041": "DIES M1049",
     "AUTB M1042": "DIES M1050",
-    "AUTB M1047": "ELEC M1097",
-    "AUTB M1049": "ELEC M1098",
-    "AUTB M1050": "ELEC M1099",
-    "AUTB M1051": "ELEC M1118",
-    "AUTB M1052": "ELEC M1119",
-    "AUTB M1053": "ELEC M1120",
-    "AUTB M1054": "ELEC M1121",
-    "AUTB M1055": "ELEC M1122",
+    "AUTB M1047": "ELEC M1118",
+    "AUTB M1049": "ELEC M1119",
+    "AUTB M1050": "ELEC M1120",
+    "AUTB M1051": "ELEC M1121",
+    "AUTB M1052": "ELEC M1122",
+    "AUTB M1053": "ELEC M1123",
+    "AUTB M1054": "ELEC M1124",
+    "AUTB M1055": "ELEC M1125",
     "AUTB M1056": "SMTL M1056",
-    "AUTB M1057": "ELEC M1123",
-    "AUTB M1058": "ELEC M1124",
+    "AUTB M1057": "ELEC M1126",
+    "AUTB M1058": "ELEC M1127",
     "AUTB M1076": "SMTL M1076",
     "AUTB M9001": "HVAC M9011",
     "AUTO M1052": "HTEC M1109",
@@ -73,7 +70,6 @@
     "BUSI M9161": "CTRP M9161",
     "BUSI M9162": "CTRP M9162",
     "CBIT M9001": "BSOT M9130",
-    "CHEM M1088": "PHYS M1812",
     "CNSM M1007": "TRNS M1015",
     "CNST M1123": "MIRE M1123",
     "CNST M9035": "ADCT M9035",
@@ -81,19 +77,15 @@
     "COMP M1042": "ETHN M1070",
     "COMP M1043": "ETHN M1071",
     "COMP M1045": "HLTH M1228",
-    "DENT M1009": "DANC M1515",
-    "DENT M1027": "DANC M1516",
-    "DRAF M1044": "FASH M1136",
+    "DENT M1009": "DANC M1514",
+    "DENT M1027": "DANC M1515",
+    "DRAF M1044": "FASH M1138",
     "ECOL M9001": "MUSI M9061",
-    "EDUC M1053": "PEDS M1053",
     "EDUC M1060": "COAC M1060",
     "EDUC M9003": "FASH M9030",
     "EDUC M9013": "ARTS M9038",
     "EDUC M9014": "ARTS M9039",
     "EDUC M9037": "THTR M9037",
-    "ELEC M1097": "PLMB M1097",
-    "ELEC M1098": "PLMB M1098",
-    "ELEC M1099": "PLMB M1099",
     "ELEC M9001": "ENGL M9049",
     "ELEC M9002": "MBSK M9002",
     "ELEC M9004": "MBSK M9004",
@@ -105,8 +97,6 @@
     "ELEC M9030": "ENGL M9052",
     "ELEC M9045": "ESLN M9045",
     "ELEC M9050": "HIST M9050",
-    "ELEC M9054": "ESLN M9054",
-    "ELEC M9058": "ENGL M9058",
     "ELEC M9061": "MBSK M9061",
     "ELEC M9062": "ESLN M9062",
     "EMST M1077": "FIRE M1343",
@@ -117,7 +107,6 @@
     "ENGL M9051": "ESLN M9051",
     "ETHS M1125": "THTR M1378",
     "ETHS M1277": "ENVS M1277",
-    "FASH M1136": "CULN M1213",
     "FCSH M9018": "ARTS M9041",
     "FCSH M9036": "BREW M9036",
     "FCSH M9054": "ARTS M9054",
@@ -130,14 +119,12 @@
     "FIRE M1343": "FTVE M1343",
     "FIRE M1453": "FTVE M1453",
     "FIRE M9006": "CULN M9053",
-    "HIST M1128": "GEOG M1128",
     "HLTH M9045": "THTR M9045",
     "HUMA M1081": "BSOT M1103",
-    "HVAC M1002": "AUTB M1041",
     "HVAC M1018": "THAR M1018",
-    "HVAC M1025": "AUTB M1042",
-    "HVAC M1026": "AUTB M1047",
-    "HVAC M1027": "AUTB M1049",
+    "HVAC M1025": "AUTB M1041",
+    "HVAC M1026": "AUTB M1042",
+    "HVAC M1027": "AUTB M1047",
     "HVAC M1095": "AUTB M1095",
     "HVAC M1108": "CSRV M1108",
     "IDST M9256": "GEOG M9256",
@@ -145,11 +132,8 @@
     "ITIS M1024": "ELET M1094",
     "ITIS M1609": "CULN M1609",
     "MACH M1006": "GSMI M1021",
-    "MANU M1016": "HVAC M1002",
     "MATH M1219": "COMP M1219",
     "MATH M1277": "MRKT M1277",
-    "MATH M1350": "MULT M1350",
-    "MUSI M1586": "DANC M1586",
     "MUSI M1592": "DANC M1592",
     "NRSR M1235": "VETT M1235",
     "NRSR M1236": "VETT M1236",
@@ -157,8 +141,6 @@
     "POLS M9001": "CRIM M9006",
     "REAL M9005": "INSR M9005",
     "RMGT M1006": "BSOT M1150",
-    "SLPA M1042": "DENT M1009",
-    "SLPA M1043": "DENT M1027",
     "SOCS M9002": "UASY M9002",
     "SURG M1005": "VNRS M1031",
     "SURG M1006": "VNRS M1032",
@@ -184,7 +166,8 @@
       "person": [],
       "status": "planned",
       "new_id": "HTEC M1109",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Health Care Ancillaries"
     },
     "DENT M1009": {
       "old_id": "DENT M1009",
@@ -201,8 +184,9 @@
       "members": 3,
       "person": [],
       "status": "planned",
-      "new_id": "DANC M1515",
-      "how": "gap-filled"
+      "new_id": "DANC M1514",
+      "how": "gap-filled",
+      "member_check": "every member course fits Dance"
     },
     "DENT M1027": {
       "old_id": "DENT M1027",
@@ -219,8 +203,9 @@
       "members": 3,
       "person": [],
       "status": "planned",
-      "new_id": "DANC M1516",
-      "how": "gap-filled"
+      "new_id": "DANC M1515",
+      "how": "gap-filled",
+      "member_check": "every member course fits Dance"
     },
     "WMST M1001": {
       "old_id": "WMST M1001",
@@ -238,7 +223,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENVS M1118",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Environmental Technologies"
     },
     "WMST M1002": {
       "old_id": "WMST M1002",
@@ -256,7 +242,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENVS M1119",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Environmental Technologies"
     },
     "ARTS M1011": {
       "old_id": "ARTS M1011",
@@ -272,9 +259,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "MUSI M1592",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "20th-century courses in art history, dance, music, photography and theater"
     },
     "ARTS M1520": {
       "old_id": "ARTS M1520",
@@ -290,9 +278,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "THTR M1520",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "18th-Century French Art beside History of Theatre"
     },
     "ARTS M1604": {
       "old_id": "ARTS M1604",
@@ -308,9 +297,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "DANC M1604",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Late Twentieth Century Art beside Dance History"
     },
     "AUTB M1047": {
       "old_id": "AUTB M1047",
@@ -327,8 +317,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1097",
-      "how": "gap-filled"
+      "new_id": "ELEC M1118",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1049": {
       "old_id": "AUTB M1049",
@@ -345,8 +336,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1098",
-      "how": "gap-filled"
+      "new_id": "ELEC M1119",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1050": {
       "old_id": "AUTB M1050",
@@ -363,8 +355,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1099",
-      "how": "gap-filled"
+      "new_id": "ELEC M1120",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1051": {
       "old_id": "AUTB M1051",
@@ -381,8 +374,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1118",
-      "how": "gap-filled"
+      "new_id": "ELEC M1121",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1052": {
       "old_id": "AUTB M1052",
@@ -399,8 +393,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1119",
-      "how": "gap-filled"
+      "new_id": "ELEC M1122",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1053": {
       "old_id": "AUTB M1053",
@@ -417,8 +412,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1120",
-      "how": "gap-filled"
+      "new_id": "ELEC M1123",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1054": {
       "old_id": "AUTB M1054",
@@ -435,8 +431,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1121",
-      "how": "gap-filled"
+      "new_id": "ELEC M1124",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1055": {
       "old_id": "AUTB M1055",
@@ -453,8 +450,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1122",
-      "how": "gap-filled"
+      "new_id": "ELEC M1125",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1057": {
       "old_id": "AUTB M1057",
@@ -471,8 +469,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1123",
-      "how": "gap-filled"
+      "new_id": "ELEC M1126",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AUTB M1058": {
       "old_id": "AUTB M1058",
@@ -489,8 +488,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ELEC M1124",
-      "how": "gap-filled"
+      "new_id": "ELEC M1127",
+      "how": "gap-filled",
+      "member_check": "every member course fits Electricity"
     },
     "AVIA M1085": {
       "old_id": "AVIA M1085",
@@ -508,7 +508,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTO M1296",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Automotive Technology"
     },
     "BSOT M1252": {
       "old_id": "BSOT M1252",
@@ -526,7 +527,8 @@
       "person": [],
       "status": "planned",
       "new_id": "DIES M1252",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Diesel Mechanics"
     },
     "COMP M1041": {
       "old_id": "COMP M1041",
@@ -544,7 +546,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ETHN M1069",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Chicano Studies"
     },
     "COMP M1042": {
       "old_id": "COMP M1042",
@@ -562,7 +565,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ETHN M1070",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Chicano Studies"
     },
     "COMP M1043": {
       "old_id": "COMP M1043",
@@ -580,7 +584,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ETHN M1071",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Chicano Studies"
     },
     "ECOL M9001": {
       "old_id": "ECOL M9001",
@@ -598,7 +603,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MUSI M9061",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Music"
     },
     "ELEC M9003": {
       "old_id": "ELEC M9003",
@@ -652,7 +658,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ESLN M9039",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits English as a Second Language (ESL): Noncredit"
     },
     "ELEC M9054": {
       "old_id": "ELEC M9054",
@@ -668,9 +675,10 @@
       "top_fit": "same TOP code",
       "members": 6,
       "person": [],
-      "status": "planned",
-      "new_id": "ESLN M9054",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "two ESL courses beside two high school English and two Spanish courses"
     },
     "ELEC M9062": {
       "old_id": "ELEC M9062",
@@ -688,7 +696,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ESLN M9062",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits English as a Second Language (ESL): Noncredit"
     },
     "ETHS M1249": {
       "old_id": "ETHS M1249",
@@ -742,7 +751,8 @@
       "person": [],
       "status": "planned",
       "new_id": "FTVE M1343",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Film and Media Studies"
     },
     "FIRE M1453": {
       "old_id": "FIRE M1453",
@@ -760,7 +770,8 @@
       "person": [],
       "status": "planned",
       "new_id": "FTVE M1453",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Film and Media Studies"
     },
     "FIRE M9006": {
       "old_id": "FIRE M9006",
@@ -778,7 +789,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CULN M9053",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Culinary Arts/Food Technology"
     },
     "MATH M1277": {
       "old_id": "MATH M1277",
@@ -796,7 +808,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MRKT M1277",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Marketing"
     },
     "MATH M1350": {
       "old_id": "MATH M1350",
@@ -812,9 +825,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "MULT M1350",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Gaming and Visual Culture (film studies) beside Visual Effects (multimedia)"
     },
     "POLS M1090": {
       "old_id": "POLS M1090",
@@ -850,7 +864,8 @@
       "person": [],
       "status": "planned",
       "new_id": "UASY M9002",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Uncrewed Aircraft System (UAS) Technology"
     },
     "WELD M1124": {
       "old_id": "WELD M1124",
@@ -1030,7 +1045,8 @@
       "person": [],
       "status": "planned",
       "new_id": "SMTL M1076",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Sheet Metal"
     },
     "AVIA M1024": {
       "old_id": "AVIA M1024",
@@ -1048,7 +1064,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTO M1052",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Automotive Technology"
     },
     "AVIA M1025": {
       "old_id": "AVIA M1025",
@@ -1066,7 +1083,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTO M1267",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Automotive Technology"
     },
     "BIOL M9004": {
       "old_id": "BIOL M9004",
@@ -1084,7 +1102,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTD M9004",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Commercial Art"
     },
     "BSOT M1150": {
       "old_id": "BSOT M1150",
@@ -1102,7 +1121,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENVR M1150",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Forestry/Natural Resources"
     },
     "HVAC M1002": {
       "old_id": "HVAC M1002",
@@ -1118,9 +1138,10 @@
       "top_fit": "same TOP code",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "AUTB M1041",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "custom auto interiors (upholstery) courses beside custom painting courses"
     },
     "HVAC M1018": {
       "old_id": "HVAC M1018",
@@ -1138,7 +1159,8 @@
       "person": [],
       "status": "planned",
       "new_id": "THAR M1018",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Upholstering"
     },
     "HVAC M1027": {
       "old_id": "HVAC M1027",
@@ -1155,8 +1177,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "AUTB M1049",
-      "how": "gap-filled"
+      "new_id": "AUTB M1047",
+      "how": "gap-filled",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "HVAC M1095": {
       "old_id": "HVAC M1095",
@@ -1174,7 +1197,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M1095",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "ITIS M1609": {
       "old_id": "ITIS M1609",
@@ -1192,7 +1216,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CULN M1609",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Culinary Arts/Food Technology"
     },
     "MUSI M1586": {
       "old_id": "MUSI M1586",
@@ -1208,9 +1233,10 @@
       "top_fit": "same TOP division",
       "members": 5,
       "person": [],
-      "status": "planned",
-      "new_id": "DANC M1586",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "two dance masterclasses beside three music masterclasses"
     },
     "MUSI M1592": {
       "old_id": "MUSI M1592",
@@ -1228,7 +1254,8 @@
       "person": [],
       "status": "planned",
       "new_id": "DANC M1592",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Dance"
     },
     "NRSR M1235": {
       "old_id": "NRSR M1235",
@@ -1246,7 +1273,8 @@
       "person": [],
       "status": "planned",
       "new_id": "VETT M1235",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Registered Veterinary Technician"
     },
     "NRSR M1236": {
       "old_id": "NRSR M1236",
@@ -1264,7 +1292,8 @@
       "person": [],
       "status": "planned",
       "new_id": "VETT M1236",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Registered Veterinary Technician"
     },
     "RMGT M1006": {
       "old_id": "RMGT M1006",
@@ -1282,7 +1311,8 @@
       "person": [],
       "status": "planned",
       "new_id": "BSOT M1150",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Office Technologies"
     },
     "SLPA M1042": {
       "old_id": "SLPA M1042",
@@ -1298,9 +1328,10 @@
       "top_fit": "same TOP division",
       "members": 1,
       "person": [],
-      "status": "planned",
-      "new_id": "DENT M1009",
-      "how": "gap-filled"
+      "status": "held_wrong_target",
+      "new_id": null,
+      "how": null,
+      "member_check": "SLP 241 Clinical Experience I is a speech-language pathology assistant course (TOP 1220), not dental"
     },
     "SLPA M1043": {
       "old_id": "SLPA M1043",
@@ -1316,9 +1347,10 @@
       "top_fit": "same TOP division",
       "members": 1,
       "person": [],
-      "status": "planned",
-      "new_id": "DENT M1027",
-      "how": "gap-filled"
+      "status": "held_wrong_target",
+      "new_id": null,
+      "how": null,
+      "member_check": "SLP 246 Clinical Experience II is a speech-language pathology assistant course (TOP 1220), not dental"
     },
     "SURG M1006": {
       "old_id": "SURG M1006",
@@ -1336,7 +1368,8 @@
       "person": [],
       "status": "planned",
       "new_id": "VNRS M1032",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Licensed Vocational Nursing"
     },
     "WELD M1153": {
       "old_id": "WELD M1153",
@@ -1372,7 +1405,8 @@
       "person": [],
       "status": "planned",
       "new_id": "RECR M1169",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Recreation Administration"
     },
     "ARTD M1652": {
       "old_id": "ARTD M1652",
@@ -1390,7 +1424,8 @@
       "person": [],
       "status": "planned",
       "new_id": "JEWL M1652",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Jewelry"
     },
     "ARTS M1075": {
       "old_id": "ARTS M1075",
@@ -1406,9 +1441,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "MUSI M1652",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Race and Ethnicity in American Art, in American Music, and in Performance"
     },
     "AUTB M1056": {
       "old_id": "AUTB M1056",
@@ -1426,7 +1462,8 @@
       "person": [],
       "status": "planned",
       "new_id": "SMTL M1056",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Sheet Metal"
     },
     "AUTB M9001": {
       "old_id": "AUTB M9001",
@@ -1444,7 +1481,8 @@
       "person": [],
       "status": "planned",
       "new_id": "HVAC M9011",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Air Conditioning, Refrigeration, Heating"
     },
     "BUSI M1447": {
       "old_id": "BUSI M1447",
@@ -1462,7 +1500,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CTRP M1447",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Court Reporting"
     },
     "BUSI M1496": {
       "old_id": "BUSI M1496",
@@ -1480,7 +1519,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CTRP M1496",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Court Reporting"
     },
     "BUSI M9059": {
       "old_id": "BUSI M9059",
@@ -1498,7 +1538,8 @@
       "person": [],
       "status": "planned",
       "new_id": "TRNS M9059",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Transportation"
     },
     "CBIT M9001": {
       "old_id": "CBIT M9001",
@@ -1516,7 +1557,8 @@
       "person": [],
       "status": "planned",
       "new_id": "BSOT M9130",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Office Technologies"
     },
     "EDUC M1058": {
       "old_id": "EDUC M1058",
@@ -1552,7 +1594,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENGL M9049",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits English"
     },
     "ELEC M9002": {
       "old_id": "ELEC M9002",
@@ -1570,7 +1613,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MBSK M9002",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Mathematics-Basic Skills: Noncredit"
     },
     "ELEC M9004": {
       "old_id": "ELEC M9004",
@@ -1588,7 +1632,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MBSK M9004",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Mathematics-Basic Skills: Noncredit"
     },
     "ELEC M9005": {
       "old_id": "ELEC M9005",
@@ -1606,7 +1651,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENGL M9051",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits English"
     },
     "ELEC M9006": {
       "old_id": "ELEC M9006",
@@ -1624,7 +1670,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MBSK M9006",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Mathematics-Basic Skills: Noncredit"
     },
     "ELEC M9009": {
       "old_id": "ELEC M9009",
@@ -1642,7 +1689,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9040",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Art"
     },
     "ELEC M9017": {
       "old_id": "ELEC M9017",
@@ -1660,7 +1708,8 @@
       "person": [],
       "status": "planned",
       "new_id": "BIOL M9017",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Biological Sciences"
     },
     "ELEC M9020": {
       "old_id": "ELEC M9020",
@@ -1699,7 +1748,8 @@
       "person": [],
       "status": "planned",
       "new_id": "HIST M9050",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits History"
     },
     "EMST M1080": {
       "old_id": "EMST M1080",
@@ -1717,7 +1767,8 @@
       "person": [],
       "status": "planned",
       "new_id": "FIRE M1453",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Fire Technology"
     },
     "EMST M1081": {
       "old_id": "EMST M1081",
@@ -1735,7 +1786,8 @@
       "person": [],
       "status": "planned",
       "new_id": "FIRE M1480",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Fire Technology"
     },
     "ETHS M1250": {
       "old_id": "ETHS M1250",
@@ -1843,7 +1895,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9041",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Art"
     },
     "FCSH M9079": {
       "old_id": "FCSH M9079",
@@ -1861,7 +1914,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9079",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Art"
     },
     "FDNT M1013": {
       "old_id": "FDNT M1013",
@@ -1915,7 +1969,8 @@
       "person": [],
       "status": "planned",
       "new_id": "HORT M1116",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Ornamental Horticulture"
     },
     "HUMA M1081": {
       "old_id": "HUMA M1081",
@@ -1933,7 +1988,8 @@
       "person": [],
       "status": "planned",
       "new_id": "BSOT M1103",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Office Technologies"
     },
     "HVAC M1025": {
       "old_id": "HVAC M1025",
@@ -1950,8 +2006,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "AUTB M1042",
-      "how": "gap-filled"
+      "new_id": "AUTB M1041",
+      "how": "gap-filled",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "MATH M1219": {
       "old_id": "MATH M1219",
@@ -1969,7 +2026,8 @@
       "person": [],
       "status": "planned",
       "new_id": "COMP M1219",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Computer Science"
     },
     "POLS M1077": {
       "old_id": "POLS M1077",
@@ -1987,7 +2045,8 @@
       "person": [],
       "status": "planned",
       "new_id": "PARA M1085",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Legal Assisting"
     },
     "POLS M9001": {
       "old_id": "POLS M9001",
@@ -2005,7 +2064,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CRIM M9006",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Administration of Justice"
     },
     "REAL M9005": {
       "old_id": "REAL M9005",
@@ -2023,7 +2083,8 @@
       "person": [],
       "status": "planned",
       "new_id": "INSR M9005",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Insurance"
     },
     "ARTH M1035": {
       "old_id": "ARTH M1035",
@@ -2039,9 +2100,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "DANC M1514",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "African Art and the Diaspora (art history) beside Dances of the African Diaspora (dance)"
     },
     "ARTH M1620": {
       "old_id": "ARTH M1620",
@@ -2057,9 +2119,10 @@
       "top_fit": "same TOP division",
       "members": 4,
       "person": [],
-      "status": "planned",
-      "new_id": "MUSI M1586",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "three Chicanx art history courses beside one Chicanx/Latinx music course"
     },
     "AUTB M1041": {
       "old_id": "AUTB M1041",
@@ -2077,7 +2140,8 @@
       "person": [],
       "status": "planned",
       "new_id": "DIES M1049",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Diesel Mechanics"
     },
     "AUTB M1042": {
       "old_id": "AUTB M1042",
@@ -2095,7 +2159,8 @@
       "person": [],
       "status": "planned",
       "new_id": "DIES M1050",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Diesel Mechanics"
     },
     "BIOL M1274": {
       "old_id": "BIOL M1274",
@@ -2113,7 +2178,8 @@
       "person": [],
       "status": "planned",
       "new_id": "RADT M1274",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Radiological Technology"
     },
     "BSOT M1103": {
       "old_id": "BSOT M1103",
@@ -2131,7 +2197,8 @@
       "person": [],
       "status": "planned",
       "new_id": "BIOL M1274",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Biological Sciences"
     },
     "BUSI M1105": {
       "old_id": "BUSI M1105",
@@ -2149,7 +2216,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CTRP M1105",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Court Reporting"
     },
     "CNST M1123": {
       "old_id": "CNST M1123",
@@ -2167,7 +2235,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MIRE M1123",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Musical Instrument Repair"
     },
     "DRAF M1044": {
       "old_id": "DRAF M1044",
@@ -2184,8 +2253,9 @@
       "members": 4,
       "person": [],
       "status": "planned",
-      "new_id": "FASH M1136",
-      "how": "gap-filled"
+      "new_id": "FASH M1138",
+      "how": "gap-filled",
+      "member_check": "every member course fits Fashion and Related Technologies"
     },
     "HLTH M9045": {
       "old_id": "HLTH M9045",
@@ -2203,7 +2273,8 @@
       "person": [],
       "status": "planned",
       "new_id": "THTR M9045",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Drama/Theater Arts"
     },
     "HVAC M1026": {
       "old_id": "HVAC M1026",
@@ -2220,8 +2291,9 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "AUTB M1047",
-      "how": "gap-filled"
+      "new_id": "AUTB M1042",
+      "how": "gap-filled",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "MACH M1006": {
       "old_id": "MACH M1006",
@@ -2239,7 +2311,8 @@
       "person": [],
       "status": "planned",
       "new_id": "GSMI M1021",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Gunsmithing"
     },
     "SURG M1005": {
       "old_id": "SURG M1005",
@@ -2257,7 +2330,8 @@
       "person": [],
       "status": "planned",
       "new_id": "VNRS M1031",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Licensed Vocational Nursing"
     },
     "VOCE M1001": {
       "old_id": "VOCE M1001",
@@ -2275,7 +2349,8 @@
       "person": [],
       "status": "planned",
       "new_id": "VNRS M1033",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Licensed Vocational Nursing"
     },
     "ARTS M1275": {
       "old_id": "ARTS M1275",
@@ -2293,7 +2368,8 @@
       "person": [],
       "status": "planned",
       "new_id": "INTD M1275",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Interior Design"
     },
     "ARTS M1318": {
       "old_id": "ARTS M1318",
@@ -2311,7 +2387,8 @@
       "person": [],
       "status": "planned",
       "new_id": "INTD M1318",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Interior Design"
     },
     "ARTS M1319": {
       "old_id": "ARTS M1319",
@@ -2329,7 +2406,8 @@
       "person": [],
       "status": "planned",
       "new_id": "INTD M1319",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Interior Design"
     },
     "AUTO M1267": {
       "old_id": "AUTO M1267",
@@ -2347,7 +2425,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M1267",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M1296": {
       "old_id": "AUTO M1296",
@@ -2365,7 +2444,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M1296",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M1299": {
       "old_id": "AUTO M1299",
@@ -2383,7 +2463,8 @@
       "person": [],
       "status": "planned",
       "new_id": "SCLT M1299",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Supply Chain Technology"
     },
     "AUTO M1316": {
       "old_id": "AUTO M1316",
@@ -2401,7 +2482,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M1316",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M1320": {
       "old_id": "AUTO M1320",
@@ -2419,7 +2501,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M1320",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M9014": {
       "old_id": "AUTO M9014",
@@ -2437,7 +2520,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M9014",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M9024": {
       "old_id": "AUTO M9024",
@@ -2455,7 +2539,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M9024",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M9025": {
       "old_id": "AUTO M9025",
@@ -2473,7 +2558,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M9025",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "AUTO M9027": {
       "old_id": "AUTO M9027",
@@ -2491,7 +2577,8 @@
       "person": [],
       "status": "planned",
       "new_id": "AUTB M9027",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Auto Body Technology"
     },
     "BUSI M1465": {
       "old_id": "BUSI M1465",
@@ -2509,7 +2596,8 @@
       "person": [],
       "status": "planned",
       "new_id": "GEOG M1465",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Geography"
     },
     "BUSI M9161": {
       "old_id": "BUSI M9161",
@@ -2527,7 +2615,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CTRP M9161",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Court Reporting"
     },
     "BUSI M9162": {
       "old_id": "BUSI M9162",
@@ -2545,7 +2634,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CTRP M9162",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Court Reporting"
     },
     "CHEM M1088": {
       "old_id": "CHEM M1088",
@@ -2561,9 +2651,10 @@
       "top_fit": "same TOP division",
       "members": 3,
       "person": [],
-      "status": "planned",
-      "new_id": "PHYS M1812",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "three Essential Math Skills for Engineers and Scientists courses beside four physics courses"
     },
     "CNSM M1007": {
       "old_id": "CNSM M1007",
@@ -2581,7 +2672,8 @@
       "person": [],
       "status": "planned",
       "new_id": "TRNS M1015",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Transportation"
     },
     "CNST M9035": {
       "old_id": "CNST M9035",
@@ -2599,7 +2691,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ADCT M9035",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Adapted Computer Technology: Disabled Students Programs and Services"
     },
     "COMP M1045": {
       "old_id": "COMP M1045",
@@ -2617,7 +2710,8 @@
       "person": [],
       "status": "planned",
       "new_id": "HLTH M1228",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Health"
     },
     "EDUC M1053": {
       "old_id": "EDUC M1053",
@@ -2633,9 +2727,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "PEDS M1053",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Recreational Activities Skills beside Adapted Weight Training"
     },
     "EDUC M1056": {
       "old_id": "EDUC M1056",
@@ -2671,7 +2766,8 @@
       "person": [],
       "status": "planned",
       "new_id": "COAC M1060",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Coaching"
     },
     "EDUC M1062": {
       "old_id": "EDUC M1062",
@@ -2707,7 +2803,8 @@
       "person": [],
       "status": "planned",
       "new_id": "FASH M9030",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Fashion and Related Technologies"
     },
     "EDUC M9013": {
       "old_id": "EDUC M9013",
@@ -2725,7 +2822,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9038",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Art"
     },
     "EDUC M9014": {
       "old_id": "EDUC M9014",
@@ -2743,7 +2841,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9039",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Art"
     },
     "EDUC M9037": {
       "old_id": "EDUC M9037",
@@ -2761,7 +2860,8 @@
       "person": [],
       "status": "planned",
       "new_id": "THTR M9037",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Drama/Theater Arts"
     },
     "ELEC M1097": {
       "old_id": "ELEC M1097",
@@ -2777,9 +2877,10 @@
       "top_fit": "same TOP code",
       "members": 3,
       "person": [],
-      "status": "planned",
-      "new_id": "PLMB M1097",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Apprentice Electricians beside Apprentice Plumbers"
     },
     "ELEC M1098": {
       "old_id": "ELEC M1098",
@@ -2795,9 +2896,10 @@
       "top_fit": "same TOP code",
       "members": 9,
       "person": [],
-      "status": "planned",
-      "new_id": "PLMB M1098",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "three Apprentice Electricians courses beside six Apprentice Plumbers courses"
     },
     "ELEC M1099": {
       "old_id": "ELEC M1099",
@@ -2813,9 +2915,10 @@
       "top_fit": "same TOP code",
       "members": 3,
       "person": [],
-      "status": "planned",
-      "new_id": "PLMB M1099",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Apprentice Electricians beside Apprentice Plumbers"
     },
     "ELEC M9008": {
       "old_id": "ELEC M9008",
@@ -2872,7 +2975,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENGL M9052",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits English"
     },
     "ELEC M9045": {
       "old_id": "ELEC M9045",
@@ -2890,7 +2994,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ESLN M9045",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits English as a Second Language (ESL): Noncredit"
     },
     "ELEC M9058": {
       "old_id": "ELEC M9058",
@@ -2906,9 +3011,10 @@
       "top_fit": "different",
       "members": 3,
       "person": [],
-      "status": "planned",
-      "new_id": "ENGL M9058",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "two CAHSEE Math preparation courses beside one CAHSEE English preparation course"
     },
     "ELEC M9061": {
       "old_id": "ELEC M9061",
@@ -2926,7 +3032,8 @@
       "person": [],
       "status": "planned",
       "new_id": "MBSK M9061",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Mathematics-Basic Skills: Noncredit"
     },
     "EMST M1077": {
       "old_id": "EMST M1077",
@@ -2944,7 +3051,8 @@
       "person": [],
       "status": "planned",
       "new_id": "FIRE M1343",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Fire Technology"
     },
     "EMST M1079": {
       "old_id": "EMST M1079",
@@ -2962,7 +3070,8 @@
       "person": [],
       "status": "planned",
       "new_id": "HTEC M1110",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Health Care Ancillaries"
     },
     "ENGL M9049": {
       "old_id": "ENGL M9049",
@@ -2980,7 +3089,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ESLN M9049",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits English as a Second Language (ESL): Noncredit"
     },
     "ENGL M9051": {
       "old_id": "ENGL M9051",
@@ -2998,7 +3108,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ESLN M9051",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits English as a Second Language (ESL): Noncredit"
     },
     "ETHS M1125": {
       "old_id": "ETHS M1125",
@@ -3016,7 +3127,8 @@
       "person": [],
       "status": "planned",
       "new_id": "THTR M1378",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Drama/Theater Arts"
     },
     "ETHS M1277": {
       "old_id": "ETHS M1277",
@@ -3034,7 +3146,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ENVS M1277",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Environmental Technologies"
     },
     "FASH M1136": {
       "old_id": "FASH M1136",
@@ -3050,9 +3163,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "CULN M1213",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Career Opportunities in Fashion beside The Food System and Career Opportunities"
     },
     "FCSH M9036": {
       "old_id": "FCSH M9036",
@@ -3070,7 +3184,8 @@
       "person": [],
       "status": "planned",
       "new_id": "BREW M9036",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Brewing,Fermentation and Distillery Sciences"
     },
     "FCSH M9054": {
       "old_id": "FCSH M9054",
@@ -3088,7 +3203,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9054",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Art"
     },
     "FCSH M9055": {
       "old_id": "FCSH M9055",
@@ -3106,7 +3222,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9055",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Art"
     },
     "FCSH M9056": {
       "old_id": "FCSH M9056",
@@ -3124,7 +3241,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9056",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Art"
     },
     "FCSH M9071": {
       "old_id": "FCSH M9071",
@@ -3142,7 +3260,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9071",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Art"
     },
     "FCSH M9074": {
       "old_id": "FCSH M9074",
@@ -3160,7 +3279,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ARTS M9074",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Art"
     },
     "HIST M1128": {
       "old_id": "HIST M1128",
@@ -3176,9 +3296,10 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "planned",
-      "new_id": "GEOG M1128",
-      "how": "kept number"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "two History and Geography of California courses beside Field Geography"
     },
     "HVAC M1108": {
       "old_id": "HVAC M1108",
@@ -3196,7 +3317,8 @@
       "person": [],
       "status": "planned",
       "new_id": "CSRV M1108",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Computer Service Technology"
     },
     "IDST M9256": {
       "old_id": "IDST M9256",
@@ -3214,7 +3336,8 @@
       "person": [],
       "status": "planned",
       "new_id": "GEOG M9256",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Geography"
     },
     "INDT M9001": {
       "old_id": "INDT M9001",
@@ -3232,7 +3355,8 @@
       "person": [],
       "status": "planned",
       "new_id": "GSMI M9001",
-      "how": "kept number"
+      "how": "kept number",
+      "member_check": "every member course fits Gunsmithing"
     },
     "ITIS M1024": {
       "old_id": "ITIS M1024",
@@ -3250,7 +3374,8 @@
       "person": [],
       "status": "planned",
       "new_id": "ELET M1094",
-      "how": "gap-filled"
+      "how": "gap-filled",
+      "member_check": "every member course fits Electronics"
     },
     "MANU M1016": {
       "old_id": "MANU M1016",
@@ -3266,9 +3391,10 @@
       "top_fit": "same TOP division",
       "members": 3,
       "person": [],
-      "status": "planned",
-      "new_id": "HVAC M1002",
-      "how": "gap-filled"
+      "status": "held_mixed",
+      "new_id": null,
+      "how": null,
+      "member_check": "Air Conditioning under an automotive TOP beside two building air conditioning courses"
     }
   }
 }

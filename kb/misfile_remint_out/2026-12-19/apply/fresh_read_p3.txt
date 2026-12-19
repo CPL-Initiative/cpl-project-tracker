@@ -1,0 +1,215 @@
+# The P3 fresh read of public.kb_curation (S843): every row on a moving id and every pointer naming one.
+# Read live 2026-12-19 17:30:07 UTC through the Supabase MCP; 212 rows; md5 of the rows joined by newline, sorted
+# collate "C": 0858f35386603650ef666892870914c5 (the same SELECT's md5, computed in the database). course_id|field|value|reviewer_email
+ARTD M10BO|merge_into|ARTD M1652|automerge-titlelane-v1@bot
+ARTD M1652|unified_title|Introduction to Stone Setting-Jewelry|automerge-titlelane-v1@bot
+ARTS M12CS|merge_into|ARTD M1652|automerge-titlelane-v1@bot
+ARTS M1319|unified_title|Professional Practice for Interior Design|automerge-v1@bot
+ARTS M90DZ|merge_into|FCSH M9055|automerge-v1@bot
+ARTS M90FG|merge_into|BIOL M9004|automerge-titlelane-v1@bot
+ARTS M90FJ|merge_into|FCSH M9055|automerge-v1@bot
+AUTB M1047|unified_title|Apprentice Inside Wireman 1|automerge-titlelane-v1@bot
+AUTB M1049|unified_title|Apprentice Inside Wireman 10|automerge-titlelane-v1@bot
+AUTB M1050|unified_title|Apprentice Inside Wireman 2|automerge-titlelane-v1@bot
+AUTB M1051|unified_title|Apprentice Inside Wireman 3|automerge-titlelane-v1@bot
+AUTB M1052|unified_title|Apprentice Inside Wireman 4|automerge-titlelane-v1@bot
+AUTB M1053|unified_title|Apprentice Inside Wireman 5|automerge-titlelane-v1@bot
+AUTB M1054|unified_title|Apprentice Inside Wireman 6|automerge-titlelane-v1@bot
+AUTB M1055|unified_title|Apprentice Inside Wireman 7|automerge-titlelane-v1@bot
+AUTB M1056|unified_title|Sheet Metal Work 7|automerge-titlelane-v1@bot
+AUTB M1057|unified_title|Apprentice Inside Wireman 8|automerge-titlelane-v1@bot
+AUTB M1058|unified_title|Apprentice Inside Wireman 9|automerge-titlelane-v1@bot
+AUTB M1076|unified_title|Smq-10 Basics of Architectural Sheet Metal|automerge-titlelane-v1@bot
+AUTB M10AA|merge_into|AUTB M1047|automerge-titlelane-v1@bot
+AUTB M10AF|merge_into|AUTB M1049|automerge-titlelane-v1@bot
+AUTB M10AG|merge_into|AUTB M1076|automerge-titlelane-v1@bot
+AUTB M10AJ|merge_into|AUTB M1050|automerge-titlelane-v1@bot
+AUTB M10AQ|merge_into|AUTB M1051|automerge-titlelane-v1@bot
+AUTB M10AU|merge_into|AUTB M1052|automerge-titlelane-v1@bot
+AUTB M10AX|merge_into|AUTB M1053|automerge-titlelane-v1@bot
+AUTB M10AZ|merge_into|AUTB M1054|automerge-titlelane-v1@bot
+AUTB M10BB|merge_into|AUTB M1055|automerge-titlelane-v1@bot
+AUTB M10BC|merge_into|AUTB M1056|automerge-titlelane-v1@bot
+AUTB M10BD|merge_into|AUTB M1057|automerge-titlelane-v1@bot
+AUTB M10BF|merge_into|AUTB M1058|automerge-titlelane-v1@bot
+AUTB M10CE|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTB M10EW|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTB M10FJ|merge_into|AUTO M1320|automerge-titlelane-v1@bot
+AUTO M10DT|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10DU|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10JF|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10JG|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10JH|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10JI|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10JJ|merge_into|AUTO M1296|automerge-titlelane-v1@bot
+AUTO M10OY|merge_into|AUTO M1267|automerge-titlelane-v1@bot
+AUTO M10OZ|merge_into|AUTO M1267|automerge-titlelane-v1@bot
+AUTO M10PA|merge_into|AUTO M1267|automerge-titlelane-v1@bot
+AUTO M11AS|merge_into|AUTO M1316|automerge-titlelane-v1@bot
+AUTO M11AT|merge_into|AUTO M1320|automerge-titlelane-v1@bot
+AUTO M11CA|merge_into|AUTO M1299|automerge-titlelane-v1@bot
+AUTO M11IO|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AUTO M11JZ|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AUTO M11LW|merge_into|AUTO M1316|automerge-titlelane-v1@bot
+AUTO M11LX|merge_into|AUTO M1316|automerge-titlelane-v1@bot
+AUTO M11LY|merge_into|AUTO M1316|automerge-titlelane-v1@bot
+AUTO M11LZ|merge_into|AUTO M1316|automerge-titlelane-v1@bot
+AUTO M11ON|merge_into|AUTO M1320|automerge-titlelane-v1@bot
+AUTO M11OO|merge_into|AUTO M1320|automerge-titlelane-v1@bot
+AUTO M1267|unified_title|Basic Sheet Metal Operations for Automotive Collision Repair Troubleshooting|automerge-titlelane-v1@bot
+AUTO M1296|discipline|Automotive Technology|mismint-s113@bot
+AUTO M1296|unified_title|Advanced Structural Analysis and Damage Repair Troubleshooting|automerge-titlelane-v1@bot
+AUTO M1299|unified_title|Facility Design & Supply Chain|automerge-titlelane-v1@bot
+AUTO M1316|unified_title|Frame Straightening and Repair Fundamentals|automerge-titlelane-v1@bot
+AUTO M1320|unified_title|Welded Panel Repair and Replacement|automerge-titlelane-v1@bot
+AVIA M1085|unified_title|Ford ASSET Automotive Electrical/Electronic Systems|automerge-titlelane-v1@bot
+AVIA M10BQ|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10BR|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10JI|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10JK|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10JL|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10JN|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10JO|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+AVIA M10JP|merge_into|AVIA M1085|automerge-titlelane-v1@bot
+BIOL M10FJ|merge_into|BIOL M1274|automerge-v1@bot
+BIOL M1274|unified_title|Radiographic Anatomy and Positioning, A|automerge-v1@bot
+BIOL M9004|unified_title|Fundamentals of Drawing for Commercial Artists|automerge-titlelane-v1@bot
+BIOL M90AJ|merge_into|BIOL M9004|automerge-titlelane-v1@bot
+BSOT M10JJ|merge_into|BSOT M1252|automerge-titlelane-v1@bot
+BSOT M10JK|merge_into|BSOT M1252|automerge-titlelane-v1@bot
+BSOT M10JL|merge_into|BSOT M1252|automerge-titlelane-v1@bot
+BSOT M1252|unified_title|Caterpillar Engine Fundamentals|automerge-titlelane-v1@bot
+BUSI M10MD|merge_into|BUSI M1465|automerge-titlelane-v1@bot
+BUSI M1105|unified_title|Computer Aided Transcription - Dictionary Building|automerge-titlelane-v1@bot
+BUSI M11BK|merge_into|BUSI M1496|automerge-titlelane-v1@bot
+BUSI M11MP|merge_into|BUSI M1447|automerge-titlelane-v1@bot
+BUSI M11QD|merge_into|BUSI M1447|automerge-titlelane-v1@bot
+BUSI M1447|unified_title|Theory of Machine Shorthand 2|automerge-titlelane-v1@bot
+BUSI M1465|unified_title|INTERMEDIATE ArcGIS: GIS ANALYSIS|automerge-titlelane-v1@bot
+BUSI M1496|unified_title|CSR/RPR Written Exam Preparation|automerge-titlelane-v1@bot
+BUSI M90AJ|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90AK|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90AM|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90AN|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90AQ|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90AR|merge_into|BUSI M9162|automerge-titlelane-v1@bot
+BUSI M90AS|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90AT|merge_into|BUSI M9162|automerge-titlelane-v1@bot
+BUSI M90BB|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M90BC|merge_into|BUSI M9161|automerge-titlelane-v1@bot
+BUSI M9161|unified_title|120-140 WPM: Multi-Voice Focus|automerge-titlelane-v1@bot
+BUSI M9162|unified_title|160 WPM Speed Goal|automerge-titlelane-v1@bot
+CNST M10AP|merge_into|CNST M1123|automerge-titlelane-v1@bot
+CNST M10NG|merge_into|CNST M1123|automerge-titlelane-v1@bot
+CNST M1123|unified_title|Steel String Guitar Making & Design|automerge-titlelane-v1@bot
+CNST M9035|unified_title|Assistive Computer Technology: Access to Computers|automerge-titlelane-v1@bot
+CNST M90AD|merge_into|CNST M9035|automerge-titlelane-v1@bot
+CNST M90AH|merge_into|CNST M9035|automerge-titlelane-v1@bot
+CNST M90AI|merge_into|CNST M9035|automerge-titlelane-v1@bot
+COMP M10OQ|merge_into|MATH M1219|automerge-v1@bot
+CTRP M10AY|merge_into|BUSI M1105|automerge-titlelane-v1@bot
+CTRP M10AZ|merge_into|BUSI M1105|automerge-titlelane-v1@bot
+CTRP M10BA|merge_into|BUSI M1105|automerge-titlelane-v1@bot
+CTRP M10BB|merge_into|BUSI M1105|automerge-titlelane-v1@bot
+CTRP M10CE|merge_into|BUSI M1496|automerge-titlelane-v1@bot
+ECOL M9001|unified_title|Choral Ensemble (Ei)|automerge-v1@bot
+EDUC M1060|unified_title|Theory and Technical Analysis of Defensive Football|automerge-titlelane-v1@bot
+EDUC M10AS|merge_into|EDUC M1060|automerge-titlelane-v1@bot
+EDUC M9037|unified_title|Acting for Commercials 16adult|automerge-titlelane-v1@bot
+EDUC M90AH|merge_into|EDUC M9037|automerge-titlelane-v1@bot
+EDUC M90BQ|merge_into|EDUC M9037|automerge-titlelane-v1@bot
+ELEC M10AF|merge_into|AUTB M1047|automerge-titlelane-v1@bot
+ELEC M10AR|merge_into|AUTB M1050|automerge-titlelane-v1@bot
+ELEC M10BA|merge_into|AUTB M1051|automerge-titlelane-v1@bot
+ELEC M10BI|merge_into|AUTB M1052|automerge-titlelane-v1@bot
+ELEC M10BN|merge_into|AUTB M1053|automerge-titlelane-v1@bot
+ELEC M10BU|merge_into|AUTB M1054|automerge-titlelane-v1@bot
+ELEC M10CD|merge_into|AUTB M1055|automerge-titlelane-v1@bot
+ELEC M10CH|merge_into|AUTB M1057|automerge-titlelane-v1@bot
+ELEC M10CJ|merge_into|AUTB M1058|automerge-titlelane-v1@bot
+ELEC M9009|unified_title|High School Art and Creative Expression 6A|automerge-titlelane-v1@bot
+ELEC M9061|unified_title|Spanish Supplemental General Education Development (GED) Math|automerge-titlelane-v1@bot
+ELEC M9062|unified_title|Intermediate English as a Second Language (ESL) - High|automerge-v1@bot
+ELEC M90AJ|merge_into|ELEC M9009|automerge-titlelane-v1@bot
+ELEC M90DC|merge_into|ELEC M9061|automerge-titlelane-v1@bot
+ELEC M90DD|merge_into|ELEC M9061|automerge-titlelane-v1@bot
+ELEC M90DN|merge_into|ELEC M9062|automerge-v1@bot
+ELET M10FW|merge_into|AUTO M1299|automerge-titlelane-v1@bot
+EMST M1077|unified_title|Fire Fighter 1 & 2 Academy Without EMT 1|automerge-titlelane-v1@bot
+EMST M1079|unified_title|Medical Assisting 2 Specialty Procedures|automerge-titlelane-v1@bot
+EMST M1080|unified_title|Fire Apparatus Engineer 200|automerge-titlelane-v1@bot
+EMST M1081|unified_title|Fire Engineer Academy|automerge-titlelane-v1@bot
+EMST M10AB|merge_into|EMST M1077|automerge-titlelane-v1@bot
+EMST M10CK|merge_into|EMST M1081|automerge-titlelane-v1@bot
+EMST M10DA|merge_into|EMST M1080|automerge-titlelane-v1@bot
+EMST M10DB|merge_into|EMST M1080|automerge-titlelane-v1@bot
+EMST M10DC|merge_into|EMST M1080|automerge-titlelane-v1@bot
+EMST M10DD|merge_into|EMST M1080|automerge-titlelane-v1@bot
+EMST M10DE|merge_into|EMST M1080|automerge-titlelane-v1@bot
+EMST M10DF|merge_into|EMST M1080|automerge-titlelane-v1@bot
+EMST M10IW|merge_into|EMST M1079|automerge-titlelane-v1@bot
+ENGL M9049|unified_title|ESL Basic Skills|automerge-v1@bot
+ENGL M9051|unified_title|Intermediate ESL Skills|automerge-v1@bot
+ENGL M90CT|merge_into|ENGL M9049|automerge-v1@bot
+ENGL M90EJ|merge_into|ENGL M9051|automerge-v1@bot
+ENGL M90EK|merge_into|ENGL M9051|automerge-v1@bot
+ENVS M10RJ|merge_into|AUTB M1049|automerge-titlelane-v1@bot
+ESOL M90SX|merge_into|ENGL M9049|automerge-v1@bot
+ESOL M91FS|merge_into|ELEC M9062|automerge-v1@bot
+ETHS M10ET|merge_into|ETHS M1277|automerge-titlelane-v1@bot
+ETHS M10MY|merge_into|ETHS M1277|automerge-titlelane-v1@bot
+ETHS M10RN|merge_into|ETHS M1277|automerge-titlelane-v1@bot
+ETHS M1277|unified_title|Environmental Resource Management and Pollution Prevention: Energy, Chemicals and Waste|automerge-titlelane-v1@bot
+FCSH M9055|unified_title|Painting and Drawing|automerge-v1@bot
+FIRE M1343|unified_title|Film Festival Analysis|automerge-titlelane-v1@bot
+FIRE M1453|unified_title|Spanish and Latin American Film|automerge-v1@bot
+FIRE M9005|merge_into|FIRE M9006|automerge-titlelane-v1@bot
+FIRE M9006|unified_title|Cake Decorating for Special Occasions|automerge-titlelane-v1@bot
+FTVE M10DZ|merge_into|FIRE M1343|automerge-titlelane-v1@bot
+GEOG M10BA|merge_into|BUSI M1465|automerge-titlelane-v1@bot
+GSMI M10DP|merge_into|MACH M1006|automerge-titlelane-v1@bot
+HTEC M10EG|merge_into|EMST M1079|automerge-titlelane-v1@bot
+HVAC M1095|unified_title|Computerized Automotive Damage Appraisal|automerge-titlelane-v1@bot
+HVAC M10AI|merge_into|AUTB M1076|automerge-titlelane-v1@bot
+HVAC M10IO|merge_into|HVAC M1095|automerge-titlelane-v1@bot
+HVAC M10IP|merge_into|HVAC M1095|automerge-titlelane-v1@bot
+HVAC M10NR|merge_into|HVAC M1108|automerge-titlelane-v1@bot
+HVAC M1108|unified_title|Introduction to Personal Computer Hardware and Software|automerge-titlelane-v1@bot
+INDT M10GU|merge_into|AUTB M1076|automerge-titlelane-v1@bot
+INDT M10LZ|merge_into|HVAC M1108|automerge-titlelane-v1@bot
+INDT M10YI|merge_into|AUTB M1056|automerge-titlelane-v1@bot
+INTD M10FH|merge_into|ARTS M1319|automerge-v1@bot
+ITIS M12AY|merge_into|ITIS M1609|automerge-v1@bot
+ITIS M1609|unified_title|Sanitation for Food Service|automerge-v1@bot
+KINE M10WT|merge_into|EDUC M1060|automerge-titlelane-v1@bot
+MACH M1006|unified_title|General Gunsmithing - Advanced|automerge-titlelane-v1@bot
+MANU M10EX|merge_into|AUTO M1299|automerge-titlelane-v1@bot
+MATH M1219|unified_title|Object-Oriented Programming and Design|automerge-v1@bot
+MUSI M10RD|merge_into|MUSI M1592|automerge-titlelane-v1@bot
+MUSI M10YT|merge_into|MUSI M1592|automerge-titlelane-v1@bot
+MUSI M1592|unified_title|Street Jazz (Beginning Hip Hop) Teaching Assistant|automerge-titlelane-v1@bot
+MUSI M90DF|merge_into|ECOL M9001|automerge-v1@bot
+NRSR M10LP|merge_into|NRSR M1235|automerge-v1@bot
+NRSR M10LQ|merge_into|NRSR M1235|automerge-v1@bot
+NRSR M10LY|merge_into|NRSR M1236|automerge-titlelane-v1@bot
+NRSR M1235|unified_title|Medical Nursing and Animal Care|automerge-v1@bot
+NRSR M1236|unified_title|Large Animal Nursing Laboratory|automerge-titlelane-v1@bot
+PUBS M10AA|merge_into|EMST M1077|automerge-titlelane-v1@bot
+PUBS M10DG|merge_into|EMST M1081|automerge-titlelane-v1@bot
+RADT M10CZ|merge_into|BIOL M1274|automerge-v1@bot
+REAL M9005|unified_title|Fundamentals of Insurance - Property/Casualty and Health|automerge-titlelane-v1@bot
+REAL M90AI|merge_into|REAL M9005|automerge-titlelane-v1@bot
+RMGT M10BP|merge_into|ITIS M1609|automerge-v1@bot
+SPAN M10DF|merge_into|FIRE M1453|automerge-v1@bot
+SPAN M10VP|merge_into|FIRE M1453|automerge-v1@bot
+SURG M1005|unified_title|Advanced Project-Based Medical Surgical Reasoning|automerge-titlelane-v1@bot
+SURG M1006|unified_title|VN Intermediate Medical Surgical Clinical|automerge-titlelane-v1@bot
+SURG M10AF|merge_into|SURG M1005|automerge-titlelane-v1@bot
+SURG M10AN|merge_into|SURG M1005|automerge-titlelane-v1@bot
+SURG M10AW|merge_into|SURG M1006|automerge-titlelane-v1@bot
+SURG M10BB|merge_into|SURG M1006|automerge-titlelane-v1@bot
+VETT M10BC|merge_into|NRSR M1236|automerge-titlelane-v1@bot
+VOCE M90JU|merge_into|REAL M9005|automerge-titlelane-v1@bot
+WELD M10OA|merge_into|WELD M1169|automerge-titlelane-v1@bot
+WELD M10QM|merge_into|WELD M1169|automerge-titlelane-v1@bot
+WELD M1169|unified_title|Fundamentals of Wilderness Education and Outdoor Leadership|automerge-titlelane-v1@bot
