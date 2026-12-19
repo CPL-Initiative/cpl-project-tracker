@@ -1,0 +1,13 @@
+{
+  "what": "Three cpl_memory rows filed by S842 (SkyPetrel) at its light checkpoint, INSERT-only where no row holds the slug",
+  "table": "cpl_memory",
+  "at": "2026-12-19T15:36Z",
+  "by": "S842 (SkyPetrel)",
+  "rows": [
+    {"slug": "r-curated-means-reviewed-batch-sam-2026-12-19", "id": "3513b1eb-59d8-4537-bb9a-c50259c5c4dc", "kind": "decision"},
+    {"slug": "r-canonical-tabs-get-synthesized-drafts-sam-2026-12-19", "id": "c5dcbc8c-3960-40c0-a494-320b182024c2", "kind": "decision"},
+    {"slug": "f-june-fold-filed-homonym-codes-under-majority-subject-s842", "id": "882b0d95-b67f-4394-8057-c664b3669ae6", "kind": "fact"}
+  ],
+  "live_select": "the INSERT's RETURNING clause gave the three slugs and ids above (2026-12-19T15:36Z)",
+  "rollback": "delete from cpl_memory where id in ('3513b1eb-59d8-4537-bb9a-c50259c5c4dc','c5dcbc8c-3960-40c0-a494-320b182024c2','882b0d95-b67f-4394-8057-c664b3669ae6');"
+}

@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_842_handoff.md
+---
+
 # Session 841 handoff (SkyAlbatross, S840 → SkyCormorant)
 
 **EMERGENCY checkpoint** (context at 98% after one compact). Not refreshed: INDEX rebuild, To-Do feed, pipeline tab,
