@@ -7,9 +7,12 @@
 A re-mint apply re-keys SkyView's points in place (#4893: 23 re-keyed, none moved), but a split's new id has no point
 until the layout is rebuilt, and a full rebuild (kb/_build_ccr_universe.py) re-solves the map: on 2026-12-19 it moved
 80 of 158 islands, up to 5,230 units, to place 41 missing ids. People find a discipline where they last saw it, so this
-script keeps every island and every existing point, and adds each missing identity at the offset from its island's
-centre that a fresh build gives it. An identity the fresh build no longer has is taken off. Stand-alone points (`a`)
-are left as committed. The member lists carry no coordinates, so the fresh members file is taken whole.
+script keeps every island center, and every point the fresh build files the same way (same island, same kind, and
+for a stand-alone point (`a`) the same parent `o`) stays exactly where it was. Every other fresh point takes the offset
+from its island's center that the fresh build gives it: a new identity, an identity a re-mint filed under another
+discipline, and a stand-alone re-pointed at a new parent. A point the fresh build no longer has is taken off. The
+member lists carry no coordinates, so the fresh members file is taken whole, and the corpus counts no point carries
+(member rows, described courses) come from the fresh build.
 
 The fresh build runs into a temporary folder (~25 s); the committed files change only with --write. Undo: git revert.
 """
@@ -63,10 +66,10 @@ def free_spot(x, y, others, isl):
 def place(committed, fresh):
     """(the committed layout synced to the fresh build's points, a report).
 
-    Every island keeps its committed centre. A committed point stays exactly where it is when the fresh build files it
+    Every island keeps its committed center. A committed point stays exactly where it is when the fresh build files it
     in the same island, as the same kind (identity or stand-alone) and, for a stand-alone, around the same parent.
     Any other fresh point (a new identity, a stand-alone re-pointed at a new parent, one filed in another island) takes
-    its fresh offset from its island's centre. A point the fresh build no longer has is taken off."""
+    its fresh offset from its island's center. A point the fresh build no longer has is taken off."""
     old = {i["d"]: i for i in committed["islands"]}
     new = {i["d"]: i for i in fresh["islands"]}
     missing = sorted(set(new) - set(old))
@@ -115,6 +118,10 @@ def place(committed, fresh):
     c["stand_alone"] = c["orbiting"] + c["rim"]
     c["orbiting_cross"] = sum(1 for p in allp if p.get("h"))
     c["points"] = len(allp)
+    # The counts no point carries follow the fresh build, which wrote the members payload taken whole above.
+    for k in ("member_rows", "member_rows_all_identities", "described_courses", "orbiting_from_no_discipline"):
+        if k in (fresh.get("counts") or {}):
+            c[k] = fresh["counts"][k]
     b = committed["bounds"]
     b.update(x0=min(b["x0"], min(p["x"] for p in allp)), x1=max(b["x1"], max(p["x"] for p in allp)),
              y0=min(b["y0"], min(p["y"] for p in allp)), y1=max(b["y1"], max(p["y"] for p in allp)))
