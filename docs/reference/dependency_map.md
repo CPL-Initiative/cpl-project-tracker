@@ -2211,6 +2211,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/mq_view_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mtsac_slo_read_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mtsac_webcms_convert_test.py` | workflows: `js-tests.yml` | — |
+| `tests/napa_pdf_outline_test.py` | workflows: `js-tests.yml` | — |
 | `tests/nc_subject_saves_test.py` | workflows: `js-tests.yml` | — |
 | `tests/next_slo_colleges_test.py` | workflows: `js-tests.yml` | — |
 | `tests/no_hard_gates_guard_test.py` | workflows: `js-tests.yml` | — |
@@ -2803,5 +2804,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1780 file
+Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1781 file
 datasets · 216 external services · 865 consumers · 88 workflows · 42 tabs.
