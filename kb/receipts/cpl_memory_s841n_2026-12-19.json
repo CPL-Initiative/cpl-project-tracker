@@ -1,0 +1,20 @@
+{
+ "what": "Two cpl_memory rows from the S841n night run (the 10:12Z firing of 2026-12-19), INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-19T10:30Z",
+ "by": "S841n (night run, 10:12Z firing)",
+ "rows": [
+  {
+   "slug": "m-credential-watch-dec19-anthropic-five-s841n",
+   "id": "b4e109e2-1670-42ae-9c2f-f450698dd011",
+   "kind": "milestone"
+  },
+  {
+   "slug": "f-anon-500s-after-loaded-at-index-s841n",
+   "id": "f9dc4c98-5599-4330-a305-3bea295d4d30",
+   "kind": "fact"
+  }
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the two slugs and ids above (2026-12-19, about 10:30Z)",
+ "rollback": "delete from cpl_memory where id in ('b4e109e2-1670-42ae-9c2f-f450698dd011','f9dc4c98-5599-4330-a305-3bea295d4d30');"
+}

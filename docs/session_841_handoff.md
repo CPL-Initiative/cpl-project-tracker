@@ -34,3 +34,57 @@ Also open on lanes worked this week: eacr-exhibit-cr-adoption (waits on Sam's lo
 program-requirements-harvest (Collect by Jan 15; COBIx's freshness spec on #4455, items 3 to 6).
 Collection (Merced guest read, night runs); Funding (map the sender in `kb/governance_surface_map.json`; the Nudge
 is ask-gated); read-before items (cer-procedures, commons, governance #4557/#4558, my-college-action-page).
+
+## Night run (S841n), 2026-12-19
+
+**The 10:12Z firing.** S841 worked after this handoff (#5112 Merced, #5114 Napa Valley, #5115) and was not live at
+10:13Z: no run in flight, its last merge at 08:59Z. The queue lock was free. The day's dashboard run had passed
+(50453086856), so none was dispatched.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready to read (floor 25; 30 more wait on a reader
+change), no freed batch, no rotation (Monday and Thursday only), and the UTC day's outline slots used by S841
+(Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835). So no capture, no paid
+read and no outline run went out; $0.
+
+What it did:
+- **#5116** (merged 10:33Z, low-risk): COBIx's #5104 ported, as S836n ported #5047. `docs/reference/sam_rulings.md` is COBIx's file
+  at da85f6e0, unchanged (81 rows of Sam's Dec 18 rulings), with the docs index rebuilt; #5104 failed `test` on the
+  stale index alone. #5104 is closed with that pointer.
+- **#5118** (merged 10:47Z; step 10, the credential watch for Dec 19): Amazon Web Services, IBM, Oracle, Salesforce, GIAC, IAPP and
+  Anthropic read. Eight added and one renamed; the catalog reads 7,506 (from 7,498). Anthropic's Credly listing
+  carries Claude Certified Developer - Professional and four badges that were not rows, and the row Claude Resident
+  Engineer takes the badge's name, Claude Frontier Deployed Resident. IBM Certified Bob v2 Developer - Associate;
+  Salesforce Certified AIforce Foundations and Agentforce Sales Foundations. Steps 3 and 4 were not run: outcome
+  not recorded. `cpl_memory` `m-credential-watch-dec19-anthropic-five-s841n`.
+- **#5119** (merged 10:44Z, low-risk): the nightly Commons click-through failed one link of 15 at 10:20Z (issue #5117, run
+  50475251633). The written difference for `#exhibits/list/left` was recorded at Commons 812 and List 579; both
+  read 2 now that S814's 374 keep decisions (`left-map-keep-s814@bot`, live `kb_curation`) are in
+  `kb/left_map_decisions.json`. The units still differ, so the rule keeps a written difference at 2 and 2.
+  `commons-clickthrough.yml` was dispatched on `main` at 10:49Z; #5117's last comment carries the run and its result.
+- **Hunt rows:** Merced's and Napa Valley's outline rows are closed on a live SELECT (Merced 927 SLO and 896
+  objective rows; Napa Valley 481 and 481, the load's 480 and 480 plus the two flagged LACCD rows). Glendale's full
+  guest read is the first outline run of Dec 20 UTC, Coalinga's of Dec 21.
+- **The anon timeouts, measured** (`hunt-programs-anon-reads-of-program-records-time-out-s836n`, recheck Dec 20):
+  in the 24 hours to 10:30Z, anon HTTP 500 answers on `program_requirement_records` fell from 42 to 13, and the
+  Commons build's day-window burst is gone after #5071's index. What remains is the Programs List's own first pages
+  (`program_requirements.js` `getAllRows` pages by offset and asks the count on page 1; a second try passes) and 15
+  answers on `course_outcomes` after outcome loads. The List's paging by key is the next build item on the row.
+  `cpl_memory` `f-anon-500s-after-loaded-at-index-s841n`; receipt `kb/receipts/cpl_memory_s841n_2026-12-19.json`.
+
+Open PRs as this firing leaves them: #4726 (S803n's draft, as it stands, on `hunt-programs-job4-item4-shared-pages`).
+
+Not worked this firing, each still due: the UI pass (`ui_pass.py --next` names funding-model, last pass
+2026-11-11); the seven Library requests and nine revise requests (step 6, read live at 10:16Z, the oldest from
+2026-11-12); the other queue-owned hunt rows with a recheck date of Dec 19 or earlier (Santiago Canyon's two
+courses, the Coast district's and Orange Coast's 404 pages, the Jev artifact, Sequoias' older outlines, Reedley's
+index run, the outlines not in pairs): outcome not recorded for any of them. Step 7 has no unbuilt rule, step 9 no
+open request, and no to-do was marked done since Dec 18. Step 8 runs on Sunday. The standing sheet's replies were
+not read.
+
+The lanes this handoff does not name by slug, for the next checkpoint: governance-team-enablement and
+implementation-funding (both under *Next queue* as Funding and governance #4557/#4558).
+
+Let go: no PR subscription, check-in or artifact watch was made. The queue lock (`S841n 2026-12-19T10:12Z`) is
+released at the end of the firing.
+
+Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$25 + $0; 10:12-11:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5116, #5118, #5119). Waiting on COBIx: none. Hunt rows added: 0 (2 closed, 3 rechecked).
