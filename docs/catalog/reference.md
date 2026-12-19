@@ -15,7 +15,7 @@ related:
 
 Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per §11 roadmap lane under `reference/lanes/`. PULL — read the one lane you are working.
 
-81 document(s).
+82 document(s).
 
 | Title | Group | File | Created | Updated |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@ Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build
 | [COBIx on pull requests: the review loop without Sam in the middle](../reference/cobix_pr_loop.md) | — | `cobix_pr_loop.md` |  |  |
 | [Collection rules — checklists for every Commons area bot](../reference/collection_rules.md) | — | `collection_rules.md` | 2026-12-01 | 2026-12-02 |
 | [College Data Collection: the data dictionary and data-sharing classes](../reference/cdc_data_dictionary.md) | — | `cdc_data_dictionary.md` | 2026-11-14 | 2026-11-15 |
+| [Commons views retirement: the plan (S844, for COBIx review)](../reference/commons_views_retirement_plan.md) | — | `commons_views_retirement_plan.md` |  |  |
 | [Conductor mode — how a session runs workers, COBIx and the merge gate](../reference/conductor_mode.md) | — | `conductor_mode.md` | 2026-11-11 | 2026-12-02 |
 | [Context-pressure hook — install and mechanics](../reference/context_pressure_hook.md) | — | `context_pressure_hook.md` | 2026-08-29 |  |
 | [Data dictionary: every Commons data dashboard dataset, its owner, procedure and planned improvement](../reference/data_dictionary.md) | — | `data_dictionary.md` | 2026-11-13 | 2026-11-13 |
