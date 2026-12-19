@@ -5,7 +5,7 @@ tags: [handoff, session-844]
 ---
 # Session 844 handoff: you are SkyAuklet
 
-You are Session 844, **SkyAuklet**. SkyKittiwake (S843) wrote this at a full Rule 9 checkpoint at the WARN line (c1, about 95,000 tokens left).
+You are Session 844, **SkyAuklet**. SkyKittiwake (S843) wrote this at a full Rule 9 checkpoint at the WARN line (c1), then added the #5134 failure notes at the EMERGENCY line (50,000 left). Not refreshed after the checkpoint: everything but this handoff.
 
 Spend: not available; 2026-12-19T16:00Z to 2026-12-19T19:00Z.
 
@@ -17,7 +17,7 @@ Spend: not available; 2026-12-19T16:00Z to 2026-12-19T19:00Z.
 3. Merge order: #5134 (re-mint apply), then #5135 (this handoff; low-risk).
 
 ## First, before 06:17 UTC tonight: #5134's database steps
-[#5134](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5134) applies 123 misfiled-subject moves (19 mixed and 2 wrong-target held). COBIx cleared a201eef1 and 4491dc9e; ef190da6 only rebuilds `prototype/ccr_cpl.json`. Re-subscribe. If a lint names another stale generated file, rebuild only that file and say so on the PR. After the merge: dispatch `supabase-rekey.yml` with `alias_map_path=kb/misfile_remint_out/2026-12-19/apply/alias_map.json`; confirm `supabase-migrate.yml` ran `2026-12-19_s843_misfile_remint_discipline`; run one live SELECT (no `kb_curation` rows on the 123 old ids; AUTB M1296 `discipline` reads Auto Body Technology) and record it on the receipt. Then refresh the Pipeline tab's re-mint card (step 7, deferred here because #5134 had not merged).
+[#5134](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5134) applies 123 misfiled-subject moves (19 mixed and 2 wrong-target held). COBIx cleared a201eef1 and 4491dc9e; ef190da6 only rebuilds `prototype/ccr_cpl.json`. Re-subscribe. If a lint names another stale generated file, rebuild only that file and say so on the PR. After the merge: dispatch `supabase-rekey.yml` with `alias_map_path=kb/misfile_remint_out/2026-12-19/apply/alias_map.json`; confirm `supabase-migrate.yml` ran `2026-12-19_s843_misfile_remint_discipline`; run one live SELECT (no `kb_curation` rows on the 123 old ids; AUTB M1296 `discipline` reads Auto Body Technology) and record it on the receipt. **Open failures on #5134 (S843 reached the emergency line before fixing them):** (a) `tests/exhibit_common_titles_plan_test.py` fails only on this branch (passes on main): the Dec 5 receipt's undo now reads 108 titles as drifted, over its 10% bound, most likely from the 3 re-keyed rows in `kb/coci_articulations.json`; find which file the drift reads and whether the undo should resolve ids through `kb/alias_chain.py`, never loosen the bound. (b) `tests/commons_outline_fixes.test.js` (lints 2, "no typed-in figure is left") failed on 4491dc9e; check whether it is this PR's. (c) Head 2026-12-19 rebuilt `prototype/ccr_cpl_universe_members.json`; `kb/status/local_subject_titles.json` read current locally. Say on the PR what each was. Then refresh the Pipeline tab's re-mint card (step 7, deferred here because #5134 had not merged).
 
 ## Sam's decisions this session (S843)
 - "Build with the check": a re-mint moves a group only when its member courses agree.
