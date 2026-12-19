@@ -437,7 +437,9 @@ def rule_stacked_roadmap_cell(entry):
     """Roadmap state that has become an append-only log rather than current
     truth — in CLAUDE.md's §11 pointer table, or in any lane file it points to."""
     rel = entry["rel"]
-    is_claude = rel == "CLAUDE.md"
+    # The §11 table moved to docs/reference/roadmap.md (S844, memory Phase 1);
+    # CLAUDE.md is still read in case a row is pasted back there.
+    is_claude = rel in ("CLAUDE.md", "docs/reference/roadmap.md")
     is_lane = rel.startswith("docs/reference/lanes/") and rel.endswith(".md")
     if not (is_claude or is_lane):
         return None

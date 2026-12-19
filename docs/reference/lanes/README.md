@@ -9,8 +9,8 @@ obsidian-folder: cpl-project-tracker/reference/lanes
 
 # Roadmap lanes
 
-`CLAUDE.md` §11 is a POINTER INDEX; each lane's current truth lives in a file
-here. At checkpoint you update the LANE FILE, and touch the §11 row only when
+The Roadmap ([`roadmap.md`](../roadmap.md), moved from `CLAUDE.md` §11 in S844) is a POINTER INDEX; each lane's current truth lives in a file
+here. At checkpoint you update the LANE FILE, and touch the Roadmap row only when
 the lane's STATE changes.
 
 ## ⚠️ A NEEDS-SAM marker here is ALSO an item on the standing sheet
@@ -54,7 +54,7 @@ Completed rows through S32 are in [`docs/roadmap_archive.md`](../../roadmap_arch
 A lane that has shipped and is stable — **no NEXT, no NEEDS SAM, no BLOCKED in
 its own text** — moves verbatim to
 [`docs/reference/finished_workstreams.md`](../finished_workstreams.md) and its
-row leaves §11's table.
+row leaves the Roadmap table (`docs/reference/roadmap.md`).
 
 
 ## Moved from CLAUDE.md (S760, 2026-12-01)
