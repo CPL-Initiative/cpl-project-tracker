@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 333,
+    "rows": 334,
     "frees": 28232,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 28232,
       "credentials": 884,
-      "other": 6113,
+      "other": 6114,
       "programs": 2509
     },
     "kinds": {
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 9,
-        "frees": 1804
+        "rows": 10,
+        "frees": 1805
       },
       "outline_source": {
         "rows": 19,
@@ -9634,6 +9634,34 @@
       "found_on": "2026-12-13",
       "recheck_on": "2026-12-21",
       "recheck_note": "S830, 2026-12-17: not rechecked this firing; no capture of Evergreen Valley was in Thursday's five. Outcome not recorded."
+    },
+    {
+      "area": "library",
+      "id": "hunt-library-contents-id-starting-with-digit-refused-s841n",
+      "kind": "reader_fix",
+      "college": "Statewide",
+      "source": "chatbox/supabase/functions/library-revise-draft/contents.mjs, slug(); scripts/library_publish.py, CONTENTS and main_problems; COBIx on #5126 (2026-12-19 14:40Z)",
+      "reason": "The contents list links each main heading by its id. slug() makes an id from the heading's words and can start it with a digit (a heading such as 1. Welcome gives #1-welcome). The publisher takes a link to #id only when the id starts with a letter, in the contents list and anywhere else on the page, so a long new piece with such a heading would be refused when a person approves it. No piece has met it: Module 4.1's ids start h-.",
+      "examples": [
+        "contents.mjs: slug = lowercased words, non-alphanumerics to -, first 60 characters; nothing puts a letter first",
+        "library_publish.py: an href must match #[A-Za-z][A-Za-z0-9_-]* in CONTENTS and in main_problems",
+        "Module 4.1 (published 2026-12-19, run 50500280690): its links read #h-welcome, #h-take-a-quiz and the like, and passed"
+      ],
+      "found_on": "2026-12-19",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Library)",
+      "leaves_when": "contents.mjs puts a letter first on an id that would start with a digit (deployed), or both publisher rules take a digit first, with a test for a heading that starts with a number.",
+      "frees": {
+        "n": 1,
+        "what": "refusal a long new piece can meet on approval"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Build",
+      "from": "S841n, the 14:12Z firing, 2026-12-19 (docs/session_841_handoff.md, night section)",
+      "key": "hunt-library-contents-id-starting-with-digit-refused-s841n"
     },
     {
       "area": "programs",
