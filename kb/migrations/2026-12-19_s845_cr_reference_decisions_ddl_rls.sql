@@ -40,6 +40,10 @@ create policy crd_update on public.cr_reference_decisions for update to authenti
 create policy crd_delete on public.cr_reference_decisions for delete to authenticated
   using (public.is_allowed_reviewer() and lower(updated_by) = lower(auth.jwt() ->> 'email'));
 
+-- Grants as read live, written out so the file stands alone; anon keeps only SELECT.
+grant select, insert, update, delete on public.cr_reference_decisions to authenticated;
+grant select, insert, update, delete on public.cr_reference_decisions to service_role;
+grant select on public.cr_reference_decisions to anon;
 revoke insert, update, delete on public.cr_reference_decisions from anon;
 
 -- Done means live: this SELECT runs after the apply and its answer goes on the PR.
