@@ -348,6 +348,7 @@ publish college_short_names.js
 publish commons.js
 publish commons_ase.js
 publish commons_back.js
+publish commons_canonical_lists.js
 publish commons_curation_eta.js
 publish commons_data.js
 publish commons_data_cards.js
@@ -594,6 +595,7 @@ publish kb/side_by_side.json
 publish kb/sjcoe_occupation_scope_map.json
 publish kb/spot_checks
 publish kb/statewide_exhibit_categories.json
+publish kb/status/canonical_lists_registry.json
 publish kb/status/cdc_integrations.json
 publish kb/status/cdc_sharing.json
 publish kb/status/cer_proposals_in_use_2026-11-12.md
