@@ -44,6 +44,9 @@ NOT_CHECKED = {
         "from the tree and runs every test that reads it",
     "commons_history.json":
         "the same daily builder keeps one entry per UTC day, so a rerun on another day differs by design",
+    "cr_decisions_live.json":
+        "kb/_build_cr_reference.py copies the Common CR Reference decisions from the live cr_reference_decisions "
+        "table with the service key on the daily run (#5101, S840); no committed input rebuilds it",
     "subject_decisions.json":
         "kb/_sync_subject_decisions.py copies people's saves from the live table on the daily run; no committed "
         "input rebuilds it",
