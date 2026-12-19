@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 334,
+    "rows": 333,
     "frees": 28232,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 28232,
       "credentials": 884,
-      "other": 6114,
+      "other": 6113,
       "programs": 2509
     },
     "kinds": {
@@ -323,10 +323,6 @@
         "frees": 1
       },
       "programs_read_refused": {
-        "rows": 1,
-        "frees": 1
-      },
-      "artifact_not_reached": {
         "rows": 1,
         "frees": 1
       },
@@ -9317,36 +9313,6 @@
       ],
       "key": "outline_by_hand|Santa Rosa Junior College",
       "examples_note": "one item"
-    },
-    {
-      "area": "exhibits",
-      "id": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
-      "key": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
-      "kind": "artifact_not_reached",
-      "college": "Statewide",
-      "source": "typesafe-smoke.yml run 49744211263 on main (reanalysis=kb/exhibits_reanalysis/2026-12-16.json), artifact jev-exhibit-reanalysis (id 16974151610, 1,630 bytes); scheduled_sessions step 9",
-      "reason": "Jev's two questions ran on the findings file for Sam's Dec 15 re-analysis request and the run succeeded. Its artifact is not in the findings file: the download address (productionresultssa10.blob.core.windows.net) is outside the session's allowed hosts and answered HTTP 403, and it was not routed around. kb/exhibits_reanalysis/2026-12-16.json and latest.json carry jev.run null until the artifact is copied in. The pairs Jev read include ASE A5: Brakes with Brakes (ASE A5 Standards), and the two issuers it was asked about are California Community Colleges and the National Institute for Automotive Service Excellence (ASE). It leaves when the artifact's answers are in both files under jev, or the runner commits them itself.",
-      "examples": [
-        "ASE A5: Brakes | Brakes (ASE A5 Standards), AUTO M1073",
-        "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair | Automotive Technology Maintenance and Light Repair (MLR), AUTO M9040",
-        "site? National Institute for Automotive Service Excellence (ASE), 22 credentials"
-      ],
-      "found_on": "2026-12-16",
-      "recheck_on": "2026-12-20",
-      "owner": "The CPL queue (nightly)",
-      "frees": {
-        "n": 1,
-        "what": "re-analysis findings file"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: the artifact download answered HTTP 403 again at 13:14Z (productionresultssa10.blob.core.windows.net, outside the session's allowed hosts; not routed around). The fix is at the source: the workflow's new file-reanalysis job files the answers under jev in the dated file and latest.json and commits them to main, in a job that holds no key (PR named in the night section; high-risk, waits on COBIx). After it merges, one dispatch with reanalysis=kb/exhibits_reanalysis/2026-12-16.json and reanalysis_from_run=49744211263 files the answers with no new Jev call; the row closes on main's latest.json reading jev.run 49744211263."
     },
     {
       "area": "skyview",
