@@ -93,6 +93,15 @@
    "slugs": "cuyamaca"
   },
   {
+   "path": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json",
+   "at": "2026-12-19T07:21:27Z",
+   "wanted": 483,
+   "slice": 483,
+   "trial": false,
+   "branch": "claude/s841-napa-index",
+   "slugs": "napa_valley"
+  },
+  {
    "path": "kb/course_outcomes/trial_50454430312/read.json",
    "at": "2026-12-19T06:31:30Z",
    "wanted": 483,
