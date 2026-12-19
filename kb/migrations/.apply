@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-18_s839_cpl_stories_crops.sql
-name=s839_cpl_stories_crops
+file=kb/migrations/2026-12-19_s841n_programs_list_read_indexes.sql
+name=s841n_programs_list_read_indexes
