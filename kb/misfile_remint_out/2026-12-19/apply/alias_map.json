@@ -1,0 +1,874 @@
+{
+  "_status": "The misfiled-subject re-mint (S843) old->new alias (receipt + rollback inverse) - APPLIED",
+  "_at": "2026-12-19",
+  "_scope": [
+    "misfile-remint"
+  ],
+  "_go": "Sam, typed in session S843, 2026-12-19: 'Build with the check' (after S842's 'Build the fix and the renumbering plan'); every member course read first, kb/remint_dryrun/s843_member_check.json",
+  "_count": 123,
+  "_note": "Whole moves only: each M-ID re-keys under its target discipline's common code, keeping its number where free, else gap-filled. A map is a simultaneous permutation: a new id may be a slot another move in this map vacates (ELEC M9001 -> ENGL M9049 while ENGL M9049 -> ESLN M9049).",
+  "_applied_at": "2026-12-19",
+  "aliases": {
+    "ARTD M1652": {
+      "new_id": "JEWL M1652",
+      "route": "JEWL",
+      "discipline": "Jewelry",
+      "from_discipline": "Commercial Art",
+      "how": "kept number"
+    },
+    "ARTS M1275": {
+      "new_id": "INTD M1275",
+      "route": "INTD",
+      "discipline": "Interior Design",
+      "from_discipline": "Art",
+      "how": "kept number"
+    },
+    "ARTS M1318": {
+      "new_id": "INTD M1318",
+      "route": "INTD",
+      "discipline": "Interior Design",
+      "from_discipline": "Art",
+      "how": "kept number"
+    },
+    "ARTS M1319": {
+      "new_id": "INTD M1319",
+      "route": "INTD",
+      "discipline": "Interior Design",
+      "from_discipline": "Art",
+      "how": "kept number"
+    },
+    "AUTB M1041": {
+      "new_id": "DIES M1049",
+      "route": "DIES",
+      "discipline": "Diesel Mechanics",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1042": {
+      "new_id": "DIES M1050",
+      "route": "DIES",
+      "discipline": "Diesel Mechanics",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1047": {
+      "new_id": "ELEC M1118",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1049": {
+      "new_id": "ELEC M1119",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1050": {
+      "new_id": "ELEC M1120",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1051": {
+      "new_id": "ELEC M1121",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1052": {
+      "new_id": "ELEC M1122",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1053": {
+      "new_id": "ELEC M1123",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1054": {
+      "new_id": "ELEC M1124",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1055": {
+      "new_id": "ELEC M1125",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1056": {
+      "new_id": "SMTL M1056",
+      "route": "SMTL",
+      "discipline": "Sheet Metal",
+      "from_discipline": "Auto Body Technology",
+      "how": "kept number"
+    },
+    "AUTB M1057": {
+      "new_id": "ELEC M1126",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1058": {
+      "new_id": "ELEC M1127",
+      "route": "ELEC",
+      "discipline": "Electricity",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTB M1076": {
+      "new_id": "SMTL M1076",
+      "route": "SMTL",
+      "discipline": "Sheet Metal",
+      "from_discipline": "Auto Body Technology",
+      "how": "kept number"
+    },
+    "AUTB M9001": {
+      "new_id": "HVAC M9011",
+      "route": "HVAC",
+      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "from_discipline": "Auto Body Technology",
+      "how": "gap-filled"
+    },
+    "AUTO M1052": {
+      "new_id": "HTEC M1109",
+      "route": "HTEC",
+      "discipline": "Health Care Ancillaries",
+      "from_discipline": "Automotive Technology",
+      "how": "gap-filled"
+    },
+    "AUTO M1267": {
+      "new_id": "AUTB M1267",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M1296": {
+      "new_id": "AUTB M1296",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M1299": {
+      "new_id": "SCLT M1299",
+      "route": "SCLT",
+      "discipline": "Supply Chain Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M1316": {
+      "new_id": "AUTB M1316",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M1320": {
+      "new_id": "AUTB M1320",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M9014": {
+      "new_id": "AUTB M9014",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M9024": {
+      "new_id": "AUTB M9024",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M9025": {
+      "new_id": "AUTB M9025",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AUTO M9027": {
+      "new_id": "AUTB M9027",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Automotive Technology",
+      "how": "kept number"
+    },
+    "AVIA M1024": {
+      "new_id": "AUTO M1052",
+      "route": "AUTO",
+      "discipline": "Automotive Technology",
+      "from_discipline": "Aviation",
+      "how": "gap-filled"
+    },
+    "AVIA M1025": {
+      "new_id": "AUTO M1267",
+      "route": "AUTO",
+      "discipline": "Automotive Technology",
+      "from_discipline": "Aviation",
+      "how": "gap-filled"
+    },
+    "AVIA M1085": {
+      "new_id": "AUTO M1296",
+      "route": "AUTO",
+      "discipline": "Automotive Technology",
+      "from_discipline": "Aviation",
+      "how": "gap-filled"
+    },
+    "BIOL M1274": {
+      "new_id": "RADT M1274",
+      "route": "RADT",
+      "discipline": "Radiological Technology",
+      "from_discipline": "Biological Sciences",
+      "how": "kept number"
+    },
+    "BIOL M9004": {
+      "new_id": "ARTD M9004",
+      "route": "ARTD",
+      "discipline": "Commercial Art",
+      "from_discipline": "Biological Sciences",
+      "how": "kept number"
+    },
+    "BSOT M1103": {
+      "new_id": "BIOL M1274",
+      "route": "BIOL",
+      "discipline": "Biological Sciences",
+      "from_discipline": "Office Technologies",
+      "how": "gap-filled"
+    },
+    "BSOT M1150": {
+      "new_id": "ENVR M1150",
+      "route": "ENVR",
+      "discipline": "Forestry/Natural Resources",
+      "from_discipline": "Office Technologies",
+      "how": "kept number"
+    },
+    "BSOT M1252": {
+      "new_id": "DIES M1252",
+      "route": "DIES",
+      "discipline": "Diesel Mechanics",
+      "from_discipline": "Office Technologies",
+      "how": "kept number"
+    },
+    "BUSI M1105": {
+      "new_id": "CTRP M1105",
+      "route": "CTRP",
+      "discipline": "Court Reporting",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "BUSI M1447": {
+      "new_id": "CTRP M1447",
+      "route": "CTRP",
+      "discipline": "Court Reporting",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "BUSI M1465": {
+      "new_id": "GEOG M1465",
+      "route": "GEOG",
+      "discipline": "Geography",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "BUSI M1496": {
+      "new_id": "CTRP M1496",
+      "route": "CTRP",
+      "discipline": "Court Reporting",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "BUSI M9059": {
+      "new_id": "TRNS M9059",
+      "route": "TRNS",
+      "discipline": "Transportation",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "BUSI M9161": {
+      "new_id": "CTRP M9161",
+      "route": "CTRP",
+      "discipline": "Court Reporting",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "BUSI M9162": {
+      "new_id": "CTRP M9162",
+      "route": "CTRP",
+      "discipline": "Court Reporting",
+      "from_discipline": "Business",
+      "how": "kept number"
+    },
+    "CBIT M9001": {
+      "new_id": "BSOT M9130",
+      "route": "BSOT",
+      "discipline": "Office Technologies",
+      "from_discipline": "Building Codes and Regulations",
+      "how": "gap-filled"
+    },
+    "CNSM M1007": {
+      "new_id": "TRNS M1015",
+      "route": "TRNS",
+      "discipline": "Transportation",
+      "from_discipline": "Construction Management",
+      "how": "gap-filled"
+    },
+    "CNST M1123": {
+      "new_id": "MIRE M1123",
+      "route": "MIRE",
+      "discipline": "Musical Instrument Repair",
+      "from_discipline": "Construction Technology",
+      "how": "kept number"
+    },
+    "CNST M9035": {
+      "new_id": "ADCT M9035",
+      "route": "ADCT",
+      "discipline": "Adapted Computer Technology: Disabled Students Programs and Services",
+      "from_discipline": "Construction Technology",
+      "how": "kept number"
+    },
+    "COMP M1041": {
+      "new_id": "ETHN M1069",
+      "route": "ETHN",
+      "discipline": "Chicano Studies",
+      "from_discipline": "Computer Science",
+      "how": "gap-filled"
+    },
+    "COMP M1042": {
+      "new_id": "ETHN M1070",
+      "route": "ETHN",
+      "discipline": "Chicano Studies",
+      "from_discipline": "Computer Science",
+      "how": "gap-filled"
+    },
+    "COMP M1043": {
+      "new_id": "ETHN M1071",
+      "route": "ETHN",
+      "discipline": "Chicano Studies",
+      "from_discipline": "Computer Science",
+      "how": "gap-filled"
+    },
+    "COMP M1045": {
+      "new_id": "HLTH M1228",
+      "route": "HLTH",
+      "discipline": "Health",
+      "from_discipline": "Computer Science",
+      "how": "gap-filled"
+    },
+    "DENT M1009": {
+      "new_id": "DANC M1514",
+      "route": "DANC",
+      "discipline": "Dance",
+      "from_discipline": "Dental Technology",
+      "how": "gap-filled"
+    },
+    "DENT M1027": {
+      "new_id": "DANC M1515",
+      "route": "DANC",
+      "discipline": "Dance",
+      "from_discipline": "Dental Technology",
+      "how": "gap-filled"
+    },
+    "DRAF M1044": {
+      "new_id": "FASH M1138",
+      "route": "FASH",
+      "discipline": "Fashion and Related Technologies",
+      "from_discipline": "Drafting/CADD",
+      "how": "gap-filled"
+    },
+    "ECOL M9001": {
+      "new_id": "MUSI M9061",
+      "route": "MUSI",
+      "discipline": "Music",
+      "from_discipline": null,
+      "how": "gap-filled"
+    },
+    "EDUC M1060": {
+      "new_id": "COAC M1060",
+      "route": "COAC",
+      "discipline": "Coaching",
+      "from_discipline": "Education",
+      "how": "kept number"
+    },
+    "EDUC M9003": {
+      "new_id": "FASH M9030",
+      "route": "FASH",
+      "discipline": "Fashion and Related Technologies",
+      "from_discipline": "Education",
+      "how": "gap-filled"
+    },
+    "EDUC M9013": {
+      "new_id": "ARTS M9038",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Education",
+      "how": "gap-filled"
+    },
+    "EDUC M9014": {
+      "new_id": "ARTS M9039",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Education",
+      "how": "gap-filled"
+    },
+    "EDUC M9037": {
+      "new_id": "THTR M9037",
+      "route": "THTR",
+      "discipline": "Drama/Theater Arts",
+      "from_discipline": "Education",
+      "how": "kept number"
+    },
+    "ELEC M9001": {
+      "new_id": "ENGL M9049",
+      "route": "ENGL",
+      "discipline": "English",
+      "from_discipline": "Electricity",
+      "how": "gap-filled"
+    },
+    "ELEC M9002": {
+      "new_id": "MBSK M9002",
+      "route": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9004": {
+      "new_id": "MBSK M9004",
+      "route": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9005": {
+      "new_id": "ENGL M9051",
+      "route": "ENGL",
+      "discipline": "English",
+      "from_discipline": "Electricity",
+      "how": "gap-filled"
+    },
+    "ELEC M9006": {
+      "new_id": "MBSK M9006",
+      "route": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9009": {
+      "new_id": "ARTS M9040",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Electricity",
+      "how": "gap-filled"
+    },
+    "ELEC M9015": {
+      "new_id": "ESLN M9039",
+      "route": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "from_discipline": "Electricity",
+      "how": "gap-filled"
+    },
+    "ELEC M9017": {
+      "new_id": "BIOL M9017",
+      "route": "BIOL",
+      "discipline": "Biological Sciences",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9030": {
+      "new_id": "ENGL M9052",
+      "route": "ENGL",
+      "discipline": "English",
+      "from_discipline": "Electricity",
+      "how": "gap-filled"
+    },
+    "ELEC M9045": {
+      "new_id": "ESLN M9045",
+      "route": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9050": {
+      "new_id": "HIST M9050",
+      "route": "HIST",
+      "discipline": "History",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9061": {
+      "new_id": "MBSK M9061",
+      "route": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "ELEC M9062": {
+      "new_id": "ESLN M9062",
+      "route": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "from_discipline": "Electricity",
+      "how": "kept number"
+    },
+    "EMST M1077": {
+      "new_id": "FIRE M1343",
+      "route": "FIRE",
+      "discipline": "Fire Technology",
+      "from_discipline": "Emergency Medical Technologies",
+      "how": "gap-filled"
+    },
+    "EMST M1079": {
+      "new_id": "HTEC M1110",
+      "route": "HTEC",
+      "discipline": "Health Care Ancillaries",
+      "from_discipline": "Emergency Medical Technologies",
+      "how": "gap-filled"
+    },
+    "EMST M1080": {
+      "new_id": "FIRE M1453",
+      "route": "FIRE",
+      "discipline": "Fire Technology",
+      "from_discipline": "Emergency Medical Technologies",
+      "how": "gap-filled"
+    },
+    "EMST M1081": {
+      "new_id": "FIRE M1480",
+      "route": "FIRE",
+      "discipline": "Fire Technology",
+      "from_discipline": "Emergency Medical Technologies",
+      "how": "gap-filled"
+    },
+    "ENGL M9049": {
+      "new_id": "ESLN M9049",
+      "route": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "from_discipline": "English",
+      "how": "kept number"
+    },
+    "ENGL M9051": {
+      "new_id": "ESLN M9051",
+      "route": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "from_discipline": "English",
+      "how": "kept number"
+    },
+    "ETHS M1125": {
+      "new_id": "THTR M1378",
+      "route": "THTR",
+      "discipline": "Drama/Theater Arts",
+      "from_discipline": "Ethnic Studies",
+      "how": "gap-filled"
+    },
+    "ETHS M1277": {
+      "new_id": "ENVS M1277",
+      "route": "ENVS",
+      "discipline": "Environmental Technologies",
+      "from_discipline": "Ethnic Studies",
+      "how": "kept number"
+    },
+    "FCSH M9018": {
+      "new_id": "ARTS M9041",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "gap-filled"
+    },
+    "FCSH M9036": {
+      "new_id": "BREW M9036",
+      "route": "BREW",
+      "discipline": "Brewing,Fermentation and Distillery Sciences",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FCSH M9054": {
+      "new_id": "ARTS M9054",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FCSH M9055": {
+      "new_id": "ARTS M9055",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FCSH M9056": {
+      "new_id": "ARTS M9056",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FCSH M9071": {
+      "new_id": "ARTS M9071",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FCSH M9074": {
+      "new_id": "ARTS M9074",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FCSH M9079": {
+      "new_id": "ARTS M9079",
+      "route": "ARTS",
+      "discipline": "Art",
+      "from_discipline": "Family and Consumer Studies/ Home Economics",
+      "how": "kept number"
+    },
+    "FDNT M1018": {
+      "new_id": "HORT M1116",
+      "route": "HORT",
+      "discipline": "Ornamental Horticulture",
+      "from_discipline": "Nutritional Science/Dietetics",
+      "how": "gap-filled"
+    },
+    "FIRE M1343": {
+      "new_id": "FTVE M1343",
+      "route": "FTVE",
+      "discipline": "Film and Media Studies",
+      "from_discipline": null,
+      "how": "kept number"
+    },
+    "FIRE M1453": {
+      "new_id": "FTVE M1453",
+      "route": "FTVE",
+      "discipline": "Film and Media Studies",
+      "from_discipline": "Foreign Languages",
+      "how": "kept number"
+    },
+    "FIRE M9006": {
+      "new_id": "CULN M9053",
+      "route": "CULN",
+      "discipline": "Culinary Arts/Food Technology",
+      "from_discipline": "Fire Technology",
+      "how": "gap-filled"
+    },
+    "HLTH M9045": {
+      "new_id": "THTR M9045",
+      "route": "THTR",
+      "discipline": "Drama/Theater Arts",
+      "from_discipline": "Health",
+      "how": "kept number"
+    },
+    "HUMA M1081": {
+      "new_id": "BSOT M1103",
+      "route": "BSOT",
+      "discipline": "Office Technologies",
+      "from_discipline": "Humanities",
+      "how": "gap-filled"
+    },
+    "HVAC M1018": {
+      "new_id": "THAR M1018",
+      "route": "THAR",
+      "discipline": "Upholstering",
+      "from_discipline": "Air Conditioning, Refrigeration, Heating",
+      "how": "kept number"
+    },
+    "HVAC M1025": {
+      "new_id": "AUTB M1041",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Air Conditioning, Refrigeration, Heating",
+      "how": "gap-filled"
+    },
+    "HVAC M1026": {
+      "new_id": "AUTB M1042",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Air Conditioning, Refrigeration, Heating",
+      "how": "gap-filled"
+    },
+    "HVAC M1027": {
+      "new_id": "AUTB M1047",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Air Conditioning, Refrigeration, Heating",
+      "how": "gap-filled"
+    },
+    "HVAC M1095": {
+      "new_id": "AUTB M1095",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "from_discipline": "Air Conditioning, Refrigeration, Heating",
+      "how": "kept number"
+    },
+    "HVAC M1108": {
+      "new_id": "CSRV M1108",
+      "route": "CSRV",
+      "discipline": "Computer Service Technology",
+      "from_discipline": "Air Conditioning, Refrigeration, Heating",
+      "how": "kept number"
+    },
+    "IDST M9256": {
+      "new_id": "GEOG M9256",
+      "route": "GEOG",
+      "discipline": "Geography",
+      "from_discipline": "Interdisciplinary Studies",
+      "how": "kept number"
+    },
+    "INDT M9001": {
+      "new_id": "GSMI M9001",
+      "route": "GSMI",
+      "discipline": "Gunsmithing",
+      "from_discipline": "Industrial Technology",
+      "how": "kept number"
+    },
+    "ITIS M1024": {
+      "new_id": "ELET M1094",
+      "route": "ELET",
+      "discipline": "Electronics",
+      "from_discipline": "Computer Information Systems",
+      "how": "gap-filled"
+    },
+    "ITIS M1609": {
+      "new_id": "CULN M1609",
+      "route": "CULN",
+      "discipline": "Culinary Arts/Food Technology",
+      "from_discipline": "Computer Information Systems",
+      "how": "kept number"
+    },
+    "MACH M1006": {
+      "new_id": "GSMI M1021",
+      "route": "GSMI",
+      "discipline": "Gunsmithing",
+      "from_discipline": "Machine Tool Technology",
+      "how": "gap-filled"
+    },
+    "MATH M1219": {
+      "new_id": "COMP M1219",
+      "route": "COMP",
+      "discipline": "Computer Science",
+      "from_discipline": "Mathematics",
+      "how": "kept number"
+    },
+    "MATH M1277": {
+      "new_id": "MRKT M1277",
+      "route": "MRKT",
+      "discipline": "Marketing",
+      "from_discipline": "Mathematics",
+      "how": "kept number"
+    },
+    "MUSI M1592": {
+      "new_id": "DANC M1592",
+      "route": "DANC",
+      "discipline": "Dance",
+      "from_discipline": "Music",
+      "how": "kept number"
+    },
+    "NRSR M1235": {
+      "new_id": "VETT M1235",
+      "route": "VETT",
+      "discipline": "Registered Veterinary Technician",
+      "from_discipline": "Nursing",
+      "how": "kept number"
+    },
+    "NRSR M1236": {
+      "new_id": "VETT M1236",
+      "route": "VETT",
+      "discipline": "Registered Veterinary Technician",
+      "from_discipline": "Nursing",
+      "how": "kept number"
+    },
+    "POLS M1077": {
+      "new_id": "PARA M1085",
+      "route": "PARA",
+      "discipline": "Legal Assisting",
+      "from_discipline": "Political Science",
+      "how": "gap-filled"
+    },
+    "POLS M9001": {
+      "new_id": "CRIM M9006",
+      "route": "CRIM",
+      "discipline": "Administration of Justice",
+      "from_discipline": "Political Science",
+      "how": "gap-filled"
+    },
+    "REAL M9005": {
+      "new_id": "INSR M9005",
+      "route": "INSR",
+      "discipline": "Insurance",
+      "from_discipline": "Real Estate",
+      "how": "kept number"
+    },
+    "RMGT M1006": {
+      "new_id": "BSOT M1150",
+      "route": "BSOT",
+      "discipline": "Office Technologies",
+      "from_discipline": "Restaurant Management",
+      "how": "gap-filled"
+    },
+    "SOCS M9002": {
+      "new_id": "UASY M9002",
+      "route": "UASY",
+      "discipline": "Uncrewed Aircraft System (UAS) Technology",
+      "from_discipline": "Social Science",
+      "how": "kept number"
+    },
+    "SURG M1005": {
+      "new_id": "VNRS M1031",
+      "route": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
+      "from_discipline": "Surgical Technology",
+      "how": "gap-filled"
+    },
+    "SURG M1006": {
+      "new_id": "VNRS M1032",
+      "route": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
+      "from_discipline": "Surgical Technology",
+      "how": "gap-filled"
+    },
+    "VOCE M1001": {
+      "new_id": "VNRS M1033",
+      "route": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
+      "from_discipline": "Vocational",
+      "how": "gap-filled"
+    },
+    "WELD M1169": {
+      "new_id": "RECR M1169",
+      "route": "RECR",
+      "discipline": "Recreation Administration",
+      "from_discipline": "Welding",
+      "how": "kept number"
+    },
+    "WMST M1001": {
+      "new_id": "ENVS M1118",
+      "route": "ENVS",
+      "discipline": "Environmental Technologies",
+      "from_discipline": "Women’s Studies",
+      "how": "gap-filled"
+    },
+    "WMST M1002": {
+      "new_id": "ENVS M1119",
+      "route": "ENVS",
+      "discipline": "Environmental Technologies",
+      "from_discipline": "Women’s Studies",
+      "how": "gap-filled"
+    }
+  }
+}

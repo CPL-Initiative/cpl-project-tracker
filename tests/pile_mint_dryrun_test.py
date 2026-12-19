@@ -253,6 +253,9 @@ mf = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspat
                     capture_output=True, text=True)
 print(mf.stdout.rstrip())
 check("tests/misfile_remint_dryrun_test.py passes (the misfile re-mint dry run and the mint guard)", mf.returncode == 0)
+ma = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "misfile_remint_apply_test.py")],
+                    capture_output=True, text=True)
+check("tests/misfile_remint_apply_test.py passes (the S843 misfile re-mint apply)", ma.returncode == 0)
 
 failed = [n for n, ok in results if not ok]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")

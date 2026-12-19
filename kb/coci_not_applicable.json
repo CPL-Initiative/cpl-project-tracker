@@ -15,11 +15,11 @@
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
-"_ids_current_through":"kb/content_remint_out/2026-12-18/apply/alias_map.json",
+"_ids_current_through":"kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"eeeb1e7fe793c6488879cdbe5d8b634c3b369be6b0d5cf9954ce62c5820636e9"
+"sha256":"e6eeb93165ce0380d18ffa5a2f61212259abe3ccb151ce9cf65bc90e28869c3d"
 },
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -27,7 +27,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"835451406a93ab6caa3d0b4ca84a019e4044e1eedf276bf92b18c99dc690a72a"
+"sha256":"adc49ff2906c8d295f42a1875022203af5531a1df3c378a4be90c6b65341756e"
 },
 "list_members":{
 "path":"unified_courses_members.js",

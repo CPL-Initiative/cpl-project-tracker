@@ -264,7 +264,7 @@
    },
    "nc-clear-cut-mq": {
     "already": 423,
-    "courses_flags": 529,
+    "courses_flags": 528,
     "fill": 34,
     "guarded": 9,
     "matched": 482,
@@ -10036,8 +10036,8 @@
      "9715",
      "Refrigeration/Air Conditioning",
      "N",
-     "AUTB M9001",
-     "AUTB",
+     "HVAC M9011",
+     "HVAC",
      "nc-clear-cut-mq",
      "VOCE",
      "subject"
@@ -10794,18 +10794,6 @@
      "N",
      "ESOL M9256",
      "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "college_of_the_redwoods",
-     "ESL",
-     "211",
-     "Intermediate English as a Second Language (ESL) - High",
-     "E",
-     "ELEC M9062",
-     "ELEC",
      "nc-clear-cut-mq",
      "ESLN",
      "subject"
@@ -19432,8 +19420,8 @@
      "164",
      "Online and Mobile Marketing",
      "C",
-     "MATH M1277",
-     "MATH",
+     "MRKT M1277",
+     "MRKT",
      "art-family",
      "MULT",
      "subject"
