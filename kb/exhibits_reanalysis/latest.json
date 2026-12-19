@@ -1509,7 +1509,401 @@
   }
  ],
  "jev": {
-  "run": null,
-  "reading": "not yet run: the next firing dispatches typesafe-smoke.yml with this file once it is on main and copies the artifact here"
+  "run": 49744211263,
+  "gate": null,
+  "reading": "calibration sitting: no measured gate, so each p is Jev's probability for Sam's word and nothing is suggested",
+  "questions": {
+   "same_credential": "Do these two titles name the same credential, issued by the same body, so that one should be folded into the other?",
+   "training_site": "Is this name the place where people train or test (a school, an academy, a testing center, a training contractor) rather than the body that issues or certifies the credential?"
+  },
+  "calls": 60,
+  "same_credential": [
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A2: Automatic Transmission/Transaxle",
+    "mid": "AUTO M1065",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE Certificate Bundles: A2 + A3",
+    "mid": "AUTO M1065",
+    "p": 0.08
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A3: Manual Drive Train and Axles",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A4: Suspension and Steering",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A5: Brakes",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A6: Electrical/Electronic Systems",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A7: Heating and Air Conditioning",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A3: Manual Drive Train and Axles",
+    "mid": "AUTO M1060",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE Certificate Bundles: A2 + A3",
+    "mid": "AUTO M1065",
+    "p": 0.13
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A4: Suspension and Steering",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A5: Brakes",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A6: Electrical/Electronic Systems",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A7: Heating and Air Conditioning",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE A4: Suspension and Steering",
+    "mid": "AUTO M10XY",
+    "p": 0.05
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE A5: Brakes",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE A6: Electrical/Electronic Systems",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE A7: Heating and Air Conditioning",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.03
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "ASE A5: Brakes",
+    "mid": "AUTO M1038",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "Automotive Wheel Alignment",
+    "mid": "AUTO M10HW",
+    "p": 0.17
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "ASE A6: Electrical/Electronic Systems",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "ASE A7: Heating and Air Conditioning",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.03
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.03
+   },
+   {
+    "a": "ASE A5: Brakes",
+    "b": "Brakes (ASE A5 Standards)",
+    "mid": "AUTO M1073",
+    "p": 0.25
+   },
+   {
+    "a": "ASE A5: Brakes",
+    "b": "ASE A6: Electrical/Electronic Systems",
+    "mid": "AUTO M10XY",
+    "p": 0.05
+   },
+   {
+    "a": "ASE A5: Brakes",
+    "b": "ASE A7: Heating and Air Conditioning",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A5: Brakes",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A5: Brakes",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A6: Electrical/Electronic Systems",
+    "b": "ASE L1: Advanced Engine Performance Specialist",
+    "mid": "AUTO M1092",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A6: Electrical/Electronic Systems",
+    "b": "ASE A7: Heating and Air Conditioning",
+    "mid": "AUTO M10XY",
+    "p": 0.05
+   },
+   {
+    "a": "ASE A6: Electrical/Electronic Systems",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.03
+   },
+   {
+    "a": "ASE A6: Electrical/Electronic Systems",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A6: Electrical/Electronic Systems",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A7: Heating and Air Conditioning",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A7: Heating and Air Conditioning",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A7: Heating and Air Conditioning",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A8: Engine Performance",
+    "b": "ASE L1: Advanced Engine Performance Specialist",
+    "mid": "AUTO M1025",
+    "p": 0.08
+   },
+   {
+    "a": "ASE A8: Engine Performance",
+    "b": "Automotive Fuel Systems",
+    "mid": "AUTO M10VH",
+    "p": 0.15
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A8: Engine Performance",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A8: Engine Performance",
+    "b": "ASE A9: Light Vehicle Diesel Engines",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A9: Light Vehicle Diesel Engines",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A2: Automatic Transmission/Transaxle",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A3: Manual Drive Train and Axles",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A4: Suspension and Steering",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A5: Brakes",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE A8: Engine Performance",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M10XY",
+    "p": 0.04
+   },
+   {
+    "a": "ASE L1: Advanced Engine Performance Specialist",
+    "b": "Engine Performance (ASE A8 Standards)",
+    "mid": "AUTO M1190",
+    "p": 0.16
+   },
+   {
+    "a": "ASE Certification (any A1–A8)",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M1112",
+    "p": 0.23
+   },
+   {
+    "a": "ASE A6: Electrical/Electronic Systems",
+    "b": "ASE Master Automobile Technician",
+    "mid": "AUTO M1185",
+    "p": 0.08
+   },
+   {
+    "a": "ASE A1: Engine Repair",
+    "b": "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair",
+    "mid": "AUTO M1118",
+    "p": 0.06
+   },
+   {
+    "a": "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair",
+    "b": "ASE G1: Auto Maintenance and Light Repair",
+    "mid": "AUTO M1118",
+    "p": 0.19
+   },
+   {
+    "a": "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair",
+    "b": "Automotive Technology Maintenance and Light Repair (MLR)",
+    "mid": "AUTO M9040",
+    "p": 0.17
+   }
+  ],
+  "training_site": [
+   {
+    "issuer": "California Community Colleges",
+    "credentials": [
+     "ASE A8: Engine Performance",
+     "Preproduction for Video, Photography, and Media"
+    ],
+    "p": 0.41
+   },
+   {
+    "issuer": "National Institute for Automotive Service Excellence (ASE)",
+    "credentials": [
+     "ASE A1: Engine Repair",
+     "ASE A2: Automatic Transmission/Transaxle",
+     "ASE A3: Manual Drive Train and Axles",
+     "ASE A4: Suspension and Steering",
+     "ASE A5: Brakes",
+     "ASE A6: Electrical/Electronic Systems",
+     "ASE A7: Heating and Air Conditioning",
+     "ASE A8: Engine Performance",
+     "ASE A9: Light Vehicle Diesel Engines",
+     "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair",
+     "ASE C1: Service Consultant",
+     "ASE Certification (any A1–A8)",
+     "ASE F1: Alternate Fuels (CNG Light Vehicles)",
+     "ASE G1: Auto Maintenance and Light Repair",
+     "ASE L1: Advanced Engine Performance Specialist",
+     "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
+     "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist",
+     "ASE Master Automobile Technician",
+     "ASE Master Automobile Technician (A1–A8) or L3",
+     "ASE Master Medium/Heavy Truck Technician (T1–T8)",
+     "ASE T8: Preventive Maintenance Inspection",
+     "ASE xEV: Electrified Vehicle Safety"
+    ],
+    "p": 0.09
+   }
+  ]
  }
 }
