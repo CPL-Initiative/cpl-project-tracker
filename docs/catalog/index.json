@@ -6804,7 +6804,7 @@
      ],
      "title": "College-homonym subject codes \u2014 detect, scope, retract",
      "type": "methodology",
-     "updated": ""
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-07-08",
@@ -18354,8 +18354,25 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 791,
+   "count": 792,
    "docs": [
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "n": 843,
+     "path": "docs/session_843_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "commons",
+      "canonical-lists",
+      "remint",
+      "misfile"
+     ],
+     "title": "Session 843 handoff (from SkyPetrel, S842)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31130,5 +31147,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1728
+ "total": 1729
 }

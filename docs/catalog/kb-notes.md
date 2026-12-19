@@ -365,7 +365,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Check a page inside every frame that embeds it](../kb-notes/methodology-check-a-page-inside-every-frame-that-embeds-it.md) | methodology | published | 2026-10-09 | 2026-10-09 |
 | [Check the saved reads before calling a source blocked](../kb-notes/methodology-check-the-saved-reads-before-calling-a-source-blocked.md) | methodology | published | 2026-11-20 | 2026-11-20 |
 | [Coarse TOP-division discipline fallback — make the orphan tail visible without faking precision](../kb-notes/methodology-coarse-top-division-discipline-fallback.md) | methodology | published | 2026-06-09 | 2026-06-09 |
-| [College-homonym subject codes — detect, scope, retract](../kb-notes/methodology-college-homonym-subject-codes.md) | methodology | published | 2026-06-11 |  |
+| [College-homonym subject codes — detect, scope, retract](../kb-notes/methodology-college-homonym-subject-codes.md) | methodology | published | 2026-06-11 | 2026-12-19 |
 | [Confirmed merges via a decision row — never infer, never block the clean set](../kb-notes/methodology-confirmed-merge-via-decision-row.md) | methodology | published | 2026-07-08 |  |
 | [Consolidate sentences, not documents: what a course description is when fourteen colleges wrote it](../kb-notes/methodology-consolidate-sentences-not-documents.md) | methodology | published | 2026-09-10 | 2026-09-10 |
 | [Consolidating near-duplicate course identities within one credential (the ordinal rule)](../kb-notes/methodology-within-credential-identity-consolidation.md) | methodology | published | 2026-06-04 | 2026-06-04 |
