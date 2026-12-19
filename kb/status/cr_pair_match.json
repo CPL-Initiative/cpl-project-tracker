@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "measured_at": "2026-12-18T11:07:38Z",
+ "measured_at": "2026-12-19T10:38:48Z",
  "source": "map_college_cr_unit vs map_ace_catalog_cr",
- "map_pairs": 30696,
- "exact": 2549,
- "typographic": 21630,
- "differs": 5477,
- "ace_missing": 1040,
+ "map_pairs": 30748,
+ "exact": 2587,
+ "typographic": 21637,
+ "differs": 5481,
+ "ace_missing": 1043,
  "no_exhibit": 72,
- "matched": 24179
+ "matched": 24224
 }
