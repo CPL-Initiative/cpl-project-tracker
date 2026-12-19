@@ -399,7 +399,7 @@
     var out = [], size = 1000;
     function page(from) {
       var q = "kb_curation?select=course_id,field,value,reviewed_at,reviewer_label&course_id=like." + encodeURIComponent(prefix) + "*" +
-        "&field=in.(" + fields.join(",") + ")&order=course_id";
+        "&field=in.(" + fields.join(",") + ")&order=course_id,field";
       return restGet(q, { range: from + "-" + (from + size - 1) }).then(function (res) {
         var rows = res.rows || [];
         out = out.concat(rows);
@@ -1702,6 +1702,22 @@
       var A = adapterFor(tab);
       if (A) {
         curateDurable(tab, A, batch, queue, body);
+        aside.appendChild(body);
+        return aside;
+      }
+      if (ADAPTERS[tab]) {
+        /* A tab that saves live never falls through to the in-memory panel below: until commons_save.js is
+           here, Curate shows that it is loading, and if it cannot load, says so (COBIx on #5147). */
+        if (state.saverFailed) {
+          body.appendChild(el("p", { class: "ccl-empty", role: "status",
+            text: "The save tools did not load, so nothing here can be saved. Reload the page to try again." }));
+        } else {
+          body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Loading the save tools." }));
+          loadSaver().then(function (S) {
+            if (!S) state.saverFailed = true;
+            if (state.host && state.tab === tab) paint();
+          });
+        }
         aside.appendChild(body);
         return aside;
       }

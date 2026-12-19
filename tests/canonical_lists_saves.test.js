@@ -6,7 +6,8 @@
 //   (4) phrase-only or signed out: the panel says to sign in and no save control is drawn, so nothing is sent;
 //   (5) person-settled read-back: a person's live save marks the row curated; a machine row alone does not;
 //   (6) CRs Confirm keeps the text as it stands (never the cleaned-up guess); the guess only prefills Edit;
-//   (7) a refused save says so, and the row stays uncurated.
+//   (7) a refused save says so, and the row stays uncurated;
+//   (8) while commons_save.js is loading, or if it fails, Curate never falls back to the in-memory panel (COBIx, #5147).
 // Run from repo root: node tests/canonical_lists_saves.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -60,7 +61,8 @@ function mount(hash, opts) {
     if (/cr_reference_decisions/.test(u)) return Promise.resolve(jsonRes(opts.crs || []));
     return Promise.resolve(jsonRes([], 404));
   };
-  [SAVE, LISTS].forEach(function (src) {
+  if (opts.loadScript) w.CPL_TABS = { loadScript: opts.loadScript };
+  (opts.noSave ? [LISTS] : [SAVE, LISTS]).forEach(function (src) {
     const el = w.document.createElement("script");
     el.textContent = src;
     w.document.body.appendChild(el);
@@ -173,6 +175,20 @@ async function openCurate(m, tab) {
   await settle();
   check("(7) ⭐ a refused save says nothing changed, and the row stays to curate",
     /Not saved/.test(m.d.querySelector(".ccl-side").textContent) && /1 left/.test(m.d.querySelector(".ccl-side-h").textContent));
+
+  // (8) the save tools are still loading, then fail to load: no in-memory Confirm, Edit or Hold ever shows
+  let release = null;
+  m = mount("#commons/lists/subjects", { signedIn: true, noSave: true,
+    loadScript: function (name, global, done) { release = done; } });
+  await openCurate(m, "subjects");
+  const noControls = function () { return !button(m.d, "Edit") && !button(m.d, "Hold") && !button(m.d, "Confirm") &&
+    !Array.prototype.some.call(m.d.querySelectorAll(".ccl-side button"), function (b) { return /^Confirm all/.test(b.textContent.trim()); }); };
+  check("(8) ⭐ while the save tools load, Curate says so and draws no save control",
+    /Loading the save tools/.test(m.d.querySelector(".ccl-side").textContent) && noControls());
+  if (release) release();
+  await settle();
+  check("(8) ⭐ if the save tools fail to load, Curate says nothing can be saved, still with no control",
+    /did not load, so nothing here can be saved/.test(m.d.querySelector(".ccl-side").textContent) && noControls() && m.writes.length === 0);
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });
