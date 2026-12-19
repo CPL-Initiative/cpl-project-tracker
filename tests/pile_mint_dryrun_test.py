@@ -248,6 +248,12 @@ try:
 finally:
     shutil.rmtree(tree, ignore_errors=True)
 
+# The S842 misfile guard: a flagged M-ID's courses vote for no route (tests/misfile_remint_dryrun_test.py).
+mf = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "misfile_remint_dryrun_test.py")],
+                    capture_output=True, text=True)
+print(mf.stdout.rstrip())
+check("tests/misfile_remint_dryrun_test.py passes (the misfile re-mint dry run and the mint guard)", mf.returncode == 0)
+
 failed = [n for n, ok in results if not ok]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)

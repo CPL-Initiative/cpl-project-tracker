@@ -43,6 +43,8 @@ TESTS = os.path.join(REPO, "tests")
 
 # file -> why CI does not run it. One line each. Add a file here only when a workflow cannot run it.
 UNRUN = {
+    "misfile_remint_dryrun_test.py":
+        "run by tests/pile_mint_dryrun_test.py",
     "coci_subject_folds_test.py":
         "run by tests/coci_campus_letter_test.py",
     "content_remint_test.py":
