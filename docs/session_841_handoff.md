@@ -64,6 +64,8 @@ What it did:
 - **Hunt rows:** Merced's and Napa Valley's outline rows are closed on a live SELECT (Merced 927 SLO and 896
   objective rows; Napa Valley 481 and 481, the load's 480 and 480 plus the two flagged LACCD rows). Glendale's full
   guest read is the first outline run of Dec 20 UTC, Coalinga's of Dec 21.
+  `tests/commons_hunts.test.js` pinned four eLumen shells with a folded seed and failed #5120's first head on
+  Merced's closed row; it now pins the three shells left and checks that Merced's seed folds into no row.
 - **The anon timeouts, measured** (`hunt-programs-anon-reads-of-program-records-time-out-s836n`, recheck Dec 20):
   in the 24 hours to 10:30Z, anon HTTP 500 answers on `program_requirement_records` fell from 42 to 13, and the
   Commons build's day-window burst is gone after #5071's index. What remains is the Programs List's own first pages
@@ -87,4 +89,4 @@ implementation-funding (both under *Next queue* as Funding and governance #4557/
 Let go: no PR subscription, check-in or artifact watch was made. The queue lock (`S841n 2026-12-19T10:12Z`) is
 released at the end of the firing.
 
-Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$25 + $0; 10:12-11:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5116, #5118, #5119). Waiting on COBIx: none. Hunt rows added: 0 (2 closed, 3 rechecked).
+Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$25 + $0; 10:12-11:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5116, #5118, #5119). Waiting on COBIx: none. Hunt rows added: 0 (2 closed, 3 rechecked).
