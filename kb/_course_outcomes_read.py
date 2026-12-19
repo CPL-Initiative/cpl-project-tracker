@@ -1357,6 +1357,10 @@ SECTION_PATTERNS = ("SLO_TITLE", "MARKER", "SECTION_OBJ")
 PDF_HOSTS = {"www.gavilan.edu", "www.cos.edu"}
 # Cuyamaca's and San Mateo's outline PDFs read the same way, and their own parsers (OUTLINE_READERS, S791) file the row.
 PDF_HOSTS |= {"www.cuyamaca.edu", "collegeofsanmateo.edu", "www.collegeofsanmateo.edu"}
+# Napa Valley College's committee PDFs (S841; index 50453950194, 483 of 494 wanted courses): trial 50454430312 read
+# all 12 as HTML and parsed nothing, because the host was not here. pdf_parse is tried first; a host parser follows
+# only if its trial shows the generic one misses.
+PDF_HOSTS |= {"www.napavalley.edu"}
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
