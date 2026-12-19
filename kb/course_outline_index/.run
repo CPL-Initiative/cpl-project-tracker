@@ -1,8 +1,8 @@
-run=2026-12-17T06:30Z S828 Victor Valley College: the public curriQunet search, Active rows, and the outline report each row names (Sam's Connect rulings of Dec 16, item 2; hunt outline_source|Victor Valley College)
+run=2026-12-19T06:20Z S841 Napa Valley College: the committee page that links every course outline PDF (host entry from #5054; page read 50241451455; hunt-courses-napa-valley-committee-pdfs-not-indexed-s828)
 discover=
-index=https://victorvalley.curriqunet.com/
-pdflist=
-slugs=victor_valley
+index=
+pdflist=https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record
+slugs=napa_valley
 report=
 status=
 client=
