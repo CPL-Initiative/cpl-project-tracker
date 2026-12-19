@@ -1,6 +1,13 @@
 {
 "_about": "Per-card seed_recheck verdicts (kb/_ccr_seed_recheck_dryrun.py). A confirmed verdict is a machine check under the seed_recheck procedure, never a person's ruling.",
 "cards": {
+"ADCT M9035": {
+"desc": "desc_differs_thin",
+"discipline": "Adapted Computer Technology: Disabled Students Programs and Services",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "AGAB M1001": {
 "desc": "desc_agrees_close",
 "discipline": "Agriculture",
@@ -310,7 +317,7 @@
 "verdict": "unsettled"
 },
 "AGAS M1049": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Agriculture",
 "source": null,
 "top": "top_agrees",
@@ -723,7 +730,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AGMA M1030": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Agriculture",
 "source": "top_code",
 "top": "top_agrees",
@@ -751,14 +758,14 @@
 "verdict": "unsettled"
 },
 "AGMA M1073": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Agriculture",
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "unsettled"
 },
 "AGMA M1081": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Agriculture",
 "source": "top_code",
 "top": "top_agrees",
@@ -3620,14 +3627,14 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"ARTD M1652": {
+"ARTD M1657": {
 "desc": "desc_differs_thin",
 "discipline": "Commercial Art",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
 },
-"ARTD M1657": {
+"ARTD M9004": {
 "desc": "desc_differs_thin",
 "discipline": "Commercial Art",
 "source": null,
@@ -5433,13 +5440,6 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"ARTS M1275": {
-"desc": "no_desc",
-"discipline": "Art",
-"source": null,
-"top": "top_differs",
-"verdict": "unsettled"
-},
 "ARTS M1276": {
 "desc": "desc_differs_thin",
 "discipline": "Art",
@@ -5673,20 +5673,6 @@
 },
 "ARTS M1317": {
 "desc": "desc_differs_close",
-"discipline": "Art",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"ARTS M1318": {
-"desc": "desc_differs_clear",
-"discipline": "Art",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"ARTS M1319": {
-"desc": "desc_differs_clear",
 "discipline": "Art",
 "source": null,
 "top": "top_differs",
@@ -8051,6 +8037,76 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"ARTS M9038": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9039": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9040": {
+"desc": "desc_differs_close",
+"discipline": "Art",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9041": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9054": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9055": {
+"desc": "desc_differs_thin",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9056": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9071": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9074": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ARTS M9079": {
+"desc": "no_desc",
+"discipline": "Art",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
 "ASTR M1002": {
 "desc": "desc_agrees_clear",
 "discipline": "Astronomy",
@@ -9249,7 +9305,7 @@
 "verdict": "confirmed_by_description"
 },
 "AUTB M1032": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Auto Body Technology",
 "source": null,
 "top": "no_top",
@@ -9277,18 +9333,18 @@
 "verdict": "confirmed_by_description"
 },
 "AUTB M1041": {
-"desc": "desc_differs_clear",
+"desc": "desc_agrees_clear",
 "discipline": "Auto Body Technology",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "no_top",
+"verdict": "confirmed_by_description"
 },
 "AUTB M1042": {
-"desc": "desc_differs_clear",
+"desc": "desc_agrees_close",
 "discipline": "Auto Body Technology",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "no_top",
+"verdict": "unsettled"
 },
 "AUTB M1043": {
 "desc": "desc_differs_thin",
@@ -9319,11 +9375,11 @@
 "verdict": "for_a_curator"
 },
 "AUTB M1047": {
-"desc": "desc_differs_clear",
+"desc": "desc_agrees_clear",
 "discipline": "Auto Body Technology",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "no_top",
+"verdict": "confirmed_by_description"
 },
 "AUTB M1048": {
 "desc": "desc_agrees_clear",
@@ -9331,76 +9387,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"AUTB M1049": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1050": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1051": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1052": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1053": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1054": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1055": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1056": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
-"AUTB M1057": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AUTB M1058": {
-"desc": "desc_differs_clear",
-"discipline": "Auto Body Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "AUTB M1059": {
 "desc": "desc_agrees_clear",
@@ -9452,7 +9438,7 @@
 "verdict": "unsettled"
 },
 "AUTB M1066": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_thin",
 "discipline": "Auto Body Technology",
 "source": null,
 "top": "no_top",
@@ -9486,19 +9472,61 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
-"AUTB M1076": {
-"desc": "desc_differs_clear",
+"AUTB M1095": {
+"desc": "desc_agrees_clear",
 "discipline": "Auto Body Technology",
 "source": null,
 "top": "no_top",
-"verdict": "for_a_curator"
+"verdict": "confirmed_by_description"
 },
-"AUTB M9001": {
-"desc": "desc_differs_close",
+"AUTB M1267": {
+"desc": "desc_agrees_clear",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"AUTB M1316": {
+"desc": "desc_agrees_clear",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"AUTB M1320": {
+"desc": "desc_agrees_clear",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"AUTB M9014": {
+"desc": "no_desc",
 "discipline": "Auto Body Technology",
 "source": null,
 "top": "top_differs",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
+},
+"AUTB M9024": {
+"desc": "desc_agrees_clear",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"AUTB M9025": {
+"desc": "desc_agrees_clear",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"AUTB M9027": {
+"desc": "no_desc",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
 },
 "AUTO M1001": {
 "desc": "desc_agrees_clear",
@@ -9508,7 +9536,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1002": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "no_top",
@@ -9683,7 +9711,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1042": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -9711,11 +9739,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1052": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_clear",
 "discipline": "Automotive Technology",
-"source": "top_code",
-"top": "no_top",
-"verdict": "unsettled"
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1053": {
 "desc": "desc_agrees_thin",
@@ -9725,11 +9753,11 @@
 "verdict": "unsettled"
 },
 "AUTO M1054": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1055": {
 "desc": "desc_differs_clear",
@@ -9753,7 +9781,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1058": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -9788,11 +9816,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1069": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": "title_keyword",
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1070": {
 "desc": "desc_agrees_clear",
@@ -9816,7 +9844,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1074": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -9830,7 +9858,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1076": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -9872,11 +9900,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1088": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1089": {
 "desc": "desc_differs_thin",
@@ -9914,7 +9942,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1096": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": "title_keyword",
 "top": "top_agrees",
@@ -10061,18 +10089,18 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1122": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
 "AUTO M1123": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1125": {
 "desc": "desc_differs_clear",
@@ -10103,7 +10131,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1129": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10124,11 +10152,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1135": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": "title_keyword",
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1138": {
 "desc": "desc_agrees_clear",
@@ -10145,7 +10173,7 @@
 "verdict": "unsettled"
 },
 "AUTO M1142": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10159,7 +10187,7 @@
 "verdict": "unsettled"
 },
 "AUTO M1144": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10194,14 +10222,14 @@
 "verdict": "for_a_curator"
 },
 "AUTO M1149": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
 },
 "AUTO M1150": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10320,7 +10348,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1168": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10348,11 +10376,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1172": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_clear",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
+"verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1173": {
 "desc": "desc_differs_close",
@@ -10383,11 +10411,11 @@
 "verdict": "unsettled"
 },
 "AUTO M1180": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1183": {
 "desc": "desc_agrees_close",
@@ -10404,18 +10432,18 @@
 "verdict": "unsettled"
 },
 "AUTO M1186": {
-"desc": "desc_agrees_clear",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "no_top",
-"verdict": "confirmed_by_description"
-},
-"AUTO M1188": {
 "desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
-"top": "top_agrees",
+"top": "no_top",
 "verdict": "unsettled"
+},
+"AUTO M1188": {
+"desc": "desc_agrees_clear",
+"discipline": "Automotive Technology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1189": {
 "desc": "desc_differs_thin",
@@ -10502,11 +10530,11 @@
 "verdict": "unsettled"
 },
 "AUTO M1204": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_differs",
-"verdict": "unsettled"
+"verdict": "for_a_curator"
 },
 "AUTO M1205": {
 "desc": "desc_agrees_clear",
@@ -10523,11 +10551,11 @@
 "verdict": "for_a_curator"
 },
 "AUTO M1207": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "no_top",
-"verdict": "confirmed_by_description"
+"verdict": "unsettled"
 },
 "AUTO M1208": {
 "desc": "desc_agrees_clear",
@@ -10677,11 +10705,11 @@
 "verdict": "unsettled"
 },
 "AUTO M1235": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1236": {
 "desc": "desc_differs_close",
@@ -10768,7 +10796,7 @@
 "verdict": "unsettled"
 },
 "AUTO M1248": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10880,7 +10908,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1264": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10894,18 +10922,18 @@
 "verdict": "unsettled"
 },
 "AUTO M1266": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1267": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Automotive Technology",
 "source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
+"top": "top_agrees",
+"verdict": "unsettled"
 },
 "AUTO M1268": {
 "desc": "desc_agrees_clear",
@@ -10978,7 +11006,7 @@
 "verdict": "for_a_curator"
 },
 "AUTO M1278": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -10999,11 +11027,11 @@
 "verdict": "unsettled"
 },
 "AUTO M1281": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1282": {
 "desc": "desc_agrees_clear",
@@ -11034,7 +11062,7 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1286": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -11069,14 +11097,14 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1291": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
 },
 "AUTO M1292": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -11096,26 +11124,26 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"AUTO M1297": {
+"AUTO M1296": {
 "desc": "desc_agrees_clear",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
+"AUTO M1297": {
+"desc": "desc_agrees_close",
+"discipline": "Automotive Technology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
 "AUTO M1298": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "no_top",
-"verdict": "confirmed_by_description"
-},
-"AUTO M1299": {
-"desc": "desc_differs_thin",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "AUTO M1300": {
 "desc": "desc_agrees_clear",
@@ -11181,11 +11209,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M1309": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M1310": {
 "desc": "desc_differs_close",
@@ -11209,25 +11237,18 @@
 "verdict": "unsettled"
 },
 "AUTO M1313": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
 "AUTO M1314": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"AUTO M1316": {
-"desc": "desc_differs_clear",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
 },
 "AUTO M1317": {
 "desc": "desc_agrees_clear",
@@ -11249,13 +11270,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"AUTO M1320": {
-"desc": "desc_differs_clear",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
 },
 "AUTO M9001": {
 "desc": "desc_agrees_clear",
@@ -11341,13 +11355,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"AUTO M9014": {
-"desc": "no_desc",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "top_agrees",
-"verdict": "unsettled"
-},
 "AUTO M9015": {
 "desc": "no_desc",
 "discipline": "Automotive Technology",
@@ -11376,28 +11383,7 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"AUTO M9024": {
-"desc": "desc_differs_clear",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
-"AUTO M9025": {
-"desc": "desc_differs_clear",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "AUTO M9026": {
-"desc": "no_desc",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"AUTO M9027": {
 "desc": "no_desc",
 "discipline": "Automotive Technology",
 "source": null,
@@ -11461,21 +11447,21 @@
 "verdict": "confirmed_by_description"
 },
 "AUTO M9037": {
-"desc": "desc_agrees_clear",
-"discipline": "Automotive Technology",
-"source": null,
-"top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
-},
-"AUTO M9038": {
 "desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"AUTO M9038": {
+"desc": "desc_differs_thin",
+"discipline": "Automotive Technology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
 "AUTO M9039": {
-"desc": "desc_agrees_close",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -11559,7 +11545,7 @@
 "verdict": "confirmed_by_description"
 },
 "AUTO M9054": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "no_top",
@@ -11573,7 +11559,7 @@
 "verdict": "unsettled"
 },
 "AUTO M9056": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
@@ -11636,11 +11622,11 @@
 "verdict": "unsettled"
 },
 "AUTO M9067": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M9068": {
 "desc": "no_desc",
@@ -11671,11 +11657,11 @@
 "verdict": "unsettled"
 },
 "AUTO M9072": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M9073": {
 "desc": "desc_agrees_clear",
@@ -11699,11 +11685,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M9076": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M9077": {
 "desc": "desc_agrees_clear",
@@ -11741,18 +11727,18 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "AUTO M9082": {
-"desc": "desc_agrees_thin",
+"desc": "desc_differs_thin",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
 "AUTO M9083": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Automotive Technology",
 "source": null,
 "top": "top_agrees",
-"verdict": "confirmed_by_description_and_top"
+"verdict": "unsettled"
 },
 "AUTO M9084": {
 "desc": "desc_differs_thin",
@@ -11881,7 +11867,7 @@
 "verdict": "unsettled"
 },
 "AVIA M1017": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Aviation",
 "source": null,
 "top": "no_top",
@@ -11919,20 +11905,6 @@
 "desc": "desc_differs_thin",
 "discipline": "Aviation",
 "source": "description",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AVIA M1024": {
-"desc": "desc_differs_clear",
-"discipline": "Aviation",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"AVIA M1025": {
-"desc": "desc_differs_close",
-"discipline": "Aviation",
-"source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
@@ -12313,13 +12285,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"AVIA M1085": {
-"desc": "desc_differs_clear",
-"discipline": "Aviation",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "AVIA M1086": {
 "desc": "desc_agrees_clear",
@@ -13988,11 +13953,11 @@
 "verdict": "for_a_curator"
 },
 "BIOL M1274": {
-"desc": "desc_differs_clear",
+"desc": "desc_agrees_thin",
 "discipline": "Biological Sciences",
 "source": null,
 "top": "top_differs",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "BIOL M1275": {
 "desc": "desc_differs_clear",
@@ -14358,19 +14323,19 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"BIOL M9004": {
-"desc": "desc_differs_thin",
-"discipline": "Biological Sciences",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "BIOL M9005": {
 "desc": "desc_differs_thin",
 "discipline": "Biological Sciences",
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
+},
+"BIOL M9017": {
+"desc": "desc_agrees_clear",
+"discipline": "Biological Sciences",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
 },
 "BIOT M1003": {
 "desc": "desc_agrees_clear",
@@ -14876,6 +14841,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"BREW M9036": {
+"desc": "desc_differs_clear",
+"discipline": "Brewing,Fermentation and Distillery Sciences",
+"source": "top_division",
+"top": "no_top",
+"verdict": "for_a_curator"
+},
 "BSKL M9049": {
 "desc": "desc_differs_thin",
 "discipline": "Interdisciplinary-Basic Skills: Noncredit",
@@ -15276,11 +15248,11 @@
 "verdict": "unsettled"
 },
 "BSOT M1103": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_clear",
 "discipline": "Office Technologies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"source": "top_division",
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "BSOT M1104": {
 "desc": "desc_differs_thin",
@@ -15416,11 +15388,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "BSOT M1150": {
-"desc": "desc_differs_thin",
+"desc": "desc_agrees_clear",
 "discipline": "Office Technologies",
-"source": null,
+"source": "top_code",
 "top": "top_differs",
-"verdict": "for_a_curator"
+"verdict": "unsettled"
 },
 "BSOT M1151": {
 "desc": "desc_differs_thin",
@@ -15763,13 +15735,6 @@
 "discipline": "Office Technologies",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
-},
-"BSOT M1252": {
-"desc": "desc_differs_thin",
-"discipline": "Office Technologies",
-"source": null,
-"top": "no_top",
 "verdict": "unsettled"
 },
 "BSOT M1253": {
@@ -16444,6 +16409,13 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
+"BSOT M9130": {
+"desc": "desc_agrees_clear",
+"discipline": "Office Technologies",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "BSOT M9174": {
 "desc": "desc_agrees_clear",
 "discipline": "Office Technologies",
@@ -16855,13 +16827,6 @@
 "discipline": "Business",
 "source": null,
 "top": "top_differs",
-"verdict": "unsettled"
-},
-"BUSI M1105": {
-"desc": "desc_differs_thin",
-"discipline": "Business",
-"source": "top_division",
-"top": "no_top",
 "verdict": "unsettled"
 },
 "BUSI M1106": {
@@ -18439,13 +18404,6 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
-"BUSI M1447": {
-"desc": "desc_differs_thin",
-"discipline": "Business",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "BUSI M1448": {
 "desc": "desc_differs_clear",
 "discipline": "Business",
@@ -18552,13 +18510,6 @@
 "verdict": "for_a_curator"
 },
 "BUSI M1464": {
-"desc": "desc_differs_clear",
-"discipline": "Business",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
-"BUSI M1465": {
 "desc": "desc_differs_clear",
 "discipline": "Business",
 "source": null,
@@ -18745,13 +18696,6 @@
 "discipline": "Business",
 "source": null,
 "top": "top_differs",
-"verdict": "unsettled"
-},
-"BUSI M1496": {
-"desc": "desc_differs_close",
-"discipline": "Business",
-"source": null,
-"top": "no_top",
 "verdict": "unsettled"
 },
 "BUSI M1497": {
@@ -19264,13 +19208,6 @@
 "source": "top_division",
 "top": "no_top",
 "verdict": "for_a_curator"
-},
-"BUSI M9059": {
-"desc": "no_desc",
-"discipline": "Business",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
 },
 "BUSI M9060": {
 "desc": "no_desc",
@@ -19909,20 +19846,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"BUSI M9161": {
-"desc": "desc_differs_thin",
-"discipline": "Business",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"BUSI M9162": {
-"desc": "desc_differs_thin",
-"discipline": "Business",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "BUSI M9163": {
 "desc": "desc_differs_thin",
 "discipline": "Business",
@@ -20436,13 +20359,6 @@
 },
 "CBIT M1012": {
 "desc": "desc_differs_thin",
-"discipline": "Building Codes and Regulations",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"CBIT M9001": {
-"desc": "desc_differs_clear",
 "discipline": "Building Codes and Regulations",
 "source": null,
 "top": "top_differs",
@@ -22709,13 +22625,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"CNSM M1007": {
-"desc": "desc_differs_thin",
-"discipline": "Construction Management",
-"source": "top_code",
-"top": "top_agrees",
-"verdict": "unsettled"
-},
 "CNSM M1008": {
 "desc": "desc_differs_thin",
 "discipline": "Construction Management",
@@ -23025,7 +22934,7 @@
 "verdict": "for_a_curator"
 },
 "CNST M1026": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Construction Technology",
 "source": null,
 "top": "top_differs",
@@ -23479,13 +23388,6 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"CNST M1123": {
-"desc": "desc_differs_clear",
-"discipline": "Construction Technology",
-"source": null,
-"top": "top_agrees",
-"verdict": "unsettled"
-},
 "CNST M1124": {
 "desc": "desc_agrees_clear",
 "discipline": "Construction Technology",
@@ -23654,13 +23556,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"CNST M9035": {
-"desc": "desc_differs_thin",
-"discipline": "Construction Technology",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "CNST M9036": {
 "desc": "desc_differs_thin",
 "discipline": "Construction Technology",
@@ -23702,6 +23597,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"COAC M1060": {
+"desc": "desc_differs_close",
+"discipline": "Coaching",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
 },
 "COMM M1002": {
 "desc": "desc_agrees_clear",
@@ -24704,40 +24606,12 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"COMP M1041": {
-"desc": "desc_differs_clear",
-"discipline": "Computer Science",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"COMP M1042": {
-"desc": "desc_differs_thin",
-"discipline": "Computer Science",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"COMP M1043": {
-"desc": "desc_differs_thin",
-"discipline": "Computer Science",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "COMP M1044": {
 "desc": "desc_differs_clear",
 "discipline": "Computer Science",
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
-},
-"COMP M1045": {
-"desc": "desc_differs_thin",
-"discipline": "Computer Science",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "COMP M1046": {
 "desc": "desc_differs_close",
@@ -25193,6 +25067,13 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
+},
+"COMP M1219": {
+"desc": "desc_agrees_clear",
+"discipline": "Computer Science",
+"source": null,
+"top": "top_differs",
+"verdict": "unsettled"
 },
 "COMP M1490": {
 "desc": "desc_differs_clear",
@@ -27995,7 +27876,7 @@
 "verdict": "unsettled"
 },
 "CRIM M1040": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Administration of Justice",
 "source": null,
 "top": "top_agrees",
@@ -29772,6 +29653,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"CRIM M9006": {
+"desc": "desc_agrees_clear",
+"discipline": "Administration of Justice",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "CSIS M1488": {
 "desc": "desc_differs_thin",
 "discipline": "Artificial Intelligence",
@@ -29839,6 +29727,13 @@
 "desc": "desc_differs_close",
 "discipline": "Artificial Intelligence",
 "source": "title_keyword",
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"CSRV M1108": {
+"desc": "desc_differs_thin",
+"discipline": "Computer Service Technology",
+"source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
@@ -29912,6 +29807,27 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"CTRP M1105": {
+"desc": "desc_differs_thin",
+"discipline": "Court Reporting",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"CTRP M1447": {
+"desc": "desc_differs_thin",
+"discipline": "Court Reporting",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"CTRP M1496": {
+"desc": "desc_differs_close",
+"discipline": "Court Reporting",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "CTRP M9001": {
 "desc": "desc_differs_close",
 "discipline": "Court Reporting",
@@ -29956,6 +29872,20 @@
 },
 "CTRP M9007": {
 "desc": "desc_differs_close",
+"discipline": "Court Reporting",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"CTRP M9161": {
+"desc": "desc_differs_thin",
+"discipline": "Court Reporting",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"CTRP M9162": {
+"desc": "desc_differs_thin",
 "discipline": "Court Reporting",
 "source": null,
 "top": "no_top",
@@ -30759,6 +30689,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"CULN M1609": {
+"desc": "desc_agrees_thin",
+"discipline": "Culinary Arts/Food Technology",
+"source": null,
+"top": "top_differs",
+"verdict": "unsettled"
+},
 "CULN M9001": {
 "desc": "desc_agrees_clear",
 "discipline": "Culinary Arts/Food Technology",
@@ -31031,6 +30968,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
+},
+"CULN M9053": {
+"desc": "desc_agrees_thin",
+"discipline": "Culinary Arts/Food Technology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
 },
 "DANC M1001": {
 "desc": "desc_agrees_clear",
@@ -34028,6 +33972,27 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"DANC M1514": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"DANC M1515": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"DANC M1592": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
 "DANC M9001": {
 "desc": "no_desc",
 "discipline": "Dance",
@@ -34175,13 +34140,6 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
-"DENT M1009": {
-"desc": "desc_differs_clear",
-"discipline": "Dental Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "DENT M1010": {
 "desc": "desc_agrees_clear",
 "discipline": "Dental Technology",
@@ -34279,13 +34237,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"DENT M1027": {
-"desc": "desc_differs_clear",
-"discipline": "Dental Technology",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
 },
 "DENT M1028": {
 "desc": "desc_agrees_thin",
@@ -35058,7 +35009,7 @@
 "verdict": "unsettled"
 },
 "DIES M1008": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_clear",
 "discipline": "Diesel Mechanics",
 "source": "title_keyword",
 "top": "top_agrees",
@@ -35107,7 +35058,7 @@
 "verdict": "unsettled"
 },
 "DIES M1015": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Diesel Mechanics",
 "source": "title_keyword",
 "top": "top_differs",
@@ -35142,7 +35093,7 @@
 "verdict": "unsettled"
 },
 "DIES M1021": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Diesel Mechanics",
 "source": "top_code",
 "top": "top_differs",
@@ -35247,7 +35198,7 @@
 "verdict": "for_a_curator"
 },
 "DIES M1037": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Diesel Mechanics",
 "source": null,
 "top": "top_agrees",
@@ -35308,6 +35259,27 @@
 "source": "title_keyword",
 "top": "top_differs",
 "verdict": "for_a_curator"
+},
+"DIES M1049": {
+"desc": "desc_differs_clear",
+"discipline": "Diesel Mechanics",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"DIES M1050": {
+"desc": "desc_differs_clear",
+"discipline": "Diesel Mechanics",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"DIES M1252": {
+"desc": "desc_differs_close",
+"discipline": "Diesel Mechanics",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
 },
 "DIES M1295": {
 "desc": "desc_differs_thin",
@@ -35560,13 +35532,6 @@
 "source": "title_keyword",
 "top": "top_differs",
 "verdict": "unsettled"
-},
-"DRAF M1044": {
-"desc": "desc_differs_clear",
-"discipline": "Drafting/CADD",
-"source": "title_keyword",
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "DRAF M1045": {
 "desc": "desc_agrees_clear",
@@ -37080,13 +37045,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"EDUC M1060": {
-"desc": "desc_differs_close",
-"discipline": "Education",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "EDUC M1061": {
 "desc": "desc_differs_thin",
 "discipline": "Education",
@@ -37157,13 +37115,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"EDUC M9003": {
-"desc": "no_desc",
-"discipline": "Education",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "EDUC M9004": {
 "desc": "no_desc",
 "discipline": "Education",
@@ -37226,20 +37177,6 @@
 "source": "top_division",
 "top": "top_differs",
 "verdict": "for_a_curator"
-},
-"EDUC M9013": {
-"desc": "no_desc",
-"discipline": "Education",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
-"EDUC M9014": {
-"desc": "no_desc",
-"discipline": "Education",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
 },
 "EDUC M9015": {
 "desc": "no_desc",
@@ -37387,13 +37324,6 @@
 "source": "top_division",
 "top": "top_differs",
 "verdict": "for_a_curator"
-},
-"EDUC M9037": {
-"desc": "no_desc",
-"discipline": "Education",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "EDUC M9038": {
 "desc": "no_desc",
@@ -37865,7 +37795,7 @@
 "verdict": "for_a_curator"
 },
 "ELEC M1098": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Electricity",
 "source": null,
 "top": "top_differs",
@@ -37878,18 +37808,74 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"ELEC M9001": {
+"ELEC M1118": {
 "desc": "desc_differs_clear",
 "discipline": "Electricity",
 "source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
+"top": "top_agrees",
+"verdict": "unsettled"
 },
-"ELEC M9002": {
-"desc": "desc_differs_thin",
+"ELEC M1119": {
+"desc": "desc_differs_clear",
 "discipline": "Electricity",
 "source": null,
-"top": "no_top",
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1120": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1121": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1122": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1123": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1124": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1125": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1126": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELEC M1127": {
+"desc": "desc_differs_clear",
+"discipline": "Electricity",
+"source": null,
+"top": "top_agrees",
 "verdict": "unsettled"
 },
 "ELEC M9003": {
@@ -37898,27 +37884,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
-},
-"ELEC M9004": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"ELEC M9005": {
-"desc": "desc_differs_clear",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
-"ELEC M9006": {
-"desc": "desc_differs_clear",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
 },
 "ELEC M9007": {
 "desc": "desc_differs_close",
@@ -37933,13 +37898,6 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
-},
-"ELEC M9009": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "ELEC M9010": {
 "desc": "desc_differs_clear",
@@ -37969,26 +37927,12 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"ELEC M9015": {
-"desc": "desc_differs_thin",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ELEC M9016": {
 "desc": "desc_differs_thin",
 "discipline": "Electricity",
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"ELEC M9017": {
-"desc": "desc_differs_clear",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
 },
 "ELEC M9018": {
 "desc": "desc_differs_thin",
@@ -38072,13 +38016,6 @@
 "discipline": "Electricity",
 "source": "top_code",
 "top": "top_agrees",
-"verdict": "unsettled"
-},
-"ELEC M9030": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
 "verdict": "unsettled"
 },
 "ELEC M9031": {
@@ -38179,13 +38116,6 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"ELEC M9045": {
-"desc": "desc_differs_thin",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "ELEC M9047": {
 "desc": "desc_differs_clear",
 "discipline": "Electricity",
@@ -38205,13 +38135,6 @@
 "discipline": "Electricity",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
-},
-"ELEC M9050": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
 "verdict": "unsettled"
 },
 "ELEC M9051": {
@@ -38283,20 +38206,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
-},
-"ELEC M9061": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"ELEC M9062": {
-"desc": "desc_differs_thin",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ELEC M9063": {
 "desc": "desc_differs_thin",
@@ -38811,6 +38720,13 @@
 },
 "ELET M1093": {
 "desc": "desc_differs_thin",
+"discipline": "Electronics",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ELET M1094": {
+"desc": "desc_differs_close",
 "discipline": "Electronics",
 "source": null,
 "top": "top_agrees",
@@ -39446,35 +39362,7 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
-"EMST M1077": {
-"desc": "desc_differs_clear",
-"discipline": "Emergency Medical Technologies",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "EMST M1078": {
-"desc": "desc_differs_clear",
-"discipline": "Emergency Medical Technologies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"EMST M1079": {
-"desc": "desc_differs_close",
-"discipline": "Emergency Medical Technologies",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"EMST M1080": {
-"desc": "desc_differs_clear",
-"discipline": "Emergency Medical Technologies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"EMST M1081": {
 "desc": "desc_differs_clear",
 "discipline": "Emergency Medical Technologies",
 "source": null,
@@ -41687,11 +41575,11 @@
 "verdict": "unsettled"
 },
 "ENGL M9049": {
-"desc": "desc_differs_close",
+"desc": "desc_agrees_clear",
 "discipline": "English",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "no_top",
+"verdict": "confirmed_by_description"
 },
 "ENGL M9050": {
 "desc": "desc_agrees_clear",
@@ -41701,11 +41589,18 @@
 "verdict": "confirmed_by_description"
 },
 "ENGL M9051": {
-"desc": "desc_differs_close",
+"desc": "desc_agrees_clear",
 "discipline": "English",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"ENGL M9052": {
+"desc": "desc_agrees_close",
+"discipline": "English",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
 },
 "ENGR M1003": {
 "desc": "desc_differs_clear",
@@ -42855,6 +42750,13 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
+"ENVR M1150": {
+"desc": "desc_differs_thin",
+"discipline": "Forestry/Natural Resources",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "ENVR M9001": {
 "desc": "desc_agrees_clear",
 "discipline": "Forestry/Natural Resources",
@@ -43387,6 +43289,27 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
+"ENVS M1118": {
+"desc": "desc_agrees_close",
+"discipline": "Environmental Technologies",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"ENVS M1119": {
+"desc": "desc_agrees_clear",
+"discipline": "Environmental Technologies",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
+"ENVS M1277": {
+"desc": "desc_agrees_clear",
+"discipline": "Environmental Technologies",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "ENVS M9001": {
 "desc": "desc_differs_thin",
 "discipline": "Environmental Technologies",
@@ -43407,6 +43330,41 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
+},
+"ESLN M9039": {
+"desc": "desc_differs_thin",
+"discipline": "English as a Second Language (ESL): Noncredit",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"ESLN M9045": {
+"desc": "desc_differs_thin",
+"discipline": "English as a Second Language (ESL): Noncredit",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"ESLN M9049": {
+"desc": "desc_differs_close",
+"discipline": "English as a Second Language (ESL): Noncredit",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"ESLN M9051": {
+"desc": "desc_differs_close",
+"discipline": "English as a Second Language (ESL): Noncredit",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"ESLN M9062": {
+"desc": "desc_differs_thin",
+"discipline": "English as a Second Language (ESL): Noncredit",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
 },
 "ESOL M1141": {
 "desc": "desc_differs_clear",
@@ -43737,6 +43695,27 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
+"ETHN M1069": {
+"desc": "desc_agrees_clear",
+"discipline": "Chicano Studies",
+"source": null,
+"top": "top_differs",
+"verdict": "unsettled"
+},
+"ETHN M1070": {
+"desc": "desc_differs_thin",
+"discipline": "Chicano Studies",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"ETHN M1071": {
+"desc": "desc_differs_thin",
+"discipline": "Chicano Studies",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "ETHS M1002": {
 "desc": "desc_agrees_thin",
 "discipline": "Ethnic Studies",
@@ -44023,13 +44002,6 @@
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
-},
-"ETHS M1125": {
-"desc": "desc_differs_clear",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ETHS M1139": {
 "desc": "desc_agrees_clear",
@@ -44457,13 +44429,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"ETHS M1277": {
-"desc": "desc_differs_clear",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ETHS M1278": {
 "desc": "desc_agrees_thin",
@@ -44969,6 +44934,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"FASH M1138": {
+"desc": "desc_agrees_clear",
+"discipline": "Fashion and Related Technologies",
+"source": "title_keyword",
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "FASH M9003": {
 "desc": "desc_agrees_clear",
 "discipline": "Fashion and Related Technologies",
@@ -45157,6 +45129,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
+},
+"FASH M9030": {
+"desc": "no_desc",
+"discipline": "Fashion and Related Technologies",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
 },
 "FCSH M1003": {
 "desc": "desc_differs_clear",
@@ -45522,13 +45501,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"FCSH M9018": {
-"desc": "no_desc",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "FCSH M9019": {
 "desc": "desc_differs_thin",
 "discipline": "Family and Consumer Studies/ Home Economics",
@@ -45648,13 +45620,6 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
-"FCSH M9036": {
-"desc": "desc_differs_clear",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "FCSH M9037": {
 "desc": "no_desc",
 "discipline": "Family and Consumer Studies/ Home Economics",
@@ -45760,27 +45725,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"FCSH M9054": {
-"desc": "no_desc",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
-"FCSH M9055": {
-"desc": "desc_differs_thin",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
-"FCSH M9056": {
-"desc": "no_desc",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "FCSH M9057": {
 "desc": "desc_differs_clear",
 "discipline": "Family and Consumer Studies/ Home Economics",
@@ -45865,13 +45809,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"FCSH M9071": {
-"desc": "no_desc",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "FCSH M9072": {
 "desc": "no_desc",
 "discipline": "Family and Consumer Studies/ Home Economics",
@@ -45886,13 +45823,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"FCSH M9074": {
-"desc": "no_desc",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "FCSH M9075": {
 "desc": "no_desc",
 "discipline": "Family and Consumer Studies/ Home Economics",
@@ -45901,13 +45831,6 @@
 "verdict": "unsettled"
 },
 "FCSH M9078": {
-"desc": "no_desc",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
-"FCSH M9079": {
 "desc": "no_desc",
 "discipline": "Family and Consumer Studies/ Home Economics",
 "source": "top_division",
@@ -46060,13 +45983,6 @@
 "source": "title_keyword",
 "top": "top_differs",
 "verdict": "unsettled"
-},
-"FDNT M1018": {
-"desc": "desc_differs_clear",
-"discipline": "Nutritional Science/Dietetics",
-"source": "title_keyword",
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "FDNT M1019": {
 "desc": "desc_agrees_clear",
@@ -47091,7 +47007,7 @@
 "verdict": "unsettled"
 },
 "FIRE M1322": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Fire Technology",
 "source": "top_code",
 "top": "top_agrees",
@@ -47131,6 +47047,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"FIRE M1343": {
+"desc": "desc_agrees_clear",
+"discipline": "Fire Technology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
 },
 "FIRE M1345": {
 "desc": "desc_agrees_clear",
@@ -47672,11 +47595,11 @@
 "verdict": "confirmed_by_description_and_top"
 },
 "FIRE M1453": {
-"desc": "desc_differs_close",
-"discipline": "Foreign Languages",
+"desc": "desc_agrees_clear",
+"discipline": "Fire Technology",
 "source": null,
-"top": "no_top",
-"verdict": "unsettled"
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "FIRE M1454": {
 "desc": "desc_agrees_clear",
@@ -47860,19 +47783,19 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
+"FIRE M1480": {
+"desc": "desc_agrees_clear",
+"discipline": "Fire Technology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "FIRE M9003": {
 "desc": "desc_agrees_clear",
 "discipline": "Fire Technology",
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
-},
-"FIRE M9006": {
-"desc": "desc_differs_thin",
-"discipline": "Fire Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "FIRE M9007": {
 "desc": "desc_agrees_clear",
@@ -49470,11 +49393,25 @@
 "top": "top_differs",
 "verdict": "unsettled"
 },
+"FTVE M1343": {
+"desc": "desc_agrees_clear",
+"discipline": "Film and Media Studies",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
 "FTVE M1361": {
 "desc": "desc_agrees_clear",
 "discipline": "Film and Media Studies",
 "source": null,
 "top": "top_differs",
+"verdict": "unsettled"
+},
+"FTVE M1453": {
+"desc": "desc_agrees_close",
+"discipline": "Film and Media Studies",
+"source": null,
+"top": "no_top",
 "verdict": "unsettled"
 },
 "GEOG M1002": {
@@ -49597,7 +49534,7 @@
 "verdict": "unsettled"
 },
 "GEOG M1032": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Geography",
 "source": null,
 "top": "top_differs",
@@ -50058,6 +49995,13 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"GEOG M1465": {
+"desc": "desc_agrees_clear",
+"discipline": "Geography",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
 "GEOG M1613": {
 "desc": "desc_agrees_clear",
 "discipline": "Geography",
@@ -50132,6 +50076,13 @@
 "desc": "desc_differs_thin",
 "discipline": "Geography",
 "source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"GEOG M9256": {
+"desc": "no_desc",
+"discipline": "Geography",
+"source": "top_division",
 "top": "no_top",
 "verdict": "unsettled"
 },
@@ -51253,6 +51204,20 @@
 "discipline": "Gunsmithing",
 "source": null,
 "top": "top_differs",
+"verdict": "unsettled"
+},
+"GSMI M1021": {
+"desc": "desc_differs_thin",
+"discipline": "Gunsmithing",
+"source": "top_code",
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"GSMI M9001": {
+"desc": "no_desc",
+"discipline": "Gunsmithing",
+"source": "top_division",
+"top": "no_top",
 "verdict": "unsettled"
 },
 "HEIT M1001": {
@@ -52935,6 +52900,13 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"HIST M9050": {
+"desc": "desc_differs_close",
+"discipline": "History",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "HLTH M1002": {
 "desc": "desc_differs_thin",
 "discipline": "Health",
@@ -54426,6 +54398,13 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"HLTH M1228": {
+"desc": "desc_differs_thin",
+"discipline": "Health",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "HLTH M9001": {
 "desc": "desc_differs_close",
 "discipline": "Health",
@@ -54705,13 +54684,6 @@
 "source": "top_division",
 "top": "no_top",
 "verdict": "unsettled"
-},
-"HLTH M9045": {
-"desc": "desc_differs_close",
-"discipline": "Health",
-"source": "top_code",
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "HLTH M9046": {
 "desc": "desc_differs_close",
@@ -55602,6 +55574,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"HORT M1116": {
+"desc": "desc_differs_clear",
+"discipline": "Ornamental Horticulture",
+"source": "title_keyword",
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "HORT M9001": {
 "desc": "no_desc",
 "discipline": "Ornamental Horticulture",
@@ -56077,6 +56056,20 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
+},
+"HTEC M1109": {
+"desc": "desc_differs_thin",
+"discipline": "Health Care Ancillaries",
+"source": "top_code",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"HTEC M1110": {
+"desc": "desc_agrees_close",
+"discipline": "Health Care Ancillaries",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
 },
 "HTEC M9003": {
 "desc": "desc_differs_close",
@@ -56652,13 +56645,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"HUMA M1081": {
-"desc": "desc_differs_clear",
-"discipline": "Humanities",
-"source": "top_division",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "HUMA M1082": {
 "desc": "desc_differs_thin",
 "discipline": "Humanities",
@@ -57003,14 +56989,14 @@
 "verdict": "unsettled"
 },
 "HVAC M1008": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": "description",
 "top": "top_differs",
 "verdict": "unsettled"
 },
 "HVAC M1010": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
@@ -57031,7 +57017,7 @@
 "verdict": "unsettled"
 },
 "HVAC M1013": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": "description",
 "top": "top_agrees",
@@ -57042,13 +57028,6 @@
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
-"verdict": "unsettled"
-},
-"HVAC M1018": {
-"desc": "desc_differs_close",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "no_top",
 "verdict": "unsettled"
 },
 "HVAC M1019": {
@@ -57079,27 +57058,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"HVAC M1025": {
-"desc": "desc_differs_clear",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
-"HVAC M1026": {
-"desc": "desc_differs_close",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"HVAC M1027": {
-"desc": "desc_differs_clear",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "HVAC M1028": {
 "desc": "desc_differs_clear",
 "discipline": "Air Conditioning, Refrigeration, Heating",
@@ -57108,7 +57066,7 @@
 "verdict": "unsettled"
 },
 "HVAC M1029": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
@@ -57164,7 +57122,7 @@
 "verdict": "unsettled"
 },
 "HVAC M1042": {
-"desc": "desc_agrees_close",
+"desc": "desc_agrees_thin",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
@@ -57248,7 +57206,7 @@
 "verdict": "unsettled"
 },
 "HVAC M1058": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
@@ -57269,14 +57227,14 @@
 "verdict": "unsettled"
 },
 "HVAC M1064": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
 "HVAC M1065": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": "title_keyword",
 "top": "top_agrees",
@@ -57416,21 +57374,14 @@
 "verdict": "unsettled"
 },
 "HVAC M1094": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"HVAC M1095": {
-"desc": "desc_differs_clear",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "HVAC M1096": {
-"desc": "desc_differs_clear",
+"desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_differs",
@@ -57451,7 +57402,7 @@
 "verdict": "unsettled"
 },
 "HVAC M1104": {
-"desc": "desc_differs_thin",
+"desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
 "top": "top_agrees",
@@ -57470,13 +57421,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
-},
-"HVAC M1108": {
-"desc": "desc_differs_thin",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "HVAC M1110": {
 "desc": "desc_differs_close",
@@ -57612,6 +57556,13 @@
 "verdict": "unsettled"
 },
 "HVAC M9009": {
+"desc": "desc_differs_close",
+"discipline": "Air Conditioning, Refrigeration, Heating",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"HVAC M9011": {
 "desc": "desc_differs_close",
 "discipline": "Air Conditioning, Refrigeration, Heating",
 "source": null,
@@ -60502,13 +60453,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"IDST M9256": {
-"desc": "no_desc",
-"discipline": "Interdisciplinary Studies",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "IDST M9257": {
 "desc": "no_desc",
 "discipline": "Interdisciplinary Studies",
@@ -61392,7 +61336,7 @@
 "verdict": "for_a_curator"
 },
 "INDT M1018": {
-"desc": "desc_differs_close",
+"desc": "desc_differs_thin",
 "discipline": "Industrial Technology",
 "source": "top_division",
 "top": "top_differs",
@@ -62315,13 +62259,6 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
-"INDT M9001": {
-"desc": "no_desc",
-"discipline": "Industrial Technology",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "INDT M9002": {
 "desc": "no_desc",
 "discipline": "Industrial Technology",
@@ -62405,6 +62342,13 @@
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
+},
+"INSR M9005": {
+"desc": "desc_agrees_clear",
+"discipline": "Insurance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
 },
 "INTD M1003": {
 "desc": "desc_differs_clear",
@@ -62559,6 +62503,27 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
+},
+"INTD M1275": {
+"desc": "no_desc",
+"discipline": "Interior Design",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"INTD M1318": {
+"desc": "desc_agrees_clear",
+"discipline": "Interior Design",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
+"INTD M1319": {
+"desc": "desc_agrees_clear",
+"discipline": "Interior Design",
+"source": null,
+"top": "top_differs",
+"verdict": "unsettled"
 },
 "INTD M9001": {
 "desc": "desc_agrees_thin",
@@ -62888,13 +62853,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"ITIS M1024": {
-"desc": "desc_differs_close",
-"discipline": "Computer Information Systems",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ITIS M1025": {
 "desc": "desc_agrees_thin",
@@ -65682,13 +65640,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"ITIS M1609": {
-"desc": "desc_differs_thin",
-"discipline": "Computer Information Systems",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ITIS M1610": {
 "desc": "desc_agrees_clear",
 "discipline": "Computer Information Systems",
@@ -66406,6 +66357,13 @@
 "JAPN M1041": {
 "desc": "desc_differs_close",
 "discipline": "Foreign Languages",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"JEWL M1652": {
+"desc": "desc_differs_thin",
+"discipline": "Jewelry",
 "source": null,
 "top": "no_top",
 "verdict": "unsettled"
@@ -70218,13 +70176,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"MACH M1006": {
-"desc": "desc_differs_thin",
-"discipline": "Machine Tool Technology",
-"source": "top_code",
-"top": "top_agrees",
-"verdict": "unsettled"
-},
 "MACH M1007": {
 "desc": "desc_differs_thin",
 "discipline": "Machine Tool Technology",
@@ -71737,13 +71688,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"MATH M1219": {
-"desc": "desc_differs_clear",
-"discipline": "Mathematics",
-"source": null,
-"top": "top_agrees",
-"verdict": "unsettled"
-},
 "MATH M1221": {
 "desc": "desc_differs_close",
 "discipline": "Mathematics",
@@ -71932,13 +71876,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"MATH M1277": {
-"desc": "desc_differs_clear",
-"discipline": "Mathematics",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "MATH M1279": {
 "desc": "desc_agrees_clear",
@@ -72654,6 +72591,34 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
+"MBSK M9002": {
+"desc": "desc_differs_thin",
+"discipline": "Mathematics-Basic Skills: Noncredit",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"MBSK M9004": {
+"desc": "desc_agrees_close",
+"discipline": "Mathematics-Basic Skills: Noncredit",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"MBSK M9006": {
+"desc": "desc_differs_clear",
+"discipline": "Mathematics-Basic Skills: Noncredit",
+"source": null,
+"top": "no_top",
+"verdict": "for_a_curator"
+},
+"MBSK M9061": {
+"desc": "desc_differs_close",
+"discipline": "Mathematics-Basic Skills: Noncredit",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "MGMT M1002": {
 "desc": "desc_differs_close",
 "discipline": "Management",
@@ -72969,6 +72934,13 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"MIRE M1123": {
+"desc": "desc_differs_clear",
+"discipline": "Musical Instrument Repair",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "MORT M1010": {
 "desc": "desc_agrees_clear",
 "discipline": "Mortuary Science",
@@ -73059,6 +73031,13 @@
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"MRKT M1277": {
+"desc": "desc_agrees_clear",
+"discipline": "Marketing",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "MRKT M9001": {
 "desc": "desc_agrees_clear",
@@ -76560,13 +76539,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"MUSI M1592": {
-"desc": "desc_differs_clear",
-"discipline": "Music",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "MUSI M1593": {
 "desc": "desc_differs_clear",
 "discipline": "Music",
@@ -77329,6 +77301,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"MUSI M9061": {
+"desc": "desc_agrees_clear",
+"discipline": "Music",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "NRSR M1001": {
 "desc": "desc_agrees_clear",
@@ -78736,20 +78715,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
-},
-"NRSR M1235": {
-"desc": "desc_differs_thin",
-"discipline": "Nursing",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"NRSR M1236": {
-"desc": "desc_differs_close",
-"discipline": "Nursing",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "NRSR M1237": {
 "desc": "desc_agrees_clear",
@@ -80304,6 +80269,13 @@
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
+},
+"PARA M1085": {
+"desc": "desc_agrees_close",
+"discipline": "Legal Assisting",
+"source": "top_code",
+"top": "top_differs",
+"verdict": "unsettled"
 },
 "PARA M9001": {
 "desc": "desc_agrees_clear",
@@ -83945,13 +83917,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"POLS M1077": {
-"desc": "desc_differs_close",
-"discipline": "Political Science",
-"source": "top_code",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "POLS M1078": {
 "desc": "desc_differs_thin",
 "discipline": "Political Science",
@@ -84077,13 +84042,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"POLS M9001": {
-"desc": "desc_differs_clear",
-"discipline": "Political Science",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "PORT M1001": {
 "desc": "desc_agrees_clear",
@@ -85961,6 +85919,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"RADT M1274": {
+"desc": "desc_agrees_clear",
+"discipline": "Radiological Technology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "READ M1002": {
 "desc": "desc_differs_thin",
 "discipline": "Reading",
@@ -86458,13 +86423,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"REAL M9005": {
-"desc": "desc_differs_clear",
-"discipline": "Real Estate",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "REAL M9006": {
 "desc": "desc_agrees_clear",
 "discipline": "Real Estate",
@@ -86528,6 +86486,13 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
+"RECR M1169": {
+"desc": "desc_differs_clear",
+"discipline": "Recreation Administration",
+"source": null,
+"top": "no_top",
+"verdict": "for_a_curator"
+},
 "RMGT M1001": {
 "desc": "desc_differs_clear",
 "discipline": "Restaurant Management",
@@ -86562,13 +86527,6 @@
 "source": "top_code",
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"RMGT M1006": {
-"desc": "desc_differs_clear",
-"discipline": "Restaurant Management",
-"source": "top_code",
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "RMGT M9001": {
 "desc": "no_desc",
@@ -87073,6 +87031,13 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
+},
+"SCLT M1299": {
+"desc": "desc_differs_thin",
+"discipline": "Supply Chain Technology",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
 },
 "SLNA M1001": {
 "desc": "desc_agrees_clear",
@@ -87878,6 +87843,20 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
+},
+"SMTL M1056": {
+"desc": "desc_differs_clear",
+"discipline": "Sheet Metal",
+"source": null,
+"top": "no_top",
+"verdict": "for_a_curator"
+},
+"SMTL M1076": {
+"desc": "desc_differs_clear",
+"discipline": "Sheet Metal",
+"source": null,
+"top": "no_top",
+"verdict": "for_a_curator"
 },
 "SOCI M1001": {
 "desc": "no_desc",
@@ -88817,13 +88796,6 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
-"SOCS M9002": {
-"desc": "desc_differs_thin",
-"discipline": "Social Science",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
-},
 "SOCS M9003": {
 "desc": "desc_differs_thin",
 "discipline": "Social Science",
@@ -89762,19 +89734,12 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"SURG M1005": {
-"desc": "desc_differs_clear",
-"discipline": "Surgical Technology",
+"THAR M1018": {
+"desc": "desc_differs_thin",
+"discipline": "Upholstering",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"SURG M1006": {
-"desc": "desc_differs_clear",
-"discipline": "Surgical Technology",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "no_top",
+"verdict": "unsettled"
 },
 "THES M1002": {
 "desc": "desc_differs_clear",
@@ -92380,6 +92345,13 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
+"THTR M1378": {
+"desc": "desc_differs_clear",
+"discipline": "Drama/Theater Arts",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "THTR M9001": {
 "desc": "desc_differs_clear",
 "discipline": "Drama/Theater Arts",
@@ -92478,6 +92450,20 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"THTR M9037": {
+"desc": "no_desc",
+"discipline": "Drama/Theater Arts",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"THTR M9045": {
+"desc": "desc_differs_close",
+"discipline": "Drama/Theater Arts",
+"source": "top_code",
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "TRNS M1001": {
 "desc": "desc_differs_clear",
 "discipline": "Transportation",
@@ -92569,6 +92555,13 @@
 "top": "top_differs",
 "verdict": "unsettled"
 },
+"TRNS M1015": {
+"desc": "desc_differs_thin",
+"discipline": "Transportation",
+"source": "top_code",
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "TRNS M9001": {
 "desc": "desc_differs_thin",
 "discipline": "Transportation",
@@ -92625,6 +92618,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"TRNS M9059": {
+"desc": "no_desc",
+"discipline": "Transportation",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
 "TRVL M1001": {
 "desc": "desc_differs_close",
 "discipline": "Travel Services",
@@ -92650,6 +92650,13 @@
 "desc": "desc_differs_thin",
 "discipline": "Travel Services",
 "source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"UASY M9002": {
+"desc": "desc_differs_thin",
+"discipline": "Uncrewed Aircraft System (UAS) Technology",
+"source": "top_division",
 "top": "no_top",
 "verdict": "unsettled"
 },
@@ -92743,6 +92750,20 @@
 "source": null,
 "top": "no_top",
 "verdict": "for_a_curator"
+},
+"VETT M1235": {
+"desc": "desc_differs_thin",
+"discipline": "Registered Veterinary Technician",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"VETT M1236": {
+"desc": "desc_differs_close",
+"discipline": "Registered Veterinary Technician",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
 },
 "VIET M1001": {
 "desc": "desc_agrees_clear",
@@ -92926,12 +92947,26 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"VOCE M1001": {
+"VNRS M1031": {
 "desc": "desc_differs_clear",
-"discipline": "Vocational",
+"discipline": "Licensed Vocational Nursing",
 "source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"VNRS M1032": {
+"desc": "desc_differs_clear",
+"discipline": "Licensed Vocational Nursing",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"VNRS M1033": {
+"desc": "desc_differs_clear",
+"discipline": "Licensed Vocational Nursing",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
 },
 "VOCE M9001": {
 "desc": "desc_differs_close",
@@ -94606,13 +94641,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"WELD M1169": {
-"desc": "desc_differs_clear",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "WELD M1170": {
 "desc": "desc_agrees_clear",
 "discipline": "Welding",
@@ -94886,20 +94914,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"WMST M1001": {
-"desc": "desc_differs_close",
-"discipline": "Women\u2019s Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"WMST M1002": {
-"desc": "desc_differs_clear",
-"discipline": "Women\u2019s Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "WMST M1003": {
 "desc": "desc_agrees_thin",
 "discipline": "Women\u2019s Studies",
@@ -95091,9 +95105,9 @@
 }
 },
 "counts": {
-"confirmed_by_description": 1628,
+"confirmed_by_description": 1643,
 "confirmed_by_description_and_top": 1782,
-"for_a_curator": 2908,
-"unsettled": 7266
+"for_a_curator": 2856,
+"unsettled": 7305
 }
 }
