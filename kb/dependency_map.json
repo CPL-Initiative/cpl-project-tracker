@@ -4,9 +4,9 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1785,
+  "file_datasets": 1788,
   "external_services": 216,
-  "consumers": 867,
+  "consumers": 869,
   "workflows": 88,
   "data_js_files": 73,
   "tabs": 42
@@ -9622,7 +9622,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1140
+     "line": 1142
     }
    ],
    "served": false,
@@ -9688,6 +9688,19 @@
      "direction": "read",
      "how": "literal",
      "line": 306
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:docs/reference/roadmap.md": {
+   "consumers": [
+    {
+     "id": "script:kb/_docs_audit.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 442
     }
    ],
    "served": false,
@@ -19763,7 +19776,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 54
+     "line": 64
     },
     {
      "id": "script:kb/_mq_title5_rename.py",
@@ -21987,6 +22000,13 @@
      "direction": "write",
      "how": "literal",
      "line": 898
+    },
+    {
+     "id": "script:kb/_misfile_remint_apply.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 243
     }
    ],
    "served": false,
@@ -22052,6 +22072,19 @@
      "direction": "read",
      "how": "literal",
      "line": 61
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/misfile_remint_out/<date>/apply/alias_map.json": {
+   "consumers": [
+    {
+     "id": "script:kb/alias_chain.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 102
     }
    ],
    "served": false,
@@ -27063,7 +27096,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 56
+     "line": 66
     }
    ],
    "served": false,
@@ -27076,14 +27109,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 57
+     "line": 67
     },
     {
      "id": "script:kb/_misfile_remint_dryrun.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 57
+     "line": 67
     }
    ],
    "served": false,
@@ -27096,7 +27129,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 53
+     "line": 63
     },
     {
      "id": "script:kb/_pile_mint_dryrun.py",
@@ -27104,6 +27137,19 @@
      "direction": "read",
      "how": "literal",
      "line": 1068
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s843_member_check.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_remint_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 68
     }
    ],
    "served": false,
@@ -43162,6 +43208,17 @@
      "line": 1447,
      "tabs": [
       "coci-lookup"
+     ]
+    },
+    {
+     "id": "module:commons_canonical_lists.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 481,
+     "tabs": [
+      "coci-lookup",
+      "commons"
      ]
     },
     {
@@ -72607,6 +72664,13 @@
      "line": 1626
     },
     {
+     "id": "module:commons_save.js",
+     "kind": "module",
+     "direction": "write",
+     "how": "literal",
+     "line": 112
+    },
+    {
      "id": "module:commons_subjects.js",
      "kind": "module",
      "direction": "read",
@@ -82674,7 +82738,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 811,
+     "line": 835,
      "tabs": [
       "coci-lookup",
       "commons"
