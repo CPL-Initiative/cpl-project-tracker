@@ -167,9 +167,10 @@ already decided about files you read), **exhibit-canonicalization**
    **The authoritative handoff is the highest-numbered
    `docs/session_<N>_handoff.md`.** A greeting citing a lower number is stale
    — `ls docs/session_*_handoff.md`, read the
-   highest, and confirm the number with Sam if they diverge. Sam's greeting
-   sometimes names the session's moniker — claim it and carry it in the §11
-   narrative + handoff.
+   highest, and confirm the number with Sam if they diverge. **A session is
+   named Sky and its number, *Sky 844*; no bird monikers (Sam, 2026-12-19, S844:
+   *"name the sessions Sky 844 (session number) instead of the monikers ... it will
+   help me stay on track"*).** Older handoffs keep their monikers.
 
 9a. **Context pressure is measurable — warn Sam before the compact instead of
    discovering it after.**
@@ -425,10 +426,9 @@ first day.** Do the remembering for them.
   2026-08-13; the template is his, ruled 2026-09-03).** At the end of a session —
   or anything that looks like the end (a checkpoint, a "thanks, that's it", a long
   quiet) — close with this line, filled in, on its own:
-  > *Greetings, you are Sky**Next** (Session N+1), see Sky**You**'s handoff —
+  > *Greetings, you are Sky N+1, see Sky N's handoff —
   > `docs/session_<N+1>_handoff.md` (link) — let's keep rolling with our queue.*
-  You **assign** the next moniker (one name, not a
-  menu) and it must be the one the handoff names. He pastes it whole and adds any new direction to it,
+  The name is the number (Sam, 2026-12-19, S844), and it must match the handoff's. He pastes it whole and adds any new direction to it,
   so the line must stand alone, and nothing may follow it but the sign-off. Writing
   the path means looking at the file, which catches Rule 9's stale number.
   **Let go in the same turn (Sam, 2026-10-05):** drop every PR subscription, check-in and artifact watch,
