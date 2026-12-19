@@ -17182,7 +17182,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 81,
+   "count": 82,
    "docs": [
     {
      "created": "2026-08-28",
@@ -18329,6 +18329,21 @@
      "title": "The live-session banner \u2014 how a session announces itself, and the two things it cannot know",
      "type": null,
      "updated": "2026-09-10"
+    },
+    {
+     "created": "",
+     "governs": [],
+     "path": "docs/reference/roadmap.md",
+     "status": null,
+     "tags": [
+      "reference",
+      "roadmap",
+      "lanes",
+      "memory"
+     ],
+     "title": "The Roadmap: one pointer row per lane",
+     "type": null,
+     "updated": ""
     },
     {
      "created": "2026-08-19",
@@ -31141,5 +31156,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1729
+ "total": 1730
 }

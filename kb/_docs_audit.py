@@ -437,7 +437,9 @@ def rule_stacked_roadmap_cell(entry):
     """Roadmap state that has become an append-only log rather than current
     truth — in CLAUDE.md's §11 pointer table, or in any lane file it points to."""
     rel = entry["rel"]
-    is_claude = rel == "CLAUDE.md"
+    # The §11 table moved to docs/reference/roadmap.md (S844, memory Phase 1);
+    # CLAUDE.md is still read in case a row is pasted back there.
+    is_claude = rel in ("CLAUDE.md", "docs/reference/roadmap.md")
     is_lane = rel.startswith("docs/reference/lanes/") and rel.endswith(".md")
     if not (is_claude or is_lane):
         return None
@@ -1331,6 +1333,19 @@ def rule_unreferenced_offload(entry, root):
                 hop += read(fp)
             except Exception:
                 pass
+
+    # The Roadmap table moved out of CLAUDE.md (S844): CLAUDE.md points at
+    # docs/reference/roadmap.md, and the lane files it lists keep the hop they
+    # had when their rows lived here.
+    rp = os.path.join(root, "docs", "reference", "roadmap.md")
+    if "docs/reference/roadmap.md" in text and os.path.isfile(rp):
+        for m in set(re.findall(r"\]\((lanes/[\w.-]+\.md)", read(rp))):
+            fp = os.path.join(root, "docs", "reference", m)
+            if os.path.isfile(fp):
+                try:
+                    hop += read(fp)
+                except Exception:
+                    pass
 
     def referenced(name):
         stem = name.rstrip("/")
