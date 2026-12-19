@@ -195,6 +195,8 @@ withhold kb/reference/subjects_nc_near_clear_cut_2026-12-01.csv
 withhold kb/reference/subjects_nc_splits_2026-12-01.csv
 # A person's saved subject decisions (#3655): the builders read it; the Subjects page reads the titles file and kb_curation.
 withhold kb/status/subject_decisions.json
+# The CR Reference decisions as read live (S840): kb/_build_commons_status.py reads it; no page does. A pattern, since the daily run, not this change, commits it.
+withhold kb/status/cr_decisions_live*.json
 # The harvest's scout files and heading-agreement snapshot (S645, review of #3201).
 withhold kb/harvest_scouting
 withhold kb/status/harvest_heading_agreement.json
