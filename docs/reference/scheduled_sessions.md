@@ -657,7 +657,7 @@ result, kept or dropped); COBIx scans every other Monday (#3306).
 A run that holds the number runs `/checkpoint` as always: the handoff names the next moniker, and the next firing
 claims it. A night run (`S<N>n`) runs a light checkpoint, ends its `## Night run (S<N>n), <date>` section in the
 newest handoff with the routine's closing line (mode and counts, serving model, cost, rows collected, PRs merged,
-waiting on COBIx, hunt rows added), claims no moniker and writes no `docs/session_<N+1>_handoff.md`. Sign off with the
+waiting on COBIx, hunt rows added), claims no moniker, writes no `docs/session_<N+1>_handoff.md` and writes no vault session note (memory Phase 1, S844): the night section is the record, and the session that holds the number links it from its one vault note. Sign off with the
 opening line as CLAUDE.md asks, so Sam can also paste it by hand.
 
 **A vault PR auto-merges (Sam, 2026-12-03: "change the vault rule to auto merge";

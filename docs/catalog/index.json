@@ -18347,6 +18347,21 @@
      "updated": "2026-09-10"
     },
     {
+     "created": "",
+     "governs": [],
+     "path": "docs/reference/roadmap.md",
+     "status": null,
+     "tags": [
+      "reference",
+      "roadmap",
+      "lanes",
+      "memory"
+     ],
+     "title": "The Roadmap: one pointer row per lane",
+     "type": null,
+     "updated": ""
+    },
+    {
      "created": "2026-08-19",
      "governs": [],
      "path": "docs/reference/troubleshooting.md",
