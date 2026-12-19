@@ -1,0 +1,20 @@
+{
+ "what": "Two cpl_memory rows: Sam's rulings that COBI sends no funding Nudge and no email on its own, filed by S841 (SkyCormorant), INSERT-only",
+ "table": "cpl_memory",
+ "at": "2026-12-19T04:30Z",
+ "by": "S841 (SkyCormorant)",
+ "rows": [
+  {
+   "slug": "r-no-cobi-nudge-team-sends-sam-2026-12-19",
+   "id": "1fd23f78-098f-4b03-86f1-c31706b03e31",
+   "kind": "decision"
+  },
+  {
+   "slug": "r-cobi-sends-no-email-on-its-own-sam-2026-12-19",
+   "id": "69a58625-de85-4d3f-8436-65579abba07f",
+   "kind": "decision"
+  }
+ ],
+ "live_select": "each INSERT's RETURNING clause gave the slugs and ids above",
+ "rollback": "delete from cpl_memory where id in ('1fd23f78-098f-4b03-86f1-c31706b03e31','69a58625-de85-4d3f-8436-65579abba07f');"
+}

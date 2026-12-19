@@ -92,7 +92,7 @@ related:
 
 **Email-first forms, *Awaiting CPL Initiative Confirmation*, a row's submitted word with Accept, and Accept's email through Microsoft 365 (S506, S530; Sheet 146 card 3):** verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S833 checkpoint)*; guards `cpl_funding_optin`, `cpl_funding_nc_attestation`. **NEXT:** map the map@rccd.edu sender in `kb/governance_surface_map.json`, then build it.
 
-✅ **Follow up, Nudge, and who sent it (Sam, 2026-10-31):** verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S833 checkpoint)*; guard `tests/cpl_funding_nudge.test.js`. **NEXT:** COBI sends the Nudge as map@rccd.edu after Governance maps the sender.
+✅ **Follow up, Nudge, and who sent it (Sam, 2026-10-31):** verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S833 checkpoint)*; guard `tests/cpl_funding_nudge.test.js`. **DECIDED (Sam, 2026-12-19, in session S841; `r-no-cobi-nudge-team-sends-sam-2026-12-19`):** *"No need for the nudge. We'll take care of it."* COBI sends no Nudge; the team does.
 
 ✅ **The attestation form in Sam's words (#2476):** lessons, *Moved from the lane (S494)*; `NC_LEAD_TYPES` matches `cna_lead_chk`.
 

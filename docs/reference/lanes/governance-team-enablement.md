@@ -101,6 +101,8 @@ a session cannot know, and why the hook is only a hint:
 
 ## Status
 
+**RULED (Sam, 2026-12-19, S841; `r-cobi-sends-no-email-on-its-own-sam-2026-12-19`): COBI sends no email on its own.** *"I don't want COBI sending any emails on its own."* No session, workflow, edge function or scheduled run sends mail without a person pressing send; COBI drafts, a person sends. A search of the repo that day found no automatic sender (`nudges/build_nudges.py` and `raci.js` only name Graph sendMail as a later upgrade, which this ruling closes). The funding Nudge stays with the team (`r-no-cobi-nudge-team-sends-sam-2026-12-19`).
+
 **RULED (Sam, 2026-12-14, S809): no person's name on a public page.** *"Public pages must not show people's names in internal notes or attributions. Role contacts ... and My CPL Story student names stay."* Built in #4805 (open, high-risk, waits on COBIx): neutral wording on about 40 page files, one migration (`kb/migrations/2026-12-14_s809_strip_name_attributions.sql`: registry 65, records 3,638, item_updates 2, kb_curation 11, cpl_library 1, rollback beside it), `tests/public_pages_no_names_test.py` failing PR CI on a hit, and `--scrub` in `commons-data-main.yml` (Sam: a name never stops the rebuild). **DECIDED (S809):** `our_process.js` names roles, *the project lead* and *the account administrator*; Sam has not confirmed those titles. **NEXT:** Sierra's `cpl-chat` `index.ts` change is not deployed (COBIx schedules the deploy); `item_updates` id 53 still names three staff; `kb/discipline_canonical_subj4.json` keeps `reviewed_by` emails; two reference notes cite *supplied by Sam*.
 
 ✅ **Two Claude Team accounts, one seat per person (S576, 2026-11-05).** The MAP team has its own account, so teammates
