@@ -29,9 +29,13 @@
       ".masthead.fh-hero{position:relative;z-index:1;background:radial-gradient(circle at 54% 55%,var(--fh-glow),var(--fh-glow0) 32%)," +
         "linear-gradient(90deg,var(--fh-wash) 0%,var(--fh-wash) 51%,var(--fh-page) 72%,var(--fh-end) 100%)}",
       ".fh-hero .head{display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
-        "min-height:clamp(380px,30vw,520px);padding-block:0;max-width:none;padding-inline:0}",
-      ".fh-hero .mh-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end}",
-      ".fh-hero h1{text-align:left;font-size:clamp(2.2rem,1.4rem + 2.8vw,3.6rem);line-height:1}",
+        "min-height:clamp(270px,16.2vw,330px);padding-block:0;max-width:none;padding-inline:0}",
+      // S844 (Sam, 2026-12-19, the hero mock https://claude.ai/artifact/FM8PXBoPgefCU2GjaatQjM, "let's roll with that"):
+      // the same pieces in the same places, shorter: about 360px at 1900px wide, where it was about 840. The title,
+      // its note, the cards' padding and gaps are tighter, and the text sits at the top.
+      ".fh-hero .mh-text{grid-area:text;padding:clamp(16px,1.6vw,28px) clamp(16px,2vw,40px) 16px;align-self:start}",
+      ".fh-hero h1{text-align:left;font-size:clamp(1.9rem,1.2rem + 1.7vw,2.9rem);line-height:1.05;margin:0 0 4px}",
+      ".fh-hero .mh-update{margin:0 0 10px;font-size:.95rem}",
       ".fh-hero .title-accent{display:none}",
       // The cards beside the photo: All conditions met across the top, the other conditions two by two under it.
       // The selector carries .masthead so it outweighs every column rule in simple_view.js, the six-across one
@@ -39,8 +43,17 @@
       // data finish, so an equal-weight rule here lost on some loads and the cards squeezed six across beside the
       // photo (Sam, 2026-12-15, on Edge and Firefox; Chrome had the other order). tests/funding_hero_cards.test.js.
       ".masthead.fh-hero .sv-cards:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:36rem}",
-      ".fh-hero .sv-cardw:first-child{grid-column:1 / -1}",
+      ".masthead.fh-hero .sv-cardw:first-child{grid-column:1 / -1}",
       ".masthead.fh-hero .sv-cardw:nth-child(n+4) .sv-tip{left:0;right:auto}",
+      // S844: above the phone the six cards sit in two rows of three, capped near 640px (the mock), each card tighter;
+      // a phone keeps the layout above.
+      "@media (min-width:761px){.masthead.fh-hero .sv-cards:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:40rem}" +
+        ".masthead.fh-hero .sv-cardw:first-child{grid-column:auto}" +
+        ".masthead.fh-hero .sv-card{padding:4px 8px;border-radius:6px}" +
+        ".masthead.fh-hero .sv-card[aria-pressed=\"true\"]{padding:3px 7px}" +
+        ".masthead.fh-hero .sv-n{font-size:clamp(1.25rem,1rem + .6vw,1.5rem)}" +
+        ".masthead.fh-hero .sv-k{font-size:.86rem}" +
+        ".masthead.fh-hero .sv-cardw:nth-child(3n) .sv-tip{left:auto;right:0}}",
       // Beside the photo the labels wrap rather than cut off (the bar view keeps one line).
       ".fh-hero .sv-k{white-space:normal;overflow:visible}",
       ".fh-photo{grid-area:photo;position:relative;min-height:100%}",
@@ -58,6 +71,13 @@
       ".fh-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
         "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:var(--serif,Georgia,serif)}",
       ".fh-sig p{margin:0}",
+      // S844: on a wide screen hug() moves the story to the hero's foot, right-aligned with a 24px pad, its right edge
+      // at the photo's center and each line held 36px short of the photo's curve by a right float shaped to it.
+      ".fh-hero.fh-hug .head{position:relative}",
+      ".fh-hero.fh-hug .fh-sig{position:absolute;grid-area:auto;bottom:24px;display:block;margin:0;padding:0;max-width:none}",
+      ".fh-hero.fh-hug .fh-sig .sh-logo{display:inline-block;vertical-align:top}",
+      ".fh-hugf{display:none}",
+      ".fh-hero.fh-hug .fh-hugf{display:block;float:right}",
       ".fh-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--fh-name);line-height:1.05}",
       ".fh-sig .cap{font-size:16px;color:var(--fh-cap)}",
       ".fh-sig .hd{font-size:18px;font-style:italic;color:var(--fh-head)}",
@@ -117,15 +137,94 @@
     head.insertAdjacentHTML("beforeend",
       '<div class="fh-photo" id="fh-photo"><span class="fh-markwrap" aria-hidden="true"><span class="fh-mark"></span></span>' +
       '<button type="button" class="fh-pause" id="fh-pause">Pause photos</button></div>' +
-      '<div class="fh-sig"><p class="nm" id="fh-name"></p><p class="cap" id="fh-cap"></p><p class="hd" id="fh-head"></p></div>');
+      '<div class="fh-sig"><span class="fh-hugf" aria-hidden="true"></span><p class="nm" id="fh-name"></p><p class="cap" id="fh-cap"></p><p class="hd" id="fh-head"></p></div>');
     head.style.setProperty("--sigmask", "url(" + DIR + "assets/sam_signature.png)");
+    var win = doc.defaultView || window, again = function () { hug(); };
+    win.addEventListener("resize", again);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(again);
     return true;
+  }
+  // The story at the hero's foot (S844, Sam's mock): above 760px the story sits 24px over the hero's foot, its right
+  // edge at the photo's center, and a right float shaped to the photo's curve (clip-path ellipse(67% 60% at 75% 50%))
+  // holds each line GAP px short of it. When the story would rise into the cards, the hero grows to clear them by
+  // CLEAR px. Run after every story change, resize and font load; on a phone it clears itself and the stack stays.
+  var GAP = 36, CLEAR = 14, STEP = 4, watched = false, queued = false;
+  // The cards paint and unhide when the live data answers, often after the stories (COBIx on #5137): watch them and
+  // the text column, and lay the story out again on the next frame whenever either changes.
+  function later() {
+    if (queued) return;
+    queued = true;
+    var win = doc.defaultView || window, go = function () { queued = false; hug(); };
+    if (win.requestAnimationFrame) win.requestAnimationFrame(go); else win.setTimeout(go, 16);
+  }
+  function watch(head) {
+    if (watched) return;
+    watched = true;
+    var win = doc.defaultView || window, cards = head.querySelector(".sv-cards"), text = head.querySelector(".mh-text");
+    if (cards && win.MutationObserver) new win.MutationObserver(later).observe(cards, { attributes: true, attributeFilter: ["hidden", "class"], childList: true });
+    if (text && win.ResizeObserver) new win.ResizeObserver(later).observe(text);
+  }
+  function hug() {
+    var sec = doc.querySelector("section.masthead.fh-hero"), head = sec && sec.querySelector(".head");
+    var sig = head && head.querySelector(".fh-sig"), f = sig && sig.querySelector(".fh-hugf"), ph = head && head.querySelector(".fh-photo");
+    if (!sig || !f || !ph) return;
+    watch(head);
+    var win = doc.defaultView || window;
+    head.style.minHeight = "";
+    if (win.matchMedia && win.matchMedia("(max-width:760px)").matches) {
+      sec.classList.remove("fh-hug"); sig.style.right = sig.style.width = ""; f.style.cssText = ""; f.removeAttribute("style"); f.removeAttribute("data-shape"); return;
+    }
+    sec.classList.add("fh-hug");
+    var under = false;
+    f.style.cssText = "";
+    for (var pass = 0; pass < 10; pass++) {
+      var hr = head.getBoundingClientRect(), pr = ph.getBoundingClientRect();
+      if (!(pr.width > 0 && pr.height > 0)) return;  // no layout (a test DOM): leave the story where it is
+      var cx = pr.left + pr.width * 0.75, rx = pr.width * 0.67, cy = pr.top + pr.height / 2, ry = pr.height * 0.6;
+      // Its left edge: just past the cards where the story fits beside them, else the text column's edge.
+      var text = head.querySelector(".mh-text"), tl = text ? text.getBoundingClientRect().left : hr.left;
+      var cw = head.querySelector(".sv-cards:not([hidden])"), cwr = cw ? cw.getBoundingClientRect() : null;
+      var from = !under && cwr && cwr.width && cx - (cwr.right + 32) >= 420 ? cwr.right + 32 : tl;
+      sig.style.right = Math.max(0, hr.right - cx) + "px";
+      sig.style.width = Math.max(0, cx - from) + "px";
+      // The float is in place while the story is measured: the story's box grows to hold it, so the shape is drawn
+      // for the height the story has with its lines wrapped, and a pass or two settles it.
+      var sr = sig.getBoundingClientRect();
+      var mk = head.querySelector(".fh-mark"), mr = mk ? mk.getBoundingClientRect() : null;
+      var edge = function (y) {
+        var d = Math.min(1, Math.abs(y - cy) / ry), x = cx - rx * Math.sqrt(1 - d * d) - GAP;
+        if (mr && mr.width && y >= mr.top - 8 && y <= mr.bottom) x = Math.min(x, mr.left - 16);  // and clear of the mark
+        return x;
+      };
+      var minx = cx, y, pts = [];
+      for (y = sr.top; y <= sr.bottom; y += STEP) minx = Math.min(minx, edge(y));
+      var w = Math.max(0, cx - minx);
+      for (y = 0; y <= sr.height; y += STEP) pts.push(Math.max(0, edge(sr.top + y) - minx).toFixed(1) + "px " + y + "px");
+      pts.push(w.toFixed(1) + "px " + sr.height.toFixed(1) + "px", w.toFixed(1) + "px 0px");
+      f.style.cssText = "width:" + w.toFixed(1) + "px;height:" + sr.height.toFixed(1) + "px;shape-outside:polygon(" + pts.join(",") + ")";
+      f.setAttribute("data-shape", pts.join(","));  // the same polygon, readable where a browser has no shapes (the test)
+      if (Math.abs(sig.getBoundingClientRect().height - sr.height) > 1) continue;  // reshape to the new wrap first
+      // The cards' own row: the story clears it only where the two share columns (the story sits beside it when it fits).
+      var cards = head.querySelector(".sv-cards:not([hidden])") || head.querySelector(".mh-update") || head.querySelector("h1");
+      var cr = cards ? cards.getBoundingClientRect() : null, s2 = sig.getBoundingClientRect();
+      var left = s2.right, rg = doc.createRange ? doc.createRange() : null;
+      Array.prototype.forEach.call(sig.querySelectorAll("p,img"), function (n) {
+        var r = n.getBoundingClientRect();
+        if (n.tagName !== "IMG" && rg) { rg.selectNodeContents(n); r = rg.getBoundingClientRect(); }  // the words, not the block
+        if (r.width) left = Math.min(left, r.left);
+      });
+      var short = cr && left < cr.right + CLEAR ? cr.bottom + CLEAR - s2.top : 0;
+      // Beside the cards the story wraps into the gap; when it rises out of the hero there, it goes under them.
+      if (!under && s2.top < hr.top + 8) { under = true; f.style.cssText = ""; head.style.minHeight = ""; continue; }
+      if (short <= 0.5) break;
+      head.style.minHeight = (head.getBoundingClientRect().height + short) + "px";
+    }
   }
   if (!SH) return;
   SH.mount({
     dir: DIR, ready: frame, photo: "#fh-photo", slide: "fh-slide", on: "on", pause: "#fh-pause",
-    name: "#fh-name", cap: "#fh-cap", head: "#fh-head",
+    name: "#fh-name", cap: "#fh-cap", head: "#fh-head", shown: function () { hug(); },
     vars: function (p) { return BAND_Y[p.k] ? ["--by:" + BAND_Y[p.k]] : []; }
   });
-  window.CPL_FUNDING_HERO = { frame: SH.frame, parse: SH.parse, caption: SH.caption };
+  window.CPL_FUNDING_HERO = { frame: SH.frame, parse: SH.parse, caption: SH.caption, hug: hug };
 })();
