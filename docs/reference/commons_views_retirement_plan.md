@@ -1,3 +1,10 @@
+---
+title: "Commons views retirement: the plan"
+created: 2026-12-19
+updated: 2026-12-19
+tags: [reference, commons, retirement, plan, memory]
+---
+
 # Commons views retirement: the plan (S844, for COBIx review)
 
 Plan only; no code changes yet. Sam asked Sky 844 (2026-12-19) to stress-test COBIx's Commons Views Retirement Map
@@ -90,7 +97,7 @@ Facts: no shared write helper exists; each module hand-rolls fetch and headers. 
 `return=minimal`, so an RLS refusal reads as success; CCRR already treats an empty `return=representation` as not
 saved. `kb_curation` insert/update need an `authenticated` allowed reviewer whose JWT email equals
 `reviewer_email` (`kb/supabase_curation_setup.sql:73-84`); **a team-phrase-only session cannot save**, which matches
-the live read (no `(team)` writer in 30 days). `cr_reference_decisions` has no DDL in the repo.
+the live read (no `(team)` writer in 30 days). `cr_reference_decisions` has no DDL in the repo; COBIx read its live policies (2026-12-19, #5140): `crd_select`, `crd_insert` and `crd_update` on `public`, each `is_allowed_reviewer() OR team_pass_ok()`, **no DELETE policy** and no binding of `updated_by` to the JWT email. So the table accepts a team-phrase save, a take-back deletes nothing, and a signed-out read returns `[]`.
 
 Design:
 
@@ -107,6 +114,7 @@ Design:
   Exhibits writes `_UNCLASSIFIED::<raw>` assignments; Courses writes the `ccCard` fields. Reusing the exact key and
   field shapes means the daily builds (`kb/_sync_subject_decisions.py`, `kb/_build_cr_reference.py`,
   `kb/_fold_unclassified.py`) fold the new saves with no change.
+- **The CRs adapter, from COBIx's answer:** the client stays signed-in only, as for every tab. Its Hold is a `kb_curation` row (`_CR_LIST::<key>` `list_hold`), never a column on `cr_reference_decisions`; its take-back is an UPDATE back to the open state, not a DELETE, until the table has a delete policy; its `read()` falls back to the baked status when the live read returns `[]` signed out, so no CR renders as uncurated. A separate migration PR commits the table's DDL and tightens RLS to `kb_curation`'s (`authenticated`, `is_allowed_reviewer()`, `lower(updated_by) = lower(auth.jwt() ->> 'email')`), plus a `crd_delete` policy.
 - **Hold persists** as a `list_hold` field under each tab's key (precedent: `_CR_LIST::` `list_flag`), value
   `{note, at}`. A hold is a person's save, so it survives rebuilds; Take back clears it.
 - **Read-back applies person-settled wins** through one function, `CPL_COMMONS_SAVE.settled(rows)`, moved from
@@ -135,9 +143,10 @@ similarity function.
 Design, in two steps so the first ships without a model:
 
 - **Step 1: group in the page, from rules.** Clicking AI Assist on an item seeds a group: the uncurated, unheld
-  items on the same tab that share its normalized topic key, or a token overlap (Jaccard) of at least 0.6 on the
-  normalized title, plus a same-tab signal (the same code family for Subjects and Courses, the same issuer for
-  Exhibits and Credentials, the same CR topic family for CRs). Seed-centered and non-chaining, like
+  items on the same tab that share its normalized topic key **and** a same-tab signal (COBIx, #5140: ship topic keys
+  first; a later token overlap of Jaccard >= 0.6 may join only as `(topic key OR Jaccard >= 0.6) AND same-tab signal`,
+  never alone, since two- and three-word titles collide at 0.6). The same-tab signal is the same code family for Subjects and Courses, the same issuer for
+  Exhibits and Credentials, the same CR topic family for CRs. Seed-centered and non-chaining, like
   `topic_families`, so a group cannot drift. Capped at 25, sorted by similarity, and each member shows its 0-100 score
   on `CPL_COMMONS.confBar`. **TOP is never a grouping signal** (Rule 7). The normalizer's abbreviation table moves
   to one JSON file that both `_build_cr_reference.py` and the JS read, so the two cannot disagree.
@@ -226,15 +235,19 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 **Last.** Decide the front page; Program Requirements, Collect and Exhibit Adoption stay as lean tools reached from
 `#commons/lists` rows. Remove the stale `cobi_nav` rows with a guarded delete and a receipt, or leave them and say so.
 
-## 6. Questions for COBIx
+## 6. COBIx's answers (#5140, 2026-12-19, No blockers on 0a2482c8)
 
-1. Does `cr_reference_decisions` have RLS that matches `kb_curation`'s (allowed reviewer, `updated_by` = JWT email)?
-   No DDL is in the repo; P0.2 needs to know whether the table accepts a team-phrase write.
-2. Is the `docket-process` Edge Function called by anything other than `commons.js`?
-3. Agree that CCR finishes into the Courses card rather than a third editor, and that Program Requirements, Collect
-   and Exhibit Adoption stay as lean tools.
-4. Is a seed-centered, non-chaining Jaccard of 0.6 plus a same-tab signal the right first grouping, or should the
-   first PR ship topic keys alone?
+1. **`cr_reference_decisions` RLS differs from `kb_curation`'s:** it accepts a team-phrase save, has no DELETE policy
+   and hides rows from a signed-out read. Folded into section 3a (the CRs adapter) and P0.2 below; the RLS tightening
+   is its own migration PR.
+2. **`docket-process` has one caller, `commons.js:828`,** plus `.github/workflows/docket-process.yml` (nightly 05:33
+   UTC and dispatch). After Wave 1 retires the `_DOCKET` writer, remove the function and its workflow in a cleanup PR,
+   keeping `_shared/group_queue.mjs` and `_shared/service_caller.mjs` (`library-publish-now` uses them).
+3. **Agreed:** CCR finishes into the Courses card; Program Requirements, Collect and Exhibit Adoption stay lean tools.
+4. **Grouping:** topic keys plus a same-tab signal first; Jaccard only as above. Folded into section 3b.
+
+Added PRs: **P0.2a** commits `cr_reference_decisions`'s DDL and tightens its RLS (high-risk, a migration), before
+P0.3 wires the CRs adapter; **W1b** removes `docket-process` and its workflow after PR 6.
 
 ## 7. The two specs
 

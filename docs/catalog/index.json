@@ -17915,14 +17915,20 @@
      "updated": "2026-11-15"
     },
     {
-     "created": "",
+     "created": "2026-12-19",
      "governs": [],
      "path": "docs/reference/commons_views_retirement_plan.md",
      "status": null,
-     "tags": [],
-     "title": "Commons views retirement: the plan (S844, for COBIx review)",
+     "tags": [
+      "reference",
+      "commons",
+      "retirement",
+      "plan",
+      "memory"
+     ],
+     "title": "Commons views retirement: the plan",
      "type": null,
-     "updated": ""
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-11-11",
