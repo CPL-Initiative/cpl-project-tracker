@@ -337,6 +337,18 @@ def classes_for(universe, shares, prev):
     return [classify(shares[I["d"]][2], prev_cls.get(I["d"])) for I in universe["islands"]]
 
 
+def counts_of(isl, shares, CLS):
+    """The payload's counts. They follow the map's points, which a placement
+    never reads, so a reused placement still takes today's counts."""
+    return {
+        "islands": len(isl),
+        "points": sum(len(I["p"]) for I in isl),
+        "points_with_top_read": sum(shares[I["d"]][0] for I in isl),
+        "points_by_class": {c: sum(len(I["p"]) for I, x in zip(isl, CLS) if x == c) for c in CLASSES},
+        "islands_by_class": {c: sum(1 for x in CLS if x == c) for c in CLASSES},
+    }
+
+
 def build(prev=None, force=False, universe=None, shares=None, scale=ROUND_SCALE):
     """Return (payload, rebuilt). When the fingerprint matches the previous
     payload and force is off, the previous payload is returned untouched."""
@@ -345,7 +357,12 @@ def build(prev=None, force=False, universe=None, shares=None, scale=ROUND_SCALE)
     CLS = classes_for(universe, shares, prev)
     fp = fingerprint(universe, CLS, scale)
     if prev and not force and prev.get("_inputs") == fp:
-        return prev, False
+        # The placement stands; points added inside unmoved islands (kb/_skyview_place_new_ids.py, S840) change
+        # only the counts, so those are refreshed and the file is rewritten only when they moved.
+        counts = counts_of(universe["islands"], shares, CLS)
+        if prev.get("counts") == counts:
+            return prev, False
+        return dict(prev, counts=counts), True
 
     fr = Frame(universe["bounds"], scale)
     isl = universe["islands"]
@@ -407,13 +424,7 @@ def build(prev=None, force=False, universe=None, shares=None, scale=ROUND_SCALE)
                        "a discipline is CTE at a share of 0.6 or more, academic at 0.4 or less, mixed between or with no "
                        "TOP read; a committed side is held unless the fresh share crosses the threshold by the margin"),
         },
-        "counts": {
-            "islands": len(isl),
-            "points": sum(len(I["p"]) for I in isl),
-            "points_with_top_read": sum(shares[I["d"]][0] for I in isl),
-            "points_by_class": pts_by_class,
-            "islands_by_class": by_class,
-        },
+        "counts": counts_of(isl, shares, CLS),
         "quality": quality,
         "islands": islands,
     }
