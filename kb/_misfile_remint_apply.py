@@ -105,6 +105,10 @@ def apply(docs, plan):
         if isinstance(e, dict) and e.get("discipline") == f["before"]:
             cur[f["new_id"]] = {**e, "discipline": f["after"]}
             counts["overlay_discipline"] += 1
+    # The overlay is the fold's bytes (kb/_apply_curation.py overlay_doc): keys sorted, `count` the entries held, so a
+    # re-keyed entry does not stay at its old key's place (tests/content_remint_test.py (16f), tests/honors_of_test.py).
+    after["curation"]["curations"] = dict(sorted(cur.items()))
+    after["curation"]["count"] = len(after["curation"]["curations"])
     return after, counts
 
 
