@@ -1,7 +1,9 @@
 name: TypeSafe (Jev) smoke test
 
 # Verifies that the TYPESAFE_API_KEY repository secret is present and that
-# TypeSafe's System One API accepts it. Nothing is written, nothing is committed.
+# TypeSafe's System One API accepts it. The `smoke` job writes nothing and commits
+# nothing. One input has a second job: `reanalysis` files Jev's answers into the
+# findings file on main (`file-reanalysis`, at the end), in a job that holds no key.
 #
 # WHY A RUNNER: typesafe.ai is egress-blocked from the agent sandbox — the proxy
 # gateway answers 403 to CONNECT on api.typesafe.ai, docs.typesafe.ai and the
@@ -69,6 +71,10 @@ on:
         default: false
       reanalysis:
         description: 'Exhibit re-analysis: Jev''s two questions (one credential under two names; an issuer that is a training site) over a findings file, e.g. kb/exhibits_reanalysis/2026-11-10.json (kb/_exhibit_reanalysis_jev.py). No gate; suggests nothing, writes nothing.'
+        type: string
+        default: ''
+      reanalysis_from_run:
+        description: 'With reanalysis: file the answers an earlier run of this workflow already uploaded (its run id), with no new Jev call'
         type: string
         default: ''
       agri_limit:
@@ -142,15 +148,17 @@ jobs:
       # The exhibit re-analysis's Jev half (scheduled_sessions.md step 9). Asks only
       # the two questions step 9 allows, over the code checks' findings file. No
       # gate exists for the exhibits, so it is a calibration sitting: each item
-      # carries Jev's probability for Sam's word; nothing is written or committed.
+      # carries Jev's probability for Sam's word; this job writes and commits nothing
+      # (the file-reanalysis job below files the uploaded answers). With
+      # reanalysis_from_run the question is not asked again.
       - name: Exhibit re-analysis, Jev's two questions (asks, decides nothing)
-        if: inputs.reanalysis != ''
+        if: inputs.reanalysis != '' && inputs.reanalysis_from_run == ''
         env:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           FINDINGS: ${{ inputs.reanalysis }}
         run: python3 kb/_exhibit_reanalysis_jev.py "$FINDINGS"
       - name: Upload the re-analysis answers
-        if: inputs.reanalysis != ''
+        if: inputs.reanalysis != '' && inputs.reanalysis_from_run == ''
         uses: actions/upload-artifact@v7
         with:
           name: jev-exhibit-reanalysis
@@ -220,3 +228,63 @@ jobs:
         with:
           name: jev-agri-families
           path: kb/jev_out/
+
+  # The exhibit re-analysis's answers, filed by the runner (scheduled_sessions.md step 9).
+  # A session cannot download an artifact: the download host is outside its allowed hosts,
+  # and run 49744211263's answers sat unfiled from Dec 16 to Dec 19
+  # (hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n). So this job copies the
+  # answers under `jev` in the dated findings file and in latest.json and commits the two
+  # files to main. It holds no secret; the job above, which holds the key, cannot write.
+  # reanalysis_from_run files an earlier run's artifact instead of this run's.
+  file-reanalysis:
+    needs: smoke
+    if: ${{ github.ref == 'refs/heads/main' && inputs.reanalysis != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Download the answers
+        uses: actions/download-artifact@v8
+        with:
+          name: jev-exhibit-reanalysis
+          path: kb/jev_out/
+          run-id: ${{ inputs.reanalysis_from_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: File the answers under jev (the dated file and latest.json)
+        env:
+          FINDINGS: ${{ inputs.reanalysis }}
+          ASKED_BY_RUN: ${{ inputs.reanalysis_from_run || github.run_id }}
+        run: |
+          set -euo pipefail
+          case "$FINDINGS" in
+            kb/exhibits_reanalysis/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json) ;;
+            *) echo "reanalysis must be a dated file under kb/exhibits_reanalysis/; nothing was written"; exit 2 ;;
+          esac
+          STEM="$(basename "$FINDINGS" .json)"
+          python3 kb/_exhibit_reanalysis_jev.py "$FINDINGS" \
+            --file "kb/jev_out/exhibit_reanalysis_${STEM}.json" --run "$ASKED_BY_RUN"
+      - name: Commit the findings files to main
+        env:
+          FINDINGS: ${{ inputs.reanalysis }}
+          ASKED_BY_RUN: ${{ inputs.reanalysis_from_run || github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add kb/exhibits_reanalysis/
+          if git diff --cached --quiet; then
+            echo "No changes: the answers were already filed."
+            exit 0
+          fi
+          git commit -m "Exhibit re-analysis: Jev's answers filed in $(basename "$FINDINGS") (asked by run ${ASKED_BY_RUN})"
+          # Only this job writes these two files on a runner, so a rebase onto another push never conflicts.
+          for i in 1 2 3 4; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          git push

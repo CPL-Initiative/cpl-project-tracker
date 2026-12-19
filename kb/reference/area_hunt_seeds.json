@@ -6722,7 +6722,7 @@
     "site? National Institute for Automotive Service Excellence (ASE), 22 credentials"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-20",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 1,
@@ -6736,7 +6736,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: the artifact download answered HTTP 403 again at 13:14Z (productionresultssa10.blob.core.windows.net, outside the session's allowed hosts; not routed around). The fix is at the source: the workflow's new file-reanalysis job files the answers under jev in the dated file and latest.json and commits them to main, in a job that holds no key (PR named in the night section; high-risk, waits on COBIx). After it merges, one dispatch with reanalysis=kb/exhibits_reanalysis/2026-12-16.json and reanalysis_from_run=49744211263 files the answers with no new Jev call; the row closes on main's latest.json reading jev.run 49744211263."
   },
   {
    "area": "courses",
