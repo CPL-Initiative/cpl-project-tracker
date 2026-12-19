@@ -10,14 +10,14 @@
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 66,
+  "candidate_mids": 65,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40325,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5957,
-   "already comparable": 1089
+   "already comparable": 1090
   }
  },
  "courses": [
@@ -231,9 +231,9 @@
   },
   {
    "rank": 14,
-   "college": "Reedley College",
+   "college": "Napa Valley College",
    "college_read": true,
-   "code": "ECE 77",
+   "code": "CFS 292",
    "course_title": "CA Preschool Foundations & Frameworks: Health",
    "units": 1,
    "mid": "CDEV M1076",
@@ -247,9 +247,9 @@
   },
   {
    "rank": 15,
-   "college": "Reedley College",
+   "college": "Napa Valley College",
    "college_read": true,
-   "code": "ECE 78",
+   "code": "CFS 296",
    "course_title": "CA Preschool Foundations & Frameworks: Science",
    "units": 1,
    "mid": "CDEV M1080",
@@ -471,22 +471,6 @@
   },
   {
    "rank": 29,
-   "college": "San Diego City College",
-   "college_read": true,
-   "code": "CHIL 153",
-   "course_title": "Techniques of Teaching Using the Reggio Emilia Approach",
-   "units": 3,
-   "mid": "CDEV M1045",
-   "mid_title": "Techniques of Teaching Using the Reggio Emilia Approach",
-   "discipline": "Child Development/Early Childhood Education",
-   "districts": 5,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 30,
    "college": "El Camino College",
    "college_read": true,
    "code": "CDEV 103",
@@ -502,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 31,
+   "rank": 30,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "CNST 130B",
@@ -518,7 +502,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 31,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -534,7 +518,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
+   "rank": 32,
    "college": "Golden West College",
    "college_read": true,
    "code": "CJ G080",
@@ -550,7 +534,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 34,
+   "rank": 33,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -566,7 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 35,
+   "rank": 34,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 208",
@@ -582,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 36,
+   "rank": 35,
    "college": "Cerritos College",
    "college_read": true,
    "code": "DA 86",
@@ -598,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 37,
+   "rank": 36,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -614,7 +598,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 38,
+   "rank": 37,
    "college": "El Camino College",
    "college_read": true,
    "code": "ETEC 18",
@@ -630,7 +614,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 39,
+   "rank": 38,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 34A",
@@ -646,7 +630,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 40,
+   "rank": 39,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -662,7 +646,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 40,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -678,7 +662,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 41,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1510",
@@ -694,7 +678,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
+   "rank": 42,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1150",
@@ -710,7 +694,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 44,
+   "rank": 43,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1152",
@@ -726,7 +710,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
+   "rank": 44,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1153",
@@ -742,7 +726,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 45,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1602",
@@ -758,7 +742,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 46,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 205",
@@ -774,7 +758,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
+   "rank": 47,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 347",
@@ -790,7 +774,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 49,
+   "rank": 48,
    "college": "El Camino College",
    "college_read": true,
    "code": "CIS 136",
@@ -806,7 +790,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
+   "rank": 49,
    "college": "Las Positas College",
    "college_read": true,
    "code": "CIS 82B",
@@ -814,6 +798,22 @@
    "units": 2,
    "mid": "ITIS M1502",
    "mid_title": "AWS Academy Cloud Solutions Architecture Certification Prep",
+   "discipline": "Computer Information Systems",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "Santa Rosa Junior College",
+   "college_read": true,
+   "code": "CS 81.41A",
+   "course_title": "Introduction to Programming Concepts/Methodologies in Python",
+   "units": 4,
+   "mid": "ITIS M1563",
+   "mid_title": "Introduction to Programming Concepts and Methodologies in C++",
    "discipline": "Computer Information Systems",
    "districts": 5,
    "members": 5,
