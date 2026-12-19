@@ -153,8 +153,18 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(sort) third press clears the sort", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "none");
 
   check("(glossary) Common SUBJ has a hover definition", !!d.querySelector(".ccl-term[data-tip]"));
-  check("(sidebar) procedures stay at the bottom of the details", /Procedures that rely on this/.test(d.querySelector(".ccl-side").textContent));
+  check("(sidebar) what depends on this list stays at the bottom of the details", /What depends on this list/.test(d.querySelector(".ccl-side").textContent));
   check("(curate) the Curate button sits with the status words", /Curate \(/.test(d.querySelector(".ccl-curate").textContent));
+  check("(subjects) the side panel has no Detail line and no SLOs (Sam, 2026-12-19)",
+    !/\bDetail\b/.test(d.querySelector(".ccl-side").textContent) && !/\bSLOs\b/.test(d.querySelector(".ccl-side").textContent));
+  check("(plain) no tab says Procedures that rely on this, Canonical list?, or List status", !/Procedures that rely on this|Canonical list\?|List status/.test(d.body.textContent));
+  {
+    const side = d.querySelector(".ccl-side");
+    const labels = Array.from(side.querySelectorAll(".ccl-dt")).map(txt);
+    check("(subjects) Basis is the last section and names the MQ discipline list (Sam, 2026-12-19)",
+      labels[labels.length - 1] === "Basis" && /Minimum Qualifications/.test(side.textContent));
+    check("(subjects) Common courses counts C-IDs, CCNs and M-IDs together", labels.includes("Common courses") && /C-IDs?, \d+ CCNs?, \d+ M-IDs?/.test(side.textContent) && !/Common courses \(M-IDs\)/.test(side.textContent));
+  }
   const heads = () => Array.from(d.querySelectorAll(".ccl-table thead th")).map(txt).join("|");
   const colBtn = (re) => Array.from(d.querySelectorAll(".ccl-cols button")).find((b) => re.test(txt(b)));
   check("(columns) Subjects opens with Proposed title hidden (Sam, 2026-12-19)", !/Proposed title/.test(heads()) && /Status/.test(heads()));

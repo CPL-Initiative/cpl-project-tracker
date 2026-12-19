@@ -37,121 +37,122 @@
   var META = {
     subjects: {
       label: "Subjects",
-      canonical: "Canonical: yes, curated",
+      canonical: "Yes. Every subject is curated.",
       source: "kb/discipline_canonical_subj4.json",
       where: "kb/discipline_canonical_subj4.json",
       caption: "Common SUBJ disciplines. A code is Curated when the file assigns a 4-letter Common SUBJ. Reviewed-by addresses are not shown.",
-      relies: "Minting and rekeying M-IDs (the prefix must match the primary Common SUBJ), Common Course Reference grouping and cross-listing, Common CR Reference subject assignment, MQ discipline alignment, and Commons Priority List gating."
+      relies: "Every common course number starts with its subject's four-letter code, so creating and renumbering common courses depends on this list. It also decides which subject a common course or a credit recommendation sits under, lines our subjects up with the state's faculty discipline list, and sets the order of work on the Commons priority list."
     },
     courses: {
       label: "Courses",
       codeLabel: "M-ID",
-      canonical: "Canonical: yes (M-IDs), still in review",
+      canonical: "Yes, still being reviewed.",
       source: "unified_courses_index.js (kind Course) + live public.kb_curation cross-listed disciplines",
       where: "unified_courses_data.js, public.kb_curation",
       caption: "Common courses whose id is an M-ID (kind Course in the unified course index). Stand-alone local rows, C-IDs, and CCNs are different identities and are not mixed into this list. How to spot course IDs: CCNs start with C + 4 digits (for example, ENGL C1000), C-IDs are a subject plus a 3-digit number with no letter prefix (for example, ENGL 100), and M-IDs start with M + 4 digits (for example, HIST M1129; M9xxx for noncredit).",
-      relies: "M-ID minting and Remint, CPL Pathways Adopt recommendations, Common CR-to-course matching, exhibit articulation rollups, and course SLO anchoring."
+      relies: "Creating and renumbering common courses, the articulations CPL Pathways suggests a college adopt, matching credit recommendations to courses, statewide counts of articulations, and attaching outcome statements to a course."
     },
     crs: {
       label: "Common CRs",
       codeLabel: "Group key",
-      canonical: "Canonical: yes, confirmed rows",
+      canonical: "Yes, the rows a reviewer confirmed.",
       source: "live public.cr_reference_decisions",
       where: "public.cr_reference_decisions",
       caption: "Confirmed credit-recommendation rows, paged from the live table. The item is the canonical text stored on the row. A C-ID and units appear when that text or the saved note carries them.",
-      relies: "Common CR Reference builds, MAP exhibit-to-course articulation matching, CPL Pathways Adopt recommendations, and crosswalking military and industry learning to common courses."
+      relies: "Matching MAP exhibits to college courses, the articulations CPL Pathways suggests a college adopt, and linking military and industry training to common courses."
     },
     exhibits: {
       label: "Exhibits",
-      canonical: "Canonical: yes (Common Exhibit Reference)",
+      canonical: "Yes, the Common Exhibit Reference.",
       source: "kb/unified_titles.json",
       where: "kb/unified_titles.json",
       caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json.",
-      relies: "Common Exhibit Reference builds, statewide MAP articulation rollups, CPL Pathways Adopt recommendations, and linking industry and military credentials to credit recommendations."
+      relies: "Statewide counts of what colleges have articulated, the articulations CPL Pathways suggests a college adopt, and linking industry and military credentials to credit recommendations."
     },
     credentials: {
       label: "Credentials",
       codeLabel: "Issuer",
-      canonical: "Catalog: yes, issuer names as published",
+      canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
       where: "kb/it_ai_credential_catalog.json",
       caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it.",
-      relies: "Credential catalog and issuer skill matching, MAP exhibit linkage, CPL Pathways Adopt recommendations, and workforce certification alignment."
+      relies: "Matching a credential's skills to courses, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and lining credentials up with workforce certifications."
     },
     programs: {
       label: "Programs",
-      canonical: "Canonical: none yet, local titles",
+      canonical: "Not yet. These are each college's own program titles.",
       source: "live public.coci_college_programs",
       where: "public.coci_college_programs",
       caption: "Active COCI program records, paged live. The Common subject column shows the program TOP area. A Common SUBJ in parentheses is a display hint from the TOP code, not a discipline decision.",
-      relies: "Program requirement and pathway mapping, CPL-to-degree and certificate credit application, PLO anchoring, and statewide program comparisons."
+      relies: "Mapping a program's required courses and pathway, applying CPL credit toward a degree or certificate, attaching program outcomes, and comparing programs across colleges."
     },
     slos: {
       label: "Unique SLOs",
-      canonical: "Canonical: none, raw local statements",
+      canonical: "No. These are each college's own statements.",
       source: "live public.course_outcomes (kind = slo)",
       where: "public.course_outcomes",
       caption: "Course SLO statements read from public.course_outcomes where kind is slo, paged by course. As of Dec 19, 2026 the table holds 76,092 such course rows (counted in the database). A full recount on each open times out, so this page does not pretend to recount it. The same statement at two colleges can appear twice.",
-      relies: "Course-to-credential competency comparison, faculty CPL review evidence, and COR completeness checks.",
-      asOf: "76,092 course rows as of Dec 19, 2026 (database count of kind = slo). Statements are paged live."
+      relies: "Comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete.",
+      asOf: "76,092 course rows as of Dec 19, 2026 (database count of kind = slo). Statements are paged live.",
+      asOfCount: 76092
     },
     course_slos: {
       label: "Course SLOs",
-      canonical: "Canonical: none, raw local course SLOs",
+      canonical: "No. These are each college's own statements, course by course.",
       source: "live public.course_outcomes (kind = slo), one row per college and course code",
       where: "public.course_outcomes",
       caption: "Local college courses that have SLO rows, paged live. Choose a college to narrow the read. The subject filter matches the start of the local course code. Open a row to read that course's SLOs.",
-      relies: "Course SLO anchoring, course-to-credential competency comparison, faculty CPL review evidence, and COR completeness checks.",
+      relies: "Attaching outcome statements to a course, comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete.",
       asOf: "76,092 course rows as of Dec 19, 2026 (database count of kind = slo)."
     },
     plos: {
       label: "Unique PLOs",
-      canonical: "Canonical: none, raw local statements",
+      canonical: "No. These are each college's own statements.",
       source: "live public.program_requirement_records (record.program.outcomes)",
       where: "public.program_requirement_records",
       caption: "Program outcome statements read from public.program_requirement_records. There is no Outcomes label on this list. Statements are paged with the program records that store them.",
-      relies: "Program-level CPL alignment, degree and certificate outcome verification, and mapping credential skills to program pathways."
+      relies: "Lining CPL up with a program's outcomes, checking degree and certificate outcomes, and matching credential skills to programs."
     },
     program_plos: {
       label: "Program PLOs",
-      canonical: "Canonical: none, raw local program PLOs",
+      canonical: "No. These are each college's own statements, program by program.",
       source: "live public.program_requirement_records joined to public.coci_college_programs for TOP code",
       where: "public.program_requirement_records, public.coci_college_programs",
       caption: "Local programs with the outcomes stored on their requirement record, paged live. College narrows the read. Subject filters by a TOP prefix when this page has one for that Common SUBJ. Open a row to read that program's PLOs.",
-      relies: "PLO anchoring, program-level CPL alignment, degree and certificate outcome verification, and mapping credential skills to program pathways."
+      relies: "Attaching outcomes to a program, lining CPL up with a program's outcomes, checking degree and certificate outcomes, and matching credential skills to programs."
     },
     skills: {
       label: "Skills",
-      canonical: "Canonical: none, issuer wording",
+      canonical: "No. This is each issuer's own wording.",
       source: "library/adopt/credential_skills.json",
       where: "library/adopt/credential_skills.json",
       caption: "Distinct skill lines the issuer published, from library/adopt/credential_skills.json. A line with no source text is not invented from the credential title.",
-      relies: "Credential-to-course skill matching, industry-to-academic crosswalks, and taxonomy alignment for CPL Pathways Adopt recommendations."
+      relies: "Matching credential skills to courses, comparing industry training with college courses, and sorting skills into one shared set of terms for CPL Pathways."
     },
     ppm: {
       label: "PPM",
       codeLabel: "Entry point",
-      canonical: "Canonical: no separate PPM list; COBI records PPM per college in the program source registry",
+      canonical: "No separate list. COBI records each college's Program Pathways Mapper with its program sources.",
       source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from public.program_source_registry and kb/supabase_program_source_ppm_hosts_s444.sql",
       where: "public.program_source_registry, kb/supabase_program_source_ppm_hosts_s444.sql",
       caption: "Colleges COBI records with a Program Pathways Mapper. The entry-point link opens that college's PPM in a new tab. Membership is the verified Dec 18, 2026 fold (the member list plus Napa Valley College).",
-      relies: "Program requirement and pathway mapping, college collection procedures, and program sequence harvests."
+      relies: "Mapping a program's courses and their order, and how COBI collects each college's program information."
     },
     agency_issuers: {
       label: "Agency Issuers",
-      canonical: "Canonical: none; issuer names as published",
+      canonical: "No. Names as each issuer publishes them.",
       source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from kb/it_ai_credential_catalog.json and kb/credentials.json",
       where: "kb/it_ai_credential_catalog.json, kb/credentials.json",
       caption: "Distinct agency issuers from the industry credential catalog and from issuing agencies recorded on MAP exhibits. Schools, districts, ROPs, adult schools, and placeholders were left out of the verified fold.",
-      relies: "Credential catalog and issuer skill matching, MAP exhibit-to-credential linkage, CPL Pathways Adopt recommendations, and licensing-board lookups."
+      relies: "Matching credentials and their skills, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and looking up licensing boards."
     },
     training_agencies: {
       label: "Training Agencies",
-      canonical: "Canonical: none; trainer names on MAP exhibits",
+      canonical: "No. Names as they appear on MAP exhibits.",
       source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from kb/credentials.json, credential_reference_data.js, and public.chatbox_credentials",
       where: "kb/credentials.json, credential_reference_data.js, public.chatbox_credentials",
       caption: "Distinct training agency names recorded on MAP exhibits. COBI has no training-agency table. The names include high schools, districts, ROPs, apprenticeship sponsors, academies, and a few placeholders.",
-      relies: "MAP exhibit curation (issuing agency versus training agency), apprenticeship and academy articulation, and credit by exam with high schools and ROPs."
+      relies: "Telling the agency that issues a credential apart from the one that trains for it, articulating apprenticeships and academies, and credit by exam with high schools and ROPs."
     }
   };
 
@@ -405,7 +406,30 @@
   }
 
   function loadSubjects() {
-    return getJSON("kb/discipline_canonical_subj4.json").then(function (j) {
+    return Promise.all([
+      getJSON("kb/discipline_canonical_subj4.json"),
+      getJSON("kb/reference/subject_synthesized_drafts.json").catch(function () { return {}; }),
+      getJSON("kb/top_cip_map.json").catch(function () { return {}; }),
+      getJSON("kb/reference/cip_families_2020.json").catch(function () { return {}; }),
+      fetchText("unified_courses_index.js").catch(function () { return ""; })
+    ]).then(function (three) {
+      var cipFam = (three[3] && three[3].families) || {};
+      // Common courses by subject prefix and kind: C-IDs, CCNs and M-IDs (Sam, 2026-12-19).
+      var byPrefix = {};
+      try {
+        var t = String(three[4] || ""), at = t.indexOf("[");
+        if (at >= 0) JSON.parse(t.slice(at).replace(/;\s*$/, "")).forEach(function (r) {
+          if (!r || !r[0]) return;
+          var kind = r[3] === "Course" ? "mid" : r[3] === "C-ID" ? "cid" : r[3] === "CCN-ID" ? "ccn" : "";
+          if (!kind) return;
+          var pre = String(r[0]).split(/\s+/)[0];
+          byPrefix[pre] = byPrefix[pre] || { mid: 0, cid: 0, ccn: 0 };
+          byPrefix[pre][kind] += 1;
+        });
+      } catch (e) { byPrefix = {}; }
+      var j = three[0] || {};
+      var drafts = (three[1] && three[1].subjects) || {};
+      var cipMap = (three[2] && three[2].map) || {};
       var discs = j.disciplines || {};
       state.subjCodes = Object.keys(discs).map(function (name) { return discs[name].canonical_subj4; }).filter(Boolean);
       state.subjCodes = state.subjCodes.filter(function (c, i) { return state.subjCodes.indexOf(c) === i; }).sort();
@@ -414,21 +438,52 @@
         var who = esc(d.reviewed_by);
         var person = who && !/@bot\b/i.test(who) && !/^csr-/i.test(who);
         var raw = d.canonical_subj4 ? (person ? "Settled, confirmed by a person" : "Settled, on the authority rule") : "Needs review";
+        var dr = drafts[name] || {};
+        var top6 = d.top_modal_6digit || "";
+        var cip = top6 && cipMap[top6] ? cipMap[top6] : null;
+        var prefixes = [d.canonical_subj4].concat(d.cid_subject_codes || [], d.ccn_subject_code ? [d.ccn_subject_code] : []).filter(Boolean);
+        var cc = { mid: 0, cid: 0, ccn: 0 };
+        prefixes.filter(function (x, i) { return prefixes.indexOf(x) === i; }).forEach(function (x) {
+          var c = byPrefix[x]; if (!c) return; cc.mid += c.mid; cc.cid += c.cid; cc.ccn += c.ccn;
+        });
+        var ccTotal = cc.mid + cc.cid + cc.ccn;
+        var ccText = Object.keys(byPrefix).length ? fmt(ccTotal) + ": " + fmt(cc.cid) + " C-ID" + (cc.cid === 1 ? "" : "s") + ", " + fmt(cc.ccn) + " CCN" + (cc.ccn === 1 ? "" : "s") + ", " + fmt(cc.mid) + " M-ID" + (cc.mid === 1 ? "" : "s") : (d.total_mids != null ? fmt(d.total_mids) + " M-IDs" : "");
+        var fam = cip ? String(cip.cip).slice(0, 2) : "";
+        var variants = d.local_subject_variants || {};
+        var vk = Object.keys(variants).sort(function (a, b) { return variants[b] - variants[a]; });
+        var basis = [];
+        basis.push(name + " is a discipline on the state's Minimum Qualifications list for faculty (the MQ disciplines). Each MQ discipline gets one common subject code.");
+        if (d.canonical_subj4) basis.push("Code " + d.canonical_subj4 + ": " + (d.basis_words || "chosen by the Common Subjects Reference") + ".");
+        basis.push((d.cid_subject_codes || []).length || d.ccn_subject_code
+          ? "Statewide codes that name this discipline's courses: " + [(d.cid_subject_codes || []).length ? "C-ID " + d.cid_subject_codes.join(", ") : "", d.ccn_subject_code ? "CCN " + d.ccn_subject_code : ""].filter(Boolean).join("; ") + "."
+          : "No C-ID or CCN subject code is recorded for this discipline yet.");
+        if (vk.length) basis.push("Subject codes colleges put on these courses, with the number of courses: " + vk.slice(0, 6).map(function (k) { return k + " " + fmt(variants[k]); }).join(", ") + (vk.length > 6 ? ", and " + fmt(vk.length - 6) + " more" : "") + ".");
+        if (top6) basis.push("The TOP code most of its courses carry is " + top6 + (d.top_modal_title ? " " + d.top_modal_title : "") + ". TOP and CIP are labels here; neither decides the subject.");
+        if (d.reviewed_at) basis.push((person ? "Confirmed one by one by a person on " : "Accepted in a reviewed batch on ") + d.reviewed_at.slice(0, 10) + ".");
+        var narrative = { noSlos: true };
+        if (dr.description) { narrative.description = dr.description; narrative.descriptionSource = "Synthesized draft. " + (dr.description_from || ""); }
+        if (dr.plos && dr.plos.length) narrative.plos = dr.plos.map(function (t, i) { return { text: t, source: i === dr.plos.length - 1 ? "Synthesized draft. " + (dr.plos_from || "") : "" }; });
+        if (dr.skills && dr.skills.length) narrative.skills = [{ text: dr.skills.join(" · "), source: "Synthesized draft. " + (dr.skills_from || "") }];
         return {
           title: name,
           statusRaw: raw,
           code: d.canonical_subj4 || "",
           primary: d.canonical_subj4 || "",
           secondary: "",
+          noSlos: true,
+          narrative: narrative,
+          basis: basis,
           fields: fieldsOf([
             ["Common SUBJ code", d.canonical_subj4 || ""],
             ["Code owner", "Common Subjects Reference"],
             ["Reviewed on", (d.reviewed_at || "").slice(0, 10)],
-            ["Common courses (M-IDs) with this primary discipline", d.total_mids != null ? fmt(d.total_mids) : ""],
+            ["Common courses", ccText],
             ["Local subject codes seen", d.local_subject_total != null ? fmt(d.local_subject_total) : ""],
-            ["TOP category", d.top_category_title || ""],
-            ["C-ID subject codes", (d.cid_subject_codes || []).join(", ")],
-            ["Basis", d.basis_words || ""]
+            ["CIP sector", fam ? fam + (cipFam[fam] ? " " + cipFam[fam] : "") : ""],
+            ["CIP code", cip ? cip.cip + " " + cip.title + " (the CIP code most programs with this TOP code carry: " + Math.round((cip.share || 0) * 100) + "% of " + fmt(cip.programs || 0) + ")" : ""],
+            ["TOP code", top6 ? top6 + (d.top_modal_title ? " " + d.top_modal_title : "") : ""],
+            ["TOP category", d.top_category_title ? (d.top_category_2digit ? d.top_category_2digit + " " : "") + d.top_category_title : ""],
+            ["C-ID subject codes", (d.cid_subject_codes || []).join(", ")]
           ])
         };
       });
@@ -814,6 +869,36 @@
     }).catch(function () { state.colleges = []; return state.colleges; });
   }
 
+  // Every tab shows its count (Sam, 2026-12-19): the count a read returned, or
+  // the dated database count a tab names, never a guess.
+  function tabCount(key) {
+    var b = bagFor(key);
+    if (b.total != null) return fmt(b.total);
+    if (META[key].asOfCount) return fmt(META[key].asOfCount);
+    if (b.ready && !b.error) return fmt(b.rows.length) + (SERVER[key] && !b.done ? "+" : "");
+    return b.error ? "?" : "…";
+  }
+  var prefetching = false;
+  function prefetchCounts() {
+    if (prefetching) return;
+    prefetching = true;
+    var keys = TABS.filter(function (k) { return !bagFor(k).ready; });
+    (function next() {
+      var k = keys.shift();
+      if (!k) return;
+      if (bagFor(k).ready || bagFor(k).loading) return next();
+      loadTab(k, false).then(function () { if (state.host) paintTabs(); next(); }, next);
+    })();
+  }
+  function paintTabs() {
+    var host = state.host;
+    if (!host || !host.querySelectorAll) return;
+    TABS.forEach(function (k) {
+      var pill = host.querySelector("#ccl-tab-" + k + " .ccl-pill");
+      if (pill) pill.textContent = tabCount(k);
+    });
+  }
+
   function bagFor(tab) {
     if (!state.bags[tab]) state.bags[tab] = { rows: [], total: null, offset: 0, done: false, error: "", loading: false, ready: false };
     return state.bags[tab];
@@ -957,11 +1042,13 @@
   function ensureCss() {
     if (document.getElementById("ccl-css")) return;
     var css = [
-      ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);}",
+      ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
       ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
       ".ccl-back{margin:0 0 8px;}",
-      ".ccl-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--cmn-line);padding-bottom:8px;margin:0 0 12px;}",
-      ".ccl-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:inline-flex;align-items:center;gap:6px;min-height:24px;}",
+      ".ccl-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding-bottom:10px;margin:0 0 12px;}",
+      ".ccl-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;min-width:0;text-align:left;}",
+      "@media (max-width:1100px){.ccl-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}",
+      "@media (max-width:560px){.ccl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
       ".ccl-tab[aria-selected=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccl-pill{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
       ".ccl-tab[aria-selected=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
@@ -975,7 +1062,7 @@
       ".ccl-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
       ".ccl-scroller{flex:1 1 0%;min-width:320px;border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
       ".ccl-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
-      ".ccl-table th{position:sticky;top:0;z-index:1;background:var(--cmn-surface);text-align:center;font-weight:600;padding:4px 8px;border-bottom:1px solid var(--cmn-line);}",
+      ".ccl-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:400;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccl-table th.ccl-item{text-align:left;}",
       ".ccl-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccl-nowrap td,.ccl-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
@@ -1053,9 +1140,10 @@
     }
     var desc = n.description ? [{ text: n.description, source: n.descriptionSource || "Synthesized description" }] : [];
     blocks.push(lines("Description", desc, "No synthesized description is on file for this record. Nothing here is written from the title."));
-    blocks.push(lines("SLOs", n.slos, "No student learning outcomes are stored on this record."));
+    if (!row.noSlos) blocks.push(lines("SLOs", n.slos, "No student learning outcomes are stored on this record."));
     blocks.push(lines("PLOs", n.plos, "No program learning outcomes are stored on this record."));
     blocks.push(lines("Skills", n.skills, "No skill statements are stored on this record."));
+    if (n.draftNote) blocks.push(el("p", { class: "ccl-src", text: n.draftNote }));
     return blocks;
   }
   function ensureCourseNarrative(row) {
@@ -1142,8 +1230,7 @@
       var on = key === tab;
       var b = el("button", { type: "button", class: "ccl-tab", role: "tab", id: "ccl-tab-" + key, "aria-selected": on ? "true" : "false", "aria-controls": "ccl-panel" });
       b.appendChild(el("span", { text: META[key].label }));
-      var pill = bagFor(key).total != null ? fmt(bagFor(key).total) : (META[key].asOf ? "…" : "…");
-      b.appendChild(el("span", { class: "ccl-pill", text: key === tab && bag.total != null ? fmt(bag.total) : (key === tab && bag.ready ? fmt(bag.rows.length) : "…") }));
+      b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () {
         state.tab = key;
         state.query = "";
@@ -1370,7 +1457,7 @@
     var sum = el("table", { class: "ccl-sum" });
     var sh = el("thead");
     var shr = el("tr");
-    ["List", "In COBI", "Canonical list?", "Where it lives"].forEach(function (h) { shr.appendChild(el("th", { scope: "col", text: h })); });
+    ["List", "In COBI", "Official list?", "Where it lives"].forEach(function (h) { shr.appendChild(el("th", { scope: "col", text: h })); });
     sh.appendChild(shr);
     sum.appendChild(sh);
     var sb = el("tbody");
@@ -1489,7 +1576,8 @@
     }
     addItem("Status", rowStatus(tab, selected));
     if (rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
-    addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
+    // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
+    if (tab !== "subjects") addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
@@ -1504,9 +1592,14 @@
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
-    addItem("List status", meta.canonical);
+    addItem("Official list", meta.canonical);
     addItem("Source", meta.source);
-    addItem("Procedures that rely on this", meta.relies);
+    addItem("What depends on this list", meta.relies);
+    if (selected.basis && selected.basis.length) {
+      var bnode = el("div");
+      selected.basis.forEach(function (line) { bnode.appendChild(el("p", { class: "ccl-dd", text: line })); });
+      addItem("Basis", "", bnode);
+    }
     aside.appendChild(body2);
     return aside;
   }
@@ -1537,8 +1630,9 @@
     if (FILTERS[state.tab] && !state.colleges) loadColleges().then(function () { if (state.host) paint(); });
     if (!state.subjCodes && FILTERS[state.tab]) loadSubjects().catch(function () { return null; });
     var bag = bagFor(state.tab);
-    if (!bag.ready || changed) return loadTab(state.tab, false).then(function () { paint(); return true; });
+    if (!bag.ready || changed) return loadTab(state.tab, false).then(function () { paint(); prefetchCounts(); return true; });
     paint();
+    prefetchCounts();
     return Promise.resolve(true);
   }
 
