@@ -78,6 +78,7 @@ function mount(hash, opts) {
   if (opts.teamPass) w.localStorage.setItem("cpl_team_pass", opts.teamPass);
   if (opts.magic) w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: opts.magic, email: "reviewer@example.edu" }));
   if (opts.details) w.CPL_UC_DETAILS = opts.details;
+  if (opts.tabs) w.CPL_TABS = opts.tabs(w);
   const urls = [];
   const files = Object.assign({
     "kb/discipline_canonical_subj4.json": subjects(opts.subjects || 3),
@@ -193,6 +194,27 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await settle();
   check("(description) a course with no stored description does not invent one from the title",
     /No synthesized description is on file/.test(bare.d.querySelector(".ccl-side").textContent) && !/History of California is a/.test(bare.d.querySelector(".ccl-side").textContent));
+
+  /* P0.1 of the retirement plan: the view loads the course files itself, through COBI's
+   * stamped loader, and never waits on a legacy tab to have loaded them first. */
+  const asked = [];
+  let own = mount("#commons/lists/courses", { teamPass: "correct-horse", tabs: function (w) {
+    return {
+      assetUrl: function (src) { return src + "?v=stamp1"; },
+      loadScript: function (src, name, cb) {
+        asked.push(src);
+        setTimeout(function () { w[name] = { "HIST M1129": { d: "Loaded by the lists view itself.", s: "local catalog" } }; cb(); }, 0);
+      }
+    };
+  }, files: { "unified_courses_index.js?v=stamp1": INDEX } });
+  await own.w.CPL_CANONICAL_LISTS.boot(own.d.getElementById("commons-root"), "courses");
+  await settle();
+  check("(P0.1) the course index is fetched through the deploy stamp",
+    own.urls.some(function (u) { return /unified_courses_index\.js\?v=stamp1$/.test(u.url); }));
+  check("(P0.1) the view asks for the descriptions file itself, once",
+    asked.filter(function (s) { return s === "unified_courses_details.js"; }).length === 1);
+  check("(P0.1) the description it loaded shows in the sidebar",
+    /Loaded by the lists view itself/.test(own.d.querySelector(".ccl-side").textContent));
 
   let ppm = mount("#commons/lists/ppm", { teamPass: "correct-horse" });
   await ppm.w.CPL_CANONICAL_LISTS.boot(ppm.d.getElementById("commons-root"), "ppm");

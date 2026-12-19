@@ -460,8 +460,32 @@
     var data = JSON.parse(String(text).slice(i).replace(/;\s*$/, ""));
     return data.filter(function (r) { return r && r[3] === "Course"; }).map(courseRow);
   }
+  /* Course files come through COBI's own loader so a deploy's stamp (CPL_TABS.assetUrl,
+   * scripts/stamp_asset_versions.py) keeps a cached copy from outliving a deploy. This view
+   * loads them itself and never waits on another tab to have loaded them (retirement plan P0.1). */
+  function courseAsset(src) {
+    try { if (window.CPL_TABS && CPL_TABS.assetUrl) return CPL_TABS.assetUrl(src); } catch (e) { /* fail open */ }
+    return src;
+  }
+  var detailsWaiters = null;
+  function loadCourseDetails(cb) {
+    if (window.CPL_UC_DETAILS) { cb(); return; }
+    if (detailsWaiters) { detailsWaiters.push(cb); return; }
+    detailsWaiters = [cb];
+    function done() {
+      var list = detailsWaiters || [];
+      detailsWaiters = null;
+      if (!window.CPL_UC_DETAILS) window.CPL_UC_DETAILS = {};
+      list.forEach(function (f) { try { f(); } catch (e) { /* one waiter never blocks the rest */ } });
+    }
+    if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript("unified_courses_details.js", "CPL_UC_DETAILS", done); return; }
+    var s = document.createElement("script");
+    s.src = courseAsset("unified_courses_details.js");
+    s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  }
   function loadCourses() {
-    return fetchText("unified_courses_index.js").then(function (text) {
+    return fetchText(courseAsset("unified_courses_index.js")).then(function (text) {
       var rows = parseCourseIndex(text);
       return { rows: rows, total: rows.length };
     });
@@ -1060,6 +1084,10 @@
   }
   function ensureCourseNarrative(row) {
     if (state.tab !== "courses" || !row || row._asked) return;
+    if (!window.CPL_UC_DETAILS) {
+      loadCourseDetails(function () { if (!row._asked) ensureCourseNarrative(row); });
+      return;
+    }
     row._asked = true;
     if (window.CPL_UC_DETAILS && window.CPL_UC_DETAILS[row.code] && window.CPL_UC_DETAILS[row.code].d) {
       var det = window.CPL_UC_DETAILS[row.code];
