@@ -349,6 +349,7 @@ publish college_report_generator.js
 publish college_short_names.js
 publish commons.js
 publish commons_ase.js
+publish commons_assist.js
 publish commons_back.js
 publish commons_canonical_lists.js
 publish commons_curation_eta.js
@@ -640,6 +641,7 @@ publish kb/status/subject_title_guesses.json
 publish kb/status/subjects.json
 publish kb/subject_map_audit.json
 publish kb/synonym_map.json
+publish kb/title_abbreviations.json
 publish kb/top_cip_map.json
 publish kb/top_discipline_map.json
 publish kb/top_division_discipline_map.json
