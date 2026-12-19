@@ -32,7 +32,7 @@ Spend: not available; 2026-12-19T13:05Z to 2026-12-19T15:55Z.
 - **The misfile finding.** Sam: "wow! something went wrong in our remint procedures!" The May 20 first mint keyed
   M-IDs by a modal local code; the June 12 fold read the code by its statewide majority meaning (DA, Dance at one
   college, made Advanced Tap Dance `DENT M1009`). Sweep of 14,960 corroborated M-IDs:
-  `kb/reference/misfile_sweep_2026-12-19.json`, 538 flags, 172 strong.
+  `kb/remint_dryrun/s842_misfile_sweep.json`, 538 flags, 172 strong.
 - #5132 (open, low-risk): `kb/_misfile_remint_dryrun.py` plans the 172 (144 moves; 26 held on split-code targets,
   Kinesiology 21, Agricultural Production 3, Foreign Languages 2; 2 held on Sam's own rows, ELEC M9019 and M9020).
   The pile mint leaves a flagged M-ID's courses out of every vote. Report `kb/remint_dryrun/s842_misfile_report.md`.
