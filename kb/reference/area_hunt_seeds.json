@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 230,
+  "rows": 229,
   "by_area": {
    "exhibits": 31,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 58,
+   "courses": 57,
    "programs": 108,
    "skyview": 4,
    "library": 4,
@@ -4409,36 +4409,6 @@
    "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): #4770 builds the reread this row asks for. The reader's --new-only (new_only=1 in the trigger) asks only for the wanted courses no complete filed read holds SLOs for; measured on main's files it asks for 92 of 861 at Shasta, 67 of 935 at Allan Hancock, 4 of 681 at Cuesta and 3 of 1,422 at City College of San Francisco. #4770 touches the read workflow, so it waits on COBIx. The wanted list still comes from the loaded program records; the state's Active-program courses no record names (City College of San Francisco's 44) stay unasked until the wanted list takes them, which keeps this row open. | S821n, 2026-12-16 (the 07:12Z firing): the queue offered City College of San Francisco, then Cuesta and Long Beach City (all reread on Dec 14) and Diablo Valley (Dec 15) before Foothill; each was passed over with --skip and Foothill's new-only reread ran (#4907: 106 rows on 53 courses). The queue still ranks a college whose new-only reread found nothing new ahead of one never reread."
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-outlines-not-in-pairs",
-   "key": "hunt-courses-outlines-not-in-pairs",
-   "kind": "count_fix",
-   "college": "Statewide",
-   "source": "python3 kb/_mid_mapped_readiness.py on 2026-12-09 (members file 2026-12-09 06:33, compare 2026-12-09); COBIx's blocker on #4444",
-   "reason": "The mapped remint readiness count reads which outlines an M-ID has from the nightly compare, which reads the live table, and pairs them from the committed reads. 400 outlines in 325 M-IDs are in the compare and not in the committed reads, so they cannot be paired. The builder counts them per M-ID (outlines_not_in_pairs) and gives a ready verdict on paired outlines alone, which moves 70 M-IDs that pass the bar only with unpaired outlines to needs more text. It leaves when every outline the compare counts is in the committed reads, or the builder takes the compare's own links.",
-   "examples": [
-    "KINE M1492: 4 of its 10 outlines are not in the committed reads",
-    "ARTS M1025: 9 outlines, 1 unpaired; it passes the bar only with that one",
-    "CHIN M1022: 3 of its 6 outlines are not in the committed reads"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-19",
-   "owner": "Sky (Courses)",
-   "frees": {
-    "n": 70,
-    "what": "M-IDs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Curate",
-   "from": "S786, COBIx's review of #4444 (comment 7553842583)",
-   "recheck_note": "S836n, the 12:12Z firing of 2026-12-18. Today's main counts 1,866 outlines in 1,100 M-IDs not in the pairs (kb/status/mapped_remint_readiness.json, compare of Dec 18). COBIx's fix (#4944: a partial reread no longer replaces the whole read before it; De Anza's committed outlines take the records' codes) is ported onto main as #5070, merged 12:36Z on COBIx's No blockers. Rebuilt locally with it: 0 outlines not in the pairs; ready 666 to 762, needs_text 901 to 678, held 1,055 to 1,182. This row leaves when main's next build of the readiness file reads 0 (commons-data-main.yml run 50296685989 was building it at 12:47Z; outcome not recorded)."
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-noce-four-records-lose-page",
    "key": "hunt-programs-noce-four-records-lose-page",
@@ -7085,7 +7055,7 @@
    "pillar": "Collect",
    "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
    "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
-   "recheck_note": "S841n, 2026-12-19 (the 10:12Z firing): the 24-hour read of edge_logs this row asks for, 2026-12-18T10:30Z to 2026-12-19T10:30Z. Anon HTTP 500 answers: program_requirement_records 13 (42 in the earlier 24 hours), coci_college_programs 4, and course_outcomes 15, which this row had not counted. The Commons data build's day-window burst is gone: no 500 in the 07:00Z hour of Dec 19, after the loaded_at index of #5071. What remains, each with its caller: (1) the Programs List's own first pages, asked by the Commons click-through's headless browser at 10:30Z and 10:49Z on Dec 18 and 10:20Z on Dec 19: program_requirement_records?...&checked=is.true&order=college,control_number (4, 4 and 3 answers, 3.1 to 4.0 seconds at the origin) and coci_college_programs?select=college,control_number&status=eq.Active&order=college,control_number (1, 1 and 2). program_requirements.js getAllRows pages by offset, asks count=exact on the first page and tries a 5xx once more, so the List still filled; the fix is to page by key and ask the count once, as #5063 and #5067 did. (2) course_outcomes by Python-urllib after outcome loads, at 18:36Z to 18:38Z on Dec 18 and 06:04Z, 07:41Z and 07:42Z on Dec 19: 8 answers to select=id (a count) and 3 to keyset pages of 1,000 full rows (5.1 to 8.1 seconds); the runs that asked ended in a commit, so a retry passed. (3) one program_requirement_records keyset page by Python-urllib at 18:41Z on Dec 18 (6.1 seconds). (4) five answers to hand-typed curl reads at 01:09Z on Dec 19 with no limit (course_outcomes by kind 4, program_requirement_records 1). The exit test is not met; the Programs List paging change is the next build item on this row."
+   "recheck_note": "S841n, the 12:12Z firing of 2026-12-19: the two reads the 10:12Z note left are measured with EXPLAIN (ANALYZE, BUFFERS) at about 12:25Z, and this corrects that note's fix. (1) The checked records (checked=is.true, 33 rows) are one page, so paging by key cannot help: the statement was a sequential scan of all 20,027 rows, 5,238 buffers, timed at 5,397 ms and then 20 ms on equal buffers. (2) The Active programs read on coci_college_programs walked coci_programs_college and sorted within each college: 9,038 buffers and 1,594 ms for the page at offset 19,000. #5121 (merged 12:34Z on COBIx's No blockers) adds two partial indexes, applied by run 50487975676 (receipt kb/receipts/migration_s841n_programs_list_read_indexes_50487975676.json). EXPLAIN at about 12:37Z: read 1 is an Index Scan on program_requirement_records_checked, 419 buffers; read 2 is an Index Only Scan on coci_college_programs_active_key, 119 buffers, and its count 120. Next: the 24-hour read of edge_logs this row's exit test asks for, on Dec 20. The course_outcomes answers (counts by select=id and 1,000-row keyset pages after outcome loads, by Python-urllib) are not measured: outcome not recorded."
   },
   {
    "area": "exhibits",
@@ -7265,6 +7235,21 @@
     "frees": {
      "n": 445,
      "what": "Active-program courses at Napa Valley College with no SLOs"
+    },
+    "owner": "Sky (Courses)"
+   },
+   "area": "courses"
+  },
+  {
+   "id": "hunt-courses-outlines-not-in-pairs",
+   "kind": "close",
+   "reason": "The row's leave rule is met: main's build of kb/status/mapped_remint_readiness.json on the compare of 2026-12-19 (members file 2026-12-19 06:33) reads outlines_not_in_pairs 0, mids_with_outlines_not_in_pairs 0 and needs_text_bar_only_with_unpaired 0, after COBIx's fix ported as #5070. The same file reads ready 776, needs_text 652 and held 1,190 of a pool of 2,618.",
+   "on": "2026-12-19",
+   "by": "S841n, the 12:12Z firing of 2026-12-19",
+   "before": {
+    "frees": {
+     "n": 70,
+     "what": "M-IDs"
     },
     "owner": "Sky (Courses)"
    },
