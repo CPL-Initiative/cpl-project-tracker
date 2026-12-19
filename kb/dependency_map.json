@@ -4,9 +4,9 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1777,
+  "file_datasets": 1780,
   "external_services": 216,
-  "consumers": 863,
+  "consumers": 865,
   "workflows": 88,
   "data_js_files": 73,
   "tabs": 42
@@ -2274,7 +2274,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1680,
+     "line": 1695,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7803,7 +7803,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1011,
+     "line": 1012,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7826,6 +7826,23 @@
    "served": true,
    "main_committers": []
   },
+  "file:commons_canonical_lists.js": {
+   "consumers": [
+    {
+     "id": "module:commons.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 1026,
+     "tabs": [
+      "coci-lookup",
+      "commons"
+     ]
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:commons_curation_eta.js": {
    "consumers": [
     {
@@ -7833,7 +7850,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1231,
+     "line": 1245,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7850,7 +7867,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1040,
+     "line": 1051,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8102,7 +8119,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1023,
+     "line": 1034,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -9553,7 +9570,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1258
+     "line": 1294
     }
    ],
    "served": false,
@@ -19592,7 +19609,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 622
+     "line": 626
     },
     {
      "id": "script:kb/_build_local_subject_recommendations.py",
@@ -24406,7 +24423,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 623
+     "line": 627
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -26492,7 +26509,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 624
+     "line": 628
     },
     {
      "id": "script:kb/_build_crosslist_decision_sheet.py",
@@ -27606,6 +27623,34 @@
    ],
    "served": true,
    "main_committers": []
+  },
+  "file:kb/status/cr_decisions_live.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_commons_status.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 529
+    },
+    {
+     "id": "script:kb/_build_cr_reference.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 116
+    }
+   ],
+   "producers": [
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:kb/status/cr_pair_match.json": {
    "consumers": [],
@@ -31856,6 +31901,13 @@
      "line": 496
     },
     {
+     "id": "script:kb/_skyview_place_new_ids.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 30
+    },
+    {
      "id": "script:prototype/build_ccr_atlas.py",
      "kind": "script",
      "direction": "read",
@@ -31915,6 +31967,13 @@
      "direction": "read",
      "how": "literal",
      "line": 496
+    },
+    {
+     "id": "script:kb/_skyview_place_new_ids.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 35
     },
     {
      "id": "script:prototype/build_ccr_atlas.py",
@@ -41553,6 +41612,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/skyview_place_new_ids_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/slash_titles_test.py": {
    "consumers": [
     {
@@ -45052,7 +45124,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1422,
+     "line": 1436,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -82507,6 +82579,17 @@
      ]
     },
     {
+     "id": "module:commons_canonical_lists.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "helper",
+     "line": 810,
+     "tabs": [
+      "coci-lookup",
+      "commons"
+     ]
+    },
+    {
      "id": "module:cpl_pathways.js",
      "kind": "module",
      "direction": "read",
@@ -83546,7 +83629,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1400,
+     "line": 1414,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -98696,6 +98779,10 @@
   "commons_back.js": [
    "commons"
   ],
+  "commons_canonical_lists.js": [
+   "coci-lookup",
+   "commons"
+  ],
   "commons_curation_eta.js": [
    "coci-lookup",
    "commons"
@@ -99658,6 +99745,7 @@
     "kb/status/local_subject_titles.json",
     "kb/status/held_subject_codes.json",
     "kb/status/subject_decisions.json",
+    "kb/status/cr_decisions_live.json",
     "kb/status/local_subject_recommendations.json",
     "kb/status/subject_courses",
     "kb/status/program_ladders",
@@ -100418,6 +100506,7 @@
     "tests/ccr_universe_members_test.py",
     "tests/ccr_universe_cid_test.py",
     "tests/ccr_universe_orbits_test.py",
+    "tests/skyview_place_new_ids_test.py",
     "tests/discipline_edge_fill_test.py",
     "tests/discipline_blanks_worklist_test.py",
     "tests/umbrella_codes_are_declared_test.py",
@@ -101638,6 +101727,7 @@
   "kb/stale_title_retires",
   "kb/status/collected_first_listed.json",
   "kb/status/confidence_settings.json",
+  "kb/status/cr_decisions_live*.json",
   "kb/status/csr_proposed_codes.json",
   "kb/status/harvest_heading_agreement.json",
   "kb/status/harvest_heading_agreement.md",

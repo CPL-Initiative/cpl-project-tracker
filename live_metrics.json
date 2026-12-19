@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-18T23:42:46.273Z",
+  "scraped_at": "2026-12-19T06:18:38.668Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -154,8 +154,8 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999993,
-          "avgUnits": 3.6405301995080603,
+          "units": 13320.699999999992,
+          "avgUnits": 3.64053019950806,
           "transcriptionRate": 47.3,
           "avgTranscribed": 1.7225198141568738,
           "criteriaMetCount": 3,
@@ -506,15 +506,15 @@
           "students": 657,
           "units": 2537,
           "avgUnits": 3.861491628614916,
-          "transcriptionRate": 20.1,
-          "avgTranscribed": 0.7780821917808219,
+          "transcriptionRate": 20.3,
+          "avgTranscribed": 0.7826484018264841,
           "criteriaMetCount": 1,
           "militaryStudents": 399,
           "nonMilitaryStudents": 259,
           "apprenticeStudents": 13,
           "savings": 3726140,
           "yearImpact": 14371249,
-          "transcribedUnits": 511.2
+          "transcribedUnits": 514.2
         },
         {
           "college": "Cypress College",
@@ -1894,13 +1894,13 @@
   "raw": {
     "Students": 64399,
     "Units": 284049.69999999995,
-    "TranscribedUnits": 120268.65,
+    "TranscribedUnits": 120271.65,
     "Savings": 424167416.75,
     "YearImpact": 1688188956.3,
     "MilitaryStudents": 34989,
     "NonMilitaryStudents": 29540,
     "AprenticeStudents": 992,
     "AverageUnits": 4.410778117672634,
-    "TranscribedAverage": 1.8675546204133604
+    "TranscribedAverage": 1.867601204987655
   }
 }

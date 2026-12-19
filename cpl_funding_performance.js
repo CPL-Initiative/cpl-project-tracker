@@ -4,7 +4,7 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-18",
+ "as_of": "2026-12-19",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
@@ -12,20 +12,20 @@ window.CPL_FUNDING_PERF = {
   "pa": 49825,
   "ppa": 126,
   "p2": 5535,
-  "p3": 21180,
+  "p3": 21181,
   "pp": 7,
   "ppe": 138,
   "pac": 9434,
-  "ptc": 8743,
+  "ptc": 8744,
   "pe_u": 1777786.75,
   "pa_u": 283241.7,
   "ppa_u": 805.0,
   "ppe_u": 7614.0,
   "pac_u": 72283.2,
-  "ptc_u": 65843.45,
-  "p3_u": 120190.15,
+  "ptc_u": 65846.45,
+  "p3_u": 120193.15,
   "pp_u": 78.5,
-  "nc_exh": 547,
+  "nc_exh": 546,
   "nc_course": 0,
   "nc_cdcp": 7134,
   "nc_transition": 26,
@@ -1189,7 +1189,7 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 185.0,
-   "nc_exh": 1,
+   "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 62,
    "nc_transition": 1,
@@ -2311,16 +2311,16 @@ window.CPL_FUNDING_PERF = {
    "ppa": 12,
    "ppa_u": 47.0,
    "p2": 11,
-   "p3": 64,
-   "p3_u": 511.2,
+   "p3": 65,
+   "p3_u": 514.2,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": 12,
    "ppe_u": 94.0,
    "pac": 102,
    "pac_u": 644.2,
-   "ptc": 64,
-   "ptc_u": 511.2,
+   "ptc": 65,
+   "ptc_u": 514.2,
    "nc_exh": 29,
    "nc_course": 0,
    "nc_cdcp": 216,
@@ -4508,7 +4508,7 @@ window.CPL_FUNDING_PERF = {
    "Credit By Exam": {
     "pe": 147,
     "pa": 147,
-    "p3": 47
+    "p3": 48
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -4811,7 +4811,7 @@ window.CPL_FUNDING_PERF = {
   "Credit By Exam": {
    "pe": 14084,
    "pa": 13731,
-   "p3": 13244
+   "p3": 13245
   },
   "Credit By Exam | Industry Certification": {
    "pe": 56,
@@ -5006,12 +5006,12 @@ window.CPL_FUNDING_PERF = {
   "ours": {
    "pe_u": 1777786.75,
    "pa_u": 283241.7,
-   "p3_u": 120190.15
+   "p3_u": 120193.15
   },
   "map": {
    "pe_u": 1785400.75,
    "pa_u": 284046.7,
-   "p3_u": 120268.65
+   "p3_u": 120271.65
   },
   "ratio": {
    "pe_u": 1.0043,
@@ -5136,7 +5136,7 @@ window.CPL_FUNDING_PERF = {
   "Cosumnes River": false,
   "Palomar": false
  },
- "vet_star_as_of": "2026-12-18",
+ "vet_star_as_of": "2026-12-19",
  "vet_star_threshold": 0.75,
  "vet_star_n": 87,
  "vet_jst": {
@@ -5720,7 +5720,7 @@ window.CPL_FUNDING_PERF = {
    "Calbright": {
     "nc_exh": 42,
     "nc_course": 0,
-    "nc_exh_listed": 242,
+    "nc_exh_listed": 241,
     "nc_exh_on_students": 42,
     "nc_transition": 1,
     "nc_transition_coci": 0

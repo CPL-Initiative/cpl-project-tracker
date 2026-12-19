@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-19T02:40:46Z",
+ "written_at": "2026-12-19T06:51:27Z",
  "rows": [
   {
    "key": "requirements",
@@ -119,6 +119,15 @@
      "error": null
     },
     {
+     "n": 2,
+     "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+     "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
+     "recheck_on": "2026-12-09",
+     "carry": "keep_call",
+     "open": "#exhibits/list/left",
+     "error": null
+    },
+    {
      "n": 20,
      "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
@@ -143,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-18T23:44:43Z",
+    "at": "2026-12-19T06:31:47Z",
     "every_hours": 24
    },
    "facts": {
@@ -160,11 +169,11 @@
     "records": 3615,
     "records_stamped": 2795,
     "saved_at": "2026-12-16T03:16:30Z",
-    "fold_at": "2026-12-18T23:44:43Z",
-    "map_titles": 5903,
+    "fold_at": "2026-12-19T06:31:47Z",
+    "map_titles": 5901,
     "unclassified": 6,
-    "left_map": 0,
-    "left_map_titles": 374,
+    "left_map": 2,
+    "left_map_titles": 376,
     "left_map_decided": 374,
     "left_map_still_used": 319,
     "left_map_open_still_used": 0,
@@ -263,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-19T00:04:23+00:00",
+    "at": "2026-12-19T06:50:28+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1678,9 +1687,9 @@
    "status_file": "kb/status/cr.json",
    "pair": [
     {
-     "n": 542,
+     "n": 2392,
      "of": 2457,
-     "words": "wordings resolve to a settled reference; 7,923 of 11,478 articulations",
+     "words": "wordings resolve to a settled reference; 11,229 of 11,478 articulations",
      "open": "#cr-reference/list"
     }
    ],
@@ -1690,7 +1699,7 @@
    ],
    "issues": [
     {
-     "n": 1915,
+     "n": 65,
      "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
      "owner": "a curator",
      "carry": "no_procedure",
@@ -1707,12 +1716,12 @@
      "words": "0 hours reads as noncredit; a range names the group"
     },
     {
-     "words": "Of the settled wordings, 462 are placed by a rung 1 to 4 rule and 80 more by a curator; the curator count holds the decisions saved through Nov 19, 2026, and decisions saved on the tab since then join it once they are copied here"
+     "words": "Of the settled wordings, 462 are placed by a rung 1 to 4 rule and 1,930 more by a curator"
     }
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-18T23:54:16Z",
+    "at": "2026-12-19T06:41:13Z",
     "every_hours": null
    },
    "facts": {
@@ -1720,49 +1729,49 @@
     "by_rule": 173,
     "rung_5": 1995,
     "rows": 11478,
-    "decided": 66,
-    "decisions_through": "Nov 19, 2026",
-    "live_rows": 0,
+    "decided": 1932,
+    "decisions_through": null,
+    "live_rows": 1932,
     "verdicts": 51,
     "reached": 1184,
     "receipts": 2,
     "wordings": 2457,
-    "settled": 542,
-    "settled_rows": 7923,
+    "settled": 2392,
+    "settled_rows": 11229,
     "rule_wordings": 462,
     "rule_rows": 6657,
     "rule_groups": 246,
-    "curator_wordings": 139,
-    "curator_only": 80,
-    "confirmed": 139,
-    "confirmed_settled": 139,
-    "curator_only_rows": 1266,
-    "unsettled": 1915,
-    "unsettled_rows": 3555,
+    "curator_wordings": 1995,
+    "curator_only": 1930,
+    "confirmed": 1995,
+    "confirmed_settled": 1995,
+    "curator_only_rows": 4572,
+    "unsettled": 65,
+    "unsettled_rows": 249,
     "head": {
      "50": {
-      "settled": 47,
+      "settled": 49,
       "of": 50,
       "rows": 5539
      },
      "100": {
-      "settled": 89,
+      "settled": 98,
       "of": 100,
       "rows": 6821
      },
      "250": {
-      "settled": 174,
+      "settled": 238,
       "of": 250,
       "rows": 8184
      }
     },
-    "awaiting_look": 152,
+    "awaiting_look": 147,
     "names_to_check": 0,
     "held_by_screen": 0,
     "named_by_range": 100,
     "named_noncredit": 7,
     "units_differ": 126,
-    "named_official": 298
+    "named_official": 297
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -1838,7 +1847,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-18T23:44:40Z",
+    "at": "2026-12-19T06:31:44Z",
     "every_hours": 24
    },
    "facts": {
@@ -1851,7 +1860,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-18",
+    "scanned_at": "2026-12-19",
     "procedures_on": 6
    },
    "sources": [
@@ -1922,7 +1931,7 @@
     {
      "n": 132541,
      "of": null,
-     "words": "outcomes read from 73,335 courses at 88 colleges",
+     "words": "outcomes read from 74,262 courses at 89 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -1931,7 +1940,7 @@
    ],
    "facts": {
     "outcomes": 132541,
-    "courses": 73335,
+    "courses": 74262,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -1986,6 +1995,7 @@
      "los_angeles_trade_technical",
      "los_angeles_valley",
      "los_medanos",
+     "merced",
      "merritt",
      "mission",
      "modesto_junior",
@@ -2022,11 +2032,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 167
+    "reads": 168
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-18T04:10:52Z",
+    "at": "2026-12-19T05:03:16Z",
     "every_hours": null
    },
    "sources": [
@@ -2086,7 +2096,7 @@
      {
       "ref": "cr",
       "title": "Common CR Reference",
-      "n": 1915,
+      "n": 65,
       "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
       "owner": "a curator",
       "open": "#cr-reference/open"
@@ -2138,6 +2148,15 @@
    {
     "key": "keep_call",
     "items": [
+     {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 2,
+      "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+      "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
+      "open": "#exhibits/list/left",
+      "recheck_on": "2026-12-09"
+     },
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
@@ -2337,26 +2356,26 @@
     {
      "name": "rung 1",
      "placed": 121,
-     "untouched": 109,
-     "kept": 3,
+     "untouched": 108,
+     "kept": 4,
      "renamed": 0,
      "moved": 0,
      "by_procedure": 0,
      "left": 0,
      "widened": 9,
-     "looked": 12
+     "looked": 13
     },
     {
      "name": "rung 2",
      "placed": 27,
-     "untouched": 13,
-     "kept": 3,
+     "untouched": 12,
+     "kept": 4,
      "renamed": 0,
      "moved": 0,
      "by_procedure": 0,
      "left": 0,
      "widened": 11,
-     "looked": 14
+     "looked": 15
     },
     {
      "name": "rung 3",
@@ -2373,26 +2392,26 @@
     {
      "name": "rung 4",
      "placed": 52,
-     "untouched": 52,
-     "kept": 0,
+     "untouched": 48,
+     "kept": 4,
      "renamed": 0,
      "moved": 0,
      "by_procedure": 0,
      "left": 0,
      "widened": 0,
-     "looked": 0
+     "looked": 4
     }
    ],
    "total": {
     "placed": 246,
-    "untouched": 220,
-    "kept": 6,
+    "untouched": 214,
+    "kept": 12,
     "renamed": 0,
     "moved": 0,
     "by_procedure": 0,
     "left": 0,
     "widened": 20,
-    "looked": 26
+    "looked": 32
    }
   }
  ],
@@ -2454,6 +2473,16 @@
     }
    ],
    "at": "2026-12-16T03:08:46Z"
+  },
+  {
+   "kind": "job",
+   "ref": "exhibit",
+   "n": 2,
+   "title": "Common Exhibit Reference",
+   "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
+   "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
+   "open": "#exhibits/list/left",
+   "reason": "keep_call"
   }
  ],
  "next_batch": {
@@ -2528,7 +2557,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-18T23:47:04+00:00",
+  "at": "2026-12-19T06:33:54+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

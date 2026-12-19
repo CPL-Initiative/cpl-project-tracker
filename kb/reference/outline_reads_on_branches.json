@@ -93,6 +93,33 @@
    "slugs": "cuyamaca"
   },
   {
+   "path": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json",
+   "at": "2026-12-19T07:21:27Z",
+   "wanted": 483,
+   "slice": 483,
+   "trial": false,
+   "branch": "claude/s841-napa-index",
+   "slugs": "napa_valley"
+  },
+  {
+   "path": "kb/course_outcomes/trial_50454430312/read.json",
+   "at": "2026-12-19T06:31:30Z",
+   "wanted": 483,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/s841-napa-index",
+   "slugs": "napa_valley"
+  },
+  {
+   "path": "kb/course_outcomes/trial_50455553413/read.json",
+   "at": "2026-12-19T06:43:41Z",
+   "wanted": 483,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/s841-napa-index",
+   "slugs": "napa_valley"
+  },
+  {
    "path": "kb/course_outcomes/trial_48627014345/read.json",
    "at": "2026-12-10T19:24:29Z",
    "wanted": 758,
