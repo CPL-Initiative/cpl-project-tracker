@@ -1,6 +1,7 @@
 ---
 title: College-homonym subject codes — detect, scope, retract
 created: 2026-06-11
+updated: 2026-12-19
 kb-status: published
 tags: [methodology, kb, discipline-inference, subject-codes, data-quality, ccr, lexicon]
 artifacts:
@@ -102,3 +103,7 @@ Rule 7).
   discipline does NOT fix the key inline; the collision signal queues it for
   the next re-mint. Expect `subject_collision_signal` to grow after any
   large discipline repair.
+
+## A second path, and a vote that grades itself (2026-12-19, S842)
+
+The detector above scopes `subject_map` entries. The June 12 canonical-SUBJ4 fold reached the same failure by another path: it read each first-mint M-ID's modal local code (`M-ID DA 104`) by the code's statewide majority meaning. Any step that turns a local code into a subject must ask which college used it. And a check that measures a route against existing identities cannot find this class: the misfiled identities are the labels it grades against. Read the course's own title or description instead, or leave flagged identities out of the measure (`misfiled_mids` in `kb/_pile_mint_dryrun.py`).

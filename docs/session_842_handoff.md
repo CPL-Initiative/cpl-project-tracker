@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_843_handoff.md
+---
+
 # Session 842 handoff (from SkyCormorant, S841) — EMERGENCY checkpoint
 
 **This was an EMERGENCY checkpoint** (context meter at 99.8% in c1). Next moniker: **SkyPetrel (S842)**.
