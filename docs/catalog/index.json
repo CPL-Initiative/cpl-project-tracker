@@ -17182,7 +17182,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 82,
+   "count": 83,
    "docs": [
     {
      "created": "2026-08-28",
@@ -17913,6 +17913,22 @@
      "title": "College Data Collection: the data dictionary and data-sharing classes",
      "type": null,
      "updated": "2026-11-15"
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "path": "docs/reference/commons_views_retirement_plan.md",
+     "status": null,
+     "tags": [
+      "reference",
+      "commons",
+      "retirement",
+      "plan",
+      "memory"
+     ],
+     "title": "Commons views retirement: the plan",
+     "type": null,
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-11-11",
@@ -31156,5 +31172,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1730
+ "total": 1731
 }
