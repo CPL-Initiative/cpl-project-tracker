@@ -10,14 +10,14 @@
     "other": 150000
   },
   "summary": {
-    "files": 1747,
-    "bytes": 20994872,
-    "over_budget": 9,
-    "handoff_max": 841,
+    "files": 1749,
+    "bytes": 21006638,
+    "over_budget": 11,
+    "handoff_max": 843,
     "always_loaded_files": 1,
     "always_loaded_bytes": 59975,
-    "superseded_files": 0,
-    "superseded_bytes": 0,
+    "superseded_files": 2,
+    "superseded_bytes": 20409,
     "lanes": {
       "always_loaded": {
         "files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 188,
-        "bytes": 7554367,
+        "bytes": 7554480,
         "over": 3
       },
       "index": {
@@ -36,34 +36,35 @@
       },
       "lessons": {
         "files": 90,
-        "bytes": 3021900,
+        "bytes": 3023280,
         "over": 1
       },
       "kb_note": {
         "files": 632,
-        "bytes": 3060404,
+        "bytes": 3061094,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 590993,
-        "over": 4
+        "bytes": 593543,
+        "over": 6
       },
       "handoff": {
-        "files": 790,
-        "bytes": 6695812,
+        "files": 792,
+        "bytes": 6702845,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 9,
+      "oversized_doc": 11,
       "house_voice": 1,
+      "superseded_handoff": 2,
       "vault_heavy_path": 123
     },
     "vault": {
-      "files": 35314,
-      "bytes": 2059073433,
-      "heavy_bytes": 1426157323,
+      "files": 35317,
+      "bytes": 2059111981,
+      "heavy_bytes": 1426158661,
       "heavy_share": 0.693,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -236,6 +237,32 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
+        "bytes": 20540,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 540,
+        "ratio": 1.03
+      },
+      "message": "20,540 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/common-subjects-reference.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
+        "bytes": 20473,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 473,
+        "ratio": 1.02
+      },
+      "message": "20,473 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/commons.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
         "bytes": 20302,
         "limit": 20000,
         "lane": "roadmap_lane",
@@ -323,6 +350,28 @@
       "path": "docs/session_777_handoff.md"
     },
     {
+      "rule": "superseded_handoff",
+      "fixable": true,
+      "detail": {
+        "session": 841,
+        "authoritative": 843,
+        "has_frontmatter": false
+      },
+      "message": "handoff 841 is below the authoritative 843 but is not stamped `superseded: true`",
+      "path": "docs/session_841_handoff.md"
+    },
+    {
+      "rule": "superseded_handoff",
+      "fixable": true,
+      "detail": {
+        "session": 842,
+        "authoritative": 843,
+        "has_frontmatter": false
+      },
+      "message": "handoff 842 is below the authoritative 843 but is not stamped `superseded: true`",
+      "path": "docs/session_842_handoff.md"
+    },
+    {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/program_requirements_college",
@@ -387,10 +436,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24635103,
+        "bytes": 24636441,
         "kind": "dir"
       },
-      "message": "directory totals 24,635,103 B inside the vault"
+      "message": "directory totals 24,636,441 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
