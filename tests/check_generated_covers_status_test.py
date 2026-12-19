@@ -70,6 +70,10 @@ NOT_CHECKED = {
         "tests/commons_data_main_built_test.py pins the copy step",
     "mid_outcomes_compare_2026-11-12.json":
         "a dated comparison kb/_mid_outcomes_compare.py wrote once; kb/_outline_hunt.py reads it as an input",
+    "canonical_lists_registry.json":
+        "the verified Dec 18, 2026 fold of PPM colleges, agency issuers, and training agencies that "
+        "commons_canonical_lists.js reads; no committed builder writes it, because the fold joins live "
+        "tables with the credential files and a rebuild needs that live read",
 }
 
 

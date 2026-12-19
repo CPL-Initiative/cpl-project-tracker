@@ -127,6 +127,10 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   check("(E) ⭐ commons/subjects[/<college>] opens from its arrival and reports its address",
     /a\[0\] === "subjects"/.test(COMMONS) && /CPL_COMMONS_SUBJECTS\.address\(\) : "commons\/subjects"/.test(COMMONS)
     && /"commons\/subjects\/" \+ encodeURIComponent\(S\.view\)/.test(SUBJJS));
+  const LISTSJS = fs.readFileSync("commons_canonical_lists.js", "utf8");
+  check("(E) ⭐ commons/lists[/<tab>] opens from its arrival and reports its address",
+    /a\[0\] === "lists"/.test(COMMONS) && /CPL_CANONICAL_LISTS\.address\(\) : "commons\/lists"/.test(COMMONS)
+    && /return "commons\/lists\/" \+ \(state\.tab \|\| "subjects"\)/.test(LISTSJS));
   // The held codes (S695): #commons/subjects/held, the same address path; the round trip is in
   // tests/commons_subjects_held.test.js (1, 5).
   check("(E) commons/subjects/held is a view of the Subjects list's address", /var HELD = "held"/.test(SUBJJS) && /S\.view === HELD/.test(SUBJJS));

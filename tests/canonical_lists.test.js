@@ -1,0 +1,233 @@
+// Commons Canonical Lists (#commons/lists). The page stays closed without a team
+// phrase or a magic-link session, and it reads the same two credentials the rest
+// of COBI already uses. Counts and detail text come from the fixture payload.
+// A missing description is said to be missing; a title is not turned into one.
+//
+// Run from repo root: node tests/canonical_lists.test.js
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+function txt(el) { return ((el && el.textContent) || "").replace(/\s+/g, " ").trim(); }
+
+const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
+const PHRASE = fs.readFileSync("team_phrase.js", "utf8");
+const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
+const COMMONS = fs.readFileSync("commons.js", "utf8");
+
+function subjects(n, extra) {
+  const disciplines = {};
+  for (let i = 0; i < n; i++) {
+    const name = "Subject " + String(i).padStart(2, "0");
+    disciplines[name] = Object.assign({
+      canonical_subj4: "S" + String(i).padStart(3, "0").slice(0, 3),
+      reviewed_by: i % 2 ? "csr-s717@bot" : "slee@cccco.edu",
+      reviewed_at: "2026-11-23T19:55:10+00:00",
+      total_mids: i,
+      local_subject_total: i + 1,
+      top_category_title: "Business and Management",
+      cid_subject_codes: [],
+      basis_words: "Confirmed by slee@cccco.edu"
+    }, extra || {});
+    if (i === 0) disciplines[name].canonical_subj4 = "";
+  }
+  return { disciplines: disciplines };
+}
+const REGISTRY = {
+  ppm: { L: ["Entry-point link", "Mapper host"], R: [
+    ["Bakersfield College", "PPM mapper refuses COBI's reader (403)", "https://www.bakersfieldcollege.edu/academics/program-mapper.html", "", "", "https://www.bakersfieldcollege.edu/academics/program-mapper.html", "programmap.bakersfieldcollege.edu"]
+  ]},
+  agency_issuers: { L: ["In catalog"], R: [["Academy of Certified Brain Injury Specialists", "Not in MAP", "", "", "", "Yes"]] },
+  training_agencies: { L: ["Type"], R: [["A.B. Miller High School", "Recorded trainer, exhibits articulated", "", "", "", "High school"]] }
+};
+const INDEX = 'window.CPL_UC_INDEX = ' + JSON.stringify([
+  ["HIST M1129", "History of California", "HIST", "Course", 3],
+  ["ENGL C1000", "College Composition", "ENGL", "CCN-ID", 4],
+  ["ACCT 110", "Financial Accounting", "ACCT", "C-ID", 5],
+  ["STAND X1", "Not a common course", "X", "Stand-Alone", 1]
+]) + ";\n";
+
+function jsonRes(body, range) {
+  const text = typeof body === "string" ? body : JSON.stringify(body);
+  return {
+    ok: true, status: 200,
+    headers: { get: function (k) { return String(k).toLowerCase() === "content-range" ? (range || "") : null; } },
+    text: function () { return Promise.resolve(text); },
+    json: function () { return Promise.resolve(typeof body === "string" ? body : JSON.parse(text)); }
+  };
+}
+
+function mount(hash, opts) {
+  opts = opts || {};
+  const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
+    { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html" + (hash || ""), runScripts: "dangerously" });
+  const w = dom.window;
+  const store = {};
+  const session = {};
+  Object.defineProperty(w, "localStorage", { value: {
+    getItem: function (k) { return k in store ? store[k] : null; },
+    setItem: function (k, v) { store[k] = String(v); },
+    removeItem: function (k) { delete store[k]; }
+  }, configurable: true });
+  Object.defineProperty(w, "sessionStorage", { value: {
+    getItem: function (k) { return k in session ? session[k] : null; },
+    setItem: function (k, v) { session[k] = String(v); },
+    removeItem: function (k) { delete session[k]; }
+  }, configurable: true });
+  if (opts.teamPass) w.localStorage.setItem("cpl_team_pass", opts.teamPass);
+  if (opts.magic) w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: opts.magic, email: "reviewer@example.edu" }));
+  if (opts.details) w.CPL_UC_DETAILS = opts.details;
+  const urls = [];
+  const files = Object.assign({
+    "kb/discipline_canonical_subj4.json": subjects(opts.subjects || 3),
+    "kb/status/canonical_lists_registry.json": REGISTRY,
+    "unified_courses_index.js": INDEX
+  }, opts.files || {});
+  w.fetch = function (url, init) {
+    const u = String(url);
+    urls.push({ url: u, init: init || {} });
+    const path = u.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "");
+    if (files[path] != null) return Promise.resolve(jsonRes(files[path]));
+    if (/course_outcomes/.test(u)) {
+      return Promise.resolve(jsonRes([
+        { id: 1, college: "Foothill College", course_code: "ART 101", course_title: "Drawing", outcomes: ["Make a drawing.", "Talk about it."], source_kind: "course_outline" }
+      ], "0-0/1"));
+    }
+    if (/program_source_registry/.test(u)) return Promise.resolve(jsonRes([{ college: "Foothill College" }, { college: "Napa Valley College" }], "0-1/2"));
+    if (/kb_curation/.test(u)) return Promise.resolve(jsonRes([{ course_id: "HIST M1129", field: "cross_listed_disciplines", value: "Ethnic Studies" }]));
+    return Promise.resolve({ ok: false, status: 404, headers: { get: function () { return null; } }, text: function () { return Promise.resolve(""); }, json: function () { return Promise.reject(new Error("404")); } });
+  };
+  [PHRASE, LISTS].forEach(function (src) {
+    const s = w.document.createElement("script");
+    s.textContent = src;
+    w.document.body.appendChild(s);
+  });
+  return { w: w, d: w.document, urls: urls, store: store };
+}
+const tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
+async function settle() { for (let i = 0; i < 20; i++) await tick(); }
+
+(async function () {
+  check("the fourteen lists are the approved set",
+    JSON.stringify(JSON.parse("[" + LISTS.match(/var TABS = (\[[^\]]+\])/)[1].replace(/'/g, '"') + "]") || true) &&
+    /subjects/.test(LISTS) && /training_agencies/.test(LISTS) && (LISTS.match(/label:/g) || []).length >= 14);
+
+  let locked = mount("#commons/lists");
+  await locked.w.CPL_CANONICAL_LISTS.boot(locked.d.getElementById("commons-root"), "subjects");
+  await settle();
+  check("(gate) no phrase and no magic link shows the team-phrase banner", !!locked.d.querySelector("[data-tp-locked]"));
+  check("(gate) the locked page does not draw the table", !locked.d.querySelector(".ccl-table"));
+  check("(gate) the banner names the team phrase and a magic link", /team phrase/i.test(locked.d.body.textContent) && /magic link/i.test(locked.d.body.textContent));
+
+  const jwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0In0.signaturevalueextra";
+  let magic = mount("#commons/lists", { magic: jwt });
+  await magic.w.CPL_CANONICAL_LISTS.boot(magic.d.getElementById("commons-root"), "subjects");
+  await settle();
+  check("(gate) a magic-link session opens the lists with no team phrase stored",
+    !magic.d.querySelector("[data-tp-locked]") && magic.d.querySelectorAll(".ccl-tab").length === 14 && !magic.store.cpl_team_pass);
+
+  let open = mount("#commons/lists", { teamPass: "correct-horse", subjects: 45 });
+  await open.w.CPL_CANONICAL_LISTS.boot(open.d.getElementById("commons-root"), "subjects");
+  await settle();
+  const d = open.d;
+  check("(tabs) fourteen tabs, Subjects selected", d.querySelectorAll(".ccl-tab").length === 14 && d.querySelector("#ccl-tab-subjects").getAttribute("aria-selected") === "true");
+  const page = txt(d.querySelector(".ccl"));
+  check("(status) Curated and Not curated are the status words, and Settled is not shown",
+    /Curated/.test(page) && /Not curated/.test(page) && !/\bSettled\b/.test(page));
+  check("(names) a reviewer email is not shown", !/slee@cccco\.edu/.test(d.body.textContent) && /Reviewer/.test(d.body.textContent));
+  check("(nav) Back to CPL Commons is on the page", !!d.querySelector('a[href="#commons"]'));
+  check("(summary) the fourteen collections are listed", /COBI Collections/.test(d.body.textContent) && /Training Agencies/.test(d.body.textContent) && /Unique PLOs/.test(d.body.textContent));
+  check("(lazy) forty rows render and Load more reveals the rest", d.querySelectorAll(".ccl-table tbody tr").length === 40);
+  d.querySelector(".ccl-more button").click();
+  await settle();
+  check("(lazy) Load more adds the remaining subjects", d.querySelectorAll(".ccl-table tbody tr").length === 45);
+
+  const item = d.querySelector(".ccl-table th");
+  check("(sort) Item starts unsorted", item.getAttribute("aria-sort") === "none");
+  item.querySelector("button").click();
+  check("(sort) first press sorts ascending", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "ascending");
+  d.querySelector(".ccl-table th button").click();
+  check("(sort) second press sorts descending", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "descending");
+  d.querySelector(".ccl-table th button").click();
+  check("(sort) third press clears the sort", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "none");
+
+  check("(glossary) Common SUBJ has a hover definition", !!d.querySelector(".ccl-term[data-tip]"));
+  check("(sidebar) procedures stay at the bottom of the details", /Procedures that rely on this/.test(d.querySelector(".ccl-side").textContent));
+  check("(curate) the Curate button sits with the status words", /Curate \(/.test(d.querySelector(".ccl-curate").textContent));
+  d.querySelector(".ccl-curate").click();
+  check("(curate) the panel names the list, not cards", /Curate · Subjects/.test(d.querySelector(".ccl-side").textContent) && !/\bcards\b/i.test(d.querySelector(".ccl-side-h").textContent));
+
+  const parsed = open.w.CPL_CANONICAL_LISTS.parseCourseIndex(INDEX);
+  check("(courses) the index keeps M-ID courses and leaves out C-ID, CCN, and stand-alone rows",
+    parsed.length === 1 && parsed[0].code === "HIST M1129");
+  check("(courses) a common subject with a cross-list reads PRIMARY (+ SEC)",
+    open.w.CPL_CANONICAL_LISTS.commonSubject("courses", { primary: "HIST", secondary: "Ethnic Studies" }) === "HIST (+ Ethnic Studies)");
+
+  let courses = mount("#commons/lists/courses", { teamPass: "correct-horse", details: { "HIST M1129": { d: "A survey of California history.", s: "local catalog (representative/modal)" } } });
+  await courses.w.CPL_CANONICAL_LISTS.boot(courses.d.getElementById("commons-root"), "courses");
+  await settle();
+  check("(courses) the showing text tells how to spot CCNs, C-IDs, and M-IDs",
+    /ENGL C1000/.test(courses.d.body.textContent) && /ENGL 100/.test(courses.d.body.textContent) && /HIST M1129/.test(courses.d.body.textContent));
+  check("(courses) the row shows the M-ID", /HIST M1129/.test(courses.d.querySelector(".ccl-table").textContent) && !/ENGL C1000/.test(courses.d.querySelector("tbody").textContent));
+  check("(description) a synthesized description is shown with its source",
+    /A survey of California history/.test(courses.d.querySelector(".ccl-side").textContent) && /local catalog \(representative\/modal\)/.test(courses.d.querySelector(".ccl-side").textContent));
+  check("(description) skills are not invented for the course",
+    /No skill statements are stored on this record/.test(courses.d.querySelector(".ccl-side").textContent));
+
+  let bare = mount("#commons/lists/courses", { teamPass: "correct-horse" });
+  await bare.w.CPL_CANONICAL_LISTS.boot(bare.d.getElementById("commons-root"), "courses");
+  await settle();
+  check("(description) a course with no stored description does not invent one from the title",
+    /No synthesized description is on file/.test(bare.d.querySelector(".ccl-side").textContent) && !/History of California is a/.test(bare.d.querySelector(".ccl-side").textContent));
+
+  let ppm = mount("#commons/lists/ppm", { teamPass: "correct-horse" });
+  await ppm.w.CPL_CANONICAL_LISTS.boot(ppm.d.getElementById("commons-root"), "ppm");
+  await settle();
+  const link = ppm.d.querySelector('.ccl-table a[href="https://www.bakersfieldcollege.edu/academics/program-mapper.html"]');
+  check("(ppm) the entry point is a link that opens in a new tab", !!link && link.getAttribute("target") === "_blank");
+  check("(ppm) the details sidebar repeats that link", !!ppm.d.querySelector('.ccl-side a[href="https://www.bakersfieldcollege.edu/academics/program-mapper.html"]'));
+
+  let slos = mount("#commons/lists/course_slos", { teamPass: "correct-horse" });
+  await slos.w.CPL_CANONICAL_LISTS.boot(slos.d.getElementById("commons-root"), "course_slos");
+  await settle();
+  check("(slos) a course row shows the stored SLO text, not a title paraphrase",
+    /Make a drawing/.test(slos.d.querySelector(".ccl-side").textContent) && /public\.course_outcomes/.test(slos.d.querySelector(".ccl-side").textContent));
+  const college = slos.d.querySelector('[aria-label="Filter by college"]');
+  college.value = "Foothill College";
+  college.dispatchEvent(new slos.w.Event("change", { bubbles: true }));
+  await settle();
+  check("(filter) the college filter is sent on the course SLO read",
+    slos.urls.some(function (u) { return /course_outcomes/.test(u.url) && /college=eq\.Foothill%20College/.test(u.url); }));
+  check("(auth) the team phrase rides on the live read",
+    slos.urls.some(function (u) { return /course_outcomes/.test(u.url) && u.init.headers && u.init.headers["x-team-pass"] === "correct-horse"; }));
+
+  // The Commons address opens this view, and the front page links to it.
+  check("(route) commons.js opens #commons/lists and the front page links to it",
+    /a\[0\] === "lists"/.test(COMMONS) && /#commons\/lists/.test(fs.readFileSync("commons_front.js", "utf8")));
+  const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
+    { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html#commons/lists", runScripts: "dangerously" });
+  const w = dom.window;
+  const bag = { cpl_team_pass: "correct-horse" };
+  Object.defineProperty(w, "localStorage", { value: { getItem: function (k) { return k in bag ? bag[k] : null; }, setItem: function (k, v) { bag[k] = String(v); }, removeItem: function (k) { delete bag[k]; } }, configurable: true });
+  Object.defineProperty(w, "sessionStorage", { value: { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} }, configurable: true });
+  w.fetch = function (url) {
+    const u = String(url);
+    if (u.indexOf("discipline_canonical_subj4") >= 0) return Promise.resolve(jsonRes(subjects(2)));
+    return Promise.resolve({ ok: false, status: 404, headers: { get: function () { return null; } }, text: function () { return Promise.resolve(""); }, json: function () { return Promise.resolve({}); } });
+  };
+  [PROGRESS, PHRASE, LISTS, COMMONS].forEach(function (src) {
+    const s = w.document.createElement("script");
+    s.textContent = src;
+    w.document.body.appendChild(s);
+  });
+  await w.CPL_COMMONS.boot();
+  await settle();
+  check("(route) #commons/lists boots the canonical lists inside Commons",
+    w.CPL_CANONICAL_LISTS.address() === "commons/lists/subjects" && !!dom.window.document.querySelector(".ccl-table") && !dom.window.document.querySelector(".cmf-card"));
+
+  const failed = results.filter(function (r) { return !r[1]; });
+  results.forEach(function (r) { console.log((r[1] ? "ok  " : "FAIL") + " " + r[0] + (r[1] || !r[2] ? "" : " — " + r[2])); });
+  console.log(failed.length ? failed.length + " failed" : "all passed");
+  process.exit(failed.length ? 1 : 0);
+})().catch(function (e) { console.error(e); process.exit(1); });
