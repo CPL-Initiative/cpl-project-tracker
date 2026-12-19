@@ -40,6 +40,8 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 ## Status
 
+**PLANNED (S844, #5140, COBIx No blockers): the legacy Commons views retire into `#commons/lists`.** The plan, its dependency audit and the PR order: [`docs/reference/commons_views_retirement_plan.md`](../commons_views_retirement_plan.md). **NEXT:** Sam locks the sequence, then P0.1.
+
 **LIVE (#5102, merged, S840): the Canonical Lists view** at `#commons/lists` (`commons_canonical_lists.js`). Fourteen tabs, one per canonical list: Subjects, Courses, Common CRs, Exhibits, Credentials, Programs, Unique SLOs, Course SLOs, Unique PLOs, Program PLOs, Skills, PPM, Agency Issuers and Training Agencies. Each tab names its source (a committed file or a live table) and counts only the rows that source returned. **NEXT (Sam's ask, S841 handoff):** work through the lists with him, one at a time, starting with the list he picks (asked S842).
 
 **LIVE (S826, S827; Sam, 2026-12-16, `sam_rulings.md` row "maybe no bold on headers"): the approved table header across the Commons.** Centered, the light blue band, dark blue words at normal weight, gray lines, one small arrow on the sorted column, and three presses a column (first direction, the other, then the order the table opened in). Landed: the List engine #4982, its panel grips #4984, Gather #4981, Subjects #4989 (new `--cmn-head-bg` in `commons.js`'s three palettes and `commons_look.js`'s copy), Commons Data's college list #4990. **NEXT:** the funding table (`cpl_funding.js`, high risk, waits on COBIx's verdict); the Library's quiet List keeps its own header (Sam's mock of 2026-12-11).
