@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-19_s841n_programs_list_read_indexes.sql",
+ "name": "s841n_programs_list_read_indexes",
+ "version": "20261219123554",
+ "sha256": "c1cffdc4f095b76f8dd5620cb9fa403ae921cc3d7b05eaa142c3c0e851d1711e",
+ "run": "50487975676",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
