@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 630 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 631 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 122 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 791 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1728** | |
+| Session handoffs | 792 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1730** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-19 (S843 SkyKittiwake, Sam's session, full checkpoint at WARN): #5132 merged (misfiled-subject dry run), #5134 open and cleared by COBIx (123 moves after a member check; 19 mixed and 2 wrong-target held), #5135 (handoff); memory Phase 1 approved with verification as a qualifier; the public hero and full-story popup approved from a mock; next SkyAuklet.
 - 2026-12-19 (S839 SkyShearwater, Sam's session, full checkpoint): #5083 (ride through one compact, hand off before the second), #5082 and #5087 (`fixes-main`: the hero test counts stories; a floor), #5085 and #5088 (Stories Organization and Audience, eight audiences seeded), #5092 (a crop per view), #4893, #5091 and #5093 (the Batch-1 content re-mint applied: 23 ids re-keyed, 80 cross-lists, 109 guarded rows), #5095 (`fixes-main`: subject recommendations after the re-mint), #5096 (a 60-minute ceiling on the JS jobs), #5097 (the Common CR Reference reads the decisions live under Sam's final rules).
 - 2026-12-18 (S838 SkyPetrel, Sam's session, full checkpoint at WARN): #5076 and #5077 (the KIN, ART and CHICANO statewide subject filings applied, run 50304266348, 3 rows live), #5078 (Refresh now falls back to the Library dispatch token; Sam's press returned 200), #5071 applied (the program-records `loaded_at` index); open: #5045 (Stories photo editor with the focal-point lens and the Refresh progress popup, draft), the over_merged removal (Sam's ruling); next SkyShearwater.
 - 2026-12-17 (S835 SkyMerlin, Sam's session, full checkpoint): #5030 (the public funding page's Dec 17 changes, approved for prod), #5038 (ten stories' logos on), #5040 (`fixes-main`: the subjects pointer check), #5041 (COCI Lookup refresh and the subject family); open: #5042 (funding lane line). Lane compacted: `implementation-funding`; `docs/session_836_handoff.md`.
