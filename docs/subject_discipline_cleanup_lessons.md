@@ -132,3 +132,21 @@ Sam, 2026-11-22: subjects before re-mints. The draft readiness gate and the orde
 A readiness count per M-ID for the AED scope (221 members, 74 local codes), then statewide defaults for the codes
 that read the same everywhere.
 
+
+## 2026-12-19 (S843): a group verdict needs a member check
+
+### (a) Learned
+- The S842 sweep judged each flagged M-ID by its own title and description. Reading every member course of the 144 strong moves found 19 groups mixing subjects (ARTS M1011 holds art history, dance, music, photography and theater; CHEM M1088 holds Essential Math Skills beside physics) and 2 with the wrong target. A whole-group move would have misfiled their courses again.
+- 82 of the 172 strong flags have no row in `kb/coci_minted_memberships.json`: they are Sep 3 machine clusters whose members live in `unified_courses_members.js`, keyed by M-ID. Read that file for members.
+- Holding groups changes the allocation: 4 planned moves had landed on held groups' old ids. Put the check inside the dry run so the plan is recomputed.
+- A re-key leaves generated files on old ids that CI catches one job at a time (side by side, the CPL course map, mid readiness, the subject family). Rebuild the generated set before the first push; a token-for-token re-key of `credential_reference_data.js` keeps the runner-only student fields a local rebuild would drop.
+- COBIx's trace: most misfiles were set May 20-22 by college-less joins (a local code or a TOP read without the college), stamped into the M-ID prefix May 23.
+
+### (b) State
+#5134 cleared by COBIx; the Supabase re-key and the migration run after its merge.
+
+### (c) Roadmap
+The two minting holes (pile mint, content-remint split), then the split list for Sam.
+
+### (d) Next step
+The post-merge Supabase steps in `lanes/common-subjects-reference.md`.

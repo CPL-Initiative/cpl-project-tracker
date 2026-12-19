@@ -1,29 +1,48 @@
-# Session 844 handoff (from SkyKittiwake, S843) — EMERGENCY checkpoint
+---
+title: "Session 844 handoff (from SkyKittiwake, S843)"
+date: 2026-12-19
+tags: [handoff, session-844]
+---
+# Session 844 handoff: you are SkyAuklet
 
-Next moniker: **SkyAuklet**. Written at the context emergency line (c1). Not refreshed: INDEX rebuild, To-Do feed, pipeline tab, kb/README, root README, lessons doc, kb-notes, vault note, lane files, cpl_memory rows, decision sheet. Do them first.
+You are Session 844, **SkyAuklet**. SkyKittiwake (S843) wrote this at a full Rule 9 checkpoint at the WARN line (c1, about 95,000 tokens left).
 
-## In flight
-- **PR #5134** (misfiled-subject re-mint apply, branch `claude/s843-misfile-remint-apply`): 123 moves after a check of every member course; 19 mixed + 2 wrong-target (SLPA M1042/M1043) held. Subscribed — re-subscribe. When `test` is green post "Ready for COBIx review on <head SHA>". After merge, before 06:17 UTC: dispatch `supabase-rekey.yml` with `alias_map_path=kb/misfile_remint_out/2026-12-19/apply/alias_map.json`; confirm `supabase-migrate.yml` ran `2026-12-19_s843_misfile_remint_discipline`; one live SELECT (no kb_curation rows on old ids; AUTB M1296 discipline = Auto Body Technology) recorded on the receipt.
-- **Follow-ups after #5134:** pile-mint guard (`kb/_pile_mint_dryrun.py` routes i–iii need title/TOP check; flags <85 still vote; `subject_discipline_map.json` DA/APPR/WLD/ES/AMT/BOT/CAT/WS/FT collisions) and `kb/_content_remint_apply.py` `course_discipline` (lines ~17, 245–250) filing by local code alone. Source: COBIx's mismint trace (root causes: 07c04801a, 0bfc6945b/ceb905253, b0e5d0dfb/e5e20cbf4, 449c655e00).
-- **SLPA M1042/M1043:** COBIx says dental-assisting clinicals; S843 read speech-language (TOP 1220). Held; settle from the Cerritos catalog.
+Spend: not available; 2026-12-19T16:00Z to 2026-12-19T19:00Z.
 
-## Sam's decisions this session
-- "Build with the check" — re-mint applies only groups whose member courses agree.
-- **"Start Phase 1"** of the memory simplification (no new store; don't reorganize old vault folders; kb/ is not memory). Phase 1, not started in code: (a) generator `kb/_export_cpl_memory_md.py` writing `docs/memory/cpl_memory.md` from live verified rows grouped by workstream tag with a TOC, proposed as a count + Memory tab link, run on main by a workflow with the DB secret (high-risk); (b) one front door: "Start here" block in `docs/INDEX.md`, `CPLBrain/index.md` links to it and drops "MAP Initiative" wording, §11 stays pointers; (c) backlog triage dry run with counts + receipt (4,605 rows: 2,987 proposed, 1,491 verified). Phases 2–3 wait for Sam's go.
-- Security: Sam's `/workspace/kb-repo` remote may hold a GitHub token; not on this machine. Advised revoke, reset remote, `gh` sign-in.
+## Standing block
+1. Restart the COBIx watcher: `bash scripts/cobix_watch.sh [state dir]` in the background; act on each new `<!-- cobix -->` comment.
+1a. Clone with `git clone --filter=blob:none` (or `--depth=1`), never a full clone.
+2. Merge rules (Sam, 2026-12-03): the COBIx merge workflow merges; a high-risk PR needs green `test` and the newest `cobi-cto` "No blockers on <head>"; never push to a cleared PR except a rebuild of generated files; no PR commits `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
+2a. Work order (2026-11-20): collection first; fixes ranked by the M-ID cards they unblock (`r-collection-first-sam-2026-11-20`, `r-collect-for-mids-work-order-sam-2026-11-20`).
+3. Merge order: #5134 (re-mint apply), then #5135 (this handoff; low-risk).
 
-## Sam's steer on memory status (S843, after the checkpoint)
-Sam worried that "verified" depends on his review, which he has not done in a while, so triage could downgrade legitimate unverified rows. He likened it to the Commons, where the human-curated qualifier created unintended blockers and was decoupled. Plan change for Phase 1: no auto-stale by age; triage is count-only; the mirror shows proposed rows labeled; a session may verify a row it checks against code or data, naming itself in `verified_by`; "a person checked it" becomes a qualifier (who verified), never a gate on use. Person-verified rows stay protected (Rule 8).
+## First, before 06:17 UTC tonight: #5134's database steps
+[#5134](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5134) applies 123 misfiled-subject moves (19 mixed and 2 wrong-target held). COBIx cleared a201eef1 and 4491dc9e; ef190da6 only rebuilds `prototype/ccr_cpl.json`. Re-subscribe. If a lint names another stale generated file, rebuild only that file and say so on the PR. After the merge: dispatch `supabase-rekey.yml` with `alias_map_path=kb/misfile_remint_out/2026-12-19/apply/alias_map.json`; confirm `supabase-migrate.yml` ran `2026-12-19_s843_misfile_remint_discipline`; run one live SELECT (no `kb_curation` rows on the 123 old ids; AUTB M1296 `discipline` reads Auto Body Technology) and record it on the receipt. Then refresh the Pipeline tab's re-mint card (step 7, deferred here because #5134 had not merged).
 
-## Sam & COBIx addendum on the memory plan (S843)
-1. Scope the sweep to the ~10-15 active workstreams (Courses, Common CRs, Subjects, Programs, Exhibits, Credentials, Funding, Library/Stories, Connect, ...): fold overlapping lane files (45), `docs/lessons/` (90) and duplicate proposed `cpl_memory` rows into canonical Master Notes and rows that later sessions append to. Handoffs, `07-session-notes/`, braindumps and old sheets stay archived in place.
-2. Phase 3 parity first. **Measured S843:** `sam_rulings.md` has 372 dated ruling rows; only 73 name a `cpl_memory` slug (71 distinct, 67 found live, 4 missing); **299 rulings have no memory row**. So the table is not at parity, and generating the page from it today would drop 299 rulings. Back-fill first (one row per ruling, Sam's words verbatim, source = the row's "Where"), then generate. Live table holds 1,806 decision rows (1,179 naming Sam), 297 `r-` rows. Zero-risk wins go first: stop double-writing `07-session-notes/`, Index-over-Detail logs, trim CLAUDE.md (now about 60 KB) to push rules plus one pointer.
-3. The shared canonical surface for Sky and COBIx is what lives on origin/main: the generated `docs/memory/cpl_memory.md`, `docs/INDEX.md`, and the lane Master Notes. No divergent copies.
+## Sam's decisions this session (S843)
+- "Build with the check": a re-mint moves a group only when its member courses agree.
+- **"Start Phase 1"** of the memory simplification, then the addendum with COBIx: no new store; no reorganizing old vault folders; `kb/` is not memory; scope the sweep to the 10-15 active workstreams; Phase 3 parity first; the zero-risk wins first (stop double-writing `07-session-notes/`, Index-over-Detail logs, trim CLAUDE.md to push rules plus one pointer); the shared surface for Sky and COBIx is what is on origin/main (`docs/memory/cpl_memory.md`, `docs/INDEX.md`, lane Master Notes).
+- **Verification is a qualifier, never a gate** (Sam, likening it to the Commons' decoupled human-curated mark): no auto-stale by age; triage counts only; the mirror shows proposed rows labeled; a session may verify a row it checks against code or data, naming itself in `verified_by`; person-verified rows stay protected.
+- **The public hero and the full-story popup** ("let's roll with that"). Mock: https://claude.ai/artifact/FM8PXBoPgefCU2GjaatQjM; source `CPLBrain/decision-sheets/mocks/20261219_funding_hero_story_popup_mock.html`. Build in `library/story_hero.js` (every public hero) and `funding-model/story_hero.js`:
+  1. Same pieces in the same places, shorter: about 360 px at 1900 px wide (today about 840).
+  2. The six count cards in two rows of three, capped near 640 px; `tests/funding_hero_cards.test.js` pins today's layout.
+  3. The four-square condition icon (`quadKey`) on every card but Noncredit course attestation.
+  4. The story (name, path, headline, logo) right-aligned at the hero's foot with a 24 px pad, each line 36 px short of the photo curve (a right float shaped to the curve); it never rises into the cards; a phone stacks as today.
+  5. The mark as drawn today (`sam_signature.png` gold mask, white glow).
+  6. The story name opens a popup with the whole story: photo left; name, path, units large, headline, the `story` text (plus `quote`), logo, "More CPL stories"; Close, Escape or outside click.
 
-## Sam's go on the public hero and the full-story popup (S843, 2026-12-19, ~10:45 AM PT)
-Mock: https://claude.ai/artifact/FM8PXBoPgefCU2GjaatQjM (source: `CPLBrain/decision-sheets/mocks/20261219_funding_hero_story_popup_mock.html`, on the vault branch). Sam: "mock looks great!", then "yes, looks great! tighten the width of the metrics a bit so they dont crowd the story". Build:
-1. **Shorter hero, everywhere the shared story hero appears** (`library/story_hero.js`, plus `funding-model/story_hero.js` for the funding page's grid). Keep every piece and its place (title, update line, the six count cards, the mini story with name, path, headline and logo, the photo curve, the My CPL Story mark, Play photos). Only tighten: smaller top padding, the title a little smaller, card padding and gaps tighter, the photo curve taking the new height. Target about 360 px tall at 1900 px wide (today about 840).
-2. **Count cards in two rows of three** (All conditions met leads row one, keeps its highlight), capped near 640 px wide so they do not crowd the story. Today: one wide card, then two by two, then one; `tests/funding_hero_cards.test.js` pins the current layout and needs the new one.
-3. **The story name opens the full story** (funding page): a popup with the photo on the left, then name, path, the units as a large figure, the headline, the full story text (`story` field, plus `quote` when there is one), the college logo and a "More CPL stories" link to `library/my-cpl-story/`. Close, Escape or a click outside closes it; on a phone it stacks with the photo on top. Today the name opens a larger copy of the mini story.
-4. **The story hugs the photo curve** (Sam: "have the text and logo under nadine hug the pic curve", then "hugging too close... keep the spacing away from pic consistent for all text including the name", then "bring the name and everything down to the bottom of the white frame with a nice pad"): the name, path, headline and logo are right-aligned and sit at the hero's lower edge with a 24 px pad; every line ends 36 px short of the curve, a right float shaped to the curve (`shape-outside` polygon computed from the photo box). The story never rises into the cards; the hero grows instead. On a phone it stacks as today.
-5. **The mark is the page's own** (`library/my-cpl-story/assets/sam_signature.png` as a gold mask with the white glow), as drawn today; Sam asked to see it as it will appear.
+## Measured this session
+- Rulings parity: `sam_rulings.md` has 372 dated rows; 73 name a `cpl_memory` slug (4 missing live); 299 have no row. Back-fill before generating the page.
+- `cpl_memory`: 4,605 rows (2,987 proposed, 1,491 verified); `docs/memory/cpl_memory.md` last written 2026-07-24 by hand, no generator.
+
+## Next, in order
+1. #5134's database steps (above).
+2. The public hero and popup (above).
+3. Memory Phase 1 zero-risk wins, then the generator for `docs/memory/cpl_memory.md` and the "Start here" block in `docs/INDEX.md`.
+4. The two minting holes and the split list: `lanes/common-subjects-reference.md`, *The misfiled-subject re-mint*.
+5. `program-requirements-harvest` waits: not worked this session; its NEXT stands in its lane.
+
+## Not refreshed at this checkpoint
+The Pipeline tab (#5134 unmerged); `kb/README.md` and `README.md` (no structure or surface change); `kb/status/program-requirements.json` (this run did not touch the harvest).
+
+Sam's security note: a GitHub token may sit in a remote URL on his machine (`/workspace/kb-repo`); revoke it on GitHub, reset the remote, sign in with `gh`.
