@@ -109,6 +109,10 @@ Measured 2026-11-23 at #3726: 251 of 251 carry a code (164 Confident, 84 Likely,
 
 **The Commons row (`kb/_build_commons_status.py` `row_subjects`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
+**S840 (2026-12-19):** the statewide subject codes build in their own step ahead of the Subjects recommendations (#5100,
+60 steps), and `kb/_skyview_place_new_ids.py` places new M-IDs into SkyView in place (#5103: 41 added, among them DENT
+M1143 and CNST M1188/M1189; the islands did not move). The KIN, ART and CHICANO filings read settled.
+
 ## Sam's eight steps against the record (S425's check, 2026-10-19)
 
 Moved verbatim to [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from

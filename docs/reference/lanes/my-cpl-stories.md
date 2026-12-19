@@ -41,6 +41,10 @@ The build record (the table #4676, the seed #4677 and #4691, the tab #4679, mana
 
 **My CPL Stories manager mock (S800, 2026-12-12; https://claude.ai/artifact/KpVy7wMJdSxKuZJCKNN1J1, record `my-cpl-stories-manager-mock`, draft, seen by the team; source `CPLBrain/04-projects/cpl-initiative/my-cpl-stories/`).** Full and short story, a 1 to 5 feature rating, photo framing, the signature chip, names, permission and release fields, and a second board for the public permission page. **DECIDED (Sam, 2026-12-12, in session):** Sam owns it and Kristen uses it most (*"you can list me as owner"*); names follow the MAP website spelling first, then the deck; the feature rating is a number 1 to 5, team only (*"the stars should never be shown to the public"*); the public permission page is held over student PII and stays in the team library (*"that's a line i have to think about crossing"*). The S799 handoff's Sam "hold ruling" was wrong (Sam: *"i don't recall ruling on that"*).
 
+**DECIDED (S840, 2026-12-19, Sam's to revise; `d-stories-sync-skips-organization-audiences-s840`):** the stories sync
+(`scripts/stories_sync.py`) does not carry `organization` or `audiences` to the public JSON. No public view reads them
+yet; add both to the sync when a view filters by audience.
+
 ## Next
 
 - **LIVE (S804, #4721, #4728; first real run S808): the sync from `cpl_stories` to the public pages.**

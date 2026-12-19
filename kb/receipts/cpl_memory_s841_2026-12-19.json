@@ -1,0 +1,13 @@
+{
+ "what": "Three cpl_memory rows owed by S840's emergency checkpoint, filed by S841 (SkyCormorant), INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-19T03:21Z",
+ "by": "S841 (SkyCormorant)",
+ "rows": [
+  {"slug": "d-stories-sync-skips-organization-audiences-s840", "id": "63820826-2219-4431-b37b-bd05dc0cbd85", "kind": "decision"},
+  {"slug": "f-cr-decided-groups-mid-outside-subjects-s840", "id": "6d4065e0-dbf6-48bb-ac8e-5fa2c92a7e12", "kind": "fact"},
+  {"slug": "m-skyview-places-new-ids-in-place-s840", "id": "dbfe83d0-cde9-4b55-b9c8-b2979e1f54a1", "kind": "milestone"}
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the three slugs and ids above (2026-12-19T03:21Z)",
+ "rollback": "delete from cpl_memory where id in ('63820826-2219-4431-b37b-bd05dc0cbd85','6d4065e0-dbf6-48bb-ac8e-5fa2c92a7e12','dbfe83d0-cde9-4b55-b9c8-b2979e1f54a1');"
+}
