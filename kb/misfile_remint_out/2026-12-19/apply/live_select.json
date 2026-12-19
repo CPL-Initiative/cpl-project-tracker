@@ -1,0 +1,15 @@
+{
+  "receipt": "s843 misfile re-mint, live SELECT after apply (Collection rules: done means live)",
+  "pr": "CPL-Initiative/cpl-project-tracker#5134",
+  "merged_as": "fe4a26ce",
+  "runs": {"supabase-migrate": 50532392925, "supabase-rekey": 50532435940},
+  "checked_at": "2026-12-19T20:00:00Z",
+  "checked_by": "Sky 844 via Supabase MCP execute_sql",
+  "queries": {
+    "rows_on_110_old_ids": "select count(*) from kb_curation where course_id in (<the 110 pure old ids in alias_map.json, chained keys excluded>)",
+    "autb_m1296_discipline": "select string_agg(course_id||'='||value,'; ') from kb_curation where field='discipline' and course_id='AUTB M1296'",
+    "s113_rows": "select count(*) from kb_curation where reviewer_email='mismint-s113@bot' and field='discipline' and course_id in ('AUTO M1296','AUTB M1296')"
+  },
+  "result": {"rows_on_110_old_ids": 0, "autb_m1296_discipline": "AUTB M1296=Auto Body Technology", "s113_rows": 1},
+  "verdict": "pass"
+}
