@@ -12562,7 +12562,7 @@
   },
   {
    "blurb": "Workstream scratchpads. A dated section is appended at every checkpoint.",
-   "count": 97,
+   "count": 98,
    "docs": [
     {
      "created": "2026-08-14",
@@ -14691,6 +14691,28 @@
       "writer"
      ],
      "title": "The communications register and the writer module \u2014 lessons",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [
+      "kb/_content_remint.py and kb/_content_remint_apply.py",
+      "kb/content_remint_out/2026-12-18/apply/",
+      "kb/migrations/2026-12-18_s839_content_remint_b1.sql",
+      "kb/receipts/migration_s839_content_remint_b1_50391427200.json"
+     ],
+     "path": "docs/content_remint_lessons.md",
+     "status": null,
+     "tags": [
+      "re-mint",
+      "content-remint",
+      "m-id",
+      "cross-list",
+      "alias-chain",
+      "lessons"
+     ],
+     "title": "The content re-mint \u2014 lessons and state",
      "type": null,
      "updated": ""
     },
@@ -17268,7 +17290,7 @@
      ],
      "title": "Common CR Reference \u2014 lane state",
      "type": null,
-     "updated": "2026-12-18"
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-10-19",
@@ -17285,7 +17307,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-18"
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-08-28",
@@ -17562,7 +17584,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-18"
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-08-28",
@@ -18332,8 +18354,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 788,
+   "count": 789,
    "docs": [
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "n": 840,
+     "path": "docs/session_840_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-840"
+     ],
+     "title": "Session 840 handoff (from SkyShearwater, S839, Dec 18, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-18",
      "governs": [],
@@ -31072,5 +31108,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1724
+ "total": 1726
 }

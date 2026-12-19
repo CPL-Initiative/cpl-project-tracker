@@ -339,3 +339,174 @@ page passed light, dark, 390px (the a11y target still measures only the empty pi
 
 - 2026-12-16 (S819 SkyYellowlegs, Sam's session, second full checkpoint at WARN, written beside S820's #4928): #4899 (441 staged program records live), #4919 (Sierra lab codes), #4920 (course-card rescore), #4922 (KINE M1152 Keep backfill applied), #4926 (the Library hero on a wide window), #4923 (Disciplines to confirm, credit by scope) merged; #4924, #4925, #4927, #4893 open; lanes program-requirements-harvest, commons, common-subjects-reference compacted under 20,000 bytes; handoff part `session_821n_2026-12-16.md`.
 - 2026-12-16 (S820 SkyAvocet, Sam's session, full checkpoint on the commit count): #4890 and #4897 (`fixes-main`: five titles the pair re-point emptied retired, two tests read a MAP read that moves), #4898 (a cert-based twin keeps its listing's issuing agency; three listings set back), #4900 (receipt: nine saved common subjects carried to the twins, 18 `kb_curation` rows); the Taft 234 against 236 answered; `session_821_handoff`. Second full checkpoint at WARN (05:27Z): #4889, #4892, #4894, #4900, #4902 merged and live-checked; #4904 (`fixes-main`: the Duplicate in COCI count in the Programs card and five checks).
+
+## Moved from lanes/my-cpl-stories.md (S839 full checkpoint)
+
+**S815 SkyRedshank (2026-12-15, Sam driving).**
+- **The sync, both halves (#4851, #4852, #4853, all merged).** Finding: the hourly cron `'23 * * * *'` fired once in
+  about 21 hours, and a hand run previewed by default (`p-stories-sync-hourly-cron-rarely-fires-and-hand-run-previews-s815`).
+  #4851: the hint reads *at the next Stories sync*. #4852: a hand run writes by default; preview is a choice
+  (`d-stories-sync-hand-run-writes-by-default-s815`). #4853: after a save the manager calls the Edge Function
+  `stories-sync-now`, which dispatches `stories-sync.yml` on `main` with `mode=on` (team phrase or reviewer sign-in; it
+  reads and writes no table); the hourly cron stays as the backstop (`d-stories-manager-starts-the-sync-itself-s815`).
+  **DEPLOYED** on Sam's go (*"Deploy sync function"*): `cpl-chat-deploy` run 49591128665, ACTIVE version 1.
+  **NOT SEEN end to end:** Sam's next save in the manager is the test; read the `stories-sync.yml` run it starts.
+- **The logo box set 26 published stories to Draft (fixed, #4857).** Sam ticked *show the college logo* on every story
+  between 15:55Z and 16:15Z; the manager's rule (an edit to a published story returns it to Draft) did it, not a
+  workflow. All 37 read Published again. #4857: `show_logo` joins `META` in `cpl_stories.js`, so ticking it leaves a
+  published story Published (`p-logo-box-set-published-stories-to-draft-s815`). The 16:29Z sync (run 49589820243) put
+  26 logos and 14 logo files on `main`. **11 stories still have the box off:** julio, joey, darrell, josias, mauricio,
+  perry, johnr, jason, juan, harold, doron (Sam's to tick).
+- **RULED (Sam, 2026-12-15): every public COBI view with a hero uses the stories** (*"I want all public cobi views that
+  use a hero to use the stories instead of static pics...advise"*, then *"yes to all 3"*;
+  `r-story-heroes-on-all-public-views-sam-2026-12-15`). **LIVE (#4855, merged 17:02Z):** `library/story_hero.js`
+  (`window.CPL_STORY_HERO`: `frame`, `parse`, `caption`, `mount`) holds the one copy of the frame and the rotation; the
+  funding page, the Public Library index and the Adopt page mount it (`d-story-hero-is-one-shared-component-s815`).
+  After any edit to `library/adopt/index.html`, run `scripts/library_a11y_line.py adopt`: its accessibility line is
+  bound to the page's sha (`p-adopt-a11y-line-binds-to-page-sha-s815`).
+- **RULED (Sam, 2026-12-15): the college logo shows on the hero just below the mini story's headline.** His words:
+  *"i set all to show the college logos and assume they will show on the hero versions just below the mini story
+  (headline)"* (`r-hero-shows-college-logo-below-headline-sam-2026-12-15`). **IN REVIEW: #4859** (head
+  `14779150`, high-risk): all four heroes draw it (funding, Public Library, Adopt, Team Library), 26 of 37 stories
+  carry a logo, the manager's preview does not draw it, the phone funding band grows 180 to 216px. **CLEARED** (COBIx
+  No blockers on `14779150`, a11y pass, S816); it merged; seen live at S817 (below).
+
+**S817 SkyKilldeer (2026-12-15, Sam driving).**
+- **Santiago Jr.'s photo lay on its side in the funding page's hero (Sam's screenshot).** Cause: `scripts/stories_sync.py`'s
+  `to_jpeg` and `to_png` saved an upload without applying its EXIF orientation, and the saved file keeps no tags.
+  **MERGED: [CPL-Initiative/cpl-project-tracker#4873](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4873)**
+  (head `8db95c59`): `upright()` (Pillow `ImageOps.exif_transpose`) in both converters, four new checks in
+  `tests/stories_sync_test.py`, `library/my-cpl-story/photos/santiagojr.jpg` and `santiagosr.jpg` (one picture) turned
+  upright to 1200x1600, and the pair's framing moved up (`dy` 40% to 30%, `py` 35% to 27%) in `library.js` `HERO_FRAME`,
+  `library/story_hero.js` `FRAME` and `cpl_stories.js`. Valencia, Matthew H. and John R. stand upright. The framing was
+  checked by simulating the hero's CSS with Pillow, not in a browser (`stories-sync-exif-orientation`).
+- **The heroes with logos are live (#4859):** the Chaffey College logo sits below Valencia's headline on the
+  funding page (Light), the Public Library (Light and Dark) and the Adopt page (Light and Dark); no broken images.
+
+**S818 SkyLapwing (2026-12-15, Sam driving).**
+- **Refresh now (Sam's ask 1 of `library-three-asks-sam-2026-12-15`; #4877, merged):** a *Public pages* group on the
+  manager posts to the deployed `stories-sync-now` function, which dispatches `stories-sync.yml` on `main` (the
+  workflow commits and starts the deploy); no Edge Function or workflow change. A press inside two minutes of the last
+  one waits and retries once on its own timer. Guard `tests/cpl_stories_refresh_now.test.js`; a11y pass on
+  `cpl-stories` and `cpl-stories-dark`. Lessons: [`my_cpl_stories_lessons`](../../my_cpl_stories_lessons.md), *S818*.
+- **LIVE (S838, #5078):** every press since Dec 15 had answered 503 (the function held no dispatch token);
+  `stories-sync-now` now falls back to `LIBRARY_DISPATCH_TOKEN`, deployed on Sam's go (cpl-chat-deploy run
+  50319356294). Sam pressed it at 14:54Z: 200, and stories-sync run 50320352350 succeeded. By hand on GitHub: Actions,
+  Stories sync, Run workflow. **NEXT:** a look at Santiago's hero upright on the funding page (#4873 merged).
+
+**S835 SkyMerlin (2026-12-17): ten stories' logos switched on (#5038, merged).** Sam: *"the college logos aren't showing on the hero stories"*. Ten published rows had `show_logo` false with the college's logo on file, all saved in the same second Dec 16 (a batch load, not a person's choice); a guarded UPDATE set them true, receipt `kb/receipts/stories_show_logo/2026-12-17_s835.json` with before-values and the undo line. A story Sam wants without its logo is unticked in the manager.
+
+**S809 SkyCurlew (2026-12-14, Sam driving): one order for the stories (#4802, merged; migration applied, supabase-migrate run 49398282531, receipt `kb/receipts/migration_s809_cpl_stories_display_order_49398282531.json`).** Sam: *"on the story manager, add a place i can set the order the stories appear in the various views"*. `cpl_stories.display_order` and an **Order** view in the manager (Move to top, up, down; Save the order); `scripts/stories_sync.py` sorts the stories by it. **DECIDED (S809): one shared order for every view** (the slide show, the hero, the Fact Sheet), not one per view; reverse it if Sam asks for a per-view order. **NEXT:** a live SELECT of `display_order` on the receipt; then remove `stories_sync.py`'s HTTP 400 fallback (COBIx's non-blocking note on #4802), a small follow-up PR. **#4792 merged (S810).**
+
+- **The table (#4676, merged; `.apply` #4683, supabase-migrate run 49038800406):** `cpl_stories` and
+  `cpl_stories_history`; RLS `team_pass_ok()` or `is_allowed_reviewer()`; no delete. Checks: `display_name` is a
+  first name and a last initial (a suffix such as ", Jr." allowed), and no email anywhere in a row. Live read 23:15Z:
+  34 columns, 0 rows. Guard `tests/cpl_stories_schema_test.py`.
+- **The seed (#4677 merged; `.apply` #4691 merged, S802):** 37 stories, cohort `cpl-stories-s801@bot`; undo: delete
+  where the cohort matches. Live `select count(*)` read 37 at 00:39Z 2026-12-13.
+- **The tab (#4679, merged):** `cpl_stories.js`, in the side menu after Library, the held fields disabled.
+- **Manager v2 (#4693, merged 02:39Z 2026-12-13; migration `2026-12-13_s802_cpl_stories_photos_logo` applied, run
+  49057448817).** Sam's asks of
+  2026-12-13, verbatim: *"make the columns sortable / reformat to new style white to blue background and all other
+  things like the mock showed, make all fonts on the view the same sans serif style. the mock formatting was nice /
+  valencia and a few other photos are not showing / add an enhance photo button to deblur with a slider as to how much
+  / upload all the photos from the ppt the same as if I dropped them in as additional photos. for some that were
+  zoomed in for our website, i want to use the originals that weren't so zoomed in / Add a filter to select those from
+  a certain college. list all our colleges in the filter / Add a checkbox to add or not the smallish college logo to the
+  story below the text of the story"*; *"add a keyword search to go right to a record"*; *"use full width of the window
+  like all recent views"*; *"include the noncredit campuses noce and sdcce, so 118 colleges"*
+  (`r-story-manager-v2-asks-sam-2026-12-13`, `r-story-college-filter-118-sam-2026-12-13`). Built: sortable columns,
+  the mock's look in one sans-serif font, full width, a 118-college filter (NOCE and SDCCE included), Find a story,
+  a Sharpen slider (`frame.sharpen`), additional photos (`photos` jsonb), deck import from a .pptx read in the browser,
+  and a `show_logo` checkbox with a per-college logo upload at `stories/logos/<slug>`.
+- **The deck is Sam's to drop:** the 50 MB .pptx exceeds the Drive connector's 10 MB limit
+  (`fact-story-deck-over-drive-connector-limit-2026-12-13`); he drops it into *Add photos from the deck* himself.
+- **Five stories have no photo at all:** valencia, johnr, matthewh, santiagojr, santiagosr.
+- **College logos (S803; #4696, #4700):** Sam (2026-12-13): *"the college logos are on the map cpl landing pages"*.
+  `kb/stories/logo_sources.json` lists 12 colleges read from each landing page's `/api/ui-settings/<portal>`;
+  `scripts/story_logos_file.py` files add-only (`x-upsert: false`), a receipt per run (`<date>_<run id>.json`) and the
+  existence check through `/object/info`. `.github/workflows/story-logos.yml` is dispatch-only, on `main`, in the
+  `live-counts` environment (lints (3)'s service-key census requires it), so it has no branch dry run. Run 49069908515
+  filed 11 and skipped Chaffey (filed by hand in the tab at 04:12Z); receipt `kb/receipts/story_logos/2026-12-13.json`.
+  Live SELECT on `storage.objects` (bucket `cpl-library`, `stories/logos/%`) at 05:10Z: 12 objects.
+- **The preview shows the real views (#4699, S803).** Sam, 2026-12-13: *"the cpl story manager site works great! please
+  revise the view options to show the actual view of each ... I need to be able to preview how it will really work"* and
+  *"match on the manager page the same title font format as the team library, which reflects the current format scheme
+  I am using throughout cobi."* The tabs are Team Library hero, Story slide show, Fact Sheet, MAP website, Sources and
+  history; each real view is the page itself in a frame at its own width (Desktop 1440, Phone 390), scaled to the panel
+  and fed the record. The hero shares `library.js`'s `HERO_CSS` and `HERO_FRAME` (a test fails on drift;
+  `tests/library_team_library.test.js` reads `HERO_CSS`); the story view reads `previewStory()` with `?preview=1`
+  (`stories_template.html`); the Fact Sheet card runs the Fact Sheet's own renderer and stylesheet. Page and panel
+  titles take the Library's Georgia title.
+- **The mock** (https://claude.ai/artifact/KpVy7wMJdSxKuZJCKNN1J1) gained the *My CPL Story in MAP* flow board at
+  S801; the matthewh and johnr web cards were mislinks and are now unlinked (CPLBrain#989, merged).
+
+- **IN REVIEW (S822, #4940, COBIx No blockers on `58a6eeda`; Sam, 2026-12-16: photos *"come in zoomed with no room to
+  crop (or zoom out)"*, *"many of the college logos come in too small"*): photo fit and logos.** *Show the whole photo*
+  (`frame.fit`); `frame.v` 2 is set only when a person moves a framing control, and the sync carries a v2 frame to the
+  public heroes; Zoom runs 100 to 300 from the whole photo; logos are sized by a box, with `trim_logo` trimming
+  margins. Its quick `test` failed only on the card-format check that #4942 fixed on main, so it waits on the merge
+  workflow's freshen. Not in it: the Fact Sheet card, Zoom on the slide show, the manager's own logo. A bare Pillow
+  import failed the quick CI job (guarded, the skip printed; `p-ci-fast-job-has-no-pillow-s822`). **NEXT:** after it
+  merges, confirm on a real story after the next Stories sync and tell Sam.
+
+**S836 SkyKestrel / S837 SkyGannet (2026-12-18): the v8 UI spec, 13 items, on draft #5045.** Sam approved all 13. Draft
+until Sam tests the focal-point controls on real photos and says go (no public page before then). S837 fixed COBIx's
+blockers 1 and 2 (comment 7827454415): a surface reset to 0 under the Hero header's nudge now carries its 0
+(`pub_frame`, `pubFrame`), and the slide show and `library/my-cpl-story/` take fit from the merged frame.
+**DECIDED (S836, Sam's to revise):** framing is per surface (`frame.s.{story,fact,web}`), over the Hero header's
+values; the nudge is `sx/sy`, the left-edge safe zone sx 15. No data writes: Sam sets John's values in the editor.
+Live pages get the name popup, nudge and caption rule once merged; the full v8 header layout draws in the manager
+preview only. MAP website framing shows in the preview only (MAP's own page). The slide show's 2.7:1 frame comes from
+the preview iframe size alone.
+
+**S838 SkyPetrel (2026-12-18): Sam's five updates after testing the framing on John (A to E), on draft #5045.** Sam,
+in session: (A) *"Replace the focal-point sliders with a fixed-size draggable lens control"*: a thin ring with a glass
+tint, always repositionable, one focal point for all four surfaces; (B) the preview moves below Student and Story,
+right above Photo; (C) no explanatory text on any preview tab, only the preview and Open live view; (D) none under the
+Photo heading; (E) *"Remove the entire MAP website card block"* and Source, the previews drawing from the story's own
+fields, with `web` and `source` left in `cpl_stories` (no drops, no deletes). Built: `setFocus`/`moveLens` in
+`cpl_stories.js` (drag, press-to-place, arrow keys, 2 a press, 10 with Shift); `cardOf` for the two card previews;
+checks K1-K11 in `tests/cpl_stories_v8.test.js`. Still a draft until Sam tests these.
+**DECIDED (S838, Sam's to revise):** the lens writes `dx`, `dy` and the phone band `py` at the top level and clears
+`dx`/`dy` from every `frame.s.<surface>`; each surface keeps its own Zoom, Show the whole photo and nudge. The card
+previews read `display_name`, `path`, `college`, and `quote`, else `short_story`. The live Fact Sheet still reads the
+MAP website's own words through `tools/source_cpl_stories.mjs`; only the manager's previews changed.
+**DECIDED (A6; Sam, 2026-12-18: *"Use that plan"*, COBIx agreeing the same hour):** the lens replaces Left to
+right and both Top to bottom sliders; Zoom and Show the whole photo stay in sight; the two nudges, the left-edge safe
+zone and Clear the nudge sit behind a *More framing* fold (closed each visit; its word reads *More framing (nudged)*
+while a nudge is set), since a nudge moves a subject past the photo's edge, which a focal point cannot. The framing
+box below the lens shows the crop only: a drag there no longer sets a position per surface.
+**Fixed (COBIx, 2026-12-18):** the Cards gallery's `.cst-cards`/`.cst-card` grid rule overrode the header's summary
+cards and stacked them; the gallery is `.cst-gallery`/`.cst-gcard` now (check C1).
+**NEXT, after #5045 merges, as its own PR (COBIx, 2026-12-18):** Points F and G, an Organization selector and an
+extensible Audience multi-select with per-audience views.
+**LIVE (S838, 2026-12-18): Refresh now works.** Every press from Dec 15 to 18 had answered 503: the function held no
+working GitHub key. #5078 (merged on COBIx's No blockers) falls back to `LIBRARY_DISPATCH_TOKEN`; deployed on Sam's go
+(`cpl-chat-deploy` run 50319356294, function version 2). Sam pressed it at 14:54Z: the function answered 200 and
+started `stories-sync.yml` run 50320352350 (`workflow_dispatch`). The save-triggered sync uses the same function.
+
+**DECIDED (S838, 2026-12-18): Refresh now shows a progress popup (on #5045).** Sam: *"would be better to have a progress bar like the team library uses when drafting a document"* and *"popup progress bar that disappears when the process has completed successfully"*. A fixed popup (`cst-refresh-pop`) follows the Stories sync, then the site deploy, from GitHub's public API (no key, a read every 20 s; the deploy's bar and its 90 s wait start when the page sees the sync done, COBIx on #5045), and closes itself when the deploy succeeds, or 90 s after a sync with nothing to deploy. A failed run keeps it up with the run's link. If GitHub can't be read, it runs on time and closes at 5 min; it gives up at 15 min. `tests/cpl_stories_refresh_now.test.js` check 8.
+
+## Moved from lanes/common-subjects-reference.md (S839 checkpoint)
+
+**APPLIED (#5072, #5076, #5077; S836n and S838, Dec 18): the three statewide subject filings Sam ruled.** Local subject KIN under common subject KINE Kinesiology and local subject ART under common subject ARTS Art (Sam, 2026-12-16, 7:19 AM PT, relayed by COBIx on #4923), and local subject CHICANO under common subject ETHN Ethnic Studies (Sam, 2026-12-15, 4:46 PM PT, [`sam_rulings`](../sam_rulings.md)). #5072 wrote the migration (three INSERTs `_SUBJ_DISC::<CODE>`, `subject_discipline_confirm`, `ON CONFLICT DO NOTHING`, cohort `subjects-s836n@bot`, a rollback and a receipt); #5076 moved `kb/migrations/.apply` to it; supabase-migrate run 50304266348 applied it; #5077 recorded the apply on the receipt with the live read (3 rows under the cohort). Undo: the receipt's rollback (delete by the cohort). The held cards under the three codes (29, 63 and 2 of the 94 on #4893's plan, `kb/_disciplines_to_confirm.py`) leave the hold once `main` rebuilds `kb/status/subject_decisions.json`. **NEXT:** read the rebuilt subject decisions and the Priority List once `main` has run, and confirm `kb/reference/subject_filings_owed.json`'s three rows read settled. State: [`commons`](commons.md).
+
+**LIVE (#3726, S717; merged 2026-11-23): a Common SUBJ for every MQ discipline.** The reference was seeded from the
+M-IDs' disciplines, so 95 of the handbook's disciplines had no code and the statewide calls could pick only an
+existing one (`f-csr-seeded-from-mids-left-95-mq-disciplines-uncoded-s717`;
+[`methodology-a-reference-seeded-from-its-consumers-cannot-see-what-they-never-reached`](../../kb-notes/methodology-a-reference-seeded-from-its-consumers-cannot-see-what-they-never-reached.md)).
+`kb/_csr_propose_codes.py` proposes one for each and `kb/_csr_assign_codes.py --apply` wrote all 95 into
+`kb/discipline_canonical_subj4.json` (source `assigned`, reviewer `csr-s717@bot`, confidence, level, basis; receipt
+`kb/receipts/csr_assigned_codes_s717.json`, undone by `git revert`): 2 from C-ID (ACCT, HOSP), 18 from codes colleges
+use (LING at 24 colleges, AERO, FINA from FINANCE, ADST from C-ID's ADS), 75 minted and read for connotation (CRMT,
+DSCS, MDVT, SANI, RSPC). FLTA (Foreign Languages: Filipino) and ESTI (Esthetics' M-IDs) were taken: Flight Attendant
+Training is FLTR (Sam's pick, formerly FATR), Estimating ESTG (**DECIDED** `d-estimating-keeps-estg-s718`: ESTI is
+the local Esthetics code at 4 cosmetology and barbering colleges; #3730 made the proposer, the note and the receipt's
+`_corrected` line agree with the reference). Of the 251 disciplines, 156 read a person's pick and 95
+an assigned code (8 Confident, 84 Likely, 3 Leaning: ECOL, HOSP, UASY); no M-ID sits under an assigned code yet.
+`statewide_subject_codes.json` and `local_subject_recommendations.json` were rebuilt, since both read the code list.
+
+## Moved from docs/INDEX.md update history (S839 full checkpoint)
+
+- 2026-12-16 (S821 SkyPhalarope, Sam's session, full checkpoint at WARN): #4931 (a pair apply that empties a canonical retires it at the source), #4932 (the D7 count computed); open: #4933 (College Activity table), #4934 (`default_credit_detail` migration), #4935 (hunt rows add-or-fold), #4930 (hunt list); the Priority List order of operations in flight. Lanes `commons` and `program-requirements-harvest` compacted under 20 KB; handoff `session_822_handoff.md`.
