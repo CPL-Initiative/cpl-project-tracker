@@ -1,0 +1,9 @@
+{
+ "what": "One cpl_memory row: Sam's ruling that COBI sends no funding Nudge, filed by S841 (SkyCormorant), INSERT-only",
+ "table": "cpl_memory",
+ "at": "2026-12-19T04:30Z",
+ "by": "S841 (SkyCormorant)",
+ "rows": [{"slug": "r-no-cobi-nudge-team-sends-sam-2026-12-19", "id": "1fd23f78-098f-4b03-86f1-c31706b03e31", "kind": "decision"}],
+ "live_select": "the INSERT's RETURNING clause gave the slug and id above",
+ "rollback": "delete from cpl_memory where id = '1fd23f78-098f-4b03-86f1-c31706b03e31';"
+}
