@@ -1,0 +1,12 @@
+{
+ "what": "Two cpl_memory rows the S845 emergency handoff left unwritten: the CR-decisions provenance finding and the one-save-path decision for #commons/lists, filed by S846, INSERT-only",
+ "table": "cpl_memory",
+ "at": "2026-12-19T22:23Z",
+ "by": "S846",
+ "rows": [
+  {"slug": "f-cr-person-decisions-all-service-role-s845", "id": "28b7dee6-bfdc-42ff-a10f-690a0614b21a", "kind": "fact"},
+  {"slug": "d-commons-save-one-writer-s845", "id": "f4fa9930-ef06-40a5-92c9-6b0dfa12af06", "kind": "decision"}
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the slugs and ids above",
+ "rollback": "delete from cpl_memory where id in ('28b7dee6-bfdc-42ff-a10f-690a0614b21a','f4fa9930-ef06-40a5-92c9-6b0dfa12af06');"
+}
