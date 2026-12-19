@@ -1,0 +1,5803 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "napa_valley",
+ "load_run": "50460551679",
+ "reads": [
+  "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 960,
+ "inserted": 960,
+ "kept": 0,
+ "skipped": 3,
+ "skipped_rows": [
+  {
+   "course_code": "KINE 151C",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcomes heading"
+  },
+  {
+   "course_code": "VWT 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcomes heading"
+  },
+  {
+   "course_code": "VWT 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcomes heading"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 152466,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 120"
+  },
+  {
+   "id": 152467,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 120"
+  },
+  {
+   "id": 152468,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 122"
+  },
+  {
+   "id": 152469,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 122"
+  },
+  {
+   "id": 152470,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 125"
+  },
+  {
+   "id": 152471,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 125"
+  },
+  {
+   "id": 152472,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 126"
+  },
+  {
+   "id": 152473,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 126"
+  },
+  {
+   "id": 152474,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 127"
+  },
+  {
+   "id": 152475,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ACCT 127"
+  },
+  {
+   "id": 152476,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 120"
+  },
+  {
+   "id": 152477,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 120"
+  },
+  {
+   "id": 152478,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 121"
+  },
+  {
+   "id": 152479,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 121"
+  },
+  {
+   "id": 152480,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 122"
+  },
+  {
+   "id": 152481,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 122"
+  },
+  {
+   "id": 152482,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 123"
+  },
+  {
+   "id": 152483,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 123"
+  },
+  {
+   "id": 152484,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 124"
+  },
+  {
+   "id": 152485,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 124"
+  },
+  {
+   "id": 152486,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 125"
+  },
+  {
+   "id": 152487,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 125"
+  },
+  {
+   "id": 152488,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 130"
+  },
+  {
+   "id": 152489,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 130"
+  },
+  {
+   "id": 152490,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 140"
+  },
+  {
+   "id": 152491,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 140"
+  },
+  {
+   "id": 152492,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 190"
+  },
+  {
+   "id": 152493,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADMJ 190"
+  },
+  {
+   "id": 152494,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 100"
+  },
+  {
+   "id": 152495,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 100"
+  },
+  {
+   "id": 152496,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 120"
+  },
+  {
+   "id": 152497,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 120"
+  },
+  {
+   "id": 152498,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 123"
+  },
+  {
+   "id": 152499,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 123"
+  },
+  {
+   "id": 152500,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 125"
+  },
+  {
+   "id": 152501,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 125"
+  },
+  {
+   "id": 152502,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 127"
+  },
+  {
+   "id": 152503,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 127"
+  },
+  {
+   "id": 152504,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 135"
+  },
+  {
+   "id": 152505,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 135"
+  },
+  {
+   "id": 152506,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 193"
+  },
+  {
+   "id": 152507,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 193"
+  },
+  {
+   "id": 152508,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ADS 194"
+  },
+  {
+   "id": 152509,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ADS 194"
+  },
+  {
+   "id": 152510,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 120"
+  },
+  {
+   "id": 152511,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 120"
+  },
+  {
+   "id": 152512,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 121"
+  },
+  {
+   "id": 152513,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 121"
+  },
+  {
+   "id": 152514,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 122"
+  },
+  {
+   "id": 152515,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 122"
+  },
+  {
+   "id": 152516,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 130"
+  },
+  {
+   "id": 152517,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 130"
+  },
+  {
+   "id": 152518,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 131"
+  },
+  {
+   "id": 152519,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 131"
+  },
+  {
+   "id": 152520,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 145"
+  },
+  {
+   "id": 152521,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 145"
+  },
+  {
+   "id": 152522,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 150"
+  },
+  {
+   "id": 152523,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 150"
+  },
+  {
+   "id": 152524,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 180"
+  },
+  {
+   "id": 152525,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 180"
+  },
+  {
+   "id": 152526,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 200"
+  },
+  {
+   "id": 152527,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ANTH 200"
+  },
+  {
+   "id": 152528,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 101"
+  },
+  {
+   "id": 152529,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 101"
+  },
+  {
+   "id": 152530,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 110"
+  },
+  {
+   "id": 152531,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 110"
+  },
+  {
+   "id": 152532,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 118"
+  },
+  {
+   "id": 152533,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 118"
+  },
+  {
+   "id": 152534,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 130"
+  },
+  {
+   "id": 152535,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 130"
+  },
+  {
+   "id": 152536,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 145"
+  },
+  {
+   "id": 152537,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 145"
+  },
+  {
+   "id": 152538,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 180"
+  },
+  {
+   "id": 152539,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH 180"
+  },
+  {
+   "id": 152540,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 152541,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 152542,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 152543,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 152544,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 100"
+  },
+  {
+   "id": 152545,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 100"
+  },
+  {
+   "id": 152546,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 101"
+  },
+  {
+   "id": 152547,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 101"
+  },
+  {
+   "id": 152548,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 102"
+  },
+  {
+   "id": 152549,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 102"
+  },
+  {
+   "id": 152550,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 105"
+  },
+  {
+   "id": 152551,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 105"
+  },
+  {
+   "id": 152552,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 111"
+  },
+  {
+   "id": 152553,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 111"
+  },
+  {
+   "id": 152554,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 112"
+  },
+  {
+   "id": 152555,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 112"
+  },
+  {
+   "id": 152556,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 120"
+  },
+  {
+   "id": 152557,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 120"
+  },
+  {
+   "id": 152558,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 140"
+  },
+  {
+   "id": 152559,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 140"
+  },
+  {
+   "id": 152560,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 141"
+  },
+  {
+   "id": 152561,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 141"
+  },
+  {
+   "id": 152562,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 145"
+  },
+  {
+   "id": 152563,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 145"
+  },
+  {
+   "id": 152564,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 150"
+  },
+  {
+   "id": 152565,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 150"
+  },
+  {
+   "id": 152566,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 220"
+  },
+  {
+   "id": 152567,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 220"
+  },
+  {
+   "id": 152568,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 240"
+  },
+  {
+   "id": 152569,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 240"
+  },
+  {
+   "id": 152570,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 241"
+  },
+  {
+   "id": 152571,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 241"
+  },
+  {
+   "id": 152572,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 244"
+  },
+  {
+   "id": 152573,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 244"
+  },
+  {
+   "id": 152574,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 248"
+  },
+  {
+   "id": 152575,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 248"
+  },
+  {
+   "id": 152576,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 249"
+  },
+  {
+   "id": 152577,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 249"
+  },
+  {
+   "id": 152578,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 260"
+  },
+  {
+   "id": 152579,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 260"
+  },
+  {
+   "id": 152580,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 261"
+  },
+  {
+   "id": 152581,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ARTS 261"
+  },
+  {
+   "id": 152582,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ASL 120"
+  },
+  {
+   "id": 152583,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ASL 120"
+  },
+  {
+   "id": 152584,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ASL 121"
+  },
+  {
+   "id": 152585,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ASL 121"
+  },
+  {
+   "id": 152586,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 105"
+  },
+  {
+   "id": 152587,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 105"
+  },
+  {
+   "id": 152588,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 110"
+  },
+  {
+   "id": 152589,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 110"
+  },
+  {
+   "id": 152590,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 120"
+  },
+  {
+   "id": 152591,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 120"
+  },
+  {
+   "id": 152592,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 218"
+  },
+  {
+   "id": 152593,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 218"
+  },
+  {
+   "id": 152594,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 219"
+  },
+  {
+   "id": 152595,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 219"
+  },
+  {
+   "id": 152596,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 220"
+  },
+  {
+   "id": 152597,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 220"
+  },
+  {
+   "id": 152598,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 240"
+  },
+  {
+   "id": 152599,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 240"
+  },
+  {
+   "id": 152600,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 241"
+  },
+  {
+   "id": 152601,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BIOL 241"
+  },
+  {
+   "id": 152602,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 100"
+  },
+  {
+   "id": 152603,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 100"
+  },
+  {
+   "id": 152604,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 103"
+  },
+  {
+   "id": 152605,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 103"
+  },
+  {
+   "id": 152606,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 104"
+  },
+  {
+   "id": 152607,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 104"
+  },
+  {
+   "id": 152608,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 105"
+  },
+  {
+   "id": 152609,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 105"
+  },
+  {
+   "id": 152610,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 142"
+  },
+  {
+   "id": 152611,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 142"
+  },
+  {
+   "id": 152612,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 144"
+  },
+  {
+   "id": 152613,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 144"
+  },
+  {
+   "id": 152614,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 148"
+  },
+  {
+   "id": 152615,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 148"
+  },
+  {
+   "id": 152616,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 251"
+  },
+  {
+   "id": 152617,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 251"
+  },
+  {
+   "id": 152618,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 252"
+  },
+  {
+   "id": 152619,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 252"
+  },
+  {
+   "id": 152620,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 297"
+  },
+  {
+   "id": 152621,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "BUSI 297"
+  },
+  {
+   "id": 152622,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 152623,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 152624,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 121"
+  },
+  {
+   "id": 152625,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 121"
+  },
+  {
+   "id": 152626,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 122"
+  },
+  {
+   "id": 152627,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 122"
+  },
+  {
+   "id": 152628,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 124"
+  },
+  {
+   "id": 152629,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 124"
+  },
+  {
+   "id": 152630,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 125"
+  },
+  {
+   "id": 152631,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 125"
+  },
+  {
+   "id": 152632,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 130"
+  },
+  {
+   "id": 152633,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 130"
+  },
+  {
+   "id": 152634,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 135"
+  },
+  {
+   "id": 152635,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 135"
+  },
+  {
+   "id": 152636,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 140"
+  },
+  {
+   "id": 152637,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 140"
+  },
+  {
+   "id": 152638,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 145"
+  },
+  {
+   "id": 152639,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 145"
+  },
+  {
+   "id": 152640,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 150"
+  },
+  {
+   "id": 152641,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 150"
+  },
+  {
+   "id": 152642,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 151"
+  },
+  {
+   "id": 152643,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 151"
+  },
+  {
+   "id": 152644,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 155"
+  },
+  {
+   "id": 152645,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 155"
+  },
+  {
+   "id": 152646,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 160"
+  },
+  {
+   "id": 152647,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 160"
+  },
+  {
+   "id": 152648,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 161"
+  },
+  {
+   "id": 152649,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 161"
+  },
+  {
+   "id": 152650,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 165"
+  },
+  {
+   "id": 152651,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 165"
+  },
+  {
+   "id": 152652,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 170"
+  },
+  {
+   "id": 152653,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 170"
+  },
+  {
+   "id": 152654,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 175"
+  },
+  {
+   "id": 152655,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 175"
+  },
+  {
+   "id": 152656,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 184"
+  },
+  {
+   "id": 152657,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 184"
+  },
+  {
+   "id": 152658,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 185"
+  },
+  {
+   "id": 152659,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 185"
+  },
+  {
+   "id": 152660,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 190"
+  },
+  {
+   "id": 152661,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 190"
+  },
+  {
+   "id": 152662,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 196"
+  },
+  {
+   "id": 152663,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 196"
+  },
+  {
+   "id": 152664,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 200"
+  },
+  {
+   "id": 152665,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 200"
+  },
+  {
+   "id": 152666,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 223"
+  },
+  {
+   "id": 152667,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 223"
+  },
+  {
+   "id": 152668,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 225"
+  },
+  {
+   "id": 152669,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 225"
+  },
+  {
+   "id": 152670,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 250"
+  },
+  {
+   "id": 152671,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 250"
+  },
+  {
+   "id": 152672,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 270"
+  },
+  {
+   "id": 152673,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 270"
+  },
+  {
+   "id": 152674,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 271"
+  },
+  {
+   "id": 152675,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 271"
+  },
+  {
+   "id": 152676,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 110"
+  },
+  {
+   "id": 152677,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 110"
+  },
+  {
+   "id": 152678,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 111"
+  },
+  {
+   "id": 152679,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 111"
+  },
+  {
+   "id": 152680,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 120"
+  },
+  {
+   "id": 152681,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 120"
+  },
+  {
+   "id": 152682,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 121"
+  },
+  {
+   "id": 152683,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 121"
+  },
+  {
+   "id": 152684,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 240"
+  },
+  {
+   "id": 152685,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 240"
+  },
+  {
+   "id": 152686,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 241"
+  },
+  {
+   "id": 152687,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CHEM 241"
+  },
+  {
+   "id": 152688,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 120"
+  },
+  {
+   "id": 152689,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 120"
+  },
+  {
+   "id": 152690,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 124"
+  },
+  {
+   "id": 152691,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 124"
+  },
+  {
+   "id": 152692,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 126"
+  },
+  {
+   "id": 152693,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 126"
+  },
+  {
+   "id": 152694,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 128"
+  },
+  {
+   "id": 152695,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 128"
+  },
+  {
+   "id": 152696,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 130"
+  },
+  {
+   "id": 152697,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 130"
+  },
+  {
+   "id": 152698,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 132"
+  },
+  {
+   "id": 152699,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 132"
+  },
+  {
+   "id": 152700,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 134"
+  },
+  {
+   "id": 152701,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 134"
+  },
+  {
+   "id": 152702,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM 400"
+  },
+  {
+   "id": 152703,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM 400"
+  },
+  {
+   "id": 152704,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 152705,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 152706,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 101"
+  },
+  {
+   "id": 152707,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 101"
+  },
+  {
+   "id": 152708,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 120"
+  },
+  {
+   "id": 152709,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 120"
+  },
+  {
+   "id": 152710,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 165"
+  },
+  {
+   "id": 152711,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 165"
+  },
+  {
+   "id": 152712,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 215"
+  },
+  {
+   "id": 152713,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 215"
+  },
+  {
+   "id": 152714,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 216"
+  },
+  {
+   "id": 152715,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 216"
+  },
+  {
+   "id": 152716,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 217"
+  },
+  {
+   "id": 152717,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 217"
+  },
+  {
+   "id": 152718,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COMS 218"
+  },
+  {
+   "id": 152719,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COMS 218"
+  },
+  {
+   "id": 152720,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "COUN 110"
+  },
+  {
+   "id": 152721,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "COUN 110"
+  },
+  {
+   "id": 152722,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 128A"
+  },
+  {
+   "id": 152723,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 128A"
+  },
+  {
+   "id": 152724,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 128B"
+  },
+  {
+   "id": 152725,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 128B"
+  },
+  {
+   "id": 152726,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 133"
+  },
+  {
+   "id": 152727,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 133"
+  },
+  {
+   "id": 152728,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 136"
+  },
+  {
+   "id": 152729,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 136"
+  },
+  {
+   "id": 152730,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 136B"
+  },
+  {
+   "id": 152731,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 136B"
+  },
+  {
+   "id": 152732,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 137A"
+  },
+  {
+   "id": 152733,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 137A"
+  },
+  {
+   "id": 152734,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 138"
+  },
+  {
+   "id": 152735,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 138"
+  },
+  {
+   "id": 152736,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DANS 138B"
+  },
+  {
+   "id": 152737,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DANS 138B"
+  },
+  {
+   "id": 152738,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 101"
+  },
+  {
+   "id": 152739,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 101"
+  },
+  {
+   "id": 152740,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 120"
+  },
+  {
+   "id": 152741,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 120"
+  },
+  {
+   "id": 152742,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 125"
+  },
+  {
+   "id": 152743,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 125"
+  },
+  {
+   "id": 152744,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 130"
+  },
+  {
+   "id": 152745,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 130"
+  },
+  {
+   "id": 152746,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 140"
+  },
+  {
+   "id": 152747,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 140"
+  },
+  {
+   "id": 152748,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 150"
+  },
+  {
+   "id": 152749,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 150"
+  },
+  {
+   "id": 152750,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 160"
+  },
+  {
+   "id": 152751,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 160"
+  },
+  {
+   "id": 152752,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DART 170"
+  },
+  {
+   "id": 152753,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DART 170"
+  },
+  {
+   "id": 152754,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 110"
+  },
+  {
+   "id": 152755,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 110"
+  },
+  {
+   "id": 152756,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 120"
+  },
+  {
+   "id": 152757,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 120"
+  },
+  {
+   "id": 152758,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 121"
+  },
+  {
+   "id": 152759,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 121"
+  },
+  {
+   "id": 152760,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 130"
+  },
+  {
+   "id": 152761,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 130"
+  },
+  {
+   "id": 152762,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 230"
+  },
+  {
+   "id": 152763,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 230"
+  },
+  {
+   "id": 152764,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 240"
+  },
+  {
+   "id": 152765,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 240"
+  },
+  {
+   "id": 152766,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 241"
+  },
+  {
+   "id": 152767,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "DDGT 241"
+  },
+  {
+   "id": 152768,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "EART 110"
+  },
+  {
+   "id": 152769,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "EART 110"
+  },
+  {
+   "id": 152770,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 152771,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 152772,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 152773,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 152774,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "EDUC 100"
+  },
+  {
+   "id": 152775,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "EDUC 100"
+  },
+  {
+   "id": 152776,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "EMS 95"
+  },
+  {
+   "id": 152777,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "EMS 95"
+  },
+  {
+   "id": 152778,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "EMS 98"
+  },
+  {
+   "id": 152779,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "EMS 98"
+  },
+  {
+   "id": 152780,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "EMS 99"
+  },
+  {
+   "id": 152781,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "EMS 99"
+  },
+  {
+   "id": 152782,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 200"
+  },
+  {
+   "id": 152783,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 200"
+  },
+  {
+   "id": 152784,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 201"
+  },
+  {
+   "id": 152785,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 201"
+  },
+  {
+   "id": 152786,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 202"
+  },
+  {
+   "id": 152787,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 202"
+  },
+  {
+   "id": 152788,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 203"
+  },
+  {
+   "id": 152789,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 203"
+  },
+  {
+   "id": 152790,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 205"
+  },
+  {
+   "id": 152791,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 205"
+  },
+  {
+   "id": 152792,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 213"
+  },
+  {
+   "id": 152793,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 213"
+  },
+  {
+   "id": 152794,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 214"
+  },
+  {
+   "id": 152795,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 214"
+  },
+  {
+   "id": 152796,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 215"
+  },
+  {
+   "id": 152797,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 215"
+  },
+  {
+   "id": 152798,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 216"
+  },
+  {
+   "id": 152799,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 216"
+  },
+  {
+   "id": 152800,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 220"
+  },
+  {
+   "id": 152801,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 220"
+  },
+  {
+   "id": 152802,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 224"
+  },
+  {
+   "id": 152803,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 224"
+  },
+  {
+   "id": 152804,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 226"
+  },
+  {
+   "id": 152805,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 226"
+  },
+  {
+   "id": 152806,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 228"
+  },
+  {
+   "id": 152807,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 228"
+  },
+  {
+   "id": 152808,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 230"
+  },
+  {
+   "id": 152809,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 230"
+  },
+  {
+   "id": 152810,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 231"
+  },
+  {
+   "id": 152811,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 231"
+  },
+  {
+   "id": 152812,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 232"
+  },
+  {
+   "id": 152813,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL 232"
+  },
+  {
+   "id": 152814,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 152815,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 152816,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 152817,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 152818,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 152819,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 152820,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 152821,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 152822,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ENVS 115"
+  },
+  {
+   "id": 152823,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ENVS 115"
+  },
+  {
+   "id": 152824,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 10"
+  },
+  {
+   "id": 152825,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 10"
+  },
+  {
+   "id": 152826,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 15"
+  },
+  {
+   "id": 152827,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 15"
+  },
+  {
+   "id": 152828,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 16"
+  },
+  {
+   "id": 152829,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 16"
+  },
+  {
+   "id": 152830,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 20"
+  },
+  {
+   "id": 152831,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 20"
+  },
+  {
+   "id": 152832,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 26"
+  },
+  {
+   "id": 152833,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 26"
+  },
+  {
+   "id": 152834,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 5"
+  },
+  {
+   "id": 152835,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ESLNC 5"
+  },
+  {
+   "id": 152836,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 100"
+  },
+  {
+   "id": 152837,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 100"
+  },
+  {
+   "id": 152838,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 101"
+  },
+  {
+   "id": 152839,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 101"
+  },
+  {
+   "id": 152840,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 111"
+  },
+  {
+   "id": 152841,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 111"
+  },
+  {
+   "id": 152842,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 112"
+  },
+  {
+   "id": 152843,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 112"
+  },
+  {
+   "id": 152844,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 113"
+  },
+  {
+   "id": 152845,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 113"
+  },
+  {
+   "id": 152846,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 114"
+  },
+  {
+   "id": 152847,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 114"
+  },
+  {
+   "id": 152848,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 115"
+  },
+  {
+   "id": 152849,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 115"
+  },
+  {
+   "id": 152850,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 160"
+  },
+  {
+   "id": 152851,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 160"
+  },
+  {
+   "id": 152852,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 161"
+  },
+  {
+   "id": 152853,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ETHS 161"
+  },
+  {
+   "id": 152854,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 100"
+  },
+  {
+   "id": 152855,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 100"
+  },
+  {
+   "id": 152856,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 101"
+  },
+  {
+   "id": 152857,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 101"
+  },
+  {
+   "id": 152858,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 102"
+  },
+  {
+   "id": 152859,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 102"
+  },
+  {
+   "id": 152860,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 105"
+  },
+  {
+   "id": 152861,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 105"
+  },
+  {
+   "id": 152862,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 106"
+  },
+  {
+   "id": 152863,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 106"
+  },
+  {
+   "id": 152864,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 110"
+  },
+  {
+   "id": 152865,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 110"
+  },
+  {
+   "id": 152866,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 117"
+  },
+  {
+   "id": 152867,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 117"
+  },
+  {
+   "id": 152868,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 120"
+  },
+  {
+   "id": 152869,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 120"
+  },
+  {
+   "id": 152870,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 121"
+  },
+  {
+   "id": 152871,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 121"
+  },
+  {
+   "id": 152872,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FILM 141"
+  },
+  {
+   "id": 152873,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FILM 141"
+  },
+  {
+   "id": 152874,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FREN 120"
+  },
+  {
+   "id": 152875,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FREN 120"
+  },
+  {
+   "id": 152876,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "FREN 121"
+  },
+  {
+   "id": 152877,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "FREN 121"
+  },
+  {
+   "id": 152878,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 101"
+  },
+  {
+   "id": 152879,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 101"
+  },
+  {
+   "id": 152880,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 120"
+  },
+  {
+   "id": 152881,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 120"
+  },
+  {
+   "id": 152882,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 121"
+  },
+  {
+   "id": 152883,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 121"
+  },
+  {
+   "id": 152884,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 130"
+  },
+  {
+   "id": 152885,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 130"
+  },
+  {
+   "id": 152886,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 131"
+  },
+  {
+   "id": 152887,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOG 131"
+  },
+  {
+   "id": 152888,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOL 110"
+  },
+  {
+   "id": 152889,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOL 110"
+  },
+  {
+   "id": 152890,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "GEOL 111"
+  },
+  {
+   "id": 152891,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "GEOL 111"
+  },
+  {
+   "id": 152892,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 100"
+  },
+  {
+   "id": 152893,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 100"
+  },
+  {
+   "id": 152894,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 110"
+  },
+  {
+   "id": 152895,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 110"
+  },
+  {
+   "id": 152896,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 111"
+  },
+  {
+   "id": 152897,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 111"
+  },
+  {
+   "id": 152898,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 112"
+  },
+  {
+   "id": 152899,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 112"
+  },
+  {
+   "id": 152900,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 120"
+  },
+  {
+   "id": 152901,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 120"
+  },
+  {
+   "id": 152902,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 121"
+  },
+  {
+   "id": 152903,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 121"
+  },
+  {
+   "id": 152904,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 122"
+  },
+  {
+   "id": 152905,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 122"
+  },
+  {
+   "id": 152906,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 124"
+  },
+  {
+   "id": 152907,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 124"
+  },
+  {
+   "id": 152908,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 125"
+  },
+  {
+   "id": 152909,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 125"
+  },
+  {
+   "id": 152910,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 190"
+  },
+  {
+   "id": 152911,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 190"
+  },
+  {
+   "id": 152912,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 250"
+  },
+  {
+   "id": 152913,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 250"
+  },
+  {
+   "id": 152914,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 255"
+  },
+  {
+   "id": 152915,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 255"
+  },
+  {
+   "id": 152916,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 290"
+  },
+  {
+   "id": 152917,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HCTM 290"
+  },
+  {
+   "id": 152918,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HELH 100"
+  },
+  {
+   "id": 152919,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HELH 100"
+  },
+  {
+   "id": 152920,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HELH 106"
+  },
+  {
+   "id": 152921,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HELH 106"
+  },
+  {
+   "id": 152922,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HEOC 100"
+  },
+  {
+   "id": 152923,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HEOC 100"
+  },
+  {
+   "id": 152924,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 152925,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 152926,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 123"
+  },
+  {
+   "id": 152927,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 123"
+  },
+  {
+   "id": 152928,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 152929,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 152930,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 142"
+  },
+  {
+   "id": 152931,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 142"
+  },
+  {
+   "id": 152932,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 145"
+  },
+  {
+   "id": 152933,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 145"
+  },
+  {
+   "id": 152934,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 150"
+  },
+  {
+   "id": 152935,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 150"
+  },
+  {
+   "id": 152936,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST 152"
+  },
+  {
+   "id": 152937,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST 152"
+  },
+  {
+   "id": 152938,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 152939,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 152940,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 152941,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 152942,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 120"
+  },
+  {
+   "id": 152943,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 120"
+  },
+  {
+   "id": 152944,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 122"
+  },
+  {
+   "id": 152945,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 122"
+  },
+  {
+   "id": 152946,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 124"
+  },
+  {
+   "id": 152947,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 124"
+  },
+  {
+   "id": 152948,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 126"
+  },
+  {
+   "id": 152949,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 126"
+  },
+  {
+   "id": 152950,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 130"
+  },
+  {
+   "id": 152951,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 130"
+  },
+  {
+   "id": 152952,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 190"
+  },
+  {
+   "id": 152953,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 190"
+  },
+  {
+   "id": 152954,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 191"
+  },
+  {
+   "id": 152955,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HSRV 191"
+  },
+  {
+   "id": 152956,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HUMA 125"
+  },
+  {
+   "id": 152957,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HUMA 125"
+  },
+  {
+   "id": 152958,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HUMA 151"
+  },
+  {
+   "id": 152959,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HUMA 151"
+  },
+  {
+   "id": 152960,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ITAL 120"
+  },
+  {
+   "id": 152961,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ITAL 120"
+  },
+  {
+   "id": 152962,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "ITAL 121"
+  },
+  {
+   "id": 152963,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "ITAL 121"
+  },
+  {
+   "id": 152964,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "JAPN 101"
+  },
+  {
+   "id": 152965,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "JAPN 101"
+  },
+  {
+   "id": 152966,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 100"
+  },
+  {
+   "id": 152967,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 100"
+  },
+  {
+   "id": 152968,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 100B"
+  },
+  {
+   "id": 152969,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 100B"
+  },
+  {
+   "id": 152970,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 103"
+  },
+  {
+   "id": 152971,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 103"
+  },
+  {
+   "id": 152972,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 123"
+  },
+  {
+   "id": 152973,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 123"
+  },
+  {
+   "id": 152974,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 123B"
+  },
+  {
+   "id": 152975,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 123B"
+  },
+  {
+   "id": 152976,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 130"
+  },
+  {
+   "id": 152977,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 130"
+  },
+  {
+   "id": 152978,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 130B"
+  },
+  {
+   "id": 152979,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 130B"
+  },
+  {
+   "id": 152980,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 148"
+  },
+  {
+   "id": 152981,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 148"
+  },
+  {
+   "id": 152982,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 148B"
+  },
+  {
+   "id": 152983,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 148B"
+  },
+  {
+   "id": 152984,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 151"
+  },
+  {
+   "id": 152985,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 151"
+  },
+  {
+   "id": 152986,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 151B"
+  },
+  {
+   "id": 152987,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 151B"
+  },
+  {
+   "id": 152988,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 154"
+  },
+  {
+   "id": 152989,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 154"
+  },
+  {
+   "id": 152990,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 154B"
+  },
+  {
+   "id": 152991,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 154B"
+  },
+  {
+   "id": 152992,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "KINE 201"
+  },
+  {
+   "id": 152993,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "KINE 201"
+  },
+  {
+   "id": 152994,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 120"
+  },
+  {
+   "id": 152995,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 120"
+  },
+  {
+   "id": 152996,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 121"
+  },
+  {
+   "id": 152997,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 121"
+  },
+  {
+   "id": 152998,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 122"
+  },
+  {
+   "id": 152999,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 122"
+  },
+  {
+   "id": 153000,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 123"
+  },
+  {
+   "id": 153001,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 123"
+  },
+  {
+   "id": 153002,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 199"
+  },
+  {
+   "id": 153003,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBT 199"
+  },
+  {
+   "id": 153004,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBTNC 30"
+  },
+  {
+   "id": 153005,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBTNC 30"
+  },
+  {
+   "id": 153006,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "LGBTNC 40"
+  },
+  {
+   "id": 153007,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "LGBTNC 40"
+  },
+  {
+   "id": 153008,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MACH 100"
+  },
+  {
+   "id": 153009,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MACH 100"
+  },
+  {
+   "id": 153010,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MACH 110"
+  },
+  {
+   "id": 153011,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MACH 110"
+  },
+  {
+   "id": 153012,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MACH 111"
+  },
+  {
+   "id": 153013,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MACH 111"
+  },
+  {
+   "id": 153014,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 106"
+  },
+  {
+   "id": 153015,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 106"
+  },
+  {
+   "id": 153016,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 108"
+  },
+  {
+   "id": 153017,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 108"
+  },
+  {
+   "id": 153018,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 153019,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 153020,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 153021,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 153022,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 221"
+  },
+  {
+   "id": 153023,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 221"
+  },
+  {
+   "id": 153024,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 222"
+  },
+  {
+   "id": 153025,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 222"
+  },
+  {
+   "id": 153026,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH 235"
+  },
+  {
+   "id": 153027,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH 235"
+  },
+  {
+   "id": 153028,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 153029,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 153030,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 153031,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 153032,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 110"
+  },
+  {
+   "id": 153033,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 110"
+  },
+  {
+   "id": 153034,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 112"
+  },
+  {
+   "id": 153035,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 112"
+  },
+  {
+   "id": 153036,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 114"
+  },
+  {
+   "id": 153037,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 114"
+  },
+  {
+   "id": 153038,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 116"
+  },
+  {
+   "id": 153039,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 116"
+  },
+  {
+   "id": 153040,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 120A"
+  },
+  {
+   "id": 153041,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 120A"
+  },
+  {
+   "id": 153042,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 120B"
+  },
+  {
+   "id": 153043,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 120B"
+  },
+  {
+   "id": 153044,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 120C"
+  },
+  {
+   "id": 153045,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 120C"
+  },
+  {
+   "id": 153046,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 121"
+  },
+  {
+   "id": 153047,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 121"
+  },
+  {
+   "id": 153048,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 122"
+  },
+  {
+   "id": 153049,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 122"
+  },
+  {
+   "id": 153050,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 130"
+  },
+  {
+   "id": 153051,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 130"
+  },
+  {
+   "id": 153052,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 132"
+  },
+  {
+   "id": 153053,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 132"
+  },
+  {
+   "id": 153054,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 133"
+  },
+  {
+   "id": 153055,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 133"
+  },
+  {
+   "id": 153056,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 135"
+  },
+  {
+   "id": 153057,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 135"
+  },
+  {
+   "id": 153058,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 138"
+  },
+  {
+   "id": 153059,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 138"
+  },
+  {
+   "id": 153060,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 140"
+  },
+  {
+   "id": 153061,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 140"
+  },
+  {
+   "id": 153062,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 142"
+  },
+  {
+   "id": 153063,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 142"
+  },
+  {
+   "id": 153064,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 143"
+  },
+  {
+   "id": 153065,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 143"
+  },
+  {
+   "id": 153066,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 152"
+  },
+  {
+   "id": 153067,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 152"
+  },
+  {
+   "id": 153068,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 160"
+  },
+  {
+   "id": 153069,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 160"
+  },
+  {
+   "id": 153070,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 161"
+  },
+  {
+   "id": 153071,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 161"
+  },
+  {
+   "id": 153072,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 170"
+  },
+  {
+   "id": 153073,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 170"
+  },
+  {
+   "id": 153074,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 172"
+  },
+  {
+   "id": 153075,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 172"
+  },
+  {
+   "id": 153076,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 176"
+  },
+  {
+   "id": 153077,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 176"
+  },
+  {
+   "id": 153078,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 179"
+  },
+  {
+   "id": 153079,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 179"
+  },
+  {
+   "id": 153080,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 180"
+  },
+  {
+   "id": 153081,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 180"
+  },
+  {
+   "id": 153082,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 181"
+  },
+  {
+   "id": 153083,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 181"
+  },
+  {
+   "id": 153084,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 183"
+  },
+  {
+   "id": 153085,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 183"
+  },
+  {
+   "id": 153086,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 221"
+  },
+  {
+   "id": 153087,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 221"
+  },
+  {
+   "id": 153088,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 223"
+  },
+  {
+   "id": 153089,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 223"
+  },
+  {
+   "id": 153090,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 230"
+  },
+  {
+   "id": 153091,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 230"
+  },
+  {
+   "id": 153092,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 232"
+  },
+  {
+   "id": 153093,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 232"
+  },
+  {
+   "id": 153094,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 235"
+  },
+  {
+   "id": 153095,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 235"
+  },
+  {
+   "id": 153096,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 238"
+  },
+  {
+   "id": 153097,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 238"
+  },
+  {
+   "id": 153098,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 240"
+  },
+  {
+   "id": 153099,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 240"
+  },
+  {
+   "id": 153100,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 242"
+  },
+  {
+   "id": 153101,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 242"
+  },
+  {
+   "id": 153102,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 243"
+  },
+  {
+   "id": 153103,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 243"
+  },
+  {
+   "id": 153104,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 280"
+  },
+  {
+   "id": 153105,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "MUSI 280"
+  },
+  {
+   "id": 153106,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 151"
+  },
+  {
+   "id": 153107,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 151"
+  },
+  {
+   "id": 153108,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 152"
+  },
+  {
+   "id": 153109,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 152"
+  },
+  {
+   "id": 153110,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 153"
+  },
+  {
+   "id": 153111,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 153"
+  },
+  {
+   "id": 153112,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 154"
+  },
+  {
+   "id": 153113,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 154"
+  },
+  {
+   "id": 153114,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 155"
+  },
+  {
+   "id": 153115,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 155"
+  },
+  {
+   "id": 153116,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 251"
+  },
+  {
+   "id": 153117,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 251"
+  },
+  {
+   "id": 153118,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 252"
+  },
+  {
+   "id": 153119,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 252"
+  },
+  {
+   "id": 153120,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "NURS 253"
+  },
+  {
+   "id": 153121,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "NURS 253"
+  },
+  {
+   "id": 153122,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 120"
+  },
+  {
+   "id": 153123,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 120"
+  },
+  {
+   "id": 153124,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 121"
+  },
+  {
+   "id": 153125,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 121"
+  },
+  {
+   "id": 153126,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 125"
+  },
+  {
+   "id": 153127,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 125"
+  },
+  {
+   "id": 153128,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 128"
+  },
+  {
+   "id": 153129,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 128"
+  },
+  {
+   "id": 153130,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 129"
+  },
+  {
+   "id": 153131,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 129"
+  },
+  {
+   "id": 153132,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 133"
+  },
+  {
+   "id": 153133,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 133"
+  },
+  {
+   "id": 153134,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 300"
+  },
+  {
+   "id": 153135,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHIL 300"
+  },
+  {
+   "id": 153136,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 110"
+  },
+  {
+   "id": 153137,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 110"
+  },
+  {
+   "id": 153138,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 120"
+  },
+  {
+   "id": 153139,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 120"
+  },
+  {
+   "id": 153140,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 150"
+  },
+  {
+   "id": 153141,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 150"
+  },
+  {
+   "id": 153142,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 151"
+  },
+  {
+   "id": 153143,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 151"
+  },
+  {
+   "id": 153144,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 180"
+  },
+  {
+   "id": 153145,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 180"
+  },
+  {
+   "id": 153146,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 181"
+  },
+  {
+   "id": 153147,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 181"
+  },
+  {
+   "id": 153148,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 182"
+  },
+  {
+   "id": 153149,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 182"
+  },
+  {
+   "id": 153150,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 200"
+  },
+  {
+   "id": 153151,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHOT 200"
+  },
+  {
+   "id": 153152,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 110"
+  },
+  {
+   "id": 153153,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 110"
+  },
+  {
+   "id": 153154,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 111"
+  },
+  {
+   "id": 153155,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 111"
+  },
+  {
+   "id": 153156,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 120"
+  },
+  {
+   "id": 153157,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 120"
+  },
+  {
+   "id": 153158,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 121"
+  },
+  {
+   "id": 153159,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 121"
+  },
+  {
+   "id": 153160,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 140"
+  },
+  {
+   "id": 153161,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 140"
+  },
+  {
+   "id": 153162,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 240"
+  },
+  {
+   "id": 153163,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 240"
+  },
+  {
+   "id": 153164,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 241"
+  },
+  {
+   "id": 153165,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PHYS 241"
+  },
+  {
+   "id": 153166,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "POLI 125"
+  },
+  {
+   "id": 153167,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "POLI 125"
+  },
+  {
+   "id": 153168,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "POLI 135"
+  },
+  {
+   "id": 153169,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "POLI 135"
+  },
+  {
+   "id": 153170,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "POLI 140"
+  },
+  {
+   "id": 153171,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "POLI 140"
+  },
+  {
+   "id": 153172,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "POLI 145"
+  },
+  {
+   "id": 153173,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "POLI 145"
+  },
+  {
+   "id": 153174,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 153175,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 153176,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 123"
+  },
+  {
+   "id": 153177,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 123"
+  },
+  {
+   "id": 153178,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 124"
+  },
+  {
+   "id": 153179,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 124"
+  },
+  {
+   "id": 153180,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 125"
+  },
+  {
+   "id": 153181,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 125"
+  },
+  {
+   "id": 153182,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 126"
+  },
+  {
+   "id": 153183,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 126"
+  },
+  {
+   "id": 153184,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 128"
+  },
+  {
+   "id": 153185,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 128"
+  },
+  {
+   "id": 153186,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 175"
+  },
+  {
+   "id": 153187,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 175"
+  },
+  {
+   "id": 153188,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 220"
+  },
+  {
+   "id": 153189,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC 220"
+  },
+  {
+   "id": 153190,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 153191,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 153192,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 120"
+  },
+  {
+   "id": 153193,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 120"
+  },
+  {
+   "id": 153194,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 130"
+  },
+  {
+   "id": 153195,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 130"
+  },
+  {
+   "id": 153196,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 140"
+  },
+  {
+   "id": 153197,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 140"
+  },
+  {
+   "id": 153198,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 150"
+  },
+  {
+   "id": 153199,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 150"
+  },
+  {
+   "id": 153200,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 160"
+  },
+  {
+   "id": 153201,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 160"
+  },
+  {
+   "id": 153202,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 170"
+  },
+  {
+   "id": 153203,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 170"
+  },
+  {
+   "id": 153204,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 175"
+  },
+  {
+   "id": 153205,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 175"
+  },
+  {
+   "id": 153206,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 185"
+  },
+  {
+   "id": 153207,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 185"
+  },
+  {
+   "id": 153208,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 200"
+  },
+  {
+   "id": 153209,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 200"
+  },
+  {
+   "id": 153210,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 210"
+  },
+  {
+   "id": 153211,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 210"
+  },
+  {
+   "id": 153212,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 220"
+  },
+  {
+   "id": 153213,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 220"
+  },
+  {
+   "id": 153214,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 230"
+  },
+  {
+   "id": 153215,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 230"
+  },
+  {
+   "id": 153216,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 250"
+  },
+  {
+   "id": 153217,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 250"
+  },
+  {
+   "id": 153218,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 260"
+  },
+  {
+   "id": 153219,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 260"
+  },
+  {
+   "id": 153220,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 270"
+  },
+  {
+   "id": 153221,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 270"
+  },
+  {
+   "id": 153222,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 280"
+  },
+  {
+   "id": 153223,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 280"
+  },
+  {
+   "id": 153224,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 290"
+  },
+  {
+   "id": 153225,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 290"
+  },
+  {
+   "id": 153226,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 290B"
+  },
+  {
+   "id": 153227,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 290B"
+  },
+  {
+   "id": 153228,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 292"
+  },
+  {
+   "id": 153229,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 292"
+  },
+  {
+   "id": 153230,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 300"
+  },
+  {
+   "id": 153231,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 300"
+  },
+  {
+   "id": 153232,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 310"
+  },
+  {
+   "id": 153233,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 310"
+  },
+  {
+   "id": 153234,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 320"
+  },
+  {
+   "id": 153235,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 320"
+  },
+  {
+   "id": 153236,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 330"
+  },
+  {
+   "id": 153237,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 330"
+  },
+  {
+   "id": 153238,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 340"
+  },
+  {
+   "id": 153239,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 340"
+  },
+  {
+   "id": 153240,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 350"
+  },
+  {
+   "id": 153241,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 350"
+  },
+  {
+   "id": 153242,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 360"
+  },
+  {
+   "id": 153243,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 360"
+  },
+  {
+   "id": 153244,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 370"
+  },
+  {
+   "id": 153245,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 370"
+  },
+  {
+   "id": 153246,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "RESP 380"
+  },
+  {
+   "id": 153247,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "RESP 380"
+  },
+  {
+   "id": 153248,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 122"
+  },
+  {
+   "id": 153249,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 122"
+  },
+  {
+   "id": 153250,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 130"
+  },
+  {
+   "id": 153251,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 130"
+  },
+  {
+   "id": 153252,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 140"
+  },
+  {
+   "id": 153253,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 140"
+  },
+  {
+   "id": 153254,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 150"
+  },
+  {
+   "id": 153255,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 150"
+  },
+  {
+   "id": 153256,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 154"
+  },
+  {
+   "id": 153257,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 154"
+  },
+  {
+   "id": 153258,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 190"
+  },
+  {
+   "id": 153259,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 190"
+  },
+  {
+   "id": 153260,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 360"
+  },
+  {
+   "id": 153261,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI 360"
+  },
+  {
+   "id": 153262,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 153263,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 153264,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 153265,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 153266,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 111"
+  },
+  {
+   "id": 153267,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 111"
+  },
+  {
+   "id": 153268,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 115"
+  },
+  {
+   "id": 153269,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 115"
+  },
+  {
+   "id": 153270,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 116"
+  },
+  {
+   "id": 153271,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 116"
+  },
+  {
+   "id": 153272,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 120"
+  },
+  {
+   "id": 153273,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 120"
+  },
+  {
+   "id": 153274,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 153275,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 153276,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 240"
+  },
+  {
+   "id": 153277,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 240"
+  },
+  {
+   "id": 153278,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 241"
+  },
+  {
+   "id": 153279,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 241"
+  },
+  {
+   "id": 153280,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 270"
+  },
+  {
+   "id": 153281,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 270"
+  },
+  {
+   "id": 153282,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 280"
+  },
+  {
+   "id": 153283,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 280"
+  },
+  {
+   "id": 153284,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 281"
+  },
+  {
+   "id": 153285,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 281"
+  },
+  {
+   "id": 153286,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 282"
+  },
+  {
+   "id": 153287,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 282"
+  },
+  {
+   "id": 153288,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 90"
+  },
+  {
+   "id": 153289,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "SPAN 90"
+  },
+  {
+   "id": 153290,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 153291,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 153292,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "TECH 107"
+  },
+  {
+   "id": 153293,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "TECH 107"
+  },
+  {
+   "id": 153294,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "TECH 92"
+  },
+  {
+   "id": 153295,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "TECH 92"
+  },
+  {
+   "id": 153296,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 100"
+  },
+  {
+   "id": 153297,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 100"
+  },
+  {
+   "id": 153298,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 110"
+  },
+  {
+   "id": 153299,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 110"
+  },
+  {
+   "id": 153300,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 111"
+  },
+  {
+   "id": 153301,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 111"
+  },
+  {
+   "id": 153302,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 114"
+  },
+  {
+   "id": 153303,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 114"
+  },
+  {
+   "id": 153304,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 115"
+  },
+  {
+   "id": 153305,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 115"
+  },
+  {
+   "id": 153306,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 120"
+  },
+  {
+   "id": 153307,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 120"
+  },
+  {
+   "id": 153308,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 122"
+  },
+  {
+   "id": 153309,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 122"
+  },
+  {
+   "id": 153310,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 140"
+  },
+  {
+   "id": 153311,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 140"
+  },
+  {
+   "id": 153312,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 141"
+  },
+  {
+   "id": 153313,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 141"
+  },
+  {
+   "id": 153314,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 151"
+  },
+  {
+   "id": 153315,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 151"
+  },
+  {
+   "id": 153316,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 153"
+  },
+  {
+   "id": 153317,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 153"
+  },
+  {
+   "id": 153318,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 174"
+  },
+  {
+   "id": 153319,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 174"
+  },
+  {
+   "id": 153320,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 210"
+  },
+  {
+   "id": 153321,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 210"
+  },
+  {
+   "id": 153322,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 220"
+  },
+  {
+   "id": 153323,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 220"
+  },
+  {
+   "id": 153324,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "THEA 244"
+  },
+  {
+   "id": 153325,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "THEA 244"
+  },
+  {
+   "id": 153326,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 132"
+  },
+  {
+   "id": 153327,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 132"
+  },
+  {
+   "id": 153328,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 136"
+  },
+  {
+   "id": 153329,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 136"
+  },
+  {
+   "id": 153330,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 137"
+  },
+  {
+   "id": 153331,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 137"
+  },
+  {
+   "id": 153332,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 140"
+  },
+  {
+   "id": 153333,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 140"
+  },
+  {
+   "id": 153334,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 147"
+  },
+  {
+   "id": 153335,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 147"
+  },
+  {
+   "id": 153336,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 150"
+  },
+  {
+   "id": 153337,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 150"
+  },
+  {
+   "id": 153338,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 151"
+  },
+  {
+   "id": 153339,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 151"
+  },
+  {
+   "id": 153340,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 152"
+  },
+  {
+   "id": 153341,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 152"
+  },
+  {
+   "id": 153342,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 153"
+  },
+  {
+   "id": 153343,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 153"
+  },
+  {
+   "id": 153344,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 154"
+  },
+  {
+   "id": 153345,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 154"
+  },
+  {
+   "id": 153346,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 172"
+  },
+  {
+   "id": 153347,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 172"
+  },
+  {
+   "id": 153348,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 173"
+  },
+  {
+   "id": 153349,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 173"
+  },
+  {
+   "id": 153350,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 180"
+  },
+  {
+   "id": 153351,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 180"
+  },
+  {
+   "id": 153352,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 190"
+  },
+  {
+   "id": 153353,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 190"
+  },
+  {
+   "id": 153354,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 191"
+  },
+  {
+   "id": 153355,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 191"
+  },
+  {
+   "id": 153356,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 230"
+  },
+  {
+   "id": 153357,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 230"
+  },
+  {
+   "id": 153358,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 231"
+  },
+  {
+   "id": 153359,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 231"
+  },
+  {
+   "id": 153360,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 232"
+  },
+  {
+   "id": 153361,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 232"
+  },
+  {
+   "id": 153362,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 233"
+  },
+  {
+   "id": 153363,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 233"
+  },
+  {
+   "id": 153364,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 234"
+  },
+  {
+   "id": 153365,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 234"
+  },
+  {
+   "id": 153366,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 241"
+  },
+  {
+   "id": 153367,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 241"
+  },
+  {
+   "id": 153368,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 271"
+  },
+  {
+   "id": 153369,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 271"
+  },
+  {
+   "id": 153370,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 272"
+  },
+  {
+   "id": 153371,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 272"
+  },
+  {
+   "id": 153372,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 280"
+  },
+  {
+   "id": 153373,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 280"
+  },
+  {
+   "id": 153374,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 281"
+  },
+  {
+   "id": 153375,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 281"
+  },
+  {
+   "id": 153376,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 283"
+  },
+  {
+   "id": 153377,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 283"
+  },
+  {
+   "id": 153378,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 290"
+  },
+  {
+   "id": 153379,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 290"
+  },
+  {
+   "id": 153380,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "VWT 291"
+  },
+  {
+   "id": 153381,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "VWT 291"
+  },
+  {
+   "id": 153382,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 100"
+  },
+  {
+   "id": 153383,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 100"
+  },
+  {
+   "id": 153384,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 101"
+  },
+  {
+   "id": 153385,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 101"
+  },
+  {
+   "id": 153386,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 120"
+  },
+  {
+   "id": 153387,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 120"
+  },
+  {
+   "id": 153388,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 121"
+  },
+  {
+   "id": 153389,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 121"
+  },
+  {
+   "id": 153390,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 150"
+  },
+  {
+   "id": 153391,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 150"
+  },
+  {
+   "id": 153392,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 240"
+  },
+  {
+   "id": 153393,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 240"
+  },
+  {
+   "id": 153394,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WELD 241"
+  },
+  {
+   "id": 153395,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WELD 241"
+  },
+  {
+   "id": 153396,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 1"
+  },
+  {
+   "id": 153397,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 1"
+  },
+  {
+   "id": 153398,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 2"
+  },
+  {
+   "id": 153399,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 2"
+  },
+  {
+   "id": 153400,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 30A"
+  },
+  {
+   "id": 153401,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 30A"
+  },
+  {
+   "id": 153402,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3A"
+  },
+  {
+   "id": 153403,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3A"
+  },
+  {
+   "id": 153404,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3B"
+  },
+  {
+   "id": 153405,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3B"
+  },
+  {
+   "id": 153406,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3C"
+  },
+  {
+   "id": 153407,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3C"
+  },
+  {
+   "id": 153408,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3D"
+  },
+  {
+   "id": 153409,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3D"
+  },
+  {
+   "id": 153410,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3E"
+  },
+  {
+   "id": 153411,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3E"
+  },
+  {
+   "id": 153412,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3F"
+  },
+  {
+   "id": 153413,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3F"
+  },
+  {
+   "id": 153414,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3G"
+  },
+  {
+   "id": 153415,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3G"
+  },
+  {
+   "id": 153416,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3H"
+  },
+  {
+   "id": 153417,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3H"
+  },
+  {
+   "id": 153418,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3I"
+  },
+  {
+   "id": 153419,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3I"
+  },
+  {
+   "id": 153420,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3J"
+  },
+  {
+   "id": 153421,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3J"
+  },
+  {
+   "id": 153422,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3K"
+  },
+  {
+   "id": 153423,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3K"
+  },
+  {
+   "id": 153424,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3L"
+  },
+  {
+   "id": 153425,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "WORKNC 3L"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (152466, 152467, 152468, 152469, 152470, 152471, 152472, 152473, 152474, 152475, 152476, 152477, 152478, 152479, 152480, 152481, 152482, 152483, 152484, 152485, 152486, 152487, 152488, 152489, 152490, 152491, 152492, 152493, 152494, 152495, 152496, 152497, 152498, 152499, 152500, 152501, 152502, 152503, 152504, 152505, 152506, 152507, 152508, 152509, 152510, 152511, 152512, 152513, 152514, 152515, 152516, 152517, 152518, 152519, 152520, 152521, 152522, 152523, 152524, 152525, 152526, 152527, 152528, 152529, 152530, 152531, 152532, 152533, 152534, 152535, 152536, 152537, 152538, 152539, 152540, 152541, 152542, 152543, 152544, 152545, 152546, 152547, 152548, 152549, 152550, 152551, 152552, 152553, 152554, 152555, 152556, 152557, 152558, 152559, 152560, 152561, 152562, 152563, 152564, 152565, 152566, 152567, 152568, 152569, 152570, 152571, 152572, 152573, 152574, 152575, 152576, 152577, 152578, 152579, 152580, 152581, 152582, 152583, 152584, 152585, 152586, 152587, 152588, 152589, 152590, 152591, 152592, 152593, 152594, 152595, 152596, 152597, 152598, 152599, 152600, 152601, 152602, 152603, 152604, 152605, 152606, 152607, 152608, 152609, 152610, 152611, 152612, 152613, 152614, 152615, 152616, 152617, 152618, 152619, 152620, 152621, 152622, 152623, 152624, 152625, 152626, 152627, 152628, 152629, 152630, 152631, 152632, 152633, 152634, 152635, 152636, 152637, 152638, 152639, 152640, 152641, 152642, 152643, 152644, 152645, 152646, 152647, 152648, 152649, 152650, 152651, 152652, 152653, 152654, 152655, 152656, 152657, 152658, 152659, 152660, 152661, 152662, 152663, 152664, 152665, 152666, 152667, 152668, 152669, 152670, 152671, 152672, 152673, 152674, 152675, 152676, 152677, 152678, 152679, 152680, 152681, 152682, 152683, 152684, 152685, 152686, 152687, 152688, 152689, 152690, 152691, 152692, 152693, 152694, 152695, 152696, 152697, 152698, 152699, 152700, 152701, 152702, 152703, 152704, 152705, 152706, 152707, 152708, 152709, 152710, 152711, 152712, 152713, 152714, 152715, 152716, 152717, 152718, 152719, 152720, 152721, 152722, 152723, 152724, 152725, 152726, 152727, 152728, 152729, 152730, 152731, 152732, 152733, 152734, 152735, 152736, 152737, 152738, 152739, 152740, 152741, 152742, 152743, 152744, 152745, 152746, 152747, 152748, 152749, 152750, 152751, 152752, 152753, 152754, 152755, 152756, 152757, 152758, 152759, 152760, 152761, 152762, 152763, 152764, 152765, 152766, 152767, 152768, 152769, 152770, 152771, 152772, 152773, 152774, 152775, 152776, 152777, 152778, 152779, 152780, 152781, 152782, 152783, 152784, 152785, 152786, 152787, 152788, 152789, 152790, 152791, 152792, 152793, 152794, 152795, 152796, 152797, 152798, 152799, 152800, 152801, 152802, 152803, 152804, 152805, 152806, 152807, 152808, 152809, 152810, 152811, 152812, 152813, 152814, 152815, 152816, 152817, 152818, 152819, 152820, 152821, 152822, 152823, 152824, 152825, 152826, 152827, 152828, 152829, 152830, 152831, 152832, 152833, 152834, 152835, 152836, 152837, 152838, 152839, 152840, 152841, 152842, 152843, 152844, 152845, 152846, 152847, 152848, 152849, 152850, 152851, 152852, 152853, 152854, 152855, 152856, 152857, 152858, 152859, 152860, 152861, 152862, 152863, 152864, 152865, 152866, 152867, 152868, 152869, 152870, 152871, 152872, 152873, 152874, 152875, 152876, 152877, 152878, 152879, 152880, 152881, 152882, 152883, 152884, 152885, 152886, 152887, 152888, 152889, 152890, 152891, 152892, 152893, 152894, 152895, 152896, 152897, 152898, 152899, 152900, 152901, 152902, 152903, 152904, 152905, 152906, 152907, 152908, 152909, 152910, 152911, 152912, 152913, 152914, 152915, 152916, 152917, 152918, 152919, 152920, 152921, 152922, 152923, 152924, 152925, 152926, 152927, 152928, 152929, 152930, 152931, 152932, 152933, 152934, 152935, 152936, 152937, 152938, 152939, 152940, 152941, 152942, 152943, 152944, 152945, 152946, 152947, 152948, 152949, 152950, 152951, 152952, 152953, 152954, 152955, 152956, 152957, 152958, 152959, 152960, 152961, 152962, 152963, 152964, 152965, 152966, 152967, 152968, 152969, 152970, 152971, 152972, 152973, 152974, 152975, 152976, 152977, 152978, 152979, 152980, 152981, 152982, 152983, 152984, 152985, 152986, 152987, 152988, 152989, 152990, 152991, 152992, 152993, 152994, 152995, 152996, 152997, 152998, 152999, 153000, 153001, 153002, 153003, 153004, 153005, 153006, 153007, 153008, 153009, 153010, 153011, 153012, 153013, 153014, 153015, 153016, 153017, 153018, 153019, 153020, 153021, 153022, 153023, 153024, 153025, 153026, 153027, 153028, 153029, 153030, 153031, 153032, 153033, 153034, 153035, 153036, 153037, 153038, 153039, 153040, 153041, 153042, 153043, 153044, 153045, 153046, 153047, 153048, 153049, 153050, 153051, 153052, 153053, 153054, 153055, 153056, 153057, 153058, 153059, 153060, 153061, 153062, 153063, 153064, 153065, 153066, 153067, 153068, 153069, 153070, 153071, 153072, 153073, 153074, 153075, 153076, 153077, 153078, 153079, 153080, 153081, 153082, 153083, 153084, 153085, 153086, 153087, 153088, 153089, 153090, 153091, 153092, 153093, 153094, 153095, 153096, 153097, 153098, 153099, 153100, 153101, 153102, 153103, 153104, 153105, 153106, 153107, 153108, 153109, 153110, 153111, 153112, 153113, 153114, 153115, 153116, 153117, 153118, 153119, 153120, 153121, 153122, 153123, 153124, 153125, 153126, 153127, 153128, 153129, 153130, 153131, 153132, 153133, 153134, 153135, 153136, 153137, 153138, 153139, 153140, 153141, 153142, 153143, 153144, 153145, 153146, 153147, 153148, 153149, 153150, 153151, 153152, 153153, 153154, 153155, 153156, 153157, 153158, 153159, 153160, 153161, 153162, 153163, 153164, 153165, 153166, 153167, 153168, 153169, 153170, 153171, 153172, 153173, 153174, 153175, 153176, 153177, 153178, 153179, 153180, 153181, 153182, 153183, 153184, 153185, 153186, 153187, 153188, 153189, 153190, 153191, 153192, 153193, 153194, 153195, 153196, 153197, 153198, 153199, 153200, 153201, 153202, 153203, 153204, 153205, 153206, 153207, 153208, 153209, 153210, 153211, 153212, 153213, 153214, 153215, 153216, 153217, 153218, 153219, 153220, 153221, 153222, 153223, 153224, 153225, 153226, 153227, 153228, 153229, 153230, 153231, 153232, 153233, 153234, 153235, 153236, 153237, 153238, 153239, 153240, 153241, 153242, 153243, 153244, 153245, 153246, 153247, 153248, 153249, 153250, 153251, 153252, 153253, 153254, 153255, 153256, 153257, 153258, 153259, 153260, 153261, 153262, 153263, 153264, 153265, 153266, 153267, 153268, 153269, 153270, 153271, 153272, 153273, 153274, 153275, 153276, 153277, 153278, 153279, 153280, 153281, 153282, 153283, 153284, 153285, 153286, 153287, 153288, 153289, 153290, 153291, 153292, 153293, 153294, 153295, 153296, 153297, 153298, 153299, 153300, 153301, 153302, 153303, 153304, 153305, 153306, 153307, 153308, 153309, 153310, 153311, 153312, 153313, 153314, 153315, 153316, 153317, 153318, 153319, 153320, 153321, 153322, 153323, 153324, 153325, 153326, 153327, 153328, 153329, 153330, 153331, 153332, 153333, 153334, 153335, 153336, 153337, 153338, 153339, 153340, 153341, 153342, 153343, 153344, 153345, 153346, 153347, 153348, 153349, 153350, 153351, 153352, 153353, 153354, 153355, 153356, 153357, 153358, 153359, 153360, 153361, 153362, 153363, 153364, 153365, 153366, 153367, 153368, 153369, 153370, 153371, 153372, 153373, 153374, 153375, 153376, 153377, 153378, 153379, 153380, 153381, 153382, 153383, 153384, 153385, 153386, 153387, 153388, 153389, 153390, 153391, 153392, 153393, 153394, 153395, 153396, 153397, 153398, 153399, 153400, 153401, 153402, 153403, 153404, 153405, 153406, 153407, 153408, 153409, 153410, 153411, 153412, 153413, 153414, 153415, 153416, 153417, 153418, 153419, 153420, 153421, 153422, 153423, 153424, 153425);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
