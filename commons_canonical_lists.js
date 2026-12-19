@@ -197,6 +197,7 @@
     editing: null,
     draft: "",
     widths: { item: null, subject: null, proposed: null, side: 420 },
+    hidden: {},
     bags: {},
     colleges: null,
     subjCodes: null,
@@ -1080,15 +1081,33 @@
     b.addEventListener("click", function () { sortPress(col); });
     return b;
   }
+  // Columns a reader can hide on a tab (Sam, 2026-12-19). Item always stays.
+  // Proposed title starts hidden on Subjects, where every row is curated.
+  var COL_MIN = 24, COL_MAX = 2000;
+  var COL_LABEL = { subject: "Subject", proposed: "Proposed title", status: "Status" };
+  function colHidden(tab, col) {
+    var h = state.hidden[tab];
+    if (h && Object.prototype.hasOwnProperty.call(h, col)) return !!h[col];
+    return tab === "subjects" && col === "proposed";
+  }
+  function hideableCols(tab) {
+    var c = [];
+    if (SUBJECT_COL[tab]) c.push("subject");
+    c.push("proposed", "status");
+    return c;
+  }
+
   function grip(col) {
     var g = el("span", { class: "ccl-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + col + " column", tabindex: "0", title: "Drag to resize" });
     function width() {
       if (state.widths[col] != null) return state.widths[col];
+      var cell = g.closest ? g.closest("th") : null;
+      if (cell && cell.offsetWidth) return cell.offsetWidth;
       return col === "item" ? 360 : col === "subject" ? 160 : 280;
     }
     function set(w) {
-      var min = col === "item" ? 160 : col === "subject" ? 105 : 150;
-      state.widths[col] = Math.max(min, Math.min(w, 720));
+      // Sam, 2026-12-19: a column resizes to any width, down to a sliver.
+      state.widths[col] = Math.max(COL_MIN, Math.min(w, COL_MAX));
       paint();
     }
     var drag = null;
@@ -1224,6 +1243,20 @@
     var wrap = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.wrap ? "true" : "false", text: "Wrap text" });
     wrap.addEventListener("click", function () { state.wrap = !state.wrap; paint(); });
     note.appendChild(wrap);
+    var cols = el("span", { class: "ccl-cols", role: "group", "aria-label": "Columns" });
+    cols.appendChild(el("span", { text: "Columns:" }));
+    hideableCols(tab).forEach(function (col) {
+      var off = colHidden(tab, col);
+      var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : COL_LABEL[col];
+      var b = el("button", { type: "button", class: "ccl-word", text: (off ? "Show " : "Hide ") + label });
+      b.addEventListener("click", function () {
+        state.hidden[tab] = state.hidden[tab] || {};
+        state.hidden[tab][col] = !off;
+        paint();
+      });
+      cols.appendChild(b);
+    });
+    note.appendChild(cols);
     panel.appendChild(note);
 
     var split = el("div", { class: "ccl-split" });
@@ -1234,11 +1267,16 @@
     });
     var table = el("table", { class: "ccl-table " + (state.wrap ? "ccl-wrap" : "ccl-nowrap") });
     var colg = el("colgroup");
-    colg.appendChild(el("col", { style: "width:" + (state.widths.item || (SUBJECT_COL[tab] ? "38%" : "44%")) }));
-    if (SUBJECT_COL[tab]) colg.appendChild(el("col", { style: "width:" + (state.widths.subject || "16%") }));
+    var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject");
+    var showProposed = !colHidden(tab, "proposed");
+    var showStatus = !colHidden(tab, "status");
+    function px(w) { return typeof w === "number" ? w + "px" : w; }
+    var itemDefault = showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
+    colg.appendChild(el("col", { style: "width:" + px(state.widths.item || itemDefault) }));
+    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "16%") }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:26%" }));
-    colg.appendChild(el("col", { style: "width:" + (state.widths.proposed || (SUBJECT_COL[tab] ? "32%" : "40%")) }));
-    colg.appendChild(el("col"));
+    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (SUBJECT_COL[tab] ? "32%" : "40%")) } : {}));
+    if (showStatus) colg.appendChild(el("col"));
     table.appendChild(colg);
     var thead = el("thead");
     var hr = el("tr");
@@ -1251,14 +1289,14 @@
       return cell;
     }
     hr.appendChild(th("ccl-item", "item", "Item"));
-    if (SUBJECT_COL[tab]) hr.appendChild(th("", "subject", FILTERS[tab] ? "Subject" : "Common subject"));
+    if (showSubject) hr.appendChild(th("", "subject", FILTERS[tab] ? "Subject" : "Common subject"));
     if (tab === "ppm") {
       var ep = el("th", { scope: "col", text: "" });
       ep.appendChild(glossaryNode("Entry point"));
       hr.appendChild(ep);
     }
-    hr.appendChild(th("", "proposed", "Proposed title"));
-    hr.appendChild(th("", "status", "Status"));
+    if (showProposed) hr.appendChild(th("", "proposed", "Proposed title"));
+    if (showStatus) hr.appendChild(th("", "status", "Status"));
     thead.appendChild(hr);
     table.appendChild(thead);
     var tb = el("tbody");
@@ -1275,7 +1313,7 @@
       if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccl-code", text: "Also: " + r.also }));
       if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccl-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
       tr.appendChild(td);
-      if (SUBJECT_COL[tab]) tr.appendChild(el("td", { class: "ccl-center", text: commonSubject(tab, r) }));
+      if (showSubject) tr.appendChild(el("td", { class: "ccl-center", text: commonSubject(tab, r) }));
       if (tab === "ppm") {
         var linkTd = el("td");
         if (r.entryUrl) {
@@ -1286,9 +1324,8 @@
         } else linkTd.textContent = "—";
         tr.appendChild(linkTd);
       }
-      var proposed = rowProposed(tab, r);
-      tr.appendChild(el("td", { class: "ccl-left", text: proposed || "—" }));
-      tr.appendChild(el("td", { class: "ccl-center", text: rowStatus(tab, r) }));
+      if (showProposed) tr.appendChild(el("td", { class: "ccl-left", text: rowProposed(tab, r) || "—" }));
+      if (showStatus) tr.appendChild(el("td", { class: "ccl-center", text: rowStatus(tab, r) }));
       tb.appendChild(tr);
     });
     table.appendChild(tb);
