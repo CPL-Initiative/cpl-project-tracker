@@ -656,7 +656,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-20",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -677,7 +677,7 @@
           "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
           "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
           "owner": "COBI, as the CPL curator's eLumen delegate",
-          "recheck_on": "2026-12-19"
+          "recheck_on": "2026-12-20"
         }
       ]
     },
@@ -1659,7 +1659,7 @@
           "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
           "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
           "owner": "COBI, as the CPL curator's eLumen delegate",
-          "recheck_on": "2026-12-19"
+          "recheck_on": "2026-12-21"
         }
       ]
     },
@@ -3528,7 +3528,7 @@
         "11:16Z Dec 17: program_requirement_records and coci_college_programs, the minute the nightly click-through opened the Programs List"
       ],
       "found_on": "2026-12-18",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-20",
       "owner": "COBI (Programs)",
       "leaves_when": "A 24-hour read of edge_logs shows no HTTP 500 on program_requirement_records or coci_college_programs, or each remaining one is explained on this row.",
       "frees": {
@@ -3542,7 +3542,7 @@
       "pillar": "Collect",
       "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
       "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
-      "recheck_note": "S836n, 11:12Z firing, Dec 18, measured with EXPLAIN (ANALYZE, BUFFERS) between 11:25Z and 11:45Z. The database's time for one statement swings, so no single timing says which read runs long on its own: one loaded_at day window (kb/_commons_data_live.py, RECORD_DAY_QS; Nov 13, 622 rows; a sequential scan of all 20,027 rows, 4,850 buffers) took 3,877 ms and then 15 ms; the census's last offset page of program_requirement_records (20,095 buffers) took 1,875 ms and then 164 ms; of coci_college_programs (8,971 buffers) 918 ms and then 1,472 ms. The anon timeout is 3 seconds. The harvest gap census is a third reader of these tables and failed with HTTP 500 on Dec 17 (runs 50162094954, 49976712356): #5067 reads both lists by key (65 and about 300 buffers a page) and asks a failed page again; its trial run 50286721341 matched main's 07:30Z census in every field but written_at. Still owed: the day windows (36 counts, 8 at a time, each a full scan; an index on loaded_at or one request at a time with a retry) and the Programs List's own reads in program_requirements.js, not measured. S836n, the 12:12Z firing: #5071 writes the index on loaded_at as a migration (the table's only index is its primary key, read live from pg_indexes at about 12:22Z), cleared by COBIx at 12:25Z and waiting on its test (the merge workflow brought it up to main after #5073 fixed a test that pinned the apply pointer); it applies from main after the merge. Owed after the apply: one EXPLAIN of a day-window count showing the index in use, and a 24-hour read of edge_logs. The Programs List's own reads are still not measured."
+      "recheck_note": "S841n, 2026-12-19 (the 10:12Z firing): the 24-hour read of edge_logs this row asks for, 2026-12-18T10:30Z to 2026-12-19T10:30Z. Anon HTTP 500 answers: program_requirement_records 13 (42 in the earlier 24 hours), coci_college_programs 4, and course_outcomes 15, which this row had not counted. The Commons data build's day-window burst is gone: no 500 in the 07:00Z hour of Dec 19, after the loaded_at index of #5071. What remains, each with its caller: (1) the Programs List's own first pages, asked by the Commons click-through's headless browser at 10:30Z and 10:49Z on Dec 18 and 10:20Z on Dec 19: program_requirement_records?...&checked=is.true&order=college,control_number (4, 4 and 3 answers, 3.1 to 4.0 seconds at the origin) and coci_college_programs?select=college,control_number&status=eq.Active&order=college,control_number (1, 1 and 2). program_requirements.js getAllRows pages by offset, asks count=exact on the first page and tries a 5xx once more, so the List still filled; the fix is to page by key and ask the count once, as #5063 and #5067 did. (2) course_outcomes by Python-urllib after outcome loads, at 18:36Z to 18:38Z on Dec 18 and 06:04Z, 07:41Z and 07:42Z on Dec 19: 8 answers to select=id (a count) and 3 to keyset pages of 1,000 full rows (5.1 to 8.1 seconds); the runs that asked ended in a commit, so a retry passed. (3) one program_requirement_records keyset page by Python-urllib at 18:41Z on Dec 18 (6.1 seconds). (4) five answers to hand-typed curl reads at 01:09Z on Dec 19 with no limit (course_outcomes by kind 4, program_requirement_records 1). The exit test is not met; the Programs List paging change is the next build item on this row."
     },
     {
       "id": "hunt-programs-s796n-lookup-found-unfiled-by-rule",
@@ -4601,7 +4601,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-21",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4615,16 +4615,7 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_reread|Napa Valley College",
-      "also": [
-        {
-          "key": "hunt-courses-napa-valley-committee-pdfs-not-indexed-s828",
-          "source": "https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record/index.html (census 49204036771 reached it, HTTP 200, title Curriculum Course Outlines); Sam's Connect rulings of 2026-12-16, item 2 (711 public committee PDFs)",
-          "reason": "The census records Napa Valley College as refused because its CourseLeaf course inventory (nextcat.napavalley.edu/courseadmin) answers 401. Sam's ruling names another public source: the committee's outline PDFs, 711 of them, for 445 courses. This firing did not index them: the night's preparation runs went to Victor Valley and Copper Mountain. Napa Valley College holds 1 SLO row and 1 objective row in course_outcomes (live read, 06:25Z). Next: on a new claude/slo-napa_valley branch, kb/course_outline_index/.run with pdflist= that page and slugs=napa_valley (the Gavilan road, #4350); if the PDFs sit one page deeper, the index names the pages; then a trial of the PDF reader.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-19"
-        }
-      ]
+      "key": "outline_reread|Napa Valley College"
     },
     {
       "area": "programs",
@@ -6396,7 +6387,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-21",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -6410,16 +6401,7 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_reread|Merced College",
-      "also": [
-        {
-          "key": "elumen_guest|Merced College",
-          "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-          "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-          "owner": "COBI, as the CPL curator's eLumen delegate",
-          "recheck_on": "2026-12-19"
-        }
-      ]
+      "key": "outline_reread|Merced College"
     },
     {
       "area": "programs",
