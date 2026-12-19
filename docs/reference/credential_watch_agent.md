@@ -39,7 +39,7 @@ established. I don't want our nightly jobs to collide"*, then *"Go"*).** Step 10
 [`scheduled_sessions`](scheduled_sessions.md) runs this page once a UTC day, a slice of issuers a night, until its
 stopping rule moves it back to weekly. The Monday routine is disabled: section *Armed*.
 
-**The stopping rule's count (nights in a row under 25 added or changed):** 4 of 14 at 2026-11-15. 2026-11-11 added 25 and retired 1 (#3103), which resets it; 2026-11-12 changed none (#3141); 2026-11-13 added 1 and changed 1 (#3210); 2026-11-14 added 3; 2026-11-15 changed 1. Each night's step 10 updates this line.
+**The stopping rule's count (nights in a row under 25 added or changed):** 4 of 14 at 2026-11-15. 2026-11-11 added 25 and retired 1 (#3103), which resets it; 2026-11-12 changed none (#3141); 2026-11-13 added 1 and changed 1 (#3210); 2026-11-14 added 3; 2026-11-15 changed 1. No run from 2026-11-16 to 2026-12-12 (the stall). Since the restart every night run stayed under 25: 2026-12-13 added 2 and renamed 1; 2026-12-15 added 3 and changed 3; 2026-12-17 added 3 (#5007); 2026-12-18 added 4 (#5055); 2026-12-19 added 8 and renamed 1. That is five nights run since the restart; 2026-12-14 and 2026-12-16 have no report, outcome not recorded. Each night's step 10 updates this line.
 
 ## What it keeps current
 
