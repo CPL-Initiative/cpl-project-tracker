@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-19_s843_misfile_remint_discipline.sql
-name=s843_misfile_remint_discipline
+file=kb/migrations/2026-12-19_s845_cr_reference_decisions_ddl_rls.sql
+name=s845_cr_reference_decisions_ddl_rls
