@@ -4,7 +4,7 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1776,
+  "file_datasets": 1777,
   "external_services": 216,
   "consumers": 863,
   "workflows": 88,
@@ -318,7 +318,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 644,
+     "line": 800,
      "tabs": [
       "cpl-stories"
      ]
@@ -752,7 +752,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 688,
+     "line": 844,
      "tabs": [
       "cpl-stories"
      ]
@@ -1420,7 +1420,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1961
+     "line": 1965
     },
     {
      "id": "module:admin.js",
@@ -2204,7 +2204,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2622
+     "line": 2626
     }
    ],
    "main_committers": []
@@ -2308,7 +2308,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1229,
+     "line": 1386,
      "tabs": [
       "cpl-stories"
      ]
@@ -2956,7 +2956,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1907,
+     "line": 2096,
      "tabs": [
       "cpl-stories"
      ]
@@ -3540,7 +3540,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1069,
+     "line": 1226,
      "tabs": [
       "cpl-stories"
      ]
@@ -3743,7 +3743,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1972
+     "line": 1976
     },
     {
      "id": "module:dashboard_filters.js",
@@ -5062,6 +5062,13 @@
   "external:www.w3.org": {
    "consumers": [
     {
+     "id": "module:a11y.config.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 1924
+    },
+    {
      "id": "module:cip_crosswalk.js",
      "kind": "module",
      "direction": "read",
@@ -5100,7 +5107,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 393,
+     "line": 549,
      "tabs": [
       "cpl-stories"
      ]
@@ -5231,7 +5238,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2286
+     "line": 2290
     }
    ],
    "main_committers": []
@@ -6809,7 +6816,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2170
+     "line": 2174
     },
     {
      "id": "module:admin.js",
@@ -7923,7 +7930,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1053,
+     "line": 1062,
      "tabs": [
       "cr-reference"
      ]
@@ -8016,7 +8023,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1084,
+     "line": 1093,
      "tabs": [
       "cr-reference"
      ]
@@ -8062,7 +8069,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1082,
+     "line": 1091,
      "tabs": [
       "cr-reference"
      ]
@@ -8351,7 +8358,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2561
+     "line": 2565
     },
     {
      "id": "module:college_briefing.js",
@@ -8982,7 +8989,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1085,
+     "line": 1094,
      "tabs": [
       "cr-reference"
      ]
@@ -9546,7 +9553,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 890
+     "line": 1258
     }
    ],
    "served": false,
@@ -10321,7 +10328,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1853,
+     "line": 2035,
      "tabs": [
       "cpl-stories"
      ]
@@ -18254,14 +18261,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 84
+     "line": 113
     },
     {
      "id": "script:kb/_build_cr_reference.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 84
+     "line": 113
     },
     {
      "id": "script:kb/_build_left_map.py",
@@ -19585,7 +19592,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 375
+     "line": 622
     },
     {
      "id": "script:kb/_build_local_subject_recommendations.py",
@@ -24399,7 +24406,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 376
+     "line": 623
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -24638,7 +24645,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 83
+     "line": 112
     },
     {
      "id": "script:kb/_build_side_by_side.py",
@@ -24840,7 +24847,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 82
+     "line": 111
     },
     {
      "id": "script:kb/_build_exhibit_repoint_list.py",
@@ -26485,7 +26492,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 377
+     "line": 624
     },
     {
      "id": "script:kb/_build_crosslist_decision_sheet.py",
@@ -30602,7 +30609,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6965,
+     "line": 6975,
      "tabs": [
       "library"
      ]
@@ -33729,7 +33736,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 8196,
+     "line": 8216,
      "tabs": [
       "library"
      ]
@@ -35987,6 +35994,19 @@
    "main_committers": []
   },
   "file:tests/cr_recommended_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/cr_reference_rules_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -45318,7 +45338,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 378
+     "line": 449
     },
     {
      "id": "script:scripts/story_logos_file.py",
@@ -57372,7 +57392,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 364
+     "line": 433
     }
    ],
    "main_committers": []
@@ -57394,7 +57414,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 548,
+     "line": 704,
      "tabs": [
       "cpl-stories"
      ]
@@ -57650,7 +57670,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 200,
+     "line": 203,
      "tabs": [
       "cr-reference"
      ]
@@ -57660,7 +57680,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 245,
+     "line": 248,
      "tabs": [
       "cr-reference"
      ]
@@ -72450,7 +72470,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 370,
+     "line": 373,
      "tabs": [
       "cr-reference"
      ]
@@ -72460,7 +72480,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 395,
+     "line": 398,
      "tabs": [
       "cr-reference"
      ]
@@ -77437,7 +77457,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 845,
+     "line": 854,
      "tabs": [
       "cr-reference"
      ]
@@ -99562,11 +99582,11 @@
     "kb/_build_subject_courses.py",
     "kb/_build_program_ladders.py",
     "kb/_build_noncredit_subject_titles.py",
+    "kb/_statewide_subject_codes.py",
     "kb/_build_local_subject_recommendations.py",
     "kb/_mid_readiness.py",
     "kb/_outline_hunt.py",
     "kb/_collect_hunts.py",
-    "kb/_statewide_subject_codes.py",
     "kb/_subject_sources.py",
     "kb/_mq_view.py",
     "kb/_csr_propose_codes.py",
@@ -100255,6 +100275,7 @@
     "tests/map_ace_catalog_cr_test.py",
     "tests/cr_recommended_test.py",
     "tests/cr_units_subjects_test.py",
+    "tests/cr_reference_rules_test.py",
     "tests/cr_review_d9_test.py",
     "tests/map_dash_reports_test.py",
     "tests/college_activity_applied_rate_test.py",
