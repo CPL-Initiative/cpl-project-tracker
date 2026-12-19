@@ -226,8 +226,11 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
     const live0 = api.state.live;
     btn.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
     const dlg = w.document.querySelector(".shm[role='dialog'][aria-modal='true']");
-    check("S5: ⭐ it opens the full story: photo, name, units before the path, quote and logo; the rotation pauses",
-      live0 === true && !!dlg && dlg.querySelector("h2").textContent === "John" && dlg.querySelector(".shm-cap").textContent === "15 units in Wastewater Professional → College Graduate" &&
+    // S844 (Sam, 2026-12-19): the path, then the units large, the headline, the story, the quote, the logo and More CPL stories.
+    check("S5: ⭐ it opens the full story: photo, name, the path, the units large, quote, logo and More CPL stories; the rotation pauses",
+      live0 === true && !!dlg && dlg.querySelector("h2").textContent === "John" && dlg.querySelector(".shm-path").textContent === "Wastewater Professional → College Graduate" &&
+      dlg.querySelector(".shm-units b").textContent === "15" && dlg.querySelector(".shm-units span").textContent === "units of college credit" &&
+      dlg.querySelector(".shm-more").textContent === "More CPL stories" && /index\.html$/.test(dlg.querySelector(".shm-more").getAttribute("href")) &&
       dlg.querySelector(".shm-q").textContent === "\u201CIt all counted.\u201D" && dlg.querySelector("img.sh-logo").getAttribute("src") === "../my/logos/sbvc.png" &&
       dlg.querySelector(".shm-photo img.shm-main").getAttribute("src") === "../my/photos/johnn.jpg" && api.state.live === false && w.document.activeElement === dlg.querySelector(".shm-close"));
     w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

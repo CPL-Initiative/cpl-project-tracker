@@ -227,6 +227,8 @@
       var h = el(o.head), was = h && h.nextElementSibling, img;
       if (was && was.classList.contains("sh-logo")) was.parentNode.removeChild(was);
       if (h && (img = logo(p, o.dir))) h.insertAdjacentElement("afterend", img);
+      if (o.shown) o.shown(p, n);  // a page that lays the story out to its text (the funding hero's curve, S844)
+      if (img && o.shown && !img.complete) img.addEventListener("load", function () { o.shown(p, n); });
     }
     function show(n) {
       if (!clips.length) return;
@@ -369,6 +371,13 @@
     ".shm-cap{margin:0;font-size:1rem;color:var(--heading,#082B61);}" +
     ".shm-hd{margin:0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.1rem;color:var(--heading,#082B61);}" +
     ".shm-q{margin:0;font-size:1rem;line-height:1.5;}" +
+    ".shm-path{margin:0;font-size:1rem;color:var(--heading,#082B61);}" +
+    ".shm-units{margin:6px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--heading,#082B61);}" +
+    ".shm-units b{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.2rem,1.6rem + 1.6vw,3rem);line-height:1;color:var(--title,#072C66);}" +
+    ".shm-story{margin:0;padding-top:12px;border-top:1px solid var(--line,#D6DCE5);font-size:1rem;line-height:1.55;}" +
+    ".shm-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px;}" +
+    ".shm-more{color:var(--link,#0D5BC6);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center;}" +
+    ".shm-more:focus-visible{outline:3px solid var(--accent,#1671D9);outline-offset:2px;}" +
     ".shm-text .sh-logo{display:block;max-height:52px;max-width:14rem;width:auto;height:auto;object-fit:contain;padding:4px;border-radius:4px;background:#fff;}" +
     ".shm-close{position:absolute;top:10px;right:12px;z-index:2;font:inherit;font-size:.95rem;min-height:28px;padding:2px 10px;border:0;border-radius:999px;background:var(--surface,#fff);" +
       "color:var(--link,#0D5BC6);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
@@ -392,14 +401,23 @@
     var back = doc.createElement("div"); back.className = "shm-back";
     var id = "shm-t-" + String(p.k || "s").replace(/[^a-z0-9]/gi, "");
     var src = p.photo ? (/^(blob:|data:|https?:|\/)/.test(p.photo) ? p.photo : dir + p.photo) : "";
+    // S844 (Sam, 2026-12-19, "let's roll with that"): the path, the units large, the headline, the whole story, its
+    // quote, the logo and "More CPL stories" (the story view, o.more or the story folder's index.html).
+    var path = String(p.path || "").trim(), u = p.units ? String(p.units) : "";
+    var uWord = u ? (Number(u) === 1 ? "unit" : "units") + " of college credit" : "";
+    if (!u && p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0) { u = String(p.unitsLabel); uWord = ""; }
+    var more = o.more || dir + "index.html";
     back.innerHTML = '<div class="shm" role="dialog" aria-modal="true" aria-labelledby="' + id + '">' +
       '<button type="button" class="shm-close">Close</button>' +
       (src ? '<div class="shm-photo"><img class="sh-back" src="' + esc(src) + '" alt="" aria-hidden="true"><img class="shm-main" src="' + esc(src) + '" alt="' + esc((p.name || "The student") + ", " + (p.college || "")) + '"></div>' : "") +
       '<div class="shm-text"><h2 id="' + id + '">' + esc(p.name || "") + "</h2>" +
-      (caption(p) ? '<p class="shm-cap">' + esc(caption(p)) + "</p>" : "") +
+      (path ? '<p class="shm-path">' + esc(path) + "</p>" : (caption(p) ? '<p class="shm-cap">' + esc(caption(p)) + "</p>" : "")) +
+      (u ? '<p class="shm-units"><b>' + esc(u) + "</b><span>" + esc(uWord) + "</span></p>" : "") +
       (p.head ? '<p class="shm-hd">' + esc(p.head) + "</p>" : "") +
-      (p.quote ? '<p class="shm-q">\u201C' + esc(p.quote) + "\u201D</p>" : "") + "</div></div>";
-    var lg = logo(p, dir); if (lg) back.querySelector(".shm-text").appendChild(lg);
+      (p.story ? '<p class="shm-story">' + esc(p.story) + "</p>" : "") +
+      (p.quote ? '<p class="shm-q">\u201C' + esc(p.quote) + "\u201D</p>" : "") +
+      '<div class="shm-foot"><a class="shm-more" href="' + esc(more) + '">More CPL stories</a></div></div></div>';
+    var lg = logo(p, dir); if (lg) back.querySelector(".shm-foot").insertAdjacentElement("afterbegin", lg);
     (doc.body || doc.documentElement).appendChild(back);
     var dlg = back.querySelector(".shm"), closeBtn = back.querySelector(".shm-close"), done = false;
     function key(e) {
