@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1747,
-    "bytes": 20989530,
+    "bytes": 20994872,
     "over_budget": 9,
     "handoff_max": 841,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 188,
-        "bytes": 7554063,
+        "bytes": 7554367,
         "over": 3
       },
       "index": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 590368,
+        "bytes": 590993,
         "over": 4
       },
       "handoff": {
         "files": 790,
-        "bytes": 6691399,
+        "bytes": 6695812,
         "over": 1
       }
     },
@@ -61,9 +61,9 @@
       "vault_heavy_path": 123
     },
     "vault": {
-      "files": 35308,
-      "bytes": 2058931579,
-      "heavy_bytes": 1426149533,
+      "files": 35314,
+      "bytes": 2059073433,
+      "heavy_bytes": 1426157323,
       "heavy_share": 0.693,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -210,13 +210,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 516270,
+        "bytes": 516341,
         "limit": 150000,
         "lane": "other",
-        "over_by": 366270,
+        "over_by": 366341,
         "ratio": 3.44
       },
-      "message": "516,270 B is 3.4× the other budget (150,000 B) — candidate for compaction",
+      "message": "516,341 B is 3.4× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -387,10 +387,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24627601,
+        "bytes": 24635103,
         "kind": "dir"
       },
-      "message": "directory totals 24,627,601 B inside the vault"
+      "message": "directory totals 24,635,103 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1467,10 +1467,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2277410,
+        "bytes": 2277698,
         "kind": "file"
       },
-      "message": "2,277,410 B single file inside the vault"
+      "message": "2,277,698 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
