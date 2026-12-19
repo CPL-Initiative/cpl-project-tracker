@@ -172,3 +172,48 @@ Let go: no PR subscription, check-in or artifact watch was made. The queue lock 
 released at the end of the firing.
 
 Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$20 + $0; 13:12-14:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#5123). Waiting on COBIx: none. Hunt rows added: 0 (1 closed, 6 rechecked, 1 count corrected).
+
+**The 14:12Z firing** (the night's last). No session was live at 14:13Z (the one open PR, #4726, last moved on Dec 13;
+`main`'s last human merge was #5125 at 14:03Z, the 13:12Z firing's section, and the queue lock was free). Not the
+night's first firing, so no dashboard dispatch.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready to read (census of 07:44Z; floor 25; 30 more wait
+on a reader change), no freed batch, no rotation, and the UTC day's outline slots used. No capture, no paid read and
+no outline run went out; $0.
+
+What it did:
+- **#5126** (high-risk by derivation; merged 14:41Z on COBIx's No blockers of 14:40Z): **Module 4.1 (Supporting CPL
+  for Veterans) is published.** Sam approved its draft on Dec 14 at 20:12Z, and every `library-publish.yml` run since
+  skipped it, *"its page carries the tag `<nav>`"* (run 50471739720 at 09:39Z was the newest). The nav is the contents
+  list `contents.mjs` builds from the h2 headings after the drafter's allowlist passes the model's main; the
+  publisher's allowlist ran with the list still in the page, so no long new piece had published.
+  `scripts/library_publish.py` now takes that one fixed form out first (`strip_contents`), as it does a figure;
+  any other nav, attribute, tag or off-page link is still refused (12 new checks, 93 of 93). **Live:** run
+  50500280690 on `main` (dispatched 14:41Z) published it, moved the record and passed its accessibility check with 0
+  findings. Read at about 14:48Z: the record is Version 1, status draft, at
+  `library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/`, not on the public list, `regen` cleared. `cpl_memory`
+  `f-library-publisher-refused-contents-nav-module-4-1-s841n`; receipt
+  `kb/receipts/cpl_memory_s841n_2026-12-19_1412z.json`.
+- **Step 6, the Library's requests, read live at about 14:15Z** (the three earlier firings left this unconfirmed):
+  of the seven requested and nine revise rows, Module 4.1 was the only one approved. Every other row carries a draft
+  made after its request and no approval, so each waits on its requester's press: Sam (Modules 3.1 and 4.5, the ELL
+  healthcare page), Ally Barker (the MAP roles guide, How to confirm, whose older row is carried into the newer),
+  Kristen Himmerick (ESS 26-75, marked TEST, and Module 4.5's document). IACA (Crystal Nasio, Oct 26) carries no
+  note and no draft, as the lane says. None waits on the queue.
+
+Hunt rows:
+
+| Row | Source | What | Owner | Recheck |
+|---|---|---|---|---|
+| `hunt-library-contents-id-starting-with-digit-refused-s841n` | COBIx on #5126 | `contents.mjs` can give a heading an id that starts with a digit; the publisher takes `#id` only with a letter first, so such a piece would be refused on approval. No piece has met it. | Sky (Library) | Dec 22 |
+
+Open PRs as this firing leaves them: #4726 (S803n's draft, as it stands).
+
+Not worked this firing, each still due: the Sam-owned and Sky-owned hunt rows past their recheck dates (the 13:12Z
+firing's count stands; none rechecked here). The standing sheet's replies were not read. The first outline run of
+Dec 20 UTC is Glendale's full guest read.
+
+Let go: no PR subscription, check-in or artifact watch was made. The queue lock (`S841n 2026-12-19T14:12Z`) is
+released at the end of the firing.
+
+Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$15 + $0; 14:12-15:05 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#5126). Waiting on COBIx: none. Hunt rows added: 1.
