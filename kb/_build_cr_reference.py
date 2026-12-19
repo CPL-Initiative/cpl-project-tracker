@@ -111,6 +111,10 @@ CREDS = os.path.join(ROOT, "kb", "credential_recs.json")
 CIDS = os.path.join(ROOT, "kb", "reference", "cid_descriptors.json")
 CCNS = os.path.join(ROOT, "kb", "reference", "ccn_courses.json")
 OUT = os.path.join(ROOT, "kb", "cr_reference_worklist.json")
+# The live decisions, as the Commons card reads them (kb/_build_commons_status.py CR_LIVE, #3447 item 2): written from
+# the same live read as the worklist, with only the columns CR_LIVE_KEYS allows, never who saved a decision.
+LIVE_OUT = os.path.join(ROOT, "kb", "status", "cr_decisions_live.json")
+LIVE_KEYS = ("group_key", "decision", "members", "excluded", "updated_at")
 
 # ── THE NAMING CASCADE (Sam, 2026-08-13) ───────────────────────────────────
 #
@@ -1175,6 +1179,13 @@ def build(decisions=None):
         g["decision"] = (d or {}).get("decision") or None
         g["primary_subject"] = ns["primary"] if ns else ""
         g["secondary_subjects"] = ns["secondary"] if ns else []
+        # An M-ID filed under neither subject the curator named is a re-mint lead
+        # (q-cr-reference-28-groups-mid-prefix-mismatch-s839): listed, never acted on here.
+        named = {ns["primary"], *ns["secondary"]} - {""} if ns else set()
+        g["mid_outside_subjects"] = sorted(c for c in g.get("courses") or ()
+                                           if named and MID_RE.match(c) and MID_RE.match(c).group(1) not in named)
+        if g["mid_outside_subjects"]:
+            stats["groups_mid_outside_subjects"] += 1
         if d:
             stats["groups_decided"] += 1
         if d and d.get("decision") == "confirmed":
@@ -1237,6 +1248,30 @@ def build(decisions=None):
     return groups, dict(stats)
 
 
+def live_rows_doc(decisions):
+    """The decision rows as kb/status/cr_decisions_live.json holds them: the
+    allowlisted columns only, in group_key order, and no clock of its own, so
+    an unchanged table writes the same bytes."""
+    rows = [{k: r.get(k) for k in LIVE_KEYS} for r in decisions if r.get("group_key")]
+    rows.sort(key=lambda r: (r["group_key"], str(r.get("updated_at") or "")))
+    return {"_generated_by": "kb/_build_cr_reference.py",
+            "_what": "public.cr_reference_decisions as read live by the CR Reference build; the Commons card "
+                     "reads it (kb/_build_commons_status.py). Who saved a decision is never copied.",
+            "rows": rows}
+
+
+def write_if_changed(path, doc):
+    text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() == text:
+                return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return True
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Build kb/cr_reference_worklist.json")
@@ -1262,6 +1297,9 @@ def main(argv=None):
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False)
     print(f"→ {OUT}")
+    # Only a live read is synced: a snapshot run is a replay and must not stand in for the table.
+    if not args.decisions:
+        print("→ %s (%s)" % (LIVE_OUT, "written" if write_if_changed(LIVE_OUT, live_rows_doc(decisions)) else "unchanged"))
     for k in sorted(stats):
         v = stats[k]
         print(f"  {k:34} {v:,}" if isinstance(v, int) else f"  {k:34} {v}")

@@ -94,6 +94,8 @@ peers = (
     + [peer("3 hours in Industrial Electrical Systems", "NCCER", c, "IETE", "INDT M1050", "M-ID") for c in "OPQ"]
     + [peer("3 hours in Automotive Brakes", "ASE A5", c, "AUT", "AUTO M1010", "M-ID") for c in "RS"]
     + [peer("4 hours in Engine Repair", "ASE A1", c, "AUTO", "AUTO M1020", "M-ID") for c in "TU"]
+    # An M-ID filed under neither named subject (the S839 re-mint lead): AVIA decided, the card under INDT.
+    + [peer("2 hours in Maintenance Procedures Laboratory", "FAA A&P", c, "AVIATEK", "INDT M10XA", "M-ID") for c in "XY"]
 )
 
 
@@ -132,6 +134,8 @@ DECISIONS = [
         "100% subject confidence (AUTO, 2 rows/2 colleges)"),
     row("engine repair", "confirmed", "Engine Repair (4 units)", ["4 hours in Engine Repair"],
         "100% subject confidence (AUTO, 2 rows/2 colleges)"),
+    row("maintenance procedures laboratory", "confirmed", "Maintenance Procedures Laboratory (2 units)",
+        ["2 hours in Maintenance Procedures Laboratory"], "Subject: AVIA. Confirmed by Sam."),
     # An unrelated "Split from" note that names another line must not join the split.
     row("ap art history", "confirmed", "AP Art History (3 units)", ["3 hours in AP Art History"],
         "Subject: ARTH. Split from GE-bucket line (3 hours in Arts or Humanities)."),
@@ -270,6 +274,30 @@ for argv in ([], ["--decisions", os.path.join(d, "missing.json")]):
 with open(os.path.join(d, "empty.json"), "w") as fh:
     json.dump({"rows": []}, fh)
 check(raises(lambda: b.load_decisions(os.path.join(d, "empty.json"))), "an empty snapshot must fail, not build")
+
+# ── 5. M-IDs outside the named subjects, and the live file (S840) ─────────
+mpl = G.get("maintenance procedures laboratory") or {}
+check(mpl.get("mid_outside_subjects") == ["INDT M10XA"],
+      "an M-ID under neither named subject must be listed, got %r" % mpl.get("mid_outside_subjects"))
+check((G.get("engine repair") or {}).get("mid_outside_subjects") == [],
+      "an M-ID under the named primary must not be listed")
+check((G.get("welding fundamentals") or {}).get("mid_outside_subjects") == [], "a group with no M-ID lists none")
+check(stats.get("groups_mid_outside_subjects") == 1,
+      "one group carries an M-ID outside its subjects, got %r" % stats.get("groups_mid_outside_subjects"))
+spec_c = importlib.util.spec_from_file_location("commons_status_cr", os.path.join(ROOT, "kb", "_build_commons_status.py"))
+cs = importlib.util.module_from_spec(spec_c)
+spec_c.loader.exec_module(cs)
+check(set(b.LIVE_KEYS) == set(cs.CR_LIVE_KEYS), "the live file's columns must be the Commons allowlist exactly")
+saved = [dict(r, updated_by="someone@example.edu") for r in DECISIONS]
+doc = b.live_rows_doc(saved)
+check(all(set(r) == set(b.LIVE_KEYS) for r in doc["rows"]) and "someone@example.edu" not in json.dumps(doc),
+      "the live file must never carry who saved a decision")
+check([r["group_key"] for r in doc["rows"]] == sorted(r["group_key"] for r in DECISIONS), "rows sort by group_key")
+d2 = tempfile.mkdtemp()
+lp = os.path.join(d2, "kb", "status", "cr_decisions_live.json")
+check(b.write_if_changed(lp, doc) and not b.write_if_changed(lp, b.live_rows_doc(saved)),
+      "an unchanged table must write the same bytes, so the daily run commits nothing")
+check(len(cs.live_cr_rows(d2)) == len(DECISIONS), "the Commons reader must accept the file the build writes")
 
 if failures:
     print("FAIL")
