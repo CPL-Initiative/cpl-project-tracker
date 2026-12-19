@@ -744,7 +744,7 @@
       R.mount(refresh, line, { overlays: function () { return refreshLive(NOW.M); }, onRebuilt: rebuilt }).then(null, function () { return null; });
     }
     return el("header", { cls: "cmn-top cmf-top" }, [
-      el("div", { cls: "cmf-top-row" }, [el("h2", { cls: "cmn-title", id: "cmf-h", text: "CPL Commons" }), el("span", { cls: "cmf-top-acts" }, [jobs, " ", refresh, refresh ? " " : null, all])]),
+      el("div", { cls: "cmf-top-row" }, [el("h2", { cls: "cmn-title", id: "cmf-h", text: "CPL Commons" }), el("span", { cls: "cmf-top-acts" }, [jobs, " ", el("a", { href: "#commons/lists", cls: "cmn-word", text: "Canonical lists" }), " ", refresh, refresh ? " " : null, all])]),
       line,
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       p(["Workspace to collect, curate, and connect common datasets: catalogs with program and course requirements, PLOs, SLOs, objectives, and attributes; CPL credentials and exhibits with credit recommendations and skills; and connections to the related datasets and platforms needed to clarify paths, in one integrated statewide view."], "cmn-lede"),

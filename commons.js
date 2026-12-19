@@ -984,6 +984,7 @@
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("commons", function () {
     if (ASE.on) return window.CPL_COMMONS_ASE ? CPL_COMMONS_ASE.address() : "commons/ase";
     if (SUBJ.on) return window.CPL_COMMONS_SUBJECTS ? CPL_COMMONS_SUBJECTS.address() : "commons/subjects";
+    if (LISTS.on) return window.CPL_CANONICAL_LISTS ? CPL_CANONICAL_LISTS.address() : "commons/lists";
     /* The collection view's address is #collect/...; inside the tab it reads commons/collect/..., which arrive() opens. */
     if (DATA.on) return "commons/" + (window.CPL_COMMONS_DATA ? CPL_COMMONS_DATA.address() : "collect");
     /* A card the page is folded to (#commons/card/<key>), unless a course's panel is open over it. */
@@ -1014,6 +1015,16 @@
      and local subject titles we'll be establishing from catalog data?"): #commons/subjects, #commons/subjects/<college
      slug> and #commons/subjects/disagree open it; commons_subjects.js draws it from kb/status/local_subject_titles.json. */
   var SUBJ = { on: false, view: "" };
+  /* Canonical lists (#commons/lists and #commons/lists/<tab>). Team phrase or magic link, in the list module. */
+  var LISTS = { on: false, tab: "" };
+  function showLists(root) {
+    function go() {
+      if (!window.CPL_CANONICAL_LISTS) { notice(root, "Canonical lists (commons_canonical_lists.js) could not be loaded. Reload the tab to try again."); return null; }
+      return CPL_CANONICAL_LISTS.boot(root, LISTS.tab, { noted: function (h) { seenHash = h; } });
+    }
+    if (window.CPL_CANONICAL_LISTS || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
+    return new Promise(function (res) { CPL_TABS.loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS", function () { res(go()); }); });
+  }
   function showSubjects(root) {
     function go() {
       if (!window.CPL_COMMONS_SUBJECTS) { notice(root, "The Subjects list (commons_subjects.js) could not be loaded. Reload the tab to try again."); return null; }
@@ -1132,7 +1143,8 @@
     ASE.on = !!(a && a[0] === "ase");
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
-    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card" || a[0] === "bar");
+    LISTS.on = !cm && !!(a && a[0] === "lists");
+    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && !LISTS.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card" || a[0] === "bar");
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
     /* #commons/jobs/<key> (Clarity, 2026-12-07), or an older #commons/jobs/<n> read against Sam's list as it stands.
        A job key must keep the shape this test reads (lowercase letter, then lowercase letters, digits or hyphens), or its
@@ -1145,6 +1157,7 @@
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
     if (ASE.on) { ASE.title = a.slice(1).join("/"); return true; }
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
+    if (LISTS.on) { LISTS.tab = a.slice(1).join("/") || "subjects"; return true; }
     if (DATA.on) { DATA.filter = cm ? cm[1] || "" : a.slice(1).join("/"); return true; }   // a filter, a college (college/<slug>) or both
     if (FRONT.on) return !!a;
     if (a && a[0] === "details") return true;
@@ -1157,18 +1170,19 @@
      surfaces"). Only once the tab has drawn. */
   var reboot = null;
   window.addEventListener("cpl-session-changed", function () {
-    if ((!redraw && !ASE.on && !DATA.on && !SUBJ.on && !FRONT.on && !RECORD.on) || reboot || !document.getElementById(ROOT_ID)) return;
+    if ((!redraw && !ASE.on && !DATA.on && !SUBJ.on && !LISTS.on && !FRONT.on && !RECORD.on) || reboot || !document.getElementById(ROOT_ID)) return;
     DATA.keep = DATA.on;
     reboot = Promise.resolve(boot()).then(function () { reboot = null; DATA.keep = false; }, function () { reboot = null; DATA.keep = false; });
   });
   /* boot() runs once; a later visit on an address that names a filter word redraws the cards on it. */
   window.addEventListener("cpl-tab-activated", function (e) {
     if (!(e && e.detail && e.detail.tab === "commons")) return;
-    var wasAse = ASE.on || DATA.on || SUBJ.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
+    var wasAse = ASE.on || DATA.on || SUBJ.on || LISTS.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
     var named = arrive();
     if (ASE.on) { if (named) showAse(root); return; }
     if (DATA.on) { if (named) showData(root); return; }
     if (SUBJ.on) { if (named) showSubjects(root); return; }
+    if (LISTS.on) { if (named) showLists(root); return; }
     if (wasAse || FRONT.on !== wasFront || RECORD.on !== wasRecord) { boot(); return; }
     /* #commons/jobs on the front page already drawn: open and focus the Jobs sidebar, no redraw. */
     /* A course's address on the front page already drawn opens its panel, and leaving that address (browser Back)
@@ -1463,6 +1477,7 @@
     if (ASE.on) return showAse(root);
     if (DATA.on) return showData(root);
     if (SUBJ.on) return showSubjects(root);
+    if (LISTS.on) return showLists(root);
     if (FRONT.on) return showFront(root);
     if (RECORD.on) return load().then(function (r) {
       renderDecisions(root, r.data, r.S);
