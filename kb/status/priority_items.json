@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-19T15:03:00Z",
- "head": "c38fa8bbde87d868285a51c98e6096407c2b9831",
+ "generated_at": "2026-12-19T19:59:19Z",
+ "head": "d6aeda53455f0f34761a5711ef293f56e9c5dc5f",
  "items": [
   {
    "id": "confirm",
@@ -245,17 +245,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "3,416 cards to confirm under 135 common subjects; 39 in batch 1 of the content remint, listed first; a confirm brings 3,240 to ready",
-   "n": 3416,
+   "metric": "3,404 cards to confirm under 144 common subjects; 39 in batch 1 of the content remint, listed first; a confirm brings 3,226 to ready",
+   "n": 3404,
    "list": "sam",
    "list_n": 1,
    "rank": {
     "unit": "M-ID",
-    "n": 3416,
+    "n": 3404,
     "weight": 5.58,
-    "courses": 19051,
+    "courses": 18982,
     "ready": 1,
-    "score": 19051,
+    "score": 18982,
     "pin": false
    },
    "order": {
@@ -283,14 +283,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,416 cards to confirm under 135 common subjects; 39 in batch 1 of the content remint, listed first; a confirm brings 3,240 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject BUSI Business: 181 cards, 4 in batch 1; first card BUSI M1283.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,404 cards to confirm under 144 common subjects; 39 in batch 1 of the content remint, listed first; a confirm brings 3,226 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject BUSI Business: 176 cards, 4 in batch 1; first card BUSI M1283.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "cd7dc23975651ed8178a5e2df54d2db27f1ac413edc712f7d85bdf4806219090",
+   "state_hash": "744cef2e25acc703472e43f78e5a63782190eb791a578bb9c377def2231bddd3",
    "live_overlay": null
   },
   {
@@ -3112,17 +3112,17 @@
     {
      "label": "Cards that score ready",
      "metric": "cards_ready",
-     "n": 9823,
-     "of": 15911,
-     "value": "9823 of 15911 cards",
+     "n": 9841,
+     "of": 15913,
+     "value": "9841 of 15913 cards",
      "met": false
     },
     {
      "label": "Cards waiting on a person",
      "metric": "cards_in_doubt",
-     "n": 3416,
+     "n": 3404,
      "of": null,
-     "value": "0 in doubt to rule on and 3416 with a discipline to confirm",
+     "value": "0 in doubt to rule on and 3404 with a discipline to confirm",
      "met": false
     },
     {
