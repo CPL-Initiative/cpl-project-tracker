@@ -496,11 +496,19 @@ def compute_plan(inp, today):
     # ── the identity-holding courses ──
     hlist = []
     seen = set()
+    misfiled_left_out = set()
     for c in courses:
         if c["ctrl"] in seen or ctrl_rows[c["ctrl"]] > 1 or c["ctrl"] not in by_cn:
             continue
         seen.add(c["ctrl"])
         mid = own_mid(by_cn[c["ctrl"]], members)
+        if mid and mid in inp.get("misfiled", ()):
+            # S842 (Sam, 2026-12-19): an M-ID the misfile sweep flagged at 85 or higher carries the wrong subject's
+            # code, so its courses vote for no route until it is re-minted (kb/_misfile_remint_dryrun.py). Before
+            # this, a misfiled holder graded itself right: DENT M1009 Advanced Tap Dance taught route (ii) that its
+            # college's DA code means DENT.
+            misfiled_left_out.add(mid)
+            continue
         if mid:
             hlist.append({"college": c["college"], "ns": seed.normsubj(c["subj"]), "s4": mid.split(" ")[0],
                           "mid": mid, "kind": shell_pattern(c["title"]), "band": band_of(c["credit"])})
@@ -757,6 +765,7 @@ def compute_plan(inp, today):
                    "Nothing applied; no identity file and no table written. kb/_pile_mint_apply.py lands it.",
         "_generated_by": "kb/_pile_mint_dryrun.py", "_generated_at": today,
         "inputs": inp["provenance"],
+        "misfiled_holders_left_out": sorted(misfiled_left_out),
         "measures": {
             "pile": len(pile), "pile_by_title_kind": dict(sorted(shells.items())),
             "left_out": {k: len(v) for k, v in sorted(left.items())}, "wave": len(wave),
@@ -1056,6 +1065,17 @@ def _exact_title_overlap(plan, by_ctrl):
 
 
 # ── loading ────────────────────────────────────────────────────────────────
+MISFILE_SWEEP = os.path.join(HERE, "reference", "misfile_sweep_2026-12-19.json")
+MISFILE_MIN = 85
+
+
+def misfiled_mids(path=MISFILE_SWEEP):
+    """The M-IDs the S842 sweep flagged at MISFILE_MIN or higher: filed under the wrong subject, so they never vote."""
+    if not os.path.exists(path):
+        return frozenset()
+    return frozenset(f["mid"] for f in _load(path).get("flags") or [] if f.get("confidence", 0) >= MISFILE_MIN)
+
+
 def load_inputs(kb_dir=None):
     """The committed files. `kb_dir` (default kb/, or UC_KB_DIR) is where the three identity files and the rollback
     reservation file are read, so kb/_pile_mint_apply.py can run the whole round trip in a scratch copy."""
@@ -1089,6 +1109,7 @@ def load_inputs(kb_dir=None):
         "fl_doc": _load(zdry.FL_SPLIT),
         "reservations": s4dry.add_reserved_ids(zdry.load_id_reservations(), rollback_reserved_ids(kb_dir)),
         "alias_ids": sorted(promote.reserved_alias_ids()),
+        "misfiled": misfiled_mids(),
         "staged_ids": sorted(staged_plan_ids()),
         "provenance": {
             "identity_file": "unified_courses_members.js generated_at " + str(M.get("generated_at")),
