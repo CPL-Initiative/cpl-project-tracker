@@ -259,3 +259,63 @@ Critical Rule 6, its second sentence, verbatim:
 > Two schedulers racing to push to `main` caused the messy commit chain on 2026-04-19.
 
 The decision-sheet bullet's parenthetical, verbatim: Mechanics (the reply-chip injector, `capabilities: {db: {}}`, the `replies` collection, where the file lives, the worked example) are PULL, in the vault.
+
+## Moved from CLAUDE.md (S840, 2026-12-19)
+
+`CLAUDE.md` was 62,589 bytes against its 60,000 budget (`always_loaded` in `kb/_docs_audit.py`). These passages are
+PULL: Sam's verbatim words behind rules that stay in `CLAUDE.md`, and mechanics a session reads only once it is already
+building a sheet, writing a checkpoint or starting a night run. Each is verbatim, and `CLAUDE.md` keeps the rule or a
+pointer here.
+
+### Decide, carry out, record: Sam's 2026-11-10 words
+
+> *"These decision should be made by you without needing my confirmation and
+> just stored as decisions either of us or cobix can look up if needed. you
+> could always confer with cobix on them, but we should not slow down with all
+> these decision sheets which are generally pro-forma approved by me."* Make
+
+### the sheet as the record: Sam's words
+
+> open and revise (*"a record of your decisions that i can access when needed
+> and revise if needed"*). **The ask test
+
+### the ask test: Sam's words (2026-11-16, relayed by COBIx on #3358)
+
+> *"it's better for sky
+> with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
+> looks when I can see it in action."* File
+
+### Pick a lane: Sam's words (S652, 2026-11-14)
+
+> *"stop being so cautious and pick a lane and go with it. I will see
+> the results on the commons and if there is a problem, I can address it based on the reality I'm seeing rather
+> than vague choices."* A choice
+
+### An unanswered card holds only itself: Sam's words (2026-11-02)
+
+> **An unanswered card holds only itself (Sam, 2026-11-02):** *"Let's keep building even when there is a
+> decision sheet unanswered. Just build all that you can apart from the issue raised by the sheet. I don't
+> want to hold up the bus for outliers."*
+
+### the sheet builder's mechanics
+
+> The builder in `CPLBrain/decision-sheets/` **refuses to build** when a lane
+> carries a NEEDS-SAM marker that no item covers and no `NO_OPEN_ASK` reason
+> dismisses. Add the ask to a lane and the sheet breaks until it is asked.
+> Rebuild it at every checkpoint and hand over the link. A sheet whose cards
+> changed is published under a fresh `SHEET_ID` and artifact, because its replies
+> are keyed to card position (same doc).
+
+### Rule 9's session-narrative budget
+
+> **Session-narrative budget:** a session's §11
+> subsection is ≤ ~10 lines, **at most 2** kept inline; move older ones verbatim
+> to `docs/roadmap_archive.md`.
+
+### Rule 9a's night-run and start-of-session reading lines
+
+> - **Night runs:** if the newest handoff is over 50,000 bytes, write
+> `docs/session_<N>n_<YYYY-MM-DD>.md` and put one pointer line in the handoff. Never
+> append past 60,000 bytes.
+> - **At start,** read the handoff's first 150 lines and the newest night section, not
+> the whole file.

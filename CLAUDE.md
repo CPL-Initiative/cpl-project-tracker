@@ -161,9 +161,8 @@ already decided about files you read), **exhibit-canonicalization**
 
    **The usual checkpoint edit is the lane file, not the §11 row** (a row-only
    checkpoint leaves the lanes stale); deep memory lives in `docs/reference/`,
-   and this file is never re-inflated. **Session-narrative budget:** a session's §11
-   subsection is ≤ ~10 lines, **at most 2** kept inline; move older ones verbatim
-   to `docs/roadmap_archive.md`.
+   and this file is never re-inflated. The §11 narrative budget:
+   [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
 
    **The authoritative handoff is the highest-numbered
    `docs/session_<N>_handoff.md`.** A greeting citing a lower number is stale
@@ -194,11 +193,7 @@ already decided about files you read), **exhibit-canonicalization**
      which is exactly why the handoff has to name it.
    - **Never write "session done"** until `docs/session_<N+1>_handoff.md` is in an open,
      ready PR. Say its path and PR number in your last line. An unmerged handoff is fine.
-   - **Night runs:** if the newest handoff is over 50,000 bytes, write
-     `docs/session_<N>n_<YYYY-MM-DD>.md` and put one pointer line in the handoff. Never
-     append past 60,000 bytes.
-   - **At start,** read the handoff's first 150 lines and the newest night section, not
-     the whole file.
+   - **Night runs and reading the handoff at start:** [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
 
    **Both thresholds are measured** (derivation, the 2026-09-11 post-mortem):
    [`methodology-context-pressure-is-measurable`](docs/kb-notes/methodology-context-pressure-is-measurable.md).
@@ -340,17 +335,12 @@ first day.** Do the remembering for them.
 - **Show, don't describe.** Offer a visual/mock-up early for anything with a
   shape to it. Reacting is easier than specifying.
 - **Decide, carry out, record; the sheet is the record (Sam, 2026-11-10).**
-  *"These decision should be made by you without needing my confirmation and
-  just stored as decisions either of us or cobix can look up if needed. you
-  could always confer with cobix on them, but we should not slow down with all
-  these decision sheets which are generally pro-forma approved by me."* Make
+  His words for each line below: [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19). Make
   the call, carry it out when `git revert` or its Rule 10 receipt can undo it,
   and store it: a `cpl_memory` decision row and a DECIDED line in the lane.
   **The sheet is the record of those decisions**, his to
-  open and revise (*"a record of your decisions that i can access when needed
-  and revise if needed"*). **The ask test (Sam, 2026-11-16, relayed by COBIx on issue #3358):** *"it's better for sky
-  with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
-  looks when I can see it in action."* File an ask only for an act that is irreversible, an external send, a
+  open and revise. **The ask test (Sam, 2026-11-16, relayed by COBIx on issue #3358):** pick a side when ambiguity is
+  the current state, run with it, and let him see it in action. File an ask only for an act that is irreversible, an external send, a
   go-live, a touch of student or staff data, or a delete of college- or person-entered data. Beside those, the
   standing holds: a public KB merge (for a tracker PR, only funding figures for colleges wait for Sam; the rest merges
   on COBIx's check, below), funding figures published to colleges, the program's name or identity, who
@@ -359,9 +349,7 @@ first day.** Do the remembering for them.
   write or delete with a rollback receipt (course_outcomes loads, M-IDs, CERs, memory rows) is not an ask. A
   write still waiting on a permission prompt is noted on the sheet, and the session takes the next item instead of
   idling. A permission-check denial is never routed around; record it and move on.
-  - **Pick a lane (Sam, S652, 2026-11-14):** *"stop being so cautious and pick a lane and go with it. I will see
-    the results on the commons and if there is a problem, I can address it based on the reality I'm seeing rather
-    than vague choices."* A choice among near-equal options is the session's to make, carry out and record; take
+  - **Pick a lane (Sam, S652, 2026-11-14):** A choice among near-equal options is the session's to make, carry out and record; take
     the least fuzzy one.
   - **An ask never blocks the queue.** Work continues on the default the card names; no card says *"Nothing is
     applied until you answer."*
@@ -379,19 +367,13 @@ first day.** Do the remembering for them.
   - **A real ask is plain:** one question in full sentences, no coined labels or bare ids, one real example (a
     program, an M-ID course, an exhibit), the default already chosen, what changes otherwise, and two chips:
     *Fine* or *Change it*.
-  **An unanswered card holds only itself (Sam, 2026-11-02):** *"Let's keep building even when there is a
-  decision sheet unanswered. Just build all that you can apart from the issue raised by the sheet. I don't
-  want to hold up the bus for outliers."*
+  **An unanswered card holds only itself (Sam, 2026-11-02):** build all that you can apart from the issue it raises.
   ⚠️ **Read the replies BEFORE executing** — they are
   the artifact's own store, not chat. Mechanics are PULL, in the vault:
   `CPLBrain/decision-sheets/decision_sheets.md`.
   An ask goes on a sheet at once, never held back for a quorum (2026-09-22).
-  The builder in `CPLBrain/decision-sheets/` **refuses to build** when a lane
-  carries a NEEDS-SAM marker that no item covers and no `NO_OPEN_ASK` reason
-  dismisses. Add the ask to a lane and the sheet breaks until it is asked.
-  Rebuild it at every checkpoint and hand over the link. A sheet whose cards
-  changed is published under a fresh `SHEET_ID` and artifact, because its replies
-  are keyed to card position (same doc).
+  Rebuild it at every checkpoint and hand over the link; the builder's refusals and
+  the fresh `SHEET_ID` rule: [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
   **Link every sheet you name (Sam, 2026-10-04):** in chat, each mention carries
   its link and says whether it is current; a superseded one links its
   replacement. Titles carry the number.
