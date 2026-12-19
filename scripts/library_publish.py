@@ -313,6 +313,20 @@ _EXT = {"image/webp": "webp", "image/png": "png"}
 MAX_PICTURE_BYTES = 1_100_000
 
 
+# ── The contents list (Sam, 2026-12-14) ───────────────────────────────────────
+# A long piece carries one kind of <nav>: the fixed form contents.mjs builds from the piece's own h2 headings after
+# the drafter's allowlist has passed the model's <main> (a heading, and one list of links to #headings on the page).
+# The allowlist runs on the page with that list taken out, as it does for the figures, so any other <nav>, a list
+# with an attribute or a tag added, or a link that leaves the page is still refused. Until 2026-12-19 it was not taken
+# out, and every long new piece was refused for "the tag <nav>" (Module 4.1, approved 2026-12-14).
+CONTENTS = re.compile(r'<nav class="cpl-contents" aria-labelledby="cpl-contents-h"><h2 id="cpl-contents-h">Contents</h2>'
+                      r'<ul class="cpl-contents-list">(?:<li><a href="#[A-Za-z][A-Za-z0-9_-]*">[^<>]*</a></li>)+</ul></nav>')
+
+
+def strip_contents(page):
+    return CONTENTS.sub("", page or "")
+
+
 def unstamp(page):
     """The page without the ?v=<hash> stamps GitHub Pages adds to local scripts and styles (apply_edits.mjs unstamp).
     A draft made from a page read off Pages could carry one; the repo's file never does. Pure."""
@@ -524,7 +538,7 @@ def write_phase(today):
                 skipped.append(f"{r['slug']}: draft {d['id']} carries pictures and its approval does not say who checked them")
                 continue
         if is_new_piece(r):
-            bad = main_problems(strip_figures(d.get("html") or ""))
+            bad = main_problems(strip_contents(strip_figures(d.get("html") or "")))
             if bad:
                 skipped.append(f"{r['slug']}: draft {d['id']} refused, its page carries " + ", ".join(bad))
                 continue
