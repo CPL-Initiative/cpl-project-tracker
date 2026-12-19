@@ -2,9 +2,9 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 229,
+  "rows": 228,
   "by_area": {
-   "exhibits": 31,
+   "exhibits": 30,
    "subjects": 7,
    "common_crs": 2,
    "courses": 57,
@@ -6709,36 +6709,6 @@
    "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): the census of 07:30Z reads 3 programs ready against the floor of 25, with 30 more waiting on a reader change. Fresno City's five left this row on Dec 17 (#5023, loaded). Santa Ana 32396, Norco 30056 and Chaffey 36629 and 46302 wait on a filing capture; none of the three colleges is in Monday Dec 21's rotation as the lane lists it, so the recheck is the rotation after it. No paid read sent. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
   },
   {
-   "area": "exhibits",
-   "id": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
-   "key": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
-   "kind": "artifact_not_reached",
-   "college": null,
-   "source": "typesafe-smoke.yml run 49744211263 on main (reanalysis=kb/exhibits_reanalysis/2026-12-16.json), artifact jev-exhibit-reanalysis (id 16974151610, 1,630 bytes); scheduled_sessions step 9",
-   "reason": "Jev's two questions ran on the findings file for Sam's Dec 15 re-analysis request and the run succeeded. Its artifact is not in the findings file: the download address (productionresultssa10.blob.core.windows.net) is outside the session's allowed hosts and answered HTTP 403, and it was not routed around. kb/exhibits_reanalysis/2026-12-16.json and latest.json carry jev.run null until the artifact is copied in. The pairs Jev read include ASE A5: Brakes with Brakes (ASE A5 Standards), and the two issuers it was asked about are California Community Colleges and the National Institute for Automotive Service Excellence (ASE). It leaves when the artifact's answers are in both files under jev, or the runner commits them itself.",
-   "examples": [
-    "ASE A5: Brakes | Brakes (ASE A5 Standards), AUTO M1073",
-    "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair | Automotive Technology Maintenance and Light Repair (MLR), AUTO M9040",
-    "site? National Institute for Automotive Service Excellence (ASE), 22 credentials"
-   ],
-   "found_on": "2026-12-16",
-   "recheck_on": "2026-12-20",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 1,
-    "what": "re-analysis findings file"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: the artifact download answered HTTP 403 again at 13:14Z (productionresultssa10.blob.core.windows.net, outside the session's allowed hosts; not routed around). The fix is at the source: the workflow's new file-reanalysis job files the answers under jev in the dated file and latest.json and commits them to main, in a job that holds no key (PR named in the night section; high-risk, waits on COBIx). After it merges, one dispatch with reanalysis=kb/exhibits_reanalysis/2026-12-16.json and reanalysis_from_run=49744211263 files the answers with no new Jev call; the row closes on main's latest.json reading jev.run 49744211263."
-  },
-  {
    "area": "courses",
    "id": "hunt-courses-orange-coast-outline-404s-s821n",
    "key": "hunt-courses-orange-coast-outline-404s-s821n",
@@ -7270,6 +7240,21 @@
      "what": "issuer links (unverified, as of the 2026-12-02 audit)"
     }
    }
+  },
+  {
+   "id": "hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n",
+   "kind": "close",
+   "reason": "The exit test is met: main's kb/exhibits_reanalysis/2026-12-16.json and latest.json read jev.run 49744211263 (commit 4d305ddc, 2026-12-19 13:47Z), filed by typesafe-smoke.yml run 50494781612's file-reanalysis job after #5123 merged; 60 answers (58 pairs, 2 issuers), no new Jev call.",
+   "on": "2026-12-19",
+   "by": "S841n 13:12Z",
+   "before": {
+    "frees": {
+     "n": 1,
+     "what": "re-analysis findings file"
+    },
+    "owner": "The CPL queue (nightly)"
+   },
+   "area": "exhibits"
   }
  ]
 }

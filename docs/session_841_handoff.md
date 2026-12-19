@@ -133,16 +133,19 @@ on a reader change), no freed batch, no rotation, and the UTC day's outline slot
 no outline run went out; $0.
 
 What it did:
-- **#5123** (a workflow change, high-risk; open, waiting on COBIx): the exhibit re-analysis run files Jev's answers
-  itself. A session cannot download an Actions artifact (the download host answered HTTP 403 again at 13:14Z; not
-  routed around), and run 49744211263's answers for Sam's Dec 15 request have sat unfiled since Dec 16.
-  `typesafe-smoke.yml` gains a `file-reanalysis` job that holds no secret, runs on `main` only, and commits the dated
-  findings file and `latest.json` with the answers under `jev`; the job that holds the key stays read-only.
+- **#5123** (a workflow change, high-risk; merged 13:44Z on COBIx's No blockers of 13:29Z): the exhibit re-analysis
+  run files Jev's answers itself. A session cannot download an Actions artifact (the download host answered HTTP 403
+  again at 13:14Z; not routed around), and run 49744211263's answers for Sam's Dec 15 request had sat unfiled since
+  Dec 16. `typesafe-smoke.yml` gains a `file-reanalysis` job that holds no secret, runs on `main` only, and commits
+  the dated findings file and `latest.json` with the answers under `jev`; the job that holds the key stays read-only.
   `reanalysis_from_run` files an earlier run's artifact with no new call. Guard: 17 new checks in
-  `tests/exhibit_reanalysis_jev_test.py` (26 of 26). **After it merges:** dispatch `typesafe-smoke.yml` on `main` with
-  `reanalysis=kb/exhibits_reanalysis/2026-12-16.json` and `reanalysis_from_run=49744211263`; the hunt row
-  `hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n` (recheck Dec 20) closes when `main`'s `latest.json` reads
-  that run. Not verified: the new job on a runner. `cpl_memory`
+  `tests/exhibit_reanalysis_jev_test.py` (26 of 26). **Live:** run 50494781612 on `main` (dispatched 13:45Z, both
+  jobs passed) filed run 49744211263's answers in commit 4d305ddc: 60 answers, no new Jev call. Read on `main` at
+  13:50Z: of the 58 pairs sharing an issuer and an M-ID, none reads as one credential under two names (highest 0.25,
+  ASE A5: Brakes with Brakes (ASE A5 Standards); 50 of 58 at 0.08 or lower); as a training site, California
+  Community Colleges reads 0.41 and ASE 0.09. No gate exists, so each is Jev's probability for Sam's word, and the
+  file's `for_sam` list is empty: nothing went on the sheet. The hunt row
+  `hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n` is closed. `cpl_memory`
   `f-session-cannot-download-artifact-runner-files-jev-answers-s841n`; receipt
   `kb/receipts/cpl_memory_s841n_2026-12-19_1312z.json`.
 - **The UI pass, funding-model** (the day's view; last pass 2026-11-11): `npm run a11y` passes on `funding-model`
@@ -157,7 +160,7 @@ What it did:
   change is not built (recheck Dec 21); Sequoias' 26 were not re-read (recheck Dec 26). Outcome not recorded for those
   five.
 
-Open PRs as this firing leaves them: #5123 (above), #4726 (S803n's draft, as it stands).
+Open PRs as this firing leaves them: #4726 (S803n's draft, as it stands). #5124 (this section's first copy) merged at 13:39Z.
 
 Not worked this firing, each still due: the seven Library requests and nine revise requests (read live at 13:15Z:
 the same rows as at 10:16Z; at least five of the nine revise rows carry a `draft_id` and a `ready_at`, a draft the Library made itself; whether
@@ -168,4 +171,4 @@ The standing sheet's replies were not read.
 Let go: no PR subscription, check-in or artifact watch was made. The queue lock (`S841n 2026-12-19T13:12Z`) is
 released at the end of the firing.
 
-Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$15 + $0; 13:12-13:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5123 @ e6648757. Hunt rows added: 0 (7 rechecked, 1 count corrected).
+Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$20 + $0; 13:12-14:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#5123). Waiting on COBIx: none. Hunt rows added: 0 (1 closed, 6 rechecked, 1 count corrected).
