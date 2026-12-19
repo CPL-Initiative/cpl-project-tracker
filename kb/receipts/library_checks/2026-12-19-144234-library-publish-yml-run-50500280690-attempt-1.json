@@ -1,0 +1,19 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-19T14:42:34.867116+00:00",
+  "created_by": "library-publish.yml run 50500280690 attempt 1",
+  "checks": [
+    {
+      "id": "e61cbdb3-506a-4793-8c5a-15c599a322d2",
+      "library_id": "5fc5b404-dc79-4d09-8529-36f56cbc98a8",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2026-12-19T14:42:47.035067+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/accessibility/20261219-144234Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": []
+}

@@ -1,0 +1,10 @@
+{
+  "check_id": "e61cbdb3-506a-4793-8c5a-15c599a322d2",
+  "library_id": "5fc5b404-dc79-4d09-8529-36f56cbc98a8",
+  "version_key": "version:1",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/",
+  "result": "pass",
+  "sha256": "c8bbd0e2c86fd54332a450a0660e2aab5d142094627029b46d3f1248ac1b38ae",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/accessibility/20261219-144234Z.txt",
+  "_about": "The page this check saw: sha256 of library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}
