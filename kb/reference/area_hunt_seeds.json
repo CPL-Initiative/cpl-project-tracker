@@ -2345,7 +2345,7 @@
    "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
    "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-22",
    "owner": "Credentials area bot; recheck nightly via the link check",
    "examples": [
     "aaham.org/page/CRCP (403)",
@@ -2353,8 +2353,8 @@
     "ardms.org RDMS Breast (403)"
    ],
    "frees": {
-    "n": 700,
-    "what": "issuer links (unverified, as of the 2026-12-02 audit)"
+    "n": 527,
+    "what": "issuer links (unverified, by the link check of 2026-12-19, run 50466641375)"
    },
    "actions": [
     "Read the examples and the file named in the source",
@@ -2363,7 +2363,7 @@
    ],
    "pillar": "Collect",
    "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
-   "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: kb/reference/credential_link_checks.json still holds no checks, because a session cannot run the check (the proxy refused 87% on Dec 3; every host read NXDOMAIN on Dec 16). credential-link-check.yml runs it nightly on a runner from the night after its PR merges, 1,500 URLs a night; read the file's _stats on the next recheck and restate this row's count from it. Outcome not recorded."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: credential-link-check.yml ran on schedule on Dec 17, 18 and 19 (runs 50015220387, 50260962525, 50466641375, each a success). The file's _stats on Dec 19: 4,780 URLs, 3,706 ok, 98 broken, 527 unverified, 449 never checked; the Dec 19 run checked 1,481 (1,250 ok, 44 broken, 187 unverified; 71 answered 403, 98 a first or second 404, 28 a 502). The count on this row is restated from it (700 to 527). The 449 never checked are over the per-host or per-run cap and take one more night; recheck Dec 22, when every URL has a line."
   },
   {
    "area": "credentials",
@@ -2711,7 +2711,7 @@
     "MATH 5B Calculus II: MATH C2220 has no Active outline in the Dec 4 index"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-21",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 8,
@@ -2725,7 +2725,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-   "recheck_note": "S821n, 2026-12-16 (the 14:12Z firing). Recorded outcome for the Dec 13 recheck: the 26 are split by live read and by title against the index (18 loaded under the current code, 7 indexed and never asked for, 1 with no outline). Next: the read's wanted list takes an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43; then one new-only reread of reedley.curriqunet.com. record_codes stops reading missing_explained codes as wanted in the same change. Memory row f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded."
   },
   {
    "area": "programs",
@@ -3046,7 +3046,7 @@
     "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-23",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 2,
@@ -3060,7 +3060,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. The two courses need the reader to file the unread course's code first (a build item), then one new-only guest read of sccollege.elumenapp.com; the first slot after the Coast district's (Dec 23 UTC)."
   },
   {
    "area": "courses",
@@ -4966,7 +4966,7 @@
     "HLTH 406 (2021): no Course Outcomes heading, 9 objectives loaded"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-26",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 26,
@@ -4981,7 +4981,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485 and the Sequoias load PR",
    "leaves_when": "each of the 26 courses has SLOs loaded from a newer outline, or Sam resolves it",
-   "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not re-read. The row leaves on a newer outline for each of the 26 or on Sam's word, and no read of www.cos.edu ran since Dec 10, so nothing newer is known. Outcome not recorded. The loader follow-up (carry objectives_only_slo_link onto the live rows) is not built. Recheck with the next Sequoias read, or in a week."
   },
   {
    "area": "courses",
@@ -6752,7 +6752,7 @@
     "WELD A100 (local code; https://catalog.cccd.edu/courses/weld-a100/ answered 404; no row live)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-22",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 60,
@@ -6766,7 +6766,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 11:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): no run sent. The UTC day's one full read was Victor Valley's (50213577983) and its one preparation run was Napa Valley's page read (50241451455). The new-only reread from a runner is the first outline read of Dec 19 UTC if Napa Valley's index run takes the preparation slot. Outcome not recorded. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded.",
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. The new-only reread of catalog.cccd.edu from a runner takes the first full-read slot after Coalinga's (Dec 22 UTC).",
    "examples_note": "the 60 with no row: ANTH C1001, C1001H, C1001L; ARTH C1100, C1100H, C1200, C1200H; COMM C1000, C1004; ECON C2001, C2001H, C2002, C2002H; ENGL C1000, C1001, C1001H, C1002, C1002H, C1003, C1003H; HIST C1001, C1001H, C1002, C1002H; POLS C1000, C1000H; PSYC C1000, C1000H; STAT C1000; ARTHC 1100, 1100H, 1200, 1200H; ENGLC 1001; ART A100, A100H, A101, A101H; CIS A132, A263; CMST A100; DVP A180; GEOG A101; HLED A136; KIN A118, A139; MATH A182H; MRSC A291, A291H, A292, A292H; PHOTA 100; PHYS A185H; PHYSICS A120, A185, A280, A285; RLST A135; SPAN A190; WELD A100"
   },
   {
@@ -6783,7 +6783,7 @@
     "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-19",
+   "recheck_on": "2026-12-22",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 91,
@@ -6797,7 +6797,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): no run sent, for the reason on hunt-courses-orange-coast-outline-404s-s821n (one full read and one preparation run a UTC day, both used). Outcome not recorded. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded.",
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. It rides the same new-only reread as hunt-courses-orange-coast-outline-404s-s821n (Dec 22 UTC).",
    "examples_note": "Golden West, the 63: ACCT G210; ART G105, G106; ARTH C1100, C1200; ATHL G235, G236; BUS G110; CJ G146, G151, G152; COLL G100; COMM C1000; COUN G103; CS G135; DANC G135, G136; DART G105, G222; ECON C2001, C2002; ENGL C1000, C1000E, C1002, C1003, G280, G281; ENGLG 127; ESLG 087; ETHS G101, G111, G121, G135, G136, G137, G150, G255; HIST C1001, C1002; KIN G110; MGMT G140, G152; PE G101, G108, G114, G127, G158, G176, G195; PEAC G100, G110, G150, G230; POLS C1000; PSCI G105, G120, G205; PSYC C1000, G167; SOC G101, G135; STAT C1000, C1000E. Coastline, the 28: ART C100, C101; ARTH C1100, C1200; CHEM C180, C180L, C185, C185L; COMM C1000; CST C104; CYBR C256; DMD C131; ECON C2001, C2002; EMGT C283; ENGL C1000, C1001; ESL C085N; FREN C280, C285; HIST C1001, C1002; MCOM C140; PE C102; PEC 115; POLS C1000; PSYC C1000; STAT C1000"
   },
   {
@@ -7254,6 +7254,22 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-credentials-links-unverified",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "Re-measured as the Dec 16 note asked: the nightly link check now writes the file. _stats on 2026-12-19: 4,780 URLs, 3,706 ok, 98 broken, 527 unverified, 449 never checked, 0 refused by a proxy. The 700 was the 2026-12-02 audit's count.",
+   "on": "2026-12-19",
+   "by": "S841n 13:12Z",
+   "before": {
+    "frees": {
+     "n": 700,
+     "what": "issuer links (unverified, as of the 2026-12-02 audit)"
+    }
+   }
   }
  ]
 }

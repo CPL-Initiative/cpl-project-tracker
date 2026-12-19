@@ -46,8 +46,8 @@
    "name": "Funding model",
    "page": "funding-model/index.html",
    "audience": "public",
-   "last": "2026-11-11",
-   "outcome": "Wiring: reads no shared dataset. First Light: one raw hex outside :root (the print rule's white page) now a --print-paper token; no other raw hex, no glyph in rendered text (the warning marks are CSS comments). npm run a11y: funding-model, -sierra, -howto, -mycpl all pass (axe 4.10.2, 9 widths). Light only, as a public page."
+   "last": "2026-12-19",
+   "outcome": "S841n, 2026-12-19 (the 13:12Z firing): npm run a11y passes on funding-model (9 widths), funding-model-sierra (4 widths) and funding-memo (9 widths) in light. The page is light only by ruling (Sam, 2026-10-25, data-theme light), so a --dark run paints the same palette and passes; the three warning marks are among the 26 kept glyphs. Wiring: the view reads 0 datasets, so no shared figure to compare. First Light: no raw hex outside :root and no inline color. Nothing to fix; the funding-model-howto, -forms and -mycpl targets were not run."
   },
   {
    "id": "cobi:dashboard",

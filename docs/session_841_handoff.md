@@ -124,3 +124,48 @@ Let go: no PR subscription, check-in or artifact watch was made. The queue lock 
 released at the end of the firing.
 
 Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 14 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$10 + $0; 12:12-12:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#5121). Waiting on COBIx: none. Hunt rows added: 0 (1 closed, 1 rechecked).
+
+**The 13:12Z firing.** No session was live at 13:13Z (the one open PR, #4726, last moved on Dec 13; `main`'s last
+human merge was #5122 at 12:44Z) and the queue lock was free. Not the night's first firing, so no dashboard dispatch.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready to read (census of 07:44Z; floor 25; 30 more wait
+on a reader change), no freed batch, no rotation, and the UTC day's outline slots used. No capture, no paid read and
+no outline run went out; $0.
+
+What it did:
+- **#5123** (a workflow change, high-risk; open, waiting on COBIx): the exhibit re-analysis run files Jev's answers
+  itself. A session cannot download an Actions artifact (the download host answered HTTP 403 again at 13:14Z; not
+  routed around), and run 49744211263's answers for Sam's Dec 15 request have sat unfiled since Dec 16.
+  `typesafe-smoke.yml` gains a `file-reanalysis` job that holds no secret, runs on `main` only, and commits the dated
+  findings file and `latest.json` with the answers under `jev`; the job that holds the key stays read-only.
+  `reanalysis_from_run` files an earlier run's artifact with no new call. Guard: 17 new checks in
+  `tests/exhibit_reanalysis_jev_test.py` (26 of 26). **After it merges:** dispatch `typesafe-smoke.yml` on `main` with
+  `reanalysis=kb/exhibits_reanalysis/2026-12-16.json` and `reanalysis_from_run=49744211263`; the hunt row
+  `hunt-exhibits-reanalysis-jev-artifact-not-copied-s821n` (recheck Dec 20) closes when `main`'s `latest.json` reads
+  that run. Not verified: the new job on a runner. `cpl_memory`
+  `f-session-cannot-download-artifact-runner-files-jev-answers-s841n`; receipt
+  `kb/receipts/cpl_memory_s841n_2026-12-19_1312z.json`.
+- **The UI pass, funding-model** (the day's view; last pass 2026-11-11): `npm run a11y` passes on `funding-model`
+  (9 widths), `funding-model-sierra` (4) and `funding-memo` (9). The page is light only by Sam's ruling of
+  2026-10-25, reads 0 datasets (no wiring to compare) and carries no raw hex outside `:root`. Nothing to fix; the
+  ledger records it. The `funding-model-howto`, `-forms` and `-mycpl` targets were not run. Next view: sierra.
+- **Hunt rows, rechecked:** the credential link check is re-measured from the file its nightly run now writes (run
+  50466641375, Dec 19): 4,780 URLs, 3,706 ok, 98 broken, 527 unverified, 449 never checked; the row's count is
+  corrected from 700 to 527 through `kb/hunt_rows.py correct`, recheck Dec 22. No run went to the Coast district's
+  two rows, Orange Coast's or Santiago Canyon's (the day's slots were used): the Coast district's new-only reread is
+  dated Dec 22 UTC, after Glendale (Dec 20) and Coalinga (Dec 21), and Santiago Canyon's Dec 23. Reedley's wanted-list
+  change is not built (recheck Dec 21); Sequoias' 26 were not re-read (recheck Dec 26). Outcome not recorded for those
+  five.
+
+Open PRs as this firing leaves them: #5123 (above), #4726 (S803n's draft, as it stands).
+
+Not worked this firing, each still due: the seven Library requests and nine revise requests (read live at 13:15Z:
+the same rows as at 10:16Z; at least five of the nine revise rows carry a `draft_id` and a `ready_at`, a draft the Library made itself; whether
+each waits on its requester's press was not confirmed); the Sam-owned and Sky-owned hunt rows past their recheck
+dates (161 rows carry a recheck date of Dec 19 or earlier, 15 of them owned by the queue; this firing rechecked 7).
+The standing sheet's replies were not read.
+
+Let go: no PR subscription, check-in or artifact watch was made. The queue lock (`S841n 2026-12-19T13:12Z`) is
+released at the end of the firing.
+
+Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$15 + $0; 13:12-13:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5123 @ e6648757. Hunt rows added: 0 (7 rechecked, 1 count corrected).
