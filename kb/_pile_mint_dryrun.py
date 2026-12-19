@@ -1065,7 +1065,7 @@ def _exact_title_overlap(plan, by_ctrl):
 
 
 # ── loading ────────────────────────────────────────────────────────────────
-MISFILE_SWEEP = os.path.join(HERE, "reference", "misfile_sweep_2026-12-19.json")
+MISFILE_SWEEP = os.path.join(HERE, "remint_dryrun", "s842_misfile_sweep.json")
 MISFILE_MIN = 85
 
 

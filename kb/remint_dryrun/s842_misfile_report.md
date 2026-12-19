@@ -2,7 +2,7 @@
 
 Ask: Sam, S842, typed in session: 'Build the fix and the renumbering plan' (the strong flags, 85 or higher).
 
-Nothing is applied. Each row below is a common course the sweep found filed under the wrong subject, at confidence 85 or higher, with the id it would take. The full sweep, weaker flags included, is `kb/reference/misfile_sweep_2026-12-19.json`.
+Nothing is applied. Each row below is a common course the sweep found filed under the wrong subject, at confidence 85 or higher, with the id it would take. The full sweep, weaker flags included, is `kb/remint_dryrun/s842_misfile_sweep.json`.
 
 ## Totals
 

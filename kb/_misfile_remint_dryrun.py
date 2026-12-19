@@ -8,7 +8,7 @@ strong flags. This file is the plan. It moves nothing.
 THE CAUSE. The May 20 first mint keyed each M-ID by its members' modal local subject code ("M-ID DA 104"). The June 12
 canonical-SUBJ4 fold then read that code as a discipline by what the code means at MOST colleges, with no college and
 no title check. DA is Dental Assisting at most colleges and Dance at one, so that college's Advanced Tap Dance became
-DENT M1009. The sweep (kb/reference/misfile_sweep_2026-12-19.json) read every corroborated M-ID's title and description
+DENT M1009. The sweep (kb/remint_dryrun/s842_misfile_sweep.json) read every corroborated M-ID's title and description
 against its subject and flagged 538; this plan takes the 172 at confidence 85 or higher.
 
 WHAT THIS WRITES (nothing else; no identity file, no seed, no Supabase row):
@@ -50,7 +50,7 @@ from curation_pointers import POINTER_FIELDS  # noqa: E402
 ASK_DATE = "2026-12-19"
 ASK = "Sam, S842, typed in session: 'Build the fix and the renumbering plan' (the strong flags, 85 or higher)"
 MIN_CONFIDENCE = 85
-SWEEP = os.path.join(HERE, "reference", "misfile_sweep_2026-12-19.json")
+SWEEP = os.path.join(HERE, "remint_dryrun", "s842_misfile_sweep.json")
 SEED = os.path.join(HERE, "discipline_canonical_subj4.json")
 OUT_DIR = os.path.join(HERE, "remint_dryrun")
 PLAN = os.path.join(OUT_DIR, "s842_misfile_plan.json")
@@ -188,7 +188,7 @@ def render_report(plan):
            f"Ask: {plan['ask']}.", "",
            "Nothing is applied. Each row below is a common course the sweep found filed under the wrong subject, at "
            f"confidence {plan['min_confidence']} or higher, with the id it would take. The full sweep, weaker flags "
-           "included, is `kb/reference/misfile_sweep_2026-12-19.json`.", "",
+           "included, is `kb/remint_dryrun/s842_misfile_sweep.json`.", "",
            "## Totals", ""]
     for k, n in sorted(st.items()):
         out.append(f"- {k}: {n}")
