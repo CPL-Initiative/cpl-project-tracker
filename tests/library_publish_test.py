@@ -105,6 +105,27 @@ evil = MAIN % '<figure class="shot"><a href="img/1.webp" target="_blank" rel="no
 check(lp.strip_figures(evil) == evil and lp.main_problems(lp.strip_figures(evil)) != [], "a figure pointing anywhere else is not the fixed form, so it is refused")
 handler = MAIN % (FIG % (1, "webp", 1, "webp")).replace(' loading="lazy"', ' onerror="x()" loading="lazy"')
 check(lp.strip_figures(handler) == handler, "nor is one with a handler added")
+# The contents list of a long piece (Sam, 2026-12-14): contents.mjs's fixed form is taken out before the allowlist,
+# as a figure is. Module 4.1's approved draft was refused for "the tag <nav>" from 2026-12-14 to 2026-12-19.
+NAV = ('<nav class="cpl-contents" aria-labelledby="cpl-contents-h"><h2 id="cpl-contents-h">Contents</h2>'
+       '<ul class="cpl-contents-list"><li><a href="#h-welcome">Welcome</a></li>'
+       '<li><a href="#h-take-a-quiz">Take a Quiz &amp; more</a></li></ul></nav>')
+long_piece = MAIN % (NAV + '\n<section aria-labelledby="h-welcome"><h2 id="h-welcome">Welcome</h2><p>a</p></section>')
+check(any("nav" in b for b in lp.main_problems(long_piece)), "the allowlist alone refuses a <nav>")
+check(lp.main_problems(lp.strip_contents(long_piece)) == [], "and passes a long piece with COBI's contents list taken out")
+check("cpl-contents" not in lp.strip_contents(long_piece) and "h-welcome" in lp.strip_contents(long_piece), "only the list is taken out")
+for label, bent in (("a link that leaves the page", NAV.replace('href="#h-welcome"', 'href="https://x.example/"')),
+                    ("a handler on a link", NAV.replace('<a href="#h-welcome">', '<a href="#h-welcome" onclick="x()">')),
+                    ("a tag inside a link", NAV.replace(">Welcome<", "><img src=x>Welcome<")),
+                    ("a style attribute", NAV.replace('<ul class="cpl-contents-list">', '<ul class="cpl-contents-list" style="x">')),
+                    ("another class", NAV.replace('class="cpl-contents"', 'class="cpl-contents x"')),
+                    ("a script after the list", NAV.replace("</ul></nav>", "</ul><script>x()</script></nav>")),
+                    ("an empty list", NAV.replace('<li><a href="#h-welcome">Welcome</a></li><li><a href="#h-take-a-quiz">Take a Quiz &amp; more</a></li>', ""))):
+    page = MAIN % (bent + "<p>a</p>")
+    check(lp.strip_contents(page) == page and lp.main_problems(lp.strip_contents(page)) != [], "a contents list with %s is not the fixed form, so it is refused" % label)
+check(any("nav" in b for b in lp.main_problems(lp.strip_contents(MAIN % '<nav aria-label="x"><a href="https://x.example/">x</a></nav>'))), "any other <nav> is still refused")
+check("main_problems(strip_contents(strip_figures(" in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "library_publish.py")).read(),
+      "--write takes the contents list out before the allowlist")
 check(lp.added_risks(lp.strip_figures("<p>a</p>"), lp.strip_figures("<p>a</p>" + FIG % (1, "webp", 1, "webp"))) == [],
       "a revision that adds a picture is no new source")
 check(lp.added_risks("<p>a</p>", '<p>a</p><img src="https://x.example/a.png">') != [], "one that adds any other image still is")
