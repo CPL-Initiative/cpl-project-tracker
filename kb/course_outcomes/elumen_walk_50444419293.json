@@ -1,0 +1,16 @@
+{
+ "run": "50444419293",
+ "at": "2026-12-19T05:03:16Z",
+ "tenants": [
+  {
+   "tenant": "mccd",
+   "signed_in": true,
+   "departments": 146,
+   "listed": 934,
+   "deactivated": 0,
+   "read": 934,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
