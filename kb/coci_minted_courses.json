@@ -4592,8 +4592,8 @@
       "cte": null,
       "_subj4_fold_from": "ARTC M9007"
     },
-    "EDUC M9013": {
-      "course_id": "EDUC M9013",
+    "ARTS M9038": {
+      "course_id": "ARTS M9038",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -4607,8 +4607,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ARTC",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "ARTC",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -4633,10 +4633,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID ARTC 118",
       "cte": true,
-      "_subj4_fold_from": "ARTC M9008"
+      "_subj4_fold_from": "ARTC M9008",
+      "_misfile_remint_from": "EDUC M9013"
     },
-    "FCSH M9055": {
-      "course_id": "FCSH M9055",
+    "ARTS M9055": {
+      "course_id": "ARTS M9055",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -4645,8 +4646,8 @@
       "description": "Intended for the disabled student to improve expressive capability, manipulatory skills and eye-hand coordination. The course can_x000D_ increase self-esteem and offers opportunities for social interaction with other students through their mutual use of painting, drawing_x000D_ and sketching materials and techniques to create two-dimensional art in a group setting.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ARTC",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "ALCB",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -4677,10 +4678,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID ALCB 100",
       "cte": null,
-      "_subj4_fold_from": "ARTC M9009"
+      "_subj4_fold_from": "ARTC M9009",
+      "_misfile_remint_from": "FCSH M9055"
     },
-    "EDUC M9014": {
-      "course_id": "EDUC M9014",
+    "ARTS M9039": {
+      "course_id": "ARTS M9039",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -4694,8 +4696,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ARTC",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "ARTC",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -4720,7 +4722,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID ARTC 120",
       "cte": true,
-      "_subj4_fold_from": "ARTC M9010"
+      "_subj4_fold_from": "ARTC M9010",
+      "_misfile_remint_from": "EDUC M9014"
     },
     "EDUC M9015": {
       "course_id": "EDUC M9015",
@@ -4765,8 +4768,8 @@
       "cte": true,
       "_subj4_fold_from": "ARTC M9011"
     },
-    "EDUC M9003": {
-      "course_id": "EDUC M9003",
+    "FASH M9030": {
+      "course_id": "FASH M9030",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -4779,8 +4782,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ARTC",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "FASH",
+      "discipline": "Fashion and Related Technologies",
       "discipline_provisional": "ARTC",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -4805,7 +4808,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID ARTC 126",
       "cte": true,
-      "_subj4_fold_from": "ARTC M9012"
+      "_subj4_fold_from": "ARTC M9012",
+      "_misfile_remint_from": "EDUC M9003"
     },
     "FCSH M9037": {
       "course_id": "FCSH M9037",
@@ -10585,8 +10589,8 @@
       "_remint_from": "M-ID CMRT 100",
       "cte": true
     },
-    "HUMA M1081": {
-      "course_id": "HUMA M1081",
+    "BSOT M1103": {
+      "course_id": "BSOT M1103",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -10595,8 +10599,8 @@
       "description": "This introductory course in presentation graphics will use Microsoft Office's \"PowerPoint\" software to create a computerized presentation with text and objects. This course has the option of a letter grade or pass/no pass. This course is also listed as CSIS 229. ADVISORY: CSIS 126/226 or word processing skills in the Windows environment.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CMUN",
-      "subject_4letter": "HUMA",
-      "discipline": "Humanities",
+      "subject_4letter": "BSOT",
+      "discipline": "Office Technologies",
       "discipline_provisional": "CMUN",
       "typical_units": 1.0,
       "confidence": 0.68,
@@ -10624,7 +10628,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CMUN 100",
       "cte": false,
-      "_subj4_fold_from": "CMUN M1002"
+      "_subj4_fold_from": "CMUN M1002",
+      "_misfile_remint_from": "HUMA M1081"
     },
     "HLTH M9017": {
       "course_id": "HLTH M9017",
@@ -12463,8 +12468,8 @@
       "cte": false,
       "_subj4_fold_from": "COUN M1081"
     },
-    "BUSI M1105": {
-      "course_id": "BUSI M1105",
+    "CTRP M1105": {
+      "course_id": "CTRP M1105",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -12473,8 +12478,8 @@
       "description": "This course introduces computer-aided transcription (CAT), basic applications of real-time writing, transcript production, and computer techniques. This course covers the use of CAT software to produce a transcript from beginning to end, and continues to build and edit a usable dictionary.",
       "description_source": "local catalog (representative/modal)",
       "subject": "COUR",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "CTRP",
+      "discipline": "Court Reporting",
       "discipline_provisional": "COUR",
       "typical_units": 0.5,
       "confidence": 0.68,
@@ -12499,7 +12504,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID COUR 100",
       "cte": true,
-      "_subj4_fold_from": "COUR M1001"
+      "_subj4_fold_from": "COUR M1001",
+      "_misfile_remint_from": "BUSI M1105"
     },
     "FCSH M9022": {
       "course_id": "FCSH M9022",
@@ -12755,8 +12761,8 @@
       "_remint_from": "M-ID CRAE 116",
       "cte": null
     },
-    "FCSH M9054": {
-      "course_id": "FCSH M9054",
+    "ARTS M9054": {
+      "course_id": "ARTS M9054",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -12770,8 +12776,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CRAE",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "CRAE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -12796,7 +12802,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CRAE 118",
       "cte": null,
-      "_subj4_fold_from": "CRAE M9009"
+      "_subj4_fold_from": "CRAE M9009",
+      "_misfile_remint_from": "FCSH M9054"
     },
     "FCSH M9032": {
       "course_id": "FCSH M9032",
@@ -12969,8 +12976,8 @@
       "cte": null,
       "_subj4_fold_from": "CRAE M9013"
     },
-    "FCSH M9018": {
-      "course_id": "FCSH M9018",
+    "ARTS M9041": {
+      "course_id": "ARTS M9041",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -12984,8 +12991,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CRAE",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "CRAE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -13010,10 +13017,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CRAE 132",
       "cte": null,
-      "_subj4_fold_from": "CRAE M9014"
+      "_subj4_fold_from": "CRAE M9014",
+      "_misfile_remint_from": "FCSH M9018"
     },
-    "FCSH M9056": {
-      "course_id": "FCSH M9056",
+    "ARTS M9056": {
+      "course_id": "ARTS M9056",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -13027,8 +13035,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CRAE",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "CRAE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -13053,10 +13061,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CRAE 134",
       "cte": null,
-      "_subj4_fold_from": "CRAE M9016"
+      "_subj4_fold_from": "CRAE M9016",
+      "_misfile_remint_from": "FCSH M9056"
     },
-    "FCSH M9074": {
-      "course_id": "FCSH M9074",
+    "ARTS M9074": {
+      "course_id": "ARTS M9074",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -13070,8 +13079,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CRAE",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "CRAE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -13096,7 +13105,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CRAE 136",
       "cte": null,
-      "_subj4_fold_from": "CRAE M9017"
+      "_subj4_fold_from": "CRAE M9017",
+      "_misfile_remint_from": "FCSH M9074"
     },
     "FCSH M9048": {
       "course_id": "FCSH M9048",
@@ -13184,8 +13194,8 @@
       "cte": null,
       "_subj4_fold_from": "CRAE M9019"
     },
-    "FCSH M9071": {
-      "course_id": "FCSH M9071",
+    "ARTS M9071": {
+      "course_id": "ARTS M9071",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -13199,8 +13209,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CRAE",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "CRAE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -13225,10 +13235,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CRAE 144",
       "cte": null,
-      "_subj4_fold_from": "CRAE M9022"
+      "_subj4_fold_from": "CRAE M9022",
+      "_misfile_remint_from": "FCSH M9071"
     },
-    "FCSH M9079": {
-      "course_id": "FCSH M9079",
+    "ARTS M9079": {
+      "course_id": "ARTS M9079",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -13242,8 +13253,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CRAE",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "CRAE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -13268,7 +13279,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CRAE 146",
       "cte": null,
-      "_subj4_fold_from": "CRAE M9023"
+      "_subj4_fold_from": "CRAE M9023",
+      "_misfile_remint_from": "FCSH M9079"
     },
     "IDST M1035": {
       "course_id": "IDST M1035",
@@ -14396,8 +14408,8 @@
       "cte": false,
       "_subj4_fold_from": "CTZN M9001"
     },
-    "FCSH M9036": {
-      "course_id": "FCSH M9036",
+    "BREW M9036": {
+      "course_id": "BREW M9036",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -14406,8 +14418,8 @@
       "description": "This course covers beer styles, ingredients, brewing equipment, brewing techniques, sanitation, fermentation, clarification, and bottling. It also provides a sensory evaluation of representative beers. Students will make one or two batches of beer during the class.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CULA",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "BREW",
+      "discipline": "Brewing,Fermentation and Distillery Sciences",
       "discipline_provisional": "CULA",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -14432,7 +14444,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CULA 100",
       "cte": null,
-      "_subj4_fold_from": "CULA M9001"
+      "_subj4_fold_from": "CULA M9001",
+      "_misfile_remint_from": "FCSH M9036"
     },
     "FCSH M1040": {
       "course_id": "FCSH M1040",
@@ -15627,8 +15640,8 @@
       "cte": true,
       "_subj4_fold_from": "DRFT M1005"
     },
-    "BUSI M9059": {
-      "course_id": "BUSI M9059",
+    "TRNS M9059": {
+      "course_id": "TRNS M9059",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -15642,8 +15655,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "DRVE",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "TRNS",
+      "discipline": "Transportation",
       "discipline_provisional": "DRVE",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -15668,7 +15681,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID DRVE 102",
       "cte": true,
-      "_subj4_fold_from": "DRVE M9001"
+      "_subj4_fold_from": "DRVE M9001",
+      "_misfile_remint_from": "BUSI M9059"
     },
     "IDST M1001": {
       "course_id": "IDST M1001",
@@ -18379,8 +18393,8 @@
       "cte": true,
       "_subj4_fold_from": "ECHD M1002"
     },
-    "ECOL M9001": {
-      "course_id": "ECOL M9001",
+    "MUSI M9061": {
+      "course_id": "MUSI M9061",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -18389,8 +18403,8 @@
       "description": "Offers students an opportunity to sing a variety of music styles and improve their choral techniques in a community chorus setting. A performance will conclude the class. This course is designed for adults over 50.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ECOL",
-      "subject_4letter": "ECOL",
-      "discipline": null,
+      "subject_4letter": "MUSI",
+      "discipline": "Music",
       "discipline_provisional": "ECOL",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -18417,7 +18431,8 @@
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ECOL 100",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "ECOL M9001"
     },
     "FCSH M1003": {
       "course_id": "FCSH M1003",
@@ -26643,8 +26658,8 @@
       "cte": false,
       "_subj4_fold_from": "GPHY M9002"
     },
-    "IDST M9256": {
-      "course_id": "IDST M9256",
+    "GEOG M9256": {
+      "course_id": "GEOG M9256",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -26658,8 +26673,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "GPHY",
-      "subject_4letter": "IDST",
-      "discipline": "Interdisciplinary Studies",
+      "subject_4letter": "GEOG",
+      "discipline": "Geography",
       "discipline_provisional": "GPHY",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -26684,7 +26699,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID GPHY 104",
       "cte": false,
-      "_subj4_fold_from": "GPHY M9003"
+      "_subj4_fold_from": "GPHY M9003",
+      "_misfile_remint_from": "IDST M9256"
     },
     "IDST M1091": {
       "course_id": "IDST M1091",
@@ -27015,8 +27031,8 @@
       "cte": false,
       "_subj4_fold_from": "GUI M9002"
     },
-    "INDT M9001": {
-      "course_id": "INDT M9001",
+    "GSMI M9001": {
+      "course_id": "GSMI M9001",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -27030,8 +27046,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "GUNS",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "GSMI",
+      "discipline": "Gunsmithing",
       "discipline_provisional": "GUNS",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -27056,7 +27072,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID GUNS 100",
       "cte": true,
-      "_subj4_fold_from": "GUNS M9001"
+      "_subj4_fold_from": "GUNS M9001",
+      "_misfile_remint_from": "INDT M9001"
     },
     "HUMA M1074": {
       "course_id": "HUMA M1074",
@@ -41800,8 +41817,8 @@
       "cte": true,
       "_subj4_fold_from": "NF M1002"
     },
-    "SOCS M9002": {
-      "course_id": "SOCS M9002",
+    "UASY M9002": {
+      "course_id": "UASY M9002",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41810,8 +41827,8 @@
       "description": "This is a hand-on course that will prepare students for different aspects of the Airborne Public Safety Association (APSA)â€™s Basic Proficiency Evaluation for Remote Pilots (BPERP) certification exam. We will specifically emphasize safety, capabilities, and operation competency in order to prepare students to attain the industry-recognized BPERP certification.",
       "description_source": "local catalog (representative/modal)",
       "subject": "N GCIP",
-      "subject_4letter": "SOCS",
-      "discipline": "Social Science",
+      "subject_4letter": "UASY",
+      "discipline": "Uncrewed Aircraft System (UAS) Technology",
       "discipline_provisional": "N GCIP",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -41836,7 +41853,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NGCIP 100",
       "cte": true,
-      "_subj4_fold_from": "NGCI M9001"
+      "_subj4_fold_from": "NGCI M9001",
+      "_misfile_remint_from": "SOCS M9002"
     },
     "PUBS M1013": {
       "course_id": "PUBS M1013",
@@ -58633,8 +58651,8 @@
       "_subj4_remint_from": "ACR M1004",
       "cte": true
     },
-    "HVAC M1018": {
-      "course_id": "HVAC M1018",
+    "THAR M1018": {
+      "course_id": "THAR M1018",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -58643,8 +58661,8 @@
       "description": "This course offers students basic theory and practical experience in creating custom automotive interiors. Safe work practices and the use of tools to develop, cut, sew and fit are emphasized. This course may also be offered for noncredit as ACR 640. (Formerly AUTOIN 010)",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACR",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "THAR",
+      "discipline": "Upholstering",
       "discipline_provisional": "ACR",
       "typical_units": 3.5,
       "confidence": 0.68,
@@ -58669,10 +58687,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACR 108",
       "_subj4_remint_from": "ACR M1005",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "HVAC M1018"
     },
-    "HVAC M1025": {
-      "course_id": "HVAC M1025",
+    "AUTB M1041": {
+      "course_id": "AUTB M1041",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -58681,8 +58700,8 @@
       "description": "The course includes basic vehicle restoration theory and practical experience as well as safe work practices, disassembly, cleaning, body repair, welding and assembly. This course may also be offered for noncredit as ACR 650. (Formerly AUTORS 010)",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACR",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACR",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -58707,10 +58726,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACR 112",
       "_subj4_remint_from": "ACR M1006",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "HVAC M1025"
     },
-    "HVAC M1026": {
-      "course_id": "HVAC M1026",
+    "AUTB M1042": {
+      "course_id": "AUTB M1042",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -58719,8 +58739,8 @@
       "description": "This course covers theory and practical experience in building a street rod vehicle. Topics include shop safety, design and construction of frame and chassis systems and components, body repair, paint preparation, refinishing, and welding. This course may also be offered for noncredit as ACR 660. (Formerly AUTOST 010)",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACR",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACR",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -58748,7 +58768,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACR 114",
       "_subj4_remint_from": "ACR M1007",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "HVAC M1026"
     },
     "HVAC M1019": {
       "course_id": "HVAC M1019",
@@ -59214,8 +59235,8 @@
       "_subj4_remint_from": "ACR M1019",
       "cte": true
     },
-    "HVAC M1027": {
-      "course_id": "HVAC M1027",
+    "AUTB M1047": {
+      "course_id": "AUTB M1047",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -59224,8 +59245,8 @@
       "description": "This course covers theory and practical experience in automotive collision damage repair and shop safety with a focus on automotive construction, regulations, oxyacetylene and Metal Inert Gas (MIG) welding, surface preparation, basic spray painting, and detailing. This course may be used in preparation for the Automotive Service Excellence (ASE) National Test B-3. (Formerly AUTO 020)",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACR",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACR",
       "typical_units": 6.0,
       "confidence": 0.68,
@@ -59250,7 +59271,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACR 138",
       "_subj4_remint_from": "ACR M1020",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "HVAC M1027"
     },
     "HVAC M1007": {
       "course_id": "HVAC M1007",
@@ -60331,8 +60353,8 @@
       "cte": true,
       "_subj4_fold_from": "AUTO M1210"
     },
-    "AUTO M1296": {
-      "course_id": "AUTO M1296",
+    "AUTB M1296": {
+      "course_id": "AUTB M1296",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -60341,8 +60363,8 @@
       "description": "This course covers theory and practical experience in auto collision repair and shop safety, with a focus on Metal Inert Gas (MIG) welding, panel replacement, theory and practical experience in minor uni-body frame measuring and repair, basic hybrid body repair, and hybrid and electric vehicle safety procedures. This course may be used in preparation for the Automotive Service Excellence (ASE) National B4 Test. (Formerly AUTO 024)",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACRT",
-      "subject_4letter": "AUTO",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACR",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -60368,7 +60390,8 @@
       "_remint_from": "M-ID ACR 148",
       "_subj4_remint_from": "ACRT M1007",
       "cte": true,
-      "_prefix_fold_from": "HVAC M1015"
+      "_prefix_fold_from": "HVAC M1015",
+      "_misfile_remint_from": "AUTO M1296"
     },
     "AUTO M9003": {
       "course_id": "AUTO M9003",
@@ -60760,8 +60783,8 @@
       "_subj4_remint_from": "ACRT M9009",
       "cte": true
     },
-    "AUTO M9027": {
-      "course_id": "AUTO M9027",
+    "AUTB M9027": {
+      "course_id": "AUTB M9027",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -60775,8 +60798,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ACRT",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACRT",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -60801,7 +60824,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACRT 136",
       "_subj4_remint_from": "ACRT M9010",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTO M9027"
     },
     "AUTO M9005": {
       "course_id": "AUTO M9005",
@@ -61232,8 +61256,8 @@
       "_subj4_remint_from": "ACRT M9020",
       "cte": true
     },
-    "AUTO M9014": {
-      "course_id": "AUTO M9014",
+    "AUTB M9014": {
+      "course_id": "AUTB M9014",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -61247,8 +61271,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ACRT",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACRT",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -61273,7 +61297,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACRT 202",
       "_subj4_remint_from": "ACRT M9021",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTO M9014"
     },
     "AUTO M9057": {
       "course_id": "AUTO M9057",
@@ -62795,8 +62820,8 @@
       "_subj4_remint_from": "ADAM M1001",
       "cte": true
     },
-    "DRAF M1044": {
-      "course_id": "DRAF M1044",
+    "FASH M1138": {
+      "course_id": "FASH M1138",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -62805,8 +62830,8 @@
       "description": "Two-dimensional method of apparel patternmaking: Basic drafting methods and techniques, sample pattern development in paper, fit muslin development, and original design creation conforming to industrial standard-sized body forms. Formerly ADAM 221",
       "description_source": "local catalog (representative/modal)",
       "subject": "ADAM",
-      "subject_4letter": "DRAF",
-      "discipline": "Drafting/CADD",
+      "subject_4letter": "FASH",
+      "discipline": "Fashion and Related Technologies",
       "discipline_provisional": "ADAM",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -62831,7 +62856,8 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID ADAM 104",
       "_subj4_remint_from": "ADAM M1002",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "DRAF M1044"
     },
     "FASH M1056": {
       "course_id": "FASH M1056",
@@ -69788,8 +69814,8 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M9036"
     },
-    "ELEC M9030": {
-      "course_id": "ELEC M9030",
+    "ENGL M9052": {
+      "course_id": "ENGL M9052",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -69798,8 +69824,8 @@
       "description": "This course is designed to introduce the older adult to techniques for creative writing in the areas of drama, poetry, fiction, and non-fiction. Techniques for a complete autobiography will be taught. This course may be repeated.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ENGL",
+      "discipline": "English",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -69825,7 +69851,8 @@
       "_remint_from": "M-ID AED 112",
       "_subj4_remint_from": "AED M9006",
       "cte": false,
-      "_subj4_fold_from": "ELEC M9042"
+      "_subj4_fold_from": "ELEC M9042",
+      "_misfile_remint_from": "ELEC M9030"
     },
     "ELEC M9042": {
       "course_id": "ELEC M9042",
@@ -70121,8 +70148,8 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M9068"
     },
-    "ELEC M9004": {
-      "course_id": "ELEC M9004",
+    "MBSK M9004": {
+      "course_id": "MBSK M9004",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70131,8 +70158,8 @@
       "description": "This course serves as an in-depth exploration of second-year algebra, building upon foundational concepts in algebra and geometry. Students will engage with a comprehensive curriculum that includes the solutions of quadratic equations and functions, as well as the manipulation of equations and inequalities. Key topics will encompass fractional exponents and exponential functions, polynomials, and the understanding of real numbers, including both rational and irrational expressions._x000D_ _x000D_ Additionally, students will delve into logarithmic functions, gaining proficiency in computations, as well as permutations and probabilities. The course will introduce statistical concepts, series and sequences, and the complex number system. A significant focus will also be placed on trigonometric functions, equipping students with the skills necessary to solve problems involving angles and triangles._x000D_ _x000D_ Throughout the course, students will develop critical thinking and problem-solving skills, preparing them for more advanced mathematical studies. This course supports progress toward a high school diploma or equivalent, ensuring students are well-prepared for future academic challenges in mathematics and related fields.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70157,10 +70184,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 128",
       "_subj4_remint_from": "AED M9014",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "ELEC M9004"
     },
-    "ELEC M9009": {
-      "course_id": "ELEC M9009",
+    "ARTS M9040": {
+      "course_id": "ARTS M9040",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70169,8 +70197,8 @@
       "description": "This dynamic course invites students to explore the multifaceted world of art and design, focusing on artistic perception, creative expression, and the historical and cultural contexts that shape artistic movements. Students will engage in a hands-on experience, utilizing a variety of media and techniques in design and drawing to create original works of art._x000D_ _x000D_ Through a combination of practical projects and theoretical discussions, learners will develop their aesthetic valuing skills, examining different art forms and their relationships to culture and society. The curriculum will also cover the applications of art in various industries, including an exploration of careers in art and design, helping students understand the pathways available in this vibrant field._x000D_ _x000D_ By fostering creativity and critical thinking, this course not only supports progress toward a high school diploma or equivalent but also empowers students to express their unique perspectives and talents through the arts.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ARTS",
+      "discipline": "Art",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70196,7 +70224,8 @@
       "_remint_from": "M-ID AED 130",
       "_subj4_remint_from": "AED M9015",
       "cte": false,
-      "_subj4_fold_from": "ELEC M9013"
+      "_subj4_fold_from": "ELEC M9013",
+      "_misfile_remint_from": "ELEC M9009"
     },
     "ELEC M9020": {
       "course_id": "ELEC M9020",
@@ -70237,8 +70266,8 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M9029"
     },
-    "ELEC M9002": {
-      "course_id": "ELEC M9002",
+    "MBSK M9002": {
+      "course_id": "MBSK M9002",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70247,8 +70276,8 @@
       "description": "This course provides a comprehensive introduction to foundational mathematical concepts, integrating algebraic, geometric, and statistical applications. Students will explore key topics such as equations, inequalities, and functions, fostering a deep understanding of mathematical relationships and their real-world applications. In the geometric component, learners will engage with definitions, constructions, theorems, and proofs, focusing on similarity, transformations, and congruence of geometric figures. Emphasis will be placed on developing critical thinking and problem-solving skills through collaborative and individual projects. This course is designed to support students in their progress toward earning a high school diploma or its equivalent, preparing them for more advanced mathematical studies. Students will leave the course equipped with essential skills and knowledge necessary for success in future academic pursuits and everyday life.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70273,10 +70302,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 140",
       "_subj4_remint_from": "AED M9018",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "ELEC M9002"
     },
-    "ELEC M9006": {
-      "course_id": "ELEC M9006",
+    "MBSK M9006": {
+      "course_id": "MBSK M9006",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70285,8 +70315,8 @@
       "description": "This course offers a comprehensive exploration of algebraic, geometric, and statistical concepts essential for success in high school mathematics and beyond. Students will engage with topics including the properties and applications of triangles and quadrilaterals, similarity and trigonometry, as well as the study of circles, surface area, and volume.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70311,7 +70341,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 142",
       "_subj4_remint_from": "AED M9019",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "ELEC M9006"
     },
     "ELEC M9003": {
       "course_id": "ELEC M9003",
@@ -70633,8 +70664,8 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M9043"
     },
-    "ELEC M9015": {
-      "course_id": "ELEC M9015",
+    "ESLN M9039": {
+      "course_id": "ESLN M9039",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70643,8 +70674,8 @@
       "description": "This second course in a series is designed as a Low Beginning English as a Second Language_x000D_ course for those students transitioning from the Survival level English as a Second Language_x000D_ course or those students with minimal English Language skills. All language learning skills will be utilized: reading, writing, listening, and speaking with an increasing interest in vocabulary building to generate language production and conversation.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70670,7 +70701,8 @@
       "_remint_from": "M-ID AED 164",
       "_subj4_remint_from": "AED M9028",
       "cte": false,
-      "_subj4_fold_from": "ELEC M9024"
+      "_subj4_fold_from": "ELEC M9024",
+      "_misfile_remint_from": "ELEC M9015"
     },
     "ELEC M9028": {
       "course_id": "ELEC M9028",
@@ -70873,8 +70905,8 @@
       "cte": true,
       "_subj4_fold_from": "ELEC M9071"
     },
-    "ELEC M9045": {
-      "course_id": "ELEC M9045",
+    "ESLN M9045": {
+      "course_id": "ESLN M9045",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70883,8 +70915,8 @@
       "description": "This course is designed to give English-language learners vocation-specific communication skills in the four categories of speaking and writing with a special emphasis on reading and listening. Learners who want to earn a certificate or find employment in a specific vocation will also gain basic computer and workforce readiness skills. Learners will work on their professional careers. Other topics include specialized vocational vocabulary development, critical thinking exercises, and soft skills practice.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70910,7 +70942,8 @@
       "_remint_from": "M-ID AED 180",
       "_subj4_remint_from": "AED M9034",
       "cte": true,
-      "_subj4_fold_from": "ELEC M9063"
+      "_subj4_fold_from": "ELEC M9063",
+      "_misfile_remint_from": "ELEC M9045"
     },
     "ELEC M1005": {
       "course_id": "ELEC M1005",
@@ -83475,8 +83508,8 @@
       "_subj4_remint_from": "AMT M1005",
       "cte": false
     },
-    "AVIA M1024": {
-      "course_id": "AVIA M1024",
+    "AUTO M1052": {
+      "course_id": "AUTO M1052",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -83485,8 +83518,8 @@
       "description": "This course focuses on the study of automotive computerized controls and their application to the engine, chassis and braking systems. Students will learn how on board computers interact with modern vehicle systems.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AMT",
-      "subject_4letter": "AVIA",
-      "discipline": "Aviation",
+      "subject_4letter": "AUTO",
+      "discipline": "Automotive Technology",
       "discipline_provisional": "AMT",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -83511,7 +83544,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AMT 112",
       "_subj4_remint_from": "AMT M1006",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AVIA M1024"
     },
     "AVIA M1026": {
       "course_id": "AVIA M1026",
@@ -83551,8 +83585,8 @@
       "_subj4_remint_from": "AMT M1007",
       "cte": true
     },
-    "AVIA M1025": {
-      "course_id": "AVIA M1025",
+    "AUTO M1267": {
+      "course_id": "AUTO M1267",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -83561,8 +83595,8 @@
       "description": "An experimental course is one for which full information on some approval criterion, such as feasibility or need, cannot be determined until the course is actually offered on a pilot basis. After an experimental course has been offered twice, it must be submitted to the college curriculum committee for approval as a regular course, or the college must discontinue offering the course as experimental. As noted above, experimental courses must be submitted to the ChancellorÃ¢â‚¬â„¢s Office curriculum inventory system and receive a control number in order for the college to claim apportionment. The actual course description is reviewed and approved during the Curriculum Committee Approval process.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AMT",
-      "subject_4letter": "AVIA",
-      "discipline": "Aviation",
+      "subject_4letter": "AUTO",
+      "discipline": "Automotive Technology",
       "discipline_provisional": "AMT",
       "typical_units": 0.5,
       "confidence": 0.68,
@@ -83587,7 +83621,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AMT 116",
       "_subj4_remint_from": "AMT M1008",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AVIA M1025"
     },
     "AVIA M1009": {
       "course_id": "AVIA M1009",
@@ -92904,8 +92939,8 @@
       "_subj4_remint_from": "APPR M1002",
       "cte": true
     },
-    "AUTB M1041": {
-      "course_id": "AUTB M1041",
+    "DIES M1049": {
+      "course_id": "DIES M1049",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -92914,8 +92949,8 @@
       "description": "In this course students learn the fundamental skills necessary to perform major overhaul operations on_x000D_ Detroit Diesel engines. Topics include theory of operation; construction and application; and the use of_x000D_ diesel repair shop equipment and tools. This course is designed for students who have prior experience_x000D_ in the diesel repair industry.",
       "description_source": "local catalog (representative/modal)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "DIES",
+      "discipline": "Diesel Mechanics",
       "discipline_provisional": "APPR",
       "typical_units": 4.0,
       "confidence": 0.85,
@@ -92940,10 +92975,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID APPR 104",
       "_subj4_remint_from": "APPR M1003",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTB M1041"
     },
-    "AUTB M1042": {
-      "course_id": "AUTB M1042",
+    "DIES M1050": {
+      "course_id": "DIES M1050",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -92952,8 +92988,8 @@
       "description": "In this course students learn the fundamental skills necessary to perform major overhaul operations on_x000D_ Caterpillar diesel engines. Topics include theory of operation; construction and application; and the use_x000D_ of diesel repair shop equipment and tools. This course is designed for students who have prior_x000D_ experience in the diesel repair industry.",
       "description_source": "local catalog (representative/modal)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "DIES",
+      "discipline": "Diesel Mechanics",
       "discipline_provisional": "APPR",
       "typical_units": 4.0,
       "confidence": 0.85,
@@ -92978,7 +93014,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID APPR 106",
       "_subj4_remint_from": "APPR M1004",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTB M1042"
     },
     "AUTB M1037": {
       "course_id": "AUTB M1037",
@@ -110511,8 +110548,8 @@
       "cte": true,
       "_subj4_fold_from": "ARTS M1475"
     },
-    "ARTS M1318": {
-      "course_id": "ARTS M1318",
+    "INTD M1318": {
+      "course_id": "INTD M1318",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -110521,8 +110558,8 @@
       "description": "ARCH 141 begins with the study of the floor plan and architecture background and moves through the selection and arrangement of furniture, floor, and window treatments, lighting, and accessory planning. Emphasis is placed on the use of design elements such as color, line, shape, texture, pattern, space, and their interaction with one another in the interior environment.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
       "discipline_provisional": "ART",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -110560,10 +110597,11 @@
       "_remint_from": "M-ID ART 712",
       "_subj4_remint_from": "ART M1278",
       "cte": false,
-      "_subj4_fold_from": "ARTS M1357"
+      "_subj4_fold_from": "ARTS M1357",
+      "_misfile_remint_from": "ARTS M1318"
     },
-    "ARTS M1275": {
-      "course_id": "ARTS M1275",
+    "INTD M1275": {
+      "course_id": "INTD M1275",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -110577,8 +110615,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
       "discipline_provisional": "ART",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -110607,7 +110645,8 @@
       "_remint_from": "M-ID ART 714",
       "_subj4_remint_from": "ART M1279",
       "cte": true,
-      "_subj4_fold_from": "ARTS M1313"
+      "_subj4_fold_from": "ARTS M1313",
+      "_misfile_remint_from": "ARTS M1275"
     },
     "ARTS M1027": {
       "course_id": "ARTS M1027",
@@ -116286,8 +116325,8 @@
       "cte": false,
       "_subj4_fold_from": "ARTS M1563"
     },
-    "ARTS M1319": {
-      "course_id": "ARTS M1319",
+    "INTD M1319": {
+      "course_id": "INTD M1319",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -116296,8 +116335,8 @@
       "description": "This course introduces basic business practices for Interior Designers. The course includes an overview of career paths, business planning and organization, professional associations, marketing, sales, wholesale resource development, contractual obligations, and ethics. The course is designed for people preparing to enter the field of Interior Design.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
       "discipline_provisional": "ART",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -116327,7 +116366,8 @@
       "_remint_from": "M-ID ART 1026",
       "_subj4_remint_from": "ART M1418",
       "cte": false,
-      "_subj4_fold_from": "ARTS M1358"
+      "_subj4_fold_from": "ARTS M1358",
+      "_misfile_remint_from": "ARTS M1319"
     },
     "ARTS M1159": {
       "course_id": "ARTS M1159",
@@ -130386,8 +130426,8 @@
       "cte": true,
       "_subjects_list_recode_from": "AUTD M1027"
     },
-    "AUTO M1052": {
-      "course_id": "AUTO M1052",
+    "HTEC M1109": {
+      "course_id": "HTEC M1109",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -130396,8 +130436,8 @@
       "description": "Introduction to Anesthesiology's contribution to quality patient care and the relationship of the Anesthesia Technologist to other health care professionals. Focus is on patient safety, universal precautions, and student safety in the health care environment.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AT",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "ANST",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -130427,7 +130467,8 @@
       "_remint_from": "M-ID ANST 106",
       "_subj4_remint_from": "AT M1034",
       "cte": true,
-      "_subj4_fold_from": "AUTO M1054"
+      "_subj4_fold_from": "AUTO M1054",
+      "_misfile_remint_from": "AUTO M1052"
     },
     "AUTO M1203": {
       "course_id": "AUTO M1203",
@@ -143853,8 +143894,8 @@
       "_subj4_remint_from": "AUTO M9003",
       "cte": true
     },
-    "AUTO M9024": {
-      "course_id": "AUTO M9024",
+    "AUTB M9024": {
+      "course_id": "AUTB M9024",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -143867,8 +143908,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AUTO",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "AUTO",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -143893,10 +143934,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AUTO 552",
       "_subj4_remint_from": "AUTO M9004",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTO M9024"
     },
-    "AUTO M9025": {
-      "course_id": "AUTO M9025",
+    "AUTB M9025": {
+      "course_id": "AUTB M9025",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -143909,8 +143951,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AUTO",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "AUTO",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -143935,7 +143977,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AUTO 560",
       "_subj4_remint_from": "AUTO M9005",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTO M9025"
     },
     "AUTO M9032": {
       "course_id": "AUTO M9032",
@@ -182723,8 +182766,8 @@
       "cte": true,
       "_subj4_fold_from": "CULN M1030"
     },
-    "RMGT M1006": {
-      "course_id": "RMGT M1006",
+    "BSOT M1150": {
+      "course_id": "BSOT M1150",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -182733,8 +182776,8 @@
       "description": "Advisory: Completion of CA 103 or CA 221 and BIP 110. This course covers the concepts of word processing emphasizing Microsoft Word. Topics covered include preparing documents, text formatting and editing, management of files and folders, formatting paragraphs, using multiple windows, and standard letter and punctuation styles. This vocationally oriented course will serve students seeking a certificate, associate degree, or desiring to transfer to a four-year institution. BEFORE ENROLLING, students should have used a word processing program to create, save, retrieve, edit, and print. (CSU, AVC)",
       "description_source": "local catalog (representative/modal)",
       "subject": "CA",
-      "subject_4letter": "RMGT",
-      "discipline": "Restaurant Management",
+      "subject_4letter": "BSOT",
+      "discipline": "Office Technologies",
       "discipline_provisional": "CA",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -182763,7 +182806,8 @@
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID CA 152",
       "_subj4_remint_from": "CA M1012",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "RMGT M1006"
     },
     "CULN M9031": {
       "course_id": "CULN M9031",
@@ -225441,8 +225485,8 @@
       "_subj4_fold_from": "CISC M1231",
       "_authority_recode_from": "CSIS M1192"
     },
-    "ITIS M1024": {
-      "course_id": "ITIS M1024",
+    "ELET M1094": {
+      "course_id": "ELET M1094",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225451,8 +225495,8 @@
       "description": "Provides the student practical experience for the comprehension of DC and AC electrical concepts introduced in CNET/EL 118 (Fundamentals of Circuit Analysis) and also presents the proper use of electronic test instrumentation for the measurement of circuit parameters. The course is not open to students who are currently enrolled or received credit for EL 119.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNET",
-      "subject_4letter": "ITIS",
-      "discipline": "Computer Information Systems",
+      "subject_4letter": "ELET",
+      "discipline": "Electronics",
       "discipline_provisional": "CNET",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -225479,7 +225523,8 @@
       "_subj4_remint_from": "CNET M1005",
       "cte": true,
       "_subj4_fold_from": "CISC M1034",
-      "_authority_recode_from": "CSIS M1024"
+      "_authority_recode_from": "CSIS M1024",
+      "_misfile_remint_from": "ITIS M1024"
     },
     "ITIS M1375": {
       "course_id": "ITIS M1375",
@@ -250506,8 +250551,8 @@
       "_subj4_fold_from": "CISC M1282",
       "_authority_recode_from": "CISC M1051"
     },
-    "COMP M1045": {
-      "course_id": "COMP M1045",
+    "HLTH M1228": {
+      "course_id": "HLTH M1228",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -250516,8 +250561,8 @@
       "description": "This course provides students an overview of the health status of the Latinx community and others living in underserved communities in L.A. County by looking at life expectancy, causes of death, reportable diseases, health insurance, services, provider supply, and risk behaviors. Issues and obstacles involved in creating healthy communities will be explored. This course is not open to students enrolled in HO 100.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CS",
-      "subject_4letter": "COMP",
-      "discipline": "Computer Science",
+      "subject_4letter": "HLTH",
+      "discipline": "Health",
       "discipline_provisional": "CS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -250544,7 +250589,8 @@
       "_subj4_remint_from": "CS M1030",
       "cte": true,
       "_subj4_fold_from": "CISC M1255",
-      "_authority_recode_from": "CISC M1045"
+      "_authority_recode_from": "CISC M1045",
+      "_misfile_remint_from": "COMP M1045"
     },
     "COMP M1021": {
       "course_id": "COMP M1021",
@@ -259033,8 +259079,8 @@
       "cte": true,
       "_subj4_fold_from": "DENT M1007"
     },
-    "DENT M1009": {
-      "course_id": "DENT M1009",
+    "DANC M1514": {
+      "course_id": "DANC M1514",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -259043,8 +259089,8 @@
       "description": "Advisory: Completion of DA 125 or at least two years of tap dance experience.Ã‚Â This course is a continuation of intermediate tap dance, focusing on advanced level combinations and rhythmic structures. It will further expand the study of tap styles, tap dance history, and tap performance. Compositional forms and rhythms are practiced leading to an understanding and appreciation of tap as an artistic dance form. Note: For successful completion of this course, student will need to acquire their own tap shoes and have access to a hardwood floor or tap board. (UC, CSU, AVC)",
       "description_source": "local catalog (representative/modal)",
       "subject": "DA",
-      "subject_4letter": "DENT",
-      "discipline": "Dental Technology",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
       "discipline_provisional": "DA",
       "typical_units": 1.0,
       "confidence": 0.85,
@@ -259070,7 +259116,8 @@
       "_remint_from": "M-ID DA 104",
       "_subj4_remint_from": "DA M1002",
       "cte": false,
-      "_subj4_fold_from": "DENT M1010"
+      "_subj4_fold_from": "DENT M1010",
+      "_misfile_remint_from": "DENT M1009"
     },
     "DENT M1014": {
       "course_id": "DENT M1014",
@@ -259638,8 +259685,8 @@
       "cte": true,
       "_subj4_fold_from": "DENT M1026"
     },
-    "DENT M1027": {
-      "course_id": "DENT M1027",
+    "DANC M1515": {
+      "course_id": "DANC M1515",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -259648,8 +259695,8 @@
       "description": "This course introduces Latin ballroom dances including salsa, cha-cha, rhumba, samba, mambo, jive, paso doble, and bachata. Areas of study include movement theory, dance vocabulary, dance courtesy, and fundamentals of music. Rhythm, posture, and connection with partner are emphasized. (CSU, AVC)",
       "description_source": "local catalog (representative/modal)",
       "subject": "DA",
-      "subject_4letter": "DENT",
-      "discipline": "Dental Technology",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
       "discipline_provisional": "DA",
       "typical_units": 1.0,
       "confidence": 0.85,
@@ -259678,7 +259725,8 @@
       "_remint_from": "M-ID DA 168",
       "_subj4_remint_from": "DA M1017",
       "cte": false,
-      "_subj4_fold_from": "DENT M1029"
+      "_subj4_fold_from": "DENT M1029",
+      "_misfile_remint_from": "DENT M1027"
     },
     "DENT M1025": {
       "course_id": "DENT M1025",
@@ -336131,8 +336179,8 @@
       "cte": false,
       "_subj4_fold_from": "ETHS M1039"
     },
-    "COMP M1042": {
-      "course_id": "COMP M1042",
+    "ETHN M1070": {
+      "course_id": "ETHN M1070",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -336141,8 +336189,8 @@
       "description": "A survey of the Americas from 1492 to the mid-1800s, with an emphasis on understanding the impact of European invasion of the Americas through colonialism and imperialism while making connections between the past and the present. Chicano, Mexican, and Indigenous resistance, decolonization, and cultural survival are analyzed. The course introduces concepts such as race and racism, white supremacy, settler colonialism, and historical trauma in the Americas. Intended for students interested in history, Chicano, and Ethnic Studies or other social sciences.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ES",
-      "subject_4letter": "COMP",
-      "discipline": "Computer Science",
+      "subject_4letter": "ETHN",
+      "discipline": "Chicano Studies",
       "discipline_provisional": "CS",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -336176,10 +336224,11 @@
       "_subj4_remint_from": "ES M1043",
       "cte": true,
       "_subj4_fold_from": "CISC M1229",
-      "_authority_recode_from": "CISC M1042"
+      "_authority_recode_from": "CISC M1042",
+      "_misfile_remint_from": "COMP M1042"
     },
-    "COMP M1043": {
-      "course_id": "COMP M1043",
+    "ETHN M1071": {
+      "course_id": "ETHN M1071",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -336188,8 +336237,8 @@
       "description": "A survey course in Chicana/o and American history that covers the period from 1840 to the present. Emphasis is placed on the Mexican origin population in the United States with a focus on social, political, and economic issues. Topics include the U.S.-Mexican War, systematic racism and segregation, lynching of Mexicans, the Zoot Suit Riots, the Chicano Movement, and the Ban on Mexican American Studies. Intended for students interested in history, Chicano and Ethnic Studies, or other social issues.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ES",
-      "subject_4letter": "COMP",
-      "discipline": "Computer Science",
+      "subject_4letter": "ETHN",
+      "discipline": "Chicano Studies",
       "discipline_provisional": "CS",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -336222,7 +336271,8 @@
       "_subj4_remint_from": "ES M1044",
       "cte": true,
       "_subj4_fold_from": "CISC M1230",
-      "_authority_recode_from": "CISC M1043"
+      "_authority_recode_from": "CISC M1043",
+      "_misfile_remint_from": "COMP M1043"
     },
     "ETHS M1183": {
       "course_id": "ETHS M1183",
@@ -366836,8 +366886,8 @@
       "cte": false,
       "_subj4_fold_from": "ETHS M1161"
     },
-    "ETHS M1125": {
-      "course_id": "ETHS M1125",
+    "THTR M1378": {
+      "course_id": "THTR M1378",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -366846,8 +366896,8 @@
       "description": "Socially conscious and equitable analysis of dramatic literature for practical application in contemporary theater arts. This class focuses on the reading and analysis of dramatic literature written by black, indigenous, people of color (BIPOC) playwrights. Students may not earn credit for both THTR 20 and ETHS 20.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ETHS",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "THTR",
+      "discipline": "Drama/Theater Arts",
       "discipline_provisional": "ETHS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -366877,7 +366927,8 @@
       "_remint_from": "M-ID ETHS 132",
       "_subj4_remint_from": "ETHS M1019",
       "cte": false,
-      "_subj4_fold_from": "ETHS M1130"
+      "_subj4_fold_from": "ETHS M1130",
+      "_misfile_remint_from": "ETHS M1125"
     },
     "ETHS M1205": {
       "course_id": "ETHS M1205",
@@ -400818,8 +400869,8 @@
       "cte": true,
       "_subj4_fold_from": "ENVR M1014"
     },
-    "BSOT M1150": {
-      "course_id": "BSOT M1150",
+    "ENVR M1150": {
+      "course_id": "ENVR M1150",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -400828,8 +400879,8 @@
       "description": "The evolution and ecology of fire in CA plant communities; identification of dominant plants and their adaptations; the scientific method and conducting experiments in the lab and field; the plant kingdom; plant cells, anatomy, and physiology; mean fire return intervals (MFRI); fire behavior and the influences of weather, climate, human activities, and fuel; scientific surveys of plant communities and fuel loads; fire prevention and fire-fighting tools and practices and their relationship to ecology and natural fire regimes.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FOR",
-      "subject_4letter": "BSOT",
-      "discipline": "Office Technologies",
+      "subject_4letter": "ENVR",
+      "discipline": "Forestry/Natural Resources",
       "discipline_provisional": "BOT",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -400860,7 +400911,8 @@
       "_subj4_remint_from": "FOR M1007",
       "cte": true,
       "_subj4_fold_from": "OTEC M1148",
-      "_authority_recode_from": "OTEC M1150"
+      "_authority_recode_from": "OTEC M1150",
+      "_misfile_remint_from": "BSOT M1150"
     },
     "ENVR M1069": {
       "course_id": "ENVR M1069",
@@ -403745,8 +403797,8 @@
       "cte": true,
       "_subj4_fold_from": "FIRE M1275"
     },
-    "FIRE M1343": {
-      "course_id": "FIRE M1343",
+    "FTVE M1343": {
+      "course_id": "FTVE M1343",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -403755,8 +403807,8 @@
       "description": "Film Festival Studies: Introduction to film festivals through U.S. and international fiction, experimental and documentary films. Focuses on the role of festivals in the film marketplace, emergence of new filmmakers, national cinemas and the practice of writing film criticism. Film screenings supplemented by lectures, discussions, readings and panel discussions. Contact department for information.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FS",
-      "subject_4letter": "FIRE",
-      "discipline": null,
+      "subject_4letter": "FTVE",
+      "discipline": "Film and Media Studies",
       "discipline_provisional": "FS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -403778,7 +403830,8 @@
       "noncredit_category_distribution": null,
       "_remint_from": "M-ID FS 102",
       "_subj4_remint_from": "FS M1002",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "FIRE M1343"
     },
     "FIRE M1358": {
       "course_id": "FIRE M1358",
@@ -408188,8 +408241,8 @@
       "_subj4_remint_from": "FT M9001",
       "cte": true
     },
-    "FIRE M9006": {
-      "course_id": "FIRE M9006",
+    "CULN M9053": {
+      "course_id": "CULN M9053",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -408198,8 +408251,8 @@
       "description": "This course covers cake decorating techniques, recipes, tools and skill development. A variety of icings, designs, and shaping techniques will be covered.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FT",
-      "subject_4letter": "FIRE",
-      "discipline": "Fire Technology",
+      "subject_4letter": "CULN",
+      "discipline": "Culinary Arts/Food Technology",
       "discipline_provisional": "FT",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -408227,7 +408280,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID FT 104",
       "_subj4_remint_from": "FT M9002",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "FIRE M9006"
     },
     "FIRE M1215": {
       "course_id": "FIRE M1215",
@@ -420172,8 +420226,8 @@
       "_subj4_fold_from": "GRAF M1047",
       "_subjects_list_recode_from": "GRAF M1045"
     },
-    "MACH M1006": {
-      "course_id": "MACH M1006",
+    "GSMI M1021": {
+      "course_id": "GSMI M1021",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -420182,8 +420236,8 @@
       "description": "This course is designed to teach the gunsmithing student to safely complete common everyday gunsmithing tasks in a shop setting. The topics that will be covered include: selection of open and optical sights, installation of open sights including drilling and tapping, cutting of dovetails, installation of optical sights including drilling and tapping, reaming of rings, leveling of crosshairs, bore sighting and spring making. This course will consist of one hour lecture and six hours lab weekly.",
       "description_source": "local catalog (representative/modal)",
       "subject": "GS",
-      "subject_4letter": "MACH",
-      "discipline": "Machine Tool Technology",
+      "subject_4letter": "GSMI",
+      "discipline": "Gunsmithing",
       "discipline_provisional": "GS",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -420212,7 +420266,8 @@
       "_remint_from": "M-ID GS 102",
       "_subj4_remint_from": "GS M1002",
       "cte": true,
-      "_subj4_fold_from": "MACH M1005"
+      "_subj4_fold_from": "MACH M1005",
+      "_misfile_remint_from": "MACH M1006"
     },
     "GSMI M1001": {
       "course_id": "GSMI M1001",
@@ -446666,8 +446721,8 @@
       "cte": false,
       "_subj4_fold_from": "HUMA M1035"
     },
-    "HLTH M9045": {
-      "course_id": "HLTH M9045",
+    "THTR M9045": {
+      "course_id": "THTR M9045",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -446676,8 +446731,8 @@
       "description": "This seminar provides a supportive environment for older adults to discuss with their peers a variety of topics of interest to seniors, including the study of aging, public policy related to older adults, philosophy, literature, music and musicals, or religion. The course is designed to allow older adults to relate any of these topics to their life experiences and socialize with others in similar stages of life. Specific topics may vary from semester to semester and may include the history of comedy, the great American songbook, etc.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HUMDEV",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "THTR",
+      "discipline": "Drama/Theater Arts",
       "discipline_provisional": "HUMDEV",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -446706,7 +446761,8 @@
       "_remint_from": "M-ID HUMDEV 102",
       "_subj4_remint_from": "HUMD M9001",
       "cte": false,
-      "_subj4_fold_from": "HLTH M9047"
+      "_subj4_fold_from": "HLTH M9047",
+      "_misfile_remint_from": "HLTH M9045"
     },
     "CSIS M1491": {
       "course_id": "CSIS M1491",
@@ -451567,8 +451623,8 @@
       "_subj4_remint_from": "IHSS M9004",
       "cte": false
     },
-    "ELEC M9017": {
-      "course_id": "ELEC M9017",
+    "BIOL M9017": {
+      "course_id": "BIOL M9017",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -451577,8 +451633,8 @@
       "description": "Basic life science. Includes diversity of life from a microscopic to a macroscopic scale, relationship between structure and function, chemistry in life processes, cells as the basis of all life, interdependence in nature, information and heredity, evolutionary theories, and homeostasis. Supports progress toward a high school diploma or equivalent. From 1-10 high school credits can be earned in 15-hour modules.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IHSS",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "BIOL",
+      "discipline": "Biological Sciences",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.72,
@@ -451604,7 +451660,8 @@
       "_remint_from": "M-ID AED 132",
       "_subj4_remint_from": "IHSS M9011",
       "cte": false,
-      "_subj4_fold_from": "ELEC M9026"
+      "_subj4_fold_from": "ELEC M9026",
+      "_misfile_remint_from": "ELEC M9017"
     },
     "ECON M9003": {
       "course_id": "ECON M9003",
@@ -451724,8 +451781,8 @@
       "_subj4_remint_from": "IHSS M9020",
       "cte": false
     },
-    "ELEC M9001": {
-      "course_id": "ELEC M9001",
+    "ENGL M9049": {
+      "course_id": "ENGL M9049",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -451734,8 +451791,8 @@
       "description": "This course offers students a comprehensive exploration of literature across a variety of genres and themes, providing a foundation for understanding and appreciating literary works. Through the analysis of poetry, fiction, drama, and non-fiction, students will engage with diverse texts that challenge their thinking and foster a deeper appreciation of literary artistry._x000D_ _x000D_ In addition to reading and discussing literature, the course emphasizes the development of essential writing, editing, and critical thinking skills. Students will refine their vocabulary and enhance their ability to articulate ideas clearly and effectively. Emphasis will be placed on concept development, grammar, and writing mechanics, ensuring that students are equipped to express their insights in a polished and coherent manner._x000D_ _x000D_ By the end of the course, students will have cultivated the analytical skills necessary to evaluate literature critically, as well as the writing proficiency required for clear and persuasive communication. This course supports progress toward a high school diploma or equivalent, empowering students to become thoughtful readers and skilled writers.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IHSS",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ENGL",
+      "discipline": "English",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.72,
@@ -451760,10 +451817,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 136",
       "_subj4_remint_from": "IHSS M9022",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "ELEC M9001"
     },
-    "ELEC M9005": {
-      "course_id": "ELEC M9005",
+    "ENGL M9051": {
+      "course_id": "ENGL M9051",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -451772,8 +451830,8 @@
       "description": "This literature course invites students to deepen their understanding of a wide range of genres and themes while enhancing critical reading and analytical skills. Through the exploration of diverse literary works, students will engage in close reading practices that improve comprehension and foster an appreciation for literary artistry._x000D_ _x000D_ The curriculum focuses on developing advanced skills in literary analysis, enabling students to examine texts from multiple perspectives and articulate nuanced interpretations. Students will also refine their writing mechanics, learning to construct clear, cohesive essays that effectively convey their insights and arguments._x000D_ _x000D_ In addition to written work, the course emphasizes the importance of oral communication. Students will practice delivering well-structured presentations that engage their peers and articulate their analyses clearly._x000D_ _x000D_ By the end of the course, students will have honed their abilities in reading comprehension, literary analysis, writing mechanics, and oral presentation skills, all of which are essential for success in higher education and beyond. This course supports progress toward a high school diploma or equivalent, equipping students with the skills needed for academic achievement and critical engagement with literature._x000D_ In addition to language acquisition, students will explore cultural connections related to the geography and customs of Spanish-speaking countries. Through engaging activities and discussions, learners will gain a deeper understanding of the diverse cultures within the Spanish-speaking world._x000D_ _x000D_ This course supports students' progress toward earning a high school diploma or equivalent, equipping them with essential language skills and cultural insights that enhance their academic and personal growth.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IHSS",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ENGL",
+      "discipline": "English",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.72,
@@ -451798,7 +451856,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 138",
       "_subj4_remint_from": "IHSS M9023",
-      "cte": false
+      "cte": false,
+      "_misfile_remint_from": "ELEC M9005"
     },
     "PSYC M9006": {
       "course_id": "PSYC M9006",
@@ -451838,8 +451897,8 @@
       "_subj4_remint_from": "IHSS M9042",
       "cte": false
     },
-    "ELEC M9050": {
-      "course_id": "ELEC M9050",
+    "HIST M9050": {
+      "course_id": "HIST M9050",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -451848,8 +451907,8 @@
       "description": "History, politics, economics, religion, and culture in United States history from its beginning to contemporary times. Significant events and people that comprise American history. Supports progress toward a high school diploma or equivalent. From 1-10 high school credits can be earned in 15-hour modules.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IHSS",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "HIST",
+      "discipline": "History",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.72,
@@ -451875,7 +451934,8 @@
       "_remint_from": "M-ID AED 148",
       "_subj4_remint_from": "IHSS M9048",
       "cte": false,
-      "_subj4_fold_from": "ELEC M9069"
+      "_subj4_fold_from": "ELEC M9069",
+      "_misfile_remint_from": "ELEC M9050"
     },
     "GEOG M9007": {
       "course_id": "GEOG M9007",
@@ -454916,8 +454976,8 @@
         }
       }
     },
-    "CBIT M9001": {
-      "course_id": "CBIT M9001",
+    "BSOT M9130": {
+      "course_id": "BSOT M9130",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -454926,8 +454986,8 @@
       "description": "Use of Microsoft Outlook functions to manage e-mail, contacts, calendar, and tasks. Both personal and business use of the software will be covered. Preparation for the Microsoft Office Specialist Outlook certification. (Windows-based version of Outlook is required for the course.) Formerly listed as OFADM 316.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IT",
-      "subject_4letter": "CBIT",
-      "discipline": "Building Codes and Regulations",
+      "subject_4letter": "BSOT",
+      "discipline": "Office Technologies",
       "discipline_provisional": "BIT",
       "typical_units": 0.0,
       "confidence": 0.72,
@@ -454961,7 +455021,8 @@
       "_remint_from": "M-ID BIT 104",
       "_subj4_remint_from": "IT M9001",
       "cte": true,
-      "_subjects_list_recode_from": "CNSR M9001"
+      "_subjects_list_recode_from": "CNSR M9001",
+      "_misfile_remint_from": "CBIT M9001"
     },
     "OSHA M9002": {
       "course_id": "OSHA M9002",
@@ -505833,8 +505894,8 @@
       "cte": false,
       "_subj4_fold_from": "MATH M1134"
     },
-    "MATH M1277": {
-      "course_id": "MATH M1277",
+    "MRKT M1277": {
+      "course_id": "MRKT M1277",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -505843,8 +505904,8 @@
       "description": "Introduction to those components needed to develop effective online and search engine marketing (SEM) strategies. Emerging digital media and mobile advertising campaigns are emphasized. Includes search engine optimization (SEO), paid placement ads, keyword identification, placement strategies, SEM research and management tools, and WAP advertising applications in mobile marketing and video advertising.",
       "description_source": "local catalog (representative/modal)",
       "subject": "MAT",
-      "subject_4letter": "MATH",
-      "discipline": "Mathematics",
+      "subject_4letter": "MRKT",
+      "discipline": "Marketing",
       "discipline_provisional": "MAT",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -505870,7 +505931,8 @@
       "_remint_from": "M-ID MAT 114",
       "_subj4_remint_from": "MAT M1007",
       "cte": null,
-      "_subj4_fold_from": "MATH M1298"
+      "_subj4_fold_from": "MATH M1298",
+      "_misfile_remint_from": "MATH M1277"
     },
     "MATH M1264": {
       "course_id": "MATH M1264",
@@ -514922,8 +514984,8 @@
       "cte": false,
       "_subj4_fold_from": "MATH M1300"
     },
-    "MATH M1219": {
-      "course_id": "MATH M1219",
+    "COMP M1219": {
+      "course_id": "COMP M1219",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -514932,8 +514994,8 @@
       "description": "This course covers major programming concepts including theory, applications, and object-oriented programming, primarily in C++. Variables and basic data types, operators, bitwise arithmetic, control structures, input and output, arrays, multidimensional arrays, strings, an introduction to the Standard Template Library, functions, an introduction to recursion, structures, pointers, references, dynamic memory management, file handling, casting operators, namespaces, operator overloading, preprocessor directives, and exception handling are discussed in detail. Classes and object-oriented programming, including constructors and destructors, inheritance, virtual functions, polymorphism, interfaces through abstract base classes, and data encapsulation and modeling principles are also covered in detail. Differences between the Java language and C++ are discussed. Commenting of code and debugging are emphasized throughout the course. Examples from mathematics are included as well as a significant project requiring object-oriented design. Students gain practice in utilizing outside code via practice with a graphics API.",
       "description_source": "local catalog (representative/modal)",
       "subject": "MATH",
-      "subject_4letter": "MATH",
-      "discipline": "Mathematics",
+      "subject_4letter": "COMP",
+      "discipline": "Computer Science",
       "discipline_provisional": "MATH",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -514959,7 +515021,8 @@
       "_remint_from": "M-ID MATH 486",
       "_subj4_remint_from": "MATH M1202",
       "cte": false,
-      "_subj4_fold_from": "MATH M1239"
+      "_subj4_fold_from": "MATH M1239",
+      "_misfile_remint_from": "MATH M1219"
     },
     "MATH M1221": {
       "course_id": "MATH M1221",
@@ -521415,8 +521478,8 @@
       "_subj4_remint_from": "MECT M9005",
       "cte": false
     },
-    "AUTB M9001": {
-      "course_id": "AUTB M9001",
+    "HVAC M9011": {
+      "course_id": "HVAC M9011",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -521425,8 +521488,8 @@
       "description": "Required for preparation for employment as a journey person in refrigeration/air conditioning industry. Classroom instruction supplements on-the-job training apprentices receive. Theoretical instruction and practice of performance skills are specified by the standards established by the joint apprenticeship committee and approved by the Division of Apprenticeship Standard, Department of Industrial Relations, State of California.",
       "description_source": "local catalog (representative/modal)",
       "subject": "MECT",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "HVAC",
+      "discipline": "Air Conditioning, Refrigeration, Heating",
       "discipline_provisional": "APPR",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -521454,7 +521517,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID APPR 108",
       "_subj4_remint_from": "MECT M9006",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "AUTB M9001"
     },
     "HTEC M1059": {
       "course_id": "HTEC M1059",
@@ -526889,8 +526953,8 @@
       "_subj4_remint_from": "MLAT M1001",
       "cte": false
     },
-    "COMP M1041": {
-      "course_id": "COMP M1041",
+    "ETHN M1069": {
+      "course_id": "ETHN M1069",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -526899,8 +526963,8 @@
       "description": "This course is an introduction to the foundations of Chicana/o/x Latina/o/x Studies as an academic discipline. Emphasis is placed on analyzing the complexity and diversity of the culture and identity of the Chicana/o/x people, with focus on race, ethnicity, class, citizenship, gender, sexuality, social class, migration, globalization, politics, region, literature and the arts. By engaging with primary sources, historical texts, and contemporary scholarship, students will develop a deeper understanding of the ways in which colonialism, racialization, and structural inequalities have shaped the lived experiences of Chicana/o/x and Latina/o/x people in the U.S. The course fosters critical thinking in cultural identity, social justice, and solidarity.",
       "description_source": "local catalog (representative/modal)",
       "subject": "M/LAT",
-      "subject_4letter": "COMP",
-      "discipline": "Computer Science",
+      "subject_4letter": "ETHN",
+      "discipline": "Chicano Studies",
       "discipline_provisional": "CS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -526932,7 +526996,8 @@
       "_subj4_remint_from": "MLAT M1002",
       "cte": true,
       "_subj4_fold_from": "CISC M1228",
-      "_authority_recode_from": "CISC M1041"
+      "_authority_recode_from": "CISC M1041",
+      "_misfile_remint_from": "COMP M1041"
     },
     "ETHS M1066": {
       "course_id": "ETHS M1066",
@@ -560709,8 +560774,8 @@
       "cte": true,
       "_subj4_fold_from": "ENVR M1013"
     },
-    "BSOT M1103": {
-      "course_id": "BSOT M1103",
+    "BIOL M1274": {
+      "course_id": "BIOL M1274",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -560719,8 +560784,8 @@
       "description": "This course examines local wildflowers and plant families of California. Structural characteristics of the wildflowers and their plant families will be emphasized and how to use local plant identification keys. This knowledge will be used to identify wildflower plants in the field. Time spent in the field reinforces identification skills by allowing students to observe these flowers in their natural settings. Field trips are a required part of this course and may occur on Saturdays. The lecture portion of this course may be offered in a distance education format.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NATR",
-      "subject_4letter": "BSOT",
-      "discipline": "Office Technologies",
+      "subject_4letter": "BIOL",
+      "discipline": "Biological Sciences",
       "discipline_provisional": "BOT",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -560750,7 +560815,8 @@
       "_subj4_remint_from": "NATR M1004",
       "cte": false,
       "_subj4_fold_from": "OTEC M1102",
-      "_authority_recode_from": "OTEC M1103"
+      "_authority_recode_from": "OTEC M1103",
+      "_misfile_remint_from": "BSOT M1103"
     },
     "AUTO M9040": {
       "course_id": "AUTO M9040",
@@ -579704,8 +579770,8 @@
       "cte": true,
       "_subjects_list_recode_from": "PLGL M1004"
     },
-    "POLS M1077": {
-      "course_id": "POLS M1077",
+    "PARA M1085": {
+      "course_id": "PARA M1085",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -579714,8 +579780,8 @@
       "description": "Prerequisite: PAL 201 minimum grade 'C'. This course introduces the paralegalto the world of tort law; takes them through the basic concepts that are thefoundation of negligence litigation (duty, breach, causation, damages),intentional torts to both persons and property, and strict liability. Introduces thestudent to investigative procedures in personal injury cases. CSU",
       "description_source": "local catalog (representative/modal)",
       "subject": "PAL",
-      "subject_4letter": "POLS",
-      "discipline": "Political Science",
+      "subject_4letter": "PARA",
+      "discipline": "Legal Assisting",
       "discipline_provisional": "PAL",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -579744,7 +579810,8 @@
       "_remint_from": "M-ID PAL 104",
       "_subj4_remint_from": "PAL M1002",
       "cte": false,
-      "_subj4_fold_from": "POSC M1078"
+      "_subj4_fold_from": "POSC M1078",
+      "_misfile_remint_from": "POLS M1077"
     },
     "PARA M1079": {
       "course_id": "PARA M1079",
@@ -610795,8 +610862,8 @@
       "_subj4_fold_from": "AGPR M1023",
       "_authority_recode_from": "AGPR M1024"
     },
-    "FDNT M1018": {
-      "course_id": "FDNT M1018",
+    "HORT M1116": {
+      "course_id": "HORT M1116",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -610805,8 +610872,8 @@
       "description": "Two hours of lecture and three hours of laboratory per week. This course covers the composition, value and use of fertilizers, soil correctives and soil amendments. Methods and techniques employed in detailed fertility analysis and horticultural suitability of soil media are studied. Application equipment and fertilizer injection techniques.",
       "description_source": "local catalog (representative/modal)",
       "subject": "PLS",
-      "subject_4letter": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
+      "subject_4letter": "HORT",
+      "discipline": "Ornamental Horticulture",
       "discipline_provisional": "PLS",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -610837,7 +610904,8 @@
       "_remint_from": "M-ID PLS 104",
       "_subj4_remint_from": "PLS M1007",
       "cte": true,
-      "_subj4_fold_from": "AGPR M1020"
+      "_subj4_fold_from": "AGPR M1020",
+      "_misfile_remint_from": "FDNT M1018"
     },
     "AGPS M1018": {
       "course_id": "AGPS M1018",
@@ -615403,8 +615471,8 @@
       "cte": false,
       "_subj4_fold_from": "POSC M1037"
     },
-    "POLS M9001": {
-      "course_id": "POLS M9001",
+    "CRIM M9006": {
+      "course_id": "CRIM M9006",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -615413,8 +615481,8 @@
       "description": "This course is an orientation for the P.O.S.T. (Peace Officer Standards and Training) Regular and Modular Academy training. Emphasis is placed on assisting the student in preparing for successful completion of the P.O.S.T. regular or modular academy training.",
       "description_source": "local catalog (representative/modal)",
       "subject": "POSC",
-      "subject_4letter": "POLS",
-      "discipline": "Political Science",
+      "subject_4letter": "CRIM",
+      "discipline": "Administration of Justice",
       "discipline_provisional": "POSC",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -615438,7 +615506,8 @@
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID POSC 108",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "POLS M9001"
     },
     "PHOT M1048": {
       "course_id": "PHOT M1048",
@@ -646414,8 +646483,8 @@
         }
       }
     },
-    "CNSM M1007": {
-      "course_id": "CNSM M1007",
+    "TRNS M1015": {
+      "course_id": "TRNS M1015",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -646424,8 +646493,8 @@
       "description": "This class prepares the student to successfully obtain a California Class B Drivers License. Information is provided to prepare the student for the written portion of the exam and laboratory/field driving is provided to prepare the student for the driving portion of the exam.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ST",
-      "subject_4letter": "CNSM",
-      "discipline": "Construction Management",
+      "subject_4letter": "TRNS",
+      "discipline": "Transportation",
       "discipline_provisional": "ST",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -646450,7 +646519,8 @@
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID ST 100",
       "_subj4_remint_from": "ST M1001",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "CNSM M1007"
     },
     "POLS M1078": {
       "course_id": "POLS M1078",
@@ -668420,8 +668490,8 @@
       "cte": true,
       "_subj4_fold_from": "NRSR M1056"
     },
-    "VOCE M1001": {
-      "course_id": "VOCE M1001",
+    "VNRS M1033": {
+      "course_id": "VNRS M1033",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -668430,8 +668500,8 @@
       "description": "Introduction to fundamental vocational nursing concepts and skills, including patient care for common health issues, nursing history, healthcare systems, ethics, and legal responsibilities. Students will learn basic vocational nursing procedures, cultural considerations, communication, documentation, and safety practices. Topics also include asepsis, nutrition, fluids and electrolytes, mobility, vital signs, end-of-life care, and nursing theory. Instruction combines classroom learning with hands-on practice in labs and clinical experiences in acute or long-term care settings.",
       "description_source": "local catalog (representative/modal)",
       "subject": "VONUR",
-      "subject_4letter": "VOCE",
-      "discipline": "Vocational",
+      "subject_4letter": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
       "discipline_provisional": "VOC",
       "typical_units": 6.0,
       "confidence": 0.68,
@@ -668456,7 +668526,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID VOC 106",
       "_subj4_remint_from": "VONU M1001",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "VOCE M1001"
     },
     "NRSR M1141": {
       "course_id": "NRSR M1141",
@@ -677741,8 +677812,8 @@
       "_subj4_fold_from": "ESCI M1045",
       "_subjects_list_recode_from": "ESCI M1044"
     },
-    "WMST M1002": {
-      "course_id": "WMST M1002",
+    "ENVS M1119": {
+      "course_id": "ENVS M1119",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -677751,8 +677822,8 @@
       "description": "This course presents the hydraulics necessary to operate water or wastewater plants and systems. The hydraulic basics of pressure, force, velocity, flowrate, and flow continuity are studied as a foundation for the course. The ideas of energy conservation and losses due to friction and turbulence in pipelines and open channels is discussed. Numerical calculations of these losses are practiced for application on the job site. The effect of pumps on pipeline and channel hydraulics is addressed and pump type, application, and efficiency are weighed.",
       "description_source": "local catalog (representative/modal)",
       "subject": "WTRS",
-      "subject_4letter": "WMST",
-      "discipline": "Women’s Studies",
+      "subject_4letter": "ENVS",
+      "discipline": "Environmental Technologies",
       "discipline_provisional": "WS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -677777,10 +677848,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID WS 100",
       "_subj4_remint_from": "WTRS M1001",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "WMST M1002"
     },
-    "WMST M1001": {
-      "course_id": "WMST M1001",
+    "ENVS M1118": {
+      "course_id": "ENVS M1118",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -677789,8 +677861,8 @@
       "description": "This course presents an introduction to instrumentation and control devices and process automation approaches used in water and wastewater systems. Electrical power delivery and distribution around treatment plants are examined as a foundation for the course. Basic control theory of linear and dynamic systems is studied alongside control loop designs and PID tuning. Communication network media types and networked architectures are discussed. The final control action of variable frequency drives and motors, actuators, and chemical dosing equipment will be shown and connected with pumps, valves, and chlorinators. Finally, the appropriate instrumentation for different water quality needs will be studied.",
       "description_source": "local catalog (representative/modal)",
       "subject": "WTRS",
-      "subject_4letter": "WMST",
-      "discipline": "Women’s Studies",
+      "subject_4letter": "ENVS",
+      "discipline": "Environmental Technologies",
       "discipline_provisional": "WS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -677815,7 +677887,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID WS 102",
       "_subj4_remint_from": "WTRS M1002",
-      "cte": true
+      "cte": true,
+      "_misfile_remint_from": "WMST M1001"
     },
     "ENVS M1112": {
       "course_id": "ENVS M1112",
@@ -692602,8 +692675,8 @@
         "ARTS M12GJ"
       ]
     },
-    "ARTD M1652": {
-      "course_id": "ARTD M1652",
+    "JEWL M1652": {
+      "course_id": "JEWL M1652",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -692616,8 +692689,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ARTD",
-      "subject_4letter": "ARTD",
-      "discipline": "Commercial Art",
+      "subject_4letter": "JEWL",
+      "discipline": "Jewelry",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -692647,7 +692720,8 @@
         "ARTD M10BO",
         "ARTS M12CS"
       ],
-      "_prefix_fold_from": "ARTS M1652"
+      "_prefix_fold_from": "ARTS M1652",
+      "_misfile_remint_from": "ARTD M1652"
     },
     "ARTS M1653": {
       "course_id": "ARTS M1653",
@@ -698192,8 +698266,8 @@
         "ATC M10BR"
       ]
     },
-    "AUTB M1047": {
-      "course_id": "AUTB M1047",
+    "ELEC M1118": {
+      "course_id": "ELEC M1118",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698206,8 +698280,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698235,7 +698309,8 @@
       "_machine_cluster_members": [
         "AUTB M10AA",
         "ELEC M10AF"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1047"
     },
     "AUTB M1048": {
       "course_id": "AUTB M1048",
@@ -698282,8 +698357,8 @@
         "AUTB M10DL"
       ]
     },
-    "AUTB M1049": {
-      "course_id": "AUTB M1049",
+    "ELEC M1119": {
+      "course_id": "ELEC M1119",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698296,8 +698371,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698325,10 +698400,11 @@
       "_machine_cluster_members": [
         "AUTB M10AF",
         "ESCI M10AF"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1049"
     },
-    "AUTB M1050": {
-      "course_id": "AUTB M1050",
+    "ELEC M1120": {
+      "course_id": "ELEC M1120",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698341,8 +698417,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698370,10 +698446,11 @@
       "_machine_cluster_members": [
         "AUTB M10AJ",
         "ELEC M10AR"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1050"
     },
-    "AUTB M1051": {
-      "course_id": "AUTB M1051",
+    "ELEC M1121": {
+      "course_id": "ELEC M1121",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698386,8 +698463,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698415,10 +698492,11 @@
       "_machine_cluster_members": [
         "AUTB M10AQ",
         "ELEC M10BA"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1051"
     },
-    "AUTB M1052": {
-      "course_id": "AUTB M1052",
+    "ELEC M1122": {
+      "course_id": "ELEC M1122",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698431,8 +698509,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698460,10 +698538,11 @@
       "_machine_cluster_members": [
         "AUTB M10AU",
         "ELEC M10BI"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1052"
     },
-    "AUTB M1053": {
-      "course_id": "AUTB M1053",
+    "ELEC M1123": {
+      "course_id": "ELEC M1123",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698476,8 +698555,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698505,10 +698584,11 @@
       "_machine_cluster_members": [
         "AUTB M10AX",
         "ELEC M10BN"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1053"
     },
-    "AUTB M1054": {
-      "course_id": "AUTB M1054",
+    "ELEC M1124": {
+      "course_id": "ELEC M1124",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698521,8 +698601,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698550,10 +698630,11 @@
       "_machine_cluster_members": [
         "AUTB M10AZ",
         "ELEC M10BU"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1054"
     },
-    "AUTB M1055": {
-      "course_id": "AUTB M1055",
+    "ELEC M1125": {
+      "course_id": "ELEC M1125",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698566,8 +698647,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698595,10 +698676,11 @@
       "_machine_cluster_members": [
         "AUTB M10BB",
         "ELEC M10CD"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1055"
     },
-    "AUTB M1056": {
-      "course_id": "AUTB M1056",
+    "SMTL M1056": {
+      "course_id": "SMTL M1056",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698611,8 +698693,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "SMTL",
+      "discipline": "Sheet Metal",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698640,10 +698722,11 @@
       "_machine_cluster_members": [
         "AUTB M10BC",
         "INDT M10YI"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1056"
     },
-    "AUTB M1057": {
-      "course_id": "AUTB M1057",
+    "ELEC M1126": {
+      "course_id": "ELEC M1126",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698656,8 +698739,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698685,10 +698768,11 @@
       "_machine_cluster_members": [
         "AUTB M10BD",
         "ELEC M10CH"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1057"
     },
-    "AUTB M1058": {
-      "course_id": "AUTB M1058",
+    "ELEC M1127": {
+      "course_id": "ELEC M1127",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -698701,8 +698785,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -698730,7 +698814,8 @@
       "_machine_cluster_members": [
         "AUTB M10BF",
         "ELEC M10CJ"
-      ]
+      ],
+      "_misfile_remint_from": "AUTB M1058"
     },
     "AUTB M1059": {
       "course_id": "AUTB M1059",
@@ -702157,8 +702242,8 @@
         "AUTO M10ZK"
       ]
     },
-    "AUTO M1267": {
-      "course_id": "AUTO M1267",
+    "AUTB M1267": {
+      "course_id": "AUTB M1267",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -702171,8 +702256,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ACRT",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -702201,7 +702286,8 @@
         "AUTO M10OY",
         "AUTO M10OZ",
         "AUTO M10PA"
-      ]
+      ],
+      "_misfile_remint_from": "AUTO M1267"
     },
     "AUTO M1268": {
       "course_id": "AUTO M1268",
@@ -703646,8 +703732,8 @@
         "AUTO M11BU"
       ]
     },
-    "AUTO M1299": {
-      "course_id": "AUTO M1299",
+    "SCLT M1299": {
+      "course_id": "SCLT M1299",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -703660,8 +703746,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AUTO",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "SCLT",
+      "discipline": "Supply Chain Technology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -703692,7 +703778,8 @@
         "AUTO M11CA",
         "ELET M10FW",
         "MANU M10EX"
-      ]
+      ],
+      "_misfile_remint_from": "AUTO M1299"
     },
     "AUTO M1300": {
       "course_id": "AUTO M1300",
@@ -704440,8 +704527,8 @@
       "_prefix_fold_from": "AUTO M1315",
       "_subjects_list_recode_from": "AUTD M1315"
     },
-    "AUTO M1316": {
-      "course_id": "AUTO M1316",
+    "AUTB M1316": {
+      "course_id": "AUTB M1316",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -704454,8 +704541,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ACRT",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -704487,7 +704574,8 @@
         "AUTO M11LX",
         "AUTO M11LY",
         "AUTO M11LZ"
-      ]
+      ],
+      "_misfile_remint_from": "AUTO M1316"
     },
     "AUTO M1317": {
       "course_id": "AUTO M1317",
@@ -704647,8 +704735,8 @@
         "AUTO M11MM"
       ]
     },
-    "AUTO M1320": {
-      "course_id": "AUTO M1320",
+    "AUTB M1320": {
+      "course_id": "AUTB M1320",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -704661,8 +704749,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AUTO",
-      "subject_4letter": "AUTO",
-      "discipline": "Automotive Technology",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -704693,7 +704781,8 @@
         "AUTO M11AT",
         "AUTO M11ON",
         "AUTO M11OO"
-      ]
+      ],
+      "_misfile_remint_from": "AUTO M1320"
     },
     "AUTO M9072": {
       "course_id": "AUTO M9072",
@@ -706975,8 +707064,8 @@
         "INDT M10UC"
       ]
     },
-    "AVIA M1085": {
-      "course_id": "AVIA M1085",
+    "AUTO M1296": {
+      "course_id": "AUTO M1296",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -706989,8 +707078,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AMT",
-      "subject_4letter": "AVIA",
-      "discipline": "Aviation",
+      "subject_4letter": "AUTO",
+      "discipline": "Automotive Technology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -707026,7 +707115,8 @@
         "AVIA M10JN",
         "AVIA M10JO",
         "AVIA M10JP"
-      ]
+      ],
+      "_misfile_remint_from": "AVIA M1085"
     },
     "AVIA M1086": {
       "course_id": "AVIA M1086",
@@ -709655,8 +709745,8 @@
         "EMST M10GQ"
       ]
     },
-    "BIOL M1274": {
-      "course_id": "BIOL M1274",
+    "RADT M1274": {
+      "course_id": "RADT M1274",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -709669,8 +709759,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "RDTC",
-      "subject_4letter": "BIOL",
-      "discipline": "Biological Sciences",
+      "subject_4letter": "RADT",
+      "discipline": "Radiological Technology",
       "discipline_provisional": null,
       "typical_units": 3.5,
       "confidence": null,
@@ -709698,7 +709788,8 @@
       "_machine_cluster_members": [
         "BIOL M10FJ",
         "RADT M10CZ"
-      ]
+      ],
+      "_misfile_remint_from": "BIOL M1274"
     },
     "BIOL M1275": {
       "course_id": "BIOL M1275",
@@ -711950,8 +712041,8 @@
         "BIOL M11BF"
       ]
     },
-    "BIOL M9004": {
-      "course_id": "BIOL M9004",
+    "ARTD M9004": {
+      "course_id": "ARTD M9004",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -711964,8 +712055,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NC.ART",
-      "subject_4letter": "BIOL",
-      "discipline": "Biological Sciences",
+      "subject_4letter": "ARTD",
+      "discipline": "Commercial Art",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -711993,7 +712084,8 @@
       "_machine_cluster_members": [
         "BIOL M90AJ",
         "NCAR M90AD"
-      ]
+      ],
+      "_misfile_remint_from": "BIOL M9004"
     },
     "BIOL M9005": {
       "course_id": "BIOL M9005",
@@ -712962,8 +713054,8 @@
         "BSOT M10IN"
       ]
     },
-    "BSOT M1252": {
-      "course_id": "BSOT M1252",
+    "DIES M1252": {
+      "course_id": "DIES M1252",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -712976,8 +713068,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CAT",
-      "subject_4letter": "BSOT",
-      "discipline": "Office Technologies",
+      "subject_4letter": "DIES",
+      "discipline": "Diesel Mechanics",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -713007,7 +713099,8 @@
         "BSOT M10JJ",
         "BSOT M10JK",
         "BSOT M10JL"
-      ]
+      ],
+      "_misfile_remint_from": "BSOT M1252"
     },
     "BSOT M1253": {
       "course_id": "BSOT M1253",
@@ -714163,8 +714256,8 @@
         "BUSI M10PA"
       ]
     },
-    "BUSI M1447": {
-      "course_id": "BUSI M1447",
+    "CTRP M1447": {
+      "course_id": "CTRP M1447",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -714177,8 +714270,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "COUR",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "CTRP",
+      "discipline": "Court Reporting",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -714206,7 +714299,8 @@
       "_machine_cluster_members": [
         "BUSI M11MP",
         "BUSI M11QD"
-      ]
+      ],
+      "_misfile_remint_from": "BUSI M1447"
     },
     "BUSI M1448": {
       "course_id": "BUSI M1448",
@@ -714987,8 +715081,8 @@
         "BUSI M11AS"
       ]
     },
-    "BUSI M1465": {
-      "course_id": "BUSI M1465",
+    "GEOG M1465": {
+      "course_id": "GEOG M1465",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -715001,8 +715095,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "BA",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "GEOG",
+      "discipline": "Geography",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -715030,7 +715124,8 @@
       "_machine_cluster_members": [
         "BUSI M10MD",
         "GEOG M10BA"
-      ]
+      ],
+      "_misfile_remint_from": "BUSI M1465"
     },
     "BUSI M1466": {
       "course_id": "BUSI M1466",
@@ -716418,8 +716513,8 @@
       ],
       "_prefix_fold_from": "BUSI M1495"
     },
-    "BUSI M1496": {
-      "course_id": "BUSI M1496",
+    "CTRP M1496": {
+      "course_id": "CTRP M1496",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -716432,8 +716527,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "COUR",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "CTRP",
+      "discipline": "Court Reporting",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -716461,7 +716556,8 @@
       "_machine_cluster_members": [
         "BUSI M11BK",
         "CTRP M10CE"
-      ]
+      ],
+      "_misfile_remint_from": "BUSI M1496"
     },
     "BUSI M1497": {
       "course_id": "BUSI M1497",
@@ -717664,8 +717760,8 @@
         "IDST M10XP"
       ]
     },
-    "BUSI M9161": {
-      "course_id": "BUSI M9161",
+    "CTRP M9161": {
+      "course_id": "CTRP M9161",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -717678,8 +717774,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NCCC",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "CTRP",
+      "discipline": "Court Reporting",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -717713,10 +717809,11 @@
         "BUSI M90AS",
         "BUSI M90BB",
         "BUSI M90BC"
-      ]
+      ],
+      "_misfile_remint_from": "BUSI M9161"
     },
-    "BUSI M9162": {
-      "course_id": "BUSI M9162",
+    "CTRP M9162": {
+      "course_id": "CTRP M9162",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -717729,8 +717826,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NCCC",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "CTRP",
+      "discipline": "Court Reporting",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -717758,7 +717855,8 @@
       "_machine_cluster_members": [
         "BUSI M90AR",
         "BUSI M90AT"
-      ]
+      ],
+      "_misfile_remint_from": "BUSI M9162"
     },
     "BUSI M9163": {
       "course_id": "BUSI M9163",
@@ -726366,8 +726464,8 @@
         "CNST M10MW"
       ]
     },
-    "CNST M1123": {
-      "course_id": "CNST M1123",
+    "MIRE M1123": {
+      "course_id": "MIRE M1123",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -726380,8 +726478,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CNST",
-      "subject_4letter": "CNST",
-      "discipline": "Construction Technology",
+      "subject_4letter": "MIRE",
+      "discipline": "Musical Instrument Repair",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -726409,7 +726507,8 @@
       "_machine_cluster_members": [
         "CNST M10AP",
         "CNST M10NG"
-      ]
+      ],
+      "_misfile_remint_from": "CNST M1123"
     },
     "CNST M1124": {
       "course_id": "CNST M1124",
@@ -726685,8 +726784,8 @@
         "INDT M10US"
       ]
     },
-    "CNST M9035": {
-      "course_id": "CNST M9035",
+    "ADCT M9035": {
+      "course_id": "ADCT M9035",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -726699,8 +726798,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ACT",
-      "subject_4letter": "CNST",
-      "discipline": "Construction Technology",
+      "subject_4letter": "ADCT",
+      "discipline": "Adapted Computer Technology: Disabled Students Programs and Services",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -726729,7 +726828,8 @@
         "CNST M90AD",
         "CNST M90AH",
         "CNST M90AI"
-      ]
+      ],
+      "_misfile_remint_from": "CNST M9035"
     },
     "CNST M9036": {
       "course_id": "CNST M9036",
@@ -751993,8 +752093,8 @@
         "WELD M10FT"
       ]
     },
-    "EDUC M1060": {
-      "course_id": "EDUC M1060",
+    "COAC M1060": {
+      "course_id": "COAC M1060",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -752007,8 +752107,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "PETHEORY",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "COAC",
+      "discipline": "Coaching",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -752037,7 +752137,8 @@
       "_machine_cluster_members": [
         "EDUC M10AS",
         "KINE M10WT"
-      ]
+      ],
+      "_misfile_remint_from": "EDUC M1060"
     },
     "EDUC M1061": {
       "course_id": "EDUC M1061",
@@ -752364,8 +752465,8 @@
         "EDUC M10IC"
       ]
     },
-    "EDUC M9037": {
-      "course_id": "EDUC M9037",
+    "THTR M9037": {
+      "course_id": "THTR M9037",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -752379,8 +752480,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "FOTO",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "THTR",
+      "discipline": "Drama/Theater Arts",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -752408,7 +752509,8 @@
       "_machine_cluster_members": [
         "EDUC M90AH",
         "EDUC M90BQ"
-      ]
+      ],
+      "_misfile_remint_from": "EDUC M9037"
     },
     "EDUC M9038": {
       "course_id": "EDUC M9038",
@@ -754440,8 +754542,8 @@
         "ELEC M90EB"
       ]
     },
-    "ELEC M9061": {
-      "course_id": "ELEC M9061",
+    "MBSK M9061": {
+      "course_id": "MBSK M9061",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -754454,8 +754556,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "MBSK",
+      "discipline": "Mathematics-Basic Skills: Noncredit",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -754483,10 +754585,11 @@
       "_machine_cluster_members": [
         "ELEC M90DC",
         "ELEC M90DD"
-      ]
+      ],
+      "_misfile_remint_from": "ELEC M9061"
     },
-    "ELEC M9062": {
-      "course_id": "ELEC M9062",
+    "ESLN M9062": {
+      "course_id": "ESLN M9062",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -754499,8 +754602,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -754528,7 +754631,8 @@
       "_machine_cluster_members": [
         "ELEC M90DN",
         "ESOL M91FS"
-      ]
+      ],
+      "_misfile_remint_from": "ELEC M9062"
     },
     "ELEC M9063": {
       "course_id": "ELEC M9063",
@@ -755547,8 +755651,8 @@
         "ELET M90BB"
       ]
     },
-    "EMST M1077": {
-      "course_id": "EMST M1077",
+    "FIRE M1343": {
+      "course_id": "FIRE M1343",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -755561,8 +755665,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "FIRTC",
-      "subject_4letter": "EMST",
-      "discipline": "Emergency Medical Technologies",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
       "discipline_provisional": null,
       "typical_units": 26.5,
       "confidence": null,
@@ -755590,7 +755694,8 @@
       "_machine_cluster_members": [
         "EMST M10AB",
         "PUBS M10AA"
-      ]
+      ],
+      "_misfile_remint_from": "EMST M1077"
     },
     "EMST M1078": {
       "course_id": "EMST M1078",
@@ -755639,8 +755744,8 @@
         "EMST M10CD"
       ]
     },
-    "EMST M1079": {
-      "course_id": "EMST M1079",
+    "HTEC M1110": {
+      "course_id": "HTEC M1110",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -755653,8 +755758,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "EMS",
-      "subject_4letter": "EMST",
-      "discipline": "Emergency Medical Technologies",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -755683,10 +755788,11 @@
       "_machine_cluster_members": [
         "EMST M10IW",
         "HTEC M10EG"
-      ]
+      ],
+      "_misfile_remint_from": "EMST M1079"
     },
-    "EMST M1080": {
-      "course_id": "EMST M1080",
+    "FIRE M1453": {
+      "course_id": "FIRE M1453",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -755699,8 +755805,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CALJA",
-      "subject_4letter": "EMST",
-      "discipline": "Emergency Medical Technologies",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
       "discipline_provisional": null,
       "typical_units": 2.5,
       "confidence": null,
@@ -755732,10 +755838,11 @@
         "EMST M10DD",
         "EMST M10DE",
         "EMST M10DF"
-      ]
+      ],
+      "_misfile_remint_from": "EMST M1080"
     },
-    "EMST M1081": {
-      "course_id": "EMST M1081",
+    "FIRE M1480": {
+      "course_id": "FIRE M1480",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -755748,8 +755855,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CALJA",
-      "subject_4letter": "EMST",
-      "discipline": "Emergency Medical Technologies",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
       "discipline_provisional": null,
       "typical_units": 2.5,
       "confidence": null,
@@ -755777,7 +755884,8 @@
       "_machine_cluster_members": [
         "EMST M10CK",
         "PUBS M10DG"
-      ]
+      ],
+      "_misfile_remint_from": "EMST M1081"
     },
     "EMST M1082": {
       "course_id": "EMST M1082",
@@ -760600,8 +760708,8 @@
         "ENGL M90FF"
       ]
     },
-    "ENGL M9049": {
-      "course_id": "ENGL M9049",
+    "ESLN M9049": {
+      "course_id": "ESLN M9049",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -760614,8 +760722,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ENGL",
-      "subject_4letter": "ENGL",
-      "discipline": "English",
+      "subject_4letter": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -760644,7 +760752,8 @@
       "_machine_cluster_members": [
         "ENGL M90CT",
         "ESOL M90SX"
-      ]
+      ],
+      "_misfile_remint_from": "ENGL M9049"
     },
     "ENGL M9050": {
       "course_id": "ENGL M9050",
@@ -760691,8 +760800,8 @@
         "IDST M90XG"
       ]
     },
-    "ENGL M9051": {
-      "course_id": "ENGL M9051",
+    "ESLN M9051": {
+      "course_id": "ESLN M9051",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -760705,8 +760814,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ENG",
-      "subject_4letter": "ENGL",
-      "discipline": "English",
+      "subject_4letter": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -760735,7 +760844,8 @@
       "_machine_cluster_members": [
         "ENGL M90EJ",
         "ENGL M90EK"
-      ]
+      ],
+      "_misfile_remint_from": "ENGL M9051"
     },
     "ENGR M1081": {
       "course_id": "ENGR M1081",
@@ -768703,8 +768813,8 @@
       ],
       "_eths_remint_from": "ETHS M1276"
     },
-    "ETHS M1277": {
-      "course_id": "ETHS M1277",
+    "ENVS M1277": {
+      "course_id": "ENVS M1277",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -768717,8 +768827,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "E S",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "ENVS",
+      "discipline": "Environmental Technologies",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -768747,7 +768857,8 @@
         "ETHS M10ET",
         "ETHS M10MY",
         "ETHS M10RN"
-      ]
+      ],
+      "_misfile_remint_from": "ETHS M1277"
     },
     "ETHS M1278": {
       "course_id": "ETHS M1278",
@@ -774651,8 +774762,8 @@
         "FIRE M10VA"
       ]
     },
-    "FIRE M1453": {
-      "course_id": "FIRE M1453",
+    "FTVE M1453": {
+      "course_id": "FTVE M1453",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -774665,8 +774776,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "SPAN",
-      "subject_4letter": "FIRE",
-      "discipline": "Foreign Languages",
+      "subject_4letter": "FTVE",
+      "discipline": "Film and Media Studies",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -774695,7 +774806,8 @@
       "_machine_cluster_members": [
         "SPAN M10DF",
         "SPAN M10VP"
-      ]
+      ],
+      "_misfile_remint_from": "FIRE M1453"
     },
     "FIRE M1454": {
       "course_id": "FIRE M1454",
@@ -792549,8 +792661,8 @@
         "HVAC M10FX"
       ]
     },
-    "AUTB M1076": {
-      "course_id": "AUTB M1076",
+    "SMTL M1076": {
+      "course_id": "SMTL M1076",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -792563,8 +792675,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APPR",
-      "subject_4letter": "AUTB",
-      "discipline": "Auto Body Technology",
+      "subject_4letter": "SMTL",
+      "discipline": "Sheet Metal",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -792594,7 +792706,8 @@
         "HVAC M10AI",
         "INDT M10GU"
       ],
-      "_prefix_fold_from": "HVAC M1076"
+      "_prefix_fold_from": "HVAC M1076",
+      "_misfile_remint_from": "AUTB M1076"
     },
     "HVAC M1077": {
       "course_id": "HVAC M1077",
@@ -793452,8 +793565,8 @@
         "HVAC M10HB"
       ]
     },
-    "HVAC M1095": {
-      "course_id": "HVAC M1095",
+    "AUTB M1095": {
+      "course_id": "AUTB M1095",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -793466,8 +793579,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ACR",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -793495,7 +793608,8 @@
       "_machine_cluster_members": [
         "HVAC M10IO",
         "HVAC M10IP"
-      ]
+      ],
+      "_misfile_remint_from": "HVAC M1095"
     },
     "HVAC M1096": {
       "course_id": "HVAC M1096",
@@ -794087,8 +794201,8 @@
         "HVAC M10PP"
       ]
     },
-    "HVAC M1108": {
-      "course_id": "HVAC M1108",
+    "CSRV M1108": {
+      "course_id": "CSRV M1108",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -794101,8 +794215,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AC/R",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "CSRV",
+      "discipline": "Computer Service Technology",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -794131,7 +794245,8 @@
       "_machine_cluster_members": [
         "HVAC M10NR",
         "INDT M10LZ"
-      ]
+      ],
+      "_misfile_remint_from": "HVAC M1108"
     },
     "CNST M1134": {
       "course_id": "CNST M1134",
@@ -807603,8 +807718,8 @@
         "ITIS M12AR"
       ]
     },
-    "ITIS M1609": {
-      "course_id": "ITIS M1609",
+    "CULN M1609": {
+      "course_id": "CULN M1609",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -807617,8 +807732,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CA",
-      "subject_4letter": "ITIS",
-      "discipline": "Computer Information Systems",
+      "subject_4letter": "CULN",
+      "discipline": "Culinary Arts/Food Technology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -807647,7 +807762,8 @@
       "_machine_cluster_members": [
         "ITIS M12AY",
         "RMGT M10BP"
-      ]
+      ],
+      "_misfile_remint_from": "ITIS M1609"
     },
     "ITIS M1610": {
       "course_id": "ITIS M1610",
@@ -831447,8 +831563,8 @@
         "MUSI M10RB"
       ]
     },
-    "MUSI M1592": {
-      "course_id": "MUSI M1592",
+    "DANC M1592": {
+      "course_id": "DANC M1592",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -831461,8 +831577,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "DANS",
-      "subject_4letter": "MUSI",
-      "discipline": "Music",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -831490,7 +831606,8 @@
       "_machine_cluster_members": [
         "MUSI M10RD",
         "MUSI M10YT"
-      ]
+      ],
+      "_misfile_remint_from": "MUSI M1592"
     },
     "MUSI M1593": {
       "course_id": "MUSI M1593",
@@ -836437,8 +836554,8 @@
         "NRSR M10LH"
       ]
     },
-    "NRSR M1235": {
-      "course_id": "NRSR M1235",
+    "VETT M1235": {
+      "course_id": "VETT M1235",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -836451,8 +836568,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AGHE",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "VETT",
+      "discipline": "Registered Veterinary Technician",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -836480,10 +836597,11 @@
       "_machine_cluster_members": [
         "NRSR M10LP",
         "NRSR M10LQ"
-      ]
+      ],
+      "_misfile_remint_from": "NRSR M1235"
     },
-    "NRSR M1236": {
-      "course_id": "NRSR M1236",
+    "VETT M1236": {
+      "course_id": "VETT M1236",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -836496,8 +836614,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "VETTECH",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "VETT",
+      "discipline": "Registered Veterinary Technician",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -836525,7 +836643,8 @@
       "_machine_cluster_members": [
         "NRSR M10LY",
         "VETT M10BC"
-      ]
+      ],
+      "_misfile_remint_from": "NRSR M1236"
     },
     "NRSR M1237": {
       "course_id": "NRSR M1237",
@@ -849992,8 +850111,8 @@
         "REAL M10EF"
       ]
     },
-    "REAL M9005": {
-      "course_id": "REAL M9005",
+    "INSR M9005": {
+      "course_id": "INSR M9005",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -850006,8 +850125,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "RE",
-      "subject_4letter": "REAL",
-      "discipline": "Real Estate",
+      "subject_4letter": "INSR",
+      "discipline": "Insurance",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -850035,7 +850154,8 @@
       "_machine_cluster_members": [
         "REAL M90AI",
         "VOCE M90JU"
-      ]
+      ],
+      "_misfile_remint_from": "REAL M9005"
     },
     "REAL M9006": {
       "course_id": "REAL M9006",
@@ -855844,8 +855964,8 @@
         "STMF M10AU"
       ]
     },
-    "SURG M1005": {
-      "course_id": "SURG M1005",
+    "VNRS M1031": {
+      "course_id": "VNRS M1031",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -855858,8 +855978,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "HOC",
-      "subject_4letter": "SURG",
-      "discipline": "Surgical Technology",
+      "subject_4letter": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -855887,10 +856007,11 @@
       "_machine_cluster_members": [
         "SURG M10AF",
         "SURG M10AN"
-      ]
+      ],
+      "_misfile_remint_from": "SURG M1005"
     },
-    "SURG M1006": {
-      "course_id": "SURG M1006",
+    "VNRS M1032": {
+      "course_id": "VNRS M1032",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -855903,8 +856024,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "VOCNR",
-      "subject_4letter": "SURG",
-      "discipline": "Surgical Technology",
+      "subject_4letter": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
       "discipline_provisional": null,
       "typical_units": 5.0,
       "confidence": null,
@@ -855932,7 +856053,8 @@
       "_machine_cluster_members": [
         "SURG M10AW",
         "SURG M10BB"
-      ]
+      ],
+      "_misfile_remint_from": "SURG M1006"
     },
     "THES M1016": {
       "course_id": "THES M1016",
@@ -864150,8 +864272,8 @@
         "WELD M10QG"
       ]
     },
-    "WELD M1169": {
-      "course_id": "WELD M1169",
+    "RECR M1169": {
+      "course_id": "RECR M1169",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -864164,8 +864286,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "RECR",
+      "discipline": "Recreation Administration",
       "discipline_provisional": null,
       "typical_units": 4.5,
       "confidence": null,
@@ -864193,7 +864315,8 @@
       "_machine_cluster_members": [
         "WELD M10OA",
         "WELD M10QM"
-      ]
+      ],
+      "_misfile_remint_from": "WELD M1169"
     },
     "WELD M1170": {
       "course_id": "WELD M1170",

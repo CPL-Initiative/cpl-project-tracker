@@ -105,3 +105,32 @@ def undo_pairs_since(root, credentials_path, unified_titles_path, articulations_
             json.dump(obj, f, ensure_ascii=False, indent=2)
             f.write("\n")
     return left
+
+
+def rewind_mid_rekeys(root, articulations_path):
+    """Reverse every applied misfiled-subject re-mint (kb/misfile_remint_out/*/apply/alias_map.json, newest first) over
+    a copy of kb/coci_articulations.json: each re-keyed course_id and identities key goes back from its new id to its old
+    one. An older rename's undo matches articulation rows by course_id, so a row re-keyed after that apply reads as its
+    fold group drifting (2026-12-19, S843: AVIA M1024 -> AUTO M1052 and CBIT M9001 -> BSOT M9130 pushed the Dec 5
+    receipt's drift from 73 to 108; COBIx on #5134). A map is a simultaneous permutation, so each map is one lookup per
+    id, never iterated. Returns the number of ids moved back. Never used on the repo's files."""
+    import glob
+    with open(articulations_path, encoding="utf-8") as f:
+        doc = json.load(f)
+    moved = 0
+    for path in sorted(glob.glob(os.path.join(root, "kb", "misfile_remint_out", "*", "apply", "alias_map.json")),
+                       reverse=True):
+        with open(path, encoding="utf-8") as f:
+            amap = json.load(f).get("aliases") or {}
+        inverse = {v["new_id"]: old for old, v in amap.items() if isinstance(v, dict) and v.get("new_id")}
+        for a in doc.get("articulations") or []:
+            if a.get("course_id") in inverse:
+                a["course_id"] = inverse[a["course_id"]]
+                moved += 1
+        ids = doc.get("identities")
+        if isinstance(ids, dict):
+            doc["identities"] = {inverse.get(k, k): v for k, v in ids.items()}
+    with open(articulations_path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return moved

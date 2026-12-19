@@ -1,0 +1,124 @@
+old_mid,new_mid,reason,date
+ARTD M1652,JEWL M1652,misfile-remint: ARTD (Commercial Art) -> JEWL (Jewelry),2026-12-19
+ARTS M1275,INTD M1275,misfile-remint: ARTS (Art) -> INTD (Interior Design),2026-12-19
+ARTS M1318,INTD M1318,misfile-remint: ARTS (Art) -> INTD (Interior Design),2026-12-19
+ARTS M1319,INTD M1319,misfile-remint: ARTS (Art) -> INTD (Interior Design),2026-12-19
+AUTB M1041,DIES M1049,misfile-remint: AUTB (Auto Body Technology) -> DIES (Diesel Mechanics),2026-12-19
+AUTB M1042,DIES M1050,misfile-remint: AUTB (Auto Body Technology) -> DIES (Diesel Mechanics),2026-12-19
+AUTB M1047,ELEC M1118,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1049,ELEC M1119,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1050,ELEC M1120,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1051,ELEC M1121,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1052,ELEC M1122,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1053,ELEC M1123,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1054,ELEC M1124,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1055,ELEC M1125,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1056,SMTL M1056,misfile-remint: AUTB (Auto Body Technology) -> SMTL (Sheet Metal),2026-12-19
+AUTB M1057,ELEC M1126,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1058,ELEC M1127,misfile-remint: AUTB (Auto Body Technology) -> ELEC (Electricity),2026-12-19
+AUTB M1076,SMTL M1076,misfile-remint: AUTB (Auto Body Technology) -> SMTL (Sheet Metal),2026-12-19
+AUTB M9001,HVAC M9011,"misfile-remint: AUTB (Auto Body Technology) -> HVAC (Air Conditioning, Refrigeration, Heating)",2026-12-19
+AUTO M1052,HTEC M1109,misfile-remint: AUTO (Automotive Technology) -> HTEC (Health Care Ancillaries),2026-12-19
+AUTO M1267,AUTB M1267,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M1296,AUTB M1296,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M1299,SCLT M1299,misfile-remint: AUTO (Automotive Technology) -> SCLT (Supply Chain Technology),2026-12-19
+AUTO M1316,AUTB M1316,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M1320,AUTB M1320,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M9014,AUTB M9014,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M9024,AUTB M9024,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M9025,AUTB M9025,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AUTO M9027,AUTB M9027,misfile-remint: AUTO (Automotive Technology) -> AUTB (Auto Body Technology),2026-12-19
+AVIA M1024,AUTO M1052,misfile-remint: AVIA (Aviation) -> AUTO (Automotive Technology),2026-12-19
+AVIA M1025,AUTO M1267,misfile-remint: AVIA (Aviation) -> AUTO (Automotive Technology),2026-12-19
+AVIA M1085,AUTO M1296,misfile-remint: AVIA (Aviation) -> AUTO (Automotive Technology),2026-12-19
+BIOL M1274,RADT M1274,misfile-remint: BIOL (Biological Sciences) -> RADT (Radiological Technology),2026-12-19
+BIOL M9004,ARTD M9004,misfile-remint: BIOL (Biological Sciences) -> ARTD (Commercial Art),2026-12-19
+BSOT M1103,BIOL M1274,misfile-remint: BSOT (Office Technologies) -> BIOL (Biological Sciences),2026-12-19
+BSOT M1150,ENVR M1150,misfile-remint: BSOT (Office Technologies) -> ENVR (Forestry/Natural Resources),2026-12-19
+BSOT M1252,DIES M1252,misfile-remint: BSOT (Office Technologies) -> DIES (Diesel Mechanics),2026-12-19
+BUSI M1105,CTRP M1105,misfile-remint: BUSI (Business) -> CTRP (Court Reporting),2026-12-19
+BUSI M1447,CTRP M1447,misfile-remint: BUSI (Business) -> CTRP (Court Reporting),2026-12-19
+BUSI M1465,GEOG M1465,misfile-remint: BUSI (Business) -> GEOG (Geography),2026-12-19
+BUSI M1496,CTRP M1496,misfile-remint: BUSI (Business) -> CTRP (Court Reporting),2026-12-19
+BUSI M9059,TRNS M9059,misfile-remint: BUSI (Business) -> TRNS (Transportation),2026-12-19
+BUSI M9161,CTRP M9161,misfile-remint: BUSI (Business) -> CTRP (Court Reporting),2026-12-19
+BUSI M9162,CTRP M9162,misfile-remint: BUSI (Business) -> CTRP (Court Reporting),2026-12-19
+CBIT M9001,BSOT M9130,misfile-remint: CBIT (Building Codes and Regulations) -> BSOT (Office Technologies),2026-12-19
+CNSM M1007,TRNS M1015,misfile-remint: CNSM (Construction Management) -> TRNS (Transportation),2026-12-19
+CNST M1123,MIRE M1123,misfile-remint: CNST (Construction Technology) -> MIRE (Musical Instrument Repair),2026-12-19
+CNST M9035,ADCT M9035,misfile-remint: CNST (Construction Technology) -> ADCT (Adapted Computer Technology: Disabled Students Programs and Services),2026-12-19
+COMP M1041,ETHN M1069,misfile-remint: COMP (Computer Science) -> ETHN (Chicano Studies),2026-12-19
+COMP M1042,ETHN M1070,misfile-remint: COMP (Computer Science) -> ETHN (Chicano Studies),2026-12-19
+COMP M1043,ETHN M1071,misfile-remint: COMP (Computer Science) -> ETHN (Chicano Studies),2026-12-19
+COMP M1045,HLTH M1228,misfile-remint: COMP (Computer Science) -> HLTH (Health),2026-12-19
+DENT M1009,DANC M1514,misfile-remint: DENT (Dental Technology) -> DANC (Dance),2026-12-19
+DENT M1027,DANC M1515,misfile-remint: DENT (Dental Technology) -> DANC (Dance),2026-12-19
+DRAF M1044,FASH M1138,misfile-remint: DRAF (Drafting/CADD) -> FASH (Fashion and Related Technologies),2026-12-19
+ECOL M9001,MUSI M9061,misfile-remint: ECOL (None) -> MUSI (Music),2026-12-19
+EDUC M1060,COAC M1060,misfile-remint: EDUC (Education) -> COAC (Coaching),2026-12-19
+EDUC M9003,FASH M9030,misfile-remint: EDUC (Education) -> FASH (Fashion and Related Technologies),2026-12-19
+EDUC M9013,ARTS M9038,misfile-remint: EDUC (Education) -> ARTS (Art),2026-12-19
+EDUC M9014,ARTS M9039,misfile-remint: EDUC (Education) -> ARTS (Art),2026-12-19
+EDUC M9037,THTR M9037,misfile-remint: EDUC (Education) -> THTR (Drama/Theater Arts),2026-12-19
+ELEC M9001,ENGL M9049,misfile-remint: ELEC (Electricity) -> ENGL (English),2026-12-19
+ELEC M9002,MBSK M9002,misfile-remint: ELEC (Electricity) -> MBSK (Mathematics-Basic Skills: Noncredit),2026-12-19
+ELEC M9004,MBSK M9004,misfile-remint: ELEC (Electricity) -> MBSK (Mathematics-Basic Skills: Noncredit),2026-12-19
+ELEC M9005,ENGL M9051,misfile-remint: ELEC (Electricity) -> ENGL (English),2026-12-19
+ELEC M9006,MBSK M9006,misfile-remint: ELEC (Electricity) -> MBSK (Mathematics-Basic Skills: Noncredit),2026-12-19
+ELEC M9009,ARTS M9040,misfile-remint: ELEC (Electricity) -> ARTS (Art),2026-12-19
+ELEC M9015,ESLN M9039,misfile-remint: ELEC (Electricity) -> ESLN (English as a Second Language (ESL): Noncredit),2026-12-19
+ELEC M9017,BIOL M9017,misfile-remint: ELEC (Electricity) -> BIOL (Biological Sciences),2026-12-19
+ELEC M9030,ENGL M9052,misfile-remint: ELEC (Electricity) -> ENGL (English),2026-12-19
+ELEC M9045,ESLN M9045,misfile-remint: ELEC (Electricity) -> ESLN (English as a Second Language (ESL): Noncredit),2026-12-19
+ELEC M9050,HIST M9050,misfile-remint: ELEC (Electricity) -> HIST (History),2026-12-19
+ELEC M9061,MBSK M9061,misfile-remint: ELEC (Electricity) -> MBSK (Mathematics-Basic Skills: Noncredit),2026-12-19
+ELEC M9062,ESLN M9062,misfile-remint: ELEC (Electricity) -> ESLN (English as a Second Language (ESL): Noncredit),2026-12-19
+EMST M1077,FIRE M1343,misfile-remint: EMST (Emergency Medical Technologies) -> FIRE (Fire Technology),2026-12-19
+EMST M1079,HTEC M1110,misfile-remint: EMST (Emergency Medical Technologies) -> HTEC (Health Care Ancillaries),2026-12-19
+EMST M1080,FIRE M1453,misfile-remint: EMST (Emergency Medical Technologies) -> FIRE (Fire Technology),2026-12-19
+EMST M1081,FIRE M1480,misfile-remint: EMST (Emergency Medical Technologies) -> FIRE (Fire Technology),2026-12-19
+ENGL M9049,ESLN M9049,misfile-remint: ENGL (English) -> ESLN (English as a Second Language (ESL): Noncredit),2026-12-19
+ENGL M9051,ESLN M9051,misfile-remint: ENGL (English) -> ESLN (English as a Second Language (ESL): Noncredit),2026-12-19
+ETHS M1125,THTR M1378,misfile-remint: ETHS (Ethnic Studies) -> THTR (Drama/Theater Arts),2026-12-19
+ETHS M1277,ENVS M1277,misfile-remint: ETHS (Ethnic Studies) -> ENVS (Environmental Technologies),2026-12-19
+FCSH M9018,ARTS M9041,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FCSH M9036,BREW M9036,"misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> BREW (Brewing,Fermentation and Distillery Sciences)",2026-12-19
+FCSH M9054,ARTS M9054,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FCSH M9055,ARTS M9055,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FCSH M9056,ARTS M9056,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FCSH M9071,ARTS M9071,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FCSH M9074,ARTS M9074,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FCSH M9079,ARTS M9079,misfile-remint: FCSH (Family and Consumer Studies/ Home Economics) -> ARTS (Art),2026-12-19
+FDNT M1018,HORT M1116,misfile-remint: FDNT (Nutritional Science/Dietetics) -> HORT (Ornamental Horticulture),2026-12-19
+FIRE M1343,FTVE M1343,misfile-remint: FIRE (None) -> FTVE (Film and Media Studies),2026-12-19
+FIRE M1453,FTVE M1453,misfile-remint: FIRE (Foreign Languages) -> FTVE (Film and Media Studies),2026-12-19
+FIRE M9006,CULN M9053,misfile-remint: FIRE (Fire Technology) -> CULN (Culinary Arts/Food Technology),2026-12-19
+HLTH M9045,THTR M9045,misfile-remint: HLTH (Health) -> THTR (Drama/Theater Arts),2026-12-19
+HUMA M1081,BSOT M1103,misfile-remint: HUMA (Humanities) -> BSOT (Office Technologies),2026-12-19
+HVAC M1018,THAR M1018,"misfile-remint: HVAC (Air Conditioning, Refrigeration, Heating) -> THAR (Upholstering)",2026-12-19
+HVAC M1025,AUTB M1041,"misfile-remint: HVAC (Air Conditioning, Refrigeration, Heating) -> AUTB (Auto Body Technology)",2026-12-19
+HVAC M1026,AUTB M1042,"misfile-remint: HVAC (Air Conditioning, Refrigeration, Heating) -> AUTB (Auto Body Technology)",2026-12-19
+HVAC M1027,AUTB M1047,"misfile-remint: HVAC (Air Conditioning, Refrigeration, Heating) -> AUTB (Auto Body Technology)",2026-12-19
+HVAC M1095,AUTB M1095,"misfile-remint: HVAC (Air Conditioning, Refrigeration, Heating) -> AUTB (Auto Body Technology)",2026-12-19
+HVAC M1108,CSRV M1108,"misfile-remint: HVAC (Air Conditioning, Refrigeration, Heating) -> CSRV (Computer Service Technology)",2026-12-19
+IDST M9256,GEOG M9256,misfile-remint: IDST (Interdisciplinary Studies) -> GEOG (Geography),2026-12-19
+INDT M9001,GSMI M9001,misfile-remint: INDT (Industrial Technology) -> GSMI (Gunsmithing),2026-12-19
+ITIS M1024,ELET M1094,misfile-remint: ITIS (Computer Information Systems) -> ELET (Electronics),2026-12-19
+ITIS M1609,CULN M1609,misfile-remint: ITIS (Computer Information Systems) -> CULN (Culinary Arts/Food Technology),2026-12-19
+MACH M1006,GSMI M1021,misfile-remint: MACH (Machine Tool Technology) -> GSMI (Gunsmithing),2026-12-19
+MATH M1219,COMP M1219,misfile-remint: MATH (Mathematics) -> COMP (Computer Science),2026-12-19
+MATH M1277,MRKT M1277,misfile-remint: MATH (Mathematics) -> MRKT (Marketing),2026-12-19
+MUSI M1592,DANC M1592,misfile-remint: MUSI (Music) -> DANC (Dance),2026-12-19
+NRSR M1235,VETT M1235,misfile-remint: NRSR (Nursing) -> VETT (Registered Veterinary Technician),2026-12-19
+NRSR M1236,VETT M1236,misfile-remint: NRSR (Nursing) -> VETT (Registered Veterinary Technician),2026-12-19
+POLS M1077,PARA M1085,misfile-remint: POLS (Political Science) -> PARA (Legal Assisting),2026-12-19
+POLS M9001,CRIM M9006,misfile-remint: POLS (Political Science) -> CRIM (Administration of Justice),2026-12-19
+REAL M9005,INSR M9005,misfile-remint: REAL (Real Estate) -> INSR (Insurance),2026-12-19
+RMGT M1006,BSOT M1150,misfile-remint: RMGT (Restaurant Management) -> BSOT (Office Technologies),2026-12-19
+SOCS M9002,UASY M9002,misfile-remint: SOCS (Social Science) -> UASY (Uncrewed Aircraft System (UAS) Technology),2026-12-19
+SURG M1005,VNRS M1031,misfile-remint: SURG (Surgical Technology) -> VNRS (Licensed Vocational Nursing),2026-12-19
+SURG M1006,VNRS M1032,misfile-remint: SURG (Surgical Technology) -> VNRS (Licensed Vocational Nursing),2026-12-19
+VOCE M1001,VNRS M1033,misfile-remint: VOCE (Vocational) -> VNRS (Licensed Vocational Nursing),2026-12-19
+WELD M1169,RECR M1169,misfile-remint: WELD (Welding) -> RECR (Recreation Administration),2026-12-19
+WMST M1001,ENVS M1118,misfile-remint: WMST (Women’s Studies) -> ENVS (Environmental Technologies),2026-12-19
+WMST M1002,ENVS M1119,misfile-remint: WMST (Women’s Studies) -> ENVS (Environmental Technologies),2026-12-19
