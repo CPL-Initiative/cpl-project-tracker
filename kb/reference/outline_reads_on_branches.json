@@ -66,6 +66,15 @@
    "slugs": "clovis_community"
   },
   {
+   "path": "kb/course_outcomes/clovis/read_48546903287_p2of2.json",
+   "at": "2026-12-10T13:08:10Z",
+   "wanted": 428,
+   "slice": 214,
+   "trial": false,
+   "branch": "claude/slo-clovis_community",
+   "slugs": "clovis_community"
+  },
+  {
    "path": "kb/course_outcomes/trial_48627858195/read.json",
    "at": "2026-12-10T19:28:39Z",
    "wanted": 406,
@@ -93,11 +102,5 @@
    "slugs": "sierra"
   }
  ],
- "skipped": [
-  {
-   "branch": "claude/slo-clovis_community",
-   "path": "kb/course_outcomes/clovis/read_48546903287_p2of2.json",
-   "why": "git show refs/remotes/origin/claude/slo-clovis_community:kb/course_outcomes/clovis/read_48546903287_p2of2.json: fatal: unable to access 'https://github.com/CPL-Initiative/cpl-project-tracker/': Connec"
-  }
- ]
+ "skipped": []
 }
