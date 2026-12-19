@@ -402,9 +402,11 @@ one batched fetch (#3543), so the size check needs nothing more.
    that needs Sam on the standing sheet, and write the `exhibit_reanalysis_done` row (INSERT-only, cohort
    `exhibit-reanalysis-s<N>@bot`, receipt in the PR). The findings panel in the List view is built (S628). **The Jev runner is built (S633):**
    once the dated findings file is pushed to `main`, dispatch `typesafe-smoke.yml` with `reanalysis=<that path>`
-   (`kb/_exhibit_reanalysis_jev.py`, guard `tests/exhibit_reanalysis_jev_test.py`); the next firing copies its artifact
-   (`jev-exhibit-reanalysis`) into the findings file and `latest.json` under `jev`, and puts any item Sam must judge on
-   the sheet. The code checks are
+   (`kb/_exhibit_reanalysis_jev.py`, guard `tests/exhibit_reanalysis_jev_test.py`); the run's second job files the
+   answers under `jev` in the findings file and `latest.json` and commits both to `main` (S841n, 2026-12-19: a
+   session cannot download an artifact, and run 49744211263's answers sat unfiled for three days; `reanalysis_from_run`
+   files an earlier run's artifact with no new call). The next firing reads them on `main` and puts any item Sam must
+   judge on the sheet. The code checks are
    `kb/_exhibit_reanalysis_checks.py SAVES.json` (the sender's saves as JSON; first run S626, 2026-11-10).
 
 10. **The industry credential harvest** (Sam, 2026-11-01: *"should we add this cert catalog harvest to our Cpl queue
