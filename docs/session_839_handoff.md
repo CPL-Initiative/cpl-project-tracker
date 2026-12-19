@@ -2,6 +2,8 @@
 title: "Session 839 handoff (from SkyPetrel, S838, Dec 18, 2026)"
 date: 2026-12-18
 tags: [handoff, session-839]
+superseded: true
+superseded_by: session_840_handoff.md
 ---
 
 # Session 839 handoff (from SkyPetrel, S838, Dec 18, 2026)
