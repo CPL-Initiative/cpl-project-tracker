@@ -10,7 +10,7 @@
       "colleges": 11,
       "courses": 28232,
       "credentials": 884,
-      "other": 6287,
+      "other": 6114,
       "programs": 2509
     },
     "kinds": {
@@ -38,10 +38,6 @@
         "rows": 6,
         "frees": 3805
       },
-      "credentials_review": {
-        "rows": 9,
-        "frees": 1520
-      },
       "outline_reader_not_run": {
         "rows": 2,
         "frees": 707
@@ -49,6 +45,10 @@
       "outline_reread": {
         "rows": 58,
         "frees": 7679
+      },
+      "credentials_review": {
+        "rows": 9,
+        "frees": 1347
       },
       "failed_read": {
         "rows": 3,
@@ -776,35 +776,6 @@
       "key": "outline_source|MiraCosta College"
     },
     {
-      "area": "credentials",
-      "id": "hunt-credentials-links-unverified",
-      "key": "hunt-credentials-links-unverified",
-      "kind": "credentials_review",
-      "college": "Statewide",
-      "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
-      "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
-      "found_on": "2026-12-02",
-      "recheck_on": "2026-12-19",
-      "owner": "Credentials area bot; recheck nightly via the link check",
-      "examples": [
-        "aaham.org/page/CRCP (403)",
-        "aaham.org/page/CCT (403)",
-        "ardms.org RDMS Breast (403)"
-      ],
-      "frees": {
-        "n": 700,
-        "what": "issuer links (unverified, as of the 2026-12-02 audit)"
-      },
-      "actions": [
-        "Read the examples and the file named in the source",
-        "A title-word or issuer-string match is never a decision",
-        "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
-      ],
-      "pillar": "Collect",
-      "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
-      "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: kb/reference/credential_link_checks.json still holds no checks, because a session cannot run the check (the proxy refused 87% on Dec 3; every host read NXDOMAIN on Dec 16). credential-link-check.yml runs it nightly on a runner from the night after its PR merges, 1,500 URLs a night; read the file's _stats on the next recheck and restate this row's count from it. Outcome not recorded."
-    },
-    {
       "area": "courses",
       "id": "hunt-courses-rccd-gap-after-two-complete-reads",
       "key": "hunt-courses-rccd-gap-after-two-complete-reads",
@@ -1126,6 +1097,35 @@
         "No source"
       ],
       "key": "outline_source|Mendocino College"
+    },
+    {
+      "area": "credentials",
+      "id": "hunt-credentials-links-unverified",
+      "key": "hunt-credentials-links-unverified",
+      "kind": "credentials_review",
+      "college": "Statewide",
+      "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
+      "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
+      "found_on": "2026-12-02",
+      "recheck_on": "2026-12-22",
+      "owner": "Credentials area bot; recheck nightly via the link check",
+      "examples": [
+        "aaham.org/page/CRCP (403)",
+        "aaham.org/page/CCT (403)",
+        "ardms.org RDMS Breast (403)"
+      ],
+      "frees": {
+        "n": 527,
+        "what": "issuer links (unverified, by the link check of 2026-12-19, run 50466641375)"
+      },
+      "actions": [
+        "Read the examples and the file named in the source",
+        "A title-word or issuer-string match is never a decision",
+        "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+      ],
+      "pillar": "Collect",
+      "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: credential-link-check.yml ran on schedule on Dec 17, 18 and 19 (runs 50015220387, 50260962525, 50466641375, each a success). The file's _stats on Dec 19: 4,780 URLs, 3,706 ok, 98 broken, 527 unverified, 449 never checked; the Dec 19 run checked 1,481 (1,250 ok, 44 broken, 187 unverified; 71 answered 403, 98 a first or second 404, 28 a 502). The count on this row is restated from it (700 to 527). The 449 never checked are over the per-host or per-run cap and take one more night; recheck Dec 22, when every URL has a line."
     },
     {
       "kind": "outline_source",
@@ -2834,7 +2834,7 @@
         "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-22",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 91,
@@ -2848,7 +2848,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-      "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): no run sent, for the reason on hunt-courses-orange-coast-outline-404s-s821n (one full read and one preparation run a UTC day, both used). Outcome not recorded. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
+      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. It rides the same new-only reread as hunt-courses-orange-coast-outline-404s-s821n (Dec 22 UTC)."
     },
     {
       "kind": "outline_reread",
@@ -3319,7 +3319,7 @@
           "source": "Full read 42585338847 (2026-11-09, catalog.cccd.edu, CourseLeaf; kb/course_outcomes/cccd/read_42585338847_p1of4.json to p4of4.json); the outline queue's line for the college (python3 scripts/next_slo_colleges.py --all)",
           "reason": "65 of the 1,584 Orange Coast outline pages the Nov 9 full read asked for answered HTTP 404 at catalog.cccd.edu/courses/{code}/, and no later read asked again; the queue has printed 'look at the read' with no hunt row. Live read 2026-12-16T11:30Z: 60 of the 65 codes hold no row in course_outcomes (5 do: CDEA 201, MATHA 170, MATHA 180, MATHA 185, PHYSA 185). Of the 60, 29 are common course numbers (ENGL C1000, COMM C1000, PSYC C1000, STAT C1000, POLS C1000 among them), 5 are a records spelling with the C run into the subject (ARTHC 1100, ARTHC 1100H, ARTHC 1200, ARTHC 1200H, ENGLC 1001), and 26 are local codes (ART A100, PHYSICS A185, WELD A100). The read predates #4389, which taught the reader to try a second address after a 404 at Citrus; whether Coast's catalog addresses its common numbers another way is not known. The sandbox cannot reach catalog.cccd.edu (the session's network settings refuse the host), so no page was opened tonight: the recheck is a new-only reread from an Actions runner, as Foothill's was (#4907). It leaves when the reread loads the pages that answer and names the ones that still do not.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-19"
+          "recheck_on": "2026-12-22"
         }
       ]
     },
@@ -3440,7 +3440,7 @@
           "source": "www.cos.edu Curriculum Committee outline PDFs, full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json, shape none); COBIx's review of #4485 at d97de3dd",
           "reason": "26 College of the Sequoias outlines print no SLOs, so each loads its objectives and no SLO row. 25 are older outlines (2014 to 2018, 22 of them dated 2017) that print one line, SLO: http://cos.edu/CO318, where the SLOs would be; the link is never followed. The read file flags each of the 25 objectives_only_slo_link, but the load (run 48515232472) did not carry that flag: the live objective rows carry pdf_outline_read only, so carrying it is a loader follow-up on this row. The 26th, HLTH 406 (2021), prints Course Objectives and no Course Outcomes heading and no link. The newest version of each outline is the one read (ruling, Dec 8), so nothing newer is on the list today. The row leaves when a newer outline with SLOs is read for each, or Sam resolves it.",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-19"
+          "recheck_on": "2026-12-26"
         },
         {
           "key": "hunt-courses-sequoias-19-no-outline",
@@ -5950,7 +5950,7 @@
         "MATH 5B Calculus II: MATH C2220 has no Active outline in the Dec 4 index"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-21",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 8,
@@ -5964,7 +5964,7 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-      "recheck_note": "S821n, 2026-12-16 (the 14:12Z firing). Recorded outcome for the Dec 13 recheck: the 26 are split by live read and by title against the index (18 loaded under the current code, 7 indexed and never asked for, 1 with no outline). Next: the read's wanted list takes an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43; then one new-only reread of reedley.curriqunet.com. record_codes stops reading missing_explained codes as wanted in the same change. Memory row f-reedley-26-without-slos-18-under-current-code-7-never-asked-s821n."
+      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded."
     },
     {
       "area": "programs",
@@ -8189,7 +8189,7 @@
         "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
       ],
       "found_on": "2026-12-05",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-23",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 2,
@@ -8203,7 +8203,7 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-      "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
+      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. The two courses need the reader to file the unread course's code first (a build item), then one new-only guest read of sccollege.elumenapp.com; the first slot after the Coast district's (Dec 23 UTC)."
     },
     {
       "area": "programs",
@@ -9332,7 +9332,7 @@
         "site? National Institute for Automotive Service Excellence (ASE), 22 credentials"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-19",
+      "recheck_on": "2026-12-20",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 1,
@@ -9346,7 +9346,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-      "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): not worked this firing (the firing rechecked the five eLumen guest shells and opened #5061). The Dec 17 recheck has no recorded outcome."
+      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: the artifact download answered HTTP 403 again at 13:14Z (productionresultssa10.blob.core.windows.net, outside the session's allowed hosts; not routed around). The fix is at the source: the workflow's new file-reanalysis job files the answers under jev in the dated file and latest.json and commits them to main, in a job that holds no key (PR named in the night section; high-risk, waits on COBIx). After it merges, one dispatch with reanalysis=kb/exhibits_reanalysis/2026-12-16.json and reanalysis_from_run=49744211263 files the answers with no new Jev call; the row closes on main's latest.json reading jev.run 49744211263."
     },
     {
       "area": "skyview",
