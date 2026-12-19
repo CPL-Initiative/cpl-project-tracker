@@ -26,9 +26,9 @@
       "compare": "filter_label"
     },
     "#exhibits/list/left": {
-      "differs": "the Commons counts old titles no MAP exhibit uses (812); the Exhibits List counts its rows under A title that has left MAP (579). The Exhibits List does not yet say its unit; that change is in exhibits.js (the NEXT line on #3510 B2).",
-      "commons": 812,
-      "list": 579
+      "differs": "the Commons counts the local exhibit titles MAP no longer lists in this exact spelling that carry no decision yet (kb/exhibit_left_map.json less kb/left_map_decisions.json: 2 of 376 on Dec 19, 2026); the Exhibits List counts the canonical CER titles that hold one (2). Different units that read the same today. The run of Dec 18, 2026 on main (50279192066) still read 812 and 579; the 374 keep decisions saved on Dec 15 under left-map-keep-s814@bot are in the decisions file now, and nightly run 50475251633 read 2 on both sides (#5117). The Exhibits List does not yet say its unit; that change is in exhibits.js (the NEXT line on #3510 B2).",
+      "commons": 2,
+      "list": 2
     },
     "#exhibits/list/nosubj": {
       "compare": "filter_label",
