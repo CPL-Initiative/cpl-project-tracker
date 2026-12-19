@@ -802,7 +802,7 @@ def build(decisions=None):
               "groups_subject_recommended", "groups_subject_no_signal", "subject_rows_unresolved"):
         stats[k] = 0
     cid_subjects, canon_subj4 = load_subject_tables()
-    signals, local_codes = {}, {}
+    signals, local_codes, all_courses = {}, {}, {}   # all_courses: the uncapped set (a group's "courses" shows 12)
 
     # ── The published statewide lines: rung 1, the authority ───────────────
     # These are MAP's own curated recommendations, already public on the Fact
@@ -1108,6 +1108,7 @@ def build(decisions=None):
             "sample_credentials": sorted(creds_all)[:8],
         })
         local_codes[id(groups[-1])] = sorted(subs_all)
+        all_courses[id(groups[-1])] = sorted(courses_all)
         signals[id(groups[-1])] = subject_signals(
             sum((m["course_rows"] for m in members), collections.Counter()), cid_subjects, live_subj4)
 
@@ -1182,7 +1183,7 @@ def build(decisions=None):
         # An M-ID filed under neither subject the curator named is a re-mint lead
         # (q-cr-reference-28-groups-mid-prefix-mismatch-s839): listed, never acted on here.
         named = {ns["primary"], *ns["secondary"]} - {""} if ns else set()
-        g["mid_outside_subjects"] = sorted(c for c in g.get("courses") or ()
+        g["mid_outside_subjects"] = sorted(c for c in all_courses.get(id(g), ())
                                            if named and MID_RE.match(c) and MID_RE.match(c).group(1) not in named)
         if g["mid_outside_subjects"]:
             stats["groups_mid_outside_subjects"] += 1

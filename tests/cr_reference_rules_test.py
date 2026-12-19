@@ -77,7 +77,7 @@ def peer(rec, cred, college, subject, course=None, system=None):
             "course_id": course, "identity_system": system}
 
 
-peers = (
+peers = list(
     # Same learning under three local departments (rule 2): one CR.
     [peer("3 hours in Welding Fundamentals", "AWS SENSE", c, s) for c, s in (("A", "WELD"), ("B", "CNST"), ("C", "MACH"))]
     # Different learning under a similar title: two CRs.
@@ -282,6 +282,14 @@ check(mpl.get("mid_outside_subjects") == ["INDT M10XA"],
 check((G.get("engine repair") or {}).get("mid_outside_subjects") == [],
       "an M-ID under the named primary must not be listed")
 check((G.get("welding fundamentals") or {}).get("mid_outside_subjects") == [], "a group with no M-ID lists none")
+# The group's "courses" field shows 12; the check reads every course (COBIx on #5101, finding 2).
+many = [peer("3 hours in Big Lab", "Cred", "Z", "AVIM", "AVIA M10%02d" % k, "M-ID") for k in range(12)] + \
+       [peer("3 hours in Big Lab", "Cred", "Z", "AVIM", "ZZZZ M1999", "M-ID")]
+peers += many
+G2, _ = build(DECISIONS + [row("big lab", "confirmed", "Big Lab (3 units)", ["3 hours in Big Lab"], "Subject: AVIA.")])
+peers = peers[:-len(many)]
+check(len((G2.get("big lab") or {}).get("courses") or []) == 12 and G2["big lab"]["mid_outside_subjects"] == ["ZZZZ M1999"],
+      "an M-ID past the 12 shown must still be listed, got %r" % (G2.get("big lab") or {}).get("mid_outside_subjects"))
 check(stats.get("groups_mid_outside_subjects") == 1,
       "one group carries an M-ID outside its subjects, got %r" % stats.get("groups_mid_outside_subjects"))
 spec_c = importlib.util.spec_from_file_location("commons_status_cr", os.path.join(ROOT, "kb", "_build_commons_status.py"))
