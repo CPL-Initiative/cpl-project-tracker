@@ -15,7 +15,7 @@ related:
 
 Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per §11 roadmap lane under `reference/lanes/`. PULL — read the one lane you are working.
 
-82 document(s).
+83 document(s).
 
 | Title | Group | File | Created | Updated |
 |---|---|---|---|---|
