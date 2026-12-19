@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-630 document(s).
+631 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -128,6 +128,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A grain-invariant measure can still be the wrong one](../kb-notes/methodology-a-grain-invariant-measure-can-still-be-the-wrong-one.md) | methodology | published | 2026-08-10 | 2026-08-10 |
 | [A green check you did not scope is not evidence](../kb-notes/methodology-a-green-check-you-did-not-scope-is-not-evidence.md) | methodology | published | 2026-08-23 | 2026-10-14 |
 | [A grid past a few hundred thousand cells needs a window, not chunks](../kb-notes/methodology-a-grid-past-a-few-hundred-thousand-cells-needs-a-window-not-chunks.md) | methodology | internal | 2026-09-24 | 2026-09-24 |
+| [A group verdict needs a member check before a whole-group move](../kb-notes/methodology-a-group-verdict-needs-a-member-check.md) | methodology | published | 2026-12-19 | 2026-12-19 |
 | [A grouping key must come from the authoritative set, not from the rows being grouped](../kb-notes/methodology-a-grouping-key-must-come-from-the-authoritative-set.md) | methodology | published | 2026-08-13 | 2026-08-13 |
 | [A guard must fail closed when it cannot decide](../kb-notes/methodology-a-guard-must-fail-closed-when-it-cannot-decide.md) | methodology | published | 2026-11-18 | 2026-11-18 |
 | [A guard on generated output cannot see a regression staged in its source](../kb-notes/methodology-a-guard-on-generated-output-cannot-see-its-source.md) | methodology | published | 2026-09-10 | 2026-09-10 |
@@ -365,7 +366,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Check a page inside every frame that embeds it](../kb-notes/methodology-check-a-page-inside-every-frame-that-embeds-it.md) | methodology | published | 2026-10-09 | 2026-10-09 |
 | [Check the saved reads before calling a source blocked](../kb-notes/methodology-check-the-saved-reads-before-calling-a-source-blocked.md) | methodology | published | 2026-11-20 | 2026-11-20 |
 | [Coarse TOP-division discipline fallback — make the orphan tail visible without faking precision](../kb-notes/methodology-coarse-top-division-discipline-fallback.md) | methodology | published | 2026-06-09 | 2026-06-09 |
-| [College-homonym subject codes — detect, scope, retract](../kb-notes/methodology-college-homonym-subject-codes.md) | methodology | published | 2026-06-11 |  |
+| [College-homonym subject codes — detect, scope, retract](../kb-notes/methodology-college-homonym-subject-codes.md) | methodology | published | 2026-06-11 | 2026-12-19 |
 | [Confirmed merges via a decision row — never infer, never block the clean set](../kb-notes/methodology-confirmed-merge-via-decision-row.md) | methodology | published | 2026-07-08 |  |
 | [Consolidate sentences, not documents: what a course description is when fourteen colleges wrote it](../kb-notes/methodology-consolidate-sentences-not-documents.md) | methodology | published | 2026-09-10 | 2026-09-10 |
 | [Consolidating near-duplicate course identities within one credential (the ordinal rule)](../kb-notes/methodology-within-credential-identity-consolidation.md) | methodology | published | 2026-06-04 | 2026-06-04 |

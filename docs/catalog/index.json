@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 630,
+   "count": 631,
    "docs": [
     {
      "created": "2026-08-14",
@@ -2219,6 +2219,26 @@
      "title": "A grid past a few hundred thousand cells needs a window, not chunks",
      "type": "methodology",
      "updated": "2026-09-24"
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [
+      "kb/_misfile_remint_dryrun.py",
+      "kb/remint_dryrun/s843_member_check.json"
+     ],
+     "path": "docs/kb-notes/methodology-a-group-verdict-needs-a-member-check.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "remint",
+      "mid",
+      "discipline",
+      "data-quality",
+      "mis-mint"
+     ],
+     "title": "A group verdict needs a member check before a whole-group move",
+     "type": "methodology",
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-08-13",
@@ -6804,7 +6824,7 @@
      ],
      "title": "College-homonym subject codes \u2014 detect, scope, retract",
      "type": "methodology",
-     "updated": ""
+     "updated": "2026-12-19"
     },
     {
      "created": "2026-07-08",
@@ -18385,7 +18405,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 792,
+   "count": 794,
    "docs": [
     {
      "created": "",
@@ -18395,6 +18415,37 @@
      "status": null,
      "tags": [],
      "title": "Session 845 handoff (from Sky 844), EMERGENCY checkpoint (rewritten at the second emergency line)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "n": 844,
+     "path": "docs/session_844_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-844"
+     ],
+     "title": "Session 844 handoff (from SkyKittiwake, S843)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "n": 843,
+     "path": "docs/session_843_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "commons",
+      "canonical-lists",
+      "remint",
+      "misfile"
+     ],
+     "title": "Session 843 handoff (from SkyPetrel, S842)",
      "type": null,
      "updated": ""
     },
@@ -31172,5 +31223,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1731
+ "total": 1734
 }
