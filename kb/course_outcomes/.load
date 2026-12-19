@@ -1,2 +1,2 @@
-host=victorvalley
-run=2026-12-18T07:00Z S836n Victor Valley College full read 50213577983 (2 parts, 806 courses from report 270, after #5049 and #5051; trial 50212866044 read by eye by S836, 12 of 12 pages; dry run on main 7d48c062: 1,611 rows, 806 SLO and 805 objective, 8,088 items, 0 skipped, 0 held back; insert-only, 1,611 max; live at 06:54Z: no rows for the college, 136,349 in the table)
+host=elumen_mccd
+run=2026-12-19T06:05Z S841 Merced College full eLumen guest read 50444419293 (934 listed, 933 read, 927 with SLOs, 896 with objectives; dry run on this branch: 1,823 rows, 11,078 items, 6 courses skipped with reasons, 0 held back; 240 courses flag no_code_match at confidence 30, checked by eye: real 2024U AGAT courses with control numbers; insert-only, 1,823 max; live at 06:04Z: no rows for the college, 137,960 in the table)
