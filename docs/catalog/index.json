@@ -17182,7 +17182,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 83,
+   "count": 85,
    "docs": [
     {
      "created": "2026-08-28",
@@ -18378,6 +18378,36 @@
      "title": "Troubleshooting \u2014 dashboard, Pages, scrape, and the stop-hook false positives",
      "type": null,
      "updated": "2026-08-19"
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "path": "docs/reference/ui_spec_public_views.md",
+     "status": null,
+     "tags": [
+      "reference",
+      "ui",
+      "public",
+      "retirement"
+     ],
+     "title": "UI spec: public views (outline)",
+     "type": null,
+     "updated": "2026-12-19"
+    },
+    {
+     "created": "2026-12-19",
+     "governs": [],
+     "path": "docs/reference/ui_spec_team_views.md",
+     "status": null,
+     "tags": [
+      "reference",
+      "ui",
+      "commons",
+      "retirement"
+     ],
+     "title": "UI spec: team views (outline)",
+     "type": null,
+     "updated": "2026-12-19"
     }
    ],
    "name": "Reference (pull-side)",
@@ -31172,5 +31202,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1731
+ "total": 1733
 }

@@ -194,6 +194,8 @@
     curateOpen: false,
     curated: {},
     held: {},
+    msg: {},
+    busy: {},
     editing: null,
     draft: "",
     widths: { item: null, subject: null, proposed: null, side: 420 },
@@ -328,6 +330,113 @@
   function rowStatus(tab, row) { return state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
   function rowProposed(tab, row) { return rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row); }
   function rowTitle(tab, row) { return state.curated[rowKey(tab, row)] || esc(row.title); }
+
+  /* ── Durable saves (Commons views retirement plan, P0.3) ──────────────────────────────────────────────────
+     Subjects and CRs save through CPL_COMMONS_SAVE (commons_save.js), the one writer. Each tab's adapter turns a
+     press into rows and never fetches. The shapes are the legacy writers' own, so the daily builds fold them
+     unchanged: Subjects is CSR's _CANON_SUBJ4::<discipline> canonical_subj4 (canonical_subj4.js), CRs is the
+     cr_reference_decisions row (cr_reference.js saveDecision). A Hold is a list_hold save under the tab's key.
+     The other tabs keep their in-page marks until their own retirement PR gives them an adapter. */
+  var SUBJ4_RE = /^[A-Z]{4}$/;
+  var ADAPTERS = {
+    subjects: {
+      key: function (row) { return "_CANON_SUBJ4::" + esc(row.title); },
+      confirm: function (row) {
+        var code = esc(row.code).trim();
+        if (!SUBJ4_RE.test(code)) return { error: "This discipline has no common subject code to confirm. Use Edit to file one." };
+        return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
+      },
+      edit: function (row, text) {
+        var code = esc(text).trim().toUpperCase();
+        if (!SUBJ4_RE.test(code)) return { error: "A common subject code is four capital letters, like ENGL." };
+        return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
+      },
+      hold: function (row, note) { return { put: [saver().holdRow(ADAPTERS.subjects.key(row), note)] }; },
+      read: function () { return readCuration("_CANON_SUBJ4::", ["canonical_subj4", "list_hold"]); },
+      editLabel: "Common subject code",
+      editValue: function (row) { return esc(row.code); }
+    },
+    crs: {
+      key: function (row) { return esc(row.code); },
+      holdKey: function (row) { return "_CR_LIST::" + esc(row.code); },
+      confirm: function (row) {
+        if (!esc(row.code)) return { error: "This row has no group key to save under." };
+        return { decide: [{ group_key: esc(row.code), decision: "confirmed", canonical: esc(row.title) }], shown: esc(row.title) };
+      },
+      edit: function (row, text) {
+        var t = esc(text).trim();
+        if (!t) return { error: "Type the canonical text first." };
+        if (!esc(row.code)) return { error: "This row has no group key to save under." };
+        return { decide: [{ group_key: esc(row.code), decision: "confirmed", canonical: t }], shown: t };
+      },
+      hold: function (row, note) { return { put: [saver().holdRow(ADAPTERS.crs.holdKey(row), note)] }; },
+      read: function () { return readCuration("_CR_LIST::", ["list_hold"]); },
+      editLabel: "Canonical text",
+      editValue: function (row) { return syntheticTitle("crs", row) || esc(row.title); }
+    }
+  };
+  function saver() { return window.CPL_COMMONS_SAVE || null; }
+  function adapterFor(tab) {
+    var a = ADAPTERS[tab], S = saver();
+    if (!a || !S) return null;
+    if (!a._checked) { S.adapter(a); a._checked = true; }
+    return a;
+  }
+  function loadSaver() {
+    if (saver()) return Promise.resolve(saver());
+    return new Promise(function (res) {
+      function done() { res(saver()); }
+      if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript("commons_save.js", "CPL_COMMONS_SAVE", done); return; }
+      var sc = document.createElement("script");
+      sc.src = courseAsset("commons_save.js");
+      sc.onload = done; sc.onerror = done;
+      document.head.appendChild(sc);
+    });
+  }
+  /* Live saves under one key prefix, Range-paginated (Rule 10 b). reviewer_label, never reviewer_email: the anon
+     key cannot read the email (tests/kb_curation_no_anon_email.test.js). */
+  function readCuration(prefix, fields) {
+    var out = [], size = 1000;
+    function page(from) {
+      var q = "kb_curation?select=course_id,field,value,reviewed_at,reviewer_label&course_id=like." + encodeURIComponent(prefix) + "*" +
+        "&field=in.(" + fields.join(",") + ")&order=course_id";
+      return restGet(q, { range: from + "-" + (from + size - 1) }).then(function (res) {
+        var rows = res.rows || [];
+        out = out.concat(rows);
+        return rows.length === size ? page(from + size) : out;
+      });
+    }
+    return page(0);
+  }
+  function holdNote(v) {
+    var o = v;
+    if (typeof v === "string") { try { o = JSON.parse(v); } catch (e) { o = { note: v }; } }
+    return o && typeof o === "object" ? (o.note || "held") : "held";
+  }
+  /* Person-settled read-back: the live saves decide Curated and Held, whatever the baked file says. A person's
+     save outranks any machine row (CPL_COMMONS_SAVE.settled). */
+  function applyLive(tab, rows) {
+    var a = ADAPTERS[tab], S = saver();
+    if (!a || !S || !rows) return Promise.resolve(rows);
+    var saves = {};
+    return a.read().then(function (live) {
+      (live || []).forEach(function (r) { var k = r.course_id + "|" + r.field; (saves[k] = saves[k] || []).push(r); });
+      rows.forEach(function (row) {
+        var rk = rowKey(tab, row);
+        var hk = (a.holdKey ? a.holdKey(row) : a.key(row)) + "|list_hold";
+        var hold = S.settled(saves[hk] || []);
+        if (hold && String(hold.row.value || "") !== "") state.held[rk] = holdNote(hold.row.value);
+        if (tab === "subjects") {
+          var won = S.settled(saves[a.key(row) + "|canonical_subj4"] || []);
+          if (won && won.person && SUBJ4_RE.test(esc(won.row.value))) {
+            row.code = row.primary = esc(won.row.value);
+            row.statusRaw = "Settled, confirmed by a person";
+          }
+        }
+      });
+      return rows;
+    }, function () { return rows; });
+  }
   function fmt(n) {
     if (n == null || n === "") return "";
     var x = Number(n);
@@ -868,6 +977,17 @@
     else if (tab === "program_plos") job = loadProgramPlos(ctx);
     else if (tab === "skills") job = loadSkills();
     else job = loadRegistry(tab);
+    if (ADAPTERS[tab]) {
+      /* The list draws first; the live saves read back after and repaint, so a slow read never holds the list. */
+      job = job.then(function (res) {
+        var rows = res.rows || [];
+        loadSaver().then(function (S) {
+          if (!S) return null;
+          return applyLive(tab, rows).then(function () { if (state.host && state.tab === tab) paint(); });
+        });
+        return res;
+      });
+    }
     return job.then(function (res) {
       bag.loading = false;
       bag.ready = true;
@@ -1004,7 +1124,7 @@
       ".ccl-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccl-nowrap td,.ccl-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".ccl-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
-      ".ccl-item-btn{font:inherit;background:none;border:none;padding:0;margin:0;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;}",
+      ".ccl-item-btn{font:inherit;background:none;border:none;padding:0;margin:0;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;min-height:24px;min-width:24px;}",
       ".ccl-code{color:var(--cmn-muted);margin-left:6px;}",
       ".ccl-center{text-align:center;}",
       ".ccl-left{text-align:left;}",
@@ -1025,13 +1145,14 @@
       ".ccl-act{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccl-act.ccl-quiet{background:var(--cmn-surface);color:inherit;border-color:var(--cmn-line);}",
       ".ccl-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
+      ".ccl-sumwrap{overflow-x:auto;max-width:100%;}",
       ".ccl-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}",
       ".ccl-sum th,.ccl-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccl-sum th{font-weight:600;}",
       ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
       ".ccl-table tr[aria-current=true]{box-shadow:inset 3px 0 0 var(--seal-blue);background:var(--cmn-head-bg);}",
       ".ccl :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
-      "@media (max-width:900px){.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100%;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
+      "@media (max-width:900px){.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
     ].join("\n");
     var s = el("style", { id: "ccl-css", text: css });
@@ -1126,7 +1247,8 @@
   }
 
   function grip(col) {
-    var g = el("span", { class: "ccl-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + col + " column", tabindex: "0", title: "Drag to resize" });
+    var g = el("span", { class: "ccl-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + col + " column", tabindex: "0", title: "Drag to resize",
+      "aria-valuemin": String(COL_MIN), "aria-valuemax": String(COL_MAX), "aria-valuenow": String(Math.round(state.widths[col] != null ? state.widths[col] : (col === "item" ? 360 : col === "subject" ? 160 : 280))) });
     function width() {
       if (state.widths[col] != null) return state.widths[col];
       var cell = g.closest ? g.closest("th") : null;
@@ -1369,7 +1491,8 @@
     if (!shown.length && bag.ready) scroller.appendChild(el("p", { class: "ccl-cap", text: "No row in this read matches." }));
     split.appendChild(scroller);
 
-    var sideGrip = el("div", { class: "ccl-sidegrip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: "0", title: "Drag to resize sidebar" });
+    var sideGrip = el("div", { class: "ccl-sidegrip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: "0", title: "Drag to resize sidebar",
+      "aria-valuemin": "280", "aria-valuemax": "760", "aria-valuenow": String(Math.round(state.widths.side)) });
     sideGrip.appendChild(el("i"));
     var sideDrag = null;
     sideGrip.addEventListener("pointerdown", function (e) {
@@ -1414,7 +1537,7 @@
       sb.appendChild(tr);
     });
     sum.appendChild(sb);
-    var region = el("div", { role: "region", "aria-label": "COBI Collections current status" });
+    var region = el("div", { role: "region", "aria-label": "COBI Collections current status", class: "ccl-sumwrap", tabindex: "0" });
     region.appendChild(sum);
     panel.appendChild(region);
     paintTip();
@@ -1436,6 +1559,133 @@
     ensureCourseNarrative(row);
     paint();
   }
+  /* Curate for a tab with an adapter: every press is a save. Confirm keeps the item as it stands; a cleaned-up
+     title or a code only goes in through Edit, saved when the person presses Save (plan section 3a). */
+  function curateDurable(tab, A, batch, queue, body) {
+    var signed = saver().standing() === "signed_in";
+    if (!signed) body.appendChild(signInBlock());
+    if (!batch.length) { body.appendChild(el("p", { class: "ccl-empty", text: "Everything loaded in this list is curated." })); return; }
+    var bar = el("div", { class: "ccl-tools" });
+    bar.appendChild(el("span", { text: "Next " + batch.length + " of " + queue.length + " to curate" }));
+    var confirmable = batch.filter(function (r) { return !A.confirm(r).error && !state.held[rowKey(tab, r)]; });
+    if (signed && confirmable.length) {
+      var all = el("button", { type: "button", class: "ccl-act", text: "Confirm all " + confirmable.length + " as they stand" });
+      all.addEventListener("click", function () { act(tab, confirmable, "confirm"); });
+      bar.appendChild(all);
+    }
+    body.appendChild(bar);
+    batch.forEach(function (r, idx) {
+      var rk = rowKey(tab, r);
+      var card = el("div", { class: "ccl-card", "data-ccl-card": rk });
+      card.appendChild(el("div", { class: "ccl-src", text: "#" + (idx + 1) + (state.held[rk] ? " · held: " + state.held[rk] : "") }));
+      card.appendChild(el("div", { text: esc(r.title) + (esc(r.code) && tab === "subjects" ? " · " + esc(r.code) : "") }));
+      if (signed && state.editing === rk) {
+        var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": A.editLabel });
+        input.addEventListener("input", function () { state.draft = input.value; });
+        card.appendChild(input);
+        var save = el("button", { type: "button", class: "ccl-act", text: "Save" });
+        save.addEventListener("click", function () { act(tab, [r], "edit", state.draft); });
+        var cancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
+        cancel.addEventListener("click", function () { state.editing = null; paint(); });
+        card.appendChild(save);
+        card.appendChild(cancel);
+      } else if (signed) {
+        var ok = el("button", { type: "button", class: "ccl-act", text: "Confirm as it stands" });
+        if (A.confirm(r).error || state.busy[rk]) ok.disabled = true;
+        ok.addEventListener("click", function () { act(tab, [r], "confirm"); });
+        var edit = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Edit" });
+        edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); paint(); });
+        card.appendChild(ok);
+        card.appendChild(edit);
+        if (state.held[rk]) {
+          var back = el("button", { type: "button", class: "ccl-word", text: "Take back hold" });
+          back.addEventListener("click", function () { takeHold(tab, r); });
+          card.appendChild(back);
+        } else {
+          var hold = el("button", { type: "button", class: "ccl-word", text: "Hold" });
+          hold.addEventListener("click", function () {
+            var note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
+            if (note === null) return;
+            act(tab, [r], "hold", note || "held");
+          });
+          card.appendChild(hold);
+        }
+      }
+      if (state.msg[rk]) card.appendChild(el("p", { class: "ccl-cap", role: "status", text: state.msg[rk] }));
+      body.appendChild(card);
+    });
+  }
+  function refusalText(res) {
+    var r = res && res.reason;
+    if (r === "signed_out" || r === "phrase_only") return saver().SIGN_IN_TEXT;
+    if (r === "lapsed") return "Your sign-in ended. Sign in again, then press it once more. Nothing was saved.";
+    if (r === "nothing_of_yours") return "There was no save of yours to take back.";
+    if (r === "empty") return "Nothing to save.";
+    return "Not saved. The server did not accept it, so nothing changed.";
+  }
+  /* What a saved press changes on the page at once; the next load reads it back from the live rows. */
+  function markSaved(tab, row, kind, plan, note) {
+    var rk = rowKey(tab, row);
+    if (kind === "hold") { state.held[rk] = note || "held"; return; }
+    delete state.held[rk];
+    if (tab === "subjects") { row.code = row.primary = plan.shown; row.statusRaw = "Settled, confirmed by a person"; }
+    else state.curated[rk] = plan.shown;
+  }
+  function sendPlans(tab, plans) {
+    var S = saver(), puts = [], decides = [];
+    plans.forEach(function (p) { puts = puts.concat(p.put || []); decides = decides.concat(p.decide || []); });
+    var jobs = [];
+    if (puts.length) jobs.push(S.put(puts));
+    if (decides.length) jobs.push(S.decide("cr_reference_decisions", decides));
+    return Promise.all(jobs).then(function (all) {
+      var bad = all.filter(function (r) { return !r.ok; })[0];
+      return bad || all[0] || { ok: false, reason: "empty" };
+    });
+  }
+  function act(tab, rows, kind, text) {
+    var a = adapterFor(tab);
+    var plans = [], keep = [];
+    rows.forEach(function (r) {
+      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : a.hold(r, text || ""));
+      if (plan.error) { state.msg[rowKey(tab, r)] = plan.error; return; }
+      plans.push(plan); keep.push(r);
+    });
+    if (!plans.length) { paint(); return Promise.resolve(); }
+    keep.forEach(function (r) { var rk = rowKey(tab, r); state.busy[rk] = true; state.msg[rk] = "Saving…"; });
+    paint();
+    return sendPlans(tab, plans).then(function (res) {
+      keep.forEach(function (r, i) {
+        var rk = rowKey(tab, r);
+        state.busy[rk] = false;
+        if (res.ok) { markSaved(tab, r, kind, plans[i], text); state.msg[rk] = kind === "hold" ? "Held. Saved." : "Saved."; }
+        else state.msg[rk] = refusalText(res);
+      });
+      if (res.ok) state.editing = null;
+      paint();
+    });
+  }
+  function takeHold(tab, row) {
+    var a = adapterFor(tab), rk = rowKey(tab, row);
+    var key = a.holdKey ? a.holdKey(row) : a.key(row);
+    state.busy[rk] = true; paint();
+    return saver().take([{ course_id: key, field: "list_hold" }]).then(function (res) {
+      state.busy[rk] = false;
+      if (res.ok) { delete state.held[rk]; state.msg[rk] = "Hold taken back."; }
+      else state.msg[rk] = refusalText(res);
+      paint();
+    });
+  }
+  function signInBlock() {
+    var box = el("div", { class: "ccl-card", "data-ccl-signin": "1" });
+    box.appendChild(el("p", { class: "ccl-dd", text: saver().SIGN_IN_TEXT }));
+    var spot = el("div");
+    box.appendChild(spot);
+    if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function") {
+      try { CPL_REVIEWER_SIGNIN.mountInto(spot, { title: "Sign in to save", blurb: "A one-time link sent to your email. Your address must be on the reviewer list.", returnTab: "commons" }); } catch (e) { /* the header control still signs in */ }
+    } else spot.appendChild(el("p", { class: "ccl-cap", text: "Sign in from the control in COBI's header." }));
+    return box;
+  }
+
   function sidebar(tab, meta, shown, queue) {
     var aside = el("aside", { class: "ccl-side", "aria-label": state.curateOpen ? "Curate" : "Details" });
     aside.style.width = state.widths.side + "px";
@@ -1449,6 +1699,12 @@
       aside.appendChild(head);
       var body = el("div", { class: "ccl-side-b" });
       var batch = queue.slice(0, 10);
+      var A = adapterFor(tab);
+      if (A) {
+        curateDurable(tab, A, batch, queue, body);
+        aside.appendChild(body);
+        return aside;
+      }
       if (!batch.length) body.appendChild(el("p", { class: "ccl-empty", text: "Everything loaded in this list is curated." }));
       else {
         var bar = el("div", { class: "ccl-tools" });
