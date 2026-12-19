@@ -10,6 +10,7 @@
 //       has no layout, so the boxes are stubbed) and the float's shape is checked against the ellipse at every row.
 //   C5  the story rises into the cards when it sits under them: the hero grows to clear them by 14px.
 //   C6  a phone (760px and under) keeps today's stack: hug() takes its class and styles away.
+//   C7  the live cards unhide after the story is laid out (COBIx on #5137): hug() runs again and clears them.
 //
 // Run: node tests/funding_hero_compact.test.js
 "use strict";
@@ -96,6 +97,26 @@ function stub(w, d, o) {
     w.CPL_FUNDING_HERO.hug();
     const top = sig.getBoundingClientRect().top;
     check("C5: ⭐ under the cards, the story clears them by 14px (the hero grows)", top >= 120 + 130 + 14 - 0.5 && !!head.style.minHeight, "top " + top + ", min-height " + head.style.minHeight);
+  }
+  // The live cards unhide after the story is laid out (COBIx on #5137): the story is laid out again and clears them.
+  {
+    const o = { W: 1100, H: 300, SH: 150, textLeft: 20 };
+    const { w, d } = page(o);
+    d.querySelector(".head").insertAdjacentHTML("beforeend", '<div class="fh-photo"><span class="fh-markwrap"><span class="fh-mark"></span></span></div>' +
+      '<div class="fh-sig"><span class="fh-hugf"></span><p class="nm">Nadine</p></div>');
+    d.querySelector("section.masthead").classList.add("fh-hero");
+    const cards = d.querySelector(".sv-cards"); cards.hidden = true;
+    const { head, sig } = stub(w, d, o);
+    w.CPL_FUNDING_HERO.hug();
+    const before = head.style.minHeight;
+    cards.hidden = false;
+    await new Promise((r) => setTimeout(r, 60));
+    const top = sig.getBoundingClientRect().top;
+    check("C7: ⭐ cards that unhide after the story is laid out are cleared too (the story is laid out again)",
+      !before && !!head.style.minHeight && top >= 120 + 130 + 14 - 0.5, "before '" + before + "', after '" + head.style.minHeight + "', top " + top);
+    cards.hidden = true;
+    await new Promise((r) => setTimeout(r, 60));
+    check("C7: hidden again, the cards leave no stale height", !head.style.minHeight || parseFloat(head.style.minHeight) <= o.H, head.style.minHeight);
   }
   // A phone: hug() takes its class and styles away and the stack stays.
   {

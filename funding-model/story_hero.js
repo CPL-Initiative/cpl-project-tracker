@@ -148,11 +148,27 @@
   // edge at the photo's center, and a right float shaped to the photo's curve (clip-path ellipse(67% 60% at 75% 50%))
   // holds each line GAP px short of it. When the story would rise into the cards, the hero grows to clear them by
   // CLEAR px. Run after every story change, resize and font load; on a phone it clears itself and the stack stays.
-  var GAP = 36, CLEAR = 14, STEP = 4;
+  var GAP = 36, CLEAR = 14, STEP = 4, watched = false, queued = false;
+  // The cards paint and unhide when the live data answers, often after the stories (COBIx on #5137): watch them and
+  // the text column, and lay the story out again on the next frame whenever either changes.
+  function later() {
+    if (queued) return;
+    queued = true;
+    var win = doc.defaultView || window, go = function () { queued = false; hug(); };
+    if (win.requestAnimationFrame) win.requestAnimationFrame(go); else win.setTimeout(go, 16);
+  }
+  function watch(head) {
+    if (watched) return;
+    watched = true;
+    var win = doc.defaultView || window, cards = head.querySelector(".sv-cards"), text = head.querySelector(".mh-text");
+    if (cards && win.MutationObserver) new win.MutationObserver(later).observe(cards, { attributes: true, attributeFilter: ["hidden", "class"], childList: true });
+    if (text && win.ResizeObserver) new win.ResizeObserver(later).observe(text);
+  }
   function hug() {
     var sec = doc.querySelector("section.masthead.fh-hero"), head = sec && sec.querySelector(".head");
     var sig = head && head.querySelector(".fh-sig"), f = sig && sig.querySelector(".fh-hugf"), ph = head && head.querySelector(".fh-photo");
     if (!sig || !f || !ph) return;
+    watch(head);
     var win = doc.defaultView || window;
     head.style.minHeight = "";
     if (win.matchMedia && win.matchMedia("(max-width:760px)").matches) {
