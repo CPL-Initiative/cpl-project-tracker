@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_49990609488.json
-slugs=victor_valley
-parts=2
-run=2026-12-18T03:00Z S837 Victor Valley College full read after trial 50212866044 (12 of 12 pages parsed, every count matching the page by hand: outcomes, institution-wide outcomes as maps_to, objectives): report 270 for the 806 courses with an outline in two parts, loaded with both kinds after the standing test and a dry run
+index=kb/course_outline_index/index_50453950194.json
+slugs=napa_valley
+parts=1
+run=2026-12-19T07:20Z S841 Napa Valley College full read: the 483 courses with a committee outline PDF in index 50453950194, after trial 50455553413 reparsed with napa_pdf_parse (12 of 12 read, 28 SLOs, every count matching the filed page text by eye; tests/napa_pdf_outline_test.py)

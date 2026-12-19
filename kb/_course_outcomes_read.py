@@ -1357,6 +1357,10 @@ SECTION_PATTERNS = ("SLO_TITLE", "MARKER", "SECTION_OBJ")
 PDF_HOSTS = {"www.gavilan.edu", "www.cos.edu"}
 # Cuyamaca's and San Mateo's outline PDFs read the same way, and their own parsers (OUTLINE_READERS, S791) file the row.
 PDF_HOSTS |= {"www.cuyamaca.edu", "collegeofsanmateo.edu", "www.collegeofsanmateo.edu"}
+# Napa Valley College's committee PDFs (S841; index 50453950194, 483 of 494 wanted courses): trial 50454430312 read
+# all 12 as HTML and parsed nothing, because the host was not here. pdf_parse is tried first; a host parser follows
+# only if its trial shows the generic one misses.
+PDF_HOSTS |= {"www.napavalley.edu"}
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
@@ -2286,13 +2290,77 @@ def san_mateo_pdf_parse(pages: list[str]) -> dict:
 # (the college's own outline of record, both lists numbered and headed alike on every sample); Sierra 70 (the catalog's
 # outline page, its lecture and laboratory objectives merged, its empty frames named); San Mateo 60 (the objectives
 # repeat the SLOs on 3 of 5 samples, and outlines date from 2016).
+# Napa Valley College (www.napavalley.edu, S841): the committee's outline PDFs print "Student Learning Outcomes" and
+# "Course Objectives" each alone on its line, a lead ("Upon satisfactory completion of the course, students will be
+# able to:"), then "N." items whose wrapped lines run on; the objectives end at "Course Content". Each page after the
+# first prints a header line carrying the course's own "SUBJ-NUM:" and a page number, before or after its title
+# ("2  ACCT-120: Introduction to Accounting", "ARTS-100: Survey of Studio Arts 3"), which can fall inside a list
+# (EDUC 100, ETHS 100, LGBTNC 30 in trial 50455553413), so a line opening with the code and a colon is left out.
+NAPA_HOST = "www.napavalley.edu"
+NAPA_SLO_HEAD = re.compile(r"^\s*Student\s+Learning\s+Outcomes\s*$")
+NAPA_OBJ_HEAD = re.compile(r"^\s*Course\s+Objectives\s*$")
+NAPA_END = re.compile(r"^\s*(?:Student\s+Learning\s+Outcomes|Course\s+Objectives|Course\s+Content|Methods\s+of\s+"
+                      r"Instruction|Methods\s+of\s+Evaluation|Assignments|SECTION\s+[A-Z]\b.*)\s*$")
+NAPA_ITEM = re.compile(r"^\s*(\d{1,2})\.\s+(?=\S)")
+NAPA_CODE = re.compile(r"^\s*([A-Z]{2,7}-[0-9]{1,4}[A-Z]{0,3}):\s")
+
+
+def napa_list(lines: list[str], head, page_head) -> tuple[bool, str | None, list[str]]:
+    """(printed, lead, items) of the list under this heading, to the next heading (NAPA_END), page headers left out."""
+    start = next((i for i, x in enumerate(lines) if head.match(x)), None)
+    if start is None:
+        return False, None, []
+    lead, items = [], []
+    for line in lines[start + 1:]:
+        if NAPA_END.match(line):
+            break
+        if not line.strip() or (page_head and page_head(line)):
+            continue
+        m = NAPA_ITEM.match(line)
+        if m:
+            items.append(line[m.end():].strip())
+        elif items:
+            items[-1] = _pdf_join(items[-1], line.strip())
+        else:
+            lead.append(line.strip())
+    return True, (_ws(" ".join(lead)) or None), [x for x in (_ws(y) for y in items) if x]
+
+
+def napa_pdf_parse(pages: list[str]) -> dict:
+    """A Napa Valley outline's SLOs and objectives from every page of its PDF, in the row fields pdf_parse files."""
+    lines = "\n".join(pages or []).split("\n")
+    code = next((NAPA_CODE.match(x).group(1) for x in lines if NAPA_CODE.match(x)), None)
+    page_head = None
+    if code:
+        own = re.compile(r"^\s*(?:\d{1,3}\s+)?" + re.escape(code) + r":\s")
+        page_head = own.match
+    obj_printed, obj_lead, objectives = napa_list(lines, NAPA_OBJ_HEAD, page_head)
+    slo_printed, lead, outcomes = napa_list(lines, NAPA_SLO_HEAD, page_head)
+    out = {"shape": "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none"),
+           "heading": "Student Learning Outcomes" if slo_printed else None, "lead": lead if outcomes else None,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": "Course Objectives" if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None,
+           "code_printed": index_mod.norm_code(code.replace("-", " ")) if code else None}
+    unparsed = objectives_unparsed_why(obj_printed, obj_lead or "", objectives)
+    if unparsed:
+        out["objectives_why"] = unparsed
+    if not outcomes:
+        out[_no_slo_key(objectives)] = ("the Student Learning Outcomes heading printed no numbered outcome" if slo_printed
+                                        else "the outline printed no Student Learning Outcomes heading")
+    return out
+
+
 OUTLINE_READERS = {
     CUY_HOST: {"college": "Cuyamaca College", "parse": "cuyamaca_pdf_parse", "pdf": True,
                "flag": "source_cuyamaca_outline_pdf", "confidence": 85},
     SIERRA_HOST: {"college": "Sierra College", "parse": "sierra_outline_parse", "pdf": False,
                   "flag": "source_sierra_outline_page", "confidence": 70},
     **{h: {"college": "College of San Mateo", "parse": "san_mateo_pdf_parse", "pdf": True,
-           "flag": "source_san_mateo_outline_pdf", "confidence": 60} for h in sorted(SM_HOSTS)},
+           "flag": "source_san_mateo_outline_pdf", "confidence": 60} for h in sorted(SM_HOSTS)},    NAPA_HOST: {"college": "Napa Valley College", "parse": "napa_pdf_parse", "pdf": True,
+                "flag": "source_napa_valley_outline_pdf", "confidence": 85},
 }
 
 
