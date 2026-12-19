@@ -1,2 +1,2 @@
-host=elumen_mccd
-run=2026-12-19T06:05Z S841 Merced College full eLumen guest read 50444419293 (934 listed, 933 read, 927 with SLOs, 896 with objectives; dry run on this branch: 1,823 rows, 11,078 items, 6 courses skipped with reasons, 0 held back; 240 courses flag no_code_match at confidence 30, checked by eye: real 2024U AGAT courses with control numbers; insert-only, 1,823 max; live at 06:04Z: no rows for the college, 137,960 in the table)
+host=napa_valley
+run=2026-12-19T07:40Z S841 Napa Valley College full read 50456744835 (483 committee outline PDFs, napa_pdf_parse after trial 50455553413; 480 with SLOs, 3 print none; dry run on this branch: 960 rows, 5,152 items, 3 courses skipped with reasons, 0 held back; insert-only, 960 max; live at 07:38Z: 2 rows for the college, both an LACCD eLumen JOURNAL 219-3 row flagged tenant_college_differs, left as they are; 139,783 in the table)
