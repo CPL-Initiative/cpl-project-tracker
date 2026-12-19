@@ -54,7 +54,7 @@ out, rep = m.place(committed, fresh)
 I = {i["d"]: i for i in out["islands"]}
 P = {p["i"]: p for i in out["islands"] for p in i["p"]}
 
-check(I["Music"]["x"] == 0.0 and I["Art"]["x"] == 500.0, "islands keep their committed centres")
+check(I["Music"]["x"] == 0.0 and I["Art"]["x"] == 500.0, "islands keep their committed centers")
 check((P["MUSI M1001"]["x"], P["MUSI M1001"]["y"]) == (0.0, 0.0) and P["ARTS M1001"]["x"] == 500.0,
       "a point the fresh build files the same way stays exactly where it was")
 check("MUSI M1268" not in P and rep["removed"] == ["MUSI M1268"], "an identity the fresh build lacks is taken off")
@@ -69,6 +69,11 @@ for i in out["islands"]:
 c = out["counts"]
 check(c["identities"] == 4 and c["stand_alone"] == 1 and c["orbiting"] == 1 and c["points"] == 5,
       "the corpus counts agree with the points, got %r" % c)
+f2 = layout([dict(i, p=list(i["p"])) for i in fresh["islands"]])
+f2["counts"] = {"member_rows": 7, "described_courses": 5}
+c2, _ = m.place(layout([dict(i, p=list(i["p"])) for i in committed["islands"]]), f2)
+check(c2["counts"].get("member_rows") == 7 and c2["counts"].get("described_courses") == 5,
+      "the counts no point carries follow the fresh build (COBIx on #5103)")
 check(I["Music"]["n"] == 2 and I["Music"]["sa"] == 1 and I["Music"]["al"] == 1, "the island counts agree with its points")
 
 if fails:
