@@ -1,0 +1,67 @@
+{
+  "_about": "Library publish receipt (scripts/library_publish.py): the record's before-values and the update --finish makes, guarded on updated_at; cpl_library_history also files the prior row. Roll back by writing the before-values and reverting the page's commit.",
+  "at": "2026-12-19",
+  "slug": "module-4-1-supporting-cpl-for-veterans-mxmfm9nw",
+  "record_id": "5fc5b404-dc79-4d09-8529-36f56cbc98a8",
+  "draft_id": "f81e2578-4011-43c8-a923-6891450ba6cd",
+  "page": "library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/index.html",
+  "before": {
+    "file_type": null,
+    "home": "not_filed",
+    "made_on": null,
+    "refresh_note": "for the toc, just include the primary headers in non-bold font and save space by making two columns to list them in and remove the numbers Add a quiz.",
+    "regen": {
+      "quiz": true,
+      "earlier": [
+        {
+          "note": null,
+          "draft_id": "e94acfcd-bfe3-4b7b-9fc3-19856bad550e",
+          "ready_at": "2026-12-13T22:49:29.101Z",
+          "documents": [
+            "Module 4.1 - Supporting CPL for Veterans"
+          ],
+          "draft_url": null,
+          "requested_by": "Sam"
+        }
+      ],
+      "publish": "show",
+      "draft_id": "f81e2578-4011-43c8-a923-6891450ba6cd",
+      "ready_at": "2026-12-14T20:10:29.888Z",
+      "draft_url": null,
+      "new_piece": true,
+      "as_written": false,
+      "drafted_by": "Sam",
+      "approved_at": "2026-12-14T20:12:44.177Z",
+      "approved_by": "Sam",
+      "drafted_with": "library-revise-draft",
+      "requested_at": "2026-12-14T20:06:20.728Z",
+      "requested_by": "Sam",
+      "based_on_draft": "e94acfcd-bfe3-4b7b-9fc3-19856bad550e"
+    },
+    "status": "requested",
+    "updated_at": "2026-12-14T20:12:44.513683+00:00",
+    "updated_by": null,
+    "url": null,
+    "version": null,
+    "versions": []
+  },
+  "update": {
+    "versions": [
+      {
+        "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/",
+        "date": "2026-12-19",
+        "label": "Version 1",
+        "status": "Current: This page turns Module 4.1, Supporting CPL for Veterans, into a view for the CPL Initiative training modules. It follows all fourteen parts of the module, from military learning, transcripts and ACE credit recommendations to counseling, data, the Veteran Sprint and the JST request steps, and COBI adds the contents list and the quiz. The module names the JST Portal, a captioned YouTube video on reading the JST, the CPL Initiative's Get Involved-Workgroups page and the other training modules, but it gives no web address for any of them, and none appears in the reference data, so the page names them without links. The only links are the MAP platform and map@rccd.edu. Drafted from the card by Sam (draft f81e2578-4011-43c8-a923-6891450ba6cd); published the first public copy on Sam's approval."
+      }
+    ],
+    "refresh_note": null,
+    "regen": null,
+    "updated_by": "library-publish@bot",
+    "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/",
+    "version": "1",
+    "home": "web",
+    "file_type": "html",
+    "status": "draft",
+    "made_on": "2026-12-19"
+  }
+}
