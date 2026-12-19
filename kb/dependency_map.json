@@ -4,9 +4,9 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 17,
-  "file_datasets": 1781,
+  "file_datasets": 1785,
   "external_services": 216,
-  "consumers": 865,
+  "consumers": 867,
   "workflows": 88,
   "data_js_files": 73,
   "tabs": 42
@@ -7104,7 +7104,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1063
+     "line": 1083
     },
     {
      "id": "script:kb/_prefix_alias_census.py",
@@ -7182,7 +7182,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1066
+     "line": 1086
     }
    ],
    "served": false,
@@ -11054,7 +11054,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 504
+     "line": 518
     },
     {
      "id": "script:scripts/ui_pass.py",
@@ -14792,7 +14792,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1073
+     "line": 1093
     }
    ],
    "producers": [
@@ -17142,7 +17142,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1076
+     "line": 1096
     },
     {
      "id": "script:kb/_stray_code_remint.py",
@@ -19759,6 +19759,13 @@
      "line": 628
     },
     {
+     "id": "script:kb/_misfile_remint_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 54
+    },
+    {
      "id": "script:kb/_mq_title5_rename.py",
      "kind": "script",
      "direction": "read",
@@ -20950,6 +20957,17 @@
    "main_committers": [
     "workflow:daily-dashboard.yml"
    ]
+  },
+  "file:kb/exhibits_reanalysis": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:typesafe-smoke.yml",
+     "how": "commit"
+    }
+   ],
+   "served": false,
+   "main_committers": []
   },
   "file:kb/exhibits_reanalysis/latest.json": {
    "consumers": [
@@ -22341,7 +22359,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 1142
+     "line": 1163
     }
    ],
    "served": false,
@@ -27033,6 +27051,59 @@
      "direction": "write",
      "how": "literal",
      "line": 61
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s842_misfile_plan.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_remint_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 56
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s842_misfile_report.md": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_remint_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 57
+    },
+    {
+     "id": "script:kb/_misfile_remint_dryrun.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 57
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s842_misfile_sweep.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_remint_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 53
+    },
+    {
+     "id": "script:kb/_pile_mint_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 1068
     }
    ],
    "served": false,
@@ -33942,6 +34013,13 @@
      "direction": "read",
      "how": "markup",
      "line": 241
+    },
+    {
+     "id": "page:library/module-4-1-supporting-cpl-for-veterans-mxmfm9nw/index.html",
+     "kind": "page",
+     "direction": "read",
+     "how": "markup",
+     "line": 311
     },
     {
      "id": "page:library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html",
@@ -43597,7 +43675,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1064
+     "line": 1084
     },
     {
      "id": "script:kb/_program_requirements_units_rules.py",
@@ -57104,7 +57182,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 591
+     "line": 605
     }
    ],
    "main_committers": []
@@ -82596,7 +82674,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 810,
+     "line": 811,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -101255,8 +101333,10 @@
     "kb/_jev_harvest.py",
     "kb/_jev_agri_families.py"
    ],
-   "adds": [],
-   "push": null,
+   "adds": [
+    "kb/exhibits_reanalysis/"
+   ],
+   "push": "checked-out branch",
    "deploys": [],
    "chain": [],
    "urls": []
