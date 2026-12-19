@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-792 document(s).
+793 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 846 | [Sky 845 → Sky 846 handoff (EMERGENCY checkpoint, 2026-12-19)](../session_846_handoff.md) |  |
 | 845 | [Session 845 handoff (from Sky 844), EMERGENCY checkpoint (rewritten at the second emergency line)](../session_845_handoff.md) |  |
 | 842 | [Session 842 handoff (from SkyCormorant, S841) — EMERGENCY checkpoint](../session_842_handoff.md) |  |
 | 841 | [Session 841 handoff (SkyAlbatross, S840 → SkyCormorant)](../session_841_handoff.md) |  |
