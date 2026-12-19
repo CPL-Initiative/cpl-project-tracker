@@ -91,6 +91,12 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
   check("(3) a refused middle batch is counted and the last batch still goes",
     m.calls.length === 3 && !r.ok && r.saved === 250 && r.refused === 200);
 
+  m = mount({ signedIn: true });
+  r = await m.S.put([{ field: "subject_decision", value: "x" }, { course_id: "SUBJ:1", value: "x" }]);
+  check("(3) a row missing its course_id or field is never sent", !r.ok && r.reason === "empty" && m.calls.length === 0);
+  r = await m.S.take([{ course_id: "SUBJ:1" }]);
+  check("(4) a take-back key missing its field is never sent", !r.ok && r.reason === "empty" && m.calls.length === 0);
+
   // (4) take back
   m = mount({ signedIn: true, answer: function (c) { return { status: 200, rows: [{ course_id: "SUBJ:1", field: "subject_decision" }] }; } });
   r = await m.S.take([{ course_id: "SUBJ:1", field: "subject_decision" }, { course_id: "SUBJ:2", field: "subject_decision" }]);
@@ -122,6 +128,10 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
   check("(6) ⭐ via ai-assist never raises a machine row", w6.row.by === "reviewer@example.edu" && S.rank("ai-prefill-s901@bot") === "machine");
   w6 = S.settled([{ by: "a@example.edu", at: "2026-12-01" }, { by: "b@example.edu", at: "2026-12-05" }]);
   check("(6) between two people the newer save stands", w6.row.by === "b@example.edu");
+  w6 = S.settled([{ reviewer_email: "a@example.edu", reviewed_at: "2026-12-01T10:00:00Z" }, { reviewer_email: "b@example.edu", reviewed_at: "2026-12-05T10:00:00Z" }]);
+  check("(6) ⭐ kb_curation rows: the newer reviewed_at stands (COBIx on #5144)", w6.row.reviewer_email === "b@example.edu");
+  w6 = S.settled([{ reviewer_email: "b@example.edu", reviewed_at: "2026-12-05T10:00:00Z" }, { reviewer_email: "a@example.edu", reviewed_at: "2026-12-01T10:00:00Z" }]);
+  check("(6) kb_curation rows: the order they arrive in does not decide", w6.row.reviewer_email === "b@example.edu");
   check("(6) no rows reads null", S.settled([]) === null);
   check("(6) updated_by and reviewer_email are read as who saved",
     S.settled([{ updated_by: "x@example.edu", updated_at: "1" }]).person && S.settled([{ reviewer_email: "y@bot", created_at: "1" }]).person === false);

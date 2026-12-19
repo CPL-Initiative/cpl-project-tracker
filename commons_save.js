@@ -89,11 +89,17 @@
   function cleanRows(rows) {
     return (Array.isArray(rows) ? rows : [rows]).filter(function (r) { return r && typeof r === "object"; });
   }
+  /* A kb_curation row needs both halves of its key, or it would save under "undefined". */
+  function keyed(rows) {
+    return cleanRows(rows).filter(function (r) {
+      return r.course_id != null && String(r.course_id) !== "" && r.field != null && String(r.field) !== "";
+    });
+  }
 
   /* put(rows): kb_curation saves, each { course_id, field, value }. The value is sent as given (a string; an object
      is JSON-encoded the way commons_subjects.js writes it). reviewer_email is always the signed-in email. */
   function put(rows) {
-    rows = cleanRows(rows);
+    rows = keyed(rows);
     if (!rows.length) return Promise.resolve(refusal("empty"));
     return reviewer().then(function (s) {
       if (!s) return notSignedIn();
@@ -113,7 +119,7 @@
   /* take(keys): take back the signed-in reviewer's own saves, each { course_id, field }. Grouped by field so one
      DELETE carries up to 200 keys. A key with no row of the reviewer's comes back uncounted, never as an error. */
   function take(keys) {
-    keys = cleanRows(keys);
+    keys = keyed(keys);
     if (!keys.length) return Promise.resolve(refusal("empty"));
     return reviewer().then(function (s) {
       if (!s) return notSignedIn();
@@ -202,7 +208,11 @@
      reviewer_email / updated_by) and when (at, or created_at / updated_at). A person's row wins whatever its age;
      between two of one rank, the newer wins. Answers null for no rows. */
   function whoOf(r) { return r.by != null ? r.by : (r.reviewer_email != null ? r.reviewer_email : (r.reviewer_label != null ? r.reviewer_label : r.updated_by)); }
-  function whenOf(r) { return String(r.at != null ? r.at : (r.updated_at != null ? r.updated_at : (r.created_at != null ? r.created_at : ""))); }
+  /* kb_curation stamps reviewed_at; cr_reference_decisions stamps updated_at (COBIx on #5144). */
+  function whenOf(r) {
+    var t = r.at != null ? r.at : (r.reviewed_at != null ? r.reviewed_at : (r.updated_at != null ? r.updated_at : r.created_at));
+    return String(t == null ? "" : t);
+  }
   function settled(rows) {
     var best = null, bestPerson = false, bestAt = "";
     cleanRows(rows || []).forEach(function (r) {
