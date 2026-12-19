@@ -1334,6 +1334,19 @@ def rule_unreferenced_offload(entry, root):
             except Exception:
                 pass
 
+    # The Roadmap table moved out of CLAUDE.md (S844): CLAUDE.md points at
+    # docs/reference/roadmap.md, and the lane files it lists keep the hop they
+    # had when their rows lived here.
+    rp = os.path.join(root, "docs", "reference", "roadmap.md")
+    if "docs/reference/roadmap.md" in text and os.path.isfile(rp):
+        for m in set(re.findall(r"\]\((lanes/[\w.-]+\.md)", read(rp))):
+            fp = os.path.join(root, "docs", "reference", m)
+            if os.path.isfile(fp):
+                try:
+                    hop += read(fp)
+                except Exception:
+                    pass
+
     def referenced(name):
         stem = name.rstrip("/")
         return (f"reference/{stem}" in hop
