@@ -160,6 +160,8 @@ if RECEIPT:
         rename_rewind.put_back_retired(ROOT, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS)  # the Dec 10 retires (#4519)
         # The Dec 15 pair re-point came after this apply: undo it over the copies first, newest first (S820).
         rename_rewind.undo_pairs_since(ROOT, UNDO.CREDENTIALS, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS)
+        # The Dec 19 misfiled-subject re-mint re-keyed rows after this apply: move them back to their old ids (S844).
+        rename_rewind.rewind_mid_rekeys(ROOT, UNDO.ARTICULATIONS)
         rc = os.path.join(tmp_u, "receipt")
         shutil.copytree(RECEIPT, rc)
         buf = io.StringIO()
