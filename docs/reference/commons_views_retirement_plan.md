@@ -2,6 +2,7 @@
 title: "Commons views retirement: the plan"
 created: 2026-12-19
 updated: 2026-12-19
+status: locked
 tags: [reference, commons, retirement, plan, memory]
 ---
 
@@ -34,8 +35,8 @@ Ranked by what breaks first.
    load `unified_courses_details.js`. It also fetches `unified_courses_index.js` as text (:464), skipping the
    dataset-era pin (`tabs.js:340`, `scripts/stamp_asset_versions.py:55`). Fix both before any courses retirement.
 6. **The "shared engines" serve the legacy views, and `#commons/lists` uses none of them.** It reads only
-   `CPL_SESSION`, `CPL_TEAM_PHRASE` and `CPL_UC_DETAILS`. `commons_page.js` is loaded only by five legacy modules;
-   after the waves it is dead unless `#commons/lists` adopts it. Decide that in P0, not at the end.
+   `CPL_SESSION`, `CPL_TEAM_PHRASE` and `CPL_UC_DETAILS`. `commons_page.js` is loaded by five modules, one of them
+   `program_requirements.js:2963`, which stays as a lean tool, so `commons_page.js` stays alive through every wave.
 7. **Commons Subjects is tied to the front page in both directions.** `commons_front.js:2681-2789` embeds
    `CPL_COMMONS_SUBJECTS.embed*` and reads `.liveFigures` (:3699, 4141); `commons_subjects.js` reads
    `CPL_COMMONS_RULINGS`, defined in `commons_front.js:3706`. CSR's `/local` loads it too (`csr_local_subjects.js:244`).
@@ -75,7 +76,7 @@ third courses editor would be waste. Recommendation in section 4.
 | Surface | Field | 30 days | 90 days |
 |---|---|---|---|
 | Commons Subjects | `_SUBJ_DISC` `subject_discipline_confirm` | 1,311 | 1,320 |
-| CCRR | `cr_reference_decisions` (1,903 confirmed, 1 split; none by team phrase) | 1,904 | 1,904 |
+| CCRR | `cr_reference_decisions`: of 1,932 rows, about 1,810 are Sam's rulings applied by a bot (`<cohort>@bot · Sam Lee bulk confirm` or `ruling`), about 92 are saves in the page, 28 pure bot | 1,904 rows written | 1,904 |
 | Exhibits | `_UNCLASSIFIED` `unified_title_assignment` | 151 | 1,029 |
 | Exhibits | `_UNCLASSIFIED` `issuing_agency_assignment` | 47 | 937 |
 | Commons Subjects | `SUBJ:` `subject_decision` / `CRS:` `course_subject_decision` | 60 / 5 | 60 / 5 |
@@ -86,8 +87,10 @@ third courses editor would be waste. Recommendation in section 4.
 | Earlier first view | `_DOCKET` `docket_ruling` | 0 ever | 0 |
 
 What this says: two surfaces carry nearly all current curation (subject discipline confirms and CR confirms), both
-are confirm-in-bulk work, and both are the lightning-round shape. CSR and CER are nearly idle. Carry by use: each
-retirement PR re-runs this read for its own fields and carries only what was used in 90 days, naming the rest.
+are confirm-in-bulk work, and both are the lightning-round shape. CSR and CER are nearly idle. **Low use never drops a feature on its own (Sam,
+2026-12-19):** each retirement PR re-runs this read for its own fields and lists, with counts, every feature with few
+or no saves in the page (Hold, Split, a CR row's direct edits), and Sam decides which carry. Most CR rows are his
+rulings applied in bulk, so a low count of page saves says little about whether the feature matters.
 
 ## 3. The two shared prerequisites
 
@@ -111,14 +114,20 @@ Design:
   writes `_SUBJ_DISC::<code>` `subject_discipline_confirm` and `SUBJ:` `subject_decision` (the shapes
   `commons_subjects.js` writes today); CRs writes `cr_reference_decisions`
   `{group_key, decision, canonical, members, excluded, note, updated_by, updated_at}` (`cr_reference.js:239-265`);
-  Exhibits writes `_UNCLASSIFIED::<raw>` assignments; Courses writes the `ccCard` fields. Reusing the exact key and
+  Exhibits writes `_UNCLASSIFIED::<raw>` assignments; CSR's fields write `_CANON_SUBJ4::<discipline>` with
+  `canonical_subj4`, `canonical_subj4_notes`, `validated_at` and `validated_by` (`canonical_subj4.js:23-30, 147-163`);
+  Courses writes the `ccCard` fields. Reusing the exact key and
   field shapes means the daily builds (`kb/_sync_subject_decisions.py`, `kb/_build_cr_reference.py`,
   `kb/_fold_unclassified.py`) fold the new saves with no change.
 - **The CRs adapter, from COBIx's answer:** the client stays signed-in only, as for every tab. Its Hold is a `kb_curation` row (`_CR_LIST::<key>` `list_hold`), never a column on `cr_reference_decisions`; its take-back is an UPDATE back to the open state, not a DELETE, until the table has a delete policy; its `read()` falls back to the baked status when the live read returns `[]` signed out, so no CR renders as uncurated. A separate migration PR commits the table's DDL and tightens RLS to `kb_curation`'s (`authenticated`, `is_allowed_reviewer()`, `lower(updated_by) = lower(auth.jwt() ->> 'email')`), plus a `crd_delete` policy.
 - **Hold persists** as a `list_hold` field under each tab's key (precedent: `_CR_LIST::` `list_flag`), value
   `{note, at}`. A hold is a person's save, so it survives rebuilds; Take back clears it.
 - **Read-back applies person-settled wins** through one function, `CPL_COMMONS_SAVE.settled(rows)`, moved from
-  `exhibits.js` `liveStamp` (:3438-3444): a non-`@bot` row outranks any bot row whatever its age. Today
+  `exhibits.js` `liveStamp` (:3438-3444): a person's row outranks any machine row whatever its age. **Person** means
+  a signed-in reviewer's email, or a bot cohort row that carries a person's ruling (`<cohort>@bot · Sam Lee ruling ...`,
+  `... bulk confirm ...`), which stays person-settled. **Machine** is any other `@bot` row, including any future
+  AI pre-fill a bot writes. A save made through AI Assist is the signed-in person's and records `via: "ai-assist"`; a
+  `via` value never raises a machine row's rank. A test pins all four cases. Today
   `#commons/lists` only string-matches `statusRaw`; after P0 its Curated state comes from live rows.
 - **A synthetic title is never confirmed silently.** `syntheticTitle` is a cosmetic cleanup (number prefix, spaces,
   ellipsis, case, 82-character cut). Confirm saves "kept as is"; the cleaned title appears as a prefilled Edit, saved
@@ -143,9 +152,10 @@ similarity function.
 Design, in two steps so the first ships without a model:
 
 - **Step 1: group in the page, from rules.** Clicking AI Assist on an item seeds a group: the uncurated, unheld
-  items on the same tab that share its normalized topic key **and** a same-tab signal (COBIx, #5140: ship topic keys
-  first; a later token overlap of Jaccard >= 0.6 may join only as `(topic key OR Jaccard >= 0.6) AND same-tab signal`,
-  never alone, since two- and three-word titles collide at 0.6). The same-tab signal is the same code family for Subjects and Courses, the same issuer for
+  items on the same tab whose normalized titles overlap at a token Jaccard of at least 0.6 with the seed **and** share a
+  same-tab signal (Sam, 2026-12-19: topic keys alone collapse the CRs by only 6.9%, so v1 uses Jaccard; COBIx's guard
+  holds, never Jaccard alone, since two- and three-word titles collide at 0.6). The threshold is tuned on the real
+  tabs after P0.4 ships, from what people accept and skip. The same-tab signal is the same code family for Subjects and Courses, the same issuer for
   Exhibits and Credentials, the same CR topic family for CRs. Seed-centered and non-chaining, like
   `topic_families`, so a group cannot drift. Capped at 25, sorted by similarity, and each member shows its 0-100 score
   on `CPL_COMMONS.confBar`. **TOP is never a grouping signal** (Rule 7). The normalizer's abbreviation table moves
@@ -154,9 +164,10 @@ Design, in two steps so the first ships without a model:
   keyboard keys. "Accept the rest" shows the remaining values first and saves them in one batch. Every save goes
   through `CPL_COMMONS_SAVE` as the signed-in person, never a bot cohort; the value records `via: "ai-assist"` and the
   guess's confidence so a later audit can tell assisted saves apart.
-- **Where suggestions come from.** For a tab with a nightly guess file (Subjects today), the round shows the guess
-  and its why. For the others, step 1 offers Copy prompt: the group's items in the LIGHTNING format, so the external
-  bot works the whole group at once, which is the batching promptBox lacks today. A nightly guess producer per tab
+- **Where suggestions come from.** Every tab offers Copy prompt in v1, Subjects included: the group's items in the
+  LIGHTNING format, so the external
+  bot works the whole group at once, which is the batching promptBox lacks today. Where a tab has a nightly
+  guess file (Subjects today), the round also shows the guess and its why. A nightly guess producer per tab
   (`kb/status/lightning_<tab>.json`, same shape as `subject_title_guesses.json`) is the next PR per tab.
 - **Step 2, separate and high-risk: a live call.** An Edge Function behind `is_allowed_reviewer()` that returns
   suggestions for one group. It is a new surface for cost, privacy and governance, so it goes to COBIx as its own
@@ -166,14 +177,14 @@ Design, in two steps so the first ships without a model:
 
 | View | Recommendation | Why |
 |---|---|---|
-| CCR (`unified_courses.js`) | **Finish the existing retirement** (`courses_retirement_handoff.md` steps 3-4); `#commons/lists/courses` links rows to the Courses card | The card and its edits already live in `coci_lookup.js`; a third editor duplicates it |
+| CCR (`unified_courses.js`) | **Finish the existing retirement** into `coci_lookup.js`'s Courses card first (PR 10); by PR 15 the card's Rename, Set the discipline and Confirm move into `#commons/lists/courses` | The card and its edits already live in `coci_lookup.js`; a third editor duplicates it |
 | CCR merge editor and 7,300 daily suggestions | **Retire** (the handoff's option 1); stop writing `unified_courses_suggestions.js` in a separate PR | None acted on since Sep 27; 4 `merge_into` saves in 30 days came from the card |
 | CER (`credential_reference.js`) | **Fold** the overrides into the Exhibits and Credentials tabs' Edit; **keep** Procedures (`/procs`) as a lean tool or a sidebar tab, owned by the cer-procedures lane | About 1 save in 30 days; Procedures is rules Sam writes in plain words, a different job from curating rows |
 | Exhibits tab | **Fold** the title and issuer assignments (151 + 47 in 30 days) into `#commons/lists/exhibits`; **keep** Requests (`credential_submissions`, `credential_submission_decide`) and CPL-AI as lean tools | Assignments are list work; submissions are a review queue with its own RPC |
 | Commons Subjects | **Fold last in Wave 3**: its rapid round becomes AI Assist on Subjects, its discipline confirms (1,311 in 30 days) the Subjects adapter | Most-used surface; the front page embeds it, so it moves only after the front page stops embedding it |
-| Courses and Programs | **Keep the Courses card as the course editor for now**; fold the list part only once `#commons/lists/courses` carries the card; Gather moves to Collect | The CCR retirement just made it the home for course edits |
+| Courses and Programs | **End state by PR 15:** `#coci-lookup` stays only as the local-course lookup, each row linking to its common-course row in `#commons/lists/courses`, which holds the edits; Gather moves to Collect | One course editor, in the Commons home; the local lookup keeps its own job |
 | Program Requirements | **Keep as a lean tool**; `#commons/lists/programs` rows open its reading room | Reading room, verdict RPC, CPL Pathways hand-off, an active harvest lane |
-| Collect / College Data Collection | **Keep** | The front page and the Priority List build run its model |
+| Collect / College Data Collection | **Keep `commons_data.js` as the shared model and `#commons/bar/*` for now**; revisit folding the view after the front-page decision | The front page and the Priority List build run its model; the view is retirable later, the model is not |
 | Exhibit Adoption | **Keep**, and consider moving it under CPL Pathways later | An adoption analytic, not curation; it feeds Pathways and the briefing |
 | Earlier first view | **Retire** the views and the `_DOCKET` writer; **keep** `#commons/details/decisions` until its PR | No person save ever; the builder's `#commons/case/` link goes first |
 | CSR (`canonical_subj4.js`) | **Fold** into `#commons/lists/subjects` | 0 saves in 30 days, 11 in 90 |
@@ -186,8 +197,8 @@ last decision, after Wave 3.
 ## 5. PR by PR
 
 Every retirement PR does, in one PR: the redirect (old hash to new, through the router so an old link or bookmark
-lands right), the status builder's emitted addresses with a history-key alias, the nav, quickstart and admin-surface
-rows, the HTML tags in both files (Rule 4), pages.yml's asserted paths, `a11y.config.js` and clickthrough entries
+lands right), the status builder's emitted addresses with a history-key alias, the nav and admin-surface rows,
+`quickstart.js`'s tab lists and its AI router's few-shot prompts (they name the old tab ids), the HTML tags in both files (Rule 4), pages.yml's asserted paths, `a11y.config.js` and clickthrough entries
 moved to the new view, then the module and its own tests deleted. Tests that load the module to guard a kept page are
 rewritten against the kept page, never deleted. A use read (section 2) is on the PR. One view per PR; low-risk unless
 it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and COBIx-reviewed.
@@ -200,7 +211,9 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
    out, phrase only), batches and take-back; governance map entry; `kb_curation_no_anon_email` coverage.
 3. Wire Subjects and CRs adapters (the two used surfaces) with Confirm, Edit, Hold and person-settled read-back;
    `a11y.config.js` and clickthrough entries for `#commons/lists`. Screenshot the sidebar at 1440 and 390 wide.
-4. AI Assist step 1: the shared abbreviation JSON, the grouping, the sidebar lightning round, Copy prompt for a group.
+   Start the outline of the two lean specs (section 7).
+4. AI Assist step 1: the shared abbreviation JSON, seed-centered grouping (Jaccard 0.6 with a same-tab signal),
+   the sidebar lightning round, Copy prompt for a group on every tab.
 
 **Wave 1.**
 
@@ -220,8 +233,11 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 
 **Wave 3.**
 
-10. CCR: the courses handoff's step 3 (the ways in), then step 4 (delete the tab, about 67 `uc_*` tests); separate
-    PR to stop writing the tab-only data files. Retire the merge editor.
+10. CCR: the courses handoff's step 3 (the ways in), then step 4 (delete the tab, about 67 `uc_*` tests). Retire the
+    merge editor. **Correction to the handoff's step 4:** it calls `unified_courses_index.js` and
+    `unified_courses_details.js` tab-only; `#commons/lists/courses` reads both, so both keep being written. A
+    separate PR stops writing only `unified_courses_standalone.js` and `unified_courses_suggestions.js`, after a check
+    that nothing else reads them. This PR marks `docs/courses_retirement_handoff.md` superseded.
 11. Exhibits assignments to `#commons/lists/exhibits` (the `tests/_cer_views.js`-free part); Requests and CPL-AI
     stay as lean views reached from the sidebar.
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
@@ -230,27 +246,38 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 13. Front page stops embedding Commons Subjects (`commons_front.js:2681-2789`) and owns `CPL_COMMONS_RULINGS` on
     its own; about 25 front-page tests move off `commons_subjects.js`.
 14. Commons Subjects retires into `#commons/lists/subjects`; the rapid round is AI Assist with the nightly guesses.
-15. Courses and Programs: fold the list once the card lives in `#commons/lists/courses`; Gather to Collect.
+15. Courses: the `ccCard` edits (Rename, Set the discipline, Confirm) move into the Courses adapter in
+    `#commons/lists/courses`; `#coci-lookup` keeps only the local-course lookup, each row linking to its common-course
+    row; Gather moves to Collect. After this PR there is one course editor.
 
-**Last.** Decide the front page; Program Requirements, Collect and Exhibit Adoption stay as lean tools reached from
-`#commons/lists` rows. Remove the stale `cobi_nav` rows with a guarded delete and a receipt, or leave them and say so.
+**Last.** Decide the front page, then revisit folding the Collect view (`#commons/bar/*`; the `commons_data.js`
+model stays). Program Requirements and Exhibit Adoption stay as lean tools reached from `#commons/lists` rows. Remove the stale `cobi_nav` rows with a guarded delete and a receipt, or leave them and say so.
 
 ## 6. COBIx's answers (#5140, 2026-12-19, No blockers on 0a2482c8)
 
 1. **`cr_reference_decisions` RLS differs from `kb_curation`'s:** it accepts a team-phrase save, has no DELETE policy
-   and hides rows from a signed-out read. Folded into section 3a (the CRs adapter) and P0.2 below; the RLS tightening
+   and hides rows from a signed-out read. Folded into section 3a (the CRs adapter) and P0.2 above; the RLS tightening
    is its own migration PR.
 2. **`docket-process` has one caller, `commons.js:828`,** plus `.github/workflows/docket-process.yml` (nightly 05:33
    UTC and dispatch). After Wave 1 retires the `_DOCKET` writer, remove the function and its workflow in a cleanup PR,
    keeping `_shared/group_queue.mjs` and `_shared/service_caller.mjs` (`library-publish-now` uses them).
 3. **Agreed:** CCR finishes into the Courses card; Program Requirements, Collect and Exhibit Adoption stay lean tools.
-4. **Grouping:** topic keys plus a same-tab signal first; Jaccard only as above. Folded into section 3b.
+4. **Grouping:** never Jaccard alone; always with a same-tab signal. Sam then set v1 to Jaccard 0.6 plus that signal
+   (topic keys alone collapse the CRs by 6.9%). Folded into section 3b.
 
 Added PRs: **P0.2a** commits `cr_reference_decisions`'s DDL and tightens its RLS (high-risk, a migration), before
 P0.3 wires the CRs adapter; **W1b** removes `docket-process` and its workflow after PR 6.
 
 ## 7. The two specs
 
-The two leaner specs (public views, team views) follow the folds: each wave's PR trims the retired view's lines
-from `engineering_ui_practices` and `reference-ui-design-system`, and the team spec gains the list-and-sidebar
-pattern once P0.3 ships. Nothing is drafted until a pattern has shipped once.
+Start the outline of the two lean specs, one for public views and one for team views, in P0.3, when the
+list-and-sidebar pattern ships: the team spec opens with that pattern, and the public spec takes the lines that only
+public pages use. After that, each wave's PR trims the retired view's lines from `engineering_ui_practices` and
+`reference-ui-design-system` and moves what survives into the matching spec.
+
+## 8. Sam's changes before the lock (2026-12-19)
+
+Folded in above: the handoff's step 4 correction and its superseded mark (PR 10); the courses end state by PR 15;
+v1 grouping by Jaccard 0.6 with a same-tab signal and Copy prompt on every tab; no automatic drop for low use, and
+the person-settled guard on read-back; Collect's view revisited after the front-page decision, CSR's write shape,
+and `commons_page.js` kept alive; the specs outline at P0.3 and `quickstart.js` in every retirement PR's checklist.

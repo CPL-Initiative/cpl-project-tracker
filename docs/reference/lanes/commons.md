@@ -40,7 +40,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 ## Status
 
-**PLANNED (S844, #5140, COBIx No blockers): the legacy Commons views retire into `#commons/lists`.** The plan, its dependency audit and the PR order: [`docs/reference/commons_views_retirement_plan.md`](../commons_views_retirement_plan.md). **NEXT:** Sam locks the sequence, then P0.1.
+**LOCKED (Sam, 2026-12-19, S844, #5140; COBIx No blockers): the legacy Commons views retire into `#commons/lists`.** The plan, its dependency audit and the PR order: [`docs/reference/commons_views_retirement_plan.md`](../commons_views_retirement_plan.md). **NEXT:** P0.1, then P0.2 and P0.2a.
 
 **LIVE (#5102, merged, S840): the Canonical Lists view** at `#commons/lists` (`commons_canonical_lists.js`). Fourteen tabs, one per canonical list: Subjects, Courses, Common CRs, Exhibits, Credentials, Programs, Unique SLOs, Course SLOs, Unique PLOs, Program PLOs, Skills, PPM, Agency Issuers and Training Agencies. Each tab names its source (a committed file or a live table) and counts only the rows that source returned. **NEXT (Sam's ask, S841 handoff):** work through the lists with him, one at a time, starting with the list he picks (asked S842).
 
