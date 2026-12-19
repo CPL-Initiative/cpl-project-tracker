@@ -90,3 +90,34 @@ Let go: no PR subscription, check-in or artifact watch was made. The queue lock 
 released at the end of the firing.
 
 Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 15 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$25 + $0; 10:12-11:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3 (#5116, #5118, #5119). Waiting on COBIx: none. Hunt rows added: 0 (2 closed, 3 rechecked).
+
+**The 12:12Z firing.** No session was live at 12:13Z (the newest open PR, #4726, last moved on Dec 13; `main`'s last
+human merge was #5120 at 11:25Z) and the queue lock was free. The day's dashboard run had passed, so none was dispatched.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready to read (census of 07:44Z; floor 25; 30 more wait
+on a reader change), no freed batch, no rotation, and the UTC day's outline slots used. No capture, no paid read and
+no outline run went out; $0.
+
+What it did:
+- **#5121** (a migration, high-risk, waiting on COBIx): two partial indexes for the Programs List's first reads, with
+  the apply trigger. EXPLAIN (ANALYZE, BUFFERS) at about 12:25Z: the checked records (33 rows, one page) are a
+  sequential scan of all 20,027 rows, 5,238 buffers, timed at 5,397 ms and then 20 ms; the Active programs read on
+  `coci_college_programs` walks 9,038 buffers at offset 19,000 (1,594 ms). This corrects the 10:12Z note above:
+  paging the List by key would not help a one-page read, and the List's index pages did not fail in the 24 hours
+  read. Not applied; after the merge, a later firing records the run and one EXPLAIN of each read.
+  `cpl_memory` `f-programs-list-first-reads-need-indexes-not-paging-s841n`; receipt
+  `kb/receipts/cpl_memory_s841n_2026-12-19_1212z.json`.
+- **Hunt rows:** `hunt-courses-outlines-not-in-pairs` is closed (main's `kb/status/mapped_remint_readiness.json` on
+  the Dec 19 compare reads 0 outlines not in the pairs; ready 776, needs_text 652, held 1,190 of 2,618). The anon
+  timeouts row carries the measurement and #5121, recheck Dec 20. The `course_outcomes` answers on that row are not
+  measured: outcome not recorded.
+
+Open PRs as this firing leaves them: #5121 (above) and #4726 (S803n's draft, as it stands).
+
+Not worked this firing, each still due: everything the 10:12Z firing lists above as not worked, less the outlines
+not in pairs. Step 6's requests were not re-read this firing.
+
+Let go: no PR subscription, check-in or artifact watch was made. The queue lock (`S841n 2026-12-19T12:12Z`) is
+released at the end of the firing.
+
+Mode: single (3 programs ready, floor 25; 0 outline runs due, the day's slots used; 14 queue-owned hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$10 + $0; 12:12-12:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5121 @ 6f21bcec. Hunt rows added: 0 (1 closed, 1 rechecked).

@@ -1,0 +1,15 @@
+{
+ "what": "One cpl_memory row from the S841n night run (the 12:12Z firing of 2026-12-19), INSERT-only where no row holds the slug",
+ "table": "cpl_memory",
+ "at": "2026-12-19T12:30Z",
+ "by": "S841n (night run, 12:12Z firing)",
+ "rows": [
+  {
+   "slug": "f-programs-list-first-reads-need-indexes-not-paging-s841n",
+   "id": "da6be06f-53db-4f3e-b1a6-c0f1a9b4508d",
+   "kind": "fact"
+  }
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the slug and id above (2026-12-19, about 12:30Z)",
+ "rollback": "delete from cpl_memory where id in ('da6be06f-53db-4f3e-b1a6-c0f1a9b4508d');"
+}
