@@ -32,9 +32,13 @@ check("(1) a read fault reaches the list with the pages that failed (PR 20's hun
   rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.recheck_on && r.examples.every((x) => /HTTP \d+/.test(x))));
 check("(1) the area bots' seeds are read: Exhibits, Subjects, Common CRs, Courses and Programs rows reach the file",
   ["exhibits", "subjects", "common_crs", "courses", "programs"].every((a) => rows.some((r) => r.area === a)));
-check("(1) the stale eLumen row is gone, Calbright stands alone, and the four shells with outline rows fold in",
+// Merced's guest read is loaded (S841, #5112: 927 SLO and 896 objective rows live) and its seed row is closed
+// (S841n, 2026-12-19), so three shells are left to fold in; a closed seed must not come back as a folded row.
+check("(1) the stale eLumen row is gone, Calbright stands alone, and the three shells with outline rows fold in",
   !rows.some((r) => r.key === "hunt-courses-elumen-8" || r.id === "hunt-courses-elumen-8") && rows.some((r) => r.college === "Calbright College")
-    && ["Glendale Community College", "Merced College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
+    && ["Glendale Community College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
+check("(1) Merced's closed guest-read seed folds into no row",
+  !rows.some((r) => r.id === "hunt-courses-elumen-guest-merced" || (r.also || []).some((a) => a && a.key === "elumen_guest|Merced College")));
 check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
 // Pedro delivered the WebCMS extract on 2026-12-02 (#4096): the WebCMS ask is retired, and the SLO fetch seed rewords
 // Mt. SAC's outline_reread row rather than folding in as its own ask (COBIx on #4096).
