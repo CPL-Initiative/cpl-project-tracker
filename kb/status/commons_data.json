@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-19T08:32:32Z",
+  "written_at": "2026-12-19T09:13:16Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -169,8 +169,8 @@
     "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
     "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
     "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-    "slo": "Course SLO reads are committed for 71 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-    "objectives": "Course objectives are committed for 57 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, clovis, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_mccd, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, sbcc, sdccd, shasta, sierra, siskiyous, sjcc, victorvalley) under kb/course_outcomes/<host>/, not yet read per college here."
+    "slo": "Course SLO reads are committed for 72 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+    "objectives": "Course objectives are committed for 58 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, clovis, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_mccd, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, napa_valley, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, sbcc, sdccd, shasta, sierra, siskiyous, sjcc, victorvalley) under kb/course_outcomes/<host>/, not yet read per college here."
   },
   "statewide": {
     "colleges": 118,
@@ -13543,7 +13543,8 @@
       "programs_file": "kb/status/commons_data_programs/napa_valley.json",
       "outcomes_file": "kb/status/commons_data_programs/napa_valley.outcomes.json",
       "outline_system": [
-        "elumen"
+        "elumen",
+        "other"
       ],
       "objectives_printed": null,
       "read_at": "2026-12-03T07:12:51Z",
@@ -13593,11 +13594,11 @@
           "platform": "courseleaf"
         },
         "slo_read": {
-          "run": "46277024152",
-          "at": "2026-11-29T17:37:57Z",
-          "system": "elumen",
+          "run": "50456744835",
+          "at": "2026-12-19T07:21:27Z",
+          "system": "other",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/laccd/read_46277024152_p6of9.json"
+          "file": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json"
         },
         "plo_programs": 107,
         "ppm_member": null,
