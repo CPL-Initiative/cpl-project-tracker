@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 687,
-  "moniker": "SkyPipit",
+  "session": 839,
+  "moniker": "SkyShearwater",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_688_handoff.md",
+  "handoff": "docs/session_840_handoff.md",
   "calls": [
     {
       "title": "The college wording rule: keep the colleges' wording where an official number reaches a group whose title shares no word with it?",
@@ -25,13 +25,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-19T21:34:24Z",
+  "written_at": "2026-12-19T00:27:54Z",
   "project": "cr",
   "next_step": {
-    "title": "Match MAP's credit recommendation wording to ACE's",
-    "text": "Of the 29,995 credit recommendations in the list, 202 match ACE's wording exactly, 3,334 are in MAP only, and 26,459 differ in spelling or in substance. The exact match work is parked as issue 3523 for a later session."
+    "title": "List the decided groups whose course id does not match their subject",
+    "text": "After the rebuild, 28 decided credit recommendation groups point at a course id whose subject prefix matches neither of the group's subjects. List them with their course ids for the next content re-mint batch, and write the live decisions file from the same read."
   },
   "changes": [
+    {
+      "at": "2026-12-18T23:30:00Z",
+      "text": "Session 839 rebuilt the Common CR Reference from the live curator decisions (1,931 confirmed and 1 split) under the final rules ruled Dec 18: hours become units at the end, a C-ID sits in parentheses before the units, the same learning across departments is one recommendation with a primary and secondary subjects, and the history split became four exam rows. Read on main after daily run 50411792170: 2,241 groups, 71 with secondary subjects, 24 subject checks (pull request 5097)."
+    },
     {
       "at": "2026-11-19T21:00:00Z",
       "text": "A ruling said yes to the college wording rule: the colleges' wording stays for the 36 groups whose official number shares no word with it, and each course-number link is flagged for a check. The 36 are recorded."

@@ -212,3 +212,20 @@ pressed on the deployed site.
   fixed by renaming the gallery `.cst-gallery` / `.cst-gcard`.
 - **NEXT:** Sam tests #5045 on real photos; then F and G (the Organization selector, the Audience multi-select with
   per-audience views) as their own PR after #5045 merges (COBIx; Sam said the newer decision stands).
+
+## S839 SkyShearwater (2026-12-18): one crop per view beats one framing for every view
+
+- **What Sam found:** no single position and size worked on all the views (*"i can't seem to find a position and size
+  for the photo that works on all views"*). The hero header, the slide show, the Fact Sheet card and the MAP website
+  card differ in shape from 3:1 to 0.9, so one focal point plus zoom and nudges always cut someone's head on one view.
+- **What landed:** a crop box per view (#5092, column `cpl_stories.crops`), locked to each view's shape, with the focus
+  point kept as the default crop's start and kept in frame when a visitor's screen changes the shape (`cropWindow` in
+  `library/story_hero.js`). Zoom, nudges, the safe zone and Show the whole photo left the panel. Sam's words: *"could we
+  just use a tradition crop method for each view?"* and *"keep the focus point so when people resize their screen the
+  image tries to keep the focal point as much as possible"*.
+- **Organization and Audience (F and G, #5085, seed #5088):** an audience list a person can grow is a table
+  (`cpl_story_audiences`, insert only for the team), not a fixed list in code.
+- **Stacked PRs:** #5085 was stacked on #5045; #5045 closed at Sam's ask and its commits landed through #5085, which
+  is the order to prefer when the earlier PR's own merge is no longer wanted.
+- **NEXT:** confirm the nightly Stories sync carries `organization` and `audiences`; the Fact Sheet and MAP website
+  crops stay preview-only while those cards draw from MAP's own site.

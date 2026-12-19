@@ -684,12 +684,19 @@ a fresh read, under the playbook above. **MUSC applied (S793, 2026-12-11):** `--
 registered `kb/subject_unfold_out/2026-12-11/musc/alias_map.json` in ALIAS_MAPS, and drops the 3 bot pointers through
 `kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql`, which applies BEFORE `supabase-rekey.yml`.
 
-**The content re-mint, batch 1: a dry run only (#4893, S819, a draft at `e9802905`; no apply, no id changes).** The
-Dec 16 split rule measured 0 automatic and 306 for review, against Sam's expected 46 and 216. Two questions are
-owed to Sam before any apply: what the 85 line should read, and what *backed only by program outcomes* means. Before
-an apply, COBIx's notes on it stand: the apply guard (`kb/_alignment_remint_apply.py`, `person_n`) counts a person's
-confirm under both field names, `discipline` and `discipline_bulk_confirm` (#4923), and the PR drops its copied id
-list; `kb/reference/remint_batch1_mids.json` leaves the tree when it lands. The branch has not merged `main`.
+**The content re-mint, batch 1: APPLIED (S839, 2026-12-18; #4893 the plan and re-key, #5091 the `kb_curation` apply,
+#5093 the follow-up).** COBIx cleared the discipline gate (`d-batch-1-remint-discipline-gate-cleared-2026-12-18`).
+20 re-keys and 5 discipline-only moves (BUSI M1019 to ACCT M1110, ITIS M1417 to BUSI M1523); the 7 held cards split,
+plus ELEC M1047 (new ids include DENT M1143, CNST M1188 and CNST M1189); 80 cross-lists; ELEC M1045, M9011 and M9046
+to Welding; no retirements (ITIS M1578 and MACH M1063 kept); CNST M1107 keeps its ruled title. Sam's rule: ELEC, ELET
+and ELCT stay separate MQ disciplines and cross-list (`r-electricity-electronics-cross-list-sam-2026-12-18`). Alias map
+`kb/content_remint_out/2026-12-18/apply/alias_map.json` (in ALIAS_MAPS); `supabase-rekey` run 50388866495 re-keyed 23
+ids; supabase-migrate run 50391427200 wrote 109 guarded rows (`kb/migrations/2026-12-18_s839_content_remint_b1.sql`,
+rollback beside it, receipt `kb/receipts/migration_s839_content_remint_b1_50391427200.json`). Live read-back on #5091:
+cross_lists 80, CNST M1189 pointers 7, BUSI M1019 rows 0, ACCT M1110 rows 3; Honors pairs 381. After any re-mint,
+`scripts/daily_build.sh` builds `local_subject_recommendations.json` a day late (it runs before
+`_statewide_subject_codes.py` rewrites the cards; `p-daily-build-subject-recs-lag-after-remint-s839`; #5095 fixed the
+red `main`). Open: SkyView layout points for the new split ids.
 
 
 ## Moved from CLAUDE.md (S760, 2026-12-01)

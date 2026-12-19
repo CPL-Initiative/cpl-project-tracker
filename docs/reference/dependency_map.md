@@ -2038,6 +2038,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/cpl_pathway_membership_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cpl_stories_schema_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cr_recommended_test.py` | workflows: `js-tests.yml` | — |
+| `tests/cr_reference_rules_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cr_review_d9_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cr_units_subjects_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cred_rename_fold_issuer_test.py` | workflows: `js-tests.yml` | — |
@@ -2754,7 +2755,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `www.taftcollege.edu` | tabs: `map-queue`, `map-users` |
 | `www.universityofiron.org` | modules: `library/cpl-innovation-showcase/cerritos-iron-steel/app.js` |
 | `www.venturacollege.edu` | tabs: `map-queue`, `map-users` |
-| `www.w3.org` | tabs: `cip-crosswalk`, `cpl-pathways`, `cpl-stories`, `gr-priorities` · modules: `commons_eta_clock.js`, `commons_front.js`, `library/cpl-innovation-showcase/cerritos-iron-steel/app.js` · pages: `fact-sheet/index.html` · scripts: `veteran-sprint-map/build_selfcontained.py` |
+| `www.w3.org` | tabs: `cip-crosswalk`, `cpl-pathways`, `cpl-stories`, `gr-priorities` · modules: `a11y.config.js`, `commons_eta_clock.js`, `commons_front.js`, `library/cpl-innovation-showcase/cerritos-iron-steel/app.js` · pages: `fact-sheet/index.html` · scripts: `veteran-sprint-map/build_selfcontained.py` |
 | `www.westhillscollege.com` | scripts: `kb/_program_source_census.py` |
 | `www.westvalley.edu` | tabs: `map-queue`, `map-users` |
 | `www.wiche.edu` | tabs: `college-briefing`, `cpl-pathways` |
@@ -2799,5 +2800,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1776 file
+Coverage: 539 Supabase tables · 74 RPCs · 17 edge functions · 1777 file
 datasets · 216 external services · 863 consumers · 88 workflows · 42 tabs.

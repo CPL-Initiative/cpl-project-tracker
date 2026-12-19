@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 838,
-  "moniker": "SkyPetrel",
+  "session": 839,
+  "moniker": "SkyShearwater",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_839_handoff.md",
+  "handoff": "docs/session_840_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-18T16:09:44Z",
+  "written_at": "2026-12-19T00:27:36Z",
   "project": "subjects",
   "next_step": {
     "title": "Confirm the three statewide filings settle",
-    "text": "Once the main branch rebuilds the subject decisions, confirm that KIN, ART and CHICANO read settled and their held cards leave the hold; then the second MUSC apply, VNRS and ACCT."
+    "text": "Confirm that KIN, ART and CHICANO read settled in the subject filings owed, now that the Batch-1 re-mint has used them; then fix the daily build order that left the subject recommendations a day behind after the re-mint."
   },
   "changes": [
+    {
+      "at": "2026-12-18T20:10:00Z",
+      "text": "Session 839 rebuilt the local subject recommendations and the stray-code rescore after the Batch-1 re-mint turned main red; MUSI M1046 now scores 87 through its cross-list (pull request 5095)."
+    },
     {
       "at": "2026-12-18T14:00:00Z",
       "text": "Session 838 applied the three statewide subject filings: local subject KIN under common subject KINE Kinesiology, ART under ARTS Art and CHICANO under ETHN Ethnic Studies (pull requests 5076 and 5077; read back 3 rows)."
