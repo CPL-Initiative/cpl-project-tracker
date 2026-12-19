@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-18T23:54:11Z",
+ "written_at": "2026-12-19T00:05:06Z",
  "rows": [
   {
    "key": "requirements",
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-18T23:51:26+00:00",
+    "at": "2026-12-19T00:04:23+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1712,7 +1712,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-18T21:43:45Z",
+    "at": "2026-12-18T23:54:16Z",
     "every_hours": null
    },
    "facts": {
@@ -2190,23 +2190,11 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 2640,
-    "was": 2052,
-    "since": "2026-12-11",
+    "was": 2077,
+    "since": "2026-12-12",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
-   },
-   {
-    "ref": "exhibit",
-    "title": "Common Exhibit Reference",
-    "kind": "not_shrinking",
-    "n": 20,
-    "was": 3,
-    "since": "2026-12-11",
-    "words": "credentials with no Common SUBJ (22 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj",
-    "recheck_on": "2026-12-09"
    }
   ]
  },
