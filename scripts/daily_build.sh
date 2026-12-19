@@ -385,6 +385,15 @@ step "Build the noncredit subject title list" <<'STEP'
 python3 kb/_build_noncredit_subject_titles.py || { git checkout -- kb/status/noncredit_subject_titles.json 2>/dev/null || true; echo "::warning title=Noncredit subject titles not rebuilt::kb/_build_noncredit_subject_titles.py failed; #commons/subjects/noncredit reads yesterday's kb/status/noncredit_subject_titles.json."; }
 STEP
 
+# Every local subject code statewide, with its colleges and a recommended common code (kb/_statewide_subject_codes.py,
+# S712): it reads the members this build just wrote, the first-pass titles and the subject decisions synced above.
+# It runs before the recommendations, which read its kb/status/statewide_code_courses/ to find the M-ID card a rule
+# family must not re-mint; built after them, a re-mint day recommended from yesterday's cards
+# (p-daily-build-subject-recs-lag-after-remint-s839).
+step "Build the statewide subject codes" <<'STEP'
+python3 kb/_statewide_subject_codes.py || { git checkout -- kb/status/statewide_subject_codes.json kb/status/statewide_code_courses 2>/dev/null || true; echo "::warning title=Statewide subject codes not rebuilt::kb/_statewide_subject_codes.py failed; kb/status/statewide_subject_codes.json is yesterday's."; }
+STEP
+
 step "Build the Subjects recommendations" <<'STEP'
 python3 kb/_build_local_subject_recommendations.py || { git checkout -- kb/status/local_subject_recommendations.json 2>/dev/null || true; echo "::warning title=Subject recommendations not rebuilt::kb/_build_local_subject_recommendations.py failed; the Subjects page reads yesterday's kb/status/local_subject_recommendations.json."; }
 STEP
@@ -409,9 +418,6 @@ python3 kb/_outline_hunt.py || { git checkout -- kb/status/outline_hunt.json 2>/
 # kb/status/collect_hunts.json (S763; Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT): every source COBI cannot read, as a
 # dated Collect hunt row. It reads the scheduler over today's files, so it is rebuilt after them.
 python3 kb/_collect_hunts.py || { git checkout -- kb/status/collect_hunts.json 2>/dev/null || true; echo "::warning title=Collect hunt rows not rebuilt::kb/_collect_hunts.py failed; kb/status/collect_hunts.json is yesterday's."; }
-# Every local subject code statewide, with its colleges and a recommended common code (kb/_statewide_subject_codes.py,
-# S712): it reads the members this build just wrote and the subject decisions synced above.
-python3 kb/_statewide_subject_codes.py || { git checkout -- kb/status/statewide_subject_codes.json kb/status/statewide_code_courses 2>/dev/null || true; echo "::warning title=Statewide subject codes not rebuilt::kb/_statewide_subject_codes.py failed; kb/status/statewide_subject_codes.json is yesterday's."; }
 # Every college's subject titles by source (kb/_subject_sources.py, S717): it reads the statewide list and the titles
 # file this build just wrote, so it runs after both.
 python3 kb/_subject_sources.py --if-changed || { git checkout -- kb/status/subject_sources.json 2>/dev/null || true; echo "::warning title=Subject sources not rebuilt::kb/_subject_sources.py failed; #commons/subjects/sources reads yesterday's kb/status/subject_sources.json."; }
