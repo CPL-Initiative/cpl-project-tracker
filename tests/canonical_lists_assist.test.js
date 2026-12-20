@@ -9,7 +9,8 @@
 //   (6) Accept the rest shows the values first, then saves them in one batch;
 //   (7) the keys work inside the round (s skips);
 //   (8) if the grouping rules fail to load, the round says so and draws no save control;
-//   (9) Copy prompt hands over the whole group in the LIGHTNING format.
+//   (9) Copy prompt hands over the whole group in the LIGHTNING format;
+//  (10) with CPL_COMMONS.confBar loaded, the match bar shows the 0-100 score as given (75 reads 75, never 100).
 // Run from repo root: node tests/canonical_lists_assist.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -17,6 +18,7 @@ const { JSDOM } = require("jsdom");
 const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
 const SAVE = fs.readFileSync("commons_save.js", "utf8");
 const ASSIST = fs.readFileSync("commons_assist.js", "utf8");
+const COMMONS = fs.readFileSync("commons.js", "utf8");
 const FOLDS = JSON.parse(fs.readFileSync("kb/title_abbreviations.json", "utf8"));
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
@@ -68,7 +70,7 @@ function mount(hash, opts) {
   };
   if (opts.loadScript) w.CPL_TABS = { loadScript: opts.loadScript };
   if (opts.clip) w.navigator.clipboard = { writeText: function (t) { opts.clip.text = t; return Promise.resolve(); } };
-  (opts.noSave ? [LISTS] : [SAVE, ASSIST, LISTS]).forEach(function (src) {
+  (opts.noSave ? [LISTS] : (opts.commons ? [COMMONS, SAVE, ASSIST, LISTS] : [SAVE, ASSIST, LISTS])).forEach(function (src) {
     const el = w.document.createElement("script");
     el.textContent = src;
     w.document.body.appendChild(el);
@@ -197,6 +199,22 @@ async function openAssist(m, tab, text) {
   await settle();
   check("(9) Copy prompt copies the whole group and ends with the LIGHTNING line",
     clip.text && /Intro to Admin of Justice/.test(clip.text) && /Nothing goes live without me\.$/.test(clip.text.trim()) && /Copied/.test(side(m.d)));
+
+  // (10) the match bar reads the 0-100 score as given, with the real CPL_COMMONS.confBar loaded
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, commons: true });
+  const realGroup = m.w.CPL_COMMONS_ASSIST.group;
+  m.w.CPL_COMMONS_ASSIST.group = function () {
+    return realGroup.apply(this, arguments).map(function (g, i) { return i === 0 ? g : { item: g.item, score: 75 }; });
+  };
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  const seedBar = m.d.querySelector(".ccl-side .cmn-cbar");
+  button(m.d, "Skip").click();
+  await settle();
+  const bar75 = m.d.querySelector(".ccl-side .cmn-cbar");
+  check("(10) ⭐ with CPL_COMMONS.confBar loaded, a score of 75 renders 75, never 100 (the seed reads 100)",
+    !!m.w.CPL_COMMONS && seedBar && seedBar.getAttribute("data-conf") === "100" &&
+    bar75 && bar75.getAttribute("data-conf") === "75" && bar75.querySelector(".cmn-cbar-n").textContent === "75" &&
+    /confidence 75 of 100/.test(bar75.getAttribute("aria-label")));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });

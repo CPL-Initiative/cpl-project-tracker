@@ -1833,9 +1833,10 @@
       paint();
     });
   }
+  // score is 0-100 (commons_assist.js rounds j * 100); confBar takes 0-1 and multiplies by 100.
   function bar100(score) {
     var C = window.CPL_COMMONS;
-    if (C && typeof C.confBar === "function") { try { var n = C.confBar(score, "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
+    if (C && typeof C.confBar === "function") { try { var n = C.confBar(score / 100, "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
     return el("span", { class: "ccl-cap", text: "Match " + score + " of 100" });
   }
   function assistPanel(tab, body) {
