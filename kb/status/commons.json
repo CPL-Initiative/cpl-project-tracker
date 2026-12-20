@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-19T19:59:16Z",
+ "written_at": "2026-12-20T00:04:26Z",
  "rows": [
   {
    "key": "requirements",
@@ -2290,11 +2290,23 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 2640,
-    "was": 2077,
-    "since": "2026-12-12",
+    "was": 2080,
+    "since": "2026-12-13",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
+   },
+   {
+    "ref": "exhibit",
+    "title": "Common Exhibit Reference",
+    "kind": "not_shrinking",
+    "n": 20,
+    "was": 8,
+    "since": "2026-12-13",
+    "words": "credentials with no Common SUBJ (22 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
    }
   ]
  },
