@@ -1787,16 +1787,23 @@
     var st = state.assist, a = adapterFor(tab);
     var rest = st.members.slice(st.i).filter(function (m) { return !a.confirm(m.item).error; });
     if (!rest.length) return Promise.resolve();
+    var befores = rest.map(function (m) { var r = m.item, rk = rowKey(tab, r);
+      return { code: r.code, primary: r.primary, statusRaw: r.statusRaw, curated: state.curated[rk], held: state.held[rk] }; });
     st.busy = true; paint();
     return act(tab, rest.map(function (m) { return m.item; }), "confirm").then(function () {
       st.busy = false; st.rest = false;
       var saved = rest.filter(function (m) { return state.msg[rowKey(tab, m.item)] === "Saved."; });
-      saved.forEach(function (m) { st.log.push({ kind: "confirm", i: st.members.indexOf(m), row: m.item, batch: true }); });
+      var entries = saved.map(function (m) { var e = { kind: "confirm", i: st.members.indexOf(m), row: m.item, batch: true,
+        before: befores[rest.indexOf(m)] }; st.log.push(e); return e; });
       st.i = st.members.length;
       st.msg = saved.length === rest.length ? "Saved " + saved.length + "." : "Saved " + saved.length + " of " + rest.length + "; the rest show why on their cards.";
-      if (saved.length) saver().put(saved.map(function (m) { return { course_id: assistKey(tab, m.item), field: "assist_via",
-        value: { via: "ai-assist", score: m.score, seed: st.seedTitle, at: new Date().toISOString(), batch: true } }; }));
       paint();
+      if (!saved.length) return;
+      return saver().put(saved.map(function (m) { return { course_id: assistKey(tab, m.item), field: "assist_via",
+        value: { via: "ai-assist", score: m.score, seed: st.seedTitle, at: new Date().toISOString(), batch: true } }; })).then(function (v) {
+        entries.forEach(function (e) { e.via = !!v.ok; });
+        if (!v.ok) { st.msg += " The note that AI Assist helped did not save."; paint(); }
+      });
     });
   }
   /* Undo the last press. A skip steps back. A Subjects code or any hold is taken back (only the reviewer's own
