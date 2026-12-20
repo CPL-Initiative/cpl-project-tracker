@@ -15,7 +15,13 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 // shows as counselor's (a draft on 2026-12-13 showed "The counselor&#x27;s goal": only &nbsp; and &amp; were read back,
 // and esc escaped the rest a second time).
 const words = (inner) => decodeText(String(inner || "").replace(/<[^>]+>/g, " ")).replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
-const slug = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section";
+// An id opens with a letter: the publisher takes a link to #id only then (scripts/library_publish.py, CONTENTS and
+// main_problems), so a heading such as "1. Welcome" gets h-1-welcome, never 1-welcome, which would refuse the whole
+// piece at approval (COBIx on #5126, 2026-12-19; hunt-library-contents-id-starting-with-digit-refused-s841n).
+const slug = (t) => {
+  const s = String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return ((/^[a-z]/.test(s) ? s : s ? "h-" + s : "").slice(0, 60).replace(/-+$/, "")) || "section";
+};
 
 export function withContents(html) {
   let page = String(html || "").replace(CONTENTS_RE, "");

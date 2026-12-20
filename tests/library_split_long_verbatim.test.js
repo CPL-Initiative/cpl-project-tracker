@@ -94,6 +94,7 @@ function guide(withHeadings) {
   const fp = M._sierraParts(flat);
   check("P: ⭐ a page with no headings is one part, the whole text", fp.headings.length === 0 && fp.parts.length === 1 && fp.parts[0].text === M._sierraText(flat));
 
+  let numbered_n = 0;
   // ── C. the contents list ─────────────────────────────────────────────────
   const withList = C.withContents(long);
   const doc = new JSDOM(withList).window.document;
@@ -115,6 +116,15 @@ function guide(withHeadings) {
     /nav\.cpl-contents ul\{columns:2 14em;[^}]*list-style:none[^}]*\}/.test(starterCss) && /nav\.cpl-contents a\{[^}]*font-weight:400/.test(starterCss));
   check("C: ⭐ no word Sierra reads changes", T.readingText(withList) === T.readingText(long));
   check("C: run again, it keeps one list", C.withContents(withList) === withList);
+  // A heading that opens with a digit (COBIx on #5126): its id opens with a letter, so the publisher takes the list.
+  const numbered = long.replace(/<h2>([^<]*)<\/h2>/g, (all, t) => "<h2>" + (++numbered_n) + ". " + t + "</h2>");
+  const nDoc = new JSDOM(C.withContents(numbered)).window.document;
+  const nLinks = Array.from(nDoc.querySelectorAll("nav.cpl-contents a")).map((a) => a.getAttribute("href"));
+  const nHeads = Array.from(nDoc.querySelectorAll("main h2")).filter((h) => !h.closest("nav"));
+  check("C: ⭐ a heading that opens with a digit gets an id that opens with a letter, and its link is one the publisher takes",
+    numbered_n > 1 && nLinks.length === numbered_n && nLinks.every((h) => /^#[A-Za-z][A-Za-z0-9_-]*$/.test(h)) &&
+    nHeads.every((h, i) => "#" + h.id === nLinks[i] && /^h-\d/.test(h.id)) && new Set(nLinks).size === nLinks.length &&
+    T.readingText(C.withContents(numbered)) === T.readingText(numbered), nLinks.slice(0, 3).join(" "));
   check("C: a page with no headings, or within the budget, comes back as it was",
     C.withContents(flat) === flat && C.withContents("<main><h1>a</h1><h2>b</h2><p>c</p><h2>d</h2></main>") === "<main><h1>a</h1><h2>b</h2><p>c</p><h2>d</h2></main>");
   check("C: the drafter adds the list on both paths and tells the model to keep verbatim words",
