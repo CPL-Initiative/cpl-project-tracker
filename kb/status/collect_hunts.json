@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 336,
+    "rows": 337,
     "frees": 28135,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -227,7 +227,7 @@
         "frees": 9
       },
       "outline_by_hand": {
-        "rows": 21,
+        "rows": 22,
         "frees": 50
       },
       "routine_step_not_run": {
@@ -5891,33 +5891,6 @@
       "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): the census of 07:30Z reads 3 programs ready against the floor of 25, with 30 more waiting on a reader change. Fresno City's five left this row on Dec 17 (#5023, loaded). Santa Ana 32396, Norco 30056 and Chaffey 36629 and 46302 wait on a filing capture; none of the three colleges is in Monday Dec 21's rotation as the lane lists it, so the recheck is the rotation after it. No paid read sent. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "Allan Hancock College",
-      "source": "The course outline of record for LE 428, LE 367, LE 427, VOCE 7109, LE 357 and 3 more",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1226, CRIM M1072, CRIM M1097)",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 8,
-        "what": "courses"
-      },
-      "examples": [
-        "LE 428 (CRIM M1101)",
-        "LE 367 (CRIM M1072)",
-        "LE 427 (CRIM M1097)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-27",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Allan Hancock College"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-item1-fullerton",
       "key": "programs_item1_page_not_found|fullerton",
@@ -6093,6 +6066,33 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Re-measured from kb/reference/industry_cer_join_check.json on main 8c35339c: 8 of its 32 checks still read verdict person (16 in_map, 8 related); its _checked_on is still 2026-12-02. Nothing moved."
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Allan Hancock College",
+      "source": "The course outline of record for LE 428, LE 367, LE 427, LE 357, NURS 416 and 2 more",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1072, CRIM M1097, CRIM M1101)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 7,
+        "what": "courses"
+      },
+      "examples": [
+        "LE 428 (CRIM M1101)",
+        "LE 367 (CRIM M1072)",
+        "LE 427 (CRIM M1097)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-27",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Allan Hancock College"
     },
     {
       "kind": "outline_by_hand",
@@ -9241,6 +9241,32 @@
     },
     {
       "kind": "outline_by_hand",
+      "college": "Pasadena City College",
+      "source": "The course outline of record for AUTO 147",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1244)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "AUTO 147 (AUTO M1244)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-27",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Pasadena City College",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
       "college": "Rio Hondo College",
       "source": "The course outline of record for RDIO 104",
       "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BRDC M1007)",
@@ -9289,6 +9315,32 @@
         "No source"
       ],
       "key": "outline_by_hand|San Bernardino Valley College",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "San Joaquin Delta College",
+      "source": "The course outline of record for BUS 83J",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (MGMT M1011)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "BUS 83J (MGMT M1011)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-27",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|San Joaquin Delta College",
       "examples_note": "one item"
     },
     {
@@ -9809,32 +9861,6 @@
       "pillar": "Build",
       "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
       "leaves_when": "smoke 7v passes on a fresh run",
-      "examples_note": "one item"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Ventura College",
-      "source": "The course outline of record for DM V40",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1244)",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "examples": [
-        "DM V40 (AUTO M1244)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-27",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Ventura College",
       "examples_note": "one item"
     },
     {
