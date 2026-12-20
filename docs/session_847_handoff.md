@@ -148,3 +148,32 @@ For the next firing: Coalinga's full guest read is the first outline run of Dec 
 Checkpoint, light: the lint ran; one `cpl_memory` row (`f-item1-pins-live-count-nine-colleges-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
 
 Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 156 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-08:40 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 09:12Z firing** (lock `S847n 2026-12-20T09:12Z`, taken fresh and released at the end). No session was live at 09:14Z: #5178 was the one open PR, last updated at 08:19Z, and no run was in flight. Dec 20 UTC already had its good dashboard run, so nothing was dispatched.
+
+Mode: one session, tail mode. Programs ready to read 3 (census of 07:24Z; floor 25; 30 wait on a reader change), so no capture and no paid read; the UTC day's outline runs were both used; Sunday in Pacific, so no rotation. 156 of 231 hunt rows were at or past their recheck date at the start, 138 at the end.
+
+Work, in order:
+- **`main` was red from 07:37Z, and #5178 was held behind it.** `test` failed on #5174's merge commit (run 50597370720, `lints (4)`): `tests/cor_export_requests_dec9_test.py`, *Pasadena City College: that hunt row exists today*. Glendale's load kept one course each under Diablo Valley, East Los Angeles and Pasadena City, flagged `tenant_college_differs`; `loaded()` in `scripts/next_slo_colleges.py` read the receipt's keys alone, so Pasadena City, which has no outline source, read as loaded with 0 of 1,318 courses and its hunt row moved from `outline_source` to `outline_reread`. Sam's Dec 9 export ruling for Pasadena waits on the `outline_source` key. **#5179** (low-risk, `fixes-main`) leaves out a receipt key its read flags as misfiled, with a guard in `tests/next_slo_colleges_test.py`; on `main`'s receipts one college leaves the loaded set (Pasadena City) and none joins. It merged at 09:43Z, `main`'s `test` passed on it (run 50609129478), and the merge workflow then merged #5178 at 10:07Z.
+- **Eleven more Programs hunt rows rechecked** on two live reads of `program_requirement_records` (09:28Z and 09:44Z). One count moved: West Valley 35588 holds a record since Dec 16, so the error-records row stands for three (Los Angeles Pierce 45035, Santa Rosa Junior 37016, Merced 40858). The rest are as they were: five of City College of San Francisco's six held programs hold no record; ten of the 15 programs with a `held_for_person` file hold no record; 0 of the 45 places-none records are live; Lemoore 43533, Golden West 19380 and Antelope Valley 16468 each hold the October row. No row closed.
+- **Read and unchanged since 06:27Z:** the Library's requests (each draft waits on its requester's press; IACA carries no note and no draft), the one Exhibits rule request (built, #4293) and the to-dos marked done (none since Dec 19).
+- **Not taken:** the Mission and Madera 2026-27 catalog links (this session's network settings refuse both hosts; the note is on `hunt-programs-c`), and the Dec 2 Programs rows that need a build (a, a2, b, d, g, h and the item 1 round's five).
+
+Hunt rows:
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-f` | Five of six City College of San Francisco programs hold no record | Sky (Programs) | Dec 27 |
+| `hunt-programs-e` | Ten of 15 held-for-person programs hold no record | Sky (Programs) | Dec 27 |
+| `hunt-programs-c` | Mission and Madera captures unchanged; the hosts are not reachable from a session | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-hancock-viticulture`, `hunt-programs-i1read-price-refusals-s773n` | Four programs hold no record | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-orangecoast-older-records` | Six records as loaded Dec 4 | Sky (Programs) | Dec 27 |
+| `hunt-programs-filed-not-live-places-none` | 0 of 45 live | Sky (Programs) | Dec 27 |
+| `hunt-programs-filed-not-live-error-records` | Three of four left; West Valley 35588 is live | Sky (Programs) | Dec 27 |
+| `hunt-programs-lemoore-43533-reads-networking-page-s808n`, `hunt-programs-goldenwest-19380-live-run-differs`, `hunt-programs-av-16468-filed-from-certificate-page` | Each live row is the October one | Sky (Programs) | Dec 27 |
+
+For the next firing: a load that prints `tenant_college_differs` rows under a college with no rows of its own is worth one look at `python3 scripts/next_slo_colleges.py --all` before its PR merges; Coalinga's full guest read is the first outline run of Dec 21 UTC; the 138 of 231 hunt rows at or past their recheck date, the Dec 2 Programs rows that need a build first.
+
+Checkpoint, light: the lint ran (its one `house_voice` finding, a word in `pipeline_reference.md`, predates this firing); one `cpl_memory` row (`p-receipt-misfiled-rows-name-a-college-as-loaded-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
+
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 156 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-10:15 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 1 (#5179). Waiting on COBIx: none. Hunt rows added: 0.
